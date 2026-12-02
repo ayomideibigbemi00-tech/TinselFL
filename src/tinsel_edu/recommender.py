@@ -1,0 +1,325 @@
+"""Recommend concepts for learners to practise."""
+
+from collections.abc import Iterable
+from dataclasses import dataclass
+
+from .concepts import Concept
+from .data import Interaction
+from .mastery import estimate_mastery
+
+# Recommendation policies. Keep these thresholds independent.
+PREREQUISITE_MASTERY_THRESHOLD = 0.70
+STRONG_MASTERY_THRESHOLD = 0.70
+LOW_MASTERY_THRESHOLD = 0.40
+
+# Diagnostic reason identifiers.
+NO_AVAILABLE_QUESTIONS = "no_available_questions"
+PREREQUISITES_NOT_MET = "prerequisites_not_met"
+
+
+@dataclass(frozen=True)
+class UnmetPrerequisite:
+    """Describe a prerequisite that has not reached the required mastery."""
+
+    prerequisite_id: str
+    mastery: float | None
+    attempts: int
+    available: bool
+
+
+class NoEligibleConceptError(ValueError):
+    """Raised when no concept can currently be recommended."""
+
+    def __init__(
+        self,
+        reason: str,
+        blockers: dict[str, tuple[UnmetPrerequisite, ...]] | None = None,
+    ) -> None:
+        self.reason = reason
+        self.blockers = blockers if blockers is not None else {}
+
+        if reason == NO_AVAILABLE_QUESTIONS:
+            message = "No concepts have available questions"
+
+        elif reason == PREREQUISITES_NOT_MET:
+            message = "No available concepts meet their prerequisite requirements"
+
+            details: list[str] = []
+
+            for concept_id, unmet_prerequisites in sorted(self.blockers.items()):
+                for blocker in unmet_prerequisites:
+                    if blocker.mastery is None:
+                        status = "not attempted"
+                    else:
+                        status = f"mastery {blocker.mastery:.2f}"
+
+                    if not blocker.available:
+                        status += "; not among the available concepts"
+
+                    details.append(
+                        f"{concept_id} needs {blocker.prerequisite_id} ({status})"
+                    )
+
+            visible_details = details[:5]
+
+            if len(details) > 5:
+                visible_details.append(f"and {len(details) - 5} more")
+
+            if visible_details:
+                message += ": " + "; ".join(visible_details)
+
+        else:
+            message = "No eligible concept is available"
+
+        super().__init__(message)
+
+
+def _count_prerequisites(
+    concept_records: dict[str, Concept],
+    concept_ids: Iterable[str],
+) -> dict[str, int]:
+    """Count distinct direct and indirect prerequisites.
+
+    Missing prerequisite records are still counted. Circular prerequisite
+    relationships are handled safely, and a concept is never counted as
+    its own prerequisite.
+    """
+
+    counts: dict[str, int] = {}
+
+    for concept_id in concept_ids:
+        discovered: set[str] = set()
+
+        record = concept_records.get(concept_id)
+        pending = list(record.prerequisites) if record is not None else []
+
+        while pending:
+            prerequisite_id = pending.pop()
+
+            if prerequisite_id == concept_id or prerequisite_id in discovered:
+                continue
+
+            discovered.add(prerequisite_id)
+
+            prerequisite = concept_records.get(prerequisite_id)
+
+            if prerequisite is not None:
+                pending.extend(prerequisite.prerequisites)
+
+        counts[concept_id] = len(discovered)
+
+    return counts
+
+
+def recommend_next_concept(
+    interactions: Iterable[Interaction],
+    learner_id: str,
+    all_concepts: Iterable[str],
+    available_concepts: Iterable[str] | None = None,
+    concept_records: Iterable[Concept] | None = None,
+) -> dict[str, object]:
+    """Recommend an available concept the learner is ready to study.
+
+    Recommendations use only the selected learner's interactions.
+
+    When concept records are supplied:
+    - Concepts with unmet prerequisites are excluded.
+    - Prerequisites must meet PREREQUISITE_MASTERY_THRESHOLD.
+    - Unattempted concepts are ordered by total prerequisite count,
+      including indirect prerequisites, then by concept ID.
+    - Blocked recommendations include diagnostic information.
+
+    Without concept records, the original alphabetical ID-only behaviour
+    is preserved.
+    """
+
+    if not isinstance(learner_id, str) or not learner_id.strip():
+        raise ValueError("learner_id cannot be empty")
+
+    rows = list(interactions)
+    concepts = sorted(set(all_concepts))
+
+    if not concepts:
+        raise ValueError("At least one concept must be provided")
+
+    available_set: set[str] | None = None
+
+    if available_concepts is not None:
+        available_set = set(available_concepts)
+
+        concepts = [
+            concept_id for concept_id in concepts if concept_id in available_set
+        ]
+
+        if not concepts:
+            raise NoEligibleConceptError(NO_AVAILABLE_QUESTIONS)
+
+    # Isolate the learner before calculating mastery or attempt counts.
+    learner_rows = [row for row in rows if row.learner_id == learner_id]
+
+    estimates = estimate_mastery(learner_rows)
+
+    concept_map: dict[str, Concept] | None = None
+    prerequisite_counts: dict[str, int] = {}
+
+    if concept_records is not None:
+        concept_map = {concept.concept_id: concept for concept in concept_records}
+
+        missing = [
+            concept_id for concept_id in concepts if concept_id not in concept_map
+        ]
+
+        if missing:
+            raise KeyError(f"Unknown concepts in recommendation request: {missing}")
+
+        prerequisite_counts = _count_prerequisites(
+            concept_map,
+            concepts,
+        )
+
+        eligible: list[str] = []
+        blockers: dict[str, tuple[UnmetPrerequisite, ...]] = {}
+
+        for concept_id in concepts:
+            concept = concept_map[concept_id]
+            unmet: list[UnmetPrerequisite] = []
+
+            for prerequisite_id in concept.prerequisites:
+                prerequisite_mastery = estimates.get((learner_id, prerequisite_id))
+
+                prerequisite_attempts = sum(
+                    1 for row in learner_rows if row.concept_id == prerequisite_id
+                )
+
+                if (
+                    prerequisite_mastery is None
+                    or prerequisite_mastery < PREREQUISITE_MASTERY_THRESHOLD
+                ):
+                    prerequisite_available = (
+                        available_set is None or prerequisite_id in available_set
+                    )
+
+                    unmet.append(
+                        UnmetPrerequisite(
+                            prerequisite_id=prerequisite_id,
+                            mastery=prerequisite_mastery,
+                            attempts=prerequisite_attempts,
+                            available=prerequisite_available,
+                        )
+                    )
+
+            if unmet:
+                blockers[concept_id] = tuple(unmet)
+            else:
+                eligible.append(concept_id)
+
+        concepts = eligible
+
+        if not concepts:
+            raise NoEligibleConceptError(
+                PREREQUISITES_NOT_MET,
+                blockers,
+            )
+
+    # Build recommendation candidates using this learner's history only.
+    ranked: list[dict[str, object]] = []
+
+    for concept_id in concepts:
+        mastery = estimates.get((learner_id, concept_id))
+
+        attempts = sum(1 for row in learner_rows if row.concept_id == concept_id)
+
+        ranked.append(
+            {
+                "concept_id": concept_id,
+                "mastery": mastery if mastery is not None else 0.0,
+                "attempts": attempts,
+            }
+        )
+
+    attempted = [item for item in ranked if item["attempts"] > 0]
+
+    unattempted = [item for item in ranked if item["attempts"] == 0]
+
+    # Curriculum-aware ordering applies to unattempted concepts.
+    # ID-only calls retain alphabetical ordering.
+    if concept_map is not None:
+        unattempted.sort(
+            key=lambda item: (
+                prerequisite_counts.get(item["concept_id"], 0),
+                item["concept_id"],
+            )
+        )
+
+    if not attempted:
+        recommendation = unattempted[0]
+
+        reason = (
+            "No recorded attempts. Start with this concept to establish a baseline."
+        )
+
+    elif unattempted and all(
+        item["mastery"] >= STRONG_MASTERY_THRESHOLD for item in attempted
+    ):
+        recommendation = unattempted[0]
+
+        reason = (
+            "Previously attempted concepts show strong mastery. Explore a new concept."
+        )
+
+    else:
+        recommendation = min(
+            attempted,
+            key=lambda item: (
+                item["mastery"],
+                item["attempts"],
+                item["concept_id"],
+            ),
+        )
+
+        if all(item["mastery"] >= STRONG_MASTERY_THRESHOLD for item in attempted):
+            reason = (
+                "All available concepts show strong mastery. "
+                "Continue practising to maintain progress."
+            )
+
+        elif recommendation["mastery"] < LOW_MASTERY_THRESHOLD:
+            reason = (
+                "This concept has low estimated mastery. "
+                "Additional practice is recommended."
+            )
+
+        else:
+            reason = (
+                "This concept has the lowest estimated mastery "
+                "among the attempted concepts."
+            )
+
+    # Select a question difficulty based on the recommended concept's mastery.
+    mastery = recommendation["mastery"]
+
+    if mastery < LOW_MASTERY_THRESHOLD:
+        recommended_difficulty = 0.30
+
+    elif mastery < STRONG_MASTERY_THRESHOLD:
+        recommended_difficulty = 0.50
+
+    else:
+        recommended_difficulty = 0.70
+
+    result: dict[str, object] = {
+        "learner_id": learner_id,
+        "recommended_concept": recommendation["concept_id"],
+        "estimated_mastery": mastery,
+        "attempts": recommendation["attempts"],
+        "recommended_difficulty": recommended_difficulty,
+        "reason": reason,
+    }
+
+    if concept_map is not None:
+        selected_concept = concept_map[recommendation["concept_id"]]
+
+        result["concept_name"] = selected_concept.name
+        result["prerequisites"] = selected_concept.prerequisites
+
+    return result

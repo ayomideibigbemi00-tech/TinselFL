@@ -1,0 +1,41 @@
+__pycache__/
+*.py[cod]
+*.class
+
+*.egg-info/
+build/
+dist/
+
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+.venv/
+venv/
+env/
+
+.env
+.env.*
+!.env.example
+
+*.db
+*.sqlite
+*.sqlite3
+
+.idea/
+.vscode/
+
+# Local application data
+data/
+
+# Backup directories
+tinsel-backup-*/
+
+# Logs and operating-system files
+*.log
+.DS_Store
+Thumbs.db
+
+# Coverage
+.coverage
+htmlcov/

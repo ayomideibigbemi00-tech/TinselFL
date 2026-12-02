@@ -1,0 +1,339 @@
+"""Tinsel API application."""
+
+import sqlite3
+import time
+import uuid
+from contextlib import asynccontextmanager, closing
+from dataclasses import asdict
+from typing import Annotated
+
+from fastapi import Depends, FastAPI, HTTPException, Path
+
+from tinsel_api.dependencies import (
+    get_repositories,
+    get_request_assessment_service,
+    get_request_repositories,
+)
+from tinsel_api.schemas import (
+    AcademicFieldResponse,
+    AnswerSubmission,
+    AnswerSubmissionResponse,
+    ConceptResponse,
+    HealthResponse,
+    NextQuestionResponse,
+    PerformanceTrendResponse,
+    ProgressResponse,
+    PublicQuestion,
+    ReadinessResponse,
+    RecommendationResponse,
+    SubjectResponse,
+    TopicResponse,
+)
+from tinsel_edu.assessment_service import AssessmentService
+from tinsel_edu.recommender import NoEligibleConceptError
+
+Repositories = Annotated[dict, Depends(get_request_repositories)]
+Assessment = Annotated[
+    AssessmentService,
+    Depends(get_request_assessment_service),
+]
+LearnerId = Annotated[str, Path(min_length=1, max_length=128)]
+ResourceId = Annotated[str, Path(min_length=1, max_length=128)]
+
+
+def _validate_path_identifier(value: str, field_name: str) -> None:
+    """Reject path identifiers that contain only whitespace."""
+
+    if not value.strip():
+        raise HTTPException(
+            status_code=422,
+            detail=f"{field_name} cannot be empty",
+        )
+
+
+def _get_recommendation(
+    learner_id: str,
+    repositories: dict,
+    assessment: AssessmentService,
+) -> RecommendationResponse:
+    """Build a validated recommendation and translate expected domain errors."""
+
+    concepts = repositories["concepts"].get_all()
+    concept_ids = [concept.concept_id for concept in concepts]
+
+    try:
+        recommendation = assessment.recommend_next(
+            learner_id=learner_id,
+            all_concepts=concept_ids,
+        )
+
+    except NoEligibleConceptError as exc:
+        raise HTTPException(
+            status_code=409,
+            detail=str(exc),
+        ) from exc
+
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=409,
+            detail=str(exc),
+        ) from exc
+
+    except KeyError as exc:
+        raise HTTPException(
+            status_code=404,
+            detail="Concept not found",
+        ) from exc
+
+    return RecommendationResponse.model_validate(recommendation)
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """Initialize the configured institution database."""
+
+    get_repositories()
+    yield
+
+
+def create_app() -> FastAPI:
+    """Create the Tinsel API application."""
+
+    application = FastAPI(
+        title="Tinsel API",
+        description="API for the Tinsel personalised learning platform.",
+        version="0.1.0",
+        lifespan=lifespan,
+    )
+
+    @application.get("/health", response_model=HealthResponse)
+    def health():
+        """Return process liveness without checking external dependencies."""
+
+        return {
+            "status": "ok",
+            "service": "tinsel-api",
+        }
+
+    @application.get("/ready", response_model=ReadinessResponse)
+    def readiness():
+        """Check whether the configured institution database is reachable."""
+
+        try:
+            database = get_repositories()["database"]
+
+            with closing(database.connect()) as connection:
+                connection.execute("SELECT 1").fetchone()
+
+        except (OSError, sqlite3.Error, ValueError) as exc:
+            raise HTTPException(
+                status_code=503,
+                detail="The configured database is unavailable",
+            ) from exc
+
+        return {
+            "status": "ready",
+            "service": "tinsel-api",
+        }
+
+    @application.get(
+        "/api/v1/fields",
+        response_model=list[AcademicFieldResponse],
+    )
+    def list_fields(repositories: Repositories):
+        return [vars_safe(item) for item in repositories["fields"].get_all()]
+
+    @application.get(
+        "/api/v1/subjects",
+        response_model=list[SubjectResponse],
+    )
+    def list_subjects(repositories: Repositories):
+        return [vars_safe(item) for item in repositories["subjects"].get_all()]
+
+    @application.get(
+        "/api/v1/subjects/{subject_id}/topics",
+        response_model=list[TopicResponse],
+    )
+    def list_topics(subject_id: ResourceId, repositories: Repositories):
+        _validate_path_identifier(subject_id, "subject_id")
+
+        try:
+            repositories["subjects"].get(subject_id)
+            topics = repositories["topics"].get_by_subject(subject_id)
+
+            return [vars_safe(item) for item in topics]
+
+        except KeyError as exc:
+            raise HTTPException(
+                status_code=404,
+                detail="Subject not found",
+            ) from exc
+
+    @application.get(
+        "/api/v1/topics/{topic_id}/concepts",
+        response_model=list[ConceptResponse],
+    )
+    def list_concepts(topic_id: ResourceId, repositories: Repositories):
+        _validate_path_identifier(topic_id, "topic_id")
+
+        try:
+            repositories["topics"].get(topic_id)
+            concepts = repositories["concepts"].get_by_topic(topic_id)
+
+            return [vars_safe(item) for item in concepts]
+
+        except KeyError as exc:
+            raise HTTPException(
+                status_code=404,
+                detail="Topic not found",
+            ) from exc
+
+    @application.get(
+        "/api/v1/learners/{learner_id}/progress",
+        response_model=ProgressResponse,
+    )
+    def get_learner_progress(
+        learner_id: LearnerId,
+        assessment: Assessment,
+    ):
+        """Return a learner's progress report."""
+
+        _validate_path_identifier(learner_id, "learner_id")
+        return assessment.get_progress(learner_id)
+
+    @application.get(
+        "/api/v1/learners/{learner_id}/performance-trend",
+        response_model=PerformanceTrendResponse,
+    )
+    def get_learner_performance_trend(
+        learner_id: LearnerId,
+        assessment: Assessment,
+    ):
+        """Return the learner's recent performance trend."""
+
+        _validate_path_identifier(learner_id, "learner_id")
+        return assessment.get_performance_trend(learner_id)
+
+    @application.get(
+        "/api/v1/learners/{learner_id}/recommendations",
+        response_model=RecommendationResponse,
+    )
+    def get_learner_recommendations(
+        learner_id: LearnerId,
+        repositories: Repositories,
+        assessment: Assessment,
+    ):
+        """Return the learner's next recommended concept."""
+
+        _validate_path_identifier(learner_id, "learner_id")
+
+        return _get_recommendation(
+            learner_id=learner_id,
+            repositories=repositories,
+            assessment=assessment,
+        )
+
+    @application.get(
+        "/api/v1/learners/{learner_id}/next-question",
+        response_model=NextQuestionResponse,
+    )
+    def get_next_question(
+        learner_id: LearnerId,
+        repositories: Repositories,
+        assessment: Assessment,
+    ):
+        """Select the next question using the learner's recommendation."""
+
+        _validate_path_identifier(learner_id, "learner_id")
+
+        recommendation = _get_recommendation(
+            learner_id=learner_id,
+            repositories=repositories,
+            assessment=assessment,
+        )
+
+        question = assessment.get_next_question(
+            learner_id=learner_id,
+            concept_id=recommendation.recommended_concept,
+            starting_difficulty=recommendation.recommended_difficulty,
+        )
+
+        if question is None:
+            raise HTTPException(
+                status_code=409,
+                detail=(
+                    "No unanswered question is currently available "
+                    "for the recommended concept"
+                ),
+            )
+
+        # Explicitly construct the public representation. Never serialize the
+        # full Question object, because it contains the correct answer.
+        public_question = PublicQuestion(
+            question_id=question.question_id,
+            concept_id=question.concept_id,
+            prompt=question.prompt,
+            difficulty=question.difficulty,
+            question_type=question.question_type,
+            options=question.options,
+        )
+
+        return NextQuestionResponse(
+            learner_id=learner_id,
+            recommendation=recommendation,
+            question=public_question,
+        )
+
+    @application.post(
+        "/api/v1/learners/{learner_id}/answers",
+        response_model=AnswerSubmissionResponse,
+    )
+    def submit_learner_answer(
+        learner_id: LearnerId,
+        submission: AnswerSubmission,
+        assessment: Assessment,
+    ):
+        """Grade and persist a learner's answer."""
+
+        _validate_path_identifier(learner_id, "learner_id")
+
+        try:
+            response = assessment.submit_answer(
+                question_id=submission.question_id,
+                response_id=uuid.uuid4().hex,
+                learner_id=learner_id,
+                submitted_answer=submission.submitted_answer,
+                timestamp=int(time.time()),
+            )
+
+        except KeyError as exc:
+            raise HTTPException(
+                status_code=404,
+                detail="Question not found",
+            ) from exc
+
+        except ValueError as exc:
+            raise HTTPException(
+                status_code=422,
+                detail=str(exc),
+            ) from exc
+
+        return AnswerSubmissionResponse(
+            response_id=response.response_id,
+            learner_id=response.learner_id,
+            question_id=response.question_id,
+            submitted_answer=response.submitted_answer,
+            is_correct=response.is_correct,
+            timestamp=response.timestamp,
+        )
+
+    return application
+
+
+def vars_safe(obj):
+    """Convert a dataclass instance into a dictionary."""
+
+    return asdict(obj)
+
+
+app = create_app()

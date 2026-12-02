@@ -1,0 +1,273 @@
+"""Manage institution-specific SQLite database connections and schemas."""
+
+import re
+import sqlite3
+from pathlib import Path
+
+
+class Database:
+    """Manage a SQLite database for one institution."""
+
+    def __init__(
+        self,
+        institution_id: str,
+        database_directory: str | Path = "data/institutions",
+    ) -> None:
+        if not isinstance(institution_id, str):
+            raise TypeError("institution_id must be a string")
+
+        if not institution_id.strip():
+            raise ValueError("institution_id cannot be empty")
+
+        if re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}", institution_id) is None:
+            raise ValueError(
+                "institution_id must be a simple identifier containing only "
+                "letters, numbers, underscores, and hyphens"
+            )
+
+        self.institution_id = institution_id
+        self.database_directory = Path(database_directory)
+
+        self.database_directory.mkdir(
+            parents=True,
+            exist_ok=True,
+        )
+
+        self.database_path = self.database_directory / f"{institution_id}.db"
+
+    def connect(self) -> sqlite3.Connection:
+        """Open a database connection with foreign keys enabled."""
+
+        connection = sqlite3.connect(self.database_path)
+        connection.row_factory = sqlite3.Row
+        connection.execute("PRAGMA foreign_keys = ON")
+
+        return connection
+
+    def initialize(self) -> None:
+        """Create the institution's educational database schema."""
+
+        connection = self.connect()
+
+        try:
+            connection.executescript(
+                """
+                CREATE TABLE IF NOT EXISTS academic_fields (
+                    field_id TEXT PRIMARY KEY,
+                    name TEXT NOT NULL,
+                    description TEXT NOT NULL DEFAULT ''
+                );
+
+                CREATE TABLE IF NOT EXISTS subjects (
+                    subject_id TEXT PRIMARY KEY,
+                    name TEXT NOT NULL,
+                    field_id TEXT NOT NULL,
+                    description TEXT NOT NULL DEFAULT '',
+
+                    FOREIGN KEY (field_id)
+                        REFERENCES academic_fields(field_id)
+                        ON DELETE RESTRICT
+                );
+
+                CREATE TABLE IF NOT EXISTS topics (
+                    topic_id TEXT PRIMARY KEY,
+                    name TEXT NOT NULL,
+                    subject_id TEXT NOT NULL,
+                    parent_topic_id TEXT,
+                    description TEXT NOT NULL DEFAULT '',
+
+                    FOREIGN KEY (subject_id)
+                        REFERENCES subjects(subject_id)
+                        ON DELETE RESTRICT,
+
+                    FOREIGN KEY (parent_topic_id)
+                        REFERENCES topics(topic_id)
+                        ON DELETE RESTRICT
+                );
+
+                CREATE TABLE IF NOT EXISTS concepts (
+                    concept_id TEXT PRIMARY KEY,
+                    name TEXT NOT NULL,
+                    subject_id TEXT NOT NULL,
+                    topic_id TEXT NOT NULL,
+                    description TEXT NOT NULL DEFAULT '',
+
+                    FOREIGN KEY (subject_id)
+                        REFERENCES subjects(subject_id)
+                        ON DELETE RESTRICT,
+
+                    FOREIGN KEY (topic_id)
+                        REFERENCES topics(topic_id)
+                        ON DELETE RESTRICT
+                );
+
+                CREATE TRIGGER IF NOT EXISTS validate_topic_subject_update
+                BEFORE UPDATE OF subject_id ON topics
+                WHEN EXISTS (
+                    SELECT 1
+                    FROM concepts
+                    WHERE topic_id = OLD.topic_id
+                      AND subject_id != NEW.subject_id
+                )
+                BEGIN
+                    SELECT RAISE(
+                        ABORT,
+                        'Topic subject cannot change while concepts use it'
+                    );
+                END;
+
+                CREATE TRIGGER IF NOT EXISTS validate_concept_topic_subject_insert
+                BEFORE INSERT ON concepts
+                WHEN EXISTS (
+                    SELECT 1
+                    FROM topics
+                    WHERE topic_id = NEW.topic_id
+                )
+                AND NOT EXISTS (
+                    SELECT 1
+                    FROM topics
+                    WHERE topic_id = NEW.topic_id
+                      AND subject_id = NEW.subject_id
+                )
+                BEGIN
+                    SELECT RAISE(
+                        ABORT,
+                        'Concept topic must belong to its subject'
+                    );
+                END;
+
+                CREATE TRIGGER IF NOT EXISTS validate_concept_topic_subject_update
+                BEFORE UPDATE OF subject_id, topic_id ON concepts
+                WHEN EXISTS (
+                    SELECT 1
+                    FROM topics
+                    WHERE topic_id = NEW.topic_id
+                )
+                AND NOT EXISTS (
+                    SELECT 1
+                    FROM topics
+                    WHERE topic_id = NEW.topic_id
+                      AND subject_id = NEW.subject_id
+                )
+                BEGIN
+                    SELECT RAISE(
+                        ABORT,
+                        'Concept topic must belong to its subject'
+                    );
+                END;
+
+                CREATE TABLE IF NOT EXISTS concept_prerequisites (
+                    concept_id TEXT NOT NULL,
+                    prerequisite_id TEXT NOT NULL,
+
+                    PRIMARY KEY (concept_id, prerequisite_id),
+
+                    CHECK (concept_id != prerequisite_id),
+
+                    FOREIGN KEY (concept_id)
+                        REFERENCES concepts(concept_id)
+                        ON DELETE RESTRICT,
+
+                    FOREIGN KEY (prerequisite_id)
+                        REFERENCES concepts(concept_id)
+                        ON DELETE RESTRICT
+                );
+
+                CREATE TABLE IF NOT EXISTS questions (
+                    question_id TEXT PRIMARY KEY,
+                    concept_id TEXT NOT NULL,
+                    prompt TEXT NOT NULL,
+                    difficulty REAL NOT NULL
+                        CHECK (difficulty BETWEEN 0.0 AND 1.0),
+                    question_type TEXT NOT NULL
+                        CHECK (
+                            question_type IN (
+                                'multiple_choice',
+                                'short_answer',
+                                'true_false'
+                            )
+                        ),
+                    options TEXT NOT NULL DEFAULT '[]',
+                    correct_answer TEXT NOT NULL DEFAULT '',
+
+                    FOREIGN KEY (concept_id)
+                        REFERENCES concepts(concept_id)
+                        ON DELETE RESTRICT
+                );
+
+                CREATE TABLE IF NOT EXISTS responses (
+                    response_id TEXT PRIMARY KEY,
+                    learner_id TEXT NOT NULL,
+                    question_id TEXT NOT NULL,
+                    submitted_answer TEXT NOT NULL,
+                    is_correct INTEGER NOT NULL
+                        CHECK (is_correct IN (0, 1)),
+                    timestamp INTEGER NOT NULL
+                        CHECK (timestamp >= 0),
+
+                    FOREIGN KEY (question_id)
+                        REFERENCES questions(question_id)
+                        ON DELETE RESTRICT
+                );
+
+                CREATE TABLE IF NOT EXISTS interactions (
+                    interaction_id TEXT PRIMARY KEY,
+                    learner_id TEXT NOT NULL,
+                    concept_id TEXT NOT NULL,
+                    question_id TEXT NOT NULL,
+                    difficulty REAL NOT NULL
+                        CHECK (difficulty BETWEEN 0.0 AND 1.0),
+                    correct INTEGER NOT NULL
+                        CHECK (correct IN (0, 1)),
+                    timestamp INTEGER NOT NULL
+                        CHECK (timestamp >= 0),
+
+                    FOREIGN KEY (concept_id)
+                        REFERENCES concepts(concept_id)
+                        ON DELETE RESTRICT,
+
+                    FOREIGN KEY (question_id)
+                        REFERENCES questions(question_id)
+                        ON DELETE RESTRICT
+                );
+
+                CREATE INDEX IF NOT EXISTS idx_subjects_field
+                    ON subjects(field_id);
+
+                CREATE INDEX IF NOT EXISTS idx_topics_subject
+                    ON topics(subject_id);
+
+                CREATE INDEX IF NOT EXISTS idx_topics_parent
+                    ON topics(parent_topic_id);
+
+                CREATE INDEX IF NOT EXISTS idx_concepts_subject
+                    ON concepts(subject_id);
+
+                CREATE INDEX IF NOT EXISTS idx_concepts_topic
+                    ON concepts(topic_id);
+
+                CREATE INDEX IF NOT EXISTS idx_prerequisites_concept
+                    ON concept_prerequisites(concept_id);
+
+                CREATE INDEX IF NOT EXISTS idx_questions_concept
+                    ON questions(concept_id);
+
+                CREATE INDEX IF NOT EXISTS idx_responses_learner
+                    ON responses(learner_id);
+
+                CREATE INDEX IF NOT EXISTS idx_responses_question
+                    ON responses(question_id);
+
+                CREATE INDEX IF NOT EXISTS idx_interactions_learner
+                    ON interactions(learner_id);
+
+                CREATE INDEX IF NOT EXISTS idx_interactions_concept
+                    ON interactions(concept_id);
+
+                CREATE INDEX IF NOT EXISTS idx_interactions_timestamp
+                    ON interactions(timestamp);
+                """
+            )
+
+        finally:
+            connection.close()

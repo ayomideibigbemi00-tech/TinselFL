@@ -1,0 +1,1005 @@
+"""Database repositories for persistent educational data."""
+
+import json
+import sqlite3
+import uuid
+from contextlib import closing
+
+from .concepts import Concept
+from .curriculum import AcademicField, Subject, Topic
+from .data import Interaction
+from .database import Database
+from .questions import Question
+from .responses import LearnerResponse
+
+
+class AcademicFieldRepository:
+    """Store and retrieve academic fields from an institution database."""
+
+    def __init__(self, database: Database) -> None:
+        self.database = database
+
+    def add(
+        self,
+        field: AcademicField,
+        connection: sqlite3.Connection | None = None,
+    ) -> None:
+        """Save an academic field, optionally using an existing transaction."""
+
+        def insert_field(active_connection: sqlite3.Connection) -> None:
+            active_connection.execute(
+                """
+                INSERT INTO academic_fields (
+                    field_id,
+                    name,
+                    description
+                )
+                VALUES (?, ?, ?)
+                """,
+                (field.field_id, field.name, field.description),
+            )
+
+        if connection is not None:
+            insert_field(connection)
+        else:
+            with (
+                closing(self.database.connect()) as owned_connection,
+                owned_connection,
+            ):
+                insert_field(owned_connection)
+
+    def get(self, field_id: str) -> AcademicField:
+        """Retrieve an academic field by its ID."""
+
+        with closing(self.database.connect()) as connection:
+            row = connection.execute(
+                """
+                SELECT field_id, name, description
+                FROM academic_fields
+                WHERE field_id = ?
+                """,
+                (field_id,),
+            ).fetchone()
+
+        if row is None:
+            raise KeyError(f"Unknown academic field: {field_id}")
+
+        return AcademicField(
+            field_id=row["field_id"],
+            name=row["name"],
+            description=row["description"],
+        )
+
+    def get_all(self) -> list[AcademicField]:
+        """Retrieve every academic field."""
+
+        with closing(self.database.connect()) as connection:
+            rows = connection.execute(
+                """
+                SELECT field_id, name, description
+                FROM academic_fields
+                ORDER BY name
+                """
+            ).fetchall()
+
+        return [
+            AcademicField(
+                field_id=row["field_id"],
+                name=row["name"],
+                description=row["description"],
+            )
+            for row in rows
+        ]
+
+
+class SubjectRepository:
+    """Store and retrieve subjects from an institution database."""
+
+    def __init__(self, database: Database) -> None:
+        self.database = database
+
+    def add(
+        self,
+        subject: Subject,
+        connection: sqlite3.Connection | None = None,
+    ) -> None:
+        """Save a subject, optionally using an existing transaction."""
+
+        def insert_subject(active_connection: sqlite3.Connection) -> None:
+            active_connection.execute(
+                """
+                INSERT INTO subjects (
+                    subject_id,
+                    name,
+                    field_id,
+                    description
+                )
+                VALUES (?, ?, ?, ?)
+                """,
+                (
+                    subject.subject_id,
+                    subject.name,
+                    subject.field_id,
+                    subject.description,
+                ),
+            )
+
+        if connection is not None:
+            insert_subject(connection)
+        else:
+            with (
+                closing(self.database.connect()) as owned_connection,
+                owned_connection,
+            ):
+                insert_subject(owned_connection)
+
+    def get(self, subject_id: str) -> Subject:
+        """Retrieve a subject by its ID."""
+
+        with closing(self.database.connect()) as connection:
+            row = connection.execute(
+                """
+                SELECT subject_id, name, field_id, description
+                FROM subjects
+                WHERE subject_id = ?
+                """,
+                (subject_id,),
+            ).fetchone()
+
+        if row is None:
+            raise KeyError(f"Unknown subject: {subject_id}")
+
+        return Subject(
+            subject_id=row["subject_id"],
+            name=row["name"],
+            field_id=row["field_id"],
+            description=row["description"],
+        )
+
+    def get_all(self) -> list[Subject]:
+        """Retrieve every subject."""
+
+        with closing(self.database.connect()) as connection:
+            rows = connection.execute(
+                """
+                SELECT subject_id, name, field_id, description
+                FROM subjects
+                ORDER BY name
+                """
+            ).fetchall()
+
+        return [
+            Subject(
+                subject_id=row["subject_id"],
+                name=row["name"],
+                field_id=row["field_id"],
+                description=row["description"],
+            )
+            for row in rows
+        ]
+
+    def get_by_field(self, field_id: str) -> list[Subject]:
+        """Retrieve all subjects belonging to an academic field."""
+
+        with closing(self.database.connect()) as connection:
+            rows = connection.execute(
+                """
+                SELECT subject_id, name, field_id, description
+                FROM subjects
+                WHERE field_id = ?
+                ORDER BY name
+                """,
+                (field_id,),
+            ).fetchall()
+
+        return [
+            Subject(
+                subject_id=row["subject_id"],
+                name=row["name"],
+                field_id=row["field_id"],
+                description=row["description"],
+            )
+            for row in rows
+        ]
+
+
+class TopicRepository:
+    """Store and retrieve hierarchical topics from an institution database."""
+
+    def __init__(self, database: Database) -> None:
+        self.database = database
+
+    def add(
+        self,
+        topic: Topic,
+        connection: sqlite3.Connection | None = None,
+    ) -> None:
+        """Save a topic, optionally using an existing transaction."""
+
+        def insert_topic(active_connection: sqlite3.Connection) -> None:
+            active_connection.execute(
+                """
+                INSERT INTO topics (
+                    topic_id,
+                    name,
+                    subject_id,
+                    parent_topic_id,
+                    description
+                )
+                VALUES (?, ?, ?, ?, ?)
+                """,
+                (
+                    topic.topic_id,
+                    topic.name,
+                    topic.subject_id,
+                    topic.parent_topic_id,
+                    topic.description,
+                ),
+            )
+
+        if connection is not None:
+            insert_topic(connection)
+        else:
+            with (
+                closing(self.database.connect()) as owned_connection,
+                owned_connection,
+            ):
+                insert_topic(owned_connection)
+
+    def get(self, topic_id: str) -> Topic:
+        """Retrieve a topic by its ID."""
+
+        with closing(self.database.connect()) as connection:
+            row = connection.execute(
+                """
+                SELECT
+                    topic_id,
+                    name,
+                    subject_id,
+                    parent_topic_id,
+                    description
+                FROM topics
+                WHERE topic_id = ?
+                """,
+                (topic_id,),
+            ).fetchone()
+
+        if row is None:
+            raise KeyError(f"Unknown topic: {topic_id}")
+
+        return Topic(
+            topic_id=row["topic_id"],
+            name=row["name"],
+            subject_id=row["subject_id"],
+            parent_topic_id=row["parent_topic_id"],
+            description=row["description"],
+        )
+
+    def get_all(self) -> list[Topic]:
+        """Retrieve every topic."""
+
+        with closing(self.database.connect()) as connection:
+            rows = connection.execute(
+                """
+                SELECT
+                    topic_id,
+                    name,
+                    subject_id,
+                    parent_topic_id,
+                    description
+                FROM topics
+                ORDER BY name
+                """
+            ).fetchall()
+
+        return [
+            Topic(
+                topic_id=row["topic_id"],
+                name=row["name"],
+                subject_id=row["subject_id"],
+                parent_topic_id=row["parent_topic_id"],
+                description=row["description"],
+            )
+            for row in rows
+        ]
+
+    def get_by_subject(self, subject_id: str) -> list[Topic]:
+        """Retrieve all topics belonging to a subject."""
+
+        with closing(self.database.connect()) as connection:
+            rows = connection.execute(
+                """
+                SELECT
+                    topic_id,
+                    name,
+                    subject_id,
+                    parent_topic_id,
+                    description
+                FROM topics
+                WHERE subject_id = ?
+                ORDER BY name
+                """,
+                (subject_id,),
+            ).fetchall()
+
+        return [
+            Topic(
+                topic_id=row["topic_id"],
+                name=row["name"],
+                subject_id=row["subject_id"],
+                parent_topic_id=row["parent_topic_id"],
+                description=row["description"],
+            )
+            for row in rows
+        ]
+
+    def get_subtopics(self, parent_topic_id: str) -> list[Topic]:
+        """Retrieve the direct children of a topic."""
+
+        with closing(self.database.connect()) as connection:
+            rows = connection.execute(
+                """
+                SELECT
+                    topic_id,
+                    name,
+                    subject_id,
+                    parent_topic_id,
+                    description
+                FROM topics
+                WHERE parent_topic_id = ?
+                ORDER BY name
+                """,
+                (parent_topic_id,),
+            ).fetchall()
+
+        return [
+            Topic(
+                topic_id=row["topic_id"],
+                name=row["name"],
+                subject_id=row["subject_id"],
+                parent_topic_id=row["parent_topic_id"],
+                description=row["description"],
+            )
+            for row in rows
+        ]
+
+    def get_topic_tree(self, subject_id: str) -> list[Topic]:
+        """Retrieve a subject's topics in depth-first hierarchical order."""
+
+        topics = self.get_by_subject(subject_id)
+
+        children: dict[str | None, list[Topic]] = {}
+
+        for topic in topics:
+            children.setdefault(topic.parent_topic_id, []).append(topic)
+
+        ordered_topics: list[Topic] = []
+        visited: set[str] = set()
+
+        def visit(parent_topic_id: str | None) -> None:
+            for topic in children.get(parent_topic_id, []):
+                if topic.topic_id in visited:
+                    continue
+
+                visited.add(topic.topic_id)
+                ordered_topics.append(topic)
+                visit(topic.topic_id)
+
+        visit(None)
+
+        return ordered_topics
+
+
+class ConceptRepository:
+    """Store and retrieve concepts and their prerequisite relationships."""
+
+    def __init__(self, database: Database) -> None:
+        self.database = database
+
+    def add(
+        self,
+        concept: Concept,
+        connection: sqlite3.Connection | None = None,
+    ) -> None:
+        """Save a concept, optionally using an existing transaction."""
+
+        def insert_concept(active_connection: sqlite3.Connection) -> None:
+            active_connection.execute(
+                """
+                INSERT INTO concepts (
+                    concept_id,
+                    name,
+                    subject_id,
+                    topic_id,
+                    description
+                )
+                VALUES (?, ?, ?, ?, ?)
+                """,
+                (
+                    concept.concept_id,
+                    concept.name,
+                    concept.subject_id,
+                    concept.topic_id,
+                    concept.description,
+                ),
+            )
+
+            for prerequisite_id in concept.prerequisites:
+                active_connection.execute(
+                    """
+                    INSERT INTO concept_prerequisites (
+                        concept_id,
+                        prerequisite_id
+                    )
+                    VALUES (?, ?)
+                    """,
+                    (concept.concept_id, prerequisite_id),
+                )
+
+        if connection is not None:
+            insert_concept(connection)
+        else:
+            with (
+                closing(self.database.connect()) as owned_connection,
+                owned_connection,
+            ):
+                insert_concept(owned_connection)
+
+    def _build_concept(self, connection, row) -> Concept:
+        """Build a concept object, including its prerequisites."""
+
+        prerequisite_rows = connection.execute(
+            """
+            SELECT prerequisite_id
+            FROM concept_prerequisites
+            WHERE concept_id = ?
+            ORDER BY prerequisite_id
+            """,
+            (row["concept_id"],),
+        ).fetchall()
+
+        return Concept(
+            concept_id=row["concept_id"],
+            name=row["name"],
+            subject_id=row["subject_id"],
+            topic_id=row["topic_id"],
+            description=row["description"],
+            prerequisites=tuple(
+                prerequisite_row["prerequisite_id"]
+                for prerequisite_row in prerequisite_rows
+            ),
+        )
+
+    def get(self, concept_id: str) -> Concept:
+        """Retrieve a concept by its ID."""
+
+        with closing(self.database.connect()) as connection:
+            row = connection.execute(
+                """
+                SELECT
+                    concept_id,
+                    name,
+                    subject_id,
+                    topic_id,
+                    description
+                FROM concepts
+                WHERE concept_id = ?
+                """,
+                (concept_id,),
+            ).fetchone()
+
+            if row is None:
+                raise KeyError(f"Unknown concept: {concept_id}")
+
+            return self._build_concept(connection, row)
+
+    def get_all(self) -> list[Concept]:
+        """Retrieve every concept."""
+
+        with closing(self.database.connect()) as connection:
+            rows = connection.execute(
+                """
+                SELECT
+                    concept_id,
+                    name,
+                    subject_id,
+                    topic_id,
+                    description
+                FROM concepts
+                ORDER BY name
+                """
+            ).fetchall()
+
+            return [self._build_concept(connection, row) for row in rows]
+
+    def get_by_topic(self, topic_id: str) -> list[Concept]:
+        """Retrieve all concepts belonging to a topic."""
+
+        with closing(self.database.connect()) as connection:
+            rows = connection.execute(
+                """
+                SELECT
+                    concept_id,
+                    name,
+                    subject_id,
+                    topic_id,
+                    description
+                FROM concepts
+                WHERE topic_id = ?
+                ORDER BY name
+                """,
+                (topic_id,),
+            ).fetchall()
+
+            return [self._build_concept(connection, row) for row in rows]
+
+    def get_by_subject(self, subject_id: str) -> list[Concept]:
+        """Retrieve all concepts belonging to a subject."""
+
+        with closing(self.database.connect()) as connection:
+            rows = connection.execute(
+                """
+                SELECT
+                    concept_id,
+                    name,
+                    subject_id,
+                    topic_id,
+                    description
+                FROM concepts
+                WHERE subject_id = ?
+                ORDER BY name
+                """,
+                (subject_id,),
+            ).fetchall()
+
+            return [self._build_concept(connection, row) for row in rows]
+
+
+class QuestionRepository:
+    """Store and retrieve educational questions from an institution database."""
+
+    def __init__(self, database: Database) -> None:
+        self.database = database
+
+    def add(self, question: Question) -> None:
+        """Save a question to the database."""
+
+        with closing(self.database.connect()) as connection, connection:
+            connection.execute(
+                """
+                INSERT INTO questions (
+                    question_id,
+                    concept_id,
+                    prompt,
+                    difficulty,
+                    question_type,
+                    options,
+                    correct_answer
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    question.question_id,
+                    question.concept_id,
+                    question.prompt,
+                    question.difficulty,
+                    question.question_type,
+                    json.dumps(question.options),
+                    question.correct_answer,
+                ),
+            )
+
+    def _build_question(self, row) -> Question:
+        """Convert a database row into a Question object."""
+
+        return Question(
+            question_id=row["question_id"],
+            concept_id=row["concept_id"],
+            prompt=row["prompt"],
+            difficulty=row["difficulty"],
+            question_type=row["question_type"],
+            options=tuple(json.loads(row["options"])),
+            correct_answer=row["correct_answer"],
+        )
+
+    def get(self, question_id: str) -> Question:
+        """Retrieve a question by its ID."""
+
+        with closing(self.database.connect()) as connection:
+            row = connection.execute(
+                """
+                SELECT
+                    question_id,
+                    concept_id,
+                    prompt,
+                    difficulty,
+                    question_type,
+                    options,
+                    correct_answer
+                FROM questions
+                WHERE question_id = ?
+                """,
+                (question_id,),
+            ).fetchone()
+
+        if row is None:
+            raise KeyError(f"Unknown question: {question_id}")
+
+        return self._build_question(row)
+
+    def get_all(self) -> list[Question]:
+        """Retrieve every question."""
+
+        with closing(self.database.connect()) as connection:
+            rows = connection.execute(
+                """
+                SELECT
+                    question_id,
+                    concept_id,
+                    prompt,
+                    difficulty,
+                    question_type,
+                    options,
+                    correct_answer
+                FROM questions
+                ORDER BY question_id
+                """
+            ).fetchall()
+
+        return [self._build_question(row) for row in rows]
+
+    def get_by_concept(self, concept_id: str) -> list[Question]:
+        """Retrieve all questions belonging to a concept."""
+
+        with closing(self.database.connect()) as connection:
+            rows = connection.execute(
+                """
+                SELECT
+                    question_id,
+                    concept_id,
+                    prompt,
+                    difficulty,
+                    question_type,
+                    options,
+                    correct_answer
+                FROM questions
+                WHERE concept_id = ?
+                ORDER BY question_id
+                """,
+                (concept_id,),
+            ).fetchall()
+
+        return [self._build_question(row) for row in rows]
+
+    def get_by_difficulty(
+        self,
+        minimum: float = 0.0,
+        maximum: float = 1.0,
+    ) -> list[Question]:
+        """Retrieve questions within a difficulty range."""
+
+        if not 0.0 <= minimum <= maximum <= 1.0:
+            raise ValueError(
+                "Difficulty range must satisfy 0.0 <= minimum <= maximum <= 1.0"
+            )
+
+        with closing(self.database.connect()) as connection:
+            rows = connection.execute(
+                """
+                SELECT
+                    question_id,
+                    concept_id,
+                    prompt,
+                    difficulty,
+                    question_type,
+                    options,
+                    correct_answer
+                FROM questions
+                WHERE difficulty BETWEEN ? AND ?
+                ORDER BY difficulty, question_id
+                """,
+                (minimum, maximum),
+            ).fetchall()
+
+        return [self._build_question(row) for row in rows]
+
+
+class ResponseRepository:
+    """Store and retrieve learner responses from an institution database."""
+
+    def __init__(self, database: Database) -> None:
+        self.database = database
+
+    def add(
+        self,
+        response: LearnerResponse,
+        connection: sqlite3.Connection | None = None,
+    ) -> None:
+        """Save a learner response to the database.
+
+        An optional connection allows the response to participate in an
+        existing transaction without committing or closing that connection.
+        """
+
+        def insert_response(
+            active_connection: sqlite3.Connection,
+        ) -> None:
+            try:
+                active_connection.execute(
+                    """
+                    INSERT INTO responses (
+                        response_id,
+                        learner_id,
+                        question_id,
+                        submitted_answer,
+                        is_correct,
+                        timestamp
+                    )
+                    VALUES (?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        response.response_id,
+                        response.learner_id,
+                        response.question_id,
+                        response.submitted_answer,
+                        int(response.is_correct),
+                        response.timestamp,
+                    ),
+                )
+
+            except sqlite3.IntegrityError as error:
+                if "UNIQUE constraint failed: responses.response_id" in str(error):
+                    raise ValueError(
+                        f"Response already exists: {response.response_id}"
+                    ) from error
+
+                raise
+
+        if connection is not None:
+            insert_response(connection)
+        else:
+            with (
+                closing(self.database.connect()) as owned_connection,
+                owned_connection,
+            ):
+                insert_response(owned_connection)
+
+    def _build_response(self, row) -> LearnerResponse:
+        """Convert a database row into a LearnerResponse object."""
+
+        return LearnerResponse(
+            response_id=row["response_id"],
+            learner_id=row["learner_id"],
+            question_id=row["question_id"],
+            submitted_answer=row["submitted_answer"],
+            is_correct=bool(row["is_correct"]),
+            timestamp=row["timestamp"],
+        )
+
+    def get(self, response_id: str) -> LearnerResponse:
+        """Retrieve a learner response by its ID."""
+
+        with closing(self.database.connect()) as connection:
+            row = connection.execute(
+                """
+                SELECT
+                    response_id,
+                    learner_id,
+                    question_id,
+                    submitted_answer,
+                    is_correct,
+                    timestamp
+                FROM responses
+                WHERE response_id = ?
+                """,
+                (response_id,),
+            ).fetchone()
+
+        if row is None:
+            raise KeyError(f"Unknown response: {response_id}")
+
+        return self._build_response(row)
+
+    def get_all(self) -> list[LearnerResponse]:
+        """Retrieve every learner response."""
+
+        with closing(self.database.connect()) as connection:
+            rows = connection.execute(
+                """
+                SELECT
+                    response_id,
+                    learner_id,
+                    question_id,
+                    submitted_answer,
+                    is_correct,
+                    timestamp
+                FROM responses
+                ORDER BY timestamp, response_id
+                """
+            ).fetchall()
+
+        return [self._build_response(row) for row in rows]
+
+    def get_by_learner(self, learner_id: str) -> list[LearnerResponse]:
+        """Retrieve all responses belonging to a learner."""
+
+        with closing(self.database.connect()) as connection:
+            rows = connection.execute(
+                """
+                SELECT
+                    response_id,
+                    learner_id,
+                    question_id,
+                    submitted_answer,
+                    is_correct,
+                    timestamp
+                FROM responses
+                WHERE learner_id = ?
+                ORDER BY timestamp, response_id
+                """,
+                (learner_id,),
+            ).fetchall()
+
+        return [self._build_response(row) for row in rows]
+
+    def get_by_question(self, question_id: str) -> list[LearnerResponse]:
+        """Retrieve all responses submitted for a question."""
+
+        with closing(self.database.connect()) as connection:
+            rows = connection.execute(
+                """
+                SELECT
+                    response_id,
+                    learner_id,
+                    question_id,
+                    submitted_answer,
+                    is_correct,
+                    timestamp
+                FROM responses
+                WHERE question_id = ?
+                ORDER BY timestamp, response_id
+                """,
+                (question_id,),
+            ).fetchall()
+
+        return [self._build_response(row) for row in rows]
+
+    def __len__(self) -> int:
+        """Return the total number of stored learner responses."""
+
+        with closing(self.database.connect()) as connection:
+            row = connection.execute(
+                """
+                SELECT COUNT(*) AS response_count
+                FROM responses
+                """
+            ).fetchone()
+
+        return row["response_count"]
+
+
+class InteractionRepository:
+    """Store and retrieve learner interactions from an institution database."""
+
+    def __init__(self, database: Database) -> None:
+        self.database = database
+
+    def add(
+        self,
+        interaction: Interaction,
+        connection: sqlite3.Connection | None = None,
+    ) -> None:
+        """Save an interaction, optionally using an existing transaction."""
+
+        def insert_interaction(
+            active_connection: sqlite3.Connection,
+        ) -> None:
+            active_connection.execute(
+                """
+                INSERT INTO interactions (
+                    interaction_id,
+                    learner_id,
+                    concept_id,
+                    question_id,
+                    difficulty,
+                    correct,
+                    timestamp
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    uuid.uuid4().hex,
+                    interaction.learner_id,
+                    interaction.concept_id,
+                    interaction.question_id,
+                    interaction.difficulty,
+                    int(interaction.correct),
+                    interaction.timestamp,
+                ),
+            )
+
+        if connection is not None:
+            insert_interaction(connection)
+        else:
+            with (
+                closing(self.database.connect()) as owned_connection,
+                owned_connection,
+            ):
+                insert_interaction(owned_connection)
+
+    def _build_interaction(self, row) -> Interaction:
+        """Convert a database row into an Interaction object."""
+
+        return Interaction(
+            learner_id=row["learner_id"],
+            school_id=self.database.institution_id,
+            concept_id=row["concept_id"],
+            question_id=row["question_id"],
+            difficulty=row["difficulty"],
+            correct=bool(row["correct"]),
+            timestamp=row["timestamp"],
+        )
+
+    def get_all(self) -> list[Interaction]:
+        """Retrieve every learner interaction."""
+
+        with closing(self.database.connect()) as connection:
+            rows = connection.execute(
+                """
+                SELECT
+                    learner_id,
+                    concept_id,
+                    question_id,
+                    difficulty,
+                    correct,
+                    timestamp
+                FROM interactions
+                ORDER BY timestamp, interaction_id
+                """
+            ).fetchall()
+
+        return [self._build_interaction(row) for row in rows]
+
+    def get_by_learner(self, learner_id: str) -> list[Interaction]:
+        """Retrieve all interactions belonging to a learner."""
+
+        with closing(self.database.connect()) as connection:
+            rows = connection.execute(
+                """
+                SELECT
+                    learner_id,
+                    concept_id,
+                    question_id,
+                    difficulty,
+                    correct,
+                    timestamp
+                FROM interactions
+                WHERE learner_id = ?
+                ORDER BY timestamp, interaction_id
+                """,
+                (learner_id,),
+            ).fetchall()
+
+        return [self._build_interaction(row) for row in rows]
+
+    def get_by_concept(self, concept_id: str) -> list[Interaction]:
+        """Retrieve all interactions associated with a concept."""
+
+        with closing(self.database.connect()) as connection:
+            rows = connection.execute(
+                """
+                SELECT
+                    learner_id,
+                    concept_id,
+                    question_id,
+                    difficulty,
+                    correct,
+                    timestamp
+                FROM interactions
+                WHERE concept_id = ?
+                ORDER BY timestamp, interaction_id
+                """,
+                (concept_id,),
+            ).fetchall()
+
+        return [self._build_interaction(row) for row in rows]

@@ -1,0 +1,168 @@
+"""Validated request and response schemas for the Tinsel API."""
+
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+
+class APIModel(BaseModel):
+    """Base model that rejects undeclared fields."""
+
+    model_config = ConfigDict(extra="forbid")
+
+
+class AnswerSubmission(APIModel):
+    """Validate an answer submitted by a learner."""
+
+    question_id: str = Field(min_length=1, max_length=128)
+    submitted_answer: str = Field(min_length=1, max_length=10_000)
+
+    @field_validator("question_id", "submitted_answer")
+    @classmethod
+    def reject_whitespace_only_values(cls, value: str) -> str:
+        """Reject values that contain no non-whitespace characters."""
+
+        if not value.strip():
+            raise ValueError("Value cannot contain only whitespace")
+
+        return value
+
+
+class HealthResponse(APIModel):
+    """Liveness response."""
+
+    status: Literal["ok"]
+    service: str
+
+
+class ReadinessResponse(APIModel):
+    """Readiness response."""
+
+    status: Literal["ready"]
+    service: str
+
+
+class AcademicFieldResponse(APIModel):
+    """Public academic-field representation."""
+
+    field_id: str
+    name: str
+    description: str
+
+
+class SubjectResponse(APIModel):
+    """Public subject representation."""
+
+    subject_id: str
+    name: str
+    field_id: str
+    description: str
+
+
+class TopicResponse(APIModel):
+    """Public topic representation."""
+
+    topic_id: str
+    name: str
+    subject_id: str
+    parent_topic_id: str | None
+    description: str
+
+
+class ConceptResponse(APIModel):
+    """Public concept representation."""
+
+    concept_id: str
+    name: str
+    subject_id: str
+    topic_id: str
+    description: str
+    prerequisites: tuple[str, ...]
+
+
+class ConceptProgressResponse(APIModel):
+    """Progress statistics for one concept."""
+
+    attempts: int
+    correct: int
+    incorrect: int
+    accuracy: float
+    mastery: float
+
+
+class ResponseHistoryItem(APIModel):
+    """One public learner response in the progress history."""
+
+    response_id: str
+    question_id: str
+    concept_id: str | None
+    submitted_answer: str
+    is_correct: bool
+    timestamp: int
+
+
+class ProgressResponse(APIModel):
+    """Learner progress report."""
+
+    learner_id: str
+    total_attempts: int
+    correct_answers: int
+    incorrect_answers: int
+    accuracy: float
+    concepts: dict[str, ConceptProgressResponse]
+    history: list[ResponseHistoryItem]
+
+
+class PerformanceTrendResponse(APIModel):
+    """Learner performance trend."""
+
+    learner_id: str
+    trend: Literal["improving", "declining", "stable", "insufficient_data"]
+    previous_accuracy: float | None
+    recent_accuracy: float | None
+    change: float | None
+    previous_attempts: int
+    recent_attempts: int
+
+
+class RecommendationResponse(APIModel):
+    """Recommended concept and supporting explanation."""
+
+    learner_id: str
+    recommended_concept: str
+    estimated_mastery: float
+    attempts: int
+    recommended_difficulty: float
+    reason: str
+    concept_name: str | None = None
+    prerequisites: tuple[str, ...] | None = None
+
+
+class PublicQuestion(APIModel):
+    """Question data that is safe to expose to a learner."""
+
+    question_id: str
+    concept_id: str
+    prompt: str
+    difficulty: float = Field(ge=0.0, le=1.0)
+    question_type: Literal["multiple_choice", "short_answer", "true_false"]
+    options: tuple[str, ...]
+
+
+class NextQuestionResponse(APIModel):
+    """Recommended concept and its next question."""
+
+    learner_id: str
+    recommendation: RecommendationResponse
+    question: PublicQuestion
+
+
+class AnswerSubmissionResponse(APIModel):
+    """Public result of a submitted answer."""
+
+    response_id: str
+    learner_id: str
+    question_id: str
+    submitted_answer: str
+    is_correct: bool
+    timestamp: int

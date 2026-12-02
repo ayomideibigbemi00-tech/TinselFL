@@ -1,0 +1,132 @@
+# TinselFL-Edu Architecture
+
+## 1. Product direction
+
+Tinsel is an intelligent personalised-learning platform. It should be able to use
+Tinsel's own curriculum or a school's supplied curriculum to build a complete
+learning experience: structured content, assessments, learner mastery estimates,
+personalised recommendations, adaptive questions, and progress reporting.
+
+The first product experience is an individual student portal. The architecture
+must support multiple institutions and institution-specific curricula from the
+beginning, without a major rewrite.
+
+The product identity remains Tinsel, using a blue-and-white visual system. The
+student portal may take structural inspiration from established school portals,
+but must remain distinctly Tinsel-branded.
+
+## 2. Current implementation
+
+The current repository contains a Python educational core and a FastAPI application.
+There is no student-facing web frontend in this baseline.
+
+### Educational core: `src/tinsel_edu/`
+
+The core has no runtime dependencies and contains:
+
+- Curriculum structures for academic fields, subjects, topics, and concepts.
+- SQLite repositories for curriculum, questions, learner responses, and interactions.
+- Assessment grading and atomic persistence of responses and interactions.
+- Bayesian-style smoothed mastery estimation.
+- Prerequisite-aware concept recommendation.
+- Adaptive question selection.
+- Learner progress reports and performance trends.
+
+The core is accessed through service and repository boundaries rather than embedding
+SQL or learning logic in API route handlers.
+
+### Persistence
+
+`Database` manages one SQLite database file per institution. The default development
+directory is `data/institutions/`, and the default API institution is `tinsel_demo`.
+
+Institution identifiers are validated before being used to construct database
+filenames. Foreign-key enforcement is enabled on every SQLite connection. The schema
+contains academic fields, subjects, topics, concepts, concept prerequisites, questions,
+responses, and interactions.
+
+A learner response and its corresponding learning interaction are saved in one
+transaction. If either write fails, both writes roll back.
+
+### API: `apps/api/tinsel_api/`
+
+The FastAPI application currently provides:
+
+- Process liveness and database readiness checks.
+- Curriculum discovery endpoints.
+- Learner progress and performance-trend endpoints.
+- Concept recommendation and next-question endpoints.
+- Answer submission.
+
+Request and response schemas are defined separately in `schemas.py`. Public question
+responses are constructed explicitly and never include the stored correct answer.
+
+The institution is currently selected from the server-side
+`TINSEL_INSTITUTION_ID` environment variable. The API does not accept a tenant ID
+from the request body or URL.
+
+## 3. Institution isolation and current security boundary
+
+Each institution's records live in a separate database file. Repositories and
+assessment services for a request are constructed against the database selected by
+the server-side institution dependency. Assessment services reject repositories
+that point to different database files or a mismatched institution identifier.
+
+This provides a development foundation for institution data separation. It is not
+yet a complete multi-tenant identity or authorisation system:
+
+- One configured institution is selected per running API process.
+- Learners are not authenticated.
+- The API does not yet prove that a caller owns or is authorised to access a
+  requested `learner_id`.
+- Institution membership and authenticated tenant resolution are future work.
+
+The API must not be exposed publicly or used with real learner data until
+authentication, institution membership checks, learner-level authorisation, and
+their isolation tests are implemented.
+
+## 4. Current API routes
+
+| Method | Route | Purpose |
+|---|---|---|
+| GET | `/health` | Process liveness |
+| GET | `/ready` | Database readiness |
+| GET | `/api/v1/fields` | List academic fields |
+| GET | `/api/v1/subjects` | List subjects |
+| GET | `/api/v1/subjects/{subject_id}/topics` | List topics in a subject |
+| GET | `/api/v1/topics/{topic_id}/concepts` | List concepts in a topic |
+| GET | `/api/v1/learners/{learner_id}/progress` | Learner progress |
+| GET | `/api/v1/learners/{learner_id}/performance-trend` | Learner performance trend |
+| GET | `/api/v1/learners/{learner_id}/recommendations` | Next concept recommendation |
+| GET | `/api/v1/learners/{learner_id}/next-question` | Adaptive next question |
+| POST | `/api/v1/learners/{learner_id}/answers` | Grade and persist an answer |
+
+## 5. Development and quality checks
+
+Supported Python version: 3.12 or newer.
+
+Development dependencies include pytest, HTTPX (for FastAPI's test client), and Ruff.
+FastAPI and Uvicorn are installed through the optional `api` extra.
+
+```powershell
+python -m pip install -e ".[dev,api]"
+python -m pytest
+python -m ruff check .
+```
+
+## 6. Planned development sequence
+
+1. Finish hardening the learning API and its request/response contracts.
+2. Strengthen institution isolation and establish authenticated, membership-based
+   institution resolution and learner-level authorisation.
+3. Build the Tinsel-branded student-facing interface and connect it to the API.
+4. Add curriculum ingestion and transform uploaded curricula into structured
+   learning content and assessments.
+5. Simulate multiple institutions as federated clients.
+6. Implement federated recommendation improvement, aggregation, and evaluation of
+   privacy, security, and performance.
+
+Federated learning is deliberately deferred until the non-federated product baseline
+and institution boundaries are dependable. Raw learner data should remain local to
+each institution; future federated coordination should exchange model updates or
+aggregates rather than raw learner records.

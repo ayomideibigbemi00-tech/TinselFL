@@ -1,0 +1,187 @@
+"""Tests for learner response grading."""
+
+import pytest
+
+from tinsel_edu.grader import grade_response, normalize_answer
+from tinsel_edu.questions import Question
+
+
+@pytest.fixture
+def multiple_choice_question() -> Question:
+    return Question(
+        question_id="q1",
+        concept_id="biology.photosynthesis",
+        prompt="What process do plants use to make food?",
+        difficulty=0.5,
+        question_type="multiple_choice",
+        options=(
+            "Respiration",
+            "Photosynthesis",
+            "Fermentation",
+        ),
+        correct_answer="Photosynthesis",
+    )
+
+
+@pytest.fixture
+def true_false_question() -> Question:
+    return Question(
+        question_id="q2",
+        concept_id="biology.cells",
+        prompt="All living organisms are made of cells.",
+        difficulty=0.3,
+        question_type="true_false",
+        correct_answer="True",
+    )
+
+
+@pytest.fixture
+def short_answer_question() -> Question:
+    return Question(
+        question_id="q3",
+        concept_id="biology.cells",
+        prompt="What is the basic unit of life?",
+        difficulty=0.4,
+        question_type="short_answer",
+        correct_answer="Cell",
+    )
+
+
+def test_normalize_answer():
+    assert normalize_answer("  HELLO   World  ") == "hello world"
+
+
+def test_normalize_answer_ignores_case():
+    assert normalize_answer("Photosynthesis") == normalize_answer("PHOTOSYNTHESIS")
+
+
+def test_correct_multiple_choice_answer(multiple_choice_question):
+    response = grade_response(
+        question=multiple_choice_question,
+        response_id="r1",
+        learner_id="learner1",
+        submitted_answer="Photosynthesis",
+        timestamp=1000,
+    )
+
+    assert response.is_correct is True
+
+
+def test_incorrect_multiple_choice_answer(multiple_choice_question):
+    response = grade_response(
+        question=multiple_choice_question,
+        response_id="r2",
+        learner_id="learner1",
+        submitted_answer="Respiration",
+        timestamp=1001,
+    )
+
+    assert response.is_correct is False
+
+
+def test_grading_ignores_case_and_extra_whitespace(
+    multiple_choice_question,
+):
+    response = grade_response(
+        question=multiple_choice_question,
+        response_id="r3",
+        learner_id="learner1",
+        submitted_answer="  PHOTOSYNTHESIS  ",
+        timestamp=1002,
+    )
+
+    assert response.is_correct is True
+
+
+def test_correct_true_false_answer(true_false_question):
+    response = grade_response(
+        question=true_false_question,
+        response_id="r4",
+        learner_id="learner1",
+        submitted_answer="true",
+        timestamp=1003,
+    )
+
+    assert response.is_correct is True
+
+
+def test_incorrect_true_false_answer(true_false_question):
+    response = grade_response(
+        question=true_false_question,
+        response_id="r5",
+        learner_id="learner1",
+        submitted_answer="False",
+        timestamp=1004,
+    )
+
+    assert response.is_correct is False
+
+
+def test_correct_short_answer(short_answer_question):
+    response = grade_response(
+        question=short_answer_question,
+        response_id="r6",
+        learner_id="learner1",
+        submitted_answer="  CELL ",
+        timestamp=1005,
+    )
+
+    assert response.is_correct is True
+
+
+def test_incorrect_short_answer(short_answer_question):
+    response = grade_response(
+        question=short_answer_question,
+        response_id="r7",
+        learner_id="learner1",
+        submitted_answer="Tissue",
+        timestamp=1006,
+    )
+
+    assert response.is_correct is False
+
+
+def test_empty_submitted_answer_is_rejected(multiple_choice_question):
+    with pytest.raises(ValueError, match="submitted_answer cannot be empty"):
+        grade_response(
+            question=multiple_choice_question,
+            response_id="r8",
+            learner_id="learner1",
+            submitted_answer="   ",
+            timestamp=1007,
+        )
+
+
+def test_response_contains_correct_metadata(multiple_choice_question):
+    response = grade_response(
+        question=multiple_choice_question,
+        response_id="r9",
+        learner_id="learner2",
+        submitted_answer="Photosynthesis",
+        timestamp=1008,
+    )
+
+    assert response.response_id == "r9"
+    assert response.learner_id == "learner2"
+    assert response.question_id == "q1"
+    assert response.submitted_answer == "Photosynthesis"
+    assert response.timestamp == 1008
+
+
+def test_grader_rejects_question_without_correct_answer():
+    question = Question(
+        question_id="q4",
+        concept_id="biology.ecology",
+        prompt="Explain an ecosystem.",
+        difficulty=0.6,
+        question_type="short_answer",
+    )
+
+    with pytest.raises(ValueError, match="without a correct answer"):
+        grade_response(
+            question=question,
+            response_id="r10",
+            learner_id="learner1",
+            submitted_answer="A biological community",
+            timestamp=1009,
+        )
