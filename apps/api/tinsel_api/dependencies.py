@@ -12,6 +12,7 @@ from tinsel_edu.repositories import (
     AcademicFieldRepository,
     ConceptRepository,
     InteractionRepository,
+    LearningContentRepository,
     QuestionRepository,
     ResponseRepository,
     SubjectRepository,
@@ -62,6 +63,7 @@ def get_repositories(institution_id: str | None = None) -> dict:
         "questions": QuestionRepository(database),
         "responses": ResponseRepository(database),
         "interactions": InteractionRepository(database),
+        "content": LearningContentRepository(database),
     }
 
 

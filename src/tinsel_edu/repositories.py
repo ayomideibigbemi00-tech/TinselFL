@@ -6,6 +6,7 @@ import uuid
 from contextlib import closing
 
 from .concepts import Concept
+from .content import LearningContent
 from .curriculum import AcademicField, Subject, Topic
 from .data import Interaction
 from .database import Database
@@ -561,33 +562,50 @@ class QuestionRepository:
     def __init__(self, database: Database) -> None:
         self.database = database
 
-    def add(self, question: Question) -> None:
-        """Save a question to the database."""
+    def add(
+        self,
+        question: Question,
+        connection: sqlite3.Connection | None = None,
+    ) -> None:
+        """Save a question, optionally using an existing transaction."""
 
-        with closing(self.database.connect()) as connection, connection:
-            connection.execute(
-                """
-                INSERT INTO questions (
-                    question_id,
-                    concept_id,
-                    prompt,
-                    difficulty,
-                    question_type,
-                    options,
-                    correct_answer
-                )
-                VALUES (?, ?, ?, ?, ?, ?, ?)
-                """,
-                (
-                    question.question_id,
-                    question.concept_id,
-                    question.prompt,
-                    question.difficulty,
-                    question.question_type,
-                    json.dumps(question.options),
-                    question.correct_answer,
-                ),
+        if connection is not None:
+            self._insert(question, connection)
+            return
+
+        with closing(self.database.connect()) as owned_connection, owned_connection:
+            self._insert(question, owned_connection)
+
+    def _insert(
+        self,
+        question: Question,
+        connection: sqlite3.Connection,
+    ) -> None:
+        """Insert a question using the supplied connection."""
+
+        connection.execute(
+            """
+            INSERT INTO questions (
+                question_id,
+                concept_id,
+                prompt,
+                difficulty,
+                question_type,
+                options,
+                correct_answer
             )
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                question.question_id,
+                question.concept_id,
+                question.prompt,
+                question.difficulty,
+                question.question_type,
+                json.dumps(question.options),
+                question.correct_answer,
+            ),
+        )
 
     def _build_question(self, row) -> Question:
         """Convert a database row into a Question object."""
@@ -1003,3 +1021,98 @@ class InteractionRepository:
             ).fetchall()
 
         return [self._build_interaction(row) for row in rows]
+
+
+class LearningContentRepository:
+    """Store and retrieve lessons and worked examples for concepts."""
+
+    def __init__(self, database: Database) -> None:
+        self.database = database
+
+    def add(
+        self,
+        content: LearningContent,
+        connection: sqlite3.Connection | None = None,
+    ) -> None:
+        """Save teaching content, optionally using an existing transaction."""
+
+        def insert_content(active_connection: sqlite3.Connection) -> None:
+            active_connection.execute(
+                """
+                INSERT INTO learning_content (
+                    content_id,
+                    concept_id,
+                    kind,
+                    title,
+                    body,
+                    position
+                )
+                VALUES (?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    content.content_id,
+                    content.concept_id,
+                    content.kind,
+                    content.title,
+                    content.body,
+                    content.position,
+                ),
+            )
+
+        if connection is not None:
+            insert_content(connection)
+        else:
+            with (
+                closing(self.database.connect()) as owned_connection,
+                owned_connection,
+            ):
+                insert_content(owned_connection)
+
+    def _build_content(self, row) -> LearningContent:
+        """Convert a database row into a LearningContent object."""
+
+        return LearningContent(
+            content_id=row["content_id"],
+            concept_id=row["concept_id"],
+            kind=row["kind"],
+            title=row["title"],
+            body=row["body"],
+            position=row["position"],
+        )
+
+    def get(self, content_id: str) -> LearningContent:
+        """Retrieve teaching content by its ID."""
+
+        with closing(self.database.connect()) as connection:
+            row = connection.execute(
+                """
+                SELECT content_id, concept_id, kind, title, body, position
+                FROM learning_content
+                WHERE content_id = ?
+                """,
+                (content_id,),
+            ).fetchone()
+
+        if row is None:
+            raise KeyError(f"Unknown learning content: {content_id}")
+
+        return self._build_content(row)
+
+    def get_by_concept(self, concept_id: str) -> list[LearningContent]:
+        """Return a concept's lessons, then its worked examples, in order."""
+
+        with closing(self.database.connect()) as connection:
+            rows = connection.execute(
+                """
+                SELECT content_id, concept_id, kind, title, body, position
+                FROM learning_content
+                WHERE concept_id = ?
+                ORDER BY
+                    CASE kind WHEN 'lesson' THEN 0 ELSE 1 END,
+                    position,
+                    content_id
+                """,
+                (concept_id,),
+            ).fetchall()
+
+        return [self._build_content(row) for row in rows]

@@ -43,7 +43,14 @@ directory is `data/institutions/`, and the default API institution is `tinsel_de
 Institution identifiers are validated before being used to construct database
 filenames. Foreign-key enforcement is enabled on every SQLite connection. The schema
 contains academic fields, subjects, topics, concepts, concept prerequisites, questions,
-responses, and interactions.
+learning content, responses, and interactions.
+
+`learning_content` holds teaching material per concept: `lesson` and
+`worked_example` rows, ordered by `position` within each kind. A concept's lessons
+are always returned before its worked examples, so a lesson is followed by
+examples of the same concept. `python -m tinsel_edu.seed` loads a demo curriculum
+(simulated data standing in for a school's uploaded curriculum) into an empty
+database.
 
 A learner response and its corresponding learning interaction are saved in one
 transaction. If either write fails, both writes roll back.
@@ -54,6 +61,7 @@ The FastAPI application currently provides:
 
 - Process liveness and database readiness checks.
 - Curriculum discovery endpoints.
+- Teaching content (lessons and worked examples) per concept.
 - Learner progress and performance-trend endpoints.
 - Concept recommendation and next-question endpoints.
 - Answer submission.
@@ -95,6 +103,7 @@ their isolation tests are implemented.
 | GET | `/api/v1/subjects` | List subjects |
 | GET | `/api/v1/subjects/{subject_id}/topics` | List topics in a subject |
 | GET | `/api/v1/topics/{topic_id}/concepts` | List concepts in a topic |
+| GET | `/api/v1/concepts/{concept_id}/content` | Lesson, then worked examples, for a concept |
 | GET | `/api/v1/learners/{learner_id}/progress` | Learner progress |
 | GET | `/api/v1/learners/{learner_id}/performance-trend` | Learner performance trend |
 | GET | `/api/v1/learners/{learner_id}/recommendations` | Next concept recommendation |
@@ -150,7 +159,8 @@ match.
 - `ConceptRepository.add` does not reject prerequisite cycles; a cycle blocks every
   concept in it.
 - The default database directory is relative to the process working directory.
-- Only questions are stored. Lessons and worked examples do not exist yet.
+- Lessons and worked examples are stored and served, but completion is not yet
+  tracked and they are not yet part of the learner's activity sequence.
 
 ## 7. Development and quality checks
 
