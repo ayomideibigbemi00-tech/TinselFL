@@ -62,14 +62,43 @@ transaction.
 
 ## Run the API locally
 
-The API currently selects one institution per running process through the
-`TINSEL_INSTITUTION_ID` environment variable. If it is not set, the development
-institution `tinsel_demo` is used.
+Every request (except `/health` and `/ready`) must come from a signed-in caller.
+For local work, use development sign-in, where the caller names themselves in a
+header. Never enable it on a server anyone else can reach.
 
 ```powershell
-$env:TINSEL_INSTITUTION_ID = "tinsel_demo"
+$env:TINSEL_AUTH_MODE = "development"
+python -m tinsel_edu.seed --institution tinsel_independent   # optional demo content
 python -m uvicorn tinsel_api.main:app --app-dir apps/api --reload
 ```
+
+Then send `X-Tinsel-Dev-User: ada` with each request. On first sign-in, `ada`
+gets an account (whose ID is `ada` in development mode) and an active student
+membership in Tinsel Independent, so `/api/v1/learners/ada/next-activity` works
+straight away.
+
+### Sign-in with Clerk
+
+The default mode is `clerk`. The login screens are hosted by Clerk (free tier);
+the API only checks Clerk session tokens and never stores passwords.
+
+| Variable | Purpose |
+|---|---|
+| `TINSEL_AUTH_MODE` | `clerk` (default) or `development` |
+| `TINSEL_CLERK_ISSUER` | Your Clerk instance URL, e.g. `https://your-app.clerk.accounts.dev`. Without it every request is refused (fails closed). |
+| `TINSEL_CLERK_AUTHORIZED_PARTIES` | Optional comma-separated list of web origins allowed to use tokens, e.g. `http://localhost:5173` |
+
+The client sends `Authorization: Bearer <Clerk session token>`. Keys are fetched
+from `<issuer>/.well-known/jwks.json` and cached. Keep Clerk secret keys out of
+git; the API needs none.
+
+### Choosing an institution
+
+A request acts for Tinsel Independent unless it sends
+`X-Tinsel-Institution: <school id>`. The header is only a choice between the
+caller's own memberships: if the directory does not hold an active membership for
+that school, the request gets 403. A learner can only read and write their own
+learning record (`learner_id` must be their account ID).
 
 Open `http://127.0.0.1:8000/docs` for the interactive API documentation.
 
@@ -78,7 +107,7 @@ Open `http://127.0.0.1:8000/docs` for the interactive API documentation.
 | Method | Route | Purpose |
 |---|---|---|
 | GET | `/health` | Process liveness |
-| GET | `/ready` | Database readiness |
+| GET | `/ready` | Platform directory readiness |
 | GET | `/api/v1/fields` | List academic fields |
 | GET | `/api/v1/subjects` | List subjects |
 | GET | `/api/v1/subjects/{subject_id}/topics` | List a subject's topics |
@@ -91,20 +120,28 @@ Open `http://127.0.0.1:8000/docs` for the interactive API documentation.
 | GET | `/api/v1/learners/{learner_id}/next-activity` | Next lesson, worked example or question on a learning path |
 | POST | `/api/v1/learners/{learner_id}/content/{content_id}/complete` | Record a completed lesson or worked example |
 | POST | `/api/v1/learners/{learner_id}/answers` | Grade and save an answer |
+| GET | `/api/v1/me` | The signed-in account and its memberships |
+| GET | `/api/v1/schools` | Onboarded schools a learner can ask to join |
+| POST | `/api/v1/schools/apply` | Apply to onboard a school (applicant becomes its admin) |
+| POST | `/api/v1/schools/{id}/approve` | Approve a school (Tinsel admin) |
+| POST | `/api/v1/schools/{id}/join-requests` | Ask to join a school as a student |
+| GET | `/api/v1/schools/{id}/join-requests` | Pending requests (teacher, school admin) |
+| POST | `/api/v1/schools/{id}/join-requests/{membership_id}` | Approve or reject a request |
+| POST | `/api/v1/invite-codes` | Issue an invite code for the current school |
+| POST | `/api/v1/me/invite-codes/redeem` | Join a school with an invite code |
 
 ## Institution isolation and security status
 
-Each institution has a separate SQLite database file. The institution identifier is
-validated before it is used to construct a database path. API requests resolve the
-institution from server configuration; clients cannot select an institution by
-sending an institution ID in the request.
+Each institution has a separate SQLite database file. A central directory
+(`data/directory.db`) records schools, accounts, memberships and invite codes, and
+holds no learning data. Each request is identified (Clerk token, or the
+development header), and its institution comes from the caller's active
+membership, never from an ID the client sends on its own.
 
-This is an early development API, **not a production authentication or
-authorisation system**. It currently runs against one configured institution per
-process and does not authenticate learners or verify that a caller is allowed to
-access a particular `learner_id`. Do not expose it publicly or use real learner
-records until authentication, membership-based institution resolution, and
-learner-level authorisation have been implemented and tested.
+This is still a prototype. Not yet done: teacher and school admin views of other
+learners' records, account deletion, audit logs, rate limiting, and the age and
+parental-consent rules for minors (see `docs/architecture.md`). Do not use real
+learner records yet.
 
 ## Product and architecture direction
 

@@ -214,3 +214,90 @@ class NextActivityResponse(APIModel):
     content: LearningContentResponse | None
     question: PublicQuestion | None
     prerequisite_warning: list[PrerequisiteWarning]
+
+
+# Accounts and institutions
+
+
+def _reject_blank(value: str) -> str:
+    if not value.strip():
+        raise ValueError("Value cannot contain only whitespace")
+
+    return value.strip()
+
+
+class InstitutionResponse(APIModel):
+    """A school, or the built-in Tinsel Independent institution."""
+
+    institution_id: str
+    name: str
+    kind: Literal["school", "independent"]
+    status: Literal["pending", "active", "suspended"]
+
+
+class MembershipResponse(APIModel):
+    """One role an account holds (or has requested) in one institution."""
+
+    membership_id: str
+    account_id: str
+    institution_id: str
+    role: Literal["student", "teacher", "school_admin"]
+    status: Literal["pending", "active", "rejected"]
+
+
+class AccountResponse(APIModel):
+    """The signed-in account. Identity details come from the login provider."""
+
+    account_id: str
+    display_name: str
+    email: str
+    is_platform_admin: bool
+
+
+class MeResponse(APIModel):
+    """Who the caller is, and every institution they belong to."""
+
+    account: AccountResponse
+    memberships: list[MembershipResponse]
+
+
+class SchoolApplication(APIModel):
+    """Ask Tinsel to onboard a school; the applicant becomes its admin."""
+
+    institution_id: str = Field(min_length=1, max_length=64)
+    name: str = Field(min_length=1, max_length=200)
+
+    @field_validator("institution_id", "name")
+    @classmethod
+    def reject_blank(cls, value: str) -> str:
+        return _reject_blank(value)
+
+
+class InviteCodeRequest(APIModel):
+    """Issue an invite code for the caller's current school."""
+
+    role: Literal["student", "teacher"] = "student"
+    valid_days: int = Field(default=30, ge=1, le=365)
+    max_uses: int | None = Field(default=None, ge=1, le=10_000)
+
+
+class InviteCodeResponse(APIModel):
+    code: str
+    institution_id: str
+    role: Literal["student", "teacher"]
+    expires_at: int
+    max_uses: int | None
+    uses: int
+
+
+class InviteCodeRedemption(APIModel):
+    code: str = Field(min_length=1, max_length=32)
+
+    @field_validator("code")
+    @classmethod
+    def reject_blank(cls, value: str) -> str:
+        return _reject_blank(value)
+
+
+class JoinDecision(APIModel):
+    approve: bool

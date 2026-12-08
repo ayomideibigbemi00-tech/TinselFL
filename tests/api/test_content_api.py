@@ -8,18 +8,11 @@ from tinsel_edu.seed import seed_institution
 
 
 @pytest.fixture
-def client(monkeypatch, tmp_path):
-    from tinsel_api import dependencies
+def client(sign_in):
+    signed_in = sign_in("content_api_test", "content_reader")
+    seed_institution(signed_in.repositories["database"])
 
-    monkeypatch.setenv("TINSEL_INSTITUTION_ID", "content_api_test")
-    monkeypatch.chdir(tmp_path)
-    dependencies.get_database.cache_clear()
-
-    try:
-        seed_institution(dependencies.get_repositories()["database"])
-        yield TestClient(create_app())
-    finally:
-        dependencies.get_database.cache_clear()
+    return TestClient(create_app(), headers=signed_in.headers)
 
 
 def test_concept_content_returns_lesson_then_examples(client):
