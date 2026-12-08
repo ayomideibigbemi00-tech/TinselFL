@@ -231,6 +231,23 @@ class Database:
                         ON DELETE RESTRICT
                 );
 
+                CREATE TABLE IF NOT EXISTS learning_content (
+                    content_id TEXT PRIMARY KEY,
+                    concept_id TEXT NOT NULL,
+                    kind TEXT NOT NULL
+                        CHECK (kind IN ('lesson', 'worked_example')),
+                    title TEXT NOT NULL,
+                    body TEXT NOT NULL,
+                    position INTEGER NOT NULL DEFAULT 0
+                        CHECK (position >= 0),
+
+                    UNIQUE (concept_id, kind, position),
+
+                    FOREIGN KEY (concept_id)
+                        REFERENCES concepts(concept_id)
+                        ON DELETE RESTRICT
+                );
+
                 CREATE INDEX IF NOT EXISTS idx_subjects_field
                     ON subjects(field_id);
 
@@ -266,6 +283,9 @@ class Database:
 
                 CREATE INDEX IF NOT EXISTS idx_interactions_timestamp
                     ON interactions(timestamp);
+
+                CREATE INDEX IF NOT EXISTS idx_learning_content_concept
+                    ON learning_content(concept_id);
                 """
             )
 

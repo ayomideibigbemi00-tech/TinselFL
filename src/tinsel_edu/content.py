@@ -1,0 +1,49 @@
+"""Data structures for teaching content: lessons and worked examples."""
+
+from dataclasses import dataclass
+
+LESSON = "lesson"
+WORKED_EXAMPLE = "worked_example"
+CONTENT_KINDS = (LESSON, WORKED_EXAMPLE)
+
+
+@dataclass(frozen=True, slots=True)
+class LearningContent:
+    """Represent one piece of teaching content for a concept.
+
+    A concept's lessons are shown before its worked examples. Within each kind,
+    ``position`` sets the order, starting from 0.
+    """
+
+    content_id: str
+    concept_id: str
+    kind: str
+    title: str
+    body: str
+    position: int = 0
+
+    def __post_init__(self) -> None:
+        """Validate teaching content."""
+
+        for field_name in (
+            "content_id",
+            "concept_id",
+            "title",
+            "body",
+        ):
+            value = getattr(self, field_name)
+
+            if not isinstance(value, str):
+                raise TypeError(f"{field_name} must be a string")
+
+            if not value.strip():
+                raise ValueError(f"{field_name} cannot be empty")
+
+        if self.kind not in CONTENT_KINDS:
+            raise ValueError(f"kind must be one of: {', '.join(CONTENT_KINDS)}")
+
+        if isinstance(self.position, bool) or not isinstance(self.position, int):
+            raise TypeError("position must be an integer")
+
+        if self.position < 0:
+            raise ValueError("position cannot be negative")

@@ -45,6 +45,21 @@ python -m ruff check .
 python -m ruff format --check .
 ```
 
+## Load the demo curriculum
+
+New databases are empty. To load the demo arithmetic curriculum (place value,
+multiplication facts, short division and long division, each with a lesson,
+worked examples and questions) into an empty institution database:
+
+```powershell
+python -m tinsel_edu.seed                          # tinsel_demo
+python -m tinsel_edu.seed --institution school_001
+```
+
+The seed is simulated data that stands in for a school's uploaded curriculum. It
+only runs on a database with no curriculum and writes everything in one
+transaction.
+
 ## Run the API locally
 
 The API currently selects one institution per running process through the
@@ -68,6 +83,7 @@ Open `http://127.0.0.1:8000/docs` for the interactive API documentation.
 | GET | `/api/v1/subjects` | List subjects |
 | GET | `/api/v1/subjects/{subject_id}/topics` | List a subject's topics |
 | GET | `/api/v1/topics/{topic_id}/concepts` | List a topic's concepts |
+| GET | `/api/v1/concepts/{concept_id}/content` | A concept's lesson, then its worked examples |
 | GET | `/api/v1/learners/{learner_id}/progress` | Get learner progress |
 | GET | `/api/v1/learners/{learner_id}/performance-trend` | Get learner performance trend |
 | GET | `/api/v1/learners/{learner_id}/recommendations` | Recommend a concept |

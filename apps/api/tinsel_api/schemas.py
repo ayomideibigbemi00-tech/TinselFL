@@ -80,6 +80,17 @@ class ConceptResponse(APIModel):
     prerequisites: tuple[str, ...]
 
 
+class LearningContentResponse(APIModel):
+    """A lesson or worked example for a concept."""
+
+    content_id: str
+    concept_id: str
+    kind: Literal["lesson", "worked_example"]
+    title: str
+    body: str
+    position: int
+
+
 class ConceptProgressResponse(APIModel):
     """Progress statistics for one concept."""
 

@@ -20,6 +20,7 @@ from tinsel_api.schemas import (
     AnswerSubmissionResponse,
     ConceptResponse,
     HealthResponse,
+    LearningContentResponse,
     NextQuestionResponse,
     PerformanceTrendResponse,
     ProgressResponse,
@@ -187,6 +188,27 @@ def create_app() -> FastAPI:
                 status_code=404,
                 detail="Topic not found",
             ) from exc
+
+    @application.get(
+        "/api/v1/concepts/{concept_id}/content",
+        response_model=list[LearningContentResponse],
+    )
+    def list_concept_content(concept_id: ResourceId, repositories: Repositories):
+        """Return a concept's lessons, then its worked examples."""
+
+        _validate_path_identifier(concept_id, "concept_id")
+
+        try:
+            repositories["concepts"].get(concept_id)
+        except KeyError as exc:
+            raise HTTPException(
+                status_code=404,
+                detail="Concept not found",
+            ) from exc
+
+        content = repositories["content"].get_by_concept(concept_id)
+
+        return [vars_safe(item) for item in content]
 
     @application.get(
         "/api/v1/learners/{learner_id}/progress",

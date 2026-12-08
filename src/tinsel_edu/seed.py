@@ -1,0 +1,568 @@
+"""Seed an institution database with the Tinsel demo curriculum.
+
+The demo curriculum stands in for a school's uploaded curriculum until
+curriculum ingestion exists. It is simulated data: one subject, a small
+prerequisite chain, and for every concept a lesson, worked examples of that
+same concept, and questions.
+
+Run from the repository root::
+
+    python -m tinsel_edu.seed
+    python -m tinsel_edu.seed --institution school_001
+"""
+
+import argparse
+from contextlib import closing
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from .catalogue import ConceptCatalogue
+from .concepts import Concept
+from .content import LESSON, WORKED_EXAMPLE, LearningContent
+from .curriculum import AcademicField, Subject, Topic
+from .database import Database
+from .questions import Question
+from .repositories import (
+    AcademicFieldRepository,
+    ConceptRepository,
+    LearningContentRepository,
+    QuestionRepository,
+    SubjectRepository,
+    TopicRepository,
+)
+
+
+@dataclass(frozen=True)
+class Curriculum:
+    """A complete curriculum bundle ready to be stored."""
+
+    fields: tuple[AcademicField, ...]
+    subjects: tuple[Subject, ...]
+    topics: tuple[Topic, ...]
+    concepts: tuple[Concept, ...]
+    content: tuple[LearningContent, ...]
+    questions: tuple[Question, ...]
+
+
+@dataclass(frozen=True)
+class SeedSummary:
+    """Counts of records written by a seed run."""
+
+    institution_id: str
+    counts: dict[str, int] = field(default_factory=dict)
+
+
+def _lesson(concept_id: str, title: str, body: str) -> LearningContent:
+    return LearningContent(
+        content_id=f"{concept_id}_lesson",
+        concept_id=concept_id,
+        kind=LESSON,
+        title=title,
+        body=body,
+        position=0,
+    )
+
+
+def _example(
+    concept_id: str,
+    position: int,
+    title: str,
+    body: str,
+) -> LearningContent:
+    return LearningContent(
+        content_id=f"{concept_id}_example_{position + 1}",
+        concept_id=concept_id,
+        kind=WORKED_EXAMPLE,
+        title=title,
+        body=body,
+        position=position,
+    )
+
+
+def build_demo_curriculum() -> Curriculum:
+    """Return the demo arithmetic curriculum."""
+
+    fields = (
+        AcademicField(
+            field_id="mathematics",
+            name="Mathematics",
+            description="Number, algebra, geometry and data.",
+        ),
+    )
+
+    subjects = (
+        Subject(
+            subject_id="arithmetic",
+            name="Arithmetic",
+            field_id="mathematics",
+            description="Working with whole numbers.",
+        ),
+    )
+
+    topics = (
+        Topic(
+            topic_id="arith_place_value",
+            name="Place value",
+            subject_id="arithmetic",
+            description="What each digit in a number is worth.",
+        ),
+        Topic(
+            topic_id="arith_multiplication",
+            name="Multiplication",
+            subject_id="arithmetic",
+            description="Multiplication facts up to 12 x 12.",
+        ),
+        Topic(
+            topic_id="arith_division",
+            name="Division",
+            subject_id="arithmetic",
+            description="Sharing and grouping whole numbers.",
+        ),
+    )
+
+    concepts = (
+        Concept(
+            concept_id="place_value",
+            name="Place value",
+            subject_id="arithmetic",
+            topic_id="arith_place_value",
+            description="Ones, tens, hundreds and thousands.",
+        ),
+        Concept(
+            concept_id="multiplication_facts",
+            name="Multiplication facts",
+            subject_id="arithmetic",
+            topic_id="arith_multiplication",
+            description="Recall products up to 12 x 12.",
+            prerequisites=("place_value",),
+        ),
+        Concept(
+            concept_id="short_division",
+            name="Short division",
+            subject_id="arithmetic",
+            topic_id="arith_division",
+            description="Dividing by a single digit, with remainders.",
+            prerequisites=("multiplication_facts",),
+        ),
+        Concept(
+            concept_id="long_division",
+            name="Long division",
+            subject_id="arithmetic",
+            topic_id="arith_division",
+            description="Dividing by a two-digit number, writing every step.",
+            prerequisites=("place_value", "short_division"),
+        ),
+    )
+
+    content = (
+        _lesson(
+            "place_value",
+            "What each digit is worth",
+            "In a whole number, each digit's value depends on its place. From the "
+            "right, the places are ones, tens, hundreds and thousands, and each "
+            "place is worth ten times the place to its right.\n\n"
+            "In 4,372 the 4 is worth 4,000, the 3 is worth 300, the 7 is worth 70 "
+            "and the 2 is worth 2. Writing a number as the sum of its place values "
+            "is called expanded form: 4,000 + 300 + 70 + 2.",
+        ),
+        _example(
+            "place_value",
+            0,
+            "Value of a digit",
+            "What is the value of the 6 in 5,682?\n\n"
+            "1. Count places from the right: 2 is ones, 8 is tens, 6 is hundreds.\n"
+            "2. The 6 is in the hundreds place, so it is worth 6 x 100.\n\n"
+            "Answer: 600.",
+        ),
+        _example(
+            "place_value",
+            1,
+            "Expanded form",
+            "Write 7,049 in expanded form.\n\n"
+            "1. 7 is in the thousands place: 7,000.\n"
+            "2. 0 is in the hundreds place: 0, so it can be left out.\n"
+            "3. 4 is in the tens place: 40.\n"
+            "4. 9 is in the ones place: 9.\n\n"
+            "Answer: 7,000 + 40 + 9.",
+        ),
+        _lesson(
+            "multiplication_facts",
+            "Multiplication as repeated addition",
+            "Multiplying means adding equal groups. 4 x 3 means four groups of "
+            "three: 3 + 3 + 3 + 3 = 12. The order does not matter, so 4 x 3 and "
+            "3 x 4 are both 12.\n\n"
+            "Knowing facts up to 12 x 12 by heart makes division much faster, "
+            "because every division fact is a multiplication fact in reverse.",
+        ),
+        _example(
+            "multiplication_facts",
+            0,
+            "Using a fact you know",
+            "Work out 7 x 8.\n\n"
+            "1. If you know 7 x 4 = 28, double it: 7 x 8 = 2 x (7 x 4).\n"
+            "2. 2 x 28 = 56.\n\n"
+            "Answer: 56.",
+        ),
+        _example(
+            "multiplication_facts",
+            1,
+            "Splitting a number",
+            "Work out 6 x 12.\n\n"
+            "1. Split 12 into 10 + 2.\n"
+            "2. 6 x 10 = 60 and 6 x 2 = 12.\n"
+            "3. Add: 60 + 12 = 72.\n\n"
+            "Answer: 72.",
+        ),
+        _lesson(
+            "short_division",
+            "Dividing by a single digit",
+            "Short division divides one digit at a time, from left to right. At "
+            "each step, ask how many times the divisor fits into the current "
+            "number, write that above, and carry any remainder to the next digit "
+            "as tens.\n\n"
+            "If something is left at the end, it is the remainder: 17 / 5 = 3 "
+            "remainder 2, because 3 x 5 = 15 and 17 - 15 = 2.",
+        ),
+        _example(
+            "short_division",
+            0,
+            "No remainder",
+            "Work out 84 / 4.\n\n"
+            "1. 8 / 4 = 2. Write 2.\n"
+            "2. 4 / 4 = 1. Write 1.\n\n"
+            "Answer: 21. Check: 21 x 4 = 84.",
+        ),
+        _example(
+            "short_division",
+            1,
+            "Carrying a remainder",
+            "Work out 96 / 7.\n\n"
+            "1. 9 / 7 = 1 remainder 2. Write 1 and carry the 2 to make 26.\n"
+            "2. 26 / 7 = 3 remainder 5. Write 3.\n\n"
+            "Answer: 13 remainder 5. Check: 13 x 7 + 5 = 96.",
+        ),
+        _lesson(
+            "long_division",
+            "Long division step by step",
+            "Long division is short division with every step written out, which "
+            "makes it manageable for two-digit divisors. Repeat four steps until "
+            "no digits are left:\n\n"
+            "1. Divide: how many times does the divisor fit?\n"
+            "2. Multiply: the answer digit by the divisor.\n"
+            "3. Subtract: to find what is left.\n"
+            "4. Bring down: the next digit.\n\n"
+            "Whatever is left after the last digit is the remainder.",
+        ),
+        _example(
+            "long_division",
+            0,
+            "Two-digit divisor, no remainder",
+            "Work out 672 / 12.\n\n"
+            "1. 12 does not fit into 6, so use 67. 67 / 12 = 5. Write 5.\n"
+            "2. Multiply: 5 x 12 = 60. Subtract: 67 - 60 = 7.\n"
+            "3. Bring down the 2 to make 72. 72 / 12 = 6. Write 6.\n"
+            "4. Multiply: 6 x 12 = 72. Subtract: 72 - 72 = 0.\n\n"
+            "Answer: 56. Check: 56 x 12 = 672.",
+        ),
+        _example(
+            "long_division",
+            1,
+            "With a remainder",
+            "Work out 935 / 15.\n\n"
+            "1. 93 / 15 = 6. Multiply: 6 x 15 = 90. Subtract: 93 - 90 = 3.\n"
+            "2. Bring down the 5 to make 35. 35 / 15 = 2. Write 2.\n"
+            "3. Multiply: 2 x 15 = 30. Subtract: 35 - 30 = 5.\n\n"
+            "Answer: 62 remainder 5. Check: 62 x 15 + 5 = 935.",
+        ),
+    )
+
+    questions = (
+        Question(
+            question_id="pv_q1",
+            concept_id="place_value",
+            prompt="What is the value of the 4 in 3,481?",
+            difficulty=0.2,
+            question_type="short_answer",
+            correct_answer="400",
+        ),
+        Question(
+            question_id="pv_q2",
+            concept_id="place_value",
+            prompt="Which number is 6,000 + 50 + 3?",
+            difficulty=0.4,
+            question_type="multiple_choice",
+            options=("6,503", "6,053", "6,530", "653"),
+            correct_answer="6,053",
+        ),
+        Question(
+            question_id="pv_q3",
+            concept_id="place_value",
+            prompt="True or false: in 9,027 the 0 is in the tens place.",
+            difficulty=0.5,
+            question_type="true_false",
+            correct_answer="False",
+        ),
+        Question(
+            question_id="pv_q4",
+            concept_id="place_value",
+            prompt="How many tens are there in 1,250 altogether?",
+            difficulty=0.8,
+            question_type="short_answer",
+            correct_answer="125",
+        ),
+        Question(
+            question_id="mf_q1",
+            concept_id="multiplication_facts",
+            prompt="What is 6 x 7?",
+            difficulty=0.2,
+            question_type="short_answer",
+            correct_answer="42",
+        ),
+        Question(
+            question_id="mf_q2",
+            concept_id="multiplication_facts",
+            prompt="What is 9 x 8?",
+            difficulty=0.4,
+            question_type="multiple_choice",
+            options=("63", "72", "81", "64"),
+            correct_answer="72",
+        ),
+        Question(
+            question_id="mf_q3",
+            concept_id="multiplication_facts",
+            prompt="True or false: 12 x 11 = 132.",
+            difficulty=0.6,
+            question_type="true_false",
+            correct_answer="True",
+        ),
+        Question(
+            question_id="mf_q4",
+            concept_id="multiplication_facts",
+            prompt="What is 12 x 12?",
+            difficulty=0.7,
+            question_type="short_answer",
+            correct_answer="144",
+        ),
+        Question(
+            question_id="sd_q1",
+            concept_id="short_division",
+            prompt="What is 63 / 3?",
+            difficulty=0.2,
+            question_type="short_answer",
+            correct_answer="21",
+        ),
+        Question(
+            question_id="sd_q2",
+            concept_id="short_division",
+            prompt="What is 85 / 5?",
+            difficulty=0.4,
+            question_type="multiple_choice",
+            options=("15", "16", "17", "18"),
+            correct_answer="17",
+        ),
+        Question(
+            question_id="sd_q3",
+            concept_id="short_division",
+            prompt="What is 47 / 6? Write the answer as '7 r 5' style.",
+            difficulty=0.6,
+            question_type="short_answer",
+            correct_answer="7 r 5",
+        ),
+        Question(
+            question_id="sd_q4",
+            concept_id="short_division",
+            prompt="What is 534 / 6?",
+            difficulty=0.8,
+            question_type="short_answer",
+            correct_answer="89",
+        ),
+        Question(
+            question_id="ld_q1",
+            concept_id="long_division",
+            prompt="What is 288 / 12?",
+            difficulty=0.3,
+            question_type="short_answer",
+            correct_answer="24",
+        ),
+        Question(
+            question_id="ld_q2",
+            concept_id="long_division",
+            prompt="What is 845 / 13?",
+            difficulty=0.5,
+            question_type="multiple_choice",
+            options=("63", "65", "67", "75"),
+            correct_answer="65",
+        ),
+        Question(
+            question_id="ld_q3",
+            concept_id="long_division",
+            prompt="True or false: 1,000 / 25 = 40.",
+            difficulty=0.5,
+            question_type="true_false",
+            correct_answer="True",
+        ),
+        Question(
+            question_id="ld_q4",
+            concept_id="long_division",
+            prompt="What is 7,893 / 21?",
+            difficulty=0.8,
+            question_type="short_answer",
+            correct_answer="375 r 18",
+        ),
+    )
+
+    return Curriculum(
+        fields=fields,
+        subjects=subjects,
+        topics=topics,
+        concepts=concepts,
+        content=content,
+        questions=questions,
+    )
+
+
+def validate_curriculum(curriculum: Curriculum) -> None:
+    """Check a curriculum bundle before writing it.
+
+    Raises ``ValueError`` for unknown or circular prerequisites, and for any
+    concept that lacks a lesson, a worked example or a question.
+    """
+
+    catalogue = ConceptCatalogue()
+
+    for concept in curriculum.concepts:
+        catalogue.add(concept)
+
+    catalogue.validate_prerequisites()
+
+    for concept in curriculum.concepts:
+        kinds = {
+            item.kind
+            for item in curriculum.content
+            if item.concept_id == concept.concept_id
+        }
+
+        if LESSON not in kinds:
+            raise ValueError(f"Concept {concept.concept_id} has no lesson")
+
+        if WORKED_EXAMPLE not in kinds:
+            raise ValueError(f"Concept {concept.concept_id} has no worked example")
+
+        if not any(
+            question.concept_id == concept.concept_id
+            for question in curriculum.questions
+        ):
+            raise ValueError(f"Concept {concept.concept_id} has no questions")
+
+
+def seed_institution(
+    database: Database,
+    curriculum: Curriculum | None = None,
+) -> SeedSummary:
+    """Write a curriculum into an empty institution database in one transaction.
+
+    Raises ``ValueError`` if the database already has curriculum data, so a seed
+    never mixes with or overwrites existing records.
+    """
+
+    curriculum = curriculum if curriculum is not None else build_demo_curriculum()
+    validate_curriculum(curriculum)
+
+    database.initialize()
+
+    with closing(database.connect()) as connection:
+        existing = connection.execute(
+            "SELECT COUNT(*) FROM academic_fields"
+        ).fetchone()[0]
+
+        if existing:
+            raise ValueError(
+                f"Institution {database.institution_id!r} already has curriculum "
+                "data; seeding only runs on an empty database"
+            )
+
+        with connection:
+            for item in curriculum.fields:
+                AcademicFieldRepository(database).add(item, connection=connection)
+
+            for item in curriculum.subjects:
+                SubjectRepository(database).add(item, connection=connection)
+
+            for item in curriculum.topics:
+                TopicRepository(database).add(item, connection=connection)
+
+            # Insert concepts in prerequisite order so foreign keys hold.
+            for item in _prerequisite_order(curriculum.concepts):
+                ConceptRepository(database).add(item, connection=connection)
+
+            for item in curriculum.content:
+                LearningContentRepository(database).add(item, connection=connection)
+
+            for item in curriculum.questions:
+                QuestionRepository(database).add(item, connection=connection)
+
+    return SeedSummary(
+        institution_id=database.institution_id,
+        counts={
+            "fields": len(curriculum.fields),
+            "subjects": len(curriculum.subjects),
+            "topics": len(curriculum.topics),
+            "concepts": len(curriculum.concepts),
+            "content": len(curriculum.content),
+            "questions": len(curriculum.questions),
+        },
+    )
+
+
+def _prerequisite_order(concepts: tuple[Concept, ...]) -> list[Concept]:
+    """Order concepts so every prerequisite comes before its dependants."""
+
+    by_id = {concept.concept_id: concept for concept in concepts}
+    ordered: list[Concept] = []
+    placed: set[str] = set()
+
+    def place(concept_id: str) -> None:
+        if concept_id in placed:
+            return
+
+        for prerequisite_id in by_id[concept_id].prerequisites:
+            place(prerequisite_id)
+
+        placed.add(concept_id)
+        ordered.append(by_id[concept_id])
+
+    for concept in concepts:
+        place(concept.concept_id)
+
+    return ordered
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Command-line entry point."""
+
+    parser = argparse.ArgumentParser(
+        description="Seed an empty institution database with the demo curriculum.",
+    )
+    parser.add_argument("--institution", default="tinsel_demo")
+    parser.add_argument(
+        "--database-directory",
+        type=Path,
+        default=Path("data/institutions"),
+    )
+    args = parser.parse_args(argv)
+
+    database = Database(args.institution, args.database_directory)
+
+    try:
+        summary = seed_institution(database)
+    except ValueError as exc:
+        parser.exit(1, f"error: {exc}\n")
+
+    counts = ", ".join(f"{count} {name}" for name, count in summary.counts.items())
+    print(f"Seeded {summary.institution_id} at {database.database_path}: {counts}")
+
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

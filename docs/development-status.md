@@ -4,7 +4,7 @@ _Last verified: 2026-12-08_
 
 ## Verified baseline
 
-- Full test suite: **456 passed** (Python 3.13, Linux).
+- Full test suite: **494 passed** (Python 3.13, Linux).
 - `ruff check .`: all checks passed.
 - `ruff format --check .`: all files formatted.
 - CI (`.github/workflows/ci.yml`) runs pytest, `ruff check` and
