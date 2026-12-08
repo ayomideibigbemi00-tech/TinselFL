@@ -1,15 +1,18 @@
 # TinselFL-Edu Development Status
 
-_Last verified: 2026-12-02_
+_Last verified: 2026-12-08_
 
 ## Verified baseline
 
-- Full test suite: **456 passed**.
-- Python bytecode compilation: passed.
-- FastAPI OpenAPI generation: passed with 11 documented paths.
+- Full test suite: **456 passed** (Python 3.13, Linux).
+- `ruff check .`: all checks passed.
+- `ruff format --check .`: all files formatted.
+- CI (`.github/workflows/ci.yml`) runs pytest, `ruff check` and
+  `ruff format --check` on Python 3.12 and 3.14 for pushes to `main` and for pull
+  requests.
 - Public question schema does not expose `correct_answer`.
-- Ruff was not available in the review environment; run `python -m ruff check .`
-  in the development environment before treating lint verification as complete.
+
+Known gaps from the December 2026 audit are listed in `docs/architecture.md`.
 
 ## Current implementation
 

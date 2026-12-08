@@ -402,9 +402,7 @@ def test_next_question_blocks_unmastered_prerequisite(learner_api):
         )
         assert response.status_code == 200
 
-    response = client.get(
-        "/api/v1/learners/student_1/next-question"
-    )
+    response = client.get("/api/v1/learners/student_1/next-question")
 
     assert response.status_code == 409
     assert "prerequisite" in response.json()["detail"].lower()
@@ -449,9 +447,7 @@ def test_next_question_allows_mastered_prerequisite(learner_api):
         )
         assert response.status_code == 200
 
-    response = client.get(
-        "/api/v1/learners/student_1/next-question"
-    )
+    response = client.get("/api/v1/learners/student_1/next-question")
 
     assert response.status_code == 200
 
@@ -479,13 +475,10 @@ def test_next_question_returns_conflict_when_question_bank_is_exhausted(
         )
         assert response.status_code == 200
 
-    response = client.get(
-        "/api/v1/learners/student_1/next-question"
-    )
+    response = client.get("/api/v1/learners/student_1/next-question")
 
     assert response.status_code == 409
     assert response.json()["detail"] == "No concepts have available questions"
-
 
 
 def test_readiness_endpoint_reports_database_available(monkeypatch, tmp_path):
@@ -520,9 +513,7 @@ def test_readiness_endpoint_reports_database_unavailable(monkeypatch, tmp_path):
         response = client.get("/ready")
 
         assert response.status_code == 503
-        assert response.json()["detail"] == (
-            "The configured database is unavailable"
-        )
+        assert response.json()["detail"] == ("The configured database is unavailable")
     finally:
         dependencies.get_database.cache_clear()
 
@@ -539,9 +530,7 @@ def test_whitespace_only_learner_id_returns_422(learner_api):
 def test_learner_id_longer_than_limit_returns_422(learner_api):
     client, _ = learner_api
 
-    response = client.get(
-        f"/api/v1/learners/{'a' * 129}/progress"
-    )
+    response = client.get(f"/api/v1/learners/{'a' * 129}/progress")
 
     assert response.status_code == 422
 
@@ -572,9 +561,7 @@ def test_answer_submission_rejects_invalid_payloads(learner_api, payload):
 def test_performance_trend_endpoint_returns_insufficient_data(learner_api):
     client, _ = learner_api
 
-    response = client.get(
-        "/api/v1/learners/student_1/performance-trend"
-    )
+    response = client.get("/api/v1/learners/student_1/performance-trend")
 
     assert response.status_code == 200
     assert response.json() == {
@@ -602,19 +589,16 @@ def test_next_question_returns_conflict_if_selected_question_disappears(
         "get_next_question",
         lambda **kwargs: None,
     )
-    client.app.dependency_overrides[
-        dependencies.get_request_assessment_service
-    ] = lambda: assessment
+    client.app.dependency_overrides[dependencies.get_request_assessment_service] = (
+        lambda: assessment
+    )
 
     try:
-        response = client.get(
-            "/api/v1/learners/student_1/next-question"
-        )
+        response = client.get("/api/v1/learners/student_1/next-question")
     finally:
         client.app.dependency_overrides.clear()
 
     assert response.status_code == 409
     assert response.json()["detail"] == (
-        "No unanswered question is currently available "
-        "for the recommended concept"
+        "No unanswered question is currently available for the recommended concept"
     )
