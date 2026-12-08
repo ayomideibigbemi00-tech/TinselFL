@@ -877,7 +877,6 @@ def test_institution_databases_do_not_share_records(tmp_path):
     assert result == []
 
 
-
 @pytest.mark.parametrize("institution_id", [None, 5, b"school_a"])
 def test_institution_id_must_be_a_string(tmp_path, institution_id):
     with pytest.raises(TypeError, match="institution_id must be a string"):

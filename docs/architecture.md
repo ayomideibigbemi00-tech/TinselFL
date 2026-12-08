@@ -101,7 +101,58 @@ their isolation tests are implemented.
 | GET | `/api/v1/learners/{learner_id}/next-question` | Adaptive next question |
 | POST | `/api/v1/learners/{learner_id}/answers` | Grade and persist an answer |
 
-## 5. Development and quality checks
+## 5. Learning model reference
+
+These values are implemented and tested. Change them only after evaluating an
+alternative against the current behaviour.
+
+**Mastery** (`mastery.py`), per learner and concept:
+
+```
+mastery = (weighted_correct + prior_strength * prior_mean)
+          / (weighted_attempts + prior_strength)
+```
+
+A correct answer to a question of difficulty `d` adds weight `0.5 + d` to both
+sums. An incorrect answer adds `1.5 - d` to `weighted_attempts` only. Hard
+questions answered correctly and easy questions answered wrongly are the most
+informative. Defaults: `prior_strength = 2.0`, `prior_mean = 0.5`.
+
+**Recommendation** (`recommender.py`) uses only the learner's own interactions:
+
+1. Keep concepts that still have unanswered questions.
+2. Exclude concepts whose direct prerequisites are unattempted or below
+   `PREREQUISITE_MASTERY_THRESHOLD` (0.70).
+3. With no attempts, or every attempted concept at or above
+   `STRONG_MASTERY_THRESHOLD` (0.70), choose the unattempted concept with the
+   fewest direct and indirect prerequisites. Otherwise choose the attempted
+   concept with the lowest mastery.
+4. Target difficulty: 0.30 below `LOW_MASTERY_THRESHOLD` (0.40), 0.50 below
+   0.70, otherwise 0.70.
+
+When nothing qualifies, `NoEligibleConceptError` reports the unmet
+prerequisites. An invalid concept is never returned.
+
+**Adaptive questions** (`adaptive.py`): the target difficulty moves by +0.10
+(accuracy of at least 80%) or -0.10 (at most 40%) over the last 5 attempts on the
+concept, once there are at least 3, clamped to 0.1-0.9. The unanswered question
+closest to the target is selected.
+
+**Grading** (`grader.py`): trimmed, whitespace-collapsed, case-insensitive exact
+match.
+
+## 6. Known gaps (audit, December 2026)
+
+- A learner can become stuck: when a weak prerequisite has no unanswered
+  questions left, the dependent concepts stay blocked and recommendations return
+  409.
+- Answers to already-answered questions are accepted and counted again.
+- `ConceptRepository.add` does not reject prerequisite cycles; a cycle blocks every
+  concept in it.
+- The default database directory is relative to the process working directory.
+- Only questions are stored. Lessons and worked examples do not exist yet.
+
+## 7. Development and quality checks
 
 Supported Python version: 3.12 or newer.
 
@@ -112,9 +163,10 @@ FastAPI and Uvicorn are installed through the optional `api` extra.
 python -m pip install -e ".[dev,api]"
 python -m pytest
 python -m ruff check .
+python -m ruff format --check .
 ```
 
-## 6. Planned development sequence
+## 8. Planned development sequence
 
 1. Finish hardening the learning API and its request/response contracts.
 2. Strengthen institution isolation and establish authenticated, membership-based
