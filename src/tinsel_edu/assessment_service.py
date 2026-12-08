@@ -8,6 +8,7 @@ from .adaptive import (
     select_adaptive_question,
 )
 from .assessment import response_to_interaction
+from .content import WORKED_EXAMPLE
 from .data import Interaction
 from .grader import grade_response
 from .mastery import estimate_mastery
@@ -16,12 +17,25 @@ from .questions import Question
 from .recommender import recommend_next_concept
 from .repositories import (
     ConceptRepository,
+    ContentCompletionRepository,
     InteractionRepository,
+    LearningContentRepository,
     QuestionRepository,
     ResponseRepository,
 )
 from .responses import LearnerResponse
 from .trends import calculate_performance_trend
+
+
+class QuestionAlreadyAnsweredError(ValueError):
+    """Raised when a learner answers a question that is not open to them."""
+
+    def __init__(self, question_id: str) -> None:
+        self.question_id = question_id
+        super().__init__(
+            f"Question {question_id} has already been answered. Complete the "
+            "concept's worked examples to answer it again."
+        )
 
 
 class AssessmentService:
@@ -33,6 +47,8 @@ class AssessmentService:
         responses: ResponseRepository,
         school_id: str,
         interactions: InteractionRepository,
+        content: LearningContentRepository | None = None,
+        completions: ContentCompletionRepository | None = None,
     ) -> None:
         if not isinstance(school_id, str):
             raise TypeError("school_id must be a string")
@@ -62,10 +78,75 @@ class AssessmentService:
                 f"institution {institution_id!r}"
             )
 
+        for repository in (content, completions):
+            if (
+                repository is not None
+                and repository.database.database_path
+                != interactions.database.database_path
+            ):
+                raise ValueError(
+                    "Content repositories must use the same database as the "
+                    "response and interaction repositories"
+                )
+
         self.questions = questions
         self.responses = responses
         self.school_id = school_id
         self.interactions = interactions
+        self.content = content
+        self.completions = completions
+
+    def closed_question_ids(self, learner_id: str) -> set[str]:
+        """Return the questions this learner cannot answer right now.
+
+        A question is closed once answered. It reopens when the learner has
+        completed every worked example of the question's concept at or after
+        their latest answer to it. Without content repositories, answered
+        questions stay closed.
+        """
+
+        last_answered: dict[str, int] = {}
+
+        for response in self.responses.get_by_learner(learner_id):
+            previous = last_answered.get(response.question_id)
+
+            if previous is None or response.timestamp > previous:
+                last_answered[response.question_id] = response.timestamp
+
+        if not last_answered or self.content is None or self.completions is None:
+            return set(last_answered)
+
+        latest_completion: dict[str, int] = {}
+
+        for completion in self.completions.get_by_learner(learner_id):
+            previous = latest_completion.get(completion.content_id)
+
+            if previous is None or completion.timestamp > previous:
+                latest_completion[completion.content_id] = completion.timestamp
+
+        closed: set[str] = set()
+        examples_by_concept: dict[str, list[str]] = {}
+
+        for question_id, answered_at in last_answered.items():
+            concept_id = self.questions.get(question_id).concept_id
+
+            if concept_id not in examples_by_concept:
+                examples_by_concept[concept_id] = [
+                    item.content_id
+                    for item in self.content.get_by_concept(concept_id)
+                    if item.kind == WORKED_EXAMPLE
+                ]
+
+            examples = examples_by_concept[concept_id]
+            reopened = bool(examples) and all(
+                latest_completion.get(content_id, -1) >= answered_at
+                for content_id in examples
+            )
+
+            if not reopened:
+                closed.add(question_id)
+
+        return closed
 
     def submit_answer(
         self,
@@ -74,10 +155,20 @@ class AssessmentService:
         learner_id: str,
         submitted_answer: str,
         timestamp: int,
+        require_open: bool = False,
     ) -> LearnerResponse:
-        """Grade and persist an answer and interaction atomically."""
+        """Grade and persist an answer and interaction atomically.
+
+        Deliberate retakes are allowed by default and every attempt is kept.
+        With ``require_open=True`` (the learner-facing API), a question the
+        learner has answered is rejected until it reopens; see
+        ``closed_question_ids``.
+        """
 
         question = self.questions.get(question_id)
+
+        if require_open and question_id in self.closed_question_ids(learner_id):
+            raise QuestionAlreadyAnsweredError(question_id)
 
         response = grade_response(
             question=question,
@@ -156,14 +247,11 @@ class AssessmentService:
         learner_id: str,
         all_concepts: Iterable[str],
     ) -> dict[str, object]:
-        """Recommend a concept that still has unanswered questions."""
+        """Recommend a concept that still has questions open to the learner."""
 
         concepts = list(all_concepts)
 
-        answered_question_ids = {
-            response.question_id
-            for response in self.responses.get_by_learner(learner_id)
-        }
+        answered_question_ids = self.closed_question_ids(learner_id)
 
         available_concepts = {
             concept_id
@@ -201,10 +289,7 @@ class AssessmentService:
             starting_difficulty=starting_difficulty,
         )
 
-        answered_question_ids = {
-            response.question_id
-            for response in self.responses.get_by_learner(learner_id)
-        }
+        answered_question_ids = self.closed_question_ids(learner_id)
 
         questions = self.questions.get_by_concept(concept_id)
 

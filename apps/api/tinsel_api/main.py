@@ -5,13 +5,14 @@ import time
 import uuid
 from contextlib import asynccontextmanager, closing
 from dataclasses import asdict
-from typing import Annotated
+from typing import Annotated, Literal
 
-from fastapi import Depends, FastAPI, HTTPException, Path
+from fastapi import Depends, FastAPI, HTTPException, Path, Query
 
 from tinsel_api.dependencies import (
     get_repositories,
     get_request_assessment_service,
+    get_request_learning_service,
     get_request_repositories,
 )
 from tinsel_api.schemas import (
@@ -19,8 +20,10 @@ from tinsel_api.schemas import (
     AnswerSubmission,
     AnswerSubmissionResponse,
     ConceptResponse,
+    ContentCompletionResponse,
     HealthResponse,
     LearningContentResponse,
+    NextActivityResponse,
     NextQuestionResponse,
     PerformanceTrendResponse,
     ProgressResponse,
@@ -30,7 +33,11 @@ from tinsel_api.schemas import (
     SubjectResponse,
     TopicResponse,
 )
-from tinsel_edu.assessment_service import AssessmentService
+from tinsel_edu.assessment_service import (
+    AssessmentService,
+    QuestionAlreadyAnsweredError,
+)
+from tinsel_edu.learning_service import LearningService
 from tinsel_edu.recommender import NoEligibleConceptError
 
 Repositories = Annotated[dict, Depends(get_request_repositories)]
@@ -38,6 +45,7 @@ Assessment = Annotated[
     AssessmentService,
     Depends(get_request_assessment_service),
 ]
+Learning = Annotated[LearningService, Depends(get_request_learning_service)]
 LearnerId = Annotated[str, Path(min_length=1, max_length=128)]
 ResourceId = Annotated[str, Path(min_length=1, max_length=128)]
 
@@ -306,6 +314,107 @@ def create_app() -> FastAPI:
             question=public_question,
         )
 
+    @application.get(
+        "/api/v1/learners/{learner_id}/next-activity",
+        response_model=NextActivityResponse,
+    )
+    def get_next_activity(
+        learner_id: LearnerId,
+        learning: Learning,
+        path: Literal["lessons_first", "evaluation_first"] = "lessons_first",
+        concept_id: Annotated[
+            str | None,
+            Query(min_length=1, max_length=128),
+        ] = None,
+    ):
+        """Return the next lesson, worked example or question.
+
+        ``concept_id`` is the learner's own choice; without it the recommender
+        chooses. A chosen concept with unmastered prerequisites is still served,
+        with a warning.
+        """
+
+        _validate_path_identifier(learner_id, "learner_id")
+
+        if concept_id is not None:
+            _validate_path_identifier(concept_id, "concept_id")
+
+        try:
+            result = learning.next_activity(
+                learner_id=learner_id,
+                path=path,
+                concept_id=concept_id,
+            )
+
+        except KeyError as exc:
+            raise HTTPException(
+                status_code=404,
+                detail="Concept not found",
+            ) from exc
+
+        except NoEligibleConceptError as exc:
+            raise HTTPException(
+                status_code=409,
+                detail=str(exc),
+            ) from exc
+
+        question = result["question"]
+        content = result["content"]
+
+        return NextActivityResponse(
+            learner_id=learner_id,
+            path=path,
+            concept_id=result["concept_id"],
+            concept_name=result["concept_name"],
+            source=result["source"],
+            activity_type=result["activity_type"],
+            content=vars_safe(content) if content is not None else None,
+            question=(
+                PublicQuestion(
+                    question_id=question.question_id,
+                    concept_id=question.concept_id,
+                    prompt=question.prompt,
+                    difficulty=question.difficulty,
+                    question_type=question.question_type,
+                    options=question.options,
+                )
+                if question is not None
+                else None
+            ),
+            prerequisite_warning=result["prerequisite_warning"],
+        )
+
+    @application.post(
+        "/api/v1/learners/{learner_id}/content/{content_id}/complete",
+        response_model=ContentCompletionResponse,
+        status_code=201,
+    )
+    def complete_content(
+        learner_id: LearnerId,
+        content_id: ResourceId,
+        learning: Learning,
+    ):
+        """Record that the learner finished a lesson or worked example."""
+
+        _validate_path_identifier(learner_id, "learner_id")
+        _validate_path_identifier(content_id, "content_id")
+
+        try:
+            completion = learning.complete_content(
+                learner_id=learner_id,
+                content_id=content_id,
+                completion_id=uuid.uuid4().hex,
+                timestamp=int(time.time()),
+            )
+
+        except KeyError as exc:
+            raise HTTPException(
+                status_code=404,
+                detail="Content not found",
+            ) from exc
+
+        return vars_safe(completion)
+
     @application.post(
         "/api/v1/learners/{learner_id}/answers",
         response_model=AnswerSubmissionResponse,
@@ -326,12 +435,19 @@ def create_app() -> FastAPI:
                 learner_id=learner_id,
                 submitted_answer=submission.submitted_answer,
                 timestamp=int(time.time()),
+                require_open=True,
             )
 
         except KeyError as exc:
             raise HTTPException(
                 status_code=404,
                 detail="Question not found",
+            ) from exc
+
+        except QuestionAlreadyAnsweredError as exc:
+            raise HTTPException(
+                status_code=409,
+                detail=str(exc),
             ) from exc
 
         except ValueError as exc:

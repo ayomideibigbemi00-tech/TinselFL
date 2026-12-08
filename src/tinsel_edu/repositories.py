@@ -6,7 +6,7 @@ import uuid
 from contextlib import closing
 
 from .concepts import Concept
-from .content import LearningContent
+from .content import ContentCompletion, LearningContent
 from .curriculum import AcademicField, Subject, Topic
 from .data import Interaction
 from .database import Database
@@ -1116,3 +1116,56 @@ class LearningContentRepository:
             ).fetchall()
 
         return [self._build_content(row) for row in rows]
+
+
+class ContentCompletionRepository:
+    """Store and retrieve learners' completed lessons and worked examples."""
+
+    def __init__(self, database: Database) -> None:
+        self.database = database
+
+    def add(self, completion: ContentCompletion) -> None:
+        """Save a completion record."""
+
+        with closing(self.database.connect()) as connection, connection:
+            connection.execute(
+                """
+                INSERT INTO content_completions (
+                    completion_id,
+                    learner_id,
+                    content_id,
+                    timestamp
+                )
+                VALUES (?, ?, ?, ?)
+                """,
+                (
+                    completion.completion_id,
+                    completion.learner_id,
+                    completion.content_id,
+                    completion.timestamp,
+                ),
+            )
+
+    def get_by_learner(self, learner_id: str) -> list[ContentCompletion]:
+        """Return a learner's completions, oldest first."""
+
+        with closing(self.database.connect()) as connection:
+            rows = connection.execute(
+                """
+                SELECT completion_id, learner_id, content_id, timestamp
+                FROM content_completions
+                WHERE learner_id = ?
+                ORDER BY timestamp, completion_id
+                """,
+                (learner_id,),
+            ).fetchall()
+
+        return [
+            ContentCompletion(
+                completion_id=row["completion_id"],
+                learner_id=row["learner_id"],
+                content_id=row["content_id"],
+                timestamp=row["timestamp"],
+            )
+            for row in rows
+        ]

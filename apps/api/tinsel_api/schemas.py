@@ -177,3 +177,40 @@ class AnswerSubmissionResponse(APIModel):
     submitted_answer: str
     is_correct: bool
     timestamp: int
+
+
+class ContentCompletionResponse(APIModel):
+    """A recorded completion of a lesson or worked example."""
+
+    completion_id: str
+    learner_id: str
+    content_id: str
+    timestamp: int
+
+
+class PrerequisiteWarning(APIModel):
+    """A direct prerequisite the learner has not yet mastered."""
+
+    prerequisite_id: str
+    name: str
+    mastery: float | None
+
+
+class NextActivityResponse(APIModel):
+    """The learner's next lesson, worked example or question on a concept."""
+
+    learner_id: str
+    path: Literal["lessons_first", "evaluation_first"]
+    concept_id: str
+    concept_name: str
+    source: Literal["learner_choice", "recommendation", "prerequisite_review"]
+    activity_type: Literal[
+        "lesson",
+        "worked_example",
+        "question",
+        "review_worked_example",
+        "none",
+    ]
+    content: LearningContentResponse | None
+    question: PublicQuestion | None
+    prerequisite_warning: list[PrerequisiteWarning]
