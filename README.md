@@ -60,6 +60,17 @@ The seed is simulated data that stands in for a school's uploaded curriculum. It
 only runs on a database with no curriculum and writes everything in one
 transaction.
 
+Larger curricula live as TOML data files under [`curricula/`](curricula/README.md).
+Tinsel Independent's NERDC-aligned JSS1 Mathematics (38 concepts, draft) loads
+with:
+
+```powershell
+python -m tinsel_edu.seed --institution tinsel_independent --curriculum curricula/nerdc/jss1-mathematics
+```
+
+[`curricula/ROADMAP.md`](curricula/ROADMAP.md) tracks every subject bundle from
+JSS1 to SSS3.
+
 ## Run the API locally
 
 Every request (except `/health` and `/ready`) must come from a signed-in caller.
@@ -68,7 +79,7 @@ header. Never enable it on a server anyone else can reach.
 
 ```powershell
 $env:TINSEL_AUTH_MODE = "development"
-python -m tinsel_edu.seed --institution tinsel_independent   # optional demo content
+python -m tinsel_edu.seed --institution tinsel_independent --curriculum curricula/nerdc/jss1-mathematics   # optional content
 python -m uvicorn tinsel_api.main:app --app-dir apps/api --reload
 ```
 

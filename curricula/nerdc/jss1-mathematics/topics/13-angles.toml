@@ -1,0 +1,233 @@
+[topic]
+id = "jss1_angles"
+name = "Angles and lines"
+subject = "jss1_mathematics"
+description = "Kinds of angle, angle facts, and parallel and perpendicular lines."
+alignment = "JSS1 · Mensuration and Geometry · Angles; parallel and perpendicular lines"
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss1_angle_types"
+name = "Kinds of angle"
+description = "Name angles as acute, right, obtuse, straight or reflex from their size."
+prerequisites = []
+
+[[concepts.lessons]]
+title = "Measuring a turn"
+body = """
+An angle measures an amount of turn between two lines that meet at a point. We
+measure angles in degrees (°), using a protractor. A full turn is 360°.
+
+Angles are named by their size:
+
+- Acute: less than 90°.
+- Right angle: exactly 90°, a quarter turn. It is marked with a small square.
+- Obtuse: more than 90° but less than 180°.
+- Straight angle: exactly 180°, a half turn. It looks like a straight line.
+- Reflex: more than 180° but less than 360°.
+
+The corners of a page are right angles. The hands of a clock at 2 o'clock make
+an acute angle of 60°.
+"""
+
+[[concepts.examples]]
+title = "Naming angles"
+body = """
+Name each angle: 35°, 90°, 140° and 250°.
+
+1. 35° is less than 90°: acute.
+2. 90° exactly: right angle.
+3. 140° is between 90° and 180°: obtuse.
+4. 250° is between 180° and 360°: reflex.
+"""
+
+[[concepts.examples]]
+title = "Angles on a clock face"
+body = """
+What angle do the hands of a clock make at 4 o'clock, and what kind is it?
+
+1. The 12 numbers split a full turn of 360° into 12 equal parts: 360° ÷ 12 = 30°
+   per hour mark.
+2. From 12 to 4 is 4 hour marks: 4 × 30° = 120°.
+3. 120° is between 90° and 180°.
+
+Answer: 120°, an obtuse angle.
+"""
+
+[[concepts.questions]]
+prompt = "What kind of angle measures 172°?"
+type = "multiple_choice"
+options = ["Acute", "Obtuse", "Straight", "Reflex"]
+answer = "Obtuse"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "What kind of angle measures 305°?"
+type = "multiple_choice"
+options = ["Acute", "Obtuse", "Straight", "Reflex"]
+answer = "Reflex"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "How many degrees are there in a quarter turn?"
+type = "short_answer"
+answer = "90"
+check = "360 / 4"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "What is the smaller angle between the hands of a clock at 5 o'clock, in degrees?"
+type = "short_answer"
+answer = "150"
+check = "5 * 30"
+difficulty = 0.6
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss1_angle_facts"
+name = "Angles on a line, at a point and vertically opposite"
+description = "Use angle facts to find missing angles."
+prerequisites = ["jss1_angle_types", "jss1_one_step_equations"]
+
+[[concepts.lessons]]
+title = "Three facts that find missing angles"
+body = """
+Three facts let you find many missing angles without a protractor.
+
+1. Angles on a straight line add up to 180°.
+2. Angles around a point add up to 360°.
+3. When two straight lines cross, the angles opposite each other are equal.
+   These are called vertically opposite angles.
+
+Two angles that add up to 90° are complementary. Two that add up to 180° are
+supplementary.
+
+When an angle is given as an expression, such as 2x, write an equation from the
+angle fact and solve it.
+"""
+
+[[concepts.examples]]
+title = "Angles on a straight line"
+body = """
+Two angles sit side by side on a straight line. One is 118°. Find the other.
+
+1. Angles on a straight line add up to 180°.
+2. 180° - 118° = 62°.
+
+Answer: 62°.
+"""
+
+[[concepts.examples]]
+title = "Angles at a point with an unknown"
+body = """
+Three angles meet at a point: 90°, 3x and 2x. Find x.
+
+1. Angles at a point add up to 360°: 90 + 3x + 2x = 360.
+2. 5x = 270, so x = 54.
+
+Answer: x = 54°, so the angles are 90°, 162° and 108°.
+"""
+
+[[concepts.questions]]
+prompt = "Two angles on a straight line are 47° and a°. What is a, in degrees?"
+type = "short_answer"
+answer = "133"
+check = "180 - 47"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Two straight lines cross. One of the angles is 74°. What is the angle vertically opposite it, in degrees?"
+type = "short_answer"
+answer = "74"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Four angles meet at a point: 85°, 110°, 95° and b°. What is b, in degrees?"
+type = "short_answer"
+answer = "70"
+check = "360 - 85 - 110 - 95"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Angles of 2x° and (x + 30)° lie on a straight line. What is x?"
+type = "short_answer"
+answer = "50"
+check = "(180 - 30) / 3"
+difficulty = 0.7
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss1_parallel_perpendicular"
+name = "Parallel and perpendicular lines"
+description = "Recognise parallel and perpendicular lines in shapes and everyday objects."
+prerequisites = ["jss1_angle_types"]
+
+[[concepts.lessons]]
+title = "Never meeting, and meeting square"
+body = """
+Parallel lines run in the same direction and stay the same distance apart, so
+they never meet, however far they are extended. Railway lines and the opposite
+edges of a ruler are parallel. Matching arrows (>) mark parallel lines in a
+diagram.
+
+Perpendicular lines meet at a right angle (90°). The edge of a wall meets the
+floor perpendicularly, and so do the sides at each corner of a rectangle.
+
+In a rectangle, opposite sides are parallel and neighbouring sides are
+perpendicular. In a square, the same is true, and the two diagonals are also
+perpendicular to each other.
+
+In class you will also construct these lines with a ruler, a pair of compasses
+and a set square. Practise that on paper, because it cannot be marked here.
+"""
+
+[[concepts.examples]]
+title = "Lines in a capital letter"
+body = """
+In the capital letter H, which lines are parallel and which are perpendicular?
+
+1. The two upright strokes run in the same direction and never meet: they are
+   parallel.
+2. The cross-bar meets each upright at a right angle: it is perpendicular to
+   both.
+"""
+
+[[concepts.examples]]
+title = "Using a right angle"
+body = """
+Line AB is perpendicular to line CD. They cross at O. What is the angle AOC?
+
+1. Perpendicular lines meet at 90°.
+2. So every angle formed where they cross is 90°.
+
+Answer: angle AOC = 90°.
+"""
+
+[[concepts.questions]]
+prompt = "True or false: parallel lines meet if you extend them far enough."
+type = "true_false"
+answer = "False"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "Perpendicular lines meet at an angle of how many degrees?"
+type = "short_answer"
+answer = "90"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "In a rectangle ABCD, which side is parallel to side AB?"
+type = "multiple_choice"
+options = ["BC", "CD", "DA", "AC"]
+answer = "CD"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Which shape always has two pairs of parallel sides and perpendicular diagonals, but need not have right angles?"
+type = "multiple_choice"
+options = ["Rhombus", "Rectangle", "Trapezium", "Kite"]
+answer = "Rhombus"
+difficulty = 0.8

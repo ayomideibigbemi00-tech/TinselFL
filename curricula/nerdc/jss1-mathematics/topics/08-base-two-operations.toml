@@ -1,0 +1,176 @@
+[topic]
+id = "jss1_base_two_operations"
+name = "Operations in base two"
+subject = "jss1_mathematics"
+description = "Adding, subtracting and multiplying binary numbers."
+alignment = "JSS1 · Basic Operations · Addition, subtraction and multiplication in base two"
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss1_base_two_add_subtract"
+name = "Adding and subtracting in base two"
+description = "Add and subtract binary numbers in columns, carrying and borrowing in twos."
+prerequisites = ["jss1_base_two_to_base_ten"]
+
+[[concepts.lessons]]
+title = "Carrying and borrowing in twos"
+body = """
+Add binary numbers in columns from the right, just as in base ten, but remember
+that 2 is written 10 in base two.
+
+    0 + 0 = 0
+    0 + 1 = 1
+    1 + 1 = 10   (write 0, carry 1)
+    1 + 1 + 1 = 11   (write 1, carry 1)
+
+To subtract, work from the right. When you need to take 1 from 0, borrow from
+the next column to the left. The borrowed 1 is worth 2 in this column, so 10 - 1
+= 1.
+
+Check any answer by changing everything to base ten.
+"""
+
+[[concepts.examples]]
+title = "Adding with carries"
+body = """
+Work out 1011 + 111 in base two.
+
+        1 0 1 1
+      +   1 1 1
+      ---------
+      1 0 0 1 0
+
+1. Ones column: 1 + 1 = 10. Write 0, carry 1.
+2. Twos column: 1 + 1 + 1 (carry) = 11. Write 1, carry 1.
+3. Fours column: 0 + 1 + 1 (carry) = 10. Write 0, carry 1.
+4. Eights column: 1 + 1 (carry) = 10. Write 0, carry 1 into a new column.
+
+Answer: 10010 (base 2). Check: 11 + 7 = 18, and 10010 (base 2) = 16 + 2 = 18.
+"""
+
+[[concepts.examples]]
+title = "Subtracting with a borrow"
+body = """
+Work out 1100 - 101 in base two.
+
+        1 1 0 0
+      -   1 0 1
+      ---------
+          1 1 1
+
+1. Ones column: 0 - 1 needs a borrow. The twos column is 0, so borrow from the
+   fours column: the fours become 0, the twos become 1, and the ones become 10.
+   10 - 1 = 1.
+2. Twos column: 1 - 0 = 1.
+3. Fours column: 0 - 1 needs a borrow from the eights: the eights become 0, and
+   10 - 1 = 1.
+4. Eights column: 0.
+
+Answer: 111 (base 2). Check: 12 - 5 = 7.
+"""
+
+[[concepts.questions]]
+prompt = "Work out 101 + 11 in base two. Type the digits only."
+type = "short_answer"
+answer = "1000"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Work out 1101 + 1011 in base two. Type the digits only."
+type = "short_answer"
+answer = "11000"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Work out 1010 - 11 in base two. Type the digits only."
+type = "short_answer"
+answer = "111"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "What is 10000 - 1 in base two?"
+type = "multiple_choice"
+options = ["1111", "9999", "11111", "10001"]
+answer = "1111"
+difficulty = 0.6
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss1_base_two_multiply"
+name = "Multiplying in base two"
+description = "Multiply binary numbers using long multiplication."
+prerequisites = ["jss1_base_two_add_subtract"]
+
+[[concepts.lessons]]
+title = "Long multiplication with only 0 and 1"
+body = """
+Binary multiplication is long multiplication where every step is easy:
+
+    0 × 0 = 0,  0 × 1 = 0,  1 × 1 = 1.
+
+Multiply the top number by each digit of the bottom number, starting from the
+right. A 1 copies the top number. A 0 gives a row of zeros. Shift each new row
+one place to the left, then add all the rows in base two.
+
+Multiplying by 10 (base 2) shifts a number one place left and puts a 0 on the
+end, just as multiplying by 10 does in base ten. It doubles the number.
+"""
+
+[[concepts.examples]]
+title = "A two-digit multiplier"
+body = """
+Work out 101 × 11 in base two.
+
+          1 0 1
+        ×   1 1
+        -------
+          1 0 1     (101 × 1)
+        1 0 1 0     (101 × 1, shifted one place left)
+        -------
+        1 1 1 1
+
+Answer: 1111 (base 2). Check: 5 × 3 = 15, and 1111 (base 2) = 8 + 4 + 2 + 1 = 15.
+"""
+
+[[concepts.examples]]
+title = "A multiplier with a zero"
+body = """
+Work out 111 × 101 in base two.
+
+            1 1 1
+          × 1 0 1
+          -------
+            1 1 1     (111 × 1)
+          0 0 0 0     (111 × 0, shifted)
+        1 1 1 0 0     (111 × 1, shifted twice)
+        ---------
+        1 0 0 0 1 1
+
+Answer: 100011 (base 2). Check: 7 × 5 = 35 = 32 + 2 + 1.
+"""
+
+[[concepts.questions]]
+prompt = "Work out 11 × 11 in base two. Type the digits only."
+type = "short_answer"
+answer = "1001"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Work out 1011 × 10 in base two. Type the digits only."
+type = "short_answer"
+answer = "10110"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Work out 110 × 101 in base two. Type the digits only."
+type = "short_answer"
+answer = "11110"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "True or false: in base two, 111 × 111 = 110001."
+type = "true_false"
+answer = "True"
+difficulty = 0.7

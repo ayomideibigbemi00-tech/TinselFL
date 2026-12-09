@@ -1,0 +1,158 @@
+[topic]
+id = "jss1_solid_shapes"
+name = "Three-dimensional shapes"
+subject = "jss1_mathematics"
+description = "Properties of cubes and cuboids, and their volume."
+alignment = "JSS1 · Mensuration and Geometry · Three-dimensional figures"
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss1_cubes_cuboids"
+name = "Faces, edges and vertices"
+description = "Describe cubes, cuboids and other solids by their faces, edges and vertices."
+prerequisites = []
+
+[[concepts.lessons]]
+title = "Describing a solid"
+body = """
+A solid (three-dimensional) shape has length, width and height. We describe it
+by counting three things:
+
+- Faces: the flat surfaces.
+- Edges: the lines where two faces meet.
+- Vertices: the corners, where edges meet. One is a vertex.
+
+A cuboid is shaped like a box or a brick. It has 6 rectangular faces, 12 edges
+and 8 vertices. Opposite faces are the same size.
+
+A cube is a special cuboid whose faces are all equal squares. It also has 6
+faces, 12 edges and 8 vertices.
+
+Other common solids include the cylinder (like a tin of tomatoes), the cone, the
+sphere (like a ball), the triangular prism and the pyramid.
+"""
+
+[[concepts.examples]]
+title = "A square-based pyramid"
+body = """
+How many faces, edges and vertices does a square-based pyramid have?
+
+1. Faces: 1 square base + 4 triangles = 5.
+2. Edges: 4 round the base + 4 rising to the top = 8.
+3. Vertices: 4 at the base + 1 at the top = 5.
+
+Answer: 5 faces, 8 edges, 5 vertices.
+"""
+
+[[concepts.examples]]
+title = "Total edge length of a box"
+body = """
+A cuboid measures 5 cm by 3 cm by 2 cm. A wire frame is made along all of its
+edges. How much wire is needed?
+
+1. A cuboid has 12 edges: 4 of each length.
+2. Total = 4 × 5 + 4 × 3 + 4 × 2 = 20 + 12 + 8 = 40.
+
+Answer: 40 cm of wire.
+"""
+
+[[concepts.questions]]
+prompt = "How many edges does a cube have?"
+type = "short_answer"
+answer = "12"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "How many vertices does a cuboid have?"
+type = "short_answer"
+answer = "8"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "Which solid has 5 faces, 9 edges and 6 vertices?"
+type = "multiple_choice"
+options = ["Cube", "Square-based pyramid", "Triangular prism", "Cylinder"]
+answer = "Triangular prism"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "True or false: every cube is a cuboid."
+type = "true_false"
+answer = "True"
+difficulty = 0.4
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss1_volume_cuboid"
+name = "Volume of cubes and cuboids"
+description = "Find the volume of cubes and cuboids, and use litres for capacity."
+prerequisites = ["jss1_cubes_cuboids", "jss1_area_rectangles"]
+
+[[concepts.lessons]]
+title = "Layers of cubes"
+body = """
+Volume is the amount of space a solid takes up. It is measured in cubic units:
+cm³, m³ and so on. 1 cm³ is the space taken by a cube 1 cm on each side.
+
+A cuboid 4 cm long, 3 cm wide and 2 cm high holds 2 layers, each of 4 × 3 = 12
+unit cubes, so 24 cm³ in all.
+
+- Volume of a cuboid = length × width × height.
+- Volume of a cube = side × side × side = s³.
+
+Capacity is how much a container holds. 1 litre = 1,000 cm³, so a tank of
+volume 60,000 cm³ holds 60 litres. 1 m³ = 1,000 litres.
+"""
+
+[[concepts.examples]]
+title = "Volume of a box"
+body = """
+Find the volume of a box 12 cm long, 8 cm wide and 5 cm high.
+
+1. Volume = l × w × h = 12 × 8 × 5.
+2. 12 × 8 = 96, and 96 × 5 = 480.
+
+Answer: 480 cm³.
+"""
+
+[[concepts.examples]]
+title = "How much water?"
+body = """
+A water tank is a cuboid 2 m long, 1.5 m wide and 1 m high. How many litres does
+it hold when full?
+
+1. Volume = 2 × 1.5 × 1 = 3 m³.
+2. 1 m³ = 1,000 litres, so 3 m³ = 3,000 litres.
+
+Answer: 3,000 litres.
+"""
+
+[[concepts.questions]]
+prompt = "What is the volume of a cube of side 4 cm? Give the number of cm³ only."
+type = "short_answer"
+answer = "64"
+check = "4**3"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "A cuboid is 10 cm by 6 cm by 3 cm. What is its volume in cm³?"
+type = "short_answer"
+answer = "180"
+check = "10 * 6 * 3"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "A cuboid has volume 240 cm³. Its length is 10 cm and width is 6 cm. What is its height in cm?"
+type = "short_answer"
+answer = "4"
+check = "240 / (10 * 6)"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "A fish tank measures 50 cm by 30 cm by 40 cm. How many litres does it hold when full?"
+type = "short_answer"
+answer = "60"
+check = "50 * 30 * 40 / 1000"
+difficulty = 0.7

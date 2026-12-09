@@ -35,12 +35,12 @@ title = "Listing factors in pairs"
 body = """
 List all the factors of 36.
 
-1. 1 x 36 = 36, so 1 and 36 are factors.
-2. 2 x 18 = 36, so 2 and 18 are factors.
-3. 3 x 12 = 36, so 3 and 12 are factors.
-4. 4 x 9 = 36, so 4 and 9 are factors.
+1. 1 × 36 = 36, so 1 and 36 are factors.
+2. 2 × 18 = 36, so 2 and 18 are factors.
+3. 3 × 12 = 36, so 3 and 12 are factors.
+4. 4 × 9 = 36, so 4 and 9 are factors.
 5. 5 does not divide 36 exactly.
-6. 6 x 6 = 36, so 6 is a factor. The next test, 7, is already past 6, so stop.
+6. 6 × 6 = 36, so 6 is a factor. The next test, 7, is already past 6, so stop.
 
 Answer: 1, 2, 3, 4, 6, 9, 12, 18, 36.
 """
@@ -50,8 +50,8 @@ title = "Is it a multiple?"
 body = """
 Is 91 a multiple of 7?
 
-1. Divide: 91 / 7 = 13, with no remainder.
-2. So 91 = 7 x 13.
+1. Divide: 91 ÷ 7 = 13, with no remainder.
+2. So 91 = 7 × 13.
 
 Answer: yes, 91 is the 13th multiple of 7.
 """
@@ -102,7 +102,7 @@ there is only one way to do it apart from the order. This is its prime
 factorisation.
 
 To find it, keep dividing by the smallest prime that goes in exactly, until you
-reach 1. Index notation keeps the answer short: 2 x 2 x 2 is written 2^3.
+reach 1. Index notation keeps the answer short: 2 × 2 × 2 is written 2^3.
 """
 
 [[concepts.examples]]
@@ -110,16 +110,16 @@ title = "Repeated division"
 body = """
 Write 360 as a product of prime factors.
 
-1. 360 / 2 = 180
-2. 180 / 2 = 90
-3. 90 / 2 = 45
-4. 45 / 3 = 15
-5. 15 / 3 = 5
-6. 5 / 5 = 1
+1. 360 ÷ 2 = 180
+2. 180 ÷ 2 = 90
+3. 90 ÷ 2 = 45
+4. 45 ÷ 3 = 15
+5. 15 ÷ 3 = 5
+6. 5 ÷ 5 = 1
 
 The primes used are 2, 2, 2, 3, 3 and 5.
 
-Answer: 360 = 2^3 x 3^2 x 5.
+Answer: 360 = 2^3 × 3^2 × 5.
 """
 
 [[concepts.examples]]
@@ -129,7 +129,7 @@ Is 91 prime?
 
 1. Try the small primes in turn: 2 does not divide 91, 3 does not (9 + 1 = 10 is
    not a multiple of 3), and 5 does not.
-2. 7 does: 91 = 7 x 13.
+2. 7 does: 91 = 7 × 13.
 
 Answer: no. 91 has factors other than 1 and itself.
 """
@@ -150,8 +150,8 @@ difficulty = 0.3
 [[concepts.questions]]
 prompt = "Which is the prime factorisation of 72?"
 type = "multiple_choice"
-options = ["2^3 x 3^2", "2^2 x 3^3", "2^3 x 9", "8 x 9"]
-answer = "2^3 x 3^2"
+options = ["2^3 × 3^2", "2^2 × 3^3", "2^3 × 9", "8 × 9"]
+answer = "2^3 × 3^2"
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -190,10 +190,10 @@ title = "HCF by prime factors"
 body = """
 Find the HCF of 84 and 120.
 
-1. 84 = 2^2 x 3 x 7
-2. 120 = 2^3 x 3 x 5
+1. 84 = 2^2 × 3 × 7
+2. 120 = 2^3 × 3 × 5
 3. Shared primes: 2 and 3. Smaller power of 2 is 2^2; smaller power of 3 is 3.
-4. HCF = 2^2 x 3 = 12.
+4. HCF = 2^2 × 3 = 12.
 
 Answer: 12.
 """
@@ -206,8 +206,8 @@ bag holds the same number of fruit of one kind only, and every bag is as large
 as possible. How many fruit go in each bag?
 
 1. The bag size must divide both 48 and 60, as large as possible: the HCF.
-2. 48 = 2^4 x 3 and 60 = 2^2 x 3 x 5.
-3. HCF = 2^2 x 3 = 12.
+2. 48 = 2^4 × 3 and 60 = 2^2 × 3 × 5.
+3. HCF = 2^2 × 3 = 12.
 
 Answer: 12 fruit in each bag (4 bags of oranges and 5 bags of mangoes).
 """
@@ -265,11 +265,11 @@ title = "LCM by prime factors"
 body = """
 Find the LCM of 12 and 18.
 
-1. 12 = 2^2 x 3
-2. 18 = 2 x 3^2
+1. 12 = 2^2 × 3
+2. 18 = 2 × 3^2
 3. Every prime that appears: 2 and 3. Larger power of 2 is 2^2; larger power of
    3 is 3^2.
-4. LCM = 2^2 x 3^2 = 36.
+4. LCM = 2^2 × 3^2 = 36.
 
 Answer: 36.
 """

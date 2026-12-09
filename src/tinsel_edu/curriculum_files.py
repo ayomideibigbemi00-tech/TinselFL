@@ -237,6 +237,13 @@ def _load_topic_file(
                     f"{concept_where}: question {number} needs a text answer"
                 )
 
+            options = tuple(entry.get("options", ()))
+
+            if len(options) != len(set(options)):
+                raise CurriculumFileError(
+                    f"{concept_where}: question {number} repeats an option"
+                )
+
             questions.append(
                 Question(
                     question_id=question_id,
@@ -244,7 +251,7 @@ def _load_topic_file(
                     prompt=_text(entry, "prompt", concept_where),
                     difficulty=float(difficulty),
                     question_type=question_type,
-                    options=tuple(entry.get("options", ())),
+                    options=options,
                     correct_answer=answer,
                 )
             )

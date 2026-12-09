@@ -50,7 +50,11 @@ learning content, content completions, responses, and interactions.
 are always returned before its worked examples, so a lesson is followed by
 examples of the same concept. `python -m tinsel_edu.seed` loads a demo curriculum
 (simulated data standing in for a school's uploaded curriculum) into an empty
-database.
+database. With `--curriculum <dir>` it loads a curriculum bundle from TOML data
+files instead (`tinsel_edu.curriculum_files`, format in `curricula/README.md`).
+The loader rejects duplicate IDs, unknown references, prerequisite cycles,
+concepts without a lesson, worked example or question, and numeric answers that
+do not match their `check` expression.
 
 A learner response and its corresponding learning interaction are saved in one
 transaction. If either write fails, both writes roll back.

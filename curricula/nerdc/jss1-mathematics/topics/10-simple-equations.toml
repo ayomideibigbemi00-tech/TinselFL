@@ -1,0 +1,250 @@
+[topic]
+id = "jss1_simple_equations"
+name = "Simple equations"
+subject = "jss1_mathematics"
+description = "Solving equations in one unknown and using them to solve problems."
+alignment = "JSS1 · Algebraic Processes · Simple equations"
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss1_one_step_equations"
+name = "One-step equations"
+description = "Solve equations that need a single inverse operation."
+prerequisites = ["jss1_algebraic_symbols", "jss1_add_subtract_integers"]
+
+[[concepts.lessons]]
+title = "Keeping the balance"
+body = """
+An equation says that two expressions are equal, such as x + 7 = 12. Solving it
+means finding the value of the letter that makes it true.
+
+Think of a balance. Whatever you do to one side, do the same to the other, and
+the two sides stay equal. To get the letter on its own, undo what has been done
+to it with the inverse operation:
+
+- + is undone by -, and - is undone by +.
+- × is undone by ÷, and ÷ is undone by ×.
+
+    x + 7 = 12   ->  subtract 7 from both sides  ->  x = 5
+    4y = 28      ->  divide both sides by 4       ->  y = 7
+
+Always check by putting your answer back into the equation: 5 + 7 = 12. ✓
+"""
+
+[[concepts.examples]]
+title = "Undoing a subtraction"
+body = """
+Solve n - 9 = 4.
+
+1. 9 has been subtracted from n, so add 9 to both sides.
+2. n - 9 + 9 = 4 + 9, so n = 13.
+
+Check: 13 - 9 = 4. ✓
+
+Answer: n = 13.
+"""
+
+[[concepts.examples]]
+title = "Undoing a division"
+body = """
+Solve k/5 = 6.
+
+1. k has been divided by 5, so multiply both sides by 5.
+2. k = 6 × 5 = 30.
+
+Check: 30 ÷ 5 = 6. ✓
+
+Answer: k = 30.
+"""
+
+[[concepts.questions]]
+prompt = "Solve x + 15 = 32. Give the value of x."
+type = "short_answer"
+answer = "17"
+check = "32 - 15"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "Solve 9m = 72. Give the value of m."
+type = "short_answer"
+answer = "8"
+check = "72 / 9"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Solve y - 6 = -2. Give the value of y."
+type = "short_answer"
+answer = "4"
+check = "-2 + 6"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Solve p/3 = -7. Give the value of p."
+type = "short_answer"
+answer = "-21"
+check = "-7 * 3"
+difficulty = 0.5
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss1_two_step_equations"
+name = "Two-step equations"
+description = "Solve equations such as 3x + 5 = 20, including ones with the unknown on both sides."
+prerequisites = ["jss1_one_step_equations", "jss1_expanding_brackets"]
+
+[[concepts.lessons]]
+title = "Undo in reverse order"
+body = """
+In 3x + 5 = 20, two things have happened to x: it was multiplied by 3, then 5
+was added. To solve, undo them in reverse order:
+
+1. Subtract 5 from both sides: 3x = 15.
+2. Divide both sides by 3: x = 5.
+
+When the letter appears on both sides, first move all the letter terms to one
+side and all the plain numbers to the other. Then collect like terms and finish
+as before.
+
+    5x - 4 = 2x + 11
+    5x - 2x = 11 + 4     (subtract 2x, add 4 on both sides)
+    3x = 15
+    x = 5
+
+If there are brackets, expand them first.
+"""
+
+[[concepts.examples]]
+title = "Two steps"
+body = """
+Solve 4a - 7 = 21.
+
+1. Add 7 to both sides: 4a = 28.
+2. Divide both sides by 4: a = 7.
+
+Check: 4 × 7 - 7 = 28 - 7 = 21. ✓
+
+Answer: a = 7.
+"""
+
+[[concepts.examples]]
+title = "Letters on both sides"
+body = """
+Solve 7y + 3 = 3y + 23.
+
+1. Subtract 3y from both sides: 4y + 3 = 23.
+2. Subtract 3 from both sides: 4y = 20.
+3. Divide by 4: y = 5.
+
+Check: 7(5) + 3 = 38 and 3(5) + 23 = 38. ✓
+
+Answer: y = 5.
+"""
+
+[[concepts.questions]]
+prompt = "Solve 2x + 9 = 25. Give the value of x."
+type = "short_answer"
+answer = "8"
+check = "(25 - 9) / 2"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Solve 5n - 8 = 17. Give the value of n."
+type = "short_answer"
+answer = "5"
+check = "(17 + 8) / 5"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Solve 6m - 5 = 2m + 15. Give the value of m."
+type = "short_answer"
+answer = "5"
+check = "(15 + 5) / (6 - 2)"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "Solve 3(x + 4) = 27. Give the value of x."
+type = "short_answer"
+answer = "5"
+check = "27 / 3 - 4"
+difficulty = 0.6
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss1_equation_word_problems"
+name = "Solving problems with equations"
+description = "Turn a word problem into an equation, solve it and answer the question."
+prerequisites = ["jss1_two_step_equations"]
+
+[[concepts.lessons]]
+title = "From story to equation"
+body = """
+Many problems can be solved by writing an equation.
+
+1. Choose a letter for the unknown number, and say what it stands for.
+2. Write the other amounts in terms of that letter.
+3. Use the facts in the question to write an equation.
+4. Solve the equation.
+5. Answer the question in words, with units, and check it against the story.
+
+For example: "I think of a number, double it and add 7. The result is 31." Let
+the number be n. Then 2n + 7 = 31, so 2n = 24 and n = 12.
+"""
+
+[[concepts.examples]]
+title = "Sharing money"
+body = """
+Chidi and Ngozi share ₦5,000. Ngozi gets ₦800 more than Chidi. How much does
+Chidi get?
+
+1. Let Chidi's share be c naira. Then Ngozi's share is c + 800.
+2. Together: c + (c + 800) = 5,000.
+3. 2c + 800 = 5,000, so 2c = 4,200 and c = 2,100.
+
+Check: 2,100 + 2,900 = 5,000. ✓
+
+Answer: Chidi gets ₦2,100.
+"""
+
+[[concepts.examples]]
+title = "Perimeter of a field"
+body = """
+A rectangular farm plot is 6 m longer than it is wide. Its perimeter is 52 m.
+Find its width.
+
+1. Let the width be w m. The length is w + 6 m.
+2. Perimeter = 2 × length + 2 × width: 2(w + 6) + 2w = 52.
+3. 2w + 12 + 2w = 52, so 4w = 40 and w = 10.
+
+Answer: the width is 10 m (and the length is 16 m).
+"""
+
+[[concepts.questions]]
+prompt = "I think of a number, multiply it by 4 and subtract 5. The answer is 31. What is the number?"
+type = "short_answer"
+answer = "9"
+check = "(31 + 5) / 4"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "The sum of three consecutive whole numbers is 72. What is the smallest of them?"
+type = "short_answer"
+answer = "23"
+check = "(72 - 3) / 3"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "A pen costs ₦150 more than a pencil. Two pens and three pencils cost ₦1,050. How much does a pencil cost? Give the number of naira only."
+type = "short_answer"
+answer = "150"
+check = "(1050 - 2 * 150) / 5"
+difficulty = 0.7
+
+[[concepts.questions]]
+prompt = "Musa is m years old. His mother is three times his age, and in total their ages add up to 48. Which equation fits?"
+type = "multiple_choice"
+options = ["m + 3 = 48", "3m = 48", "m + 3m = 48", "m × 3m = 48"]
+answer = "m + 3m = 48"
+difficulty = 0.5

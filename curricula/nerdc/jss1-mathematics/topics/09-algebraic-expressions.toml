@@ -1,0 +1,315 @@
+[topic]
+id = "jss1_algebraic_expressions"
+name = "Algebraic expressions"
+subject = "jss1_mathematics"
+description = "Using letters for numbers, substituting values and simplifying expressions."
+alignment = "JSS1 · Algebraic Processes · Use of symbols and simplification of algebraic expressions"
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss1_algebraic_symbols"
+name = "Letters for numbers"
+description = "Write expressions from word statements using letters for unknown numbers."
+prerequisites = []
+
+[[concepts.lessons]]
+title = "Writing maths without knowing the number"
+body = """
+In algebra, a letter stands for a number we do not know yet, or a number that
+can change. If a pen costs p naira, then 5 pens cost 5p naira.
+
+Some conventions:
+
+- 5p means 5 × p. We leave out the × sign between a number and a letter.
+- ab means a × b.
+- p/4 means p ÷ 4.
+- The number goes in front: write 3n, not n3.
+
+An expression is a collection of terms joined by + or -, such as 4n + 7. It has
+no equals sign.
+
+Turning words into an expression:
+- "7 more than n" is n + 7.
+- "5 less than n" is n - 5.
+- "twice n" is 2n.
+- "n shared equally among 3" is n/3.
+"""
+
+[[concepts.examples]]
+title = "From words to an expression"
+body = """
+Tunde has t mangoes. Kemi has 4 more than three times as many as Tunde. Write an
+expression for Kemi's mangoes.
+
+1. Three times as many as Tunde: 3t.
+2. 4 more than that: 3t + 4.
+
+Answer: 3t + 4.
+"""
+
+[[concepts.examples]]
+title = "Cost of a purchase"
+body = """
+Exercise books cost b naira each and biros cost c naira each. Write an
+expression for the cost of 6 exercise books and 2 biros.
+
+1. 6 books cost 6 × b = 6b.
+2. 2 biros cost 2 × c = 2c.
+3. Add the two amounts.
+
+Answer: 6b + 2c naira.
+"""
+
+[[concepts.questions]]
+prompt = "Which expression means '8 less than y'?"
+type = "multiple_choice"
+options = ["8 - y", "y - 8", "8y", "y/8"]
+answer = "y - 8"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "A bus has n rows of 4 seats. Which expression gives the number of seats?"
+type = "multiple_choice"
+options = ["n + 4", "4n", "n/4", "4 - n"]
+answer = "4n"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "Which expression means 'twice k, then add 9'?"
+type = "multiple_choice"
+options = ["2(k + 9)", "2k + 9", "k + 2 + 9", "9k + 2"]
+answer = "2k + 9"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "True or false: 'm shared equally among 5 people' can be written m/5."
+type = "true_false"
+answer = "True"
+difficulty = 0.3
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss1_substitution"
+name = "Substituting values"
+description = "Find the value of an expression when the letters are given numbers."
+prerequisites = ["jss1_algebraic_symbols", "jss1_add_subtract_integers"]
+
+[[concepts.lessons]]
+title = "Putting numbers in for letters"
+body = """
+To evaluate an expression, replace each letter with its value and then
+calculate. Put brackets around each value as you substitute, especially
+negative ones, so signs do not go astray.
+
+Follow the order of operations: brackets first, then powers, then × and ÷ from
+left to right, then + and - from left to right.
+
+If a = 3 and b = -2:
+
+    4a + b = 4(3) + (-2) = 12 - 2 = 10
+    a² = 3 × 3 = 9
+"""
+
+[[concepts.examples]]
+title = "A two-letter expression"
+body = """
+Find the value of 5x - 2y when x = 4 and y = 3.
+
+1. Substitute: 5(4) - 2(3).
+2. Multiply first: 20 - 6.
+3. Subtract: 14.
+
+Answer: 14.
+"""
+
+[[concepts.examples]]
+title = "Using a negative value"
+body = """
+Find the value of 3m + 10 when m = -5.
+
+1. Substitute with brackets: 3(-5) + 10.
+2. 3 × (-5) = -15.
+3. -15 + 10 = -5.
+
+Answer: -5.
+"""
+
+[[concepts.questions]]
+prompt = "Find 7p + 3 when p = 6."
+type = "short_answer"
+answer = "45"
+check = "7 * 6 + 3"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "Find 4a - 3b when a = 5 and b = 2."
+type = "short_answer"
+answer = "14"
+check = "4 * 5 - 3 * 2"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Find 2n + 9 when n = -7."
+type = "short_answer"
+answer = "-5"
+check = "2 * (-7) + 9"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "A taxi charges ₦300 plus ₦150 for each kilometre, so the fare for k km is 300 + 150k naira. What is the fare for 12 km? Give the number of naira only."
+type = "short_answer"
+answer = "2100"
+check = "300 + 150 * 12"
+difficulty = 0.5
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss1_like_terms"
+name = "Collecting like terms"
+description = "Simplify expressions by adding and subtracting like terms."
+prerequisites = ["jss1_algebraic_symbols", "jss1_add_subtract_integers"]
+
+[[concepts.lessons]]
+title = "Only like terms combine"
+body = """
+Like terms have exactly the same letters, raised to the same powers. 4x and 9x
+are like terms. 4x and 4y are not. Neither are 3x and 3x².
+
+To simplify, add or subtract the numbers in front of like terms (their
+coefficients) and keep the letters. Unlike terms stay separate.
+
+    5a + 3b + 2a - b = (5a + 2a) + (3b - b) = 7a + 2b
+
+Each term takes the sign in front of it. It can help to underline like terms,
+together with their signs, before you collect them.
+"""
+
+[[concepts.examples]]
+title = "Two kinds of term"
+body = """
+Simplify 6m + 4n - 2m + 5n.
+
+1. The m terms: 6m - 2m = 4m.
+2. The n terms: 4n + 5n = 9n.
+
+Answer: 4m + 9n.
+"""
+
+[[concepts.examples]]
+title = "Watching the signs"
+body = """
+Simplify 3x - 7y - 8x + 2y.
+
+1. The x terms: 3x - 8x = -5x.
+2. The y terms: -7y + 2y = -5y.
+
+Answer: -5x - 5y.
+"""
+
+[[concepts.questions]]
+prompt = "Simplify 8k + 5k - 3k."
+type = "multiple_choice"
+options = ["10k", "16k", "10", "6k"]
+answer = "10k"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "Simplify 7a + 2b - 4a + 6b."
+type = "multiple_choice"
+options = ["3a + 8b", "11a + 8b", "3a - 4b", "11ab"]
+answer = "3a + 8b"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Simplify 2p - 9q - 5p + 4q."
+type = "multiple_choice"
+options = ["-3p - 5q", "3p - 5q", "-3p - 13q", "7p - 5q"]
+answer = "-3p - 5q"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "True or false: 4x + 3y simplifies to 7xy."
+type = "true_false"
+answer = "False"
+difficulty = 0.3
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss1_expanding_brackets"
+name = "Removing brackets"
+description = "Multiply out a bracket and simplify the result."
+prerequisites = ["jss1_like_terms"]
+
+[[concepts.lessons]]
+title = "Multiply everything inside"
+body = """
+A number or term in front of a bracket multiplies every term inside it:
+
+    3(x + 4) = 3 × x + 3 × 4 = 3x + 12
+
+A negative in front changes every sign inside:
+
+    -2(y - 5) = -2 × y + (-2) × (-5) = -2y + 10
+
+A minus sign alone in front of a bracket means -1:
+
+    -(a - 6) = -a + 6
+
+After removing the brackets, collect like terms.
+"""
+
+[[concepts.examples]]
+title = "Expand and simplify"
+body = """
+Simplify 4(2x + 3) + 5x.
+
+1. Expand: 4 × 2x + 4 × 3 = 8x + 12.
+2. Add 5x: 8x + 12 + 5x.
+3. Collect: 13x + 12.
+
+Answer: 13x + 12.
+"""
+
+[[concepts.examples]]
+title = "Subtracting a bracket"
+body = """
+Simplify 5(a + 2) - 3(a - 1).
+
+1. 5(a + 2) = 5a + 10.
+2. -3(a - 1) = -3a + 3. (A negative times a negative is positive.)
+3. 5a + 10 - 3a + 3 = 2a + 13.
+
+Answer: 2a + 13.
+"""
+
+[[concepts.questions]]
+prompt = "Expand 6(m - 2)."
+type = "multiple_choice"
+options = ["6m - 2", "6m - 12", "6m + 12", "m - 12"]
+answer = "6m - 12"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Expand -4(x - 3)."
+type = "multiple_choice"
+options = ["-4x - 12", "-4x + 12", "4x - 12", "-4x - 3"]
+answer = "-4x + 12"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Simplify 2(3y + 1) + 4(y - 2)."
+type = "multiple_choice"
+options = ["10y - 6", "10y + 6", "7y - 1", "10y - 10"]
+answer = "10y - 6"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "Simplify 7(n + 1) - 2(n + 5)."
+type = "multiple_choice"
+options = ["5n - 3", "5n + 17", "5n - 9", "9n - 3"]
+answer = "5n - 3"
+difficulty = 0.7

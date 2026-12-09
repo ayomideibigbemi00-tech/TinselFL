@@ -316,3 +316,14 @@ def test_bundled_curriculum_seeds_an_empty_institution(
 
     assert summary.counts["concepts"] == len(loaded.curriculum.concepts)
     assert summary.counts["questions"] == len(loaded.curriculum.questions)
+
+
+def test_rejects_repeated_multiple_choice_options(tmp_path: Path) -> None:
+    question = (
+        '[[concepts.questions]]\nprompt = "Pick one."\ntype = "multiple_choice"\n'
+        'options = ["4", "4", "5"]\nanswer = "4"\ndifficulty = 0.4\n'
+    )
+    directory = write_curriculum(tmp_path, concept_block("a", question=question))
+
+    with pytest.raises(CurriculumFileError, match="repeats an option"):
+        load_curriculum(directory)
