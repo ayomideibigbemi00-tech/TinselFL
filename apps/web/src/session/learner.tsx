@@ -8,11 +8,41 @@ import {
   type ReactNode,
 } from "react";
 
-import { createApi, type Api } from "../api/client";
+import { ApiError, createApi, type Api } from "../api/client";
 import type { Me, Membership } from "../api/types";
+import type { AuthMode } from "../config";
 import { useSession } from "./session";
 
 export const INDEPENDENT = "tinsel_independent";
+
+interface LoadError {
+  message: string;
+  status: number | null;
+}
+
+/**
+ * Explain a 401 from /me. The usual local cause is the web app and the API
+ * running in different sign-in modes, which leaves a signed-in learner with no
+ * way forward unless we say so and offer a way out.
+ */
+export function signInHint(mode: AuthMode, detail: string): string {
+  if (mode === "development" && !detail.includes("X-Tinsel-Dev-User")) {
+    return (
+      "This web app uses developer sign-in, but the server expects Clerk sign-in. " +
+      "Set VITE_CLERK_PUBLISHABLE_KEY in apps/web/.env.local, remove " +
+      "VITE_AUTH_MODE=development, restart npm run dev, then sign out here."
+    );
+  }
+
+  if (mode === "clerk" && detail.includes("X-Tinsel-Dev-User")) {
+    return (
+      "This web app uses Clerk sign-in, but the server is in developer mode. " +
+      "Restart the API with TINSEL_AUTH_MODE=clerk and TINSEL_CLERK_ISSUER set."
+    );
+  }
+
+  return `${detail}. Sign out and sign in again.`;
+}
 const INSTITUTION_KEY = "tinsel.institution";
 
 /** The signed-in learner, the API client, and the institution they act for. */
@@ -50,7 +80,7 @@ export function LearnerProvider({
     () => localStorage.getItem(INSTITUTION_KEY) ?? INDEPENDENT,
   );
   const [me, setMe] = useState<Me | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<LoadError | null>(null);
 
   const api = useMemo(
     () => apiFactory(session.authHeaders, () => institutionId),
@@ -67,7 +97,10 @@ export function LearnerProvider({
       setMe(await accountApi.me());
       setError(null);
     } catch (exc) {
-      setError(exc instanceof Error ? exc.message : "Could not reach Tinsel");
+      setError({
+        message: exc instanceof Error ? exc.message : "Could not reach Tinsel",
+        status: exc instanceof ApiError ? exc.status : null,
+      });
     }
   }, [accountApi]);
 
@@ -110,13 +143,22 @@ export function LearnerProvider({
   }, []);
 
   if (error) {
+    const rejected = error.status === 401;
+
     return (
       <div className="page-message" role="alert">
-        <h1>We couldn't load your account</h1>
-        <p>{error}</p>
-        <button className="button" onClick={() => void refreshMe()}>
-          Try again
-        </button>
+        <h1>
+          {rejected ? "Tinsel didn't accept your sign-in" : "We couldn't load your account"}
+        </h1>
+        <p>{rejected ? signInHint(session.mode, error.message) : error.message}</p>
+        <div className="actions">
+          <button className="button" onClick={() => void refreshMe()}>
+            Try again
+          </button>
+          <button className="button button-secondary" onClick={session.signOut}>
+            Sign out
+          </button>
+        </div>
       </div>
     );
   }
