@@ -37,6 +37,30 @@ describe("App", () => {
     expect(calls.every((call) => call.headers["X-Tinsel-Dev-User"] === "ada")).toBe(true);
   });
 
+  it("explains a sign-in mode mismatch and lets the learner sign out", async () => {
+    localStorage.setItem("tinsel.devUser", "ada");
+    fakeFetch({
+      "GET /api/v1/me": () =>
+        new Response(JSON.stringify({ detail: "Sign in required" }), { status: 401 }),
+    });
+
+    render(
+      <DevelopmentSessionProvider>
+        <App />
+      </DevelopmentSessionProvider>,
+    );
+
+    expect(
+      await screen.findByRole("heading", { name: "Tinsel didn't accept your sign-in" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/server expects Clerk sign-in/)).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("button", { name: "Sign out" }));
+
+    expect(screen.getByRole("heading", { name: /infinite knowledge/i })).toBeInTheDocument();
+    expect(localStorage.getItem("tinsel.devUser")).toBeNull();
+  });
+
   it("shows the privacy notice without signing in, linked from sign-in", async () => {
     render(
       <DevelopmentSessionProvider>
