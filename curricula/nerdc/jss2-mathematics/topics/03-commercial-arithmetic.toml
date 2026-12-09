@@ -42,6 +42,7 @@ profit percentage.
 
 Answer: 25% profit.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Loss percentage"
@@ -53,6 +54,120 @@ A bicycle bought for ₦45,000 is sold for ₦36,000. Find the loss percentage.
 
 Answer: 20% loss.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Profit or loss"
+body = """
+A phone is bought for ₦22,500 and sold for ₦23,750. What is the profit, in naira?
+
+1. Selling price is more than cost price, so it is a profit.
+2. 23,750 - 22,500 = 1,250.
+
+Answer: ₦1,250
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Profit or loss"
+body = """
+A bag of rice is bought for ₦38,500 and sold for ₦43,500. What is the profit, in naira?
+
+1. Selling price is more than cost price, so it is a profit.
+2. 43,500 - 38,500 = 5,000.
+
+Answer: ₦5,000
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Profit and loss percentage"
+body = """
+A radio bought for ₦45,000 is sold for ₦51,750. What is the profit percentage? Give the number only.
+
+1. Profit: ₦6,750.
+2. Profit % = 6,750/45,000 × 100 = 15%.
+
+Answer: 15%
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Profit and loss percentage"
+body = """
+A bag of rice bought for ₦8,500 is sold for ₦7,225. What is the loss percentage? Give the number only.
+
+1. Loss: ₦1,275.
+2. Loss % = 1,275/8,500 × 100 = 15%.
+
+Answer: 15%
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Selling price from a percentage"
+body = """
+A bicycle bought for ₦41,500 is sold at a loss of 20%. What is the selling price, in naira?
+
+1. 20% of ₦41,500 = ₦8,300.
+2. Selling price = 41,500 - 8,300 = ₦33,200.
+
+Answer: ₦33,200
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Cost price from a percentage"
+body = """
+A trader sold a table for ₦26,250 and made a profit of 25%. What did she pay for it, in naira?
+
+1. The selling price is 125% of the cost price.
+2. Cost = ₦26,250 × 100 ÷ 125 = ₦21,000.
+
+Answer: ₦21,000
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Profit on many items"
+body = """
+A trader buys 30 exercise books at ₦100 each and sells them all at ₦200 each. What is her profit percentage? Give the number only.
+
+1. Cost: 30 × 100 = ₦3,000. Sales: 30 × 200 = ₦6,000.
+2. Profit: ₦3,000.
+3. Profit % = 3,000/3,000 × 100 = 100%.
+
+Answer: 100%
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Profit on many items"
+body = """
+A trader buys 49 exercise books at ₦100 each and sells them all at ₦350 each. What is her profit percentage? Give the number only.
+
+1. Cost: 49 × 100 = ₦4,900. Sales: 49 × 350 = ₦17,150.
+2. Profit: ₦12,250.
+3. Profit % = 12,250/4,900 × 100 = 250%.
+
+Answer: 250%
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "A table is bought for ₦13,000 and sold for ₦10,500. What is the loss, in naira? Give the number without commas."
+type = "short_answer"
+answer = "2500"
+difficulty = 0.15
+generated = true
 
 [[concepts.questions]]
 prompt = "A pair of shoes is bought for ₦5,000 and sold for ₦6,500. What is the profit in naira? Give the number without commas."
@@ -62,11 +177,59 @@ check = "6500 - 5000"
 difficulty = 0.2
 
 [[concepts.questions]]
+prompt = "True or false: if the selling price is less than the cost price, the trader makes a profit."
+type = "true_false"
+answer = "False"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "A sewing machine is bought for ₦40,000 and sold for ₦41,750. What is the profit, in naira? Give the number without commas."
+type = "short_answer"
+answer = "1750"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
+prompt = "A phone is bought for ₦3,000 and sold for ₦2,000. What is the loss, in naira? Give the number without commas."
+type = "short_answer"
+answer = "1000"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "A table bought for ₦37,000 is sold for ₦51,800. What is the profit percentage? Give the number only."
+type = "short_answer"
+answer = "40"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
 prompt = "A radio bought for ₦12,000 is sold for ₦15,000. What is the profit percentage? Give the number only."
 type = "short_answer"
 answer = "25"
 check = "(15000 - 12000) / 12000 * 100"
 difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "A fan bought for ₦14,000 is sold for ₦16,100. What is the profit percentage? Give the number only."
+type = "short_answer"
+answer = "15"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
+prompt = "A radio bought for ₦23,000 is sold at a profit of 25%. What is the selling price, in naira? Give the number without commas."
+type = "short_answer"
+answer = "28750"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "A table bought for ₦18,000 is sold at a loss of 25%. What is the selling price, in naira? Give the number without commas."
+type = "short_answer"
+answer = "13500"
+difficulty = 0.59
+generated = true
 
 [[concepts.questions]]
 prompt = "A table bought for ₦20,000 is sold at a loss of 15%. What is the selling price in naira? Give the number without commas."
@@ -76,10 +239,39 @@ check = "20000 * 0.85"
 difficulty = 0.6
 
 [[concepts.questions]]
-prompt = "True or false: if the selling price is less than the cost price, the trader makes a profit."
-type = "true_false"
-answer = "False"
-difficulty = 0.2
+prompt = "A sewing machine bought for ₦16,500 is sold at a profit of 5%. What is the selling price, in naira? Give the number without commas."
+type = "short_answer"
+answer = "17325"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "A trader sold a radio for ₦64,400 and made a profit of 40%. What did she pay for it, in naira? Give the number without commas."
+type = "short_answer"
+answer = "46000"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "A trader sold a fan for ₦55,000 and made a profit of 25%. What did she pay for it, in naira? Give the number without commas."
+type = "short_answer"
+answer = "44000"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "A trader buys 39 exercise books at ₦350 each and sells them all at ₦525 each. What is her profit percentage? Give the number only."
+type = "short_answer"
+answer = "50"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "A trader buys 14 exercise books at ₦100 each and sells them all at ₦325 each. What is her profit percentage? Give the number only."
+type = "short_answer"
+answer = "225"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -116,6 +308,7 @@ amount at the end.
 1. I = 50,000 × 8 × 3 ÷ 100 = 1,200,000 ÷ 100 = ₦12,000.
 2. A = ₦50,000 + ₦12,000 = ₦62,000.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Finding the rate"
@@ -127,6 +320,125 @@ body = """
 
 Answer: 7.5% per annum.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Simple interest"
+body = """
+Find the simple interest on ₦60,000 for 5 years at 12% per annum. Give the number of naira.
+
+1. I = P × R × T ÷ 100.
+2. I = 60,000 × 12 × 5 ÷ 100 = 36,000.
+
+Answer: ₦36,000
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Simple interest"
+body = """
+Find the simple interest on ₦13,000 for 2 years at 4% per annum. Give the number of naira.
+
+1. I = P × R × T ÷ 100.
+2. I = 13,000 × 4 × 2 ÷ 100 = 1,040.
+
+Answer: ₦1,040
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Amount to repay"
+body = """
+₦90,000 is borrowed for 5 years at 15% simple interest per annum. What is the total amount to repay, in naira?
+
+1. Interest = 90,000 × 15 × 5 ÷ 100 = ₦67,500.
+2. Amount = principal + interest = ₦157,500.
+
+Answer: ₦157,500
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Amount to repay"
+body = """
+₦27,000 is borrowed for 2 years at 2% simple interest per annum. What is the total amount to repay, in naira?
+
+1. Interest = 27,000 × 2 × 2 ÷ 100 = ₦1,080.
+2. Amount = principal + interest = ₦28,080.
+
+Answer: ₦28,080
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Interest for part of a year"
+body = """
+Find the simple interest on ₦39,000 for 3 months at 12% per annum. Give the number of naira.
+
+1. 3 months = 3/12 of a year.
+2. I = 39,000 × 12 × 3/12 ÷ 100 = 1,170.
+
+Answer: ₦1,170
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Finding the time"
+body = """
+How many years does it take ₦6,000 to earn ₦720 simple interest at 4% per annum?
+
+1. One year's interest: 6,000 × 4 ÷ 100 = ₦240.
+2. T = 720 ÷ 240 = 3.
+
+Answer: 3 years
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Finding the rate"
+body = """
+₦69,000 earns ₦41,400 simple interest in 4 years. What is the rate per annum? Give the number only.
+
+1. R = I × 100 ÷ (P × T).
+2. R = 41,400 × 100 ÷ (69,000 × 4) = 15.
+
+Answer: 15%
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Finding the principal"
+body = """
+What sum of money earns ₦1,800 simple interest in 6 years at 5% per annum, in naira?
+
+1. P = I × 100 ÷ (R × T).
+2. P = 1,800 × 100 ÷ (5 × 6) = 6,000.
+
+Answer: ₦6,000
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the simple interest on ₦38,000 for 3 years at 5% per annum. Give the number of naira, without commas."
+type = "short_answer"
+answer = "5700"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the simple interest on ₦97,000 for 4 years at 15% per annum. Give the number of naira, without commas."
+type = "short_answer"
+answer = "58200"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "Find the simple interest on ₦20,000 for 2 years at 5% per annum. Give the number of naira without commas."
@@ -136,11 +448,46 @@ check = "20000 * 5 * 2 / 100"
 difficulty = 0.3
 
 [[concepts.questions]]
+prompt = "Find the simple interest on ₦24,000 for 5 years at 2% per annum. Give the number of naira, without commas."
+type = "short_answer"
+answer = "2400"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "₦76,000 is borrowed for 6 years at 15% simple interest per annum. What is the total amount to repay, in naira? Give the number without commas."
+type = "short_answer"
+answer = "144400"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
+prompt = "₦44,000 is borrowed for 4 years at 5% simple interest per annum. What is the total amount to repay, in naira? Give the number without commas."
+type = "short_answer"
+answer = "52800"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
 prompt = "₦15,000 is borrowed for 4 years at 10% simple interest per annum. What is the total amount to repay, in naira? Give the number without commas."
 type = "short_answer"
 answer = "21000"
 check = "15000 + 15000 * 10 * 4 / 100"
 difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Find the simple interest on ₦14,000 for 18 months at 15% per annum. Give the number of naira, without commas."
+type = "short_answer"
+answer = "3150"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the simple interest on ₦38,000 for 3 months at 12% per annum. Give the number of naira, without commas."
+type = "short_answer"
+answer = "1140"
+difficulty = 0.59
+generated = true
 
 [[concepts.questions]]
 prompt = "Find the simple interest on ₦60,000 for 9 months at 12% per annum. Give the number of naira without commas."
@@ -150,11 +497,46 @@ check = "60000 * 12 * (9/12) / 100"
 difficulty = 0.6
 
 [[concepts.questions]]
+prompt = "How many years does it take ₦5,000 to earn ₦450 simple interest at 3% per annum?"
+type = "short_answer"
+answer = "3"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
 prompt = "How many years does it take ₦25,000 to earn ₦9,000 simple interest at 6% per annum?"
 type = "short_answer"
 answer = "6"
 check = "100 * 9000 / (25000 * 6)"
 difficulty = 0.7
+
+[[concepts.questions]]
+prompt = "How many years does it take ₦6,000 to earn ₦180 simple interest at 3% per annum?"
+type = "short_answer"
+answer = "1"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "₦80,000 earns ₦32,000 simple interest in 4 years. What is the rate per annum? Give the number only."
+type = "short_answer"
+answer = "10"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "What sum of money earns ₦2,520 simple interest in 1 year at 3% per annum, in naira? Give the number without commas."
+type = "short_answer"
+answer = "84000"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "What sum of money earns ₦11,040 simple interest in 4 years at 12% per annum, in naira? Give the number without commas."
+type = "short_answer"
+answer = "23000"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -194,6 +576,7 @@ How much does a cash buyer pay?
 1. Discount = 7.5% of 180,000 = 0.075 × 180,000 = ₦13,500.
 2. Price paid = ₦180,000 - ₦13,500 = ₦166,500.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Salary plus commission"
@@ -204,6 +587,121 @@ she sells goods worth ₦600,000. What does she earn in March?
 1. Commission = 2% of 600,000 = ₦12,000.
 2. Total = ₦40,000 + ₦12,000 = ₦52,000.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Discount"
+body = """
+A school bag is marked ₦19,300. A discount of 10% is given. How much is the discount, in naira?
+
+1. 10% of ₦19,300 = 10/100 × 19,300 = ₦1,930.
+
+Answer: ₦1,930
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Discount"
+body = """
+A cooker is marked ₦60,000. A discount of 25% is given. How much is the discount, in naira?
+
+1. 25% of ₦60,000 = 25/100 × 60,000 = ₦15,000.
+
+Answer: ₦15,000
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Price after discount"
+body = """
+A fridge is marked ₦222,500. After a 30% discount, what is the price paid, in naira?
+
+1. Discount: 30% of ₦222,500 = ₦66,750.
+2. Price paid: 222,500 - 66,750 = ₦155,750.
+
+Answer: ₦155,750
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Price after discount"
+body = """
+A school bag is marked ₦9,500. After a 30% discount, what is the price paid, in naira?
+
+1. Discount: 30% of ₦9,500 = ₦2,850.
+2. Price paid: 9,500 - 2,850 = ₦6,650.
+
+Answer: ₦6,650
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Commission"
+body = """
+An agent earns 3% commission. She sells a car for ₦5,740,000. What is her commission, in naira?
+
+1. 3% of ₦5,740,000 = ₦172,200.
+
+Answer: ₦172,200
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Commission"
+body = """
+An agent earns 1.5% commission. She sells a car for ₦1,780,000. What is her commission, in naira?
+
+1. 1.5% of ₦1,780,000 = ₦26,700.
+
+Answer: ₦26,700
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Finding the marked price"
+body = """
+After a 5% discount, a fridge costs ₦199,975. What was its marked price, in naira?
+
+1. The price paid is 95% of the marked price.
+2. Marked price = 199,975 × 100 ÷ 95 = ₦210,500.
+
+Answer: ₦210,500
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Finding the marked price"
+body = """
+After a 5% discount, a school bag costs ₦11,590. What was its marked price, in naira?
+
+1. The price paid is 95% of the marked price.
+2. Marked price = 11,590 × 100 ÷ 95 = ₦12,200.
+
+Answer: ₦12,200
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "A mattress is marked ₦117,900. A discount of 40% is given. How much is the discount, in naira? Give the number without commas."
+type = "short_answer"
+answer = "47160"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "A shirt is marked ₦14,700. A discount of 15% is given. How much is the discount, in naira? Give the number without commas."
+type = "short_answer"
+answer = "2205"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "A shirt is marked ₦8,000. A discount of 15% is given. How much is the discount, in naira? Give the number without commas."
@@ -213,11 +711,32 @@ check = "0.15 * 8000"
 difficulty = 0.3
 
 [[concepts.questions]]
+prompt = "A cooker is marked ₦195,400. A discount of 5% is given. How much is the discount, in naira? Give the number without commas."
+type = "short_answer"
+answer = "9770"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "A mattress is marked ₦105,200. After a 5% discount, what is the price paid, in naira? Give the number without commas."
+type = "short_answer"
+answer = "99940"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
 prompt = "A cooker is marked ₦96,000. After a 25% discount, what is the price paid, in naira? Give the number without commas."
 type = "short_answer"
 answer = "72000"
 check = "96000 * 0.75"
 difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "A cooker is marked ₦298,900. After a 25% discount, what is the price paid, in naira? Give the number without commas."
+type = "short_answer"
+answer = "224175"
+difficulty = 0.44
+generated = true
 
 [[concepts.questions]]
 prompt = "An agent earns 3% commission. She sells a car for ₦4,500,000. What is her commission, in naira? Give the number without commas."
@@ -227,11 +746,60 @@ check = "0.03 * 4500000"
 difficulty = 0.5
 
 [[concepts.questions]]
+prompt = "A fridge is marked ₦331,000. After a 25% discount, what is the price paid, in naira? Give the number without commas."
+type = "short_answer"
+answer = "248250"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "An agent earns 1.5% commission. She sells a car for ₦5,010,000. What is her commission, in naira? Give the number without commas."
+type = "short_answer"
+answer = "75150"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
+prompt = "An agent earns 5% commission. She sells a car for ₦11,180,000. What is her commission, in naira? Give the number without commas."
+type = "short_answer"
+answer = "559000"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
 prompt = "After a 20% discount, a bag costs ₦6,400. What was its marked price, in naira? Give the number without commas."
 type = "short_answer"
 answer = "8000"
 check = "6400 / 0.8"
 difficulty = 0.7
+
+[[concepts.questions]]
+prompt = "An agent earns 4% commission. She sells a car for ₦9,740,000. What is her commission, in naira? Give the number without commas."
+type = "short_answer"
+answer = "389600"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "After a 10% discount, a fridge costs ₦409,410. What was its marked price, in naira? Give the number without commas."
+type = "short_answer"
+answer = "454900"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "After a 5% discount, a cooker costs ₦278,065. What was its marked price, in naira? Give the number without commas."
+type = "short_answer"
+answer = "292700"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "After a 5% discount, a shirt costs ₦4,180. What was its marked price, in naira? Give the number without commas."
+type = "short_answer"
+answer = "4400"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -273,6 +841,7 @@ A meter read 4,215 units last month and 4,395 units this month. Each unit costs
 2. Energy cost = 180 × ₦68 = ₦12,240.
 3. Bill = ₦12,240 + ₦1,500 = ₦13,740.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Income tax at one rate"
@@ -283,6 +852,115 @@ charged at 10% of taxable income. How much tax does he pay?
 1. Taxable income = ₦3,600,000 - ₦1,000,000 = ₦2,600,000.
 2. Tax = 10% of ₦2,600,000 = ₦260,000.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Reading a meter"
+body = """
+An electricity meter reading went from 5,830 to 5,992 units. How many units were used?
+
+1. Units used = new reading - old reading = 162.
+
+Answer: 162
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Reading a meter"
+body = """
+An electricity meter reading went from 5,962 to 6,233 units. How many units were used?
+
+1. Units used = new reading - old reading = 271.
+
+Answer: 271
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Cost of electricity"
+body = """
+A family uses 210 units of electricity at ₦122 per unit. What is the cost, in naira?
+
+1. 210 × 122 = ₦25,620.
+
+Answer: ₦25,620
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "A monthly bill"
+body = """
+A phone plan charges ₦1,500 a month plus ₦14 for each minute of calls. Femi makes 94 minutes of calls in a month. What is his bill, in naira?
+
+1. Calls: 94 × 14 = ₦1,316.
+2. Total: 1,500 + 1,316 = ₦2,816.
+
+Answer: ₦2,816
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "A monthly bill"
+body = """
+A phone plan charges ₦1,300 a month plus ₦32 for each minute of calls. Femi makes 198 minutes of calls in a month. What is his bill, in naira?
+
+1. Calls: 198 × 32 = ₦6,336.
+2. Total: 1,300 + 6,336 = ₦7,636.
+
+Answer: ₦7,636
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Adding VAT"
+body = """
+A restaurant bill is ₦15,200 before VAT. VAT is 7.5%. What is the total bill, in naira?
+
+1. VAT: 7.5% of ₦15,200 = ₦1,140.
+2. Total: 15,200 + 1,140 = ₦16,340.
+
+Answer: ₦16,340
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Income tax"
+body = """
+A man earns ₦1,500,000 a year and has tax-free allowances of ₦200,000. Tax is 5% of taxable income. How much tax does he pay, in naira?
+
+1. Taxable income = 1,500,000 - 200,000 = ₦1,300,000.
+2. Tax = 5% of ₦1,300,000 = ₦65,000.
+
+Answer: ₦65,000
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Income tax"
+body = """
+A man earns ₦1,400,000 a year and has tax-free allowances of ₦150,000. Tax is 5% of taxable income. How much tax does he pay, in naira?
+
+1. Taxable income = 1,400,000 - 150,000 = ₦1,250,000.
+2. Tax = 5% of ₦1,250,000 = ₦62,500.
+
+Answer: ₦62,500
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "An electricity meter reading went from 1,882 to 2,034 units. How many units were used?"
+type = "short_answer"
+answer = "152"
+difficulty = 0.15
+generated = true
 
 [[concepts.questions]]
 prompt = "A meter reading went from 1,250 to 1,340 units. How many units were used?"
@@ -292,11 +970,39 @@ check = "1340 - 1250"
 difficulty = 0.2
 
 [[concepts.questions]]
+prompt = "An electricity meter reading went from 8,609 to 8,954 units. How many units were used?"
+type = "short_answer"
+answer = "345"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
 prompt = "A family uses 150 units of electricity at ₦70 per unit. What is the cost in naira? Give the number without commas."
 type = "short_answer"
 answer = "10500"
 check = "150 * 70"
 difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "An electricity meter reading went from 5,222 to 5,286 units. How many units were used?"
+type = "short_answer"
+answer = "64"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "A family uses 244 units of electricity at ₦126 per unit. What is the cost, in naira? Give the number without commas."
+type = "short_answer"
+answer = "30744"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
+prompt = "A family uses 103 units of electricity at ₦216 per unit. What is the cost, in naira? Give the number without commas."
+type = "short_answer"
+answer = "22248"
+difficulty = 0.44
+generated = true
 
 [[concepts.questions]]
 prompt = "A restaurant bill is ₦8,000 before VAT. VAT is 7.5%. What is the total bill in naira? Give the number without commas."
@@ -306,8 +1012,57 @@ check = "8000 * 1.075"
 difficulty = 0.5
 
 [[concepts.questions]]
+prompt = "A phone plan charges ₦1,200 a month plus ₦21 for each minute of calls. Femi makes 94 minutes of calls in a month. What is his bill, in naira? Give the number without commas."
+type = "short_answer"
+answer = "3174"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "A phone plan charges ₦800 a month plus ₦25 for each minute of calls. Femi makes 59 minutes of calls in a month. What is his bill, in naira? Give the number without commas."
+type = "short_answer"
+answer = "2275"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
+prompt = "A restaurant bill is ₦31,600 before VAT. VAT is 7.5%. What is the total bill, in naira? Give the number without commas."
+type = "short_answer"
+answer = "33970"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
 prompt = "A woman earns ₦2,400,000 a year with allowances of ₦600,000. Tax is 8% of taxable income. How much tax does she pay, in naira? Give the number without commas."
 type = "short_answer"
 answer = "144000"
 check = "0.08 * (2400000 - 600000)"
 difficulty = 0.7
+
+[[concepts.questions]]
+prompt = "A restaurant bill is ₦13,200 before VAT. VAT is 7.5%. What is the total bill, in naira? Give the number without commas."
+type = "short_answer"
+answer = "14190"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "A man earns ₦5,700,000 a year and has tax-free allowances of ₦250,000. Tax is 5% of taxable income. How much tax does he pay, in naira? Give the number without commas."
+type = "short_answer"
+answer = "272500"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "A man earns ₦5,700,000 a year and has tax-free allowances of ₦300,000. Tax is 5% of taxable income. How much tax does he pay, in naira? Give the number without commas."
+type = "short_answer"
+answer = "270000"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "A man earns ₦4,100,000 a year and has tax-free allowances of ₦450,000. Tax is 5% of taxable income. How much tax does he pay, in naira? Give the number without commas."
+type = "short_answer"
+answer = "182500"
+difficulty = 0.95
+generated = true

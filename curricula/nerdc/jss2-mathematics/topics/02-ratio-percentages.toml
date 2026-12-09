@@ -46,6 +46,7 @@ Share ₦45,000 between Ada and Bayo in the ratio 4 : 5.
 
 Check: ₦20,000 + ₦25,000 = ₦45,000. ✓
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Simplifying with different units"
@@ -57,6 +58,122 @@ Simplify the ratio 1.5 kg : 600 g.
 
 Answer: 5 : 2.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Simplifying a ratio"
+body = """
+Simplify the ratio 36 : 4.
+
+1. The HCF of 36 and 4 is 4.
+2. Divide both by 4: 36 ÷ 4 = 9 and 4 ÷ 4 = 1.
+
+Answer: 9 : 1
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Simplifying a ratio"
+body = """
+Simplify the ratio 24 : 16.
+
+1. The HCF of 24 and 16 is 8.
+2. Divide both by 8: 24 ÷ 8 = 3 and 16 ÷ 8 = 2.
+
+Answer: 3 : 2
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Ratios with units"
+body = """
+Simplify the ratio 45 cm : 1 m.
+
+1. Use the same unit: 1 m = 100 cm.
+2. 45 : 100. Divide both by their HCF, 5: 9 : 20.
+
+Answer: 9 : 20
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Ratios with units"
+body = """
+Simplify the ratio 25 cm : 2 m.
+
+1. Use the same unit: 2 m = 200 cm.
+2. 25 : 200. Divide both by their HCF, 25: 1 : 8.
+
+Answer: 1 : 8
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Sharing in a ratio"
+body = """
+₦15,300 is shared between Ada and Bola in the ratio 8 : 1. How many naira does the larger share get?
+
+1. Total parts: 8 + 1 = 9.
+2. One part: ₦15,300 ÷ 9 = ₦1,700.
+3. The larger share is 8 parts: ₦13,600.
+
+Answer: ₦13,600
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Finding a part"
+body = """
+In a class, the ratio of girls to boys is 6 : 7. There are 65 pupils. How many boys are there?
+
+1. 6 + 7 = 13 parts make 65 pupils, so one part is 65 ÷ 13 = 5.
+2. Boys: 7 × 5 = 35.
+
+Answer: 35
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Sharing in a three-part ratio"
+body = """
+₦84,000 is shared among three children in the ratio 8 : 1 : 3. How many naira is the largest share?
+
+1. Total parts: 8 + 1 + 3 = 12.
+2. One part: ₦84,000 ÷ 12 = ₦7,000.
+3. Largest share: 8 × ₦7,000 = ₦56,000.
+
+Answer: ₦56,000
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Sharing in a three-part ratio"
+body = """
+₦240,000 is shared among three children in the ratio 9 : 3 : 8. How many naira is the largest share?
+
+1. Total parts: 9 + 3 + 8 = 20.
+2. One part: ₦240,000 ÷ 20 = ₦12,000.
+3. Largest share: 9 × ₦12,000 = ₦108,000.
+
+Answer: ₦108,000
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "Simplify the ratio 25 : 35."
+type = "multiple_choice"
+options = ["7 : 5", "5 : 7", "5 : 12", "12 : 7"]
+answer = "5 : 7"
+difficulty = 0.15
+generated = true
 
 [[concepts.questions]]
 prompt = "Simplify the ratio 24 : 36."
@@ -66,11 +183,43 @@ answer = "2 : 3"
 difficulty = 0.2
 
 [[concepts.questions]]
+prompt = "Simplify the ratio 63 : 56."
+type = "multiple_choice"
+options = ["9 : 8", "9 : 17", "8 : 9", "17 : 8"]
+answer = "9 : 8"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
+prompt = "Simplify the ratio 35 : 40."
+type = "multiple_choice"
+options = ["8 : 7", "7 : 8", "7 : 15", "15 : 8"]
+answer = "7 : 8"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "Simplify the ratio 5 g : 2 kg."
+type = "multiple_choice"
+options = ["5 : 2", "1 : 400", "1 : 4000", "400 : 1"]
+answer = "1 : 400"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
 prompt = "₦12,000 is shared between two sisters in the ratio 3 : 5. How many naira does the smaller share get? Give the number without commas."
 type = "short_answer"
 answer = "4500"
 check = "12000 * 3 / 8"
 difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Simplify the ratio 65 m : 1 km."
+type = "multiple_choice"
+options = ["65 : 1", "13 : 2000", "13 : 200", "200 : 13"]
+answer = "13 : 200"
+difficulty = 0.44
+generated = true
 
 [[concepts.questions]]
 prompt = "Simplify the ratio 40 cm : 2 m."
@@ -80,11 +229,60 @@ answer = "1 : 5"
 difficulty = 0.5
 
 [[concepts.questions]]
+prompt = "₦6,400 is shared between Ada and Bola in the ratio 3 : 5. How many naira does the smaller share get? Give the number without commas."
+type = "short_answer"
+answer = "2400"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "₦32,000 is shared between Ada and Bola in the ratio 7 : 3. How many naira does the smaller share get? Give the number without commas."
+type = "short_answer"
+answer = "9600"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
 prompt = "In a market crate, the ratio of ripe to unripe tomatoes is 7 : 2. There are 63 tomatoes in all. How many are unripe?"
 type = "short_answer"
 answer = "14"
 check = "63 * 2 / 9"
 difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "₦6,600 is shared between Ada and Bola in the ratio 8 : 3. How many naira does the smaller share get? Give the number without commas."
+type = "short_answer"
+answer = "1800"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "In a class, the ratio of girls to boys is 7 : 4. There are 99 pupils. How many boys are there?"
+type = "short_answer"
+answer = "36"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "In a class, the ratio of girls to boys is 3 : 2. There are 30 pupils. How many boys are there?"
+type = "short_answer"
+answer = "12"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "₦27,000 is shared among three children in the ratio 7 : 5 : 6. How many naira is the largest share? Give the number without commas."
+type = "short_answer"
+answer = "10500"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "₦71,500 is shared among three children in the ratio 8 : 2 : 1. How many naira is the largest share? Give the number without commas."
+type = "short_answer"
+answer = "52000"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -125,6 +323,7 @@ Chinedu scored 42 out of 60 in a test. What is his score as a percentage?
 
 Answer: 70%.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "A price rise"
@@ -136,6 +335,125 @@ A bag of rice cost ₦60,000. The price went up by 15%. What is the new price?
 
 Or in one step: 60,000 × 1.15 = ₦69,000.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Percentage of a quantity"
+body = """
+What is 40% of 220?
+
+1. 40% = 40/100.
+2. 40/100 × 220 = 88.
+
+Answer: 88
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Percentage of a quantity"
+body = """
+What is 75% of 480?
+
+1. 75% = 75/100.
+2. 75/100 × 480 = 360.
+
+Answer: 360
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "One number as a percentage of another"
+body = """
+Write 150 as a percentage of 625. Give the number only.
+
+1. 150/625 × 100 = 24%.
+
+Answer: 24%
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "One number as a percentage of another"
+body = """
+Write 45 as a percentage of 375. Give the number only.
+
+1. 45/375 × 100 = 12%.
+
+Answer: 12%
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Increasing and decreasing by a percentage"
+body = """
+A school had 680 pupils. The number rose by 7.5%. How many pupils are there now?
+
+1. 7.5% of 680 = 51.
+2. 680 + 51 = 731.
+
+Answer: 731
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Increasing and decreasing by a percentage"
+body = """
+A phone costs ₦8,100. Its price is cut by 45%. What is the new price, in naira?
+
+1. 45% of 8,100 = 3,645.
+2. 8,100 - 3,645 = 4,455.
+
+Answer: ₦4,455
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Finding the original amount"
+body = """
+After a 10% increase, the price of a bag of rice is ₦2,860. What was the price before the increase, in naira?
+
+1. The new price is 110% of the old price.
+2. 1% is ₦2,860 ÷ 110 = ₦26.
+3. 100% is ₦2,600.
+
+Answer: ₦2,600
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Finding the original amount"
+body = """
+After a 40% increase, the price of a bag of rice is ₦8,120. What was the price before the increase, in naira?
+
+1. The new price is 140% of the old price.
+2. 1% is ₦8,120 ÷ 140 = ₦58.
+3. 100% is ₦5,800.
+
+Answer: ₦5,800
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "What is 35% of 600?"
+type = "short_answer"
+answer = "210"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "What is 5% of 280?"
+type = "short_answer"
+answer = "14"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "What is 35% of 240?"
@@ -145,11 +463,53 @@ check = "35/100 * 240"
 difficulty = 0.3
 
 [[concepts.questions]]
+prompt = "What is 30% of 160?"
+type = "short_answer"
+answer = "48"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "Write 440 as a percentage of 550. Give the number only."
+type = "short_answer"
+answer = "80"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
 prompt = "Write 27 as a percentage of 45. Give the number only."
 type = "short_answer"
 answer = "60"
 check = "27/45 * 100"
 difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "A school had 800 pupils. The number rose by 5%. How many pupils are there now?"
+type = "short_answer"
+answer = "840"
+check = "800 * 1.05"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Write 50 as a percentage of 500. Give the number only."
+type = "short_answer"
+answer = "10"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
+prompt = "A school had 540 pupils. The number rose by 10%. How many pupils are there now?"
+type = "short_answer"
+answer = "594"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "A school had 700 pupils. The number rose by 75%. How many pupils are there now? Give the number without commas."
+type = "short_answer"
+answer = "1225"
+difficulty = 0.59
+generated = true
 
 [[concepts.questions]]
 prompt = "A phone costs ₦80,000. Its price is cut by 12.5%. What is the new price in naira? Give the number without commas."
@@ -159,8 +519,36 @@ check = "80000 * (1 - 0.125)"
 difficulty = 0.6
 
 [[concepts.questions]]
-prompt = "A school had 800 pupils. The number rose by 5%. How many pupils are there now?"
+prompt = "A school had 840 pupils. The number rose by 5%. How many pupils are there now?"
 type = "short_answer"
-answer = "840"
-check = "800 * 1.05"
-difficulty = 0.4
+answer = "882"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "A phone costs ₦24,400. Its price is cut by 20%. What is the new price, in naira? Give the number without commas."
+type = "short_answer"
+answer = "19520"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "A phone costs ₦10,100. Its price is cut by 20%. What is the new price, in naira? Give the number without commas."
+type = "short_answer"
+answer = "8080"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "After a 20% increase, the price of a bag of rice is ₦13,680. What was the price before the increase, in naira? Give the number without commas."
+type = "short_answer"
+answer = "11400"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "After a 15% increase, the price of a bag of rice is ₦13,800. What was the price before the increase, in naira? Give the number without commas."
+type = "short_answer"
+answer = "12000"
+difficulty = 0.95
+generated = true

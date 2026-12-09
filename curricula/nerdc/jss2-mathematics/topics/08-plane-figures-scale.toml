@@ -45,6 +45,7 @@ One angle of a parallelogram is 65°. Find the other three.
 
 Answer: 65°, 115°, 65°, 115°. (Check: they add up to 360°.)
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "The fourth angle"
@@ -57,6 +58,124 @@ Three angles of a quadrilateral are 80°, 95° and 110°. Find the fourth.
 
 Answer: 75°.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Angles in a parallelogram"
+body = """
+One angle of a parallelogram is 105°. What is the size of a neighbouring angle, in degrees?
+
+1. In a parallelogram, neighbouring angles add to 180° and opposite angles are equal.
+2. So the answer is 75°.
+
+Answer: 75°
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Angles in a parallelogram"
+body = """
+One angle of a parallelogram is 127°. What is the size of a neighbouring angle, in degrees?
+
+1. In a parallelogram, neighbouring angles add to 180° and opposite angles are equal.
+2. So the answer is 53°.
+
+Answer: 53°
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Properties of quadrilaterals"
+body = """
+Which quadrilateral has all sides equal and all angles 90°?
+
+1. Recall the properties of the special quadrilaterals.
+
+Answer: Square
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "The fourth angle"
+body = """
+Three angles of a quadrilateral are 118°, 96° and 88°. What is the fourth angle, in degrees?
+
+1. The angles of a quadrilateral add up to 360°.
+2. 360 - 302 = 58°.
+
+Answer: 58°
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "The fourth angle"
+body = """
+Three angles of a quadrilateral are 101°, 104° and 73°. What is the fourth angle, in degrees?
+
+1. The angles of a quadrilateral add up to 360°.
+2. 360 - 278 = 82°.
+
+Answer: 82°
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Diagonals of a rhombus"
+body = """
+One angle of a rhombus is 46°. A diagonal cuts this angle in half. What is each half, in degrees?
+
+1. The diagonals of a rhombus bisect its angles.
+2. 46 ÷ 2 = 23°.
+
+Answer: 23°
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Angles with a letter"
+body = """
+The angles of a quadrilateral are 2x°, 3x°, 3x° and 4x°. What is x?
+
+1. 2x + 3x + 3x + 4x = 360, so 12x = 360.
+2. x = 30.
+
+Answer: 30
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Angles with a letter"
+body = """
+The angles of a quadrilateral are 2x°, 2x°, 3x° and 5x°. What is x?
+
+1. 2x + 2x + 3x + 5x = 360, so 12x = 360.
+2. x = 30.
+
+Answer: 30
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "One angle of a parallelogram is 106°. What is the size of the opposite angle, in degrees?"
+type = "short_answer"
+answer = "106"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "One angle of a parallelogram is 121°. What is the size of a neighbouring angle, in degrees?"
+type = "short_answer"
+answer = "59"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "One angle of a parallelogram is 72°. What is the size of a neighbouring angle, in degrees?"
@@ -66,11 +185,19 @@ check = "180 - 72"
 difficulty = 0.3
 
 [[concepts.questions]]
-prompt = "Which shape always has diagonals that are equal in length but not always at right angles?"
+prompt = "One angle of a parallelogram is 47°. What is the size of the opposite angle, in degrees?"
+type = "short_answer"
+answer = "47"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "In which quadrilateral is only one diagonal a line of symmetry?"
 type = "multiple_choice"
-options = ["Rhombus", "Rectangle", "Kite", "Parallelogram"]
-answer = "Rectangle"
-difficulty = 0.5
+options = ["Square", "Kite", "Parallelogram", "Rectangle"]
+answer = "Kite"
+difficulty = 0.37
+generated = true
 
 [[concepts.questions]]
 prompt = "Three angles of a quadrilateral are 90°, 85° and 120°. What is the fourth angle, in degrees?"
@@ -84,6 +211,70 @@ prompt = "True or false: the diagonals of a kite cross at right angles."
 type = "true_false"
 answer = "True"
 difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Which shape has diagonals that cross at right angles and bisect each other, but are not always equal?"
+type = "multiple_choice"
+options = ["Trapezium", "Rhombus", "Kite", "Rectangle"]
+answer = "Rhombus"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
+prompt = "Which shape always has diagonals that are equal in length but not always at right angles?"
+type = "multiple_choice"
+options = ["Rhombus", "Rectangle", "Kite", "Parallelogram"]
+answer = "Rectangle"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Three angles of a quadrilateral are 64°, 70° and 65°. What is the fourth angle, in degrees?"
+type = "short_answer"
+answer = "161"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Three angles of a quadrilateral are 67°, 103° and 101°. What is the fourth angle, in degrees?"
+type = "short_answer"
+answer = "89"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
+prompt = "One angle of a rhombus is 70°. A diagonal cuts this angle in half. What is each half, in degrees?"
+type = "short_answer"
+answer = "35"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "One angle of a rhombus is 130°. A diagonal cuts this angle in half. What is each half, in degrees?"
+type = "short_answer"
+answer = "65"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "The angles of a quadrilateral are x°, x°, 2x° and 2x°. What is x?"
+type = "short_answer"
+answer = "60"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "The angles of a quadrilateral are x°, 2x°, 3x° and 4x°. What is x?"
+type = "short_answer"
+answer = "36"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "The angles of a quadrilateral are 3x°, 4x°, 5x° and 6x°. What is x?"
+type = "short_answer"
+answer = "20"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -126,6 +317,7 @@ apart are they in real life, in km?
 
 Answer: 3 km.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Making a plan"
@@ -138,6 +330,116 @@ it on the drawing?
 
 Answer: 4.5 cm.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Using a scale"
+body = """
+A scale says 1 cm represents 15 m. A path is 12 cm long on the drawing. How long is the real path, in metres?
+
+1. Each cm stands for 15 m, so 12 cm stands for 12 × 15 = 180 m.
+
+Answer: 180 m
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Using a scale"
+body = """
+A scale says 1 cm represents 8 m. A path is 7 cm long on the drawing. How long is the real path, in metres?
+
+1. Each cm stands for 8 m, so 7 cm stands for 7 × 8 = 56 m.
+
+Answer: 56 m
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "A scale as a ratio"
+body = """
+Write the scale '1 cm represents 25 m' as a ratio.
+
+1. 25 m = 2,500 cm.
+2. So the ratio is 1 : 2,500.
+
+Answer: 1 : 2,500
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Map distances"
+body = """
+On a map of scale 1 : 100,000, a road is 5 cm long. What is its real length, in km?
+
+1. Real length = 5 × 100,000 = 500,000 cm.
+2. 500,000 cm ÷ 100,000 = 5 km.
+
+Answer: 5 km
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Map distances"
+body = """
+On a map of scale 1 : 20,000, a road is 3 cm long. What is its real length, in km?
+
+1. Real length = 3 × 20,000 = 60,000 cm.
+2. 60,000 cm ÷ 100,000 = 0.6 km.
+
+Answer: 0.6 km
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "From real size to drawing"
+body = """
+A field 32 m long is drawn with a scale of 1 : 1,000. How long is it on the drawing, in cm?
+
+1. 32 m = 3,200 cm.
+2. Drawing length = 3,200 ÷ 1,000 = 3.2 cm.
+
+Answer: 3.2 cm
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Real area from a plan"
+body = """
+On a plan of scale 1 : 100, a room is 4 cm by 2 cm. What is the real floor area of the room, in m²?
+
+1. Real lengths: 4 × 100 = 400 cm = 4 m, and 2 × 100 = 200 cm = 2 m.
+2. Area = 4 × 2 = 8 m².
+
+Answer: 8 m²
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Real area from a plan"
+body = """
+On a plan of scale 1 : 50, a room is 6 cm by 3 cm. What is the real floor area of the room, in m²?
+
+1. Real lengths: 6 × 50 = 300 cm = 3 m, and 3 × 50 = 150 cm = 1.5 m.
+2. Area = 3 × 1.5 = 4.5 m².
+
+Answer: 4.5 m²
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "A scale says 1 cm represents 18 m. A path is 8 cm long on the drawing. How long is the real path, in metres?"
+type = "short_answer"
+answer = "144"
+difficulty = 0.15
+generated = true
 
 [[concepts.questions]]
 prompt = "A scale says 1 cm represents 4 m. A wall is 7 cm long on the drawing. How long is the real wall, in metres?"
@@ -147,11 +449,55 @@ check = "7 * 4"
 difficulty = 0.2
 
 [[concepts.questions]]
+prompt = "A scale says 1 cm represents 6 m. A path is 8 cm long on the drawing. How long is the real path, in metres?"
+type = "short_answer"
+answer = "48"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
+prompt = "A scale says 1 cm represents 16 m. A path is 12 cm long on the drawing. How long is the real path, in metres?"
+type = "short_answer"
+answer = "192"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "Write the scale '1 cm represents 50 m' as a ratio."
+type = "multiple_choice"
+options = ["1 : 50,000", "1 : 50", "1 : 500", "1 : 5,000"]
+answer = "1 : 5,000"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
 prompt = "Write the scale '1 cm represents 2 m' as a ratio."
 type = "multiple_choice"
 options = ["1 : 2", "1 : 20", "1 : 200", "1 : 2,000"]
 answer = "1 : 200"
 difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Write the scale '1 cm represents 10 km' as a ratio."
+type = "multiple_choice"
+options = ["1 : 1,000,000", "1 : 100,000", "1 : 10", "1 : 10,000,000"]
+answer = "1 : 1,000,000"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
+prompt = "On a map of scale 1 : 50,000, a road is 9 cm long. What is its real length, in km?"
+type = "short_answer"
+answer = "4.5"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "On a map of scale 1 : 100,000, a road is 4 cm long. What is its real length, in km?"
+type = "short_answer"
+answer = "4"
+difficulty = 0.59
+generated = true
 
 [[concepts.questions]]
 prompt = "On a map of scale 1 : 25,000, a road is 8 cm long. What is its real length in km?"
@@ -166,3 +512,38 @@ type = "short_answer"
 answer = "20"
 check = "100 * 100 / 500"
 difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "A field 15 m long is drawn with a scale of 1 : 250. How long is it on the drawing, in cm?"
+type = "short_answer"
+answer = "6"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "A field 108 m long is drawn with a scale of 1 : 250. How long is it on the drawing, in cm?"
+type = "short_answer"
+answer = "43.2"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "On a plan of scale 1 : 50, a room is 8 cm by 2 cm. What is the real floor area of the room, in m²?"
+type = "short_answer"
+answer = "4"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "On a plan of scale 1 : 100, a room is 5 cm by 2 cm. What is the real floor area of the room, in m²?"
+type = "short_answer"
+answer = "10"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "On a plan of scale 1 : 100, a room is 3 cm by 2 cm. What is the real floor area of the room, in m²?"
+type = "short_answer"
+answer = "6"
+difficulty = 0.95
+generated = true

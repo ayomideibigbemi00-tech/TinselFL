@@ -48,6 +48,7 @@ Find the mean.
 
 Answer: 2.8 children per family.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Median and mode from the same table"
@@ -61,12 +62,160 @@ Use the table above to find the mode and the median.
 
 Answer: mode 2, median 3.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Range"
+body = """
+What is the range of the data 34, 16, 21, 3, 36?
+
+1. Range = largest - smallest = 36 - 3 = 33.
+
+Answer: 33
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Range"
+body = """
+What is the range of the data 22, 19, 19, 12, 21, 34?
+
+1. Range = largest - smallest = 34 - 12 = 22.
+
+Answer: 22
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Mode from a table"
+body = """
+Shoe sizes of a class: size 36: 1 pupil; size 37: 3 pupils; size 38: 2 pupils; size 39: 7 pupils. What is the modal size?
+
+1. The mode is the value with the highest frequency.
+2. Size 39 has the most pupils (7).
+
+Answer: 39
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Mean from a table"
+body = """
+Goals scored by a team in 26 matches: 0 goals in 3 matches; 1 goal in 9 matches; 2 goals in 4 matches; 3 goals in 5 matches; 4 goals in 5 matches. What is the mean number of goals per match?
+
+1. Total goals = Σfx = 0 × 3 + 1 × 9 + 2 × 4 + 3 × 5 + 4 × 5 = 52.
+2. Number of matches = Σf = 26.
+3. Mean = 52 ÷ 26 = 2.
+
+Answer: 2
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Mean from a table"
+body = """
+Goals scored by a team in 15 matches: 1 goal in 1 match; 2 goals in 2 matches; 3 goals in 5 matches; 4 goals in 1 match; 5 goals in 6 matches. What is the mean number of goals per match?
+
+1. Total goals = Σfx = 1 × 1 + 2 × 2 + 3 × 5 + 4 × 1 + 5 × 6 = 54.
+2. Number of matches = Σf = 15.
+3. Mean = 54 ÷ 15 = 3.6.
+
+Answer: 3.6
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Median from a table"
+body = """
+Test marks out of 10: mark 4: 3 pupils; mark 5: 2 pupils; mark 6: 8 pupils; mark 7: 1 pupil. What is the median mark?
+
+1. There are 14 pupils, so the median is the mean of the 7th and 8th marks in order.
+2. Running totals of the frequencies: 3, 5, 13, 14.
+3. Reading off the table, the median is 6.
+
+Answer: 6
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "A missing value"
+body = """
+The mean of five numbers is 9. Four of them are 5, 10, 5 and 7. What is the fifth number?
+
+1. Total of all five = 5 × 9 = 45.
+2. Fifth = 45 - 27 = 18.
+
+Answer: 18
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "A missing value"
+body = """
+The mean of five numbers is 11. Four of them are 15, 13, 5 and 4. What is the fifth number?
+
+1. Total of all five = 5 × 11 = 55.
+2. Fifth = 55 - 37 = 18.
+
+Answer: 18
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the range of the data 38, 36, 21, 10, 18, 26, 17, 22?"
+type = "short_answer"
+answer = "28"
+difficulty = 0.15
+generated = true
 
 [[concepts.questions]]
 prompt = "Shoe sizes: size 38 -> 4 pupils, size 39 -> 7 pupils, size 40 -> 5 pupils, size 41 -> 2 pupils. What is the modal size?"
 type = "short_answer"
 answer = "39"
 difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "What is the range of the data 5, 27, 34, 2, 11, 15, 12, 39?"
+type = "short_answer"
+answer = "37"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the range of the data 12, 7, 19, 4, 15?"
+type = "short_answer"
+answer = "15"
+check = "19 - 4"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "What is the range of the data 26, 30, 1, 26, 2, 29, 24?"
+type = "short_answer"
+answer = "29"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "Shoe sizes of a class: size 37: 8 pupils; size 38: 7 pupils; size 39: 2 pupils; size 40: 2 pupils. What is the modal size?"
+type = "short_answer"
+answer = "37"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
+prompt = "Shoe sizes of a class: size 39: 2 pupils; size 40: 5 pupils; size 41: 9 pupils; size 42: 2 pupils. What is the modal size?"
+type = "short_answer"
+answer = "41"
+difficulty = 0.44
+generated = true
 
 [[concepts.questions]]
 prompt = "Goals scored in 10 matches: 0 goals -> 2 matches, 1 goal -> 3 matches, 2 goals -> 4 matches, 3 goals -> 1 match. What is the mean number of goals per match?"
@@ -76,17 +225,59 @@ check = "(0*2 + 1*3 + 2*4 + 3*1) / 10"
 difficulty = 0.5
 
 [[concepts.questions]]
+prompt = "Goals scored by a team in 30 matches: 1 goal in 2 matches; 2 goals in 7 matches; 3 goals in 5 matches; 4 goals in 9 matches; 5 goals in 7 matches. What is the mean number of goals per match?"
+type = "short_answer"
+answer = "3.4"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Goals scored by a team in 15 matches: 2 goals in 2 matches; 3 goals in 1 match; 4 goals in 1 match; 5 goals in 5 matches; 6 goals in 6 matches. What is the mean number of goals per match?"
+type = "short_answer"
+answer = "4.8"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
 prompt = "Marks out of 5: mark 1 -> 2 pupils, mark 2 -> 5 pupils, mark 3 -> 6 pupils, mark 4 -> 4 pupils, mark 5 -> 2 pupils. What is the median mark?"
 type = "short_answer"
 answer = "3"
 difficulty = 0.6
 
 [[concepts.questions]]
-prompt = "What is the range of the data 12, 7, 19, 4, 15?"
+prompt = "Test marks out of 10: mark 5: 2 pupils; mark 6: 8 pupils; mark 7: 5 pupils; mark 8: 8 pupils; mark 9: 8 pupils. What is the median mark?"
 type = "short_answer"
-answer = "15"
-check = "19 - 4"
-difficulty = 0.3
+answer = "8"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "Test marks out of 10: mark 1: 4 pupils; mark 2: 5 pupils; mark 3: 7 pupils; mark 4: 4 pupils. What is the median mark?"
+type = "short_answer"
+answer = "3"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "The mean of five numbers is 10. Four of them are 9, 3, 15 and 10. What is the fifth number?"
+type = "short_answer"
+answer = "13"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "The mean of five numbers is 9. Four of them are 3, 10, 8 and 12. What is the fifth number?"
+type = "short_answer"
+answer = "12"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "The mean of five numbers is 9. Four of them are 2, 15, 6 and 10. What is the fifth number?"
+type = "short_answer"
+answer = "12"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -129,6 +320,7 @@ probability of a 6, and compare it with the theoretical probability.
 3. 13/60 is close to 10/60. More rolls would be needed to judge whether the die
    is biased.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Making a prediction"
@@ -141,6 +333,118 @@ of the next 30 days would you expect it to be late?
 
 Answer: about 9 days.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Relative frequency"
+body = """
+A coin is tossed 50 times and lands heads 23 times. What is the experimental probability of heads? Give a fraction in lowest terms, for example 2/5.
+
+1. Experimental probability = 23/50 = 23/50.
+
+Answer: 23/50
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Relative frequency"
+body = """
+A coin is tossed 20 times and lands heads 13 times. What is the experimental probability of heads? Give a fraction in lowest terms, for example 2/5.
+
+1. Experimental probability = 13/20 = 13/20.
+
+Answer: 13/20
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Expected number"
+body = """
+Records show that 90 out of 100 seeds germinate. If you plant 260 seeds, how many would you expect to germinate?
+
+1. The germination rate is 9/10.
+2. Expected = 9/10 × 260 = 234.
+
+Answer: 234
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Estimating a probability"
+body = """
+A spinner is spun 120 times and lands on red 30 times. What is the best estimate of the probability of red?
+
+1. Estimate = 30/120 = 1/4.
+
+Answer: 1/4
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Estimating a probability"
+body = """
+A spinner is spun 240 times and lands on red 48 times. What is the best estimate of the probability of red?
+
+1. Estimate = 48/240 = 1/5.
+
+Answer: 1/5
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Expected number"
+body = """
+A basketball player scores with 9/10 of her shots. About how many of her next 150 shots would you expect her to score?
+
+1. 9/10 × 150 = 135.
+
+Answer: 135
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Thinking about experiments"
+body = """
+True or false: an estimate from 500 trials is usually more reliable than one from 20 trials.
+
+1. More trials smooth out chance variation.
+
+Answer: True
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Thinking about experiments"
+body = """
+True or false: if an event happened in every one of 10 trials, it is certain to happen next time.
+
+1. An experimental probability of 1 from a few trials does not prove the event is certain.
+
+Answer: False
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "A coin is tossed 30 times and lands heads 10 times. What is the experimental probability of heads? Give a fraction in lowest terms, for example 2/5."
+type = "short_answer"
+answer = "1/3"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "A coin is tossed 20 times and lands heads 10 times. What is the experimental probability of heads? Give a fraction in lowest terms, for example 2/5."
+type = "short_answer"
+answer = "1/2"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "A coin is tossed 40 times and lands heads 22 times. What is the experimental probability of heads? Give a fraction in lowest terms."
@@ -150,17 +454,24 @@ check = "22/40"
 difficulty = 0.3
 
 [[concepts.questions]]
-prompt = "A seed packet's records show that 85 out of 100 seeds germinate. If you plant 60 seeds, how many would you expect to germinate?"
-type = "short_answer"
-answer = "51"
-check = "85/100 * 60"
-difficulty = 0.5
-
-[[concepts.questions]]
 prompt = "True or false: after 10 tosses of a fair coin you will always get exactly 5 heads."
 type = "true_false"
 answer = "False"
 difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "A coin is tossed 50 times and lands heads 17 times. What is the experimental probability of heads? Give a fraction in lowest terms, for example 2/5."
+type = "short_answer"
+answer = "17/50"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "Records show that 75 out of 100 seeds germinate. If you plant 160 seeds, how many would you expect to germinate?"
+type = "short_answer"
+answer = "120"
+difficulty = 0.37
+generated = true
 
 [[concepts.questions]]
 prompt = "A spinner is spun 200 times and lands on red 50 times. What is the best estimate of the probability of red?"
@@ -168,3 +479,68 @@ type = "multiple_choice"
 options = ["1/2", "1/4", "1/5", "1/50"]
 answer = "1/4"
 difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Records show that 85 out of 100 seeds germinate. If you plant 80 seeds, how many would you expect to germinate?"
+type = "short_answer"
+answer = "68"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
+prompt = "A seed packet's records show that 85 out of 100 seeds germinate. If you plant 60 seeds, how many would you expect to germinate?"
+type = "short_answer"
+answer = "51"
+check = "85/100 * 60"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "A spinner is spun 240 times and lands on red 60 times. What is the best estimate of the probability of red?"
+type = "multiple_choice"
+options = ["7/20", "1/4", "1/60", "3/4"]
+answer = "1/4"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "A spinner is spun 100 times and lands on red 30 times. What is the best estimate of the probability of red?"
+type = "multiple_choice"
+options = ["1/30", "2/5", "7/10", "3/10"]
+answer = "3/10"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
+prompt = "A basketball player scores with 3/10 of her shots. About how many of her next 500 shots would you expect her to score?"
+type = "short_answer"
+answer = "150"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "A basketball player scores with 1/5 of her shots. About how many of her next 300 shots would you expect her to score?"
+type = "short_answer"
+answer = "60"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "True or false: if a coin lands heads 5 times in a row, tails is more likely next time."
+type = "true_false"
+answer = "False"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "True or false: an experimental probability can be different from the theoretical probability."
+type = "true_false"
+answer = "True"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "True or false: a die rolled 60 times must show a six exactly 10 times."
+type = "true_false"
+answer = "False"
+difficulty = 0.95
+generated = true

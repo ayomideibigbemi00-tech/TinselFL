@@ -50,6 +50,7 @@ Write 4,750,000 in standard form.
 
 Answer: 4.75 × 10^6.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "A small number"
@@ -62,6 +63,133 @@ Write 0.000306 in standard form.
 
 Answer: 3.06 × 10^-4.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Writing a number in standard form"
+body = """
+Which is 60,800 in standard form?
+
+1. Standard form is A × 10^n with A from 1 up to (not including) 10.
+2. Put the point after the first non-zero digit: A = 6.08.
+3. The point moves 4 places left, so n = 4.
+
+Answer: 6.08 × 10^4
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Writing a number in standard form"
+body = """
+Which is 2,800,000 in standard form?
+
+1. Standard form is A × 10^n with A from 1 up to (not including) 10.
+2. Put the point after the first non-zero digit: A = 2.8.
+3. The point moves 6 places left, so n = 6.
+
+Answer: 2.8 × 10^6
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Writing a number in standard form"
+body = """
+Which is 0.000436 in standard form?
+
+1. Standard form is A × 10^n with A from 1 up to (not including) 10.
+2. Put the point after the first non-zero digit: A = 4.36.
+3. The point moves 4 places right, so n = -4.
+
+Answer: 4.36 × 10^-4
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Writing a number in standard form"
+body = """
+Which is 0.035 in standard form?
+
+1. Standard form is A × 10^n with A from 1 up to (not including) 10.
+2. Put the point after the first non-zero digit: A = 3.5.
+3. The point moves 2 places right, so n = -2.
+
+Answer: 3.5 × 10^-2
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "From standard form to an ordinary number"
+body = """
+Write 5.2 × 10^-5 as an ordinary decimal.
+
+1. 10^-5 moves the point 5 places left.
+2. 5.2 becomes 0.000052.
+
+Answer: 0.000052
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "From standard form to an ordinary number"
+body = """
+Write 6.6 × 10^-4 as an ordinary decimal.
+
+1. 10^-4 moves the point 4 places left.
+2. 6.6 becomes 0.00066.
+
+Answer: 0.00066
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Calculating in standard form"
+body = """
+Work out (8 × 10^3) × (2 × 10^5). Give the answer in standard form.
+
+1. Multiply the numbers: 8 × 2 = 16.
+2. Add the powers: 10^3 × 10^5 = 10^8.
+3. 16 is not between 1 and 10: 16 = 1.6 × 10^1, so the power becomes 9.
+
+Answer: 1.6 × 10^9
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Calculating in standard form"
+body = """
+Work out (5 × 10^2) × (6 × 10^6). Give the answer in standard form.
+
+1. Multiply the numbers: 5 × 6 = 30.
+2. Add the powers: 10^2 × 10^6 = 10^8.
+3. 30 is not between 1 and 10: 30 = 3 × 10^1, so the power becomes 9.
+
+Answer: 3 × 10^9
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "Which is 1,830 in standard form?"
+type = "multiple_choice"
+options = ["18.3 × 10^2", "1.83 × 10^3", "0.183 × 10^4", "1.83 × 10^2"]
+answer = "1.83 × 10^3"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "Which is 170,000,000 in standard form?"
+type = "multiple_choice"
+options = ["17 × 10^7", "1.7 × 10^8", "1.7 × 10^7", "0.17 × 10^9"]
+answer = "1.7 × 10^8"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "Which is 52,000 in standard form?"
@@ -71,11 +199,20 @@ answer = "5.2 × 10^4"
 difficulty = 0.3
 
 [[concepts.questions]]
-prompt = "Which is 0.0047 in standard form?"
+prompt = "Which is 250,000 in standard form?"
 type = "multiple_choice"
-options = ["4.7 × 10^-3", "4.7 × 10^3", "47 × 10^-4", "4.7 × 10^-2"]
-answer = "4.7 × 10^-3"
-difficulty = 0.5
+options = ["0.25 × 10^6", "25 × 10^4", "2.5 × 10^5", "2.5 × 10^4"]
+answer = "2.5 × 10^5"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "Which is 0.000074 in standard form?"
+type = "multiple_choice"
+options = ["7.4 × 10^-4", "74 × 10^-6", "7.4 × 10^-5", "0.74 × 10^-4"]
+answer = "7.4 × 10^-5"
+difficulty = 0.37
+generated = true
 
 [[concepts.questions]]
 prompt = "Write 3.8 × 10^5 as an ordinary number, without commas."
@@ -85,11 +222,79 @@ check = "3.8 * 10**5"
 difficulty = 0.4
 
 [[concepts.questions]]
+prompt = "Which is 0.097 in standard form?"
+type = "multiple_choice"
+options = ["9.7 × 10^-1", "9.7 × 10^-2", "97 × 10^-3", "0.97 × 10^-1"]
+answer = "9.7 × 10^-2"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
+prompt = "Which is 0.0047 in standard form?"
+type = "multiple_choice"
+options = ["4.7 × 10^-3", "4.7 × 10^3", "47 × 10^-4", "4.7 × 10^-2"]
+answer = "4.7 × 10^-3"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Which is 0.0000078 in standard form?"
+type = "multiple_choice"
+options = ["78 × 10^-7", "0.78 × 10^-5", "7.8 × 10^-6", "7.8 × 10^-5"]
+answer = "7.8 × 10^-6"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Write 3.2 × 10^6 as an ordinary number, without commas."
+type = "short_answer"
+answer = "3200000"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
 prompt = "Write 6.1 × 10^-3 as an ordinary decimal."
 type = "short_answer"
 answer = "0.0061"
 check = "6.1 * 10**-3"
 difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "Write 9.4 × 10^5 as an ordinary number, without commas."
+type = "short_answer"
+answer = "940000"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "Write 5.8 × 10^3 as an ordinary number, without commas."
+type = "short_answer"
+answer = "5800"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "Work out (8 × 10^3) × (2 × 10^4). Give the answer in standard form."
+type = "multiple_choice"
+options = ["1.6 × 10^7", "16 × 10^7", "1.6 × 10^8", "1.6 × 10^12"]
+answer = "1.6 × 10^8"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "Work out (7 × 10^4) × (4 × 10^6). Give the answer in standard form."
+type = "multiple_choice"
+options = ["2.8 × 10^11", "2.8 × 10^10", "2.8 × 10^24", "28 × 10^10"]
+answer = "2.8 × 10^11"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "Work out (8 × 10^5) × (9 × 10^4). Give the answer in standard form."
+type = "multiple_choice"
+options = ["72 × 10^9", "7.2 × 10^9", "7.2 × 10^10", "7.2 × 10^20"]
+answer = "7.2 × 10^10"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -136,6 +341,7 @@ Check: 42 × 42 = 1,764. ✓
 
 Answer: √1,764 = 42.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Is it a perfect square?"
@@ -148,6 +354,119 @@ Is 180 a perfect square?
 Answer: no. (Multiplying 180 by 5 would give 900 = 30², which is a perfect
 square.)
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Squaring a number"
+body = """
+What is 28²?
+
+1. 28² means 28 × 28 = 784.
+
+Answer: 784
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Squaring a number"
+body = """
+What is 19²?
+
+1. 19² means 19 × 19 = 361.
+
+Answer: 361
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Square roots"
+body = """
+What is √784?
+
+1. Look for the number that multiplies by itself to give 784.
+2. 784 = 2 × 2 × 2 × 2 × 7 × 7. Pair the factors: one of each pair gives 2 × 2 × 7 = 28.
+
+Answer: 28
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Square roots"
+body = """
+What is √729?
+
+1. Look for the number that multiplies by itself to give 729.
+2. 729 = 3 × 3 × 3 × 3 × 3 × 3. Pair the factors: one of each pair gives 3 × 3 × 3 = 27.
+
+Answer: 27
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Square root of a decimal"
+body = """
+What is √0.09?
+
+1. 0.09 = 9/100.
+2. √9 = 3 and √100 = 10, so the root is 3/10 = 0.3.
+
+Answer: 0.3
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Making a perfect square"
+body = """
+What is the smallest whole number you can multiply 294 by to make a perfect square?
+
+1. 294 = 6 × 7² = 6 × 49.
+2. 7² is already a square; the factor 6 has no partner.
+3. Multiplying by 6 gives 1764 = (42)².
+
+Answer: 6
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Making a perfect square"
+body = """
+What is the smallest whole number you can multiply 216 by to make a perfect square?
+
+1. 216 = 6 × 6² = 6 × 36.
+2. 6² is already a square; the factor 6 has no partner.
+3. Multiplying by 6 gives 1296 = (36)².
+
+Answer: 6
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Making a perfect square"
+body = """
+What is the smallest whole number you can multiply 32 by to make a perfect square?
+
+1. 32 = 2 × 4² = 2 × 16.
+2. 4² is already a square; the factor 2 has no partner.
+3. Multiplying by 2 gives 64 = (8)².
+
+Answer: 2
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "What is 24²?"
+type = "short_answer"
+answer = "576"
+difficulty = 0.15
+generated = true
 
 [[concepts.questions]]
 prompt = "What is 13²?"
@@ -155,6 +474,27 @@ type = "short_answer"
 answer = "169"
 check = "13**2"
 difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "What is 14²?"
+type = "short_answer"
+answer = "196"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
+prompt = "What is 26²?"
+type = "short_answer"
+answer = "676"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "What is √(64/81)? Give a fraction, for example 2/3."
+type = "short_answer"
+answer = "8/9"
+difficulty = 0.37
+generated = true
 
 [[concepts.questions]]
 prompt = "What is √324?"
@@ -169,7 +509,63 @@ answer = "5/8"
 difficulty = 0.4
 
 [[concepts.questions]]
+prompt = "What is √(81/121)? Give a fraction, for example 2/3."
+type = "short_answer"
+answer = "9/11"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
+prompt = "What is √0.49?"
+type = "short_answer"
+answer = "0.7"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "What is √0.36?"
+type = "short_answer"
+answer = "0.6"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
+prompt = "What is √0.16?"
+type = "short_answer"
+answer = "0.4"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
 prompt = "What is the smallest whole number you can multiply 72 by to make a perfect square?"
 type = "short_answer"
 answer = "2"
 difficulty = 0.7
+
+[[concepts.questions]]
+prompt = "What is the smallest whole number you can multiply 640 by to make a perfect square?"
+type = "short_answer"
+answer = "10"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the smallest whole number you can multiply 18 by to make a perfect square?"
+type = "short_answer"
+answer = "2"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the smallest whole number you can multiply 90 by to make a perfect square?"
+type = "short_answer"
+answer = "10"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the smallest whole number you can multiply 27 by to make a perfect square?"
+type = "short_answer"
+answer = "3"
+difficulty = 0.95
+generated = true
