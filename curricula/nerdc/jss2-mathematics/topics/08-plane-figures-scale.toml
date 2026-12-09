@@ -1,0 +1,168 @@
+[topic]
+id = "jss2_plane_figures_scale"
+name = "Plane figures and scale drawing"
+subject = "jss2_mathematics"
+description = "Properties of quadrilaterals, and using scales to turn real lengths into drawings and back."
+alignment = "JSS2 · Mensuration and Geometry · Plane figures; scale drawing"
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss2_quadrilateral_properties"
+name = "Properties of quadrilaterals"
+description = "Use the sides, angles and diagonals of parallelograms, rhombuses, kites, rectangles and squares."
+prerequisites = ["jss1_plane_shape_properties", "jss1_angles_parallel_lines"]
+
+[[concepts.lessons]]
+title = "Sides, angles and diagonals"
+body = """
+A quadrilateral has four sides, and its four angles add up to 360°. The special
+quadrilaterals are described by their sides, angles and diagonals (the lines
+joining opposite corners).
+
+- Parallelogram: opposite sides equal and parallel; opposite angles equal;
+  neighbouring angles add up to 180°; the diagonals cut each other in half
+  (bisect each other).
+- Rectangle: a parallelogram with four right angles; its diagonals are equal.
+- Rhombus: a parallelogram with four equal sides; its diagonals cross at right
+  angles and cut its angles in half.
+- Square: a rectangle and a rhombus at once, so it has all of these
+  properties.
+- Kite: two pairs of equal neighbouring sides; one pair of opposite angles is
+  equal; its diagonals cross at right angles, and one diagonal cuts the other
+  in half.
+- Trapezium: exactly one pair of parallel sides.
+"""
+
+[[concepts.examples]]
+title = "Angles of a parallelogram"
+body = """
+One angle of a parallelogram is 65°. Find the other three.
+
+1. The opposite angle is equal: 65°.
+2. Neighbouring angles add up to 180°: 180° - 65° = 115°.
+3. The angle opposite that is also 115°.
+
+Answer: 65°, 115°, 65°, 115°. (Check: they add up to 360°.)
+"""
+
+[[concepts.examples]]
+title = "The fourth angle"
+body = """
+Three angles of a quadrilateral are 80°, 95° and 110°. Find the fourth.
+
+1. The angles add up to 360°.
+2. 80 + 95 + 110 = 285.
+3. 360 - 285 = 75.
+
+Answer: 75°.
+"""
+
+[[concepts.questions]]
+prompt = "One angle of a parallelogram is 72°. What is the size of a neighbouring angle, in degrees?"
+type = "short_answer"
+answer = "108"
+check = "180 - 72"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Which shape always has diagonals that are equal in length but not always at right angles?"
+type = "multiple_choice"
+options = ["Rhombus", "Rectangle", "Kite", "Parallelogram"]
+answer = "Rectangle"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Three angles of a quadrilateral are 90°, 85° and 120°. What is the fourth angle, in degrees?"
+type = "short_answer"
+answer = "65"
+check = "360 - 90 - 85 - 120"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "True or false: the diagonals of a kite cross at right angles."
+type = "true_false"
+answer = "True"
+difficulty = 0.4
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss2_scale_drawing"
+name = "Scale drawing"
+description = "Use a scale to change real lengths into drawing lengths and drawing lengths into real lengths."
+prerequisites = ["jss2_ratio"]
+
+[[concepts.lessons]]
+title = "Big things on small paper"
+body = """
+A scale drawing shows a real object with every length made smaller (or larger)
+by the same factor. Maps, house plans and the plan of a school compound are
+scale drawings.
+
+A scale can be written in two ways:
+
+- In words or units: 1 cm represents 5 m.
+- As a ratio: 1 : 500, meaning 1 unit on the drawing stands for 500 of the same
+  units in real life.
+
+To change between them, make the units the same. 1 cm represents 5 m means
+1 cm represents 500 cm, which is 1 : 500.
+
+- Real length = drawing length × scale factor.
+- Drawing length = real length ÷ scale factor.
+
+Angles are not changed in a scale drawing, only lengths.
+"""
+
+[[concepts.examples]]
+title = "Reading a map"
+body = """
+A map has a scale of 1 : 50,000. Two towns are 6 cm apart on the map. How far
+apart are they in real life, in km?
+
+1. Real distance = 6 × 50,000 = 300,000 cm.
+2. 300,000 cm = 3,000 m = 3 km.
+
+Answer: 3 km.
+"""
+
+[[concepts.examples]]
+title = "Making a plan"
+body = """
+A classroom is 9 m long. It is drawn using the scale 1 cm to 2 m. How long is
+it on the drawing?
+
+1. Each 1 cm stands for 2 m.
+2. 9 m ÷ 2 m = 4.5.
+
+Answer: 4.5 cm.
+"""
+
+[[concepts.questions]]
+prompt = "A scale says 1 cm represents 4 m. A wall is 7 cm long on the drawing. How long is the real wall, in metres?"
+type = "short_answer"
+answer = "28"
+check = "7 * 4"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "Write the scale '1 cm represents 2 m' as a ratio."
+type = "multiple_choice"
+options = ["1 : 2", "1 : 20", "1 : 200", "1 : 2,000"]
+answer = "1 : 200"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "On a map of scale 1 : 25,000, a road is 8 cm long. What is its real length in km?"
+type = "short_answer"
+answer = "2"
+check = "8 * 25000 / 100000"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "A football field 100 m long is drawn with a scale of 1 : 500. How long is it on the drawing, in cm?"
+type = "short_answer"
+answer = "20"
+check = "100 * 100 / 500"
+difficulty = 0.6

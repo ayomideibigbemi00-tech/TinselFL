@@ -554,8 +554,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--curriculum",
         type=Path,
+        action="append",
         default=None,
-        help="curriculum directory (holding curriculum.toml and topics/)",
+        help=(
+            "curriculum bundle directory (holding curriculum.toml and topics/); "
+            "repeat to load several, and required bundles load automatically"
+        ),
     )
     parser.add_argument("--institution", default="tinsel_demo")
     parser.add_argument(
@@ -571,9 +575,9 @@ def main(argv: list[str] | None = None) -> int:
         curriculum = None
 
         if args.curriculum is not None:
-            from .curriculum_files import load_curriculum
+            from .curriculum_files import load_curricula
 
-            curriculum = load_curriculum(args.curriculum).curriculum
+            curriculum = load_curricula(args.curriculum).curriculum
 
         summary = seed_institution(database, curriculum)
     except ValueError as exc:

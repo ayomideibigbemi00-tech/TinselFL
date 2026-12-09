@@ -1,0 +1,332 @@
+[topic]
+id = "jss2_algebraic_expressions"
+name = "Expansion, factorisation and algebraic fractions"
+subject = "jss2_mathematics"
+description = "Multiplying out pairs of brackets, factorising, and adding and subtracting algebraic fractions."
+alignment = "JSS2 · Algebraic Processes · Algebraic expressions"
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss2_expanding_binomials"
+name = "Expanding two brackets"
+description = "Multiply out (a + b)(c + d), including squares of binomials."
+prerequisites = ["jss1_expanding_brackets", "jss2_multiply_divide_directed"]
+
+[[concepts.lessons]]
+title = "Every term times every term"
+body = """
+A binomial is an expression with two terms, such as x + 3. To multiply two
+binomials, multiply each term in the first bracket by each term in the second,
+then collect like terms.
+
+    (x + 3)(x + 5) = x × x + x × 5 + 3 × x + 3 × 5
+                   = x² + 5x + 3x + 15
+                   = x² + 8x + 15
+
+A memory aid for the four products is FOIL: First, Outer, Inner, Last.
+
+Watch the signs: (x - 4)(x + 2) = x² + 2x - 4x - 8 = x² - 2x - 8.
+
+Squaring a binomial means multiplying it by itself:
+
+    (a + b)² = (a + b)(a + b) = a² + 2ab + b²
+
+A common mistake is to write (a + b)² = a² + b². The middle term 2ab is always
+there.
+"""
+
+[[concepts.examples]]
+title = "Two brackets with negatives"
+body = """
+Expand (2y - 3)(y - 4).
+
+1. First: 2y × y = 2y².
+2. Outer: 2y × (-4) = -8y.
+3. Inner: (-3) × y = -3y.
+4. Last: (-3) × (-4) = +12.
+5. Collect: 2y² - 11y + 12.
+
+Answer: 2y² - 11y + 12.
+"""
+
+[[concepts.examples]]
+title = "Squaring a binomial"
+body = """
+Expand (m + 6)².
+
+1. (m + 6)² = (m + 6)(m + 6).
+2. = m² + 6m + 6m + 36.
+3. = m² + 12m + 36.
+
+Answer: m² + 12m + 36.
+"""
+
+[[concepts.questions]]
+prompt = "Expand (x + 2)(x + 7)."
+type = "multiple_choice"
+options = ["x² + 9x + 14", "x² + 14x + 9", "x² + 9x + 9", "2x + 9"]
+answer = "x² + 9x + 14"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Expand (a - 5)(a + 3)."
+type = "multiple_choice"
+options = ["a² - 2a - 15", "a² + 2a - 15", "a² - 8a - 15", "a² - 2a + 15"]
+answer = "a² - 2a - 15"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Expand (k - 3)²."
+type = "multiple_choice"
+options = ["k² - 9", "k² + 9", "k² - 6k + 9", "k² - 6k - 9"]
+answer = "k² - 6k + 9"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Expand (3p + 1)(2p - 5)."
+type = "multiple_choice"
+options = ["6p² - 13p - 5", "6p² + 13p - 5", "6p² - 17p - 5", "5p² - 13p - 5"]
+answer = "6p² - 13p - 5"
+difficulty = 0.7
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss2_factorising_common_factor"
+name = "Factorising by a common factor"
+description = "Take out the highest common factor of the terms in an expression."
+prerequisites = ["jss1_expanding_brackets", "jss1_hcf"]
+
+[[concepts.lessons]]
+title = "Putting the brackets back"
+body = """
+Factorising is the reverse of expanding. Expanding turns 3(x + 4) into
+3x + 12. Factorising turns 3x + 12 back into 3(x + 4).
+
+To factorise by a common factor:
+
+1. Find the HCF of the numbers in every term.
+2. Find any letter that appears in every term, and take its lowest power.
+3. Write that common factor outside a bracket, and what is left of each term
+   inside.
+
+    6a²b + 9ab² : the HCF of 6 and 9 is 3; a and b are in both terms.
+    = 3ab(2a + 3b)
+
+Check by expanding: 3ab × 2a = 6a²b and 3ab × 3b = 9ab². ✓
+
+An expression is fully factorised only when the terms inside the bracket have
+no common factor left.
+"""
+
+[[concepts.examples]]
+title = "Numbers and a letter"
+body = """
+Factorise 8x - 20xy.
+
+1. The HCF of 8 and 20 is 4.
+2. x is in both terms; y is only in the second.
+3. The common factor is 4x. 8x ÷ 4x = 2 and 20xy ÷ 4x = 5y.
+
+Answer: 4x(2 - 5y).
+"""
+
+[[concepts.examples]]
+title = "Three terms"
+body = """
+Factorise 5p² + 10p - 15pq.
+
+1. The HCF of 5, 10 and 15 is 5. p is in every term.
+2. Take out 5p: 5p² ÷ 5p = p, 10p ÷ 5p = 2, 15pq ÷ 5p = 3q.
+
+Answer: 5p(p + 2 - 3q).
+"""
+
+[[concepts.questions]]
+prompt = "Factorise 7m + 21."
+type = "multiple_choice"
+options = ["7(m + 3)", "7(m + 21)", "m(7 + 21)", "21(m + 7)"]
+answer = "7(m + 3)"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "Factorise fully 12x² - 18x."
+type = "multiple_choice"
+options = ["6x(2x - 3)", "6(2x² - 3x)", "x(12x - 18)", "3x(4x - 6)"]
+answer = "6x(2x - 3)"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Factorise fully 4ab + 10b²."
+type = "multiple_choice"
+options = ["2b(2a + 5b)", "2(2ab + 5b²)", "b(4a + 10b)", "4b(a + 10b)"]
+answer = "2b(2a + 5b)"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "True or false: 9y² + 3y = 3y(3y + 1)."
+type = "true_false"
+answer = "True"
+difficulty = 0.4
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss2_factorising_quadratics"
+name = "Factorising simple quadratic expressions"
+description = "Factorise x² + bx + c into two brackets."
+prerequisites = ["jss2_expanding_binomials"]
+
+[[concepts.lessons]]
+title = "Find two numbers"
+body = """
+Expanding (x + 2)(x + 5) gives x² + 7x + 10. Notice that 2 + 5 = 7 and
+2 × 5 = 10.
+
+So to factorise x² + bx + c, find two numbers that
+
+- multiply to give c, and
+- add to give b.
+
+Then x² + bx + c = (x + first number)(x + second number).
+
+Signs help you search:
+- If c is positive, both numbers have the same sign as b.
+- If c is negative, the numbers have different signs, and the bigger one has
+  the sign of b.
+
+Always check by expanding your answer.
+"""
+
+[[concepts.examples]]
+title = "Both numbers positive"
+body = """
+Factorise x² + 9x + 20.
+
+1. Pairs that multiply to 20: 1 and 20, 2 and 10, 4 and 5.
+2. Which pair adds to 9? 4 + 5 = 9.
+
+Answer: (x + 4)(x + 5).
+"""
+
+[[concepts.examples]]
+title = "A negative constant"
+body = """
+Factorise x² - 3x - 18.
+
+1. The numbers multiply to -18, so they have different signs.
+2. They add to -3, so the bigger one is negative.
+3. Try 3 and -6: 3 × (-6) = -18 and 3 + (-6) = -3. ✓
+
+Answer: (x + 3)(x - 6).
+"""
+
+[[concepts.questions]]
+prompt = "Factorise x² + 8x + 15."
+type = "multiple_choice"
+options = ["(x + 3)(x + 5)", "(x + 1)(x + 15)", "(x + 2)(x + 6)", "(x - 3)(x - 5)"]
+answer = "(x + 3)(x + 5)"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Factorise x² - 9x + 14."
+type = "multiple_choice"
+options = ["(x - 2)(x - 7)", "(x + 2)(x + 7)", "(x - 2)(x + 7)", "(x + 2)(x - 7)"]
+answer = "(x - 2)(x - 7)"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Factorise y² + 2y - 24."
+type = "multiple_choice"
+options = ["(y + 6)(y - 4)", "(y - 6)(y + 4)", "(y + 8)(y - 3)", "(y + 12)(y - 2)"]
+answer = "(y + 6)(y - 4)"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "x² - 5x - 36 = (x + 4)(x + k). What is k?"
+type = "short_answer"
+answer = "-9"
+difficulty = 0.7
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss2_algebraic_fractions"
+name = "Adding and subtracting algebraic fractions"
+description = "Add and subtract algebraic fractions with whole-number denominators."
+prerequisites = ["jss1_add_subtract_fractions", "jss1_expanding_brackets"]
+
+[[concepts.lessons]]
+title = "Same method as number fractions"
+body = """
+An algebraic fraction has letters in it, such as x/3 or (a + 2)/5. When the
+denominators are whole numbers, you add and subtract them exactly as you do
+number fractions:
+
+1. Find the LCM of the denominators.
+2. Rewrite each fraction over that denominator, multiplying the whole
+   numerator.
+3. Combine the numerators, expanding brackets with care, and simplify.
+
+    x/2 + x/3 = 3x/6 + 2x/6 = 5x/6
+
+When a numerator has two terms, keep it in brackets while you work. The minus
+sign in front of a fraction applies to the whole numerator:
+
+    (x + 1)/2 - (x - 3)/4 = 2(x + 1)/4 - (x - 3)/4
+                          = (2x + 2 - x + 3)/4
+                          = (x + 5)/4
+"""
+
+[[concepts.examples]]
+title = "Adding with different denominators"
+body = """
+Simplify 2a/5 + a/4.
+
+1. The LCM of 5 and 4 is 20.
+2. 2a/5 = 8a/20 and a/4 = 5a/20.
+3. 8a/20 + 5a/20 = 13a/20.
+
+Answer: 13a/20.
+"""
+
+[[concepts.examples]]
+title = "Subtracting a two-term numerator"
+body = """
+Simplify (3y + 2)/6 - (y - 1)/3.
+
+1. The LCM of 6 and 3 is 6. (y - 1)/3 = 2(y - 1)/6.
+2. (3y + 2 - 2(y - 1))/6 = (3y + 2 - 2y + 2)/6.
+3. = (y + 4)/6.
+
+Answer: (y + 4)/6.
+"""
+
+[[concepts.questions]]
+prompt = "Simplify x/4 + x/6."
+type = "multiple_choice"
+options = ["5x/12", "2x/10", "x/10", "5x/24"]
+answer = "5x/12"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Simplify 3m/4 - m/3."
+type = "multiple_choice"
+options = ["5m/12", "2m/7", "m/6", "13m/12"]
+answer = "5m/12"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Simplify (x + 3)/2 + (x - 1)/3."
+type = "multiple_choice"
+options = ["(5x + 7)/6", "(2x + 2)/5", "(5x + 11)/6", "(5x + 3)/6"]
+answer = "(5x + 7)/6"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "Simplify (2p + 1)/3 - (p - 2)/6."
+type = "multiple_choice"
+options = ["(3p + 4)/6", "(3p - 1)/6", "(p + 3)/6", "(3p)/6"]
+answer = "(3p + 4)/6"
+difficulty = 0.7

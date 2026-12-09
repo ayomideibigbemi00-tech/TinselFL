@@ -1,5 +1,6 @@
 """Tests for loading curricula from TOML data files."""
 
+import re
 from fractions import Fraction
 from pathlib import Path
 
@@ -327,3 +328,191 @@ def test_rejects_repeated_multiple_choice_options(tmp_path: Path) -> None:
 
     with pytest.raises(CurriculumFileError, match="repeats an option"):
         load_curriculum(directory)
+
+
+# --- Bundles that build on other bundles ----------------------------------------
+
+
+def write_bundle(
+    directory: Path,
+    bundle_id: str,
+    subject: str,
+    concepts: str,
+    requires: tuple[str, ...] = (),
+    field_name: str = "Mathematics",
+) -> Path:
+    required = ", ".join(f'"{item}"' for item in requires)
+    root = f"""
+[curriculum]
+id = "{bundle_id}"
+name = "{bundle_id}"
+status = "draft"
+requires = [{required}]
+
+[[fields]]
+id = "mathematics"
+name = "{field_name}"
+
+[[subjects]]
+id = "{subject}"
+name = "{subject}"
+field = "mathematics"
+"""
+    (directory / "topics").mkdir(parents=True)
+    (directory / "curriculum.toml").write_text(root, encoding="utf-8")
+    (directory / "topics" / "01-topic.toml").write_text(
+        f'[topic]\nid = "{subject}_topic"\nname = "Topic"\nsubject = "{subject}"\n'
+        f'alignment = "Test theme"\n{concepts}',
+        encoding="utf-8",
+    )
+    return directory
+
+
+def test_a_bundle_loads_the_bundles_it_requires(tmp_path: Path) -> None:
+    write_bundle(tmp_path / "one", "one", "maths_1", concept_block("a"))
+    two = write_bundle(
+        tmp_path / "two",
+        "two",
+        "maths_2",
+        concept_block("b", ("a",)),
+        requires=("one",),
+    )
+
+    loaded = load_curriculum(two)
+
+    assert loaded.metadata.curriculum_id == "two"
+    assert [b.curriculum_id for b in loaded.bundles] == ["one", "two"]
+    assert [c.concept_id for c in loaded.curriculum.concepts] == ["a", "b"]
+    assert [f.field_id for f in loaded.curriculum.fields] == ["mathematics"]
+
+
+def test_a_cross_bundle_prerequisite_needs_the_requirement(tmp_path: Path) -> None:
+    write_bundle(tmp_path / "one", "one", "maths_1", concept_block("a"))
+    two = write_bundle(tmp_path / "two", "two", "maths_2", concept_block("b", ("a",)))
+
+    with pytest.raises(ValueError, match="Unknown prerequisite 'a'"):
+        load_curriculum(two)
+
+
+def test_a_missing_required_bundle_is_reported(tmp_path: Path) -> None:
+    two = write_bundle(
+        tmp_path / "two",
+        "two",
+        "maths_2",
+        concept_block("b"),
+        requires=("nowhere",),
+    )
+
+    with pytest.raises(CurriculumFileError, match="Missing curriculum file"):
+        load_curriculum(two)
+
+
+def test_circular_bundle_requirements_are_rejected(tmp_path: Path) -> None:
+    write_bundle(
+        tmp_path / "one", "one", "maths_1", concept_block("a"), requires=("two",)
+    )
+    two = write_bundle(
+        tmp_path / "two", "two", "maths_2", concept_block("b"), requires=("one",)
+    )
+
+    with pytest.raises(CurriculumFileError, match="Circular bundle requirement"):
+        load_curriculum(two)
+
+
+def test_a_field_defined_differently_in_two_bundles_is_rejected(
+    tmp_path: Path,
+) -> None:
+    write_bundle(tmp_path / "one", "one", "maths_1", concept_block("a"))
+    two = write_bundle(
+        tmp_path / "two",
+        "two",
+        "maths_2",
+        concept_block("b"),
+        requires=("one",),
+        field_name="Maths",
+    )
+
+    with pytest.raises(CurriculumFileError, match="defined differently"):
+        load_curriculum(two)
+
+
+def test_seed_command_accepts_several_bundles(tmp_path: Path) -> None:
+    one = write_bundle(tmp_path / "one", "one", "maths_1", concept_block("a"))
+    other = write_bundle(tmp_path / "other", "other", "english", concept_block("e"))
+
+    exit_code = main(
+        [
+            "--institution",
+            "school_test",
+            "--database-directory",
+            str(tmp_path / "institutions"),
+            "--curriculum",
+            str(one),
+            "--curriculum",
+            str(other),
+        ]
+    )
+
+    assert exit_code == 0
+
+
+@pytest.mark.parametrize("directory", BUNDLED, ids=lambda path: path.name)
+def test_bundled_curriculum_coverage_names_every_concept(directory: Path) -> None:
+    coverage_file = directory / "COVERAGE.md"
+    assert coverage_file.exists(), f"{directory.name} has no COVERAGE.md"
+
+    loaded = load_curriculum(directory)
+    own_subjects = {
+        subject.subject_id
+        for subject in loaded.curriculum.subjects
+        if subject.subject_id.startswith(directory.name.split("-")[0])
+    }
+    own = {
+        concept.concept_id
+        for concept in loaded.curriculum.concepts
+        if concept.subject_id in own_subjects
+    }
+    every = {concept.concept_id for concept in loaded.curriculum.concepts}
+    named = set(re.findall(r"`([a-z0-9]+_[a-z0-9_]+)`", coverage_file.read_text()))
+
+    assert own, directory.name
+    assert own <= named, f"Not in COVERAGE.md: {sorted(own - named)}"
+    assert named <= every, f"COVERAGE.md names unknown concepts: {named - every}"
+
+
+@pytest.mark.parametrize("directory", BUNDLED, ids=lambda path: path.name)
+def test_bundled_long_numeric_answers_say_how_to_write_them(directory: Path) -> None:
+    loaded = load_curriculum(directory)
+
+    for question in loaded.curriculum.questions:
+        if question.question_type != "short_answer":
+            continue
+
+        answer = question.correct_answer
+
+        if re.fullmatch(r"-?\d{4,}", answer):
+            assert (
+                "without commas" in question.prompt or "digits only" in question.prompt
+            ), question.question_id
+
+        if re.fullmatch(r"-?\d{1,3}(,\d{3})+", answer):
+            assert "with commas" in question.prompt, question.question_id
+
+
+def test_a_check_that_divides_by_zero_is_reported() -> None:
+    with pytest.raises(CurriculumFileError, match="divides by zero"):
+        evaluate_expression("1 / (2 - 2)")
+
+
+def test_an_answer_with_a_zero_denominator_is_not_a_number() -> None:
+    assert parse_number("3/0") is None
+
+
+@pytest.mark.parametrize("name", ["../one", "..", "a/b"])
+def test_requires_names_only_sibling_bundles(tmp_path: Path, name: str) -> None:
+    bundle = write_bundle(
+        tmp_path / "two", "two", "maths_2", concept_block("b"), requires=(name,)
+    )
+
+    with pytest.raises(CurriculumFileError, match="bundle directory names"):
+        load_curriculum(bundle)

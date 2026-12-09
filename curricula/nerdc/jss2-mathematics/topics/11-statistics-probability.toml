@@ -1,0 +1,170 @@
+[topic]
+id = "jss2_statistics_probability"
+name = "Averages from tables and experimental probability"
+subject = "jss2_mathematics"
+description = "Mean, median and mode from frequency tables, and probability from experiments."
+alignment = "JSS2 · Everyday Statistics · Data presentation; mean, median and mode; probability"
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss2_averages_frequency_tables"
+name = "Averages from a frequency table"
+description = "Find the mean, median, mode and range of data given in a frequency table."
+prerequisites = ["jss1_mean", "jss1_mode_median"]
+
+[[concepts.lessons]]
+title = "When data comes in a table"
+body = """
+Large sets of data are often given as a frequency table: each value with the
+number of times it occurs.
+
+- Mode: the value with the highest frequency.
+- Mean: multiply each value by its frequency (fx), add these products (Σfx),
+  then divide by the total frequency (Σf).
+
+      mean = Σfx ÷ Σf
+
+- Median: the total frequency tells you where the middle is. With n values,
+  the median is the ((n + 1) ÷ 2)th value. Add up the frequencies from the top
+  of the table (a running total) until you reach that position.
+- Range: largest value - smallest value. It measures how spread out the data
+  is.
+"""
+
+[[concepts.examples]]
+title = "Mean from a table"
+body = """
+The number of children in 20 families:
+
+    Children (x)   1   2   3   4   5
+    Families (f)   3   6   5   4   2
+
+Find the mean.
+
+1. fx: 1×3 = 3, 2×6 = 12, 3×5 = 15, 4×4 = 16, 5×2 = 10.
+2. Σfx = 3 + 12 + 15 + 16 + 10 = 56. Σf = 20.
+3. Mean = 56 ÷ 20 = 2.8.
+
+Answer: 2.8 children per family.
+"""
+
+[[concepts.examples]]
+title = "Median and mode from the same table"
+body = """
+Use the table above to find the mode and the median.
+
+1. Mode: the highest frequency is 6, for 2 children. The mode is 2.
+2. Median: n = 20, so the median is between the 10th and 11th values.
+3. Running totals: 1 child -> 3; 2 children -> 9; 3 children -> 14.
+4. The 10th and 11th values are both in the "3 children" group.
+
+Answer: mode 2, median 3.
+"""
+
+[[concepts.questions]]
+prompt = "Shoe sizes: size 38 -> 4 pupils, size 39 -> 7 pupils, size 40 -> 5 pupils, size 41 -> 2 pupils. What is the modal size?"
+type = "short_answer"
+answer = "39"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "Goals scored in 10 matches: 0 goals -> 2 matches, 1 goal -> 3 matches, 2 goals -> 4 matches, 3 goals -> 1 match. What is the mean number of goals per match?"
+type = "short_answer"
+answer = "1.4"
+check = "(0*2 + 1*3 + 2*4 + 3*1) / 10"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Marks out of 5: mark 1 -> 2 pupils, mark 2 -> 5 pupils, mark 3 -> 6 pupils, mark 4 -> 4 pupils, mark 5 -> 2 pupils. What is the median mark?"
+type = "short_answer"
+answer = "3"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "What is the range of the data 12, 7, 19, 4, 15?"
+type = "short_answer"
+answer = "15"
+check = "19 - 4"
+difficulty = 0.3
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss2_experimental_probability"
+name = "Experimental probability"
+description = "Estimate probabilities from experiments and records, and compare them with theoretical probabilities."
+prerequisites = ["jss1_simple_probability"]
+
+[[concepts.lessons]]
+title = "Probability from what actually happened"
+body = """
+Theoretical probability comes from reasoning about equally likely outcomes: a
+fair coin lands heads with probability 1/2.
+
+Experimental probability (also called relative frequency) comes from doing an
+experiment or looking at records:
+
+    experimental probability = number of times the event happened
+                               ÷ number of trials
+
+If a drawing pin is dropped 50 times and lands point-up 18 times, the
+experimental probability of point-up is 18/50 = 9/25.
+
+The more trials you do, the closer the experimental probability usually comes
+to the true probability. A few trials can give a misleading result.
+
+You can use an experimental probability to predict: expected number = probability
+× number of trials.
+"""
+
+[[concepts.examples]]
+title = "A die experiment"
+body = """
+A die is rolled 60 times and shows 6 on 13 of them. Find the experimental
+probability of a 6, and compare it with the theoretical probability.
+
+1. Experimental: 13/60.
+2. Theoretical for a fair die: 1/6 = 10/60.
+3. 13/60 is close to 10/60. More rolls would be needed to judge whether the die
+   is biased.
+"""
+
+[[concepts.examples]]
+title = "Making a prediction"
+body = """
+Records show that a bus is late on 12 of the last 40 school days. On how many
+of the next 30 days would you expect it to be late?
+
+1. Experimental probability = 12/40 = 3/10.
+2. Expected number = 3/10 × 30 = 9.
+
+Answer: about 9 days.
+"""
+
+[[concepts.questions]]
+prompt = "A coin is tossed 40 times and lands heads 22 times. What is the experimental probability of heads? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "11/20"
+check = "22/40"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "A seed packet's records show that 85 out of 100 seeds germinate. If you plant 60 seeds, how many would you expect to germinate?"
+type = "short_answer"
+answer = "51"
+check = "85/100 * 60"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "True or false: after 10 tosses of a fair coin you will always get exactly 5 heads."
+type = "true_false"
+answer = "False"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "A spinner is spun 200 times and lands on red 50 times. What is the best estimate of the probability of red?"
+type = "multiple_choice"
+options = ["1/2", "1/4", "1/5", "1/50"]
+answer = "1/4"
+difficulty = 0.4

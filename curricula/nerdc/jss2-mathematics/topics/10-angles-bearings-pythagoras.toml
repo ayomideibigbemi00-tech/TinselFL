@@ -1,0 +1,327 @@
+[topic]
+id = "jss2_angles_bearings"
+name = "Polygons, bearings, elevation and Pythagoras"
+subject = "jss2_mathematics"
+description = "Angles in polygons, angles of elevation and depression, bearings, and Pythagoras' theorem."
+alignment = "JSS2 · Mensuration and Geometry · Angles in polygons; elevation and depression; bearings; Pythagoras"
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss2_polygon_angles"
+name = "Angles in polygons"
+description = "Find the sum of interior angles, and the interior and exterior angles of regular polygons."
+prerequisites = ["jss1_angles_in_triangle"]
+
+[[concepts.lessons]]
+title = "Split it into triangles"
+body = """
+A polygon is a flat shape with straight sides. A polygon with n sides can be
+split into (n - 2) triangles by drawing diagonals from one corner. Each
+triangle's angles add up to 180°, so
+
+    sum of interior angles = (n - 2) × 180°.
+
+A quadrilateral (n = 4) has 2 × 180° = 360°. A pentagon (n = 5) has 540°. A
+hexagon (n = 6) has 720°.
+
+A regular polygon has all sides equal and all angles equal, so each interior
+angle is the sum divided by n.
+
+An exterior angle is the angle between one side and the next side extended
+outwards. Interior + exterior = 180° at each corner. The exterior angles of any
+convex polygon add up to 360°, so each exterior angle of a regular n-sided
+polygon is 360° ÷ n.
+"""
+
+[[concepts.examples]]
+title = "A regular hexagon"
+body = """
+Find each interior angle of a regular hexagon.
+
+1. Sum = (6 - 2) × 180° = 720°.
+2. Each angle = 720° ÷ 6 = 120°.
+
+Or: each exterior angle = 360° ÷ 6 = 60°, so each interior angle = 180° - 60°
+= 120°.
+"""
+
+[[concepts.examples]]
+title = "How many sides?"
+body = """
+Each exterior angle of a regular polygon is 24°. How many sides does it have?
+
+1. The exterior angles add up to 360°.
+2. n = 360 ÷ 24 = 15.
+
+Answer: 15 sides.
+"""
+
+[[concepts.questions]]
+prompt = "What is the sum of the interior angles of a pentagon, in degrees?"
+type = "short_answer"
+answer = "540"
+check = "(5 - 2) * 180"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "What is each interior angle of a regular octagon (8 sides), in degrees?"
+type = "short_answer"
+answer = "135"
+check = "(8 - 2) * 180 / 8"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Each exterior angle of a regular polygon is 40°. How many sides does it have?"
+type = "short_answer"
+answer = "9"
+check = "360 / 40"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Five angles of a hexagon are 100°, 130°, 120°, 115° and 140°. What is the sixth angle, in degrees?"
+type = "short_answer"
+answer = "115"
+check = "720 - 100 - 130 - 120 - 115 - 140"
+difficulty = 0.6
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss2_elevation_depression"
+name = "Angles of elevation and depression"
+description = "Recognise angles of elevation and depression and use scale drawings to find heights and distances."
+prerequisites = ["jss1_angle_facts", "jss1_angles_parallel_lines", "jss2_scale_drawing"]
+
+[[concepts.lessons]]
+title = "Looking up and looking down"
+body = """
+Imagine a horizontal line at the height of your eyes.
+
+- When you look up at something, such as the top of a mast, the angle between
+  the horizontal and your line of sight is the angle of elevation.
+- When you look down at something, such as a canoe from a bridge, the angle
+  between the horizontal and your line of sight is the angle of depression.
+
+Both angles are always measured from the horizontal, never from the vertical.
+
+If A looks up at B with angle of elevation 30°, then B looks down at A with
+angle of depression 30°. The two horizontals are parallel, so these are
+alternate angles.
+
+To find an unknown height or distance, make a scale drawing of the right-angled
+triangle formed by the horizontal, the vertical and the line of sight. Measure
+the unknown side on the drawing and convert it using the scale. (In SSS you
+will calculate these with trigonometry instead.)
+"""
+
+[[concepts.examples]]
+title = "Naming the angle"
+body = """
+A boy stands 30 m from the foot of a tree and looks up at the top of the tree.
+His line of sight makes 40° with the ground. Which angle is this?
+
+1. He is looking up, from the horizontal.
+
+Answer: the angle of elevation of the top of the tree from the boy is 40°.
+"""
+
+[[concepts.examples]]
+title = "A scale drawing"
+body = """
+From a point 50 m from the foot of a building, the angle of elevation of its
+top is 45°. Use a scale drawing to find its height.
+
+1. Scale 1 cm to 10 m: draw a horizontal line 5 cm long.
+2. At one end draw a 45° angle; at the other end draw a vertical line.
+3. They meet at a height of 5 cm on the drawing.
+4. 5 cm × 10 = 50 m.
+
+Answer: about 50 m. (With 45°, the height always equals the distance.)
+"""
+
+[[concepts.questions]]
+prompt = "A woman on a cliff looks down at a boat. The angle between the horizontal and her line of sight is 25°. What is this angle called?"
+type = "multiple_choice"
+options = ["Angle of elevation", "Angle of depression", "Bearing", "Reflex angle"]
+answer = "Angle of depression"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "The angle of elevation of a kite from Tobi is 35°. What is the angle of depression of Tobi from the kite, in degrees?"
+type = "short_answer"
+answer = "35"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "True or false: angles of elevation are measured from the vertical."
+type = "true_false"
+answer = "False"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "From a point 20 m from the foot of a pole, the angle of elevation of its top is 45°. How tall is the pole, in metres?"
+type = "short_answer"
+answer = "20"
+difficulty = 0.6
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss2_bearings"
+name = "Bearings"
+description = "Give directions as three-figure bearings measured clockwise from north."
+prerequisites = ["jss1_angle_facts", "jss2_scale_drawing"]
+
+[[concepts.lessons]]
+title = "Directions as angles"
+body = """
+A bearing gives a direction as an angle:
+
+- measured from north,
+- turning clockwise,
+- written with three figures.
+
+So east is 090°, south is 180° and west is 270°. A direction halfway between
+north and east (north-east) is 045°.
+
+The bearing of B from A tells you which way to face at A to look at B. Draw a
+north line at A, then measure clockwise to the line AB.
+
+Back bearings: if the bearing of B from A is less than 180°, the bearing of A
+from B is that bearing plus 180°. If it is more than 180°, subtract 180°.
+
+Compass directions are also written like N 30° E (30° from north towards
+east), which is the bearing 030°.
+"""
+
+[[concepts.examples]]
+title = "A back bearing"
+body = """
+The bearing of a market M from a school S is 065°. Find the bearing of S from M.
+
+1. 065° is less than 180°, so add 180°.
+2. 065° + 180° = 245°.
+
+Answer: 245°.
+"""
+
+[[concepts.examples]]
+title = "Compass points as bearings"
+body = """
+Write the direction south-west as a three-figure bearing.
+
+1. South is 180°.
+2. South-west is halfway from south to west: 45° more, clockwise.
+3. 180° + 45° = 225°.
+
+Answer: 225°.
+"""
+
+[[concepts.questions]]
+prompt = "What is the three-figure bearing of due west?"
+type = "multiple_choice"
+options = ["090°", "180°", "270°", "360°"]
+answer = "270°"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "The bearing of Q from P is 130°. What is the bearing of P from Q? Give the number of degrees."
+type = "short_answer"
+answer = "310"
+check = "130 + 180"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "The bearing of X from Y is 300°. What is the bearing of Y from X, as a three-figure bearing? Give the three digits only."
+type = "short_answer"
+answer = "120"
+check = "300 - 180"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Which three-figure bearing is the same as N 70° W?"
+type = "multiple_choice"
+options = ["070°", "110°", "250°", "290°"]
+answer = "290°"
+difficulty = 0.7
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss2_pythagoras"
+name = "Pythagoras' theorem"
+description = "Use a² + b² = c² to find a missing side of a right-angled triangle."
+prerequisites = ["jss2_squares_square_roots", "jss1_plane_shape_properties"]
+
+[[concepts.lessons]]
+title = "Squares on the sides of a right-angled triangle"
+body = """
+In a right-angled triangle, the longest side is opposite the right angle. It is
+called the hypotenuse.
+
+Pythagoras' theorem says that the square on the hypotenuse equals the sum of
+the squares on the other two sides:
+
+    c² = a² + b²     (c is the hypotenuse)
+
+- To find the hypotenuse: square the two shorter sides, add, then take the
+  square root.
+- To find a shorter side: square the hypotenuse, subtract the square of the
+  known shorter side, then take the square root.
+
+Some whole-number sets fit exactly. They are called Pythagorean triples:
+3, 4, 5; 5, 12, 13; 8, 15, 17; and multiples such as 6, 8, 10.
+
+The theorem also works backwards: if a² + b² = c², the triangle has a right
+angle opposite c.
+"""
+
+[[concepts.examples]]
+title = "Finding the hypotenuse"
+body = """
+A ladder reaches 12 m up a wall. Its foot is 5 m from the wall. How long is the
+ladder?
+
+1. The ladder is the hypotenuse: c² = 12² + 5² = 144 + 25 = 169.
+2. c = √169 = 13.
+
+Answer: 13 m.
+"""
+
+[[concepts.examples]]
+title = "Finding a shorter side"
+body = """
+A right-angled triangle has hypotenuse 17 cm and one side 8 cm. Find the third
+side.
+
+1. b² = 17² - 8² = 289 - 64 = 225.
+2. b = √225 = 15.
+
+Answer: 15 cm.
+"""
+
+[[concepts.questions]]
+prompt = "The two shorter sides of a right-angled triangle are 6 cm and 8 cm. How long is the hypotenuse, in cm?"
+type = "short_answer"
+answer = "10"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "A right-angled triangle has hypotenuse 13 m and one side 5 m. How long is the other side, in m?"
+type = "short_answer"
+answer = "12"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Which set of sides makes a right-angled triangle?"
+type = "multiple_choice"
+options = ["4, 5, 6", "7, 24, 25", "5, 6, 8", "9, 10, 15"]
+answer = "7, 24, 25"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "A rectangular field is 40 m long and 30 m wide. How long is the path straight across it from corner to corner, in metres?"
+type = "short_answer"
+answer = "50"
+difficulty = 0.6

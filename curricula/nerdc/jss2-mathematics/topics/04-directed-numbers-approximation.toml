@@ -1,0 +1,160 @@
+[topic]
+id = "jss2_directed_numbers_approximation"
+name = "Directed numbers and approximation"
+subject = "jss2_mathematics"
+description = "Multiplying and dividing positive and negative numbers, and giving answers to a sensible accuracy."
+alignment = "JSS2 · Number and Numeration · Directed numbers; approximation"
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss2_multiply_divide_directed"
+name = "Multiplying and dividing directed numbers"
+description = "Multiply and divide positive and negative numbers using the sign rules."
+prerequisites = ["jss1_add_subtract_integers"]
+
+[[concepts.lessons]]
+title = "The sign rules"
+body = """
+Directed numbers have a sign that shows direction: + for up, right or gain,
+and - for down, left or loss.
+
+When you multiply or divide two directed numbers, work out the size as usual,
+then use the sign rules:
+
+- Same signs give a positive answer: (+) × (+) = +, and (-) × (-) = +.
+- Different signs give a negative answer: (+) × (-) = -, and (-) × (+) = -.
+
+The same rules hold for division: (-24) ÷ (-6) = 4, and 24 ÷ (-6) = -4.
+
+Why is (-) × (-) positive? Look at the pattern 3 × (-2) = -6, 2 × (-2) = -4,
+1 × (-2) = -2, 0 × (-2) = 0. Each answer goes up by 2, so the next one,
+(-1) × (-2), must be 2.
+
+With several numbers, count the negative signs. An even number of them gives a
+positive answer, and an odd number gives a negative one.
+"""
+
+[[concepts.examples]]
+title = "Two negatives"
+body = """
+Work out (-7) × (-8).
+
+1. Size: 7 × 8 = 56.
+2. Same signs, so the answer is positive.
+
+Answer: 56.
+"""
+
+[[concepts.examples]]
+title = "A chain of operations"
+body = """
+Work out (-3) × 4 × (-5) ÷ (-6).
+
+1. Size: 3 × 4 × 5 ÷ 6 = 60 ÷ 6 = 10.
+2. Count the negatives: there are three, which is odd, so the answer is
+   negative.
+
+Answer: -10.
+"""
+
+[[concepts.questions]]
+prompt = "What is (-9) × 6?"
+type = "short_answer"
+answer = "-54"
+check = "-9 * 6"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "What is (-72) ÷ (-8)?"
+type = "short_answer"
+answer = "9"
+check = "-72 / -8"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "What is (-2) × (-3) × (-4)?"
+type = "short_answer"
+answer = "-24"
+check = "-2 * -3 * -4"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "What is (-5)² - 3 × (-4)?"
+type = "short_answer"
+answer = "37"
+check = "(-5)**2 - 3 * (-4)"
+difficulty = 0.7
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss2_approximating_calculations"
+name = "Approximating calculations"
+description = "Round the results of calculations to a suitable accuracy and approximate before calculating."
+prerequisites = ["jss1_decimal_places_significant_figures", "jss1_estimation"]
+
+[[concepts.lessons]]
+title = "How accurate should an answer be?"
+body = """
+Most real answers do not need every digit. A sensible answer is rounded to an
+accuracy that suits the situation:
+
+- Money in naira is usually given to the nearest naira (or kobo, to 2 decimal
+  places).
+- A measurement is rounded to the accuracy of the instrument used.
+- When a question says "3 significant figures" or "2 decimal places", round the
+  final answer only, never the numbers in the middle of a calculation.
+
+Some answers must be rounded in a particular direction, whatever the rounding
+rule says. If 130 pupils travel in buses that hold 30 each, 130 ÷ 30 = 4.33...,
+but 5 buses are needed. Round up when you need enough to cover everyone, and
+round down when you can only afford or fit whole items.
+"""
+
+[[concepts.examples]]
+title = "Rounding a final answer"
+body = """
+Find 7.48 × 3.6, correct to 2 significant figures.
+
+1. Work it out fully: 7.48 × 3.6 = 26.928.
+2. Round only now, to 2 s.f.: 27.
+
+Answer: 27.
+"""
+
+[[concepts.examples]]
+title = "Rounding to suit the situation"
+body = """
+Exercise books cost ₦450 each. How many can be bought with ₦5,000?
+
+1. 5,000 ÷ 450 = 11.11...
+2. You cannot buy part of a book, and 12 books would cost too much, so round
+   down.
+
+Answer: 11 books.
+"""
+
+[[concepts.questions]]
+prompt = "Work out 12.6 × 4.3 and give the answer correct to 1 decimal place."
+type = "short_answer"
+answer = "54.2"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Work out 158 ÷ 7 and give the answer correct to 3 significant figures."
+type = "short_answer"
+answer = "22.6"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "A 50-litre drum is filled from 3-litre jerrycans. How many jerrycans of water are needed to fill it completely? (The last jerrycan need not be emptied.)"
+type = "short_answer"
+answer = "17"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Biros cost ₦180 each. How many can you buy with ₦2,000?"
+type = "short_answer"
+answer = "11"
+difficulty = 0.4

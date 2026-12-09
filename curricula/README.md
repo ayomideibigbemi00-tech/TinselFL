@@ -36,6 +36,7 @@ name = "JSS1 Mathematics (NERDC-aligned)"
 status = "draft"            # draft until a subject teacher has reviewed it
 alignment = "NERDC 9-Year Basic Education Curriculum, Mathematics, JSS1"
 notes = "Who wrote it, how, and what still needs review."
+requires = []               # bundles this one builds on, e.g. ["jss1-mathematics"]
 
 [[fields]]
 id = "mathematics"
@@ -46,6 +47,29 @@ id = "jss1_mathematics"
 name = "JSS1 Mathematics"
 field = "mathematics"
 ```
+
+## Building on earlier classes
+
+A bundle lists the bundles it builds on in `requires`, by directory name beside
+it. JSS2 Mathematics requires `jss1-mathematics`, so its concepts can name JSS1
+concepts as prerequisites. Loading a bundle loads everything it requires first,
+recursively, so this seeds JSS1 and JSS2 together:
+
+```bash
+python -m tinsel_edu.seed --institution tinsel_independent \
+    --curriculum curricula/nerdc/jss2-mathematics
+```
+
+`--curriculum` can be repeated to load several subjects at once. A field that
+appears in several bundles (such as `mathematics`) must be defined identically in
+each of them.
+
+## Coverage
+
+Every bundle has a `COVERAGE.md`. It maps each topic in at least three
+published schemes of work, covering all three terms (and, for SSS, the WAEC and
+NECO syllabuses), to the concepts that cover it. It also lists the known gaps.
+Build it before drafting the bundle, and keep it up to date.
 
 ## Topic files
 
