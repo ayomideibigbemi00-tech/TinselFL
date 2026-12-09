@@ -6,3 +6,6 @@ afterEach(() => {
   cleanup();
   localStorage.clear();
 });
+
+// jsdom has no layout, so it doesn't implement scrolling.
+window.scrollTo = () => undefined;
