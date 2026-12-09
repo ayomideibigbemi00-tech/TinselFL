@@ -48,6 +48,7 @@ Find EF.
 
 Answer: EF = 15 cm.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Shadows"
@@ -61,6 +62,123 @@ A pole 2 m tall casts a shadow 3 m long. At the same time, a tree casts a shadow
 
 Answer: 12 m.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Scale factor"
+body = """
+A photo 4 cm wide is enlarged to 16 cm wide. What is the scale factor?
+
+1. Scale factor = new length ÷ old length = 16 ÷ 4 = 4.
+
+Answer: 4
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Scale factor"
+body = """
+A photo 20 cm wide is enlarged to 30 cm wide. What is the scale factor?
+
+1. Scale factor = new length ÷ old length = 30 ÷ 20 = 1.5.
+
+Answer: 1.5
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Matching sides"
+body = """
+Two similar trapeziums have matching sides 9 cm and 4 cm. Another side of the first is 54 cm. How long is the matching side of the second, in cm?
+
+1. Scale factor = 4/9.
+2. 54 × 4/9 = 24 cm.
+
+Answer: 24 cm
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Matching sides"
+body = """
+Two similar rectangles have matching sides 3 cm and 2 cm. Another side of the first is 9 cm. How long is the matching side of the second, in cm?
+
+1. Scale factor = 2/3.
+2. 9 × 2/3 = 6 cm.
+
+Answer: 6 cm
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Matching sides"
+body = """
+Two similar trapeziums have matching sides 4 cm and 9 cm. Another side of the first is 20 cm. How long is the matching side of the second, in cm?
+
+1. Scale factor = 9/4.
+2. 20 × 9/4 = 45 cm.
+
+Answer: 45 cm
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Shadows"
+body = """
+A 1.5 m tall girl casts a 1.2 m shadow. At the same time, a tree casts a 32 m shadow. How tall is the tree, in metres?
+
+1. The sun's rays make similar triangles, so heights and shadows are in the same ratio.
+2. Tree = 1.5 × 32 ÷ 1.2 = 40 m.
+
+Answer: 40 m
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Models"
+body = """
+A model bus is made to a scale of 1 : 20. The model is 19 cm long. How long is the real bus, in metres?
+
+1. Real length = 19 × 20 = 380 cm.
+2. 380 cm = 3.8 m.
+
+Answer: 3.8 m
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Models"
+body = """
+A model bus is made to a scale of 1 : 50. The model is 25 cm long. How long is the real bus, in metres?
+
+1. Real length = 25 × 50 = 1,250 cm.
+2. 1,250 cm = 12.5 m.
+
+Answer: 12.5 m
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "A photo 8 cm wide is enlarged to 12 cm wide. What is the scale factor?"
+type = "short_answer"
+answer = "1.5"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "A photo 12 cm wide is enlarged to 36 cm wide. What is the scale factor?"
+type = "short_answer"
+answer = "3"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "A photo 6 cm wide is enlarged to 15 cm wide. What is the scale factor?"
@@ -68,6 +186,20 @@ type = "short_answer"
 answer = "2.5"
 check = "15 / 6"
 difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "A photo 8 cm wide is enlarged to 20 cm wide. What is the scale factor?"
+type = "short_answer"
+answer = "2.5"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "Two similar trapeziums have matching sides 10 cm and 6 cm. Another side of the first is 50 cm. How long is the matching side of the second, in cm?"
+type = "short_answer"
+answer = "30"
+difficulty = 0.37
+generated = true
 
 [[concepts.questions]]
 prompt = "Two similar triangles have matching sides 5 cm and 8 cm. Another side of the smaller triangle is 10 cm. How long is the matching side of the larger one, in cm?"
@@ -84,11 +216,67 @@ answer = "Two squares"
 difficulty = 0.4
 
 [[concepts.questions]]
+prompt = "Two similar rectangles have matching sides 12 cm and 7 cm. Another side of the first is 24 cm. How long is the matching side of the second, in cm?"
+type = "short_answer"
+answer = "14"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
+prompt = "Two similar triangles have matching sides 5 cm and 6 cm. Another side of the first is 20 cm. How long is the matching side of the second, in cm?"
+type = "short_answer"
+answer = "24"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Two similar trapeziums have matching sides 11 cm and 4 cm. Another side of the first is 33 cm. How long is the matching side of the second, in cm?"
+type = "short_answer"
+answer = "12"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
 prompt = "A 1.5 m tall girl casts a 2 m shadow. At the same time, a building casts a 24 m shadow. How tall is the building, in metres?"
 type = "short_answer"
 answer = "18"
 check = "1.5 * 24 / 2"
 difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "A 1.4 m tall girl casts a 1 m shadow. At the same time, a tree casts a 9 m shadow. How tall is the tree, in metres?"
+type = "short_answer"
+answer = "12.6"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "A 1.8 m tall girl casts a 1.5 m shadow. At the same time, a tree casts a 30 m shadow. How tall is the tree, in metres?"
+type = "short_answer"
+answer = "36"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "A model bus is made to a scale of 1 : 100. The model is 4 cm long. How long is the real bus, in metres?"
+type = "short_answer"
+answer = "4"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "A model bus is made to a scale of 1 : 25. The model is 28 cm long. How long is the real bus, in metres?"
+type = "short_answer"
+answer = "7"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "A model bus is made to a scale of 1 : 100. The model is 12 cm long. How long is the real bus, in metres?"
+type = "short_answer"
+answer = "12"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -125,6 +313,7 @@ A rectangle of area 12 cm² is enlarged with scale factor 3. Find the new area.
 
 Answer: 108 cm².
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Volume of similar tins"
@@ -138,6 +327,128 @@ much does the larger hold?
 
 Answer: 2,000 ml (2 litres).
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Area factor"
+body = """
+Two similar rectangles have a length scale factor of 3. How many times bigger is the area of the larger one?
+
+1. Areas scale by the square of the length factor.
+2. 3² = 9.
+
+Answer: 9
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Area factor"
+body = """
+Two similar pentagons have a length scale factor of 2. How many times bigger is the area of the larger one?
+
+1. Areas scale by the square of the length factor.
+2. 2² = 4.
+
+Answer: 4
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Volume factor"
+body = """
+A box is enlarged so that every length is 6 times as long. How many times bigger is its volume?
+
+1. Volumes scale by the cube of the length factor.
+2. 6³ = 216.
+
+Answer: 216
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "From areas to lengths"
+body = """
+Two similar maps have areas in the ratio 4 : 25. What is the ratio of their lengths?
+
+1. The length ratio is the square root of the area ratio.
+2. √4 : √25 = 2 : 5.
+
+Answer: 2 : 5
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "From areas to lengths"
+body = """
+Two similar maps have areas in the ratio 1 : 9. What is the ratio of their lengths?
+
+1. The length ratio is the square root of the area ratio.
+2. √1 : √9 = 1 : 3.
+
+Answer: 1 : 3
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Area of a model"
+body = """
+A model house is made with scale factor 1/30. The real floor has area 9 m². What is the area of the model's floor, in cm²?
+
+1. 9 m² = 90,000 cm².
+2. Areas scale by (1/30)² = 1/900.
+3. 90,000 ÷ 900 = 100 cm².
+
+Answer: 100 cm²
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Similar containers"
+body = """
+Two similar jugs have heights 20 cm and 40 cm. The smaller holds 240 ml. How many ml does the larger hold?
+
+1. Length factor = 40 ÷ 20 = 2.
+2. Volume factor = 2³ = 8.
+3. 240 × 8 = 1,920 ml.
+
+Answer: 1,920 ml
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Similar containers"
+body = """
+Two similar jugs have heights 20 cm and 40 cm. The smaller holds 50 ml. How many ml does the larger hold?
+
+1. Length factor = 40 ÷ 20 = 2.
+2. Volume factor = 2³ = 8.
+3. 50 × 8 = 400 ml.
+
+Answer: 400 ml
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "Two similar pentagons have a length scale factor of 3. How many times bigger is the area of the larger one?"
+type = "short_answer"
+answer = "9"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "Two similar pentagons have a length scale factor of 6. How many times bigger is the area of the larger one?"
+type = "short_answer"
+answer = "36"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "Two similar triangles have a length scale factor of 4. How many times bigger is the area of the larger triangle?"
@@ -147,11 +458,48 @@ check = "4**2"
 difficulty = 0.3
 
 [[concepts.questions]]
+prompt = "Two similar rectangles have a length scale factor of 4. How many times bigger is the area of the larger one?"
+type = "short_answer"
+answer = "16"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "A cube is enlarged so that every length is 6 times as long. How many times bigger is its volume?"
+type = "short_answer"
+answer = "216"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
 prompt = "A cube is enlarged so that each edge is 3 times as long. How many times bigger is its volume?"
 type = "short_answer"
 answer = "27"
 check = "3**3"
 difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "A cone is enlarged so that every length is 3 times as long. How many times bigger is its volume?"
+type = "short_answer"
+answer = "27"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
+prompt = "Two similar maps have areas in the ratio 25 : 49. What is the ratio of their lengths?"
+type = "multiple_choice"
+options = ["25 : 49", "125 : 343", "7 : 5", "5 : 7"]
+answer = "5 : 7"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Two similar maps have areas in the ratio 36 : 49. What is the ratio of their lengths?"
+type = "multiple_choice"
+options = ["216 : 343", "7 : 6", "6 : 7", "36 : 49"]
+answer = "6 : 7"
+difficulty = 0.59
+generated = true
 
 [[concepts.questions]]
 prompt = "Two similar maps have areas in the ratio 1 : 25. What is the ratio of their lengths?"
@@ -161,11 +509,46 @@ answer = "1 : 5"
 difficulty = 0.6
 
 [[concepts.questions]]
+prompt = "A model house is made with scale factor 1/15. The real floor has area 9 m². What is the area of the model's floor, in cm²?"
+type = "short_answer"
+answer = "400"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "A model house is made with scale factor 1/20. The real floor has area 8 m². What is the area of the model's floor, in cm²?"
+type = "short_answer"
+answer = "200"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
 prompt = "A model car is made with scale factor 1/20. The real car's roof has area 3 m². What is the area of the model's roof, in cm²? (1 m² = 10,000 cm².)"
 type = "short_answer"
 answer = "75"
 check = "3 * 10000 / 20**2"
 difficulty = 0.8
+
+[[concepts.questions]]
+prompt = "Two similar jugs have heights 20 cm and 40 cm. The smaller holds 280 ml. How many ml does the larger hold? Give the number without commas."
+type = "short_answer"
+answer = "2240"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "Two similar jugs have heights 25 cm and 50 cm. The smaller holds 310 ml. How many ml does the larger hold? Give the number without commas."
+type = "short_answer"
+answer = "2480"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "Two similar jugs have heights 15 cm and 30 cm. The smaller holds 130 ml. How many ml does the larger hold? Give the number without commas."
+type = "short_answer"
+answer = "1040"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -208,6 +591,7 @@ A window is a rectangle 1.4 m wide and 2 m tall, with a semicircle of diameter
 
 Answer: 3.57 m².
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "A ring"
@@ -221,6 +605,132 @@ area of the path. (Take π = 22/7.)
 
 Answer: 192.5 m².
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Square and triangle"
+body = """
+A shape is a square of side 14 cm with a triangle on top, of base 14 cm and height 11 cm. What is its total area, in cm²?
+
+1. Square: 14 × 14 = 196 cm².
+2. Triangle: ½ × 14 × 11 = 77 cm².
+3. Total = 273 cm².
+
+Answer: 273 cm²
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Square and triangle"
+body = """
+A shape is a square of side 14 cm with a triangle on top, of base 14 cm and height 7 cm. What is its total area, in cm²?
+
+1. Square: 14 × 14 = 196 cm².
+2. Triangle: ½ × 14 × 7 = 49 cm².
+3. Total = 245 cm².
+
+Answer: 245 cm²
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "An L-shape"
+body = """
+An L-shaped floor is a 15 m by 20 m rectangle with an 8 m by 17 m rectangle cut from one corner. What is its area, in m²?
+
+1. Big rectangle: 15 × 20 = 300 m².
+2. Cut-out: 8 × 17 = 136 m².
+3. Area = 300 - 136 = 164 m².
+
+Answer: 164 m²
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "A semicircle"
+body = """
+A semicircle has diameter 70 cm. What is its area, in cm²? Take π = 22/7.
+
+1. Radius = 35 cm.
+2. Area = ½ × 22/7 × 35² = 1,925 cm².
+
+Answer: 1,925 cm²
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "A shape with a hole"
+body = """
+A square tile of side 28 cm has a circle of radius 14 cm cut out of it. What area is left, in cm²? Take π = 22/7.
+
+1. Square: 28² = 784 cm².
+2. Circle: 22/7 × 14² = 616 cm².
+3. Left: 784 - 616 = 168 cm².
+
+Answer: 168 cm²
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Rectangle and semicircle"
+body = """
+A window is a rectangle 28 cm wide and 25 cm tall with a semicircle on top (its diameter is the width). What is its area, in cm²? Take π = 22/7.
+
+1. Rectangle: 28 × 25 = 700 cm².
+2. Semicircle: ½ × 22/7 × 14² = 308 cm².
+3. Total = 1,008 cm².
+
+Answer: 1,008 cm²
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Trapezium with a shed"
+body = """
+A trapezium-shaped plot has parallel sides 23 m and 21 m, 21 m apart. A square shed of side 5 m is built on it. What area of the plot is not covered, in m²?
+
+1. Trapezium: ½ × (23 + 21) × 21 = 462 m².
+2. Shed: 5² = 25 m².
+3. Uncovered: 462 - 25 = 437 m².
+
+Answer: 437 m²
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Trapezium with a shed"
+body = """
+A trapezium-shaped plot has parallel sides 34 m and 18 m, 22 m apart. A square shed of side 3 m is built on it. What area of the plot is not covered, in m²?
+
+1. Trapezium: ½ × (34 + 18) × 22 = 572 m².
+2. Shed: 3² = 9 m².
+3. Uncovered: 572 - 9 = 563 m².
+
+Answer: 563 m²
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "A shape is a square of side 20 cm with a triangle on top, of base 20 cm and height 3 cm. What is its total area, in cm²?"
+type = "short_answer"
+answer = "430"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "A shape is a square of side 14 cm with a triangle on top, of base 14 cm and height 10 cm. What is its total area, in cm²?"
+type = "short_answer"
+answer = "266"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "A shape is a square of side 10 cm with a right-angled triangle on top, of base 10 cm and height 6 cm. What is the total area in cm²?"
@@ -228,6 +738,27 @@ type = "short_answer"
 answer = "130"
 check = "10 * 10 + 1/2 * 10 * 6"
 difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "An L-shaped floor is an 18 m by 20 m rectangle with a 5 m by 12 m rectangle cut from one corner. What is its area, in m²?"
+type = "short_answer"
+answer = "300"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "An L-shaped floor is a 10 m by 10 m rectangle with a 6 m by 7 m rectangle cut from one corner. What is its area, in m²?"
+type = "short_answer"
+answer = "58"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
+prompt = "A semicircle has diameter 84 cm. What is its area, in cm²? Take π = 22/7. Give the number without commas."
+type = "short_answer"
+answer = "2772"
+difficulty = 0.44
+generated = true
 
 [[concepts.questions]]
 prompt = "A square tile of side 14 cm has a circle of radius 7 cm cut out of it. What area is left, in cm²? Take π = 22/7."
@@ -244,11 +775,60 @@ check = "1/2 * 22/7 * 14**2"
 difficulty = 0.5
 
 [[concepts.questions]]
+prompt = "A semicircle has diameter 56 cm. What is its area, in cm²? Take π = 22/7. Give the number without commas."
+type = "short_answer"
+answer = "1232"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "A square tile of side 42 cm has a circle of radius 21 cm cut out of it. What area is left, in cm²? Take π = 22/7."
+type = "short_answer"
+answer = "378"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
 prompt = "A trapezium-shaped plot has parallel sides 30 m and 50 m, 20 m apart. A square shed of side 6 m is built on it. What area of the plot is left, in m²?"
 type = "short_answer"
 answer = "764"
 check = "1/2 * (30 + 50) * 20 - 6**2"
 difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "A square tile of side 84 cm has a circle of radius 42 cm cut out of it. What area is left, in cm²? Take π = 22/7. Give the number without commas."
+type = "short_answer"
+answer = "1512"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "A window is a rectangle 14 cm wide and 22 cm tall with a semicircle on top (its diameter is the width). What is its area, in cm²? Take π = 22/7."
+type = "short_answer"
+answer = "385"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "A window is a rectangle 28 cm wide and 39 cm tall with a semicircle on top (its diameter is the width). What is its area, in cm²? Take π = 22/7. Give the number without commas."
+type = "short_answer"
+answer = "1400"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "A trapezium-shaped plot has parallel sides 23 m and 31 m, 11 m apart. A square shed of side 3 m is built on it. What area of the plot is not covered, in m²?"
+type = "short_answer"
+answer = "288"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "A trapezium-shaped plot has parallel sides 31 m and 16 m, 6 m apart. A square shed of side 6 m is built on it. What area of the plot is not covered, in m²?"
+type = "short_answer"
+answer = "105"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -283,6 +863,7 @@ A sector has radius 14 cm and angle 90°. Find its arc length and area.
 2. Arc = 1/4 × 2 × 22/7 × 14 = 1/4 × 88 = 22 cm.
 3. Area = 1/4 × 22/7 × 14 × 14 = 1/4 × 616 = 154 cm².
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Perimeter of a sector"
@@ -292,6 +873,116 @@ Find the perimeter of a sector of radius 21 cm and angle 60°. (Take π = 22/7.)
 1. Arc = 60/360 × 2 × 22/7 × 21 = 1/6 × 132 = 22 cm.
 2. Perimeter = 22 + 21 + 21 = 64 cm.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Sector as a fraction"
+body = """
+What fraction of a circle is a sector with angle 80°? Give a fraction in lowest terms.
+
+1. 80/360 = 2/9.
+
+Answer: 2/9
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Sector as a fraction"
+body = """
+What fraction of a circle is a sector with angle 270°? Give a fraction in lowest terms.
+
+1. 270/360 = 3/4.
+
+Answer: 3/4
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Arc length"
+body = """
+Find the arc length of a sector with radius 14 cm and angle 72°. Take π = 22/7. Give the number of cm.
+
+1. Arc = 72/360 × 2πr = 1/5 × 2 × 22/7 × 14.
+2. = 17.6 cm.
+
+Answer: 17.6 cm
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Sector area"
+body = """
+Find the area of a sector with radius 7 cm and angle 144°. Take π = 22/7. Give the number of cm².
+
+1. Area = 144/360 × πr² = 2/5 × 22/7 × 7².
+2. = 61.6 cm².
+
+Answer: 61.6 cm²
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Sector area"
+body = """
+Find the area of a sector with radius 21 cm and angle 180°. Take π = 22/7. Give the number of cm².
+
+1. Area = 180/360 × πr² = 1/2 × 22/7 × 21².
+2. = 693 cm².
+
+Answer: 693 cm²
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Perimeter of a sector"
+body = """
+A sector has radius 21 cm and angle 210°. What is its perimeter (arc plus two radii), in cm? Take π = 22/7.
+
+1. Arc = 7/12 × 2 × 22/7 × 21 = 77 cm.
+2. Perimeter = 77 + 21 + 21 = 119 cm.
+
+Answer: 119 cm
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Angle from area"
+body = """
+A sector of radius 10 cm has area 10π cm². What is its angle, in degrees?
+
+1. Area = θ/360 × π × 10² = 100πθ/360.
+2. 100θ/360 = 10, so θ = 10 × 360 ÷ 100 = 36°.
+
+Answer: 36°
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Angle from area"
+body = """
+A sector of radius 3 cm has area 3π cm². What is its angle, in degrees?
+
+1. Area = θ/360 × π × 3² = 9πθ/360.
+2. 9θ/360 = 3, so θ = 3 × 360 ÷ 9 = 120°.
+
+Answer: 120°
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "What fraction of a circle is a sector with angle 180°? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "1/2"
+difficulty = 0.15
+generated = true
 
 [[concepts.questions]]
 prompt = "What fraction of a circle is a sector with angle 120°? Give a fraction in lowest terms."
@@ -299,6 +990,34 @@ type = "short_answer"
 answer = "1/3"
 check = "120 / 360"
 difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "What fraction of a circle is a sector with angle 40°? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "1/9"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
+prompt = "What fraction of a circle is a sector with angle 36°? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "1/10"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the arc length of a sector with radius 14 cm and angle 45°. Take π = 22/7. Give the number of cm."
+type = "short_answer"
+answer = "11"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the arc length of a sector with radius 7 cm and angle 144°. Take π = 22/7. Give the number of cm."
+type = "short_answer"
+answer = "17.6"
+difficulty = 0.44
+generated = true
 
 [[concepts.questions]]
 prompt = "Find the area of a sector with radius 7 cm and angle 72°. Take π = 22/7. Give the number of cm²."
@@ -315,11 +1034,60 @@ check = "120/360 * 2 * 22/7 * 21"
 difficulty = 0.5
 
 [[concepts.questions]]
+prompt = "Find the area of a sector with radius 21 cm and angle 36°. Take π = 22/7. Give the number of cm²."
+type = "short_answer"
+answer = "138.6"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the area of a sector with radius 21 cm and angle 144°. Take π = 22/7. Give the number of cm²."
+type = "short_answer"
+answer = "554.4"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
+prompt = "A sector has radius 7 cm and angle 90°. What is its perimeter (arc plus two radii), in cm? Take π = 22/7."
+type = "short_answer"
+answer = "25"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
 prompt = "A sector of radius 10 cm has area 50π cm². What is its angle, in degrees?"
 type = "short_answer"
 answer = "180"
 check = "50 / 10**2 * 360"
 difficulty = 0.7
+
+[[concepts.questions]]
+prompt = "A sector has radius 7 cm and angle 270°. What is its perimeter (arc plus two radii), in cm? Take π = 22/7."
+type = "short_answer"
+answer = "47"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "A sector of radius 4 cm has area 12π cm². What is its angle, in degrees?"
+type = "short_answer"
+answer = "270"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "A sector of radius 9 cm has area 54π cm². What is its angle, in degrees?"
+type = "short_answer"
+answer = "240"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "A sector of radius 6 cm has area 24π cm². What is its angle, in degrees?"
+type = "short_answer"
+answer = "240"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -354,6 +1122,7 @@ the minor segment. (Take π = 22/7.)
 2. Triangle: 1/2 × 14 × 14 = 98 cm².
 3. Segment: 154 - 98 = 56 cm².
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Using a given triangle area"
@@ -365,6 +1134,122 @@ chord has area 21.2 cm². Find the area of the segment.
 
 Answer: 17.3 cm².
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Segment from sector and triangle"
+body = """
+A sector has area 130 cm², and the triangle formed by its two radii and chord has area 73 cm². What is the area of the segment, in cm²?
+
+1. Segment = sector - triangle.
+2. 130 - 73 = 57 cm².
+
+Answer: 57 cm²
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Segment from sector and triangle"
+body = """
+A sector has area 108 cm², and the triangle formed by its two radii and chord has area 62 cm². What is the area of the segment, in cm²?
+
+1. Segment = sector - triangle.
+2. 108 - 62 = 46 cm².
+
+Answer: 46 cm²
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Segment of a quarter circle"
+body = """
+A 90° sector is cut from a circle of radius 42 cm. What is the area of the minor segment cut off by its chord, in cm²? Take π = 22/7.
+
+1. Sector = ¼ × 22/7 × 42² = 1,386 cm².
+2. Triangle = ½ × 42 × 42 = 882 cm².
+3. Segment = 1,386 - 882 = 504 cm².
+
+Answer: 504 cm²
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Segment from a sector"
+body = """
+A sector of radius 14 cm has angle 144°. The triangle formed by its two radii and the chord has area 57.6 cm². What is the area of the segment, in cm²? Take π = 22/7.
+
+1. Sector = 144/360 × 22/7 × 14² = 246.4 cm².
+2. Segment = 246.4 - 57.6 = 188.8 cm².
+
+Answer: 188.8 cm²
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Segment from a sector"
+body = """
+A sector of radius 7 cm has angle 72°. The triangle formed by its two radii and the chord has area 23.3 cm². What is the area of the segment, in cm²? Take π = 22/7.
+
+1. Sector = 72/360 × 22/7 × 7² = 30.8 cm².
+2. Segment = 30.8 - 23.3 = 7.5 cm².
+
+Answer: 7.5 cm²
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Segment of a quarter circle"
+body = """
+A 90° sector is cut from a circle of radius 6 cm. What is the area of the minor segment, in cm²? Take π = 3.14.
+
+1. Sector = ¼ × 3.14 × 6² = 28.26 cm².
+2. Triangle = ½ × 6² = 18 cm².
+3. Segment = 10.26 cm².
+
+Answer: 10.26 cm²
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Major segment"
+body = """
+A chord joins the ends of two perpendicular radii of a circle of radius 42 cm. What is the area of the major segment, in cm²? Take π = 22/7.
+
+1. Minor segment = ¼ × 22/7 × 42² - ½ × 42² = 504 cm².
+2. Circle = 22/7 × 42² = 5,544 cm².
+3. Major segment = 5,544 - 504 = 5,040 cm².
+
+Answer: 5,040 cm²
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Major segment"
+body = """
+A chord joins the ends of two perpendicular radii of a circle of radius 7 cm. What is the area of the major segment, in cm²? Take π = 22/7.
+
+1. Minor segment = ¼ × 22/7 × 7² - ½ × 7² = 14 cm².
+2. Circle = 22/7 × 7² = 154 cm².
+3. Major segment = 154 - 14 = 140 cm².
+
+Answer: 140 cm²
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "A sector has area 77 cm², and the triangle formed by its two radii and chord has area 55 cm². What is the area of the segment, in cm²?"
+type = "short_answer"
+answer = "22"
+difficulty = 0.15
+generated = true
 
 [[concepts.questions]]
 prompt = "A sector has area 100 cm², and its triangle has area 64 cm². What is the area of the segment, in cm²?"
@@ -374,6 +1259,54 @@ check = "100 - 64"
 difficulty = 0.2
 
 [[concepts.questions]]
+prompt = "True or false: a chord divides a circle into two segments."
+type = "true_false"
+answer = "True"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "A sector has area 24 cm², and the triangle formed by its two radii and chord has area 13 cm². What is the area of the segment, in cm²?"
+type = "short_answer"
+answer = "11"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
+prompt = "A sector has area 73 cm², and the triangle formed by its two radii and chord has area 39 cm². What is the area of the segment, in cm²?"
+type = "short_answer"
+answer = "34"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "A 90° sector is cut from a circle of radius 35 cm. What is the area of the minor segment cut off by its chord, in cm²? Take π = 22/7."
+type = "short_answer"
+answer = "350"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
+prompt = "A 90° sector is cut from a circle of radius 14 cm. What is the area of the minor segment cut off by its chord, in cm²? Take π = 22/7."
+type = "short_answer"
+answer = "56"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
+prompt = "A sector of radius 21 cm has angle 60°. The triangle formed by its two radii and the chord has area 191 cm². What is the area of the segment, in cm²? Take π = 22/7."
+type = "short_answer"
+answer = "40"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "A sector of radius 21 cm has angle 120°. The triangle formed by its two radii and the chord has area 191 cm². What is the area of the segment, in cm²? Take π = 22/7."
+type = "short_answer"
+answer = "271"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
 prompt = "A 90° sector is cut from a circle of radius 7 cm. What is the area of the minor segment, in cm²? Take π = 22/7."
 type = "short_answer"
 answer = "14"
@@ -381,14 +1314,43 @@ check = "90/360 * 22/7 * 7**2 - 1/2 * 7 * 7"
 difficulty = 0.6
 
 [[concepts.questions]]
-prompt = "True or false: a chord divides a circle into two segments."
-type = "true_false"
-answer = "True"
-difficulty = 0.2
-
-[[concepts.questions]]
 prompt = "A 90° sector is cut from a circle of radius 10 cm. What is the area of the minor segment, in cm²? Take π = 3.14."
 type = "short_answer"
 answer = "28.5"
 check = "90/360 * 3.14 * 10**2 - 1/2 * 10 * 10"
 difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "A 90° sector is cut from a circle of radius 40 cm. What is the area of the minor segment, in cm²? Take π = 3.14."
+type = "short_answer"
+answer = "456"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "A 90° sector is cut from a circle of radius 18 cm. What is the area of the minor segment, in cm²? Take π = 3.14."
+type = "short_answer"
+answer = "92.34"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "A chord joins the ends of two perpendicular radii of a circle of radius 49 cm. What is the area of the major segment, in cm²? Take π = 22/7. Give the number without commas."
+type = "short_answer"
+answer = "6860"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "A chord joins the ends of two perpendicular radii of a circle of radius 21 cm. What is the area of the major segment, in cm²? Take π = 22/7. Give the number without commas."
+type = "short_answer"
+answer = "1260"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "A chord joins the ends of two perpendicular radii of a circle of radius 56 cm. What is the area of the major segment, in cm²? Take π = 22/7. Give the number without commas."
+type = "short_answer"
+answer = "8960"
+difficulty = 0.95
+generated = true

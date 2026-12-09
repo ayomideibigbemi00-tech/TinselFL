@@ -46,6 +46,7 @@ Read the remainders from the bottom up: 3 1 0.
 
 Answer: 200 = 310 (base 8). Check: 3 × 64 + 1 × 8 + 0 = 200. ✓
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Base three to base ten"
@@ -57,6 +58,127 @@ Change 2101 (base 3) to base ten.
 
 Answer: 2101 (base 3) = 64.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "To base ten"
+body = """
+Change 166 (base eight) to base ten.
+
+1. 166 (base eight) = 1 × 64 + 6 × 8 + 6 × 1.
+2. = 118.
+
+Answer: 118
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "To base ten"
+body = """
+Change 151 (base seven) to base ten.
+
+1. 151 (base seven) = 1 × 49 + 5 × 7 + 1 × 1.
+2. = 85.
+
+Answer: 85
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "From base ten"
+body = """
+Change 40 (base ten) to base four. Type the digits only.
+
+1. Divide by 4 again and again: 40 ÷ 4 = 10 r 0; 10 ÷ 4 = 2 r 2; 2 ÷ 4 = 0 r 2.
+2. Read the remainders from the last to the first: 220.
+
+Answer: 220
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Which digits are allowed?"
+body = """
+True or false: 205 could be a number written in base three.
+
+1. Base three uses only the digits 0 to 2.
+2. The largest digit in 205 is 5, so it cannot.
+
+Answer: False
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Which digits are allowed?"
+body = """
+True or false: 520 could be a number written in base five.
+
+1. Base five uses only the digits 0 to 4.
+2. The largest digit in 520 is 5, so it cannot.
+
+Answer: False
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Between two other bases"
+body = """
+Change 32 (base eight) to base nine. Type the digits only.
+
+1. Go through base ten.
+2. 32 (base eight) = 3 × 8 + 2 × 1 = 26.
+3. Now 26 ÷ 9 = 2 r 8; 2 ÷ 9 = 0 r 2.
+4. Reading the remainders upwards: 28 (base nine).
+
+Answer: 28
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Finding the base"
+body = """
+The number 45 in an unknown base b equals 29 in base ten. What is b?
+
+1. 45 (base b) = 4 × b + 5.
+2. 4b + 5 = 29, so 4b = 24 and b = 6.
+
+Answer: 6
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Finding the base"
+body = """
+The number 22 in an unknown base b equals 18 in base ten. What is b?
+
+1. 22 (base b) = 2 × b + 2.
+2. 2b + 2 = 18, so 2b = 16 and b = 8.
+
+Answer: 8
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "Change 102 (base three) to base ten."
+type = "short_answer"
+answer = "11"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "Change 141 (base five) to base ten."
+type = "short_answer"
+answer = "46"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "Change 34 (base 5) to base ten."
@@ -64,6 +186,34 @@ type = "short_answer"
 answer = "19"
 check = "3 * 5 + 4"
 difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Change 104 (base nine) to base ten."
+type = "short_answer"
+answer = "85"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "Change 327 (base ten) to base eight. Type the digits only."
+type = "short_answer"
+answer = "507"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
+prompt = "Which of these could NOT be a number in base seven?"
+type = "multiple_choice"
+options = ["6501", "1234", "7012", "6666"]
+answer = "7012"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Change 635 (base ten) to base nine. Type the digits only."
+type = "short_answer"
+answer = "775"
+difficulty = 0.44
+generated = true
 
 [[concepts.questions]]
 prompt = "Change 47 (base ten) to base six. Type the digits only."
@@ -79,11 +229,53 @@ check = "1 * 27 + 2 * 9 + 0 * 3 + 2"
 difficulty = 0.5
 
 [[concepts.questions]]
-prompt = "Which of these could NOT be a number in base seven?"
-type = "multiple_choice"
-options = ["6501", "1234", "7012", "6666"]
-answer = "7012"
-difficulty = 0.4
+prompt = "True or false: 934 could be a number written in base six."
+type = "true_false"
+answer = "False"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "True or false: 1210 could be a number written in base three."
+type = "true_false"
+answer = "True"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
+prompt = "Change 50 (base seven) to base six. Type the digits only."
+type = "short_answer"
+answer = "55"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "Change 32 (base seven) to base two. Type the digits only."
+type = "short_answer"
+answer = "10111"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "The number 22 in an unknown base b equals 8 in base ten. What is b?"
+type = "short_answer"
+answer = "3"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "The number 31 in an unknown base b equals 28 in base ten. What is b?"
+type = "short_answer"
+answer = "9"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "The number 14 in an unknown base b equals 11 in base ten. What is b?"
+type = "short_answer"
+answer = "7"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -122,6 +314,7 @@ Work out 243 + 134 in base five.
 
 Answer: 432 (base 5). Check: 73 + 44 = 117, and 432 (base 5) = 100 + 15 + 2 = 117. ✓
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Subtracting in base eight"
@@ -134,6 +327,146 @@ Work out 52 - 37 in base eight.
 
 Answer: 13 (base 8). Check: 42 - 31 = 11, and 13 (base 8) = 8 + 3 = 11. ✓
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Adding in another base"
+body = """
+Work out 11 + 23 in base five. Type the digits only.
+
+1. In base ten: 11 (base five) = 6 and 23 (base five) = 13.
+2. 6 + 13 = 19, which is 34 in base five.
+3. (Adding column by column, carry 1 each time a column reaches 5.)
+
+Answer: 34
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Adding in another base"
+body = """
+Work out 67 + 17 in base nine. Type the digits only.
+
+1. In base ten: 67 (base nine) = 61 and 17 (base nine) = 16.
+2. 61 + 16 = 77, which is 85 in base nine.
+3. (Adding column by column, carry 1 each time a column reaches 9.)
+
+Answer: 85
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Adding in another base"
+body = """
+Work out 17 + 14 in base eight. Type the digits only.
+
+1. In base ten: 17 (base eight) = 15 and 14 (base eight) = 12.
+2. 15 + 12 = 27, which is 33 in base eight.
+3. (Adding column by column, carry 1 each time a column reaches 8.)
+
+Answer: 33
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Subtracting in another base"
+body = """
+Work out 375 - 244 in base nine. Type the digits only.
+
+1. In base ten: 375 (base nine) = 311 and 244 (base nine) = 202.
+2. 311 - 202 = 109, which is 131 in base nine.
+3. (When you borrow, you borrow 9, not 10.)
+
+Answer: 131
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Subtracting in another base"
+body = """
+Work out 436 - 324 in base seven. Type the digits only.
+
+1. In base ten: 436 (base seven) = 223 and 324 (base seven) = 165.
+2. 223 - 165 = 58, which is 112 in base seven.
+3. (When you borrow, you borrow 7, not 10.)
+
+Answer: 112
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Multiplying in another base"
+body = """
+Work out 86 × 4 in base nine. Type the digits only.
+
+1. In base ten: 86 (base nine) = 78 and 4 (base nine) = 4.
+2. 78 × 4 = 312, which is 376 in base nine.
+
+Answer: 376
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Multiplying two-digit numbers"
+body = """
+Work out 64 × 63 in base seven. Type the digits only.
+
+1. In base ten: 64 (base seven) = 46 and 63 (base seven) = 45.
+2. 46 × 45 = 2070.
+3. Change back: 2070 ÷ 7 = 295 r 5; 295 ÷ 7 = 42 r 1; 42 ÷ 7 = 6 r 0; 6 ÷ 7 = 0 r 6, so the answer is 6015.
+
+Answer: 6015
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Multiplying two-digit numbers"
+body = """
+Work out 24 × 30 in base seven. Type the digits only.
+
+1. In base ten: 24 (base seven) = 18 and 30 (base seven) = 21.
+2. 18 × 21 = 378.
+3. Change back: 378 ÷ 7 = 54 r 0; 54 ÷ 7 = 7 r 5; 7 ÷ 7 = 1 r 0; 1 ÷ 7 = 0 r 1, so the answer is 1050.
+
+Answer: 1050
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "Work out 40 + 30 in base five. Type the digits only."
+type = "short_answer"
+answer = "120"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "Work out 32 + 10 in base four. Type the digits only."
+type = "short_answer"
+answer = "102"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
+prompt = "Work out 41 + 25 in base eight. Type the digits only."
+type = "short_answer"
+answer = "66"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "Work out 85 + 54 in base nine. Type the digits only."
+type = "short_answer"
+answer = "150"
+difficulty = 0.37
+generated = true
 
 [[concepts.questions]]
 prompt = "Work out 12 + 21 in base three. Type the digits only."
@@ -142,10 +475,31 @@ answer = "110"
 difficulty = 0.4
 
 [[concepts.questions]]
+prompt = "Work out 14 + 13 in base five. Type the digits only."
+type = "short_answer"
+answer = "32"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
 prompt = "Work out 34 + 23 in base five. Type the digits only."
 type = "short_answer"
 answer = "112"
 difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Work out 221 - 200 in base five. Type the digits only."
+type = "short_answer"
+answer = "21"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Work out 215 - 27 in base nine. Type the digits only."
+type = "short_answer"
+answer = "177"
+difficulty = 0.59
+generated = true
 
 [[concepts.questions]]
 prompt = "Work out 61 - 25 in base seven. Type the digits only."
@@ -154,10 +508,45 @@ answer = "33"
 difficulty = 0.6
 
 [[concepts.questions]]
+prompt = "Work out 20 × 2 in base three. Type the digits only."
+type = "short_answer"
+answer = "110"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
 prompt = "Work out 23 × 4 in base five. Type the digits only."
 type = "short_answer"
 answer = "202"
 difficulty = 0.7
+
+[[concepts.questions]]
+prompt = "Work out 33 × 4 in base six. Type the digits only."
+type = "short_answer"
+answer = "220"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "Work out 40 × 26 in base eight. Type the digits only."
+type = "short_answer"
+answer = "1300"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "Work out 33 × 20 in base six. Type the digits only."
+type = "short_answer"
+answer = "1100"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "Work out 13 × 52 in base six. Type the digits only."
+type = "short_answer"
+answer = "1200"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -196,6 +585,7 @@ Work out 1111 ÷ 11 in base two.
 
 Answer: 101 (base 2). Check: 15 ÷ 3 = 5 = 101 (base 2). ✓
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Dividing by 10 in base two"
@@ -207,6 +597,136 @@ Work out 10110 ÷ 10 in base two.
 
 Answer: 1011 (base 2). Check: 22 ÷ 2 = 11 = 1011 (base 2). ✓
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Dividing in base two"
+body = """
+Work out 1000 ÷ 10 in base two. Type the digits only.
+
+1. In base ten: 1000 = 8 and 10 = 2.
+2. 8 ÷ 2 = 4.
+3. 4 in base two is 100.
+4. (Dividing by 10 just removes 1 zero from the end.)
+
+Answer: 100
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Dividing in base two"
+body = """
+Work out 10000 ÷ 10 in base two. Type the digits only.
+
+1. In base ten: 10000 = 16 and 10 = 2.
+2. 16 ÷ 2 = 8.
+3. 8 in base two is 1000.
+4. (Dividing by 10 just removes 1 zero from the end.)
+
+Answer: 1000
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Dividing in base two"
+body = """
+Work out 1010 ÷ 101 in base two. Type the digits only.
+
+1. In base ten: 1010 = 10 and 101 = 5.
+2. 10 ÷ 5 = 2.
+3. 2 in base two is 10.
+
+Answer: 10
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Dividing in base two"
+body = """
+Work out 100100 ÷ 110 in base two. Type the digits only.
+
+1. In base ten: 100100 = 36 and 110 = 6.
+2. 36 ÷ 6 = 6.
+3. 6 in base two is 110.
+
+Answer: 110
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Dividing in base two"
+body = """
+Work out 1111110 ÷ 1001 in base two. Type the digits only.
+
+1. In base ten: 1111110 = 126 and 1001 = 9.
+2. 126 ÷ 9 = 14.
+3. 14 in base two is 1110.
+
+Answer: 1110
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Dividing in base two"
+body = """
+Work out 1100011 ÷ 1001 in base two. Type the digits only.
+
+1. In base ten: 1100011 = 99 and 1001 = 9.
+2. 99 ÷ 9 = 11.
+3. 11 in base two is 1011.
+
+Answer: 1011
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Dividing in base two"
+body = """
+Work out 11111100 ÷ 1001 in base two. Type the digits only.
+
+1. In base ten: 11111100 = 252 and 1001 = 9.
+2. 252 ÷ 9 = 28.
+3. 28 in base two is 11100.
+
+Answer: 11100
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Dividing in base two"
+body = """
+Work out 1101100 ÷ 100 in base two. Type the digits only.
+
+1. In base ten: 1101100 = 108 and 100 = 4.
+2. 108 ÷ 4 = 27.
+3. 27 in base two is 11011.
+4. (Dividing by 100 just removes 2 zeros from the end.)
+
+Answer: 11011
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "Work out 100 ÷ 10 in base two. Type the digits only."
+type = "short_answer"
+answer = "10"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "Work out 10010 ÷ 11 in base two. Type the digits only."
+type = "short_answer"
+answer = "110"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "Work out 1100 ÷ 10 in base two. Type the digits only."
@@ -215,10 +735,45 @@ answer = "110"
 difficulty = 0.3
 
 [[concepts.questions]]
+prompt = "Work out 10100 ÷ 100 in base two. Type the digits only."
+type = "short_answer"
+answer = "101"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "Work out 1110 ÷ 10 in base two. Type the digits only."
+type = "short_answer"
+answer = "111"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
+prompt = "Work out 110010 ÷ 101 in base two. Type the digits only."
+type = "short_answer"
+answer = "1010"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
 prompt = "Work out 1001 ÷ 11 in base two. Type the digits only."
 type = "short_answer"
 answer = "11"
 difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Work out 10100 ÷ 10 in base two. Type the digits only."
+type = "short_answer"
+answer = "1010"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Work out 1011000 ÷ 1000 in base two. Type the digits only."
+type = "short_answer"
+answer = "1011"
+difficulty = 0.59
+generated = true
 
 [[concepts.questions]]
 prompt = "Work out 11110 ÷ 101 in base two. Type the digits only."
@@ -227,10 +782,45 @@ answer = "110"
 difficulty = 0.6
 
 [[concepts.questions]]
+prompt = "Work out 1000001 ÷ 101 in base two. Type the digits only."
+type = "short_answer"
+answer = "1101"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
 prompt = "Work out 100011 ÷ 111 in base two. Type the digits only."
 type = "short_answer"
 answer = "101"
 difficulty = 0.7
+
+[[concepts.questions]]
+prompt = "Work out 101110 ÷ 10 in base two. Type the digits only."
+type = "short_answer"
+answer = "10111"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "Work out 101010 ÷ 110 in base two. Type the digits only."
+type = "short_answer"
+answer = "111"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "Work out 1110000 ÷ 111 in base two. Type the digits only."
+type = "short_answer"
+answer = "10000"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "Work out 101101000 ÷ 1100 in base two. Type the digits only."
+type = "short_answer"
+answer = "11110"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -273,6 +863,7 @@ Using A = 1, ..., Z = 26 with 5-bit codes, write CAB.
 
 Answer: 00011 00001 00010.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Decoding a message"
@@ -284,6 +875,139 @@ Decode 01000 01001 using the same code.
 
 Answer: HI.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Coding a letter"
+body = """
+With the 5-bit code A = 00001, B = 00010, ..., Z = 11010 (A = 1 to Z = 26), what is the code for P? Type the 5 digits only.
+
+1. P is letter number 16 of the alphabet.
+2. 16 in base two is 10000; pad it to 5 bits: 10000.
+
+Answer: 10000
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Coding a letter"
+body = """
+With the 5-bit code A = 00001, B = 00010, ..., Z = 11010 (A = 1 to Z = 26), what is the code for D? Type the 5 digits only.
+
+1. D is letter number 4 of the alphabet.
+2. 4 in base two is 100; pad it to 5 bits: 00100.
+
+Answer: 00100
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Decoding a letter"
+body = """
+With the 5-bit code A = 00001, B = 00010, ..., Z = 11010 (A = 1 to Z = 26), which letter has the code 01011?
+
+1. 01011 in base ten is 11.
+2. Letter number 11 is K.
+
+Answer: K
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "How many codes?"
+body = """
+How many different codes can be made with 7 bits?
+
+1. Each bit can be 0 or 1, so each extra bit doubles the number of codes.
+2. 2^7 = 128.
+
+Answer: 128
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "How many codes?"
+body = """
+How many different codes can be made with 4 bits?
+
+1. Each bit can be 0 or 1, so each extra bit doubles the number of codes.
+2. 2^4 = 16.
+
+Answer: 16
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Bits needed"
+body = """
+A school wants a different binary code for each of its 943 pupils. What is the smallest number of bits each code needs?
+
+1. 9 bits give 2^9 = 512 codes, which is not enough.
+2. 10 bits give 2^10 = 1024 codes, which is enough.
+
+Answer: 10
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Decoding a word"
+body = """
+With the 5-bit code A = 00001, B = 00010, ..., Z = 11010 (A = 1 to Z = 26), decode the word 10110 00001 01110. Type the word in capital letters.
+
+1. Change each 5-bit group to base ten: 22, 1, 14.
+2. Those letters spell VAN.
+
+Answer: VAN
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Decoding a word"
+body = """
+With the 5-bit code A = 00001, B = 00010, ..., Z = 11010 (A = 1 to Z = 26), decode the word 00100 00101 01110. Type the word in capital letters.
+
+1. Change each 5-bit group to base ten: 4, 5, 14.
+2. Those letters spell DEN.
+
+Answer: DEN
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "With the 5-bit code A = 00001, B = 00010, ..., Z = 11010 (A = 1 to Z = 26), what is the code for I? Type the 5 digits only."
+type = "short_answer"
+answer = "01001"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "With the 5-bit code A = 00001, B = 00010, ..., Z = 11010 (A = 1 to Z = 26), what is the code for R? Type the 5 digits only."
+type = "short_answer"
+answer = "10010"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
+prompt = "With the 5-bit code A = 00001, B = 00010, ..., Z = 11010 (A = 1 to Z = 26), what is the code for L? Type the 5 digits only."
+type = "short_answer"
+answer = "01100"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "With the 5-bit code A = 00001, B = 00010, ..., Z = 11010 (A = 1 to Z = 26), which letter has the code 10101?"
+type = "short_answer"
+answer = "U"
+difficulty = 0.37
+generated = true
 
 [[concepts.questions]]
 prompt = "With the 5-bit code A = 1, B = 2, ..., Z = 26, what is the code for the letter G? Type the 5 digits only."
@@ -299,6 +1023,13 @@ answer = "O"
 difficulty = 0.4
 
 [[concepts.questions]]
+prompt = "With the 5-bit code A = 00001, B = 00010, ..., Z = 11010 (A = 1 to Z = 26), which letter has the code 10100?"
+type = "short_answer"
+answer = "T"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
 prompt = "How many different codes can be made with 6 bits?"
 type = "short_answer"
 answer = "64"
@@ -311,3 +1042,52 @@ type = "multiple_choice"
 options = ["BAD", "CAB", "DAB", "BED"]
 answer = "BAD"
 difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "How many different codes can be made with 8 bits?"
+type = "short_answer"
+answer = "256"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "How many different codes can be made with 12 bits? Give the number without commas."
+type = "short_answer"
+answer = "4096"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
+prompt = "A school wants a different binary code for each of its 647 pupils. What is the smallest number of bits each code needs?"
+type = "short_answer"
+answer = "10"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "A school wants a different binary code for each of its 131 pupils. What is the smallest number of bits each code needs?"
+type = "short_answer"
+answer = "8"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "With the 5-bit code A = 00001, B = 00010, ..., Z = 11010 (A = 1 to Z = 26), decode the word 01100 01001 00100. Type the word in capital letters."
+type = "short_answer"
+answer = "LID"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "With the 5-bit code A = 00001, B = 00010, ..., Z = 11010 (A = 1 to Z = 26), decode the word 10100 10010 00101 00101. Type the word in capital letters."
+type = "short_answer"
+answer = "TREE"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "With the 5-bit code A = 00001, B = 00010, ..., Z = 11010 (A = 1 to Z = 26), decode the word 01011 00101 00111. Type the word in capital letters."
+type = "short_answer"
+answer = "KEG"
+difficulty = 0.95
+generated = true
