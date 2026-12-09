@@ -32,7 +32,7 @@ curriculum in 2028.
 
 | Subject | JSS1 | JSS2 | JSS3 | Needs |
 | --- | --- | --- | --- | --- |
-| Mathematics | Draft | Planned, batch 4 | Planned, batch 6 | |
+| Mathematics | Draft (coverage: [COVERAGE.md](nerdc/jss1-mathematics/COVERAGE.md)) | Planned, batch 4 | Planned, batch 6 | |
 | English Studies | Planned, batch 2 | Planned, batch 4 | Planned, batch 6 | Writing and composition skills are deferred until a review feature exists |
 | Intermediate Science | Planned, batch 2 | Planned, batch 4 | Planned, batch 6 | |
 | Social and Citizenship Studies | Planned, batch 3 | Planned, batch 5 | Planned, batch 7 | |

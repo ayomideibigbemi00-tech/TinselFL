@@ -61,7 +61,7 @@ only runs on a database with no curriculum and writes everything in one
 transaction.
 
 Larger curricula live as TOML data files under [`curricula/`](curricula/README.md).
-Tinsel Independent's NERDC-aligned JSS1 Mathematics (38 concepts, draft) loads
+Tinsel Independent's NERDC-aligned JSS1 Mathematics (47 concepts, draft) loads
 with:
 
 ```powershell

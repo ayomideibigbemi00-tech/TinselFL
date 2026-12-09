@@ -11,7 +11,7 @@ alignment = "JSS1 · Algebraic Processes · Simple equations"
 id = "jss1_one_step_equations"
 name = "One-step equations"
 description = "Solve equations that need a single inverse operation."
-prerequisites = ["jss1_algebraic_symbols", "jss1_add_subtract_integers"]
+prerequisites = ["jss1_algebraic_symbols", "jss1_add_subtract_integers", "jss1_open_sentences"]
 
 [[concepts.lessons]]
 title = "Keeping the balance"

@@ -313,3 +313,83 @@ type = "multiple_choice"
 options = ["5n - 3", "5n + 17", "5n - 9", "9n - 3"]
 answer = "5n - 3"
 difficulty = 0.7
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss1_open_sentences"
+name = "Open sentences"
+description = "Find the missing number in an open sentence such as □ + 8 = 15."
+prerequisites = []
+
+[[concepts.lessons]]
+title = "Sentences with a gap"
+body = """
+An open sentence is a number sentence with a missing number, shown by a box, a
+blank or a letter:
+
+    □ + 8 = 15        7 × ___ = 42        n - 4 = 10
+
+It is neither true nor false until the gap is filled. Filling it with the right
+number makes it a true sentence.
+
+To find the missing number, ask what number fits, or use the opposite operation:
+
+- □ + 8 = 15: what plus 8 makes 15? 15 - 8 = 7.
+- 7 × ___ = 42: 42 ÷ 7 = 6.
+
+Open sentences are the first step towards solving equations, where a letter
+takes the place of the box.
+"""
+
+[[concepts.examples]]
+title = "A missing addend"
+body = """
+Find the missing number: 27 + □ = 63.
+
+1. What added to 27 makes 63? Use the opposite operation: 63 - 27.
+2. 63 - 27 = 36.
+
+Check: 27 + 36 = 63. ✓
+
+Answer: 36.
+"""
+
+[[concepts.examples]]
+title = "A word statement"
+body = """
+"I think of a number, multiply it by 5 and get 45." Write this as an open
+sentence and find the number.
+
+1. Open sentence: □ × 5 = 45.
+2. 45 ÷ 5 = 9.
+
+Answer: □ × 5 = 45, and the number is 9.
+"""
+
+[[concepts.questions]]
+prompt = "Find the missing number: □ + 19 = 50."
+type = "short_answer"
+answer = "31"
+check = "50 - 19"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "Find the missing number: 96 ÷ □ = 8."
+type = "short_answer"
+answer = "12"
+check = "96 / 8"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Which number makes the open sentence 3 × □ + 4 = 25 true?"
+type = "multiple_choice"
+options = ["5", "7", "8", "29"]
+answer = "7"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "True or false: the open sentence □ - 6 = 6 is made true by 0."
+type = "true_false"
+answer = "False"
+difficulty = 0.3

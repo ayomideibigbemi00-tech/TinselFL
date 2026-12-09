@@ -231,3 +231,155 @@ type = "multiple_choice"
 options = ["Rhombus", "Rectangle", "Trapezium", "Kite"]
 answer = "Rhombus"
 difficulty = 0.8
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss1_angles_parallel_lines"
+name = "Angles and parallel lines"
+description = "Use corresponding, alternate and co-interior angles where a line crosses parallel lines."
+prerequisites = ["jss1_angle_facts", "jss1_parallel_perpendicular"]
+
+[[concepts.lessons]]
+title = "A line crossing two parallel lines"
+body = """
+A transversal is a line that crosses two or more other lines. When it crosses
+two parallel lines, it makes eight angles, and some of them are always equal.
+
+- Corresponding angles are in matching positions at each crossing, such as both
+  above the line and to the right of the transversal. Corresponding angles are
+  equal. They make an F shape.
+- Alternate angles lie between the parallel lines, on opposite sides of the
+  transversal. Alternate angles are equal. They make a Z shape.
+- Co-interior angles (also called allied angles) lie between the parallel lines,
+  on the same side of the transversal. They add up to 180°. They make a C or U
+  shape.
+
+Adjacent angles share a vertex and an arm. Two adjacent angles on a straight
+line are supplementary, so they add up to 180°.
+"""
+
+[[concepts.examples]]
+title = "Alternate angles"
+body = """
+A transversal crosses two parallel lines. One of the angles between the parallel
+lines is 65°. Find the alternate angle to it.
+
+1. Alternate angles are equal when the lines are parallel.
+
+Answer: 65°.
+"""
+
+[[concepts.examples]]
+title = "Co-interior angles"
+body = """
+Two co-interior angles between parallel lines are 3x and 2x. Find x.
+
+1. Co-interior angles add up to 180°: 3x + 2x = 180.
+2. 5x = 180, so x = 36.
+
+Answer: x = 36°, so the angles are 108° and 72°.
+"""
+
+[[concepts.questions]]
+prompt = "Where a transversal crosses parallel lines, corresponding angles are..."
+type = "multiple_choice"
+options = ["equal", "supplementary", "complementary", "always 90°"]
+answer = "equal"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "A co-interior angle between two parallel lines is 112°. What is the other co-interior angle, in degrees?"
+type = "short_answer"
+answer = "68"
+check = "180 - 112"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Which letter shape do alternate angles make?"
+type = "multiple_choice"
+options = ["F", "Z", "C", "X"]
+answer = "Z"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Corresponding angles between parallel lines are (2y + 10)° and 70°. What is y?"
+type = "short_answer"
+answer = "30"
+check = "(70 - 10) / 2"
+difficulty = 0.6
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss1_angles_in_triangle"
+name = "Angles in a triangle"
+description = "Use the fact that the angles of a triangle add up to 180°."
+prerequisites = ["jss1_angle_facts"]
+
+[[concepts.lessons]]
+title = "Always 180 degrees"
+body = """
+Cut out any paper triangle, tear off its three corners and place them side by
+side. They always fit together on a straight line, so the three angles of any
+triangle add up to 180°.
+
+So if you know two angles of a triangle, subtract their sum from 180° to find
+the third.
+
+Special cases:
+- In an equilateral triangle the three angles are equal, so each is 180° ÷ 3 =
+  60°.
+- In an isosceles triangle the two angles opposite the equal sides are equal.
+- In a right-angled triangle one angle is 90°, so the other two add up to 90°.
+"""
+
+[[concepts.examples]]
+title = "The third angle"
+body = """
+Two angles of a triangle are 48° and 77°. Find the third.
+
+1. 48° + 77° = 125°.
+2. 180° - 125° = 55°.
+
+Answer: 55°.
+"""
+
+[[concepts.examples]]
+title = "An isosceles triangle"
+body = """
+The angle at the top of an isosceles triangle is 40°. Find each base angle.
+
+1. The two base angles are equal and together make 180° - 40° = 140°.
+2. Each one is 140° ÷ 2 = 70°.
+
+Answer: 70° and 70°.
+"""
+
+[[concepts.questions]]
+prompt = "Two angles of a triangle are 90° and 35°. What is the third angle, in degrees?"
+type = "short_answer"
+answer = "55"
+check = "180 - 90 - 35"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "What is each angle of an equilateral triangle, in degrees?"
+type = "short_answer"
+answer = "60"
+check = "180 / 3"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "The base angles of an isosceles triangle are each 52°. What is the third angle, in degrees?"
+type = "short_answer"
+answer = "76"
+check = "180 - 2 * 52"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "The angles of a triangle are x°, 2x° and 3x°. What is x?"
+type = "short_answer"
+answer = "30"
+check = "180 / 6"
+difficulty = 0.6

@@ -163,7 +163,7 @@ difficulty = 0.5
 id = "jss1_area_triangles_parallelograms"
 name = "Area of triangles, parallelograms and trapeziums"
 description = "Use base and perpendicular height to find these areas."
-prerequisites = ["jss1_area_rectangles"]
+prerequisites = ["jss1_area_rectangles", "jss1_plane_shape_properties"]
 
 [[concepts.lessons]]
 title = "Half a rectangle, and a slanted rectangle"
@@ -227,3 +227,84 @@ type = "short_answer"
 answer = "6"
 check = "2 * 24 / 8"
 difficulty = 0.7
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss1_plane_shape_properties"
+name = "Properties of plane shapes"
+description = "Name and describe squares, rectangles, triangles, parallelograms, trapeziums and circles."
+prerequisites = []
+
+[[concepts.lessons]]
+title = "What makes each shape what it is"
+body = """
+A plane shape is flat: it has length and width but no thickness. Each common
+shape has properties that identify it.
+
+- Square: 4 equal sides and 4 right angles. Opposite sides are parallel.
+- Rectangle: 4 right angles, and opposite sides are equal and parallel.
+- Parallelogram: opposite sides are equal and parallel, and opposite angles are
+  equal. It need not have right angles.
+- Rhombus: a parallelogram with all 4 sides equal.
+- Trapezium: exactly one pair of parallel sides.
+- Triangle: 3 sides. An equilateral triangle has 3 equal sides, an isosceles
+  triangle has 2 equal sides, and a scalene triangle has no equal sides. A
+  right-angled triangle has one 90° angle.
+- Circle: every point on it is the same distance from the centre. That
+  distance is the radius. The diameter goes straight across through the centre
+  and is twice the radius. The distance around a circle is its circumference.
+
+A square is a special rectangle, and a rectangle is a special parallelogram.
+"""
+
+[[concepts.examples]]
+title = "Identifying a shape"
+body = """
+A four-sided shape has opposite sides parallel, all sides 5 cm, and no right
+angles. What is it?
+
+1. Opposite sides parallel: it is a parallelogram.
+2. All four sides equal: it is a rhombus or a square.
+3. No right angles, so it is not a square.
+
+Answer: a rhombus.
+"""
+
+[[concepts.examples]]
+title = "Radius and diameter"
+body = """
+A round table top has a diameter of 1.2 m. What is its radius?
+
+1. The diameter is twice the radius, so the radius is half the diameter.
+2. 1.2 ÷ 2 = 0.6.
+
+Answer: 0.6 m.
+"""
+
+[[concepts.questions]]
+prompt = "Which shape has exactly one pair of parallel sides?"
+type = "multiple_choice"
+options = ["Rectangle", "Trapezium", "Parallelogram", "Rhombus"]
+answer = "Trapezium"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "A triangle has sides 6 cm, 6 cm and 9 cm. What kind of triangle is it?"
+type = "multiple_choice"
+options = ["Equilateral", "Isosceles", "Scalene", "Right-angled"]
+answer = "Isosceles"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "A circle has radius 7 cm. What is its diameter in cm?"
+type = "short_answer"
+answer = "14"
+check = "2 * 7"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "True or false: every rectangle is a square."
+type = "true_false"
+answer = "False"
+difficulty = 0.4

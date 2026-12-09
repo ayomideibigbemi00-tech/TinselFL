@@ -1,0 +1,94 @@
+[topic]
+id = "jss1_decimals"
+name = "Decimals"
+subject = "jss1_mathematics"
+description = "Adding and subtracting decimals, and multiplying and dividing them by whole numbers."
+alignment = "JSS1 · Basic Operations · Addition and subtraction of decimals"
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss1_decimal_operations"
+name = "Adding and subtracting decimals"
+description = "Add and subtract decimals by lining up the decimal points, including money."
+prerequisites = ["jss1_fractions_decimals_percentages"]
+
+[[concepts.lessons]]
+title = "Line up the points"
+body = """
+In a decimal, the digits after the point are tenths, hundredths, thousandths,
+and so on. In 6.48 the 4 is worth 4 tenths and the 8 is worth 8 hundredths.
+
+To add or subtract decimals, write them in a column with the decimal points
+exactly under each other. This puts tenths under tenths, hundredths under
+hundredths, and so on. Fill empty places with zeros so every number has the
+same number of decimal places. Then add or subtract as with whole numbers, and
+put the point in the answer directly below the other points.
+
+    12.5 + 3.76        12.50
+                     +  3.76
+                     -------
+                       16.26
+
+A whole number has its decimal point at the end: 7 = 7.0 = 7.00.
+"""
+
+[[concepts.examples]]
+title = "Adding money"
+body = """
+Ife buys a notebook for ₦350.50 and a ruler for ₦125.75. How much does she
+spend?
+
+        350.50
+      + 125.75
+      --------
+        476.25
+
+1. Hundredths: 0 + 5 = 5.
+2. Tenths: 5 + 7 = 12. Write 2, carry 1.
+3. Ones: 0 + 5 + 1 = 6, and so on.
+
+Answer: ₦476.25.
+"""
+
+[[concepts.examples]]
+title = "Subtracting from a whole number"
+body = """
+Work out 9 - 3.47.
+
+1. Write 9 as 9.00 so both numbers have two decimal places.
+2.      9.00
+      - 3.47
+      ------
+        5.53
+
+Answer: 5.53.
+"""
+
+[[concepts.questions]]
+prompt = "Work out 4.6 + 2.35."
+type = "short_answer"
+answer = "6.95"
+check = "4.6 + 2.35"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Work out 10 - 6.28."
+type = "short_answer"
+answer = "3.72"
+check = "10 - 6.28"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Work out 12.07 - 4.9."
+type = "short_answer"
+answer = "7.17"
+check = "12.07 - 4.9"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "A tailor has 5 m of cloth. She uses 1.75 m for a skirt and 2.4 m for a shirt. How many metres are left?"
+type = "short_answer"
+answer = "0.85"
+check = "5 - 1.75 - 2.4"
+difficulty = 0.6

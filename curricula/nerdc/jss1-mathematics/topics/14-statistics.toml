@@ -325,3 +325,84 @@ type = "short_answer"
 answer = "7/10"
 check = "1 - 3/10"
 difficulty = 0.5
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss1_pie_charts"
+name = "Pie charts"
+description = "Work out the angles of a pie chart and read amounts from one."
+prerequisites = ["jss1_data_collection", "jss1_angle_types", "jss1_multiply_divide_fractions"]
+
+[[concepts.lessons]]
+title = "Sharing out 360 degrees"
+body = """
+A pie chart is a circle split into sectors, like slices of a pie. Each sector
+shows what fraction of the whole one category is. A full circle is 360°, so:
+
+    angle for a category = (its frequency ÷ total frequency) × 360°
+
+To read a pie chart the other way:
+
+    amount for a category = (its angle ÷ 360°) × total
+
+Check that all the angles add up to 360°.
+
+Bar charts are best for comparing the sizes of categories. Pie charts are best
+for showing how a whole is shared out. A histogram looks like a bar chart, but
+its bars touch, because it shows data in continuous groups such as heights or
+ages.
+"""
+
+[[concepts.examples]]
+title = "Drawing a pie chart"
+body = """
+A class of 36 pupils chose their favourite sport: football 18, athletics 9,
+basketball 6, table tennis 3. Find the angle for each sector.
+
+1. Each pupil is worth 360° ÷ 36 = 10°.
+2. Football: 18 × 10° = 180°. Athletics: 9 × 10° = 90°.
+3. Basketball: 6 × 10° = 60°. Table tennis: 3 × 10° = 30°.
+4. Check: 180 + 90 + 60 + 30 = 360. ✓
+"""
+
+[[concepts.examples]]
+title = "Reading a pie chart"
+body = """
+A family's monthly income is ₦240,000. In a pie chart of their spending, food
+has an angle of 135°. How much do they spend on food?
+
+1. Food is 135/360 of the income.
+2. 135/360 = 3/8.
+3. 3/8 × ₦240,000 = ₦90,000.
+
+Answer: ₦90,000.
+"""
+
+[[concepts.questions]]
+prompt = "In a pie chart of 60 people, 15 people chose rice. What is the angle of the rice sector, in degrees?"
+type = "short_answer"
+answer = "90"
+check = "15 / 60 * 360"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "A sector of a pie chart has an angle of 120°. What fraction of the whole is it? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "1/3"
+check = "120 / 360"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "A pie chart shows how 720 students travel to school. The bus sector is 50°. How many students take the bus?"
+type = "short_answer"
+answer = "100"
+check = "50 / 360 * 720"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "Which chart has bars that touch, because it shows continuous groups?"
+type = "multiple_choice"
+options = ["Bar chart", "Pie chart", "Histogram", "Pictogram"]
+answer = "Histogram"
+difficulty = 0.4

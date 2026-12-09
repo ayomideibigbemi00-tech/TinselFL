@@ -11,7 +11,7 @@ alignment = "JSS1 · Basic Operations · Addition, subtraction, multiplication a
 id = "jss1_add_subtract_fractions"
 name = "Adding and subtracting fractions"
 description = "Add and subtract fractions and mixed numbers with different denominators."
-prerequisites = ["jss1_comparing_fractions"]
+prerequisites = ["jss1_comparing_fractions", "jss1_fraction_types"]
 
 [[concepts.lessons]]
 title = "Same-sized pieces first"

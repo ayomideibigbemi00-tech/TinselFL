@@ -228,3 +228,82 @@ prompt = "True or false: an estimate shows that 49 × 51 = 24,990 must be wrong.
 type = "true_false"
 answer = "True"
 difficulty = 0.5
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss1_estimating_measurements"
+name = "Estimating measurements"
+description = "Estimate lengths, distances, mass, capacity and time using familiar benchmarks."
+prerequisites = []
+
+[[concepts.lessons]]
+title = "Using things you already know"
+body = """
+You often need a sensible estimate of a measurement before you can measure it,
+or when no measuring tool is at hand. The trick is to compare with a benchmark:
+something whose size you already know.
+
+Useful benchmarks:
+
+- Length: a fingernail is about 1 cm wide. An adult's stride is about 1 m. A
+  classroom door is about 2 m high.
+- Distance: walking 1 km takes about 12 to 15 minutes.
+- Mass: a sachet of pure water is about 0.5 kg. A bag of cement is 50 kg.
+- Capacity: a small bottle of soft drink holds about 0.35 litre. A bucket holds
+  about 10 litres.
+- Time: you breathe about 15 times in a minute.
+
+Choose a sensible unit as well as a number. A pencil is measured in cm, a road
+in km, a mango in g, and a drum of water in litres.
+"""
+
+[[concepts.examples]]
+title = "Estimating a length"
+body = """
+Estimate the length of a classroom that takes 9 normal adult strides to cross.
+
+1. An adult stride is about 1 m.
+2. 9 strides × about 1 m = about 9 m.
+
+Answer: about 9 m.
+"""
+
+[[concepts.examples]]
+title = "Estimating a mass"
+body = """
+A shopkeeper stacks 20 sachets of water. Roughly how heavy is the stack?
+
+1. One sachet is about 0.5 kg.
+2. 20 × 0.5 kg = 10 kg.
+
+Answer: about 10 kg.
+"""
+
+[[concepts.questions]]
+prompt = "Which is the best estimate of the height of a classroom door?"
+type = "multiple_choice"
+options = ["20 cm", "2 m", "20 m", "2 km"]
+answer = "2 m"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "Which unit is most sensible for the mass of a mango?"
+type = "multiple_choice"
+options = ["grams", "kilograms", "tonnes", "litres"]
+answer = "grams"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Which is the best estimate of how much water a bucket holds?"
+type = "multiple_choice"
+options = ["10 ml", "100 ml", "10 litres", "1,000 litres"]
+answer = "10 litres"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Walking 1 km takes about 15 minutes. Roughly how many minutes would a 3 km walk to school take?"
+type = "short_answer"
+answer = "45"
+check = "3 * 15"
+difficulty = 0.4
