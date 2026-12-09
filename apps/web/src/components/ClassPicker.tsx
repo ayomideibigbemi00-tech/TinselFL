@@ -12,13 +12,14 @@ import { INDEPENDENT, useLearner } from "../session/learner";
  * teacher to confirm, and the learner is taught at the requested class meanwhile.
  */
 export function ClassPicker() {
-  const { api, studentMembership, refreshMe, institutionId } = useLearner();
+  const { api, studentMembership, refreshMe, institutionId, role } = useLearner();
   const [editing, setEditing] = useState(false);
   const [choice, setChoice] = useState<ClassLevel | "">("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  if (!studentMembership) {
+  // Staff are taught at no class, even if they also hold a student membership.
+  if (!studentMembership || role !== "student") {
     return null;
   }
 
