@@ -45,6 +45,7 @@ Find each interior angle of a regular hexagon.
 Or: each exterior angle = 360° ÷ 6 = 60°, so each interior angle = 180° - 60°
 = 120°.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "How many sides?"
@@ -56,6 +57,123 @@ Each exterior angle of a regular polygon is 24°. How many sides does it have?
 
 Answer: 15 sides.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Sum of interior angles"
+body = """
+What is the sum of the interior angles of a decagon (10 sides), in degrees?
+
+1. Sum = (n - 2) × 180° = (10 - 2) × 180 = 1,440°.
+
+Answer: 1,440°
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Sum of interior angles"
+body = """
+What is the sum of the interior angles of an octagon (8 sides), in degrees?
+
+1. Sum = (n - 2) × 180° = (8 - 2) × 180 = 1,080°.
+
+Answer: 1,080°
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Interior angle of a regular polygon"
+body = """
+What is each interior angle of a regular polygon with 5 sides, in degrees?
+
+1. Each exterior angle = 360 ÷ 5 = 72°.
+2. Each interior angle = 180 - 72 = 108°.
+
+Answer: 108°
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Sides from the exterior angle"
+body = """
+Each exterior angle of a regular polygon is 30°. How many sides does it have?
+
+1. The exterior angles add up to 360°.
+2. 360 ÷ 30 = 12 sides.
+
+Answer: 12
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Sides from the exterior angle"
+body = """
+Each exterior angle of a regular polygon is 18°. How many sides does it have?
+
+1. The exterior angles add up to 360°.
+2. 360 ÷ 18 = 20 sides.
+
+Answer: 20
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Sides from the interior angle"
+body = """
+Each interior angle of a regular polygon is 162°. How many sides does it have?
+
+1. Each exterior angle = 180 - 162 = 18°.
+2. Number of sides = 360 ÷ 18 = 20.
+
+Answer: 20
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "A missing angle"
+body = """
+Four angles of a pentagon are 98°, 143°, 104° and 121°. What is the last angle, in degrees?
+
+1. The angles of a pentagon add to (5 - 2) × 180 = 540°.
+2. 540 - 466 = 74°.
+
+Answer: 74°
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "A missing angle"
+body = """
+Four angles of a pentagon are 111°, 109°, 143° and 105°. What is the last angle, in degrees?
+
+1. The angles of a pentagon add to (5 - 2) × 180 = 540°.
+2. 540 - 468 = 72°.
+
+Answer: 72°
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the sum of the interior angles of a pentagon (5 sides), in degrees?"
+type = "short_answer"
+answer = "540"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the sum of the interior angles of a dodecagon (12 sides), in degrees? Give the number without commas."
+type = "short_answer"
+answer = "1800"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "What is the sum of the interior angles of a pentagon, in degrees?"
@@ -63,6 +181,27 @@ type = "short_answer"
 answer = "540"
 check = "(5 - 2) * 180"
 difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "What is the sum of the interior angles of a nonagon (9 sides), in degrees? Give the number without commas."
+type = "short_answer"
+answer = "1260"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "What is each interior angle of a regular polygon with 8 sides, in degrees?"
+type = "short_answer"
+answer = "135"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
+prompt = "What is each interior angle of a regular polygon with 10 sides, in degrees?"
+type = "short_answer"
+answer = "144"
+difficulty = 0.44
+generated = true
 
 [[concepts.questions]]
 prompt = "What is each interior angle of a regular octagon (8 sides), in degrees?"
@@ -79,11 +218,60 @@ check = "360 / 40"
 difficulty = 0.5
 
 [[concepts.questions]]
+prompt = "Each exterior angle of a regular polygon is 72°. How many sides does it have?"
+type = "short_answer"
+answer = "5"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Each exterior angle of a regular polygon is 20°. How many sides does it have?"
+type = "short_answer"
+answer = "18"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
 prompt = "Five angles of a hexagon are 100°, 130°, 120°, 115° and 140°. What is the sixth angle, in degrees?"
 type = "short_answer"
 answer = "115"
 check = "720 - 100 - 130 - 120 - 115 - 140"
 difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "Each interior angle of a regular polygon is 140°. How many sides does it have?"
+type = "short_answer"
+answer = "9"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "Each interior angle of a regular polygon is 144°. How many sides does it have?"
+type = "short_answer"
+answer = "10"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "Five angles of a hexagon are 110°, 111°, 111°, 119° and 102°. What is the last angle, in degrees?"
+type = "short_answer"
+answer = "167"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "Four angles of a pentagon are 104°, 99°, 114° and 121°. What is the last angle, in degrees?"
+type = "short_answer"
+answer = "102"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "Five angles of a hexagon are 126°, 118°, 96°, 138° and 97°. What is the last angle, in degrees?"
+type = "short_answer"
+answer = "145"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -125,6 +313,7 @@ His line of sight makes 40° with the ground. Which angle is this?
 
 Answer: the angle of elevation of the top of the tree from the boy is 40°.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "A scale drawing"
@@ -139,6 +328,117 @@ top is 45°. Use a scale drawing to find its height.
 
 Answer: about 50 m. (With 45°, the height always equals the distance.)
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Elevation or depression?"
+body = """
+A boy on the ground looks up at the top of a tree. The angle between the horizontal and his line of sight is 70°. What is this angle called?
+
+1. Both angles are measured from the horizontal: elevation when looking up, depression when looking down.
+
+Answer: Angle of elevation
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Elevation or depression?"
+body = """
+A woman on a cliff looks down at a boat. The angle between the horizontal and her line of sight is 50°. What is this angle called?
+
+1. Both angles are measured from the horizontal: elevation when looking up, depression when looking down.
+
+Answer: Angle of depression
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Elevation equals depression"
+body = """
+The angle of elevation of a kite from Uche is 18°. What is the angle of depression of Uche from the kite, in degrees?
+
+1. The two horizontal lines are parallel, so the angles are alternate angles.
+2. They are equal: 18°.
+
+Answer: 18°
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "From the vertical to the horizontal"
+body = """
+From the top of a tower, the line of sight to a car makes 14° with the vertical. What is the angle of depression of the car, in degrees?
+
+1. The horizontal and the vertical are at 90°.
+2. Angle of depression = 90 - 14 = 76°.
+
+Answer: 76°
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "From the vertical to the horizontal"
+body = """
+From the top of a tower, the line of sight to a car makes 48° with the vertical. What is the angle of depression of the car, in degrees?
+
+1. The horizontal and the vertical are at 90°.
+2. Angle of depression = 90 - 48 = 42°.
+
+Answer: 42°
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "The 45° case"
+body = """
+From a point 31 m from the foot of a pole, the angle of elevation of its top is 45°. How tall is the pole, in metres?
+
+1. With a 45° angle, the right-angled triangle has two equal angles, so it is isosceles.
+2. The height equals the distance along the ground: 31 m.
+
+Answer: 31 m
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Allowing for eye height"
+body = """
+A girl whose eyes are 1.8 m above the ground stands 19 m from a building. The angle of elevation of the top of the building from her eyes is 45°. How tall is the building, in metres?
+
+1. From eye level, the 45° triangle rises 19 m (equal to the distance).
+2. Add her eye height: 19 + 1.8 = 20.8 m.
+
+Answer: 20.8 m
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Allowing for eye height"
+body = """
+A girl whose eyes are 1.5 m above the ground stands 13 m from a building. The angle of elevation of the top of the building from her eyes is 45°. How tall is the building, in metres?
+
+1. From eye level, the 45° triangle rises 13 m (equal to the distance).
+2. Add her eye height: 13 + 1.5 = 14.5 m.
+
+Answer: 14.5 m
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "A boy on the ground looks up at the top of a tree. The angle between the horizontal and his line of sight is 12°. What is this angle called?"
+type = "multiple_choice"
+options = ["Reflex angle", "Angle of depression", "Bearing", "Angle of elevation"]
+answer = "Angle of elevation"
+difficulty = 0.15
+generated = true
 
 [[concepts.questions]]
 prompt = "A woman on a cliff looks down at a boat. The angle between the horizontal and her line of sight is 25°. What is this angle called?"
@@ -148,10 +448,12 @@ answer = "Angle of depression"
 difficulty = 0.2
 
 [[concepts.questions]]
-prompt = "The angle of elevation of a kite from Tobi is 35°. What is the angle of depression of Tobi from the kite, in degrees?"
-type = "short_answer"
-answer = "35"
-difficulty = 0.4
+prompt = "A woman on a cliff looks down at a boat. The angle between the horizontal and her line of sight is 12°. What is this angle called?"
+type = "multiple_choice"
+options = ["Bearing", "Reflex angle", "Angle of elevation", "Angle of depression"]
+answer = "Angle of depression"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "True or false: angles of elevation are measured from the vertical."
@@ -160,10 +462,87 @@ answer = "False"
 difficulty = 0.3
 
 [[concepts.questions]]
+prompt = "A woman on a cliff looks down at a boat. The angle between the horizontal and her line of sight is 53°. What is this angle called?"
+type = "multiple_choice"
+options = ["Bearing", "Reflex angle", "Angle of depression", "Angle of elevation"]
+answer = "Angle of depression"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "The angle of elevation of a kite from Amaka is 61°. What is the angle of depression of Amaka from the kite, in degrees?"
+type = "short_answer"
+answer = "61"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
+prompt = "The angle of elevation of a kite from Tobi is 35°. What is the angle of depression of Tobi from the kite, in degrees?"
+type = "short_answer"
+answer = "35"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "The angle of elevation of a kite from Uche is 40°. What is the angle of depression of Uche from the kite, in degrees?"
+type = "short_answer"
+answer = "40"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
+prompt = "From the top of a tower, the line of sight to a car makes 30° with the vertical. What is the angle of depression of the car, in degrees?"
+type = "short_answer"
+answer = "60"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "From the top of a tower, the line of sight to a car makes 77° with the vertical. What is the angle of depression of the car, in degrees?"
+type = "short_answer"
+answer = "13"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
 prompt = "From a point 20 m from the foot of a pole, the angle of elevation of its top is 45°. How tall is the pole, in metres?"
 type = "short_answer"
 answer = "20"
 difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "From a point 27 m from the foot of a pole, the angle of elevation of its top is 45°. How tall is the pole, in metres?"
+type = "short_answer"
+answer = "27"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "From a point 45 m from the foot of a pole, the angle of elevation of its top is 45°. How tall is the pole, in metres?"
+type = "short_answer"
+answer = "45"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "A girl whose eyes are 1.5 m above the ground stands 8 m from a building. The angle of elevation of the top of the building from her eyes is 45°. How tall is the building, in metres?"
+type = "short_answer"
+answer = "9.5"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "A girl whose eyes are 1.5 m above the ground stands 44 m from a building. The angle of elevation of the top of the building from her eyes is 45°. How tall is the building, in metres?"
+type = "short_answer"
+answer = "45.5"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "A girl whose eyes are 1.8 m above the ground stands 17 m from a building. The angle of elevation of the top of the building from her eyes is 45°. How tall is the building, in metres?"
+type = "short_answer"
+answer = "18.8"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -205,6 +584,7 @@ The bearing of a market M from a school S is 065°. Find the bearing of S from M
 
 Answer: 245°.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Compass points as bearings"
@@ -217,6 +597,119 @@ Write the direction south-west as a three-figure bearing.
 
 Answer: 225°.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Compass directions as bearings"
+body = """
+What is the three-figure bearing of north-west?
+
+1. Bearings are measured clockwise from north, with three figures.
+2. North-west is 315°.
+
+Answer: 315°
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Compass directions as bearings"
+body = """
+What is the three-figure bearing of south-east?
+
+1. Bearings are measured clockwise from north, with three figures.
+2. South-east is 135°.
+
+Answer: 135°
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Back bearings"
+body = """
+The bearing of Q from P is 022°. What is the bearing of P from Q? Give the three digits only.
+
+1. The back bearing differs by 180°.
+2. 22 + 180 = 202, so the bearing is 202°.
+
+Answer: 202
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Back bearings"
+body = """
+The bearing of Q from P is 065°. What is the bearing of P from Q? Give the three digits only.
+
+1. The back bearing differs by 180°.
+2. 65 + 180 = 245, so the bearing is 245°.
+
+Answer: 245
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Back bearings"
+body = """
+The bearing of Q from P is 359°. What is the bearing of P from Q? Give the three digits only.
+
+1. The back bearing differs by 180°.
+2. 359 - 180 = 179, so the bearing is 179°.
+
+Answer: 179
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Compass bearings to three figures"
+body = """
+Which three-figure bearing is the same as N 57° W?
+
+1. Start facing north and turn 57° towards the west.
+2. Measured clockwise from north, that is 303°.
+
+Answer: 303°
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Angle between two bearings"
+body = """
+From a school, the bearing of a market is 085° and the bearing of a church is 200°. What is the angle between the two directions, in degrees?
+
+1. 200 - 85 = 115°.
+2. The smaller angle between them is 115°.
+
+Answer: 115°
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Angle between two bearings"
+body = """
+From a school, the bearing of a market is 055° and the bearing of a church is 090°. What is the angle between the two directions, in degrees?
+
+1. 90 - 55 = 35°.
+2. The smaller angle between them is 35°.
+
+Answer: 35°
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the three-figure bearing of due south?"
+type = "multiple_choice"
+options = ["225°", "090°", "135°", "180°"]
+answer = "180°"
+difficulty = 0.15
+generated = true
 
 [[concepts.questions]]
 prompt = "What is the three-figure bearing of due west?"
@@ -224,6 +717,36 @@ type = "multiple_choice"
 options = ["090°", "180°", "270°", "360°"]
 answer = "270°"
 difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "What is the three-figure bearing of due east?"
+type = "multiple_choice"
+options = ["270°", "135°", "090°", "225°"]
+answer = "090°"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the three-figure bearing of north-east?"
+type = "multiple_choice"
+options = ["045°", "180°", "000°", "090°"]
+answer = "045°"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "The bearing of Q from P is 036°. What is the bearing of P from Q? Give the three digits only."
+type = "short_answer"
+answer = "216"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
+prompt = "The bearing of Q from P is 146°. What is the bearing of P from Q? Give the three digits only."
+type = "short_answer"
+answer = "326"
+difficulty = 0.44
+generated = true
 
 [[concepts.questions]]
 prompt = "The bearing of Q from P is 130°. What is the bearing of P from Q? Give the number of degrees."
@@ -240,11 +763,62 @@ check = "300 - 180"
 difficulty = 0.5
 
 [[concepts.questions]]
+prompt = "The bearing of Q from P is 292°. What is the bearing of P from Q? Give the three digits only."
+type = "short_answer"
+answer = "112"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "The bearing of Q from P is 270°. What is the bearing of P from Q? Give the three digits only."
+type = "short_answer"
+answer = "090"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
+prompt = "Which three-figure bearing is the same as N 48° W?"
+type = "multiple_choice"
+options = ["228°", "312°", "048°", "132°"]
+answer = "312°"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
 prompt = "Which three-figure bearing is the same as N 70° W?"
 type = "multiple_choice"
 options = ["070°", "110°", "250°", "290°"]
 answer = "290°"
 difficulty = 0.7
+
+[[concepts.questions]]
+prompt = "Which three-figure bearing is the same as N 27° W?"
+type = "multiple_choice"
+options = ["027°", "207°", "153°", "333°"]
+answer = "333°"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "From a school, the bearing of a market is 125° and the bearing of a church is 305°. What is the angle between the two directions, in degrees?"
+type = "short_answer"
+answer = "180"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "From a school, the bearing of a market is 270° and the bearing of a church is 315°. What is the angle between the two directions, in degrees?"
+type = "short_answer"
+answer = "45"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "From a school, the bearing of a market is 065° and the bearing of a church is 300°. What is the angle between the two directions, in degrees?"
+type = "short_answer"
+answer = "125"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -288,6 +862,7 @@ ladder?
 
 Answer: 13 m.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Finding a shorter side"
@@ -300,6 +875,127 @@ side.
 
 Answer: 15 cm.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Finding the hypotenuse"
+body = """
+The two shorter sides of a right-angled triangle are 9 cm and 12 cm. How long is the hypotenuse, in cm?
+
+1. c² = 9² + 12² = 81 + 144 = 225.
+2. c = √225 = 15 cm.
+
+Answer: 15 cm
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Finding the hypotenuse"
+body = """
+The two shorter sides of a right-angled triangle are 5 cm and 12 cm. How long is the hypotenuse, in cm?
+
+1. c² = 5² + 12² = 25 + 144 = 169.
+2. c = √169 = 13 cm.
+
+Answer: 13 cm
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Finding a shorter side"
+body = """
+A right-angled triangle has hypotenuse 34 m and one side 16 m. How long is the other side, in m?
+
+1. b² = 34² - 16² = 1,156 - 256 = 900.
+2. b = √900 = 30 m.
+
+Answer: 30 m
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Testing for a right angle"
+body = """
+True or false: a triangle with sides 16 cm, 30 cm and 35 cm has a right angle.
+
+1. Check whether the squares of the two shorter sides add up to the square of the longest side.
+2. 16² + 30² = 1,156 and 35² = 1,225, so they are not equal: no right angle.
+
+Answer: False
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Testing for a right angle"
+body = """
+True or false: a triangle with sides 28 cm, 96 cm and 100 cm has a right angle.
+
+1. Check whether the squares of the two shorter sides add up to the square of the longest side.
+2. 28² + 96² = 10,000 and 100² = 10,000, so they are equal: it has a right angle.
+
+Answer: True
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Diagonal of a rectangle"
+body = """
+A rectangular field is 72 m long and 21 m wide. How long is the path straight across it from corner to corner, in metres?
+
+1. The diagonal is the hypotenuse of a right-angled triangle.
+2. √(72² + 21²) = √5,625 = 75 m.
+
+Answer: 75 m
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "A ladder against a wall"
+body = """
+A ladder 2 m long leans against a wall and reaches 1.6 m up the wall. How far is its foot from the wall, in metres?
+
+1. The ladder is the hypotenuse; the wall and the ground make the right angle.
+2. Distance² = 2² - 1.6² = 4 - 2.56 = 1.44.
+3. Distance = √1.44 = 1.2 m.
+
+Answer: 1.2 m
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "A ladder against a wall"
+body = """
+A ladder 6.5 m long leans against a wall and reaches 6 m up the wall. How far is its foot from the wall, in metres?
+
+1. The ladder is the hypotenuse; the wall and the ground make the right angle.
+2. Distance² = 6.5² - 6² = 42.25 - 36 = 6.25.
+3. Distance = √6.25 = 2.5 m.
+
+Answer: 2.5 m
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "The two shorter sides of a right-angled triangle are 3 cm and 4 cm. How long is the hypotenuse, in cm?"
+type = "short_answer"
+answer = "5"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "The two shorter sides of a right-angled triangle are 12 cm and 16 cm. How long is the hypotenuse, in cm?"
+type = "short_answer"
+answer = "20"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "The two shorter sides of a right-angled triangle are 6 cm and 8 cm. How long is the hypotenuse, in cm?"
@@ -308,10 +1004,45 @@ answer = "10"
 difficulty = 0.3
 
 [[concepts.questions]]
+prompt = "The two shorter sides of a right-angled triangle are 20 cm and 48 cm. How long is the hypotenuse, in cm?"
+type = "short_answer"
+answer = "52"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "A right-angled triangle has hypotenuse 17 m and one side 8 m. How long is the other side, in m?"
+type = "short_answer"
+answer = "15"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
 prompt = "A right-angled triangle has hypotenuse 13 m and one side 5 m. How long is the other side, in m?"
 type = "short_answer"
 answer = "12"
 difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "A right-angled triangle has hypotenuse 26 m and one side 10 m. How long is the other side, in m?"
+type = "short_answer"
+answer = "24"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
+prompt = "True or false: a triangle with sides 5 cm, 12 cm and 14 cm has a right angle."
+type = "true_false"
+answer = "False"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "True or false: a triangle with sides 24 cm, 45 cm and 51 cm has a right angle."
+type = "true_false"
+answer = "True"
+difficulty = 0.59
+generated = true
 
 [[concepts.questions]]
 prompt = "Which set of sides makes a right-angled triangle?"
@@ -325,3 +1056,38 @@ prompt = "A rectangular field is 40 m long and 30 m wide. How long is the path s
 type = "short_answer"
 answer = "50"
 difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "A rectangular field is 60 m long and 32 m wide. How long is the path straight across it from corner to corner, in metres?"
+type = "short_answer"
+answer = "68"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "A rectangular field is 4 m long and 3 m wide. How long is the path straight across it from corner to corner, in metres?"
+type = "short_answer"
+answer = "5"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "A ladder 6 m long leans against a wall and reaches 4.8 m up the wall. How far is its foot from the wall, in metres?"
+type = "short_answer"
+answer = "3.6"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "A ladder 3 m long leans against a wall. Its foot is 1.8 m from the wall. How high up the wall does it reach, in metres?"
+type = "short_answer"
+answer = "2.4"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "A ladder 7.8 m long leans against a wall. Its foot is 3 m from the wall. How high up the wall does it reach, in metres?"
+type = "short_answer"
+answer = "7.2"
+difficulty = 0.95
+generated = true

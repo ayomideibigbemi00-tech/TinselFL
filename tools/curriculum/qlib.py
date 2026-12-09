@@ -15,6 +15,8 @@ from fractions import Fraction
 
 LONG_NUMBER = re.compile(r"-?\d{4,}")
 NO_COMMAS = "Give the number without commas."
+# "... Give the number of cm³." becomes "... Give the number of cm³, without commas."
+NUMBER_OF = re.compile(r"(Give the number of [^.]+)\.$")
 
 
 @dataclass
@@ -42,7 +44,8 @@ class Extra:
             and "without commas" not in prompt
             and "digits only" not in prompt
         ):
-            prompt = f"{prompt} {NO_COMMAS}"
+            merged = NUMBER_OF.sub(r"\1, without commas.", prompt)
+            prompt = merged if merged != prompt else f"{prompt} {NO_COMMAS}"
 
         self.questions.append(
             {

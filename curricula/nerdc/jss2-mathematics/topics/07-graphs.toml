@@ -44,6 +44,7 @@ Describe how to plot the point (-3, 4).
 
 The point is in the top-left quadrant.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Finding a missing corner"
@@ -56,12 +57,127 @@ corner D.
 
 Answer: D(1, 3).
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Reading coordinates"
+body = """
+What is the y-coordinate of the point (-6, -5)?
+
+1. A point is written (x, y): across first, then up or down.
+
+Answer: -5
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Reading coordinates"
+body = """
+What is the x-coordinate of the point (-5, -2)?
+
+1. A point is written (x, y): across first, then up or down.
+
+Answer: -5
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Quadrants"
+body = """
+In which quadrant is the point (-8, 4)?
+
+1. x = -8 is left of the y-axis and y = 4 is above the x-axis.
+
+Answer: Top left
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Quadrants"
+body = """
+In which quadrant is the point (-9, 8)?
+
+1. x = -9 is left of the y-axis and y = 8 is above the x-axis.
+
+Answer: Top left
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Distance along a grid line"
+body = """
+How many units apart are the points (-3, 6) and (7, 6)?
+
+1. The points share a coordinate, so they lie on a straight line parallel to an axis.
+2. Distance = 7 - (-3) = 10.
+
+Answer: 10
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Distance along a grid line"
+body = """
+How many units apart are the points (-1, -6) and (-1, -7)?
+
+1. The points share a coordinate, so they lie on a straight line parallel to an axis.
+2. Distance = -6 - (-7) = 1.
+
+Answer: 1
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Completing a rectangle"
+body = """
+Three corners of a rectangle are (-5, 3), (-3, 3), (-3, 10). What is the fourth corner?
+
+1. The sides of this rectangle run along grid lines, so each corner shares its x with one neighbour and its y with the other.
+2. The missing corner is (-5, 10).
+
+Answer: (-5, 10)
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Area on a grid"
+body = """
+A rectangle has corners (-1, -4), (3, -4), (3, -2), (-1, -2). What is its area, in square units?
+
+1. Width = 4 units and height = 2 units.
+2. Area = 4 × 2 = 8.
+
+Answer: 8
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the y-coordinate of the point (-2, -7)?"
+type = "short_answer"
+answer = "-7"
+difficulty = 0.15
+generated = true
 
 [[concepts.questions]]
 prompt = "What is the y-coordinate of the point (6, -2)?"
 type = "short_answer"
 answer = "-2"
 difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "What is the y-coordinate of the point (-5, 7)?"
+type = "short_answer"
+answer = "7"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "Which point lies on the y-axis?"
@@ -71,6 +187,21 @@ answer = "(0, -5)"
 difficulty = 0.3
 
 [[concepts.questions]]
+prompt = "What is the y-coordinate of the point (-5, 8)?"
+type = "short_answer"
+answer = "8"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "In which quadrant is the point (8, 8)?"
+type = "multiple_choice"
+options = ["Bottom left", "Bottom right", "Top right", "Top left"]
+answer = "Top right"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
 prompt = "In which quadrant is the point (-4, -7)?"
 type = "multiple_choice"
 options = ["Top right", "Top left", "Bottom left", "Bottom right"]
@@ -78,11 +209,71 @@ answer = "Bottom left"
 difficulty = 0.4
 
 [[concepts.questions]]
+prompt = "In which quadrant is the point (10, 5)?"
+type = "multiple_choice"
+options = ["Top left", "Bottom right", "Bottom left", "Top right"]
+answer = "Top right"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
 prompt = "How many units apart are the points (2, -3) and (2, 5)?"
 type = "short_answer"
 answer = "8"
 check = "5 - (-3)"
 difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "In which quadrant is the point (-6, 6)?"
+type = "multiple_choice"
+options = ["Top left", "Bottom right", "Bottom left", "Top right"]
+answer = "Top left"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "How many units apart are the points (-5, -9) and (-5, -3)?"
+type = "short_answer"
+answer = "6"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
+prompt = "How many units apart are the points (-1, 0) and (4, 0)?"
+type = "short_answer"
+answer = "5"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "How many units apart are the points (0, -6) and (0, -5)?"
+type = "short_answer"
+answer = "1"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "Three corners of a rectangle are (-3, -2), (5, 6), (-3, 6). What is the fourth corner?"
+type = "multiple_choice"
+options = ["(5, -2)", "(13, -2)", "(-2, 5)", "(-5, -2)"]
+answer = "(5, -2)"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "Three corners of a rectangle are (-2, 0), (2, 0), (-2, 5). What is the fourth corner?"
+type = "multiple_choice"
+options = ["(5, 2)", "(2, 5)", "(6, 5)"]
+answer = "(2, 5)"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "A rectangle has corners (-2, -1), (2, -1), (2, 6), (-2, 6). What is its area, in square units?"
+type = "short_answer"
+answer = "28"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -127,6 +318,7 @@ Complete the table for y = 3x - 2 at x = -1, 0, 2.
 
 Answer: the points are (-1, -5), (0, -2) and (2, 4).
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Is the point on the line?"
@@ -138,6 +330,116 @@ Does the point (4, 7) lie on the line y = 2x - 1?
 
 Answer: yes.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Finding y from x"
+body = """
+For y = 4x - 7, what is y when x = -1?
+
+1. y = 4 × (-1) + (-7) = -11.
+
+Answer: -11
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Finding y from x"
+body = """
+For y = 6x + 6, what is y when x = -3?
+
+1. y = 6 × (-3) + (6) = -12.
+
+Answer: -12
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "The y-intercept"
+body = """
+Where does the line y = 5x + 3 cross the y-axis?
+
+1. On the y-axis, x = 0.
+2. y = 5 × 0 + (3) = 3, so the point is (0, 3).
+
+Answer: (0, 3)
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "The y-intercept"
+body = """
+Where does the line y = -2x + 6 cross the y-axis?
+
+1. On the y-axis, x = 0.
+2. y = -2 × 0 + (6) = 6, so the point is (0, 6).
+
+Answer: (0, 6)
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Points on a line"
+body = """
+Which point lies on the line y = 5x + 7?
+
+1. Put each x into the equation and see if the y matches.
+2. For x = 0: y = 7, which matches.
+
+Answer: (0, 7)
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Points on a line"
+body = """
+Which point lies on the line y = 4x + 2?
+
+1. Put each x into the equation and see if the y matches.
+2. For x = 4: y = 18, which matches.
+
+Answer: (4, 18)
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "The x-intercept"
+body = """
+Where does the line y = 6x + 36 cross the x-axis?
+
+1. On the x-axis, y = 0.
+2. 0 = 6x + 36, so x = -6.
+
+Answer: (-6, 0)
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Gradient"
+body = """
+On the line y = -3x - 2, by how much does y change when x increases by 1?
+
+1. The number in front of x is the gradient: y changes by it for each step of 1 in x.
+2. So y changes by -3.
+
+Answer: -3
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "For y = 5x - 7, what is y when x = -3?"
+type = "short_answer"
+answer = "-22"
+difficulty = 0.15
+generated = true
 
 [[concepts.questions]]
 prompt = "For y = 4x - 3, what is y when x = 2?"
@@ -147,11 +449,41 @@ check = "4 * 2 - 3"
 difficulty = 0.2
 
 [[concepts.questions]]
+prompt = "For y = -x + 8, what is y when x = 0?"
+type = "short_answer"
+answer = "8"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
+prompt = "For y = 5x + 9, what is y when x = 1?"
+type = "short_answer"
+answer = "14"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "Where does the line y = -5x - 5 cross the y-axis?"
+type = "multiple_choice"
+options = ["(-5, 0)", "(0, 5)", "(0, -10)", "(0, -5)"]
+answer = "(0, -5)"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
 prompt = "Where does the line y = 5x + 2 cross the y-axis?"
 type = "multiple_choice"
 options = ["(0, 2)", "(2, 0)", "(0, 5)", "(5, 0)"]
 answer = "(0, 2)"
 difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Where does the line y = -4x + 1 cross the y-axis?"
+type = "multiple_choice"
+options = ["(-4, 0)", "(0, 1)", "(1, 0)", "(0, -4)"]
+answer = "(0, 1)"
+difficulty = 0.44
+generated = true
 
 [[concepts.questions]]
 prompt = "Which point lies on the line y = -2x + 6?"
@@ -165,6 +497,60 @@ prompt = "On the line y = 3x + 1, by how much does y increase when x increases b
 type = "short_answer"
 answer = "3"
 difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Where does the line y = 5x - 1 cross the y-axis?"
+type = "multiple_choice"
+options = ["(0, -1)", "(0, 5)", "(5, 0)", "(-1, 0)"]
+answer = "(0, -1)"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Which point lies on the line y = x - 7?"
+type = "multiple_choice"
+options = ["(-3, -6)", "(-2, -9)", "(-1, -9)", "(-2, -8)"]
+answer = "(-2, -9)"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
+prompt = "Which point lies on the line y = -x - 9?"
+type = "multiple_choice"
+options = ["(-3, -5)", "(-2, -6)", "(-4, -5)", "(-3, -6)"]
+answer = "(-3, -6)"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "Which point lies on the line y = 4x + 8?"
+type = "multiple_choice"
+options = ["(-2, 0)", "(-1, 0)", "(-2, 1)", "(-3, 6)"]
+answer = "(-2, 0)"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "On the line y = -x - 3, by how much does y change when x increases by 1?"
+type = "short_answer"
+answer = "-1"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "Where does the line y = x - 3 cross the x-axis?"
+type = "multiple_choice"
+options = ["(3, 0)", "(0, -3)", "(0, 3)", "(-3, 0)"]
+answer = "(3, 0)"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "On the line y = 4x + 9, by how much does y change when x increases by 1?"
+type = "short_answer"
+answer = "4"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -204,6 +590,7 @@ and find the fare for 8 km.
 
 Answer: ₦2,100. The graph is a straight line that crosses the fare axis at 500.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Reading a journey"
@@ -216,18 +603,145 @@ A distance–time graph of a bus journey goes in a straight line from (0 h,
 
 Answer: the bus travels at 60 km/h for 2 hours, then stops for 1 hour.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Reading real-life graphs"
+body = """
+On a cost graph, the line rises ₦200 for every extra kilogram. What does ₦200 stand for?
+
+1. Read what each axis shows, then what the shape of the line means.
+
+Answer: The cost per kilogram
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Reading real-life graphs"
+body = """
+On a conversion graph from kilograms to pounds, how do you change 10 kg to pounds?
+
+1. Read what each axis shows, then what the shape of the line means.
+
+Answer: Go up from 10 on the kg axis to the line, then across to the pounds axis
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Speed from a distance–time graph"
+body = """
+A bus travels 212.5 km in 2.5 hours at a steady speed. What is its speed, in km/h?
+
+1. Speed = distance ÷ time = 212.5 ÷ 2.5 = 85 km/h.
+
+Answer: 85 km/h
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Speed from a distance–time graph"
+body = """
+A bus travels 135 km in 1.5 hours at a steady speed. What is its speed, in km/h?
+
+1. Speed = distance ÷ time = 135 ÷ 1.5 = 90 km/h.
+
+Answer: 90 km/h
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "A cost graph"
+body = """
+A plumber charges a ₦2,500 call-out fee plus ₦3,500 per hour. Using y = 3500x + 2500, what does a 7-hour job cost, in naira?
+
+1. Put x = 7: y = 3500 × 7 + 2500.
+2. y = 24500 + 2500 = 27000.
+
+Answer: ₦27,000
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "A cost graph"
+body = """
+A plumber charges a ₦1,500 call-out fee plus ₦1,500 per hour. Using y = 1500x + 1500, what does a 7-hour job cost, in naira?
+
+1. Put x = 7: y = 1500 × 7 + 1500.
+2. y = 10500 + 1500 = 12000.
+
+Answer: ₦12,000
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "A conversion graph"
+body = """
+A conversion graph is a straight line through (0, 0) and (40, 64), changing miles to kilometres. How many kilometres is 115 miles?
+
+1. Each mile is 64 ÷ 40 = 1.6 kilometres.
+2. 115 × 1.6 = 184.
+
+Answer: 184
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "A conversion graph"
+body = """
+A conversion graph is a straight line through (0, 0) and (25, 55), changing kilograms to pounds. How many pounds is 80 kilograms?
+
+1. Each kilogram is 55 ÷ 25 = 2.2 pounds.
+2. 80 × 2.2 = 176.
+
+Answer: 176
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "A taxi fare graph is a straight line that starts at ₦500 on the cost axis. What does the ₦500 stand for?"
+type = "multiple_choice"
+options = ["The total for 10 km", "A fixed charge before any distance", "The fare for 1 km", "The cost per kilometre"]
+answer = "A fixed charge before any distance"
+difficulty = 0.15
+generated = true
 
 [[concepts.questions]]
 prompt = "On a distance–time graph, what does a horizontal (flat) section mean?"
 type = "multiple_choice"
-options = [
-    "Moving at a steady speed",
-    "Not moving",
-    "Speeding up",
-    "Going back to the start",
-]
+options = ["Moving at a steady speed", "Not moving", "Speeding up", "Going back to the start"]
 answer = "Not moving"
 difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "A water tank is being emptied at a steady rate. What does its volume–time graph look like?"
+type = "multiple_choice"
+options = ["A straight line sloping up", "A vertical line", "A horizontal line", "A straight line sloping down"]
+answer = "A straight line sloping down"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
+prompt = "On a distance–time graph, which axis usually shows time?"
+type = "multiple_choice"
+options = ["The horizontal axis", "Neither axis", "Both axes", "The vertical axis"]
+answer = "The horizontal axis"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "A bus travels 105 km in 3 hours at a steady speed. What is its speed, in km/h?"
+type = "short_answer"
+answer = "35"
+difficulty = 0.37
+generated = true
 
 [[concepts.questions]]
 prompt = "A car covers 150 km in 2.5 hours at a steady speed. What is its speed in km/h?"
@@ -244,8 +758,64 @@ check = "2500 * 4 + 3000"
 difficulty = 0.4
 
 [[concepts.questions]]
+prompt = "A bus travels 160 km in 2 hours at a steady speed. What is its speed, in km/h?"
+type = "short_answer"
+answer = "80"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
+prompt = "A bus travels 350 km in 3.5 hours at a steady speed. What is its speed, in km/h?"
+type = "short_answer"
+answer = "100"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "A plumber charges a ₦3,500 call-out fee plus ₦1,500 per hour. Using y = 1500x + 3500, what does a 3-hour job cost, in naira? Give the number without commas."
+type = "short_answer"
+answer = "8000"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
 prompt = "A conversion graph is a straight line through (0, 0) and (10, 22), changing kilograms to pounds. How many pounds is 5 kg?"
 type = "short_answer"
 answer = "11"
 check = "22 / 10 * 5"
 difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "A plumber charges a ₦2,500 call-out fee plus ₦1,500 per hour. Using y = 1500x + 2500, what does a 4-hour job cost, in naira? Give the number without commas."
+type = "short_answer"
+answer = "8500"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "A plumber charges a ₦2,000 call-out fee plus ₦2,500 per hour. Using y = 2500x + 2000, what does a 5-hour job cost, in naira? Give the number without commas."
+type = "short_answer"
+answer = "14500"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "A conversion graph is a straight line through (0, 0) and (30, 75), changing inches to centimetres. How many centimetres is 110 inches?"
+type = "short_answer"
+answer = "275"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "A conversion graph is a straight line through (0, 0) and (50, 80), changing miles to kilometres. How many kilometres is 115 miles?"
+type = "short_answer"
+answer = "184"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "A conversion graph is a straight line through (0, 0) and (40, 64), changing miles to kilometres. How many kilometres is 35 miles?"
+type = "short_answer"
+answer = "56"
+difficulty = 0.95
+generated = true

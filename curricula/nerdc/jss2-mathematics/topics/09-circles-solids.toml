@@ -40,6 +40,7 @@ A round table has radius 21 cm. Find its circumference. (Take π = 22/7.)
 
 Answer: 132 cm.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Area from a diameter"
@@ -51,6 +52,122 @@ A circular garden has diameter 10 m. Find its area. (Take π = 3.14.)
 
 Answer: 78.5 m².
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Circumference"
+body = """
+Find the circumference of a circle of radius 28 cm. Take π = 22/7. Give the number of cm.
+
+1. C = 2πr = 2 × 22/7 × 28 = 176 cm.
+
+Answer: 176 cm
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Circumference"
+body = """
+Find the circumference of a circle of radius 42 cm. Take π = 22/7. Give the number of cm.
+
+1. C = 2πr = 2 × 22/7 × 42 = 264 cm.
+
+Answer: 264 cm
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Area of a circle"
+body = """
+Find the area of a circle of radius 28 cm. Take π = 22/7. Give the number of cm².
+
+1. A = πr² = 22/7 × 28 × 28 = 2,464 cm².
+
+Answer: 2,464 cm²
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Area from the diameter"
+body = """
+Find the area of a circle of diameter 24 m. Take π = 3.14. Give the number of m².
+
+1. The radius is half the diameter: 12 m.
+2. A = 3.14 × 12² = 452.16 m².
+
+Answer: 452.16 m²
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Radius from circumference"
+body = """
+A wheel has circumference 264 cm. What is its radius, in cm? Take π = 22/7.
+
+1. C = 2πr, so r = C ÷ (2π).
+2. r = 264 ÷ (2 × 22/7) = 264 × 7/44 = 42 cm.
+
+Answer: 42 cm
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Perimeter of a semicircle"
+body = """
+A semicircle has radius 21 cm. What is its perimeter (curved edge plus diameter), in cm? Take π = 22/7.
+
+1. Curved edge = half of 2πr = 22/7 × 21 = 66 cm.
+2. Add the diameter, 42 cm: 108 cm.
+
+Answer: 108 cm
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Distance travelled by a wheel"
+body = """
+A bicycle wheel of radius 28 cm turns 74 times. How far does the bicycle move, in metres? Take π = 22/7.
+
+1. One turn = circumference = 2 × 22/7 × 28 = 176 cm.
+2. 74 turns = 13,024 cm = 130.24 m.
+
+Answer: 130.24 m
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Distance travelled by a wheel"
+body = """
+A bicycle wheel of radius 21 cm turns 76 times. How far does the bicycle move, in metres? Take π = 22/7.
+
+1. One turn = circumference = 2 × 22/7 × 21 = 132 cm.
+2. 76 turns = 10,032 cm = 100.32 m.
+
+Answer: 100.32 m
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the circumference of a circle of radius 35 cm. Take π = 22/7. Give the number of cm."
+type = "short_answer"
+answer = "220"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the circumference of a circle of radius 14 cm. Take π = 22/7. Give the number of cm."
+type = "short_answer"
+answer = "88"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "Find the circumference of a circle of radius 7 cm. Take π = 22/7. Give the number of cm."
@@ -60,11 +177,32 @@ check = "2 * 22/7 * 7"
 difficulty = 0.3
 
 [[concepts.questions]]
+prompt = "Find the area of a circle of radius 21 cm. Take π = 22/7. Give the number of cm², without commas."
+type = "short_answer"
+answer = "1386"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the area of a circle of radius 7 cm. Take π = 22/7. Give the number of cm²."
+type = "short_answer"
+answer = "154"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
 prompt = "Find the area of a circle of radius 14 cm. Take π = 22/7. Give the number of cm²."
 type = "short_answer"
 answer = "616"
 check = "22/7 * 14**2"
 difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Find the area of a circle of diameter 22 m. Take π = 3.14. Give the number of m²."
+type = "short_answer"
+answer = "379.94"
+difficulty = 0.44
+generated = true
 
 [[concepts.questions]]
 prompt = "Find the area of a circle of diameter 20 m. Take π = 3.14. Give the number of m²."
@@ -74,11 +212,60 @@ check = "3.14 * 10**2"
 difficulty = 0.5
 
 [[concepts.questions]]
+prompt = "Find the area of a circle of diameter 16 m. Take π = 3.14. Give the number of m²."
+type = "short_answer"
+answer = "200.96"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "A wheel has circumference 88 cm. What is its radius, in cm? Take π = 22/7."
+type = "short_answer"
+answer = "14"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
+prompt = "A wheel has circumference 396 cm. What is its radius, in cm? Take π = 22/7."
+type = "short_answer"
+answer = "63"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
 prompt = "A bicycle wheel has circumference 220 cm. What is its radius in cm? Take π = 22/7."
 type = "short_answer"
 answer = "35"
 check = "220 / (2 * 22/7)"
 difficulty = 0.7
+
+[[concepts.questions]]
+prompt = "A semicircle has radius 7 cm. What is its perimeter (curved edge plus diameter), in cm? Take π = 22/7."
+type = "short_answer"
+answer = "36"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "A semicircle has radius 14 cm. What is its perimeter (curved edge plus diameter), in cm? Take π = 22/7."
+type = "short_answer"
+answer = "72"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "A bicycle wheel of radius 21 cm turns 70 times. How far does the bicycle move, in metres? Take π = 22/7."
+type = "short_answer"
+answer = "92.4"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "A bicycle wheel of radius 21 cm turns 21 times. How far does the bicycle move, in metres? Take π = 22/7."
+type = "short_answer"
+answer = "27.72"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -121,6 +308,7 @@ it hold? (Take π = 22/7. 1 dm³ = 1 litre.)
 
 Answer: 1,540 litres.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Label for a tin"
@@ -133,6 +321,124 @@ side? (Take π = 22/7.)
 
 Answer: 220 cm².
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Volume of a cylinder"
+body = """
+Find the volume of a cylinder with radius 7 cm and height 14 cm. Take π = 22/7. Give the number of cm³.
+
+1. V = πr²h = 22/7 × 7² × 14 = 2,156 cm³.
+
+Answer: 2,156 cm³
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Volume of a cylinder"
+body = """
+Find the volume of a cylinder with radius 14 cm and height 13 cm. Take π = 22/7. Give the number of cm³.
+
+1. V = πr²h = 22/7 × 14² × 13 = 8,008 cm³.
+
+Answer: 8,008 cm³
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Curved surface area"
+body = """
+Find the curved surface area of a cylinder with radius 21 cm and height 17 cm. Take π = 22/7. Give the number of cm².
+
+1. Curved area = 2πrh = 2 × 22/7 × 21 × 17 = 2,244 cm².
+
+Answer: 2,244 cm²
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Total surface area"
+body = """
+Find the total surface area of a closed cylinder with radius 14 cm and height 5 cm. Take π = 22/7. Give the number of cm².
+
+1. Curved surface: 2πrh = 440 cm².
+2. Two circular ends: 2πr² = 1,232 cm².
+3. Total = 1,672 cm².
+
+Answer: 1,672 cm²
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Total surface area"
+body = """
+Find the total surface area of a closed cylinder with radius 21 cm and height 12 cm. Take π = 22/7. Give the number of cm².
+
+1. Curved surface: 2πrh = 1,584 cm².
+2. Two circular ends: 2πr² = 2,772 cm².
+3. Total = 4,356 cm².
+
+Answer: 4,356 cm²
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Height from volume"
+body = """
+A cylinder has volume 4,158 cm³ and radius 21 cm. What is its height, in cm? Take π = 22/7.
+
+1. Base area = πr² = 22/7 × 21² = 1386 cm².
+2. Height = volume ÷ base area = 4,158 ÷ 1386 = 3 cm.
+
+Answer: 3 cm
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Capacity of a tank"
+body = """
+A cylindrical water tank has radius 280 cm and height 150 cm. How many litres does it hold when full? Take π = 22/7.
+
+1. V = 22/7 × 280² × 150 = 36,960,000 cm³.
+2. 1 litre = 1,000 cm³, so it holds 36,960 litres.
+
+Answer: 36,960 litres
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Capacity of a tank"
+body = """
+A cylindrical water tank has radius 140 cm and height 150 cm. How many litres does it hold when full? Take π = 22/7.
+
+1. V = 22/7 × 140² × 150 = 9,240,000 cm³.
+2. 1 litre = 1,000 cm³, so it holds 9,240 litres.
+
+Answer: 9,240 litres
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the volume of a cylinder with radius 21 cm and height 11 cm. Take π = 22/7. Give the number of cm³, without commas."
+type = "short_answer"
+answer = "15246"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the volume of a cylinder with radius 14 cm and height 3 cm. Take π = 22/7. Give the number of cm³, without commas."
+type = "short_answer"
+answer = "1848"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "Find the volume of a cylinder with radius 7 cm and height 5 cm. Take π = 22/7. Give the number of cm³."
@@ -142,11 +448,46 @@ check = "22/7 * 7**2 * 5"
 difficulty = 0.3
 
 [[concepts.questions]]
+prompt = "Find the volume of a cylinder with radius 7 cm and height 18 cm. Take π = 22/7. Give the number of cm³, without commas."
+type = "short_answer"
+answer = "2772"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the curved surface area of a cylinder with radius 7 cm and height 17 cm. Take π = 22/7. Give the number of cm²."
+type = "short_answer"
+answer = "748"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the curved surface area of a cylinder with radius 7 cm and height 9 cm. Take π = 22/7. Give the number of cm²."
+type = "short_answer"
+answer = "396"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
 prompt = "Find the curved surface area of a cylinder with radius 14 cm and height 10 cm. Take π = 22/7. Give the number of cm²."
 type = "short_answer"
 answer = "880"
 check = "2 * 22/7 * 14 * 10"
 difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Find the total surface area of a closed cylinder with radius 21 cm and height 6 cm. Take π = 22/7. Give the number of cm², without commas."
+type = "short_answer"
+answer = "3564"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the total surface area of a closed cylinder with radius 14 cm and height 15 cm. Take π = 22/7. Give the number of cm², without commas."
+type = "short_answer"
+answer = "2552"
+difficulty = 0.59
+generated = true
 
 [[concepts.questions]]
 prompt = "Find the total surface area of a closed cylinder with radius 7 cm and height 3 cm. Take π = 22/7. Give the number of cm²."
@@ -156,11 +497,46 @@ check = "2 * 22/7 * 7 * 3 + 2 * 22/7 * 7**2"
 difficulty = 0.6
 
 [[concepts.questions]]
+prompt = "A cylinder has volume 5,544 cm³ and radius 14 cm. What is its height, in cm? Take π = 22/7."
+type = "short_answer"
+answer = "9"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
 prompt = "A cylinder has volume 1,540 cm³ and radius 7 cm. What is its height in cm? Take π = 22/7."
 type = "short_answer"
 answer = "10"
 check = "1540 / (22/7 * 7**2)"
 difficulty = 0.7
+
+[[concepts.questions]]
+prompt = "A cylinder has volume 9,702 cm³ and radius 21 cm. What is its height, in cm? Take π = 22/7."
+type = "short_answer"
+answer = "7"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "A cylindrical water tank has radius 140 cm and height 130 cm. How many litres does it hold when full? Take π = 22/7. Give the number without commas."
+type = "short_answer"
+answer = "8008"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "A cylindrical water tank has radius 280 cm and height 120 cm. How many litres does it hold when full? Take π = 22/7. Give the number without commas."
+type = "short_answer"
+answer = "29568"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "A cylindrical water tank has radius 210 cm and height 70 cm. How many litres does it hold when full? Take π = 22/7. Give the number without commas."
+type = "short_answer"
+answer = "9702"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -195,6 +571,7 @@ A cone has base radius 7 cm and height 9 cm. Find its volume. (Take π = 22/7.)
 
 Answer: 462 cm³.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Cone and cylinder"
@@ -207,6 +584,123 @@ holds 900 cm³. How much does the cone hold?
 
 Answer: 300 cm³.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "A cone and a cylinder"
+body = """
+A cylinder holds 11,100 cm³. A cone with the same radius and height holds how many cm³?
+
+1. A cone holds one third of a cylinder with the same base and height.
+2. 11,100 ÷ 3 = 3,700 cm³.
+
+Answer: 3,700 cm³
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "A cone and a cylinder"
+body = """
+A cylinder holds 4,800 cm³. A cone with the same radius and height holds how many cm³?
+
+1. A cone holds one third of a cylinder with the same base and height.
+2. 4,800 ÷ 3 = 1,600 cm³.
+
+Answer: 1,600 cm³
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Volume of a cone"
+body = """
+Find the volume of a cone with radius 7 cm and height 15 cm. Take π = 22/7. Give the number of cm³.
+
+1. V = 1/3 πr²h = 1/3 × 22/7 × 7² × 15 = 770 cm³.
+
+Answer: 770 cm³
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Volume of a cone"
+body = """
+Find the volume of a cone with radius 21 cm and height 3 cm. Take π = 22/7. Give the number of cm³.
+
+1. V = 1/3 πr²h = 1/3 × 22/7 × 21² × 3 = 1,386 cm³.
+
+Answer: 1,386 cm³
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Volume of a cone"
+body = """
+Find the volume of a cone with radius 21 cm and height 18 cm. Take π = 22/7. Give the number of cm³.
+
+1. V = 1/3 πr²h = 1/3 × 22/7 × 21² × 18 = 8,316 cm³.
+
+Answer: 8,316 cm³
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Volume of a cone"
+body = """
+Find the volume of a cone with radius 3 cm and height 6 cm. Take π = 3.14. Give the number of cm³.
+
+1. V = 1/3 × 3.14 × 3² × 6 = 56.52 cm³.
+
+Answer: 56.52 cm³
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Height of a cone"
+body = """
+A cone has volume 308 cm³ and radius 7 cm. What is its height, in cm? Take π = 22/7.
+
+1. V = 1/3 πr²h, so h = 3V ÷ (πr²).
+2. 3V = 924; πr² = 22/7 × 7² = 154.
+3. h = 924 ÷ 154 = 6 cm.
+
+Answer: 6 cm
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Height of a cone"
+body = """
+A cone has volume 154 cm³ and radius 7 cm. What is its height, in cm? Take π = 22/7.
+
+1. V = 1/3 πr²h, so h = 3V ÷ (πr²).
+2. 3V = 462; πr² = 22/7 × 7² = 154.
+3. h = 462 ÷ 154 = 3 cm.
+
+Answer: 3 cm
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "A cylinder holds 7,500 cm³. A cone with the same radius and height holds how many cm³? Give the number without commas."
+type = "short_answer"
+answer = "2500"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "A cylinder holds 6,600 cm³. A cone with the same radius and height holds how many cm³? Give the number without commas."
+type = "short_answer"
+answer = "2200"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "A cylinder holds 1,200 cm³. A cone with the same radius and height holds how many cm³?"
@@ -216,11 +710,52 @@ check = "1200 / 3"
 difficulty = 0.3
 
 [[concepts.questions]]
+prompt = "A cylinder holds 900 cm³. A cone with the same radius and height holds how many cm³?"
+type = "short_answer"
+answer = "300"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the volume of a cone with radius 14 cm and height 6 cm. Take π = 22/7. Give the number of cm³, without commas."
+type = "short_answer"
+answer = "1232"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
+prompt = "True or false: in V = 1/3 πr²h for a cone, h is the length of the sloping side."
+type = "true_false"
+answer = "False"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Find the volume of a cone with radius 21 cm and height 21 cm. Take π = 22/7. Give the number of cm³, without commas."
+type = "short_answer"
+answer = "9702"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
 prompt = "Find the volume of a cone with radius 7 cm and height 6 cm. Take π = 22/7. Give the number of cm³."
 type = "short_answer"
 answer = "308"
 check = "1/3 * 22/7 * 7**2 * 6"
 difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Find the volume of a cone with radius 14 cm and height 24 cm. Take π = 22/7. Give the number of cm³, without commas."
+type = "short_answer"
+answer = "4928"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the volume of a cone with radius 21 cm and height 12 cm. Take π = 22/7. Give the number of cm³, without commas."
+type = "short_answer"
+answer = "5544"
+difficulty = 0.59
+generated = true
 
 [[concepts.questions]]
 prompt = "Find the volume of a cone with radius 3 cm and height 10 cm. Take π = 3.14. Give the number of cm³."
@@ -230,7 +765,36 @@ check = "1/3 * 3.14 * 3**2 * 10"
 difficulty = 0.6
 
 [[concepts.questions]]
-prompt = "True or false: in V = 1/3 πr²h for a cone, h is the length of the sloping side."
-type = "true_false"
-answer = "False"
-difficulty = 0.4
+prompt = "Find the volume of a cone with radius 10 cm and height 12 cm. Take π = 3.14. Give the number of cm³, without commas."
+type = "short_answer"
+answer = "1256"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the volume of a cone with radius 4 cm and height 18 cm. Take π = 3.14. Give the number of cm³."
+type = "short_answer"
+answer = "301.44"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "A cone has volume 770 cm³ and radius 7 cm. What is its height, in cm? Take π = 22/7."
+type = "short_answer"
+answer = "15"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "A cone has volume 3,696 cm³ and radius 14 cm. What is its height, in cm? Take π = 22/7."
+type = "short_answer"
+answer = "18"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "A cone has volume 3,080 cm³ and radius 14 cm. What is its height, in cm? Take π = 22/7."
+type = "short_answer"
+answer = "15"
+difficulty = 0.95
+generated = true
