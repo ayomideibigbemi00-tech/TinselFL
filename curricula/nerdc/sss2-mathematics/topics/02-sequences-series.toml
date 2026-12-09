@@ -47,6 +47,7 @@ Which term of the AP 5, 8, 11, ... is 62?
 
 Answer: the 20th term.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "From two terms"
@@ -56,6 +57,125 @@ The 3rd term of an AP is 11 and the 7th term is 27. Find a and d.
 1. a + 2d = 11 and a + 6d = 27.
 2. Subtract: 4d = 16, so d = 4. Then a = 11 - 8 = 3.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "nth term"
+body = """
+What is the 37th term of the AP 1, 4, 7, ...?
+
+1. a = 1, d = 3.
+2. T37 = a + (37 - 1)d = 1 + 36 × 3 = 109.
+
+Answer: 109
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "nth term"
+body = """
+What is the 30th term of the AP -5, -8, -11, ...?
+
+1. a = -5, d = -3.
+2. T30 = a + (30 - 1)d = -5 + 29 × (-3) = -92.
+
+Answer: -92
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Formula for the nth term"
+body = """
+Which expression gives the nth term of 25, 36, 47, 58, ...?
+
+1. a = 25, d = 11.
+2. Tn = 25 + (n - 1) × 11 = 11n + 14.
+
+Answer: 11n + 14
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Formula for the nth term"
+body = """
+Which expression gives the nth term of 0, -5, -10, -15, ...?
+
+1. a = 0, d = -5.
+2. Tn = 0 + (n - 1) × (-5) = -5n + 5.
+
+Answer: -5n + 5
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Which term?"
+body = """
+Which term of the AP 7, 5, 3, ... is -11?
+
+1. 7 + (n - 1) × (-2) = -11.
+2. n - 1 = (-11 - 7) ÷ (-2) = 9, so n = 10.
+
+Answer: 10
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Which term?"
+body = """
+Which term of the AP -4, -6, -8, ... is -42?
+
+1. -4 + (n - 1) × (-2) = -42.
+2. n - 1 = (-42 - (-4)) ÷ (-2) = 19, so n = 20.
+
+Answer: 20
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Finding a and d"
+body = """
+The 2nd term of an AP is 37 and the 4th term is 57. What is the common difference?
+
+1. (4 - 2)d = 57 - 37, so d = 20 ÷ 2 = 10.
+2. The common difference is 10.
+
+Answer: 10
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Finding a and d"
+body = """
+The 2nd term of an AP is 19 and the 7th term is 74. What is the common difference?
+
+1. (7 - 2)d = 74 - 19, so d = 55 ÷ 5 = 11.
+2. The common difference is 11.
+
+Answer: 11
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the 23rd term of the AP 4, 10, 16, ...?"
+type = "short_answer"
+answer = "136"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the 29th term of the AP 28, 37, 46, ...?"
+type = "short_answer"
+answer = "280"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "What is the 10th term of the AP 3, 7, 11, ...?"
@@ -65,11 +185,34 @@ check = "3 + 9 * 4"
 difficulty = 0.3
 
 [[concepts.questions]]
+prompt = "What is the 36th term of the AP 10, 2, -6, ...?"
+type = "short_answer"
+answer = "-270"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "Which expression gives the nth term of -8, -6, -4, -2, ...?"
+type = "multiple_choice"
+options = ["2n - 8", "2n + 10", "2n - 10", "-8n + 2"]
+answer = "2n - 10"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
 prompt = "Which expression gives the nth term of 2, 7, 12, 17, ...?"
 type = "multiple_choice"
 options = ["5n - 3", "5n + 2", "2n + 5", "n + 5"]
 answer = "5n - 3"
 difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Which expression gives the nth term of 30, 28, 26, 24, ...?"
+type = "multiple_choice"
+options = ["-2n - 32", "30n - 2", "-2n + 32", "-2n + 30"]
+answer = "-2n + 32"
+difficulty = 0.44
+generated = true
 
 [[concepts.questions]]
 prompt = "Which term of the AP 4, 9, 14, ... is 99?"
@@ -79,17 +222,67 @@ check = "(99 - 4) / 5 + 1"
 difficulty = 0.5
 
 [[concepts.questions]]
+prompt = "What is the 15th term of the AP 40, 37, 34, ...?"
+type = "short_answer"
+answer = "-2"
+check = "40 + 14 * (-3)"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Which expression gives the nth term of 26, 21, 16, 11, ...?"
+type = "multiple_choice"
+options = ["-5n + 31", "-5n + 26", "-5n - 31", "26n - 5"]
+answer = "-5n + 31"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Which term of the AP 0, -5, -10, ... is -100?"
+type = "short_answer"
+answer = "21"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
 prompt = "The 2nd term of an AP is 8 and the 5th term is 17. What is the first term?"
 type = "short_answer"
 answer = "5"
 difficulty = 0.6
 
 [[concepts.questions]]
-prompt = "What is the 15th term of the AP 40, 37, 34, ...?"
+prompt = "Which term of the AP 0, -5, -10, ... is -240?"
 type = "short_answer"
-answer = "-2"
-check = "40 + 14 * (-3)"
-difficulty = 0.5
+answer = "49"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "Which term of the AP 18, 26, 34, ... is 402?"
+type = "short_answer"
+answer = "49"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "The 7th term of an AP is 75 and the 11th term is 103. What is the common difference?"
+type = "short_answer"
+answer = "7"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "The 4th term of an AP is 42 and the 10th term is 114. What is the common difference?"
+type = "short_answer"
+answer = "12"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "The 4th term of an AP is -38 and the 9th term is -78. What is the first term?"
+type = "short_answer"
+answer = "-14"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -124,6 +317,7 @@ Find the sum of the first 20 terms of 2, 5, 8, ...
 
 S₂₀ = (20/2)(2 × 2 + 19 × 3) = 10 × 61 = 610.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Inserting means"
@@ -133,6 +327,145 @@ Insert three arithmetic means between 2 and 18.
 1. There are 5 terms: 2, _, _, _, 18. So 2 + 4d = 18 and d = 4.
 2. The means are 6, 10 and 14.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Sum of an AP"
+body = """
+What is the sum of the first 39 terms of 20, 27, 34, ...?
+
+1. Sn = n/2 × (2a + (n - 1)d).
+2. 39/2 × (2 × 20 + 38 × 7) = 5,967.
+
+Answer: 5967
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Sum of an AP"
+body = """
+What is the sum of the first 20 terms of 21, 17, 13, ...?
+
+1. Sn = n/2 × (2a + (n - 1)d).
+2. 20/2 × (2 × 21 + 19 × (-4)) = -340.
+
+Answer: -340
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Arithmetic mean"
+body = """
+What is the arithmetic mean of 26 and 26?
+
+1. Arithmetic mean = (first + second) ÷ 2.
+2. (26 + 26) ÷ 2 = 26.
+
+Answer: 26
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Sum of whole numbers"
+body = """
+What is the sum of all the whole numbers from 1 to 128?
+
+1. This is an AP with a = 1, d = 1 and n = 128.
+2. S = 128/2 × (1 + 128) = 8,256.
+
+Answer: 8256
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Inserting arithmetic means"
+body = """
+Three arithmetic means are inserted between 21 and 9. What are they?
+
+1. There are 4 equal steps from 21 to 9, so d = (9 - 21) ÷ 4 = -3.
+2. The means are 18, 15 and 12.
+
+Answer: 18, 15 and 12
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Inserting arithmetic means"
+body = """
+Four arithmetic means are inserted between 12 and 22. What are they?
+
+1. There are 5 equal steps from 12 to 22, so d = (22 - 12) ÷ 5 = 2.
+2. The means are 14, 16, 18 and 20.
+
+Answer: 14, 16, 18 and 20
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Number of terms"
+body = """
+How many terms of the AP 2, 10, 18, ... must be added to give a sum of 306?
+
+1. n/2 × (2 × 2 + (n - 1) × 8) = 306.
+2. Try n = 9: 9/2 × (4 + 64) = 306. So n = 9 (the other root is negative).
+
+Answer: 9
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Number of terms"
+body = """
+How many terms of the AP 7, 12, 17, ... must be added to give a sum of 117?
+
+1. n/2 × (2 × 7 + (n - 1) × 5) = 117.
+2. Try n = 6: 6/2 × (14 + 25) = 117. So n = 6 (the other root is negative).
+
+Answer: 6
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the sum of the first 8 terms of 9, 8, 7, ...?"
+type = "short_answer"
+answer = "44"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the arithmetic mean of 6 and 20?"
+type = "short_answer"
+answer = "13"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "What is the sum of the first 39 terms of 6, 5, 4, ...?"
+type = "short_answer"
+answer = "-507"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the sum of the first 36 terms of 30, 29, 28, ...?"
+type = "short_answer"
+answer = "450"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the arithmetic mean of 3 and -11?"
+type = "short_answer"
+answer = "-4"
+difficulty = 0.37
+generated = true
 
 [[concepts.questions]]
 prompt = "What is the sum of the first 20 terms of 2, 5, 8, ...?"
@@ -142,17 +475,18 @@ check = "20 / 2 * (2 * 2 + 19 * 3)"
 difficulty = 0.4
 
 [[concepts.questions]]
-prompt = "What is the arithmetic mean of 6 and 20?"
-type = "short_answer"
-answer = "13"
-difficulty = 0.2
-
-[[concepts.questions]]
 prompt = "What is the sum of all the whole numbers from 1 to 50? Give the number without commas."
 type = "short_answer"
 answer = "1275"
 check = "50 / 2 * (1 + 50)"
 difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "What is the arithmetic mean of 23 and 29?"
+type = "short_answer"
+answer = "26"
+difficulty = 0.44
+generated = true
 
 [[concepts.questions]]
 prompt = "Three arithmetic means are inserted between 5 and 25. What are they?"
@@ -162,10 +496,62 @@ answer = "10, 15 and 20"
 difficulty = 0.5
 
 [[concepts.questions]]
+prompt = "What is the arithmetic mean of 58 and 28?"
+type = "short_answer"
+answer = "43"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Four arithmetic means are inserted between 10 and -5. What are they?"
+type = "multiple_choice"
+options = ["8, 6, 4 and 2", "7, 4, 1 and -2", "8, 5, 2 and -1", "6, 2, -2 and -6"]
+answer = "7, 4, 1 and -2"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
+prompt = "Four arithmetic means are inserted between 14 and 29. What are they?"
+type = "multiple_choice"
+options = ["16, 18, 20 and 22", "17, 20, 23 and 26", "18, 22, 26 and 30", "18, 21, 24 and 27"]
+answer = "17, 20, 23 and 26"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "One arithmetic mean is inserted between 30 and 24. What is it?"
+type = "multiple_choice"
+options = ["27", "26", "28"]
+answer = "27"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
 prompt = "How many terms of the AP 3, 7, 11, ... must be added to give a sum of 136?"
 type = "short_answer"
 answer = "8"
 difficulty = 0.8
+
+[[concepts.questions]]
+prompt = "How many terms of the AP 12, 18, 24, ... must be added to give a sum of 264?"
+type = "short_answer"
+answer = "8"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "How many terms of the AP 2, 7, 12, ... must be added to give a sum of 632?"
+type = "short_answer"
+answer = "16"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "How many terms of the AP 3, 9, 15, ... must be added to give a sum of 300?"
+type = "short_answer"
+answer = "10"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -205,6 +591,7 @@ Find the 6th term of 2, 6, 18, ...
 
 T₆ = 2 × 3⁵ = 2 × 243 = 486.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "From two terms"
@@ -214,12 +601,145 @@ The 2nd term of a GP is 6 and the 5th term is 162. Find a and r.
 1. ar = 6 and ar⁴ = 162.
 2. Divide: r³ = 27, so r = 3. Then a = 6/3 = 2.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Common ratio"
+body = """
+What is the common ratio of 63, 42, 28, ...? Give a fraction or whole number.
+
+1. r = any term ÷ the term before it.
+2. 42 ÷ 63 = 2/3.
+
+Answer: 2/3
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "nth term of a GP"
+body = """
+What is the 4th term of the GP 4, 16, 64, ...?
+
+1. a = 4, r = 4.
+2. T4 = ar^3 = 4 × 4^3 = 256.
+
+Answer: 256
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Geometric mean"
+body = """
+What is the positive geometric mean of 1 and 625?
+
+1. Geometric mean = √(first × second).
+2. √(1 × 625) = √625 = 25.
+
+Answer: 25
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Geometric mean"
+body = """
+What is the positive geometric mean of 3 and 147?
+
+1. Geometric mean = √(first × second).
+2. √(3 × 147) = √441 = 21.
+
+Answer: 21
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Which term?"
+body = """
+Which term of the GP 6, 12, 24, ... is 192?
+
+1. 6 × 2^(n - 1) = 192, so 2^(n - 1) = 32.
+2. n - 1 = 5, so n = 6.
+
+Answer: 6
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Which term?"
+body = """
+Which term of the GP 3, 6, 12, ... is 48?
+
+1. 3 × 2^(n - 1) = 48, so 2^(n - 1) = 16.
+2. n - 1 = 4, so n = 5.
+
+Answer: 5
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Finding a and r"
+body = """
+The 3rd term of a GP is 45 and the 6th term is -1,215. What is the common ratio?
+
+1. r^3 = -1,215 ÷ 45 = -27, so r = -3.
+2. The common ratio is -3.
+
+Answer: -3
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Finding a and r"
+body = """
+The 2nd term of a GP is 10 and the 4th term is 40. What is the common ratio?
+
+1. r^2 = 40 ÷ 10 = 4, so r = 2.
+2. The common ratio is 2.
+
+Answer: 2
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the common ratio of 128, 32, 8, ...? Give a fraction or whole number."
+type = "short_answer"
+answer = "1/4"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the common ratio of 81, 54, 36, ...? Give a fraction or whole number."
+type = "short_answer"
+answer = "2/3"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "What is the common ratio of 81, 27, 9, ...? Give a fraction."
 type = "short_answer"
 answer = "1/3"
 difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "What is the 5th term of the GP 5, 10, 20, ...?"
+type = "short_answer"
+answer = "80"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the positive geometric mean of 5 and 125?"
+type = "short_answer"
+answer = "25"
+difficulty = 0.37
+generated = true
 
 [[concepts.questions]]
 prompt = "What is the 6th term of the GP 2, 6, 18, ...?"
@@ -235,6 +755,27 @@ answer = "10"
 difficulty = 0.4
 
 [[concepts.questions]]
+prompt = "What is the positive geometric mean of 1 and 529?"
+type = "short_answer"
+answer = "23"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the positive geometric mean of 3 and 27?"
+type = "short_answer"
+answer = "9"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Which term of the GP 6, 12, 24, ... is 96?"
+type = "short_answer"
+answer = "5"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
 prompt = "Which term of the GP 3, 6, 12, ... is 384?"
 type = "short_answer"
 answer = "8"
@@ -245,6 +786,41 @@ prompt = "The 3rd term of a GP is 12 and the 6th term is 96. What is the common 
 type = "short_answer"
 answer = "2"
 difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "Which term of the GP 5, 10, 20, ... is 160?"
+type = "short_answer"
+answer = "6"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "Which term of the GP 4, 8, 16, ... is 1,024?"
+type = "short_answer"
+answer = "9"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "The 2nd term of a GP is 15 and the 5th term is 405. What is the first term?"
+type = "short_answer"
+answer = "5"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "The 4th term of a GP is 162 and the 7th term is 4,374. What is the first term?"
+type = "short_answer"
+answer = "6"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "The 3rd term of a GP is 12 and the 6th term is 96. What is the first term?"
+type = "short_answer"
+answer = "3"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -282,6 +858,7 @@ Find the sum of the first 6 terms of 1, 2, 4, ...
 
 S₆ = 1 × (2⁶ - 1)/(2 - 1) = 63.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "A recurring decimal"
@@ -291,6 +868,139 @@ Write 0.333... as a fraction using a sum to infinity.
 1. 0.333... = 0.3 + 0.03 + 0.003 + ..., with a = 0.3 and r = 0.1.
 2. S∞ = 0.3/(1 - 0.1) = 0.3/0.9 = 1/3.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Sum of a GP"
+body = """
+What is the sum of the first 5 terms of 4, 8, 16, ...?
+
+1. Sn = a(rⁿ - 1)/(r - 1).
+2. 4(2^5 - 1)/(2 - 1) = 4 × 31 ÷ 1 = 124.
+
+Answer: 124
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Sum of a GP"
+body = """
+What is the sum of the first 6 terms of 1, 3, 9, ...?
+
+1. Sn = a(rⁿ - 1)/(r - 1).
+2. 1(3^6 - 1)/(3 - 1) = 1 × 728 ÷ 2 = 364.
+
+Answer: 364
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Sum to infinity"
+body = """
+What is the sum to infinity of 36, 18, 9, ...? Give a fraction or whole number.
+
+1. a = 36, r = 1/2, and -1 < r < 1.
+2. S∞ = a/(1 - r) = 36 ÷ (1/2) = 72.
+
+Answer: 72
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Sum to infinity"
+body = """
+What is the sum to infinity of 4, 2, 1, ...? Give a fraction or whole number.
+
+1. a = 4, r = 1/2, and -1 < r < 1.
+2. S∞ = a/(1 - r) = 4 ÷ (1/2) = 8.
+
+Answer: 8
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Sum to infinity with a negative ratio"
+body = """
+What is the sum to infinity of 128, -32, 8, ...? Give a fraction or whole number.
+
+1. r = -1/4, which is between -1 and 1.
+2. S∞ = 128 ÷ (1 - (-1/4)) = 128 ÷ (5/4) = 512/5.
+
+Answer: 512/5
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Sum to infinity with a negative ratio"
+body = """
+What is the sum to infinity of 16, -8, 4, ...? Give a fraction or whole number.
+
+1. r = -1/2, which is between -1 and 1.
+2. S∞ = 16 ÷ (1 - (-1/2)) = 16 ÷ (3/2) = 32/3.
+
+Answer: 32/3
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Working back from the sum to infinity"
+body = """
+A GP has first term 15 and sum to infinity 18. What is its common ratio? Give a fraction.
+
+1. 1 - r = a/S∞.
+2. 1 - r = 15 ÷ 18 = 5/6, so r = 1/6.
+
+Answer: 1/6
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Working back from the sum to infinity"
+body = """
+A GP has first term 10 and sum to infinity 20. What is its common ratio? Give a fraction.
+
+1. 1 - r = a/S∞.
+2. 1 - r = 10 ÷ 20 = 1/2, so r = 1/2.
+
+Answer: 1/2
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the sum of the first 6 terms of 2, 4, 8, ...?"
+type = "short_answer"
+answer = "126"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the sum of the first 5 terms of 8, 32, 128, ...? Give the number without commas."
+type = "short_answer"
+answer = "2728"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the sum of the first 6 terms of 3, 9, 27, ...? Give the number without commas."
+type = "short_answer"
+answer = "1092"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the sum to infinity of 40, 20, 10, ...? Give a fraction or whole number."
+type = "short_answer"
+answer = "80"
+difficulty = 0.37
+generated = true
 
 [[concepts.questions]]
 prompt = "What is the sum of the first 4 terms of 5, 15, 45, ...?"
@@ -300,13 +1010,6 @@ check = "5 * (3**4 - 1) / (3 - 1)"
 difficulty = 0.4
 
 [[concepts.questions]]
-prompt = "What is the sum to infinity of 12, 6, 3, ...?"
-type = "short_answer"
-answer = "24"
-check = "12 / (1 - 1 / 2)"
-difficulty = 0.5
-
-[[concepts.questions]]
 prompt = "For which common ratio does a GP have a sum to infinity?"
 type = "multiple_choice"
 options = ["r = 1/4", "r = 2", "r = 1", "r = -3"]
@@ -314,11 +1017,74 @@ answer = "r = 1/4"
 difficulty = 0.4
 
 [[concepts.questions]]
+prompt = "What is the sum to infinity of 20, 10, 5, ...? Give a fraction or whole number."
+type = "short_answer"
+answer = "40"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the sum to infinity of 12, 6, 3, ...?"
+type = "short_answer"
+answer = "24"
+check = "12 / (1 - 1 / 2)"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "What is the sum to infinity of 9, 6, 4, ...? Give a fraction or whole number."
+type = "short_answer"
+answer = "27"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the sum to infinity of 112, -28, 7, ...? Give a fraction or whole number."
+type = "short_answer"
+answer = "448/5"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the sum to infinity of 24, -12, 6, ...? Give a fraction or whole number."
+type = "short_answer"
+answer = "16"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
 prompt = "What is the sum to infinity of 9, -3, 1, ...? Give a fraction."
 type = "short_answer"
 answer = "27/4"
 check = "9 / (1 - (-1 / 3))"
 difficulty = 0.7
+
+[[concepts.questions]]
+prompt = "What is the sum to infinity of 9, -3, 1, ...? Give a fraction or whole number."
+type = "short_answer"
+answer = "27/4"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "A GP has common ratio 1/6 and sum to infinity 12. What is its first term? Give a fraction or whole number."
+type = "short_answer"
+answer = "10"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "A GP has first term 52 and sum to infinity 65. What is its common ratio? Give a fraction."
+type = "short_answer"
+answer = "1/5"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "A GP has common ratio 1/2 and sum to infinity 30. What is its first term? Give a fraction or whole number."
+type = "short_answer"
+answer = "15"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -358,6 +1124,7 @@ salary in the 6th year and the total earned in the first 5 years.
 2. T₆ = 50000 + 5 × 5000 = ₦75000.
 3. S₅ = (5/2)(2 × 50000 + 4 × 5000) = (5/2)(120000) = ₦300000.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "A growing population"
@@ -368,6 +1135,153 @@ years.
 1. Each year multiply by 1.1.
 2. 2000 × 1.1³ = 2000 × 1.331 = 2662.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Seats in a hall"
+body = """
+A hall has 21 seats in the front row and each row has 4 more seats than the row in front. There are 19 rows. How many seats are there altogether?
+
+1. AP with a = 21, d = 4, n = 19.
+2. S = 19/2 × (2 × 21 + 18 × 4) = 1,083.
+
+Answer: 1083
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Seats in a hall"
+body = """
+A hall has 17 seats in the front row and each row has 2 more seats than the row in front. There are 22 rows. How many seats are there altogether?
+
+1. AP with a = 17, d = 2, n = 22.
+2. S = 22/2 × (2 × 17 + 21 × 2) = 836.
+
+Answer: 836
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Salary rises"
+body = """
+A worker earns ₦89,000 in the first year and gets a ₦1,000 rise each year. What does the worker earn in year 6, in naira?
+
+1. AP with a = 89,000 and d = 1,000.
+2. T6 = 89,000 + 5 × 1,000 = ₦94,000.
+
+Answer: 94000
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Total earnings"
+body = """
+A worker earns ₦62,000 in the first year and gets a ₦5,000 rise each year. How much does the worker earn altogether in the first 6 years, in naira?
+
+1. Sum of an AP: 6/2 × (2 × 62,000 + 5 × 5,000).
+2. = ₦447,000.
+
+Answer: 447000
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Total earnings"
+body = """
+A worker earns ₦84,000 in the first year and gets a ₦5,000 rise each year. How much does the worker earn altogether in the first 5 years, in naira?
+
+1. Sum of an AP: 5/2 × (2 × 84,000 + 4 × 5,000).
+2. = ₦470,000.
+
+Answer: 470000
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Depreciation"
+body = """
+A machine bought for ₦8,000,000 loses 10% of its value each year. What is it worth after 3 years, in naira?
+
+1. Each year it keeps 90% of its value: a GP with r = 0.9.
+2. 8,000,000 × 0.9^3 = ₦5,832,000.
+
+Answer: 5832000
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Growing savings"
+body = """
+A trader saves ₦12,000 in the first month, and each month's saving doubles the month before. How much has the trader saved altogether after 5 months, in naira?
+
+1. GP with a = 12,000, r = 2, n = 5.
+2. S = 12,000(2^5 - 1)/(2 - 1) = ₦372,000.
+
+Answer: 372000
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Growing savings"
+body = """
+A trader saves ₦3,000 in the first month, and each month's saving doubles the month before. How much has the trader saved altogether after 3 months, in naira?
+
+1. GP with a = 3,000, r = 2, n = 3.
+2. S = 3,000(2^3 - 1)/(2 - 1) = ₦21,000.
+
+Answer: 21000
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "A hall has 23 seats in the front row and each row has 1 more seat than the row in front. There are 23 rows. How many seats are there altogether?"
+type = "short_answer"
+answer = "782"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "A hall has 30 seats in the front row and each row has 4 more seats than the row in front. There are 8 rows. How many seats are there altogether?"
+type = "short_answer"
+answer = "352"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
+prompt = "A hall has 10 seats in the front row and each row has 4 more seats than the row in front. There are 18 rows. How many seats are there altogether?"
+type = "short_answer"
+answer = "792"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "A worker earns ₦117,000 in the first year and gets a ₦1,500 rise each year. What does the worker earn in year 13, in naira? Give the number without commas."
+type = "short_answer"
+answer = "135000"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
+prompt = "A worker earns ₦60000 in the first year and gets a ₦4000 rise each year. What does the worker earn in the 8th year, in naira? Give the number without commas."
+type = "short_answer"
+answer = "88000"
+check = "60000 + 7 * 4000"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "A worker earns ₦60,000 in the first year and gets a ₦2,500 rise each year. What does the worker earn in year 9, in naira? Give the number without commas."
+type = "short_answer"
+answer = "80000"
+difficulty = 0.44
+generated = true
 
 [[concepts.questions]]
 prompt = "A hall has 20 seats in the front row and each row has 2 more seats than the row in front. There are 15 rows. How many seats are there altogether?"
@@ -377,11 +1291,18 @@ check = "15 / 2 * (2 * 20 + 14 * 2)"
 difficulty = 0.5
 
 [[concepts.questions]]
-prompt = "A worker earns ₦60000 in the first year and gets a ₦4000 rise each year. What does the worker earn in the 8th year, in naira? Give the number without commas."
+prompt = "A worker earns ₦92,000 in the first year and gets a ₦4,000 rise each year. How much does the worker earn altogether in the first 10 years, in naira? Give the number without commas."
 type = "short_answer"
-answer = "88000"
-check = "60000 + 7 * 4000"
-difficulty = 0.4
+answer = "1100000"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "A worker earns ₦51,000 in the first year and gets a ₦3,000 rise each year. How much does the worker earn altogether in the first 4 years, in naira? Give the number without commas."
+type = "short_answer"
+answer = "222000"
+difficulty = 0.59
+generated = true
 
 [[concepts.questions]]
 prompt = "A car bought for ₦4000000 loses 25% of its value each year. What is it worth after 2 years, in naira? Give the number without commas."
@@ -396,3 +1317,38 @@ type = "short_answer"
 answer = "2"
 check = "16 * (1 / 2)**3"
 difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "A machine bought for ₦800,000 loses 20% of its value each year. What is it worth after 2 years, in naira? Give the number without commas."
+type = "short_answer"
+answer = "512000"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "A ball is dropped from 16 m and each bounce reaches 1/2 of the previous height. What height, in m, does it reach after bounce 4?"
+type = "short_answer"
+answer = "1"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "A trader saves ₦3,000 in the first month, and each month's saving doubles the month before. How much has the trader saved altogether after 4 months, in naira? Give the number without commas."
+type = "short_answer"
+answer = "45000"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "A trader saves ₦4,000 in the first month, and each month's saving triples the month before. How much has the trader saved altogether after 3 months, in naira? Give the number without commas."
+type = "short_answer"
+answer = "52000"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "A trader saves ₦6,000 in the first month, and each month's saving triples the month before. How much has the trader saved altogether after 5 months, in naira? Give the number without commas."
+type = "short_answer"
+answer = "726000"
+difficulty = 0.95
+generated = true

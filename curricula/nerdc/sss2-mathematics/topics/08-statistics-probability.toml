@@ -41,6 +41,7 @@ Classes 1-5, 6-10, 11-15, 16-20 have frequencies 2, 5, 8, 5. Find the mean.
 2. Σfx = 6 + 40 + 104 + 90 = 240. Σf = 20.
 3. Mean = 240/20 = 12.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Assumed mean"
@@ -50,6 +51,120 @@ Same data with A = 13.
 1. d = -10, -5, 0, 5; fd = -20, -25, 0, 25. Σfd = -20.
 2. Mean = 13 + (-20)/20 = 13 - 1 = 12.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Mean from the totals"
+body = """
+For a grouped distribution, Σfx = 1388 and Σf = 43. What is the mean? Give your answer correct to 1 decimal place.
+
+1. Mean = Σfx ÷ Σf.
+2. Mean = 1388 ÷ 43 = 32.2791… ≈ 32.3.
+
+Answer: 32.3
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Mean from the totals"
+body = """
+For a grouped distribution, Σfx = 667 and Σf = 23. What is the mean?
+
+1. Mean = Σfx ÷ Σf.
+2. Mean = 667 ÷ 23 = 29.
+
+Answer: 29
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Mean from class marks"
+body = """
+Class marks 100, 120, 140 have frequencies 5, 5, 1. What is the mean? Give your answer correct to 1 decimal place.
+
+1. Σfx = 100 × 5 + 120 × 5 + 140 × 1 = 1240; Σf = 11.
+2. Mean = 1240 ÷ 11 = 112.7273… ≈ 112.7.
+
+Answer: 112.7
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Mean from class marks"
+body = """
+Class marks 5, 10, 15 have frequencies 2, 12, 7. What is the mean? Give your answer correct to 1 decimal place.
+
+1. Σfx = 5 × 2 + 10 × 12 + 15 × 7 = 235; Σf = 21.
+2. Mean = 235 ÷ 21 = 11.1905… ≈ 11.2.
+
+Answer: 11.2
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Using an assumed mean"
+body = """
+Using an assumed mean A = 55, a grouped distribution has Σfd = -46 and Σf = 25, where d = x - A. What is the mean?
+
+1. Mean = A + Σfd ÷ Σf.
+2. Mean = 55 + (-46) ÷ 25 = 55 + (-1.84) = 53.16.
+
+Answer: 53.16
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Using an assumed mean"
+body = """
+Using an assumed mean A = 25, a grouped distribution has Σfd = -1 and Σf = 50, where d = x - A. What is the mean?
+
+1. Mean = A + Σfd ÷ Σf.
+2. Mean = 25 + (-1) ÷ 50 = 25 + (-0.02) = 24.98.
+
+Answer: 24.98
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Mean of grouped data"
+body = """
+Classes 20-29, 30-39, 40-49, 50-59, 60-69 have frequencies 14, 8, 2, 4, 14. What is the mean? Give your answer correct to 1 decimal place.
+
+1. Class marks: 24.5, 34.5, 44.5, 54.5, 64.5.
+2. Σfx = 1829 and Σf = 42.
+3. Mean = 1829 ÷ 42 = 43.5476… ≈ 43.5.
+
+Answer: 43.5
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Mean of grouped data"
+body = """
+Classes 0-4, 5-9, 10-14, 15-19, 20-24 have frequencies 14, 13, 15, 3, 11. What is the mean? Give your answer correct to 1 decimal place.
+
+1. Class marks: 2, 7, 12, 17, 22.
+2. Σfx = 592 and Σf = 56.
+3. Mean = 592 ÷ 56 = 10.5714… ≈ 10.6.
+
+Answer: 10.6
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "For a grouped distribution, Σfx = 212 and Σf = 17. What is the mean? Give your answer correct to 1 decimal place."
+type = "short_answer"
+answer = "12.5"
+difficulty = 0.15
+generated = true
 
 [[concepts.questions]]
 prompt = "For a grouped distribution, Σfx = 480 and Σf = 40. What is the mean?"
@@ -59,11 +174,39 @@ check = "480 / 40"
 difficulty = 0.2
 
 [[concepts.questions]]
+prompt = "For a grouped distribution, Σfx = 1142 and Σf = 36. What is the mean? Give your answer correct to 1 decimal place."
+type = "short_answer"
+answer = "31.7"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
+prompt = "For a grouped distribution, Σfx = 812 and Σf = 14. What is the mean?"
+type = "short_answer"
+answer = "58"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "Class marks 60, 80, 100 have frequencies 11, 5, 4. What is the mean?"
+type = "short_answer"
+answer = "73"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
 prompt = "Class marks 10, 20 and 30 have frequencies 3, 5 and 2. What is the mean?"
 type = "short_answer"
 answer = "19"
 check = "(10 * 3 + 20 * 5 + 30 * 2) / 10"
 difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Class marks 40, 50, 60 have frequencies 1, 11, 9. What is the mean? Give your answer correct to 1 decimal place."
+type = "short_answer"
+answer = "53.8"
+difficulty = 0.44
+generated = true
 
 [[concepts.questions]]
 prompt = "Using an assumed mean A = 25, a grouped distribution has Σfd = 30 and Σf = 60. What is the mean?"
@@ -73,11 +216,60 @@ check = "25 + 30 / 60"
 difficulty = 0.5
 
 [[concepts.questions]]
+prompt = "Class marks 10, 20, 30 have frequencies 1, 2, 5. What is the mean?"
+type = "short_answer"
+answer = "25"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Using an assumed mean A = 15, a grouped distribution has Σfd = 11 and Σf = 40, where d = x - A. What is the mean? Give your answer correct to 2 decimal places."
+type = "short_answer"
+answer = "15.28"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
 prompt = "Classes 0-4, 5-9 and 10-14 have frequencies 4, 10 and 6. What is the mean?"
 type = "short_answer"
 answer = "7.5"
 check = "(2 * 4 + 7 * 10 + 12 * 6) / 20"
 difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "Using an assumed mean A = 20, a grouped distribution has Σfd = -14 and Σf = 20, where d = x - A. What is the mean?"
+type = "short_answer"
+answer = "19.3"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "Using an assumed mean A = 55, a grouped distribution has Σfd = 84 and Σf = 40, where d = x - A. What is the mean?"
+type = "short_answer"
+answer = "57.1"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "Classes 4-7, 8-11, 12-15 have frequencies 11, 5, 12. What is the mean? Give your answer correct to 1 decimal place."
+type = "short_answer"
+answer = "9.6"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "Classes 30-39, 40-49, 50-59, 60-69, 70-79 have frequencies 9, 6, 12, 14, 2. What is the mean? Give your answer correct to 1 decimal place."
+type = "short_answer"
+answer = "53.1"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "Classes 50-59, 60-69, 70-79, 80-89, 90-99 have frequencies 2, 13, 2, 11, 15. What is the mean? Give your answer correct to 1 decimal place."
+type = "short_answer"
+answer = "80.1"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -115,6 +307,7 @@ median.
 2. L = 19.5, F = 4, f = 8, c = 10.
 3. Median = 19.5 + ((10 - 4)/8) × 10 = 19.5 + 7.5 = 27.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Mode by formula"
@@ -124,6 +317,145 @@ Same data. Find the mode.
 1. Modal class 20-29. L = 19.5, d₁ = 8 - 4 = 4, d₂ = 8 - 6 = 2, c = 10.
 2. Mode = 19.5 + (4/6) × 10 = 19.5 + 6.67 = 26.17 (2 d.p.).
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "The median class"
+body = """
+Classes 30-39, 40-49, 50-59, 60-69, 70-79, 80-89 have frequencies 11, 11, 2, 6, 8, 8. Which class contains the median?
+
+1. N = 46, so the median is about the 23rd value.
+2. Cumulative frequencies: 11, 22, 24, 30, 38, 46. The 23rd value is in 50-59.
+
+Answer: 50-59
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "The median class"
+body = """
+Classes 0-19, 20-39, 40-59, 60-79, 80-99 have frequencies 7, 6, 3, 17, 11. Which class contains the median?
+
+1. N = 44, so the median is about the 22nd value.
+2. Cumulative frequencies: 7, 13, 16, 33, 44. The 22nd value is in 60-79.
+
+Answer: 60-79
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "The modal class"
+body = """
+Classes 30-39, 40-49, 50-59, 60-69, 70-79 have frequencies 9, 6, 3, 4, 17. Which is the modal class?
+
+1. The modal class has the highest frequency.
+2. The highest frequency is 17, for 70-79.
+
+Answer: 70-79
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "The modal class"
+body = """
+Classes 0-9, 10-19, 20-29, 30-39, 40-49 have frequencies 20, 2, 5, 16, 8. Which is the modal class?
+
+1. The modal class has the highest frequency.
+2. The highest frequency is 20, for 0-9.
+
+Answer: 0-9
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Mode by formula"
+body = """
+The modal class is 80-89 with frequency 27. The classes before and after it have frequencies 6 and 18. Find the mode.
+
+1. Mode = L + (d₁ ÷ (d₁ + d₂)) × c, with L = 79.5, c = 10.
+2. d₁ = 27 - 6 = 21, d₂ = 27 - 18 = 9.
+3. Mode = 79.5 + (21 ÷ 30) × 10 = 86.5.
+
+Answer: 86.5
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Mode by formula"
+body = """
+The modal class is 10-19 with frequency 28. The classes before and after it have frequencies 27 and 24. Find the mode.
+
+1. Mode = L + (d₁ ÷ (d₁ + d₂)) × c, with L = 9.5, c = 10.
+2. d₁ = 28 - 27 = 1, d₂ = 28 - 24 = 4.
+3. Mode = 9.5 + (1 ÷ 5) × 10 = 11.5.
+
+Answer: 11.5
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Median by formula"
+body = """
+For grouped data, N = 108, the median class is 180-199, the frequencies before it total 50, and the median class has frequency 13. Find the median. Give your answer correct to 2 decimal places.
+
+1. Median = L + ((N/2 - F) ÷ f) × c, with L = 179.5, c = 20.
+2. Median = 179.5 + ((54 - 50) ÷ 13) × 20 = 185.65385… ≈ 185.65.
+
+Answer: 185.65
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Median by formula"
+body = """
+For grouped data, N = 84, the median class is 140-159, the frequencies before it total 39, and the median class has frequency 5. Find the median.
+
+1. Median = L + ((N/2 - F) ÷ f) × c, with L = 139.5, c = 20.
+2. Median = 139.5 + ((42 - 39) ÷ 5) × 20 = 151.5.
+
+Answer: 151.5
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "Classes 40-49, 50-59, 60-69, 70-79, 80-89, 90-99 have frequencies 2, 15, 11, 20, 7, 11. Which class contains the median?"
+type = "multiple_choice"
+options = ["60-69", "50-59", "90-99", "70-79"]
+answer = "70-79"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "Classes 10-14, 15-19, 20-24, 25-29, 30-34 have frequencies 19, 10, 13, 4, 6. Which class contains the median?"
+type = "multiple_choice"
+options = ["30-34", "10-14", "15-19", "25-29"]
+answer = "15-19"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
+prompt = "Classes 60-69, 70-79, 80-89, 90-99, 100-109, 110-119 have frequencies 20, 11, 14, 16, 6, 17. Which class contains the median?"
+type = "multiple_choice"
+options = ["100-109", "60-69", "80-89", "70-79"]
+answer = "80-89"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "Classes 10-19, 20-29, 30-39, 40-49, 50-59 have frequencies 2, 6, 14, 5, 11. Which is the modal class?"
+type = "multiple_choice"
+options = ["40-49", "30-39", "50-59", "10-19"]
+answer = "30-39"
+difficulty = 0.37
+generated = true
 
 [[concepts.questions]]
 prompt = "Classes 0-9, 10-19, 20-29, 30-39 have frequencies 5, 10, 15, 10. Which class contains the median?"
@@ -133,10 +465,27 @@ answer = "20-29"
 difficulty = 0.4
 
 [[concepts.questions]]
-prompt = "Classes 0-9, 10-19, 20-29, 30-39 have frequencies 5, 10, 15, 10. Find the median by formula, correct to 2 decimal places."
+prompt = "Classes 15-19, 20-24, 25-29, 30-34 have frequencies 6, 10, 8, 13. Which is the modal class?"
+type = "multiple_choice"
+options = ["15-19", "30-34", "20-24", "25-29"]
+answer = "30-34"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
+prompt = "Classes 60-69, 70-79, 80-89, 90-99, 100-109, 110-119 have frequencies 17, 20, 10, 15, 8, 16. Which is the modal class?"
+type = "multiple_choice"
+options = ["110-119", "90-99", "60-69", "70-79"]
+answer = "70-79"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "The modal class is 80-99 with frequency 21. The classes before and after it have frequencies 9 and 2. Find the mode. Give your answer correct to 2 decimal places."
 type = "short_answer"
-answer = "22.83"
-difficulty = 0.7
+answer = "87.24"
+difficulty = 0.59
+generated = true
 
 [[concepts.questions]]
 prompt = "The modal class is 20-29 with frequency 15. The classes before and after have frequencies 10 and 10. Find the mode."
@@ -151,6 +500,47 @@ type = "short_answer"
 answer = "44.5"
 check = "39.5 + (25 - 20) / 10 * 10"
 difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "The modal class is 30-34 with frequency 24. The classes before and after it have frequencies 13 and 10. Find the mode."
+type = "short_answer"
+answer = "31.7"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "Classes 0-9, 10-19, 20-29, 30-39 have frequencies 5, 10, 15, 10. Find the median by formula, correct to 2 decimal places."
+type = "short_answer"
+answer = "22.83"
+difficulty = 0.7
+
+[[concepts.questions]]
+prompt = "The modal class is 30-39 with frequency 15. The classes before and after it have frequencies 4 and 4. Find the mode."
+type = "short_answer"
+answer = "34.5"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "For grouped data, N = 114, the median class is 40-49, the frequencies before it total 50, and the median class has frequency 10. Find the median."
+type = "short_answer"
+answer = "46.5"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "For grouped data, N = 94, the median class is 25-29, the frequencies before it total 43, and the median class has frequency 15. Find the median. Give your answer correct to 2 decimal places."
+type = "short_answer"
+answer = "25.83"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "For grouped data, N = 80, the median class is 10-14, the frequencies before it total 35, and the median class has frequency 18. Find the median. Give your answer correct to 2 decimal places."
+type = "short_answer"
+answer = "10.89"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -190,6 +580,7 @@ Using the table above, how many pupils scored 20 or less?
 
 The cumulative frequency up to the 11-20 class is 10.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Median from an ogive"
@@ -199,6 +590,118 @@ An ogive is drawn for 80 pupils. Where do you read the median?
 N/2 = 40. Go across from 40 on the cumulative frequency axis to the curve, then
 down to read the score.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Running totals"
+body = """
+Frequencies are 19, 17, 6, 9. What is the cumulative frequency of class number 3?
+
+1. Cumulative frequency is the running total.
+2. 19 + 17 + 6 = 42.
+
+Answer: 42
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Running totals"
+body = """
+Frequencies are 17, 14, 8, 15, 11. What is the cumulative frequency of class number 5?
+
+1. Cumulative frequency is the running total.
+2. 17 + 14 + 8 + 15 + 11 = 65.
+
+Answer: 65
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Frequencies from cumulative frequencies"
+body = """
+Cumulative frequencies are 2, 8, 31, 42, 61, 81 for classes 25-29, 30-34, 35-39, 40-44, 45-49, 50-54. How many values are in the class 30-34?
+
+1. Each frequency is a cumulative frequency minus the one before it.
+2. 8 - 2 = 6.
+
+Answer: 6
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Frequencies from cumulative frequencies"
+body = """
+Cumulative frequencies are 23, 25, 27, 39 for classes 30-39, 40-49, 50-59, 60-69. How many values are in the class 40-49?
+
+1. Each frequency is a cumulative frequency minus the one before it.
+2. 25 - 23 = 2.
+
+Answer: 2
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Reading a cumulative frequency"
+body = """
+Cumulative frequencies are 14, 37, 46, 68, 89 for classes 12-15, 16-19, 20-23, 24-27, 28-31. How many values are less than 19.5?
+
+1. 19.5 is the upper class boundary of 16-19.
+2. The cumulative frequency there is 37.
+
+Answer: 37
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Reading a cumulative frequency"
+body = """
+Cumulative frequencies are 9, 29, 41, 58, 61 for classes 60-79, 80-99, 100-119, 120-139, 140-159. How many values are less than 139.5?
+
+1. 139.5 is the upper class boundary of 120-139.
+2. The cumulative frequency there is 58.
+
+Answer: 58
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Values above a boundary"
+body = """
+Cumulative frequencies are 4, 17, 37, 40 for classes 60-79, 80-99, 100-119, 120-139. How many values are greater than 99.5?
+
+1. Values below 99.5: the cumulative frequency of 80-99, which is 17.
+2. Values above: 40 - 17 = 23.
+
+Answer: 23
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Values above a boundary"
+body = """
+Cumulative frequencies are 25, 40, 62, 85, 91 for classes 50-59, 60-69, 70-79, 80-89, 90-99. How many values are greater than 69.5?
+
+1. Values below 69.5: the cumulative frequency of 60-69, which is 40.
+2. Values above: 91 - 40 = 51.
+
+Answer: 51
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "Frequencies are 18, 19, 22, 9. What is the cumulative frequency of class number 4?"
+type = "short_answer"
+answer = "68"
+difficulty = 0.15
+generated = true
 
 [[concepts.questions]]
 prompt = "Frequencies are 3, 7, 10 and 5. What is the cumulative frequency of the third class?"
@@ -208,11 +711,11 @@ check = "3 + 7 + 10"
 difficulty = 0.2
 
 [[concepts.questions]]
-prompt = "On an ogive, each cumulative frequency is plotted against which value?"
-type = "multiple_choice"
-options = ["The upper class boundary", "The class mark", "The lower class limit", "The class width"]
-answer = "The upper class boundary"
-difficulty = 0.4
+prompt = "Frequencies are 24, 7, 13, 19, 9, 22. What is the cumulative frequency of class number 5?"
+type = "short_answer"
+answer = "72"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "An ogive is drawn for 120 values. At what cumulative frequency do you read across to find the median?"
@@ -221,11 +724,88 @@ answer = "60"
 difficulty = 0.3
 
 [[concepts.questions]]
+prompt = "Frequencies are 8, 5, 8, 2, 10, 25. What is the cumulative frequency of class number 5?"
+type = "short_answer"
+answer = "33"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "Cumulative frequencies are 19, 26, 29, 39 for classes 20-29, 30-39, 40-49, 50-59. How many values are in the class 30-39?"
+type = "short_answer"
+answer = "7"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
+prompt = "On an ogive, each cumulative frequency is plotted against which value?"
+type = "multiple_choice"
+options = ["The upper class boundary", "The class mark", "The lower class limit", "The class width"]
+answer = "The upper class boundary"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Cumulative frequencies are 23, 34, 51, 65, 73, 84 for classes 0-9, 10-19, 20-29, 30-39, 40-49, 50-59. How many values are in the class 10-19?"
+type = "short_answer"
+answer = "11"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
 prompt = "Cumulative frequencies are 6, 15, 31, 40 for classes 1-10, 11-20, 21-30, 31-40. How many values are in the class 21-30?"
 type = "short_answer"
 answer = "16"
 check = "31 - 15"
 difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Cumulative frequencies are 25, 45, 59, 64, 85, 89 for classes 12-15, 16-19, 20-23, 24-27, 28-31, 32-35. How many values are in the class 32-35?"
+type = "short_answer"
+answer = "4"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Cumulative frequencies are 13, 33, 36, 56 for classes 50-59, 60-69, 70-79, 80-89. How many values are less than 89.5?"
+type = "short_answer"
+answer = "56"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
+prompt = "Cumulative frequencies are 11, 30, 32, 53, 75, 96 for classes 20-24, 25-29, 30-34, 35-39, 40-44, 45-49. How many values are less than 49.5?"
+type = "short_answer"
+answer = "96"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "Cumulative frequencies are 4, 7, 28, 38 for classes 24-27, 28-31, 32-35, 36-39. How many values are less than 39.5?"
+type = "short_answer"
+answer = "38"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "Cumulative frequencies are 20, 32, 41, 66, 86, 94 for classes 20-29, 30-39, 40-49, 50-59, 60-69, 70-79. How many values are greater than 49.5?"
+type = "short_answer"
+answer = "53"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "Cumulative frequencies are 17, 24, 27, 35, 58, 62 for classes 60-79, 80-99, 100-119, 120-139, 140-159, 160-179. How many values are greater than 119.5?"
+type = "short_answer"
+answer = "35"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "Cumulative frequencies are 21, 43, 60, 70, 84 for classes 8-11, 12-15, 16-19, 20-23, 24-27. How many values are greater than 15.5?"
+type = "short_answer"
+answer = "41"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -265,6 +845,7 @@ Find the interquartile range of 2, 4, 5, 7, 8, 10, 12.
 1. n = 7, so Q₁ is the 2nd value (4) and Q₃ is the 6th value (10).
 2. IQR = 10 - 4 = 6.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "From an ogive"
@@ -275,6 +856,127 @@ semi-IQR. Which pupil's mark is the 80th percentile?
 1. IQR = 58 - 32 = 26. Semi-IQR = 13.
 2. The 80th percentile is read across from 0.8 × 200 = 160.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Reading an ogive"
+body = """
+An ogive is drawn for 220 values. At what cumulative frequency do you read the lower quartile?
+
+1. The lower quartile is 1/4 of the way through the data.
+2. 1/4 × 220 = 55.
+
+Answer: 55
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Reading an ogive"
+body = """
+An ogive is drawn for 200 values. At what cumulative frequency do you read the 70th percentile?
+
+1. The 70th percentile is 7/10 of the way through the data.
+2. 7/10 × 200 = 140.
+
+Answer: 140
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Interquartile range"
+body = """
+From an ogive, Q₁ = 38 and Q₃ = 53. What is the interquartile range?
+
+1. Interquartile range = Q₃ - Q₁.
+2. 53 - 38 = 15.
+
+Answer: 15
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Semi-interquartile range"
+body = """
+From an ogive, Q₁ = 28 and Q₃ = 48. What is the semi-interquartile range?
+
+1. Semi-interquartile range = (Q₃ - Q₁) ÷ 2.
+2. (48 - 28) ÷ 2 = 10.
+
+Answer: 10
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Quartiles of a list"
+body = """
+Find the interquartile range of 15, 37, 7, 24, 19, 28, 36, 5, 56, 33, 45.
+
+1. In order: 5, 7, 15, 19, 24, 28, 33, 36, 37, 45, 56.
+2. With n = 11, Q₁ is the 3rd value (15) and Q₃ is the 9th value (37).
+3. IQR = 37 - 15 = 22.
+
+Answer: 22
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Quartiles of a list"
+body = """
+Find the lower quartile of 12, 23, 55, 59, 6, 31, 33, 7, 13, 5, 37.
+
+1. In order: 5, 6, 7, 12, 13, 23, 31, 33, 37, 55, 59.
+2. With n = 11, Q₁ is the 3rd value (7) and Q₃ is the 9th value (37).
+3. The lower quartile is 7.
+
+Answer: 7
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Quartiles of grouped data"
+body = """
+Classes 20-29, 30-39, 40-49, 50-59, 60-69 have frequencies 22, 21, 9, 16, 20. Use the formula to find Q₁.
+
+1. N = 88, so Q₁ is the 22nd value, in class 20-29 (F = 0 before it, f = 22).
+2. Q₁ = L + ((position - F) ÷ f) × c = 19.5 + ((22 - 0) ÷ 22) × 10 = 29.5.
+
+Answer: 29.5
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Quartiles of grouped data"
+body = """
+Classes 80-99, 100-119, 120-139, 140-159, 160-179 have frequencies 11, 14, 14, 23, 18. Use the formula to find Q₃. Give your answer correct to 2 decimal places.
+
+1. N = 80, so Q₃ is the 60th value, in class 140-159 (F = 39 before it, f = 23).
+2. Q₃ = L + ((position - F) ÷ f) × c = 139.5 + ((60 - 39) ÷ 23) × 20 = 157.76087… ≈ 157.76.
+
+Answer: 157.76
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "An ogive is drawn for 440 values. At what cumulative frequency do you read the 90th percentile?"
+type = "short_answer"
+answer = "396"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "An ogive is drawn for 80 values. At what cumulative frequency do you read the lower quartile?"
+type = "short_answer"
+answer = "20"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "From an ogive, Q₁ = 45 and Q₃ = 71. What is the semi-interquartile range?"
@@ -284,11 +986,39 @@ check = "(71 - 45) / 2"
 difficulty = 0.3
 
 [[concepts.questions]]
+prompt = "An ogive is drawn for 260 values. At what cumulative frequency do you read the upper quartile?"
+type = "short_answer"
+answer = "195"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "From an ogive, Q₁ = 18 and Q₃ = 31. What is the semi-interquartile range?"
+type = "short_answer"
+answer = "6.5"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
 prompt = "An ogive is drawn for 160 values. At what cumulative frequency do you read the upper quartile?"
 type = "short_answer"
 answer = "120"
 check = "3 * 160 / 4"
 difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "An ogive is drawn for 250 pupils. At what cumulative frequency do you read the 60th percentile?"
+type = "short_answer"
+answer = "150"
+check = "60 / 100 * 250"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "From an ogive, Q₁ = 48 and Q₃ = 78. What is the interquartile range?"
+type = "short_answer"
+answer = "30"
+difficulty = 0.44
+generated = true
 
 [[concepts.questions]]
 prompt = "Find the interquartile range of 3, 5, 6, 8, 9, 11, 14."
@@ -297,11 +1027,53 @@ answer = "6"
 difficulty = 0.5
 
 [[concepts.questions]]
-prompt = "An ogive is drawn for 250 pupils. At what cumulative frequency do you read the 60th percentile?"
+prompt = "From an ogive, Q₁ = 27 and Q₃ = 50. What is the interquartile range?"
 type = "short_answer"
-answer = "150"
-check = "60 / 100 * 250"
-difficulty = 0.4
+answer = "23"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the lower quartile of 16, 32, 13, 38, 15, 46, 4, 18, 14, 57, 24."
+type = "short_answer"
+answer = "14"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the upper quartile of 32, 53, 22, 19, 41, 47, 36."
+type = "short_answer"
+answer = "47"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the lower quartile of 36, 25, 58, 24, 55, 56, 38."
+type = "short_answer"
+answer = "25"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "Classes 8-11, 12-15, 16-19, 20-23, 24-27 have frequencies 9, 23, 6, 9, 13. Use the formula to find Q₁. Give your answer correct to 2 decimal places."
+type = "short_answer"
+answer = "12.54"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "Classes 20-24, 25-29, 30-34, 35-39, 40-44 have frequencies 14, 7, 17, 11, 11. Use the formula to find Q₁. Give your answer correct to 2 decimal places."
+type = "short_answer"
+answer = "25.21"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "Classes 24-27, 28-31, 32-35, 36-39, 40-43 have frequencies 25, 23, 21, 22, 13. Use the formula to find Q₃. Give your answer correct to 2 decimal places."
+type = "short_answer"
+answer = "37.14"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -338,6 +1110,7 @@ Find the standard deviation of 2, 4, 4, 4, 5, 5, 7, 9.
 2. Deviations: -3, -1, -1, -1, 0, 0, 2, 4. Squares: 9, 1, 1, 1, 0, 0, 4, 16.
 3. Variance = 32/8 = 4. Standard deviation = 2.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Mean deviation"
@@ -347,6 +1120,124 @@ Find the mean deviation of the same data.
 Σ|x - x̄| = 3 + 1 + 1 + 1 + 0 + 0 + 2 + 4 = 12, so the mean deviation is
 12/8 = 1.5.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Range"
+body = """
+What is the range of 38, 43, 15, 48, 73?
+
+1. Range = largest - smallest.
+2. 73 - 15 = 58.
+
+Answer: 58
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Range"
+body = """
+What is the range of 20, 68, 33, 31, 28, 88?
+
+1. Range = largest - smallest.
+2. 88 - 20 = 68.
+
+Answer: 68
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Mean deviation"
+body = """
+What is the mean deviation of 19, 8, 8, 4, 11?
+
+1. Mean = 50 ÷ 5 = 10.
+2. |x - mean|: 9, 2, 2, 6, 1; their total is 20.
+3. Mean deviation = 20 ÷ 5 = 4.
+
+Answer: 4
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Mean deviation"
+body = """
+What is the mean deviation of 19, 15, 7, 2, 5, 6? Give your answer correct to 2 decimal places.
+
+1. Mean = 54 ÷ 6 = 9.
+2. |x - mean|: 10, 6, 2, 7, 4, 3; their total is 32.
+3. Mean deviation = 32 ÷ 6 = 5.33333… ≈ 5.33.
+
+Answer: 5.33
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Variance"
+body = """
+What is the variance of 13, 20, 7, 4, 5, 11?
+
+1. Mean = 60 ÷ 6 = 10.
+2. (x - mean)²: 9, 100, 9, 36, 25, 1; total 180.
+3. Variance = 180 ÷ 6 = 30.
+
+Answer: 30
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Variance"
+body = """
+What is the variance of 12, 4, 18, 11, 5?
+
+1. Mean = 50 ÷ 5 = 10.
+2. (x - mean)²: 4, 36, 64, 1, 25; total 130.
+3. Variance = 130 ÷ 5 = 26.
+
+Answer: 26
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Standard deviation"
+body = """
+What is the standard deviation of 12, 18, 17, 4, 4? Give your answer correct to 2 decimal places.
+
+1. Mean = 55 ÷ 5 = 11.
+2. (x - mean)²: 1, 49, 36, 49, 49; variance = 184 ÷ 5 = 36.8.
+3. Standard deviation = √36.8 ≈ 6.07.
+
+Answer: 6.07
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Standard deviation"
+body = """
+What is the standard deviation of 2, 17, 3, 2? Give your answer correct to 2 decimal places.
+
+1. Mean = 24 ÷ 4 = 6.
+2. (x - mean)²: 16, 121, 9, 16; variance = 162 ÷ 4 = 40.5.
+3. Standard deviation = √40.5 ≈ 6.36.
+
+Answer: 6.36
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the range of 39, 42, 14, 47, 10, 17?"
+type = "short_answer"
+answer = "37"
+difficulty = 0.15
+generated = true
 
 [[concepts.questions]]
 prompt = "What is the range of 12, 7, 19, 3, 15?"
@@ -356,11 +1247,59 @@ check = "19 - 3"
 difficulty = 0.2
 
 [[concepts.questions]]
+prompt = "What is the range of 62, 49, 90, 96, 73?"
+type = "short_answer"
+answer = "47"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the range of 97, 57, 28, 36, 34?"
+type = "short_answer"
+answer = "69"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the mean deviation of 14, 5, 16, 17, 8?"
+type = "short_answer"
+answer = "4.4"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
+prompt = "Every value in a data set is 6. What is its standard deviation?"
+type = "short_answer"
+answer = "0"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "What is the mean deviation of 4, 20, 7, 15, 19?"
+type = "short_answer"
+answer = "6"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
 prompt = "What is the mean deviation of 2, 4, 6, 8?"
 type = "short_answer"
 answer = "2"
 check = "(3 + 1 + 1 + 3) / 4"
 difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "What is the mean deviation of 6, 6, 4, 8?"
+type = "short_answer"
+answer = "1"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the variance of 11, 10, 2, 12, 15?"
+type = "short_answer"
+answer = "18.8"
+difficulty = 0.59
+generated = true
 
 [[concepts.questions]]
 prompt = "What is the variance of 1, 3, 5, 7, 9?"
@@ -370,10 +1309,39 @@ check = "(16 + 4 + 0 + 4 + 16) / 5"
 difficulty = 0.6
 
 [[concepts.questions]]
-prompt = "Every value in a data set is 6. What is its standard deviation?"
+prompt = "What is the variance of 19, 7, 15, 3?"
 type = "short_answer"
-answer = "0"
-difficulty = 0.4
+answer = "40"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the variance of 10, 10, 20, 13, 17?"
+type = "short_answer"
+answer = "15.6"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the standard deviation of 11, 2, 8, 8, 18, 1? Give your answer correct to 2 decimal places."
+type = "short_answer"
+answer = "5.69"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the standard deviation of 7, 3, 18, 20? Give your answer correct to 2 decimal places."
+type = "short_answer"
+answer = "7.18"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the standard deviation of 16, 7, 10, 11, 16, 12? Give your answer correct to 2 decimal places."
+type = "short_answer"
+answer = "3.21"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -411,6 +1379,7 @@ Two fair dice are thrown. Find the probability that the total is 7.
 2. Totals of 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1): 6 outcomes.
 3. P = 6/36 = 1/6.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Cards"
@@ -419,6 +1388,153 @@ A card is drawn from a pack of 52. Find the probability that it is a king.
 
 There are 4 kings, so P = 4/52 = 1/13.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Picking from a bag"
+body = """
+A bag holds 2 blue and 7 green balls. One is picked at random. What is the probability that it is green? Give a fraction in lowest terms.
+
+1. There are 9 balls and 7 are green.
+2. P(green) = 7/9.
+
+Answer: 7/9
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Picking from a bag"
+body = """
+A bag holds 6 white and 5 yellow balls. One is picked at random. What is the probability that it is white? Give a fraction in lowest terms.
+
+1. There are 11 balls and 6 are white.
+2. P(white) = 6/11.
+
+Answer: 6/11
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Numbered cards"
+body = """
+Cards numbered 1 to 25 are shuffled and one is drawn. What is the probability that it shows a multiple of 5? Give a fraction in lowest terms.
+
+1. Favourable numbers: 5, 10, 15, 20, 25 (5 of 25).
+2. P = 5/25 = 1/5.
+
+Answer: 1/5
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Numbered cards"
+body = """
+Cards numbered 1 to 15 are shuffled and one is drawn. What is the probability that it shows a perfect square? Give a fraction in lowest terms.
+
+1. Favourable numbers: 1, 4, 9 (3 of 15).
+2. P = 3/15 = 1/5.
+
+Answer: 1/5
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Throwing two dice"
+body = """
+Two fair dice are thrown. What is the probability that the difference between the scores is 3? Give a fraction in lowest terms.
+
+1. There are 6 × 6 = 36 equally likely outcomes.
+2. Favourable: (1, 4), (2, 5), (3, 6), (4, 1), (5, 2), (6, 3): 6 outcomes.
+3. P = 6/36 = 1/6.
+
+Answer: 1/6
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Throwing two dice"
+body = """
+Two fair dice are thrown. What is the probability that both dice show the same number? Give a fraction in lowest terms.
+
+1. There are 6 × 6 = 36 equally likely outcomes.
+2. Favourable: (1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 6): 6 outcomes.
+3. P = 6/36 = 1/6.
+
+Answer: 1/6
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Playing cards"
+body = """
+A card is drawn from a well-shuffled pack of 52 playing cards. What is the probability that it is a red card? Give a fraction in lowest terms.
+
+1. A pack has 4 suits of 13 cards: 26 red, 26 black, and 12 picture cards.
+2. Favourable cards: 26. P = 26/52 = 1/2.
+
+Answer: 1/2
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Playing cards"
+body = """
+A card is drawn from a well-shuffled pack of 52 playing cards. What is the probability that it is not a heart? Give a fraction in lowest terms.
+
+1. A pack has 4 suits of 13 cards: 26 red, 26 black, and 12 picture cards.
+2. Favourable cards: 39. P = 39/52 = 3/4.
+
+Answer: 3/4
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "A bag holds 3 white, 4 blue and 11 yellow balls. One is picked at random. What is the probability that it is blue? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "2/9"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "A bag holds 4 green and 5 blue balls. One is picked at random. What is the probability that it is blue? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "5/9"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
+prompt = "A card is drawn from a pack of 52 playing cards. What is the probability that it is red? Give a fraction."
+type = "short_answer"
+answer = "1/2"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Two fair dice are thrown. How many outcomes are in the sample space?"
+type = "short_answer"
+answer = "36"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "A bag holds 5 yellow, 5 blue and 10 red balls. One is picked at random. What is the probability that it is red? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "1/2"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "A fair die is thrown. What is the probability of a number greater than 4? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "1/3"
+difficulty = 0.37
+generated = true
 
 [[concepts.questions]]
 prompt = "Two fair coins are tossed. What is the probability of getting at least one head? Give a fraction."
@@ -427,10 +1543,11 @@ answer = "3/4"
 difficulty = 0.4
 
 [[concepts.questions]]
-prompt = "A card is drawn from a pack of 52 playing cards. What is the probability that it is red? Give a fraction."
+prompt = "Cards numbered 1 to 10 are shuffled and one is drawn. What is the probability that it shows a multiple of 3? Give a fraction in lowest terms."
 type = "short_answer"
-answer = "1/2"
-difficulty = 0.3
+answer = "3/10"
+difficulty = 0.44
+generated = true
 
 [[concepts.questions]]
 prompt = "Two fair dice are thrown. What is the probability that the total is 10? Give a fraction in lowest terms."
@@ -440,10 +1557,53 @@ check = "3 / 36"
 difficulty = 0.5
 
 [[concepts.questions]]
-prompt = "Two fair dice are thrown. How many outcomes are in the sample space?"
+prompt = "Cards numbered 1 to 10 are shuffled and one is drawn. What is the probability that it shows an even number? Give a fraction in lowest terms."
 type = "short_answer"
-answer = "36"
-difficulty = 0.3
+answer = "1/2"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Two fair dice are thrown. What is the probability that the product is 4? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "1/12"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
+prompt = "Two fair dice are thrown. What is the probability that the product is 12? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "1/9"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "Two fair dice are thrown. What is the probability that the total is 9? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "1/9"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "A card is drawn from a well-shuffled pack of 52 playing cards. What is the probability that it is an ace or a king? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "2/13"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "A card is drawn from a well-shuffled pack of 52 playing cards. What is the probability that it is a red picture card? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "3/26"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "A card is drawn from a well-shuffled pack of 52 playing cards. What is the probability that it is a picture card (jack, queen or king)? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "3/13"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -479,6 +1639,7 @@ A die is thrown. Find P(2 or 5).
 
 P = 1/6 + 1/6 = 1/3.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Overlapping events"
@@ -488,6 +1649,118 @@ A card is drawn from a pack of 52. Find P(king or heart).
 1. P(king) = 4/52, P(heart) = 13/52, P(king of hearts) = 1/52.
 2. P = 4/52 + 13/52 - 1/52 = 16/52 = 4/13.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Complementary events"
+body = """
+The probability that Kemi is chosen is 5/6. What is the probability that she is not chosen? Give a fraction in lowest terms.
+
+1. P(not A) = 1 - P(A).
+2. 1 - 5/6 = 1/6.
+
+Answer: 1/6
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Complementary events"
+body = """
+The probability that a light bulb fails is 0.91. What is the probability that it does not happen?
+
+1. P(not A) = 1 - P(A).
+2. 1 - 0.91 = 0.09.
+
+Answer: 0.09
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Mutually exclusive events"
+body = """
+A bag holds 10 green, 12 white and 5 red beads. One is picked at random. What is the probability that it is white or red? Give a fraction in lowest terms.
+
+1. A bead cannot be both colours, so the events are mutually exclusive: add.
+2. P = 12/27 + 5/27 = 17/27.
+
+Answer: 17/27
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Mutually exclusive events"
+body = """
+A bag holds 2 black, 12 white and 12 blue beads. One is picked at random. What is the probability that it is blue or black? Give a fraction in lowest terms.
+
+1. A bead cannot be both colours, so the events are mutually exclusive: add.
+2. P = 12/26 + 2/26 = 14/26 = 7/13.
+
+Answer: 7/13
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Events that overlap"
+body = """
+A number is chosen at random from 1 to 24. What is the probability that it is a perfect square or an even number? Give a fraction in lowest terms.
+
+1. Perfect squares: 4. Even numbers: 12. Both: 2 (4, 16).
+2. P(A or B) = P(A) + P(B) - P(A and B) = (4 + 12 - 2)/24 = 14/24 = 7/12.
+
+Answer: 7/12
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Events that overlap"
+body = """
+A number is chosen at random from 1 to 50. What is the probability that it is an even number or a perfect square? Give a fraction in lowest terms.
+
+1. Even numbers: 25. Perfect squares: 7. Both: 3 (4, 16, 36).
+2. P(A or B) = P(A) + P(B) - P(A and B) = (25 + 7 - 3)/50 = 29/50.
+
+Answer: 29/50
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "The addition rule"
+body = """
+P(A) = 0.7, P(B) = 0.5 and P(A and B) = 0.4. What is P(A or B)?
+
+1. P(A or B) = P(A) + P(B) - P(A and B).
+2. 0.7 + 0.5 - 0.4 = 0.8.
+
+Answer: 0.8
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "The addition rule"
+body = """
+P(A) = 0.8, P(B) = 0.6 and P(A and B) = 0.5. What is P(A or B)?
+
+1. P(A or B) = P(A) + P(B) - P(A and B).
+2. 0.8 + 0.6 - 0.5 = 0.9.
+
+Answer: 0.9
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "The probability that a bus is late is 0.37. What is the probability that it does not happen?"
+type = "short_answer"
+answer = "0.63"
+difficulty = 0.15
+generated = true
 
 [[concepts.questions]]
 prompt = "The probability that it rains tomorrow is 0.3. What is the probability that it does not rain?"
@@ -497,11 +1770,67 @@ check = "1 - 0.3"
 difficulty = 0.2
 
 [[concepts.questions]]
+prompt = "The probability that Kemi is chosen is 1/4. What is the probability that she is not chosen? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "3/4"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
+prompt = "The probability that a team wins its match is 0.53. What is the probability that it does not happen?"
+type = "short_answer"
+answer = "0.47"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "A bag holds 6 blue, 11 green and 9 red beads. One is picked at random. What is the probability that it is red or blue? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "15/26"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
 prompt = "A die is thrown. What is the probability of a 1 or a number greater than 4? Give a fraction in lowest terms."
 type = "short_answer"
 answer = "1/2"
 check = "1 / 6 + 2 / 6"
 difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Which pair of events is mutually exclusive when one die is thrown?"
+type = "multiple_choice"
+options = ["Getting an even number and getting a 3", "Getting an even number and getting a 4", "Getting a number less than 4 and getting a 2", "Getting a prime number and getting a 5"]
+answer = "Getting an even number and getting a 3"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "A bag holds 11 blue, 11 red and 9 green beads. One is picked at random. What is the probability that it is blue or green? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "20/31"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
+prompt = "A bag holds 8 yellow, 3 red and 5 green beads. One is picked at random. What is the probability that it is green or yellow? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "13/16"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "A number is chosen at random from 1 to 24. What is the probability that it is a multiple of 4 or a multiple of 3? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "1/2"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
+prompt = "A number is chosen at random from 1 to 50. What is the probability that it is a prime number or a multiple of 3? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "3/5"
+difficulty = 0.66
+generated = true
 
 [[concepts.questions]]
 prompt = "A card is drawn from a pack of 52. What is the probability that it is a queen or a club? Give a fraction in lowest terms."
@@ -511,11 +1840,32 @@ check = "4 / 52 + 13 / 52 - 1 / 52"
 difficulty = 0.7
 
 [[concepts.questions]]
-prompt = "Which pair of events is mutually exclusive when one die is thrown?"
-type = "multiple_choice"
-options = ["Getting an even number and getting a 3", "Getting an even number and getting a 4", "Getting a number less than 4 and getting a 2", "Getting a prime number and getting a 5"]
-answer = "Getting an even number and getting a 3"
-difficulty = 0.4
+prompt = "A number is chosen at random from 1 to 36. What is the probability that it is a perfect square or a multiple of 5? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "1/3"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "P(A) = 0.5, P(B) = 0.4 and P(A and B) = 0.3. What is P(A or B)?"
+type = "short_answer"
+answer = "0.6"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "A card is drawn from a pack of 52. What is the probability that it is a picture card or a club? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "11/26"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "P(A) = 0.6, P(B) = 0.7 and P(A and B) = 0.4. What is P(A or B)?"
+type = "short_answer"
+answer = "0.9"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -552,6 +1902,7 @@ A coin is tossed and a die is thrown. Find P(head and 6).
 
 P = 1/2 × 1/6 = 1/12.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Exactly one"
@@ -562,6 +1913,125 @@ independently. Find the probability that Tunde passes exactly one.
 1. Maths only: 0.8 × 0.4 = 0.32. English only: 0.2 × 0.6 = 0.12.
 2. Exactly one: 0.32 + 0.12 = 0.44.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Independent events"
+body = """
+A coin is tossed and a die is thrown. What is the probability of a tail and a perfect square? Give a fraction in lowest terms.
+
+1. The events are independent, so multiply.
+2. P = 1/2 × 2/6 = 1/6.
+
+Answer: 1/6
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Independent events"
+body = """
+A coin is tossed and a die is thrown. What is the probability of a head and a number greater than 1? Give a fraction in lowest terms.
+
+1. The events are independent, so multiply.
+2. P = 1/2 × 5/6 = 5/12.
+
+Answer: 5/12
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "With replacement"
+body = """
+A bag has 6 white and 3 black balls. One is taken, replaced, and another taken. What is the probability that both are white? Give a fraction in lowest terms.
+
+1. With replacement, the draws are independent.
+2. P = 6/9 × 6/9 = 4/9.
+
+Answer: 4/9
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "With replacement"
+body = """
+A bag has 6 blue and 10 yellow balls. One is taken, replaced, and another taken. What is the probability that both are blue? Give a fraction in lowest terms.
+
+1. With replacement, the draws are independent.
+2. P = 6/16 × 6/16 = 9/64.
+
+Answer: 9/64
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "One of each"
+body = """
+A bag has 11 green and 4 blue sweets. Two are taken without replacement. What is the probability of one of each colour? Give a fraction in lowest terms.
+
+1. Green then blue: 11/15 × 4/14. Blue then green: 4/15 × 11/14.
+2. Add: 2 × 44/210 = 44/105.
+
+Answer: 44/105
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Without replacement"
+body = """
+A bag has 6 blue and 10 black sweets. Two are taken without replacement. What is the probability that both are blue? Give a fraction in lowest terms.
+
+1. Without replacement, the second draw has one fewer sweet.
+2. P = 6/16 × 5/15 = 1/8.
+
+Answer: 1/8
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Independent events with decimals"
+body = """
+The probabilities that Ada and Bayo hit a target are 0.6 and 0.5, independently. What is the probability that at least one hits it?
+
+1. The two shots are independent, so multiply probabilities.
+2. P(neither) = 0.4 × 0.5 = 0.2, so P(at least one) = 1 - 0.2 = 0.8.
+
+Answer: 0.8
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Independent events with decimals"
+body = """
+The probabilities that Ada and Bayo hit a target are 0.6 and 0.9, independently. What is the probability that both hit it?
+
+1. The two shots are independent, so multiply probabilities.
+2. P(both) = 0.6 × 0.9 = 0.54.
+
+Answer: 0.54
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "A coin is tossed and a die is thrown. What is the probability of a head and a number greater than 4? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "1/6"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "A coin is tossed and a die is thrown. What is the probability of a head and an even number? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "1/4"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "A coin is tossed and a die is thrown. What is the probability of a tail and an even number? Give a fraction."
@@ -571,11 +2041,46 @@ check = "1 / 2 * 3 / 6"
 difficulty = 0.3
 
 [[concepts.questions]]
+prompt = "A coin is tossed and a die is thrown. What is the probability of a tail and an odd number? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "1/4"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "A bag has 6 green and 6 black balls. One is taken, replaced, and another taken. What is the probability that both are green? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "1/4"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
 prompt = "A bag has 3 red and 2 blue balls. One is taken, replaced, and another taken. What is the probability both are red? Give a fraction."
 type = "short_answer"
 answer = "9/25"
 check = "3 / 5 * 3 / 5"
 difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "A bag has 6 black and 5 white balls. One is taken, replaced, and another taken. What is the probability that both are black? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "36/121"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
+prompt = "A bag has 7 red and 6 green balls. One is taken, replaced, and another taken. What is the probability that both are red? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "49/169"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "A bag has 11 red and 9 blue sweets. Two are taken without replacement. What is the probability of one of each colour? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "99/190"
+difficulty = 0.59
+generated = true
 
 [[concepts.questions]]
 prompt = "A bag has 4 green and 6 yellow sweets. Two are taken without replacement. What is the probability both are green? Give a fraction in lowest terms."
@@ -585,8 +2090,43 @@ check = "4 / 10 * 3 / 9"
 difficulty = 0.6
 
 [[concepts.questions]]
+prompt = "A bag has 12 black and 6 yellow sweets. Two are taken without replacement. What is the probability of one of each colour? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "8/17"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
 prompt = "The probabilities that A and B hit a target are 0.7 and 0.5, independently. What is the probability that at least one hits it?"
 type = "short_answer"
 answer = "0.85"
 check = "1 - 0.3 * 0.5"
 difficulty = 0.7
+
+[[concepts.questions]]
+prompt = "A bag has 4 black and 4 blue sweets. Two are taken without replacement. What is the probability of one of each colour? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "4/7"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "The probabilities that Ada and Bayo hit a target are 0.3 and 0.2, independently. What is the probability that both hit it?"
+type = "short_answer"
+answer = "0.06"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "The probabilities that Ada and Bayo hit a target are 0.5 and 0.9, independently. What is the probability that at least one hits it?"
+type = "short_answer"
+answer = "0.95"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "The probabilities that Ada and Bayo hit a target are 0.7 and 0.2, independently. What is the probability that both hit it?"
+type = "short_answer"
+answer = "0.14"
+difficulty = 0.95
+generated = true

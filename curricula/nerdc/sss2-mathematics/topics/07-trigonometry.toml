@@ -44,6 +44,7 @@ In triangle ABC, A = 30°, B = 45° and a = 10 cm. Find b.
 1. b/sin 45° = 10/sin 30°.
 2. b = 10 × 0.7071/0.5 = 14.14 cm.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Finding an angle"
@@ -52,6 +53,125 @@ In triangle PQR, p = 6 cm, q = 8 cm and P = 30°. Find sin Q.
 
 sin Q/8 = sin 30°/6, so sin Q = 8 × 0.5/6 = 2/3.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Finding a side"
+body = """
+In triangle ABC, A = 45°, B = 48° and a = 11 cm. Find b, in cm. Give your answer correct to 1 decimal place. (sin 45° = 0.7071, sin 48° = 0.7431)
+
+1. Sine rule: b/sin B = a/sin A, so b = a sin B / sin A.
+2. b = 11 × 0.7431 ÷ 0.7071 = 11.5600… ≈ 11.6 cm.
+
+Answer: 11.6
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Finding a side"
+body = """
+In triangle ABC, A = 60°, B = 25° and a = 17 cm. Find b, in cm. Give your answer correct to 1 decimal place. (sin 60° = 0.866, sin 25° = 0.4226)
+
+1. Sine rule: b/sin B = a/sin A, so b = a sin B / sin A.
+2. b = 17 × 0.4226 ÷ 0.866 = 8.2958… ≈ 8.3 cm.
+
+Answer: 8.3
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Finding the sine of an angle"
+body = """
+In triangle PQR, angle P = 90°, p = 19 cm and q = 5 cm. What is sin Q? Give a fraction in lowest terms.
+
+1. Sine rule: sin Q / q = sin P / p, and sin 90° = 1.
+2. sin Q = 5 × 1 ÷ 19 = 5/19.
+
+Answer: 5/19
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Finding the sine of an angle"
+body = """
+In triangle PQR, angle P = 90°, p = 18 cm and q = 4 cm. What is sin Q? Give a fraction in lowest terms.
+
+1. Sine rule: sin Q / q = sin P / p, and sin 90° = 1.
+2. sin Q = 4 × 1 ÷ 18 = 2/9.
+
+Answer: 2/9
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Finding the third angle first"
+body = """
+In triangle ABC, A = 70°, C = 72° and a = 35 cm. Find b, in cm. Give your answer correct to 1 decimal place. (sin 70° = 0.9397, sin 38° = 0.6157)
+
+1. First find B: 180 - 70 - 72 = 38°.
+2. b = a sin B / sin A = 35 × 0.6157 ÷ 0.9397 = 22.9323… ≈ 22.9 cm.
+
+Answer: 22.9
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Finding the third angle first"
+body = """
+In triangle ABC, A = 35°, C = 58° and a = 16 cm. Find b, in cm. Give your answer correct to 1 decimal place. (sin 35° = 0.5736, sin 87° = 0.9986)
+
+1. First find B: 180 - 35 - 58 = 87°.
+2. b = a sin B / sin A = 16 × 0.9986 ÷ 0.5736 = 27.8550… ≈ 27.9 cm.
+
+Answer: 27.9
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "The circumradius"
+body = """
+In triangle ABC, a = 12 cm and A = 30°. Find the radius of the circle through A, B and C, in cm. (sin 30° = 0.5)
+
+1. The sine rule extends to a/sin A = 2R, where R is the circumradius.
+2. R = 12 ÷ (2 × 0.5) = 12 cm.
+
+Answer: 12
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "The circumradius"
+body = """
+In triangle ABC, a = 15 cm and A = 20°. Find the radius of the circle through A, B and C, in cm. Give your answer correct to 1 decimal place. (sin 20° = 0.342)
+
+1. The sine rule extends to a/sin A = 2R, where R is the circumradius.
+2. R = 15 ÷ (2 × 0.342) = 21.9298… ≈ 21.9 cm.
+
+Answer: 21.9
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "In triangle ABC, A = 85°, B = 80° and a = 22 cm. Find b, in cm. Give your answer correct to 1 decimal place. (sin 85° = 0.9962, sin 80° = 0.9848)"
+type = "short_answer"
+answer = "21.7"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "In triangle ABC, A = 45°, B = 42° and a = 28 cm. Find b, in cm. Give your answer correct to 1 decimal place. (sin 45° = 0.7071, sin 42° = 0.6691)"
+type = "short_answer"
+answer = "26.5"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "When is the sine rule the right tool for a triangle?"
@@ -61,11 +181,32 @@ answer = "When two angles and a side are known"
 difficulty = 0.3
 
 [[concepts.questions]]
+prompt = "In triangle ABC, A = 64°, B = 45° and a = 26 cm. Find b, in cm. Give your answer correct to 1 decimal place. (sin 64° = 0.8988, sin 45° = 0.7071)"
+type = "short_answer"
+answer = "20.5"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "In triangle XYZ, x = 11 cm, y = 17 cm and X = 30°. What is sin Y? Give a fraction in lowest terms. (sin 30° = 0.5)"
+type = "short_answer"
+answer = "17/22"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
 prompt = "In triangle ABC, A = 30°, B = 90° and a = 5 cm. Find b, in cm. (sin 30° = 0.5, sin 90° = 1)"
 type = "short_answer"
 answer = "10"
 check = "5 * 1 / 0.5"
 difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "In triangle PQR, angle P = 90°, p = 25 cm and q = 24 cm. What is sin Q? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "24/25"
+difficulty = 0.44
+generated = true
 
 [[concepts.questions]]
 prompt = "In triangle ABC, A = 30°, B = 45° and a = 10 cm. Find b in cm, correct to 2 decimal places. (sin 30° = 0.5, sin 45° = 0.7071)"
@@ -74,11 +215,60 @@ answer = "14.14"
 difficulty = 0.5
 
 [[concepts.questions]]
+prompt = "In triangle XYZ, x = 10 cm, y = 4 cm and X = 30°. What is sin Y? Give a fraction in lowest terms. (sin 30° = 0.5)"
+type = "short_answer"
+answer = "1/5"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "In triangle ABC, A = 80°, C = 85° and a = 28 cm. Find b, in cm. Give your answer correct to 1 decimal place. (sin 80° = 0.9848, sin 15° = 0.2588)"
+type = "short_answer"
+answer = "7.4"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
 prompt = "In triangle XYZ, x = 9 cm, y = 12 cm and X = 30°. What is sin Y? Give a fraction in lowest terms."
 type = "short_answer"
 answer = "2/3"
 check = "12 * (1 / 2) / 9"
 difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "In triangle ABC, A = 42°, C = 72° and a = 7 cm. Find b, in cm. Give your answer correct to 1 decimal place. (sin 42° = 0.6691, sin 66° = 0.9135)"
+type = "short_answer"
+answer = "9.6"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "In triangle ABC, A = 70°, C = 50° and a = 19 cm. Find b, in cm. Give your answer correct to 1 decimal place. (sin 70° = 0.9397, sin 60° = 0.866)"
+type = "short_answer"
+answer = "17.5"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "In triangle ABC, a = 10 cm and A = 72°. Find the radius of the circle through A, B and C, in cm. Give your answer correct to 1 decimal place. (sin 72° = 0.9511)"
+type = "short_answer"
+answer = "5.3"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "In triangle ABC, a = 11 cm and A = 60°. Find the radius of the circle through A, B and C, in cm. Give your answer correct to 1 decimal place. (sin 60° = 0.866)"
+type = "short_answer"
+answer = "6.4"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "In triangle ABC, a = 7 cm and A = 150°. Find the radius of the circle through A, B and C, in cm. (sin 150° = 0.5)"
+type = "short_answer"
+answer = "7"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -118,6 +308,7 @@ In triangle ABC, b = 5 cm, c = 8 cm and A = 60°. Find a. (cos 60° = 0.5)
 
 a² = 25 + 64 - 2 × 5 × 8 × 0.5 = 89 - 40 = 49, so a = 7 cm.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Finding the largest angle"
@@ -128,19 +319,129 @@ A triangle has sides 3 cm, 5 cm and 7 cm. Find its largest angle.
 2. cos θ = (9 + 25 - 49)/(2 × 3 × 5) = -15/30 = -0.5.
 3. θ = 120°.
 """
+difficulty = 0.15
 
-[[concepts.questions]]
-prompt = "In triangle ABC, b = 5 cm, c = 8 cm and A = 60°. Find a, in cm. (cos 60° = 0.5)"
-type = "short_answer"
-answer = "7"
+[[concepts.examples]]
+title = "Finding a side"
+body = """
+In triangle ABC, b = 7 cm, c = 11 cm and A = 60°. Find a, in cm. Give your answer correct to 1 decimal place. (cos 60° = 0.5)
+
+1. Cosine rule: a² = b² + c² - 2bc cos A.
+2. a² = 49 + 121 - 2 × 7 × 11 × 0.5 = 93.
+3. a = √93 ≈ 9.6 cm.
+
+Answer: 9.6
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Finding a side"
+body = """
+In triangle ABC, b = 15 cm, c = 3 cm and A = 90°. Find a, in cm. Give your answer correct to 1 decimal place. (cos 90° = 0)
+
+1. Cosine rule: a² = b² + c² - 2bc cos A.
+2. a² = 225 + 9 - 2 × 15 × 3 × 0 = 234.
+3. a = √234 ≈ 15.3 cm.
+
+Answer: 15.3
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Finding the cosine of an angle"
+body = """
+A triangle has sides 9 cm, 10 cm and 12 cm. What is the cosine of the angle opposite the 12 cm side? Give a fraction in lowest terms.
+
+1. cos C = (a² + b² - c²) / 2ab with c = 12.
+2. cos C = (81 + 100 - 144) / (2 × 9 × 10) = 37/180.
+
+Answer: 37/180
+"""
 difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Finding the cosine of an angle"
+body = """
+A triangle has sides 5 cm, 10 cm and 12 cm. What is the cosine of the angle opposite the 12 cm side? Give a fraction in lowest terms.
+
+1. cos C = (a² + b² - c²) / 2ab with c = 12.
+2. cos C = (25 + 100 - 144) / (2 × 5 × 10) = -19/100.
+
+Answer: -19/100
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Finding an angle"
+body = """
+A triangle has sides 13 cm, 35 cm and 43 cm. What is the largest angle, in degrees?
+
+1. cos θ = (13² + 35² - 43²) / (2 × 13 × 35) = -455/910 = -1/2.
+2. cos θ = -1/2, so θ = 120°.
+
+Answer: 120
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Finding an angle"
+body = """
+A triangle has sides 6 cm, 16 cm and 14 cm. What is the angle opposite the 14 cm side, in degrees?
+
+1. cos θ = (6² + 16² - 14²) / (2 × 6 × 16) = 96/192 = 1/2.
+2. cos θ = 1/2, so θ = 60°.
+
+Answer: 60
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Finding a side with any angle"
+body = """
+In triangle ABC, b = 5 cm, c = 20 cm and A = 35°. Find a, in cm. Give your answer correct to 1 decimal place. (cos 35° = 0.8192)
+
+1. Cosine rule: a² = b² + c² - 2bc cos A.
+2. a² = 25 + 400 - 2 × 5 × 20 × 0.8192 = 261.16.
+3. a = √261.16 ≈ 16.2 cm.
+
+Answer: 16.2
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Finding a side with any angle"
+body = """
+In triangle ABC, b = 7 cm, c = 23 cm and A = 50°. Find a, in cm. Give your answer correct to 1 decimal place. (cos 50° = 0.6428)
+
+1. Cosine rule: a² = b² + c² - 2bc cos A.
+2. a² = 49 + 529 - 2 × 7 × 23 × 0.6428 = 371.0184.
+3. a = √371.0184 ≈ 19.3 cm.
+
+Answer: 19.3
+"""
+difficulty = 0.9
+generated = true
 
 [[concepts.questions]]
-prompt = "A triangle has sides 5 cm, 6 cm and 7 cm. What is the cosine of the angle opposite the 7 cm side? Give a fraction in lowest terms."
+prompt = "In triangle ABC, b = 14 cm, c = 8 cm and A = 120°. Find a, in cm. Give your answer correct to 1 decimal place. (cos 120° = -0.5)"
 type = "short_answer"
-answer = "1/5"
-check = "(5**2 + 6**2 - 7**2) / (2 * 5 * 6)"
-difficulty = 0.5
+answer = "19.3"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "In triangle ABC, b = 6 cm, c = 11 cm and A = 120°. Find a, in cm. Give your answer correct to 1 decimal place. (cos 120° = -0.5)"
+type = "short_answer"
+answer = "14.9"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "What does the cosine rule a² = b² + c² - 2bc cos A become when A = 90°?"
@@ -150,10 +451,93 @@ answer = "a² = b² + c²"
 difficulty = 0.3
 
 [[concepts.questions]]
+prompt = "In triangle ABC, b = 10 cm, c = 14 cm and A = 120°. Find a, in cm. Give your answer correct to 1 decimal place. (cos 120° = -0.5)"
+type = "short_answer"
+answer = "20.9"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "A triangle has sides 3 cm, 8 cm and 9 cm. What is the cosine of the angle opposite the 9 cm side? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "-1/6"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
+prompt = "In triangle ABC, b = 5 cm, c = 8 cm and A = 60°. Find a, in cm. (cos 60° = 0.5)"
+type = "short_answer"
+answer = "7"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "A triangle has sides 10 cm, 14 cm and 15 cm. What is the cosine of the angle opposite the 15 cm side? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "71/280"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
+prompt = "A triangle has sides 5 cm, 6 cm and 7 cm. What is the cosine of the angle opposite the 7 cm side? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "1/5"
+check = "(5**2 + 6**2 - 7**2) / (2 * 5 * 6)"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "A triangle has sides 8 cm, 12 cm and 13 cm. What is the cosine of the angle opposite the 13 cm side? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "13/64"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "A triangle has sides 15 cm, 48 cm and 57 cm. What is the largest angle, in degrees?"
+type = "short_answer"
+answer = "120"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
+prompt = "A triangle has sides 5 cm, 16 cm and 19 cm. What is the largest angle, in degrees?"
+type = "short_answer"
+answer = "120"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
 prompt = "A triangle has sides 7 cm, 8 cm and 13 cm. What is the largest angle, in degrees?"
 type = "short_answer"
 answer = "120"
 difficulty = 0.7
+
+[[concepts.questions]]
+prompt = "A triangle has sides 21 cm, 24 cm and 39 cm. What is the largest angle, in degrees?"
+type = "short_answer"
+answer = "120"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "In triangle ABC, b = 22 cm, c = 6 cm and A = 110°. Find a, in cm. Give your answer correct to 1 decimal place. (cos 110° = -0.342)"
+type = "short_answer"
+answer = "24.7"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "In triangle ABC, b = 20 cm, c = 5 cm and A = 50°. Find a, in cm. Give your answer correct to 1 decimal place. (cos 50° = 0.6428)"
+type = "short_answer"
+answer = "17.2"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "In triangle ABC, b = 18 cm, c = 6 cm and A = 70°. Find a, in cm. Give your answer correct to 1 decimal place. (cos 70° = 0.342)"
+type = "short_answer"
+answer = "16.9"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -193,6 +577,7 @@ on a bearing of 060°. How far apart are they? (cos 60° = 0.5)
 1. The angle between their paths at the port is 60°.
 2. d² = 5² + 8² - 2 × 5 × 8 × 0.5 = 49, so d = 7 km.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Area of a plot"
@@ -202,6 +587,127 @@ Find its area. (sin 30° = 0.5)
 
 Area = (1/2) × 8 × 10 × 0.5 = 20 m².
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Area with the included angle"
+body = """
+Find the area of a triangle with sides 14 cm and 19 cm and an included angle of 90°, in cm². (sin 90° = 1)
+
+1. Area = ½ab sin C.
+2. Area = ½ × 14 × 19 × 1 = 133 cm².
+
+Answer: 133
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Area with the included angle"
+body = """
+Find the area of a triangle with sides 17 cm and 19 cm and an included angle of 90°, in cm². (sin 90° = 1)
+
+1. Area = ½ab sin C.
+2. Area = ½ × 17 × 19 × 1 = 161.5 cm².
+
+Answer: 161.5
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Area of a parallelogram"
+body = """
+A parallelogram has sides 15 cm and 13 cm with an angle of 70° between them. What is its area, in cm²? Give your answer correct to 1 decimal place. (sin 70° = 0.9397)
+
+1. A diagonal cuts it into two equal triangles, so area = ab sin C.
+2. Area = 15 × 13 × 0.9397 = 183.2415 ≈ 183.2 cm².
+
+Answer: 183.2
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Area with the included angle"
+body = """
+Find the area of a triangle with sides 11 cm and 19 cm and an included angle of 40°, in cm². Give your answer correct to 1 decimal place. (sin 40° = 0.6428)
+
+1. Area = ½ab sin C.
+2. Area = ½ × 11 × 19 × 0.6428 = 67.1726 ≈ 67.2 cm².
+
+Answer: 67.2
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Distance between towns"
+body = """
+Two straight roads leave a junction at 120° to each other. Town P is 5 km along one road and town Q is 13 km along the other. How far apart are the towns, in km? Give your answer correct to 1 decimal place. (cos 120° = -0.5)
+
+1. Cosine rule: PQ² = p² + q² - 2pq cos θ.
+2. PQ² = 25 + 169 - 2 × 5 × 13 × (-0.5) = 259.
+3. PQ = √259 ≈ 16.1 km.
+
+Answer: 16.1
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Distance between towns"
+body = """
+Two straight roads leave a junction at 60° to each other. Town P is 8 km along one road and town Q is 6 km along the other. How far apart are the towns, in km? Give your answer correct to 1 decimal place. (cos 60° = 0.5)
+
+1. Cosine rule: PQ² = p² + q² - 2pq cos θ.
+2. PQ² = 64 + 36 - 2 × 8 × 6 × 0.5 = 52.
+3. PQ = √52 ≈ 7.2 km.
+
+Answer: 7.2
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Finding an angle from the area"
+body = """
+A triangle has area 15 cm², with sides 5 cm and 12 cm around an obtuse angle C. What is angle C, in degrees? (sin 30° = sin 150° = 0.5)
+
+1. ½ × 5 × 12 × sin C = 15, so sin C = 15 ÷ 30 = 0.5.
+2. sin C = 0.5 gives C = 30° or 150°; C is obtuse, so C = 150°.
+
+Answer: 150
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Finding an angle from the area"
+body = """
+A triangle has area 13 cm², with sides 13 cm and 4 cm around an acute angle C. What is angle C, in degrees? (sin 30° = sin 150° = 0.5)
+
+1. ½ × 13 × 4 × sin C = 13, so sin C = 13 ÷ 26 = 0.5.
+2. sin C = 0.5 gives C = 30° or 150°; C is acute, so C = 30°.
+
+Answer: 30
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the area of a triangle with sides 4 cm and 17 cm and an included angle of 30°, in cm². (sin 30° = 0.5)"
+type = "short_answer"
+answer = "17"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the area of a triangle with sides 6 cm and 16 cm and an included angle of 150°, in cm². (sin 150° = 0.5)"
+type = "short_answer"
+answer = "24"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "Find the area of a triangle with sides 12 cm and 9 cm and an included angle of 30°, in cm². (sin 30° = 0.5)"
@@ -211,11 +717,46 @@ check = "0.5 * 12 * 9 * 0.5"
 difficulty = 0.3
 
 [[concepts.questions]]
+prompt = "Find the area of a triangle with sides 19 cm and 4 cm and an included angle of 90°, in cm². (sin 90° = 1)"
+type = "short_answer"
+answer = "38"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the area of a triangle with sides 4 cm and 10 cm and an included angle of 65°, in cm². Give your answer correct to 1 decimal place. (sin 65° = 0.9063)"
+type = "short_answer"
+answer = "18.1"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the area of a triangle with sides 17 cm and 12 cm and an included angle of 75°, in cm². Give your answer correct to 1 decimal place. (sin 75° = 0.9659)"
+type = "short_answer"
+answer = "98.5"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
 prompt = "A parallelogram has sides 6 cm and 10 cm, with an angle of 30° between them. What is its area, in cm²? (sin 30° = 0.5)"
 type = "short_answer"
 answer = "30"
 check = "6 * 10 * 0.5"
 difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Find the area of a triangle with sides 8 cm and 20 cm and an included angle of 40°, in cm². Give your answer correct to 1 decimal place. (sin 40° = 0.6428)"
+type = "short_answer"
+answer = "51.4"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Two straight roads leave a junction at 60° to each other. Town P is 7 km along one road and town Q is 6 km along the other. How far apart are the towns, in km? Give your answer correct to 1 decimal place. (cos 60° = 0.5)"
+type = "short_answer"
+answer = "6.6"
+difficulty = 0.59
+generated = true
 
 [[concepts.questions]]
 prompt = "Two roads leave a junction at 120° to each other. Town P is 3 km along one road and town Q is 5 km along the other. How far apart are the towns, in km? (cos 120° = -0.5)"
@@ -224,10 +765,45 @@ answer = "7"
 difficulty = 0.6
 
 [[concepts.questions]]
+prompt = "Two straight roads leave a junction at 120° to each other. Town P is 10 km along one road and town Q is 4 km along the other. How far apart are the towns, in km? Give your answer correct to 1 decimal place. (cos 120° = -0.5)"
+type = "short_answer"
+answer = "12.5"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
 prompt = "A triangle has area 24 cm², with sides 8 cm and 12 cm around an acute angle C. What is angle C, in degrees? (sin 30° = 0.5)"
 type = "short_answer"
 answer = "30"
 difficulty = 0.7
+
+[[concepts.questions]]
+prompt = "Two straight roads leave a junction at 120° to each other. Town P is 4 km along one road and town Q is 9 km along the other. How far apart are the towns, in km? Give your answer correct to 1 decimal place. (cos 120° = -0.5)"
+type = "short_answer"
+answer = "11.5"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "A triangle has area 52 cm², with sides 13 cm and 16 cm around an acute angle C. What is angle C, in degrees? (sin 30° = sin 150° = 0.5)"
+type = "short_answer"
+answer = "30"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "A triangle has area 13 cm², with sides 4 cm and 13 cm around an obtuse angle C. What is angle C, in degrees? (sin 30° = sin 150° = 0.5)"
+type = "short_answer"
+answer = "150"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "A triangle has area 65 cm², with sides 13 cm and 20 cm around an acute angle C. What is angle C, in degrees? (sin 30° = sin 150° = 0.5)"
+type = "short_answer"
+answer = "30"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -269,6 +845,7 @@ walking 40 m towards it, to B, the angle is 60°. Find the height of the tower.
    and BT = AB = 40 m.
 2. h = 40 sin 60° = 40 × √3/2 = 20√3 = 34.64 m.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Two cars from a tower top"
@@ -280,12 +857,156 @@ with its foot are 45° and 30°. How far apart are the cars? (√3 = 1.732)
 2. Farther car: 50/tan 30° = 50√3 = 86.6 m away.
 3. Distance apart: 86.6 - 50 = 36.6 m.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Height from one position"
+body = """
+From a point 29 m from the foot of a tree, the angle of elevation of its top is 25°. How tall is the tree, in m? Give your answer correct to 1 decimal place. (tan 25° = 0.4663)
+
+1. tan θ = height ÷ distance, so height = distance × tan θ.
+2. Height = 29 × 0.4663 = 13.5227 ≈ 13.5 m.
+
+Answer: 13.5
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Elevation of 45°"
+body = """
+The angle of elevation of the top of a 43 m mast from a point on level ground is 45°. How far is the point from the foot of the mast, in m?
+
+1. tan 45° = height ÷ distance = 1.
+2. So the distance equals the height: 43 m.
+
+Answer: 43
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Allowing for eye level"
+body = """
+A boy's eyes are 1.2 m above level ground. He stands 44 m from a tower and sees its top at an angle of elevation of 28°. How tall is the tower, in m? Give your answer correct to 1 decimal place. (tan 28° = 0.5317)
+
+1. Above eye level: 44 × 0.5317 = 23.3948 m.
+2. Height = 23.3948 + 1.2 = 24.5948 ≈ 24.6 m.
+
+Answer: 24.6
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Allowing for eye level"
+body = """
+A boy's eyes are 1.7 m above level ground. He stands 25 m from a pole and sees its top at an angle of elevation of 42°. How tall is the pole, in m? Give your answer correct to 1 decimal place. (tan 42° = 0.9004)
+
+1. Above eye level: 25 × 0.9004 = 22.51 m.
+2. Height = 22.51 + 1.7 = 24.21 ≈ 24.2 m.
+
+Answer: 24.2
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Two positions on level ground"
+body = """
+From a point on level ground, the angle of elevation of the top of a pole is 30°. After walking 14 m towards it, the angle becomes 60°. What is the height of the pole, in m? Give your answer correct to 2 decimal places. Use √3 = 1.732.
+
+1. Let the height be h. From the far point the distance is h√3; from the near point it is h/√3.
+2. h√3 - h/√3 = 14, so 2h/√3 = 14 and h = 14√3/2.
+3. h = 14 × 1.732 ÷ 2 = 12.124 ≈ 12.12 m.
+
+Answer: 12.12
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Two positions on level ground"
+body = """
+From a point on level ground, the angle of elevation of the top of a pole is 30°. After walking 108 m towards it, the angle becomes 60°. What is the height of the pole, in m? Give your answer correct to 2 decimal places. Use √3 = 1.732.
+
+1. Let the height be h. From the far point the distance is h√3; from the near point it is h/√3.
+2. h√3 - h/√3 = 108, so 2h/√3 = 108 and h = 108√3/2.
+3. h = 108 × 1.732 ÷ 2 = 93.528 ≈ 93.53 m.
+
+Answer: 93.53
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Depression from a height"
+body = """
+From the top of a 96 m cliff, the angles of depression of two boats are 60° and 30°. The boats are on the same side of the cliff, in line with its foot. How far apart are the boats, in m? Give your answer correct to 1 decimal place. Use √3 = 1.732.
+
+1. Distance from the foot = height ÷ tan(angle of depression).
+2. Distances: 96/√3 = 96√3/3 m (at 60°) and 96√3 m (at 30°).
+3. With √3 = 1.732, the gap = 166.272 - 55.424 = 110.848 ≈ 110.8 m.
+
+Answer: 110.8
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Depression from a height"
+body = """
+From the top of a 49 m cliff, the angles of depression of two boats are 60° and 45°. The boats are on opposite sides of the cliff, in line with its foot. How far apart are the boats, in m? Give your answer correct to 1 decimal place. Use √3 = 1.732.
+
+1. Distance from the foot = height ÷ tan(angle of depression).
+2. Distances: 49/√3 = 49√3/3 m (at 60°) and 49 m (at 45°).
+3. With √3 = 1.732, the gap = 49 + 28.289… = 77.2893… ≈ 77.3 m.
+
+Answer: 77.3
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "The angle of elevation of the top of a 12 m tree from a point on level ground is 45°. How far is the point from the foot of the tree, in m?"
+type = "short_answer"
+answer = "12"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "The angle of elevation of the top of an 82 m building from a point on level ground is 45°. How far is the point from the foot of the building, in m?"
+type = "short_answer"
+answer = "82"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "The angle of elevation of the top of a 30 m building from a point on the ground is 45°. How far is the point from the foot of the building, in m?"
 type = "short_answer"
 answer = "30"
 difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "The angle of elevation of the top of an 18 m mast from a point on level ground is 45°. How far is the point from the foot of the mast, in m?"
+type = "short_answer"
+answer = "18"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "A boy's eyes are 1.8 m above level ground. He stands 36 m from a mast and sees its top at an angle of elevation of 28°. How tall is the mast, in m? Give your answer correct to 1 decimal place. (tan 28° = 0.5317)"
+type = "short_answer"
+answer = "20.9"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
+prompt = "A boy's eyes are 1.7 m above level ground. He stands 49 m from a tower and sees its top at an angle of elevation of 42°. How tall is the tower, in m? Give your answer correct to 1 decimal place. (tan 42° = 0.9004)"
+type = "short_answer"
+answer = "45.8"
+difficulty = 0.44
+generated = true
 
 [[concepts.questions]]
 prompt = "A boy's eyes are 1.5 m above the ground. He sees the top of a 21.5 m pole at an angle of elevation of 45°. How far is he from the pole, in m?"
@@ -295,11 +1016,25 @@ check = "21.5 - 1.5"
 difficulty = 0.5
 
 [[concepts.questions]]
-prompt = "From a point, the elevation of a tower top is 30°. Walking 60 m towards it, the elevation becomes 60°. What is the height of the tower, in m? Use √3 = 1.732 and give the answer to 2 decimal places."
+prompt = "A girl's eyes are 1.4 m above level ground. She stands 35 m from a tree and sees its top at an angle of elevation of 45°. How tall is the tree, in m?"
 type = "short_answer"
-answer = "51.96"
-check = "30 * 1.732"
-difficulty = 0.8
+answer = "36.4"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "From a point on level ground, the angle of elevation of the top of a tower is 30°. After walking 66 m towards it, the angle becomes 60°. What is the height of the tower, in m? Give your answer correct to 2 decimal places. Use √3 = 1.732."
+type = "short_answer"
+answer = "57.16"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
+prompt = "From a point on level ground, the angle of elevation of the top of a tree is 30°. After walking 116 m towards it, the angle becomes 60°. What is the height of the tree, in m? Give your answer correct to 2 decimal places. Use √3 = 1.732."
+type = "short_answer"
+answer = "100.46"
+difficulty = 0.66
+generated = true
 
 [[concepts.questions]]
 prompt = "From the top of a 100 m cliff, the angles of depression of two boats in line with its foot are 45° and 30°. How far apart are the boats, in m? Use √3 = 1.732."
@@ -307,6 +1042,41 @@ type = "short_answer"
 answer = "73.2"
 check = "100 * 1.732 - 100"
 difficulty = 0.7
+
+[[concepts.questions]]
+prompt = "From a point on level ground, the angle of elevation of the top of a mast is 30°. After walking 48 m towards it, the angle becomes 60°. What is the height of the mast, in m? Give your answer correct to 2 decimal places. Use √3 = 1.732."
+type = "short_answer"
+answer = "41.57"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "From a point, the elevation of a tower top is 30°. Walking 60 m towards it, the elevation becomes 60°. What is the height of the tower, in m? Use √3 = 1.732 and give the answer to 2 decimal places."
+type = "short_answer"
+answer = "51.96"
+check = "30 * 1.732"
+difficulty = 0.8
+
+[[concepts.questions]]
+prompt = "From the top of a 59 m cliff, the angles of depression of two boats are 45° and 30°. The boats are on opposite sides of the cliff, in line with its foot. How far apart are the boats, in m? Give your answer correct to 1 decimal place. Use √3 = 1.732."
+type = "short_answer"
+answer = "161.2"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "From the top of a 139 m cliff, the angles of depression of two boats are 45° and 30°. The boats are on opposite sides of the cliff, in line with its foot. How far apart are the boats, in m? Give your answer correct to 1 decimal place. Use √3 = 1.732."
+type = "short_answer"
+answer = "379.7"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "From the top of a 33 m cliff, the angles of depression of two boats are 60° and 30°. The boats are on the same side of the cliff, in line with its foot. How far apart are the boats, in m? Give your answer correct to 1 decimal place. Use √3 = 1.732."
+type = "short_answer"
+answer = "38.1"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -342,6 +1112,7 @@ Write S30°W as a three-figure bearing.
 
 Start at south (180°) and turn 30° towards west (clockwise): 180° + 30° = 210°.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Three-figure to compass"
@@ -351,6 +1122,143 @@ Write 290° as a compass bearing.
 290° is between west (270°) and north (360°). From north, it is 360° - 290° =
 70° towards west: N70°W.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Compass points as bearings"
+body = """
+What is the three-figure bearing of SW?
+
+1. The 16 compass points are 22.5° apart, measured clockwise from N.
+2. SW is 10 × 22.5° = 225°.
+
+Answer: 225°
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Compass points as bearings"
+body = """
+What is the three-figure bearing of SSW?
+
+1. The 16 compass points are 22.5° apart, measured clockwise from N.
+2. SSW is 9 × 22.5° = 202.5°.
+
+Answer: 202.5°
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Compass bearings to three-figure bearings"
+body = """
+Write S51°E as a three-figure bearing.
+
+1. S51°E means start facing S and turn 51° towards E.
+2. Measured clockwise from N, that is 129°.
+
+Answer: 129°
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Three-figure bearings to compass bearings"
+body = """
+Which compass bearing is the same as 141°?
+
+1. Find the quadrant, then measure the angle from N or S.
+2. 141° is S39°E.
+
+Answer: S39°E
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Angles between directions"
+body = """
+What is the smaller angle between the directions NE and E, in degrees?
+
+1. NE is 045° and E is 090°.
+2. The difference is 45°; the smaller angle is 45°.
+
+Answer: 45
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Angles between directions"
+body = """
+What is the smaller angle between the directions NNW and NW, in degrees?
+
+1. NNW is 337.5° and NW is 315°.
+2. The difference is 22.5°; the smaller angle is 22.5°.
+
+Answer: 22.5
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Back bearings"
+body = """
+The bearing of D from A is S44°W. What is the bearing of A from D, as a compass bearing?
+
+1. The back bearing points the opposite way: swap N with S and E with W, keeping the angle.
+2. So it is N44°E.
+
+Answer: N44°E
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Back bearings"
+body = """
+The bearing of B from Q is N46°W. What is the bearing of Q from B, as a compass bearing?
+
+1. The back bearing points the opposite way: swap N with S and E with W, keeping the angle.
+2. So it is S46°E.
+
+Answer: S46°E
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the three-figure bearing of NNE?"
+type = "multiple_choice"
+options = ["022.5°", "337.5°", "067.5°", "112.5°"]
+answer = "022.5°"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the three-figure bearing of NNW?"
+type = "multiple_choice"
+options = ["022.5°", "315°", "067.5°", "337.5°"]
+answer = "337.5°"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the three-figure bearing of SSE?"
+type = "multiple_choice"
+options = ["202.5°", "157.5°", "135°", "247.5°"]
+answer = "157.5°"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "Which compass bearing is the same as 258°?"
+type = "multiple_choice"
+options = ["N78°E", "N78°W", "S78°E", "S78°W"]
+answer = "S78°W"
+difficulty = 0.37
+generated = true
 
 [[concepts.questions]]
 prompt = "Write S30°W as a three-figure bearing, in degrees."
@@ -367,6 +1275,14 @@ answer = "S45°E"
 difficulty = 0.4
 
 [[concepts.questions]]
+prompt = "Which compass bearing is the same as 326°?"
+type = "multiple_choice"
+options = ["N34°E", "S34°E", "N34°W", "S34°W"]
+answer = "N34°W"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
 prompt = "What is the three-figure bearing of NNE, in degrees?"
 type = "short_answer"
 answer = "22.5"
@@ -378,3 +1294,56 @@ type = "short_answer"
 answer = "135"
 check = "180 - 45"
 difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Write S80°E as a three-figure bearing."
+type = "multiple_choice"
+options = ["190°", "100°", "280°", "260°"]
+answer = "100°"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the smaller angle between the directions NNE and SE, in degrees?"
+type = "short_answer"
+answer = "112.5"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the smaller angle between the directions S and ENE, in degrees?"
+type = "short_answer"
+answer = "112.5"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the smaller angle between the directions ESE and NE, in degrees?"
+type = "short_answer"
+answer = "67.5"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "The bearing of V from Z is N29°E. What is the bearing of Z from V, as a compass bearing?"
+type = "multiple_choice"
+options = ["N29°E", "S29°E", "S29°W", "N29°W"]
+answer = "S29°W"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "The bearing of D from B is S9°E. What is the bearing of B from D, as a compass bearing?"
+type = "multiple_choice"
+options = ["N9°W", "S9°W", "N9°E", "S9°E"]
+answer = "N9°W"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "The bearing of T from Z is N28°W. What is the bearing of Z from T, as a compass bearing?"
+type = "multiple_choice"
+options = ["S28°E", "N28°W", "S28°W", "N28°E"]
+answer = "S28°E"
+difficulty = 0.95
+generated = true

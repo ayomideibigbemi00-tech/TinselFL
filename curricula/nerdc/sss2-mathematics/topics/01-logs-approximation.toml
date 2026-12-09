@@ -51,6 +51,7 @@ Use logarithms to find 0.02 × 0.3. (log 2 = 0.3010, log 3 = 0.4771, log 6 = 0.7
 3. 3̄.7781 is close to log 6 with characteristic -3, so the answer is
    6 × 10⁻³ = 0.006.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "A square root"
@@ -62,12 +63,146 @@ Use logarithms to find √0.0004. (log 4 = 0.6021, log 2 = 0.3010)
    So the result is 2̄.3010.
 3. Antilog: 2 × 10⁻² = 0.02.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Characteristic of a small number"
+body = """
+What is the characteristic of log 0.33? Write it as a negative whole number, for example -2.
+
+1. 0.33 = 3.3 ÷ 10, which is between 10^-1 and 10^0.
+2. The characteristic is the power of ten: -1.
+
+Answer: -1
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Characteristic of a small number"
+body = """
+What is the characteristic of log 0.00011? Write it as a negative whole number, for example -2.
+
+1. 0.00011 = 1.1 ÷ 10,000, which is between 10^-4 and 10^-3.
+2. The characteristic is the power of ten: -4.
+
+Answer: -4
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Bar notation"
+body = """
+log 4 = 0.6021. Which is log 0.4?
+
+1. 0.4 = 4 ÷ 10.
+2. log 0.4 = -1 + 0.6021 = 1̄.6021.
+
+Answer: 1̄.6021
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Bar notation"
+body = """
+log 5 = 0.6990. Which is log 0.005?
+
+1. 0.005 = 5 ÷ 1,000.
+2. log 0.005 = -3 + 0.6990 = 3̄.6990.
+
+Answer: 3̄.6990
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Adding in bar notation"
+body = """
+Work out 1̄.2733 + 1̄.2532 in bar notation.
+
+1. Add the decimal parts: 0.2733 + 0.2532 = 0.5265.
+2. Add the characteristics, including any carry: the total is 2̄.5265.
+
+Answer: 2̄.5265
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Adding in bar notation"
+body = """
+Work out 3̄.4833 + 3̄.9457 in bar notation.
+
+1. Add the decimal parts: 0.4833 + 0.9457 = 1.429.
+2. Add the characteristics, including any carry: the total is 5̄.4290.
+
+Answer: 5̄.4290
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Antilogarithms"
+body = """
+log 7 = 0.8451. Which number has logarithm 2̄.8451?
+
+1. The decimal part 0.8451 gives the digits 7.
+2. The characteristic -2 means × 10^-2: 0.07.
+
+Answer: 0.07
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Antilogarithms"
+body = """
+log 9 = 0.9542. Which number has logarithm 2̄.9542?
+
+1. The decimal part 0.9542 gives the digits 9.
+2. The characteristic -2 means × 10^-2: 0.09.
+
+Answer: 0.09
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the characteristic of log 0.43? Write it as a negative whole number, for example -2."
+type = "short_answer"
+answer = "-1"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the characteristic of log 0.369? Write it as a negative whole number, for example -2."
+type = "short_answer"
+answer = "-1"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "What is the characteristic of log 0.0045? Write it as a negative whole number, for example -2."
 type = "short_answer"
 answer = "-3"
 difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "What is the characteristic of log 0.0191? Write it as a negative whole number, for example -2."
+type = "short_answer"
+answer = "-2"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "log 5 = 0.6990. Which is log 0.0005?"
+type = "multiple_choice"
+options = ["3̄.6990", "-4.6990", "4̄.6990", "5̄.6990"]
+answer = "4̄.6990"
+difficulty = 0.37
+generated = true
 
 [[concepts.questions]]
 prompt = "log 7 = 0.8451. Which is log 0.07?"
@@ -77,11 +212,57 @@ answer = "2̄.8451"
 difficulty = 0.4
 
 [[concepts.questions]]
+prompt = "log 3 = 0.4771. Which number has logarithm 1̄.4771?"
+type = "short_answer"
+answer = "0.3"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "log 7 = 0.8451. Which is log 0.0007?"
+type = "multiple_choice"
+options = ["-4.8451", "3̄.8451", "4̄.8451", "5̄.8451"]
+answer = "4̄.8451"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
+prompt = "log 6 = 0.7782. Which is log 0.0006?"
+type = "multiple_choice"
+options = ["4̄.7782", "-4.7782", "3̄.7782", "5̄.7782"]
+answer = "4̄.7782"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Work out 3̄.4260 + 2̄.8205 in bar notation."
+type = "multiple_choice"
+options = ["5̄.2465", "3̄.2465", "4̄.2465", "2̄.6055"]
+answer = "4̄.2465"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
 prompt = "Work out 1̄.6990 + 2̄.4771 in bar notation."
 type = "multiple_choice"
 options = ["2̄.1761", "3̄.1761", "1̄.1761", "3̄.2219"]
 answer = "2̄.1761"
 difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "Work out 1̄.4641 + 3̄.1214 in bar notation."
+type = "multiple_choice"
+options = ["5̄.5855", "4̄.5855", "2.3427", "3̄.5855"]
+answer = "4̄.5855"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "Work out 4̄.3954 - 1̄.5203."
+type = "multiple_choice"
+options = ["4̄.8751", "5̄.8751", "5̄.9157", "3̄.8751"]
+answer = "4̄.8751"
+difficulty = 0.73
+generated = true
 
 [[concepts.questions]]
 prompt = "Work out 3̄.5000 ÷ 2 in bar notation."
@@ -91,10 +272,28 @@ answer = "2̄.7500"
 difficulty = 0.8
 
 [[concepts.questions]]
-prompt = "log 3 = 0.4771. Which number has logarithm 1̄.4771?"
-type = "short_answer"
-answer = "0.3"
-difficulty = 0.4
+prompt = "Work out 1̄.9900 ÷ 2 in bar notation."
+type = "multiple_choice"
+options = ["2̄.9950", "1̄.9900", "0.9950", "1̄.9950"]
+answer = "1̄.9950"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "Work out 1̄.7600 ÷ 4 in bar notation."
+type = "multiple_choice"
+options = ["0.9400", "2̄.9400", "1̄.9400", "1̄.7600"]
+answer = "1̄.9400"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "Work out 4̄.4600 ÷ 5 in bar notation."
+type = "multiple_choice"
+options = ["4̄.4600", "2̄.2920", "1̄.2920", "0.2920"]
+answer = "1̄.2920"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -134,6 +333,7 @@ percentage error.
 1. Error = 50 - 45 = 5 kg.
 2. Percentage error = 5/50 × 100% = 10%.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "A rounded measurement"
@@ -143,12 +343,161 @@ A rod is measured as 2.5 m to the nearest 0.1 m. Find the percentage error.
 1. Greatest possible error = 0.1 ÷ 2 = 0.05 m.
 2. Percentage error = 0.05/2.5 × 100% = 2%.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Greatest possible error"
+body = """
+A quantity is measured as 41.5 s to the nearest 0.5 s. What is the greatest possible error, in s?
+
+1. The greatest possible error is half the unit of measurement.
+2. 0.5 ÷ 2 = 0.25 s.
+
+Answer: 0.25
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Greatest possible error"
+body = """
+A quantity is measured as 41.7 kg to the nearest 0.1 kg. What is the greatest possible error, in kg?
+
+1. The greatest possible error is half the unit of measurement.
+2. 0.1 ÷ 2 = 0.05 kg.
+
+Answer: 0.05
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Limits of accuracy"
+body = """
+A quantity is given as 37 kg to the nearest 1 kg. Which are its lower and upper limits?
+
+1. Half of 1 is 0.5.
+2. Limits: 37 - 0.5 = 36.5 and 37 + 0.5 = 37.5.
+
+Answer: 36.5 kg and 37.5 kg
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Limits of accuracy"
+body = """
+A quantity is given as 590 cm to the nearest 10 cm. Which are its lower and upper limits?
+
+1. Half of 10 is 5.
+2. Limits: 590 - 5 = 585 and 590 + 5 = 595.
+
+Answer: 585 cm and 595 cm
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Percentage error"
+body = """
+Someone estimates the volume of water in a tank as 44 litres. The true value is 45 litres. What is the percentage error correct to 2 decimal places? Give the number only.
+
+1. Error = |44 - 45| = 1 litre.
+2. Percentage error = 1 ÷ 45 × 100 = 20/9 ≈ 2.22%.
+
+Answer: 2.22
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Percentage error"
+body = """
+Someone estimates the length of a table as 33 cm. The true value is 31 cm. What is the percentage error correct to 2 decimal places? Give the number only.
+
+1. Error = |33 - 31| = 2 cm.
+2. Percentage error = 2 ÷ 31 × 100 = 200/31 ≈ 6.45%.
+
+Answer: 6.45
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Percentage error of a measurement"
+body = """
+A quantity is measured as 120 litres to the nearest 1 litre. What is the percentage error correct to 2 decimal places? Give the number only.
+
+1. Greatest possible error = 1 ÷ 2 = 0.5 litres.
+2. Percentage error = 0.5 ÷ 120 × 100 = 5/12 ≈ 0.42%.
+
+Answer: 0.42
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Percentage error of a measurement"
+body = """
+A quantity is measured as 19.5 litres to the nearest 0.1 litres. What is the percentage error correct to 2 decimal places? Give the number only.
+
+1. Greatest possible error = 0.1 ÷ 2 = 0.05 litres.
+2. Percentage error = 0.05 ÷ 19.5 × 100 = 10/39 ≈ 0.26%.
+
+Answer: 0.26
+"""
+difficulty = 0.9
+generated = true
 
 [[concepts.questions]]
-prompt = "A length is 48 cm, but a pupil measures it as 50 cm. What is the percentage error, correct to 2 decimal places? Give the number only."
+prompt = "A quantity is measured as 59.8 m to the nearest 0.1 m. What is the greatest possible error, in m?"
 type = "short_answer"
-answer = "4.17"
-difficulty = 0.6
+answer = "0.05"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "A quantity is measured as 11.1 litres to the nearest 0.1 litres. What is the greatest possible error, in litres?"
+type = "short_answer"
+answer = "0.05"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
+prompt = "A length is measured as 6.4 cm to the nearest 0.1 cm. What is the greatest possible error, in cm?"
+type = "short_answer"
+answer = "0.05"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "A quantity is measured as 40 m to the nearest 1 m. What is the greatest possible error, in m?"
+type = "short_answer"
+answer = "0.5"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "A quantity is given as 29 cm to the nearest 0.5 cm. Which are its lower and upper limits?"
+type = "multiple_choice"
+options = ["28.5 cm and 29.5 cm", "28.75 cm and 29.25 cm", "28.975 cm and 29.025 cm", "29 cm and 29.5 cm"]
+answer = "28.75 cm and 29.25 cm"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
+prompt = "A boy guesses that a goat weighs 30 kg. It actually weighs 25 kg. What is the percentage error? Give the number only."
+type = "short_answer"
+answer = "20"
+check = "(30 - 25) / 25 * 100"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "A quantity is given as 45 m to the nearest 5 m. Which are its lower and upper limits?"
+type = "multiple_choice"
+options = ["40 m and 50 m", "44.75 m and 45.25 m", "45 m and 50 m", "42.5 m and 47.5 m"]
+answer = "42.5 m and 47.5 m"
+difficulty = 0.44
+generated = true
 
 [[concepts.questions]]
 prompt = "A mass is given as 7.5 kg to the nearest 0.5 kg. Which are its lower and upper limits?"
@@ -158,14 +507,57 @@ answer = "7.25 kg and 7.75 kg"
 difficulty = 0.5
 
 [[concepts.questions]]
-prompt = "A length is measured as 6.4 cm to the nearest 0.1 cm. What is the greatest possible error, in cm?"
-type = "short_answer"
-answer = "0.05"
-difficulty = 0.3
+prompt = "A quantity is given as 210 m to the nearest 10 m. Which are its lower and upper limits?"
+type = "multiple_choice"
+options = ["210 m and 220 m", "200 m and 220 m", "205 m and 215 m", "209.5 m and 210.5 m"]
+answer = "205 m and 215 m"
+difficulty = 0.51
+generated = true
 
 [[concepts.questions]]
-prompt = "A boy guesses that a goat weighs 30 kg. It actually weighs 25 kg. What is the percentage error? Give the number only."
+prompt = "Someone estimates a pupil's height as 171 cm. The true value is 198 cm. What is the percentage error correct to 2 decimal places? Give the number only."
 type = "short_answer"
-answer = "20"
-check = "(30 - 25) / 25 * 100"
-difficulty = 0.4
+answer = "13.64"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
+prompt = "A length is 48 cm, but a pupil measures it as 50 cm. What is the percentage error, correct to 2 decimal places? Give the number only."
+type = "short_answer"
+answer = "4.17"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "Someone estimates a pupil's height as 97 cm. The true value is 85 cm. What is the percentage error correct to 2 decimal places? Give the number only."
+type = "short_answer"
+answer = "14.12"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "Someone estimates the length of a table as 192 cm. The true value is 196 cm. What is the percentage error correct to 2 decimal places? Give the number only."
+type = "short_answer"
+answer = "2.04"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "A quantity is measured as 11.9 g to the nearest 0.1 g. What is the percentage error correct to 2 decimal places? Give the number only."
+type = "short_answer"
+answer = "0.42"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "A quantity is measured as 17 litres to the nearest 0.5 litres. What is the percentage error correct to 2 decimal places? Give the number only."
+type = "short_answer"
+answer = "1.47"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "A quantity is measured as 129 s to the nearest 1 s. What is the percentage error correct to 2 decimal places? Give the number only."
+type = "short_answer"
+answer = "0.39"
+difficulty = 0.95
+generated = true
