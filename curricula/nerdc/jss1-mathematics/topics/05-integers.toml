@@ -120,12 +120,12 @@ generated = true
 [[concepts.examples]]
 title = "Steps on a number line"
 body = """
-How many steps are there from 14 to 17 on a number line?
+How many steps are there from -15 to 17 on a number line?
 
-1. Count from the smaller number, 14, up to the larger, 17.
-2. 17 - (14) = 3.
+1. Count from the smaller number, -15, up to the larger, 17.
+2. 17 - (-15) = 32.
 
-Answer: 3 steps.
+Answer: 32 steps.
 """
 difficulty = 0.61
 generated = true
@@ -146,12 +146,12 @@ generated = true
 [[concepts.examples]]
 title = "Steps on a number line"
 body = """
-How many steps are there from 1 to 10 on a number line?
+How many steps are there from -2 to 10 on a number line?
 
-1. Count from the smaller number, 1, up to the larger, 10.
-2. 10 - (1) = 9.
+1. Count from the smaller number, -2, up to the larger, 10.
+2. 10 - (-2) = 12.
 
-Answer: 9 steps.
+Answer: 12 steps.
 """
 difficulty = 0.8
 generated = true

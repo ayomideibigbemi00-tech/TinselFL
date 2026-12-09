@@ -282,11 +282,11 @@ def like_terms(rng: random.Random, level: float) -> Problem:
         ]
         steps = [
             (
-                f"Collect the {v} terms: {a} + ({c}) = {a + c}, giving "
+                f"Collect the {v} terms: {a} + {_paren(c)} = {a + c}, giving "
                 f"{linear([(a + c, v)])}."
             ),
             (
-                f"Collect the {w} terms: {b} + ({d}) = {b + d}, giving "
+                f"Collect the {w} terms: {b} + {_paren(d)} = {b + d}, giving "
                 f"{linear([(b + d, w)])}."
             ),
             f"{v} and {w} are unlike terms, so the answer is {answer}.",
@@ -311,7 +311,7 @@ def like_terms(rng: random.Random, level: float) -> Problem:
         ]
         steps = [
             f"{v}² terms and {v} terms are unlike, so collect them separately.",
-            f"{v}² terms: {a} + ({c}) = {a + c}. {v} terms: {b} + ({d}) = {b + d}.",
+            f"{v}² terms: {a} + {_paren(c)} = {a + c}. {v} terms: {b} + {_paren(d)} = {b + d}.",
             f"The number {e} has no like term. The answer is {answer}.",
         ]
 
@@ -398,8 +398,8 @@ def expanding_brackets(rng: random.Random, level: float) -> Problem:
                 f"{linear([(k2 * a2, v), (k2 * b2, '')])}."
             ),
             (
-                f"Collect like terms: {v} terms {k1 * a1} + ({k2 * a2}) = {x_total}, "
-                f"numbers {k1 * b1} + ({k2 * b2}) = {n_total}."
+                f"Collect like terms: {v} terms {k1 * a1} + {_paren(k2 * a2)} = {x_total}, "
+                f"numbers {k1 * b1} + {_paren(k2 * b2)} = {n_total}."
             ),
         ]
 

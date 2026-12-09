@@ -634,7 +634,7 @@ title = "Collecting like terms"
 body = """
 Simplify 2t + 4d + 8t - 9d.
 
-1. Collect the t terms: 2 + (8) = 10, giving 10t.
+1. Collect the t terms: 2 + 8 = 10, giving 10t.
 2. Collect the d terms: 4 + (-9) = -5, giving -5d.
 3. t and d are unlike terms, so the answer is 10t - 5d.
 
@@ -648,7 +648,7 @@ title = "Collecting like terms"
 body = """
 Simplify 4d + 8k + 5d - k.
 
-1. Collect the d terms: 4 + (5) = 9, giving 9d.
+1. Collect the d terms: 4 + 5 = 9, giving 9d.
 2. Collect the k terms: 8 + (-1) = 7, giving 7k.
 3. d and k are unlike terms, so the answer is 9d + 7k.
 
@@ -662,7 +662,7 @@ title = "Collecting like terms"
 body = """
 Simplify 7n + 3m + 5n - 6m.
 
-1. Collect the n terms: 7 + (5) = 12, giving 12n.
+1. Collect the n terms: 7 + 5 = 12, giving 12n.
 2. Collect the m terms: 3 + (-6) = -3, giving -3m.
 3. n and m are unlike terms, so the answer is 12n - 3m.
 
@@ -676,8 +676,8 @@ title = "Collecting like terms"
 body = """
 Simplify 10n - 5d + 8n + 3d.
 
-1. Collect the n terms: 10 + (8) = 18, giving 18n.
-2. Collect the d terms: -5 + (3) = -2, giving -2d.
+1. Collect the n terms: 10 + 8 = 18, giving 18n.
+2. Collect the d terms: -5 + 3 = -2, giving -2d.
 3. n and d are unlike terms, so the answer is 18n - 2d.
 
 Answer: 18n - 2d
@@ -705,7 +705,7 @@ body = """
 Simplify 7a² + 4a - 4a² + 7a + 1.
 
 1. a² terms and a terms are unlike, so collect them separately.
-2. a² terms: 7 + (-4) = 3. a terms: 4 + (7) = 11.
+2. a² terms: 7 + (-4) = 3. a terms: 4 + 7 = 11.
 3. The number 1 has no like term. The answer is 3a² + 11a + 1.
 
 Answer: 3a² + 11a + 1
@@ -944,7 +944,7 @@ Simplify 6(5q - 2) + 4(3q + 8).
 
 1. First bracket: 30q - 12.
 2. Second bracket (multiply by 4): 12q + 32.
-3. Collect like terms: q terms 30 + (12) = 42, numbers -12 + (32) = 20.
+3. Collect like terms: q terms 30 + 12 = 42, numbers -12 + 32 = 20.
 
 Answer: 42q + 20
 """
@@ -958,7 +958,7 @@ Simplify 5(3k - 3) + 2(4k - 9).
 
 1. First bracket: 15k - 15.
 2. Second bracket (multiply by 2): 8k - 18.
-3. Collect like terms: k terms 15 + (8) = 23, numbers -15 + (-18) = -33.
+3. Collect like terms: k terms 15 + 8 = 23, numbers -15 + (-18) = -33.
 
 Answer: 23k - 33
 """

@@ -1007,6 +1007,12 @@ def number_line(rng: random.Random) -> Extra:
             )
         else:
             a, b = values[:2]
+
+            if min(a, b) >= 0:
+                a = -a - 1
+
+            low = min(a, b)
+            shown_low = f"({low})" if low < 0 else str(low)
             x.example(
                 "Steps on a number line",
                 worked(
@@ -1016,7 +1022,7 @@ def number_line(rng: random.Random) -> Extra:
                             f"Count from the smaller number, {min(a, b)}, up to the "
                             f"larger, {max(a, b)}."
                         ),
-                        f"{max(a, b)} - ({min(a, b)}) = {abs(a - b)}.",
+                        f"{max(a, b)} - {shown_low} = {abs(a - b)}.",
                     ],
                     f"{abs(a - b)} steps.",
                 ),
