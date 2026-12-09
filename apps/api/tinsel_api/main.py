@@ -21,6 +21,7 @@ from tinsel_api.dependencies import (
 )
 from tinsel_api.schemas import (
     AcademicFieldResponse,
+    AccountResponse,
     AnswerSubmission,
     AnswerSubmissionResponse,
     ConceptMasteryResponse,
@@ -38,6 +39,7 @@ from tinsel_api.schemas import (
     NextActivityResponse,
     NextQuestionResponse,
     PerformanceTrendResponse,
+    ProfileUpdate,
     ProgressResponse,
     PublicQuestion,
     ReadinessResponse,
@@ -596,6 +598,24 @@ def create_app() -> FastAPI:
                 "is_platform_admin": account.is_platform_admin,
             },
             memberships=[vars_safe(item) for item in memberships],
+        )
+
+    @application.post("/api/v1/me/profile", response_model=AccountResponse)
+    def update_profile(profile: ProfileUpdate, account: CurrentAccount):
+        """Set the name Tinsel shows for the signed-in learner."""
+
+        updated = _directory_call(
+            lambda: get_directory().set_display_name(
+                account.account_id,
+                profile.display_name,
+            )
+        )
+
+        return AccountResponse(
+            account_id=updated.account_id,
+            display_name=updated.display_name,
+            email=updated.email,
+            is_platform_admin=updated.is_platform_admin,
         )
 
     @application.get("/api/v1/schools", response_model=list[InstitutionResponse])

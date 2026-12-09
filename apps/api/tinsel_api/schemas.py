@@ -267,6 +267,17 @@ class AccountResponse(APIModel):
     is_platform_admin: bool
 
 
+class ProfileUpdate(APIModel):
+    """What a learner can change about themselves."""
+
+    display_name: str = Field(min_length=1, max_length=80)
+
+    @field_validator("display_name")
+    @classmethod
+    def reject_blank(cls, value: str) -> str:
+        return _reject_blank(value)
+
+
 class MeResponse(APIModel):
     """Who the caller is, and every institution they belong to."""
 

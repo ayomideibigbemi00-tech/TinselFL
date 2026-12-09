@@ -290,3 +290,37 @@ def test_redeeming_twice_is_refused(directory):
 
     with pytest.raises(DirectoryError, match="already a member"):
         directory.redeem_invite_code("ada", invite.code)
+
+
+def test_learner_can_set_their_name(directory):
+    account(directory, "ada")
+
+    updated = directory.set_display_name("ada", "  Ada   Obi ")
+
+    assert updated.display_name == "Ada Obi"
+
+    with pytest.raises(DirectoryError):
+        directory.set_display_name("ada", "   ")
+
+
+def test_provider_name_fills_a_missing_name_but_never_overwrites(directory):
+    created = directory.sign_in("clerk", "user_1")
+    assert created.display_name == ""
+
+    filled = directory.sign_in("clerk", "user_1", display_name="Ada Obi")
+    assert filled.display_name == "Ada Obi"
+
+    directory.set_display_name(created.account_id, "Ada")
+    again = directory.sign_in("clerk", "user_1", display_name="Ada Obi")
+    assert again.display_name == "Ada"
+
+
+def test_overlong_provider_name_is_capped_not_rejected(directory):
+    created = directory.sign_in("clerk", "user_2")
+    filled = directory.sign_in("clerk", "user_2", display_name="A" * 200)
+    fresh = directory.sign_in("clerk", "user_3", display_name="  Bola   " + "B" * 200)
+
+    assert created.display_name == ""
+    assert len(filled.display_name) == 80
+    assert fresh.display_name.startswith("Bola B")
+    assert len(fresh.display_name) == 80

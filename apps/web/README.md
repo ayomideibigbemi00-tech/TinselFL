@@ -44,6 +44,9 @@ Open http://localhost:5173 and sign in with any name. The dev server proxies
 ## Sign-in with Clerk
 
 1. Create a Clerk application (free tier) and enable Email and Google.
+   Under **User & authentication › User model**, turn on **First and last
+   name** and make it required, so sign-up asks for names. If a learner has
+   no name, the dashboard asks for one once and Tinsel stores it.
 2. Put its publishable key in `.env.local` as `VITE_CLERK_PUBLISHABLE_KEY` and
    remove `VITE_AUTH_MODE=development`.
 3. Start the API with `TINSEL_AUTH_MODE=clerk` and `TINSEL_CLERK_ISSUER` set to

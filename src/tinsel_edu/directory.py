@@ -35,6 +35,8 @@ TEACHER = "teacher"
 SCHOOL_ADMIN = "school_admin"
 ROLES = (STUDENT, TEACHER, SCHOOL_ADMIN)
 
+MAX_NAME_LENGTH = 80
+
 # Codes avoid characters that are easy to misread (0/O, 1/I/L).
 _CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"
 
@@ -306,9 +308,17 @@ class Directory:
         if not provider.strip() or not subject.strip():
             raise DirectoryError("provider and subject cannot be empty")
 
+        # Names from the login provider are tidied and capped, never rejected,
+        # so an unusual name can't stop someone signing in.
+        display_name = " ".join(display_name.split())[:MAX_NAME_LENGTH]
         existing = self._account_by_subject(provider, subject)
 
         if existing is not None:
+            # Fill a missing name from the login provider, but never overwrite
+            # a name the learner chose in Tinsel.
+            if not existing.display_name and display_name:
+                return self.set_display_name(existing.account_id, display_name)
+
             return existing
 
         new_id = account_id if account_id is not None else uuid.uuid4().hex
@@ -344,6 +354,27 @@ class Directory:
             raise KeyError(f"Unknown account: {account_id}")
 
         return _account(row)
+
+    def set_display_name(self, account_id: str, display_name: str) -> Account:
+        """Set the name Tinsel shows for an account."""
+
+        name = " ".join(display_name.split())
+
+        if not name:
+            raise DirectoryError("Name cannot be empty")
+
+        if len(name) > MAX_NAME_LENGTH:
+            raise DirectoryError("Name is too long")
+
+        self.get_account(account_id)
+
+        with closing(self.connect()) as connection, connection:
+            connection.execute(
+                "UPDATE accounts SET display_name = ? WHERE account_id = ?",
+                (name, account_id),
+            )
+
+        return self.get_account(account_id)
 
     def make_platform_admin(self, account_id: str) -> Account:
         """Grant Tinsel admin rights. Only done from the command line."""

@@ -328,3 +328,26 @@ def test_same_learner_progress_is_separate_per_institution(client, sign_in):
 
     assert at_school["activity_type"] == "worked_example"
     assert independent["activity_type"] == "lesson"
+
+
+def test_learner_sets_their_name(client):
+    response = client.post(
+        "/api/v1/me/profile",
+        json={"display_name": "Ada Obi"},
+        headers=as_user("ada"),
+    )
+
+    assert response.status_code == 200
+    assert response.json()["display_name"] == "Ada Obi"
+    me = client.get("/api/v1/me", headers=as_user("ada")).json()
+    assert me["account"]["display_name"] == "Ada Obi"
+
+
+def test_blank_name_is_refused(client):
+    response = client.post(
+        "/api/v1/me/profile",
+        json={"display_name": "   "},
+        headers=as_user("ada"),
+    )
+
+    assert response.status_code == 422

@@ -51,8 +51,7 @@ export function LearnPage() {
       <div className="page-head">
         <h1>Choose what to study</h1>
         <p className="muted">
-          Pick any topic and concept. Tinsel tells you if something you need comes
-          first, but the choice is yours.
+          Pick any concept. We'll flag anything to learn first.
         </p>
       </div>
 

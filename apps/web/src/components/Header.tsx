@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { NavLink } from "react-router";
 
 import lockup from "../assets/tinsel-edu-lockup.svg";
+import { initials, learnerName } from "../lib/name";
 import { INDEPENDENT, useLearner } from "../session/learner";
 import { useSession } from "../session/session";
 
@@ -31,12 +32,7 @@ export function Header() {
       .catch(() => undefined);
   }, [api]);
 
-  const name = me.account.display_name || me.account.account_id;
-  const initials = name
-    .split(/\s+/)
-    .map((part) => part[0]?.toUpperCase() ?? "")
-    .join("")
-    .slice(0, 2);
+  const name = learnerName(me);
 
   return (
     <header className="header">
@@ -51,7 +47,7 @@ export function Header() {
           <NavLink to="/learn">Learn</NavLink>
           <NavLink to="/school">My school</NavLink>
         </nav>
-        <div className="header-account">
+        <div className="header-space">
           {activeMemberships.length > 1 ? (
             <label className="institution-switch">
               <span className="visually-hidden">Learning space</span>
@@ -79,8 +75,17 @@ export function Header() {
               {names[institutionId] ?? institutionId}
             </span>
           )}
-          <span className="avatar" title={name} aria-hidden="true">
-            {initials}
+        </div>
+        <div className="header-account">
+          <span className="avatar" title={name ?? undefined} aria-hidden="true">
+            {name ? (
+              initials(name)
+            ) : (
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" />
+              </svg>
+            )}
           </span>
           <button className="link-button" onClick={session.signOut}>
             Sign out

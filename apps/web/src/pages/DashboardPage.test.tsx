@@ -1,8 +1,9 @@
 import { screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 
 import { ApiError } from "../api/client";
-import { CONCEPTS, ME, fakeFetch } from "../test/fakeApi";
+import { CONCEPTS, ME, fakeFetch, type Call } from "../test/fakeApi";
 import { renderAs } from "../test/render";
 import { DashboardPage } from "./DashboardPage";
 
@@ -77,5 +78,48 @@ describe("DashboardPage", () => {
 
     expect(await screen.findByText(/nothing new to recommend/)).toBeInTheDocument();
     expect(new ApiError(409, "x").status).toBe(409);
+  });
+
+  it("never shows the account ID and asks once for a name", async () => {
+    let name = "";
+    const calls = fakeFetch({
+      ...routes,
+      "GET /api/v1/me": () => ({ ...ME, account: { ...ME.account, account_id: "user_2abcXYZ", display_name: name } }),
+      "GET /api/v1/learners/user_2abcXYZ/mastery-map": CONCEPTS,
+      "GET /api/v1/learners/user_2abcXYZ/recommendations": routes["GET /api/v1/learners/ada/recommendations"],
+      "POST /api/v1/me/profile": (call: Call) => {
+        name = (call.body as { display_name: string }).display_name;
+        return { ...ME.account, display_name: name };
+      },
+    });
+    renderAs(<DashboardPage />);
+
+    expect(await screen.findByRole("heading", { name: "What should we call you?" })).toBeInTheDocument();
+    expect(document.body.textContent).not.toContain("user_2abcXYZ");
+
+    await userEvent.type(screen.getByLabelText("Your name"), "Ada Obi");
+    await userEvent.click(screen.getByRole("button", { name: "Save" }));
+
+    expect(await screen.findByRole("heading", { name: /, Ada$/ })).toBeInTheDocument();
+    expect(screen.queryByText("What should we call you?")).not.toBeInTheDocument();
+    expect(calls.find((call) => call.method === "POST")?.body).toEqual({ display_name: "Ada Obi" });
+  });
+});
+
+describe("DashboardPage with a provider name", () => {
+  it("saves the name from sign-up instead of asking", async () => {
+    let name = "";
+    const calls = fakeFetch({
+      ...routes,
+      "GET /api/v1/me": () => ({ ...ME, account: { ...ME.account, display_name: name } }),
+      "POST /api/v1/me/profile": (call: Call) => {
+        name = (call.body as { display_name: string }).display_name;
+        return { ...ME.account, display_name: name };
+      },
+    });
+    renderAs(<DashboardPage />, { providerName: "Ada Obi" });
+
+    expect(await screen.findByRole("heading", { name: /, Ada$/ })).toBeInTheDocument();
+    expect(calls.filter((call) => call.method === "POST")).toHaveLength(1);
   });
 });

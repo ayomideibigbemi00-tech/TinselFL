@@ -26,13 +26,35 @@ describe("App", () => {
       </DevelopmentSessionProvider>,
     );
 
-    expect(screen.getByRole("heading", { name: /know what you know/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /infinite knowledge/i })).toBeInTheDocument();
 
     await userEvent.type(screen.getByLabelText("Your name"), "ada");
     await userEvent.click(screen.getByRole("button", { name: "Sign in" }));
 
-    expect(await screen.findByRole("heading", { name: /, ada$/ })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: /^Good (morning|afternoon|evening)$/ })).toBeInTheDocument();
+    expect(screen.queryByText(/\bada\b/)).not.toBeInTheDocument();
     expect(await screen.findByRole("link", { name: "Start Short division" })).toBeInTheDocument();
     expect(calls.every((call) => call.headers["X-Tinsel-Dev-User"] === "ada")).toBe(true);
+  });
+
+  it("shows the privacy notice without signing in, linked from sign-in", async () => {
+    render(
+      <DevelopmentSessionProvider>
+        <App />
+      </DevelopmentSessionProvider>,
+    );
+
+    expect(screen.getByRole("link", { name: "Privacy and cookies" })).toHaveAttribute("href", "/privacy");
+
+    window.history.pushState({}, "", "/privacy");
+    render(
+      <DevelopmentSessionProvider>
+        <App />
+      </DevelopmentSessionProvider>,
+    );
+
+    expect(screen.getByRole("heading", { name: "Privacy and cookies" })).toBeInTheDocument();
+    expect(screen.getByText(/only use cookies that are needed to keep you signed in/)).toBeInTheDocument();
+    window.history.pushState({}, "", "/");
   });
 });

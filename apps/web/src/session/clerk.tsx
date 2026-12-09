@@ -1,10 +1,12 @@
-import { ClerkProvider, useAuth } from "@clerk/react";
+import { ClerkProvider, useAuth, useUser } from "@clerk/react";
 import { useMemo, type ReactNode } from "react";
 
 import { SessionContext, type Session } from "./session";
 
 function ClerkSessionBridge({ children }: { children: ReactNode }) {
   const { isLoaded, isSignedIn, getToken, signOut } = useAuth();
+  const { user } = useUser();
+  const providerName = user?.fullName ?? null;
 
   const session = useMemo<Session>(
     () => ({
@@ -21,8 +23,9 @@ function ClerkSessionBridge({ children }: { children: ReactNode }) {
         return headers;
       },
       signOut: () => void signOut(),
+      providerName,
     }),
-    [isLoaded, isSignedIn, getToken, signOut],
+    [isLoaded, isSignedIn, getToken, signOut, providerName],
   );
 
   return <SessionContext.Provider value={session}>{children}</SessionContext.Provider>;
