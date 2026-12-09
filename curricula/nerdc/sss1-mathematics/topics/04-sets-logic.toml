@@ -281,7 +281,7 @@ check = "20 - 4 - 3 - 2"
 difficulty = 0.5
 
 [[concepts.questions]]
-prompt = "In a survey, the eight regions of a three-set Venn diagram (excluding 'none') add to 74. The universal set has 80 members. How many are in none of the sets?"
+prompt = "In a survey, the seven regions inside the circles of a three-set Venn diagram add to 74. The universal set has 80 members. How many are in none of the sets?"
 type = "short_answer"
 answer = "6"
 difficulty = 0.4
