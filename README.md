@@ -102,6 +102,13 @@ learning record (`learner_id` must be their account ID).
 
 Open `http://127.0.0.1:8000/docs` for the interactive API documentation.
 
+## Run the student web app
+
+The student web app lives in `apps/web` (React, TypeScript, Vite). See
+[apps/web/README.md](apps/web/README.md). To let a web app on another origin
+call the API, set `TINSEL_CORS_ORIGINS` to a comma-separated list of origins;
+by default no cross-origin access is allowed.
+
 ### Current API routes
 
 | Method | Route | Purpose |
@@ -120,6 +127,7 @@ Open `http://127.0.0.1:8000/docs` for the interactive API documentation.
 | GET | `/api/v1/learners/{learner_id}/next-activity` | Next lesson, worked example or question on a learning path |
 | POST | `/api/v1/learners/{learner_id}/content/{content_id}/complete` | Record a completed lesson or worked example |
 | POST | `/api/v1/learners/{learner_id}/answers` | Grade and save an answer |
+| GET | `/api/v1/learners/{learner_id}/mastery-map` | Every concept with the learner's mastery band |
 | GET | `/api/v1/me` | The signed-in account and its memberships |
 | GET | `/api/v1/schools` | Onboarded schools a learner can ask to join |
 | POST | `/api/v1/schools/apply` | Apply to onboard a school (applicant becomes its admin) |

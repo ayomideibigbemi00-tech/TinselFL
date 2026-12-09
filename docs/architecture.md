@@ -253,3 +253,13 @@ Federated learning is deliberately deferred until the non-federated product base
 and institution boundaries are dependable. Raw learner data should remain local to
 each institution; future federated coordination should exchange model updates or
 aggregates rather than raw learner records.
+
+## Student web app (`apps/web`)
+
+A separate React and TypeScript app (Vite) that talks only to the API. It holds
+no learning logic: it shows what the API decides. Sign-in goes through Clerk in
+production and a name field in development mode; every request carries the
+Clerk token (or development header) and, when the learner has picked a school,
+`X-Tinsel-Institution`. Learners see mastery as bands (`/mastery-map`), never
+as numbers; the bands use the recommender's thresholds. In development the web
+app proxies `/api` to the API; a hosted web app needs `TINSEL_CORS_ORIGINS`.
