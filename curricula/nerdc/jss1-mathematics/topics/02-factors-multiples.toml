@@ -1,0 +1,314 @@
+[topic]
+id = "jss1_factors_multiples"
+name = "Factors, multiples, HCF and LCM"
+subject = "jss1_mathematics"
+description = "Breaking numbers into factors and finding what numbers share."
+alignment = "JSS1 · Number and Numeration · LCM and HCF"
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss1_factors_multiples"
+name = "Factors and multiples"
+description = "Find the factors and the first multiples of a whole number."
+prerequisites = []
+
+[[concepts.lessons]]
+title = "Numbers that divide, numbers that are made"
+body = """
+A factor of a number divides it exactly, with nothing left over. The factors of
+12 are 1, 2, 3, 4, 6 and 12, because 12 can be split into equal groups of each
+of those sizes.
+
+A multiple of a number is what you get when you multiply it by 1, 2, 3 and so
+on. The multiples of 4 are 4, 8, 12, 16, 20, and they never stop.
+
+The two ideas are linked: 3 is a factor of 12 exactly when 12 is a multiple of 3.
+
+To list all the factors of a number, test 1, 2, 3, ... in turn and write each
+factor next to its partner. Once the numbers you are testing pass the partners
+you have already found, you can stop.
+"""
+
+[[concepts.examples]]
+title = "Listing factors in pairs"
+body = """
+List all the factors of 36.
+
+1. 1 x 36 = 36, so 1 and 36 are factors.
+2. 2 x 18 = 36, so 2 and 18 are factors.
+3. 3 x 12 = 36, so 3 and 12 are factors.
+4. 4 x 9 = 36, so 4 and 9 are factors.
+5. 5 does not divide 36 exactly.
+6. 6 x 6 = 36, so 6 is a factor. The next test, 7, is already past 6, so stop.
+
+Answer: 1, 2, 3, 4, 6, 9, 12, 18, 36.
+"""
+
+[[concepts.examples]]
+title = "Is it a multiple?"
+body = """
+Is 91 a multiple of 7?
+
+1. Divide: 91 / 7 = 13, with no remainder.
+2. So 91 = 7 x 13.
+
+Answer: yes, 91 is the 13th multiple of 7.
+"""
+
+[[concepts.questions]]
+prompt = "How many factors does 20 have?"
+type = "short_answer"
+answer = "6"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Which of these is NOT a factor of 48?"
+type = "multiple_choice"
+options = ["6", "8", "9", "12"]
+answer = "9"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "True or false: 84 is a multiple of 7."
+type = "true_false"
+answer = "True"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "What is the 9th multiple of 13?"
+type = "short_answer"
+answer = "117"
+check = "9 * 13"
+difficulty = 0.5
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss1_prime_factorisation"
+name = "Prime numbers and prime factors"
+description = "Recognise primes and write a number as a product of primes."
+prerequisites = ["jss1_factors_multiples"]
+
+[[concepts.lessons]]
+title = "Building numbers from primes"
+body = """
+A prime number has exactly two factors: 1 and itself. The first primes are 2, 3,
+5, 7, 11, 13, 17, 19, 23 and 29. The number 1 is not prime, because it has only
+one factor.
+
+Every whole number bigger than 1 can be written as a product of primes, and
+there is only one way to do it apart from the order. This is its prime
+factorisation.
+
+To find it, keep dividing by the smallest prime that goes in exactly, until you
+reach 1. Index notation keeps the answer short: 2 x 2 x 2 is written 2^3.
+"""
+
+[[concepts.examples]]
+title = "Repeated division"
+body = """
+Write 360 as a product of prime factors.
+
+1. 360 / 2 = 180
+2. 180 / 2 = 90
+3. 90 / 2 = 45
+4. 45 / 3 = 15
+5. 15 / 3 = 5
+6. 5 / 5 = 1
+
+The primes used are 2, 2, 2, 3, 3 and 5.
+
+Answer: 360 = 2^3 x 3^2 x 5.
+"""
+
+[[concepts.examples]]
+title = "Testing for a prime"
+body = """
+Is 91 prime?
+
+1. Try the small primes in turn: 2 does not divide 91, 3 does not (9 + 1 = 10 is
+   not a multiple of 3), and 5 does not.
+2. 7 does: 91 = 7 x 13.
+
+Answer: no. 91 has factors other than 1 and itself.
+"""
+
+[[concepts.questions]]
+prompt = "Which of these numbers is prime?"
+type = "multiple_choice"
+options = ["21", "27", "29", "33"]
+answer = "29"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "True or false: 1 is a prime number."
+type = "true_false"
+answer = "False"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Which is the prime factorisation of 72?"
+type = "multiple_choice"
+options = ["2^3 x 3^2", "2^2 x 3^3", "2^3 x 9", "8 x 9"]
+answer = "2^3 x 3^2"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "What is the largest prime factor of 330?"
+type = "short_answer"
+answer = "11"
+difficulty = 0.7
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss1_hcf"
+name = "Highest common factor (HCF)"
+description = "Find the largest number that divides two or more numbers."
+prerequisites = ["jss1_prime_factorisation"]
+
+[[concepts.lessons]]
+title = "The biggest shared factor"
+body = """
+A common factor of two numbers divides both of them. The highest common factor
+(HCF) is the largest one.
+
+For small numbers, list the factors of each and pick the largest that appears in
+both lists.
+
+For larger numbers, use prime factorisation. Write each number as a product of
+primes, take only the primes that appear in every number, and use the smaller
+power of each. Multiply them together to get the HCF.
+
+The HCF answers sharing questions: the largest equal group you can split two
+amounts into, with nothing left over.
+"""
+
+[[concepts.examples]]
+title = "HCF by prime factors"
+body = """
+Find the HCF of 84 and 120.
+
+1. 84 = 2^2 x 3 x 7
+2. 120 = 2^3 x 3 x 5
+3. Shared primes: 2 and 3. Smaller power of 2 is 2^2; smaller power of 3 is 3.
+4. HCF = 2^2 x 3 = 12.
+
+Answer: 12.
+"""
+
+[[concepts.examples]]
+title = "A sharing problem"
+body = """
+A trader has 48 oranges and 60 mangoes. She packs them into bags so that every
+bag holds the same number of fruit of one kind only, and every bag is as large
+as possible. How many fruit go in each bag?
+
+1. The bag size must divide both 48 and 60, as large as possible: the HCF.
+2. 48 = 2^4 x 3 and 60 = 2^2 x 3 x 5.
+3. HCF = 2^2 x 3 = 12.
+
+Answer: 12 fruit in each bag (4 bags of oranges and 5 bags of mangoes).
+"""
+
+[[concepts.questions]]
+prompt = "What is the HCF of 18 and 24?"
+type = "short_answer"
+answer = "6"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "What is the HCF of 45, 75 and 105?"
+type = "short_answer"
+answer = "15"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "True or false: the HCF of 14 and 15 is 1."
+type = "true_false"
+answer = "True"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Ropes of 56 m and 98 m are cut into equal pieces, as long as possible, with nothing wasted. How long is each piece, in metres?"
+type = "short_answer"
+answer = "14"
+difficulty = 0.7
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss1_lcm"
+name = "Lowest common multiple (LCM)"
+description = "Find the smallest number that two or more numbers divide into."
+prerequisites = ["jss1_prime_factorisation"]
+
+[[concepts.lessons]]
+title = "The first shared multiple"
+body = """
+A common multiple of two numbers is a multiple of both. The lowest common
+multiple (LCM) is the smallest one.
+
+For small numbers, list multiples of the larger number until you reach one that
+the smaller number also divides.
+
+For larger numbers, use prime factorisation. Take every prime that appears in
+any of the numbers, use the larger power of each, and multiply.
+
+The LCM answers "when do these line up again?" questions, and it gives the
+lowest common denominator when adding fractions.
+"""
+
+[[concepts.examples]]
+title = "LCM by prime factors"
+body = """
+Find the LCM of 12 and 18.
+
+1. 12 = 2^2 x 3
+2. 18 = 2 x 3^2
+3. Every prime that appears: 2 and 3. Larger power of 2 is 2^2; larger power of
+   3 is 3^2.
+4. LCM = 2^2 x 3^2 = 36.
+
+Answer: 36.
+"""
+
+[[concepts.examples]]
+title = "When do the bells ring together?"
+body = """
+One bell rings every 6 minutes and another every 8 minutes. They ring together
+at 8:00 a.m. When do they next ring together?
+
+1. They ring together after a number of minutes that is a multiple of both 6 and
+   8: the LCM.
+2. Multiples of 8: 8, 16, 24. 24 is also a multiple of 6.
+3. LCM = 24 minutes.
+
+Answer: 8:24 a.m.
+"""
+
+[[concepts.questions]]
+prompt = "What is the LCM of 4 and 6?"
+type = "short_answer"
+answer = "12"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "What is the LCM of 8, 12 and 15?"
+type = "short_answer"
+answer = "120"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "Which number is the LCM of 9 and 15?"
+type = "multiple_choice"
+options = ["3", "45", "90", "135"]
+answer = "45"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Two buses leave a park together. One returns every 20 minutes and the other every 25 minutes. After how many minutes are they first back at the park together?"
+type = "short_answer"
+answer = "100"
+difficulty = 0.7

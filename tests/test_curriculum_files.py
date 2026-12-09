@@ -1,0 +1,318 @@
+"""Tests for loading curricula from TOML data files."""
+
+from fractions import Fraction
+from pathlib import Path
+
+import pytest
+
+from tinsel_edu.content import LESSON, WORKED_EXAMPLE
+from tinsel_edu.curriculum_files import (
+    AnswerCheck,
+    CurriculumFileError,
+    evaluate_expression,
+    load_curriculum,
+    parse_number,
+    verify_answer_checks,
+)
+from tinsel_edu.database import Database
+from tinsel_edu.seed import main, seed_institution
+
+REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
+CURRICULA_ROOT = REPOSITORY_ROOT / "curricula"
+BUNDLED = sorted(path.parent for path in CURRICULA_ROOT.rglob("curriculum.toml"))
+
+ROOT_FILE = """
+[curriculum]
+id = "test_curriculum"
+name = "Test curriculum"
+status = "draft"
+
+[[fields]]
+id = "mathematics"
+name = "Mathematics"
+
+[[subjects]]
+id = "maths"
+name = "Maths"
+field = "mathematics"
+"""
+
+
+def concept_block(
+    concept_id: str,
+    prerequisites: tuple[str, ...] = (),
+    *,
+    lesson: bool = True,
+    example: bool = True,
+    question: str | None = None,
+) -> str:
+    prereqs = ", ".join(f'"{item}"' for item in prerequisites)
+    parts = [
+        f"""
+[[concepts]]
+id = "{concept_id}"
+name = "{concept_id} name"
+prerequisites = [{prereqs}]
+"""
+    ]
+
+    if lesson:
+        parts.append('[[concepts.lessons]]\ntitle = "Lesson"\nbody = "Teach."\n')
+
+    if example:
+        parts.append('[[concepts.examples]]\ntitle = "Example"\nbody = "Show."\n')
+
+    parts.append(
+        question
+        if question is not None
+        else (
+            '[[concepts.questions]]\nprompt = "2 + 2?"\ntype = "short_answer"\n'
+            'answer = "4"\ncheck = "2 + 2"\ndifficulty = 0.2\n'
+        )
+    )
+
+    return "\n".join(parts)
+
+
+def write_curriculum(
+    directory: Path,
+    concepts: str,
+    *,
+    root: str = ROOT_FILE,
+    subject: str = "maths",
+) -> Path:
+    (directory / "topics").mkdir(parents=True)
+    (directory / "curriculum.toml").write_text(root, encoding="utf-8")
+    (directory / "topics" / "01-topic.toml").write_text(
+        f'[topic]\nid = "topic_one"\nname = "Topic one"\nsubject = "{subject}"\n'
+        f'alignment = "Test theme"\n{concepts}',
+        encoding="utf-8",
+    )
+    return directory
+
+
+def test_loads_a_small_curriculum(tmp_path: Path) -> None:
+    directory = write_curriculum(
+        tmp_path,
+        concept_block("a") + concept_block("b", ("a",)),
+    )
+
+    loaded = load_curriculum(directory)
+
+    assert loaded.metadata.curriculum_id == "test_curriculum"
+    assert loaded.metadata.status == "draft"
+    assert [c.concept_id for c in loaded.curriculum.concepts] == ["a", "b"]
+    assert loaded.curriculum.concepts[1].prerequisites == ("a",)
+    assert loaded.curriculum.concepts[0].topic_id == "topic_one"
+    assert loaded.curriculum.concepts[0].subject_id == "maths"
+    assert loaded.concept_alignment == {"a": "Test theme", "b": "Test theme"}
+    assert {item.content_id for item in loaded.curriculum.content} == {
+        "a_lesson_1",
+        "a_example_1",
+        "b_lesson_1",
+        "b_example_1",
+    }
+    assert [q.question_id for q in loaded.curriculum.questions] == ["a_q1", "b_q1"]
+    assert len(loaded.answer_checks) == 2
+
+
+def test_rejects_a_prerequisite_cycle(tmp_path: Path) -> None:
+    directory = write_curriculum(
+        tmp_path,
+        concept_block("a", ("c",))
+        + concept_block("b", ("a",))
+        + concept_block("c", ("b",)),
+    )
+
+    with pytest.raises(ValueError, match="Circular prerequisite"):
+        load_curriculum(directory)
+
+
+def test_rejects_an_unknown_prerequisite(tmp_path: Path) -> None:
+    directory = write_curriculum(tmp_path, concept_block("a", ("missing",)))
+
+    with pytest.raises(ValueError, match="Unknown prerequisite"):
+        load_curriculum(directory)
+
+
+@pytest.mark.parametrize(
+    ("kwargs", "message"),
+    [
+        ({"lesson": False}, "has no lesson"),
+        ({"example": False}, "has no worked example"),
+        ({"question": ""}, "has no questions"),
+    ],
+)
+def test_rejects_a_concept_missing_teaching_or_questions(
+    tmp_path: Path, kwargs: dict, message: str
+) -> None:
+    directory = write_curriculum(tmp_path, concept_block("a", **kwargs))
+
+    with pytest.raises(ValueError, match=message):
+        load_curriculum(directory)
+
+
+def test_rejects_duplicate_concept_ids(tmp_path: Path) -> None:
+    directory = write_curriculum(tmp_path, concept_block("a") + concept_block("a"))
+
+    with pytest.raises(CurriculumFileError, match="Duplicate concept IDs: a"):
+        load_curriculum(directory)
+
+
+def test_rejects_a_topic_with_an_unknown_subject(tmp_path: Path) -> None:
+    directory = write_curriculum(tmp_path, concept_block("a"), subject="physics")
+
+    with pytest.raises(CurriculumFileError, match="unknown subject physics"):
+        load_curriculum(directory)
+
+
+def test_rejects_a_wrong_checked_answer(tmp_path: Path) -> None:
+    question = (
+        '[[concepts.questions]]\nprompt = "3/4 + 1/8?"\ntype = "short_answer"\n'
+        'answer = "4/12"\ncheck = "3/4 + 1/8"\ndifficulty = 0.4\n'
+    )
+    directory = write_curriculum(tmp_path, concept_block("a", question=question))
+
+    with pytest.raises(CurriculumFileError, match="does not match"):
+        load_curriculum(directory)
+
+
+def test_rejects_a_question_without_difficulty(tmp_path: Path) -> None:
+    question = (
+        '[[concepts.questions]]\nprompt = "2 + 2?"\ntype = "short_answer"\n'
+        'answer = "4"\n'
+    )
+    directory = write_curriculum(tmp_path, concept_block("a", question=question))
+
+    with pytest.raises(CurriculumFileError, match="numeric difficulty"):
+        load_curriculum(directory)
+
+
+def test_rejects_an_unknown_question_type(tmp_path: Path) -> None:
+    question = (
+        '[[concepts.questions]]\nprompt = "Explain."\ntype = "essay"\n'
+        'answer = "x"\ndifficulty = 0.4\n'
+    )
+    directory = write_curriculum(tmp_path, concept_block("a", question=question))
+
+    with pytest.raises(CurriculumFileError, match="unknown type"):
+        load_curriculum(directory)
+
+
+def test_reports_malformed_toml(tmp_path: Path) -> None:
+    directory = write_curriculum(tmp_path, "[[concepts]\nid = ")
+
+    with pytest.raises(CurriculumFileError, match="01-topic.toml"):
+        load_curriculum(directory)
+
+
+def test_reports_a_missing_root_file(tmp_path: Path) -> None:
+    with pytest.raises(CurriculumFileError, match="Missing curriculum file"):
+        load_curriculum(tmp_path)
+
+
+@pytest.mark.parametrize(
+    ("expression", "expected"),
+    [
+        ("2 + 3 * 4", Fraction(14)),
+        ("3/4 + 1/8", Fraction(7, 8)),
+        ("0.1 + 0.2", Fraction(3, 10)),
+        ("-5 - (-8)", Fraction(3)),
+        ("2**3 * 3**2", Fraction(72)),
+    ],
+)
+def test_evaluates_check_expressions_exactly(
+    expression: str, expected: Fraction
+) -> None:
+    assert evaluate_expression(expression) == expected
+
+
+@pytest.mark.parametrize("expression", ["__import__('os')", "abs(-1)", "2 ** 0.5"])
+def test_refuses_unsafe_or_unsupported_expressions(expression: str) -> None:
+    with pytest.raises(CurriculumFileError):
+        evaluate_expression(expression)
+
+
+@pytest.mark.parametrize(
+    ("answer", "expected"),
+    [
+        ("12", Fraction(12)),
+        ("-3", Fraction(-3)),
+        ("0.25", Fraction(1, 4)),
+        ("3/4", Fraction(3, 4)),
+        ("2 1/3", Fraction(7, 3)),
+        ("1,250,000", Fraction(1_250_000)),
+        ("12 cm", None),
+    ],
+)
+def test_parses_numeric_answers(answer: str, expected: Fraction | None) -> None:
+    assert parse_number(answer) == expected
+
+
+def test_a_non_numeric_checked_answer_is_an_error() -> None:
+    with pytest.raises(CurriculumFileError, match="not a number"):
+        verify_answer_checks([AnswerCheck("q", "2 + 2", "four")])
+
+
+def test_seed_command_loads_a_curriculum_directory(tmp_path: Path) -> None:
+    directory = write_curriculum(
+        tmp_path / "curriculum",
+        concept_block("a") + concept_block("b", ("a",)),
+    )
+
+    exit_code = main(
+        [
+            "--institution",
+            "school_test",
+            "--database-directory",
+            str(tmp_path / "institutions"),
+            "--curriculum",
+            str(directory),
+        ]
+    )
+
+    assert exit_code == 0
+    assert (tmp_path / "institutions" / "school_test.db").exists()
+
+
+# --- Bundled curricula --------------------------------------------------------
+
+
+def test_there_is_at_least_one_bundled_curriculum() -> None:
+    assert BUNDLED
+
+
+@pytest.mark.parametrize("directory", BUNDLED, ids=lambda path: path.name)
+def test_bundled_curriculum_is_valid_and_complete(directory: Path) -> None:
+    loaded = load_curriculum(directory)
+    curriculum = loaded.curriculum
+
+    for concept in curriculum.concepts:
+        kinds = [
+            item.kind
+            for item in curriculum.content
+            if item.concept_id == concept.concept_id
+        ]
+        questions = [
+            question
+            for question in curriculum.questions
+            if question.concept_id == concept.concept_id
+        ]
+
+        assert kinds.count(LESSON) >= 1, concept.concept_id
+        assert kinds.count(WORKED_EXAMPLE) >= 2, concept.concept_id
+        assert len(questions) >= 4, concept.concept_id
+        assert loaded.concept_alignment[concept.concept_id], concept.concept_id
+
+
+@pytest.mark.parametrize("directory", BUNDLED, ids=lambda path: path.name)
+def test_bundled_curriculum_seeds_an_empty_institution(
+    directory: Path, tmp_path: Path
+) -> None:
+    loaded = load_curriculum(directory)
+    database = Database("school_test", tmp_path)
+
+    summary = seed_institution(database, loaded.curriculum)
+
+    assert summary.counts["concepts"] == len(loaded.curriculum.concepts)
+    assert summary.counts["questions"] == len(loaded.curriculum.questions)

@@ -1,0 +1,29 @@
+# JSS1 Mathematics for Tinsel Independent.
+#
+# Aligned to the NERDC Basic Education Mathematics themes for Junior Secondary 1
+# (Number and Numeration, Basic Operations, Algebraic Processes, Mensuration and
+# Geometry, Everyday Statistics). All wording is Tinsel's own; no text is copied
+# from NERDC documents, schemes of work or textbooks.
+
+[curriculum]
+id = "nerdc_jss1_mathematics"
+name = "JSS1 Mathematics (NERDC-aligned)"
+status = "draft"
+alignment = "NERDC 9-Year Basic Education Curriculum, Mathematics, JSS1"
+notes = """
+AI-drafted by Claude for Tinsel and not yet reviewed by a Nigerian mathematics
+teacher. Review before any real launch. Mapped to the established NERDC JSS1
+themes because the detailed 2025 revised subject documents were not public when
+this was written; re-map each concept's alignment when they are.
+"""
+
+[[fields]]
+id = "mathematics"
+name = "Mathematics"
+description = "Number, algebra, geometry and data."
+
+[[subjects]]
+id = "jss1_mathematics"
+name = "JSS1 Mathematics"
+field = "mathematics"
+description = "Junior Secondary 1 Mathematics, aligned to the NERDC themes."

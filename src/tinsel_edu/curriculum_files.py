@@ -1,0 +1,430 @@
+"""Load a curriculum bundle from TOML data files.
+
+A curriculum lives on disk as data, not code, so it can be reviewed, versioned
+and eventually produced by curriculum ingestion. A curriculum directory holds:
+
+* ``curriculum.toml`` with the curriculum's metadata, its academic fields and
+  its subjects;
+* ``topics/*.toml``, one file per topic, each holding the topic and its
+  concepts. Every concept carries its lessons, worked examples and questions.
+
+Files in ``topics/`` are read in name order. See ``curricula/README.md`` for the
+full format.
+"""
+
+import ast
+import operator
+import re
+import tomllib
+from collections.abc import Callable, Iterable
+from dataclasses import dataclass
+from fractions import Fraction
+from pathlib import Path
+from typing import Any
+
+from .concepts import Concept
+from .content import LESSON, WORKED_EXAMPLE, LearningContent
+from .curriculum import AcademicField, Subject, Topic
+from .questions import Question
+from .seed import Curriculum, validate_curriculum
+
+CURRICULUM_FILE = "curriculum.toml"
+TOPICS_DIRECTORY = "topics"
+
+_QUESTION_TYPES = {"multiple_choice", "short_answer", "true_false"}
+
+
+class CurriculumFileError(ValueError):
+    """Raised when a curriculum file is malformed or inconsistent."""
+
+
+@dataclass(frozen=True)
+class CurriculumMetadata:
+    """Describe where a curriculum comes from and how far it can be trusted."""
+
+    curriculum_id: str
+    name: str
+    status: str
+    alignment: str = ""
+    notes: str = ""
+
+
+@dataclass(frozen=True)
+class AnswerCheck:
+    """An arithmetic expression whose value must equal a question's answer."""
+
+    question_id: str
+    expression: str
+    answer: str
+
+
+@dataclass(frozen=True)
+class LoadedCurriculum:
+    """A curriculum bundle read from disk, with its metadata and answer checks."""
+
+    metadata: CurriculumMetadata
+    curriculum: Curriculum
+    answer_checks: tuple[AnswerCheck, ...]
+    concept_alignment: dict[str, str]
+
+
+def load_curriculum(directory: Path) -> LoadedCurriculum:
+    """Read, build and validate the curriculum in ``directory``.
+
+    Raises ``CurriculumFileError`` for malformed files, duplicate IDs, unknown
+    references or failed answer checks, and ``ValueError`` from
+    ``validate_curriculum`` for unknown or circular prerequisites and concepts
+    without a lesson, worked example or question.
+    """
+
+    directory = Path(directory)
+    root = _read_toml(directory / CURRICULUM_FILE)
+
+    metadata = _metadata(root, directory / CURRICULUM_FILE)
+    fields = tuple(
+        AcademicField(
+            field_id=_text(item, "id", CURRICULUM_FILE),
+            name=_text(item, "name", CURRICULUM_FILE),
+            description=item.get("description", ""),
+        )
+        for item in _tables(root, "fields", CURRICULUM_FILE)
+    )
+    subjects = tuple(
+        Subject(
+            subject_id=_text(item, "id", CURRICULUM_FILE),
+            name=_text(item, "name", CURRICULUM_FILE),
+            field_id=_text(item, "field", CURRICULUM_FILE),
+            description=item.get("description", ""),
+        )
+        for item in _tables(root, "subjects", CURRICULUM_FILE)
+    )
+
+    topics: list[Topic] = []
+    concepts: list[Concept] = []
+    content: list[LearningContent] = []
+    questions: list[Question] = []
+    checks: list[AnswerCheck] = []
+    alignment: dict[str, str] = {}
+
+    topic_files = sorted((directory / TOPICS_DIRECTORY).glob("*.toml"))
+
+    if not topic_files:
+        raise CurriculumFileError(f"No topic files in {directory / TOPICS_DIRECTORY}")
+
+    for path in topic_files:
+        _load_topic_file(
+            path,
+            topics=topics,
+            concepts=concepts,
+            content=content,
+            questions=questions,
+            checks=checks,
+            alignment=alignment,
+        )
+
+    curriculum = Curriculum(
+        fields=fields,
+        subjects=subjects,
+        topics=tuple(topics),
+        concepts=tuple(concepts),
+        content=tuple(content),
+        questions=tuple(questions),
+    )
+
+    _check_references(curriculum)
+    validate_curriculum(curriculum)
+    verify_answer_checks(checks)
+
+    return LoadedCurriculum(
+        metadata=metadata,
+        curriculum=curriculum,
+        answer_checks=tuple(checks),
+        concept_alignment=alignment,
+    )
+
+
+def _load_topic_file(
+    path: Path,
+    *,
+    topics: list[Topic],
+    concepts: list[Concept],
+    content: list[LearningContent],
+    questions: list[Question],
+    checks: list[AnswerCheck],
+    alignment: dict[str, str],
+) -> None:
+    data = _read_toml(path)
+    where = path.name
+    topic_table = data.get("topic")
+
+    if not isinstance(topic_table, dict):
+        raise CurriculumFileError(f"{where}: missing [topic] table")
+
+    topic = Topic(
+        topic_id=_text(topic_table, "id", where),
+        name=_text(topic_table, "name", where),
+        subject_id=_text(topic_table, "subject", where),
+        description=topic_table.get("description", ""),
+    )
+    topics.append(topic)
+    topic_alignment = topic_table.get("alignment", "")
+
+    for item in _tables(data, "concepts", where):
+        concept_id = _text(item, "id", where)
+        concept_where = f"{where}: concept {concept_id}"
+
+        concepts.append(
+            Concept(
+                concept_id=concept_id,
+                name=_text(item, "name", concept_where),
+                subject_id=topic.subject_id,
+                topic_id=topic.topic_id,
+                description=item.get("description", ""),
+                prerequisites=tuple(item.get("prerequisites", ())),
+            )
+        )
+        alignment[concept_id] = item.get("alignment", topic_alignment)
+
+        for position, lesson in enumerate(_tables(item, "lessons", concept_where)):
+            content.append(
+                LearningContent(
+                    content_id=f"{concept_id}_lesson_{position + 1}",
+                    concept_id=concept_id,
+                    kind=LESSON,
+                    title=_text(lesson, "title", concept_where),
+                    body=_body(lesson, concept_where),
+                    position=position,
+                )
+            )
+
+        for position, example in enumerate(_tables(item, "examples", concept_where)):
+            content.append(
+                LearningContent(
+                    content_id=f"{concept_id}_example_{position + 1}",
+                    concept_id=concept_id,
+                    kind=WORKED_EXAMPLE,
+                    title=_text(example, "title", concept_where),
+                    body=_body(example, concept_where),
+                    position=position,
+                )
+            )
+
+        for number, entry in enumerate(
+            _tables(item, "questions", concept_where), start=1
+        ):
+            question_id = f"{concept_id}_q{number}"
+            question_type = entry.get("type")
+
+            if question_type not in _QUESTION_TYPES:
+                raise CurriculumFileError(
+                    f"{concept_where}: question {number} has an unknown type "
+                    f"{entry.get('type')!r}"
+                )
+
+            answer = entry.get("answer")
+            difficulty = entry.get("difficulty")
+
+            if isinstance(difficulty, bool) or not isinstance(difficulty, int | float):
+                raise CurriculumFileError(
+                    f"{concept_where}: question {number} needs a numeric difficulty"
+                )
+
+            if isinstance(answer, bool):
+                answer = "True" if answer else "False"
+
+            if not isinstance(answer, str):
+                raise CurriculumFileError(
+                    f"{concept_where}: question {number} needs a text answer"
+                )
+
+            questions.append(
+                Question(
+                    question_id=question_id,
+                    concept_id=concept_id,
+                    prompt=_text(entry, "prompt", concept_where),
+                    difficulty=float(difficulty),
+                    question_type=question_type,
+                    options=tuple(entry.get("options", ())),
+                    correct_answer=answer,
+                )
+            )
+
+            if "check" in entry:
+                checks.append(
+                    AnswerCheck(
+                        question_id=question_id,
+                        expression=_text(entry, "check", concept_where),
+                        answer=answer,
+                    )
+                )
+
+
+def _check_references(curriculum: Curriculum) -> None:
+    """Reject duplicate IDs and references to fields, subjects or topics that
+    the curriculum does not define."""
+
+    for label, ids in (
+        ("field", [item.field_id for item in curriculum.fields]),
+        ("subject", [item.subject_id for item in curriculum.subjects]),
+        ("topic", [item.topic_id for item in curriculum.topics]),
+        ("concept", [item.concept_id for item in curriculum.concepts]),
+        ("content", [item.content_id for item in curriculum.content]),
+        ("question", [item.question_id for item in curriculum.questions]),
+    ):
+        duplicates = sorted({item for item in ids if ids.count(item) > 1})
+
+        if duplicates:
+            raise CurriculumFileError(f"Duplicate {label} IDs: {', '.join(duplicates)}")
+
+    field_ids = {item.field_id for item in curriculum.fields}
+    subject_ids = {item.subject_id for item in curriculum.subjects}
+
+    for subject in curriculum.subjects:
+        if subject.field_id not in field_ids:
+            raise CurriculumFileError(
+                f"Subject {subject.subject_id} names unknown field {subject.field_id}"
+            )
+
+    for topic in curriculum.topics:
+        if topic.subject_id not in subject_ids:
+            raise CurriculumFileError(
+                f"Topic {topic.topic_id} names unknown subject {topic.subject_id}"
+            )
+
+
+def verify_answer_checks(checks: Iterable[AnswerCheck]) -> None:
+    """Recompute every checked answer and fail on the first mismatch."""
+
+    for check in checks:
+        expected = evaluate_expression(check.expression)
+        stated = parse_number(check.answer)
+
+        if stated is None:
+            raise CurriculumFileError(
+                f"Question {check.question_id}: answer {check.answer!r} is not a "
+                "number, so it cannot be checked"
+            )
+
+        if expected != stated:
+            raise CurriculumFileError(
+                f"Question {check.question_id}: answer {check.answer!r} does not "
+                f"match {check.expression} = {expected}"
+            )
+
+
+_BINARY: dict[type, Callable[[Fraction, Fraction], Fraction]] = {
+    ast.Add: operator.add,
+    ast.Sub: operator.sub,
+    ast.Mult: operator.mul,
+    ast.Div: operator.truediv,
+}
+
+
+def evaluate_expression(expression: str) -> Fraction:
+    """Evaluate an arithmetic expression exactly.
+
+    Only numbers, ``+ - * /``, whole-number powers ``**`` and brackets are
+    allowed. Decimals are read exactly, so ``0.1 + 0.2`` equals ``0.3``.
+    """
+
+    try:
+        tree = ast.parse(expression, mode="eval")
+    except SyntaxError as exc:
+        raise CurriculumFileError(f"Cannot parse check {expression!r}") from exc
+
+    def walk(node: ast.AST) -> Fraction:
+        if isinstance(node, ast.Expression):
+            return walk(node.body)
+
+        if isinstance(node, ast.Constant) and type(node.value) in (int, float):
+            source = ast.get_source_segment(expression, node) or str(node.value)
+            return Fraction(source)
+
+        if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):
+            return -walk(node.operand)
+
+        if isinstance(node, ast.BinOp) and type(node.op) in _BINARY:
+            return _BINARY[type(node.op)](walk(node.left), walk(node.right))
+
+        if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Pow):
+            exponent = walk(node.right)
+
+            if exponent.denominator != 1 or abs(exponent) > 64:
+                raise CurriculumFileError(
+                    f"Check {expression!r} needs a small whole-number power"
+                )
+
+            return walk(node.left) ** int(exponent)
+
+        raise CurriculumFileError(f"Check {expression!r} has an unsupported part")
+
+    return walk(tree)
+
+
+_MIXED = re.compile(r"^(-?)(\d+) (\d+)/(\d+)$")
+_FRACTION = re.compile(r"^-?\d+/\d+$")
+_DECIMAL = re.compile(r"^-?\d+(\.\d+)?$")
+
+
+def parse_number(answer: str) -> Fraction | None:
+    """Read an answer as a number: ``12``, ``-3``, ``0.25``, ``3/4`` or
+    ``2 1/3``. Thousands separators are ignored. Returns ``None`` otherwise."""
+
+    text = answer.strip().replace(",", "")
+
+    if match := _MIXED.match(text):
+        sign, whole, numerator, denominator = match.groups()
+        value = int(whole) + Fraction(int(numerator), int(denominator))
+        return -value if sign else value
+
+    if _FRACTION.match(text) or _DECIMAL.match(text):
+        return Fraction(text)
+
+    return None
+
+
+def _read_toml(path: Path) -> dict[str, Any]:
+    try:
+        with path.open("rb") as handle:
+            return tomllib.load(handle)
+    except FileNotFoundError as exc:
+        raise CurriculumFileError(f"Missing curriculum file {path}") from exc
+    except tomllib.TOMLDecodeError as exc:
+        raise CurriculumFileError(f"{path.name}: {exc}") from exc
+
+
+def _metadata(root: dict[str, Any], path: Path) -> CurriculumMetadata:
+    table = root.get("curriculum")
+
+    if not isinstance(table, dict):
+        raise CurriculumFileError(f"{path.name}: missing [curriculum] table")
+
+    return CurriculumMetadata(
+        curriculum_id=_text(table, "id", path.name),
+        name=_text(table, "name", path.name),
+        status=_text(table, "status", path.name),
+        alignment=table.get("alignment", ""),
+        notes=table.get("notes", ""),
+    )
+
+
+def _tables(data: dict[str, Any], key: str, where: str) -> list[dict[str, Any]]:
+    value = data.get(key, [])
+
+    if not isinstance(value, list) or not all(isinstance(v, dict) for v in value):
+        raise CurriculumFileError(f"{where}: {key} must be an array of tables")
+
+    return value
+
+
+def _text(data: dict[str, Any], key: str, where: str) -> str:
+    value = data.get(key)
+
+    if not isinstance(value, str) or not value.strip():
+        raise CurriculumFileError(f"{where}: {key!r} must be non-empty text")
+
+    return value
+
+
+def _body(data: dict[str, Any], where: str) -> str:
+    return _text(data, "body", where).strip()
