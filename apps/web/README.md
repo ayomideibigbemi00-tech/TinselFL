@@ -8,7 +8,7 @@ all come from the API.
 
 | Screen | Route | Uses |
 |---|---|---|
-| Sign in / sign up | (signed out) | Clerk, or a name field in development mode |
+| Sign in / Sign up | `/sign-in`, `/sign-up` (signed out) | separate Clerk pages linking to each other, or a name field in development mode |
 | Dashboard | `/` | recommendation with its reason, started concepts as mastery bands (gaps first), join-a-school prompt |
 | Choose what to study | `/learn` | subjects, topics, concepts, "needs X first" warnings |
 | Concept | `/concepts/:id` | prerequisite warning, path choice, then lesson › worked examples › questions |

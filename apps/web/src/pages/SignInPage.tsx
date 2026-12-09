@@ -1,7 +1,8 @@
-import { SignIn } from "@clerk/react";
+import { SignIn, SignUp } from "@clerk/react";
 import { useState, type FormEvent } from "react";
 
 import lockup from "../assets/tinsel-edu-lockup-reversed.svg";
+import { SIGN_IN_PATH, SIGN_UP_PATH, signedOutPage } from "../session/paths";
 import { useSession } from "../session/session";
 
 export function SignInPage() {
@@ -16,7 +17,15 @@ export function SignInPage() {
       </section>
       <section className="signin-panel">
         {session.mode === "clerk" ? (
-          <SignIn routing="hash" withSignUp />
+          // Separate pages, not Clerk's combined "continue" flow. Sign-up asks
+          // for first and last name, email and password, or Google; sign-in
+          // asks for email and password (with "Forgot password?"), or Google.
+          // Each page's footer links to the other.
+          signedOutPage(window.location.pathname) === "sign-up" ? (
+            <SignUp routing="hash" signInUrl={SIGN_IN_PATH} />
+          ) : (
+            <SignIn routing="hash" signUpUrl={SIGN_UP_PATH} />
+          )
         ) : (
           <DevelopmentSignIn />
         )}
