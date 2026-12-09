@@ -42,8 +42,13 @@ function DevelopmentSignIn() {
 
   return (
     <form className="card signin-dev" onSubmit={submit}>
-      <h2>Sign in (development)</h2>
-      <p className="muted">Type any name. Clerk replaces this when configured.</p>
+      <h2>Developer sign-in</h2>
+      <p className="muted">
+        For local testing only: type any name. Learners never see this. With a
+        Clerk key set, this panel is replaced by sign-up and sign-in with email
+        and password (with a show-password button and a forgot-password code by
+        email) or Google.
+      </p>
       <label className="field">
         <span>Your name</span>
         <input
