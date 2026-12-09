@@ -53,6 +53,7 @@ export function ClerkSessionProvider({
           colorPrimary: "#1E4FD6",
           colorForeground: "#0B1F4D",
           borderRadius: "10px",
+          fontFamily: "Inter, system-ui, sans-serif",
         },
       }}
     >

@@ -7,7 +7,7 @@ import { DevelopmentSessionProvider } from "./session/session";
 import { CONCEPTS, ME, fakeFetch } from "./test/fakeApi";
 
 describe("App", () => {
-  it("asks a signed-out visitor to sign in, then shows their dashboard", async () => {
+  it("shows a signed-out visitor the landing page, then sign-in, then their dashboard", async () => {
     const calls = fakeFetch({
       "GET /api/v1/me": ME,
       "GET /api/v1/schools": [],
@@ -26,6 +26,13 @@ describe("App", () => {
       </DevelopmentSessionProvider>,
     );
 
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Know exactly what to learn next." }),
+    ).toBeInTheDocument();
+
+    await userEvent.click(screen.getAllByRole("link", { name: "Sign in" })[0]);
+
+    expect(window.location.pathname).toBe("/sign-in");
     expect(screen.getByRole("heading", { name: /infinite knowledge/i })).toBeInTheDocument();
 
     await userEvent.type(screen.getByLabelText("Your name"), "ada");
@@ -57,7 +64,9 @@ describe("App", () => {
 
     await userEvent.click(screen.getByRole("button", { name: "Sign out" }));
 
-    expect(screen.getByRole("heading", { name: /infinite knowledge/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Know exactly what to learn next." }),
+    ).toBeInTheDocument();
     expect(localStorage.getItem("tinsel.devUser")).toBeNull();
   });
 
@@ -79,6 +88,70 @@ describe("App", () => {
 
     expect(screen.getByRole("heading", { name: "Privacy and cookies" })).toBeInTheDocument();
     expect(screen.getByText(/only use cookies that are needed to keep you signed in/)).toBeInTheDocument();
+    window.history.pushState({}, "", "/");
+  });
+
+  it("moves between the landing page, sign-up and back without reloading", async () => {
+    render(
+      <DevelopmentSessionProvider>
+        <App />
+      </DevelopmentSessionProvider>,
+    );
+
+    await userEvent.click(screen.getByRole("link", { name: "Get started" }));
+
+    expect(window.location.pathname).toBe("/sign-up");
+    expect(screen.getByLabelText("Your name")).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("link", { name: "Tinsel Edu home" }));
+
+    expect(window.location.pathname).toBe("/");
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Know exactly what to learn next." }),
+    ).toBeInTheDocument();
+
+    window.history.pushState({}, "", "/sign-in");
+    window.dispatchEvent(new PopStateEvent("popstate"));
+
+    expect(await screen.findByLabelText("Your name")).toBeInTheDocument();
+    window.history.pushState({}, "", "/");
+  });
+
+  it("asks for sign-in, not the landing page, on any other signed-out page", () => {
+    window.history.pushState({}, "", "/learn");
+    render(
+      <DevelopmentSessionProvider>
+        <App />
+      </DevelopmentSessionProvider>,
+    );
+
+    expect(screen.getByLabelText("Your name")).toBeInTheDocument();
+    expect(screen.queryByText("Know exactly what to learn next.")).not.toBeInTheDocument();
+    window.history.pushState({}, "", "/");
+  });
+
+  it("asks for sign-in, not the landing page, after signing out away from home", async () => {
+    localStorage.setItem("tinsel.devUser", "ada");
+    fakeFetch({
+      "GET /api/v1/me": ME,
+      "GET /api/v1/schools": [],
+      "GET /api/v1/learners/ada/mastery-map": CONCEPTS,
+      "GET /api/v1/subjects": [],
+    });
+
+    render(
+      <DevelopmentSessionProvider>
+        <App />
+      </DevelopmentSessionProvider>,
+    );
+
+    await userEvent.click(await screen.findByRole("link", { name: "Learn" }));
+    expect(window.location.pathname).toBe("/learn");
+
+    await userEvent.click(screen.getByRole("button", { name: "Sign out" }));
+
+    expect(screen.getByLabelText("Your name")).toBeInTheDocument();
+    expect(screen.queryByText("Know exactly what to learn next.")).not.toBeInTheDocument();
     window.history.pushState({}, "", "/");
   });
 

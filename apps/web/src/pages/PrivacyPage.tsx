@@ -1,4 +1,5 @@
 import lockup from "../assets/tinsel-edu-lockup.svg";
+import { PlainLink } from "../components/PlainLink";
 
 /**
  * Short privacy and cookie notice for the prototype. The full policy still
@@ -8,9 +9,9 @@ import lockup from "../assets/tinsel-edu-lockup.svg";
 export function PrivacyPage() {
   return (
     <main className="page page-narrow privacy">
-      <a href="/" aria-label="Tinsel Edu home">
+      <PlainLink href="/" className="privacy-logo" aria-label="Tinsel Edu home">
         <img src={lockup} alt="Tinsel Edu" height={32} />
-      </a>
+      </PlainLink>
       <h1>Privacy and cookies</h1>
       <p className="muted">
         Prototype notice. A full privacy policy will follow after legal review.

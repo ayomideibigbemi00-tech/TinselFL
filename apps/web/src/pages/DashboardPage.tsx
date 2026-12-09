@@ -3,7 +3,7 @@ import { Link } from "react-router";
 
 import { ApiError } from "../api/client";
 import type { ConceptMastery, Recommendation } from "../api/types";
-import { BandBar, BandPill } from "../components/BandPill";
+import { BandPill } from "../components/BandPill";
 import { ClassPicker } from "../components/ClassPicker";
 import { NamePrompt } from "../components/NamePrompt";
 import { firstName, learnerName } from "../lib/name";
@@ -177,15 +177,14 @@ export function DashboardPage() {
             above, or <Link to="/learn">choose any concept</Link>.
           </p>
         ) : (
-          <ul className="concept-grid">
+          <ul className="concept-list">
             {started.map((concept) => (
               <li key={concept.concept_id}>
                 <Link
-                  className="concept-tile"
+                  className="concept-row"
                   to={`/concepts/${encodeURIComponent(concept.concept_id)}`}
                 >
-                  <span className="concept-tile-name">{concept.name}</span>
-                  <BandBar band={concept.band} />
+                  <span className="concept-row-name">{concept.name}</span>
                   <BandPill band={concept.band} />
                 </Link>
               </li>
