@@ -33,6 +33,40 @@ describe("DashboardPage", () => {
     expect(concepts.textContent).not.toMatch(/0\.\d/);
   });
 
+  it("lists only started concepts, gaps first", async () => {
+    fakeFetch(routes);
+    renderAs(<DashboardPage />);
+
+    const concepts = await screen.findByRole("region", { name: "Your concepts" });
+    expect(await within(concepts).findByText("Needs work")).toBeInTheDocument();
+    const names = within(concepts)
+      .getAllByRole("link")
+      .map((link) => link.textContent ?? "");
+
+    expect(within(concepts).queryByText("Not started")).not.toBeInTheDocument();
+    expect(names.findIndex((text) => text.includes("Needs work"))).toBeLessThan(
+      names.findIndex((text) => text.includes("Mastered")),
+    );
+  });
+
+  it("points a new learner to Learn instead of listing every concept", async () => {
+    fakeFetch({
+      ...routes,
+      "GET /api/v1/learners/ada/mastery-map": CONCEPTS.map((item) => ({
+        ...item,
+        band: "not_started",
+        attempts: 0,
+      })),
+    });
+    renderAs(<DashboardPage />);
+
+    expect(await screen.findByText(/haven't started any concepts yet/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "choose any concept" })).toHaveAttribute(
+      "href",
+      "/learn",
+    );
+  });
+
   it("offers to join a school when the learner only learns independently", async () => {
     fakeFetch(routes);
     renderAs(<DashboardPage />);

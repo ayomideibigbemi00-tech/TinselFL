@@ -75,6 +75,8 @@ class Database:
                     subject_id TEXT NOT NULL,
                     parent_topic_id TEXT,
                     description TEXT NOT NULL DEFAULT '',
+                    position INTEGER NOT NULL DEFAULT 0
+                        CHECK (position >= 0),
 
                     FOREIGN KEY (subject_id)
                         REFERENCES subjects(subject_id)
@@ -91,6 +93,8 @@ class Database:
                     subject_id TEXT NOT NULL,
                     topic_id TEXT NOT NULL,
                     description TEXT NOT NULL DEFAULT '',
+                    position INTEGER NOT NULL DEFAULT 0
+                        CHECK (position >= 0),
 
                     FOREIGN KEY (subject_id)
                         REFERENCES subjects(subject_id)
@@ -304,5 +308,35 @@ class Database:
                 """
             )
 
+            _add_missing_columns(connection)
+
         finally:
             connection.close()
+
+
+# Columns added after the first release. CREATE TABLE IF NOT EXISTS leaves an
+# existing table as it is, so older databases get these with ALTER TABLE.
+_LATER_COLUMNS = {
+    "topics": {
+        "position": "INTEGER NOT NULL DEFAULT 0 CHECK (position >= 0)",
+    },
+    "concepts": {
+        "position": "INTEGER NOT NULL DEFAULT 0 CHECK (position >= 0)",
+    },
+}
+
+
+def _add_missing_columns(connection: sqlite3.Connection) -> None:
+    """Add columns that databases created by older versions do not have."""
+
+    with connection:
+        for table, columns in _LATER_COLUMNS.items():
+            existing = {
+                row["name"] for row in connection.execute(f"PRAGMA table_info({table})")
+            }
+
+            for name, definition in columns.items():
+                if name not in existing:
+                    connection.execute(
+                        f"ALTER TABLE {table} ADD COLUMN {name} {definition}"
+                    )

@@ -9,7 +9,7 @@ all come from the API.
 | Screen | Route | Uses |
 |---|---|---|
 | Sign in / sign up | (signed out) | Clerk, or a name field in development mode |
-| Dashboard | `/` | recommendation with its reason, concepts as mastery bands, join-a-school prompt |
+| Dashboard | `/` | recommendation with its reason, started concepts as mastery bands (gaps first), join-a-school prompt |
 | Choose what to study | `/learn` | subjects, topics, concepts, "needs X first" warnings |
 | Concept | `/concepts/:id` | prerequisite warning, path choice, then lesson › worked examples › questions |
 | My school | `/school` | invite code, ask to join, membership status |
@@ -25,7 +25,7 @@ the demo curriculum:
 
 ```powershell
 $env:TINSEL_AUTH_MODE = "development"
-python -m tinsel_edu.seed --institution tinsel_independent
+python -m tinsel_edu.seed --institution tinsel_independent --curriculum curricula/nerdc/sss3-mathematics
 python -m uvicorn tinsel_api.main:app --app-dir apps/api --reload
 ```
 

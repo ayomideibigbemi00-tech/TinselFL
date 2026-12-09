@@ -1,10 +1,12 @@
 """Tests for institution-specific database management."""
 
 import sqlite3
+from contextlib import closing
 
 import pytest
 
 from tinsel_edu.database import Database
+from tinsel_edu.repositories import ConceptRepository
 
 
 @pytest.fixture
@@ -900,3 +902,59 @@ def test_institution_id_rejects_unsafe_or_noncanonical_values(
 ):
     with pytest.raises(ValueError, match="simple identifier"):
         Database(institution_id, database_directory=tmp_path)
+
+
+def test_initialize_adds_position_to_a_database_from_an_older_version(tmp_path):
+    database = Database("legacy_school", database_directory=tmp_path)
+    connection = sqlite3.connect(database.database_path)
+    connection.executescript(
+        """
+        CREATE TABLE academic_fields (
+            field_id TEXT PRIMARY KEY,
+            name TEXT NOT NULL,
+            description TEXT NOT NULL DEFAULT ''
+        );
+        CREATE TABLE subjects (
+            subject_id TEXT PRIMARY KEY,
+            name TEXT NOT NULL,
+            field_id TEXT NOT NULL,
+            description TEXT NOT NULL DEFAULT ''
+        );
+        CREATE TABLE topics (
+            topic_id TEXT PRIMARY KEY,
+            name TEXT NOT NULL,
+            subject_id TEXT NOT NULL,
+            parent_topic_id TEXT,
+            description TEXT NOT NULL DEFAULT ''
+        );
+        CREATE TABLE concepts (
+            concept_id TEXT PRIMARY KEY,
+            name TEXT NOT NULL,
+            subject_id TEXT NOT NULL,
+            topic_id TEXT NOT NULL,
+            description TEXT NOT NULL DEFAULT ''
+        );
+        INSERT INTO academic_fields VALUES ('maths', 'Maths', '');
+        INSERT INTO subjects VALUES ('jss1', 'JSS1', 'maths', '');
+        INSERT INTO topics VALUES ('t1', 'Topic', 'jss1', NULL, '');
+        INSERT INTO concepts VALUES ('b', 'Bravo', 'jss1', 't1', '');
+        INSERT INTO concepts VALUES ('a', 'Alpha', 'jss1', 't1', '');
+        """
+    )
+    connection.close()
+
+    database.initialize()
+    database.initialize()  # running it again changes nothing
+
+    with closing(database.connect()) as connection:
+        for table in ("topics", "concepts"):
+            columns = [
+                row["name"] for row in connection.execute(f"PRAGMA table_info({table})")
+            ]
+            assert columns.count("position") == 1
+
+    concepts = ConceptRepository(database).get_by_topic("t1")
+
+    # Old rows have no teaching order yet, so they stay in name order.
+    assert [c.concept_id for c in concepts] == ["a", "b"]
+    assert all(c.position == 0 for c in concepts)

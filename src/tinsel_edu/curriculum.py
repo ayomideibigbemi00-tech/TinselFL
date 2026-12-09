@@ -1,6 +1,6 @@
 """Represent academic fields, subjects, and curriculum topics."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 
 @dataclass(frozen=True, slots=True)
@@ -52,6 +52,9 @@ class Topic:
     subject_id: str
     parent_topic_id: str | None = None
     description: str = ""
+    # Teaching order within the curriculum (0 = unordered, sorted by name).
+    # Not part of a topic's identity, so it is left out of comparisons.
+    position: int = field(default=0, compare=False)
 
     def __post_init__(self) -> None:
         """Validate topic information."""
@@ -67,3 +70,6 @@ class Topic:
 
         if self.parent_topic_id == self.topic_id:
             raise ValueError("A topic cannot be its own parent")
+
+        if not isinstance(self.position, int) or self.position < 0:
+            raise ValueError("position must be a non-negative integer")

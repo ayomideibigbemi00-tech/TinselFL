@@ -225,9 +225,10 @@ class TopicRepository:
                     name,
                     subject_id,
                     parent_topic_id,
-                    description
+                    description,
+                    position
                 )
-                VALUES (?, ?, ?, ?, ?)
+                VALUES (?, ?, ?, ?, ?, ?)
                 """,
                 (
                     topic.topic_id,
@@ -235,6 +236,7 @@ class TopicRepository:
                     topic.subject_id,
                     topic.parent_topic_id,
                     topic.description,
+                    topic.position,
                 ),
             )
 
@@ -258,7 +260,8 @@ class TopicRepository:
                     name,
                     subject_id,
                     parent_topic_id,
-                    description
+                    description,
+                    position
                 FROM topics
                 WHERE topic_id = ?
                 """,
@@ -274,6 +277,7 @@ class TopicRepository:
             subject_id=row["subject_id"],
             parent_topic_id=row["parent_topic_id"],
             description=row["description"],
+            position=row["position"],
         )
 
     def get_all(self) -> list[Topic]:
@@ -287,9 +291,10 @@ class TopicRepository:
                     name,
                     subject_id,
                     parent_topic_id,
-                    description
+                    description,
+                    position
                 FROM topics
-                ORDER BY name
+                ORDER BY position, name
                 """
             ).fetchall()
 
@@ -300,6 +305,7 @@ class TopicRepository:
                 subject_id=row["subject_id"],
                 parent_topic_id=row["parent_topic_id"],
                 description=row["description"],
+                position=row["position"],
             )
             for row in rows
         ]
@@ -315,10 +321,11 @@ class TopicRepository:
                     name,
                     subject_id,
                     parent_topic_id,
-                    description
+                    description,
+                    position
                 FROM topics
                 WHERE subject_id = ?
-                ORDER BY name
+                ORDER BY position, name
                 """,
                 (subject_id,),
             ).fetchall()
@@ -330,6 +337,7 @@ class TopicRepository:
                 subject_id=row["subject_id"],
                 parent_topic_id=row["parent_topic_id"],
                 description=row["description"],
+                position=row["position"],
             )
             for row in rows
         ]
@@ -345,10 +353,11 @@ class TopicRepository:
                     name,
                     subject_id,
                     parent_topic_id,
-                    description
+                    description,
+                    position
                 FROM topics
                 WHERE parent_topic_id = ?
-                ORDER BY name
+                ORDER BY position, name
                 """,
                 (parent_topic_id,),
             ).fetchall()
@@ -360,6 +369,7 @@ class TopicRepository:
                 subject_id=row["subject_id"],
                 parent_topic_id=row["parent_topic_id"],
                 description=row["description"],
+                position=row["position"],
             )
             for row in rows
         ]
@@ -412,9 +422,10 @@ class ConceptRepository:
                     name,
                     subject_id,
                     topic_id,
-                    description
+                    description,
+                    position
                 )
-                VALUES (?, ?, ?, ?, ?)
+                VALUES (?, ?, ?, ?, ?, ?)
                 """,
                 (
                     concept.concept_id,
@@ -422,6 +433,7 @@ class ConceptRepository:
                     concept.subject_id,
                     concept.topic_id,
                     concept.description,
+                    concept.position,
                 ),
             )
 
@@ -465,6 +477,7 @@ class ConceptRepository:
             subject_id=row["subject_id"],
             topic_id=row["topic_id"],
             description=row["description"],
+            position=row["position"],
             prerequisites=tuple(
                 prerequisite_row["prerequisite_id"]
                 for prerequisite_row in prerequisite_rows
@@ -482,7 +495,8 @@ class ConceptRepository:
                     name,
                     subject_id,
                     topic_id,
-                    description
+                    description,
+                    position
                 FROM concepts
                 WHERE concept_id = ?
                 """,
@@ -505,9 +519,10 @@ class ConceptRepository:
                     name,
                     subject_id,
                     topic_id,
-                    description
+                    description,
+                    position
                 FROM concepts
-                ORDER BY name
+                ORDER BY position, name
                 """
             ).fetchall()
 
@@ -524,10 +539,11 @@ class ConceptRepository:
                     name,
                     subject_id,
                     topic_id,
-                    description
+                    description,
+                    position
                 FROM concepts
                 WHERE topic_id = ?
-                ORDER BY name
+                ORDER BY position, name
                 """,
                 (topic_id,),
             ).fetchall()
@@ -545,10 +561,11 @@ class ConceptRepository:
                     name,
                     subject_id,
                     topic_id,
-                    description
+                    description,
+                    position
                 FROM concepts
                 WHERE subject_id = ?
-                ORDER BY name
+                ORDER BY position, name
                 """,
                 (subject_id,),
             ).fetchall()

@@ -67,6 +67,8 @@ class TopicResponse(APIModel):
     subject_id: str
     parent_topic_id: str | None
     description: str
+    # Teaching order in the curriculum; lists already come in this order.
+    position: int = 0
 
 
 class ConceptResponse(APIModel):
@@ -78,6 +80,8 @@ class ConceptResponse(APIModel):
     topic_id: str
     description: str
     prerequisites: tuple[str, ...]
+    # Teaching order in the curriculum; lists already come in this order.
+    position: int = 0
 
 
 class LearningContentResponse(APIModel):

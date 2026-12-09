@@ -73,6 +73,17 @@ python -m tinsel_edu.seed --institution tinsel_independent --curriculum curricul
 [`curricula/ROADMAP.md`](curricula/ROADMAP.md) tracks every subject bundle from
 JSS1 to SSS3.
 
+Topics and concepts keep the curriculum's teaching order (class, then topic file,
+then the order inside the file); lists and first recommendations follow it.
+Databases seeded before this order existed still work and list alphabetically;
+to get the teaching order, delete the institution's `.db` file and seed again
+(this also deletes its learners' answers).
+
+Short answers are compared after trimming spaces and ignoring case. Plain numbers
+also match by value, so `28800`, `28,800`, `₦28,800` and `28800.00` are all
+accepted for `28800`. Fractions, units and expressions still have to match the
+stored answer exactly (`2/4` is not accepted for `1/2`).
+
 ## Run the API locally
 
 Every request (except `/health` and `/ready`) must come from a signed-in caller.
@@ -81,7 +92,7 @@ header. Never enable it on a server anyone else can reach.
 
 ```powershell
 $env:TINSEL_AUTH_MODE = "development"
-python -m tinsel_edu.seed --institution tinsel_independent --curriculum curricula/nerdc/jss1-mathematics   # optional content
+python -m tinsel_edu.seed --institution tinsel_independent --curriculum curricula/nerdc/sss3-mathematics   # optional: all of Maths, JSS1 to SS3
 python -m uvicorn tinsel_api.main:app --app-dir apps/api --reload
 ```
 

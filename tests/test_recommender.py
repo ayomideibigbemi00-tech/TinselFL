@@ -780,3 +780,64 @@ def test_long_blocker_lists_are_truncated_in_the_message():
 
     assert len(caught.value.blockers) == 7
     assert "and 2 more" in str(caught.value)
+
+
+def test_equal_prerequisite_counts_follow_curriculum_position_first():
+    concepts = [
+        Concept("alpha", "Alpha", "maths", "topic", position=3),
+        Concept("bravo", "Bravo", "maths", "topic", position=1),
+        Concept("charlie", "Charlie", "maths", "topic", position=2),
+    ]
+
+    result = recommend_next_concept(
+        [],
+        "student_001",
+        ["alpha", "bravo", "charlie"],
+        concept_records=concepts,
+    )
+
+    assert result["recommended_concept"] == "bravo"
+
+
+def test_prerequisite_count_still_comes_before_curriculum_position():
+    concepts = [
+        Concept("first", "First", "maths", "topic", position=1),
+        Concept(
+            "second", "Second", "maths", "topic", prerequisites=("first",), position=2
+        ),
+        Concept("third", "Third", "maths", "topic", position=3),
+    ]
+    interactions = [
+        make_interaction("first", True, difficulty=0.9, timestamp=1761000000 + i)
+        for i in range(6)
+    ]
+
+    result = recommend_next_concept(
+        interactions,
+        "student_001",
+        ["first", "second", "third"],
+        concept_records=concepts,
+    )
+
+    assert result["recommended_concept"] == "third"
+
+
+def test_reason_does_not_claim_no_attempts_when_the_learner_has_history():
+    interactions = [make_interaction("fractions", True)]
+
+    result = recommend_next_concept(
+        interactions,
+        "student_001",
+        ["fractions", "geometry"],
+        available_concepts=["geometry"],
+    )
+
+    assert result["recommended_concept"] == "geometry"
+    assert "No recorded attempts" not in result["reason"]
+    assert "no new questions" in result["reason"]
+
+
+def test_reason_for_a_new_learner_mentions_no_attempts():
+    result = recommend_next_concept([], "student_001", ["fractions"])
+
+    assert result["reason"].startswith("No recorded attempts.")

@@ -18,7 +18,7 @@ demo; see ``curricula/README.md``.
 
 import argparse
 from contextlib import closing
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 from .catalogue import ConceptCatalogue
@@ -493,12 +493,24 @@ def seed_institution(
             for item in curriculum.subjects:
                 SubjectRepository(database).add(item, connection=connection)
 
-            for item in curriculum.topics:
-                TopicRepository(database).add(item, connection=connection)
+            # Topics and concepts keep the curriculum's teaching order
+            # (bundle, then topic file, then file order), counted from 1.
+            for position, item in enumerate(curriculum.topics, start=1):
+                TopicRepository(database).add(
+                    replace(item, position=position), connection=connection
+                )
+
+            positions = {
+                concept.concept_id: position
+                for position, concept in enumerate(curriculum.concepts, start=1)
+            }
 
             # Insert concepts in prerequisite order so foreign keys hold.
             for item in _prerequisite_order(curriculum.concepts):
-                ConceptRepository(database).add(item, connection=connection)
+                ConceptRepository(database).add(
+                    replace(item, position=positions[item.concept_id]),
+                    connection=connection,
+                )
 
             for item in curriculum.content:
                 LearningContentRepository(database).add(item, connection=connection)
