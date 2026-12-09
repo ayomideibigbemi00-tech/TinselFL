@@ -7,14 +7,35 @@ Primary school is out of scope for now and can be added later if needed.
 
 A bundle is one subject for one class, such as `nerdc/jss1-mathematics`. Every
 bundle uses the format in [README.md](README.md) and passes the same validator.
-Bundles are built in batches, each delivered as one pull request.
+Bundles are built one subject at a time, through every class from JSS1 to SSS3,
+so prerequisites can link across classes. Each class (or pair of classes) is
+delivered as one pull request with its own `COVERAGE.md`.
+
+## Build order (agreed with E, 9 December 2026)
+
+1. Mathematics: JSS1, JSS2, JSS3, then General Mathematics SSS1, SSS2, SSS3.
+2. English: English Studies JSS1–JSS3, then English Language SSS1–SSS3.
+3. Sciences: Intermediate Science JSS1–JSS3, then Biology, Chemistry and
+   Physics SSS1–SSS3.
+4. Further Mathematics SSS1–SSS3.
+5. Civic and social subjects: Social and Citizenship Studies and Nigerian
+   History (JSS), Citizenship and Heritage Studies (SSS), Government.
+6. Digital Technologies JSS1–SSS3.
+7. Business subjects: Business Studies (JSS), then Economics, Accounting,
+   Commerce and Marketing (SSS).
+8. The other SSS electives: Agriculture, Geography, Health Education, Physical
+   Education (theory), Foods and Nutrition, Home Management.
+9. Physical and Health Education (JSS, theory).
+10. Deferred subjects, once what they need exists.
+
+The order can change if learner demand points elsewhere.
 
 Status key:
 
 - **Draft**: in the repository, AI-drafted, awaiting review by a subject teacher.
 - **Reviewed**: a qualified teacher has reviewed it, and `status` is set to
   `reviewed`.
-- **Planned**: will be built through the standard pipeline, in the batch shown.
+- **Planned**: will be built through the standard pipeline, at the step shown in the build order.
 - **Deferred**: will be built, but needs something we do not have yet, named in
   the "Needs" column. Deferred does not mean dropped.
 
@@ -32,14 +53,14 @@ curriculum in 2028.
 
 | Subject | JSS1 | JSS2 | JSS3 | Needs |
 | --- | --- | --- | --- | --- |
-| Mathematics | Draft (coverage: [COVERAGE.md](nerdc/jss1-mathematics/COVERAGE.md)) | Planned, batch 4 | Planned, batch 6 | |
-| English Studies | Planned, batch 2 | Planned, batch 4 | Planned, batch 6 | Writing and composition skills are deferred until a review feature exists |
-| Intermediate Science | Planned, batch 2 | Planned, batch 4 | Planned, batch 6 | |
-| Social and Citizenship Studies | Planned, batch 3 | Planned, batch 5 | Planned, batch 7 | |
-| Nigerian History | Planned, batch 3 | Planned, batch 5 | Planned, batch 7 | |
-| Digital Technologies | Planned, batch 3 | Planned, batch 5 | Planned, batch 7 | |
-| Business Studies | Planned, batch 3 | Planned, batch 5 | Planned, batch 7 | |
-| Physical and Health Education | Planned, batch 3 (theory) | Planned, batch 5 (theory) | Planned, batch 7 (theory) | Practical skills deferred |
+| Mathematics | Draft (coverage: [COVERAGE.md](nerdc/jss1-mathematics/COVERAGE.md)) | Planned, step 1 | Planned, step 1 | |
+| English Studies | Planned, step 2 | Planned, step 2 | Planned, step 2 | Writing and composition skills are deferred until a review feature exists |
+| Intermediate Science | Planned, step 3 | Planned, step 3 | Planned, step 3 | |
+| Social and Citizenship Studies | Planned, step 5 | Planned, step 5 | Planned, step 5 | |
+| Nigerian History | Planned, step 5 | Planned, step 5 | Planned, step 5 | |
+| Digital Technologies | Planned, step 6 | Planned, step 6 | Planned, step 6 | |
+| Business Studies | Planned, step 7 | Planned, step 7 | Planned, step 7 | |
+| Physical and Health Education | Planned, step 9 (theory) | Planned, step 9 (theory) | Planned, step 9 (theory) | Practical skills deferred |
 | Cultural and Creative Arts | Deferred | Deferred | Deferred | Teacher review of creative work |
 | Nigerian language: Hausa | Deferred | Deferred | Deferred | Native-speaker authors and reviewers |
 | Nigerian language: Igbo | Deferred | Deferred | Deferred | Native-speaker authors and reviewers |
@@ -61,29 +82,29 @@ The core compulsory subjects come first, then the electives.
 
 | Subject | Group | SSS1 | SSS2 | SSS3 | Needs |
 | --- | --- | --- | --- | --- | --- |
-| General Mathematics | Core | Planned, batch 8 | Planned, batch 10 | Planned, batch 12 | |
-| English Language | Core | Planned, batch 8 | Planned, batch 10 | Planned, batch 12 | Essay writing deferred |
-| Citizenship and Heritage Studies | Core | Planned, batch 8 | Planned, batch 10 | Planned, batch 12 | |
-| Digital Technologies | Core | Planned, batch 8 | Planned, batch 10 | Planned, batch 12 | |
+| General Mathematics | Core | Planned, step 1 | Planned, step 1 | Planned, step 1 | |
+| English Language | Core | Planned, step 2 | Planned, step 2 | Planned, step 2 | Essay writing deferred |
+| Citizenship and Heritage Studies | Core | Planned, step 5 | Planned, step 5 | Planned, step 5 | |
+| Digital Technologies | Core | Planned, step 6 | Planned, step 6 | Planned, step 6 | |
 | Trade subject (one of six) | Core | Deferred | Deferred | Deferred | Practical assessment |
-| Biology | Science | Planned, batch 9 | Planned, batch 11 | Planned, batch 13 | Diagrams in content |
-| Chemistry | Science | Planned, batch 9 | Planned, batch 11 | Planned, batch 13 | |
-| Physics | Science | Planned, batch 9 | Planned, batch 11 | Planned, batch 13 | Diagrams in content |
-| Further Mathematics | Science | Planned, batch 9 | Planned, batch 11 | Planned, batch 13 | |
-| Agriculture | Science | Planned, batch 9 | Planned, batch 11 | Planned, batch 13 | |
-| Geography | Science | Planned, batch 9 | Planned, batch 11 | Planned, batch 13 | Maps in content |
-| Physical Education | Science | Planned, batch 9 (theory) | Planned, batch 11 (theory) | Planned, batch 13 (theory) | Practical skills deferred |
-| Health Education | Science | Planned, batch 9 | Planned, batch 11 | Planned, batch 13 | |
-| Foods and Nutrition | Science | Planned, batch 9 | Planned, batch 11 | Planned, batch 13 | |
+| Biology | Science | Planned, step 3 | Planned, step 3 | Planned, step 3 | Diagrams in content |
+| Chemistry | Science | Planned, step 3 | Planned, step 3 | Planned, step 3 | |
+| Physics | Science | Planned, step 3 | Planned, step 3 | Planned, step 3 | Diagrams in content |
+| Further Mathematics | Science | Planned, step 4 | Planned, step 4 | Planned, step 4 | |
+| Agriculture | Science | Planned, step 8 | Planned, step 8 | Planned, step 8 | |
+| Geography | Science | Planned, step 8 | Planned, step 8 | Planned, step 8 | Maps in content |
+| Physical Education | Science | Planned, step 8 (theory) | Planned, step 8 (theory) | Planned, step 8 (theory) | Practical skills deferred |
+| Health Education | Science | Planned, step 8 | Planned, step 8 | Planned, step 8 | |
+| Foods and Nutrition | Science | Planned, step 8 | Planned, step 8 | Planned, step 8 | |
 | Technical Drawing | Science | Deferred | Deferred | Deferred | Review of drawings |
-| Economics | Business | Planned, batch 9 | Planned, batch 11 | Planned, batch 13 | |
-| Accounting | Business | Planned, batch 9 | Planned, batch 11 | Planned, batch 13 | |
-| Commerce | Business | Planned, batch 9 | Planned, batch 11 | Planned, batch 13 | |
-| Marketing | Business | Planned, batch 9 | Planned, batch 11 | Planned, batch 13 | |
-| Government | Humanities | Planned, batch 9 | Planned, batch 11 | Planned, batch 13 | |
-| Nigerian History | Humanities | Planned, batch 9 | Planned, batch 11 | Planned, batch 13 | |
+| Economics | Business | Planned, step 7 | Planned, step 7 | Planned, step 7 | |
+| Accounting | Business | Planned, step 7 | Planned, step 7 | Planned, step 7 | |
+| Commerce | Business | Planned, step 7 | Planned, step 7 | Planned, step 7 | |
+| Marketing | Business | Planned, step 7 | Planned, step 7 | Planned, step 7 | |
+| Government | Humanities | Planned, step 5 | Planned, step 5 | Planned, step 5 | |
+| Nigerian History | Humanities | Planned, step 5 | Planned, step 5 | Planned, step 5 | |
 | Literature in English | Humanities | Deferred | Deferred | Deferred | Licensing for set texts; essay marking |
-| Home Management | Humanities | Planned, batch 9 | Planned, batch 11 | Planned, batch 13 | |
+| Home Management | Humanities | Planned, step 8 | Planned, step 8 | Planned, step 8 | |
 | Catering Craft | Humanities | Deferred | Deferred | Deferred | Practical assessment |
 | Visual Arts | Humanities | Deferred | Deferred | Deferred | Teacher review of creative work |
 | Music | Humanities | Deferred | Deferred | Deferred | Audio content; teacher review |
@@ -103,5 +124,4 @@ The core compulsory subjects come first, then the electives.
    maps and music need them. The current model holds text only.
 3. **Qualified authors or reviewers** for languages and religious studies.
 
-Batch numbers show the order, not dates. Batches can be reordered if learner
-demand points elsewhere.
+Step numbers refer to the build order above. They show order, not dates.

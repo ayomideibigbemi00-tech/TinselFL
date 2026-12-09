@@ -60,51 +60,164 @@ class AnswerCheck:
 
 @dataclass(frozen=True)
 class LoadedCurriculum:
-    """A curriculum bundle read from disk, with its metadata and answer checks."""
+    """One or more curriculum bundles read from disk and merged.
+
+    ``metadata`` describes the bundle that was asked for; ``bundles`` lists
+    every bundle that was loaded, required bundles first.
+    """
 
     metadata: CurriculumMetadata
     curriculum: Curriculum
     answer_checks: tuple[AnswerCheck, ...]
     concept_alignment: dict[str, str]
+    bundles: tuple[CurriculumMetadata, ...] = ()
+
+
+@dataclass
+class _Bundle:
+    directory: Path
+    metadata: CurriculumMetadata
+    requires: tuple[str, ...]
+    fields: list[AcademicField]
+    subjects: list[Subject]
+    topics: list[Topic]
+    concepts: list[Concept]
+    content: list[LearningContent]
+    questions: list[Question]
+    checks: list[AnswerCheck]
+    alignment: dict[str, str]
 
 
 def load_curriculum(directory: Path) -> LoadedCurriculum:
-    """Read, build and validate the curriculum in ``directory``.
+    """Read, build and validate the curriculum bundle in ``directory``.
+
+    A bundle may name other bundles it builds on in ``requires`` (directory
+    names beside it, such as ``"jss1-mathematics"``). Those are loaded first,
+    recursively, and merged in, so prerequisites can point across classes.
 
     Raises ``CurriculumFileError`` for malformed files, duplicate IDs, unknown
-    references or failed answer checks, and ``ValueError`` from
-    ``validate_curriculum`` for unknown or circular prerequisites and concepts
-    without a lesson, worked example or question.
+    references, circular ``requires`` or failed answer checks, and
+    ``ValueError`` from ``validate_curriculum`` for unknown or circular
+    prerequisites and concepts without a lesson, worked example or question.
     """
 
-    directory = Path(directory)
+    return load_curricula([directory])
+
+
+def load_curricula(directories: Iterable[Path]) -> LoadedCurriculum:
+    """Load several bundles (and everything they require) as one curriculum."""
+
+    ordered: list[_Bundle] = []
+    loaded: dict[Path, _Bundle] = {}
+    active: list[Path] = []
+
+    def visit(directory: Path) -> None:
+        directory = Path(directory).resolve()
+
+        if directory in loaded:
+            return
+
+        if directory in active:
+            chain = " -> ".join(path.name for path in [*active, directory])
+            raise CurriculumFileError(f"Circular bundle requirement: {chain}")
+
+        active.append(directory)
+        bundle = _read_bundle(directory)
+
+        for name in bundle.requires:
+            visit(directory.parent / name)
+
+        active.pop()
+        loaded[directory] = bundle
+        ordered.append(bundle)
+
+    requested = [Path(directory).resolve() for directory in directories]
+
+    if not requested:
+        raise CurriculumFileError("No curriculum directories given")
+
+    for directory in requested:
+        visit(directory)
+
+    fields: dict[str, AcademicField] = {}
+
+    for bundle in ordered:
+        for item in bundle.fields:
+            existing = fields.get(item.field_id)
+
+            if existing is not None and existing != item:
+                raise CurriculumFileError(
+                    f"Field {item.field_id} is defined differently in "
+                    f"{bundle.directory.name}"
+                )
+
+            fields[item.field_id] = item
+
+    curriculum = Curriculum(
+        fields=tuple(fields.values()),
+        subjects=tuple(item for b in ordered for item in b.subjects),
+        topics=tuple(item for b in ordered for item in b.topics),
+        concepts=tuple(item for b in ordered for item in b.concepts),
+        content=tuple(item for b in ordered for item in b.content),
+        questions=tuple(item for b in ordered for item in b.questions),
+    )
+    checks = tuple(item for b in ordered for item in b.checks)
+    alignment = {key: value for b in ordered for key, value in b.alignment.items()}
+
+    _check_references(curriculum)
+    validate_curriculum(curriculum)
+    verify_answer_checks(checks)
+
+    return LoadedCurriculum(
+        metadata=loaded[requested[0]].metadata,
+        curriculum=curriculum,
+        answer_checks=checks,
+        concept_alignment=alignment,
+        bundles=tuple(bundle.metadata for bundle in ordered),
+    )
+
+
+def _read_bundle(directory: Path) -> _Bundle:
     root = _read_toml(directory / CURRICULUM_FILE)
-
     metadata = _metadata(root, directory / CURRICULUM_FILE)
-    fields = tuple(
-        AcademicField(
-            field_id=_text(item, "id", CURRICULUM_FILE),
-            name=_text(item, "name", CURRICULUM_FILE),
-            description=item.get("description", ""),
-        )
-        for item in _tables(root, "fields", CURRICULUM_FILE)
-    )
-    subjects = tuple(
-        Subject(
-            subject_id=_text(item, "id", CURRICULUM_FILE),
-            name=_text(item, "name", CURRICULUM_FILE),
-            field_id=_text(item, "field", CURRICULUM_FILE),
-            description=item.get("description", ""),
-        )
-        for item in _tables(root, "subjects", CURRICULUM_FILE)
-    )
+    requires = root["curriculum"].get("requires", [])
 
-    topics: list[Topic] = []
-    concepts: list[Concept] = []
-    content: list[LearningContent] = []
-    questions: list[Question] = []
-    checks: list[AnswerCheck] = []
-    alignment: dict[str, str] = {}
+    if not isinstance(requires, list) or not all(
+        isinstance(item, str) and item.strip() for item in requires
+    ):
+        raise CurriculumFileError(
+            f"{directory.name}/{CURRICULUM_FILE}: requires must be a list of "
+            "bundle directory names"
+        )
+
+    bundle = _Bundle(
+        directory=directory,
+        metadata=metadata,
+        requires=tuple(requires),
+        fields=[
+            AcademicField(
+                field_id=_text(item, "id", CURRICULUM_FILE),
+                name=_text(item, "name", CURRICULUM_FILE),
+                description=item.get("description", ""),
+            )
+            for item in _tables(root, "fields", CURRICULUM_FILE)
+        ],
+        subjects=[
+            Subject(
+                subject_id=_text(item, "id", CURRICULUM_FILE),
+                name=_text(item, "name", CURRICULUM_FILE),
+                field_id=_text(item, "field", CURRICULUM_FILE),
+                description=item.get("description", ""),
+            )
+            for item in _tables(root, "subjects", CURRICULUM_FILE)
+        ],
+        topics=[],
+        concepts=[],
+        content=[],
+        questions=[],
+        checks=[],
+        alignment={},
+    )
 
     topic_files = sorted((directory / TOPICS_DIRECTORY).glob("*.toml"))
 
@@ -114,33 +227,15 @@ def load_curriculum(directory: Path) -> LoadedCurriculum:
     for path in topic_files:
         _load_topic_file(
             path,
-            topics=topics,
-            concepts=concepts,
-            content=content,
-            questions=questions,
-            checks=checks,
-            alignment=alignment,
+            topics=bundle.topics,
+            concepts=bundle.concepts,
+            content=bundle.content,
+            questions=bundle.questions,
+            checks=bundle.checks,
+            alignment=bundle.alignment,
         )
 
-    curriculum = Curriculum(
-        fields=fields,
-        subjects=subjects,
-        topics=tuple(topics),
-        concepts=tuple(concepts),
-        content=tuple(content),
-        questions=tuple(questions),
-    )
-
-    _check_references(curriculum)
-    validate_curriculum(curriculum)
-    verify_answer_checks(checks)
-
-    return LoadedCurriculum(
-        metadata=metadata,
-        curriculum=curriculum,
-        answer_checks=tuple(checks),
-        concept_alignment=alignment,
-    )
+    return bundle
 
 
 def _load_topic_file(

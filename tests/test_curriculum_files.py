@@ -327,3 +327,129 @@ def test_rejects_repeated_multiple_choice_options(tmp_path: Path) -> None:
 
     with pytest.raises(CurriculumFileError, match="repeats an option"):
         load_curriculum(directory)
+
+
+# --- Bundles that build on other bundles ----------------------------------------
+
+
+def write_bundle(
+    directory: Path,
+    bundle_id: str,
+    subject: str,
+    concepts: str,
+    requires: tuple[str, ...] = (),
+    field_name: str = "Mathematics",
+) -> Path:
+    required = ", ".join(f'"{item}"' for item in requires)
+    root = f"""
+[curriculum]
+id = "{bundle_id}"
+name = "{bundle_id}"
+status = "draft"
+requires = [{required}]
+
+[[fields]]
+id = "mathematics"
+name = "{field_name}"
+
+[[subjects]]
+id = "{subject}"
+name = "{subject}"
+field = "mathematics"
+"""
+    (directory / "topics").mkdir(parents=True)
+    (directory / "curriculum.toml").write_text(root, encoding="utf-8")
+    (directory / "topics" / "01-topic.toml").write_text(
+        f'[topic]\nid = "{subject}_topic"\nname = "Topic"\nsubject = "{subject}"\n'
+        f'alignment = "Test theme"\n{concepts}',
+        encoding="utf-8",
+    )
+    return directory
+
+
+def test_a_bundle_loads_the_bundles_it_requires(tmp_path: Path) -> None:
+    write_bundle(tmp_path / "one", "one", "maths_1", concept_block("a"))
+    two = write_bundle(
+        tmp_path / "two",
+        "two",
+        "maths_2",
+        concept_block("b", ("a",)),
+        requires=("one",),
+    )
+
+    loaded = load_curriculum(two)
+
+    assert loaded.metadata.curriculum_id == "two"
+    assert [b.curriculum_id for b in loaded.bundles] == ["one", "two"]
+    assert [c.concept_id for c in loaded.curriculum.concepts] == ["a", "b"]
+    assert [f.field_id for f in loaded.curriculum.fields] == ["mathematics"]
+
+
+def test_a_cross_bundle_prerequisite_needs_the_requirement(tmp_path: Path) -> None:
+    write_bundle(tmp_path / "one", "one", "maths_1", concept_block("a"))
+    two = write_bundle(tmp_path / "two", "two", "maths_2", concept_block("b", ("a",)))
+
+    with pytest.raises(ValueError, match="Unknown prerequisite 'a'"):
+        load_curriculum(two)
+
+
+def test_a_missing_required_bundle_is_reported(tmp_path: Path) -> None:
+    two = write_bundle(
+        tmp_path / "two",
+        "two",
+        "maths_2",
+        concept_block("b"),
+        requires=("nowhere",),
+    )
+
+    with pytest.raises(CurriculumFileError, match="Missing curriculum file"):
+        load_curriculum(two)
+
+
+def test_circular_bundle_requirements_are_rejected(tmp_path: Path) -> None:
+    write_bundle(
+        tmp_path / "one", "one", "maths_1", concept_block("a"), requires=("two",)
+    )
+    two = write_bundle(
+        tmp_path / "two", "two", "maths_2", concept_block("b"), requires=("one",)
+    )
+
+    with pytest.raises(CurriculumFileError, match="Circular bundle requirement"):
+        load_curriculum(two)
+
+
+def test_a_field_defined_differently_in_two_bundles_is_rejected(
+    tmp_path: Path,
+) -> None:
+    write_bundle(tmp_path / "one", "one", "maths_1", concept_block("a"))
+    two = write_bundle(
+        tmp_path / "two",
+        "two",
+        "maths_2",
+        concept_block("b"),
+        requires=("one",),
+        field_name="Maths",
+    )
+
+    with pytest.raises(CurriculumFileError, match="defined differently"):
+        load_curriculum(two)
+
+
+def test_seed_command_accepts_several_bundles(tmp_path: Path) -> None:
+    one = write_bundle(tmp_path / "one", "one", "maths_1", concept_block("a"))
+    other = write_bundle(tmp_path / "other", "other", "english", concept_block("e"))
+
+    exit_code = main(
+        [
+            "--institution",
+            "school_test",
+            "--database-directory",
+            str(tmp_path / "institutions"),
+            "--curriculum",
+            str(one),
+            "--curriculum",
+            str(other),
+        ]
+    )
+
+    assert exit_code == 0
