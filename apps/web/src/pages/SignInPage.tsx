@@ -11,7 +11,7 @@ export function SignInPage() {
     <div className="signin">
       <section className="signin-hero">
         <img src={lockup} alt="Tinsel Edu" height={40} />
-        <h1>Learn what you're ready for.</h1>
+        <h1>For the acquisition of infinite knowledge</h1>
         <p>Tinsel finds your gaps and shows you what to learn next.</p>
       </section>
       <section className="signin-panel">
