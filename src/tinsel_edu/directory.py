@@ -35,6 +35,8 @@ TEACHER = "teacher"
 SCHOOL_ADMIN = "school_admin"
 ROLES = (STUDENT, TEACHER, SCHOOL_ADMIN)
 
+MAX_NAME_LENGTH = 80
+
 # Codes avoid characters that are easy to misread (0/O, 1/I/L).
 _CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"
 
@@ -306,12 +308,15 @@ class Directory:
         if not provider.strip() or not subject.strip():
             raise DirectoryError("provider and subject cannot be empty")
 
+        # Names from the login provider are tidied and capped, never rejected,
+        # so an unusual name can't stop someone signing in.
+        display_name = " ".join(display_name.split())[:MAX_NAME_LENGTH]
         existing = self._account_by_subject(provider, subject)
 
         if existing is not None:
             # Fill a missing name from the login provider, but never overwrite
             # a name the learner chose in Tinsel.
-            if not existing.display_name and display_name.strip():
+            if not existing.display_name and display_name:
                 return self.set_display_name(existing.account_id, display_name)
 
             return existing
@@ -358,7 +363,7 @@ class Directory:
         if not name:
             raise DirectoryError("Name cannot be empty")
 
-        if len(name) > 80:
+        if len(name) > MAX_NAME_LENGTH:
             raise DirectoryError("Name is too long")
 
         self.get_account(account_id)
