@@ -17,6 +17,7 @@ from contextlib import closing
 from dataclasses import dataclass
 from pathlib import Path
 
+from .class_levels import validate_class_level
 from .database import Database
 
 INDEPENDENT_INSTITUTION_ID = "tinsel_independent"
@@ -70,6 +71,32 @@ class Membership:
     institution_id: str
     role: str
     status: str
+    # The student's class (CLASS_LEVELS) and a change waiting for a teacher.
+    # Both are "" when unset. Independent learners never have a request: their
+    # choice applies at once.
+    class_level: str = ""
+    requested_class_level: str = ""
+
+    @property
+    def effective_class_level(self) -> str:
+        """The class to teach at: a confirmed class, else the one requested.
+
+        A school student who is waiting for their teacher to confirm a class is
+        taught at the class they asked for, so they are never held back.
+        """
+
+        return self.class_level or self.requested_class_level
+
+
+@dataclass(frozen=True, slots=True)
+class StudentRecord:
+    """A school's view of one student: who, membership state, class."""
+
+    membership_id: str
+    display_name: str
+    status: str
+    class_level: str
+    requested_class_level: str
 
 
 @dataclass(frozen=True, slots=True)
@@ -112,6 +139,8 @@ CREATE TABLE IF NOT EXISTS memberships (
     status TEXT NOT NULL CHECK (status IN ('pending', 'active', 'rejected')),
     created_at INTEGER NOT NULL,
     decided_by TEXT REFERENCES accounts(account_id),
+    class_level TEXT NOT NULL DEFAULT '',
+    requested_class_level TEXT NOT NULL DEFAULT '',
 
     UNIQUE (account_id, institution_id, role)
 );
@@ -155,6 +184,7 @@ class Directory:
 
         with closing(self.connect()) as connection, connection:
             connection.executescript(SCHEMA)
+            _add_missing_columns(connection)
             connection.execute(
                 """
                 INSERT OR IGNORE INTO institutions
@@ -404,7 +434,7 @@ class Directory:
     def memberships(self, account_id: str) -> list[Membership]:
         with closing(self.connect()) as connection:
             rows = connection.execute(
-                "SELECT membership_id, account_id, institution_id, role, status "
+                f"SELECT {_MEMBERSHIP_COLUMNS} "
                 "FROM memberships WHERE account_id = ? ORDER BY created_at, role",
                 (account_id,),
             ).fetchall()
@@ -473,20 +503,36 @@ class Directory:
 
         return self.get_membership(membership_id)
 
-    def request_to_join(self, account_id: str, institution_id: str) -> Membership:
-        """Ask to join an active school as a student; a teacher or admin decides."""
+    def request_to_join(
+        self,
+        account_id: str,
+        institution_id: str,
+        class_level: str = "",
+    ) -> Membership:
+        """Ask to join an active school as a student; a teacher or admin decides.
 
+        ``class_level`` is the class the student says they are in. It waits
+        for the same teacher decision as the request itself.
+        """
+
+        validate_class_level(class_level, allow_empty=True)
         institution = self.get_institution(institution_id)
 
         if institution.kind != SCHOOL or institution.status != ACTIVE:
             raise DirectoryError("You can only join an active school")
 
-        return self.add_member(account_id, institution_id, STUDENT, PENDING)
+        membership = self.add_member(account_id, institution_id, STUDENT, PENDING)
+
+        if not class_level:
+            return membership
+
+        self._set_classes(membership.membership_id, "", class_level)
+        return self.get_membership(membership.membership_id)
 
     def pending_requests(self, institution_id: str) -> list[Membership]:
         with closing(self.connect()) as connection:
             rows = connection.execute(
-                "SELECT membership_id, account_id, institution_id, role, status "
+                f"SELECT {_MEMBERSHIP_COLUMNS} "
                 "FROM memberships WHERE institution_id = ? AND status = 'pending' "
                 "ORDER BY created_at",
                 (institution_id,),
@@ -521,7 +567,133 @@ class Directory:
                 (ACTIVE if approve else REJECTED, decided_by, membership_id),
             )
 
+            # Approving a student also confirms the class they asked for, since
+            # the teacher saw it on the same request.
+            if approve and membership.requested_class_level:
+                connection.execute(
+                    "UPDATE memberships SET class_level = requested_class_level, "
+                    "requested_class_level = '' WHERE membership_id = ?",
+                    (membership_id,),
+                )
+
         return self.get_membership(membership_id)
+
+    # Classes
+
+    def choose_class(
+        self,
+        account_id: str,
+        membership_id: str,
+        class_level: str,
+    ) -> Membership:
+        """A student chooses their own class.
+
+        In Tinsel Independent the class applies at once. In a school it becomes
+        a request that a teacher or school admin confirms; choosing the class
+        already confirmed withdraws any request.
+        """
+
+        validate_class_level(class_level)
+        membership = self.get_membership(membership_id)
+
+        if membership.account_id != account_id:
+            # Do not reveal whether another account's membership exists.
+            raise KeyError(f"Unknown membership: {membership_id}")
+
+        if membership.role != STUDENT:
+            raise DirectoryError("Only students choose a class")
+
+        if membership.status == REJECTED:
+            raise DirectoryError("This membership was declined")
+
+        kind = self.get_institution(membership.institution_id).kind
+
+        if kind == INDEPENDENT or class_level == membership.class_level:
+            self._set_classes(membership_id, class_level, "")
+        else:
+            self._set_classes(membership_id, membership.class_level, class_level)
+
+        return self.get_membership(membership_id)
+
+    def decide_class_request(
+        self,
+        membership_id: str,
+        approve: bool,
+        decided_by: str,
+    ) -> Membership:
+        """Confirm or decline a student's requested class."""
+
+        membership = self.get_membership(membership_id)
+
+        if not self.can_manage(decided_by, membership.institution_id):
+            raise PermissionError("Not allowed to decide classes for this school")
+
+        if not membership.requested_class_level:
+            raise DirectoryError("There is no class change waiting for a decision")
+
+        if approve:
+            self._set_classes(membership_id, membership.requested_class_level, "")
+        else:
+            self._set_classes(membership_id, membership.class_level, "")
+
+        return self.get_membership(membership_id)
+
+    def assign_class(
+        self,
+        membership_id: str,
+        class_level: str,
+        assigned_by: str,
+    ) -> Membership:
+        """A teacher or school admin sets a student's class directly.
+
+        This also settles any class change the student had requested.
+        """
+
+        validate_class_level(class_level)
+        membership = self.get_membership(membership_id)
+
+        if not self.can_manage(assigned_by, membership.institution_id):
+            raise PermissionError("Not allowed to set classes for this school")
+
+        if membership.role != STUDENT or membership.status == REJECTED:
+            raise DirectoryError("Only current students have a class")
+
+        self._set_classes(membership_id, class_level, "")
+        return self.get_membership(membership_id)
+
+    def students(self, institution_id: str) -> list[StudentRecord]:
+        """Current and waiting students of an institution, by name."""
+
+        self.get_institution(institution_id)
+
+        with closing(self.connect()) as connection:
+            rows = connection.execute(
+                """
+                SELECT m.membership_id, a.display_name, m.status,
+                       m.class_level, m.requested_class_level
+                FROM memberships m
+                JOIN accounts a ON a.account_id = m.account_id
+                WHERE m.institution_id = ? AND m.role = 'student'
+                  AND m.status IN ('pending', 'active')
+                ORDER BY a.display_name COLLATE NOCASE, m.membership_id
+                """,
+                (institution_id,),
+            ).fetchall()
+
+        return [StudentRecord(**dict(row)) for row in rows]
+
+    def _set_classes(
+        self,
+        membership_id: str,
+        class_level: str,
+        requested_class_level: str,
+    ) -> None:
+        with closing(self.connect()) as connection, connection:
+            connection.execute(
+                "UPDATE memberships SET class_level = ?, requested_class_level = ? "
+                "WHERE membership_id = ?",
+                (class_level, requested_class_level, membership_id),
+            )
 
     # Invite codes
 
@@ -681,7 +853,7 @@ class Directory:
     def get_membership(self, membership_id: str) -> Membership:
         with closing(self.connect()) as connection:
             row = connection.execute(
-                "SELECT membership_id, account_id, institution_id, role, status "
+                f"SELECT {_MEMBERSHIP_COLUMNS} "
                 "FROM memberships WHERE membership_id = ?",
                 (membership_id,),
             ).fetchone()
@@ -703,6 +875,33 @@ class Directory:
             raise KeyError(f"Unknown invite code: {code}")
 
         return InviteCode(**dict(row))
+
+
+_MEMBERSHIP_COLUMNS = (
+    "membership_id, account_id, institution_id, role, status, "
+    "class_level, requested_class_level"
+)
+
+# Columns added after the first release, for directories created earlier.
+_LATER_COLUMNS = {
+    "memberships": {
+        "class_level": "TEXT NOT NULL DEFAULT ''",
+        "requested_class_level": "TEXT NOT NULL DEFAULT ''",
+    },
+}
+
+
+def _add_missing_columns(connection: sqlite3.Connection) -> None:
+    for table, columns in _LATER_COLUMNS.items():
+        existing = {
+            row["name"] for row in connection.execute(f"PRAGMA table_info({table})")
+        }
+
+        for name, definition in columns.items():
+            if name not in existing:
+                connection.execute(
+                    f"ALTER TABLE {table} ADD COLUMN {name} {definition}"
+                )
 
 
 def _account(row: sqlite3.Row) -> Account:

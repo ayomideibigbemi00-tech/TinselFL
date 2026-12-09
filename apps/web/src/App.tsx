@@ -1,6 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router";
 
 import { Header } from "./components/Header";
+import { ClassesPage } from "./pages/ClassesPage";
 import { ConceptPage } from "./pages/ConceptPage";
 import { DashboardPage } from "./pages/DashboardPage";
 import { LearnPage } from "./pages/LearnPage";
@@ -19,6 +20,7 @@ export function AppRoutes() {
         <Route path="/learn" element={<LearnPage />} />
         <Route path="/concepts/:conceptId" element={<ConceptPage />} />
         <Route path="/school" element={<SchoolPage />} />
+        <Route path="/classes" element={<ClassesPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </>

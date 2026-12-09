@@ -178,6 +178,29 @@ informative. Defaults: `prior_strength = 2.0`, `prior_mean = 0.5`.
 When nothing qualifies, `NoEligibleConceptError` reports the unmet
 prerequisites. An invalid concept is never returned.
 
+**Classes** (`class_levels.py`). A learner chooses their class (JSS1 to SS3);
+subjects record the class they are taught in. With a class, recommendations
+start there instead of at JSS1, and the thresholds above are unchanged:
+
+- The pool is the learner's class, plus earlier-class concepts they have
+  practised, plus the direct prerequisites of any concept they are struggling
+  with (at least 3 answers and mastery below 0.40).
+- An earlier-class prerequisite the learner has never attempted is *presumed*
+  met (`presumed_mastered` in `recommend_next_concept`), and not counted when
+  ordering by prerequisite count. Once attempted, its real mastery counts.
+  Prerequisites in the learner's own class are never presumed.
+- Struggling withdraws the presumption for that concept's earlier-class
+  prerequisites, so the learner is sent back one step at a time.
+- Without a class, or when the class has no concepts in this institution, the
+  whole curriculum is used exactly as before. If every question in the class's
+  scope is answered, the whole curriculum is used, still presuming earlier
+  classes.
+
+In Tinsel Independent a chosen class applies at once. In a school it is a
+request (`requested_class_level`) that a teacher or school admin confirms or
+declines; approving a join request confirms the class sent with it. Until then
+the learner is taught at the class they asked for.
+
 **Adaptive questions** (`adaptive.py`): the target difficulty moves by +0.10
 (accuracy of at least 80%) or -0.10 (at most 40%) over the last 5 attempts on the
 concept, once there are at least 3, clamped to 0.1-0.9. The unanswered question

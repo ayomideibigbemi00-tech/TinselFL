@@ -9,7 +9,10 @@ export const BAND_LABEL: Record<Band, string> = {
   not_started: "Not started",
 };
 
-/** Prerequisites the learner has not mastered yet. */
+/**
+ * Prerequisites the learner has not mastered yet. Earlier-class concepts the
+ * learner hasn't tried are presumed known (their class says so) and left out.
+ */
 export function unmetPrerequisites(
   concept: ConceptMastery,
   all: ConceptMastery[],
@@ -18,5 +21,8 @@ export function unmetPrerequisites(
 
   return concept.prerequisites
     .map((id) => byId.get(id))
-    .filter((item): item is ConceptMastery => !!item && item.band !== "mastered");
+    .filter(
+      (item): item is ConceptMastery =>
+        !!item && item.band !== "mastered" && !item.presumed,
+    );
 }

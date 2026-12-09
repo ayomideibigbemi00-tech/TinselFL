@@ -22,6 +22,7 @@ from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
+from .class_levels import CLASS_LEVELS
 from .concepts import Concept
 from .content import LESSON, WORKED_EXAMPLE, LearningContent
 from .curriculum import AcademicField, Subject, Topic
@@ -229,6 +230,7 @@ def _read_bundle(directory: Path) -> _Bundle:
                 name=_text(item, "name", CURRICULUM_FILE),
                 field_id=_text(item, "field", CURRICULUM_FILE),
                 description=item.get("description", ""),
+                class_level=_class_level(item, directory.name),
             )
             for item in _tables(root, "subjects", CURRICULUM_FILE)
         ],
@@ -661,6 +663,20 @@ def _tables(data: dict[str, Any], key: str, where: str) -> list[dict[str, Any]]:
 
     if not isinstance(value, list) or not all(isinstance(v, dict) for v in value):
         raise CurriculumFileError(f"{where}: {key} must be an array of tables")
+
+    return value
+
+
+def _class_level(subject: dict[str, Any], bundle_name: str) -> str:
+    """Read a subject's optional ``class_level`` (jss1 to ss3)."""
+
+    value = subject.get("class_level", "")
+
+    if value != "" and value not in CLASS_LEVELS:
+        raise CurriculumFileError(
+            f"{bundle_name}/{CURRICULUM_FILE}: subject {subject.get('id')!r} has "
+            f"unknown class_level {value!r}; use one of " + ", ".join(CLASS_LEVELS)
+        )
 
     return value
 

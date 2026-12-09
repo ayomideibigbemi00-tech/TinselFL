@@ -603,3 +603,44 @@ def test_bundles_without_standards_keep_the_old_minimums(tmp_path: Path) -> None
     directory = write_curriculum(tmp_path, graded_concept("a", (0.9,), (0.5, 0.1)))
 
     assert len(load_curriculum(directory).curriculum.questions) == 2
+
+
+def test_a_subject_can_name_its_class(tmp_path: Path) -> None:
+    root = ROOT_FILE.replace(
+        'field = "mathematics"\n', 'field = "mathematics"\nclass_level = "jss2"\n'
+    )
+    directory = write_curriculum(tmp_path, concept_block("a"), root=root)
+
+    loaded = load_curriculum(directory)
+
+    assert loaded.curriculum.subjects[0].class_level == "jss2"
+
+
+def test_a_subject_without_a_class_has_none(tmp_path: Path) -> None:
+    directory = write_curriculum(tmp_path, concept_block("a"))
+
+    assert load_curriculum(directory).curriculum.subjects[0].class_level == ""
+
+
+def test_an_unknown_subject_class_is_rejected(tmp_path: Path) -> None:
+    root = ROOT_FILE.replace(
+        'field = "mathematics"\n', 'field = "mathematics"\nclass_level = "sss2"\n'
+    )
+    directory = write_curriculum(tmp_path, concept_block("a"), root=root)
+
+    with pytest.raises(CurriculumFileError, match="class_level"):
+        load_curriculum(directory)
+
+
+@pytest.mark.parametrize("directory", BUNDLED, ids=lambda path: path.name)
+def test_bundled_nerdc_subjects_name_their_class(directory: Path) -> None:
+    subjects = load_curriculum(directory).curriculum.subjects
+    expected = directory.name.split("-")[0].replace("sss", "ss")
+
+    own = [
+        item
+        for item in subjects
+        if item.subject_id.startswith(directory.name.split("-")[0])
+    ]
+
+    assert own and all(item.class_level == expected for item in own)

@@ -4,6 +4,8 @@ import re
 import sqlite3
 from pathlib import Path
 
+from .class_levels import infer_class_level
+
 
 class Database:
     """Manage a SQLite database for one institution."""
@@ -63,6 +65,10 @@ class Database:
                     name TEXT NOT NULL,
                     field_id TEXT NOT NULL,
                     description TEXT NOT NULL DEFAULT '',
+                    class_level TEXT NOT NULL DEFAULT ''
+                        CHECK (class_level IN (
+                            '', 'jss1', 'jss2', 'jss3', 'ss1', 'ss2', 'ss3'
+                        )),
 
                     FOREIGN KEY (field_id)
                         REFERENCES academic_fields(field_id)
@@ -316,7 +322,15 @@ class Database:
 
 # Columns added after the first release. CREATE TABLE IF NOT EXISTS leaves an
 # existing table as it is, so older databases get these with ALTER TABLE.
+_CLASS_LEVEL_COLUMN = (
+    "TEXT NOT NULL DEFAULT '' CHECK (class_level IN "
+    "('', 'jss1', 'jss2', 'jss3', 'ss1', 'ss2', 'ss3'))"
+)
+
 _LATER_COLUMNS = {
+    "subjects": {
+        "class_level": _CLASS_LEVEL_COLUMN,
+    },
     "topics": {
         "position": "INTEGER NOT NULL DEFAULT 0 CHECK (position >= 0)",
     },
@@ -340,3 +354,25 @@ def _add_missing_columns(connection: sqlite3.Connection) -> None:
                     connection.execute(
                         f"ALTER TABLE {table} ADD COLUMN {name} {definition}"
                     )
+
+                    if (table, name) == ("subjects", "class_level"):
+                        _backfill_class_levels(connection)
+
+
+def _backfill_class_levels(connection: sqlite3.Connection) -> None:
+    """Give subjects seeded before classes were stored their class.
+
+    Only subject IDs that name a class (``jss1_...`` to ``sss3_...``) are
+    filled in; everything else stays unclassed.
+    """
+
+    rows = connection.execute("SELECT subject_id FROM subjects").fetchall()
+
+    for row in rows:
+        class_level = infer_class_level(row["subject_id"])
+
+        if class_level:
+            connection.execute(
+                "UPDATE subjects SET class_level = ? WHERE subject_id = ?",
+                (class_level, row["subject_id"]),
+            )

@@ -1,6 +1,9 @@
 """Choose a learner's next activity: a lesson, a worked example or a question."""
 
+from collections import Counter
+
 from .assessment_service import AssessmentService
+from .class_levels import ClassScope, class_scope
 from .content import LESSON, WORKED_EXAMPLE, ContentCompletion, LearningContent
 from .learning_paths import (
     ACTIVITY_LESSON,
@@ -13,6 +16,7 @@ from .learning_paths import (
 )
 from .recommender import (
     LOW_MASTERY_THRESHOLD,
+    NO_AVAILABLE_QUESTIONS,
     PREREQUISITE_MASTERY_THRESHOLD,
     PREREQUISITES_NOT_MET,
     STRONG_MASTERY_THRESHOLD,
@@ -22,6 +26,7 @@ from .repositories import (
     ConceptRepository,
     ContentCompletionRepository,
     LearningContentRepository,
+    SubjectRepository,
 )
 
 SOURCE_LEARNER_CHOICE = "learner_choice"
@@ -83,12 +88,89 @@ class LearningService:
 
         return completion
 
+    def class_scope(self, learner_id: str, class_level: str) -> ClassScope | None:
+        """The learner's recommendation scope for their class (see class_levels).
+
+        None when no class is chosen or the class has no concepts here.
+        """
+
+        if not class_level:
+            return None
+
+        interactions = self.assessment.get_interactions(learner_id)
+        mastery = self.assessment.get_mastery(learner_id)
+
+        return class_scope(
+            class_level=class_level,
+            concepts=self.concepts.get_all(),
+            subject_levels={
+                subject.subject_id: subject.class_level
+                for subject in SubjectRepository(self.concepts.database).get_all()
+            },
+            mastery={
+                concept_id: value
+                for (owner, concept_id), value in mastery.items()
+                if owner == learner_id
+            },
+            attempts=Counter(
+                row.concept_id for row in interactions if row.learner_id == learner_id
+            ),
+        )
+
+    def recommend(self, learner_id: str, class_level: str = "") -> dict[str, object]:
+        """Recommend the next concept, starting at the learner's class.
+
+        Without a class (or when the class has no concepts here) the whole
+        curriculum is used, exactly as ``AssessmentService.recommend_next``.
+        If the learner has answered every question in their class's scope, the
+        whole curriculum is used, still presuming earlier classes.
+        """
+
+        all_ids = [concept.concept_id for concept in self.concepts.get_all()]
+        scope = self.class_scope(learner_id, class_level)
+
+        if scope is None:
+            return self.assessment.recommend_next(learner_id, all_ids)
+
+        try:
+            recommendation = self.assessment.recommend_next(
+                learner_id,
+                scope.pool,
+                presumed_mastered=scope.presumed,
+            )
+
+        except NoEligibleConceptError as exc:
+            if exc.reason != NO_AVAILABLE_QUESTIONS:
+                raise
+
+            recommendation = self.assessment.recommend_next(
+                learner_id,
+                all_ids,
+                presumed_mastered=scope.presumed,
+            )
+
+        if (
+            recommendation["recommended_concept"] in scope.exposed
+            and recommendation["attempts"] == 0
+        ):
+            recommendation["reason"] = (
+                "A concept you are finding hard builds on this one from an "
+                "earlier class. Check this foundation first."
+            )
+
+        return recommendation
+
     def prerequisite_warning(
         self,
         learner_id: str,
         concept_id: str,
+        presumed: frozenset[str] = frozenset(),
     ) -> list[dict[str, object]]:
-        """List direct prerequisites the learner has not yet mastered."""
+        """List direct prerequisites the learner has not yet mastered.
+
+        Prerequisites in ``presumed`` (earlier classes) are left out while the
+        learner has never attempted them.
+        """
 
         concept = self.concepts.get(concept_id)
         mastery = self.assessment.get_mastery(learner_id)
@@ -96,6 +178,9 @@ class LearningService:
 
         for prerequisite_id in concept.prerequisites:
             value = mastery.get((learner_id, prerequisite_id))
+
+            if value is None and prerequisite_id in presumed:
+                continue
 
             if value is None or value < PREREQUISITE_MASTERY_THRESHOLD:
                 warnings.append(
@@ -113,11 +198,13 @@ class LearningService:
         learner_id: str,
         path: str,
         concept_id: str | None = None,
+        class_level: str = "",
     ) -> dict[str, object]:
         """Return the learner's next activity on a learning path.
 
         With ``concept_id``, the learner's own choice is used, with a warning
-        listing unmastered prerequisites. Without it, the recommender chooses.
+        listing unmastered prerequisites. Without it, the recommender chooses,
+        starting at the learner's ``class_level`` when one is given.
         If the recommender is blocked by unmet prerequisites, the learner is
         sent to the first blocking prerequisite instead of a dead end.
         """
@@ -126,13 +213,19 @@ class LearningService:
             raise ValueError(f"Unknown learning path: {path}")
 
         warning: list[dict[str, object]] = []
+        scope = self.class_scope(learner_id, class_level)
+        presumed = scope.presumed if scope is not None else frozenset()
 
         if concept_id is not None:
-            warning = self.prerequisite_warning(learner_id, concept_id)
+            warning = self.prerequisite_warning(learner_id, concept_id, presumed)
             source = SOURCE_LEARNER_CHOICE
 
         else:
-            concept_id, source = self._choose_concept(learner_id)
+            concept_id, source = self._choose_concept(
+                learner_id,
+                class_level,
+                presumed,
+            )
 
         concept = self.concepts.get(concept_id)
         activity_type, item, question = self._select(learner_id, path, concept_id)
@@ -149,11 +242,14 @@ class LearningService:
             "prerequisite_warning": warning,
         }
 
-    def _choose_concept(self, learner_id: str) -> tuple[str, str]:
-        concept_ids = [concept.concept_id for concept in self.concepts.get_all()]
-
+    def _choose_concept(
+        self,
+        learner_id: str,
+        class_level: str,
+        presumed: frozenset[str],
+    ) -> tuple[str, str]:
         try:
-            recommendation = self.assessment.recommend_next(learner_id, concept_ids)
+            recommendation = self.recommend(learner_id, class_level)
 
         except NoEligibleConceptError as exc:
             if exc.reason != PREREQUISITES_NOT_MET or not exc.blockers:
@@ -166,19 +262,24 @@ class LearningService:
             )
 
             return (
-                self._foundation(learner_id, blocker_ids[0]),
+                self._foundation(learner_id, blocker_ids[0], presumed),
                 SOURCE_PREREQUISITE_REVIEW,
             )
 
         return str(recommendation["recommended_concept"]), SOURCE_RECOMMENDATION
 
-    def _foundation(self, learner_id: str, concept_id: str) -> str:
+    def _foundation(
+        self,
+        learner_id: str,
+        concept_id: str,
+        presumed: frozenset[str] = frozenset(),
+    ) -> str:
         """Follow unmastered prerequisites down to the first concept to fix."""
 
         visited = {concept_id}
 
         while True:
-            unmet = self.prerequisite_warning(learner_id, concept_id)
+            unmet = self.prerequisite_warning(learner_id, concept_id, presumed)
             next_ids = [
                 item["prerequisite_id"]
                 for item in unmet

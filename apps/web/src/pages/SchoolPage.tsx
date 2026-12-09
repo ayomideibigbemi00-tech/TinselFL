@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 
-import type { Institution } from "../api/types";
+import type { ClassLevel, Institution, Membership } from "../api/types";
+import { CLASS_LABEL, CLASS_LEVELS } from "../lib/classes";
 import { INDEPENDENT, useLearner } from "../session/learner";
 
 const STATUS_LABEL = {
@@ -8,6 +9,20 @@ const STATUS_LABEL = {
   active: "Member",
   rejected: "Request declined",
 } as const;
+
+function classNote(item: Membership): string | null {
+  if (item.role !== "student" || item.status === "rejected") {
+    return null;
+  }
+
+  if (item.requested_class_level) {
+    return item.class_level
+      ? `${CLASS_LABEL[item.class_level]}, asked to move to ${CLASS_LABEL[item.requested_class_level]}`
+      : `${CLASS_LABEL[item.requested_class_level]}, waiting for your teacher`;
+  }
+
+  return item.class_level ? CLASS_LABEL[item.class_level] : null;
+}
 
 /** Join a school with an invite code, or ask to join and wait for approval. */
 export function SchoolPage() {
@@ -18,6 +33,11 @@ export function SchoolPage() {
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  // Start from the learner's independent class; they can change it here.
+  const independentClass =
+    me.memberships.find((item) => item.institution_id === INDEPENDENT)
+      ?.class_level ?? "";
+  const [classLevel, setClassLevel] = useState<ClassLevel | "">(independentClass);
 
   useEffect(() => {
     api
@@ -73,7 +93,7 @@ export function SchoolPage() {
 
   function requestToJoin(school: Institution) {
     void run(async () => {
-      await api.requestToJoin(school.institution_id);
+      await api.requestToJoin(school.institution_id, classLevel);
       return `Request sent to ${school.name}. A teacher or school admin will verify you. Meanwhile you can keep learning independently.`;
     });
   }
@@ -105,7 +125,12 @@ export function SchoolPage() {
           <ul className="plain-list">
             {schoolMemberships.map((item) => (
               <li key={item.membership_id} className="row-between">
-                <span>{names[item.institution_id] ?? item.institution_id}</span>
+                <span>
+                  {names[item.institution_id] ?? item.institution_id}
+                  {classNote(item) && (
+                    <span className="muted"> · Class {classNote(item)}</span>
+                  )}
+                </span>
                 <span className={`status status-${item.status}`}>
                   {STATUS_LABEL[item.status]}
                 </span>
@@ -140,6 +165,20 @@ export function SchoolPage() {
         <p className="muted">
           No code? Ask to join and a teacher will approve you.
         </p>
+        <label className="field">
+          <span>Your class at this school</span>
+          <select
+            value={classLevel}
+            onChange={(event) => setClassLevel(event.target.value as ClassLevel | "")}
+          >
+            <option value="">Not sure yet</option>
+            {CLASS_LEVELS.map((level) => (
+              <option key={level} value={level}>
+                {CLASS_LABEL[level]}
+              </option>
+            ))}
+          </select>
+        </label>
         <label className="field">
           <span>School name</span>
           <input

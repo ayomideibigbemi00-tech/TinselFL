@@ -16,6 +16,8 @@ export const ME: Me = {
       institution_id: "tinsel_independent",
       role: "student",
       status: "active",
+      class_level: "",
+      requested_class_level: "",
     },
   ],
 };
@@ -35,6 +37,8 @@ const concept = (
   prerequisites,
   band,
   attempts: band === "not_started" ? 0 : 3,
+  class_level: "",
+  presumed: false,
 });
 
 export const CONCEPTS: ConceptMastery[] = [

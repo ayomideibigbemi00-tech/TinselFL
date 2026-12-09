@@ -24,6 +24,7 @@ from tinsel_api.schemas import (
     AccountResponse,
     AnswerSubmission,
     AnswerSubmissionResponse,
+    ClassChoice,
     ConceptMasteryResponse,
     ConceptResponse,
     ContentCompletionResponse,
@@ -33,6 +34,7 @@ from tinsel_api.schemas import (
     InviteCodeRequest,
     InviteCodeResponse,
     JoinDecision,
+    JoinRequest,
     LearningContentResponse,
     MembershipResponse,
     MeResponse,
@@ -45,6 +47,7 @@ from tinsel_api.schemas import (
     ReadinessResponse,
     RecommendationResponse,
     SchoolApplication,
+    StudentResponse,
     SubjectResponse,
     TopicResponse,
 )
@@ -122,21 +125,21 @@ def _directory_call(action):
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 
+def _class_level(context) -> str:
+    """The class the caller learns at in this institution ("" if none)."""
+
+    return context.membership.effective_class_level
+
+
 def _get_recommendation(
     learner_id: str,
-    repositories: dict,
-    assessment: AssessmentService,
+    learning: LearningService,
+    class_level: str,
 ) -> RecommendationResponse:
     """Build a validated recommendation and translate expected domain errors."""
 
-    concepts = repositories["concepts"].get_all()
-    concept_ids = [concept.concept_id for concept in concepts]
-
     try:
-        recommendation = assessment.recommend_next(
-            learner_id=learner_id,
-            all_concepts=concept_ids,
-        )
+        recommendation = learning.recommend(learner_id, class_level)
 
     except NoEligibleConceptError as exc:
         raise HTTPException(
@@ -318,12 +321,19 @@ def create_app() -> FastAPI:
         context: CurrentContext,
         repositories: Repositories,
         assessment: Assessment,
+        learning: Learning,
     ):
         """Every concept in the curriculum with the learner's mastery band."""
 
         _require_self(learner_id, context)
         progress = assessment.get_progress(learner_id)["concepts"]
         concepts = repositories["concepts"].get_all()
+        subject_levels = {
+            subject.subject_id: subject.class_level
+            for subject in repositories["subjects"].get_all()
+        }
+        scope = learning.class_scope(learner_id, _class_level(context))
+        presumed = scope.presumed if scope is not None else frozenset()
 
         return [
             ConceptMasteryResponse(
@@ -338,6 +348,11 @@ def create_app() -> FastAPI:
                     progress.get(concept.concept_id, {}).get("attempts", 0),
                 ),
                 attempts=progress.get(concept.concept_id, {}).get("attempts", 0),
+                class_level=subject_levels.get(concept.subject_id, ""),
+                presumed=(
+                    concept.concept_id in presumed
+                    and progress.get(concept.concept_id, {}).get("attempts", 0) == 0
+                ),
             )
             for concept in concepts
         ]
@@ -363,17 +378,16 @@ def create_app() -> FastAPI:
     def get_learner_recommendations(
         learner_id: LearnerId,
         context: CurrentContext,
-        repositories: Repositories,
-        assessment: Assessment,
+        learning: Learning,
     ):
-        """Return the learner's next recommended concept."""
+        """Return the learner's next recommended concept, from their class."""
 
         _require_self(learner_id, context)
 
         return _get_recommendation(
             learner_id=learner_id,
-            repositories=repositories,
-            assessment=assessment,
+            learning=learning,
+            class_level=_class_level(context),
         )
 
     @application.get(
@@ -383,8 +397,8 @@ def create_app() -> FastAPI:
     def get_next_question(
         learner_id: LearnerId,
         context: CurrentContext,
-        repositories: Repositories,
         assessment: Assessment,
+        learning: Learning,
     ):
         """Select the next question using the learner's recommendation."""
 
@@ -392,8 +406,8 @@ def create_app() -> FastAPI:
 
         recommendation = _get_recommendation(
             learner_id=learner_id,
-            repositories=repositories,
-            assessment=assessment,
+            learning=learning,
+            class_level=_class_level(context),
         )
 
         question = assessment.get_next_question(
@@ -459,6 +473,7 @@ def create_app() -> FastAPI:
                 learner_id=learner_id,
                 path=path,
                 concept_id=concept_id,
+                class_level=_class_level(context),
             )
 
         except KeyError as exc:
@@ -667,17 +682,24 @@ def create_app() -> FastAPI:
         response_model=MembershipResponse,
         status_code=201,
     )
-    def request_to_join(institution_id: ResourceId, account: CurrentAccount):
-        """Ask to join an onboarded school as a student.
+    def request_to_join(
+        institution_id: ResourceId,
+        account: CurrentAccount,
+        details: JoinRequest | None = None,
+    ):
+        """Ask to join an onboarded school as a student, optionally with a class.
 
         Until a teacher or school admin approves, the learner keeps learning
-        in Tinsel Independent.
+        in Tinsel Independent. Approving the request also confirms the class.
         """
+
+        class_level = details.class_level if details is not None else ""
 
         membership = _directory_call(
             lambda: get_directory().request_to_join(
                 account.account_id,
                 institution_id,
+                class_level,
             )
         )
 
@@ -729,6 +751,109 @@ def create_app() -> FastAPI:
         )
 
         return vars_safe(decided)
+
+    @application.post(
+        "/api/v1/me/memberships/{membership_id}/class",
+        response_model=MembershipResponse,
+    )
+    def choose_class(
+        membership_id: ResourceId,
+        choice: ClassChoice,
+        account: CurrentAccount,
+    ):
+        """Choose your class for one of your student memberships.
+
+        Applies at once in Tinsel Independent. In a school it waits for a
+        teacher or school admin to confirm; until then you are taught at the
+        class you chose.
+        """
+
+        membership = _directory_call(
+            lambda: get_directory().choose_class(
+                account.account_id,
+                membership_id,
+                choice.class_level,
+            )
+        )
+
+        return vars_safe(membership)
+
+    @application.get(
+        "/api/v1/schools/{institution_id}/students",
+        response_model=list[StudentResponse],
+    )
+    def list_students(institution_id: ResourceId, account: CurrentAccount):
+        """Students and join requests, with their classes (teachers and admins)."""
+
+        directory = get_directory()
+
+        if not _directory_call(
+            lambda: directory.can_manage(account.account_id, institution_id)
+        ):
+            raise HTTPException(
+                status_code=403,
+                detail="Not allowed to view students for this school",
+            )
+
+        return [vars_safe(item) for item in directory.students(institution_id)]
+
+    def _school_student(institution_id: str, membership_id: str):
+        membership = _directory_call(
+            lambda: get_directory().get_membership(membership_id)
+        )
+
+        if membership.institution_id != institution_id:
+            raise HTTPException(status_code=404, detail="Not found")
+
+        return membership
+
+    @application.post(
+        "/api/v1/schools/{institution_id}/students/{membership_id}/class-request",
+        response_model=MembershipResponse,
+    )
+    def decide_class_request(
+        institution_id: ResourceId,
+        membership_id: ResourceId,
+        decision: JoinDecision,
+        account: CurrentAccount,
+    ):
+        """Confirm or decline the class a student asked for."""
+
+        _school_student(institution_id, membership_id)
+
+        decided = _directory_call(
+            lambda: get_directory().decide_class_request(
+                membership_id,
+                approve=decision.approve,
+                decided_by=account.account_id,
+            )
+        )
+
+        return vars_safe(decided)
+
+    @application.post(
+        "/api/v1/schools/{institution_id}/students/{membership_id}/class",
+        response_model=MembershipResponse,
+    )
+    def assign_class(
+        institution_id: ResourceId,
+        membership_id: ResourceId,
+        choice: ClassChoice,
+        account: CurrentAccount,
+    ):
+        """Set a student's class directly (teachers and school admins)."""
+
+        _school_student(institution_id, membership_id)
+
+        assigned = _directory_call(
+            lambda: get_directory().assign_class(
+                membership_id,
+                choice.class_level,
+                assigned_by=account.account_id,
+            )
+        )
+
+        return vars_safe(assigned)
 
     @application.post(
         "/api/v1/invite-codes",

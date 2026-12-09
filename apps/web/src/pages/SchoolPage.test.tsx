@@ -77,4 +77,37 @@ describe("SchoolPage", () => {
 
     expect(await screen.findByRole("alert")).toHaveTextContent("Invite code has expired");
   });
+
+  it("sends the chosen class with a join request and shows it", async () => {
+    const calls = fakeFetch({
+      "GET /api/v1/me": {
+        ...ME,
+        memberships: [{ ...ME.memberships[0], class_level: "jss2" }],
+      },
+      "GET /api/v1/schools": [greenfield],
+      "POST /api/v1/schools/greenfield/join-requests": {
+        membership_id: "m2",
+        account_id: "ada",
+        institution_id: "greenfield",
+        role: "student",
+        status: "pending",
+        class_level: "",
+        requested_class_level: "jss3",
+      },
+    });
+    renderAs(<SchoolPage />);
+
+    // Starts from the independent class.
+    const select = await screen.findByLabelText("Your class at this school");
+    expect(select).toHaveValue("jss2");
+
+    await userEvent.selectOptions(select, "jss3");
+    await userEvent.type(screen.getByLabelText("School name"), "green");
+    await userEvent.click(await screen.findByRole("button", { name: "Ask to join" }));
+
+    expect(await screen.findByText(/Request sent/)).toBeInTheDocument();
+    expect(calls.find((call) => call.method === "POST")?.body).toEqual({
+      class_level: "jss3",
+    });
+  });
 });

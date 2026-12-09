@@ -2,6 +2,7 @@
 
 export type Band = "not_started" | "needs_work" | "developing" | "mastered";
 export type LearningPath = "lessons_first" | "evaluation_first";
+export type ClassLevel = "jss1" | "jss2" | "jss3" | "ss1" | "ss2" | "ss3";
 
 export interface Account {
   account_id: string;
@@ -16,6 +17,10 @@ export interface Membership {
   institution_id: string;
   role: "student" | "teacher" | "school_admin";
   status: "pending" | "active" | "rejected";
+  /** Confirmed class ("" if none). */
+  class_level: ClassLevel | "";
+  /** A class the student asked for, waiting for a teacher ("" if none). */
+  requested_class_level: ClassLevel | "";
 }
 
 export interface Me {
@@ -35,6 +40,7 @@ export interface Subject {
   name: string;
   field_id: string;
   description: string;
+  class_level: ClassLevel | "";
 }
 
 export interface Topic {
@@ -54,6 +60,18 @@ export interface ConceptMastery {
   prerequisites: string[];
   band: Band;
   attempts: number;
+  class_level: ClassLevel | "";
+  /** An earlier-class concept, not yet tried, assumed known from the learner's class. */
+  presumed: boolean;
+}
+
+/** A school's view of one student. */
+export interface Student {
+  membership_id: string;
+  display_name: string;
+  status: "pending" | "active";
+  class_level: ClassLevel | "";
+  requested_class_level: ClassLevel | "";
 }
 
 export interface Recommendation {

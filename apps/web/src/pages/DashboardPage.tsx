@@ -4,6 +4,7 @@ import { Link } from "react-router";
 import { ApiError } from "../api/client";
 import type { ConceptMastery, Recommendation } from "../api/types";
 import { BandBar, BandPill } from "../components/BandPill";
+import { ClassPicker } from "../components/ClassPicker";
 import { NamePrompt } from "../components/NamePrompt";
 import { firstName, learnerName } from "../lib/name";
 import { INDEPENDENT, useLearner } from "../session/learner";
@@ -23,12 +24,13 @@ function greeting(now = new Date()): string {
 }
 
 export function DashboardPage() {
-  const { api, me, learnerId, institutionId } = useLearner();
+  const { api, me, learnerId, institutionId, classLevel } = useLearner();
   const [concepts, setConcepts] = useState<ConceptMastery[] | null>(null);
   const [recommendation, setRecommendation] = useState<Recommendation | null>(null);
   const [recommendationNote, setRecommendationNote] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
+  // Reloads when the class changes: recommendations start at the class.
   useEffect(() => {
     let cancelled = false;
 
@@ -54,7 +56,7 @@ export function DashboardPage() {
     return () => {
       cancelled = true;
     };
-  }, [api, learnerId, institutionId]);
+  }, [api, learnerId, institutionId, classLevel]);
 
   const name = learnerName(me);
   const mastered = concepts?.filter((item) => item.band === "mastered").length ?? 0;
@@ -90,6 +92,8 @@ export function DashboardPage() {
       </div>
 
       {!name && <NamePrompt />}
+
+      <ClassPicker />
 
       {pending.length > 0 && (
         <div className="notice" role="status">

@@ -139,6 +139,7 @@ a:hover {
 }
 
 .field input,
+.field select,
 .institution-switch select {
   min-height: 46px;
   border: 1px solid var(--border-strong);
@@ -147,6 +148,20 @@ a:hover {
   font: inherit;
   color: var(--text);
   background: var(--white);
+}
+
+.field-inline {
+  flex-direction: row;
+  align-items: center;
+}
+
+.class-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 4px 0;
 }
 
 .actions {

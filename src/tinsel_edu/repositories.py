@@ -113,15 +113,17 @@ class SubjectRepository:
                     subject_id,
                     name,
                     field_id,
-                    description
+                    description,
+                    class_level
                 )
-                VALUES (?, ?, ?, ?)
+                VALUES (?, ?, ?, ?, ?)
                 """,
                 (
                     subject.subject_id,
                     subject.name,
                     subject.field_id,
                     subject.description,
+                    subject.class_level,
                 ),
             )
 
@@ -140,7 +142,7 @@ class SubjectRepository:
         with closing(self.database.connect()) as connection:
             row = connection.execute(
                 """
-                SELECT subject_id, name, field_id, description
+                SELECT subject_id, name, field_id, description, class_level
                 FROM subjects
                 WHERE subject_id = ?
                 """,
@@ -155,6 +157,7 @@ class SubjectRepository:
             name=row["name"],
             field_id=row["field_id"],
             description=row["description"],
+            class_level=row["class_level"],
         )
 
     def get_all(self) -> list[Subject]:
@@ -163,7 +166,7 @@ class SubjectRepository:
         with closing(self.database.connect()) as connection:
             rows = connection.execute(
                 """
-                SELECT subject_id, name, field_id, description
+                SELECT subject_id, name, field_id, description, class_level
                 FROM subjects
                 ORDER BY name
                 """
@@ -175,6 +178,7 @@ class SubjectRepository:
                 name=row["name"],
                 field_id=row["field_id"],
                 description=row["description"],
+                class_level=row["class_level"],
             )
             for row in rows
         ]
@@ -185,7 +189,7 @@ class SubjectRepository:
         with closing(self.database.connect()) as connection:
             rows = connection.execute(
                 """
-                SELECT subject_id, name, field_id, description
+                SELECT subject_id, name, field_id, description, class_level
                 FROM subjects
                 WHERE field_id = ?
                 ORDER BY name
@@ -199,6 +203,7 @@ class SubjectRepository:
                 name=row["name"],
                 field_id=row["field_id"],
                 description=row["description"],
+                class_level=row["class_level"],
             )
             for row in rows
         ]

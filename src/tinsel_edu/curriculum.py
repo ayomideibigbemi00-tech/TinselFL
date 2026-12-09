@@ -2,6 +2,8 @@
 
 from dataclasses import dataclass, field
 
+from .class_levels import CLASS_LEVELS
+
 
 @dataclass(frozen=True, slots=True)
 class AcademicField:
@@ -29,6 +31,9 @@ class Subject:
     name: str
     field_id: str
     description: str = ""
+    # The school class this subject is taught in (CLASS_LEVELS), or "" when
+    # the subject is not tied to one class.
+    class_level: str = ""
 
     def __post_init__(self) -> None:
         """Validate subject information."""
@@ -41,6 +46,9 @@ class Subject:
 
         if not self.field_id.strip():
             raise ValueError("field_id cannot be empty")
+
+        if self.class_level and self.class_level not in CLASS_LEVELS:
+            raise ValueError(f"Unknown class level: {self.class_level}")
 
 
 @dataclass(frozen=True, slots=True)
