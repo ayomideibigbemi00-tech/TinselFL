@@ -1,6 +1,7 @@
 import { ClerkProvider, useAuth, useUser } from "@clerk/react";
 import { useMemo, type ReactNode } from "react";
 
+import { SIGN_IN_PATH, SIGN_UP_PATH } from "./paths";
 import { SessionContext, type Session } from "./session";
 
 function ClerkSessionBridge({ children }: { children: ReactNode }) {
@@ -40,7 +41,21 @@ export function ClerkSessionProvider({
   children: ReactNode;
 }) {
   return (
-    <ClerkProvider publishableKey={publishableKey} afterSignOutUrl="/">
+    <ClerkProvider
+      publishableKey={publishableKey}
+      afterSignOutUrl="/sign-in"
+      signInUrl={SIGN_IN_PATH}
+      signUpUrl={SIGN_UP_PATH}
+      signInFallbackRedirectUrl="/"
+      signUpFallbackRedirectUrl="/"
+      appearance={{
+        variables: {
+          colorPrimary: "#1E4FD6",
+          colorForeground: "#0B1F4D",
+          borderRadius: "10px",
+        },
+      }}
+    >
       <ClerkSessionBridge>{children}</ClerkSessionBridge>
     </ClerkProvider>
   );
