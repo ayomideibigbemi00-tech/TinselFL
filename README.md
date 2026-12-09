@@ -61,11 +61,12 @@ only runs on a database with no curriculum and writes everything in one
 transaction.
 
 Larger curricula live as TOML data files under [`curricula/`](curricula/README.md).
-Tinsel Independent's NERDC-aligned JSS1 Mathematics (47 concepts, draft) loads
-with:
+Tinsel Independent's NERDC-aligned Mathematics runs from JSS1 to SS3 (214
+concepts, 866 questions, draft). Each class is its own bundle and pulls in the
+classes before it, so loading SS3 loads all six:
 
 ```powershell
-python -m tinsel_edu.seed --institution tinsel_independent --curriculum curricula/nerdc/jss1-mathematics
+python -m tinsel_edu.seed --institution tinsel_independent --curriculum curricula/nerdc/sss3-mathematics
 ```
 
 [`curricula/ROADMAP.md`](curricula/ROADMAP.md) tracks every subject bundle from

@@ -1,0 +1,309 @@
+[topic]
+id = "sss3_matrices"
+name = "Matrices and determinants"
+subject = "sss3_mathematics"
+description = "Matrix notation and operations, determinants and inverses, and solving simultaneous equations with matrices."
+alignment = "SS3 · Number and Numeration · Matrices and determinants"
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss3_matrix_operations"
+name = "Matrices: order, types, addition and scalar multiplication"
+description = "Describe a matrix by its order and type, and add, subtract, transpose and multiply matrices by a number."
+prerequisites = ["jss2_multiply_divide_directed", "jss1_like_terms"]
+
+[[concepts.lessons]]
+title = "Numbers in rows and columns"
+body = """
+A matrix is a rectangular array of numbers in rows and columns, written inside
+brackets. In this app a matrix is written row by row, with rows separated by a
+semicolon:
+
+    A = (2  5; 1  3)   means   row 1: 2, 5   and   row 2: 1, 3.
+
+Order. A matrix with m rows and n columns has order m × n. A has order 2 × 2.
+The entry in row i, column j is called aᵢⱼ. Here a₁₂ = 5.
+
+Types:
+- row matrix (one row), column matrix (one column),
+- square matrix (same number of rows and columns),
+- zero (null) matrix: every entry 0,
+- identity (unit) matrix I: 1s on the leading diagonal, 0s elsewhere:
+  I = (1  0; 0  1).
+
+Equal matrices have the same order and equal corresponding entries.
+
+Addition and subtraction: only for matrices of the same order; add or subtract
+corresponding entries.
+
+Scalar multiplication: multiply every entry by the number.
+    3(2  5; 1  3) = (6  15; 3  9)
+
+Transpose Aᵀ: rows become columns. (2  5; 1  3)ᵀ = (2  1; 5  3).
+"""
+
+[[concepts.examples]]
+title = "Adding and scaling"
+body = """
+A = (1  4; -2  0) and B = (3  -1; 5  2). Find 2A - B.
+
+1. 2A = (2  8; -4  0).
+2. 2A - B = (2 - 3  8 - (-1); -4 - 5  0 - 2) = (-1  9; -9  -2).
+"""
+
+[[concepts.examples]]
+title = "Equal matrices"
+body = """
+(x + 1  4; 3  y) = (5  4; 3  -2). Find x and y.
+
+Corresponding entries are equal: x + 1 = 5, so x = 4; y = -2.
+"""
+
+[[concepts.questions]]
+prompt = "What is the order of a matrix with 3 rows and 2 columns?"
+type = "multiple_choice"
+options = ["3 × 2", "2 × 3", "6", "3 + 2"]
+answer = "3 × 2"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "A = (2  5; 1  3) and B = (4  -1; 0  6). What is A + B?"
+type = "multiple_choice"
+options = ["(6  4; 1  9)", "(6  6; 1  9)", "(-2  6; 1  -3)", "(8  -5; 0  18)"]
+answer = "(6  4; 1  9)"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "What is the transpose of (1  2  3; 4  5  6)?"
+type = "multiple_choice"
+options = ["(1  4; 2  5; 3  6)", "(6  5  4; 3  2  1)", "(4  5  6; 1  2  3)", "(1  2; 3  4; 5  6)"]
+answer = "(1  4; 2  5; 3  6)"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "(2x  7; 1  3) = (10  7; 1  y + 1). What is x + y?"
+type = "short_answer"
+answer = "7"
+difficulty = 0.5
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss3_matrix_multiplication"
+name = "Multiplying matrices"
+description = "Multiply matrices that are compatible, row by column."
+prerequisites = ["sss3_matrix_operations"]
+
+[[concepts.lessons]]
+title = "Row times column"
+body = """
+Two matrices can be multiplied only if the number of columns in the first
+equals the number of rows in the second. An (m × n) matrix times an (n × p)
+matrix gives an (m × p) matrix.
+
+Each entry of the product is a row of the first matrix times a column of the
+second: multiply matching entries and add.
+
+    (2  1; 3  4) × (5; 6) = (2×5 + 1×6; 3×5 + 4×6) = (16; 39)
+
+    (1  2; 3  4) × (5  6; 7  8)
+      row 1 × col 1: 1×5 + 2×7 = 19     row 1 × col 2: 1×6 + 2×8 = 22
+      row 2 × col 1: 3×5 + 4×7 = 43     row 2 × col 2: 3×6 + 4×8 = 50
+      = (19  22; 43  50)
+
+Order matters: AB is usually not equal to BA.
+For any square matrix A of the same size, AI = IA = A.
+"""
+
+[[concepts.examples]]
+title = "A 2 × 2 product"
+body = """
+Find (2  0; 1  3) × (1  4; 2  -1).
+
+1. Row 1: (2×1 + 0×2, 2×4 + 0×(-1)) = (2, 8).
+2. Row 2: (1×1 + 3×2, 1×4 + 3×(-1)) = (7, 1).
+3. Answer: (2  8; 7  1).
+"""
+
+[[concepts.examples]]
+title = "Can they be multiplied?"
+body = """
+A is 2 × 3 and B is 2 × 2. Which of AB and BA exists?
+
+1. AB: columns of A (3) ≠ rows of B (2). Not possible.
+2. BA: columns of B (2) = rows of A (2). BA exists and is 2 × 3.
+"""
+
+[[concepts.questions]]
+prompt = "A is a 2 × 3 matrix and B is a 3 × 4 matrix. What is the order of AB?"
+type = "multiple_choice"
+options = ["2 × 4", "3 × 3", "4 × 2", "AB does not exist"]
+answer = "2 × 4"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "What is (2  1; 3  4) × (5; 6)?"
+type = "multiple_choice"
+options = ["(16; 39)", "(10  6; 15  24)", "(17; 38)", "(16  39)"]
+answer = "(16; 39)"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "What is (1  2; 3  4) × (5  6; 7  8)?"
+type = "multiple_choice"
+options = ["(19  22; 43  50)", "(5  12; 21  32)", "(23  34; 31  46)", "(19  43; 22  50)"]
+answer = "(19  22; 43  50)"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "In (3  -1; 2  5) × (4  1; 0  2), what is the entry in row 2, column 2?"
+type = "short_answer"
+answer = "12"
+check = "2 * 1 + 5 * 2"
+difficulty = 0.6
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss3_determinants_inverse"
+name = "Determinants and the inverse of a 2 × 2 matrix"
+description = "Find determinants of 2 × 2 and 3 × 3 matrices, recognise singular matrices, and find the inverse of a 2 × 2 matrix."
+prerequisites = ["sss3_matrix_multiplication"]
+
+[[concepts.lessons]]
+title = "One number from a square matrix"
+body = """
+Determinant of a 2 × 2 matrix. For A = (a  b; c  d),
+    |A| = det A = ad - bc.
+
+Determinant of a 3 × 3 matrix. Expand along the first row, with signs + - +:
+    |a  b  c; d  e  f; g  h  i| = a(ei - fh) - b(di - fg) + c(dh - eg).
+
+A matrix whose determinant is 0 is singular: it has no inverse.
+
+Inverse of a 2 × 2 matrix. If |A| ≠ 0,
+    A⁻¹ = (1/|A|) × (d  -b; -c  a)
+(swap the leading diagonal, change the signs of the other two, divide by the
+determinant). Check: A × A⁻¹ = I.
+"""
+
+[[concepts.examples]]
+title = "Inverse"
+body = """
+Find the inverse of A = (4  3; 1  1).
+
+1. |A| = 4 × 1 - 3 × 1 = 1.
+2. A⁻¹ = (1  -3; -1  4).
+3. Check: (4  3; 1  1)(1  -3; -1  4) = (4 - 3  -12 + 12; 1 - 1  -3 + 4) = I.
+"""
+
+[[concepts.examples]]
+title = "A 3 × 3 determinant"
+body = """
+Find |1  2  0; 3  1  2; 0  1  4|.
+
+1(1×4 - 2×1) - 2(3×4 - 2×0) + 0 = 1(2) - 2(12) = 2 - 24 = -22.
+"""
+
+[[concepts.questions]]
+prompt = "What is the determinant of (5  2; 3  4)?"
+type = "short_answer"
+answer = "14"
+check = "5 * 4 - 2 * 3"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "For what value of x is (x  4; 3  6) singular?"
+type = "short_answer"
+answer = "2"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "What is the inverse of (3  5; 1  2)?"
+type = "multiple_choice"
+options = ["(2  -5; -1  3)", "(-2  5; 1  -3)", "(3  -5; -1  2)", "(2  5; 1  3)"]
+answer = "(2  -5; -1  3)"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "Find the determinant of (2  0  1; 1  3  0; 0  1  2)."
+type = "short_answer"
+answer = "13"
+check = "2 * (3 * 2 - 0 * 1) - 0 * (1 * 2 - 0 * 0) + 1 * (1 * 1 - 3 * 0)"
+difficulty = 0.7
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss3_matrix_simultaneous"
+name = "Solving simultaneous equations with matrices"
+description = "Solve two linear equations in two unknowns using the inverse matrix or Cramer's rule."
+prerequisites = ["sss3_determinants_inverse", "jss3_simultaneous_elimination"]
+
+[[concepts.lessons]]
+title = "AX = B, so X = A⁻¹B"
+body = """
+The equations
+    2x + 3y = 8
+    x + 2y = 5
+can be written as one matrix equation AX = B:
+    (2  3; 1  2)(x; y) = (8; 5).
+
+Inverse method. Multiply both sides by A⁻¹: X = A⁻¹B.
+    |A| = 4 - 3 = 1, A⁻¹ = (2  -3; -1  2),
+    X = (2×8 - 3×5; -1×8 + 2×5) = (1; 2), so x = 1, y = 2.
+
+Cramer's rule. With D = |A|,
+    x = Dₓ/D,  y = Dᵧ/D,
+where Dₓ is the determinant with the x-column replaced by the right-hand side,
+and Dᵧ is the determinant with the y-column replaced.
+    Dₓ = |8  3; 5  2| = 1,  Dᵧ = |2  8; 1  5| = 2,  so x = 1, y = 2.
+
+If D = 0 there is no unique solution.
+"""
+
+[[concepts.examples]]
+title = "Cramer's rule"
+body = """
+Solve 3x - y = 5 and x + 2y = 4.
+
+1. D = |3  -1; 1  2| = 6 + 1 = 7.
+2. Dₓ = |5  -1; 4  2| = 10 + 4 = 14, so x = 2.
+3. Dᵧ = |3  5; 1  4| = 12 - 5 = 7, so y = 1.
+"""
+
+[[concepts.examples]]
+title = "Writing the matrix equation"
+body = """
+Write 5x - 2y = 1 and 3x + 4y = 11 as a matrix equation.
+
+(5  -2; 3  4)(x; y) = (1; 11).
+"""
+
+[[concepts.questions]]
+prompt = "Which matrix equation represents x + 3y = 7 and 2x - y = 0?"
+type = "multiple_choice"
+options = ["(1  3; 2  -1)(x; y) = (7; 0)", "(1  2; 3  -1)(x; y) = (7; 0)", "(1  3; 2  1)(x; y) = (7; 0)", "(7  3; 0  -1)(x; y) = (1; 2)"]
+answer = "(1  3; 2  -1)(x; y) = (7; 0)"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "For 2x + y = 7 and x - y = 2, what is the determinant D of the coefficient matrix?"
+type = "short_answer"
+answer = "-3"
+check = "2 * (-1) - 1 * 1"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Use matrices to solve 2x + y = 7 and x - y = 2. What is x?"
+type = "short_answer"
+answer = "3"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Use Cramer's rule to solve 4x + 3y = 10 and 2x + y = 4. What is y?"
+type = "short_answer"
+answer = "2"
+check = "(4 * 4 - 10 * 2) / (4 * 1 - 3 * 2)"
+difficulty = 0.6

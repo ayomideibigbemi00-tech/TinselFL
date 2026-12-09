@@ -1,0 +1,296 @@
+[topic]
+id = "sss3_operations_functions"
+name = "Binary operations and functions"
+subject = "sss3_mathematics"
+description = "Binary operations and their properties; functions, mappings, composite and inverse functions."
+alignment = "SS3 · Algebraic Processes · Binary operations; Functions and mappings"
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss3_binary_operations"
+name = "Binary operations"
+description = "Evaluate binary operations defined by a rule or a table, and solve equations involving them."
+prerequisites = ["jss1_substitution", "jss1_two_step_equations"]
+
+[[concepts.lessons]]
+title = "A new rule for combining two numbers"
+body = """
+A binary operation combines two elements of a set to give one result. Addition
+and multiplication are binary operations. We can define new ones with a symbol
+such as *, ∘ or Δ.
+
+    a * b = 2a + b      means: twice the first, plus the second.
+    3 * 4 = 2(3) + 4 = 10, but 4 * 3 = 2(4) + 3 = 11.
+
+The order matters unless the operation is commutative, so always substitute
+the first number for a and the second for b.
+
+Operations can also be given by a table: find the row for the first element
+and the column for the second; the answer is where they meet.
+
+With brackets, work out the inside first: (1 * 2) * 3 means find 1 * 2, then
+combine the result with 3.
+"""
+
+[[concepts.examples]]
+title = "Evaluating"
+body = """
+a ∘ b = a² - b. Find (-2) ∘ 3.
+
+(-2)² - 3 = 4 - 3 = 1.
+"""
+
+[[concepts.examples]]
+title = "Solving"
+body = """
+a * b = 3a + b. Find x if x * 2 = 11.
+
+3x + 2 = 11, so 3x = 9 and x = 3.
+"""
+
+[[concepts.questions]]
+prompt = "a * b = 2a + b. What is 3 * 4?"
+type = "short_answer"
+answer = "10"
+check = "2 * 3 + 4"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "a ∘ b = a² - b. What is (-2) ∘ 3?"
+type = "short_answer"
+answer = "1"
+check = "(-2)**2 - 3"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "a Δ b = ab - a. Find x if x Δ 4 = 15."
+type = "short_answer"
+answer = "5"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "a * b = a + b - ab. What is (2 * 3) * 4?"
+type = "short_answer"
+answer = "7"
+difficulty = 0.7
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss3_binary_operation_properties"
+name = "Properties of binary operations"
+description = "Test closure, commutativity and associativity, and find identity and inverse elements."
+prerequisites = ["sss3_binary_operations"]
+
+[[concepts.lessons]]
+title = "Closure, order, grouping, identity, inverse"
+body = """
+For a binary operation * on a set S:
+
+- Closure: a * b is always in S. (Subtraction is closed on integers, but not on
+  whole numbers: 2 - 5 = -3.)
+- Commutative: a * b = b * a for all a, b.
+- Associative: (a * b) * c = a * (b * c) for all a, b, c.
+- Distributive (of * over ∘): a * (b ∘ c) = (a * b) ∘ (a * c).
+- Identity element e: a * e = e * a = a for every a. For addition on numbers
+  e = 0; for multiplication e = 1.
+- Inverse of a: the element a⁻¹ with a * a⁻¹ = a⁻¹ * a = e.
+
+To find e for a rule: solve a * e = a for e. It must not depend on a.
+To find an inverse: solve a * a⁻¹ = e.
+
+    a * b = a + b + 2:   a + e + 2 = a, so e = -2.
+    Inverse of 3:  3 + x + 2 = -2, so x = -7.
+"""
+
+[[concepts.examples]]
+title = "Is it commutative?"
+body = """
+Is a * b = a + b - 3ab commutative?
+
+b * a = b + a - 3ba = a + b - 3ab = a * b. Yes, it is commutative.
+"""
+
+[[concepts.examples]]
+title = "Identity for multiplication-type rules"
+body = """
+a ∘ b = 2ab on the non-zero real numbers. Find the identity.
+
+2ae = a, so e = 1/2 (for every a ≠ 0).
+"""
+
+[[concepts.questions]]
+prompt = "Which of these operations on real numbers is commutative?"
+type = "multiple_choice"
+options = ["a * b = a + b + ab", "a * b = a - b", "a * b = 2a + b", "a * b = a²b"]
+answer = "a * b = a + b + ab"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "a * b = a + b + 2 on the real numbers. What is the identity element?"
+type = "short_answer"
+answer = "-2"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "a * b = a + b + 2 on the real numbers, with identity -2. What is the inverse of 3?"
+type = "short_answer"
+answer = "-7"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "True or false: subtraction is closed on the set of whole numbers {0, 1, 2, 3, ...}."
+type = "true_false"
+answer = "False"
+difficulty = 0.4
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss3_functions_mappings"
+name = "Functions and mappings"
+description = "Use function notation, find domain and range, and recognise one-to-one, onto and many-to-one mappings."
+prerequisites = ["jss1_substitution", "jss2_cartesian_plane"]
+
+[[concepts.lessons]]
+title = "Every input has exactly one output"
+body = """
+A relation pairs elements of one set (the domain) with elements of another
+(the co-domain). It is a function (or mapping) if every element of the domain
+is paired with exactly one element of the co-domain.
+
+Notation: f: x → 2x + 3, or f(x) = 2x + 3. Then f(4) = 2(4) + 3 = 11.
+
+The range (image set) is the set of outputs actually produced. It is part of
+the co-domain.
+
+Types of mapping:
+- one-to-one: different inputs always give different outputs,
+- many-to-one: two or more inputs can give the same output (f(x) = x² gives
+  f(2) = f(-2) = 4),
+- onto: every element of the co-domain is an output (range = co-domain).
+
+A one-to-many relation (such as x → ±√x) is not a function.
+
+Graph test: a graph shows a function if no vertical line crosses it more than
+once.
+"""
+
+[[concepts.examples]]
+title = "Range from a domain"
+body = """
+f(x) = x² with domain {-2, -1, 0, 1, 2}. Find the range.
+
+Outputs: 4, 1, 0, 1, 4. Range = {0, 1, 4}. The mapping is many-to-one.
+"""
+
+[[concepts.examples]]
+title = "Finding an input"
+body = """
+g(x) = 5x - 2. Find x if g(x) = 13.
+
+5x - 2 = 13, so x = 3.
+"""
+
+[[concepts.questions]]
+prompt = "f(x) = 2x + 3. What is f(4)?"
+type = "short_answer"
+answer = "11"
+check = "2 * 4 + 3"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "f(x) = x² - 1 with domain {-1, 0, 1, 2}. What is the range?"
+type = "multiple_choice"
+options = ["{-1, 0, 3}", "{-1, 0, 1, 3}", "{-1, 0, 1, 2}", "{0, 1, 3}"]
+answer = "{-1, 0, 3}"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Which mapping on the real numbers is one-to-one?"
+type = "multiple_choice"
+options = ["x → 3x - 1", "x → x²", "x → |x|", "x → 5"]
+answer = "x → 3x - 1"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "h(x) = 4 - 3x. For what value of x is h(x) = -11?"
+type = "short_answer"
+answer = "5"
+difficulty = 0.4
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss3_composite_inverse_functions"
+name = "Composite and inverse functions"
+description = "Combine functions into composite functions and find the inverse of a one-to-one function."
+prerequisites = ["sss3_functions_mappings", "jss3_change_of_subject"]
+
+[[concepts.lessons]]
+title = "One after another, and undoing"
+body = """
+Composite function. fg(x), also written f(g(x)) or (f ∘ g)(x), means apply g
+first, then f.
+
+    f(x) = 2x + 1, g(x) = x²
+    fg(2) = f(g(2)) = f(4) = 9
+    gf(2) = g(f(2)) = g(5) = 25
+So fg and gf are usually different.
+
+Inverse function. f⁻¹ undoes f: if f(a) = b then f⁻¹(b) = a. Only one-to-one
+functions have inverses.
+
+To find f⁻¹(x):
+1. Write y = f(x).
+2. Make x the subject.
+3. Swap x and y (or just rename): that expression is f⁻¹(x).
+
+    y = 2x + 1  ->  x = (y - 1)/2  ->  f⁻¹(x) = (x - 1)/2.
+Check: f⁻¹(f(3)) = f⁻¹(7) = 3.
+"""
+
+[[concepts.examples]]
+title = "Composite as a formula"
+body = """
+f(x) = x + 3 and g(x) = 2x. Find fg(x) and gf(x).
+
+fg(x) = f(2x) = 2x + 3. gf(x) = g(x + 3) = 2x + 6.
+"""
+
+[[concepts.examples]]
+title = "Inverse of a fraction"
+body = """
+f(x) = (3x - 2)/5. Find f⁻¹(x).
+
+1. y = (3x - 2)/5, so 5y = 3x - 2, and x = (5y + 2)/3.
+2. f⁻¹(x) = (5x + 2)/3.
+"""
+
+[[concepts.questions]]
+prompt = "f(x) = 2x + 1 and g(x) = x². What is f(g(3))?"
+type = "short_answer"
+answer = "19"
+check = "2 * 3**2 + 1"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "f(x) = 2x + 1 and g(x) = x². What is g(f(3))?"
+type = "short_answer"
+answer = "49"
+check = "(2 * 3 + 1)**2"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "f(x) = 4x - 3. Which is f⁻¹(x)?"
+type = "multiple_choice"
+options = ["(x + 3)/4", "(x - 3)/4", "4x + 3", "1/(4x - 3)"]
+answer = "(x + 3)/4"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "f(x) = (x + 5)/2. What is f⁻¹(6)?"
+type = "short_answer"
+answer = "7"
+difficulty = 0.6

@@ -1,0 +1,29 @@
+# SS3 General Mathematics for Tinsel Independent. Builds on JSS1–SS2 Mathematics.
+#
+# Aligned to the NERDC Senior Secondary General Mathematics themes for SS3 and to
+# the WAEC and NECO General Mathematics syllabuses. All wording is Tinsel's own;
+# no text is copied from NERDC documents, schemes of work, syllabuses or
+# textbooks. See COVERAGE.md for the scheme-of-work and syllabus check.
+
+[curriculum]
+id = "nerdc_sss3_mathematics"
+name = "SS3 General Mathematics (NERDC-aligned)"
+status = "draft"
+alignment = "NERDC Senior Secondary Education Curriculum, General Mathematics, SS3; WAEC and NECO General Mathematics syllabuses"
+requires = ["sss2-mathematics"]
+notes = """
+AI-drafted by Claude for Tinsel and not yet reviewed by a Nigerian mathematics
+teacher. Review before any real launch. Where a calculation would normally use
+four-figure tables, the questions give the values needed.
+"""
+
+[[fields]]
+id = "mathematics"
+name = "Mathematics"
+description = "Number, algebra, geometry and data."
+
+[[subjects]]
+id = "sss3_mathematics"
+name = "SS3 General Mathematics"
+field = "mathematics"
+description = "Senior Secondary 3 General Mathematics, aligned to the NERDC themes and the WAEC and NECO syllabuses."

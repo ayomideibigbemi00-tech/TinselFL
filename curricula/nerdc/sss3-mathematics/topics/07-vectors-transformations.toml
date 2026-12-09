@@ -1,0 +1,364 @@
+[topic]
+id = "sss3_vectors_transformations"
+name = "Vectors and transformations"
+subject = "sss3_mathematics"
+description = "Vectors in a plane and their operations; reflection, rotation and translation in the Cartesian plane."
+alignment = "SS3 · Geometry · Vectors in a plane; Transformations in the Cartesian plane"
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss3_vectors_components"
+name = "Vectors, components and magnitude"
+description = "Write vectors as column vectors, find the vector between two points, and find its magnitude."
+prerequisites = ["sss3_distance_midpoint"]
+
+[[concepts.lessons]]
+title = "Size and direction"
+body = """
+A scalar has size only (mass, time, distance). A vector has size and direction
+(displacement, velocity, force). A vector can be drawn as a directed line
+segment, an arrow from A to B, written AB with an arrow over it, or a bold
+letter such as a.
+
+In the Cartesian plane, a vector is written as a column vector giving its x
+and y components. In this app a column vector is written (x; y):
+    (3; 4) means 3 units right and 4 units up.
+Negative components mean left or down.
+
+The vector from A(x₁, y₁) to B(x₂, y₂) is
+    AB = (x₂ - x₁; y₂ - y₁).
+The position vector of a point P(x, y) is OP = (x; y), from the origin O.
+
+Magnitude (length) of (x; y) = √(x² + y²). The magnitude of (3; 4) is 5.
+"""
+
+[[concepts.examples]]
+title = "Vector between two points"
+body = """
+A is (1, 2) and B is (4, -2). Find AB and its magnitude.
+
+1. AB = (4 - 1; -2 - 2) = (3; -4).
+2. |AB| = √(9 + 16) = 5.
+"""
+
+[[concepts.examples]]
+title = "Finding an end point"
+body = """
+AB = (2; 5) and A is (1, 1). Find B.
+
+B = (1 + 2, 1 + 5) = (3, 6).
+"""
+
+[[concepts.questions]]
+prompt = "What is the magnitude of the vector (-5; 12)?"
+type = "short_answer"
+answer = "13"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "P is (2, -1) and Q is (-3, 4). What is the vector PQ?"
+type = "multiple_choice"
+options = ["(-5; 5)", "(5; -5)", "(-1; 3)", "(1; -3)"]
+answer = "(-5; 5)"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Which of these is a vector quantity?"
+type = "multiple_choice"
+options = ["Velocity", "Mass", "Time", "Temperature"]
+answer = "Velocity"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "AB = (-4; 3) and B is (1, 5). What is A?"
+type = "multiple_choice"
+options = ["(5, 2)", "(-3, 8)", "(-5, -2)", "(3, 2)"]
+answer = "(5, 2)"
+difficulty = 0.6
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss3_vector_operations"
+name = "Adding, subtracting and scaling vectors"
+description = "Add and subtract vectors, multiply by a scalar, and recognise equal, zero and parallel vectors."
+prerequisites = ["sss3_vectors_components"]
+
+[[concepts.lessons]]
+title = "Combining arrows"
+body = """
+Adding vectors: add the components. On a diagram, place the arrows nose to
+tail; the sum goes from the start of the first to the end of the second.
+    (2; 3) + (-1; 4) = (1; 7).
+So AB + BC = AC (the triangle law).
+
+Subtracting: subtract the components. -a has the same size as a but the
+opposite direction, and BA = -AB.
+
+Scalar multiplication: multiply each component.
+    3(2; -1) = (6; -3).
+ka is parallel to a, k times as long, in the same direction if k > 0 and the
+opposite direction if k < 0.
+
+- Equal vectors have equal components (same size and direction).
+- The zero vector is (0; 0).
+- Two vectors are parallel if one is a scalar multiple of the other.
+
+    AB = b - a, where a and b are the position vectors of A and B.
+"""
+
+[[concepts.examples]]
+title = "A combination"
+body = """
+a = (2; 3) and b = (-1; 4). Find 2a - b and its magnitude.
+
+1. 2a - b = (4 + 1; 6 - 4) = (5; 2).
+2. Magnitude = √(25 + 4) = √29.
+"""
+
+[[concepts.examples]]
+title = "Parallel vectors"
+body = """
+(k; 6) is parallel to (2; 3). Find k.
+
+(k; 6) = 2 × (2; 3) = (4; 6), so k = 4.
+"""
+
+[[concepts.questions]]
+prompt = "a = (2; 3) and b = (-1; 4). What is a + b?"
+type = "multiple_choice"
+options = ["(1; 7)", "(3; -1)", "(1; -1)", "(-2; 12)"]
+answer = "(1; 7)"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "p = (3; -2) and q = (1; 5). What is 2p - q?"
+type = "multiple_choice"
+options = ["(5; -9)", "(5; 1)", "(7; -9)", "(4; 3)"]
+answer = "(5; -9)"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "(k; 6) is parallel to (2; 3). What is k?"
+type = "short_answer"
+answer = "4"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "The position vectors of A and B are (1; 4) and (6; -8). What is the magnitude of AB?"
+type = "short_answer"
+answer = "13"
+difficulty = 0.6
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss3_reflection"
+name = "Reflection in the Cartesian plane"
+description = "Reflect points and shapes in the axes, in y = x and y = -x, and in lines parallel to the axes."
+prerequisites = ["jss2_cartesian_plane", "sss1_loci"]
+
+[[concepts.lessons]]
+title = "A mirror line"
+body = """
+A reflection flips a shape over a mirror line. Each point and its image are the
+same distance from the mirror line, on opposite sides, and the line joining
+them is perpendicular to the mirror. The image is the same size and shape but
+reversed (left and right swap).
+
+Rules for a point (x, y):
+- in the x-axis (y = 0): (x, -y)
+- in the y-axis (x = 0): (-x, y)
+- in the line y = x: (y, x)
+- in the line y = -x: (-y, -x)
+- in the vertical line x = a: (2a - x, y)
+- in the horizontal line y = b: (x, 2b - y)
+
+Points on the mirror line do not move (they are invariant).
+"""
+
+[[concepts.examples]]
+title = "In y = x"
+body = """
+Triangle ABC has A(1, 2), B(4, 2), C(1, 5). Reflect it in y = x.
+
+Swap the coordinates: A'(2, 1), B'(2, 4), C'(5, 1).
+"""
+
+[[concepts.examples]]
+title = "In x = 2"
+body = """
+Reflect P(5, 1) in the line x = 2.
+
+P is 3 units right of x = 2, so P' is 3 units left: (2 × 2 - 5, 1) = (-1, 1).
+"""
+
+[[concepts.questions]]
+prompt = "What is the image of (3, -5) after reflection in the x-axis?"
+type = "multiple_choice"
+options = ["(3, 5)", "(-3, -5)", "(-3, 5)", "(-5, 3)"]
+answer = "(3, 5)"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "What is the image of (2, 7) after reflection in the line y = x?"
+type = "multiple_choice"
+options = ["(7, 2)", "(-2, 7)", "(-7, -2)", "(2, -7)"]
+answer = "(7, 2)"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "What is the image of (5, 1) after reflection in the line x = 2?"
+type = "multiple_choice"
+options = ["(-1, 1)", "(1, 1)", "(5, 3)", "(-5, 1)"]
+answer = "(-1, 1)"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "What is the image of (4, -1) after reflection in the line y = -x?"
+type = "multiple_choice"
+options = ["(1, -4)", "(-4, 1)", "(-1, 4)", "(1, 4)"]
+answer = "(1, -4)"
+difficulty = 0.6
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss3_rotation"
+name = "Rotation in the Cartesian plane"
+description = "Rotate points and shapes about the origin through 90°, 180° and 270°."
+prerequisites = ["sss3_reflection", "sss1_trig_0_to_360"]
+
+[[concepts.lessons]]
+title = "Turning about a centre"
+body = """
+A rotation turns a shape about a fixed point (the centre of rotation) through
+a given angle, anticlockwise (positive) or clockwise (negative). The image is
+the same size and shape and is not reversed. Every point stays the same
+distance from the centre.
+
+Rules for rotating (x, y) about the origin:
+- 90° anticlockwise (or 270° clockwise): (-y, x)
+- 180° (either way): (-x, -y)
+- 90° clockwise (or 270° anticlockwise): (y, -x)
+
+To describe a rotation fully, give the centre, the angle and the direction.
+
+A quick check: rotate the point (1, 0). Through 90° anticlockwise it goes to
+(0, 1), which matches (-y, x).
+"""
+
+[[concepts.examples]]
+title = "90° anticlockwise"
+body = """
+Rotate A(3, 1) through 90° anticlockwise about the origin.
+
+(-y, x) = (-1, 3).
+"""
+
+[[concepts.examples]]
+title = "Half turn"
+body = """
+Rotate triangle P(1, 2), Q(3, 2), R(3, 5) through 180° about the origin.
+
+P'(-1, -2), Q'(-3, -2), R'(-3, -5).
+"""
+
+[[concepts.questions]]
+prompt = "What is the image of (3, 1) after a rotation of 90° anticlockwise about the origin?"
+type = "multiple_choice"
+options = ["(-1, 3)", "(1, -3)", "(-3, -1)", "(3, -1)"]
+answer = "(-1, 3)"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "What is the image of (-2, 5) after a rotation of 180° about the origin?"
+type = "multiple_choice"
+options = ["(2, -5)", "(-5, 2)", "(5, -2)", "(-2, -5)"]
+answer = "(2, -5)"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "What is the image of (4, -3) after a rotation of 90° clockwise about the origin?"
+type = "multiple_choice"
+options = ["(-3, -4)", "(3, 4)", "(-4, 3)", "(3, -4)"]
+answer = "(-3, -4)"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "True or false: a rotation keeps the size and shape of a figure the same."
+type = "true_false"
+answer = "True"
+difficulty = 0.2
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss3_translation"
+name = "Translation and combined transformations"
+description = "Translate points and shapes by a vector, find the translation vector, and carry out one transformation after another."
+prerequisites = ["sss3_vector_operations", "sss3_rotation"]
+
+[[concepts.lessons]]
+title = "Sliding without turning"
+body = """
+A translation slides every point of a shape the same distance in the same
+direction. It is described by a column vector (a; b): a units across and b
+units up.
+
+    (x, y) translated by (a; b) gives (x + a, y + b).
+
+The image is the same size, shape and way round: nothing is turned or flipped.
+
+To find the vector of a translation, subtract: the image minus the object.
+
+Combined transformations: do them in the order given. A translation followed
+by a reflection usually gives a different result from the reflection followed
+by the translation.
+"""
+
+[[concepts.examples]]
+title = "Translating a point"
+body = """
+Translate (2, 3) by (4; -1).
+
+(2 + 4, 3 - 1) = (6, 2).
+"""
+
+[[concepts.examples]]
+title = "One after another"
+body = """
+Translate P(1, 2) by (2; 0), then reflect the image in the x-axis.
+
+1. Translation: (3, 2).
+2. Reflection in the x-axis: (3, -2).
+"""
+
+[[concepts.questions]]
+prompt = "What is the image of (2, 3) after a translation by (4; -1)?"
+type = "multiple_choice"
+options = ["(6, 2)", "(-2, 4)", "(8, -3)", "(6, 4)"]
+answer = "(6, 2)"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "A translation maps (1, 5) to (-2, 7). What is the translation vector?"
+type = "multiple_choice"
+options = ["(-3; 2)", "(3; -2)", "(-1; 12)", "(-2; 35)"]
+answer = "(-3; 2)"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "(3, -1) is reflected in the y-axis and the image is then translated by (5; 2). What is the final image?"
+type = "multiple_choice"
+options = ["(2, 1)", "(8, 1)", "(2, -3)", "(-8, 1)"]
+answer = "(2, 1)"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "Which transformation always keeps a shape facing the same way (not turned or flipped)?"
+type = "multiple_choice"
+options = ["Translation", "Reflection in the x-axis", "Rotation through 90°", "Reflection in y = x"]
+answer = "Translation"
+difficulty = 0.3

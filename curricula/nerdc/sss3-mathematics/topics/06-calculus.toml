@@ -1,0 +1,378 @@
+[topic]
+id = "sss3_calculus"
+name = "Introductory calculus"
+subject = "sss3_mathematics"
+description = "Limits and first principles, differentiating and integrating simple algebraic functions, and their applications."
+alignment = "SS3 · Algebraic Processes · Introductory calculus: differentiation and integration of simple algebraic functions"
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss3_limits_first_principles"
+name = "Limits and differentiation from first principles"
+description = "Find simple limits and the derivative of a polynomial from first principles."
+prerequisites = ["sss2_gradient_of_curve", "jss2_expanding_binomials", "jss3_difference_of_two_squares"]
+
+[[concepts.lessons]]
+title = "The gradient of a chord that shrinks"
+body = """
+Limits. lim(x → a) f(x) is the value f(x) gets closer and closer to as x gets
+closer to a. Often you can substitute directly: lim(x → 3) (2x + 1) = 7.
+If substituting gives 0/0, simplify first:
+    lim(x → 2) (x² - 4)/(x - 2) = lim(x → 2) (x + 2) = 4.
+
+First principles. The gradient of the chord from (x, f(x)) to (x + h, f(x + h))
+is
+    [f(x + h) - f(x)] / h.
+As h → 0, the chord becomes the tangent. The limit is the derivative, written
+f'(x) or dy/dx.
+
+For f(x) = x²:
+    [(x + h)² - x²]/h = (2xh + h²)/h = 2x + h  ->  2x as h → 0.
+So the gradient of y = x² at any point is 2x.
+"""
+
+[[concepts.examples]]
+title = "First principles for 3x²"
+body = """
+Differentiate y = 3x² from first principles.
+
+1. f(x + h) - f(x) = 3(x² + 2xh + h²) - 3x² = 6xh + 3h².
+2. Divide by h: 6x + 3h.
+3. As h → 0: dy/dx = 6x.
+"""
+
+[[concepts.examples]]
+title = "A limit"
+body = """
+Find lim(x → 1) (x² + x - 2)/(x - 1).
+
+(x² + x - 2) = (x + 2)(x - 1), so the expression is x + 2 → 3.
+"""
+
+[[concepts.questions]]
+prompt = "What is lim(x → 3) (2x + 1)?"
+type = "short_answer"
+answer = "7"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "What is lim(x → 2) (x² - 4)/(x - 2)?"
+type = "short_answer"
+answer = "4"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "For f(x) = 3x², [f(x + h) - f(x)]/h simplifies to which expression?"
+type = "multiple_choice"
+options = ["6x + 3h", "6x", "3x + h", "6x + h²"]
+answer = "6x + 3h"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "From first principles, what is the derivative of y = 5x?"
+type = "short_answer"
+answer = "5"
+difficulty = 0.5
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss3_differentiation_rules"
+name = "Differentiating algebraic functions"
+description = "Differentiate powers of x, constants, sums and differences, including negative and fractional powers."
+prerequisites = ["sss3_limits_first_principles", "sss1_laws_of_indices"]
+
+[[concepts.lessons]]
+title = "Bring the power down, reduce it by one"
+body = """
+The power rule:
+    if y = axⁿ, then dy/dx = naxⁿ⁻¹.
+
+    y = x³      ->  dy/dx = 3x²
+    y = 4x³     ->  dy/dx = 12x²
+    y = 7x      ->  dy/dx = 7
+    y = 5       ->  dy/dx = 0     (a constant does not change)
+
+Sums and differences: differentiate term by term.
+    y = 5x² - 3x + 7  ->  dy/dx = 10x - 3
+
+Rewrite first using indices:
+    y = 1/x² = x⁻²     ->  dy/dx = -2x⁻³ = -2/x³
+    y = √x = x^(1/2)   ->  dy/dx = (1/2)x^(-1/2)
+
+Expand brackets before differentiating:
+    y = (x + 1)(x - 2) = x² - x - 2  ->  dy/dx = 2x - 1
+"""
+
+[[concepts.examples]]
+title = "A polynomial"
+body = """
+Differentiate y = 2x⁴ - x³ + 6x - 1.
+
+dy/dx = 8x³ - 3x² + 6.
+"""
+
+[[concepts.examples]]
+title = "Negative powers"
+body = """
+Differentiate y = 3/x.
+
+1. y = 3x⁻¹.
+2. dy/dx = -3x⁻² = -3/x².
+"""
+
+[[concepts.questions]]
+prompt = "Differentiate y = 4x³."
+type = "multiple_choice"
+options = ["12x²", "4x²", "12x³", "x⁴"]
+answer = "12x²"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "Differentiate y = 5x² - 3x + 7."
+type = "multiple_choice"
+options = ["10x - 3", "10x - 3 + 7", "5x - 3", "10x² - 3x"]
+answer = "10x - 3"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Differentiate y = 1/x²."
+type = "multiple_choice"
+options = ["-2/x³", "2/x³", "-1/x", "-2/x"]
+answer = "-2/x³"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "Differentiate y = (x + 1)(x - 2)."
+type = "multiple_choice"
+options = ["2x - 1", "1", "2x + 1", "x - 1"]
+answer = "2x - 1"
+difficulty = 0.5
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss3_differentiation_applications"
+name = "Applications of differentiation"
+description = "Use derivatives for gradients and tangents, maximum and minimum points, and rates of change."
+prerequisites = ["sss3_differentiation_rules", "sss3_line_equations"]
+
+[[concepts.lessons]]
+title = "What the derivative tells you"
+body = """
+Gradient at a point: substitute the x-value into dy/dx.
+
+Equation of the tangent at (x₁, y₁): find m = dy/dx at x₁, then
+y - y₁ = m(x - x₁).
+
+Stationary (turning) points: where dy/dx = 0.
+1. Solve dy/dx = 0 for x.
+2. Find y.
+3. Decide maximum or minimum: find d²y/dx² (differentiate again). If it is
+   positive the point is a minimum; if negative, a maximum.
+
+Rates of change. If s is distance and t is time:
+- velocity v = ds/dt,
+- acceleration a = dv/dt.
+
+Business uses: profit P(x) is greatest where dP/dx = 0 and d²P/dx² < 0.
+"""
+
+[[concepts.examples]]
+title = "Gradient and tangent"
+body = """
+Find the gradient of y = x² - 4x + 1 at x = 3, and the equation of the tangent
+there.
+
+1. dy/dx = 2x - 4 = 2 at x = 3.
+2. y = 9 - 12 + 1 = -2, so the point is (3, -2).
+3. Tangent: y + 2 = 2(x - 3), so y = 2x - 8.
+"""
+
+[[concepts.examples]]
+title = "Maximum"
+body = """
+Find the maximum value of y = 12x - 3x².
+
+1. dy/dx = 12 - 6x = 0, so x = 2.
+2. d²y/dx² = -6 < 0, so it is a maximum.
+3. y = 24 - 12 = 12.
+"""
+
+[[concepts.questions]]
+prompt = "What is the gradient of y = x³ - 2x at x = 2?"
+type = "short_answer"
+answer = "10"
+check = "3 * 2**2 - 2"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "At what value of x does y = x² - 6x + 4 have a turning point?"
+type = "short_answer"
+answer = "3"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "A particle moves so that s = t³ - 2t metres after t seconds. What is its velocity at t = 2, in m/s?"
+type = "short_answer"
+answer = "10"
+check = "3 * 2**2 - 2"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "A trader's profit is P = 40x - 2x² thousand naira for x items. For what x is the profit greatest?"
+type = "short_answer"
+answer = "10"
+check = "40 / 4"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "The point (1, -2) is a turning point of y = x³ - 3x. Is it a maximum or a minimum?"
+type = "multiple_choice"
+options = ["Minimum", "Maximum"]
+answer = "Minimum"
+difficulty = 0.7
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss3_integration"
+name = "Integrating simple algebraic functions"
+description = "Integrate powers of x as the reverse of differentiation, and use a known point to find the constant."
+prerequisites = ["sss3_differentiation_rules"]
+
+[[concepts.lessons]]
+title = "Differentiation in reverse"
+body = """
+Integration reverses differentiation. If dy/dx = 2x, then y = x² + c, where c
+is a constant (because the derivative of any constant is 0).
+
+The power rule for integration (n ≠ -1):
+    ∫ axⁿ dx = a xⁿ⁺¹/(n + 1) + c.
+Raise the power by one, then divide by the new power.
+
+    ∫ 6x² dx = 6x³/3 + c = 2x³ + c
+    ∫ 5 dx = 5x + c
+    ∫ (4x + 3) dx = 2x² + 3x + c
+
+Integrate term by term, and expand brackets first.
+
+Finding c. If you know a point on the curve, substitute it to find c.
+dy/dx = 2x and the curve passes through (1, 5): y = x² + c, 5 = 1 + c, c = 4.
+
+Check any integral by differentiating your answer.
+"""
+
+[[concepts.examples]]
+title = "Term by term"
+body = """
+Find ∫ (3x² - 4x + 1) dx.
+
+x³ - 2x² + x + c.
+"""
+
+[[concepts.examples]]
+title = "A negative power"
+body = """
+Find ∫ 2/x³ dx.
+
+1. 2x⁻³.
+2. 2x⁻²/(-2) + c = -x⁻² + c = -1/x² + c.
+"""
+
+[[concepts.questions]]
+prompt = "Find ∫ 6x² dx."
+type = "multiple_choice"
+options = ["2x³ + c", "12x + c", "6x³ + c", "3x³ + c"]
+answer = "2x³ + c"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Find ∫ (4x + 3) dx."
+type = "multiple_choice"
+options = ["2x² + 3x + c", "4x² + 3x + c", "2x² + c", "4 + c"]
+answer = "2x² + 3x + c"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "dy/dx = 2x and the curve passes through (1, 5). What is the constant c in y = x² + c?"
+type = "short_answer"
+answer = "4"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "dy/dx = 3x² - 2 and y = 10 when x = 2. What is y when x = 0?"
+type = "short_answer"
+answer = "6"
+check = "10 - (2**3 - 2 * 2)"
+difficulty = 0.7
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss3_definite_integrals"
+name = "Definite integrals and area under a curve"
+description = "Evaluate definite integrals and use them to find areas under curves."
+prerequisites = ["sss3_integration"]
+
+[[concepts.lessons]]
+title = "Integrate, then subtract"
+body = """
+A definite integral has limits:
+    ∫ from a to b of f(x) dx = F(b) - F(a),
+where F is any integral of f. The constant c cancels, so leave it out.
+
+    ∫ from 0 to 2 of 3x² dx = [x³] from 0 to 2 = 8 - 0 = 8.
+
+Area under a curve. The area between the curve y = f(x), the x-axis and the
+lines x = a and x = b (with the curve above the x-axis) is
+    ∫ from a to b of f(x) dx.
+
+If the curve is below the x-axis, the integral is negative; the area is its
+size. If the curve crosses the axis, find each part separately.
+"""
+
+[[concepts.examples]]
+title = "Evaluating"
+body = """
+Evaluate ∫ from 1 to 3 of 2x dx.
+
+[x²] from 1 to 3 = 9 - 1 = 8.
+"""
+
+[[concepts.examples]]
+title = "Area"
+body = """
+Find the area under y = x² from x = 0 to x = 3.
+
+[x³/3] from 0 to 3 = 27/3 - 0 = 9 square units.
+"""
+
+[[concepts.questions]]
+prompt = "Evaluate ∫ from 0 to 2 of 3x² dx."
+type = "short_answer"
+answer = "8"
+check = "2**3 - 0"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Evaluate ∫ from 0 to 1 of (x + 1) dx."
+type = "short_answer"
+answer = "1.5"
+check = "(1 / 2 + 1) - 0"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Find the area under y = x² from x = 0 to x = 3, in square units."
+type = "short_answer"
+answer = "9"
+check = "3**3 / 3"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Evaluate ∫ from 1 to 2 of (4x³ - 2x) dx."
+type = "short_answer"
+answer = "12"
+check = "(2**4 - 2**2) - (1**4 - 1**2)"
+difficulty = 0.7
