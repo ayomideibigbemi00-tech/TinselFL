@@ -13,8 +13,10 @@ const ROLE_LABEL = {
 } as const;
 
 export function Header() {
-  const { api, me, institutionId, activeMemberships, setInstitutionId } =
+  const { api, me, institutionId, activeMemberships, setInstitutionId, role } =
     useLearner();
+  const managesSchool =
+    institutionId !== INDEPENDENT && (role === "teacher" || role === "school_admin");
   const session = useSession();
   const [names, setNames] = useState<Record<string, string>>({
     [INDEPENDENT]: "Independent learning",
@@ -46,6 +48,7 @@ export function Header() {
           </NavLink>
           <NavLink to="/learn">Learn</NavLink>
           <NavLink to="/school">My school</NavLink>
+          {managesSchool && <NavLink to="/classes">Classes</NavLink>}
         </nav>
         <div className="header-space">
           {activeMemberships.length > 1 ? (

@@ -46,7 +46,12 @@ name = "Mathematics"
 id = "jss1_mathematics"
 name = "JSS1 Mathematics"
 field = "mathematics"
+class_level = "jss1"
 ```
+
+`class_level` (one of `jss1`, `jss2`, `jss3`, `ss1`, `ss2`, `ss3`) says which
+class the subject is taught in. Recommendations for a learner start at their
+class, so every class-specific subject should set it.
 
 ## Building on earlier classes
 

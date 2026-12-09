@@ -156,9 +156,13 @@ by default no cross-origin access is allowed.
 | GET | `/api/v1/schools` | Onboarded schools a learner can ask to join |
 | POST | `/api/v1/schools/apply` | Apply to onboard a school (applicant becomes its admin) |
 | POST | `/api/v1/schools/{id}/approve` | Approve a school (Tinsel admin) |
-| POST | `/api/v1/schools/{id}/join-requests` | Ask to join a school as a student |
+| POST | `/api/v1/schools/{id}/join-requests` | Ask to join a school as a student (optional `class_level`) |
 | GET | `/api/v1/schools/{id}/join-requests` | Pending requests (teacher, school admin) |
 | POST | `/api/v1/schools/{id}/join-requests/{membership_id}` | Approve or reject a request |
+| POST | `/api/v1/me/memberships/{membership_id}/class` | Choose your class (at once in Tinsel Independent; a request in a school) |
+| GET | `/api/v1/schools/{id}/students` | Students and join requests with their classes (teacher, school admin) |
+| POST | `/api/v1/schools/{id}/students/{membership_id}/class-request` | Confirm or decline a requested class |
+| POST | `/api/v1/schools/{id}/students/{membership_id}/class` | Set a student's class |
 | POST | `/api/v1/invite-codes` | Issue an invite code for the current school |
 | POST | `/api/v1/me/invite-codes/redeem` | Join a school with an invite code |
 

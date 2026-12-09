@@ -8,7 +8,7 @@ import { useLearner } from "../session/learner";
 
 /** Choose any subject, topic and concept. Tinsel warns; the learner decides. */
 export function LearnPage() {
-  const { api, learnerId, institutionId } = useLearner();
+  const { api, learnerId, institutionId, classLevel } = useLearner();
   const [subjects, setSubjects] = useState<Subject[] | null>(null);
   const [topics, setTopics] = useState<Topic[]>([]);
   const [concepts, setConcepts] = useState<ConceptMastery[]>([]);
@@ -20,10 +20,16 @@ export function LearnPage() {
       .then(([subjectList, conceptList]) => {
         setSubjects(subjectList);
         setConcepts(conceptList);
-        setSubjectId((current) => current ?? subjectList[0]?.subject_id ?? null);
+        // Open on the learner's own class when it has a subject here.
+        const own = subjectList.find(
+          (subject) => classLevel && subject.class_level === classLevel,
+        );
+        setSubjectId(
+          (current) => current ?? (own ?? subjectList[0])?.subject_id ?? null,
+        );
       })
       .catch((exc: Error) => setError(exc.message));
-  }, [api, learnerId, institutionId]);
+  }, [api, learnerId, institutionId, classLevel]);
 
   useEffect(() => {
     if (subjectId) {

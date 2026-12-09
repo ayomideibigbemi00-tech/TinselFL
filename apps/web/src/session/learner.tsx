@@ -9,7 +9,7 @@ import {
 } from "react";
 
 import { createApi, type Api } from "../api/client";
-import type { Me, Membership } from "../api/types";
+import type { ClassLevel, Me, Membership } from "../api/types";
 import { useSession } from "./session";
 
 export const INDEPENDENT = "tinsel_independent";
@@ -22,6 +22,12 @@ export interface LearnerContextValue {
   learnerId: string;
   institutionId: string;
   activeMemberships: Membership[];
+  /** The learner's active student membership in the current institution. */
+  studentMembership: Membership | null;
+  /** The class they are taught at here: confirmed, else requested ("" if none). */
+  classLevel: ClassLevel | "";
+  /** The role they act as here (the most senior one, as the API decides). */
+  role: Membership["role"] | null;
   setInstitutionId: (institutionId: string) => void;
   refreshMe: () => Promise<void>;
 }
@@ -104,6 +110,21 @@ export function LearnerProvider({
     }
   }, [me, activeMemberships, institutionId]);
 
+  const here = activeMemberships.filter(
+    (item) => item.institution_id === institutionId,
+  );
+  const studentMembership = here.find((item) => item.role === "student") ?? null;
+  const role =
+    (["school_admin", "teacher", "student"] as const).find((value) =>
+      here.some((item) => item.role === value),
+    ) ?? null;
+  // The API teaches at the class of the membership it acts with (the most
+  // senior role), so a teacher gets no class even if also a student there.
+  const classLevel =
+    role === "student" && studentMembership
+      ? studentMembership.class_level || studentMembership.requested_class_level
+      : "";
+
   const setInstitutionId = useCallback((value: string) => {
     localStorage.setItem(INSTITUTION_KEY, value);
     setInstitution(value);
@@ -133,6 +154,9 @@ export function LearnerProvider({
         learnerId: me.account.account_id,
         institutionId,
         activeMemberships,
+        studentMembership,
+        classLevel,
+        role,
         setInstitutionId,
         refreshMe,
       }}
