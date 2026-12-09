@@ -44,6 +44,7 @@ Simplify (x² - 4)/(3x) × 6/(x + 2).
 2. Cancel (x + 2) and 3: (x - 2) × 2/x.
 3. Answer: 2(x - 2)/x.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Subtracting"
@@ -54,6 +55,158 @@ Simplify 3/(x - 2) - 2/(x + 1).
 2. Numerator: 3(x + 1) - 2(x - 2) = 3x + 3 - 2x + 4 = x + 7.
 3. Answer: (x + 7)/((x - 2)(x + 1)).
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Simplifying by factorising"
+body = """
+Simplify (x² - 13x + 42)/(x² - x - 42).
+
+1. Factorise: ((x - 7)(x - 6))/((x - 7)(x + 6)).
+2. Cancel (x - 7): (x - 6)/(x + 6).
+
+Answer: (x - 6)/(x + 6)
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Simplifying by factorising"
+body = """
+Simplify (x² + x - 2)/(x² + 3x + 2).
+
+1. Factorise: ((x + 2)(x - 1))/((x + 2)(x + 1)).
+2. Cancel (x + 2): (x - 1)/(x + 1).
+
+Answer: (x - 1)/(x + 1)
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Using the difference of two squares"
+body = """
+Simplify (x² + 7x)/(x² - 49).
+
+1. Numerator: x(x + 7). Denominator: (x + 7)(x - 7).
+2. Cancel (x + 7): x/(x - 7).
+
+Answer: x/(x - 7)
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Using the difference of two squares"
+body = """
+Simplify (x² + 4x)/(x² - 16).
+
+1. Numerator: x(x + 4). Denominator: (x + 4)(x - 4).
+2. Cancel (x + 4): x/(x - 4).
+
+Answer: x/(x - 4)
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Adding and subtracting fractions"
+body = """
+Simplify 5/(x + 6) - 3/(x + 5).
+
+1. Common denominator (x + 6)(x + 5) = x² + 11x + 30.
+2. Numerator: 5(x + 5) - 3(x + 6) = 2x + 7.
+
+Answer: (2x + 7)/(x² + 11x + 30)
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Adding and subtracting fractions"
+body = """
+Simplify 4/(x - 2) + 5/(x - 5).
+
+1. Common denominator (x - 2)(x - 5) = x² - 7x + 10.
+2. Numerator: 4(x - 5) + 5(x - 2) = 9x - 30.
+
+Answer: (9x - 30)/(x² - 7x + 10)
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Dividing fractions"
+body = """
+Simplify (2x - 2)/(x² - 36) ÷ (x - 1)/(x - 6).
+
+1. Turn the division into multiplication by (x - 6)/(x - 1).
+2. 2(x - 1)/((x - 6)(x + 6)) × (x - 6)/(x - 1) = 2/(x + 6).
+
+Answer: 2/(x + 6)
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Dividing fractions"
+body = """
+Simplify (4x - 12)/(x² - 25) ÷ (x - 3)/(x + 5).
+
+1. Turn the division into multiplication by (x + 5)/(x - 3).
+2. 4(x - 3)/((x + 5)(x - 5)) × (x + 5)/(x - 3) = 4/(x - 5).
+
+Answer: 4/(x - 5)
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "Simplify (x² - 12x + 35)/(x² - 3x - 28)."
+type = "multiple_choice"
+options = ["(x - 5)/(x - 7)", "(x - 7)/(x + 4)", "(x + 5)/(x - 4)", "(x - 5)/(x + 4)"]
+answer = "(x - 5)/(x + 4)"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "Simplify (x² + 2x - 24)/(x² - x - 12)."
+type = "multiple_choice"
+options = ["(x + 6)/(x - 4)", "(x - 6)/(x - 3)", "(x - 4)/(x + 3)", "(x + 6)/(x + 3)"]
+answer = "(x + 6)/(x + 3)"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
+prompt = "Simplify (x² - 11x + 28)/(x² - 8x + 7)."
+type = "multiple_choice"
+options = ["(x - 4)/(x - 7)", "(x + 4)/(x + 1)", "(x - 4)/(x - 1)", "(x - 7)/(x - 1)"]
+answer = "(x - 4)/(x - 1)"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "Simplify (x² + x)/(x² - 1)."
+type = "multiple_choice"
+options = ["1/(x - 1)", "x/(x + 1)", "x/(x - 1)", "7x/(x - 1)"]
+answer = "x/(x - 1)"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
+prompt = "Simplify (x² + 5x)/(x² - 25)."
+type = "multiple_choice"
+options = ["x/(x - 5)", "x/(x + 5)", "5x/(x - 5)", "1/(x - 5)"]
+answer = "x/(x - 5)"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Simplify (6x - 24)/(x² - 16)."
+type = "multiple_choice"
+options = ["6/(x - 4)", "6x/(x + 4)", "1/(x + 4)", "6/(x + 4)"]
+answer = "6/(x + 4)"
+difficulty = 0.44
+generated = true
 
 [[concepts.questions]]
 prompt = "Simplify (x² - 9)/(x² + x - 6)."
@@ -70,6 +223,30 @@ answer = "(3x + 1)/(x² - 1)"
 difficulty = 0.5
 
 [[concepts.questions]]
+prompt = "Simplify (5x - 35)/(x² - 49)."
+type = "multiple_choice"
+options = ["5/(x - 7)", "1/(x + 7)", "5x/(x + 7)", "5/(x + 7)"]
+answer = "5/(x + 7)"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Simplify 1/(x + 7) - 2/(x - 6)."
+type = "multiple_choice"
+options = ["(-x - 20)/(x² + x - 42)", "(-x + 19)/(x² + x - 42)", "-1/(x² + x - 42)", "(-x - 20)/(2x + 1)"]
+answer = "(-x - 20)/(x² + x - 42)"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
+prompt = "Simplify 5/(x + 3) + 5/(x + 4)."
+type = "multiple_choice"
+options = ["10/(x² + 7x + 12)", "(10x + 35)/(x² + 7x + 12)", "(10x + 35)/(x² + 7x - 12)", "(10x + 35)/(2x + 7)"]
+answer = "(10x + 35)/(x² + 7x + 12)"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
 prompt = "Simplify (2x + 6)/(x² - 1) ÷ (x + 3)/(x + 1)."
 type = "multiple_choice"
 options = ["2/(x - 1)", "2/(x + 1)", "2(x + 3)/(x - 1)", "(x - 1)/2"]
@@ -77,11 +254,36 @@ answer = "2/(x - 1)"
 difficulty = 0.7
 
 [[concepts.questions]]
-prompt = "Simplify (x² + 5x)/(x² - 25)."
+prompt = "Simplify 4/(x - 5) + 2/(x + 3)."
 type = "multiple_choice"
-options = ["x/(x - 5)", "x/(x + 5)", "5x/(x - 5)", "1/(x - 5)"]
-answer = "x/(x - 5)"
-difficulty = 0.4
+options = ["6/(x² - 2x - 15)", "(6x - 14)/(x² - 2x - 15)", "(6x + 2)/(2x - 2)", "(6x + 2)/(x² - 2x - 15)"]
+answer = "(6x + 2)/(x² - 2x - 15)"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "Simplify (3x + 21)/(x² - 4) ÷ (x + 7)/(x - 2)."
+type = "multiple_choice"
+options = ["3/(x - 2)", "3/(x + 2)", "(x + 2)/3", "3(x + 7)/(x + 2)"]
+answer = "3/(x + 2)"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "Simplify (3x - 12)/(x² - 49) ÷ (x - 4)/(x + 7)."
+type = "multiple_choice"
+options = ["3/(x + 7)", "3/(x - 7)", "3(x - 4)/(x - 7)", "(x - 7)/3"]
+answer = "3/(x - 7)"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "Simplify (5x + 10)/(x² - 36) ÷ (x + 2)/(x + 6)."
+type = "multiple_choice"
+options = ["5(x + 2)/(x - 6)", "(x - 6)/5", "5/(x - 6)", "5/(x + 6)"]
+answer = "5/(x - 6)"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -124,6 +326,7 @@ Solve 1/x + 1/(x + 2) = 4/3.
 2. 6x + 6 = 4x² + 8x, so 4x² + 2x - 6 = 0, and 2x² + x - 3 = 0.
 3. (2x + 3)(x - 1) = 0, so x = 1 or x = -3/2. Neither makes a denominator 0.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Substitution"
@@ -132,6 +335,125 @@ Find the value of (2x + 1)/(x - 3) when x = 5.
 
 (2 × 5 + 1)/(5 - 3) = 11/2.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "When a fraction is undefined"
+body = """
+For which values of x is (x + 6)/(x² - 9) undefined?
+
+1. A fraction is undefined when its denominator is 0: x² - 9 = 0.
+2. x² = 9, so x = 3 or x = -3.
+
+Answer: x = 3 or x = -3
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "When a fraction is undefined"
+body = """
+For which values of x is 5/(x² + x - 12) undefined?
+
+1. Set the denominator to 0: (x - 3)(x + 4) = 0.
+2. So x = -4 or x = 3.
+
+Answer: x = -4 or x = 3
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Substituting into a fraction"
+body = """
+Find the value of (x² - 1)/(x + 3) when x = 3. Give a fraction or whole number.
+
+1. Numerator: 3² - 1 = 8. Denominator: 3 + 3 = 6.
+2. 8 ÷ 6 = 4/3.
+
+Answer: 4/3
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Substituting into a fraction"
+body = """
+Find the value of (x² - 5)/(x + 6) when x = 3. Give a fraction or whole number.
+
+1. Numerator: 3² - 5 = 4. Denominator: 3 + 6 = 9.
+2. 4 ÷ 9 = 4/9.
+
+Answer: 4/9
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Equations with fractions"
+body = """
+Solve 2/(x - 3) = 1/(x - 6).
+
+1. Cross-multiply: 2(x - 6) = 1(x - 3).
+2. 2x - 12 = x - 3, so x = 9.
+
+Answer: 9
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Equations with fractions"
+body = """
+Solve 3/(x + 1) = 6/(x - 1).
+
+1. Cross-multiply: 3(x - 1) = 6(x + 1).
+2. 3x - 3 = 6x + 6, so -3x = 9 and x = -3.
+
+Answer: -3
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Simultaneous equations with fractions"
+body = """
+Solve x/3 + y/5 = 4 and x/3 - y/5 = 2. What is y?
+
+1. Subtract the equations: 2y/5 = 2, so y = 5.
+
+Answer: 5
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Simultaneous equations with fractions"
+body = """
+Solve x/3 + y/2 = 6 and x/3 - y/2 = 2. What is x?
+
+1. Add the equations: 2x/3 = 8, so x = 12.
+
+Answer: 12
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "For which values of x is 5/(x² + 3x - 4) undefined?"
+type = "multiple_choice"
+options = ["x = 5", "x = -4 or x = 1", "x = -1 or x = 4", "x = -4"]
+answer = "x = -4 or x = 1"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "For which values of x is (x - 2)/(x² - 36) undefined?"
+type = "multiple_choice"
+options = ["x = 36", "x = 2", "x = 6 or x = -6", "x = 6 only"]
+answer = "x = 6 or x = -6"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "For which values of x is (x + 2)/(x² - 9) undefined?"
@@ -139,6 +461,21 @@ type = "multiple_choice"
 options = ["x = 3 or x = -3", "x = -2", "x = 9", "x = 0"]
 answer = "x = 3 or x = -3"
 difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "For which values of x is 5/(x² + 4x - 21) undefined?"
+type = "multiple_choice"
+options = ["x = -7 or x = 3", "x = -3 or x = 7", "x = -21", "x = 5"]
+answer = "x = -7 or x = 3"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the value of (x² - 4)/(x - 3) when x = -1. Give a fraction or whole number."
+type = "short_answer"
+answer = "3/4"
+difficulty = 0.37
+generated = true
 
 [[concepts.questions]]
 prompt = "Solve 3/(x + 2) = 1/(x - 2)."
@@ -154,16 +491,72 @@ check = "((-2)**2 - 1) / (-2 + 3)"
 difficulty = 0.4
 
 [[concepts.questions]]
+prompt = "Find the value of (x² - 3)/(x + 2) when x = -1. Give a fraction or whole number."
+type = "short_answer"
+answer = "-2"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the value of (x² - 1)/(x + 5) when x = 2. Give a fraction or whole number."
+type = "short_answer"
+answer = "3/7"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Solve 3/(x - 6) = 4/(x - 1)."
+type = "short_answer"
+answer = "21"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
 prompt = "Solve x/2 + y/3 = 5 and x/2 - y/3 = 1. What is y?"
 type = "short_answer"
 answer = "6"
 difficulty = 0.6
 
 [[concepts.questions]]
+prompt = "Solve 4/(x - 3) = 5/(x - 5)."
+type = "short_answer"
+answer = "-5"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "Solve 4/(x - 6) = 5/(x - 3)."
+type = "short_answer"
+answer = "18"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
 prompt = "Solve 1/(x - 1) + 2/(x + 1) = 1. What is the non-zero solution?"
 type = "short_answer"
 answer = "3"
 difficulty = 0.8
+
+[[concepts.questions]]
+prompt = "Solve x/4 + y/2 = 6 and x/4 - y/2 = -2. What is y?"
+type = "short_answer"
+answer = "8"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "Solve x/2 + y/5 = 8 and x/2 - y/5 = -2. What is x?"
+type = "short_answer"
+answer = "6"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "Solve x/3 + y/5 = 3 and x/3 - y/5 = 1. What is x?"
+type = "short_answer"
+answer = "6"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -200,6 +593,7 @@ Simplify √72.
 
 72 = 36 × 2, so √72 = 6√2.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Subtracting"
@@ -210,6 +604,119 @@ Simplify 3√8 - √18.
 2. √18 = 3√2.
 3. 6√2 - 3√2 = 3√2.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Simplest form"
+body = """
+Write √52 in its simplest form.
+
+1. 52 = 4 × 13, and 4 is a perfect square.
+2. √52 = √4 × √13 = 2√13.
+
+Answer: 2√13
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Simplest form"
+body = """
+Write √75 in its simplest form.
+
+1. 75 = 25 × 3, and 25 is a perfect square.
+2. √75 = √25 × √3 = 5√3.
+
+Answer: 5√3
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Simplest form"
+body = """
+Write √8 in its simplest form.
+
+1. 8 = 4 × 2, and 4 is a perfect square.
+2. √8 = √4 × √2 = 2√2.
+
+Answer: 2√2
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Simplest form"
+body = """
+Write √160 in its simplest form.
+
+1. 160 = 16 × 10, and 16 is a perfect square.
+2. √160 = √16 × √10 = 4√10.
+
+Answer: 4√10
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Adding and subtracting surds"
+body = """
+Simplify 2√12 + √75.
+
+1. Write each term as a multiple of √3: 2√12 = 2 × 2√3 = 4√3; √75 = 5√3.
+2. Collect like surds: 9√3.
+
+Answer: 9√3
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Adding and subtracting surds"
+body = """
+Simplify 3√24 + 2√6.
+
+1. Write each term as a multiple of √6: 3√24 = 3 × 2√6 = 6√6.
+2. Collect like surds: 8√6.
+
+Answer: 8√6
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Adding and subtracting surds"
+body = """
+Simplify √5 + √80 + √45.
+
+1. Write each term as a multiple of √5: √80 = 4√5; √45 = 3√5.
+2. Collect like surds: 8√5.
+
+Answer: 8√5
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Adding and subtracting surds"
+body = """
+Simplify √7 + 3√175 - √28.
+
+1. Write each term as a multiple of √7: 3√175 = 3 × 5√7 = 15√7; √28 = 2√7.
+2. Collect like surds: 14√7.
+
+Answer: 14√7
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "Write √99 in its simplest form."
+type = "multiple_choice"
+options = ["11√9", "9√11", "3√11", "4√11"]
+answer = "3√11"
+difficulty = 0.15
+generated = true
 
 [[concepts.questions]]
 prompt = "Which of these is a surd?"
@@ -219,11 +726,43 @@ answer = "√7"
 difficulty = 0.2
 
 [[concepts.questions]]
+prompt = "Write √162 in its simplest form."
+type = "multiple_choice"
+options = ["2√81", "10√2", "81√2", "9√2"]
+answer = "9√2"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
+prompt = "Write √96 in its simplest form."
+type = "multiple_choice"
+options = ["6√16", "5√6", "16√6", "4√6"]
+answer = "4√6"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "Write √242 in its simplest form."
+type = "multiple_choice"
+options = ["121√2", "11√2", "12√2", "2√121"]
+answer = "11√2"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
 prompt = "Write √48 in its simplest form."
 type = "multiple_choice"
 options = ["4√3", "3√4", "2√12", "16√3"]
 answer = "4√3"
 difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Write √80 in its simplest form."
+type = "multiple_choice"
+options = ["16√5", "3√5", "4√5", "5√16"]
+answer = "4√5"
+difficulty = 0.44
+generated = true
 
 [[concepts.questions]]
 prompt = "Simplify √12 + √75."
@@ -233,11 +772,67 @@ answer = "7√3"
 difficulty = 0.5
 
 [[concepts.questions]]
+prompt = "Write √832 in its simplest form."
+type = "multiple_choice"
+options = ["9√13", "64√13", "13√64", "8√13"]
+answer = "8√13"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Simplify 3√12 - √48."
+type = "multiple_choice"
+options = ["3√3", "5√3", "2√3", "4√3"]
+answer = "2√3"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
+prompt = "Simplify 2√54 + 3√6."
+type = "multiple_choice"
+options = ["11√6", "√60", "10√6", "9√6"]
+answer = "9√6"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
 prompt = "Simplify 2√50 - √32 + √8."
 type = "multiple_choice"
 options = ["8√2", "6√2", "10√2", "√26"]
 answer = "8√2"
 difficulty = 0.7
+
+[[concepts.questions]]
+prompt = "Simplify √112 + √63."
+type = "multiple_choice"
+options = ["√175", "7√7", "9√7", "8√7"]
+answer = "7√7"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "Simplify √80 + 3√20 + √45."
+type = "multiple_choice"
+options = ["√145", "13√5", "14√5", "15√5"]
+answer = "13√5"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "Simplify √150 - √6 + √24."
+type = "multiple_choice"
+options = ["7√6", "6√6", "√168", "8√6"]
+answer = "6√6"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "Simplify √112 + √63 + √7."
+type = "multiple_choice"
+options = ["√182", "10√7", "9√7", "8√7"]
+answer = "8√7"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -275,6 +870,7 @@ Rationalise 10/√5.
 
 10/√5 × √5/√5 = 10√5/5 = 2√5.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Using a conjugate"
@@ -285,12 +881,146 @@ Rationalise 4/(√5 + 1).
 2. Denominator: 5 - 1 = 4.
 3. 4(√5 - 1)/4 = √5 - 1.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Multiplying surds"
+body = """
+What is √208 × √13?
+
+1. √208 × √13 = √2704.
+2. 2704 = 52², so √2704 = 52.
+
+Answer: 52
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Multiplying surds"
+body = """
+What is √28 × √63?
+
+1. √28 × √63 = √1764.
+2. 1764 = 42², so √1764 = 42.
+
+Answer: 42
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Rationalising a simple denominator"
+body = """
+Rationalise 22/√11.
+
+1. Multiply top and bottom by √11: 22√11/11.
+2. = 2√11.
+
+Answer: 2√11
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Conjugate pairs"
+body = """
+What is (√6 + 7)(√6 - 7)?
+
+1. (p + q)(p - q) = p² - q².
+2. (√6)² - 7² = 6 - 49 = -43.
+
+Answer: -43
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Conjugate pairs"
+body = """
+What is (√5 + 4)(√5 - 4)?
+
+1. (p + q)(p - q) = p² - q².
+2. 5 - 16 = -11.
+
+Answer: -11
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Expanding with surds"
+body = """
+Expand (6 + √2)².
+
+1. (6 + √2)² = 6² + 2 × 6 × √2 + (√2)².
+2. = 36 + 12√2 + 2 = 38 + 12√2.
+
+Answer: 38 + 12√2
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Rationalising with a conjugate"
+body = """
+Rationalise 1/(3 - √6).
+
+1. Multiply top and bottom by the conjugate 3 + √6.
+2. Denominator: 3² - 6 = 3. So the result is (3 + √6)/3.
+
+Answer: (3 + √6)/3
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Rationalising with a conjugate"
+body = """
+Rationalise 1/(6 + √3).
+
+1. Multiply top and bottom by the conjugate 6 - √3.
+2. Denominator: 6² - 3 = 33. So the result is (6 - √3)/33.
+
+Answer: (6 - √3)/33
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "What is √90 × √40?"
+type = "short_answer"
+answer = "60"
+difficulty = 0.15
+generated = true
 
 [[concepts.questions]]
 prompt = "What is √2 × √8?"
 type = "short_answer"
 answer = "4"
 difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "What is √80 × √5?"
+type = "short_answer"
+answer = "20"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
+prompt = "What is √90 × √10?"
+type = "short_answer"
+answer = "30"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "Rationalise 7/√7."
+type = "multiple_choice"
+options = ["√7", "√7/7", "2√7", "7√7"]
+answer = "√7"
+difficulty = 0.37
+generated = true
 
 [[concepts.questions]]
 prompt = "Rationalise 6/√3."
@@ -306,6 +1036,14 @@ answer = "2"
 difficulty = 0.4
 
 [[concepts.questions]]
+prompt = "Rationalise 10/√2."
+type = "multiple_choice"
+options = ["5√2", "6√2", "√2/5", "10√2"]
+answer = "5√2"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
 prompt = "Expand (2 + √5)²."
 type = "multiple_choice"
 options = ["9 + 4√5", "9 + 2√5", "4 + 5", "7 + 4√5"]
@@ -313,8 +1051,62 @@ answer = "9 + 4√5"
 difficulty = 0.5
 
 [[concepts.questions]]
+prompt = "What is (√6 + 8)(√6 - 8)?"
+type = "short_answer"
+answer = "-58"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "What is (√10 + 4)(√10 - 4)?"
+type = "short_answer"
+answer = "-6"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
+prompt = "Expand (5 + √5)²."
+type = "multiple_choice"
+options = ["30", "30 + 10√5", "28 + 10√5", "30 + 5√5"]
+answer = "30 + 10√5"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
 prompt = "Rationalise 1/(2 - √3)."
 type = "multiple_choice"
 options = ["2 + √3", "2 - √3", "(2 + √3)/7", "-2 - √3"]
 answer = "2 + √3"
 difficulty = 0.7
+
+[[concepts.questions]]
+prompt = "Expand (4 + √7)²."
+type = "multiple_choice"
+options = ["21 + 8√7", "23 + 8√7", "23", "23 + 4√7"]
+answer = "23 + 8√7"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "Rationalise 1/(2 + √5)."
+type = "multiple_choice"
+options = ["-2 + √5", "(2 - √5)/9", "-2 - √5", "2 + √5"]
+answer = "-2 + √5"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "Rationalise 1/(6 + √6)."
+type = "multiple_choice"
+options = ["(6 - √6)/42", "6 - √6", "(6 + √6)/30", "(6 - √6)/30"]
+answer = "(6 - √6)/30"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "Rationalise 1/(5 - √5)."
+type = "multiple_choice"
+options = ["5 + √5", "(5 - √5)/20", "(5 + √5)/30", "(5 + √5)/20"]
+answer = "(5 + √5)/20"
+difficulty = 0.95
+generated = true

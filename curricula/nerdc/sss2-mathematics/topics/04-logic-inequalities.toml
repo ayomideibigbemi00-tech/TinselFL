@@ -46,6 +46,7 @@ Statement: "If a number ends in 0, it is divisible by 5."
 3. Contrapositive: "If a number is not divisible by 5, it does not end in 0."
    True, like the original.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "A chain argument"
@@ -55,6 +56,143 @@ Ada studies.
 
 Conclusion: Ada gets a prize. This is valid: studies ⇒ passes ⇒ prize.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Converse, inverse and contrapositive"
+body = """
+What is the converse of 'If it rains, then the match is cancelled.'?
+
+1. For p ⇒ q: converse q ⇒ p, inverse ~p ⇒ ~q, contrapositive ~q ⇒ ~p.
+2. The converse is 'If the match is cancelled, then it rains.'
+
+Answer: If the match is cancelled, then it rains.
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Converse, inverse and contrapositive"
+body = """
+What is the inverse of 'If x = 12, then x² = 144.'?
+
+1. For p ⇒ q: converse q ⇒ p, inverse ~p ⇒ ~q, contrapositive ~q ⇒ ~p.
+2. The inverse is 'If x ≠ 12, then x² ≠ 144.'
+
+Answer: If x ≠ 12, then x² ≠ 144.
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Converse, inverse and contrapositive"
+body = """
+What is the contrapositive of 'If Tolu scores 86% or more, then Tolu gets a prize.'?
+
+1. For p ⇒ q: converse q ⇒ p, inverse ~p ⇒ ~q, contrapositive ~q ⇒ ~p.
+2. The contrapositive is 'If Tolu does not get a prize, then Tolu scores less than 86%.'
+
+Answer: If Tolu does not get a prize, then Tolu scores less than 86%.
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Converse, inverse and contrapositive"
+body = """
+What is the contrapositive of 'If n is a multiple of 4, then n is even.'?
+
+1. For p ⇒ q: converse q ⇒ p, inverse ~p ⇒ ~q, contrapositive ~q ⇒ ~p.
+2. The contrapositive is 'If n is not even, then n is not a multiple of 4.'
+
+Answer: If n is not even, then n is not a multiple of 4.
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Valid arguments"
+body = """
+Premises: 'If n is a multiple of 6, then n is even.' 'n is even.' Conclusion: 'n is a multiple of 6.' This argument is valid.
+
+1. Knowing q does not tell us p: q could be true for another reason.
+2. So the argument is not valid.
+
+Answer: False
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Valid arguments"
+body = """
+Premises: 'If Tolu scores 86% or more, then Tolu gets a prize.' 'Tolu gets a prize.' Conclusion: 'Tolu scores 86% or more.' This argument is valid.
+
+1. Knowing q does not tell us p: q could be true for another reason.
+2. So the argument is not valid.
+
+Answer: False
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Drawing a valid conclusion"
+body = """
+Premises: 'All pawpaws in the basket are ripe.' 'This fruit is a pawpaw from the basket.' Which conclusion is valid?
+
+1. The second premise puts this case inside the group in the first premise.
+2. So: This fruit is ripe.
+
+Answer: This fruit is ripe.
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Drawing a valid conclusion"
+body = """
+Premises: 'Every pupil in JSS3 wears a blue uniform.' 'Bisi is a pupil in JSS3.' Which conclusion is valid?
+
+1. The second premise puts this case inside the group in the first premise.
+2. So: Bisi wears a blue uniform.
+
+Answer: Bisi wears a blue uniform.
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the converse of 'If x = 10, then x² = 100.'?"
+type = "multiple_choice"
+options = ["If x² ≠ 100, then x ≠ 10.", "If x ≠ 10, then x² ≠ 100.", "x = 10 and x² = 100.", "If x² = 100, then x = 10."]
+answer = "If x² = 100, then x = 10."
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the converse of 'If Tolu scores 42% or more, then Tolu gets a prize.'?"
+type = "multiple_choice"
+options = ["Tolu scores 42% or more and Tolu gets a prize.", "If Tolu gets a prize, then Tolu scores 42% or more.", "If Tolu does not get a prize, then Tolu scores less than 42%.", "If Tolu scores less than 42%, then Tolu does not get a prize."]
+answer = "If Tolu gets a prize, then Tolu scores 42% or more."
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the inverse of 'If the shop is open, then the lights are on.'?"
+type = "multiple_choice"
+options = ["If the lights are on, then the shop is open.", "If the lights are not on, then the shop is not open.", "If the shop is not open, then the lights are not on.", "The shop is open and the lights are on."]
+answer = "If the shop is not open, then the lights are not on."
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the contrapositive of 'If it rains, then the match is cancelled.'?"
+type = "multiple_choice"
+options = ["If the match is not cancelled, then it does not rain.", "It rains and the match is cancelled.", "If it does not rain, then the match is not cancelled.", "If the match is cancelled, then it rains."]
+answer = "If the match is not cancelled, then it does not rain."
+difficulty = 0.37
+generated = true
 
 [[concepts.questions]]
 prompt = "What is the inverse of 'If it rains, the match is cancelled'?"
@@ -64,13 +202,6 @@ answer = "If it does not rain, the match is not cancelled."
 difficulty = 0.4
 
 [[concepts.questions]]
-prompt = "Which statement always has the same truth value as p ⇒ q?"
-type = "multiple_choice"
-options = ["~q ⇒ ~p", "q ⇒ p", "~p ⇒ ~q", "p ∧ q"]
-answer = "~q ⇒ ~p"
-difficulty = 0.5
-
-[[concepts.questions]]
 prompt = "Premises: 'All mangoes in the basket are ripe.' 'This fruit is a mango from the basket.' Which conclusion is valid?"
 type = "multiple_choice"
 options = ["This fruit is ripe.", "All ripe fruit are mangoes.", "This fruit is not ripe.", "No conclusion can be drawn."]
@@ -78,10 +209,78 @@ answer = "This fruit is ripe."
 difficulty = 0.4
 
 [[concepts.questions]]
+prompt = "What is the contrapositive of 'If Ade studies, then Ade passes.'?"
+type = "multiple_choice"
+options = ["If Ade does not study, then Ade does not pass.", "If Ade passes, then Ade studies.", "If Ade does not pass, then Ade does not study.", "Ade studies and Ade passes."]
+answer = "If Ade does not pass, then Ade does not study."
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
+prompt = "Which statement always has the same truth value as p ⇒ q?"
+type = "multiple_choice"
+options = ["~q ⇒ ~p", "q ⇒ p", "~p ⇒ ~q", "p ∧ q"]
+answer = "~q ⇒ ~p"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "What is the contrapositive of 'If the shop is open, then the lights are on.'?"
+type = "multiple_choice"
+options = ["The shop is open and the lights are on.", "If the lights are not on, then the shop is not open.", "If the lights are on, then the shop is open.", "If the shop is not open, then the lights are not on."]
+answer = "If the lights are not on, then the shop is not open."
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Premises: 'If it rains, then the match is cancelled.' 'The match is not cancelled.' Conclusion: 'It does not rain.' This argument is valid."
+type = "true_false"
+answer = "True"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
 prompt = "True or false: 'If x = 3 then x² = 9. We know x² = 9, so x = 3' is a valid argument."
 type = "true_false"
 answer = "False"
 difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "Premises: 'If it rains, then the match is cancelled.' 'It does not rain.' Conclusion: 'The match is not cancelled.' This argument is valid."
+type = "true_false"
+answer = "False"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "Premises: 'If Ade studies, then Ade passes.' 'Ade passes.' Conclusion: 'Ade studies.' This argument is valid."
+type = "true_false"
+answer = "False"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "Premises: 'All the 20 buses on route 3 are yellow.' 'Bus 10 runs on route 3.' Which conclusion is valid?"
+type = "multiple_choice"
+options = ["No conclusion can be drawn.", "Bus 10 is yellow.", "Bus 10 is not yellow.", "The first premise must be false."]
+answer = "Bus 10 is yellow."
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "Premises: 'All bananas in the basket are ripe.' 'This fruit is a banana from the basket.' Which conclusion is valid?"
+type = "multiple_choice"
+options = ["The first premise must be false.", "This fruit is not ripe.", "No conclusion can be drawn.", "This fruit is ripe."]
+answer = "This fruit is ripe."
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "Premises: 'Every square has four equal sides.' 'Shape C is a square.' Which conclusion is valid?"
+type = "multiple_choice"
+options = ["Shape C has four equal sides.", "No conclusion can be drawn.", "The first premise must be false.", "Shape C does not have four equal sides."]
+answer = "Shape C has four equal sides."
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -122,6 +321,7 @@ List the integers that satisfy -3 < 2x + 1 ≤ 7.
 1. -2 < x ≤ 3.
 2. Integers: -1, 0, 1, 2, 3.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Both conditions"
@@ -132,6 +332,143 @@ Find the values of x for which 2x - 1 > 3 and x + 4 ≤ 9.
 2. x ≤ 5.
 3. Both: 2 < x ≤ 5.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Solving an inequality"
+body = """
+Solve 10 + 4x ≥ -2.
+
+1. 4x ≥ -2 - 10 = -12.
+2. Divide by 4: x ≥ -3.
+
+Answer: x ≥ -3
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Solving an inequality"
+body = """
+Solve -8 - 5x < -18.
+
+1. -5x < -18 - (-8) = -10.
+2. Divide by -5, which reverses the sign: x > 2.
+
+Answer: x > 2
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Integer solutions"
+body = """
+What is the largest integer x for which 3x - 4 ≤ 2x - 2?
+
+1. Collect x terms on the left: 3x - 2x ≤ -2 - (-4), so x ≤ 2.
+2. The largest integer is 2.
+
+Answer: 2
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Integer solutions"
+body = """
+What is the largest integer x for which 5x - 11 < 3x - 24?
+
+1. Collect x terms on the left: 5x - 3x < -24 - (-11), so 2x < -13.
+2. Divide by 2: x < -13/2.
+3. The largest integer is -7.
+
+Answer: -7
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Counting integer solutions"
+body = """
+How many integers satisfy -8 < x + 4 < 4?
+
+1. Subtract 4 and divide by 1: -12 < x < 0.
+2. The integers are -11, -10, -9, -8, -7, -6, -5, -4, -3, -2, -1: there are 11.
+
+Answer: 11
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Counting integer solutions"
+body = """
+How many integers satisfy -6 ≤ 2x < 5?
+
+1. Divide by 2: -3 ≤ x < 5/2.
+2. The integers are -3, -2, -1, 0, 1, 2: there are 6.
+
+Answer: 6
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Double inequalities"
+body = """
+Solve -3 ≤ (x + 1)/5 ≤ 2.
+
+1. Multiply through by 5: -15 ≤ x + 1 ≤ 10.
+2. Subtract 1: -16 ≤ x ≤ 9.
+
+Answer: -16 ≤ x ≤ 9
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Double inequalities"
+body = """
+Solve 1 < (x - 4)/3 < 2.
+
+1. Multiply through by 3: 3 < x - 4 < 6.
+2. Add 4: 7 < x < 10.
+
+Answer: 7 < x < 10
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "Solve 9 - 4x < 25."
+type = "multiple_choice"
+options = ["x < 4", "x > -4", "x > 4", "x < -4"]
+answer = "x > -4"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "Solve -2 - 2x ≥ -18."
+type = "multiple_choice"
+options = ["x ≥ -8", "x ≤ 8", "x ≤ -8", "x ≥ 8"]
+answer = "x ≤ 8"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
+prompt = "Solve 3 - 5x < -27."
+type = "multiple_choice"
+options = ["x > 6", "x < -6", "x > -6", "x < 6"]
+answer = "x > 6"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the largest integer x for which 4x + 6 < 3x + 27?"
+type = "short_answer"
+answer = "20"
+difficulty = 0.37
+generated = true
 
 [[concepts.questions]]
 prompt = "Solve 3 - 2x < 7."
@@ -141,10 +478,31 @@ answer = "x > -2"
 difficulty = 0.4
 
 [[concepts.questions]]
+prompt = "What is the largest integer x for which 6x + 4 < 2x + 14?"
+type = "short_answer"
+answer = "2"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
 prompt = "What is the largest integer x for which 5x - 3 < 2x + 9?"
 type = "short_answer"
 answer = "3"
 difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "What is the smallest integer x for which 2x - 6 < 4x + 3?"
+type = "short_answer"
+answer = "-4"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "How many integers satisfy -6 < x - 5 < 10?"
+type = "short_answer"
+answer = "15"
+difficulty = 0.59
+generated = true
 
 [[concepts.questions]]
 prompt = "How many integers satisfy -3 < 2x + 1 ≤ 7?"
@@ -153,11 +511,49 @@ answer = "5"
 difficulty = 0.6
 
 [[concepts.questions]]
+prompt = "How many integers satisfy -1 < 3x ≤ 11?"
+type = "short_answer"
+answer = "4"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
 prompt = "Solve -1 ≤ (x - 3)/2 < 4."
 type = "multiple_choice"
 options = ["1 ≤ x < 11", "-5 ≤ x < 5", "1 < x ≤ 11", "-1 ≤ x < 8"]
 answer = "1 ≤ x < 11"
 difficulty = 0.7
+
+[[concepts.questions]]
+prompt = "How many integers satisfy -5 < x + 2 < 11?"
+type = "short_answer"
+answer = "15"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "Solve -2 < (x + 2)/2 < 5."
+type = "multiple_choice"
+options = ["-6 < x < 8", "-2 < x < 12", "-6 ≤ x ≤ 8", "-4 < x < 3"]
+answer = "-6 < x < 8"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "Solve -2 < (x - 4)/4 ≤ 2."
+type = "multiple_choice"
+options = ["2 < x ≤ 6", "-4 ≤ x < 12", "-12 < x ≤ 4", "-4 < x ≤ 12"]
+answer = "-4 < x ≤ 12"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "Solve -3 < (x - 2)/2 ≤ 5."
+type = "multiple_choice"
+options = ["-8 < x ≤ 8", "-4 ≤ x < 12", "-4 < x ≤ 12", "-1 < x ≤ 7"]
+answer = "-4 < x ≤ 12"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -194,6 +590,7 @@ Which side of 2x + 3y = 6 shows 2x + 3y < 6?
 2. The region is the side of the line containing the origin. The line is
    dashed because the sign is <.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Writing the inequality"
@@ -203,6 +600,125 @@ inequality.
 
 x ≤ 4 (solid line, so ≤).
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Testing a point"
+body = """
+The point (2, -3) satisfies 4x - 2y > -3.
+
+1. 4 × 2 - 2 × (-3) = 14.
+2. 14 > -3 is true.
+
+Answer: True
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Testing a point"
+body = """
+The point (1, 1) satisfies 3x + 2y ≥ 5.
+
+1. 3 × 1 + 2 × 1 = 5.
+2. 5 ≥ 5 is true.
+
+Answer: True
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Boundary lines"
+body = """
+When showing y > x + 2, how should the boundary line y = x + 2 be drawn?
+
+1. ≤ and ≥ include the line, so it is solid; < and > do not, so it is broken.
+2. Here the sign is >: broken (dashed).
+
+Answer: Broken (dashed)
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Boundary lines"
+body = """
+When showing y > -2x + 6, how should the boundary line y = -2x + 6 be drawn?
+
+1. ≤ and ≥ include the line, so it is solid; < and > do not, so it is broken.
+2. Here the sign is >: broken (dashed).
+
+Answer: Broken (dashed)
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Points in a region"
+body = """
+Which point lies in the region x ≥ 0, y ≥ 0, x + y ≤ 9?
+
+1. (1, 7): both coordinates are at least 0, and 1 + 7 = 8 ≤ 9.
+2. It meets all three conditions, so it lies in the region; a point with a negative coordinate or a larger sum does not.
+
+Answer: (1, 7)
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Points in a region"
+body = """
+Which point lies in the region x ≥ 0, y ≥ 0, x + y ≤ 10?
+
+1. (0, 3): both coordinates are at least 0, and 0 + 3 = 3 ≤ 10.
+2. It meets all three conditions, so it lies in the region; a point with a negative coordinate or a larger sum does not.
+
+Answer: (0, 3)
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Describing a region"
+body = """
+A region lies below the solid line y = 4 and above the broken line y = x. Which pair of inequalities describes it?
+
+1. Below y = 4 means y ≤ 4 (solid line).
+2. Above y = x means y > x.
+
+Answer: y ≤ 4 and y > x
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Describing a region"
+body = """
+A region lies below the broken line y = 1 and above the solid line y = x. Which pair of inequalities describes it?
+
+1. Below y = 1 means y < 1 (broken line).
+2. Above y = x means y ≥ x.
+
+Answer: y < 1 and y ≥ x
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "The point (2, -2) satisfies x + y < -3."
+type = "true_false"
+answer = "False"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "The point (-2, 4) satisfies 4x - 2y > -5."
+type = "true_false"
+answer = "False"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "True or false: the point (1, 2) satisfies 2x + y < 5."
@@ -218,6 +734,21 @@ answer = "Solid"
 difficulty = 0.3
 
 [[concepts.questions]]
+prompt = "The point (5, 0) satisfies 4x + y < 5."
+type = "true_false"
+answer = "False"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "When showing y > -x - 1, how should the boundary line y = -x - 1 be drawn?"
+type = "multiple_choice"
+options = ["Solid", "It is not drawn", "Broken (dashed)"]
+answer = "Broken (dashed)"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
 prompt = "Which point lies in the region x ≥ 0, y ≥ 0, x + y ≤ 4?"
 type = "multiple_choice"
 options = ["(1, 2)", "(3, 2)", "(-1, 1)", "(5, 0)"]
@@ -225,11 +756,75 @@ answer = "(1, 2)"
 difficulty = 0.4
 
 [[concepts.questions]]
+prompt = "When showing y < -x + 4, how should the boundary line y = -x + 4 be drawn?"
+type = "multiple_choice"
+options = ["Broken (dashed)", "Solid", "It is not drawn"]
+answer = "Broken (dashed)"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
+prompt = "When showing y ≤ 4x + 2, how should the boundary line y = 4x + 2 be drawn?"
+type = "multiple_choice"
+options = ["Broken (dashed)", "It is not drawn", "Solid"]
+answer = "Solid"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Which point lies in the region x ≥ 0, y ≥ 0, x + y ≤ 5?"
+type = "multiple_choice"
+options = ["(-3, 3)", "(2, 2)", "(0, -3)", "(3, 5)"]
+answer = "(2, 2)"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
 prompt = "A region lies below the broken line y = 3 and on or above the solid line y = x. Which pair of inequalities describes it?"
 type = "multiple_choice"
 options = ["y < 3 and y ≥ x", "y ≤ 3 and y > x", "y > 3 and y ≤ x", "y < 3 and y ≤ x"]
 answer = "y < 3 and y ≥ x"
 difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "Which point lies in the region x ≥ 0, y ≥ 0, x + y ≤ 7?"
+type = "multiple_choice"
+options = ["(6, 2)", "(3, 3)", "(0, -1)", "(-2, 0)"]
+answer = "(3, 3)"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "Which point lies in the region x ≥ 0, y ≥ 0, x + y ≤ 12?"
+type = "multiple_choice"
+options = ["(4, 10)", "(-1, 3)", "(1, -2)", "(5, 3)"]
+answer = "(5, 3)"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "A region lies below the solid line y = 2 and above the broken line y = 2x. Which pair of inequalities describes it?"
+type = "multiple_choice"
+options = ["y ≤ 2 and y > 2x", "y ≥ 2 and y < 2x", "y < 2 and y ≥ 2x", "y ≤ 2 and y < 2x"]
+answer = "y ≤ 2 and y > 2x"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "A region lies below the solid line y = 1 and above the broken line y = 2x. Which pair of inequalities describes it?"
+type = "multiple_choice"
+options = ["y ≤ 1 and y > 2x", "y ≤ 1 and y < 2x", "y ≥ 1 and y < 2x", "y < 1 and y ≥ 2x"]
+answer = "y ≤ 1 and y > 2x"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "A region lies below the solid line y = 1 and above the broken line y = -x. Which pair of inequalities describes it?"
+type = "multiple_choice"
+options = ["y < 1 and y ≥ -x", "y ≥ 1 and y < -x", "y ≤ 1 and y < -x", "y ≤ 1 and y > -x"]
+answer = "y ≤ 1 and y > -x"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -266,6 +861,7 @@ maximum of P = 3x + 2y.
 1. P at (0, 0) = 0; at (4, 0) = 12; at (4, 2) = 16; at (0, 6) = 12.
 2. The maximum is 16, at (4, 2).
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Forming the constraints"
@@ -275,6 +871,133 @@ bags, and must buy at least 5 bags of rice. Write the constraints.
 
 x + y ≤ 20, x ≥ 5, y ≥ 0.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Forming inequalities"
+body = """
+A school bus can carry at most 76 pupils. There are x boys and y girls on it. Which inequality shows this?
+
+1. 'At most' means ≤ and 'at least' means ≥.
+2. So: x + y ≤ 76.
+
+Answer: x + y ≤ 76
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Forming inequalities"
+body = """
+A trader has ₦2900 to spend on x pens at ₦100 each and y books at ₦300 each. Which inequality shows this?
+
+1. 'At most' means ≤ and 'at least' means ≥.
+2. Cost: 100x + 300y ≤ 2900. Divide by 100: x + 3y ≤ 29.
+
+Answer: x + 3y ≤ 29
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Maximum at a vertex"
+body = """
+The feasible region has vertices (0, 0), (6, 0), (5, 3) and (0, 8). What is the maximum value of x + 3y?
+
+1. The maximum of a linear expression over the region occurs at a vertex.
+2. Values: (0, 0) → 0, (6, 0) → 6, (5, 3) → 14, (0, 8) → 24.
+3. The maximum is 24, at (0, 8).
+
+Answer: 24
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Maximum at a vertex"
+body = """
+The feasible region has vertices (0, 0), (9, 0), (3, 5) and (0, 7). What is the maximum value of 9x + 2y?
+
+1. The maximum of a linear expression over the region occurs at a vertex.
+2. Values: (0, 0) → 0, (9, 0) → 81, (3, 5) → 37, (0, 7) → 14.
+3. The maximum is 81, at (9, 0).
+
+Answer: 81
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Minimum at a vertex"
+body = """
+The feasible region has vertices (4, 2), (7, 2) and (4, 6). What is the minimum value of C = 6x + 3y?
+
+1. Check C at each vertex.
+2. Values: (4, 2) → 30, (7, 2) → 48, (4, 6) → 42.
+3. The minimum is 30.
+
+Answer: 30
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Minimum at a vertex"
+body = """
+The feasible region has vertices (2, 1), (6, 1) and (2, 5). What is the minimum value of C = 2x + 7y?
+
+1. Check C at each vertex.
+2. Values: (2, 1) → 11, (6, 1) → 19, (2, 5) → 39.
+3. The minimum is 11.
+
+Answer: 11
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Maximum profit"
+body = """
+A factory makes x chairs and y tables a day. The feasible region has vertices (0, 0), (9, 0), (6, 6) and (0, 6). Profit P = 90x + 70y naira. What is the maximum profit, in naira?
+
+1. Work out P at each vertex.
+2. (0, 0) → 0, (9, 0) → 810, (6, 6) → 960, (0, 6) → 420.
+3. The maximum profit is ₦960.
+
+Answer: 960
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Maximum profit"
+body = """
+A factory makes x chairs and y tables a day. The feasible region has vertices (0, 0), (9, 0), (2, 6) and (0, 7). Profit P = 80x + 70y naira. What is the maximum profit, in naira?
+
+1. Work out P at each vertex.
+2. (0, 0) → 0, (9, 0) → 720, (2, 6) → 580, (0, 7) → 490.
+3. The maximum profit is ₦720.
+
+Answer: 720
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "A hall must hold at least 44 guests: x adults and y children. Which inequality shows this?"
+type = "multiple_choice"
+options = ["xy ≥ 44", "x + y ≤ 44", "x + y ≥ 44", "x + y > 44"]
+answer = "x + y ≥ 44"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "A school bus can carry at most 36 pupils. There are x boys and y girls on it. Which inequality shows this?"
+type = "multiple_choice"
+options = ["xy ≤ 36", "x + y ≥ 36", "x + y < 36", "x + y ≤ 36"]
+answer = "x + y ≤ 36"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "A school bus can carry at most 40 pupils. There are x boys and y girls on it. Which inequality shows this?"
@@ -282,6 +1005,28 @@ type = "multiple_choice"
 options = ["x + y ≤ 40", "x + y < 40", "x + y ≥ 40", "xy ≤ 40"]
 answer = "x + y ≤ 40"
 difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "A hall must hold at least 35 guests: x adults and y children. Which inequality shows this?"
+type = "multiple_choice"
+options = ["x + y ≥ 35", "x + y ≤ 35", "x + y > 35", "xy ≥ 35"]
+answer = "x + y ≥ 35"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "The feasible region has vertices (0, 0), (6, 0), (4, 2) and (0, 3). What is the maximum value of 2x + 4y?"
+type = "short_answer"
+answer = "16"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
+prompt = "The feasible region has vertices (0, 0), (7, 0), (3, 6) and (0, 9). What is the maximum value of 7x + 4y?"
+type = "short_answer"
+answer = "49"
+difficulty = 0.44
+generated = true
 
 [[concepts.questions]]
 prompt = "The feasible region has vertices (0, 0), (5, 0), (3, 4) and (0, 5). What is the maximum value of x + 3y?"
@@ -297,8 +1042,57 @@ check = "4 * 2 + 5 * 1"
 difficulty = 0.5
 
 [[concepts.questions]]
+prompt = "The feasible region has vertices (0, 0), (9, 0), (6, 5) and (0, 8). What is the maximum value of 4x + 7y?"
+type = "short_answer"
+answer = "59"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "The feasible region has vertices (3, 4), (9, 4) and (3, 8). What is the minimum value of C = 6x + 4y?"
+type = "short_answer"
+answer = "34"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
 prompt = "The feasible region has vertices (0, 0), (6, 0), (4, 3) and (0, 5). Profit P = 50x + 40y naira. What is the maximum profit, in naira?"
 type = "short_answer"
 answer = "320"
 check = "50 * 4 + 40 * 3"
 difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "The feasible region has vertices (4, 2), (10, 2) and (4, 7). What is the minimum value of C = 3x + 3y?"
+type = "short_answer"
+answer = "18"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "The feasible region has vertices (4, 2), (8, 2) and (4, 5). What is the minimum value of C = 8x + 2y?"
+type = "short_answer"
+answer = "36"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "A factory makes x chairs and y tables a day. The feasible region has vertices (0, 0), (6, 0), (5, 5) and (0, 4). Profit P = 20x + 70y naira. What is the maximum profit, in naira?"
+type = "short_answer"
+answer = "450"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "A factory makes x chairs and y tables a day. The feasible region has vertices (0, 0), (5, 0), (4, 5) and (0, 8). Profit P = 60x + 20y naira. What is the maximum profit, in naira?"
+type = "short_answer"
+answer = "340"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "A factory makes x chairs and y tables a day. The feasible region has vertices (0, 0), (8, 0), (3, 3) and (0, 4). Profit P = 80x + 30y naira. What is the maximum profit, in naira?"
+type = "short_answer"
+answer = "640"
+difficulty = 0.95
+generated = true
