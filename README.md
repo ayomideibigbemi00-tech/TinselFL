@@ -62,7 +62,7 @@ transaction.
 
 Larger curricula live as TOML data files under [`curricula/`](curricula/README.md).
 Tinsel Independent's NERDC-aligned Mathematics runs from JSS1 to SS3 (214
-concepts, 2,162 questions, draft). JSS1 to JSS3 have 10 worked examples and 16
+concepts, 2,606 questions, draft). JSS1 to SS1 have 10 worked examples and 16
 questions per concept, easiest first; the other classes are being brought up
 to the same standard. Each class is its own bundle and pulls in the classes before it, so
 loading SS3 loads all six:
