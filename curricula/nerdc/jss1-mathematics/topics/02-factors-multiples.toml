@@ -44,6 +44,7 @@ List all the factors of 36.
 
 Answer: 1, 2, 3, 4, 6, 9, 12, 18, 36.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Is it a multiple?"
@@ -55,6 +56,136 @@ Is 91 a multiple of 7?
 
 Answer: yes, 91 is the 13th multiple of 7.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Factors of 39"
+body = """
+List all the factors of 39.
+
+1. Find the factor pairs that multiply to 39: 1 × 39, 3 × 13.
+2. Stop when the pairs start to repeat.
+3. List every number in the pairs in order.
+
+Answer: 1, 3, 13, 39.
+"""
+difficulty = 0.15
+generated = true
+
+[[concepts.examples]]
+title = "Multiples of 9"
+body = """
+Write the first five multiples of 9, and say whether 90 is a multiple of 9.
+
+1. The multiples of 9 are 9 × 1, 9 × 2, and so on: 9, 18, 27, 36, 45.
+2. A number is a multiple of 9 if 9 divides it with no remainder.
+
+Answer: 9, 18, 27, 36, 45; yes, because it is 9 times a whole number.
+"""
+difficulty = 0.24
+generated = true
+
+[[concepts.examples]]
+title = "Factors of 25"
+body = """
+List all the factors of 25.
+
+1. Find the factor pairs that multiply to 25: 1 × 25, 5 × 5.
+2. Stop when the pairs start to repeat.
+3. List every number in the pairs in order.
+
+Answer: 1, 5, 25.
+"""
+difficulty = 0.34
+generated = true
+
+[[concepts.examples]]
+title = "Multiples of 5"
+body = """
+Write the first five multiples of 5, and say whether 45 is a multiple of 5.
+
+1. The multiples of 5 are 5 × 1, 5 × 2, and so on: 5, 10, 15, 20, 25.
+2. A number is a multiple of 5 if 5 divides it with no remainder.
+
+Answer: 5, 10, 15, 20, 25; yes, because it is 5 times a whole number.
+"""
+difficulty = 0.43
+generated = true
+
+[[concepts.examples]]
+title = "Factors of 87"
+body = """
+List all the factors of 87.
+
+1. Find the factor pairs that multiply to 87: 1 × 87, 3 × 29.
+2. Stop when the pairs start to repeat.
+3. List every number in the pairs in order.
+
+Answer: 1, 3, 29, 87.
+"""
+difficulty = 0.52
+generated = true
+
+[[concepts.examples]]
+title = "Multiples of 5"
+body = """
+Write the first five multiples of 5, and say whether 55 is a multiple of 5.
+
+1. The multiples of 5 are 5 × 1, 5 × 2, and so on: 5, 10, 15, 20, 25.
+2. A number is a multiple of 5 if 5 divides it with no remainder.
+
+Answer: 5, 10, 15, 20, 25; yes, because it is 5 times a whole number.
+"""
+difficulty = 0.61
+generated = true
+
+[[concepts.examples]]
+title = "Factors of 82"
+body = """
+List all the factors of 82.
+
+1. Find the factor pairs that multiply to 82: 1 × 82, 2 × 41.
+2. Stop when the pairs start to repeat.
+3. List every number in the pairs in order.
+
+Answer: 1, 2, 41, 82.
+"""
+difficulty = 0.71
+generated = true
+
+[[concepts.examples]]
+title = "Multiples of 8"
+body = """
+Write the first five multiples of 8, and say whether 112 is a multiple of 8.
+
+1. The multiples of 8 are 8 × 1, 8 × 2, and so on: 8, 16, 24, 32, 40.
+2. A number is a multiple of 8 if 8 divides it with no remainder.
+
+Answer: 8, 16, 24, 32, 40; yes, because it is 8 times a whole number.
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "How many factors does 15 have?"
+type = "short_answer"
+answer = "4"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "How many factors does 18 have?"
+type = "short_answer"
+answer = "6"
+difficulty = 0.21
+generated = true
+
+[[concepts.questions]]
+prompt = "How many factors does 35 have?"
+type = "short_answer"
+answer = "4"
+difficulty = 0.28
+generated = true
 
 [[concepts.questions]]
 prompt = "How many factors does 20 have?"
@@ -70,10 +201,31 @@ answer = "9"
 difficulty = 0.3
 
 [[concepts.questions]]
+prompt = "How many factors does 36 have?"
+type = "short_answer"
+answer = "9"
+difficulty = 0.34
+generated = true
+
+[[concepts.questions]]
 prompt = "True or false: 84 is a multiple of 7."
 type = "true_false"
 answer = "True"
 difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "What is the 6th multiple of 3?"
+type = "short_answer"
+answer = "18"
+difficulty = 0.4
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the 6th multiple of 8?"
+type = "short_answer"
+answer = "48"
+difficulty = 0.47
+generated = true
 
 [[concepts.questions]]
 prompt = "What is the 9th multiple of 13?"
@@ -81,6 +233,52 @@ type = "short_answer"
 answer = "117"
 check = "9 * 13"
 difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "What is the 10th multiple of 15?"
+type = "short_answer"
+answer = "150"
+difficulty = 0.53
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the 12th multiple of 16?"
+type = "short_answer"
+answer = "192"
+difficulty = 0.6
+generated = true
+
+[[concepts.questions]]
+prompt = "Which of these is a multiple of 12?"
+type = "multiple_choice"
+options = ["74", "157", "96", "231"]
+answer = "96"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "Which of these is a multiple of 9?"
+type = "multiple_choice"
+options = ["108", "172", "155", "147"]
+answer = "108"
+difficulty = 0.72
+generated = true
+
+[[concepts.questions]]
+prompt = "Which of these is a multiple of 4?"
+type = "multiple_choice"
+options = ["46", "35", "60", "21"]
+answer = "60"
+difficulty = 0.79
+generated = true
+
+[[concepts.questions]]
+prompt = "Which of these is a multiple of 7?"
+type = "multiple_choice"
+options = ["127", "44", "133", "45"]
+answer = "133"
+difficulty = 0.85
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -121,6 +319,7 @@ The primes used are 2, 2, 2, 3, 3 and 5.
 
 Answer: 360 = 2^3 × 3^2 × 5.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Testing for a prime"
@@ -133,6 +332,143 @@ Is 91 prime?
 
 Answer: no. 91 has factors other than 1 and itself.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Prime factors of 27"
+body = """
+Write 27 as a product of prime factors, in index form.
+
+1. Divide by the smallest prime that goes in, again and again: 27 ÷ 3 = 9; 9 ÷ 3 = 3; 3 ÷ 3 = 1.
+2. The primes you divided by are the prime factors: 3 × 3 × 3.
+3. Group repeated factors with powers.
+
+Answer: 3³.
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Prime factors of 72"
+body = """
+Write 72 as a product of prime factors, in index form.
+
+1. Divide by the smallest prime that goes in, again and again: 72 ÷ 2 = 36; 36 ÷ 2 = 18; 18 ÷ 2 = 9; 9 ÷ 3 = 3; 3 ÷ 3 = 1.
+2. The primes you divided by are the prime factors: 2 × 2 × 2 × 3 × 3.
+3. Group repeated factors with powers.
+
+Answer: 2³ × 3².
+"""
+difficulty = 0.29
+generated = true
+
+[[concepts.examples]]
+title = "Prime factors of 105"
+body = """
+Write 105 as a product of prime factors, in index form.
+
+1. Divide by the smallest prime that goes in, again and again: 105 ÷ 3 = 35; 35 ÷ 5 = 7; 7 ÷ 7 = 1.
+2. The primes you divided by are the prime factors: 3 × 5 × 7.
+3. No factor repeats, so no powers are needed.
+
+Answer: 3 × 5 × 7.
+"""
+difficulty = 0.39
+generated = true
+
+[[concepts.examples]]
+title = "Prime factors of 128"
+body = """
+Write 128 as a product of prime factors, in index form.
+
+1. Divide by the smallest prime that goes in, again and again: 128 ÷ 2 = 64; 64 ÷ 2 = 32; 32 ÷ 2 = 16; 16 ÷ 2 = 8; 8 ÷ 2 = 4; 4 ÷ 2 = 2; 2 ÷ 2 = 1.
+2. The primes you divided by are the prime factors: 2 × 2 × 2 × 2 × 2 × 2 × 2.
+3. Group repeated factors with powers.
+
+Answer: 2⁷.
+"""
+difficulty = 0.48
+generated = true
+
+[[concepts.examples]]
+title = "Prime factors of 182"
+body = """
+Write 182 as a product of prime factors, in index form.
+
+1. Divide by the smallest prime that goes in, again and again: 182 ÷ 2 = 91; 91 ÷ 7 = 13; 13 ÷ 13 = 1.
+2. The primes you divided by are the prime factors: 2 × 7 × 13.
+3. No factor repeats, so no powers are needed.
+
+Answer: 2 × 7 × 13.
+"""
+difficulty = 0.57
+generated = true
+
+[[concepts.examples]]
+title = "Prime factors of 195"
+body = """
+Write 195 as a product of prime factors, in index form.
+
+1. Divide by the smallest prime that goes in, again and again: 195 ÷ 3 = 65; 65 ÷ 5 = 13; 13 ÷ 13 = 1.
+2. The primes you divided by are the prime factors: 3 × 5 × 13.
+3. No factor repeats, so no powers are needed.
+
+Answer: 3 × 5 × 13.
+"""
+difficulty = 0.66
+generated = true
+
+[[concepts.examples]]
+title = "Prime factors of 216"
+body = """
+Write 216 as a product of prime factors, in index form.
+
+1. Divide by the smallest prime that goes in, again and again: 216 ÷ 2 = 108; 108 ÷ 2 = 54; 54 ÷ 2 = 27; 27 ÷ 3 = 9; 9 ÷ 3 = 3; 3 ÷ 3 = 1.
+2. The primes you divided by are the prime factors: 2 × 2 × 2 × 3 × 3 × 3.
+3. Group repeated factors with powers.
+
+Answer: 2³ × 3³.
+"""
+difficulty = 0.76
+generated = true
+
+[[concepts.examples]]
+title = "Prime factors of 350"
+body = """
+Write 350 as a product of prime factors, in index form.
+
+1. Divide by the smallest prime that goes in, again and again: 350 ÷ 2 = 175; 175 ÷ 5 = 35; 35 ÷ 5 = 7; 7 ÷ 7 = 1.
+2. The primes you divided by are the prime factors: 2 × 5 × 5 × 7.
+3. Group repeated factors with powers.
+
+Answer: 2 × 5² × 7.
+"""
+difficulty = 0.85
+generated = true
+
+[[concepts.questions]]
+prompt = "Which of these numbers is prime?"
+type = "multiple_choice"
+options = ["13", "87", "21", "16"]
+answer = "13"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "Which of these numbers is prime?"
+type = "multiple_choice"
+options = ["63", "97", "57", "39"]
+answer = "97"
+difficulty = 0.21
+generated = true
+
+[[concepts.questions]]
+prompt = "Which of these numbers is prime?"
+type = "multiple_choice"
+options = ["39", "27", "53", "51"]
+answer = "53"
+difficulty = 0.28
+generated = true
 
 [[concepts.questions]]
 prompt = "Which of these numbers is prime?"
@@ -148,6 +484,28 @@ answer = "False"
 difficulty = 0.3
 
 [[concepts.questions]]
+prompt = "Which of these numbers is prime?"
+type = "multiple_choice"
+options = ["51", "49", "87", "59"]
+answer = "59"
+difficulty = 0.34
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the largest prime factor of 36?"
+type = "short_answer"
+answer = "3"
+difficulty = 0.4
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the largest prime factor of 63?"
+type = "short_answer"
+answer = "7"
+difficulty = 0.47
+generated = true
+
+[[concepts.questions]]
 prompt = "Which is the prime factorisation of 72?"
 type = "multiple_choice"
 options = ["2^3 × 3^2", "2^2 × 3^3", "2^3 × 9", "8 × 9"]
@@ -155,10 +513,56 @@ answer = "2^3 × 3^2"
 difficulty = 0.5
 
 [[concepts.questions]]
+prompt = "What is the largest prime factor of 110?"
+type = "short_answer"
+answer = "11"
+difficulty = 0.53
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the largest prime factor of 225?"
+type = "short_answer"
+answer = "5"
+difficulty = 0.6
+generated = true
+
+[[concepts.questions]]
+prompt = "Which is 234 written as a product of primes in index form?"
+type = "multiple_choice"
+options = ["2 × 3² × 14", "2² × 3² × 13", "2 × 3² × 13", "2 × 3 × 13 × 1"]
+answer = "2 × 3² × 13"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
 prompt = "What is the largest prime factor of 330?"
 type = "short_answer"
 answer = "11"
 difficulty = 0.7
+
+[[concepts.questions]]
+prompt = "Which is 286 written as a product of primes in index form?"
+type = "multiple_choice"
+options = ["2 × 11 × 14", "2 × 11 × 13 × 1", "2 × 11 × 13", "2² × 11 × 13"]
+answer = "2 × 11 × 13"
+difficulty = 0.72
+generated = true
+
+[[concepts.questions]]
+prompt = "Which is 360 written as a product of primes in index form?"
+type = "multiple_choice"
+options = ["2³ × 3² × 5", "2³ × 3² × 6", "2⁴ × 3² × 5", "2 × 3 × 5 × 1"]
+answer = "2³ × 3² × 5"
+difficulty = 0.79
+generated = true
+
+[[concepts.questions]]
+prompt = "Which is 440 written as a product of primes in index form?"
+type = "multiple_choice"
+options = ["2³ × 5 × 12", "2³ × 5 × 11", "2⁴ × 5 × 11", "2 × 5 × 11 × 1"]
+answer = "2³ × 5 × 11"
+difficulty = 0.85
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -197,6 +601,7 @@ Find the HCF of 84 and 120.
 
 Answer: 12.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "A sharing problem"
@@ -211,6 +616,133 @@ as possible. How many fruit go in each bag?
 
 Answer: 12 fruit in each bag (4 bags of oranges and 5 bags of mangoes).
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "HCF of 16 and 12 by listing factors"
+body = """
+Find the HCF of 16 and 12.
+
+1. Factors of 16: 1, 2, 4, 8, 16.
+2. Factors of 12: 1, 2, 3, 4, 6, 12.
+3. Common factors: 1, 2, 4.
+
+Answer: the highest common factor is 4.
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "HCF of 10 and 15 by listing factors"
+body = """
+Find the HCF of 10 and 15.
+
+1. Factors of 10: 1, 2, 5, 10.
+2. Factors of 15: 1, 3, 5, 15.
+3. Common factors: 1, 5.
+
+Answer: the highest common factor is 5.
+"""
+difficulty = 0.29
+generated = true
+
+[[concepts.examples]]
+title = "HCF of 45 and 27 by listing factors"
+body = """
+Find the HCF of 45 and 27.
+
+1. Factors of 45: 1, 3, 5, 9, 15, 45.
+2. Factors of 27: 1, 3, 9, 27.
+3. Common factors: 1, 3, 9.
+
+Answer: the highest common factor is 9.
+"""
+difficulty = 0.39
+generated = true
+
+[[concepts.examples]]
+title = "HCF of 40 and 32 by listing factors"
+body = """
+Find the HCF of 40 and 32.
+
+1. Factors of 40: 1, 2, 4, 5, 8, 10, 20, 40.
+2. Factors of 32: 1, 2, 4, 8, 16, 32.
+3. Common factors: 1, 2, 4, 8.
+
+Answer: the highest common factor is 8.
+"""
+difficulty = 0.48
+generated = true
+
+[[concepts.examples]]
+title = "HCF of 55 and 44 by prime factors"
+body = """
+Use prime factors to find the HCF of 55 and 44.
+
+1. 55 = 5 × 11.
+2. 44 = 2 × 2 × 11.
+3. Multiply the prime factors they share: 11 = 11.
+
+Answer: 11.
+"""
+difficulty = 0.57
+generated = true
+
+[[concepts.examples]]
+title = "HCF of 66 and 55 by prime factors"
+body = """
+Use prime factors to find the HCF of 66 and 55.
+
+1. 66 = 2 × 3 × 11.
+2. 55 = 5 × 11.
+3. Multiply the prime factors they share: 11 = 11.
+
+Answer: 11.
+"""
+difficulty = 0.66
+generated = true
+
+[[concepts.examples]]
+title = "HCF of 98 and 70 by prime factors"
+body = """
+Use prime factors to find the HCF of 98 and 70.
+
+1. 98 = 2 × 7 × 7.
+2. 70 = 2 × 5 × 7.
+3. Multiply the prime factors they share: 2 × 7 = 14.
+
+Answer: 14.
+"""
+difficulty = 0.76
+generated = true
+
+[[concepts.examples]]
+title = "HCF of 45 and 54 by prime factors"
+body = """
+Use prime factors to find the HCF of 45 and 54.
+
+1. 45 = 3 × 3 × 5.
+2. 54 = 2 × 3 × 3 × 3.
+3. Multiply the prime factors they share: 3 × 3 = 9.
+
+Answer: 9.
+"""
+difficulty = 0.85
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the HCF of 6 and 8?"
+type = "short_answer"
+answer = "2"
+difficulty = 0.2
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the HCF of 21 and 28?"
+type = "short_answer"
+answer = "7"
+difficulty = 0.26
+generated = true
 
 [[concepts.questions]]
 prompt = "What is the HCF of 18 and 24?"
@@ -219,10 +751,18 @@ answer = "6"
 difficulty = 0.3
 
 [[concepts.questions]]
-prompt = "What is the HCF of 45, 75 and 105?"
+prompt = "What is the HCF of 18 and 30?"
 type = "short_answer"
-answer = "15"
-difficulty = 0.6
+answer = "6"
+difficulty = 0.33
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the HCF of 35 and 21?"
+type = "short_answer"
+answer = "7"
+difficulty = 0.39
+generated = true
 
 [[concepts.questions]]
 prompt = "True or false: the HCF of 14 and 15 is 1."
@@ -231,10 +771,72 @@ answer = "True"
 difficulty = 0.4
 
 [[concepts.questions]]
+prompt = "What is the HCF of 70 and 60?"
+type = "short_answer"
+answer = "10"
+difficulty = 0.45
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the HCF of 78 and 91?"
+type = "short_answer"
+answer = "13"
+difficulty = 0.52
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the HCF of 66 and 77?"
+type = "short_answer"
+answer = "11"
+difficulty = 0.58
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the HCF of 45, 75 and 105?"
+type = "short_answer"
+answer = "15"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "What is the HCF of 55 and 77?"
+type = "short_answer"
+answer = "11"
+difficulty = 0.65
+generated = true
+
+[[concepts.questions]]
 prompt = "Ropes of 56 m and 98 m are cut into equal pieces, as long as possible, with nothing wasted. How long is each piece, in metres?"
 type = "short_answer"
 answer = "14"
 difficulty = 0.7
+
+[[concepts.questions]]
+prompt = "What is the HCF of 54, 18 and 24?"
+type = "short_answer"
+answer = "6"
+difficulty = 0.71
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the HCF of 44, 32 and 40?"
+type = "short_answer"
+answer = "4"
+difficulty = 0.77
+generated = true
+
+[[concepts.questions]]
+prompt = "Two ropes are 56 m and 32 m long. They are cut into pieces of equal length, as long as possible, with nothing left over. How long is each piece, in m?"
+type = "short_answer"
+answer = "8"
+difficulty = 0.84
+generated = true
+
+[[concepts.questions]]
+prompt = "A teacher shares 108 pencils and 90 rulers equally among as many pupils as possible, with none left over. How many pupils get them?"
+type = "short_answer"
+answer = "18"
+difficulty = 0.9
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -273,6 +875,7 @@ Find the LCM of 12 and 18.
 
 Answer: 36.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "When do the bells ring together?"
@@ -287,6 +890,133 @@ at 8:00 a.m. When do they next ring together?
 
 Answer: 8:24 a.m.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "LCM of 2 and 5 by listing multiples"
+body = """
+Find the LCM of 2 and 5.
+
+1. Multiples of 2: 2, 4, 6, 8, 10, 12, ...
+2. Multiples of 5: 5, 10, ...
+3. The first number in both lists is 10.
+
+Answer: 10.
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "LCM of 5 and 4 by listing multiples"
+body = """
+Find the LCM of 5 and 4.
+
+1. Multiples of 5: 5, 10, 15, 20, 25, ...
+2. Multiples of 4: 4, 8, 12, 16, 20, ...
+3. The first number in both lists is 20.
+
+Answer: 20.
+"""
+difficulty = 0.29
+generated = true
+
+[[concepts.examples]]
+title = "LCM of 5 and 9 by listing multiples"
+body = """
+Find the LCM of 5 and 9.
+
+1. Multiples of 5: 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, ...
+2. Multiples of 9: 9, 18, 27, 36, 45, ...
+3. The first number in both lists is 45.
+
+Answer: 45.
+"""
+difficulty = 0.39
+generated = true
+
+[[concepts.examples]]
+title = "LCM of 5 and 10 by listing multiples"
+body = """
+Find the LCM of 5 and 10.
+
+1. Multiples of 5: 5, 10, 15, ...
+2. Multiples of 10: 10, ...
+3. The first number in both lists is 10.
+
+Answer: 10.
+"""
+difficulty = 0.48
+generated = true
+
+[[concepts.examples]]
+title = "LCM of 10 and 9 by prime factors"
+body = """
+Use prime factors to find the LCM of 10 and 9.
+
+1. 10 = 2 × 5 and 9 = 3².
+2. Take every prime that appears, with its highest power: 2 × 3² × 5.
+3. Multiply: 90.
+
+Answer: 90.
+"""
+difficulty = 0.57
+generated = true
+
+[[concepts.examples]]
+title = "LCM of 14 and 15 by prime factors"
+body = """
+Use prime factors to find the LCM of 14 and 15.
+
+1. 14 = 2 × 7 and 15 = 3 × 5.
+2. Take every prime that appears, with its highest power: 2 × 3 × 5 × 7.
+3. Multiply: 210.
+
+Answer: 210.
+"""
+difficulty = 0.66
+generated = true
+
+[[concepts.examples]]
+title = "LCM of 13 and 10 by prime factors"
+body = """
+Use prime factors to find the LCM of 13 and 10.
+
+1. 13 = 13 and 10 = 2 × 5.
+2. Take every prime that appears, with its highest power: 2 × 5 × 13.
+3. Multiply: 130.
+
+Answer: 130.
+"""
+difficulty = 0.76
+generated = true
+
+[[concepts.examples]]
+title = "LCM of 10 and 11 by prime factors"
+body = """
+Use prime factors to find the LCM of 10 and 11.
+
+1. 10 = 2 × 5 and 11 = 11.
+2. Take every prime that appears, with its highest power: 2 × 5 × 11.
+3. Multiply: 110.
+
+Answer: 110.
+"""
+difficulty = 0.85
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the LCM of 3 and 6?"
+type = "short_answer"
+answer = "6"
+difficulty = 0.2
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the LCM of 3 and 5?"
+type = "short_answer"
+answer = "15"
+difficulty = 0.26
+generated = true
 
 [[concepts.questions]]
 prompt = "What is the LCM of 4 and 6?"
@@ -295,10 +1025,18 @@ answer = "12"
 difficulty = 0.3
 
 [[concepts.questions]]
-prompt = "What is the LCM of 8, 12 and 15?"
+prompt = "What is the LCM of 8 and 7?"
 type = "short_answer"
-answer = "120"
-difficulty = 0.6
+answer = "56"
+difficulty = 0.33
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the LCM of 11 and 10?"
+type = "short_answer"
+answer = "110"
+difficulty = 0.39
+generated = true
 
 [[concepts.questions]]
 prompt = "Which number is the LCM of 9 and 15?"
@@ -308,7 +1046,69 @@ answer = "45"
 difficulty = 0.4
 
 [[concepts.questions]]
+prompt = "What is the LCM of 11 and 8?"
+type = "short_answer"
+answer = "88"
+difficulty = 0.45
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the LCM of 12 and 13?"
+type = "short_answer"
+answer = "156"
+difficulty = 0.52
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the LCM of 13 and 7?"
+type = "short_answer"
+answer = "91"
+difficulty = 0.58
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the LCM of 8, 12 and 15?"
+type = "short_answer"
+answer = "120"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "What is the LCM of 10 and 14?"
+type = "short_answer"
+answer = "70"
+difficulty = 0.65
+generated = true
+
+[[concepts.questions]]
 prompt = "Two buses leave a park together. One returns every 20 minutes and the other every 25 minutes. After how many minutes are they first back at the park together?"
 type = "short_answer"
 answer = "100"
 difficulty = 0.7
+
+[[concepts.questions]]
+prompt = "What is the LCM of 9, 2 and 3?"
+type = "short_answer"
+answer = "18"
+difficulty = 0.71
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the LCM of 9, 2 and 10?"
+type = "short_answer"
+answer = "90"
+difficulty = 0.77
+generated = true
+
+[[concepts.questions]]
+prompt = "One bell rings every 8 minutes and another every 15 minutes. They ring together at 8:00 a.m. After how many minutes do they next ring together?"
+type = "short_answer"
+answer = "120"
+difficulty = 0.84
+generated = true
+
+[[concepts.questions]]
+prompt = "Buns come in packs of 8 and sausages in packs of 5. What is the smallest number of each you can buy to have equal numbers?"
+type = "short_answer"
+answer = "40"
+difficulty = 0.9
+generated = true

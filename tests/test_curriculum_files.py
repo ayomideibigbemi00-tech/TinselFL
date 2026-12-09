@@ -516,3 +516,90 @@ def test_requires_names_only_sibling_bundles(tmp_path: Path, name: str) -> None:
 
     with pytest.raises(CurriculumFileError, match="bundle directory names"):
         load_curriculum(bundle)
+
+
+def graded_concept(
+    concept_id: str,
+    example_difficulties: tuple[float | None, ...],
+    question_difficulties: tuple[float, ...],
+) -> str:
+    parts = [
+        (
+            f'\n[[concepts]]\nid = "{concept_id}"\nname = "{concept_id}"\n'
+            "prerequisites = []\n"
+        ),
+        '[[concepts.lessons]]\ntitle = "Lesson"\nbody = "Teach."\n',
+    ]
+
+    for value in example_difficulties:
+        line = "" if value is None else f"difficulty = {value}\n"
+        parts.append(f'[[concepts.examples]]\ntitle = "E"\nbody = "Show."\n{line}')
+
+    for number, value in enumerate(question_difficulties, start=1):
+        parts.append(
+            f'[[concepts.questions]]\nprompt = "Question {number}"\n'
+            f'type = "short_answer"\nanswer = "1"\ndifficulty = {value}\n'
+        )
+
+    return "\n".join(parts)
+
+
+STANDARDS = """
+[standards]
+min_worked_examples = 2
+min_questions = 3
+increasing_difficulty = true
+"""
+
+
+def test_standards_accept_concepts_that_meet_them(tmp_path: Path) -> None:
+    directory = write_curriculum(
+        tmp_path,
+        graded_concept("a", (0.1, 0.4), (0.2, 0.2, 0.6)),
+        root=ROOT_FILE + STANDARDS,
+    )
+
+    assert len(load_curriculum(directory).curriculum.questions) == 3
+
+
+@pytest.mark.parametrize(
+    ("examples", "questions", "message"),
+    [
+        ((0.1,), (0.1, 0.2, 0.3), "1 worked examples"),
+        ((0.1, 0.2), (0.1, 0.2), "2 questions"),
+        ((0.5, 0.2), (0.1, 0.2, 0.3), "worked examples must go from easiest"),
+        ((0.1, 0.2), (0.1, 0.5, 0.3), "questions must go from easiest"),
+        ((0.1, None), (0.1, 0.2, 0.3), "needs a difficulty"),
+    ],
+)
+def test_standards_reject_short_or_unordered_concepts(
+    tmp_path: Path,
+    examples: tuple[float | None, ...],
+    questions: tuple[float, ...],
+    message: str,
+) -> None:
+    directory = write_curriculum(
+        tmp_path,
+        graded_concept("a", examples, questions),
+        root=ROOT_FILE + STANDARDS,
+    )
+
+    with pytest.raises(CurriculumFileError, match=message):
+        load_curriculum(directory)
+
+
+def test_standards_reject_unknown_keys(tmp_path: Path) -> None:
+    directory = write_curriculum(
+        tmp_path,
+        concept_block("a"),
+        root=ROOT_FILE + "\n[standards]\nmin_question = 3\n",
+    )
+
+    with pytest.raises(CurriculumFileError, match="unknown keys"):
+        load_curriculum(directory)
+
+
+def test_bundles_without_standards_keep_the_old_minimums(tmp_path: Path) -> None:
+    directory = write_curriculum(tmp_path, graded_concept("a", (0.9,), (0.5, 0.1)))
+
+    assert len(load_curriculum(directory).curriculum.questions) == 2

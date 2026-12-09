@@ -41,6 +41,7 @@ Name each angle: 35°, 90°, 140° and 250°.
 3. 140° is between 90° and 180°: obtuse.
 4. 250° is between 180° and 360°: reflex.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Angles on a clock face"
@@ -54,6 +55,137 @@ What angle do the hands of a clock make at 4 o'clock, and what kind is it?
 
 Answer: 120°, an obtuse angle.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Kinds of angle"
+body = """
+What kind of angle measures 169°?
+
+1. Acute is less than 90°, obtuse is between 90° and 180°, reflex is between 180° and 360°.
+2. 169° is obtuse.
+
+Answer: Obtuse
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Kinds of angle"
+body = """
+What kind of angle measures 109°?
+
+1. Acute is less than 90°, obtuse is between 90° and 180°, reflex is between 180° and 360°.
+2. 109° is obtuse.
+
+Answer: Obtuse
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Kinds of angle"
+body = """
+What kind of angle measures 51°?
+
+1. Acute is less than 90°, obtuse is between 90° and 180°, reflex is between 180° and 360°.
+2. 51° is acute.
+
+Answer: Acute
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Kinds of angle"
+body = """
+What kind of angle measures 159°?
+
+1. Acute is less than 90°, obtuse is between 90° and 180°, reflex is between 180° and 360°.
+2. 159° is obtuse.
+
+Answer: Obtuse
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Turns and degrees"
+body = """
+How many degrees are there in 1/6 of a full turn?
+
+1. A full turn is 360°.
+2. 1/6 × 360 = 60°.
+
+Answer: 60°
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Angles on a clock"
+body = """
+What is the smaller angle between the hands of a clock at 6 o'clock, in degrees?
+
+1. The hour hand moves 30° for each hour (360 ÷ 12).
+2. At 6 o'clock the hands are 6 hour spaces apart.
+3. The smaller angle between them is 180°.
+
+Answer: 180°
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Angles on a clock"
+body = """
+What is the smaller angle between the hands of a clock at half past 9, in degrees?
+
+1. The hour hand moves 30° for each hour (360 ÷ 12).
+2. At half past, the minute hand points at 6 (180°) and the hour hand is halfway between 9 and 10: 285°.
+3. The smaller angle between them is 105°.
+
+Answer: 105°
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Angles on a clock"
+body = """
+What is the smaller angle between the hands of a clock at half past 3, in degrees?
+
+1. The hour hand moves 30° for each hour (360 ÷ 12).
+2. At half past, the minute hand points at 6 (180°) and the hour hand is halfway between 3 and 4: 105°.
+3. The smaller angle between them is 75°.
+
+Answer: 75°
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "What kind of angle measures 10°?"
+type = "multiple_choice"
+options = ["Acute", "Reflex", "Obtuse", "Straight"]
+answer = "Acute"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "How many degrees are there in a quarter turn?"
+type = "short_answer"
+answer = "90"
+check = "360 / 4"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "What kind of angle measures 71°?"
+type = "multiple_choice"
+options = ["Reflex", "Acute", "Obtuse", "Straight"]
+answer = "Acute"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "What kind of angle measures 172°?"
@@ -70,11 +202,42 @@ answer = "Reflex"
 difficulty = 0.3
 
 [[concepts.questions]]
-prompt = "How many degrees are there in a quarter turn?"
+prompt = "What kind of angle measures 58°?"
+type = "multiple_choice"
+options = ["Obtuse", "Straight", "Reflex", "Acute"]
+answer = "Acute"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "What kind of angle measures 219°?"
+type = "multiple_choice"
+options = ["Obtuse", "Acute", "Straight", "Reflex"]
+answer = "Reflex"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
+prompt = "What kind of angle measures 149°?"
+type = "multiple_choice"
+options = ["Obtuse", "Reflex", "Acute", "Straight"]
+answer = "Obtuse"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
+prompt = "How many degrees are there in 1/4 of a full turn?"
 type = "short_answer"
 answer = "90"
-check = "360 / 4"
-difficulty = 0.2
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "How many degrees are there in 2/3 of a full turn?"
+type = "short_answer"
+answer = "240"
+difficulty = 0.59
+generated = true
 
 [[concepts.questions]]
 prompt = "What is the smaller angle between the hands of a clock at 5 o'clock, in degrees?"
@@ -82,6 +245,41 @@ type = "short_answer"
 answer = "150"
 check = "5 * 30"
 difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "How many degrees are there in 1/2 of a full turn?"
+type = "short_answer"
+answer = "180"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the smaller angle between the hands of a clock at 1 o'clock, in degrees?"
+type = "short_answer"
+answer = "30"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the smaller angle between the hands of a clock at 3 o'clock, in degrees?"
+type = "short_answer"
+answer = "90"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the smaller angle between the hands of a clock at half past 10, in degrees?"
+type = "short_answer"
+answer = "135"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the smaller angle between the hands of a clock at half past 5, in degrees?"
+type = "short_answer"
+answer = "15"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -118,6 +316,7 @@ Two angles sit side by side on a straight line. One is 118°. Find the other.
 
 Answer: 62°.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Angles at a point with an unknown"
@@ -129,6 +328,125 @@ Three angles meet at a point: 90°, 3x and 2x. Find x.
 
 Answer: x = 54°, so the angles are 90°, 162° and 108°.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Angles on a straight line"
+body = """
+Two angles on a straight line are 116° and x°. What is x?
+
+1. Angles on a straight line add up to 180°.
+2. x = 180 - 116 = 64.
+
+Answer: 64
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Angles on a straight line"
+body = """
+Two angles on a straight line are 39° and x°. What is x?
+
+1. Angles on a straight line add up to 180°.
+2. x = 180 - 39 = 141.
+
+Answer: 141
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Where two lines cross"
+body = """
+Two straight lines cross. One angle is 101°. What is the angle next to it (not opposite it), in degrees?
+
+1. Neighbouring angles where two lines cross lie on a straight line.
+2. 180 - 101 = 79°.
+
+Answer: 79°
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Angles at a point"
+body = """
+Four angles meet at a point: 60°, 84°, 62° and y°. What is y?
+
+1. Angles at a point add up to 360°.
+2. y = 360 - (60 + 84 + 62) = 360 - 206 = 154.
+
+Answer: 154
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Angles at a point"
+body = """
+Four angles meet at a point: 92°, 96°, 49° and y°. What is y?
+
+1. Angles at a point add up to 360°.
+2. y = 360 - (92 + 96 + 49) = 360 - 237 = 123.
+
+Answer: 123
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Angles with a letter"
+body = """
+Angles of (4x + 24)° and 60° lie on a straight line. What is x?
+
+1. (4x + 24) + 60 = 180.
+2. 4x = 180 - 60 - 24 = 96, so x = 24.
+
+Answer: 24
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Vertically opposite angles"
+body = """
+Two straight lines cross. Vertically opposite angles are (3x + 26)° and (x + 96)°. What is x?
+
+1. Vertically opposite angles are equal.
+2. 3x + 26 = x + 96, so 2x = 70 and x = 35.
+
+Answer: 35
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Vertically opposite angles"
+body = """
+Two straight lines cross. Vertically opposite angles are (2x + 1)° and (x + 40)°. What is x?
+
+1. Vertically opposite angles are equal.
+2. 2x + 1 = x + 40, so x = 39 and x = 39.
+
+Answer: 39
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "Two angles on a straight line are 57° and x°. What is x?"
+type = "short_answer"
+answer = "123"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "Two angles on a straight line are 86° and x°. What is x?"
+type = "short_answer"
+answer = "94"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "Two angles on a straight line are 47° and a°. What is a, in degrees?"
@@ -144,6 +462,20 @@ answer = "74"
 difficulty = 0.3
 
 [[concepts.questions]]
+prompt = "Two angles on a straight line are 21° and x°. What is x?"
+type = "short_answer"
+answer = "159"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "Two straight lines cross. One angle is 46°. What is the angle next to it (not opposite it), in degrees?"
+type = "short_answer"
+answer = "134"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
 prompt = "Four angles meet at a point: 85°, 110°, 95° and b°. What is b, in degrees?"
 type = "short_answer"
 answer = "70"
@@ -151,11 +483,67 @@ check = "360 - 85 - 110 - 95"
 difficulty = 0.4
 
 [[concepts.questions]]
+prompt = "Two straight lines cross. One angle is 105°. What is the angle next to it (not opposite it), in degrees?"
+type = "short_answer"
+answer = "75"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
+prompt = "Four angles meet at a point: 40°, 71°, 80° and y°. What is y?"
+type = "short_answer"
+answer = "169"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Four angles meet at a point: 91°, 74°, 64° and y°. What is y?"
+type = "short_answer"
+answer = "131"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
+prompt = "Angles of (2x + 19)° and 79° lie on a straight line. What is x?"
+type = "short_answer"
+answer = "41"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
 prompt = "Angles of 2x° and (x + 30)° lie on a straight line. What is x?"
 type = "short_answer"
 answer = "50"
 check = "(180 - 30) / 3"
 difficulty = 0.7
+
+[[concepts.questions]]
+prompt = "Angles of (4x + 7)° and 37° lie on a straight line. What is x?"
+type = "short_answer"
+answer = "34"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "Two straight lines cross. Vertically opposite angles are (3x + 1)° and (2x + 39)°. What is x?"
+type = "short_answer"
+answer = "38"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "Two straight lines cross. Vertically opposite angles are (4x + 30)° and (3x + 57)°. What is x?"
+type = "short_answer"
+answer = "27"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "Two straight lines cross. Vertically opposite angles are (3x + 30)° and (2x + 49)°. What is x?"
+type = "short_answer"
+answer = "19"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -194,6 +582,7 @@ In the capital letter H, which lines are parallel and which are perpendicular?
 2. The cross-bar meets each upright at a right angle: it is perpendicular to
    both.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Using a right angle"
@@ -205,6 +594,117 @@ Line AB is perpendicular to line CD. They cross at O. What is the angle AOC?
 
 Answer: angle AOC = 90°.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Parallel and perpendicular"
+body = """
+True or false: parallel lines are always the same distance apart.
+
+1. That is what parallel means: they never get closer or further apart.
+
+Answer: True
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Parallel sides"
+body = """
+In parallelogram WXYZ, which side is parallel to XY?
+
+1. The corners go round in order W, X, Y, Z.
+2. In a parallelogram, opposite sides are parallel. The side opposite XY is ZW.
+
+Answer: ZW
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Perpendicular lines"
+body = """
+OA and OB are perpendicular. A line OC lies between them, with angle AOC = 84°. What is angle COB, in degrees?
+
+1. Perpendicular lines meet at 90°.
+2. Angle COB = 90 - 84 = 6°.
+
+Answer: 6°
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Parallel sides"
+body = """
+In parallelogram EFGH, which side is parallel to HE?
+
+1. The corners go round in order E, F, G, H.
+2. In a parallelogram, opposite sides are parallel. The side opposite HE is FG.
+
+Answer: FG
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Perpendicular lines"
+body = """
+OA and OB are perpendicular. A line OC lies between them, with angle AOC = 25°. What is angle COB, in degrees?
+
+1. Perpendicular lines meet at 90°.
+2. Angle COB = 90 - 25 = 65°.
+
+Answer: 65°
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Parallel sides"
+body = """
+In parallelogram KLMN, which side is parallel to KL?
+
+1. The corners go round in order K, L, M, N.
+2. In a parallelogram, opposite sides are parallel. The side opposite KL is MN.
+
+Answer: MN
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Perpendicular lines"
+body = """
+OA and OB are perpendicular. A line OC lies between them, with angle AOC = 12°. What is angle COB, in degrees?
+
+1. Perpendicular lines meet at 90°.
+2. Angle COB = 90 - 12 = 78°.
+
+Answer: 78°
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Parallel and perpendicular"
+body = """
+True or false: two lines that are both perpendicular to the same line are parallel to each other (all in a flat plane).
+
+1. Both make 90° with the same line, so they run in the same direction.
+
+Answer: True
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "In parallelogram WXYZ, which side is parallel to YZ?"
+type = "multiple_choice"
+options = ["WX", "YW", "XY", "ZW"]
+answer = "WX"
+difficulty = 0.15
+generated = true
 
 [[concepts.questions]]
 prompt = "True or false: parallel lines meet if you extend them far enough."
@@ -219,6 +719,35 @@ answer = "90"
 difficulty = 0.2
 
 [[concepts.questions]]
+prompt = "True or false: a trapezium has two pairs of parallel sides."
+type = "true_false"
+answer = "False"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
+prompt = "In rectangle ABCD, which side is parallel to BC?"
+type = "multiple_choice"
+options = ["AB", "CD", "DA", "BD"]
+answer = "DA"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "OA and OB are perpendicular. A line OC lies between them, with angle AOC = 73°. What is angle COB, in degrees?"
+type = "short_answer"
+answer = "17"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
+prompt = "OA and OB are perpendicular. A line OC lies between them, with angle AOC = 34°. What is angle COB, in degrees?"
+type = "short_answer"
+answer = "56"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
 prompt = "In a rectangle ABCD, which side is parallel to side AB?"
 type = "multiple_choice"
 options = ["BC", "CD", "DA", "AC"]
@@ -226,11 +755,62 @@ answer = "CD"
 difficulty = 0.5
 
 [[concepts.questions]]
+prompt = "In square PQRS, which side is parallel to RS?"
+type = "multiple_choice"
+options = ["QP", "QR", "RP", "SP"]
+answer = "QP"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "OA and OB are perpendicular. A line OC lies between them, with angle AOC = 21°. What is angle COB, in degrees?"
+type = "short_answer"
+answer = "69"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
+prompt = "OA and OB are perpendicular. A line OC lies between them, with angle AOC = 82°. What is angle COB, in degrees?"
+type = "short_answer"
+answer = "8"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "In square ABCD, which side is parallel to CD?"
+type = "multiple_choice"
+options = ["CA", "BC", "DA", "AB"]
+answer = "AB"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
 prompt = "Which shape always has two pairs of parallel sides and perpendicular diagonals, but need not have right angles?"
 type = "multiple_choice"
 options = ["Rhombus", "Rectangle", "Trapezium", "Kite"]
 answer = "Rhombus"
 difficulty = 0.8
+
+[[concepts.questions]]
+prompt = "OA and OB are perpendicular. A line OC lies between them, with angle AOC = 13°. What is angle COB, in degrees?"
+type = "short_answer"
+answer = "77"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "OA and OB are perpendicular. A line OC lies between them, with angle AOC = 60°. What is angle COB, in degrees?"
+type = "short_answer"
+answer = "30"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "OA and OB are perpendicular. A line OC lies between them, with angle AOC = 79°. What is angle COB, in degrees?"
+type = "short_answer"
+answer = "11"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -269,6 +849,7 @@ lines is 65°. Find the alternate angle to it.
 
 Answer: 65°.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Co-interior angles"
@@ -280,6 +861,123 @@ Two co-interior angles between parallel lines are 3x and 2x. Find x.
 
 Answer: x = 36°, so the angles are 108° and 72°.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Corresponding and alternate angles"
+body = """
+A transversal crosses two parallel lines. One of a pair of alternate angles is 93°. What is the other, in degrees?
+
+1. Alternate angles between parallel lines are equal.
+
+Answer: 93°
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Corresponding and alternate angles"
+body = """
+A transversal crosses two parallel lines. One of a pair of corresponding angles is 138°. What is the other, in degrees?
+
+1. Corresponding angles between parallel lines are equal.
+
+Answer: 138°
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Co-interior angles"
+body = """
+A co-interior angle between two parallel lines is 132°. What is the other co-interior angle, in degrees?
+
+1. Co-interior (allied) angles add up to 180°.
+2. 180 - 132 = 48°.
+
+Answer: 48°
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Two steps"
+body = """
+A transversal crosses two parallel lines, making an angle of 89° at the top line. What is the angle vertically opposite its corresponding angle at the bottom line, in degrees?
+
+1. The corresponding angle at the bottom line is 89°.
+2. Its vertically opposite angle is also 89°.
+
+Answer: 89°
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Two steps"
+body = """
+A transversal crosses two parallel lines, making an angle of 142° at the top line. What is the angle vertically opposite its corresponding angle at the bottom line, in degrees?
+
+1. The corresponding angle at the bottom line is 142°.
+2. Its vertically opposite angle is also 142°.
+
+Answer: 142°
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Angles with a letter"
+body = """
+Corresponding angles between parallel lines are (3y + 15)° and 51°. What is y?
+
+1. Corresponding angles are equal: 3y + 15 = 51.
+2. 3y = 36, so y = 12.
+
+Answer: 12
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Angles with a letter"
+body = """
+Co-interior angles between parallel lines are (3y + 7)° and 113°. What is y?
+
+1. Co-interior angles add up to 180°: 3y + 7 + 113 = 180.
+2. 3y = 180 - 7 - 113 = 60, so y = 20.
+
+Answer: 20
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Angles with a letter"
+body = """
+Co-interior angles between parallel lines are (2y + 17)° and 105°. What is y?
+
+1. Co-interior angles add up to 180°: 2y + 17 + 105 = 180.
+2. 2y = 180 - 17 - 105 = 58, so y = 29.
+
+Answer: 29
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "A transversal crosses two parallel lines. One of a pair of alternate angles is 50°. What is the other, in degrees?"
+type = "short_answer"
+answer = "50"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "A transversal crosses two parallel lines. One of a pair of corresponding angles is 56°. What is the other, in degrees?"
+type = "short_answer"
+answer = "56"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "Where a transversal crosses parallel lines, corresponding angles are..."
@@ -289,13 +987,6 @@ answer = "equal"
 difficulty = 0.3
 
 [[concepts.questions]]
-prompt = "A co-interior angle between two parallel lines is 112°. What is the other co-interior angle, in degrees?"
-type = "short_answer"
-answer = "68"
-check = "180 - 112"
-difficulty = 0.5
-
-[[concepts.questions]]
 prompt = "Which letter shape do alternate angles make?"
 type = "multiple_choice"
 options = ["F", "Z", "C", "X"]
@@ -303,11 +994,88 @@ answer = "Z"
 difficulty = 0.3
 
 [[concepts.questions]]
+prompt = "A transversal crosses two parallel lines. One of a pair of alternate angles is 148°. What is the other, in degrees?"
+type = "short_answer"
+answer = "148"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "A co-interior angle between two parallel lines is 95°. What is the other co-interior angle, in degrees?"
+type = "short_answer"
+answer = "85"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
+prompt = "A co-interior angle between two parallel lines is 141°. What is the other co-interior angle, in degrees?"
+type = "short_answer"
+answer = "39"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
+prompt = "A co-interior angle between two parallel lines is 112°. What is the other co-interior angle, in degrees?"
+type = "short_answer"
+answer = "68"
+check = "180 - 112"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "A transversal crosses two parallel lines, making an angle of 53° at the top line. What is the angle vertically opposite its corresponding angle at the bottom line, in degrees?"
+type = "short_answer"
+answer = "53"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "A transversal crosses two parallel lines, making an angle of 30° at the top line. What is the angle vertically opposite its corresponding angle at the bottom line, in degrees?"
+type = "short_answer"
+answer = "30"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
 prompt = "Corresponding angles between parallel lines are (2y + 10)° and 70°. What is y?"
 type = "short_answer"
 answer = "30"
 check = "(70 - 10) / 2"
 difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "Alternate angles between parallel lines are (3y + 6)° and 81°. What is y?"
+type = "short_answer"
+answer = "25"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "Alternate angles between parallel lines are (4y + 5)° and 161°. What is y?"
+type = "short_answer"
+answer = "39"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "Co-interior angles between parallel lines are (3y + 29)° and 115°. What is y?"
+type = "short_answer"
+answer = "12"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "Co-interior angles between parallel lines are (4y + 14)° and 62°. What is y?"
+type = "short_answer"
+answer = "26"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "Co-interior angles between parallel lines are (2y + 5)° and 125°. What is y?"
+type = "short_answer"
+answer = "25"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -344,6 +1112,7 @@ Two angles of a triangle are 48° and 77°. Find the third.
 
 Answer: 55°.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "An isosceles triangle"
@@ -355,6 +1124,125 @@ The angle at the top of an isosceles triangle is 40°. Find each base angle.
 
 Answer: 70° and 70°.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "The third angle"
+body = """
+Two angles of a triangle are 72° and 36°. What is the third angle, in degrees?
+
+1. The angles of a triangle add up to 180°.
+2. 180 - 72 - 36 = 72°.
+
+Answer: 72°
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "The third angle"
+body = """
+Two angles of a triangle are 79° and 28°. What is the third angle, in degrees?
+
+1. The angles of a triangle add up to 180°.
+2. 180 - 79 - 28 = 73°.
+
+Answer: 73°
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "An isosceles triangle"
+body = """
+The base angles of an isosceles triangle are each 39°. What is the third angle, in degrees?
+
+1. The two base angles are equal.
+2. 180 - 2 × 39 = 102°.
+
+Answer: 102°
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "An isosceles triangle"
+body = """
+The angle between the two equal sides of an isosceles triangle is 42°. What is each base angle, in degrees?
+
+1. The two base angles share 180 - 42 = 138°.
+2. Each is 138 ÷ 2 = 69°.
+
+Answer: 69°
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Exterior angle"
+body = """
+Two interior angles of a triangle are 58° and 48°. What is the exterior angle at the third corner, in degrees?
+
+1. An exterior angle equals the sum of the two interior opposite angles.
+2. 58 + 48 = 106°.
+
+Answer: 106°
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Angles with a letter"
+body = """
+The angles of a triangle are x°, 3x° and 5x°. What is x?
+
+1. x + 3x + 5x = 180.
+2. 9x = 180, so x = 20.
+
+Answer: 20
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Angles with a letter"
+body = """
+The angles of a triangle are 43°, (2x + 10)° and 87°. What is x?
+
+1. 43 + 2x + 10 + 87 = 180.
+2. 2x = 180 - 140 = 40, so x = 20.
+
+Answer: 20
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Angles with a letter"
+body = """
+The angles of a triangle are 58°, (2x + 10)° and 70°. What is x?
+
+1. 58 + 2x + 10 + 70 = 180.
+2. 2x = 180 - 138 = 42, so x = 21.
+
+Answer: 21
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "Two angles of a triangle are 38° and 20°. What is the third angle, in degrees?"
+type = "short_answer"
+answer = "122"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "Two angles of a triangle are 51° and 64°. What is the third angle, in degrees?"
+type = "short_answer"
+answer = "65"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "Two angles of a triangle are 90° and 35°. What is the third angle, in degrees?"
@@ -371,6 +1259,27 @@ check = "180 / 3"
 difficulty = 0.3
 
 [[concepts.questions]]
+prompt = "The base angles of an isosceles triangle are each 37°. What is the third angle, in degrees?"
+type = "short_answer"
+answer = "106"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "The base angles of an isosceles triangle are each 47°. What is the third angle, in degrees?"
+type = "short_answer"
+answer = "86"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
+prompt = "The angle between the two equal sides of an isosceles triangle is 122°. What is each base angle, in degrees?"
+type = "short_answer"
+answer = "29"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
 prompt = "The base angles of an isosceles triangle are each 52°. What is the third angle, in degrees?"
 type = "short_answer"
 answer = "76"
@@ -378,8 +1287,57 @@ check = "180 - 2 * 52"
 difficulty = 0.5
 
 [[concepts.questions]]
+prompt = "The angle between the two equal sides of an isosceles triangle is 136°. What is each base angle, in degrees?"
+type = "short_answer"
+answer = "22"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Two interior angles of a triangle are 35° and 76°. What is the exterior angle at the third corner, in degrees?"
+type = "short_answer"
+answer = "111"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
 prompt = "The angles of a triangle are x°, 2x° and 3x°. What is x?"
 type = "short_answer"
 answer = "30"
 check = "180 / 6"
 difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "Two interior angles of a triangle are 62° and 47°. What is the exterior angle at the third corner, in degrees?"
+type = "short_answer"
+answer = "109"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "The angles of a triangle are 3x°, 4x° and 5x°. What is x?"
+type = "short_answer"
+answer = "15"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "The angles of a triangle are 2x°, 3x° and 4x°. What is x?"
+type = "short_answer"
+answer = "20"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "The angles of a triangle are 38°, (2x + 10)° and 66°. What is x?"
+type = "short_answer"
+answer = "33"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "The angles of a triangle are 20°, (2x + 10)° and 112°. What is x?"
+type = "short_answer"
+answer = "19"
+difficulty = 0.95
+generated = true

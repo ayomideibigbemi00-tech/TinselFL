@@ -1,0 +1,1142 @@
+"""Generated examples and questions: JSS1 number topics."""
+
+from __future__ import annotations
+
+import math
+import random
+from fractions import Fraction
+
+from ..qlib import (
+    Extra,
+    commas,
+    frac,
+    levels,
+    pick_distinct,
+    ranged,
+    spread,
+    sup,
+    words,
+    worked,
+)
+
+PLACE_NAMES = [
+    "ones",
+    "tens",
+    "hundreds",
+    "thousands",
+    "ten thousands",
+    "hundred thousands",
+    "millions",
+    "ten millions",
+    "hundred millions",
+    "billions",
+    "ten billions",
+    "hundred billions",
+]
+
+
+def _number_with_digit(rng: random.Random, digits: int) -> int:
+    first = rng.randint(1, 9)
+    rest = [rng.randint(0, 9) for _ in range(digits - 1)]
+    return int(str(first) + "".join(map(str, rest)))
+
+
+def large_numbers(rng: random.Random) -> Extra:
+    x = Extra()
+    ed = spread(8, 0.2, 0.85)
+
+    for index, digits in enumerate((6, 7, 8, 9, 10, 10, 11, 12)):
+        n = _number_with_digit(rng, digits)
+
+        if index % 2 == 0:
+            groups = commas(n).split(",")
+            x.example(
+                "Writing a number in words",
+                worked(
+                    f"Write {commas(n)} in words.",
+                    [
+                        "Group the digits in threes from the right: "
+                        + " | ".join(groups)
+                        + ".",
+                        (
+                            "Read each group as a number up to 999, then say its "
+                            "group name (thousand, million, billion)."
+                        ),
+                    ],
+                    words(n) + ".",
+                ),
+                ed[index],
+            )
+        else:
+            text = str(n)
+            position = rng.randint(1, len(text) - 1)
+            digit = text[position]
+
+            while digit == "0":
+                position = rng.randint(1, len(text) - 1)
+                digit = text[position]
+
+            place = len(text) - 1 - position
+            value = int(digit) * 10**place
+            x.example(
+                "The value of a digit",
+                worked(
+                    f"In {commas(n)}, what is the value of the {digit} that is "
+                    f"digit number {position + 1} from the left?",
+                    [
+                        (
+                            f"Counting from the right, that {digit} is in the "
+                            f"{PLACE_NAMES[place]} place."
+                        ),
+                        f"Its value is {digit} × {commas(10**place)}.",
+                    ],
+                    f"{commas(value)} ({words(value)}).",
+                ),
+                ed[index],
+            )
+
+    qd = spread(12, 0.15, 0.9)
+
+    # Words to figures.
+    for index in range(3):
+        n = _number_with_digit(rng, 7 + 2 * index)
+        x.short(
+            f"Write '{words(n)}' in figures. Give the number without commas.",
+            n,
+            qd[index],
+        )
+
+    # Place names.
+    for index in range(3):
+        n = _number_with_digit(rng, 9 + index)
+        text = str(n)
+        position = rng.randint(0, len(text) - 2)
+        place = len(text) - 1 - position
+        wrong = [
+            PLACE_NAMES[p]
+            for p in (place - 1, place + 1, place + 3, place - 3)
+            if 0 <= p < len(PLACE_NAMES)
+        ]
+        x.choice(
+            f"In {commas(n)}, which place is digit number {position + 1} "
+            "(counting from the left) in?",
+            PLACE_NAMES[place],
+            wrong,
+            qd[3 + index],
+            rng,
+        )
+
+    # Comparing.
+    for index in range(3):
+        a = _number_with_digit(rng, 9 + index)
+        text = list(str(a))
+        spot = rng.randint(2, len(text) - 1)
+        text[spot] = str((int(text[spot]) + rng.randint(1, 8)) % 10)
+        b = int("".join(text))
+        bigger = max(a, b)
+        x.choice(
+            f"Which is greater: {commas(a)} or {commas(b)}?",
+            commas(bigger),
+            [commas(min(a, b))],
+            qd[6 + index],
+            rng,
+        )
+
+    # Values of digits, with commas.
+    for index in range(3):
+        n = _number_with_digit(rng, 10 + index)
+        text = str(n)
+        position = rng.randint(0, 4)
+
+        while text[position] == "0":
+            position += 1
+
+        place = len(text) - 1 - position
+        value = int(text[position]) * 10**place
+        x.short(
+            f"What is the value of the digit in position {position + 1} from "
+            f"the left of {commas(n)}? Write it in figures, with commas.",
+            commas(value),
+            qd[9 + index],
+        )
+
+    return x
+
+
+def _factors(n: int) -> list[int]:
+    return [d for d in range(1, n + 1) if n % d == 0]
+
+
+def factors_multiples(rng: random.Random) -> Extra:
+    x = Extra()
+    ed = spread(8, 0.15, 0.8)
+    numbers = pick_distinct(rng, lambda: rng.choice(range(12, 97)), 8)
+
+    for index, n in enumerate(numbers):
+        if index % 2 == 0:
+            pairs = [(d, n // d) for d in _factors(n) if d * d <= n]
+            pair_text = ", ".join(f"{a} × {b}" for a, b in pairs)
+            x.example(
+                f"Factors of {n}",
+                worked(
+                    f"List all the factors of {n}.",
+                    [
+                        f"Find the factor pairs that multiply to {n}: {pair_text}.",
+                        "Stop when the pairs start to repeat.",
+                        "List every number in the pairs in order.",
+                    ],
+                    ", ".join(map(str, _factors(n))) + ".",
+                ),
+                ed[index],
+            )
+        else:
+            k = rng.randint(3, 9)
+            x.example(
+                f"Multiples of {k}",
+                worked(
+                    f"Write the first five multiples of {k}, and say whether "
+                    f"{k * rng.randint(7, 15)} is a multiple of {k}.",
+                    [
+                        f"The multiples of {k} are {k} × 1, {k} × 2, and so on: "
+                        + ", ".join(str(k * i) for i in range(1, 6))
+                        + ".",
+                        (
+                            f"A number is a multiple of {k} if {k} divides it with no "
+                            "remainder."
+                        ),
+                    ],
+                    ", ".join(str(k * i) for i in range(1, 6))
+                    + f"; yes, because it is {k} times a whole number.",
+                ),
+                ed[index],
+            )
+
+    qd = spread(12, 0.15, 0.85)
+    count_numbers = sorted(pick_distinct(rng, lambda: rng.choice(range(12, 121)), 4))
+
+    for index, n in enumerate(count_numbers):
+        x.short(f"How many factors does {n} have?", len(_factors(n)), qd[index])
+
+    for index, level in enumerate(levels(4)):
+        k = ranged(rng, level, (3, 6), (12, 19))
+        m = ranged(rng, level, (4, 6), (11, 15))
+        x.short(f"What is the {m}th multiple of {k}?", k * m, qd[4 + index])
+
+    for index, k in enumerate(rng.sample([3, 4, 6, 7, 8, 9, 11, 12], 4)):
+        candidates = [k * rng.randint(5, 20) + offset for offset in (0, 1, 2, 3)]
+        answer = str(candidates[0])
+        x.choice(
+            f"Which of these is a multiple of {k}?",
+            answer,
+            [str(c) for c in candidates[1:]],
+            qd[8 + index],
+            rng,
+        )
+
+    return x
+
+
+def _prime_factors(n: int) -> list[int]:
+    result = []
+    d = 2
+
+    while n > 1:
+        while n % d == 0:
+            result.append(d)
+            n //= d
+        d += 1
+
+    return result
+
+
+def _index_form(factors: list[int]) -> str:
+    parts = []
+
+    for p in sorted(set(factors)):
+        count = factors.count(p)
+        parts.append(f"{p}{sup(count)}" if count > 1 else str(p))
+
+    return " × ".join(parts)
+
+
+def _is_prime(n: int) -> bool:
+    return n > 1 and all(n % d for d in range(2, math.isqrt(n) + 1))
+
+
+def _smooth(n: int) -> bool:
+    return not _is_prime(n) and max(_prime_factors(n)) <= 13
+
+
+def prime_factorisation(rng: random.Random) -> Extra:
+    x = Extra()
+    ed = spread(8, 0.2, 0.85)
+    numbers = pick_distinct(
+        rng, lambda: rng.choice([n for n in range(24, 400) if _smooth(n)]), 8
+    )
+
+    for index, n in enumerate(sorted(numbers)):
+        factors = _prime_factors(n)
+        steps = []
+        value = n
+
+        for p in factors:
+            steps.append(f"{value} ÷ {p} = {value // p}")
+            value //= p
+
+        x.example(
+            f"Prime factors of {n}",
+            worked(
+                f"Write {n} as a product of prime factors, in index form.",
+                [
+                    "Divide by the smallest prime that goes in, again and again: "
+                    + "; ".join(steps)
+                    + ".",
+                    "The primes you divided by are the prime factors: "
+                    + " × ".join(map(str, factors))
+                    + ".",
+                    "Group repeated factors with powers."
+                    if len(set(factors)) < len(factors)
+                    else "No factor repeats, so no powers are needed.",
+                ],
+                _index_form(factors) + ".",
+            ),
+            ed[index],
+        )
+
+    qd = spread(12, 0.15, 0.85)
+    primes = [p for p in range(2, 100) if _is_prime(p)]
+
+    for index in range(4):
+        p = rng.choice(primes[4:])
+        others = [p + 1, p + 3, p - 1] if p > 3 else [4, 6, 9]
+        others = [o for o in others if not _is_prime(o)] + [
+            o for o in (21, 27, 33, 39, 49, 51, 57, 63, 77, 87, 91) if o != p
+        ]
+        rng.shuffle(others)
+        x.choice(
+            "Which of these numbers is prime?",
+            str(p),
+            map(str, others[:3]),
+            qd[index],
+            rng,
+        )
+
+    targets = pick_distinct(
+        rng, lambda: rng.choice([n for n in range(30, 500) if _smooth(n)]), 8
+    )
+
+    for index, n in enumerate(sorted(targets)):
+        factors = _prime_factors(n)
+
+        if index < 4:
+            x.short(
+                f"What is the largest prime factor of {n}?",
+                max(factors),
+                qd[4 + index],
+            )
+        else:
+            correct = _index_form(factors)
+            wrong = []
+
+            for p in sorted(set(factors)):
+                changed = factors + [p]
+                wrong.append(_index_form(changed))
+                break
+
+            wrong.append(" × ".join(map(str, sorted(set(factors)))) + " × 1")
+            other = factors[:-1] + [factors[-1] + 1]
+            wrong.append(_index_form(other) if other != factors else "1 × " + correct)
+            x.choice(
+                f"Which is {n} written as a product of primes in index form?",
+                correct,
+                wrong,
+                qd[4 + index],
+                rng,
+            )
+
+    return x
+
+
+def hcf(rng: random.Random) -> Extra:
+    x = Extra()
+    ed = spread(8, 0.2, 0.85)
+
+    def pair(level: float) -> tuple[int, int]:
+        h = ranged(rng, level, (2, 5), (9, 18))
+        a, b = pick_distinct(rng, lambda: ranged(rng, level, (2, 4), (5, 9)), 2)
+
+        while math.gcd(a, b) != 1:
+            a, b = pick_distinct(rng, lambda: ranged(rng, level, (2, 4), (5, 9)), 2)
+
+        return h * a, h * b
+
+    for index, level in enumerate(levels(8)):
+        a, b = pair(level)
+        h = math.gcd(a, b)
+
+        if index < 4:
+            fa = [d for d in _factors(a)]
+            fb = [d for d in _factors(b)]
+            common = [d for d in fa if d in fb]
+            x.example(
+                f"HCF of {a} and {b} by listing factors",
+                worked(
+                    f"Find the HCF of {a} and {b}.",
+                    [
+                        f"Factors of {a}: " + ", ".join(map(str, fa)) + ".",
+                        f"Factors of {b}: " + ", ".join(map(str, fb)) + ".",
+                        "Common factors: " + ", ".join(map(str, common)) + ".",
+                    ],
+                    f"the highest common factor is {h}.",
+                ),
+                ed[index],
+            )
+        else:
+            pa, pb = _prime_factors(a), _prime_factors(b)
+            shared = []
+            rest = list(pb)
+
+            for p in pa:
+                if p in rest:
+                    shared.append(p)
+                    rest.remove(p)
+
+            x.example(
+                f"HCF of {a} and {b} by prime factors",
+                worked(
+                    f"Use prime factors to find the HCF of {a} and {b}.",
+                    [
+                        f"{a} = " + " × ".join(map(str, pa)) + ".",
+                        f"{b} = " + " × ".join(map(str, pb)) + ".",
+                        "Multiply the prime factors they share: "
+                        + " × ".join(map(str, shared))
+                        + f" = {h}.",
+                    ],
+                    f"{h}.",
+                ),
+                ed[index],
+            )
+
+    qd = spread(12, 0.2, 0.9)
+
+    for index, level in enumerate(levels(8)):
+        a, b = pair(level)
+        x.short(f"What is the HCF of {a} and {b}?", math.gcd(a, b), qd[index])
+
+    for index in range(2):
+        h = rng.choice([3, 4, 5, 6])
+        trio = pick_distinct(rng, lambda h=h: h * rng.randint(2, 12), 3)
+
+        while math.gcd(*trio) != h:
+            trio = pick_distinct(rng, lambda h=h: h * rng.randint(2, 12), 3)
+
+        answer = math.gcd(*trio)
+        x.short(
+            f"What is the HCF of {trio[0]}, {trio[1]} and {trio[2]}?",
+            answer,
+            qd[8 + index],
+        )
+
+    a, b = pair(0.8)
+    h = math.gcd(a, b)
+    x.short(
+        f"Two ropes are {a} m and {b} m long. They are cut into pieces of equal "
+        "length, as long as possible, with nothing left over. How long is each "
+        "piece, in m?",
+        h,
+        qd[10],
+    )
+    a, b = pair(1.0)
+    h = math.gcd(a, b)
+    x.short(
+        f"A teacher shares {a} pencils and {b} rulers equally among as many "
+        "pupils as possible, with none left over. How many pupils get them?",
+        h,
+        qd[11],
+    )
+    return x
+
+
+def lcm(rng: random.Random) -> Extra:
+    x = Extra()
+    ed = spread(8, 0.2, 0.85)
+
+    def pair(level: float) -> tuple[int, int]:
+        return tuple(pick_distinct(rng, lambda: ranged(rng, level, (2, 6), (8, 18)), 2))
+
+    for index, level in enumerate(levels(8)):
+        a, b = pair(level)
+        value = a * b // math.gcd(a, b)
+
+        if index < 4:
+            count = value // a + 1
+            ma = [a * i for i in range(1, min(count, 12) + 1)]
+            mb = [b * i for i in range(1, value // b + 1)]
+            x.example(
+                f"LCM of {a} and {b} by listing multiples",
+                worked(
+                    f"Find the LCM of {a} and {b}.",
+                    [
+                        f"Multiples of {a}: " + ", ".join(map(str, ma)) + ", ...",
+                        f"Multiples of {b}: " + ", ".join(map(str, mb)) + ", ...",
+                        f"The first number in both lists is {value}.",
+                    ],
+                    f"{value}.",
+                ),
+                ed[index],
+            )
+        else:
+            pa, pb = _prime_factors(a), _prime_factors(b)
+            primes = sorted(set(pa) | set(pb))
+            powers = [
+                f"{p}{sup(max(pa.count(p), pb.count(p)))}"
+                if max(pa.count(p), pb.count(p)) > 1
+                else str(p)
+                for p in primes
+            ]
+            x.example(
+                f"LCM of {a} and {b} by prime factors",
+                worked(
+                    f"Use prime factors to find the LCM of {a} and {b}.",
+                    [
+                        f"{a} = {_index_form(pa)} and {b} = {_index_form(pb)}.",
+                        "Take every prime that appears, with its highest power: "
+                        + " × ".join(powers)
+                        + ".",
+                        f"Multiply: {value}.",
+                    ],
+                    f"{value}.",
+                ),
+                ed[index],
+            )
+
+    qd = spread(12, 0.2, 0.9)
+
+    for index, level in enumerate(levels(8)):
+        a, b = pair(level)
+        x.short(f"What is the LCM of {a} and {b}?", a * b // math.gcd(a, b), qd[index])
+
+    for index in range(2):
+        trio = pick_distinct(rng, lambda: rng.randint(2, 12), 3)
+        value = math.lcm(*trio)
+        x.short(
+            f"What is the LCM of {trio[0]}, {trio[1]} and {trio[2]}?",
+            value,
+            qd[8 + index],
+        )
+
+    a, b = pick_distinct(rng, lambda: rng.choice([6, 8, 9, 10, 12, 15, 18]), 2)
+    x.short(
+        f"One bell rings every {a} minutes and another every {b} minutes. They "
+        "ring together at 8:00 a.m. After how many minutes do they next ring "
+        "together?",
+        math.lcm(a, b),
+        qd[10],
+    )
+    a, b = pick_distinct(rng, lambda: rng.randint(4, 12), 2)
+    x.short(
+        f"Buns come in packs of {a} and sausages in packs of {b}. What is the "
+        "smallest number of each you can buy to have equal numbers?",
+        math.lcm(a, b),
+        qd[11],
+    )
+    return x
+
+
+def _fraction_pair(rng: random.Random, low: int = 2, high: int = 12) -> Fraction:
+    d = rng.randint(low, high)
+    n = rng.randint(1, d - 1)
+    return Fraction(n, d)
+
+
+def equivalent_fractions(rng: random.Random) -> Extra:
+    x = Extra()
+    ed = spread(8, 0.15, 0.8)
+
+    for index in range(8):
+        f = pick_distinct(rng, lambda: _fraction_pair(rng), 1)[0]
+        k = rng.randint(2, 9)
+
+        if index % 2 == 0:
+            x.example(
+                "Making an equivalent fraction",
+                worked(
+                    f"Fill the gap: {frac(f)} = ?/{f.denominator * k}.",
+                    [
+                        (
+                            f"{f.denominator} × {k} = {f.denominator * k}, so the "
+                            f"denominator was multiplied by {k}."
+                        ),
+                        (
+                            f"Multiply the numerator by {k} too: {f.numerator} × {k} = "
+                            f"{f.numerator * k}."
+                        ),
+                    ],
+                    f"{f.numerator * k}/{f.denominator * k}.",
+                ),
+                ed[index],
+            )
+        else:
+            n, d = f.numerator * k, f.denominator * k
+            g = math.gcd(n, d)
+            x.example(
+                "Lowest terms",
+                worked(
+                    f"Reduce {n}/{d} to its lowest terms.",
+                    [
+                        f"The HCF of {n} and {d} is {g}.",
+                        (
+                            f"Divide both by {g}: {n} ÷ {g} = {n // g} and "
+                            f"{d} ÷ {g} = {d // g}."
+                        ),
+                    ],
+                    f"{frac(f)}.",
+                ),
+                ed[index],
+            )
+
+    qd = spread(12, 0.15, 0.85)
+    made = []
+
+    for level in levels(12):
+        item = (
+            _fraction_pair(rng, 2, ranged(rng, level, (4, 6), (12, 15))),
+            ranged(rng, level, (2, 3), (7, 12)),
+        )
+
+        while item in made:
+            item = (_fraction_pair(rng, 2, 15), rng.randint(2, 12))
+
+        made.append(item)
+
+    for index, (f, k) in enumerate(made):
+        n, d = f.numerator * k, f.denominator * k
+
+        if index % 2 == 0:
+            x.short(
+                f"Fill the gap: {frac(f)} = ?/{d}. Type the missing number.",
+                n,
+                qd[index],
+            )
+        else:
+            x.short(
+                f"Write {n}/{d} in its lowest terms. Give a fraction like 2/3.",
+                frac(f),
+                qd[index],
+            )
+
+    return x
+
+
+def comparing_fractions(rng: random.Random) -> Extra:
+    x = Extra()
+    ed = spread(8, 0.2, 0.85)
+
+    for index in range(8):
+        a, b = pick_distinct(rng, lambda: _fraction_pair(rng, 3, 12), 2)
+        common = math.lcm(a.denominator, b.denominator)
+        bigger = max(a, b)
+        x.example(
+            f"Comparing {frac(a)} and {frac(b)}",
+            worked(
+                f"Which is larger, {frac(a)} or {frac(b)}?",
+                [
+                    (
+                        f"Use a common denominator, the LCM of {a.denominator} and "
+                        f"{b.denominator}: {common}."
+                    ),
+                    (
+                        f"{frac(a)} = {a.numerator * common // a.denominator}/{common} "
+                        f"and {frac(b)} = {b.numerator * common // b.denominator}/{common}."
+                    ),
+                    "Compare the numerators.",
+                ],
+                f"{frac(bigger)} is larger.",
+            ),
+            ed[index],
+        )
+
+    qd = spread(12, 0.2, 0.9)
+
+    for index, level in enumerate(levels(8)):
+        if level < 0.3:
+            d = rng.randint(5, 12)
+            a, b = (
+                Fraction(n, d)
+                for n in pick_distinct(rng, lambda d=d: rng.randint(1, d - 1), 2)
+            )
+        elif level < 0.5:
+            n = rng.randint(1, 4)
+            a, b = (
+                Fraction(n, d)
+                for d in pick_distinct(rng, lambda n=n: rng.randint(n + 1, 12), 2)
+            )
+        else:
+            a, b = pick_distinct(rng, lambda: _fraction_pair(rng, 3, 15), 2)
+
+            while abs(a - b) > Fraction(1, 4):
+                a, b = pick_distinct(rng, lambda: _fraction_pair(rng, 3, 15), 2)
+
+        x.choice(
+            f"Which is larger: {frac(a)} or {frac(b)}?",
+            frac(max(a, b)),
+            [frac(min(a, b))],
+            qd[index],
+            rng,
+        )
+
+    for index in range(4):
+        trio = pick_distinct(rng, lambda: _fraction_pair(rng, 3, 12), 3)
+        ordered = sorted(trio)
+        answer = ", ".join(map(frac, ordered))
+        wrong = [
+            ", ".join(map(frac, reversed(ordered))),
+            ", ".join(map(frac, sorted(trio, key=lambda f: f.denominator))),
+            ", ".join(map(frac, sorted(trio, key=lambda f: f.numerator))),
+            ", ".join(map(frac, [ordered[1], ordered[0], ordered[2]])),
+        ]
+        x.choice(
+            "Put these fractions in order, smallest first: "
+            + ", ".join(map(frac, trio))
+            + ".",
+            answer,
+            [w for w in wrong if w != answer],
+            qd[8 + index],
+            rng,
+        )
+
+    return x
+
+
+NICE_DENOMINATORS = [2, 4, 5, 8, 10, 20, 25, 50]
+
+
+def fractions_decimals_percentages(rng: random.Random) -> Extra:
+    x = Extra()
+    ed = spread(8, 0.15, 0.8)
+
+    def nice() -> Fraction:
+        d = rng.choice(NICE_DENOMINATORS)
+        return Fraction(rng.randint(1, d - 1), d)
+
+    items = pick_distinct(rng, nice, 20)
+    items[8:] = sorted(items[8:], key=lambda f: (f.denominator > 10, f.denominator))
+
+    for index, f in enumerate(items[:8]):
+        decimal = f.numerator / f.denominator
+        percent = f * 100
+        kind = index % 3
+
+        if kind == 0:
+            x.example(
+                "Fraction to decimal and percentage",
+                worked(
+                    f"Write {frac(f)} as a decimal and as a percentage.",
+                    [
+                        f"Divide: {f.numerator} ÷ {f.denominator} = {decimal:g}.",
+                        (
+                            f"Multiply by 100 for the percentage: {decimal:g} × 100 = "
+                            f"{float(percent):g}%."
+                        ),
+                    ],
+                    f"{decimal:g} and {float(percent):g}%.",
+                ),
+                ed[index],
+            )
+        elif kind == 1:
+            x.example(
+                "Percentage to fraction",
+                worked(
+                    f"Write {float(percent):g}% as a fraction in its lowest terms.",
+                    [
+                        f"{float(percent):g}% means {float(percent):g} out of 100.",
+                        f"Write it over 100 and simplify: {frac(f)}.",
+                    ],
+                    f"{frac(f)}.",
+                ),
+                ed[index],
+            )
+        else:
+            x.example(
+                "Decimal to fraction",
+                worked(
+                    f"Write {decimal:g} as a fraction in its lowest terms.",
+                    [
+                        (
+                            "Use the place value of the last digit to write it over "
+                            "10, 100 or 1000."
+                        ),
+                        f"Simplify: {frac(f)}.",
+                    ],
+                    f"{frac(f)}.",
+                ),
+                ed[index],
+            )
+
+    qd = spread(12, 0.15, 0.85)
+
+    for index, f in enumerate(items[8:]):
+        decimal = f.numerator / f.denominator
+        percent = float(f * 100)
+        kind = index % 3
+
+        if kind == 0:
+            x.short(
+                f"Write {frac(f)} as a decimal.",
+                f"{decimal:g}",
+                qd[index],
+            )
+        elif kind == 1:
+            x.short(
+                f"Write {frac(f)} as a percentage. Give the number only, without "
+                "the % sign.",
+                f"{percent:g}",
+                qd[index],
+            )
+        else:
+            x.short(
+                f"Write {percent:g}% as a fraction in its lowest terms.",
+                frac(f),
+                qd[index],
+            )
+
+    return x
+
+
+def fraction_types(rng: random.Random) -> Extra:
+    x = Extra()
+    ed = spread(8, 0.15, 0.8)
+
+    for index in range(8):
+        d = rng.randint(2, 12)
+        whole = rng.randint(1, 9)
+        n = rng.randint(1, d - 1)
+        value = Fraction(whole * d + n, d)
+
+        if math.gcd(n, d) != 1:
+            n = 1
+            value = Fraction(whole * d + 1, d)
+
+        if index % 2 == 0:
+            x.example(
+                "Improper fraction to mixed number",
+                worked(
+                    f"Write {value.numerator}/{d} as a mixed number.",
+                    [
+                        f"Divide {value.numerator} by {d}: {whole} remainder {n}.",
+                        f"The whole number is {whole} and the remainder goes over {d}.",
+                    ],
+                    f"{whole} {n}/{d}.",
+                ),
+                ed[index],
+            )
+        else:
+            x.example(
+                "Mixed number to improper fraction",
+                worked(
+                    f"Write {whole} {n}/{d} as an improper fraction.",
+                    [
+                        (
+                            f"Multiply the whole number by the denominator: {whole} × "
+                            f"{d} = {whole * d}."
+                        ),
+                        f"Add the numerator: {whole * d} + {n} = {whole * d + n}.",
+                    ],
+                    f"{whole * d + n}/{d}.",
+                ),
+                ed[index],
+            )
+
+    qd = spread(12, 0.15, 0.85)
+    kinds = ["proper fraction", "improper fraction", "mixed number"]
+
+    for index in range(4):
+        d = rng.randint(3, 12)
+        examples = {
+            "proper fraction": f"{rng.randint(1, d - 1)}/{d}",
+            "improper fraction": f"{d + rng.randint(1, d)}/{d}",
+            "mixed number": f"{rng.randint(1, 9)} {1}/{d}",
+        }
+        kind = kinds[index % 3]
+        x.choice(
+            f"What kind of fraction is {examples[kind]}?",
+            kind,
+            [k for k in kinds if k != kind],
+            qd[index],
+            rng,
+        )
+
+    seen = set()
+
+    for index in range(8):
+        d = rng.randint(2, 12)
+        whole = rng.randint(1, 12)
+        n = rng.randint(1, d - 1)
+
+        while math.gcd(n, d) != 1 or (d, whole, n) in seen:
+            d = rng.randint(2, 12)
+            whole = rng.randint(1, 12)
+            n = rng.randint(1, d - 1)
+
+        seen.add((d, whole, n))
+
+        if index % 2 == 0:
+            x.short(
+                f"Write {whole * d + n}/{d} as a mixed number, with a space, for "
+                "example 2 1/3.",
+                f"{whole} {n}/{d}",
+                qd[4 + index],
+            )
+        else:
+            x.short(
+                f"Write {whole} {n}/{d} as an improper fraction.",
+                f"{whole * d + n}/{d}",
+                qd[4 + index],
+            )
+
+    return x
+
+
+def _binary_steps(n: int) -> list[str]:
+    steps = []
+    value = n
+
+    while value:
+        steps.append(f"{value} ÷ 2 = {value // 2} remainder {value % 2}")
+        value //= 2
+
+    return steps
+
+
+def base_ten_to_base_two(rng: random.Random) -> Extra:
+    x = Extra()
+    ed = spread(8, 0.2, 0.85)
+    numbers = sorted(pick_distinct(rng, lambda: rng.randint(5, 200), 8))
+
+    for index, n in enumerate(numbers):
+        x.example(
+            f"{n} in base two",
+            worked(
+                f"Write {n} (base ten) in base two.",
+                [
+                    "Divide by 2 repeatedly and write down each remainder: "
+                    + "; ".join(_binary_steps(n))
+                    + ".",
+                    "Read the remainders from the last to the first.",
+                ],
+                f"{n} = {bin(n)[2:]} (base two).",
+            ),
+            ed[index],
+        )
+
+    qd = spread(12, 0.2, 0.9)
+    numbers = sorted(pick_distinct(rng, lambda: rng.randint(3, 255), 12))
+
+    for index, n in enumerate(numbers):
+        x.short(
+            f"Write {n} (base ten) in base two. Type the digits only.",
+            bin(n)[2:],
+            qd[index],
+        )
+
+    return x
+
+
+def base_two_to_base_ten(rng: random.Random) -> Extra:
+    x = Extra()
+    ed = spread(8, 0.2, 0.85)
+    numbers = sorted(pick_distinct(rng, lambda: rng.randint(5, 250), 8))
+
+    for index, n in enumerate(numbers):
+        digits = bin(n)[2:]
+        terms = [
+            f"{digit} × {2 ** (len(digits) - 1 - i)}" for i, digit in enumerate(digits)
+        ]
+        x.example(
+            f"{digits} (base two) in base ten",
+            worked(
+                f"Change {digits} (base two) to base ten.",
+                [
+                    "Write each digit times its place value (1, 2, 4, 8, ... from "
+                    "the right): " + " + ".join(terms) + ".",
+                    "Add the values.",
+                ],
+                f"{n}.",
+            ),
+            ed[index],
+        )
+
+    qd = spread(12, 0.2, 0.9)
+    numbers = sorted(pick_distinct(rng, lambda: rng.randint(3, 511), 12))
+
+    for index, n in enumerate(numbers):
+        x.short(
+            f"Change {bin(n)[2:]} (base two) to base ten.",
+            n,
+            qd[index],
+        )
+
+    return x
+
+
+def number_line(rng: random.Random) -> Extra:
+    x = Extra()
+    ed = spread(8, 0.15, 0.8)
+
+    for index in range(8):
+        values = pick_distinct(rng, lambda: rng.randint(-20, 20), 5)
+        ordered = sorted(values)
+
+        if index % 2 == 0:
+            x.example(
+                "Ordering integers",
+                worked(
+                    "Arrange in order, smallest first: "
+                    + ", ".join(map(str, values))
+                    + ".",
+                    [
+                        "On a number line, numbers to the left are smaller.",
+                        (
+                            "Negative numbers are left of 0; the further from 0, the "
+                            "smaller they are."
+                        ),
+                    ],
+                    ", ".join(map(str, ordered)) + ".",
+                ),
+                ed[index],
+            )
+        else:
+            a, b = values[:2]
+            x.example(
+                "Steps on a number line",
+                worked(
+                    f"How many steps are there from {a} to {b} on a number line?",
+                    [
+                        (
+                            f"Count from the smaller number, {min(a, b)}, up to the "
+                            f"larger, {max(a, b)}."
+                        ),
+                        f"{max(a, b)} - ({min(a, b)}) = {abs(a - b)}.",
+                    ],
+                    f"{abs(a - b)} steps.",
+                ),
+                ed[index],
+            )
+
+    qd = spread(12, 0.15, 0.85)
+
+    for index in range(4):
+        a, b = pick_distinct(rng, lambda: rng.randint(-30, 15), 2)
+        x.choice(
+            f"Which is greater: {a} or {b}?",
+            str(max(a, b)),
+            [str(min(a, b))],
+            qd[index],
+            rng,
+        )
+
+    for index in range(4):
+        values = pick_distinct(rng, lambda: rng.randint(-25, 25), 4)
+        x.short(
+            "What is the smallest of these numbers: "
+            + ", ".join(map(str, values))
+            + "?",
+            min(values),
+            qd[4 + index],
+        )
+
+    for index in range(4):
+        a = rng.randint(-15, -1)
+        b = rng.randint(1, 20)
+        x.short(
+            f"At night the temperature is {a} °C. By noon it is {b} °C. By how "
+            "many degrees has it risen?",
+            b - a,
+            qd[8 + index],
+        )
+
+    return x
+
+
+def add_subtract_integers(rng: random.Random) -> Extra:
+    x = Extra()
+    ed = spread(8, 0.2, 0.85)
+
+    def show(n: int) -> str:
+        return f"({n})" if n < 0 else str(n)
+
+    for index in range(8):
+        a = rng.randint(-20, 20)
+        b = rng.randint(-20, 20)
+
+        while b == 0:
+            b = rng.randint(-20, 20)
+
+        if index % 2 == 0:
+            x.example(
+                "Adding integers",
+                worked(
+                    f"Work out {a} + {show(b)}.",
+                    [
+                        f"Start at {a} on the number line.",
+                        f"Adding {show(b)} moves {abs(b)} steps to the "
+                        + ("right." if b > 0 else "left."),
+                    ],
+                    f"{a + b}.",
+                ),
+                ed[index],
+            )
+        else:
+            x.example(
+                "Subtracting integers",
+                worked(
+                    f"Work out {a} - {show(b)}.",
+                    [
+                        "Subtracting a number is the same as adding its opposite.",
+                        f"{a} - {show(b)} = {a} + {show(-b)}.",
+                    ],
+                    f"{a - b}.",
+                ),
+                ed[index],
+            )
+
+    qd = spread(12, 0.2, 0.9)
+    seen = set()
+
+    for index, level in enumerate(levels(12)):
+        size = ranged(rng, level, (9, 12), (40, 60))
+        a = rng.randint(-size, size)
+        b = rng.randint(-size, size)
+
+        # Every question uses at least one negative number.
+        while b == 0 or (a >= 0 and b >= 0) or (a, b, index < 6) in seen:
+            a = rng.randint(-size, size)
+            b = rng.randint(-size, size)
+
+        seen.add((a, b, index < 6))
+
+        if index < 6:
+            x.short(f"Work out {a} + {show(b)}.", a + b, qd[index])
+        else:
+            x.short(f"Work out {a} - {show(b)}.", a - b, qd[index])
+
+    return x
+
+
+GENERATORS = {
+    "jss1_large_numbers": large_numbers,
+    "jss1_factors_multiples": factors_multiples,
+    "jss1_prime_factorisation": prime_factorisation,
+    "jss1_hcf": hcf,
+    "jss1_lcm": lcm,
+    "jss1_equivalent_fractions": equivalent_fractions,
+    "jss1_comparing_fractions": comparing_fractions,
+    "jss1_fractions_decimals_percentages": fractions_decimals_percentages,
+    "jss1_fraction_types": fraction_types,
+    "jss1_base_ten_to_base_two": base_ten_to_base_two,
+    "jss1_base_two_to_base_ten": base_two_to_base_ten,
+    "jss1_number_line": number_line,
+    "jss1_add_subtract_integers": add_subtract_integers,
+}
+
+__all__ = ["GENERATORS"]
