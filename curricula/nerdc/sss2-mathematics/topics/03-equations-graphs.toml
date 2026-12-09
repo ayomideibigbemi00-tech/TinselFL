@@ -1,0 +1,308 @@
+[topic]
+id = "sss2_equations_graphs"
+name = "Simultaneous equations and gradients"
+subject = "sss2_mathematics"
+description = "Simultaneous linear and quadratic equations, solved algebraically and with graphs, and gradients of lines and curves."
+alignment = "SS2 · Algebraic Processes · Simultaneous linear and quadratic equations; Gradient of a straight line and of a curve"
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss2_simultaneous_linear_quadratic"
+name = "Simultaneous linear and quadratic equations"
+description = "Solve a pair of equations, one linear and one quadratic, by substitution."
+prerequisites = ["jss3_simultaneous_substitution", "sss1_quadratic_factorisation"]
+
+[[concepts.lessons]]
+title = "Substitute the linear one into the quadratic"
+body = """
+When one equation is linear and the other has a squared term (or a product
+like xy), elimination does not work well. Use substitution.
+
+1. Make one letter the subject of the linear equation.
+2. Substitute into the other equation. You get a quadratic in one letter.
+3. Solve the quadratic (factorise or use the formula).
+4. Substitute each answer back into the linear equation to find the other
+   letter.
+5. Give the answers in pairs. There are usually two pairs.
+
+Always substitute back into the linear equation, not the quadratic: the
+quadratic can give extra, wrong partners.
+"""
+
+[[concepts.examples]]
+title = "A line and a curve"
+body = """
+Solve y = x + 1 and y = x² - 1.
+
+1. x² - 1 = x + 1, so x² - x - 2 = 0.
+2. (x - 2)(x + 1) = 0, so x = 2 or x = -1.
+3. x = 2 gives y = 3; x = -1 gives y = 0.
+
+Answer: (2, 3) and (-1, 0).
+"""
+
+[[concepts.examples]]
+title = "Sum and product"
+body = """
+Solve x - y = 1 and x² + y² = 13.
+
+1. x = y + 1, so (y + 1)² + y² = 13.
+2. 2y² + 2y + 1 = 13, so y² + y - 6 = 0, and (y + 3)(y - 2) = 0.
+3. y = 2 gives x = 3; y = -3 gives x = -2.
+
+Answer: (3, 2) and (-2, -3).
+"""
+
+[[concepts.questions]]
+prompt = "Solve x + y = 5 and xy = 6."
+type = "multiple_choice"
+options = ["(2, 3) and (3, 2)", "(1, 6) and (6, 1)", "(-2, -3) and (-3, -2)", "(5, 0) and (0, 5)"]
+answer = "(2, 3) and (3, 2)"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Solve y = 2x and y = x² - 3."
+type = "multiple_choice"
+options = ["(3, 6) and (-1, -2)", "(-3, -6) and (1, 2)", "(3, 6) and (1, 2)", "(2, 4) and (-2, -4)"]
+answer = "(3, 6) and (-1, -2)"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Solve y = x + 4 and y = x² + 2x - 2. What is the larger value of x?"
+type = "short_answer"
+answer = "2"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "Solve 2x + y = 7 and x² + y = 10. Which pair is a solution?"
+type = "multiple_choice"
+options = ["(3, 1)", "(1, 5)", "(2, 3)", "(3, -1)"]
+answer = "(3, 1)"
+difficulty = 0.7
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss2_simultaneous_graphs"
+name = "Solving equations with graphs"
+description = "Use the intersections of a curve and a line to solve equations, and choose the line to draw."
+prerequisites = ["sss2_simultaneous_linear_quadratic", "sss1_quadratic_graphs"]
+
+[[concepts.lessons]]
+title = "Where the graphs cross"
+body = """
+The solutions of two simultaneous equations are the coordinates of the points
+where their graphs cross.
+
+- A line and a parabola can meet at 2 points, touch at 1 point, or not meet.
+- The x-values where y = ax² + bx + c crosses the x-axis solve
+  ax² + bx + c = 0.
+- The x-values where it meets the line y = k solve ax² + bx + c = k.
+
+Using one graph for another equation. Suppose you have drawn
+y = x² - 2x - 3 and want to solve x² - 3x - 1 = 0.
+1. Rearrange the new equation so its left side is the drawn curve:
+   x² - 2x - 3 = x - 2.
+2. Draw the line y = x - 2 on the same axes.
+3. Read the x-values of the crossing points.
+"""
+
+[[concepts.examples]]
+title = "Reading the solution"
+body = """
+The graphs of y = x² - 3x and y = x are drawn. Where do they cross?
+
+1. Solve x² - 3x = x: x² - 4x = 0, so x(x - 4) = 0.
+2. x = 0 or x = 4, giving the points (0, 0) and (4, 4).
+"""
+
+[[concepts.examples]]
+title = "Choosing the line"
+body = """
+The graph of y = x² is drawn. Which line solves x² - x - 6 = 0?
+
+1. x² = x + 6.
+2. Draw y = x + 6. It crosses y = x² at x = -2 and x = 3.
+"""
+
+[[concepts.questions]]
+prompt = "The graphs of y = x² and y = 9 are drawn. At what x-values do they cross?"
+type = "multiple_choice"
+options = ["x = 3 and x = -3", "x = 9 only", "x = 3 only", "x = 81"]
+answer = "x = 3 and x = -3"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "The graph of y = x² - 2x - 3 is drawn. Which line must be drawn to solve x² - 3x - 1 = 0?"
+type = "multiple_choice"
+options = ["y = x - 2", "y = x + 2", "y = -x - 2", "y = 3x + 1"]
+answer = "y = x - 2"
+difficulty = 0.7
+
+[[concepts.questions]]
+prompt = "How many times does the line y = -1 meet the curve y = x²?"
+type = "short_answer"
+answer = "0"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "The graph of y = x² - 4x + 3 is drawn. Which line solves x² - 4x + 1 = 0?"
+type = "multiple_choice"
+options = ["y = 2", "y = -2", "y = 1", "y = 4x"]
+answer = "y = 2"
+difficulty = 0.6
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss2_gradient_straight_line"
+name = "Gradient and equation of a straight line"
+description = "Find the gradient of a line from two points or its equation, and write the equation of a line."
+prerequisites = ["jss2_linear_graphs", "jss1_substitution"]
+
+[[concepts.lessons]]
+title = "Rise over run"
+body = """
+The gradient (slope) of a line measures its steepness:
+
+    gradient m = (change in y) / (change in x) = (y₂ - y₁)/(x₂ - x₁).
+
+- A line going up from left to right has a positive gradient.
+- A line going down has a negative gradient.
+- A horizontal line has gradient 0. A vertical line has no gradient (it is
+  undefined).
+
+In y = mx + c, m is the gradient and c is the y-intercept. Rearrange other forms
+first: 2y = 6x - 4 becomes y = 3x - 2, so m = 3.
+
+Equation of a line through (x₁, y₁) with gradient m:
+    y - y₁ = m(x - x₁).
+
+Parallel lines have equal gradients. Two lines are perpendicular when the
+product of their gradients is -1.
+"""
+
+[[concepts.examples]]
+title = "Gradient from two points"
+body = """
+Find the gradient of the line through (1, 2) and (3, 8).
+
+m = (8 - 2)/(3 - 1) = 6/2 = 3.
+"""
+
+[[concepts.examples]]
+title = "Equation from two points"
+body = """
+Find the equation of the line through (2, 3) and (4, 7).
+
+1. m = (7 - 3)/(4 - 2) = 2.
+2. y - 3 = 2(x - 2), so y = 2x - 1.
+"""
+
+[[concepts.questions]]
+prompt = "What is the gradient of the line through (1, 2) and (4, 14)?"
+type = "short_answer"
+answer = "4"
+check = "(14 - 2) / (4 - 1)"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "What is the gradient of the line 2y = 6x - 4?"
+type = "short_answer"
+answer = "3"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Which is the equation of the line through (0, 5) with gradient -2?"
+type = "multiple_choice"
+options = ["y = -2x + 5", "y = 5x - 2", "y = 2x + 5", "y = -2x - 5"]
+answer = "y = -2x + 5"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Which is the equation of the line through (1, 1) and (3, -5)?"
+type = "multiple_choice"
+options = ["y = -3x + 4", "y = 3x - 2", "y = -3x - 2", "y = -2x + 3"]
+answer = "y = -3x + 4"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "A line is perpendicular to y = 2x + 1. What is its gradient? Give a fraction."
+type = "short_answer"
+answer = "-1/2"
+difficulty = 0.6
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss2_gradient_of_curve"
+name = "Gradient of a curve"
+description = "Estimate the gradient of a curve at a point by drawing a tangent, and interpret it as a rate of change."
+prerequisites = ["sss2_gradient_straight_line", "sss1_quadratic_graphs"]
+
+[[concepts.lessons]]
+title = "The tangent shows the gradient at a point"
+body = """
+A curve's steepness changes from point to point. The gradient of a curve at a
+point is the gradient of the tangent there: the straight line that just
+touches the curve at that point without cutting across it.
+
+To estimate it from a graph:
+1. Draw the tangent at the point carefully with a ruler.
+2. Pick two points far apart on the tangent.
+3. Gradient = (change in y)/(change in x) for those two points.
+
+Facts to know:
+- Where the curve is going up (left to right), the gradient is positive; where
+  it is going down, it is negative.
+- At a turning point (maximum or minimum), the tangent is horizontal and the
+  gradient is 0.
+- On a distance-time graph, the gradient is the speed; on a speed-time graph,
+  it is the acceleration.
+"""
+
+[[concepts.examples]]
+title = "From two points on the tangent"
+body = """
+The tangent to y = x² at (2, 4) also passes through (0, -4). Find the gradient
+of the curve at (2, 4).
+
+Gradient = (4 - (-4))/(2 - 0) = 8/2 = 4.
+"""
+
+[[concepts.examples]]
+title = "Speed from a curve"
+body = """
+On a distance-time graph, the tangent at t = 3 s passes through (1, 2) and
+(5, 22), with distance in metres. What is the speed at t = 3 s?
+
+Speed = (22 - 2)/(5 - 1) = 20/4 = 5 m/s.
+"""
+
+[[concepts.questions]]
+prompt = "A tangent to a curve passes through (1, 1) and (3, 7). What is the gradient of the curve at the point of contact?"
+type = "short_answer"
+answer = "3"
+check = "(7 - 1) / (3 - 1)"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "What is the gradient of a curve at its minimum point?"
+type = "short_answer"
+answer = "0"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "The curve y = 4 - x² is drawn. Is its gradient at x = 1 positive, negative or zero?"
+type = "multiple_choice"
+options = ["Negative", "Positive", "Zero"]
+answer = "Negative"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "On a distance-time graph (metres and seconds), the tangent at t = 4 passes through (2, 5) and (6, 25). What is the speed at t = 4, in m/s?"
+type = "short_answer"
+answer = "5"
+check = "(25 - 5) / (6 - 2)"
+difficulty = 0.5

@@ -1,0 +1,304 @@
+[topic]
+id = "sss2_logic_inequalities"
+name = "Logical reasoning and linear inequalities"
+subject = "sss2_mathematics"
+description = "Converse, inverse and contrapositive and valid arguments; combined inequalities, inequalities in two variables and linear programming."
+alignment = "SS2 · Algebraic Processes · Logical reasoning; Linear inequalities in one and two variables; Introduction to linear programming"
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss2_logical_arguments"
+name = "Equivalent statements and valid arguments"
+description = "Form the converse, inverse and contrapositive of an implication, and judge whether a simple argument is valid."
+prerequisites = ["sss1_compound_statements"]
+
+[[concepts.lessons]]
+title = "Which conclusions really follow?"
+body = """
+From an implication p ⇒ q ("if p then q") we can form three related
+statements:
+- converse: q ⇒ p
+- inverse: ~p ⇒ ~q
+- contrapositive: ~q ⇒ ~p
+
+The contrapositive always has the same truth value as the original: they are
+equivalent. The converse and the inverse are equivalent to each other, but not
+necessarily to the original.
+
+An argument is valid if the conclusion must be true whenever the premises are
+true. Two valid patterns:
+- p ⇒ q, and p is true; so q is true.
+- p ⇒ q and q ⇒ r; so p ⇒ r (a chain).
+
+Two common invalid patterns:
+- p ⇒ q, and q is true; so p is true. (Wrong: q may have another cause.)
+- p ⇒ q, and p is false; so q is false. (Wrong for the same reason.)
+"""
+
+[[concepts.examples]]
+title = "The three related statements"
+body = """
+Statement: "If a number ends in 0, it is divisible by 5."
+
+1. Converse: "If a number is divisible by 5, it ends in 0." False (15).
+2. Inverse: "If a number does not end in 0, it is not divisible by 5." False (15).
+3. Contrapositive: "If a number is not divisible by 5, it does not end in 0."
+   True, like the original.
+"""
+
+[[concepts.examples]]
+title = "A chain argument"
+body = """
+Premises: "If Ada studies, she passes." "If she passes, she gets a prize."
+Ada studies.
+
+Conclusion: Ada gets a prize. This is valid: studies ⇒ passes ⇒ prize.
+"""
+
+[[concepts.questions]]
+prompt = "What is the inverse of 'If it rains, the match is cancelled'?"
+type = "multiple_choice"
+options = ["If it does not rain, the match is not cancelled.", "If the match is cancelled, it rains.", "If the match is not cancelled, it does not rain.", "It rains and the match is cancelled."]
+answer = "If it does not rain, the match is not cancelled."
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Which statement always has the same truth value as p ⇒ q?"
+type = "multiple_choice"
+options = ["~q ⇒ ~p", "q ⇒ p", "~p ⇒ ~q", "p ∧ q"]
+answer = "~q ⇒ ~p"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Premises: 'All mangoes in the basket are ripe.' 'This fruit is a mango from the basket.' Which conclusion is valid?"
+type = "multiple_choice"
+options = ["This fruit is ripe.", "All ripe fruit are mangoes.", "This fruit is not ripe.", "No conclusion can be drawn."]
+answer = "This fruit is ripe."
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "True or false: 'If x = 3 then x² = 9. We know x² = 9, so x = 3' is a valid argument."
+type = "true_false"
+answer = "False"
+difficulty = 0.6
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss2_combined_inequalities"
+name = "Combined inequalities in one variable"
+description = "Solve inequalities, including double inequalities, and find the whole numbers that satisfy them."
+prerequisites = ["jss2_linear_inequalities", "jss2_inequalities_number_line"]
+
+[[concepts.lessons]]
+title = "Two conditions at once"
+body = """
+Solve a linear inequality like an equation, with one extra rule: when you
+multiply or divide both sides by a negative number, reverse the inequality
+sign.
+
+    3 - 2x < 7  ->  -2x < 4  ->  x > -2.
+
+A combined (double) inequality such as -3 < 2x + 1 ≤ 7 is two inequalities at
+once. Do the same operation to all three parts:
+
+    -3 < 2x + 1 ≤ 7
+    -4 < 2x ≤ 6
+    -2 < x ≤ 3
+
+On a number line, show < or > with an open circle (the end is not included)
+and ≤ or ≥ with a filled circle (the end is included).
+
+When two separate conditions must both hold, the answer is where their
+solution sets overlap.
+"""
+
+[[concepts.examples]]
+title = "Whole-number solutions"
+body = """
+List the integers that satisfy -3 < 2x + 1 ≤ 7.
+
+1. -2 < x ≤ 3.
+2. Integers: -1, 0, 1, 2, 3.
+"""
+
+[[concepts.examples]]
+title = "Both conditions"
+body = """
+Find the values of x for which 2x - 1 > 3 and x + 4 ≤ 9.
+
+1. 2x > 4, so x > 2.
+2. x ≤ 5.
+3. Both: 2 < x ≤ 5.
+"""
+
+[[concepts.questions]]
+prompt = "Solve 3 - 2x < 7."
+type = "multiple_choice"
+options = ["x > -2", "x < -2", "x > 2", "x < 5"]
+answer = "x > -2"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "What is the largest integer x for which 5x - 3 < 2x + 9?"
+type = "short_answer"
+answer = "3"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "How many integers satisfy -3 < 2x + 1 ≤ 7?"
+type = "short_answer"
+answer = "5"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "Solve -1 ≤ (x - 3)/2 < 4."
+type = "multiple_choice"
+options = ["1 ≤ x < 11", "-5 ≤ x < 5", "1 < x ≤ 11", "-1 ≤ x < 8"]
+answer = "1 ≤ x < 11"
+difficulty = 0.7
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss2_inequalities_two_variables"
+name = "Linear inequalities in two variables"
+description = "Show the region for an inequality in x and y, and decide which points lie in it."
+prerequisites = ["sss2_combined_inequalities", "sss2_gradient_straight_line"]
+
+[[concepts.lessons]]
+title = "A line splits the plane"
+body = """
+The line y = 2x - 1 divides the plane into two regions: points above it, where
+y > 2x - 1, and points below it, where y < 2x - 1.
+
+To show the region for an inequality:
+1. Draw the boundary line. Use a solid line for ≤ or ≥ (points on the line are
+   included) and a broken (dashed) line for < or > (they are not).
+2. Test a point not on the line, usually (0, 0). If it satisfies the
+   inequality, its side is the wanted region; if not, the other side is.
+3. Shade. Many Nigerian textbooks and WAEC shade the unwanted region, so the
+   wanted region stays clear. Always state which convention you used.
+
+For several inequalities together, the solution is the region satisfying all
+of them at once.
+"""
+
+[[concepts.examples]]
+title = "Testing the origin"
+body = """
+Which side of 2x + 3y = 6 shows 2x + 3y < 6?
+
+1. Test (0, 0): 0 < 6 is true.
+2. The region is the side of the line containing the origin. The line is
+   dashed because the sign is <.
+"""
+
+[[concepts.examples]]
+title = "Writing the inequality"
+body = """
+The region lies on and to the left of the vertical line x = 4. Write the
+inequality.
+
+x ≤ 4 (solid line, so ≤).
+"""
+
+[[concepts.questions]]
+prompt = "True or false: the point (1, 2) satisfies 2x + y < 5."
+type = "true_false"
+answer = "True"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "When showing y ≥ 2x - 1, how should the boundary line be drawn?"
+type = "multiple_choice"
+options = ["Solid", "Broken (dashed)", "It is not drawn"]
+answer = "Solid"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Which point lies in the region x ≥ 0, y ≥ 0, x + y ≤ 4?"
+type = "multiple_choice"
+options = ["(1, 2)", "(3, 2)", "(-1, 1)", "(5, 0)"]
+answer = "(1, 2)"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "A region lies below the broken line y = 3 and on or above the solid line y = x. Which pair of inequalities describes it?"
+type = "multiple_choice"
+options = ["y < 3 and y ≥ x", "y ≤ 3 and y > x", "y > 3 and y ≤ x", "y < 3 and y ≤ x"]
+answer = "y < 3 and y ≥ x"
+difficulty = 0.6
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss2_linear_programming"
+name = "Maximum and minimum values: linear programming"
+description = "Form inequalities from a situation and find the maximum or minimum of an expression over the region."
+prerequisites = ["sss2_inequalities_two_variables"]
+
+[[concepts.lessons]]
+title = "Check the corners"
+body = """
+Linear programming finds the best value (largest profit, smallest cost) of an
+expression such as P = 3x + 2y, when x and y must obey several linear
+inequalities (constraints).
+
+1. Choose letters for the unknown quantities.
+2. Turn each condition into an inequality. "At most" means ≤; "at least" means
+   ≥. Quantities that cannot be negative give x ≥ 0 and y ≥ 0.
+3. Draw the region that satisfies all the constraints (the feasible region).
+4. The maximum or minimum of the expression always happens at a corner
+   (vertex) of the region. Work out the expression at each vertex and compare.
+
+If the answer must be whole numbers (people, bags, buses), check that the best
+point has whole-number coordinates.
+"""
+
+[[concepts.examples]]
+title = "Best corner"
+body = """
+The feasible region has vertices (0, 0), (4, 0), (4, 2) and (0, 6). Find the
+maximum of P = 3x + 2y.
+
+1. P at (0, 0) = 0; at (4, 0) = 12; at (4, 2) = 16; at (0, 6) = 12.
+2. The maximum is 16, at (4, 2).
+"""
+
+[[concepts.examples]]
+title = "Forming the constraints"
+body = """
+A trader buys x bags of rice and y bags of beans. The trader can carry at most 20
+bags, and must buy at least 5 bags of rice. Write the constraints.
+
+x + y ≤ 20, x ≥ 5, y ≥ 0.
+"""
+
+[[concepts.questions]]
+prompt = "A school bus can carry at most 40 pupils. There are x boys and y girls on it. Which inequality shows this?"
+type = "multiple_choice"
+options = ["x + y ≤ 40", "x + y < 40", "x + y ≥ 40", "xy ≤ 40"]
+answer = "x + y ≤ 40"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "The feasible region has vertices (0, 0), (5, 0), (3, 4) and (0, 5). What is the maximum value of x + 3y?"
+type = "short_answer"
+answer = "15"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "The feasible region has vertices (2, 1), (6, 1), (2, 5). What is the minimum value of C = 4x + 5y?"
+type = "short_answer"
+answer = "13"
+check = "4 * 2 + 5 * 1"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "The feasible region has vertices (0, 0), (6, 0), (4, 3) and (0, 5). Profit P = 50x + 40y naira. What is the maximum profit, in naira?"
+type = "short_answer"
+answer = "320"
+check = "50 * 4 + 40 * 3"
+difficulty = 0.6

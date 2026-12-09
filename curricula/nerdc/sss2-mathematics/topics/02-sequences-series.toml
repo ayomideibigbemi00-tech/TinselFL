@@ -1,0 +1,398 @@
+[topic]
+id = "sss2_sequences_series"
+name = "Sequences and series"
+subject = "sss2_mathematics"
+description = "Arithmetic and geometric progressions: terms, sums, means, sums to infinity and real-life problems."
+alignment = "SS2 · Number and Numeration · Sequences and series: arithmetic and geometric progressions"
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss2_arithmetic_sequences"
+name = "Arithmetic progressions: the nth term"
+description = "Recognise an arithmetic progression, find its common difference and use the nth term formula."
+prerequisites = ["jss1_two_step_equations", "jss3_simultaneous_elimination"]
+
+[[concepts.lessons]]
+title = "Add the same amount each time"
+body = """
+A sequence is a list of numbers that follows a rule. Each number is a term.
+
+In an arithmetic progression (AP), each term is found by adding the same
+number, the common difference d, to the term before.
+
+    3, 7, 11, 15, ...   first term a = 3, common difference d = 4
+    20, 17, 14, ...     a = 20, d = -3
+
+The nth term (general term) of an AP is
+
+    Tₙ = a + (n - 1)d.
+
+So the 10th term of 3, 7, 11, ... is 3 + 9 × 4 = 39.
+
+Uses of the formula:
+- find any term,
+- find which term a given number is (solve for n; n must be a positive whole
+  number),
+- find a and d from two given terms (two simultaneous equations).
+"""
+
+[[concepts.examples]]
+title = "Which term?"
+body = """
+Which term of the AP 5, 8, 11, ... is 62?
+
+1. a = 5, d = 3.
+2. 5 + (n - 1) × 3 = 62, so (n - 1) × 3 = 57, n - 1 = 19, n = 20.
+
+Answer: the 20th term.
+"""
+
+[[concepts.examples]]
+title = "From two terms"
+body = """
+The 3rd term of an AP is 11 and the 7th term is 27. Find a and d.
+
+1. a + 2d = 11 and a + 6d = 27.
+2. Subtract: 4d = 16, so d = 4. Then a = 11 - 8 = 3.
+"""
+
+[[concepts.questions]]
+prompt = "What is the 10th term of the AP 3, 7, 11, ...?"
+type = "short_answer"
+answer = "39"
+check = "3 + 9 * 4"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Which expression gives the nth term of 2, 7, 12, 17, ...?"
+type = "multiple_choice"
+options = ["5n - 3", "5n + 2", "2n + 5", "n + 5"]
+answer = "5n - 3"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Which term of the AP 4, 9, 14, ... is 99?"
+type = "short_answer"
+answer = "20"
+check = "(99 - 4) / 5 + 1"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "The 2nd term of an AP is 8 and the 5th term is 17. What is the first term?"
+type = "short_answer"
+answer = "5"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "What is the 15th term of the AP 40, 37, 34, ...?"
+type = "short_answer"
+answer = "-2"
+check = "40 + 14 * (-3)"
+difficulty = 0.5
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss2_arithmetic_series"
+name = "Arithmetic series and arithmetic means"
+description = "Find the sum of an arithmetic progression and insert arithmetic means."
+prerequisites = ["sss2_arithmetic_sequences"]
+
+[[concepts.lessons]]
+title = "Pair the first and last"
+body = """
+An arithmetic series is the sum of the terms of an AP. The sum of the first n
+terms is
+
+    Sₙ = (n/2)(2a + (n - 1)d),   or   Sₙ = (n/2)(a + l),
+
+where l is the last term. The second form comes from pairing the first and last
+terms, the second and second-last, and so on: each pair has the same sum.
+
+Example: 1 + 2 + 3 + ... + 100 = (100/2)(1 + 100) = 5050.
+
+Arithmetic mean. The number halfway between a and b is (a + b)/2, so a, (a + b)/2,
+b is an AP. To insert k arithmetic means between two numbers, you need k + 2
+terms in total: find d, then write the terms in between.
+"""
+
+[[concepts.examples]]
+title = "Sum of terms"
+body = """
+Find the sum of the first 20 terms of 2, 5, 8, ...
+
+S₂₀ = (20/2)(2 × 2 + 19 × 3) = 10 × 61 = 610.
+"""
+
+[[concepts.examples]]
+title = "Inserting means"
+body = """
+Insert three arithmetic means between 2 and 18.
+
+1. There are 5 terms: 2, _, _, _, 18. So 2 + 4d = 18 and d = 4.
+2. The means are 6, 10 and 14.
+"""
+
+[[concepts.questions]]
+prompt = "What is the sum of the first 20 terms of 2, 5, 8, ...?"
+type = "short_answer"
+answer = "610"
+check = "20 / 2 * (2 * 2 + 19 * 3)"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "What is the arithmetic mean of 6 and 20?"
+type = "short_answer"
+answer = "13"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "What is the sum of all the whole numbers from 1 to 50? Give the number without commas."
+type = "short_answer"
+answer = "1275"
+check = "50 / 2 * (1 + 50)"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Three arithmetic means are inserted between 5 and 25. What are they?"
+type = "multiple_choice"
+options = ["10, 15 and 20", "9, 13 and 17", "11, 17 and 23", "10, 20 and 30"]
+answer = "10, 15 and 20"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "How many terms of the AP 3, 7, 11, ... must be added to give a sum of 136?"
+type = "short_answer"
+answer = "8"
+difficulty = 0.8
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss2_geometric_sequences"
+name = "Geometric progressions: the nth term"
+description = "Recognise a geometric progression, find its common ratio and geometric mean, and use the nth term formula."
+prerequisites = ["sss1_laws_of_indices", "sss2_arithmetic_sequences"]
+
+[[concepts.lessons]]
+title = "Multiply by the same amount each time"
+body = """
+In a geometric progression (GP), each term is found by multiplying the term
+before by the same number, the common ratio r.
+
+    2, 6, 18, 54, ...     a = 2, r = 3
+    81, 27, 9, 3, ...     a = 81, r = 1/3
+    5, -10, 20, ...       a = 5, r = -2
+
+To find r, divide any term by the one before it.
+
+The nth term of a GP is
+
+    Tₙ = arⁿ⁻¹.
+
+Geometric mean. If a, m, b is a GP, then m/a = b/m, so m² = ab and
+m = √(ab). The geometric mean of 4 and 25 is √100 = 10.
+
+To find which term a number is, write it as a × (a power of r) and compare
+indices.
+"""
+
+[[concepts.examples]]
+title = "Finding a term"
+body = """
+Find the 6th term of 2, 6, 18, ...
+
+T₆ = 2 × 3⁵ = 2 × 243 = 486.
+"""
+
+[[concepts.examples]]
+title = "From two terms"
+body = """
+The 2nd term of a GP is 6 and the 5th term is 162. Find a and r.
+
+1. ar = 6 and ar⁴ = 162.
+2. Divide: r³ = 27, so r = 3. Then a = 6/3 = 2.
+"""
+
+[[concepts.questions]]
+prompt = "What is the common ratio of 81, 27, 9, ...? Give a fraction."
+type = "short_answer"
+answer = "1/3"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "What is the 6th term of the GP 2, 6, 18, ...?"
+type = "short_answer"
+answer = "486"
+check = "2 * 3**5"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "What is the geometric mean of 4 and 25?"
+type = "short_answer"
+answer = "10"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Which term of the GP 3, 6, 12, ... is 384?"
+type = "short_answer"
+answer = "8"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "The 3rd term of a GP is 12 and the 6th term is 96. What is the common ratio?"
+type = "short_answer"
+answer = "2"
+difficulty = 0.6
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss2_geometric_series"
+name = "Geometric series and sum to infinity"
+description = "Find the sum of a geometric progression and the sum to infinity when -1 < r < 1."
+prerequisites = ["sss2_geometric_sequences"]
+
+[[concepts.lessons]]
+title = "Adding terms of a GP"
+body = """
+The sum of the first n terms of a GP is
+
+    Sₙ = a(rⁿ - 1)/(r - 1)   (convenient when r > 1),
+    Sₙ = a(1 - rⁿ)/(1 - r)   (convenient when r < 1).
+
+Both give the same answer.
+
+Sum to infinity. When r is between -1 and 1, the terms get smaller and smaller
+and the sum gets closer and closer to a fixed number:
+
+    S∞ = a/(1 - r),   only when -1 < r < 1.
+
+For example, 12 + 6 + 3 + 1.5 + ... has a = 12 and r = 1/2, so the sum to
+infinity is 12/(1 - 1/2) = 24.
+
+If r ≥ 1 or r ≤ -1, the sum to infinity does not exist.
+"""
+
+[[concepts.examples]]
+title = "Sum of terms"
+body = """
+Find the sum of the first 6 terms of 1, 2, 4, ...
+
+S₆ = 1 × (2⁶ - 1)/(2 - 1) = 63.
+"""
+
+[[concepts.examples]]
+title = "A recurring decimal"
+body = """
+Write 0.333... as a fraction using a sum to infinity.
+
+1. 0.333... = 0.3 + 0.03 + 0.003 + ..., with a = 0.3 and r = 0.1.
+2. S∞ = 0.3/(1 - 0.1) = 0.3/0.9 = 1/3.
+"""
+
+[[concepts.questions]]
+prompt = "What is the sum of the first 4 terms of 5, 15, 45, ...?"
+type = "short_answer"
+answer = "200"
+check = "5 * (3**4 - 1) / (3 - 1)"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "What is the sum to infinity of 12, 6, 3, ...?"
+type = "short_answer"
+answer = "24"
+check = "12 / (1 - 1 / 2)"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "For which common ratio does a GP have a sum to infinity?"
+type = "multiple_choice"
+options = ["r = 1/4", "r = 2", "r = 1", "r = -3"]
+answer = "r = 1/4"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "What is the sum to infinity of 9, -3, 1, ...? Give a fraction."
+type = "short_answer"
+answer = "27/4"
+check = "9 / (1 - (-1 / 3))"
+difficulty = 0.7
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss2_sequence_word_problems"
+name = "Real-life problems on sequences and series"
+description = "Model salaries, savings, populations and patterns with arithmetic or geometric progressions."
+prerequisites = ["sss2_arithmetic_series", "sss2_geometric_series"]
+
+[[concepts.lessons]]
+title = "Add or multiply?"
+body = """
+First decide which kind of progression fits the situation.
+
+- A fixed amount is added or taken away each time: arithmetic.
+  Examples: a salary that rises by ₦5000 every year; rows of seats with 2 more
+  seats in each row.
+- A fixed percentage or fraction is applied each time: geometric.
+  Examples: a population growing by 10% a year (multiply by 1.1); a ball
+  bouncing to 3/4 of its previous height (multiply by 3/4); a car losing 20% of
+  its value a year (multiply by 0.8).
+
+Then decide whether the question asks for one term (Tₙ) or a total (Sₙ).
+"In the 6th year" asks for a term. "Altogether in 6 years" asks for a sum.
+
+Be careful with counting: after 3 years of growth, the value is the 4th term
+if the starting value is the 1st term.
+"""
+
+[[concepts.examples]]
+title = "A rising salary"
+body = """
+A worker starts on ₦50000 a year and gets a ₦5000 rise every year. Find the
+salary in the 6th year and the total earned in the first 5 years.
+
+1. AP with a = 50000 and d = 5000.
+2. T₆ = 50000 + 5 × 5000 = ₦75000.
+3. S₅ = (5/2)(2 × 50000 + 4 × 5000) = (5/2)(120000) = ₦300000.
+"""
+
+[[concepts.examples]]
+title = "A growing population"
+body = """
+A town of 2000 people grows by 10% each year. Find its population after 3
+years.
+
+1. Each year multiply by 1.1.
+2. 2000 × 1.1³ = 2000 × 1.331 = 2662.
+"""
+
+[[concepts.questions]]
+prompt = "A hall has 20 seats in the front row and each row has 2 more seats than the row in front. There are 15 rows. How many seats are there altogether?"
+type = "short_answer"
+answer = "510"
+check = "15 / 2 * (2 * 20 + 14 * 2)"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "A worker earns ₦60000 in the first year and gets a ₦4000 rise each year. What does the worker earn in the 8th year, in naira? Give the number without commas."
+type = "short_answer"
+answer = "88000"
+check = "60000 + 7 * 4000"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "A car bought for ₦4000000 loses 25% of its value each year. What is it worth after 2 years, in naira? Give the number without commas."
+type = "short_answer"
+answer = "2250000"
+check = "4000000 * (3 / 4)**2"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "A ball is dropped from 16 m and each bounce reaches 1/2 of the previous height. What height, in m, does it reach after the 3rd bounce?"
+type = "short_answer"
+answer = "2"
+check = "16 * (1 / 2)**3"
+difficulty = 0.6

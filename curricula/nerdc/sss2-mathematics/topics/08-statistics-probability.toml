@@ -1,0 +1,592 @@
+[topic]
+id = "sss2_statistics_probability"
+name = "Statistics and probability"
+subject = "sss2_mathematics"
+description = "Averages of grouped data, cumulative frequency, quartiles, measures of dispersion, and the rules of probability."
+alignment = "SS2 · Statistics and Probability · Grouped data; Cumulative frequency; Measures of dispersion; Probability"
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss2_grouped_mean"
+name = "Mean of grouped data"
+description = "Find the mean of grouped data using class marks, directly and with an assumed mean."
+prerequisites = ["sss1_frequency_distributions", "jss2_averages_frequency_tables"]
+
+[[concepts.lessons]]
+title = "Use the class marks"
+body = """
+With grouped data we do not know the exact values, so we use each class mark
+(mid-point) x to stand for every value in its class.
+
+    mean = Σfx / Σf
+(multiply each class mark by its frequency, add, and divide by the total
+frequency).
+
+Assumed mean method. Pick a class mark A near the middle. Find each deviation
+d = x - A. Then
+    mean = A + Σfd / Σf.
+The numbers are smaller, so there are fewer mistakes. The result is the same.
+
+The mean of grouped data is an estimate, because the class marks are not the
+real values.
+"""
+
+[[concepts.examples]]
+title = "Direct method"
+body = """
+Classes 1-5, 6-10, 11-15, 16-20 have frequencies 2, 5, 8, 5. Find the mean.
+
+1. Class marks: 3, 8, 13, 18.
+2. Σfx = 6 + 40 + 104 + 90 = 240. Σf = 20.
+3. Mean = 240/20 = 12.
+"""
+
+[[concepts.examples]]
+title = "Assumed mean"
+body = """
+Same data with A = 13.
+
+1. d = -10, -5, 0, 5; fd = -20, -25, 0, 25. Σfd = -20.
+2. Mean = 13 + (-20)/20 = 13 - 1 = 12.
+"""
+
+[[concepts.questions]]
+prompt = "For a grouped distribution, Σfx = 480 and Σf = 40. What is the mean?"
+type = "short_answer"
+answer = "12"
+check = "480 / 40"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "Class marks 10, 20 and 30 have frequencies 3, 5 and 2. What is the mean?"
+type = "short_answer"
+answer = "19"
+check = "(10 * 3 + 20 * 5 + 30 * 2) / 10"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Using an assumed mean A = 25, a grouped distribution has Σfd = 30 and Σf = 60. What is the mean?"
+type = "short_answer"
+answer = "25.5"
+check = "25 + 30 / 60"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Classes 0-4, 5-9 and 10-14 have frequencies 4, 10 and 6. What is the mean?"
+type = "short_answer"
+answer = "7.5"
+check = "(2 * 4 + 7 * 10 + 12 * 6) / 20"
+difficulty = 0.6
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss2_grouped_median_mode"
+name = "Median and mode of grouped data"
+description = "Find the median and mode of grouped data by formula."
+prerequisites = ["sss2_grouped_mean"]
+
+[[concepts.lessons]]
+title = "Locate the class, then interpolate"
+body = """
+Median. With total frequency N, the median is the (N/2)th value.
+1. Add up frequencies to find the class containing the (N/2)th value (the
+   median class).
+2. Use
+       median = L + ((N/2 - F)/f) × c
+   where L = lower class boundary of the median class, F = total frequency of
+   the classes before it, f = frequency of the median class, c = class width.
+
+Mode. The modal class has the highest frequency. Then
+       mode = L + (d₁/(d₁ + d₂)) × c
+where L = lower class boundary of the modal class, d₁ = modal frequency minus
+the frequency of the class before, d₂ = modal frequency minus the frequency of
+the class after, c = class width.
+"""
+
+[[concepts.examples]]
+title = "Median by formula"
+body = """
+Classes 10-19, 20-29, 30-39, 40-49 have frequencies 4, 8, 6, 2. Find the
+median.
+
+1. N = 20, N/2 = 10. Running totals: 4, 12, ... so the median class is 20-29.
+2. L = 19.5, F = 4, f = 8, c = 10.
+3. Median = 19.5 + ((10 - 4)/8) × 10 = 19.5 + 7.5 = 27.
+"""
+
+[[concepts.examples]]
+title = "Mode by formula"
+body = """
+Same data. Find the mode.
+
+1. Modal class 20-29. L = 19.5, d₁ = 8 - 4 = 4, d₂ = 8 - 6 = 2, c = 10.
+2. Mode = 19.5 + (4/6) × 10 = 19.5 + 6.67 = 26.17 (2 d.p.).
+"""
+
+[[concepts.questions]]
+prompt = "Classes 0-9, 10-19, 20-29, 30-39 have frequencies 5, 10, 15, 10. Which class contains the median?"
+type = "multiple_choice"
+options = ["20-29", "10-19", "30-39", "0-9"]
+answer = "20-29"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Classes 0-9, 10-19, 20-29, 30-39 have frequencies 5, 10, 15, 10. Find the median by formula, correct to 2 decimal places."
+type = "short_answer"
+answer = "22.83"
+difficulty = 0.7
+
+[[concepts.questions]]
+prompt = "The modal class is 20-29 with frequency 15. The classes before and after have frequencies 10 and 10. Find the mode."
+type = "short_answer"
+answer = "24.5"
+check = "19.5 + 5 / (5 + 5) * 10"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "For grouped data, N = 50, the median class is 40-49, the frequencies before it total 20, and the median class has frequency 10. Find the median."
+type = "short_answer"
+answer = "44.5"
+check = "39.5 + (25 - 20) / 10 * 10"
+difficulty = 0.6
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss2_cumulative_frequency"
+name = "Cumulative frequency and ogives"
+description = "Build cumulative frequency tables, draw and read ogives, and estimate the median from them."
+prerequisites = ["sss1_frequency_distributions"]
+
+[[concepts.lessons]]
+title = "Running totals"
+body = """
+The cumulative frequency of a class is the total frequency up to and including
+that class: a running total.
+
+    Score     1-10  11-20  21-30  31-40
+    f           3      7     10      5
+    cum. f      3     10     20     25
+
+The last cumulative frequency equals the total frequency.
+
+An ogive (cumulative frequency curve) is drawn by plotting each cumulative
+frequency against the upper class boundary (10.5, 20.5, 30.5, 40.5), starting
+from the lower boundary of the first class at 0, and joining the points with a
+smooth curve. It is S-shaped.
+
+Reading an ogive:
+- median: go across from N/2 on the vertical axis and down to the horizontal
+  axis,
+- the number of values below a given value: go up from that value and across.
+"""
+
+[[concepts.examples]]
+title = "Reading a table"
+body = """
+Using the table above, how many pupils scored 20 or less?
+
+The cumulative frequency up to the 11-20 class is 10.
+"""
+
+[[concepts.examples]]
+title = "Median from an ogive"
+body = """
+An ogive is drawn for 80 pupils. Where do you read the median?
+
+N/2 = 40. Go across from 40 on the cumulative frequency axis to the curve, then
+down to read the score.
+"""
+
+[[concepts.questions]]
+prompt = "Frequencies are 3, 7, 10 and 5. What is the cumulative frequency of the third class?"
+type = "short_answer"
+answer = "20"
+check = "3 + 7 + 10"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "On an ogive, each cumulative frequency is plotted against which value?"
+type = "multiple_choice"
+options = ["The upper class boundary", "The class mark", "The lower class limit", "The class width"]
+answer = "The upper class boundary"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "An ogive is drawn for 120 values. At what cumulative frequency do you read across to find the median?"
+type = "short_answer"
+answer = "60"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Cumulative frequencies are 6, 15, 31, 40 for classes 1-10, 11-20, 21-30, 31-40. How many values are in the class 21-30?"
+type = "short_answer"
+answer = "16"
+check = "31 - 15"
+difficulty = 0.5
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss2_quartiles_percentiles"
+name = "Quartiles, deciles, percentiles and interquartile range"
+description = "Find quartiles, deciles and percentiles from data or an ogive, and the interquartile and semi-interquartile ranges."
+prerequisites = ["sss2_cumulative_frequency"]
+
+[[concepts.lessons]]
+title = "Cutting the data into equal parts"
+body = """
+Quartiles cut ordered data into four equal parts:
+- lower quartile Q₁: a quarter of the way through,
+- median Q₂: halfway,
+- upper quartile Q₃: three quarters of the way through.
+
+Deciles cut it into ten parts and percentiles into a hundred. The 80th
+percentile is the value below which 80% of the data lie.
+
+From an ogive with total N, read across from:
+    Q₁ at N/4,  Q₃ at 3N/4,  kth percentile at (k/100) × N.
+
+For a small list of n ordered values, use positions (n + 1)/4 for Q₁ and
+3(n + 1)/4 for Q₃.
+
+Interquartile range = Q₃ - Q₁ (the spread of the middle half).
+Semi-interquartile range = (Q₃ - Q₁)/2.
+These are not affected by a few extreme values, unlike the range.
+"""
+
+[[concepts.examples]]
+title = "A small list"
+body = """
+Find the interquartile range of 2, 4, 5, 7, 8, 10, 12.
+
+1. n = 7, so Q₁ is the 2nd value (4) and Q₃ is the 6th value (10).
+2. IQR = 10 - 4 = 6.
+"""
+
+[[concepts.examples]]
+title = "From an ogive"
+body = """
+For 200 pupils, the ogive gives Q₁ = 32 and Q₃ = 58. Find the IQR and the
+semi-IQR. Which pupil's mark is the 80th percentile?
+
+1. IQR = 58 - 32 = 26. Semi-IQR = 13.
+2. The 80th percentile is read across from 0.8 × 200 = 160.
+"""
+
+[[concepts.questions]]
+prompt = "From an ogive, Q₁ = 45 and Q₃ = 71. What is the semi-interquartile range?"
+type = "short_answer"
+answer = "13"
+check = "(71 - 45) / 2"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "An ogive is drawn for 160 values. At what cumulative frequency do you read the upper quartile?"
+type = "short_answer"
+answer = "120"
+check = "3 * 160 / 4"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Find the interquartile range of 3, 5, 6, 8, 9, 11, 14."
+type = "short_answer"
+answer = "6"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "An ogive is drawn for 250 pupils. At what cumulative frequency do you read the 60th percentile?"
+type = "short_answer"
+answer = "150"
+check = "60 / 100 * 250"
+difficulty = 0.4
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss2_dispersion"
+name = "Range, mean deviation, variance and standard deviation"
+description = "Measure the spread of data with the range, mean deviation, variance and standard deviation."
+prerequisites = ["sss2_grouped_mean", "jss3_comparing_data_sets"]
+
+[[concepts.lessons]]
+title = "How spread out is it?"
+body = """
+Two sets can have the same mean but very different spreads. Measures of
+dispersion describe the spread.
+
+- Range = largest value - smallest value.
+- Mean deviation = Σ|x - x̄| / n: the average distance from the mean, ignoring
+  signs.
+- Variance = Σ(x - x̄)² / n: the average squared distance from the mean.
+- Standard deviation = √variance. It is in the same units as the data.
+
+For a frequency table, multiply by f: variance = Σf(x - x̄)² / Σf.
+
+A smaller standard deviation means the values are closer to the mean (more
+consistent).
+"""
+
+[[concepts.examples]]
+title = "Standard deviation"
+body = """
+Find the standard deviation of 2, 4, 4, 4, 5, 5, 7, 9.
+
+1. Mean = 40/8 = 5.
+2. Deviations: -3, -1, -1, -1, 0, 0, 2, 4. Squares: 9, 1, 1, 1, 0, 0, 4, 16.
+3. Variance = 32/8 = 4. Standard deviation = 2.
+"""
+
+[[concepts.examples]]
+title = "Mean deviation"
+body = """
+Find the mean deviation of the same data.
+
+Σ|x - x̄| = 3 + 1 + 1 + 1 + 0 + 0 + 2 + 4 = 12, so the mean deviation is
+12/8 = 1.5.
+"""
+
+[[concepts.questions]]
+prompt = "What is the range of 12, 7, 19, 3, 15?"
+type = "short_answer"
+answer = "16"
+check = "19 - 3"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "What is the mean deviation of 2, 4, 6, 8?"
+type = "short_answer"
+answer = "2"
+check = "(3 + 1 + 1 + 3) / 4"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "What is the variance of 1, 3, 5, 7, 9?"
+type = "short_answer"
+answer = "8"
+check = "(16 + 4 + 0 + 4 + 16) / 5"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "Every value in a data set is 6. What is its standard deviation?"
+type = "short_answer"
+answer = "0"
+difficulty = 0.4
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss2_theoretical_probability"
+name = "Theoretical probability and sample spaces"
+description = "List sample spaces and find probabilities for coins, dice and playing cards."
+prerequisites = ["jss1_simple_probability", "jss2_experimental_probability"]
+
+[[concepts.lessons]]
+title = "Count the equally likely outcomes"
+body = """
+A sample space is the list of all possible outcomes of an experiment. When all
+outcomes are equally likely,
+
+    P(event) = (number of favourable outcomes) / (total number of outcomes).
+
+Probabilities lie between 0 (impossible) and 1 (certain).
+
+Common sample spaces:
+- one coin: {H, T}; two coins: {HH, HT, TH, TT}.
+- one die: {1, 2, 3, 4, 5, 6}.
+- two dice: 36 outcomes. Show them in a 6 by 6 table (an outcome table), with
+  the sum or product in each cell.
+- a pack of 52 playing cards: 4 suits (hearts and diamonds are red, clubs and
+  spades are black) of 13 cards each: A, 2 to 10, J, Q, K.
+"""
+
+[[concepts.examples]]
+title = "Two dice"
+body = """
+Two fair dice are thrown. Find the probability that the total is 7.
+
+1. There are 36 outcomes.
+2. Totals of 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1): 6 outcomes.
+3. P = 6/36 = 1/6.
+"""
+
+[[concepts.examples]]
+title = "Cards"
+body = """
+A card is drawn from a pack of 52. Find the probability that it is a king.
+
+There are 4 kings, so P = 4/52 = 1/13.
+"""
+
+[[concepts.questions]]
+prompt = "Two fair coins are tossed. What is the probability of getting at least one head? Give a fraction."
+type = "short_answer"
+answer = "3/4"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "A card is drawn from a pack of 52 playing cards. What is the probability that it is red? Give a fraction."
+type = "short_answer"
+answer = "1/2"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Two fair dice are thrown. What is the probability that the total is 10? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "1/12"
+check = "3 / 36"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Two fair dice are thrown. How many outcomes are in the sample space?"
+type = "short_answer"
+answer = "36"
+difficulty = 0.3
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss2_addition_rule"
+name = "The addition rule: mutually exclusive and complementary events"
+description = "Add probabilities of mutually exclusive events, use complements, and handle events that overlap."
+prerequisites = ["sss2_theoretical_probability", "sss1_venn_two_sets"]
+
+[[concepts.lessons]]
+title = "A or B"
+body = """
+Two events are mutually exclusive if they cannot happen together, such as
+throwing a 2 and throwing a 5 with one die.
+
+Addition rule for mutually exclusive events:
+    P(A or B) = P(A) + P(B).
+
+Complementary events. "A" and "not A" are mutually exclusive and one of them
+must happen, so
+    P(not A) = 1 - P(A).
+This is often the quickest route: P(at least one) = 1 - P(none).
+
+When A and B can happen together, the overlap is counted twice, so subtract it
+once (compare the Venn diagram rule for n(A ∪ B)):
+    P(A or B) = P(A) + P(B) - P(A and B).
+"""
+
+[[concepts.examples]]
+title = "Mutually exclusive"
+body = """
+A die is thrown. Find P(2 or 5).
+
+P = 1/6 + 1/6 = 1/3.
+"""
+
+[[concepts.examples]]
+title = "Overlapping events"
+body = """
+A card is drawn from a pack of 52. Find P(king or heart).
+
+1. P(king) = 4/52, P(heart) = 13/52, P(king of hearts) = 1/52.
+2. P = 4/52 + 13/52 - 1/52 = 16/52 = 4/13.
+"""
+
+[[concepts.questions]]
+prompt = "The probability that it rains tomorrow is 0.3. What is the probability that it does not rain?"
+type = "short_answer"
+answer = "0.7"
+check = "1 - 0.3"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "A die is thrown. What is the probability of a 1 or a number greater than 4? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "1/2"
+check = "1 / 6 + 2 / 6"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "A card is drawn from a pack of 52. What is the probability that it is a queen or a club? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "4/13"
+check = "4 / 52 + 13 / 52 - 1 / 52"
+difficulty = 0.7
+
+[[concepts.questions]]
+prompt = "Which pair of events is mutually exclusive when one die is thrown?"
+type = "multiple_choice"
+options = ["Getting an even number and getting a 3", "Getting an even number and getting a 4", "Getting a number less than 4 and getting a 2", "Getting a prime number and getting a 5"]
+answer = "Getting an even number and getting a 3"
+difficulty = 0.4
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss2_multiplication_rule"
+name = "The multiplication rule: independent events and tree diagrams"
+description = "Multiply probabilities of independent events, draw tree diagrams, and handle selection without replacement."
+prerequisites = ["sss2_addition_rule", "jss1_multiply_divide_fractions"]
+
+[[concepts.lessons]]
+title = "A and then B"
+body = """
+Two events are independent if one does not change the probability of the
+other: tossing a coin and throwing a die, for example.
+
+Multiplication rule for independent events:
+    P(A and B) = P(A) × P(B).
+
+A tree diagram shows the stages one after another. Multiply along the
+branches to get the probability of each path; add the paths you want.
+
+Without replacement. If an object is taken out and not put back, the second
+probabilities change: the total is one less, and so (perhaps) is the count of
+that kind. The events are then not independent.
+
+    Bag: 3 red, 2 blue. Two taken without replacement.
+    P(both red) = 3/5 × 2/4 = 3/10.
+"""
+
+[[concepts.examples]]
+title = "Coin and die"
+body = """
+A coin is tossed and a die is thrown. Find P(head and 6).
+
+P = 1/2 × 1/6 = 1/12.
+"""
+
+[[concepts.examples]]
+title = "Exactly one"
+body = """
+The probabilities that Tunde passes Mathematics and English are 0.8 and 0.6,
+independently. Find the probability that Tunde passes exactly one.
+
+1. Maths only: 0.8 × 0.4 = 0.32. English only: 0.2 × 0.6 = 0.12.
+2. Exactly one: 0.32 + 0.12 = 0.44.
+"""
+
+[[concepts.questions]]
+prompt = "A coin is tossed and a die is thrown. What is the probability of a tail and an even number? Give a fraction."
+type = "short_answer"
+answer = "1/4"
+check = "1 / 2 * 3 / 6"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "A bag has 3 red and 2 blue balls. One is taken, replaced, and another taken. What is the probability both are red? Give a fraction."
+type = "short_answer"
+answer = "9/25"
+check = "3 / 5 * 3 / 5"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "A bag has 4 green and 6 yellow sweets. Two are taken without replacement. What is the probability both are green? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "2/15"
+check = "4 / 10 * 3 / 9"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "The probabilities that A and B hit a target are 0.7 and 0.5, independently. What is the probability that at least one hits it?"
+type = "short_answer"
+answer = "0.85"
+check = "1 - 0.3 * 0.5"
+difficulty = 0.7
