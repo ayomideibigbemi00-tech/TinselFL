@@ -75,6 +75,19 @@ export function LearnerProvider({
     void refreshMe();
   }, [refreshMe]);
 
+  // If Tinsel has no name yet but the login provider does (the learner typed
+  // it at sign-up), save it once so they are never greeted by an ID.
+  const providerName = session.providerName?.trim();
+
+  useEffect(() => {
+    if (me && !me.account.display_name.trim() && providerName) {
+      accountApi
+        .updateProfile(providerName)
+        .then(() => refreshMe())
+        .catch(() => undefined);
+    }
+  }, [me, providerName, accountApi, refreshMe]);
+
   const activeMemberships = useMemo(
     () => (me ? me.memberships.filter((item) => item.status === "active") : []),
     [me],

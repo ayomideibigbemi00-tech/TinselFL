@@ -99,7 +99,8 @@ class DevelopmentVerifier:
         if not header_value or not header_value.strip():
             raise AuthenticationError("Sign in required (X-Tinsel-Dev-User)")
 
-        return Identity(provider=DEVELOPMENT, subject=header_value.strip())
+        name = header_value.strip()
+        return Identity(provider=DEVELOPMENT, subject=name, display_name=name)
 
 
 def auth_mode() -> str:

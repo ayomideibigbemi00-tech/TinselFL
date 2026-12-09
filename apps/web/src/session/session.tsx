@@ -9,6 +9,8 @@ export interface Session {
   status: "loading" | "signed-out" | "signed-in";
   authHeaders: AuthHeaders;
   signOut: () => void;
+  /** The name the login provider knows, if any (Clerk's full name). */
+  providerName?: string | null;
   /** Development mode only: sign in by name. */
   signInAs?: (name: string) => void;
 }

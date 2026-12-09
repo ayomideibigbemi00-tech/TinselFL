@@ -309,6 +309,11 @@ class Directory:
         existing = self._account_by_subject(provider, subject)
 
         if existing is not None:
+            # Fill a missing name from the login provider, but never overwrite
+            # a name the learner chose in Tinsel.
+            if not existing.display_name and display_name.strip():
+                return self.set_display_name(existing.account_id, display_name)
+
             return existing
 
         new_id = account_id if account_id is not None else uuid.uuid4().hex
@@ -344,6 +349,27 @@ class Directory:
             raise KeyError(f"Unknown account: {account_id}")
 
         return _account(row)
+
+    def set_display_name(self, account_id: str, display_name: str) -> Account:
+        """Set the name Tinsel shows for an account."""
+
+        name = " ".join(display_name.split())
+
+        if not name:
+            raise DirectoryError("Name cannot be empty")
+
+        if len(name) > 80:
+            raise DirectoryError("Name is too long")
+
+        self.get_account(account_id)
+
+        with closing(self.connect()) as connection, connection:
+            connection.execute(
+                "UPDATE accounts SET display_name = ? WHERE account_id = ?",
+                (name, account_id),
+            )
+
+        return self.get_account(account_id)
 
     def make_platform_admin(self, account_id: str) -> Account:
         """Grant Tinsel admin rights. Only done from the command line."""

@@ -15,10 +15,14 @@ export const devSession: Session = {
 /** Render a page as signed-in learner "ada" at a route. */
 export function renderAs(
   element: ReactElement,
-  { route = "/", path = "/" }: { route?: string; path?: string } = {},
+  {
+    route = "/",
+    path = "/",
+    providerName = null,
+  }: { route?: string; path?: string; providerName?: string | null } = {},
 ) {
   return render(
-    <SessionContext.Provider value={devSession}>
+    <SessionContext.Provider value={{ ...devSession, providerName }}>
       <MemoryRouter initialEntries={[route]}>
         <LearnerProvider>
           <Routes>

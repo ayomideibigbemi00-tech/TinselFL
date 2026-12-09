@@ -31,7 +31,8 @@ describe("App", () => {
     await userEvent.type(screen.getByLabelText("Your name"), "ada");
     await userEvent.click(screen.getByRole("button", { name: "Sign in" }));
 
-    expect(await screen.findByRole("heading", { name: /, ada$/ })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: /^Good (morning|afternoon|evening)$/ })).toBeInTheDocument();
+    expect(screen.queryByText(/\bada\b/)).not.toBeInTheDocument();
     expect(await screen.findByRole("link", { name: "Start Short division" })).toBeInTheDocument();
     expect(calls.every((call) => call.headers["X-Tinsel-Dev-User"] === "ada")).toBe(true);
   });

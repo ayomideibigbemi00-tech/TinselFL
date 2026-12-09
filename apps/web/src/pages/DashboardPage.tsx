@@ -4,6 +4,8 @@ import { Link } from "react-router";
 import { ApiError } from "../api/client";
 import type { ConceptMastery, Recommendation } from "../api/types";
 import { BandBar, BandPill } from "../components/BandPill";
+import { NamePrompt } from "../components/NamePrompt";
+import { firstName, learnerName } from "../lib/name";
 import { INDEPENDENT, useLearner } from "../session/learner";
 
 function greeting(now = new Date()): string {
@@ -45,7 +47,7 @@ export function DashboardPage() {
     };
   }, [api, learnerId, institutionId]);
 
-  const name = me.account.display_name || me.account.account_id;
+  const name = learnerName(me);
   const mastered = concepts?.filter((item) => item.band === "mastered").length ?? 0;
   const gaps =
     concepts?.filter((item) => item.band === "needs_work").length ?? 0;
@@ -64,9 +66,7 @@ export function DashboardPage() {
   return (
     <main className="page">
       <div className="page-head">
-        <h1>
-          {greeting()}, {name}
-        </h1>
+        <h1>{name ? `${greeting()}, ${firstName(name)}` : greeting()}</h1>
         {concepts && concepts.length > 0 && (
           <p className="muted">
             You have mastered {mastered} of {concepts.length} concepts.
@@ -74,6 +74,8 @@ export function DashboardPage() {
           </p>
         )}
       </div>
+
+      {!name && <NamePrompt />}
 
       {pending.length > 0 && (
         <div className="notice" role="status">

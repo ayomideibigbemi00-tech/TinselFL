@@ -1,4 +1,5 @@
 import type {
+  Account,
   AnswerResult,
   ConceptMastery,
   Institution,
@@ -67,6 +68,8 @@ export function createApi(
 
   return {
     me: () => request<Me>("/api/v1/me"),
+    updateProfile: (displayName: string) =>
+      post<Account>("/api/v1/me/profile", { display_name: displayName }),
     schools: () => request<Institution[]>("/api/v1/schools"),
     requestToJoin: (schoolId: string) =>
       post<Membership>(`/api/v1/schools/${enc(schoolId)}/join-requests`),

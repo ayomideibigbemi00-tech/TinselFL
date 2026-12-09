@@ -290,3 +290,26 @@ def test_redeeming_twice_is_refused(directory):
 
     with pytest.raises(DirectoryError, match="already a member"):
         directory.redeem_invite_code("ada", invite.code)
+
+
+def test_learner_can_set_their_name(directory):
+    account(directory, "ada")
+
+    updated = directory.set_display_name("ada", "  Ada   Obi ")
+
+    assert updated.display_name == "Ada Obi"
+
+    with pytest.raises(DirectoryError):
+        directory.set_display_name("ada", "   ")
+
+
+def test_provider_name_fills_a_missing_name_but_never_overwrites(directory):
+    created = directory.sign_in("clerk", "user_1")
+    assert created.display_name == ""
+
+    filled = directory.sign_in("clerk", "user_1", display_name="Ada Obi")
+    assert filled.display_name == "Ada Obi"
+
+    directory.set_display_name(created.account_id, "Ada")
+    again = directory.sign_in("clerk", "user_1", display_name="Ada Obi")
+    assert again.display_name == "Ada"
