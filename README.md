@@ -147,7 +147,7 @@ by default no cross-origin access is allowed.
 | GET | `/api/v1/concepts/{concept_id}/content` | A concept's lesson, then its worked examples |
 | GET | `/api/v1/learners/{learner_id}/progress` | Get learner progress |
 | GET | `/api/v1/learners/{learner_id}/performance-trend` | Get learner performance trend |
-| GET | `/api/v1/learners/{learner_id}/recommendations` | Recommend a concept |
+| GET | `/api/v1/learners/{learner_id}/recommendations` | Recommend a concept (optional `field_id` keeps to one subject) |
 | GET | `/api/v1/learners/{learner_id}/next-question` | Select the next question |
 | GET | `/api/v1/learners/{learner_id}/next-activity` | Next lesson, worked example or question on a learning path |
 | POST | `/api/v1/learners/{learner_id}/content/{content_id}/complete` | Record a completed lesson or worked example |

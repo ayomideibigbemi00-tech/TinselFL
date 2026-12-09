@@ -117,25 +117,67 @@ class LearningService:
             ),
         )
 
-    def recommend(self, learner_id: str, class_level: str = "") -> dict[str, object]:
+    def subject_concepts(self, field_id: str) -> set[str]:
+        """Concepts in every class's subjects of one field (e.g. mathematics).
+
+        Learners call a field a subject: "Mathematics" spans JSS1 to SS3
+        Mathematics. Raises KeyError for a field with no subjects here.
+        """
+
+        subject_ids = {
+            subject.subject_id
+            for subject in SubjectRepository(self.concepts.database).get_all()
+            if subject.field_id == field_id
+        }
+
+        if not subject_ids:
+            raise KeyError(f"Unknown subject: {field_id}")
+
+        return {
+            concept.concept_id
+            for concept in self.concepts.get_all()
+            if concept.subject_id in subject_ids
+        }
+
+    def recommend(
+        self,
+        learner_id: str,
+        class_level: str = "",
+        field_id: str = "",
+    ) -> dict[str, object]:
         """Recommend the next concept, starting at the learner's class.
 
         Without a class (or when the class has no concepts here) the whole
         curriculum is used, exactly as ``AssessmentService.recommend_next``.
         If the learner has answered every question in their class's scope, the
         whole curriculum is used, still presuming earlier classes.
+
+        ``field_id`` limits recommendations to the subject the learner chose
+        to study (see ``subject_concepts``); "" means every subject.
         """
 
         all_ids = [concept.concept_id for concept in self.concepts.get_all()]
+
+        if field_id:
+            chosen = self.subject_concepts(field_id)
+            all_ids = [concept_id for concept_id in all_ids if concept_id in chosen]
+
         scope = self.class_scope(learner_id, class_level)
 
         if scope is None:
             return self.assessment.recommend_next(learner_id, all_ids)
 
+        allowed = set(all_ids)
+        pool = [concept_id for concept_id in scope.pool if concept_id in allowed]
+
         try:
+            if not pool:
+                # The chosen subject has nothing in this class.
+                raise NoEligibleConceptError(NO_AVAILABLE_QUESTIONS)
+
             recommendation = self.assessment.recommend_next(
                 learner_id,
-                scope.pool,
+                pool,
                 presumed_mastered=scope.presumed,
             )
 
@@ -199,6 +241,7 @@ class LearningService:
         path: str,
         concept_id: str | None = None,
         class_level: str = "",
+        field_id: str = "",
     ) -> dict[str, object]:
         """Return the learner's next activity on a learning path.
 
@@ -225,6 +268,7 @@ class LearningService:
                 learner_id,
                 class_level,
                 presumed,
+                field_id,
             )
 
         concept = self.concepts.get(concept_id)
@@ -247,9 +291,10 @@ class LearningService:
         learner_id: str,
         class_level: str,
         presumed: frozenset[str],
+        field_id: str = "",
     ) -> tuple[str, str]:
         try:
-            recommendation = self.recommend(learner_id, class_level)
+            recommendation = self.recommend(learner_id, class_level, field_id)
 
         except NoEligibleConceptError as exc:
             if exc.reason != PREREQUISITES_NOT_MET or not exc.blockers:

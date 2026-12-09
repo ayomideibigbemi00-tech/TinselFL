@@ -52,6 +52,7 @@ export function signInHint(mode: AuthMode, detail: string): string {
   return `${detail}. Sign out and sign in again.`;
 }
 const INSTITUTION_KEY = "tinsel.institution";
+const SUBJECT_KEY = "tinsel.subject";
 
 /** The signed-in learner, the API client, and the institution they act for. */
 export interface LearnerContextValue {
@@ -67,6 +68,9 @@ export interface LearnerContextValue {
   /** The role they act as here (the most senior one, as the API decides). */
   role: Membership["role"] | null;
   setInstitutionId: (institutionId: string) => void;
+  /** The subject (academic field, e.g. "mathematics") chosen to study; "" = all. */
+  subjectId: string;
+  setSubjectId: (subjectId: string) => void;
   refreshMe: () => Promise<void>;
 }
 
@@ -94,6 +98,13 @@ export function LearnerProvider({
     () => localStorage.getItem(INSTITUTION_KEY) ?? INDEPENDENT,
   );
   const [me, setMe] = useState<Me | null>(null);
+  const [subjectId, setSubject] = useState<string>(
+    () => localStorage.getItem(SUBJECT_KEY) ?? "",
+  );
+  const setSubjectId = useCallback((value: string) => {
+    localStorage.setItem(SUBJECT_KEY, value);
+    setSubject(value);
+  }, []);
   const [error, setError] = useState<LoadError | null>(null);
 
   const api = useMemo(
@@ -208,6 +219,8 @@ export function LearnerProvider({
         classLevel,
         role,
         setInstitutionId,
+        subjectId,
+        setSubjectId,
         refreshMe,
       }}
     >

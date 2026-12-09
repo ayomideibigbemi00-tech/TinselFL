@@ -432,3 +432,88 @@ def test_older_databases_get_subject_classes_from_their_ids(tmp_path) -> None:
         "sss3_mathematics": "ss3",
         "arithmetic": "",
     }
+
+
+# Choosing a subject (an academic field across every class)
+
+
+@pytest.fixture
+def two_subjects(tmp_path) -> LearningService:
+    base = chain_curriculum()
+    english = Concept(
+        concept_id="e1",
+        name="e1 name",
+        subject_id="ss1_english",
+        topic_id="ss1_english_topic",
+        position=99,
+    )
+    curriculum = Curriculum(
+        fields=(*base.fields, AcademicField("english", "English")),
+        subjects=(
+            *base.subjects,
+            Subject("ss1_english", "SS1 English", "english", class_level="ss1"),
+        ),
+        topics=(*base.topics, Topic("ss1_english_topic", "Topic", "ss1_english")),
+        concepts=(english, *base.concepts),
+        content=(
+            *base.content,
+            LearningContent("e1_lesson", "e1", LESSON, "Lesson", "Teach."),
+            LearningContent("e1_example", "e1", WORKED_EXAMPLE, "Example", "Show."),
+        ),
+        questions=(
+            *base.questions,
+            Question("e1_q1", "e1", "Spell cat", 0.3, "short_answer", (), "cat"),
+        ),
+    )
+    database = Database("subject_test", tmp_path)
+    seed_institution(database, curriculum)
+    assessment = AssessmentService(
+        questions=QuestionRepository(database),
+        responses=ResponseRepository(database),
+        school_id="subject_test",
+        interactions=InteractionRepository(database),
+        content=LearningContentRepository(database),
+        completions=ContentCompletionRepository(database),
+    )
+    return LearningService(
+        assessment=assessment,
+        concepts=ConceptRepository(database),
+        content=LearningContentRepository(database),
+        completions=ContentCompletionRepository(database),
+    )
+
+
+def test_a_chosen_subject_limits_recommendations(two_subjects) -> None:
+    assert (
+        two_subjects.recommend("ana", "ss1", "english")["recommended_concept"] == "e1"
+    )
+    assert (
+        two_subjects.recommend("ana", "ss1", "mathematics")["recommended_concept"]
+        == "c1"
+    )
+
+
+def test_a_chosen_subject_works_without_a_class(two_subjects) -> None:
+    assert two_subjects.recommend("ana", "", "english")["recommended_concept"] == "e1"
+
+
+def test_next_activity_follows_the_chosen_subject(two_subjects) -> None:
+    activity = two_subjects.next_activity(
+        "ana", "lessons_first", class_level="ss1", field_id="english"
+    )
+
+    assert activity["concept_id"] == "e1"
+
+
+def test_a_subject_with_nothing_in_the_class_widens_to_other_classes(
+    two_subjects,
+) -> None:
+    # English has no JSS2 concepts, so the learner is offered English anyway.
+    assert (
+        two_subjects.recommend("ana", "jss2", "english")["recommended_concept"] == "e1"
+    )
+
+
+def test_an_unknown_subject_is_reported(two_subjects) -> None:
+    with pytest.raises(KeyError):
+        two_subjects.recommend("ana", "ss1", "history")
