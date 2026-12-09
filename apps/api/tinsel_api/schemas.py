@@ -4,6 +4,9 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+ClassLevel = Literal["jss1", "jss2", "jss3", "ss1", "ss2", "ss3"]
+ClassLevelOrNone = Literal["", "jss1", "jss2", "jss3", "ss1", "ss2", "ss3"]
+
 
 class APIModel(BaseModel):
     """Base model that rejects undeclared fields."""
@@ -57,6 +60,7 @@ class SubjectResponse(APIModel):
     name: str
     field_id: str
     description: str
+    class_level: str
 
 
 class TopicResponse(APIModel):
@@ -203,6 +207,11 @@ class ConceptMasteryResponse(APIModel):
     prerequisites: tuple[str, ...]
     band: Literal["not_started", "needs_work", "developing", "mastered"]
     attempts: int
+    # The class the concept is taught in ("" when its subject has none).
+    class_level: str
+    # True for an earlier-class concept the learner has not tried, which
+    # Tinsel assumes they already know because of the class they chose.
+    presumed: bool
 
 
 class PrerequisiteWarning(APIModel):
@@ -260,6 +269,8 @@ class MembershipResponse(APIModel):
     institution_id: str
     role: Literal["student", "teacher", "school_admin"]
     status: Literal["pending", "active", "rejected"]
+    class_level: ClassLevelOrNone
+    requested_class_level: ClassLevelOrNone
 
 
 class AccountResponse(APIModel):
@@ -329,3 +340,25 @@ class InviteCodeRedemption(APIModel):
 
 class JoinDecision(APIModel):
     approve: bool
+
+
+class ClassChoice(APIModel):
+    """The class a student says they are in."""
+
+    class_level: ClassLevel
+
+
+class JoinRequest(APIModel):
+    """Optional details sent with a request to join a school."""
+
+    class_level: ClassLevelOrNone = ""
+
+
+class StudentResponse(APIModel):
+    """A school's view of one student. Names, never account IDs."""
+
+    membership_id: str
+    display_name: str
+    status: Literal["pending", "active"]
+    class_level: ClassLevelOrNone
+    requested_class_level: ClassLevelOrNone

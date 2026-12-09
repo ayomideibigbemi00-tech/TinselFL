@@ -246,8 +246,13 @@ class AssessmentService:
         self,
         learner_id: str,
         all_concepts: Iterable[str],
+        presumed_mastered: Iterable[str] | None = None,
     ) -> dict[str, object]:
-        """Recommend a concept that still has questions open to the learner."""
+        """Recommend a concept that still has questions open to the learner.
+
+        ``presumed_mastered`` is passed to the recommender unchanged; see
+        ``recommend_next_concept``.
+        """
 
         concepts = list(all_concepts)
 
@@ -270,6 +275,7 @@ class AssessmentService:
             all_concepts=concepts,
             available_concepts=available_concepts,
             concept_records=concept_records,
+            presumed_mastered=presumed_mastered,
         )
 
     def get_next_question(

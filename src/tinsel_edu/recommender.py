@@ -77,12 +77,14 @@ class NoEligibleConceptError(ValueError):
 def _count_prerequisites(
     concept_records: dict[str, Concept],
     concept_ids: Iterable[str],
+    skip: frozenset[str] = frozenset(),
 ) -> dict[str, int]:
     """Count distinct direct and indirect prerequisites.
 
     Missing prerequisite records are still counted. Circular prerequisite
     relationships are handled safely, and a concept is never counted as
-    its own prerequisite.
+    its own prerequisite. Prerequisites in ``skip`` (presumed known) are
+    neither counted nor followed.
     """
 
     counts: dict[str, int] = {}
@@ -96,7 +98,11 @@ def _count_prerequisites(
         while pending:
             prerequisite_id = pending.pop()
 
-            if prerequisite_id == concept_id or prerequisite_id in discovered:
+            if (
+                prerequisite_id == concept_id
+                or prerequisite_id in discovered
+                or prerequisite_id in skip
+            ):
                 continue
 
             discovered.add(prerequisite_id)
@@ -117,6 +123,7 @@ def recommend_next_concept(
     all_concepts: Iterable[str],
     available_concepts: Iterable[str] | None = None,
     concept_records: Iterable[Concept] | None = None,
+    presumed_mastered: Iterable[str] | None = None,
 ) -> dict[str, object]:
     """Recommend an available concept the learner is ready to study.
 
@@ -126,9 +133,15 @@ def recommend_next_concept(
     - Concepts with unmet prerequisites are excluded.
     - Prerequisites must meet PREREQUISITE_MASTERY_THRESHOLD.
     - Unattempted concepts are ordered by total prerequisite count,
-      including indirect prerequisites, then by curriculum position
+      including indirect prerequisites (presumed ones that the learner
+      has not attempted are not counted), then by curriculum position
       (teaching order; 0 means unordered), then by concept ID.
     - Blocked recommendations include diagnostic information.
+
+    ``presumed_mastered`` names prerequisites to treat as met while the
+    learner has never attempted them (for example, concepts from earlier
+    school classes; see ``class_levels``). Once attempted, their estimated
+    mastery is used as usual. Without it, an unattempted prerequisite is unmet.
 
     Without concept records, the original alphabetical ID-only behaviour
     is preserved.
@@ -159,6 +172,7 @@ def recommend_next_concept(
     learner_rows = [row for row in rows if row.learner_id == learner_id]
 
     estimates = estimate_mastery(learner_rows)
+    presumed = set(presumed_mastered) if presumed_mastered is not None else set()
 
     concept_map: dict[str, Concept] | None = None
     prerequisite_counts: dict[str, int] = {}
@@ -173,9 +187,12 @@ def recommend_next_concept(
         if missing:
             raise KeyError(f"Unknown concepts in recommendation request: {missing}")
 
+        attempted_ids = {row.concept_id for row in learner_rows}
+
         prerequisite_counts = _count_prerequisites(
             concept_map,
             concepts,
+            skip=frozenset(presumed - attempted_ids),
         )
 
         eligible: list[str] = []
@@ -191,6 +208,9 @@ def recommend_next_concept(
                 prerequisite_attempts = sum(
                     1 for row in learner_rows if row.concept_id == prerequisite_id
                 )
+
+                if prerequisite_attempts == 0 and prerequisite_id in presumed:
+                    continue
 
                 if (
                     prerequisite_mastery is None
