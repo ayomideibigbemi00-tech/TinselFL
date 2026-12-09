@@ -45,6 +45,7 @@ Write sin θ, cos θ and tan θ.
 1. Hypotenuse = 5, opposite = 3, adjacent = 4.
 2. sin θ = 3/5, cos θ = 4/5, tan θ = 3/4.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Finding the third ratio"
@@ -55,6 +56,120 @@ body = """
 2. Adjacent by Pythagoras: √(13² - 5²) = √(169 - 25) = √144 = 12.
 3. cos θ = 12/13 and tan θ = 5/12.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Naming the ratios"
+body = """
+In a right-angled triangle, the side opposite θ is 3, the side adjacent to θ is 4 and the hypotenuse is 5. Which ratio equals 3/5?
+
+1. 3/5 is opposite ÷ hypotenuse.
+2. SOH CAH TOA: that is sin θ.
+
+Answer: sin θ
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Naming the ratios"
+body = """
+In a right-angled triangle, the side opposite θ is 9, the side adjacent to θ is 12 and the hypotenuse is 15. Which ratio equals 12/15?
+
+1. 12/15 is adjacent ÷ hypotenuse.
+2. SOH CAH TOA: that is cos θ.
+
+Answer: cos θ
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Ratios from the sides"
+body = """
+A right-angled triangle has sides 3, 4 and 5. The angle θ is opposite the side 3. What is cos θ? Give a fraction in lowest terms.
+
+1. Opposite = 3, adjacent = 4, hypotenuse = 5.
+2. cos θ = 4/5.
+
+Answer: 4/5
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Ratios from the sides"
+body = """
+A right-angled triangle has sides 8, 15 and 17. The angle θ is opposite the side 8. What is cos θ? Give a fraction in lowest terms.
+
+1. Opposite = 8, adjacent = 15, hypotenuse = 17.
+2. cos θ = 15/17.
+
+Answer: 15/17
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Ratios from the sides"
+body = """
+A right-angled triangle has sides 3, 4 and 5. The angle θ is opposite the side 3. What is tan θ? Give a fraction in lowest terms.
+
+1. Opposite = 3, adjacent = 4, hypotenuse = 5.
+2. tan θ = 3/4.
+
+Answer: 3/4
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "One ratio from another"
+body = """
+θ is acute and tan θ = 20/21. What is cos θ? Give a fraction in lowest terms.
+
+1. Draw a right-angled triangle matching tan θ = 20/21.
+2. Pythagoras gives the sides 20, 21 and 29 (hypotenuse 29).
+3. cos θ = 21/29.
+
+Answer: 21/29
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Special angles"
+body = """
+Without tables, work out cos 90° + sin 0°. Give a fraction or whole number.
+
+1. cos 90° = 0 and sin 0° = 0.
+2. Sum = 0.
+
+Answer: 0
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Special angles"
+body = """
+Without tables, work out cos 0° + tan 0°. Give a fraction or whole number.
+
+1. cos 0° = 1 and tan 0° = 0.
+2. Sum = 1.
+
+Answer: 1
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "In a right-angled triangle, the side opposite θ is 5, the side adjacent to θ is 12 and the hypotenuse is 13. Which ratio equals 5/12?"
+type = "multiple_choice"
+options = ["None of these", "cos θ", "sin θ", "tan θ"]
+answer = "tan θ"
+difficulty = 0.15
+generated = true
 
 [[concepts.questions]]
 prompt = "In a right-angled triangle, which ratio is opposite ÷ adjacent?"
@@ -64,11 +179,61 @@ answer = "tan θ"
 difficulty = 0.2
 
 [[concepts.questions]]
+prompt = "In a right-angled triangle, the side opposite θ is 10, the side adjacent to θ is 24 and the hypotenuse is 26. Which ratio equals 10/24?"
+type = "multiple_choice"
+options = ["cos θ", "tan θ", "sin θ", "None of these"]
+answer = "tan θ"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the value of tan 45°?"
+type = "short_answer"
+answer = "1"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "In a right-angled triangle, the side opposite θ is 9, the side adjacent to θ is 12 and the hypotenuse is 15. Which ratio equals 9/12?"
+type = "multiple_choice"
+options = ["sin θ", "None of these", "tan θ", "cos θ"]
+answer = "tan θ"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "A right-angled triangle has sides 10, 24 and 26. The angle θ is opposite the side 10. What is tan θ? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "5/12"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
 prompt = "A right-angled triangle has sides 6, 8 and 10. The angle θ is opposite the side 6. What is cos θ? Give a fraction in lowest terms."
 type = "short_answer"
 answer = "4/5"
 check = "8/10"
 difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "A right-angled triangle has sides 8, 15 and 17. The angle θ is opposite the side 8. What is sin θ? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "8/17"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
+prompt = "A right-angled triangle has sides 24, 45 and 51. The angle θ is opposite the side 24. What is cos θ? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "15/17"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "A right-angled triangle has sides 24, 45 and 51. The angle θ is opposite the side 24. What is sin θ? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "8/17"
+difficulty = 0.59
+generated = true
 
 [[concepts.questions]]
 prompt = "θ is acute and cos θ = 3/5. What is tan θ? Give a fraction in lowest terms."
@@ -77,10 +242,39 @@ answer = "4/3"
 difficulty = 0.6
 
 [[concepts.questions]]
-prompt = "What is the value of tan 45°?"
+prompt = "θ is acute and sin θ = 20/29. What is tan θ? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "20/21"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "θ is acute and cos θ = 4/5. What is tan θ? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "3/4"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "Without tables, work out cos 0° + cos 60°. Give a fraction or whole number."
+type = "short_answer"
+answer = "3/2"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "Without tables, work out tan 0° + tan 45°. Give a fraction or whole number."
 type = "short_answer"
 answer = "1"
-difficulty = 0.3
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "Without tables, work out sin 0° + cos 60°. Give a fraction or whole number."
+type = "short_answer"
+answer = "1/2"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -124,6 +318,7 @@ the opposite side. (Take tan 40° = 0.839.)
 
 Answer: 8.39 m.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Finding an angle"
@@ -135,6 +330,123 @@ A right-angled triangle has opposite 5 cm and hypotenuse 10 cm. Find the angle.
 
 Answer: 30°.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Using sin 30°"
+body = """
+A right-angled triangle has hypotenuse 10 cm and an angle of 30°. How long is the side opposite the 30° angle, in cm? (sin 30° = 0.5.)
+
+1. Opposite = hyp × sin 30° = 10 × 0.5 = 5 cm.
+
+Answer: 5 cm
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Using sin 30°"
+body = """
+A right-angled triangle has hypotenuse 28 cm and an angle of 30°. How long is the side opposite the 30° angle, in cm? (sin 30° = 0.5.)
+
+1. Opposite = hyp × sin 30° = 28 × 0.5 = 14 cm.
+
+Answer: 14 cm
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Finding a side"
+body = """
+In a right-angled triangle, an angle is 35° and the hypotenuse is 17 cm. Find the adjacent side, in cm, correct to 1 decimal place. Take cos 35° = 0.819.
+
+1. Adjacent = hypotenuse × cos 35° = 17 × 0.819 = 13.923.
+2. Correct to 1 decimal place: 13.9 cm.
+
+Answer: 13.9 cm
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Finding a side"
+body = """
+In a right-angled triangle, an angle is 55° and the hypotenuse is 20 cm. Find the adjacent side, in cm, correct to 1 decimal place. Take cos 55° = 0.574.
+
+1. Adjacent = hypotenuse × cos 55° = 20 × 0.574 = 11.48.
+2. Correct to 1 decimal place: 11.5 cm.
+
+Answer: 11.5 cm
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Finding a side"
+body = """
+In a right-angled triangle, an angle is 25° and the hypotenuse is 5 cm. Find the adjacent side, in cm, correct to 1 decimal place. Take cos 25° = 0.906.
+
+1. Adjacent = hypotenuse × cos 25° = 5 × 0.906 = 4.53.
+2. Correct to 1 decimal place: 4.5 cm.
+
+Answer: 4.5 cm
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Using tan"
+body = """
+In a right-angled triangle, an angle is 25° and the side adjacent to it is 11 cm. Find the opposite side, in cm, correct to 1 decimal place. Take tan 25° = 0.466.
+
+1. Opposite = adjacent × tan 25° = 11 × 0.466 = 5.126.
+2. Correct to 1 decimal place: 5.1 cm.
+
+Answer: 5.1 cm
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Finding an angle"
+body = """
+A right-angled triangle has adjacent 3 cm and hypotenuse 6 cm. What is the angle θ, in degrees?
+
+1. cos θ = 3 ÷ 6 = 0.5.
+2. cos 60° = 0.5, so θ = 60°.
+
+Answer: 60°
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Finding an angle"
+body = """
+A right-angled triangle has opposite 18 cm and hypotenuse 36 cm. What is the angle θ, in degrees?
+
+1. sin θ = 18 ÷ 36 = 0.5.
+2. sin 30° = 0.5, so θ = 30°.
+
+Answer: 30°
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "A right-angled triangle has hypotenuse 42 cm and an angle of 30°. How long is the side opposite the 30° angle, in cm? (sin 30° = 0.5.)"
+type = "short_answer"
+answer = "21"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "A right-angled triangle has hypotenuse 32 cm and an angle of 30°. How long is the side opposite the 30° angle, in cm? (sin 30° = 0.5.)"
+type = "short_answer"
+answer = "16"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "A right-angled triangle has hypotenuse 20 cm and an angle of 30°. How long is the side opposite the 30° angle, in cm? (sin 30° = 0.5.)"
@@ -142,6 +454,27 @@ type = "short_answer"
 answer = "10"
 check = "20 * 0.5"
 difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "A right-angled triangle has hypotenuse 34 cm and an angle of 30°. How long is the side opposite the 30° angle, in cm? (sin 30° = 0.5.)"
+type = "short_answer"
+answer = "17"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "In a right-angled triangle, an angle is 35° and the hypotenuse is 6 cm. Find the opposite side, in cm, correct to 1 decimal place. Take sin 35° = 0.574."
+type = "short_answer"
+answer = "3.4"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
+prompt = "In a right-angled triangle, an angle is 30° and the hypotenuse is 27 cm. Find the adjacent side, in cm, correct to 1 decimal place. Take cos 30° = 0.866."
+type = "short_answer"
+answer = "23.4"
+difficulty = 0.44
+generated = true
 
 [[concepts.questions]]
 prompt = "In a right-angled triangle, the angle is 50° and the hypotenuse is 10 cm. Find the adjacent side, in cm. Take cos 50° = 0.643."
@@ -157,11 +490,60 @@ answer = "45"
 difficulty = 0.5
 
 [[concepts.questions]]
+prompt = "In a right-angled triangle, an angle is 55° and the hypotenuse is 8 cm. Find the opposite side, in cm, correct to 1 decimal place. Take sin 55° = 0.819."
+type = "short_answer"
+answer = "6.6"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "In a right-angled triangle, an angle is 60° and the hypotenuse is 7 cm. Find the adjacent side, in cm, correct to 1 decimal place. Take cos 60° = 0.5."
+type = "short_answer"
+answer = "3.5"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
 prompt = "The angle is 60° and the adjacent side is 5 cm. Find the hypotenuse, in cm. (cos 60° = 0.5.)"
 type = "short_answer"
 answer = "10"
 check = "5 / 0.5"
 difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "In a right-angled triangle, an angle is 60° and the side adjacent to it is 39 cm. Find the opposite side, in cm, correct to 1 decimal place. Take tan 60° = 1.732."
+type = "short_answer"
+answer = "67.5"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "In a right-angled triangle, an angle is 30° and the side adjacent to it is 27 cm. Find the opposite side, in cm, correct to 1 decimal place. Take tan 30° = 0.577."
+type = "short_answer"
+answer = "15.6"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "A right-angled triangle has opposite 19 cm and hypotenuse 38 cm. What is the angle θ, in degrees?"
+type = "short_answer"
+answer = "30"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "A right-angled triangle has opposite 5 cm and hypotenuse 10 cm. What is the angle θ, in degrees?"
+type = "short_answer"
+answer = "30"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "A right-angled triangle has opposite 23 cm and hypotenuse 46 cm. What is the angle θ, in degrees?"
+type = "short_answer"
+answer = "30"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -203,6 +585,7 @@ From a point 30 m from the foot of a tree, the angle of elevation of the top is
 
 Answer: 21 m.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Distance of a boat"
@@ -215,6 +598,123 @@ far is the boat from the foot of the cliff? (Take tan 30° = 0.577.)
 
 Answer: about 104 m.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "The 45° case"
+body = """
+From 32 m away, the angle of elevation of the top of a mast is 45°. How tall is the mast, in metres? (tan 45° = 1.)
+
+1. Height = 32 × tan 45° = 32 × 1 = 32 m.
+
+Answer: 32 m
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "The 45° case"
+body = """
+From 39 m away, the angle of elevation of the top of a mast is 45°. How tall is the mast, in metres? (tan 45° = 1.)
+
+1. Height = 39 × tan 45° = 39 × 1 = 39 m.
+
+Answer: 39 m
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Height from elevation"
+body = """
+From 36 m away, the angle of elevation of the top of a tower is 25°. Take tan 25° = 0.466. How tall is the tower, in metres, correct to 1 decimal place?
+
+1. tan 25° = height ÷ 36.
+2. Height = 36 × 0.466 = 16.776 ≈ 16.8 m.
+
+Answer: 16.8 m
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Height from elevation"
+body = """
+From 24 m away, the angle of elevation of the top of a tower is 40°. Take tan 40° = 0.839. How tall is the tower, in metres, correct to 1 decimal place?
+
+1. tan 40° = height ÷ 24.
+2. Height = 24 × 0.839 = 20.136 ≈ 20.1 m.
+
+Answer: 20.1 m
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Height from elevation"
+body = """
+From 18 m away, the angle of elevation of the top of a tower is 25°. Take tan 25° = 0.466. How tall is the tower, in metres, correct to 1 decimal place?
+
+1. tan 25° = height ÷ 18.
+2. Height = 18 × 0.466 = 8.388 ≈ 8.4 m.
+
+Answer: 8.4 m
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "A ladder"
+body = """
+A ladder 11 m long leans against a wall, making 40° with the ground. Take sin 40° = 0.643. How high up the wall does it reach, in metres, correct to 1 decimal place?
+
+1. sin 40° = height ÷ 11.
+2. Height = 11 × 0.643 = 7.073 ≈ 7.1 m.
+
+Answer: 7.1 m
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Allowing for eye height"
+body = """
+A boy whose eyes are 1.2 m above the ground stands 29 m from a building. The angle of elevation of the top is 20°. Take tan 20° = 0.364. How tall is the building, in metres, correct to 1 decimal place?
+
+1. Height above eye level = 29 × 0.364 = 10.556 m.
+2. Add the eye height: 10.556 + 1.2 = 11.756 ≈ 11.8 m.
+
+Answer: 11.8 m
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Allowing for eye height"
+body = """
+A boy whose eyes are 1.8 m above the ground stands 16 m from a building. The angle of elevation of the top is 55°. Take tan 55° = 1.428. How tall is the building, in metres, correct to 1 decimal place?
+
+1. Height above eye level = 16 × 1.428 = 22.848 m.
+2. Add the eye height: 22.848 + 1.8 = 24.648 ≈ 24.6 m.
+
+Answer: 24.6 m
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "From 20 m away, the angle of elevation of the top of a mast is 45°. How tall is the mast, in metres? (tan 45° = 1.)"
+type = "short_answer"
+answer = "20"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "From 75 m away, the angle of elevation of the top of a mast is 45°. How tall is the mast, in metres? (tan 45° = 1.)"
+type = "short_answer"
+answer = "75"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "From 50 m away, the angle of elevation of the top of a mast is 45°. How tall is the mast, in metres? (tan 45° = 1.)"
@@ -224,11 +724,46 @@ check = "50 * 1"
 difficulty = 0.3
 
 [[concepts.questions]]
+prompt = "From 71 m away, the angle of elevation of the top of a mast is 45°. How tall is the mast, in metres? (tan 45° = 1.)"
+type = "short_answer"
+answer = "71"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "From 30 m away, the angle of elevation of the top of a tower is 30°. Take tan 30° = 0.577. How tall is the tower, in metres, correct to 1 decimal place?"
+type = "short_answer"
+answer = "17.3"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
+prompt = "From 10 m away, the angle of elevation of the top of a tower is 30°. Take tan 30° = 0.577. How tall is the tower, in metres, correct to 1 decimal place?"
+type = "short_answer"
+answer = "5.8"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
 prompt = "From 40 m away, the angle of elevation of a tower top is 30°. Take tan 30° = 0.577. What is the tower's height in metres?"
 type = "short_answer"
 answer = "23.08"
 check = "40 * 0.577"
 difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "From 18 m away, the angle of elevation of the top of a tower is 35°. Take tan 35° = 0.7. How tall is the tower, in metres, correct to 1 decimal place?"
+type = "short_answer"
+answer = "12.6"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "From 22 m away, the angle of elevation of the top of a tower is 50°. Take tan 50° = 1.192. How tall is the tower, in metres, correct to 1 decimal place?"
+type = "short_answer"
+answer = "26.2"
+difficulty = 0.59
+generated = true
 
 [[concepts.questions]]
 prompt = "A ladder 10 m long leans against a wall, making 60° with the ground. How high up the wall does it reach, in metres? Take sin 60° = 0.866."
@@ -238,8 +773,43 @@ check = "10 * 0.866"
 difficulty = 0.6
 
 [[concepts.questions]]
+prompt = "A ladder 5 m long leans against a wall, making 20° with the ground. Take sin 20° = 0.342. How high up the wall does it reach, in metres, correct to 1 decimal place?"
+type = "short_answer"
+answer = "1.7"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
 prompt = "A boy whose eyes are 1.5 m above the ground stands 20 m from a building. The angle of elevation of the top is 45°. How tall is the building, in metres? (tan 45° = 1.)"
 type = "short_answer"
 answer = "21.5"
 check = "20 * 1 + 1.5"
 difficulty = 0.7
+
+[[concepts.questions]]
+prompt = "A ladder 10 m long leans against a wall, making 25° with the ground. Take sin 25° = 0.423. How high up the wall does it reach, in metres, correct to 1 decimal place?"
+type = "short_answer"
+answer = "4.2"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "A boy whose eyes are 1.8 m above the ground stands 12 m from a building. The angle of elevation of the top is 35°. Take tan 35° = 0.7. How tall is the building, in metres, correct to 1 decimal place?"
+type = "short_answer"
+answer = "10.2"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "A boy whose eyes are 1.8 m above the ground stands 30 m from a building. The angle of elevation of the top is 50°. Take tan 50° = 1.192. How tall is the building, in metres, correct to 1 decimal place?"
+type = "short_answer"
+answer = "37.6"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "A boy whose eyes are 1.6 m above the ground stands 22 m from a building. The angle of elevation of the top is 20°. Take tan 20° = 0.364. How tall is the building, in metres, correct to 1 decimal place?"
+type = "short_answer"
+answer = "9.6"
+difficulty = 0.95
+generated = true
