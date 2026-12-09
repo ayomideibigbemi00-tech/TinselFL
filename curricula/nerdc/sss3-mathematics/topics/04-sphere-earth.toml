@@ -38,6 +38,7 @@ Find the surface area of a ball of radius 7 cm. (π = 22/7)
 
 4 × (22/7) × 49 = 616 cm².
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "A solid hemisphere"
@@ -46,6 +47,125 @@ Find the total surface area of a solid hemisphere of radius 14 cm. (π = 22/7)
 
 3 × (22/7) × 196 = 1848 cm².
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Surface area of a sphere"
+body = """
+What is the surface area of a sphere of radius 14 cm, in cm²? (π = 22/7)
+
+1. Surface area = 4πr².
+2. 4 × 22/7 × 14² = 2,464 cm².
+
+Answer: 2464
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Surface area of a sphere"
+body = """
+What is the surface area of a sphere of radius 17.5 cm, in cm²? (π = 22/7)
+
+1. Surface area = 4πr².
+2. 4 × 22/7 × 17.5² = 3,850 cm².
+
+Answer: 3850
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Surface area of a hemisphere"
+body = """
+What is the total surface area of a solid hemisphere of radius 10.5 cm, in cm²? (π = 22/7)
+
+1. Curved surface = 2πr² and the flat face = πr², so the total is 3πr².
+2. 3 × 22/7 × 10.5² = 1,039.5 cm².
+
+Answer: 1039.5
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Surface area of a hemisphere"
+body = """
+What is the total surface area of a solid hemisphere of radius 21 cm, in cm²? (π = 22/7)
+
+1. Curved surface = 2πr² and the flat face = πr², so the total is 3πr².
+2. 3 × 22/7 × 21² = 4,158 cm².
+
+Answer: 4158
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Radius from surface area"
+body = """
+A sphere has surface area 15,400 cm². What is its radius, in cm? (π = 22/7)
+
+1. 4πr² = area, so r² = area ÷ 4π.
+2. r² = 15,400 ÷ (4 × 22/7) = 1,225, so r = 35 cm.
+
+Answer: 35
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Radius from surface area"
+body = """
+A sphere has surface area 22,176 cm². What is its radius, in cm? (π = 22/7)
+
+1. 4πr² = area, so r² = area ÷ 4π.
+2. r² = 22,176 ÷ (4 × 22/7) = 1,764, so r = 42 cm.
+
+Answer: 42
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Painting a dome"
+body = """
+The outside of a hemispherical dome of radius 14 m is painted at ₦1,150 per m². What does it cost, in naira? (π = 22/7)
+
+1. Curved surface = 2πr² = 2 × 22/7 × 14² = 1,232 m².
+2. Cost = 1,232 × 1,150 = ₦1,416,800.
+
+Answer: 1416800
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Painting a dome"
+body = """
+The outside of a hemispherical dome of radius 21 m is painted at ₦800 per m². What does it cost, in naira? (π = 22/7)
+
+1. Curved surface = 2πr² = 2 × 22/7 × 21² = 2,772 m².
+2. Cost = 2,772 × 800 = ₦2,217,600.
+
+Answer: 2217600
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the surface area of a sphere of radius 10.5 cm, in cm²? (π = 22/7) Give the number without commas."
+type = "short_answer"
+answer = "1386"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the surface area of a sphere of radius 7 cm, in cm²? (π = 22/7)"
+type = "short_answer"
+answer = "616"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "What is the surface area of a sphere of radius 14 cm, in cm²? (π = 22/7) Give the number without commas."
@@ -55,11 +175,32 @@ check = "4 * 22 / 7 * 14**2"
 difficulty = 0.3
 
 [[concepts.questions]]
+prompt = "What is the surface area of a sphere of radius 24.5 cm, in cm²? (π = 22/7) Give the number without commas."
+type = "short_answer"
+answer = "7546"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the total surface area of a solid hemisphere of radius 3.5 cm, in cm²? (π = 22/7)"
+type = "short_answer"
+answer = "115.5"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
 prompt = "What is the total surface area of a solid hemisphere of radius 7 cm, in cm²? (π = 22/7)"
 type = "short_answer"
 answer = "462"
 check = "3 * 22 / 7 * 7**2"
 difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "What is the total surface area of a solid hemisphere of radius 42 cm, in cm²? (π = 22/7) Give the number without commas."
+type = "short_answer"
+answer = "16632"
+difficulty = 0.44
+generated = true
 
 [[concepts.questions]]
 prompt = "A sphere has surface area 616 cm². What is its radius, in cm? (π = 22/7)"
@@ -73,6 +214,55 @@ type = "short_answer"
 answer = "2772"
 check = "2 * 22 / 7 * 21**2"
 difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "What is the total surface area of a solid hemisphere of radius 17.5 cm, in cm²? (π = 22/7)"
+type = "short_answer"
+answer = "2887.5"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "A sphere has surface area 3,850 cm². What is its radius, in cm? (π = 22/7)"
+type = "short_answer"
+answer = "17.5"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
+prompt = "A sphere has surface area 9,856 cm². What is its radius, in cm? (π = 22/7)"
+type = "short_answer"
+answer = "28"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "A sphere has surface area 5,544 cm². What is its radius, in cm? (π = 22/7)"
+type = "short_answer"
+answer = "21"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "The outside of a hemispherical dome of radius 35 m is painted at ₦950 per m². What does it cost, in naira? (π = 22/7) Give the number without commas."
+type = "short_answer"
+answer = "7315000"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "An open hemispherical bowl has radius 14 cm. What is the area of its outer curved surface, in cm²? (π = 22/7) Give the number without commas."
+type = "short_answer"
+answer = "1232"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "The outside of a hemispherical dome of radius 35 m is painted at ₦550 per m². What does it cost, in naira? (π = 22/7) Give the number without commas."
+type = "short_answer"
+answer = "4235000"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -107,6 +297,7 @@ Find the volume of a ball of radius 21 cm. (π = 22/7)
 
 (4/3) × (22/7) × 21³ = (4/3) × (22/7) × 9261 = 38808 cm³.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Melting and recasting"
@@ -117,6 +308,146 @@ A metal sphere of radius 6 cm is melted and made into small spheres of radius
 1. Volume ratio = (6/2)³ = 27.
 2. 27 small spheres.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Volume of a sphere"
+body = """
+What is the volume of a sphere of radius 9 cm, in cm³? (π = 3.14)
+
+1. Volume = (4/3)πr³.
+2. 4/3 × 3.14 × 9³ = 3,052.08 cm³.
+
+Answer: 3052.08
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Volume of a sphere"
+body = """
+What is the volume of a sphere of radius 15 cm, in cm³? (π = 3.14)
+
+1. Volume = (4/3)πr³.
+2. 4/3 × 3.14 × 15³ = 14,130 cm³.
+
+Answer: 14130
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Volume of a hemisphere"
+body = """
+What is the volume of a hemisphere of radius 12 cm, in cm³? (π = 3.14)
+
+1. Volume of a hemisphere = (2/3)πr³.
+2. 2/3 × 3.14 × 12³ = 3,617.28 cm³.
+
+Answer: 3617.28
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Radius from volume"
+body = """
+A sphere has volume 38,808 cm³. What is its radius, in cm? (π = 22/7)
+
+1. (4/3)πr³ = volume, so r³ = volume × 3 ÷ (4π).
+2. r³ = 38,808 × 3 ÷ (4 × 22/7) = 9261, so r = 21 cm.
+
+Answer: 21
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Hollow spheres"
+body = """
+A hollow ball has outer radius 12 cm and inner radius 3 cm. What volume of material is it made of, in cm³? (π = 3.14)
+
+1. Material = outer volume - inner volume = (4/3)π(R³ - r³).
+2. 4/3 × 3.14 × (12³ - 3³) = 4/3 × 3.14 × 1701 = 7,121.52 cm³.
+
+Answer: 7121.52
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Hollow spheres"
+body = """
+A hollow ball has outer radius 9 cm and inner radius 3 cm. What volume of material is it made of, in cm³? (π = 3.14)
+
+1. Material = outer volume - inner volume = (4/3)π(R³ - r³).
+2. 4/3 × 3.14 × (9³ - 3³) = 4/3 × 3.14 × 702 = 2,939.04 cm³.
+
+Answer: 2939.04
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Melting and recasting"
+body = """
+A solid sphere of radius 16 cm is melted and recast into spheres of radius 4 cm. How many spheres are made?
+
+1. The volume is unchanged, and (4/3)π cancels.
+2. Number = (16 ÷ 4)³ = 4³ = 64.
+
+Answer: 64
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Melting and recasting"
+body = """
+64 identical lead balls of radius 3 cm are melted into one solid sphere. What is its radius, in cm?
+
+1. The total volume is unchanged: R³ = n × r³.
+2. R³ = 64 × 3³ = 1728, so R = 12 cm.
+
+Answer: 12
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the volume of a sphere of radius 6 cm, in cm³? (π = 3.14)"
+type = "short_answer"
+answer = "904.32"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the volume of a sphere of radius 10.5 cm, in cm³? (π = 22/7) Give the number without commas."
+type = "short_answer"
+answer = "4851"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the volume of a sphere of radius 3 cm, in cm³? (π = 3.14)"
+type = "short_answer"
+answer = "113.04"
+check = "4 / 3 * 3.14 * 3**3"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "What is the volume of a sphere of radius 12 cm, in cm³? (π = 3.14)"
+type = "short_answer"
+answer = "7234.56"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the volume of a hemisphere of radius 3 cm, in cm³? (π = 3.14)"
+type = "short_answer"
+answer = "56.52"
+difficulty = 0.37
+generated = true
 
 [[concepts.questions]]
 prompt = "What is the volume of a hemisphere of radius 21 cm, in cm³? (π = 22/7) Give the number without commas."
@@ -126,11 +457,25 @@ check = "2 / 3 * 22 / 7 * 21**3"
 difficulty = 0.4
 
 [[concepts.questions]]
-prompt = "What is the volume of a sphere of radius 3 cm, in cm³? (π = 3.14)"
+prompt = "What is the volume of a hemisphere of radius 21 cm, in cm³? (π = 3.14)"
 type = "short_answer"
-answer = "113.04"
-check = "4 / 3 * 3.14 * 3**3"
-difficulty = 0.3
+answer = "19386.36"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the volume of a hemisphere of radius 9 cm, in cm³? (π = 3.14)"
+type = "short_answer"
+answer = "1526.04"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "A hollow ball has outer radius 15 cm and inner radius 12 cm. What volume of material is it made of, in cm³? (π = 3.14)"
+type = "short_answer"
+answer = "6895.44"
+difficulty = 0.59
+generated = true
 
 [[concepts.questions]]
 prompt = "A hollow ball has outer radius 6 cm and inner radius 3 cm. What volume of material is it made of, in cm³? (π = 3.14)"
@@ -145,6 +490,41 @@ type = "short_answer"
 answer = "27"
 check = "(9 / 3)**3"
 difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "A hollow ball has outer radius 9 cm and inner radius 6 cm. What volume of material is it made of, in cm³? (π = 3.14)"
+type = "short_answer"
+answer = "2147.76"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "A hollow ball has outer radius 12 cm and inner radius 9 cm. What volume of material is it made of, in cm³? (π = 3.14)"
+type = "short_answer"
+answer = "4182.48"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "8 identical lead balls of radius 2 cm are melted into one solid sphere. What is its radius, in cm?"
+type = "short_answer"
+answer = "4"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "125 identical lead balls of radius 4 cm are melted into one solid sphere. What is its radius, in cm?"
+type = "short_answer"
+answer = "20"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "125 identical lead balls of radius 1 cm are melted into one solid sphere. What is its radius, in cm?"
+type = "short_answer"
+answer = "5"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -185,6 +565,7 @@ Find the radius of the parallel of latitude 60°N. (R = 6400 km, cos 60° = 0.5)
 
 r = 6400 × 0.5 = 3200 km.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Differences"
@@ -195,12 +576,131 @@ longitude between 20°E and 35°E.
 1. Opposite sides of the equator: 25° + 15° = 40°.
 2. Same side of Greenwich: 35° - 20° = 15°.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Difference in latitude"
+body = """
+What is the difference in latitude between 31°N and 28°N, in degrees?
+
+1. Same hemisphere: subtract. Opposite hemispheres: add.
+2. Same hemisphere: 31 - 28 = 3°.
+
+Answer: 3
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Difference in latitude"
+body = """
+What is the difference in latitude between 4°S and 36°N, in degrees?
+
+1. Same hemisphere: subtract. Opposite hemispheres: add.
+2. Opposite hemispheres: 4 + 36 = 40°.
+
+Answer: 40
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Difference in longitude"
+body = """
+What is the difference in longitude between 92°E and 57°W, in degrees?
+
+1. Same side of Greenwich: subtract. Opposite sides: add.
+2. 92 + 57 = 149°.
+
+Answer: 149
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Difference in longitude"
+body = """
+What is the difference in longitude between 65°E and 92°W, in degrees?
+
+1. Same side of Greenwich: subtract. Opposite sides: add.
+2. 65 + 92 = 157°.
+
+Answer: 157
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Radius of a parallel of latitude"
+body = """
+Taking R = 6400 km and cos 60° = 0.5, what is the radius of the parallel of latitude 60°S, to the nearest km?
+
+1. Radius of a parallel = R cos θ.
+2. 6400 × 0.5 = 3,200 km.
+
+Answer: 3200
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Radius of a parallel of latitude"
+body = """
+Taking R = 6400 km and cos 20° = 0.9397, what is the radius of the parallel of latitude 20°N, to the nearest km?
+
+1. Radius of a parallel = R cos θ.
+2. 6400 × 0.9397 = 6,014.08 ≈ 6,014 km.
+
+Answer: 6014
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "The opposite point"
+body = """
+A point P is at (51°N, 4°W). Which point on the earth is diametrically opposite P?
+
+1. The opposite point has the same latitude in the other hemisphere,
+2. and its longitude differs by 180°: 4°W becomes 176°E. So it is (51°S, 176°E).
+
+Answer: (51°S, 176°E)
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "The opposite point"
+body = """
+A point P is at (11°S, 131°E). Which point on the earth is diametrically opposite P?
+
+1. The opposite point has the same latitude in the other hemisphere,
+2. and its longitude differs by 180°: 131°E becomes 49°W. So it is (11°N, 49°W).
+
+Answer: (11°N, 49°W)
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the difference in latitude between 51°S and 4°N, in degrees?"
+type = "short_answer"
+answer = "55"
+difficulty = 0.15
+generated = true
 
 [[concepts.questions]]
 prompt = "What is the latitude of the equator, in degrees?"
 type = "short_answer"
 answer = "0"
 difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "What is the difference in latitude between 40°S and 2°N, in degrees?"
+type = "short_answer"
+answer = "42"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "Which of these is a great circle?"
@@ -217,11 +717,84 @@ check = "32 + 18"
 difficulty = 0.3
 
 [[concepts.questions]]
+prompt = "What is the difference in latitude between 21°N and 55°S, in degrees?"
+type = "short_answer"
+answer = "76"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the difference in longitude between 75°W and 56°W, in degrees?"
+type = "short_answer"
+answer = "19"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
 prompt = "Taking R = 6400 km and cos 60° = 0.5, what is the radius of the parallel of latitude 60°S, in km? Give the number without commas."
 type = "short_answer"
 answer = "3200"
 check = "6400 * 0.5"
 difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "What is the difference in longitude between 17°E and 22°E, in degrees?"
+type = "short_answer"
+answer = "5"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the difference in longitude between 161°E and 63°E, in degrees?"
+type = "short_answer"
+answer = "98"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Taking R = 6400 km and cos 45° = 0.7071, what is the radius of the parallel of latitude 45°N, to the nearest km? Give the number without commas."
+type = "short_answer"
+answer = "4525"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
+prompt = "Taking R = 6400 km and cos 55° = 0.5736, what is the radius of the parallel of latitude 55°N, to the nearest km? Give the number without commas."
+type = "short_answer"
+answer = "3671"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "Taking R = 6400 km and cos 20° = 0.9397, what is the radius of the parallel of latitude 20°S, to the nearest km? Give the number without commas."
+type = "short_answer"
+answer = "6014"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "A point P is at (58°S, 154°E). Which point on the earth is diametrically opposite P?"
+type = "multiple_choice"
+options = ["(58°N, 26°W)", "(58°N, 154°W)", "(58°S, 26°W)", "(58°N, 154°E)"]
+answer = "(58°N, 26°W)"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "A point P is at (41°S, 144°W). Which point on the earth is diametrically opposite P?"
+type = "multiple_choice"
+options = ["(41°N, 36°E)", "(41°N, 144°W)", "(41°S, 36°E)", "(41°N, 144°E)"]
+answer = "(41°N, 36°E)"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "A point P is at (15°N, 149°W). Which point on the earth is diametrically opposite P?"
+type = "multiple_choice"
+options = ["(15°N, 31°E)", "(15°S, 149°E)", "(15°S, 149°W)", "(15°S, 31°E)"]
+answer = "(15°S, 31°E)"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -261,6 +834,7 @@ meridian in nautical miles.
 1. Difference in latitude: 20° + 40° = 60°.
 2. Distance = 60 × 60 = 3600 nm.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "In kilometres"
@@ -269,6 +843,145 @@ Same places, R = 6400 km, π = 22/7. Find PQ in km, to the nearest km.
 
 (60/360) × 2 × (22/7) × 6400 = 6704.76..., so about 6705 km.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Distance in nautical miles"
+body = """
+Two towns on the same meridian have latitudes 54°N and 67°N. What is the distance between them along the meridian, in nautical miles?
+
+1. Difference in latitude = 13°.
+2. 1° along a meridian is 60 nautical miles: 60 × 13 = 780 nm.
+
+Answer: 780
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Distance in nautical miles"
+body = """
+Two towns on the same meridian have latitudes 55°S and 60°N. What is the distance between them along the meridian, in nautical miles?
+
+1. Difference in latitude = 115°.
+2. 1° along a meridian is 60 nautical miles: 60 × 115 = 6,900 nm.
+
+Answer: 6900
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Distance in kilometres"
+body = """
+A is at (34°N, 117°E) and B is at (34°S, 117°E). Taking R = 6400 km and π = 22/7, find AB along the meridian to the nearest km.
+
+1. Difference in latitude = 68°.
+2. AB = 68/360 × 2 × 22/7 × 6400 = 7598.73… ≈ 7,599 km.
+
+Answer: 7599
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Distance in kilometres"
+body = """
+A is at (30°N, 35°W) and B is at (56°S, 35°W). Taking R = 6400 km and π = 22/7, find AB along the meridian to the nearest km.
+
+1. Difference in latitude = 86°.
+2. AB = 86/360 × 2 × 22/7 × 6400 = 9610.16… ≈ 9,610 km.
+
+Answer: 9610
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Finding a new latitude"
+body = """
+A ship sails due south along a meridian for 480 nautical miles, starting from 30°S. What is its new latitude?
+
+1. 480 ÷ 60 = 8° of latitude.
+2. From 30°S, moving 8° south gives 38°S.
+
+Answer: 38°S
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Finding a new latitude"
+body = """
+A ship sails due south along a meridian for 720 nautical miles, starting from 30°S. What is its new latitude?
+
+1. 720 ÷ 60 = 12° of latitude.
+2. From 30°S, moving 12° south gives 42°S.
+
+Answer: 42°S
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Latitude from a distance"
+body = """
+Two places on the same meridian are 4,023 km apart, measured along the meridian. Taking R = 6400 km and π = 22/7, what is their difference in latitude, in degrees, to the nearest degree?
+
+1. θ/360 × 2πR = distance, so θ = distance × 360 ÷ (2πR).
+2. θ = 4,023 × 360 ÷ (2 × 22/7 × 6400) ≈ 36°.
+
+Answer: 36
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Latitude from a distance"
+body = """
+Two places on the same meridian are 5,029 km apart, measured along the meridian. Taking R = 6400 km and π = 22/7, what is their difference in latitude, in degrees, to the nearest degree?
+
+1. θ/360 × 2πR = distance, so θ = distance × 360 ÷ (2πR).
+2. θ = 5,029 × 360 ÷ (2 × 22/7 × 6400) ≈ 45°.
+
+Answer: 45
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "Two towns on the same meridian have latitudes 35°N and 4°S. What is the distance between them along the meridian, in nautical miles? Give the number without commas."
+type = "short_answer"
+answer = "2340"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "Two towns on the same meridian have latitudes 65°S and 26°N. What is the distance between them along the meridian, in nautical miles? Give the number without commas."
+type = "short_answer"
+answer = "5460"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
+prompt = "How many nautical miles along a meridian correspond to a difference in latitude of 1°?"
+type = "short_answer"
+answer = "60"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Two towns on the same meridian have latitudes 44°S and 18°S. What is the distance between them along the meridian, in nautical miles? Give the number without commas."
+type = "short_answer"
+answer = "1560"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "A is at (56°S, 161°E) and B is at (3°S, 161°E). Taking R = 6400 km and π = 22/7, find AB along the meridian to the nearest km. Give the number without commas."
+type = "short_answer"
+answer = "5923"
+difficulty = 0.37
+generated = true
 
 [[concepts.questions]]
 prompt = "Two towns on the same meridian have latitudes 10°N and 35°N. What is the distance between them along the meridian, in nautical miles? Give the number without commas."
@@ -278,16 +991,26 @@ check = "60 * (35 - 10)"
 difficulty = 0.4
 
 [[concepts.questions]]
-prompt = "A is at (15°S, 8°E) and B is at (30°N, 8°E). Taking R = 6400 km and π = 22/7, find AB along the meridian to the nearest km. Give the number without commas."
+prompt = "A is at (52°N, 20°E) and B is at (7°N, 20°E). Taking R = 6400 km and π = 22/7, find AB along the meridian to the nearest km. Give the number without commas."
 type = "short_answer"
 answer = "5029"
-difficulty = 0.7
+difficulty = 0.44
+generated = true
 
 [[concepts.questions]]
-prompt = "How many nautical miles along a meridian correspond to a difference in latitude of 1°?"
+prompt = "A is at (28°N, 100°W) and B is at (36°N, 100°W). Taking R = 6400 km and π = 22/7, find AB along the meridian to the nearest km."
 type = "short_answer"
-answer = "60"
-difficulty = 0.3
+answer = "894"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "A ship sails due north along a meridian for 780 nautical miles, starting from 12°S. What is its new latitude?"
+type = "multiple_choice"
+options = ["25°S", "1°S", "1°N", "11°N"]
+answer = "1°N"
+difficulty = 0.59
+generated = true
 
 [[concepts.questions]]
 prompt = "A ship sails due north along a meridian for 900 nautical miles, starting from 5°S. What is its new latitude?"
@@ -295,6 +1018,49 @@ type = "multiple_choice"
 options = ["10°N", "15°N", "20°S", "10°S"]
 answer = "10°N"
 difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "A ship sails due south along a meridian for 960 nautical miles, starting from 39°S. What is its new latitude?"
+type = "multiple_choice"
+options = ["55°S", "65°S", "55°N", "23°S"]
+answer = "55°S"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "A is at (15°S, 8°E) and B is at (30°N, 8°E). Taking R = 6400 km and π = 22/7, find AB along the meridian to the nearest km. Give the number without commas."
+type = "short_answer"
+answer = "5029"
+difficulty = 0.7
+
+[[concepts.questions]]
+prompt = "A ship sails due north along a meridian for 1,620 nautical miles, starting from 32°N. What is its new latitude?"
+type = "multiple_choice"
+options = ["59°N", "5°N", "69°N", "59°S"]
+answer = "59°N"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "Two places on the same meridian are 7,040 km apart, measured along the meridian. Taking R = 6400 km and π = 22/7, what is their difference in latitude, in degrees, to the nearest degree?"
+type = "short_answer"
+answer = "63"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "Two places on the same meridian are 8,046 km apart, measured along the meridian. Taking R = 6400 km and π = 22/7, what is their difference in latitude, in degrees, to the nearest degree?"
+type = "short_answer"
+answer = "72"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "Two places on the same meridian are 2,011 km apart, measured along the meridian. Taking R = 6400 km and π = 22/7, what is their difference in latitude, in degrees, to the nearest degree?"
+type = "short_answer"
+answer = "18"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -331,6 +1097,7 @@ nautical miles. (cos 60° = 0.5)
 1. Difference in longitude: 10° + 30° = 40°.
 2. Distance = 60 × 40 × 0.5 = 1200 nm.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "In kilometres"
@@ -339,6 +1106,139 @@ Same places, R = 6400 km, π = 22/7. Find XY in km to the nearest km.
 
 (40/360) × 2 × (22/7) × 6400 × 0.5 = 2234.92..., so about 2235 km.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Along the equator"
+body = """
+Two places on the equator are at 11°E and 113°E. What is the distance between them, in nautical miles?
+
+1. Difference in longitude = 102°.
+2. On the equator, 1° = 60 nm: 60 × 102 = 6,120 nm.
+
+Answer: 6120
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Along the equator"
+body = """
+Two places on the equator are at 112°E and 141°E. What is the distance between them, in nautical miles?
+
+1. Difference in longitude = 29°.
+2. On the equator, 1° = 60 nm: 60 × 29 = 1,740 nm.
+
+Answer: 1740
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Along a parallel, in nautical miles"
+body = """
+P is at (60°S, 87°E) and Q is at (60°S, 15°W). Find PQ along the parallel in nautical miles. (cos 60° = 0.5)
+
+1. Difference in longitude = 87 + 15 = 102°.
+2. PQ = 60 × 102 × cos 60° = 60 × 102 × 0.5 = 3,060 nm.
+
+Answer: 3060
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Along a parallel, in nautical miles"
+body = """
+P is at (60°S, 39°E) and Q is at (60°S, 60°W). Find PQ along the parallel in nautical miles. (cos 60° = 0.5)
+
+1. Difference in longitude = 39 + 60 = 99°.
+2. PQ = 60 × 99 × cos 60° = 60 × 99 × 0.5 = 2,970 nm.
+
+Answer: 2970
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Along a parallel, in kilometres"
+body = """
+Two towns on latitude 45°N differ in longitude by 36°. Taking R = 6400 km, π = 22/7 and cos 45° = 0.7071, find the distance along the parallel to the nearest km.
+
+1. Distance = θ/360 × 2πR cos α, where θ is the longitude difference and α the latitude.
+2. 36/360 × 2 × 22/7 × 6400 × 0.7071 ≈ 2,845 km.
+
+Answer: 2845
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Along a parallel, in kilometres"
+body = """
+Two towns on latitude 40°N differ in longitude by 20°. Taking R = 6400 km, π = 22/7 and cos 40° = 0.766, find the distance along the parallel to the nearest km.
+
+1. Distance = θ/360 × 2πR cos α, where θ is the longitude difference and α the latitude.
+2. 20/360 × 2 × 22/7 × 6400 × 0.766 ≈ 1,712 km.
+
+Answer: 1712
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Along a parallel, in kilometres"
+body = """
+X is at (20°N, 17°W) and Y is at (20°N, 73°E). Taking R = 6400 km, π = 22/7 and cos 20° = 0.9397, find XY along the parallel to the nearest km.
+
+1. Difference in longitude = 17 + 73 = 90°.
+2. XY = 90/360 × 2 × 22/7 × 6400 × 0.9397 ≈ 9,451 km.
+
+Answer: 9451
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Along a parallel, in kilometres"
+body = """
+X is at (40°S, 12°W) and Y is at (40°S, 8°E). Taking R = 6400 km, π = 22/7 and cos 40° = 0.766, find XY along the parallel to the nearest km.
+
+1. Difference in longitude = 12 + 8 = 20°.
+2. XY = 20/360 × 2 × 22/7 × 6400 × 0.766 ≈ 1,712 km.
+
+Answer: 1712
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "Two places on the equator are at 157°W and 117°W. What is the distance between them, in nautical miles? Give the number without commas."
+type = "short_answer"
+answer = "2400"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "Two places on the equator are at 84°E and 168°E. What is the distance between them, in nautical miles? Give the number without commas."
+type = "short_answer"
+answer = "5040"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
+prompt = "Two places on the equator are at 160°W and 122°W. What is the distance between them, in nautical miles? Give the number without commas."
+type = "short_answer"
+answer = "2280"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "P is at (60°S, 17°E) and Q is at (60°S, 32°W). Find PQ along the parallel in nautical miles. (cos 60° = 0.5) Give the number without commas."
+type = "short_answer"
+answer = "1470"
+difficulty = 0.37
+generated = true
 
 [[concepts.questions]]
 prompt = "Two places on the equator differ in longitude by 20°. What is the distance between them, in nautical miles? Give the number without commas."
@@ -348,11 +1248,45 @@ check = "60 * 20 * 1"
 difficulty = 0.4
 
 [[concepts.questions]]
+prompt = "P is at (60°S, 58°E) and Q is at (60°S, 83°W). Find PQ along the parallel in nautical miles. (cos 60° = 0.5) Give the number without commas."
+type = "short_answer"
+answer = "4230"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
 prompt = "P is at (60°S, 25°E) and Q is at (60°S, 35°W). Find PQ along the parallel in nautical miles. (cos 60° = 0.5) Give the number without commas."
 type = "short_answer"
 answer = "1800"
 check = "60 * (25 + 35) * 0.5"
 difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "True or false: the distance along a parallel of latitude (not the equator) is the shortest distance between two places on it."
+type = "true_false"
+answer = "False"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "P is at (60°N, 69°E) and Q is at (60°N, 42°W). Find PQ along the parallel in nautical miles. (cos 60° = 0.5) Give the number without commas."
+type = "short_answer"
+answer = "3330"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Two towns on latitude 20°S differ in longitude by 30°. Taking R = 6400 km, π = 22/7 and cos 20° = 0.9397, find the distance along the parallel to the nearest km. Give the number without commas."
+type = "short_answer"
+answer = "3150"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
+prompt = "Two towns on latitude 40°N differ in longitude by 30°. Taking R = 6400 km, π = 22/7 and cos 40° = 0.766, find the distance along the parallel to the nearest km. Give the number without commas."
+type = "short_answer"
+answer = "2568"
+difficulty = 0.66
+generated = true
 
 [[concepts.questions]]
 prompt = "Two towns on latitude 60°N differ in longitude by 90°. Taking R = 6400 km, π = 22/7 and cos 60° = 0.5, find the distance along the parallel to the nearest km. Give the number without commas."
@@ -361,10 +1295,32 @@ answer = "5029"
 difficulty = 0.7
 
 [[concepts.questions]]
-prompt = "True or false: the distance along a parallel of latitude (not the equator) is the shortest distance between two places on it."
-type = "true_false"
-answer = "False"
-difficulty = 0.5
+prompt = "Two towns on latitude 30°S differ in longitude by 40°. Taking R = 6400 km, π = 22/7 and cos 30° = 0.866, find the distance along the parallel to the nearest km. Give the number without commas."
+type = "short_answer"
+answer = "3871"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "X is at (60°S, 12°W) and Y is at (60°S, 33°E). Taking R = 6400 km, π = 22/7 and cos 60° = 0.5, find XY along the parallel to the nearest km. Give the number without commas."
+type = "short_answer"
+answer = "2514"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "X is at (60°N, 30°W) and Y is at (60°N, 15°E). Taking R = 6400 km, π = 22/7 and cos 60° = 0.5, find XY along the parallel to the nearest km. Give the number without commas."
+type = "short_answer"
+answer = "2514"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "X is at (50°N, 5°W) and Y is at (50°N, 35°E). Taking R = 6400 km, π = 22/7 and cos 50° = 0.6428, find XY along the parallel to the nearest km. Give the number without commas."
+type = "short_answer"
+answer = "2873"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -401,6 +1357,7 @@ It is 12 noon at Greenwich (0°). What is the local time at 45°E?
 
 45 ÷ 15 = 3 hours ahead: 3 p.m.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Opposite sides"
@@ -410,12 +1367,146 @@ It is 2 p.m. at A (30°E). What is the local time at B (45°W)?
 1. Difference: 30° + 45° = 75°, which is 75 ÷ 15 = 5 hours.
 2. B is west of A, so subtract: 9 a.m.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Time from longitude"
+body = """
+Two places differ in longitude by 22°. What is the difference in their local times, in minutes?
+
+1. Each 1° of longitude is 4 minutes of time (360° in 24 hours).
+2. 4 × 22 = 88 minutes.
+
+Answer: 88
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Time from longitude"
+body = """
+Two places differ in longitude by 14°. What is the difference in their local times, in minutes?
+
+1. Each 1° of longitude is 4 minutes of time (360° in 24 hours).
+2. 4 × 14 = 56 minutes.
+
+Answer: 56
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Local time"
+body = """
+It is 12 noon at Greenwich (0°). What is the local time at a town on 90°E?
+
+1. Difference in longitude = 90°, so the time difference is 4 × 90 = 360 minutes.
+2. 90°E is east of 0°, so its time is 360 minutes ahead: it is 6 p.m. there.
+
+Answer: 6 p.m.
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Local time"
+body = """
+It is 12 noon at Greenwich (0°). What is the local time at a town on 75°W?
+
+1. Difference in longitude = 75°, so the time difference is 4 × 75 = 300 minutes.
+2. 75°W is west of 0°, so its time is 300 minutes behind: it is 7 a.m. there.
+
+Answer: 7 a.m.
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Local time"
+body = """
+It is 6 a.m. at a town on 56°E. What is the local time at a town on 58°E?
+
+1. Difference in longitude = 2°, so the time difference is 4 × 2 = 8 minutes.
+2. 58°E is east of 56°E, so its time is 8 minutes ahead: it is 6:08 a.m. there.
+
+Answer: 6:08 a.m.
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Local time"
+body = """
+It is 8 a.m. at a town on 47°E. What is the local time at a town on 88°E?
+
+1. Difference in longitude = 41°, so the time difference is 4 × 41 = 164 minutes.
+2. 88°E is east of 47°E, so its time is 164 minutes ahead: it is 10:44 a.m. there.
+
+Answer: 10:44 a.m.
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Longitude from time"
+body = """
+Two places have a local time difference of 2 hours 56 minutes. What is their difference in longitude, in degrees?
+
+1. 2 hours 56 minutes = 176 minutes.
+2. Each degree is 4 minutes: 176 ÷ 4 = 44°.
+
+Answer: 44
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Longitude from time"
+body = """
+Two places have a local time difference of 3 hours 8 minutes. What is their difference in longitude, in degrees?
+
+1. 3 hours 8 minutes = 188 minutes.
+2. Each degree is 4 minutes: 188 ÷ 4 = 47°.
+
+Answer: 47
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "Two places differ in longitude by 99°. What is the difference in their local times, in minutes?"
+type = "short_answer"
+answer = "396"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "Two places differ in longitude by 90°. What is the difference in their local times, in minutes?"
+type = "short_answer"
+answer = "360"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "How many minutes of local time correspond to 1° of longitude?"
 type = "short_answer"
 answer = "4"
 difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Two places differ in longitude by 100°. What is the difference in their local times, in minutes?"
+type = "short_answer"
+answer = "400"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "It is 12 noon at Greenwich (0°). What is the local time at a town on 81°W?"
+type = "multiple_choice"
+options = ["10:39 a.m.", "5:24 p.m.", "6:36 a.m.", "7:36 a.m."]
+answer = "6:36 a.m."
+difficulty = 0.37
+generated = true
 
 [[concepts.questions]]
 prompt = "It is 12 noon at Greenwich (0°). What is the local time at 75°W?"
@@ -425,6 +1516,14 @@ answer = "7 a.m."
 difficulty = 0.4
 
 [[concepts.questions]]
+prompt = "It is 12 noon at Greenwich (0°). What is the local time at a town on 105°E?"
+type = "multiple_choice"
+options = ["8 p.m.", "1:45 p.m.", "7 p.m.", "5 a.m."]
+answer = "7 p.m."
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
 prompt = "It is 2 p.m. at a town on 30°E. What is the local time at a town on 45°W?"
 type = "multiple_choice"
 options = ["9 a.m.", "7 p.m.", "1 p.m.", "11 a.m."]
@@ -432,8 +1531,61 @@ answer = "9 a.m."
 difficulty = 0.5
 
 [[concepts.questions]]
+prompt = "It is 12 noon at Greenwich (0°). What is the local time at a town on 75°E?"
+type = "multiple_choice"
+options = ["5 p.m.", "1:15 p.m.", "7 a.m.", "6 p.m."]
+answer = "5 p.m."
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "It is 6 p.m. at a town on 87°W. What is the local time at a town on 114°E?"
+type = "multiple_choice"
+options = ["9:21 p.m.", "7:24 a.m.", "4:36 a.m.", "8:24 a.m."]
+answer = "7:24 a.m."
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
 prompt = "Two places have a local time difference of 2 hours 20 minutes. What is their difference in longitude, in degrees?"
 type = "short_answer"
 answer = "35"
 check = "(2 * 60 + 20) / 4"
 difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "It is 11 a.m. at a town on 33°W. What is the local time at a town on 104°W?"
+type = "multiple_choice"
+options = ["3:44 p.m.", "7:16 a.m.", "9:49 a.m.", "6:16 a.m."]
+answer = "6:16 a.m."
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "It is 1 a.m. at a town on 90°W. What is the local time at a town on 32°E?"
+type = "multiple_choice"
+options = ["9:08 a.m.", "3:02 a.m.", "4:52 p.m.", "10:08 a.m."]
+answer = "9:08 a.m."
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "Two places have a local time difference of 5 hours 36 minutes. What is their difference in longitude, in degrees?"
+type = "short_answer"
+answer = "84"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "Two places have a local time difference of 1 hour 16 minutes. What is their difference in longitude, in degrees?"
+type = "short_answer"
+answer = "19"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "Two places have a local time difference of 7 hours 28 minutes. What is their difference in longitude, in degrees?"
+type = "short_answer"
+answer = "112"
+difficulty = 0.95
+generated = true

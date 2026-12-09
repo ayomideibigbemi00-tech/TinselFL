@@ -51,6 +51,7 @@ A = (1  4; -2  0) and B = (3  -1; 5  2). Find 2A - B.
 1. 2A = (2  8; -4  0).
 2. 2A - B = (2 - 3  8 - (-1); -4 - 5  0 - 2) = (-1  9; -9  -2).
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Equal matrices"
@@ -59,6 +60,120 @@ body = """
 
 Corresponding entries are equal: x + 1 = 5, so x = 4; y = -2.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Reading an entry"
+body = """
+A = (2  8; -5  3; -2  5). What is the entry a21 (row 2, column 1)?
+
+1. Go to row 2, then column 1.
+2. a21 = -5.
+
+Answer: -5
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Reading an entry"
+body = """
+A = (5  2  4; 5  4  3; 2  8  4). What is the entry a11 (row 1, column 1)?
+
+1. Go to row 1, then column 1.
+2. a11 = 5.
+
+Answer: 5
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Adding and subtracting matrices"
+body = """
+A = (8  3; -1  -1) and B = (9  6; 9  6). What is A - B?
+
+1. Subtract the entries in the same positions.
+2. A - B = (-1  -3; -10  -7).
+
+Answer: (-1  -3; -10  -7)
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Adding and subtracting matrices"
+body = """
+A = (4  6; 4  -3) and B = (0  3; -2  3). What is A - B?
+
+1. Subtract the entries in the same positions.
+2. A - B = (4  3; 6  -6).
+
+Answer: (4  3; 6  -6)
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Transpose"
+body = """
+What is the transpose of (6  -3  4; -4  3  7)?
+
+1. The rows of A become the columns of Aᵀ.
+2. Aᵀ = (6  -4; -3  3; 4  7).
+
+Answer: (6  -4; -3  3; 4  7)
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Transpose"
+body = """
+What is the transpose of (-1  0  7; -2  8  1)?
+
+1. The rows of A become the columns of Aᵀ.
+2. Aᵀ = (-1  -2; 0  8; 7  1).
+
+Answer: (-1  -2; 0  8; 7  1)
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Equal matrices"
+body = """
+(2x  -9; 11  y + 3) = (2  -9; 11  11). What is xy?
+
+1. Equal matrices have equal entries in the same positions.
+2. 2x = 2, so x = 1. y + 3 = 11, so y = 8.
+3. xy = 8.
+
+Answer: 8
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Equal matrices"
+body = """
+(2x  0; 8  y + 6) = (4  0; 8  1). What is x - y?
+
+1. Equal matrices have equal entries in the same positions.
+2. 2x = 4, so x = 2. y + 6 = 1, so y = -5.
+3. x - y = 7.
+
+Answer: 7
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "A = (5  7  -3; 2  7  9; 8  4  -4). What is the entry a11 (row 1, column 1)?"
+type = "short_answer"
+answer = "5"
+difficulty = 0.15
+generated = true
 
 [[concepts.questions]]
 prompt = "What is the order of a matrix with 3 rows and 2 columns?"
@@ -68,11 +183,43 @@ answer = "3 × 2"
 difficulty = 0.2
 
 [[concepts.questions]]
+prompt = "What is the order of a matrix with 5 rows and 4 columns?"
+type = "multiple_choice"
+options = ["4 × 5", "5 × 4", "20", "9"]
+answer = "5 × 4"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
 prompt = "A = (2  5; 1  3) and B = (4  -1; 0  6). What is A + B?"
 type = "multiple_choice"
 options = ["(6  4; 1  9)", "(6  6; 1  9)", "(-2  6; 1  -3)", "(8  -5; 0  18)"]
 answer = "(6  4; 1  9)"
 difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "What is the order of a matrix with 2 rows and 3 columns?"
+type = "multiple_choice"
+options = ["2 × 3", "6", "3 × 2", "5"]
+answer = "2 × 3"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "A = (4  8; -1  0) and B = (0  -3; 8  9). What is A - B?"
+type = "multiple_choice"
+options = ["(4  11; -9  -9)", "(0  -24; -8  0)", "(4  -9; 11  -9)", "(4  5; 7  9)"]
+answer = "(4  11; -9  -9)"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
+prompt = "A = (5  7; -1  0) and B = (-4  3; 9  -4). What is A - B?"
+type = "multiple_choice"
+options = ["(9  4; -10  4)", "(9  -10; 4  4)", "(-20  21; -9  0)", "(1  10; 8  -4)"]
+answer = "(9  4; -10  4)"
+difficulty = 0.44
+generated = true
 
 [[concepts.questions]]
 prompt = "What is the transpose of (1  2  3; 4  5  6)?"
@@ -86,6 +233,59 @@ prompt = "(2x  7; 1  3) = (10  7; 1  y + 1). What is x + y?"
 type = "short_answer"
 answer = "7"
 difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "A = (7  2; -2  5) and B = (0  4; 1  5). What is A + B?"
+type = "multiple_choice"
+options = ["(7  -2; -3  0)", "(0  8; -2  25)", "(7  -1; 6  10)", "(7  6; -1  10)"]
+answer = "(7  6; -1  10)"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the transpose of (5  1  9; 3  0  0)?"
+type = "multiple_choice"
+options = ["(3  0  0; 5  1  9)", "(5  1  9; 3  0  0)", "(5  3; 1  0; 9  0)", "(3  5; 0  1; 0  9)"]
+answer = "(5  3; 1  0; 9  0)"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the transpose of (3  0  4; 4  3  6)?"
+type = "multiple_choice"
+options = ["(3  4; 0  3; 4  6)", "(3  0  4; 4  3  6)", "(4  3  6; 3  0  4)", "(4  3; 3  0; 6  4)"]
+answer = "(3  4; 0  3; 4  6)"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the transpose of (3  3  -3; -3  3  -2)?"
+type = "multiple_choice"
+options = ["(-3  3; 3  3; -2  -3)", "(-3  3  -2; 3  3  -3)", "(3  -3; 3  3; -3  -2)", "(3  3  -3; -3  3  -2)"]
+answer = "(3  -3; 3  3; -3  -2)"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "(3x  -7; 7  y) = (6  -7; 7  7). What is x - y?"
+type = "short_answer"
+answer = "-5"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "(3x  6; -1  y) = (9  6; -1  -3). What is xy?"
+type = "short_answer"
+answer = "-9"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "(3x  -2; -5  y + 2) = (-12  -2; -5  2). What is xy?"
+type = "short_answer"
+answer = "0"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -125,6 +325,7 @@ Find (2  0; 1  3) × (1  4; 2  -1).
 2. Row 2: (1×1 + 3×2, 1×4 + 3×(-1)) = (7, 1).
 3. Answer: (2  8; 7  1).
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Can they be multiplied?"
@@ -134,6 +335,129 @@ A is 2 × 3 and B is 2 × 2. Which of AB and BA exists?
 1. AB: columns of A (3) ≠ rows of B (2). Not possible.
 2. BA: columns of B (2) = rows of A (2). BA exists and is 2 × 3.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Order of a product"
+body = """
+A is a 1 × 3 matrix and B is a 3 × 1 matrix. What is the order of AB?
+
+1. The inner numbers match (3 = 3), so AB exists.
+2. AB takes the outer numbers: 1 × 1.
+
+Answer: 1 × 1
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Order of a product"
+body = """
+A is a 4 × 4 matrix and B is a 4 × 1 matrix. What is the order of AB?
+
+1. The inner numbers match (4 = 4), so AB exists.
+2. AB takes the outer numbers: 4 × 1.
+
+Answer: 4 × 1
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Matrix times a column"
+body = """
+What is (2  -3; 2  4) × (7; -1)?
+
+1. Row 1: 2 × 7 + (-3) × (-1) = 17.
+2. Row 2: 2 × 7 + 4 × (-1) = 10.
+
+Answer: (17; 10)
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Matrix times a column"
+body = """
+What is (1  -3; 4  -2) × (1; 5)?
+
+1. Row 1: 1 × 1 + (-3) × 5 = -14.
+2. Row 2: 4 × 1 + (-2) × 5 = -6.
+
+Answer: (-14; -6)
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Multiplying two matrices"
+body = """
+What is (3  1; 7  -4) × (1  2; 5  -3)?
+
+1. Each entry is a row of the first matrix times a column of the second.
+2. Row 1: 8, 3. Row 2: -13, 26.
+3. The product is (8  3; -13  26).
+
+Answer: (8  3; -13  26)
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Multiplying two matrices"
+body = """
+What is (-3  4; -3  7) × (1  7; 3  6)?
+
+1. Each entry is a row of the first matrix times a column of the second.
+2. Row 1: 9, 3. Row 2: 18, 21.
+3. The product is (9  3; 18  21).
+
+Answer: (9  3; 18  21)
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Squaring a matrix"
+body = """
+A = (5  -4; 7  3). In A², what is the entry in row 1, column 1?
+
+1. A² = A × A.
+2. Row 1 of A times column 1 of A: 5 × 5 + (-4) × 7 = -3.
+
+Answer: -3
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Squaring a matrix"
+body = """
+A = (2  2; -3  -2). In A², what is the entry in row 2, column 1?
+
+1. A² = A × A.
+2. Row 2 of A times column 1 of A: -3 × 2 + (-2) × (-3) = 0.
+
+Answer: 0
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "A is a 4 × 1 matrix and B is a 1 × 2 matrix. What is the order of AB?"
+type = "multiple_choice"
+options = ["4 × 1", "1 × 1", "4 × 2", "2 × 4"]
+answer = "4 × 2"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "A is a 3 × 3 matrix and B is a 3 × 2 matrix. What is the order of AB?"
+type = "multiple_choice"
+options = ["AB is not defined", "3 × 2", "2 × 3", "3 × 3"]
+answer = "3 × 2"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "A is a 2 × 3 matrix and B is a 3 × 4 matrix. What is the order of AB?"
@@ -143,11 +467,51 @@ answer = "2 × 4"
 difficulty = 0.3
 
 [[concepts.questions]]
+prompt = "A is a 4 × 4 matrix and B is a 4 × 2 matrix. What is the order of AB?"
+type = "multiple_choice"
+options = ["4 × 2", "2 × 4", "4 × 4", "AB is not defined"]
+answer = "4 × 2"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "What is (-2  -4; 5  0) × (4; -1)?"
+type = "multiple_choice"
+options = ["(-4; 20)", "(-8; 0)", "(20; -4)", "(-13; -16)"]
+answer = "(-4; 20)"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
 prompt = "What is (2  1; 3  4) × (5; 6)?"
 type = "multiple_choice"
 options = ["(16; 39)", "(10  6; 15  24)", "(17; 38)", "(16  39)"]
 answer = "(16; 39)"
 difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "What is (2  7; 5  1) × (3; 4)?"
+type = "multiple_choice"
+options = ["(26; 25)", "(19; 34)", "(34; 19)", "(6; 4)"]
+answer = "(34; 19)"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
+prompt = "What is (5  0; 2  -3) × (7; -3)?"
+type = "multiple_choice"
+options = ["(35; 23)", "(29; 9)", "(35; 9)", "(23; 35)"]
+answer = "(35; 23)"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "What is (2  -2; 6  4) × (-2  1; 7  7)?"
+type = "multiple_choice"
+options = ["(-18  16; -12  34)", "(2  8; 56  14)", "(-18  -12; 16  34)", "(-4  -2; 42  28)"]
+answer = "(-18  -12; 16  34)"
+difficulty = 0.59
+generated = true
 
 [[concepts.questions]]
 prompt = "What is (1  2; 3  4) × (5  6; 7  8)?"
@@ -162,6 +526,43 @@ type = "short_answer"
 answer = "12"
 check = "2 * 1 + 5 * 2"
 difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "What is (2  2; 0  4) × (0  0; 2  -3)?"
+type = "multiple_choice"
+options = ["(0  0; 0  -12)", "(4  -6; 8  -12)", "(4  8; -6  -12)", "(0  0; 4  -8)"]
+answer = "(4  -6; 8  -12)"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "What is (3  -3; 5  1) × (-2  -4; 1  1)?"
+type = "multiple_choice"
+options = ["(-26  2; 8  -2)", "(-6  12; 5  1)", "(-9  -9; -15  -19)", "(-9  -15; -9  -19)"]
+answer = "(-9  -15; -9  -19)"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "A = (5  -4; 5  -2). In A², what is the entry in row 2, column 2?"
+type = "short_answer"
+answer = "-16"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "A = (2  2; -3  3). In A², what is the entry in row 1, column 2?"
+type = "short_answer"
+answer = "10"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "A = (-1  -2; -4  7). In A², what is the entry in row 1, column 1?"
+type = "short_answer"
+answer = "9"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -197,6 +598,7 @@ Find the inverse of A = (4  3; 1  1).
 2. A⁻¹ = (1  -3; -1  4).
 3. Check: (4  3; 1  1)(1  -3; -1  4) = (4 - 3  -12 + 12; 1 - 1  -3 + 4) = I.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "A 3 × 3 determinant"
@@ -205,6 +607,129 @@ Find |1  2  0; 3  1  2; 0  1  4|.
 
 1(1×4 - 2×1) - 2(3×4 - 2×0) + 0 = 1(2) - 2(12) = 2 - 24 = -22.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Determinant of a 2 × 2 matrix"
+body = """
+What is the determinant of (11  -6; -4  -1)?
+
+1. For (a  b; c  d), the determinant is ad - bc.
+2. 11 × (-1) - (-6) × (-4) = -35.
+
+Answer: -35
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Determinant of a 2 × 2 matrix"
+body = """
+What is the determinant of (12  -1; 3  1)?
+
+1. For (a  b; c  d), the determinant is ad - bc.
+2. 12 × 1 - (-1) × 3 = 15.
+
+Answer: 15
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Singular matrices"
+body = """
+For what value of x is (x  12; -5  4) singular?
+
+1. A singular matrix has determinant 0.
+2. 4x - 12 × (-5) = 0, so 4x = -60 and x = -15.
+
+Answer: -15
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Singular matrices"
+body = """
+For what value of x is (x  9; 3  3) singular?
+
+1. A singular matrix has determinant 0.
+2. 3x - 9 × 3 = 0, so 3x = 27 and x = 9.
+
+Answer: 9
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Inverse of a 2 × 2 matrix"
+body = """
+What is the inverse of (-4  1; 5  -1)?
+
+1. Determinant = -4 × (-1) - 1 × 5 = -1.
+2. Swap the leading diagonal, change the signs of the other two, then divide by the determinant.
+3. Inverse = (1  1; 5  4).
+
+Answer: (1  1; 5  4)
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Inverse of a 2 × 2 matrix"
+body = """
+What is the inverse of (-3  8; -1  3)?
+
+1. Determinant = -3 × 3 - 8 × (-1) = -1.
+2. Swap the leading diagonal, change the signs of the other two, then divide by the determinant.
+3. Inverse = (-3  8; -1  3).
+
+Answer: (-3  8; -1  3)
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Determinant of a 3 × 3 matrix"
+body = """
+Find the determinant of (0  -3  4; 0  2  3; 2  3  -3).
+
+1. Expand along the first row: a(ei - fh) - b(di - fg) + c(dh - eg).
+2. = 0 × (-15) - (-3) × (-6) + 4 × (-4)
+3. = 0 - 18 + (-16) = -34.
+
+Answer: -34
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Determinant of a 3 × 3 matrix"
+body = """
+Find the determinant of (4  -3  -1; -3  2  -1; 1  -2  -1).
+
+1. Expand along the first row: a(ei - fh) - b(di - fg) + c(dh - eg).
+2. = 4 × (-4) - (-3) × 4 + (-1) × 4
+3. = -16 - (-12) + (-4) = -8.
+
+Answer: -8
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the determinant of (11  0; 2  7)?"
+type = "short_answer"
+answer = "77"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the determinant of (10  0; 1  0)?"
+type = "short_answer"
+answer = "0"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "What is the determinant of (5  2; 3  4)?"
@@ -214,10 +739,46 @@ check = "5 * 4 - 2 * 3"
 difficulty = 0.3
 
 [[concepts.questions]]
+prompt = "What is the determinant of (10  -4; -4  -3)?"
+type = "short_answer"
+answer = "-46"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "For what value of x is (x  6; -4  -1) singular?"
+type = "short_answer"
+answer = "24"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
+prompt = "For what value of x is (x  -7; 4  2) singular?"
+type = "short_answer"
+answer = "-14"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
 prompt = "For what value of x is (x  4; 3  6) singular?"
 type = "short_answer"
 answer = "2"
 difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "For what value of x is (x  9; 10  6) singular?"
+type = "short_answer"
+answer = "15"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the inverse of (0  1; -1  7)?"
+type = "multiple_choice"
+options = ["(7  1; -1  0)", "(7  -1; 1  0)", "(-7  1; -1  0)", "(0  -1; 1  7)"]
+answer = "(7  -1; 1  0)"
+difficulty = 0.59
+generated = true
 
 [[concepts.questions]]
 prompt = "What is the inverse of (3  5; 1  2)?"
@@ -227,11 +788,48 @@ answer = "(2  -5; -1  3)"
 difficulty = 0.6
 
 [[concepts.questions]]
+prompt = "What is the inverse of (-3  4; -4  5)?"
+type = "multiple_choice"
+options = ["(5  4; -4  -3)", "(-5  4; -4  3)", "(-3  -4; 4  5)", "(5  -4; 4  -3)"]
+answer = "(5  -4; 4  -3)"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
 prompt = "Find the determinant of (2  0  1; 1  3  0; 0  1  2)."
 type = "short_answer"
 answer = "13"
 check = "2 * (3 * 2 - 0 * 1) - 0 * (1 * 2 - 0 * 0) + 1 * (1 * 1 - 3 * 0)"
 difficulty = 0.7
+
+[[concepts.questions]]
+prompt = "What is the inverse of (1  6; 0  -1)?"
+type = "multiple_choice"
+options = ["(-1  -6; 0  1)", "(1  -6; 0  -1)", "(-1  6; 0  1)", "(1  6; 0  -1)"]
+answer = "(1  6; 0  -1)"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the determinant of (2  0  -2; -2  2  -1; 3  -2  4)."
+type = "short_answer"
+answer = "16"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the determinant of (0  1  5; 4  4  0; 4  0  2)."
+type = "short_answer"
+answer = "-88"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the determinant of (0  -2  1; 0  1  1; 5  1  1)."
+type = "short_answer"
+answer = "-15"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -272,6 +870,7 @@ Solve 3x - y = 5 and x + 2y = 4.
 2. Dₓ = |5  -1; 4  2| = 10 + 4 = 14, so x = 2.
 3. Dᵧ = |3  5; 1  4| = 12 - 5 = 7, so y = 1.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Writing the matrix equation"
@@ -280,6 +879,131 @@ Write 5x - 2y = 1 and 3x + 4y = 11 as a matrix equation.
 
 (5  -2; 3  4)(x; y) = (1; 11).
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Writing a matrix equation"
+body = """
+Which matrix equation represents 6x + 2y = 36 and 6x - 3y = 21?
+
+1. Coefficients of x and y form the rows of the matrix.
+2. (6  2; 6  -3)(x; y) = (36; 21)
+
+Answer: (6  2; 6  -3)(x; y) = (36; 21)
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Writing a matrix equation"
+body = """
+Which matrix equation represents 5x + 6y = 19 and 4x - 4y = 24?
+
+1. Coefficients of x and y form the rows of the matrix.
+2. (5  6; 4  -4)(x; y) = (19; 24)
+
+Answer: (5  6; 4  -4)(x; y) = (19; 24)
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "The coefficient determinant"
+body = """
+For -5x + 2y = 14 and 3x + 2y = 14, what is the determinant D of the coefficient matrix?
+
+1. The coefficient matrix is (-5  2; 3  2).
+2. D = -5 × 2 - 2 × 3 = -16.
+
+Answer: -16
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "The coefficient determinant"
+body = """
+For -2x + 6y = -6 and 5x + 4y = 34, what is the determinant D of the coefficient matrix?
+
+1. The coefficient matrix is (-2  6; 5  4).
+2. D = -2 × 4 - 6 × 5 = -38.
+
+Answer: -38
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Solving with the inverse matrix"
+body = """
+Use matrices to solve 5x - 4y = 36 and 2x - 5y = 11. What is y?
+
+1. D = 5 × (-5) - (-4) × 2 = -17.
+2. (x; y) = (1/(-17)) (-5  4; -2  5)(36; 11) = (1/(-17))(-136; -17).
+3. So x = 8 and y = 1.
+
+Answer: 1
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Solving with the inverse matrix"
+body = """
+Use matrices to solve -5x - y = -42 and -x + y = 0. What is x?
+
+1. D = -5 × 1 - (-1) × (-1) = -6.
+2. (x; y) = (1/(-6)) (1  1; 1  -5)(-42; 0) = (1/(-6))(-42; -42).
+3. So x = 7 and y = 7.
+
+Answer: 7
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Cramer's rule"
+body = """
+Use Cramer's rule to solve -5x - 4y = -10 and -4x + 3y = -8. What is x?
+
+1. D = -5 × 3 - (-4) × (-4) = -31.
+2. Dx = det(-10  -4; -8  3) = -62; Dy = det(-5  -10; -4  -8) = 0.
+3. x = Dx ÷ D = -62 ÷ (-31) = 2.
+
+Answer: 2
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Cramer's rule"
+body = """
+Use Cramer's rule to solve 3x - 2y = -11 and 2x - y = -7. What is x?
+
+1. D = 3 × (-1) - (-2) × 2 = 1.
+2. Dx = det(-11  -2; -7  -1) = -3; Dy = det(3  -11; 2  -7) = 1.
+3. x = Dx ÷ D = -3 ÷ 1 = -3.
+
+Answer: -3
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "Which matrix equation represents -5x + 5y = -10 and 6x - 4y = 22?"
+type = "multiple_choice"
+options = ["(-5  6; 5  -4)(x; y) = (-10; 22)", "(5  -5; -4  6)(x; y) = (-10; 22)", "(-5  5; 6  -4)(x; y) = (-10; 22)", "(-5  5; 6  -4)(x; y) = (22; -10)"]
+answer = "(-5  5; 6  -4)(x; y) = (-10; 22)"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "Which matrix equation represents 4x - 4y = -4 and -3x - 4y = -53?"
+type = "multiple_choice"
+options = ["(4  -4; -3  -4)(x; y) = (-4; -53)", "(4  -3; -4  -4)(x; y) = (-4; -53)", "(-4  4; -4  -3)(x; y) = (-4; -53)", "(4  -4; -3  -4)(x; y) = (-53; -4)"]
+answer = "(4  -4; -3  -4)(x; y) = (-4; -53)"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "Which matrix equation represents x + 3y = 7 and 2x - y = 0?"
@@ -289,11 +1013,33 @@ answer = "(1  3; 2  -1)(x; y) = (7; 0)"
 difficulty = 0.3
 
 [[concepts.questions]]
+prompt = "Which matrix equation represents 5x + 6y = 57 and 6x + 3y = 39?"
+type = "multiple_choice"
+options = ["(6  5; 3  6)(x; y) = (57; 39)", "(5  6; 6  3)(x; y) = (57; 39)", "(5  6; 6  3)(x; y) = (39; 57)", "(5  6; 6  3)(x; y) = (-57; -39)"]
+answer = "(5  6; 6  3)(x; y) = (57; 39)"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "For -3x - 2y = -4 and -x - 4y = -8, what is the determinant D of the coefficient matrix?"
+type = "short_answer"
+answer = "10"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
 prompt = "For 2x + y = 7 and x - y = 2, what is the determinant D of the coefficient matrix?"
 type = "short_answer"
 answer = "-3"
 check = "2 * (-1) - 1 * 1"
 difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "For 2x + 6y = -8 and 5x - 2y = -20, what is the determinant D of the coefficient matrix?"
+type = "short_answer"
+answer = "-34"
+difficulty = 0.44
+generated = true
 
 [[concepts.questions]]
 prompt = "Use matrices to solve 2x + y = 7 and x - y = 2. What is x?"
@@ -302,8 +1048,57 @@ answer = "3"
 difficulty = 0.5
 
 [[concepts.questions]]
+prompt = "For -4x + 4y = 52 and -4x - 3y = -4, what is the determinant D of the coefficient matrix?"
+type = "short_answer"
+answer = "28"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Use matrices to solve 2x - 5y = -40 and -x + 2y = 16. What is x?"
+type = "short_answer"
+answer = "0"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
 prompt = "Use Cramer's rule to solve 4x + 3y = 10 and 2x + y = 4. What is y?"
 type = "short_answer"
 answer = "2"
 check = "(4 * 4 - 10 * 2) / (4 * 1 - 3 * 2)"
 difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "Use matrices to solve 6x + 4y = 20 and -x + 3y = 15. What is y?"
+type = "short_answer"
+answer = "5"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "Use matrices to solve 2x - 5y = 15 and -2x - y = -9. What is x?"
+type = "short_answer"
+answer = "5"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "Use Cramer's rule to solve 2x + 3y = 10 and x - 4y = 5. What is y?"
+type = "short_answer"
+answer = "0"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "Use Cramer's rule to solve -4x + 5y = -9 and 5x + y = 4. What is x?"
+type = "short_answer"
+answer = "1"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "Use Cramer's rule to solve -2x + 2y = -10 and -3x - 3y = -9. What is x?"
+type = "short_answer"
+answer = "4"
+difficulty = 0.95
+generated = true
