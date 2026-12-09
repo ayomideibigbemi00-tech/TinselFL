@@ -26,6 +26,16 @@ describe("unwrapParagraph", () => {
     );
   });
 
+  it("joins a wrapped list item but keeps an indented line it introduces", () => {
+    expect(
+      unwrapParagraph(
+        "- Choose classes that do not overlap. Equal widths are\n  easiest.\n- The class mark is halfway between its ends:\n  for 10–19 it is 14.5.",
+      ),
+    ).toBe(
+      "- Choose classes that do not overlap. Equal widths are easiest.\n- The class mark is halfway between its ends:\n  for 10–19 it is 14.5.",
+    );
+  });
+
   it("keeps a short line that ends a sentence", () => {
     const text = "Multiplying. Factorise, cancel, then multiply.\nDividing. Multiply by the reciprocal.";
     expect(unwrapParagraph(text)).toBe(text);

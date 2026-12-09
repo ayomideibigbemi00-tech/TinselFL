@@ -12,7 +12,17 @@ const STARTS_OWN_LINE = /^(\s|[-*•] |\d+[.)] |[a-z][.)] )/;
 // broken on purpose (e.g. "Answer: 5." followed by "Check: ...").
 const SHORT_LINE = 60;
 
+// A list item's wrapped text is indented by up to three spaces; formulas use
+// four or more.
+const LIST_CONTINUATION = /^ {1,3}\S/;
+
 function keepBreakAfter(line: string, next: string): boolean {
+  // "- Equal widths are\n  easiest." is one wrapped list item: join it, unless
+  // the line before ends with ":" and so introduces the indented line.
+  if (LIST_CONTINUATION.test(next) && !/:\s*$/.test(line)) {
+    return false;
+  }
+
   if (STARTS_OWN_LINE.test(next) || /^\s/.test(line)) {
     return true;
   }
