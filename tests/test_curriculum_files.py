@@ -497,3 +497,22 @@ def test_bundled_long_numeric_answers_say_how_to_write_them(directory: Path) -> 
 
         if re.fullmatch(r"-?\d{1,3}(,\d{3})+", answer):
             assert "with commas" in question.prompt, question.question_id
+
+
+def test_a_check_that_divides_by_zero_is_reported() -> None:
+    with pytest.raises(CurriculumFileError, match="divides by zero"):
+        evaluate_expression("1 / (2 - 2)")
+
+
+def test_an_answer_with_a_zero_denominator_is_not_a_number() -> None:
+    assert parse_number("3/0") is None
+
+
+@pytest.mark.parametrize("name", ["../one", "..", "a/b"])
+def test_requires_names_only_sibling_bundles(tmp_path: Path, name: str) -> None:
+    bundle = write_bundle(
+        tmp_path / "two", "two", "maths_2", concept_block("b"), requires=(name,)
+    )
+
+    with pytest.raises(CurriculumFileError, match="bundle directory names"):
+        load_curriculum(bundle)

@@ -183,7 +183,12 @@ def _read_bundle(directory: Path) -> _Bundle:
     requires = root["curriculum"].get("requires", [])
 
     if not isinstance(requires, list) or not all(
-        isinstance(item, str) and item.strip() for item in requires
+        isinstance(item, str)
+        and item.strip()
+        and item not in (".", "..")
+        and "/" not in item
+        and "\\" not in item
+        for item in requires
     ):
         raise CurriculumFileError(
             f"{directory.name}/{CURRICULUM_FILE}: requires must be a list of "
@@ -446,7 +451,12 @@ def evaluate_expression(expression: str) -> Fraction:
             return -walk(node.operand)
 
         if isinstance(node, ast.BinOp) and type(node.op) in _BINARY:
-            return _BINARY[type(node.op)](walk(node.left), walk(node.right))
+            try:
+                return _BINARY[type(node.op)](walk(node.left), walk(node.right))
+            except ZeroDivisionError as exc:
+                raise CurriculumFileError(
+                    f"Check {expression!r} divides by zero"
+                ) from exc
 
         if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Pow):
             exponent = walk(node.right)
@@ -480,7 +490,10 @@ def parse_number(answer: str) -> Fraction | None:
         return -value if sign else value
 
     if _FRACTION.match(text) or _DECIMAL.match(text):
-        return Fraction(text)
+        try:
+            return Fraction(text)
+        except ZeroDivisionError:
+            return None
 
     return None
 
