@@ -1,0 +1,309 @@
+[topic]
+id = "jss1_approximation"
+name = "Estimation and approximation"
+subject = "jss1_mathematics"
+description = "Rounding, decimal places, significant figures and estimating answers."
+alignment = "JSS1 · Basic Operations · Estimation and approximation"
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss1_rounding"
+name = "Rounding whole numbers"
+description = "Round whole numbers to the nearest ten, hundred, thousand and beyond."
+prerequisites = ["jss1_large_numbers"]
+
+[[concepts.lessons]]
+title = "Which way to round"
+body = """
+Rounding replaces a number with a simpler one that is close to it.
+
+To round to a place (nearest ten, hundred, thousand, ...):
+
+1. Find the digit in that place.
+2. Look at the digit just to its right.
+3. If that digit is 5 or more, add 1 to the place digit (round up). If it is 4
+   or less, leave the place digit as it is (round down).
+4. Replace every digit to the right of the place with 0.
+
+So 3,467 rounded to the nearest hundred is 3,500, because the digit after the
+hundreds is 6. Rounded to the nearest thousand it is 3,000, because the digit
+after the thousands is 4.
+"""
+
+[[concepts.examples]]
+title = "Rounding to the nearest thousand"
+body = """
+Round 58,512 to the nearest thousand.
+
+1. The thousands digit is 8 (in 58,512).
+2. The next digit to the right is 5, so round up: 8 becomes 9.
+3. Replace the digits after it with zeros.
+
+Answer: 59,000.
+"""
+
+[[concepts.examples]]
+title = "Rounding with a carry"
+body = """
+Round 7,962 to the nearest hundred.
+
+1. The hundreds digit is 9.
+2. The next digit is 6, so round up. 9 + 1 = 10, so the hundreds become 0 and
+   1 carries into the thousands: 7 becomes 8.
+
+Answer: 8,000.
+"""
+
+[[concepts.questions]]
+prompt = "Round 4,738 to the nearest hundred. Write the number without commas."
+type = "short_answer"
+answer = "4700"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Round 96,503 to the nearest thousand. Write the number without commas."
+type = "short_answer"
+answer = "97000"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "A stadium holds 24,950 people. What is this to the nearest thousand?"
+type = "multiple_choice"
+options = ["24,000", "24,900", "25,000", "30,000"]
+answer = "25,000"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "True or false: 3,995 rounded to the nearest ten is 4,000."
+type = "true_false"
+answer = "True"
+difficulty = 0.6
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss1_decimal_places_significant_figures"
+name = "Decimal places and significant figures"
+description = "Round numbers to a given number of decimal places or significant figures."
+prerequisites = ["jss1_rounding", "jss1_fractions_decimals_percentages"]
+
+[[concepts.lessons]]
+title = "Counting the digits that matter"
+body = """
+Decimal places (d.p.) count digits after the decimal point. To round 3.14159 to
+2 d.p., keep two digits after the point and look at the third: it is 1, so round
+down. The answer is 3.14.
+
+Significant figures (s.f.) count digits from the first non-zero digit, wherever
+the decimal point is.
+
+- In 4,083 the first significant figure is 4. To 2 s.f. it is 4,100.
+- In 0.006271 the first significant figure is 6 (zeros at the front do not
+  count). To 2 s.f. it is 0.0063.
+
+The rule for the last digit is the same as before: look at the next digit, and
+round up if it is 5 or more. When rounding a whole number to significant
+figures, fill the places you drop with zeros so the size stays the same.
+"""
+
+[[concepts.examples]]
+title = "Decimal places"
+body = """
+Round 12.4867 to 2 decimal places.
+
+1. Keep two digits after the point: 12.48|67.
+2. The next digit is 6, so round up: 12.49.
+
+Answer: 12.49.
+"""
+
+[[concepts.examples]]
+title = "Significant figures"
+body = """
+Round 0.04052 to 3 significant figures.
+
+1. The first significant figure is 4 (ignore the leading zeros).
+2. Three significant figures: 4, 0, 5. The next digit is 2, so round down.
+
+Answer: 0.0405.
+"""
+
+[[concepts.questions]]
+prompt = "Round 7.3862 to 1 decimal place."
+type = "short_answer"
+answer = "7.4"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Round 2.0549 to 2 decimal places."
+type = "short_answer"
+answer = "2.05"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "What is 36,847 to 2 significant figures?"
+type = "multiple_choice"
+options = ["36", "37", "36,000", "37,000"]
+answer = "37,000"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Round 0.003496 to 2 significant figures."
+type = "short_answer"
+answer = "0.0035"
+difficulty = 0.7
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss1_estimation"
+name = "Estimating answers"
+description = "Round numbers before calculating to estimate and check an answer."
+prerequisites = ["jss1_rounding"]
+
+[[concepts.lessons]]
+title = "A quick answer to check a slow one"
+body = """
+An estimate is a quick, rough answer. It tells you whether an exact answer is
+sensible before you trust it.
+
+To estimate a calculation, round each number to 1 significant figure, then work
+with the rounded numbers in your head.
+
+    398 × 21 is about 400 × 20 = 8,000.
+
+If your exact answer is 835.8 or 83,580, the estimate shows at once that you
+have made a mistake: the true answer is 8,358.
+
+Estimating is also useful in the market. If you buy 3 items at ₦1,950 each, you
+expect to pay about 3 × ₦2,000 = ₦6,000.
+"""
+
+[[concepts.examples]]
+title = "Estimating a product"
+body = """
+Estimate 62 × 48.
+
+1. Round each number to 1 significant figure: 62 -> 60 and 48 -> 50.
+2. 60 × 50 = 3,000.
+
+Answer: about 3,000. (The exact answer is 2,976.)
+"""
+
+[[concepts.examples]]
+title = "Estimating a division"
+body = """
+Estimate 8,190 ÷ 39.
+
+1. Round: 8,190 -> 8,000 and 39 -> 40.
+2. 8,000 ÷ 40 = 200.
+
+Answer: about 200. (The exact answer is 210.)
+"""
+
+[[concepts.questions]]
+prompt = "Using 1 significant figure for each number, estimate 712 × 29. Write the number without commas."
+type = "short_answer"
+answer = "21000"
+check = "700 * 30"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Which is the best estimate of 5,980 ÷ 31?"
+type = "multiple_choice"
+options = ["20", "200", "2,000", "180,000"]
+answer = "200"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "A trader sells 19 bags of rice at ₦48,500 each. Rounding each number to 1 significant figure, roughly how much does she receive? Give the naira amount without commas."
+type = "short_answer"
+answer = "1000000"
+check = "20 * 50000"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "True or false: an estimate shows that 49 × 51 = 24,990 must be wrong."
+type = "true_false"
+answer = "True"
+difficulty = 0.5
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss1_estimating_measurements"
+name = "Estimating measurements"
+description = "Estimate lengths, distances, mass, capacity and time using familiar benchmarks."
+prerequisites = []
+
+[[concepts.lessons]]
+title = "Using things you already know"
+body = """
+You often need a sensible estimate of a measurement before you can measure it,
+or when no measuring tool is at hand. The trick is to compare with a benchmark:
+something whose size you already know.
+
+Useful benchmarks:
+
+- Length: a fingernail is about 1 cm wide. An adult's stride is about 1 m. A
+  classroom door is about 2 m high.
+- Distance: walking 1 km takes about 12 to 15 minutes.
+- Mass: a sachet of pure water is about 0.5 kg. A bag of cement is 50 kg.
+- Capacity: a small bottle of soft drink holds about 0.35 litre. A bucket holds
+  about 10 litres.
+- Time: you breathe about 15 times in a minute.
+
+Choose a sensible unit as well as a number. A pencil is measured in cm, a road
+in km, a mango in g, and a drum of water in litres.
+"""
+
+[[concepts.examples]]
+title = "Estimating a length"
+body = """
+Estimate the length of a classroom that takes 9 normal adult strides to cross.
+
+1. An adult stride is about 1 m.
+2. 9 strides × about 1 m = about 9 m.
+
+Answer: about 9 m.
+"""
+
+[[concepts.examples]]
+title = "Estimating a mass"
+body = """
+A shopkeeper stacks 20 sachets of water. Roughly how heavy is the stack?
+
+1. One sachet is about 0.5 kg.
+2. 20 × 0.5 kg = 10 kg.
+
+Answer: about 10 kg.
+"""
+
+[[concepts.questions]]
+prompt = "Which is the best estimate of the height of a classroom door?"
+type = "multiple_choice"
+options = ["20 cm", "2 m", "20 m", "2 km"]
+answer = "2 m"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "Which unit is most sensible for the mass of a mango?"
+type = "multiple_choice"
+options = ["grams", "kilograms", "tonnes", "litres"]
+answer = "grams"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Which is the best estimate of how much water a bucket holds?"
+type = "multiple_choice"
+options = ["10 ml", "100 ml", "10 litres", "1,000 litres"]
+answer = "10 litres"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Walking 1 km takes about 15 minutes. Roughly how many minutes would a 3 km walk to school take?"
+type = "short_answer"
+answer = "45"
+check = "3 * 15"
+difficulty = 0.4

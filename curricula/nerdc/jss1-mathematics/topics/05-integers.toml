@@ -1,0 +1,159 @@
+[topic]
+id = "jss1_integers"
+name = "Integers and the number line"
+subject = "jss1_mathematics"
+description = "Positive and negative whole numbers, and adding and subtracting them."
+alignment = "JSS1 · Basic Operations · Addition and subtraction of integers"
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss1_number_line"
+name = "Integers on the number line"
+description = "Place positive and negative whole numbers on a number line and order them."
+prerequisites = []
+
+[[concepts.lessons]]
+title = "Numbers below zero"
+body = """
+Integers are the whole numbers together with their negatives:
+..., -3, -2, -1, 0, 1, 2, 3, ...
+
+On a number line, zero sits in the middle. Positive numbers go to the right and
+negative numbers go to the left. A number is always greater than every number
+to its left. So -2 is greater than -5, even though 5 is greater than 2.
+
+Negative numbers describe amounts below a starting level: the temperature inside a freezer,
+-18 °C, a debt of ₦500 written as -500, or a depth of
+30 m below sea level written as -30 m.
+"""
+
+[[concepts.examples]]
+title = "Comparing negatives"
+body = """
+Which is greater, -7 or -3?
+
+1. On the number line, -3 is to the right of -7.
+2. The number further right is the greater one.
+
+Answer: -3 is greater. We write -3 > -7.
+"""
+
+[[concepts.examples]]
+title = "Putting integers in order"
+body = """
+Arrange 4, -6, 0, -1 and 2 from smallest to largest.
+
+1. The negatives come first, with the one furthest from zero first: -6, then -1.
+2. Then zero, then the positives in order: 2, 4.
+
+Answer: -6, -1, 0, 2, 4.
+"""
+
+[[concepts.questions]]
+prompt = "True or false: -8 is greater than -2."
+type = "true_false"
+answer = "False"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Which is the smallest number?"
+type = "multiple_choice"
+options = ["-9", "-4", "0", "3"]
+answer = "-9"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "Which list is in order from smallest to largest?"
+type = "multiple_choice"
+options = [
+    "-1, -5, 0, 3",
+    "-5, -1, 0, 3",
+    "0, -1, -5, 3",
+    "-5, 0, -1, 3",
+]
+answer = "-5, -1, 0, 3"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "The temperature in a cold room is 6 degrees below zero. Write it as an integer."
+type = "short_answer"
+answer = "-6"
+difficulty = 0.3
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss1_add_subtract_integers"
+name = "Adding and subtracting integers"
+description = "Add and subtract positive and negative numbers."
+prerequisites = ["jss1_number_line"]
+
+[[concepts.lessons]]
+title = "Moving along the number line"
+body = """
+Think of a number line. Start at the first number.
+
+- Adding a positive number moves you right. Adding a negative number moves you
+  left: 5 + (-3) = 5 - 3 = 2.
+- Subtracting a positive number moves you left. Subtracting a negative number
+  moves you right: 5 - (-3) = 5 + 3 = 8.
+
+Two rules to remember:
+- Adding a negative is the same as subtracting: a + (-b) = a - b.
+- Subtracting a negative is the same as adding: a - (-b) = a + b.
+
+When both numbers are negative and you add them, the answer is further below
+zero: -4 + (-6) = -10.
+"""
+
+[[concepts.examples]]
+title = "Subtracting a negative"
+body = """
+Work out -2 - (-9).
+
+1. Subtracting a negative is the same as adding: -2 - (-9) = -2 + 9.
+2. Start at -2 and move 9 to the right: -1, 0, 1, ..., 7.
+
+Answer: 7.
+"""
+
+[[concepts.examples]]
+title = "A temperature change"
+body = """
+At 6 a.m. the temperature was -3 °C. By noon it had risen by 11 °C. What was the
+temperature at noon?
+
+1. A rise means adding: -3 + 11.
+2. From -3, move 3 to reach 0, then 8 more to reach 8.
+
+Answer: 8 °C.
+"""
+
+[[concepts.questions]]
+prompt = "What is -7 + 4?"
+type = "short_answer"
+answer = "-3"
+check = "-7 + 4"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "What is 6 - (-5)?"
+type = "short_answer"
+answer = "11"
+check = "6 - (-5)"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "What is -8 - 7?"
+type = "short_answer"
+answer = "-15"
+check = "-8 - 7"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "A diver is 12 m below sea level (-12 m). She swims up 5 m, then down 9 m. What is her new position, in metres?"
+type = "short_answer"
+answer = "-16"
+check = "-12 + 5 - 9"
+difficulty = 0.6

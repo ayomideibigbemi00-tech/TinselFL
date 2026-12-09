@@ -9,6 +9,11 @@ Run from the repository root::
 
     python -m tinsel_edu.seed
     python -m tinsel_edu.seed --institution school_001
+    python -m tinsel_edu.seed --institution tinsel_independent \
+        --curriculum curricula/nerdc/jss1-mathematics
+
+``--curriculum`` loads a curriculum from TOML data files instead of the built-in
+demo; see ``curricula/README.md``.
 """
 
 import argparse
@@ -541,7 +546,16 @@ def main(argv: list[str] | None = None) -> int:
     """Command-line entry point."""
 
     parser = argparse.ArgumentParser(
-        description="Seed an empty institution database with the demo curriculum.",
+        description=(
+            "Seed an empty institution database with the demo curriculum, or "
+            "with a curriculum directory of TOML files."
+        ),
+    )
+    parser.add_argument(
+        "--curriculum",
+        type=Path,
+        default=None,
+        help="curriculum directory (holding curriculum.toml and topics/)",
     )
     parser.add_argument("--institution", default="tinsel_demo")
     parser.add_argument(
@@ -554,7 +568,14 @@ def main(argv: list[str] | None = None) -> int:
     database = Database(args.institution, args.database_directory)
 
     try:
-        summary = seed_institution(database)
+        curriculum = None
+
+        if args.curriculum is not None:
+            from .curriculum_files import load_curriculum
+
+            curriculum = load_curriculum(args.curriculum).curriculum
+
+        summary = seed_institution(database, curriculum)
     except ValueError as exc:
         parser.exit(1, f"error: {exc}\n")
 

@@ -1,0 +1,310 @@
+[topic]
+id = "jss1_plane_shapes"
+name = "Perimeter and area of plane shapes"
+subject = "jss1_mathematics"
+description = "Measuring around and inside flat shapes."
+alignment = "JSS1 · Mensuration and Geometry · Plane shapes"
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss1_perimeter"
+name = "Perimeter"
+description = "Find the distance around squares, rectangles, triangles and other straight-sided shapes."
+prerequisites = []
+
+[[concepts.lessons]]
+title = "The distance around"
+body = """
+The perimeter of a shape is the total length of its boundary. For any shape with
+straight sides, add the lengths of all the sides. Make sure every length is in
+the same unit first.
+
+For common shapes there are short cuts:
+
+- Square with side s: perimeter = 4s.
+- Rectangle with length l and width w: perimeter = 2l + 2w = 2(l + w).
+- Triangle with sides a, b and c: perimeter = a + b + c.
+
+Perimeter is a length, so it is measured in mm, cm, m or km.
+"""
+
+[[concepts.examples]]
+title = "Fencing a garden"
+body = """
+A rectangular garden is 14 m long and 9 m wide. How much fencing goes all the
+way round it?
+
+1. Perimeter = 2(l + w) = 2(14 + 9).
+2. = 2 × 23 = 46.
+
+Answer: 46 m of fencing.
+"""
+
+[[concepts.examples]]
+title = "Mixed units"
+body = """
+A triangle has sides 45 cm, 60 cm and 0.8 m. Find its perimeter in cm.
+
+1. Change 0.8 m to cm: 0.8 × 100 = 80 cm.
+2. Add: 45 + 60 + 80 = 185.
+
+Answer: 185 cm.
+"""
+
+[[concepts.questions]]
+prompt = "What is the perimeter of a square of side 7 cm? Give the number of cm only."
+type = "short_answer"
+answer = "28"
+check = "4 * 7"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "A rectangle is 12 m long and 5 m wide. What is its perimeter in metres?"
+type = "short_answer"
+answer = "34"
+check = "2 * (12 + 5)"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "A square plot has a perimeter of 96 m. How long is each side, in metres?"
+type = "short_answer"
+answer = "24"
+check = "96 / 4"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "A rectangle has perimeter 50 cm and length 16 cm. What is its width in cm?"
+type = "short_answer"
+answer = "9"
+check = "50 / 2 - 16"
+difficulty = 0.6
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss1_area_rectangles"
+name = "Area of squares and rectangles"
+description = "Find the area of squares and rectangles, and of shapes made from them."
+prerequisites = []
+
+[[concepts.lessons]]
+title = "Counting squares quickly"
+body = """
+Area is the amount of flat surface a shape covers. It is measured in square
+units: cm², m², km² and so on. 1 cm² is the area of a square 1 cm by 1 cm.
+
+A rectangle that is 5 cm long and 3 cm wide holds 3 rows of 5 one-centimetre
+squares, which is 15 cm². So:
+
+- Area of a rectangle = length × width.
+- Area of a square = side × side = s².
+
+For an L-shape or another shape built from rectangles, split it into
+rectangles, find each area, and add them. Or find the area of a big rectangle
+and subtract the part that is missing.
+"""
+
+[[concepts.examples]]
+title = "Tiling a floor"
+body = """
+A classroom floor is 8 m long and 6 m wide. How many square metres of tiles are
+needed to cover it?
+
+1. Area = length × width = 8 × 6.
+2. = 48.
+
+Answer: 48 m².
+"""
+
+[[concepts.examples]]
+title = "A path around a lawn"
+body = """
+A rectangular compound is 20 m by 15 m. A lawn 16 m by 11 m sits inside it, and
+the rest is a paved path. What is the area of the path?
+
+1. Area of the compound: 20 × 15 = 300 m².
+2. Area of the lawn: 16 × 11 = 176 m².
+3. Path = 300 - 176 = 124 m².
+
+Answer: 124 m².
+"""
+
+[[concepts.questions]]
+prompt = "What is the area of a rectangle 9 cm long and 4 cm wide? Give the number of cm² only."
+type = "short_answer"
+answer = "36"
+check = "9 * 4"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "A square has an area of 81 m². How long is one side, in metres?"
+type = "short_answer"
+answer = "9"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "A rectangular wall is 5 m long and 3 m high. One tin of paint covers 6 m². How many whole tins are needed?"
+type = "multiple_choice"
+options = ["2", "3", "15", "16"]
+answer = "3"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "An L-shaped room is made of two rectangles: 6 m by 4 m and 3 m by 2 m. What is its total area in m²?"
+type = "short_answer"
+answer = "30"
+check = "6 * 4 + 3 * 2"
+difficulty = 0.5
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss1_area_triangles_parallelograms"
+name = "Area of triangles, parallelograms and trapeziums"
+description = "Use base and perpendicular height to find these areas."
+prerequisites = ["jss1_area_rectangles", "jss1_plane_shape_properties"]
+
+[[concepts.lessons]]
+title = "Half a rectangle, and a slanted rectangle"
+body = """
+Every one of these formulas uses a perpendicular height: the height measured at
+right angles to the base, not along a slanted side.
+
+- Parallelogram: cut a triangle off one end and move it to the other, and you
+  get a rectangle. Area = base × height.
+- Triangle: two copies of the same triangle make a parallelogram. Area = 1/2 ×
+  base × height.
+- Trapezium (two parallel sides a and b, height h): area = 1/2 × (a + b) × h.
+"""
+
+[[concepts.examples]]
+title = "Area of a triangle"
+body = """
+A triangle has base 12 cm and perpendicular height 7 cm. Find its area.
+
+1. Area = 1/2 × base × height = 1/2 × 12 × 7.
+2. = 6 × 7 = 42.
+
+Answer: 42 cm².
+"""
+
+[[concepts.examples]]
+title = "Area of a trapezium"
+body = """
+A trapezium has parallel sides 9 m and 5 m, which are 4 m apart. Find its area.
+
+1. Area = 1/2 × (a + b) × h = 1/2 × (9 + 5) × 4.
+2. = 1/2 × 14 × 4 = 28.
+
+Answer: 28 m².
+"""
+
+[[concepts.questions]]
+prompt = "A triangle has base 10 cm and height 6 cm. What is its area in cm²?"
+type = "short_answer"
+answer = "30"
+check = "1/2 * 10 * 6"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "A parallelogram has base 8 m and perpendicular height 5 m. Its slanted sides are 6 m long. What is its area in m²?"
+type = "short_answer"
+answer = "40"
+check = "8 * 5"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "A trapezium has parallel sides 7 cm and 11 cm, with height 6 cm. What is its area in cm²?"
+type = "short_answer"
+answer = "54"
+check = "1/2 * (7 + 11) * 6"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "A triangle has area 24 cm² and base 8 cm. What is its height in cm?"
+type = "short_answer"
+answer = "6"
+check = "2 * 24 / 8"
+difficulty = 0.7
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss1_plane_shape_properties"
+name = "Properties of plane shapes"
+description = "Name and describe squares, rectangles, triangles, parallelograms, trapeziums and circles."
+prerequisites = []
+
+[[concepts.lessons]]
+title = "What makes each shape what it is"
+body = """
+A plane shape is flat: it has length and width but no thickness. Each common
+shape has properties that identify it.
+
+- Square: 4 equal sides and 4 right angles. Opposite sides are parallel.
+- Rectangle: 4 right angles, and opposite sides are equal and parallel.
+- Parallelogram: opposite sides are equal and parallel, and opposite angles are
+  equal. It need not have right angles.
+- Rhombus: a parallelogram with all 4 sides equal.
+- Trapezium: exactly one pair of parallel sides.
+- Triangle: 3 sides. An equilateral triangle has 3 equal sides, an isosceles
+  triangle has 2 equal sides, and a scalene triangle has no equal sides. A
+  right-angled triangle has one 90° angle.
+- Circle: every point on it is the same distance from the centre. That
+  distance is the radius. The diameter goes straight across through the centre
+  and is twice the radius. The distance around a circle is its circumference.
+
+A square is a special rectangle, and a rectangle is a special parallelogram.
+"""
+
+[[concepts.examples]]
+title = "Identifying a shape"
+body = """
+A four-sided shape has opposite sides parallel, all sides 5 cm, and no right
+angles. What is it?
+
+1. Opposite sides parallel: it is a parallelogram.
+2. All four sides equal: it is a rhombus or a square.
+3. No right angles, so it is not a square.
+
+Answer: a rhombus.
+"""
+
+[[concepts.examples]]
+title = "Radius and diameter"
+body = """
+A round table top has a diameter of 1.2 m. What is its radius?
+
+1. The diameter is twice the radius, so the radius is half the diameter.
+2. 1.2 ÷ 2 = 0.6.
+
+Answer: 0.6 m.
+"""
+
+[[concepts.questions]]
+prompt = "Which shape has exactly one pair of parallel sides?"
+type = "multiple_choice"
+options = ["Rectangle", "Trapezium", "Parallelogram", "Rhombus"]
+answer = "Trapezium"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "A triangle has sides 6 cm, 6 cm and 9 cm. What kind of triangle is it?"
+type = "multiple_choice"
+options = ["Equilateral", "Isosceles", "Scalene", "Right-angled"]
+answer = "Isosceles"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "A circle has radius 7 cm. What is its diameter in cm?"
+type = "short_answer"
+answer = "14"
+check = "2 * 7"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "True or false: every rectangle is a square."
+type = "true_false"
+answer = "False"
+difficulty = 0.4

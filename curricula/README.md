@@ -1,0 +1,128 @@
+# Curricula
+
+Curricula are data, not code. Each directory under `curricula/` that holds a
+`curriculum.toml` is one curriculum bundle: one class level of one subject, for
+example `nerdc/jss1-mathematics`. The same format serves every subject.
+
+Seed an empty institution database with one:
+
+```bash
+python -m tinsel_edu.seed --institution tinsel_independent \
+    --curriculum curricula/nerdc/jss1-mathematics
+```
+
+The seed only runs on an empty database. It writes the whole bundle in one
+transaction, so it writes all of it or none.
+
+## Layout
+
+```
+curricula/nerdc/jss1-mathematics/
+  curriculum.toml          metadata, academic fields, subjects
+  topics/
+    01-whole-numbers.toml  one topic and its concepts
+    02-factors-multiples.toml
+    ...
+```
+
+Topic files are read in name order. The number prefix only sets that order.
+
+## `curriculum.toml`
+
+```toml
+[curriculum]
+id = "nerdc_jss1_mathematics"
+name = "JSS1 Mathematics (NERDC-aligned)"
+status = "draft"            # draft until a subject teacher has reviewed it
+alignment = "NERDC 9-Year Basic Education Curriculum, Mathematics, JSS1"
+notes = "Who wrote it, how, and what still needs review."
+
+[[fields]]
+id = "mathematics"
+name = "Mathematics"
+
+[[subjects]]
+id = "jss1_mathematics"
+name = "JSS1 Mathematics"
+field = "mathematics"
+```
+
+## Topic files
+
+```toml
+[topic]
+id = "jss1_factors_multiples"
+name = "Factors, multiples, HCF and LCM"
+subject = "jss1_mathematics"
+alignment = "JSS1 · Number and Numeration · LCM and HCF"   # inherited by concepts
+
+[[concepts]]
+id = "jss1_hcf"
+name = "Highest common factor (HCF)"
+description = "..."
+prerequisites = ["jss1_prime_factorisation"]   # any concept ID in the bundle
+alignment = "..."                              # optional; overrides the topic's
+
+[[concepts.lessons]]      # one or more, shown in this order
+title = "..."
+body = """..."""
+
+[[concepts.examples]]     # worked examples of this same concept, in order
+title = "..."
+body = """..."""
+
+[[concepts.questions]]
+prompt = "What is the HCF of 18 and 24?"
+type = "short_answer"     # short_answer | multiple_choice | true_false
+answer = "6"
+difficulty = 0.3          # 0 to 1
+check = "6"               # optional: arithmetic whose value must equal answer
+
+[[concepts.questions]]
+prompt = "Which word in this sentence is a pronoun? 'She gave Ada the book.'"
+type = "multiple_choice"
+options = ["She", "gave", "Ada", "book"]
+answer = "She"
+difficulty = 0.3
+```
+
+IDs for lessons, examples and questions are generated from the concept ID
+(`jss1_hcf_lesson_1`, `jss1_hcf_example_2`, `jss1_hcf_q3`), so they stay stable
+as long as entries are only appended.
+
+## What the loader checks
+
+`tinsel_edu.curriculum_files.load_curriculum` refuses a bundle when:
+
+- a file is missing or is not valid TOML, or a required key is blank;
+- any field, subject, topic, concept, content or question ID is duplicated;
+- a subject or topic names a field or subject the bundle does not define;
+- a prerequisite is unknown, or the prerequisite graph has a cycle;
+- a concept has no lesson, no worked example or no question;
+- a question has an unknown type or no numeric difficulty, a multiple-choice
+  answer is not one of its options, or a true/false answer is not True/False;
+- a `check` expression does not equal the stated numeric answer.
+
+The test suite also requires every bundled concept to have at least one
+lesson, two worked examples and four questions, and an alignment.
+
+## Writing questions for any subject
+
+The grader marks a short answer correct only on an exact match, ignoring case
+and extra spaces. So:
+
+- Use `short_answer` only where one canonical answer exists (`6`, `3/4`,
+  `Abuja`, `noun`). Say the expected form in the prompt when it matters, such
+  as "Give your answer as a fraction in its lowest terms".
+- Use `multiple_choice` when the answer can be phrased several ways: most
+  English, science and social studies questions.
+- Use `check` on numeric answers wherever the answer can be recomputed.
+
+## Content rules
+
+- All wording is Tinsel's own. Align to NERDC performance objectives, but never
+  copy text from NERDC documents, schemes of work or textbooks.
+- Keep examples and names Nigerian and everyday (naira, markets, local places).
+- Leave out religious instruction and content that needs judgement to mark
+  (essays, practical skills, drawing) until a review process exists for it.
+- `status = "draft"` until a qualified teacher has reviewed the bundle.

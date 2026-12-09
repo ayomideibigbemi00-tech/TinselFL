@@ -1,0 +1,92 @@
+[topic]
+id = "jss1_whole_numbers"
+name = "Whole numbers"
+subject = "jss1_mathematics"
+description = "Reading, writing and comparing very large whole numbers."
+alignment = "JSS1 · Number and Numeration · Whole numbers"
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss1_large_numbers"
+name = "Millions, billions and trillions"
+description = "Read, write and compare whole numbers up to trillions using place value."
+prerequisites = []
+
+[[concepts.lessons]]
+title = "Reading big numbers in groups of three"
+body = """
+Every place in a whole number is worth ten times the place on its right: ones,
+tens, hundreds, thousands, and so on.
+
+Large numbers are easier to read when the digits are grouped in threes from the
+right. Each group has a name:
+
+- the first group is units (ones, tens, hundreds),
+- then thousands,
+- then millions,
+- then billions,
+- then trillions.
+
+So 1,000,000 is one million (six zeros), 1,000,000,000 is one billion (nine
+zeros) and 1,000,000,000,000 is one trillion (twelve zeros).
+
+To read a number, read each group as a number up to 999, then say the group's
+name. 45,207,013 is "forty-five million, two hundred and seven thousand, and
+thirteen".
+
+To compare two whole numbers, first count their digits: more digits means a
+bigger number. If they have the same number of digits, compare from the left
+until two digits differ.
+"""
+
+[[concepts.examples]]
+title = "Writing a number in figures"
+body = """
+Write "three billion, forty million, five hundred thousand and six" in figures.
+
+1. Fill each group of three, from billions down:
+   billions = 3, millions = 040, thousands = 500, units = 006.
+2. Put them together with commas: 3,040,500,006.
+
+Answer: 3,040,500,006.
+"""
+
+[[concepts.examples]]
+title = "The value of a digit"
+body = """
+In 7,382,615,940, what is the value of the 8?
+
+1. Group from the right: 7 | 382 | 615 | 940.
+2. The 8 is in the middle of the millions group, so it is in the ten-millions
+   place.
+3. Its value is 8 × 10,000,000.
+
+Answer: 80,000,000 (eighty million).
+"""
+
+[[concepts.questions]]
+prompt = "How many zeros are there in one billion written in figures?"
+type = "short_answer"
+answer = "9"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "Which number is 'two million, six thousand and fifty'?"
+type = "multiple_choice"
+options = ["2,600,050", "2,006,050", "2,060,050", "2,006,500"]
+answer = "2,006,050"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "True or false: 909,999,999 is greater than 1,000,000,000."
+type = "true_false"
+answer = "False"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "What is the value of the digit 4 in 5,421,370,000? Write it in figures, with commas."
+type = "short_answer"
+answer = "400,000,000"
+check = "4 * 10**8"
+difficulty = 0.6

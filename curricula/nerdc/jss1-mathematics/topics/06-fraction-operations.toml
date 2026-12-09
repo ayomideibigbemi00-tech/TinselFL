@@ -1,0 +1,166 @@
+[topic]
+id = "jss1_fraction_operations"
+name = "Operations with fractions"
+subject = "jss1_mathematics"
+description = "Adding, subtracting, multiplying and dividing fractions and mixed numbers."
+alignment = "JSS1 · Basic Operations · Addition, subtraction, multiplication and division of fractions"
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss1_add_subtract_fractions"
+name = "Adding and subtracting fractions"
+description = "Add and subtract fractions and mixed numbers with different denominators."
+prerequisites = ["jss1_comparing_fractions", "jss1_fraction_types"]
+
+[[concepts.lessons]]
+title = "Same-sized pieces first"
+body = """
+You can only add or subtract fractions when the pieces are the same size, which
+means the denominators must match.
+
+1. Find the lowest common denominator (the LCM of the denominators).
+2. Rewrite each fraction as an equivalent fraction with that denominator.
+3. Add or subtract the numerators. Keep the denominator.
+4. Reduce to lowest terms, and change an improper fraction to a mixed number if
+   needed.
+
+A mixed number such as 2 1/3 means 2 + 1/3. To add or subtract mixed numbers,
+you can add the whole numbers and the fractions separately. Or you can change
+each mixed number to an improper fraction first: 2 1/3 = 7/3.
+"""
+
+[[concepts.examples]]
+title = "Different denominators"
+body = """
+Work out 2/3 + 3/4.
+
+1. The LCM of 3 and 4 is 12.
+2. 2/3 = 8/12 and 3/4 = 9/12.
+3. 8/12 + 9/12 = 17/12.
+4. 17/12 = 1 5/12.
+
+Answer: 1 5/12.
+"""
+
+[[concepts.examples]]
+title = "Subtracting mixed numbers"
+body = """
+Work out 3 1/4 - 1 2/3.
+
+1. Change to improper fractions: 3 1/4 = 13/4 and 1 2/3 = 5/3.
+2. The LCM of 4 and 3 is 12: 13/4 = 39/12 and 5/3 = 20/12.
+3. 39/12 - 20/12 = 19/12.
+4. 19/12 = 1 7/12.
+
+Answer: 1 7/12.
+"""
+
+[[concepts.questions]]
+prompt = "Work out 1/2 + 1/3. Give a fraction in lowest terms, for example 3/7."
+type = "short_answer"
+answer = "5/6"
+check = "1/2 + 1/3"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Work out 7/8 - 1/6. Give a fraction in lowest terms, for example 3/7."
+type = "short_answer"
+answer = "17/24"
+check = "7/8 - 1/6"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "What is 2 1/2 + 1 3/5?"
+type = "multiple_choice"
+options = ["3 4/7", "3 1/10", "4 1/10", "4 1/5"]
+answer = "4 1/10"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "Bisi spent 1/4 of her pocket money on transport and 2/5 on food. What fraction did she spend altogether? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "13/20"
+check = "1/4 + 2/5"
+difficulty = 0.6
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss1_multiply_divide_fractions"
+name = "Multiplying and dividing fractions"
+description = "Multiply and divide fractions and mixed numbers, and find a fraction of an amount."
+prerequisites = ["jss1_equivalent_fractions"]
+
+[[concepts.lessons]]
+title = "Multiply across, divide by flipping"
+body = """
+To multiply fractions, multiply the numerators together and the denominators
+together:
+
+    2/3 × 4/5 = (2 × 4)/(3 × 5) = 8/15.
+
+You can cancel a common factor between any numerator and any denominator before
+multiplying. This keeps the numbers small.
+
+"Of" means multiply. 3/4 of 20 = 3/4 × 20/1 = 60/4 = 15.
+
+To divide by a fraction, multiply by its reciprocal (the fraction turned upside
+down):
+
+    2/3 ÷ 4/5 = 2/3 × 5/4 = 10/12 = 5/6.
+
+Change mixed numbers to improper fractions before multiplying or dividing.
+"""
+
+[[concepts.examples]]
+title = "Cancelling first"
+body = """
+Work out 6/7 × 14/9.
+
+1. 6 and 9 share the factor 3: 6 -> 2 and 9 -> 3.
+2. 14 and 7 share the factor 7: 14 -> 2 and 7 -> 1.
+3. Multiply what is left: (2 × 2)/(1 × 3) = 4/3.
+
+Answer: 4/3 = 1 1/3.
+"""
+
+[[concepts.examples]]
+title = "Dividing a mixed number"
+body = """
+How many pieces of cloth, each 3/4 m long, can be cut from 4 1/2 m?
+
+1. This is 4 1/2 ÷ 3/4.
+2. 4 1/2 = 9/2.
+3. 9/2 ÷ 3/4 = 9/2 × 4/3 = 36/6 = 6.
+
+Answer: 6 pieces.
+"""
+
+[[concepts.questions]]
+prompt = "Work out 3/5 × 10/21. Give a fraction in lowest terms, for example 3/7."
+type = "short_answer"
+answer = "2/7"
+check = "3/5 * 10/21"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "What is 2/3 of ₦1,500? Give the number of naira only."
+type = "short_answer"
+answer = "1000"
+check = "2/3 * 1500"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Work out 5/6 ÷ 5/12."
+type = "short_answer"
+answer = "2"
+check = "(5/6) / (5/12)"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "What is 1 1/2 × 2 2/3?"
+type = "multiple_choice"
+options = ["2 1/3", "3", "4", "3 1/3"]
+answer = "4"
+difficulty = 0.6
