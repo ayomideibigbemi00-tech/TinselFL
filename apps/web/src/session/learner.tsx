@@ -41,6 +41,14 @@ export function signInHint(mode: AuthMode, detail: string): string {
     );
   }
 
+  if (detail.includes("not configured")) {
+    return (
+      "The server has no Clerk settings. Restart the API with " +
+      "TINSEL_CLERK_ISSUER=https://actual-bee-7744.clerk.accounts.dev set " +
+      "(see apps/web/README.md)."
+    );
+  }
+
   return `${detail}. Sign out and sign in again.`;
 }
 const INSTITUTION_KEY = "tinsel.institution";

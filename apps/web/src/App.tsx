@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router";
 
 import { Header } from "./components/Header";
@@ -36,7 +37,7 @@ export function App() {
   }
 
   if (session.status === "loading") {
-    return <div className="page-message">Loading…</div>;
+    return <SignInLoading />;
   }
 
   if (session.status === "signed-out") {
@@ -49,5 +50,27 @@ export function App() {
         <AppRoutes />
       </LearnerProvider>
     </BrowserRouter>
+  );
+}
+
+/** Loading sign-in. If Clerk can't be reached, say so instead of spinning forever. */
+export function SignInLoading({ slowAfterMs = 10000 }: { slowAfterMs?: number }) {
+  const [slow, setSlow] = useState(false);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setSlow(true), slowAfterMs);
+    return () => window.clearTimeout(timer);
+  }, [slowAfterMs]);
+
+  return (
+    <div className="page-message" role="status">
+      <p>Loading…</p>
+      {slow && (
+        <p className="muted">
+          Sign-in is taking a long time to load. Check your internet connection,
+          then reload the page.
+        </p>
+      )}
+    </div>
   );
 }

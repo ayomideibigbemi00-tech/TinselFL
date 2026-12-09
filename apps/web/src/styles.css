@@ -844,3 +844,14 @@ a:hover {
     flex: 1 1 100%;
   }
 }
+
+/* Shown on every page in developer sign-in mode, so it is never mistaken
+   for what learners see. */
+.dev-banner {
+  background: #fff4e5;
+  color: #7a4100;
+  border-bottom: 1px solid #f0c78a;
+  padding: 8px 16px;
+  font-size: 14px;
+  text-align: center;
+}

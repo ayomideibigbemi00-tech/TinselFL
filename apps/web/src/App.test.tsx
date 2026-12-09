@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 
-import { App } from "./App";
+import { App, SignInLoading } from "./App";
 import { DevelopmentSessionProvider } from "./session/session";
 import { CONCEPTS, ME, fakeFetch } from "./test/fakeApi";
 
@@ -80,5 +80,12 @@ describe("App", () => {
     expect(screen.getByRole("heading", { name: "Privacy and cookies" })).toBeInTheDocument();
     expect(screen.getByText(/only use cookies that are needed to keep you signed in/)).toBeInTheDocument();
     window.history.pushState({}, "", "/");
+  });
+
+  it("says so when sign-in takes too long to load", async () => {
+    render(<SignInLoading slowAfterMs={10} />);
+
+    expect(screen.getByText("Loading…")).toBeInTheDocument();
+    expect(await screen.findByText(/taking a long time/)).toBeInTheDocument();
   });
 });
