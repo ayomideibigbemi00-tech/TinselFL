@@ -51,7 +51,7 @@ export function Header() {
           <NavLink to="/learn">Learn</NavLink>
           <NavLink to="/school">My school</NavLink>
         </nav>
-        <div className="header-account">
+        <div className="header-space">
           {activeMemberships.length > 1 ? (
             <label className="institution-switch">
               <span className="visually-hidden">Learning space</span>
@@ -79,6 +79,8 @@ export function Header() {
               {names[institutionId] ?? institutionId}
             </span>
           )}
+        </div>
+        <div className="header-account">
           <span className="avatar" title={name} aria-hidden="true">
             {initials}
           </span>

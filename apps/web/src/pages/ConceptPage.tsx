@@ -23,7 +23,7 @@ const PATHS: {
     id: "lessons_first",
     title: "Lessons first",
     description:
-      "Learn it, see it worked through, then test yourself. Best when the concept is new to you.",
+      "Learn it, see examples, then test yourself.",
     steps: ["Lesson", "Worked examples", "Questions"],
     start: "Start with the lesson",
   },
@@ -31,7 +31,7 @@ const PATHS: {
     id: "evaluation_first",
     title: "Evaluation first",
     description:
-      "Show what you already know, learn what you missed, then try again. Best when you think you know it.",
+      "Test yourself first, then learn what you missed.",
     steps: ["Questions", "Lesson", "Worked examples", "Questions"],
     start: "Start with questions",
   },
@@ -102,7 +102,7 @@ export function ConceptPage() {
             {concept.name} builds on {unmet.map((item) => item.name).join(" and ")},
             which you haven't mastered yet.
           </strong>{" "}
-          You can carry on, but it may feel harder until then.{" "}
+          You can still carry on.{" "}
           {!started && (
             <Link to={`/concepts/${encodeURIComponent(unmet[0].concept_id)}`}>
               Study {unmet[0].name} first
@@ -116,10 +116,6 @@ export function ConceptPage() {
       ) : (
         <section aria-labelledby="path-heading">
           <h2 id="path-heading">How do you want to start?</h2>
-          <p className="muted">
-            Either way, every lesson is followed by worked examples of the same
-            concept.
-          </p>
           <div className="path-grid" role="radiogroup" aria-label="Learning path">
             {PATHS.map((item) => (
               <label
@@ -257,7 +253,7 @@ function StudySession({
               onClick={() => void finishContent(activity.content!.content_id)}
             >
               {activity.content.kind === "lesson"
-                ? "Done, show me a worked example"
+                ? "Done, see an example"
                 : "Done, next"}
             </button>
           </div>

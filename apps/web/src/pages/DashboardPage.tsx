@@ -131,8 +131,7 @@ export function DashboardPage() {
           <section className="card" aria-labelledby="school-heading">
             <h2 id="school-heading">Studying at a school?</h2>
             <p className="muted">
-              Join your school's space to learn from its curriculum. Your
-              independent progress stays separate.
+              Join it to learn from your school's curriculum.
             </p>
             <Link className="button button-secondary" to="/school">
               Join your school

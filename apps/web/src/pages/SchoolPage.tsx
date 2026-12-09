@@ -83,9 +83,8 @@ export function SchoolPage() {
       <div className="page-head">
         <h1>My school</h1>
         <p className="muted">
-          Join your school's space to learn from its curriculum. Your school
-          verifies you. Independent progress stays separate and is not copied
-          across.
+          Join your school to learn from its curriculum. Your independent
+          progress stays separate.
         </p>
       </div>
 
@@ -118,7 +117,7 @@ export function SchoolPage() {
 
       <section className="card" aria-labelledby="code-heading">
         <h2 id="code-heading">Have an invite code?</h2>
-        <p className="muted">With a valid code from your teacher you join straight away.</p>
+        <p className="muted">A code from your teacher lets you join straight away.</p>
         <form className="inline-form" onSubmit={redeem}>
           <label className="field">
             <span>Invite code</span>
@@ -139,7 +138,7 @@ export function SchoolPage() {
       <section className="card" aria-labelledby="find-heading">
         <h2 id="find-heading">Find your school</h2>
         <p className="muted">
-          No code? Ask to join, and a teacher or school admin will approve you.
+          No code? Ask to join and a teacher will approve you.
         </p>
         <label className="field">
           <span>School name</span>
@@ -166,8 +165,7 @@ export function SchoolPage() {
           </ul>
         ) : (
           <p className="muted">
-            School not listed? It isn't on Tinsel yet. You can keep learning
-            independently until it joins.
+            School not listed? It isn't on Tinsel yet.
           </p>
         )}
       </section>

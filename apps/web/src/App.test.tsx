@@ -26,7 +26,7 @@ describe("App", () => {
       </DevelopmentSessionProvider>,
     );
 
-    expect(screen.getByRole("heading", { name: /know what you know/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /ready for/i })).toBeInTheDocument();
 
     await userEvent.type(screen.getByLabelText("Your name"), "ada");
     await userEvent.click(screen.getByRole("button", { name: "Sign in" }));
