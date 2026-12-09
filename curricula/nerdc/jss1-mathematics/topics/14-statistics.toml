@@ -51,6 +51,7 @@ Answer:
     Okada           2
     Car             1
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Reading a pictogram"
@@ -64,6 +65,117 @@ shows 5 symbols and a half symbol. How many oranges were sold on Monday?
 
 Answer: 22 oranges.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Reading a tally"
+body = """
+A tally shows 2 complete bundles of five and then 1 single stroke. How many items is that?
+
+1. Each bundle (four strokes crossed by a fifth) stands for 5.
+2. 2 × 5 + 1 = 11.
+
+Answer: 11
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Reading a tally"
+body = """
+A tally shows 6 complete bundles of five and then 4 single strokes. How many items is that?
+
+1. Each bundle (four strokes crossed by a fifth) stands for 5.
+2. 6 × 5 + 4 = 34.
+
+Answer: 34
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Reading a frequency table"
+body = """
+A frequency table of shoe sizes shows size 37: 15 pupils, size 38: 6 pupils, size 39: 4 pupils, size 40: 9 pupils. How many pupils were asked?
+
+1. Add all the frequencies.
+2. 15 + 6 + 4 + 9 = 34.
+
+Answer: 34
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Reading a pictogram"
+body = """
+In a pictogram, one symbol stands for 20 bags of rice. A row shows 2 symbols. How many bags is that?
+
+1. Each whole symbol is 20 bags.
+2. 2 × 20 = 40.
+
+Answer: 40
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Reading a pictogram"
+body = """
+In a pictogram, one symbol stands for 4 bags of rice. A row shows 7 and a half symbols. How many bags is that?
+
+1. Each whole symbol is 4 bags and half a symbol is 2.
+2. 7 × 4 + 2 = 30.
+
+Answer: 30
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Reading a bar chart"
+body = """
+A bar chart of favourite fruits has bars of height 25 for mango, 10 for banana, 12 for pawpaw, 27 for pineapple. How many more pupils chose pawpaw than banana?
+
+1. 12 - 10 = 2.
+
+Answer: 2
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Fractions from a bar chart"
+body = """
+A bar chart of favourite fruits has bars of height 12 for pineapple, 16 for banana, 9 for orange, 5 for pawpaw. What fraction of the pupils chose banana? Give a fraction in lowest terms.
+
+1. Total pupils: 12 + 16 + 9 + 5 = 42.
+2. Banana: 16 out of 42 = 8/21.
+
+Answer: 8/21
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Fractions from a bar chart"
+body = """
+A bar chart of favourite fruits has bars of height 23 for guava, 25 for pawpaw, 19 for orange, 26 for pineapple. What fraction of the pupils chose pineapple? Give a fraction in lowest terms.
+
+1. Total pupils: 23 + 25 + 19 + 26 = 93.
+2. Pineapple: 26 out of 93 = 26/93.
+
+Answer: 26/93
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "A tally shows 5 complete bundles of five and then 2 single strokes. How many items is that?"
+type = "short_answer"
+answer = "27"
+difficulty = 0.15
+generated = true
 
 [[concepts.questions]]
 prompt = "A tally shows two complete bundles of five and then 3 single strokes. How many items is that?"
@@ -72,11 +184,32 @@ answer = "13"
 difficulty = 0.2
 
 [[concepts.questions]]
+prompt = "A tally shows 2 complete bundles of five and then 2 single strokes. How many items is that?"
+type = "short_answer"
+answer = "12"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
 prompt = "A frequency table of shoe sizes shows: size 36 -> 4 pupils, size 37 -> 9 pupils, size 38 -> 7 pupils, size 39 -> 5 pupils. How many pupils are there in total?"
 type = "short_answer"
 answer = "25"
 check = "4 + 9 + 7 + 5"
 difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "A tally shows 6 complete bundles of five and then 2 single strokes. How many items is that?"
+type = "short_answer"
+answer = "32"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "A frequency table of shoe sizes shows size 37: 10 pupils, size 38: 7 pupils, size 39: 2 pupils, size 40: 8 pupils. How many pupils were asked?"
+type = "short_answer"
+answer = "27"
+difficulty = 0.37
+generated = true
 
 [[concepts.questions]]
 prompt = "In a pictogram, one symbol stands for 10 bags of cement. How many symbols show 35 bags?"
@@ -91,6 +224,62 @@ type = "short_answer"
 answer = "6"
 check = "11 - 5"
 difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "A frequency table of shoe sizes shows size 38: 15 pupils, size 39: 2 pupils, size 40: 3 pupils, size 41: 5 pupils. How many pupils were asked?"
+type = "short_answer"
+answer = "25"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
+prompt = "In a pictogram, one symbol stands for 2 bags of rice. A row shows 4 symbols. How many bags is that?"
+type = "short_answer"
+answer = "8"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "In a pictogram, one symbol stands for 4 bags of rice. A row shows 2 and a half symbols. How many bags is that?"
+type = "short_answer"
+answer = "10"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
+prompt = "A bar chart of favourite fruits has bars of height 12 for mango, 20 for pawpaw, 22 for banana, 29 for pineapple. How many more pupils chose pineapple than mango?"
+type = "short_answer"
+answer = "17"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "A bar chart of favourite fruits has bars of height 24 for mango, 17 for guava, 16 for pineapple, 5 for banana. How many more pupils chose pineapple than banana?"
+type = "short_answer"
+answer = "11"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "A bar chart of favourite fruits has bars of height 20 for pineapple, 23 for orange, 16 for pawpaw, 11 for guava. What fraction of the pupils chose orange? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "23/70"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "A bar chart of favourite fruits has bars of height 23 for pineapple, 8 for pawpaw, 3 for banana, 14 for guava. What fraction of the pupils chose pineapple? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "23/48"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "A bar chart of favourite fruits has bars of height 28 for guava, 10 for banana, 6 for mango, 7 for pineapple. What fraction of the pupils chose guava? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "28/51"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -128,6 +317,7 @@ The marks of seven pupils are 6, 9, 4, 7, 9, 5, 8. Find the mode and the median.
 
 Answer: mode 9, median 7.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "An even number of values"
@@ -140,6 +330,118 @@ Find the median of 12, 3, 8, 15, 6, 10.
 
 Answer: 9.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Finding the mode"
+body = """
+What is the mode of 6, 7, 9, 4, 9, 3, 3, 9?
+
+1. The mode is the value that appears most often.
+2. 9 appears 3 times, more than any other value.
+
+Answer: 9
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Finding the mode"
+body = """
+What is the mode of 10, 5, 4, 2, 9, 10?
+
+1. The mode is the value that appears most often.
+2. 10 appears 2 times, more than any other value.
+
+Answer: 10
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Finding the mode"
+body = """
+What is the mode of 2, 6, 4, 9, 9, 3, 11?
+
+1. The mode is the value that appears most often.
+2. 9 appears 2 times, more than any other value.
+
+Answer: 9
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Finding the median"
+body = """
+What is the median of 25, 14, 44, 24, 43, 38, 23?
+
+1. Put the values in order: 14, 23, 24, 25, 38, 43, 44.
+2. There are 7 values, so the median is value number 4: 25.
+
+Answer: 25
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Finding the median"
+body = """
+What is the median of 52, 43, 24, 48, 14?
+
+1. Put the values in order: 14, 24, 43, 48, 52.
+2. There are 5 values, so the median is value number 3: 43.
+
+Answer: 43
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Finding the median"
+body = """
+What is the median of 45, 9, 45, 53, 18, 49?
+
+1. Put the values in order: 9, 18, 45, 45, 49, 53.
+2. There are 6 values, so the median is halfway between values 3 and 4: (45 + 45) ÷ 2 = 45.
+
+Answer: 45
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Finding the median"
+body = """
+What is the median of 39, 8, 5, 30, 17, 44, 29, 59?
+
+1. Put the values in order: 5, 8, 17, 29, 30, 39, 44, 59.
+2. There are 8 values, so the median is halfway between values 4 and 5: (29 + 30) ÷ 2 = 29.5.
+
+Answer: 29.5
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Finding the median"
+body = """
+What is the median of 44, 19, 52, 20, 19, 61, 53, 18?
+
+1. Put the values in order: 18, 19, 19, 20, 44, 52, 53, 61.
+2. There are 8 values, so the median is halfway between values 4 and 5: (20 + 44) ÷ 2 = 32.
+
+Answer: 32
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the mode of 3, 11, 4, 1, 11, 5, 10, 12?"
+type = "short_answer"
+answer = "11"
+difficulty = 0.15
+generated = true
 
 [[concepts.questions]]
 prompt = "What is the mode of 3, 7, 4, 7, 2, 4, 7?"
@@ -148,10 +450,58 @@ answer = "7"
 difficulty = 0.2
 
 [[concepts.questions]]
+prompt = "What is the mode of 8, 9, 3, 7, 6, 2, 2, 1?"
+type = "short_answer"
+answer = "2"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the mode of 4, 1, 7, 3, 3, 1, 12, 1?"
+type = "short_answer"
+answer = "1"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the mode of 12, 6, 3, 7, 6, 10, 1?"
+type = "short_answer"
+answer = "6"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
 prompt = "What is the median of 11, 4, 9, 2, 7?"
 type = "short_answer"
 answer = "7"
 difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "True or false: the data 2, 4, 6, 8 has no mode."
+type = "true_false"
+answer = "True"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "What is the median of 25, 2, 12, 11, 32, 24?"
+type = "short_answer"
+answer = "18"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the median of 11, 30, 20, 32, 45, 1, 24, 38, 18?"
+type = "short_answer"
+answer = "24"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the median of 44, 6, 4, 46, 17, 34, 45, 10, 4?"
+type = "short_answer"
+answer = "17"
+difficulty = 0.59
+generated = true
 
 [[concepts.questions]]
 prompt = "What is the median of 5, 1, 8, 3, 10, 6?"
@@ -161,10 +511,39 @@ check = "(5 + 6) / 2"
 difficulty = 0.6
 
 [[concepts.questions]]
-prompt = "True or false: the data 2, 4, 6, 8 has no mode."
-type = "true_false"
-answer = "True"
-difficulty = 0.4
+prompt = "What is the median of 27, 40, 5, 15, 45, 23, 24, 44?"
+type = "short_answer"
+answer = "25.5"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the median of 59, 9, 27, 29, 32, 13?"
+type = "short_answer"
+answer = "28"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the median of 29, 9, 19, 41, 26, 11, 32, 28, 6, 38?"
+type = "short_answer"
+answer = "27"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the median of 16, 51, 32, 32, 16, 48?"
+type = "short_answer"
+answer = "32"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the median of 50, 66, 59, 60, 46, 22?"
+type = "short_answer"
+answer = "54.5"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -198,6 +577,7 @@ A shop's daily sales of loaves were 42, 38, 51, 45 and 39. Find the mean.
 
 Answer: a mean of 43 loaves a day.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Finding a missing mark"
@@ -211,6 +591,126 @@ What did she score in the fourth test?
 
 Answer: 16.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Finding the mean"
+body = """
+What is the mean of 18, 14, 19, 17?
+
+1. Add them: 18 + 14 + 19 + 17 = 68.
+2. Divide by how many there are: 68 ÷ 4 = 17.
+
+Answer: 17
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Finding the mean"
+body = """
+What is the mean of 4, 2, 9, 17?
+
+1. Add them: 4 + 2 + 9 + 17 = 32.
+2. Divide by how many there are: 32 ÷ 4 = 8.
+
+Answer: 8
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Finding the mean"
+body = """
+What is the mean of 47, 14, 22, 48, 33, 31, 50?
+
+1. Add them: 47 + 14 + 22 + 48 + 33 + 31 + 50 = 245.
+2. Divide by how many there are: 245 ÷ 7 = 35.
+
+Answer: 35
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "From the mean to the total"
+body = """
+The mean age of 4 children is 8 years. What is the total of their ages, in years?
+
+1. Total = mean × number of values.
+2. 8 × 4 = 32 years.
+
+Answer: 32
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "From the mean to the total"
+body = """
+The mean age of 7 children is 31 years. What is the total of their ages, in years?
+
+1. Total = mean × number of values.
+2. 31 × 7 = 217 years.
+
+Answer: 217
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "A missing value"
+body = """
+The mean of 4 numbers is 23. 3 of them are 25, 19, 14. What is the last number?
+
+1. The total must be 4 × 23 = 92.
+2. The known numbers add to 58.
+3. The last number is 92 - 58 = 34.
+
+Answer: 34
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Mean of decimals"
+body = """
+What is the mean of 4.8, 1.6, 9.5, 8.7?
+
+1. Add them: 4.8 + 1.6 + 9.5 + 8.7 = 24.6.
+2. Divide by 4: 24.6 ÷ 4 = 6.15.
+
+Answer: 6.15
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Mean of decimals"
+body = """
+What is the mean of 6.2, 4.6, 3?
+
+1. Add them: 6.2 + 4.6 + 3 = 13.8.
+2. Divide by 3: 13.8 ÷ 3 = 4.6.
+
+Answer: 4.6
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the mean of 11, 14, 15, 12, 11, 3?"
+type = "short_answer"
+answer = "11"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the mean of 12, 5, 17, 2?"
+type = "short_answer"
+answer = "9"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "What is the mean of 6, 9, 3, 10 and 7?"
@@ -220,11 +720,18 @@ check = "(6 + 9 + 3 + 10 + 7) / 5"
 difficulty = 0.3
 
 [[concepts.questions]]
-prompt = "What is the mean of 2.5, 4 and 5.5?"
+prompt = "What is the mean of 17, 8, 20, 15?"
 type = "short_answer"
-answer = "4"
-check = "(2.5 + 4 + 5.5) / 3"
-difficulty = 0.5
+answer = "15"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the mean of 26, 44, 15, 11, 44?"
+type = "short_answer"
+answer = "28"
+difficulty = 0.37
+generated = true
 
 [[concepts.questions]]
 prompt = "The mean age of 5 children is 9 years. What is the total of their ages, in years?"
@@ -234,11 +741,74 @@ check = "9 * 5"
 difficulty = 0.4
 
 [[concepts.questions]]
+prompt = "What is the mean of 43, 49, 14, 13, 24, 13, 19?"
+type = "short_answer"
+answer = "25"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the mean of 2.5, 4 and 5.5?"
+type = "short_answer"
+answer = "4"
+check = "(2.5 + 4 + 5.5) / 3"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "The mean age of 11 children is 38 years. What is the total of their ages, in years?"
+type = "short_answer"
+answer = "418"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "The mean age of 7 children is 12 years. What is the total of their ages, in years?"
+type = "short_answer"
+answer = "84"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
 prompt = "The mean of four numbers is 20. Three of them are 18, 25 and 14. What is the fourth number?"
 type = "short_answer"
 answer = "23"
 check = "20 * 4 - 18 - 25 - 14"
 difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "The mean of 6 numbers is 39. 5 of them are 33, 44, 33, 43, 48. What is the last number?"
+type = "short_answer"
+answer = "33"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "The mean of 4 numbers is 12. 3 of them are 7, 18, 17. What is the last number?"
+type = "short_answer"
+answer = "6"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the mean of 6, 7.4, 7.1, 7.9?"
+type = "short_answer"
+answer = "7.1"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the mean of 1.2, 5, 4.2, 1.6?"
+type = "short_answer"
+answer = "3"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the mean of 1.3, 9.4, 3.7, 9.6?"
+type = "short_answer"
+answer = "6"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -281,6 +851,7 @@ than 4?
 
 Answer: 1/3.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Picking a card"
@@ -293,12 +864,152 @@ that it is a multiple of 3?
 
 Answer: 3/10.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Rolling a die"
+body = """
+A fair die is rolled. What is the probability of getting an odd number? Give a fraction in lowest terms, for example 2/5.
+
+1. There are 6 equally likely outcomes.
+2. The favourable ones are 1, 3, 5: 3 of them, so P = 3/6 = 1/2.
+
+Answer: 1/2
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Rolling a die"
+body = """
+A fair die is rolled. What is the probability of getting an even number? Give a fraction in lowest terms, for example 2/5.
+
+1. There are 6 equally likely outcomes.
+2. The favourable ones are 2, 4, 6: 3 of them, so P = 3/6 = 1/2.
+
+Answer: 1/2
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Beads in a bag"
+body = """
+A bag has 1 green, 1 blue, 3 red beads. One bead is taken without looking. What is the probability it is red? Give a fraction in lowest terms, for example 2/5.
+
+1. Total beads: 5.
+2. Red beads: 3, so P = 3/5 = 3/5.
+
+Answer: 3/5
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Beads in a bag"
+body = """
+A bag has 2 white, 9 blue, 7 green, 5 yellow beads. One bead is taken without looking. What is the probability it is white? Give a fraction in lowest terms, for example 2/5.
+
+1. Total beads: 23.
+2. White beads: 2, so P = 2/23 = 2/23.
+
+Answer: 2/23
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Beads in a bag"
+body = """
+A bag has 5 yellow, 7 green, 7 blue, 9 red beads. One bead is taken without looking. What is the probability it is blue? Give a fraction in lowest terms, for example 2/5.
+
+1. Total beads: 28.
+2. Blue beads: 7, so P = 7/28 = 1/4.
+
+Answer: 1/4
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "The event not happening"
+body = """
+The probability that it rains tomorrow is 19/20. What is the probability that it does not rain? Give a fraction in lowest terms, for example 2/5.
+
+1. It either rains or it does not, so the two probabilities add to 1.
+2. 1 - 19/20 = 1/20.
+
+Answer: 1/20
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Numbered cards"
+body = """
+Cards numbered 1 to 20 are shuffled and one is picked. What is the probability that it shows a multiple of 5? Give a fraction in lowest terms, for example 2/5.
+
+1. There are 20 equally likely cards.
+2. The favourable ones are 5, 10, 15, 20: 4 of them, so P = 4/20 = 1/5.
+
+Answer: 1/5
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Numbered cards"
+body = """
+Cards numbered 1 to 20 are shuffled and one is picked. What is the probability that it shows a multiple of 3? Give a fraction in lowest terms, for example 2/5.
+
+1. There are 20 equally likely cards.
+2. The favourable ones are 3, 6, 9, 12, 15, 18: 6 of them, so P = 6/20 = 3/10.
+
+Answer: 3/10
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "A fair die is rolled. What is the probability of getting a number greater than 4? Give a fraction in lowest terms, for example 2/5."
+type = "short_answer"
+answer = "1/3"
+difficulty = 0.15
+generated = true
 
 [[concepts.questions]]
 prompt = "A fair coin is tossed. What is the probability of a tail? Give a fraction, for example 2/5."
 type = "short_answer"
 answer = "1/2"
 difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "A fair die is rolled. What is the probability of getting a number less than 3? Give a fraction in lowest terms, for example 2/5."
+type = "short_answer"
+answer = "1/3"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
+prompt = "Which event is impossible?"
+type = "multiple_choice"
+options = ["Rolling a 6 on a fair die", "Rolling a 0 on a fair die", "A coin landing heads", "Picking a red bead from a bag of red beads"]
+answer = "Rolling a 0 on a fair die"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "A fair die is rolled. What is the probability of getting a 6? Give a fraction in lowest terms, for example 2/5."
+type = "short_answer"
+answer = "1/6"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "A bag has 8 red, 2 white, 7 blue beads. One bead is taken without looking. What is the probability it is white? Give a fraction in lowest terms, for example 2/5."
+type = "short_answer"
+answer = "2/17"
+difficulty = 0.37
+generated = true
 
 [[concepts.questions]]
 prompt = "A bag has 4 green and 6 yellow sweets. One is taken without looking. What is the probability it is green? Give a fraction in lowest terms."
@@ -308,16 +1019,11 @@ check = "4 / (4 + 6)"
 difficulty = 0.4
 
 [[concepts.questions]]
-prompt = "Which event is impossible?"
-type = "multiple_choice"
-options = [
-    "Rolling a 6 on a fair die",
-    "Rolling a 0 on a fair die",
-    "A coin landing heads",
-    "Picking a red bead from a bag of red beads",
-]
-answer = "Rolling a 0 on a fair die"
-difficulty = 0.3
+prompt = "A bag has 5 red, 2 white, 6 yellow beads. One bead is taken without looking. What is the probability it is white? Give a fraction in lowest terms, for example 2/5."
+type = "short_answer"
+answer = "2/13"
+difficulty = 0.44
+generated = true
 
 [[concepts.questions]]
 prompt = "The probability that it rains tomorrow is 3/10. What is the probability that it does not rain? Give a fraction."
@@ -325,6 +1031,55 @@ type = "short_answer"
 answer = "7/10"
 check = "1 - 3/10"
 difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "A bag has 5 yellow, 3 blue, 5 white, 9 red beads. One bead is taken without looking. What is the probability it is white? Give a fraction in lowest terms, for example 2/5."
+type = "short_answer"
+answer = "5/22"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "A bag has 6 white, 2 yellow, 1 green, 8 blue beads. One bead is taken without looking. What is the probability it is white? Give a fraction in lowest terms, for example 2/5."
+type = "short_answer"
+answer = "6/17"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
+prompt = "The probability that it rains tomorrow is 7/20. What is the probability that it does not rain? Give a fraction in lowest terms, for example 2/5."
+type = "short_answer"
+answer = "13/20"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "The probability that it rains tomorrow is 7/10. What is the probability that it does not rain? Give a fraction in lowest terms, for example 2/5."
+type = "short_answer"
+answer = "3/10"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "Cards numbered 1 to 25 are shuffled and one is picked. What is the probability that it shows a multiple of 5? Give a fraction in lowest terms, for example 2/5."
+type = "short_answer"
+answer = "1/5"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "Cards numbered 1 to 20 are shuffled and one is picked. What is the probability that it shows a prime number? Give a fraction in lowest terms, for example 2/5."
+type = "short_answer"
+answer = "2/5"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "Cards numbered 1 to 30 are shuffled and one is picked. What is the probability that it shows a prime number? Give a fraction in lowest terms, for example 2/5."
+type = "short_answer"
+answer = "1/3"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -365,6 +1120,7 @@ basketball 6, table tennis 3. Find the angle for each sector.
 3. Basketball: 6 × 10° = 60°. Table tennis: 3 × 10° = 30°.
 4. Check: 180 + 90 + 60 + 30 = 360. ✓
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Reading a pie chart"
@@ -378,6 +1134,139 @@ has an angle of 135°. How much do they spend on food?
 
 Answer: ₦90,000.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Angle of a sector"
+body = """
+In a pie chart of 180 pupils, 108 chose rice. What is the angle of the rice sector, in degrees?
+
+1. Each pupil gets 360 ÷ 180 = 2°.
+2. 108 × 2 = 216°.
+
+Answer: 216°
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Angle of a sector"
+body = """
+In a pie chart of 36 pupils, 18 chose rice. What is the angle of the rice sector, in degrees?
+
+1. Each pupil gets 360 ÷ 36 = 10°.
+2. 18 × 10 = 180°.
+
+Answer: 180°
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Sector as a fraction"
+body = """
+A sector of a pie chart has an angle of 240°. What fraction of the whole is it? Give a fraction in lowest terms.
+
+1. The whole circle is 360°.
+2. 240/360 = 2/3.
+
+Answer: 2/3
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "From angle to number"
+body = """
+A pie chart shows how 30 students travel to school. The bus sector is 144°. How many students take the bus?
+
+1. 144° out of 360° is 2/5 of the whole.
+2. 2/5 × 30 = 12 students.
+
+Answer: 12
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "From angle to number"
+body = """
+A pie chart shows how 45 students travel to school. The bus sector is 120°. How many students take the bus?
+
+1. 120° out of 360° is 1/3 of the whole.
+2. 1/3 × 45 = 15 students.
+
+Answer: 15
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "The missing sector"
+body = """
+A pie chart has four sectors. Three of them are 100°, 50° and 120°. What is the fourth angle, in degrees?
+
+1. The angles of a pie chart add up to 360°.
+2. 360 - 270 = 90°.
+
+Answer: 90°
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "A budget pie chart"
+body = """
+A family's monthly budget of ₦90,000 is shown in a pie chart. The food sector is 60°. How much is spent on food, in naira?
+
+1. Food is 60/360 = 1/6 of the budget.
+2. 1/6 × ₦90,000 = ₦15,000.
+
+Answer: ₦15,000
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "A budget pie chart"
+body = """
+A family's monthly budget of ₦180,000 is shown in a pie chart. The food sector is 80°. How much is spent on food, in naira?
+
+1. Food is 80/360 = 2/9 of the budget.
+2. 2/9 × ₦180,000 = ₦40,000.
+
+Answer: ₦40,000
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "In a pie chart of 60 pupils, 3 chose rice. What is the angle of the rice sector, in degrees?"
+type = "short_answer"
+answer = "18"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "In a pie chart of 30 pupils, 23 chose rice. What is the angle of the rice sector, in degrees?"
+type = "short_answer"
+answer = "276"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
+prompt = "In a pie chart of 30 pupils, 3 chose rice. What is the angle of the rice sector, in degrees?"
+type = "short_answer"
+answer = "36"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "A sector of a pie chart has an angle of 60°. What fraction of the whole is it? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "1/6"
+difficulty = 0.37
+generated = true
 
 [[concepts.questions]]
 prompt = "In a pie chart of 60 people, 15 people chose rice. What is the angle of the rice sector, in degrees?"
@@ -394,6 +1283,34 @@ check = "120 / 360"
 difficulty = 0.4
 
 [[concepts.questions]]
+prompt = "Which chart has bars that touch, because it shows continuous groups?"
+type = "multiple_choice"
+options = ["Bar chart", "Pie chart", "Histogram", "Pictogram"]
+answer = "Histogram"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "A sector of a pie chart has an angle of 30°. What fraction of the whole is it? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "1/12"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
+prompt = "A pie chart shows how 90 students travel to school. The bus sector is 48°. How many students take the bus?"
+type = "short_answer"
+answer = "12"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "A pie chart shows how 180 students travel to school. The bus sector is 280°. How many students take the bus?"
+type = "short_answer"
+answer = "140"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
 prompt = "A pie chart shows how 720 students travel to school. The bus sector is 50°. How many students take the bus?"
 type = "short_answer"
 answer = "100"
@@ -401,8 +1318,36 @@ check = "50 / 360 * 720"
 difficulty = 0.6
 
 [[concepts.questions]]
-prompt = "Which chart has bars that touch, because it shows continuous groups?"
-type = "multiple_choice"
-options = ["Bar chart", "Pie chart", "Histogram", "Pictogram"]
-answer = "Histogram"
-difficulty = 0.4
+prompt = "A pie chart has four sectors. Three of them are 90°, 120° and 20°. What is the fourth angle, in degrees?"
+type = "short_answer"
+answer = "130"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "A pie chart has four sectors. Three of them are 50°, 80° and 90°. What is the fourth angle, in degrees?"
+type = "short_answer"
+answer = "140"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "A family's monthly budget of ₦180,000 is shown in a pie chart. The food sector is 100°. How much is spent on food, in naira? Give the number without commas."
+type = "short_answer"
+answer = "50000"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "A family's monthly budget of ₦90,000 is shown in a pie chart. The food sector is 150°. How much is spent on food, in naira? Give the number without commas."
+type = "short_answer"
+answer = "37500"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "A family's monthly budget of ₦72,000 is shown in a pie chart. The food sector is 80°. How much is spent on food, in naira? Give the number without commas."
+type = "short_answer"
+answer = "16000"
+difficulty = 0.95
+generated = true

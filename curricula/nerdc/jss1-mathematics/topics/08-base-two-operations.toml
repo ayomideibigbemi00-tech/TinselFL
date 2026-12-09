@@ -48,6 +48,7 @@ Work out 1011 + 111 in base two.
 
 Answer: 10010 (base 2). Check: 11 + 7 = 18, and 10010 (base 2) = 16 + 2 = 18.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Subtracting with a borrow"
@@ -69,12 +70,171 @@ Work out 1100 - 101 in base two.
 
 Answer: 111 (base 2). Check: 12 - 5 = 7.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Adding in base two"
+body = """
+Work out 10 + 11 in base two. Type the digits only.
+
+1. Add column by column from the right. In base two, 1 + 1 = 10₂.
+2. 1s column: 0 + 1 = 1 = 1₂, write 1.
+3. 2s column: 1 + 1 = 2 = 10₂, write 0, carry 1.
+4. 4s column: 0 + 0 + 1 (carried) = 1 = 1₂, write 1.
+5. Check in base ten: 2 + 3 = 5, and 5 = 101₂.
+
+Answer: 101
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Adding in base two"
+body = """
+Work out 111 + 100 in base two. Type the digits only.
+
+1. Add column by column from the right. In base two, 1 + 1 = 10₂.
+2. 1s column: 1 + 0 = 1 = 1₂, write 1.
+3. 2s column: 1 + 0 = 1 = 1₂, write 1.
+4. 4s column: 1 + 1 = 2 = 10₂, write 0, carry 1.
+5. 8s column: 0 + 0 + 1 (carried) = 1 = 1₂, write 1.
+6. Check in base ten: 7 + 4 = 11, and 11 = 1011₂.
+
+Answer: 1011
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Adding in base two"
+body = """
+Work out 100 + 11 in base two. Type the digits only.
+
+1. Add column by column from the right. In base two, 1 + 1 = 10₂.
+2. 1s column: 0 + 1 = 1 = 1₂, write 1.
+3. 2s column: 0 + 1 = 1 = 1₂, write 1.
+4. 4s column: 1 + 0 = 1 = 1₂, write 1.
+5. Check in base ten: 4 + 3 = 7, and 7 = 111₂.
+
+Answer: 111
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Adding in base two"
+body = """
+Work out 1111 + 1110 in base two. Type the digits only.
+
+1. Add column by column from the right. In base two, 1 + 1 = 10₂.
+2. 1s column: 1 + 0 = 1 = 1₂, write 1.
+3. 2s column: 1 + 1 = 2 = 10₂, write 0, carry 1.
+4. 4s column: 1 + 1 + 1 (carried) = 3 = 11₂, write 1, carry 1.
+5. 8s column: 1 + 1 + 1 (carried) = 3 = 11₂, write 1, carry 1.
+6. 16s column: 0 + 0 + 1 (carried) = 1 = 1₂, write 1.
+7. Check in base ten: 15 + 14 = 29, and 29 = 11101₂.
+
+Answer: 11101
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Subtracting in base two"
+body = """
+Work out 1100 - 1011 in base two. Type the digits only.
+
+1. Subtract column by column from the right: 1 - 0 = 1, 1 - 1 = 0, 0 - 0 = 0.
+2. For 0 - 1, borrow from the next column: the borrowed 1 is worth 2, so 2 - 1 = 1.
+3. Check by adding back: 1 + 1011 = 1100₂. In base ten, 12 - 11 = 1.
+
+Answer: 1
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Subtracting in base two"
+body = """
+Work out 11011 - 10100 in base two. Type the digits only.
+
+1. Subtract column by column from the right: 1 - 0 = 1, 1 - 1 = 0, 0 - 0 = 0.
+2. For 0 - 1, borrow from the next column: the borrowed 1 is worth 2, so 2 - 1 = 1.
+3. Check by adding back: 111 + 10100 = 11011₂. In base ten, 27 - 20 = 7.
+
+Answer: 111
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Subtracting in base two"
+body = """
+Work out 11111 - 1001 in base two. Type the digits only.
+
+1. Subtract column by column from the right: 1 - 0 = 1, 1 - 1 = 0, 0 - 0 = 0.
+2. For 0 - 1, borrow from the next column: the borrowed 1 is worth 2, so 2 - 1 = 1.
+3. Check by adding back: 10110 + 1001 = 11111₂. In base ten, 31 - 9 = 22.
+
+Answer: 10110
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Subtracting in base two"
+body = """
+Work out 111010 - 11000 in base two. Type the digits only.
+
+1. Subtract column by column from the right: 1 - 0 = 1, 1 - 1 = 0, 0 - 0 = 0.
+2. For 0 - 1, borrow from the next column: the borrowed 1 is worth 2, so 2 - 1 = 1.
+3. Check by adding back: 100010 + 11000 = 111010₂. In base ten, 58 - 24 = 34.
+
+Answer: 100010
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "Work out 10 + 10 in base two. Type the digits only."
+type = "short_answer"
+answer = "100"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "Work out 10 + 1 in base two. Type the digits only."
+type = "short_answer"
+answer = "11"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "Work out 101 + 11 in base two. Type the digits only."
 type = "short_answer"
 answer = "1000"
 difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Work out 111 + 11 in base two. Type the digits only."
+type = "short_answer"
+answer = "1010"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "Work out 100 + 110 in base two. Type the digits only."
+type = "short_answer"
+answer = "1010"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
+prompt = "Work out 110 + 110 in base two. Type the digits only."
+type = "short_answer"
+answer = "1100"
+difficulty = 0.44
+generated = true
 
 [[concepts.questions]]
 prompt = "Work out 1101 + 1011 in base two. Type the digits only."
@@ -89,11 +249,60 @@ answer = "111"
 difficulty = 0.5
 
 [[concepts.questions]]
+prompt = "Work out 1110 + 1001 in base two. Type the digits only."
+type = "short_answer"
+answer = "10111"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Work out 1100 - 1010 in base two. Type the digits only."
+type = "short_answer"
+answer = "10"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
 prompt = "What is 10000 - 1 in base two?"
 type = "multiple_choice"
 options = ["1111", "9999", "11111", "10001"]
 answer = "1111"
 difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "Work out 11100 - 1111 in base two. Type the digits only."
+type = "short_answer"
+answer = "1101"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "Work out 11011 - 10111 in base two. Type the digits only."
+type = "short_answer"
+answer = "100"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "Work out 11111 - 11100 in base two. Type the digits only."
+type = "short_answer"
+answer = "11"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "Work out 110100 + 101000 - 10001 in base two. Type the digits only."
+type = "short_answer"
+answer = "1001011"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "Work out 111100 - 110111 in base two. Type the digits only."
+type = "short_answer"
+answer = "101"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -133,6 +342,7 @@ Work out 101 × 11 in base two.
 
 Answer: 1111 (base 2). Check: 5 × 3 = 15, and 1111 (base 2) = 8 + 4 + 2 + 1 = 15.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "A multiplier with a zero"
@@ -150,12 +360,137 @@ Work out 111 × 101 in base two.
 
 Answer: 100011 (base 2). Check: 7 × 5 = 35 = 32 + 2 + 1.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Multiplying by 10₂, 100₂ and 1000₂"
+body = """
+Work out 1000 × 1000 in base two. Type the digits only.
+
+1. 1000₂ is 8. Multiplying by it adds 3 zeros on the right, just as × 10 does in base ten.
+2. Check: 8 × 8 = 64 = 1000000₂.
+
+Answer: 1000000
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Multiplying by 10₂, 100₂ and 1000₂"
+body = """
+Work out 11100 × 100 in base two. Type the digits only.
+
+1. 100₂ is 4. Multiplying by it adds 2 zeros on the right, just as × 10 does in base ten.
+2. Check: 28 × 4 = 112 = 1110000₂.
+
+Answer: 1110000
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Multiplying in base two"
+body = """
+Work out 1101 × 101 in base two. Type the digits only.
+
+1. Multiply 1101 by each digit of 101, from the right, shifting one place left each time. A 0 digit gives a row of zeros.
+2. The rows to add are 1101, 110100.
+3. Add the rows in base two: 1000001.
+4. Check in base ten: 13 × 5 = 65 = 1000001₂.
+
+Answer: 1000001
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Multiplying in base two"
+body = """
+Work out 1000 × 111 in base two. Type the digits only.
+
+1. Multiply 1000 by each digit of 111, from the right, shifting one place left each time. A 0 digit gives a row of zeros.
+2. The rows to add are 1000, 10000, 100000.
+3. Add the rows in base two: 111000.
+4. Check in base ten: 8 × 7 = 56 = 111000₂.
+
+Answer: 111000
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Multiplying in base two"
+body = """
+Work out 1011 × 111 in base two. Type the digits only.
+
+1. Multiply 1011 by each digit of 111, from the right, shifting one place left each time. A 0 digit gives a row of zeros.
+2. The rows to add are 1011, 10110, 101100.
+3. Add the rows in base two: 1001101.
+4. Check in base ten: 11 × 7 = 77 = 1001101₂.
+
+Answer: 1001101
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Multiplying in base two"
+body = """
+Work out 11010 × 11 in base two. Type the digits only.
+
+1. Multiply 11010 by each digit of 11, from the right, shifting one place left each time. A 0 digit gives a row of zeros.
+2. The rows to add are 11010, 110100.
+3. Add the rows in base two: 1001110.
+4. Check in base ten: 26 × 3 = 78 = 1001110₂.
+
+Answer: 1001110
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Multiplying in base two"
+body = """
+Work out 10100 × 11 in base two. Type the digits only.
+
+1. Multiply 10100 by each digit of 11, from the right, shifting one place left each time. A 0 digit gives a row of zeros.
+2. The rows to add are 10100, 101000.
+3. Add the rows in base two: 111100.
+4. Check in base ten: 20 × 3 = 60 = 111100₂.
+
+Answer: 111100
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Multiplying in base two"
+body = """
+Work out 11100 × 1110 in base two. Type the digits only.
+
+1. Multiply 11100 by each digit of 1110, from the right, shifting one place left each time. A 0 digit gives a row of zeros.
+2. The rows to add are 111000, 1110000, 11100000.
+3. Add the rows in base two: 110001000.
+4. Check in base ten: 28 × 14 = 392 = 110001000₂.
+
+Answer: 110001000
+"""
+difficulty = 0.9
+generated = true
 
 [[concepts.questions]]
-prompt = "Work out 11 × 11 in base two. Type the digits only."
+prompt = "Work out 11011 × 10 in base two. Type the digits only."
 type = "short_answer"
-answer = "1001"
-difficulty = 0.4
+answer = "110110"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "Work out 10011 × 1000 in base two. Type the digits only."
+type = "short_answer"
+answer = "10011000"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "Work out 1011 × 10 in base two. Type the digits only."
@@ -164,13 +499,89 @@ answer = "10110"
 difficulty = 0.3
 
 [[concepts.questions]]
+prompt = "Work out 1001 × 100 in base two. Type the digits only."
+type = "short_answer"
+answer = "100100"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "Work out 1001 × 111 in base two. Type the digits only."
+type = "short_answer"
+answer = "111111"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
+prompt = "Work out 11 × 11 in base two. Type the digits only."
+type = "short_answer"
+answer = "1001"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Work out 111 × 111 in base two. Type the digits only."
+type = "short_answer"
+answer = "110001"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
+prompt = "Work out 1110 × 111 in base two. Type the digits only."
+type = "short_answer"
+answer = "1100010"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Work out 1110 × 11 in base two. Type the digits only."
+type = "short_answer"
+answer = "101010"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
 prompt = "Work out 110 × 101 in base two. Type the digits only."
 type = "short_answer"
 answer = "11110"
 difficulty = 0.6
 
 [[concepts.questions]]
+prompt = "Work out 10011 × 101 in base two. Type the digits only."
+type = "short_answer"
+answer = "1011111"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
 prompt = "True or false: in base two, 111 × 111 = 110001."
 type = "true_false"
 answer = "True"
 difficulty = 0.7
+
+[[concepts.questions]]
+prompt = "Work out 11100 × 110 in base two. Type the digits only."
+type = "short_answer"
+answer = "10101000"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "Work out 11001 × 110 in base two. Type the digits only."
+type = "short_answer"
+answer = "10010110"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "Work out 101111 × 111 in base two. Type the digits only."
+type = "short_answer"
+answer = "101001001"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "Work out 101110 × 1110 in base two. Type the digits only."
+type = "short_answer"
+answer = "1010000100"
+difficulty = 0.95
+generated = true

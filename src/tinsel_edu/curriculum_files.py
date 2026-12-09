@@ -73,6 +73,20 @@ class LoadedCurriculum:
     bundles: tuple[CurriculumMetadata, ...] = ()
 
 
+@dataclass(frozen=True)
+class ContentStandards:
+    """Optional per-bundle minimums, read from a ``[standards]`` table.
+
+    ``increasing_difficulty`` asks every concept's worked examples and
+    questions to be listed from easiest to hardest. Worked examples then need
+    their own ``difficulty`` values, which are checked but not stored.
+    """
+
+    min_worked_examples: int = 0
+    min_questions: int = 0
+    increasing_difficulty: bool = False
+
+
 @dataclass
 class _Bundle:
     directory: Path
@@ -86,6 +100,8 @@ class _Bundle:
     questions: list[Question]
     checks: list[AnswerCheck]
     alignment: dict[str, str]
+    example_difficulties: dict[str, list[float | None]]
+    standards: ContentStandards = ContentStandards()
 
 
 def load_curriculum(directory: Path) -> LoadedCurriculum:
@@ -222,6 +238,8 @@ def _read_bundle(directory: Path) -> _Bundle:
         questions=[],
         checks=[],
         alignment={},
+        example_difficulties={},
+        standards=_standards(root, directory.name),
     )
 
     topic_files = sorted((directory / TOPICS_DIRECTORY).glob("*.toml"))
@@ -238,9 +256,103 @@ def _read_bundle(directory: Path) -> _Bundle:
             questions=bundle.questions,
             checks=bundle.checks,
             alignment=bundle.alignment,
+            example_difficulties=bundle.example_difficulties,
         )
 
+    _check_standards(bundle)
+
     return bundle
+
+
+def _standards(root: dict, bundle_name: str) -> ContentStandards:
+    table = root.get("standards")
+
+    if table is None:
+        return ContentStandards()
+
+    where = f"{bundle_name}/{CURRICULUM_FILE}: [standards]"
+
+    if not isinstance(table, dict):
+        raise CurriculumFileError(f"{where} must be a table")
+
+    unknown = set(table) - {
+        "min_worked_examples",
+        "min_questions",
+        "increasing_difficulty",
+    }
+
+    if unknown:
+        raise CurriculumFileError(f"{where} has unknown keys: {sorted(unknown)}")
+
+    minimums = {}
+
+    for key in ("min_worked_examples", "min_questions"):
+        value = table.get(key, 0)
+
+        if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+            raise CurriculumFileError(f"{where}: {key} must be a whole number")
+
+        minimums[key] = value
+
+    increasing = table.get("increasing_difficulty", False)
+
+    if not isinstance(increasing, bool):
+        raise CurriculumFileError(
+            f"{where}: increasing_difficulty must be true or false"
+        )
+
+    return ContentStandards(
+        min_worked_examples=minimums["min_worked_examples"],
+        min_questions=minimums["min_questions"],
+        increasing_difficulty=increasing,
+    )
+
+
+def _check_standards(bundle: _Bundle) -> None:
+    standards = bundle.standards
+    name = bundle.directory.name
+
+    for concept in bundle.concepts:
+        concept_id = concept.concept_id
+        where = f"{name}: concept {concept_id}"
+        examples = bundle.example_difficulties.get(concept_id, [])
+        question_difficulties = [
+            question.difficulty
+            for question in bundle.questions
+            if question.concept_id == concept_id
+        ]
+
+        if len(examples) < standards.min_worked_examples:
+            raise CurriculumFileError(
+                f"{where} has {len(examples)} worked examples; the bundle "
+                f"requires at least {standards.min_worked_examples}"
+            )
+
+        if len(question_difficulties) < standards.min_questions:
+            raise CurriculumFileError(
+                f"{where} has {len(question_difficulties)} questions; the bundle "
+                f"requires at least {standards.min_questions}"
+            )
+
+        if not standards.increasing_difficulty:
+            continue
+
+        if any(value is None for value in examples):
+            raise CurriculumFileError(
+                f"{where}: every worked example needs a difficulty when the "
+                "bundle requires increasing difficulty"
+            )
+
+        for label, values in (
+            ("worked examples", examples),
+            ("questions", question_difficulties),
+        ):
+            for position in range(1, len(values)):
+                if values[position] < values[position - 1]:
+                    raise CurriculumFileError(
+                        f"{where}: {label} must go from easiest to hardest, but "
+                        f"number {position + 1} is easier than number {position}"
+                    )
 
 
 def _load_topic_file(
@@ -252,6 +364,7 @@ def _load_topic_file(
     questions: list[Question],
     checks: list[AnswerCheck],
     alignment: dict[str, str],
+    example_difficulties: dict[str, list[float | None]] | None = None,
 ) -> None:
     data = _read_toml(path)
     where = path.name
@@ -297,7 +410,27 @@ def _load_topic_file(
                 )
             )
 
+        concept_examples: list[float | None] = []
+
+        if example_difficulties is not None:
+            example_difficulties[concept_id] = concept_examples
+
         for position, example in enumerate(_tables(item, "examples", concept_where)):
+            example_difficulty = example.get("difficulty")
+
+            if example_difficulty is not None and (
+                isinstance(example_difficulty, bool)
+                or not isinstance(example_difficulty, int | float)
+                or not 0.0 <= example_difficulty <= 1.0
+            ):
+                raise CurriculumFileError(
+                    f"{concept_where}: worked example {position + 1} needs a "
+                    "difficulty between 0 and 1"
+                )
+
+            concept_examples.append(
+                None if example_difficulty is None else float(example_difficulty)
+            )
             content.append(
                 LearningContent(
                     content_id=f"{concept_id}_example_{position + 1}",

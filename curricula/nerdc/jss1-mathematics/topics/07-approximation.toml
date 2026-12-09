@@ -42,6 +42,7 @@ Round 58,512 to the nearest thousand.
 
 Answer: 59,000.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Rounding with a carry"
@@ -54,12 +55,153 @@ Round 7,962 to the nearest hundred.
 
 Answer: 8,000.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Rounding whole numbers"
+body = """
+Round 6,883 to the nearest ten.
+
+1. Look at the digit after the tens place: it is 3.
+2. 3 is less than 5, so round down.
+3. 6,883 lies between 6,880 and 6,890; it rounds to 6,880.
+
+Answer: 6880
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Rounding whole numbers"
+body = """
+Round 3,957 to the nearest ten.
+
+1. Look at the digit after the tens place: it is 7.
+2. 7 is 5 or more, so round up.
+3. 3,957 lies between 3,950 and 3,960; it rounds to 3,960.
+
+Answer: 3960
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Rounding whole numbers"
+body = """
+Round 6,183 to the nearest hundred.
+
+1. Look at the digit after the hundreds place: it is 8.
+2. 8 is 5 or more, so round up.
+3. 6,183 lies between 6,100 and 6,200; it rounds to 6,200.
+
+Answer: 6200
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Rounding whole numbers"
+body = """
+Round 75,286 to the nearest hundred.
+
+1. Look at the digit after the hundreds place: it is 8.
+2. 8 is 5 or more, so round up.
+3. 75,286 lies between 75,200 and 75,300; it rounds to 75,300.
+
+Answer: 75300
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Rounding whole numbers"
+body = """
+Round 754,952 to the nearest thousand.
+
+1. Look at the digit after the thousands place: it is 9.
+2. 9 is 5 or more, so round up.
+3. 754,952 lies between 754,000 and 755,000; it rounds to 755,000.
+
+Answer: 755000
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Rounding whole numbers"
+body = """
+Round 546,398 to the nearest thousand.
+
+1. Look at the digit after the thousands place: it is 3.
+2. 3 is less than 5, so round down.
+3. 546,398 lies between 546,000 and 547,000; it rounds to 546,000.
+
+Answer: 546000
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Rounding in real life"
+body = """
+A stadium recorded 39,483 fans at a match. A newspaper gives the crowd to the nearest thousand. What number does it print?
+
+1. Look at the digit after the thousands place: it is 4.
+2. 4 is less than 5, so round down.
+3. 39,483 lies between 39,000 and 40,000; it rounds to 39,000.
+
+Answer: 39000
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Rounding in real life"
+body = """
+A stadium recorded 82,819 fans at a match. A newspaper gives the crowd to the nearest thousand. What number does it print?
+
+1. Look at the digit after the thousands place: it is 8.
+2. 8 is 5 or more, so round up.
+3. 82,819 lies between 82,000 and 83,000; it rounds to 83,000.
+
+Answer: 83000
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "Round 7,349 to the nearest ten. Give the number without commas."
+type = "short_answer"
+answer = "7350"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "Round 9,213 to the nearest ten. Give the number without commas."
+type = "short_answer"
+answer = "9210"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "Round 4,738 to the nearest hundred. Write the number without commas."
 type = "short_answer"
 answer = "4700"
 difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Round 2,243 to the nearest ten. Give the number without commas."
+type = "short_answer"
+answer = "2240"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "Round 27,143 to the nearest hundred. Give the number without commas."
+type = "short_answer"
+answer = "27100"
+difficulty = 0.37
+generated = true
 
 [[concepts.questions]]
 prompt = "Round 96,503 to the nearest thousand. Write the number without commas."
@@ -75,10 +217,66 @@ answer = "25,000"
 difficulty = 0.4
 
 [[concepts.questions]]
+prompt = "Round 18,168 to the nearest hundred. Give the number without commas."
+type = "short_answer"
+answer = "18200"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
+prompt = "Round 20,625 to the nearest hundred. Give the number without commas."
+type = "short_answer"
+answer = "20600"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Round 140,302 to the nearest thousand. Give the number without commas."
+type = "short_answer"
+answer = "140000"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
 prompt = "True or false: 3,995 rounded to the nearest ten is 4,000."
 type = "true_false"
 answer = "True"
 difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "Round 167,950 to the nearest thousand. Give the number without commas."
+type = "short_answer"
+answer = "168000"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "Round 399,629 to the nearest thousand. Give the number without commas."
+type = "short_answer"
+answer = "400000"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "Round 9,995,102 to the nearest ten thousand. Give the number without commas."
+type = "short_answer"
+answer = "10000000"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "A stadium recorded 20,171 fans at a match. A newspaper gives the crowd to the nearest thousand. What number does it print? Give the number without commas."
+type = "short_answer"
+answer = "20000"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "A stadium recorded 77,882 fans at a match. A newspaper gives the crowd to the nearest thousand. What number does it print? Give the number without commas."
+type = "short_answer"
+answer = "78000"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -117,6 +315,7 @@ Round 12.4867 to 2 decimal places.
 
 Answer: 12.49.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Significant figures"
@@ -128,12 +327,156 @@ Round 0.04052 to 3 significant figures.
 
 Answer: 0.0405.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Rounding to decimal places"
+body = """
+Round 51.769 to 1 decimal place.
+
+1. Keep 1 digit after the point and look at the next one: 6.
+2. 5 or more rounds up; less than 5 leaves the kept digit as it is.
+
+Answer: 51.8
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Rounding to decimal places"
+body = """
+Round 93.1785 to 1 decimal place.
+
+1. Keep 1 digit after the point and look at the next one: 7.
+2. 5 or more rounds up; less than 5 leaves the kept digit as it is.
+
+Answer: 93.2
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Rounding to decimal places"
+body = """
+Round 90.4105 to 2 decimal places.
+
+1. Keep 2 digits after the point and look at the next one: 0.
+2. 5 or more rounds up; less than 5 leaves the kept digit as it is.
+
+Answer: 90.41
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Rounding to decimal places"
+body = """
+Round 83.5565 to 2 decimal places.
+
+1. Keep 2 digits after the point and look at the next one: 6.
+2. 5 or more rounds up; less than 5 leaves the kept digit as it is.
+
+Answer: 83.56
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Significant figures"
+body = """
+Round 0.5134 to 2 significant figures.
+
+1. Significant figures are counted from the first non-zero digit.
+2. Keep 2 of them and look at the next digit to decide whether to round up.
+3. Zeros before the first non-zero digit are not significant.
+
+Answer: 0.51
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Significant figures"
+body = """
+Round 224,525 to 2 significant figures.
+
+1. Significant figures are counted from the first non-zero digit.
+2. Keep 2 of them and look at the next digit to decide whether to round up.
+3. Fill the places after them with zeros so the number keeps its size: 220,000.
+
+Answer: 220000
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Significant figures"
+body = """
+Round 233,066 to 2 significant figures.
+
+1. Significant figures are counted from the first non-zero digit.
+2. Keep 2 of them and look at the next digit to decide whether to round up.
+3. Fill the places after them with zeros so the number keeps its size: 230,000.
+
+Answer: 230000
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Significant figures"
+body = """
+Round 54,783 to 2 significant figures.
+
+1. Significant figures are counted from the first non-zero digit.
+2. Keep 2 of them and look at the next digit to decide whether to round up.
+3. Fill the places after them with zeros so the number keeps its size: 55,000.
+
+Answer: 55000
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "Round 26.2835 to 1 decimal place."
+type = "short_answer"
+answer = "26.3"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "Round 86.7077 to 1 decimal place."
+type = "short_answer"
+answer = "86.7"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "Round 7.3862 to 1 decimal place."
 type = "short_answer"
 answer = "7.4"
 difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Round 38.4364 to 1 decimal place."
+type = "short_answer"
+answer = "38.4"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "Round 5.3411 to 2 decimal places."
+type = "short_answer"
+answer = "5.34"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
+prompt = "Round 54.7428 to 2 decimal places."
+type = "short_answer"
+answer = "54.74"
+difficulty = 0.44
+generated = true
 
 [[concepts.questions]]
 prompt = "Round 2.0549 to 2 decimal places."
@@ -149,10 +492,59 @@ answer = "37,000"
 difficulty = 0.5
 
 [[concepts.questions]]
+prompt = "Round 7.035 to 2 decimal places."
+type = "short_answer"
+answer = "7.04"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Round 244,143 to 2 significant figures. Give the number without commas."
+type = "short_answer"
+answer = "240000"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
+prompt = "Round 0.004842 to 2 significant figures."
+type = "short_answer"
+answer = "0.0048"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
 prompt = "Round 0.003496 to 2 significant figures."
 type = "short_answer"
 answer = "0.0035"
 difficulty = 0.7
+
+[[concepts.questions]]
+prompt = "Round 446,923 to 2 significant figures. Give the number without commas."
+type = "short_answer"
+answer = "450000"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "Round 610,241 to 3 significant figures. Give the number without commas."
+type = "short_answer"
+answer = "610000"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "Round 43,819 to 2 significant figures. Give the number without commas."
+type = "short_answer"
+answer = "44000"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "Round 0.3402 to 2 significant figures."
+type = "short_answer"
+answer = "0.34"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -190,6 +582,7 @@ Estimate 62 × 48.
 
 Answer: about 3,000. (The exact answer is 2,976.)
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Estimating a division"
@@ -201,6 +594,139 @@ Estimate 8,190 ÷ 39.
 
 Answer: about 200. (The exact answer is 210.)
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Estimating a product"
+body = """
+Using 1 significant figure for each number, estimate 69 × 23.
+
+1. Round each number to 1 significant figure: 69 ≈ 70 and 23 ≈ 20.
+2. Multiply: 70 × 20 = 1,400.
+
+Answer: 1400
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Estimating a product"
+body = """
+Using 1 significant figure for each number, estimate 45 × 54.
+
+1. Round each number to 1 significant figure: 45 ≈ 50 and 54 ≈ 50.
+2. Multiply: 50 × 50 = 2,500.
+
+Answer: 2500
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Estimating a product"
+body = """
+Using 1 significant figure for each number, estimate 37 × 88.
+
+1. Round each number to 1 significant figure: 37 ≈ 40 and 88 ≈ 90.
+2. Multiply: 40 × 90 = 3,600.
+
+Answer: 3600
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Estimating a product"
+body = """
+Using 1 significant figure for each number, estimate 1,773 × 39.
+
+1. Round each number to 1 significant figure: 1,773 ≈ 2,000 and 39 ≈ 40.
+2. Multiply: 2,000 × 40 = 80,000.
+
+Answer: 80000
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Estimating a product"
+body = """
+Using 1 significant figure for each number, estimate 144 × 14.
+
+1. Round each number to 1 significant figure: 144 ≈ 100 and 14 ≈ 10.
+2. Multiply: 100 × 10 = 1,000.
+
+Answer: 1000
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Estimating a quotient"
+body = """
+Using 1 significant figure for each number, estimate 8,912 ÷ 32.
+
+1. Round each number: 8,912 ≈ 9,000 and 32 ≈ 30.
+2. Divide: 9,000 ÷ 30 = 300.
+
+Answer: 300
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Estimating a cost"
+body = """
+A trader buys 76 cartons at ₦43,150 each. Rounding each number to 1 significant figure, roughly how much does she spend, in naira?
+
+1. ₦43,150 ≈ ₦40,000 and 76 ≈ 80.
+2. Estimate: 80 × ₦40,000 = ₦3,200,000.
+
+Answer: About ₦3,200,000
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Estimating a cost"
+body = """
+A trader buys 18 cartons at ₦50,060 each. Rounding each number to 1 significant figure, roughly how much does she spend, in naira?
+
+1. ₦50,060 ≈ ₦50,000 and 18 ≈ 20.
+2. Estimate: 20 × ₦50,000 = ₦1,000,000.
+
+Answer: About ₦1,000,000
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "Using 1 significant figure for each number, estimate 22 × 55. Give the number without commas."
+type = "short_answer"
+answer = "1200"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "Using 1 significant figure for each number, estimate 41 × 14."
+type = "short_answer"
+answer = "400"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
+prompt = "Using 1 significant figure for each number, estimate 31 × 65. Give the number without commas."
+type = "short_answer"
+answer = "2100"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "Using 1 significant figure for each number, estimate 25 × 67. Give the number without commas."
+type = "short_answer"
+answer = "2100"
+difficulty = 0.37
+generated = true
 
 [[concepts.questions]]
 prompt = "Using 1 significant figure for each number, estimate 712 × 29. Write the number without commas."
@@ -217,6 +743,33 @@ answer = "200"
 difficulty = 0.4
 
 [[concepts.questions]]
+prompt = "Using 1 significant figure for each number, estimate 67 × 12."
+type = "short_answer"
+answer = "700"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
+prompt = "True or false: an estimate shows that 49 × 51 = 24,990 must be wrong."
+type = "true_false"
+answer = "True"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Using 1 significant figure for each number, estimate 6,683 × 88. Give the number without commas."
+type = "short_answer"
+answer = "630000"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Using 1 significant figure for each number, estimate 1,683 × 61. Give the number without commas."
+type = "short_answer"
+answer = "120000"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
 prompt = "A trader sells 19 bags of rice at ₦48,500 each. Rounding each number to 1 significant figure, roughly how much does she receive? Give the naira amount without commas."
 type = "short_answer"
 answer = "1000000"
@@ -224,10 +777,39 @@ check = "20 * 50000"
 difficulty = 0.6
 
 [[concepts.questions]]
-prompt = "True or false: an estimate shows that 49 × 51 = 24,990 must be wrong."
-type = "true_false"
-answer = "True"
-difficulty = 0.5
+prompt = "Using 1 significant figure for each number, estimate 379 ÷ 44."
+type = "short_answer"
+answer = "10"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "Using 1 significant figure for each number, estimate 9,198 ÷ 43."
+type = "short_answer"
+answer = "225"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "A trader buys 62 cartons at ₦38,000 each. Rounding each number to 1 significant figure, roughly how much does she spend, in naira? Give the number without commas."
+type = "short_answer"
+answer = "2400000"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "A trader buys 17 cartons at ₦49,060 each. Rounding each number to 1 significant figure, roughly how much does she spend, in naira? Give the number without commas."
+type = "short_answer"
+answer = "1000000"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "A trader buys 44 cartons at ₦77,170 each. Rounding each number to 1 significant figure, roughly how much does she spend, in naira? Give the number without commas."
+type = "short_answer"
+answer = "3200000"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -268,6 +850,7 @@ Estimate the length of a classroom that takes 9 normal adult strides to cross.
 
 Answer: about 9 m.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Estimating a mass"
@@ -279,6 +862,119 @@ A shopkeeper stacks 20 sachets of water. Roughly how heavy is the stack?
 
 Answer: about 10 kg.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Choosing a sensible estimate"
+body = """
+Which is the best estimate of the length of a new pencil?
+
+1. Compare with something you know: a ruler is 30 cm, a door is about 2 m, a bag of sugar is 1 kg, a bucket holds about 10 litres.
+2. Only 15 cm is a sensible size for the length of a new pencil.
+
+Answer: 15 cm
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Estimating with a known measure"
+body = """
+A bucket holds about 5 litres. About how many buckets of water fill a 55-litre drum?
+
+1. Each bucket is about 5 litres.
+2. 55 ÷ 5 = 11 buckets.
+
+Answer: About 11 buckets
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Choosing a sensible estimate"
+body = """
+Which is the best estimate of the mass of a bag of cement?
+
+1. Compare with something you know: a ruler is 30 cm, a door is about 2 m, a bag of sugar is 1 kg, a bucket holds about 10 litres.
+2. Only 50 kg is a sensible size for the mass of a bag of cement.
+
+Answer: 50 kg
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Choosing a sensible estimate"
+body = """
+Which is the best estimate of the mass of a hen's egg?
+
+1. Compare with something you know: a ruler is 30 cm, a door is about 2 m, a bag of sugar is 1 kg, a bucket holds about 10 litres.
+2. Only 60 g is a sensible size for the mass of a hen's egg.
+
+Answer: 60 g
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Choosing a unit"
+body = """
+Which unit is most sensible for measuring a dose of cough medicine?
+
+1. Pick the unit that gives a number that is neither tiny nor huge.
+2. For a dose of cough medicine, that is millilitres.
+
+Answer: millilitres
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Estimating with a known measure"
+body = """
+Walking 1 km takes about 20 minutes. Roughly how many minutes does a 2 km walk take?
+
+1. Each km takes about 20 minutes.
+2. 2 × 20 = 40 minutes.
+
+Answer: About 40 minutes
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Choosing a sensible estimate"
+body = """
+Which is the best estimate of the mass of a loaded lorry?
+
+1. Compare with something you know: a ruler is 30 cm, a door is about 2 m, a bag of sugar is 1 kg, a bucket holds about 10 litres.
+2. Only 20 tonnes is a sensible size for the mass of a loaded lorry.
+
+Answer: 20 tonnes
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Choosing a unit"
+body = """
+Which unit is most sensible for measuring the thickness of a coin?
+
+1. Pick the unit that gives a number that is neither tiny nor huge.
+2. For the thickness of a coin, that is millimetres.
+
+Answer: millimetres
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "Which unit is most sensible for measuring the length of a classroom?"
+type = "multiple_choice"
+options = ["millimetres", "kilometres", "litres", "metres"]
+answer = "metres"
+difficulty = 0.15
+generated = true
 
 [[concepts.questions]]
 prompt = "Which is the best estimate of the height of a classroom door?"
@@ -286,6 +982,13 @@ type = "multiple_choice"
 options = ["20 cm", "2 m", "20 m", "2 km"]
 answer = "2 m"
 difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "A bucket holds about 15 litres. About how many buckets of water fill a 165-litre drum?"
+type = "short_answer"
+answer = "11"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "Which unit is most sensible for the mass of a mango?"
@@ -302,8 +1005,80 @@ answer = "10 litres"
 difficulty = 0.3
 
 [[concepts.questions]]
+prompt = "Walking 1 km takes about 15 minutes. Roughly how many minutes does a 2 km walk take?"
+type = "short_answer"
+answer = "30"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "A pupil's pace is about 60 cm. About how many paces does it take to walk along a corridor 6 m long?"
+type = "short_answer"
+answer = "10"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
 prompt = "Walking 1 km takes about 15 minutes. Roughly how many minutes would a 3 km walk to school take?"
 type = "short_answer"
 answer = "45"
 check = "3 * 15"
 difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "A pupil's pace is about 60 cm. About how many paces does it take to walk along a corridor 21 m long?"
+type = "short_answer"
+answer = "35"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
+prompt = "A bucket holds about 5 litres. About how many buckets of water fill a 90-litre drum?"
+type = "short_answer"
+answer = "18"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Which is the best estimate of how much a teaspoon holds?"
+type = "multiple_choice"
+options = ["50 litres", "500 ml", "5 ml", "5 litres"]
+answer = "5 ml"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
+prompt = "A bucket holds about 15 litres. About how many buckets of water fill a 45-litre drum?"
+type = "short_answer"
+answer = "3"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "A bucket holds about 5 litres. About how many buckets of water fill a 150-litre drum?"
+type = "short_answer"
+answer = "30"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "A pupil's pace is about 75 cm. About how many paces does it take to walk along a corridor 15 m long?"
+type = "short_answer"
+answer = "20"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "A pupil's pace is about 60 cm. About how many paces does it take to walk along a corridor 36 m long?"
+type = "short_answer"
+answer = "60"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "Which is the best estimate of the distance by road from Lagos to Abuja?"
+type = "multiple_choice"
+options = ["75 km", "7,500 km", "75 m", "750 km"]
+answer = "750 km"
+difficulty = 0.95
+generated = true

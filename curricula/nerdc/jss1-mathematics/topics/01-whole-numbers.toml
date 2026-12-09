@@ -32,7 +32,7 @@ So 1,000,000 is one million (six zeros), 1,000,000,000 is one billion (nine
 zeros) and 1,000,000,000,000 is one trillion (twelve zeros).
 
 To read a number, read each group as a number up to 999, then say the group's
-name. 45,207,013 is "forty-five million, two hundred and seven thousand, and
+name. 45,207,013 is "forty-five million, two hundred and seven thousand and
 thirteen".
 
 To compare two whole numbers, first count their digits: more digits means a
@@ -51,6 +51,7 @@ Write "three billion, forty million, five hundred thousand and six" in figures.
 
 Answer: 3,040,500,006.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "The value of a digit"
@@ -64,12 +65,152 @@ In 7,382,615,940, what is the value of the 8?
 
 Answer: 80,000,000 (eighty million).
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Writing a number in words"
+body = """
+Write 918,083 in words.
+
+1. Group the digits in threes from the right: 918 | 083.
+2. Read each group as a number up to 999, then say its group name (thousand, million, billion).
+
+Answer: nine hundred and eighteen thousand and eighty-three.
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "The value of a digit"
+body = """
+In 2,128,309, what is the value of the 8 that is digit number 4 from the left?
+
+1. Counting from the right, that 8 is in the thousands place.
+2. Its value is 8 × 1,000.
+
+Answer: 8,000 (eight thousand).
+"""
+difficulty = 0.29
+generated = true
+
+[[concepts.examples]]
+title = "Writing a number in words"
+body = """
+Write 41,194,509 in words.
+
+1. Group the digits in threes from the right: 41 | 194 | 509.
+2. Read each group as a number up to 999, then say its group name (thousand, million, billion).
+
+Answer: forty-one million, one hundred and ninety-four thousand, five hundred and nine.
+"""
+difficulty = 0.39
+generated = true
+
+[[concepts.examples]]
+title = "The value of a digit"
+body = """
+In 826,572,966, what is the value of the 6 that is digit number 8 from the left?
+
+1. Counting from the right, that 6 is in the tens place.
+2. Its value is 6 × 10.
+
+Answer: 60 (sixty).
+"""
+difficulty = 0.48
+generated = true
+
+[[concepts.examples]]
+title = "Writing a number in words"
+body = """
+Write 5,291,398,647 in words.
+
+1. Group the digits in threes from the right: 5 | 291 | 398 | 647.
+2. Read each group as a number up to 999, then say its group name (thousand, million, billion).
+
+Answer: five billion, two hundred and ninety-one million, three hundred and ninety-eight thousand, six hundred and forty-seven.
+"""
+difficulty = 0.57
+generated = true
+
+[[concepts.examples]]
+title = "The value of a digit"
+body = """
+In 5,386,144,742, what is the value of the 6 that is digit number 4 from the left?
+
+1. Counting from the right, that 6 is in the millions place.
+2. Its value is 6 × 1,000,000.
+
+Answer: 6,000,000 (six million).
+"""
+difficulty = 0.66
+generated = true
+
+[[concepts.examples]]
+title = "Writing a number in words"
+body = """
+Write 78,196,842,177 in words.
+
+1. Group the digits in threes from the right: 78 | 196 | 842 | 177.
+2. Read each group as a number up to 999, then say its group name (thousand, million, billion).
+
+Answer: seventy-eight billion, one hundred and ninety-six million, eight hundred and forty-two thousand, one hundred and seventy-seven.
+"""
+difficulty = 0.76
+generated = true
+
+[[concepts.examples]]
+title = "The value of a digit"
+body = """
+In 656,442,568,141, what is the value of the 8 that is digit number 9 from the left?
+
+1. Counting from the right, that 8 is in the thousands place.
+2. Its value is 8 × 1,000.
+
+Answer: 8,000 (eight thousand).
+"""
+difficulty = 0.85
+generated = true
+
+[[concepts.questions]]
+prompt = "Write 'eight million, four hundred and twelve thousand, two hundred and six' in figures. Give the number without commas."
+type = "short_answer"
+answer = "8412206"
+difficulty = 0.15
+generated = true
 
 [[concepts.questions]]
 prompt = "How many zeros are there in one billion written in figures?"
 type = "short_answer"
 answer = "9"
 difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "Write 'eight hundred and eighty-seven million, five hundred and thirty-four thousand, four hundred and fifty' in figures. Give the number without commas."
+type = "short_answer"
+answer = "887534450"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
+prompt = "Write 'fifty-nine billion, three hundred and one million, four hundred and nineteen thousand, seven hundred and fifty-nine' in figures. Give the number without commas."
+type = "short_answer"
+answer = "59301419759"
+difficulty = 0.29
+generated = true
+
+[[concepts.questions]]
+prompt = "True or false: 909,999,999 is greater than 1,000,000,000."
+type = "true_false"
+answer = "False"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "In 823,949,749, which place is digit number 6 (counting from the left) in?"
+type = "multiple_choice"
+options = ["thousands", "ten thousands", "hundreds", "millions"]
+answer = "thousands"
+difficulty = 0.35
+generated = true
 
 [[concepts.questions]]
 prompt = "Which number is 'two million, six thousand and fifty'?"
@@ -79,10 +220,28 @@ answer = "2,006,050"
 difficulty = 0.4
 
 [[concepts.questions]]
-prompt = "True or false: 909,999,999 is greater than 1,000,000,000."
-type = "true_false"
-answer = "False"
-difficulty = 0.3
+prompt = "In 7,376,555,811, which place is digit number 9 (counting from the left) in?"
+type = "multiple_choice"
+options = ["ones", "hundreds", "tens", "ten thousands"]
+answer = "tens"
+difficulty = 0.42
+generated = true
+
+[[concepts.questions]]
+prompt = "In 37,765,316,577, which place is digit number 9 (counting from the left) in?"
+type = "multiple_choice"
+options = ["hundreds", "tens", "hundred thousands", "thousands"]
+answer = "hundreds"
+difficulty = 0.49
+generated = true
+
+[[concepts.questions]]
+prompt = "Which is greater: 240,751,421 or 240,751,423?"
+type = "multiple_choice"
+options = ["240,751,421", "240,751,423"]
+answer = "240,751,423"
+difficulty = 0.56
+generated = true
 
 [[concepts.questions]]
 prompt = "What is the value of the digit 4 in 5,421,370,000? Write it in figures, with commas."
@@ -90,3 +249,40 @@ type = "short_answer"
 answer = "400,000,000"
 check = "4 * 10**8"
 difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "Which is greater: 1,618,062,944 or 1,618,062,948?"
+type = "multiple_choice"
+options = ["1,618,062,948", "1,618,062,944"]
+answer = "1,618,062,948"
+difficulty = 0.63
+generated = true
+
+[[concepts.questions]]
+prompt = "Which is greater: 18,695,510,556 or 18,695,510,536?"
+type = "multiple_choice"
+options = ["18,695,510,536", "18,695,510,556"]
+answer = "18,695,510,556"
+difficulty = 0.7
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the value of the digit in position 3 from the left of 6,251,677,166? Write it in figures, with commas."
+type = "short_answer"
+answer = "50,000,000"
+difficulty = 0.76
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the value of the digit in position 4 from the left of 69,022,737,680? Write it in figures, with commas."
+type = "short_answer"
+answer = "20,000,000"
+difficulty = 0.83
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the value of the digit in position 4 from the left of 652,705,277,058? Write it in figures, with commas."
+type = "short_answer"
+answer = "700,000,000"
+difficulty = 0.9
+generated = true

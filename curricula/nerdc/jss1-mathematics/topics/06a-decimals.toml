@@ -50,6 +50,7 @@ spend?
 
 Answer: ₦476.25.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Subtracting from a whole number"
@@ -64,6 +65,125 @@ Work out 9 - 3.47.
 
 Answer: 5.53.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Adding and subtracting decimals"
+body = """
+Work out 19.9 + 9.2.
+
+1. Write the numbers one above the other with the decimal points lined up. Fill empty places with zeros so both have 1 decimal place.
+2. Add column by column from the right, as with whole numbers: 19.9 + 9.2 = 29.1.
+
+Answer: 29.1
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Adding and subtracting decimals"
+body = """
+Work out 14.7 + 3.9.
+
+1. Write the numbers one above the other with the decimal points lined up. Fill empty places with zeros so both have 1 decimal place.
+2. Add column by column from the right, as with whole numbers: 14.7 + 3.9 = 18.6.
+
+Answer: 18.6
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Adding and subtracting decimals"
+body = """
+Work out 1.3 + 16.3.
+
+1. Write the numbers one above the other with the decimal points lined up. Fill empty places with zeros so both have 1 decimal place.
+2. Add column by column from the right, as with whole numbers: 1.3 + 16.3 = 17.6.
+
+Answer: 17.6
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Adding and subtracting decimals"
+body = """
+Work out 36.89 - 8.8.
+
+1. Write the numbers one above the other with the decimal points lined up. Fill empty places with zeros so both have 2 decimal places.
+2. Subtract column by column from the right, as with whole numbers: 36.89 - 8.8 = 28.09.
+
+Answer: 28.09
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Adding and subtracting decimals"
+body = """
+Work out 21 - 4.63.
+
+1. Write the numbers one above the other with the decimal points lined up. Fill empty places with zeros so both have 2 decimal places.
+2. Subtract column by column from the right, as with whole numbers: 21 - 4.63 = 16.37.
+
+Answer: 16.37
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Adding and subtracting decimals"
+body = """
+Work out 13 - 11.37.
+
+1. Write the numbers one above the other with the decimal points lined up. Fill empty places with zeros so both have 2 decimal places.
+2. Subtract column by column from the right, as with whole numbers: 13 - 11.37 = 1.63.
+
+Answer: 1.63
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Decimals in a problem"
+body = """
+A tailor has 10 m of cloth. She uses 1.94 m for a dress and 2.1 m for a pair of trousers. How many metres of cloth are left?
+
+1. Cloth used: 1.94 + 2.1 = 4.04 m.
+2. Cloth left: 10 - 4.04 = 5.96 m. Line up the decimal points, writing 10 as 10.00.
+
+Answer: 5.96 m
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Decimals in a problem"
+body = """
+A tailor has 8 m of cloth. She uses 1.78 m for a dress and 1.4 m for a pair of trousers. How many metres of cloth are left?
+
+1. Cloth used: 1.78 + 1.4 = 3.18 m.
+2. Cloth left: 8 - 3.18 = 4.82 m. Line up the decimal points, writing 8 as 8.00.
+
+Answer: 4.82 m
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "Work out 3.7 + 16.5."
+type = "short_answer"
+answer = "20.2"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "Work out 1.5 + 10.3."
+type = "short_answer"
+answer = "11.8"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "Work out 4.6 + 2.35."
@@ -73,11 +193,32 @@ check = "4.6 + 2.35"
 difficulty = 0.3
 
 [[concepts.questions]]
+prompt = "Work out 5.1 + 9.5."
+type = "short_answer"
+answer = "14.6"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "Work out 12.4 + 4.7."
+type = "short_answer"
+answer = "17.1"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
 prompt = "Work out 10 - 6.28."
 type = "short_answer"
 answer = "3.72"
 check = "10 - 6.28"
 difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Work out 20.7 - 5.51."
+type = "short_answer"
+answer = "15.19"
+difficulty = 0.44
+generated = true
 
 [[concepts.questions]]
 prompt = "Work out 12.07 - 4.9."
@@ -87,8 +228,57 @@ check = "12.07 - 4.9"
 difficulty = 0.5
 
 [[concepts.questions]]
+prompt = "Work out 18.27 - 15.3."
+type = "short_answer"
+answer = "2.97"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Work out 38 - 11.18."
+type = "short_answer"
+answer = "26.82"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
 prompt = "A tailor has 5 m of cloth. She uses 1.75 m for a skirt and 2.4 m for a shirt. How many metres are left?"
 type = "short_answer"
 answer = "0.85"
 check = "5 - 1.75 - 2.4"
 difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "Work out 13 - 10.75."
+type = "short_answer"
+answer = "2.25"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "Work out 11 - 3.68."
+type = "short_answer"
+answer = "7.32"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "A tailor has 7 m of cloth. She uses 1.88 m for a dress and 1.8 m for a pair of trousers. How many metres of cloth are left?"
+type = "short_answer"
+answer = "3.32"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "A tailor has 11 m of cloth. She uses 1.38 m for a dress and 2.4 m for a pair of trousers. How many metres of cloth are left?"
+type = "short_answer"
+answer = "7.22"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "A tailor has 6 m of cloth. She uses 1.89 m for a dress and 1.6 m for a pair of trousers. How many metres of cloth are left?"
+type = "short_answer"
+answer = "2.51"
+difficulty = 0.95
+generated = true

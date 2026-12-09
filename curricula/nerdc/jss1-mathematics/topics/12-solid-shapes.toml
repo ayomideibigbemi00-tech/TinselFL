@@ -44,6 +44,7 @@ How many faces, edges and vertices does a square-based pyramid have?
 
 Answer: 5 faces, 8 edges, 5 vertices.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Total edge length of a box"
@@ -56,6 +57,118 @@ edges. How much wire is needed?
 
 Answer: 40 cm of wire.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Faces, edges and vertices"
+body = """
+How many edges does a cuboid have?
+
+1. A cuboid has 6 faces, 12 edges and 8 vertices.
+2. So it has 12 edges.
+
+Answer: 12
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Faces, edges and vertices"
+body = """
+How many edges does a triangular prism have?
+
+1. The end faces have 3 sides. A prism has 2 ends and 3 side faces (5 faces), 3 edges on each end plus 3 joining them (9 edges), and 3 corners at each end (6 vertices).
+2. So it has 9 edges.
+
+Answer: 9
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Faces, edges and vertices"
+body = """
+How many vertices does a triangular prism have?
+
+1. The end faces have 3 sides. A prism has 2 ends and 3 side faces (5 faces), 3 edges on each end plus 3 joining them (9 edges), and 3 corners at each end (6 vertices).
+2. So it has 6 vertices.
+
+Answer: 6
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Faces, edges and vertices"
+body = """
+How many edges does an octagonal prism have?
+
+1. The end faces have 8 sides. A prism has 2 ends and 8 side faces (10 faces), 8 edges on each end plus 8 joining them (24 edges), and 8 corners at each end (16 vertices).
+2. So it has 24 edges.
+
+Answer: 24
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Faces, edges and vertices"
+body = """
+How many edges does an octagonal-based pyramid have?
+
+1. The base has 8 sides. A pyramid has the base plus 8 triangular faces (9 faces), 8 base edges and 8 slant edges (16 edges), and 8 base corners plus the apex (9 vertices).
+2. So it has 16 edges.
+
+Answer: 16
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Faces, edges and vertices"
+body = """
+How many faces does a hexagonal prism have?
+
+1. The end faces have 6 sides. A prism has 2 ends and 6 side faces (8 faces), 6 edges on each end plus 6 joining them (18 edges), and 6 corners at each end (12 vertices).
+2. So it has 8 faces.
+
+Answer: 8
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Euler's rule"
+body = """
+A solid has 5 faces and 9 edges. Using Euler's rule F + V - E = 2, how many vertices does it have?
+
+1. F + V - E = 2, so 5 + V - 9 = 2.
+2. V = 2 - 5 + 9 = 6.
+
+Answer: 6
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Euler's rule"
+body = """
+A solid has 7 faces and 15 edges. Using Euler's rule F + V - E = 2, how many vertices does it have?
+
+1. F + V - E = 2, so 7 + V - 15 = 2.
+2. V = 2 - 7 + 15 = 10.
+
+Answer: 10
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "How many faces does a cube have?"
+type = "short_answer"
+answer = "6"
+difficulty = 0.15
+generated = true
 
 [[concepts.questions]]
 prompt = "How many edges does a cube have?"
@@ -70,6 +183,54 @@ answer = "8"
 difficulty = 0.2
 
 [[concepts.questions]]
+prompt = "How many vertices does a cube have?"
+type = "short_answer"
+answer = "8"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
+prompt = "How many faces does a triangular prism have?"
+type = "short_answer"
+answer = "5"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "How many faces does a cuboid have?"
+type = "short_answer"
+answer = "6"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
+prompt = "True or false: every cube is a cuboid."
+type = "true_false"
+answer = "True"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "How many vertices does a square-based pyramid have?"
+type = "short_answer"
+answer = "5"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
+prompt = "How many vertices does an octagonal prism have?"
+type = "short_answer"
+answer = "16"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "How many faces does an octagonal-based pyramid have?"
+type = "short_answer"
+answer = "9"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
 prompt = "Which solid has 5 faces, 9 edges and 6 vertices?"
 type = "multiple_choice"
 options = ["Cube", "Square-based pyramid", "Triangular prism", "Cylinder"]
@@ -77,10 +238,39 @@ answer = "Triangular prism"
 difficulty = 0.6
 
 [[concepts.questions]]
-prompt = "True or false: every cube is a cuboid."
-type = "true_false"
-answer = "True"
-difficulty = 0.4
+prompt = "How many faces does a square-based pyramid have?"
+type = "short_answer"
+answer = "5"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "How many edges does a hexagonal prism have?"
+type = "short_answer"
+answer = "18"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "A solid has 8 faces and 18 edges. Using Euler's rule F + V - E = 2, how many vertices does it have?"
+type = "short_answer"
+answer = "12"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "A solid has 6 faces and 12 edges. Using Euler's rule F + V - E = 2, how many vertices does it have?"
+type = "short_answer"
+answer = "8"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "A solid has 9 faces and 16 edges. Using Euler's rule F + V - E = 2, how many vertices does it have?"
+type = "short_answer"
+answer = "9"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -116,6 +306,7 @@ Find the volume of a box 12 cm long, 8 cm wide and 5 cm high.
 
 Answer: 480 cm³.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "How much water?"
@@ -128,6 +319,120 @@ it hold when full?
 
 Answer: 3,000 litres.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Volume of a cube"
+body = """
+What is the volume of a cube of side 3 cm, in cm³?
+
+1. Volume = side × side × side = 3 × 3 × 3 = 27 cm³.
+
+Answer: 27 cm³
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Volume of a cube"
+body = """
+What is the volume of a cube of side 5 cm, in cm³?
+
+1. Volume = side × side × side = 5 × 5 × 5 = 125 cm³.
+
+Answer: 125 cm³
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Volume of a cuboid"
+body = """
+A cuboid is 6 cm by 4 cm by 4 cm. What is its volume, in cm³?
+
+1. Volume = length × width × height = 6 × 4 × 4 = 96 cm³.
+
+Answer: 96 cm³
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "A missing length"
+body = """
+A cuboid has volume 200 cm³. Its length is 10 cm and its width is 4 cm. What is its height, in cm?
+
+1. Base area = 10 × 4 = 40 cm².
+2. Height = volume ÷ base area = 200 ÷ 40 = 5 cm.
+
+Answer: 5 cm
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Volume and capacity"
+body = """
+A water tank measures 70 cm by 20 cm by 50 cm. How many litres does it hold when full?
+
+1. Volume = 70 × 20 × 50 = 70,000 cm³.
+2. 1 litre = 1,000 cm³, so 70,000 ÷ 1,000 = 70 litres.
+
+Answer: 70 litres
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Packing cubes"
+body = """
+How many cubes of side 5 cm fit exactly into a box 25 cm by 10 cm by 15 cm?
+
+1. Along each edge: 25 ÷ 5 = 5, 10 ÷ 5 = 2, 15 ÷ 5 = 3.
+2. Number of cubes: 5 × 2 × 3 = 30.
+
+Answer: 30
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Volume in metres"
+body = """
+A swimming pool is 8 m long and 3 m wide, and the water is 2 m deep. What volume of water is in it, in m³?
+
+1. Volume = 8 × 3 × 2 = 48 m³.
+
+Answer: 48 m³
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Volume in metres"
+body = """
+A swimming pool is 9 m long and 8 m wide, and the water is 1.5 m deep. What volume of water is in it, in m³?
+
+1. Volume = 9 × 8 × 1.5 = 108 m³.
+
+Answer: 108 m³
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the volume of a cube of side 10 cm, in cm³? Give the number without commas."
+type = "short_answer"
+answer = "1000"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the volume of a cube of side 11 cm, in cm³? Give the number without commas."
+type = "short_answer"
+answer = "1331"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "What is the volume of a cube of side 4 cm? Give the number of cm³ only."
@@ -144,6 +449,41 @@ check = "10 * 6 * 3"
 difficulty = 0.3
 
 [[concepts.questions]]
+prompt = "A cuboid is 15 cm by 9 cm by 9 cm. What is its volume, in cm³? Give the number without commas."
+type = "short_answer"
+answer = "1215"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "A cuboid is 9 cm by 12 cm by 3 cm. What is its volume, in cm³?"
+type = "short_answer"
+answer = "324"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
+prompt = "A cuboid has volume 768 cm³. Its length is 12 cm and its width is 8 cm. What is its height, in cm?"
+type = "short_answer"
+answer = "8"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
+prompt = "A cuboid has volume 18 cm³. Its length is 3 cm and its width is 2 cm. What is its height, in cm?"
+type = "short_answer"
+answer = "3"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "A water tank measures 70 cm by 60 cm by 30 cm. How many litres does it hold when full?"
+type = "short_answer"
+answer = "126"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
 prompt = "A cuboid has volume 240 cm³. Its length is 10 cm and width is 6 cm. What is its height in cm?"
 type = "short_answer"
 answer = "4"
@@ -151,8 +491,43 @@ check = "240 / (10 * 6)"
 difficulty = 0.6
 
 [[concepts.questions]]
+prompt = "A water tank measures 50 cm by 30 cm by 40 cm. How many litres does it hold when full?"
+type = "short_answer"
+answer = "60"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
 prompt = "A fish tank measures 50 cm by 30 cm by 40 cm. How many litres does it hold when full?"
 type = "short_answer"
 answer = "60"
 check = "50 * 30 * 40 / 1000"
 difficulty = 0.7
+
+[[concepts.questions]]
+prompt = "How many cubes of side 2 cm fit exactly into a box 4 cm by 4 cm by 4 cm?"
+type = "short_answer"
+answer = "8"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "How many cubes of side 2 cm fit exactly into a box 12 cm by 4 cm by 6 cm?"
+type = "short_answer"
+answer = "36"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "A swimming pool is 8 m long and 2 m wide, and the water is 1.5 m deep. What volume of water is in it, in m³?"
+type = "short_answer"
+answer = "24"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "A swimming pool is 4 m long and 2 m wide, and the water is 2.5 m deep. What volume of water is in it, in m³?"
+type = "short_answer"
+answer = "20"
+difficulty = 0.95
+generated = true

@@ -48,6 +48,7 @@ Read the remainders from the bottom up: 1 1 0 0 1.
 
 Answer: 25 = 11001 (base 2).
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Using place values"
@@ -61,6 +62,111 @@ Change 13 (base ten) to base two using place values.
 
 Answer: 13 = 1101 (base 2).
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "9 in base two"
+body = """
+Write 9 (base ten) in base two.
+
+1. Divide by 2 repeatedly and write down each remainder: 9 ÷ 2 = 4 remainder 1; 4 ÷ 2 = 2 remainder 0; 2 ÷ 2 = 1 remainder 0; 1 ÷ 2 = 0 remainder 1.
+2. Read the remainders from the last to the first.
+
+Answer: 9 = 1001 (base two).
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "43 in base two"
+body = """
+Write 43 (base ten) in base two.
+
+1. Divide by 2 repeatedly and write down each remainder: 43 ÷ 2 = 21 remainder 1; 21 ÷ 2 = 10 remainder 1; 10 ÷ 2 = 5 remainder 0; 5 ÷ 2 = 2 remainder 1; 2 ÷ 2 = 1 remainder 0; 1 ÷ 2 = 0 remainder 1.
+2. Read the remainders from the last to the first.
+
+Answer: 43 = 101011 (base two).
+"""
+difficulty = 0.29
+generated = true
+
+[[concepts.examples]]
+title = "44 in base two"
+body = """
+Write 44 (base ten) in base two.
+
+1. Divide by 2 repeatedly and write down each remainder: 44 ÷ 2 = 22 remainder 0; 22 ÷ 2 = 11 remainder 0; 11 ÷ 2 = 5 remainder 1; 5 ÷ 2 = 2 remainder 1; 2 ÷ 2 = 1 remainder 0; 1 ÷ 2 = 0 remainder 1.
+2. Read the remainders from the last to the first.
+
+Answer: 44 = 101100 (base two).
+"""
+difficulty = 0.39
+generated = true
+
+[[concepts.examples]]
+title = "63 in base two"
+body = """
+Write 63 (base ten) in base two.
+
+1. Divide by 2 repeatedly and write down each remainder: 63 ÷ 2 = 31 remainder 1; 31 ÷ 2 = 15 remainder 1; 15 ÷ 2 = 7 remainder 1; 7 ÷ 2 = 3 remainder 1; 3 ÷ 2 = 1 remainder 1; 1 ÷ 2 = 0 remainder 1.
+2. Read the remainders from the last to the first.
+
+Answer: 63 = 111111 (base two).
+"""
+difficulty = 0.48
+generated = true
+
+[[concepts.examples]]
+title = "71 in base two"
+body = """
+Write 71 (base ten) in base two.
+
+1. Divide by 2 repeatedly and write down each remainder: 71 ÷ 2 = 35 remainder 1; 35 ÷ 2 = 17 remainder 1; 17 ÷ 2 = 8 remainder 1; 8 ÷ 2 = 4 remainder 0; 4 ÷ 2 = 2 remainder 0; 2 ÷ 2 = 1 remainder 0; 1 ÷ 2 = 0 remainder 1.
+2. Read the remainders from the last to the first.
+
+Answer: 71 = 1000111 (base two).
+"""
+difficulty = 0.57
+generated = true
+
+[[concepts.examples]]
+title = "78 in base two"
+body = """
+Write 78 (base ten) in base two.
+
+1. Divide by 2 repeatedly and write down each remainder: 78 ÷ 2 = 39 remainder 0; 39 ÷ 2 = 19 remainder 1; 19 ÷ 2 = 9 remainder 1; 9 ÷ 2 = 4 remainder 1; 4 ÷ 2 = 2 remainder 0; 2 ÷ 2 = 1 remainder 0; 1 ÷ 2 = 0 remainder 1.
+2. Read the remainders from the last to the first.
+
+Answer: 78 = 1001110 (base two).
+"""
+difficulty = 0.66
+generated = true
+
+[[concepts.examples]]
+title = "102 in base two"
+body = """
+Write 102 (base ten) in base two.
+
+1. Divide by 2 repeatedly and write down each remainder: 102 ÷ 2 = 51 remainder 0; 51 ÷ 2 = 25 remainder 1; 25 ÷ 2 = 12 remainder 1; 12 ÷ 2 = 6 remainder 0; 6 ÷ 2 = 3 remainder 0; 3 ÷ 2 = 1 remainder 1; 1 ÷ 2 = 0 remainder 1.
+2. Read the remainders from the last to the first.
+
+Answer: 102 = 1100110 (base two).
+"""
+difficulty = 0.76
+generated = true
+
+[[concepts.examples]]
+title = "105 in base two"
+body = """
+Write 105 (base ten) in base two.
+
+1. Divide by 2 repeatedly and write down each remainder: 105 ÷ 2 = 52 remainder 1; 52 ÷ 2 = 26 remainder 0; 26 ÷ 2 = 13 remainder 0; 13 ÷ 2 = 6 remainder 1; 6 ÷ 2 = 3 remainder 0; 3 ÷ 2 = 1 remainder 1; 1 ÷ 2 = 0 remainder 1.
+2. Read the remainders from the last to the first.
+
+Answer: 105 = 1101001 (base two).
+"""
+difficulty = 0.85
+generated = true
 
 [[concepts.questions]]
 prompt = "Write 6 (base ten) in base two. Type the digits only, for example 101."
@@ -69,10 +175,45 @@ answer = "110"
 difficulty = 0.2
 
 [[concepts.questions]]
+prompt = "Write 74 (base ten) in base two. Type the digits only."
+type = "short_answer"
+answer = "1001010"
+difficulty = 0.2
+generated = true
+
+[[concepts.questions]]
+prompt = "Write 76 (base ten) in base two. Type the digits only."
+type = "short_answer"
+answer = "1001100"
+difficulty = 0.26
+generated = true
+
+[[concepts.questions]]
+prompt = "Write 90 (base ten) in base two. Type the digits only."
+type = "short_answer"
+answer = "1011010"
+difficulty = 0.33
+generated = true
+
+[[concepts.questions]]
+prompt = "Write 104 (base ten) in base two. Type the digits only."
+type = "short_answer"
+answer = "1101000"
+difficulty = 0.39
+generated = true
+
+[[concepts.questions]]
 prompt = "Write 19 (base ten) in base two. Type the digits only, for example 101."
 type = "short_answer"
 answer = "10011"
 difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Write 121 (base ten) in base two. Type the digits only."
+type = "short_answer"
+answer = "1111001"
+difficulty = 0.45
+generated = true
 
 [[concepts.questions]]
 prompt = "Which is 42 (base ten) written in base two?"
@@ -82,10 +223,59 @@ answer = "101010"
 difficulty = 0.5
 
 [[concepts.questions]]
+prompt = "Write 132 (base ten) in base two. Type the digits only."
+type = "short_answer"
+answer = "10000100"
+difficulty = 0.52
+generated = true
+
+[[concepts.questions]]
+prompt = "Write 141 (base ten) in base two. Type the digits only."
+type = "short_answer"
+answer = "10001101"
+difficulty = 0.58
+generated = true
+
+[[concepts.questions]]
+prompt = "Write 148 (base ten) in base two. Type the digits only."
+type = "short_answer"
+answer = "10010100"
+difficulty = 0.65
+generated = true
+
+[[concepts.questions]]
 prompt = "Write 100 (base ten) in base two. Type the digits only, for example 101."
 type = "short_answer"
 answer = "1100100"
 difficulty = 0.7
+
+[[concepts.questions]]
+prompt = "Write 161 (base ten) in base two. Type the digits only."
+type = "short_answer"
+answer = "10100001"
+difficulty = 0.71
+generated = true
+
+[[concepts.questions]]
+prompt = "Write 171 (base ten) in base two. Type the digits only."
+type = "short_answer"
+answer = "10101011"
+difficulty = 0.77
+generated = true
+
+[[concepts.questions]]
+prompt = "Write 196 (base ten) in base two. Type the digits only."
+type = "short_answer"
+answer = "11000100"
+difficulty = 0.84
+generated = true
+
+[[concepts.questions]]
+prompt = "Write 233 (base ten) in base two. Type the digits only."
+type = "short_answer"
+answer = "11101001"
+difficulty = 0.9
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -119,6 +309,7 @@ Change 10110 (base 2) to base ten.
 
 Answer: 10110 (base 2) = 22.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Checking a conversion"
@@ -131,6 +322,111 @@ Amaka says 25 = 11001 (base 2). Check her answer.
 Answer: she is right. Changing back to base ten is a good way to check any
 conversion.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "111 (base two) in base ten"
+body = """
+Change 111 (base two) to base ten.
+
+1. Write each digit times its place value (1, 2, 4, 8, ... from the right): 1 × 4 + 1 × 2 + 1 × 1.
+2. Add the values.
+
+Answer: 7.
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "10110 (base two) in base ten"
+body = """
+Change 10110 (base two) to base ten.
+
+1. Write each digit times its place value (1, 2, 4, 8, ... from the right): 1 × 16 + 0 × 8 + 1 × 4 + 1 × 2 + 0 × 1.
+2. Add the values.
+
+Answer: 22.
+"""
+difficulty = 0.29
+generated = true
+
+[[concepts.examples]]
+title = "110100 (base two) in base ten"
+body = """
+Change 110100 (base two) to base ten.
+
+1. Write each digit times its place value (1, 2, 4, 8, ... from the right): 1 × 32 + 1 × 16 + 0 × 8 + 1 × 4 + 0 × 2 + 0 × 1.
+2. Add the values.
+
+Answer: 52.
+"""
+difficulty = 0.39
+generated = true
+
+[[concepts.examples]]
+title = "1010001 (base two) in base ten"
+body = """
+Change 1010001 (base two) to base ten.
+
+1. Write each digit times its place value (1, 2, 4, 8, ... from the right): 1 × 64 + 0 × 32 + 1 × 16 + 0 × 8 + 0 × 4 + 0 × 2 + 1 × 1.
+2. Add the values.
+
+Answer: 81.
+"""
+difficulty = 0.48
+generated = true
+
+[[concepts.examples]]
+title = "1010101 (base two) in base ten"
+body = """
+Change 1010101 (base two) to base ten.
+
+1. Write each digit times its place value (1, 2, 4, 8, ... from the right): 1 × 64 + 0 × 32 + 1 × 16 + 0 × 8 + 1 × 4 + 0 × 2 + 1 × 1.
+2. Add the values.
+
+Answer: 85.
+"""
+difficulty = 0.57
+generated = true
+
+[[concepts.examples]]
+title = "10011111 (base two) in base ten"
+body = """
+Change 10011111 (base two) to base ten.
+
+1. Write each digit times its place value (1, 2, 4, 8, ... from the right): 1 × 128 + 0 × 64 + 0 × 32 + 1 × 16 + 1 × 8 + 1 × 4 + 1 × 2 + 1 × 1.
+2. Add the values.
+
+Answer: 159.
+"""
+difficulty = 0.66
+generated = true
+
+[[concepts.examples]]
+title = "10111111 (base two) in base ten"
+body = """
+Change 10111111 (base two) to base ten.
+
+1. Write each digit times its place value (1, 2, 4, 8, ... from the right): 1 × 128 + 0 × 64 + 1 × 32 + 1 × 16 + 1 × 8 + 1 × 4 + 1 × 2 + 1 × 1.
+2. Add the values.
+
+Answer: 191.
+"""
+difficulty = 0.76
+generated = true
+
+[[concepts.examples]]
+title = "11010101 (base two) in base ten"
+body = """
+Change 11010101 (base two) to base ten.
+
+1. Write each digit times its place value (1, 2, 4, 8, ... from the right): 1 × 128 + 1 × 64 + 0 × 32 + 1 × 16 + 0 × 8 + 1 × 4 + 0 × 2 + 1 × 1.
+2. Add the values.
+
+Answer: 213.
+"""
+difficulty = 0.85
+generated = true
 
 [[concepts.questions]]
 prompt = "What is 111 (base 2) in base ten?"
@@ -140,11 +436,18 @@ check = "4 + 2 + 1"
 difficulty = 0.2
 
 [[concepts.questions]]
-prompt = "What is 10101 (base 2) in base ten?"
+prompt = "Change 101000 (base two) to base ten."
 type = "short_answer"
-answer = "21"
-check = "16 + 4 + 1"
-difficulty = 0.4
+answer = "40"
+difficulty = 0.2
+generated = true
+
+[[concepts.questions]]
+prompt = "Change 1101001 (base two) to base ten."
+type = "short_answer"
+answer = "105"
+difficulty = 0.26
+generated = true
 
 [[concepts.questions]]
 prompt = "True or false: 1000 (base 2) is equal to 8 in base ten."
@@ -153,8 +456,85 @@ answer = "True"
 difficulty = 0.3
 
 [[concepts.questions]]
+prompt = "Change 10100010 (base two) to base ten."
+type = "short_answer"
+answer = "162"
+difficulty = 0.33
+generated = true
+
+[[concepts.questions]]
+prompt = "Change 10101001 (base two) to base ten."
+type = "short_answer"
+answer = "169"
+difficulty = 0.39
+generated = true
+
+[[concepts.questions]]
+prompt = "What is 10101 (base 2) in base ten?"
+type = "short_answer"
+answer = "21"
+check = "16 + 4 + 1"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Change 11010010 (base two) to base ten."
+type = "short_answer"
+answer = "210"
+difficulty = 0.45
+generated = true
+
+[[concepts.questions]]
+prompt = "Change 100000101 (base two) to base ten."
+type = "short_answer"
+answer = "261"
+difficulty = 0.52
+generated = true
+
+[[concepts.questions]]
+prompt = "Change 101010000 (base two) to base ten."
+type = "short_answer"
+answer = "336"
+difficulty = 0.58
+generated = true
+
+[[concepts.questions]]
 prompt = "What is 110111 (base 2) in base ten?"
 type = "short_answer"
 answer = "55"
 check = "32 + 16 + 4 + 2 + 1"
 difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "Change 101100000 (base two) to base ten."
+type = "short_answer"
+answer = "352"
+difficulty = 0.65
+generated = true
+
+[[concepts.questions]]
+prompt = "Change 110001111 (base two) to base ten."
+type = "short_answer"
+answer = "399"
+difficulty = 0.71
+generated = true
+
+[[concepts.questions]]
+prompt = "Change 111011100 (base two) to base ten."
+type = "short_answer"
+answer = "476"
+difficulty = 0.77
+generated = true
+
+[[concepts.questions]]
+prompt = "Change 111011111 (base two) to base ten."
+type = "short_answer"
+answer = "479"
+difficulty = 0.84
+generated = true
+
+[[concepts.questions]]
+prompt = "Change 111110011 (base two) to base ten."
+type = "short_answer"
+answer = "499"
+difficulty = 0.9
+generated = true

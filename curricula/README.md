@@ -94,6 +94,7 @@ body = """..."""
 [[concepts.examples]]     # worked examples of this same concept, in order
 title = "..."
 body = """..."""
+difficulty = 0.2          # optional; required when [standards] asks for order
 
 [[concepts.questions]]
 prompt = "What is the HCF of 18 and 24?"
@@ -112,7 +113,43 @@ difficulty = 0.3
 
 IDs for lessons, examples and questions are generated from the concept ID
 (`jss1_hcf_lesson_1`, `jss1_hcf_example_2`, `jss1_hcf_q3`), so they stay stable
-as long as entries are only appended.
+as long as entries are only appended. Generated bundles keep each list sorted
+from easiest to hardest, so adding items there renumbers them. That is safe
+while bundles are only seeded into empty databases; once learners have
+attempts stored, question IDs will need to be written into the files.
+
+## Standards
+
+A bundle can set its own minimums in `curriculum.toml`:
+
+```toml
+[standards]
+min_worked_examples = 10
+min_questions = 15
+increasing_difficulty = true   # examples and questions go from easiest to hardest
+```
+
+With `increasing_difficulty`, every worked example needs a `difficulty`, and
+both lists must never get easier further down. Bundles without `[standards]`
+keep the minimums below.
+
+## Generated examples and questions
+
+Mathematics bundles get most of their worked examples and questions from
+`tools/curriculum`. A generator per concept makes problems whose answers are
+computed in Python, so a generated answer can't be mistyped, and it makes later
+items harder (bigger numbers, more steps, word problems). Generated items carry
+`generated = true`; hand-written items are kept as they are.
+
+```powershell
+python -m tools.curriculum.expand curricula/nerdc/jss1-mathematics          # rewrite
+python -m tools.curriculum.expand --check curricula/nerdc/jss1-mathematics  # verify
+```
+
+Output is deterministic (each concept's random numbers are seeded by its ID),
+and the test suite fails if a committed bundle differs from what its generators
+produce. To change a generated item, change its generator and run the tool;
+don't edit the item by hand.
 
 ## What the loader checks
 
@@ -128,7 +165,8 @@ as long as entries are only appended.
 - a `check` expression does not equal the stated numeric answer.
 
 The test suite also requires every bundled concept to have at least one
-lesson, two worked examples and four questions, and an alignment.
+lesson, two worked examples and four questions, and an alignment. A bundle's
+`[standards]` table can raise those minimums.
 
 ## Writing questions for any subject
 

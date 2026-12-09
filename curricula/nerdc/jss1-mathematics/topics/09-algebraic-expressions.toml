@@ -47,6 +47,7 @@ expression for Kemi's mangoes.
 
 Answer: 3t + 4.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Cost of a purchase"
@@ -60,13 +61,119 @@ expression for the cost of 6 exercise books and 2 biros.
 
 Answer: 6b + 2c naira.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Writing an expression"
+body = """
+A pen costs n naira. Which expression gives the cost of 5 pens, in naira?
+
+1. 5 pens cost 5 lots of n.
+2. So the expression is 5n.
+
+Answer: 5n
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Writing an expression"
+body = """
+Which expression means '5 less than p'?
+
+1. '5 less than p' starts with p and takes 5 away.
+2. So the expression is p - 5.
+
+Answer: p - 5
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Writing an expression"
+body = """
+Which expression means 'm multiplied by 4'?
+
+1. A number times a letter is written number first, with no × sign.
+2. So the expression is 4m.
+
+Answer: 4m
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Writing an expression"
+body = """
+Which expression means 'd shared equally among 5 people'?
+
+1. Sharing equally means dividing.
+2. So the expression is d/5.
+
+Answer: d/5
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Writing an expression"
+body = """
+Which expression means '6 times r, then add 11'?
+
+1. Multiply r by 6 first, then add 11.
+2. So the expression is 6r + 11.
+
+Answer: 6r + 11
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Writing an expression"
+body = """
+Which expression means '9 times the sum of n and 5'?
+
+1. Brackets show the sum is worked out first, then multiplied.
+2. So the expression is 9(n + 5).
+
+Answer: 9(n + 5)
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Writing an expression"
+body = """
+Which expression means '4 times the sum of x and 2'?
+
+1. Brackets show the sum is worked out first, then multiplied.
+2. So the expression is 4(x + 2).
+
+Answer: 4(x + 2)
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Writing an expression"
+body = """
+Which expression means 'the square of d, plus 4'?
+
+1. The square of d is d².
+2. So the expression is d² + 4.
+
+Answer: d² + 4
+"""
+difficulty = 0.9
+generated = true
 
 [[concepts.questions]]
-prompt = "Which expression means '8 less than y'?"
+prompt = "A pen costs c naira. Which expression gives the cost of 6 pens, in naira?"
 type = "multiple_choice"
-options = ["8 - y", "y - 8", "8y", "y/8"]
-answer = "y - 8"
-difficulty = 0.3
+options = ["c/6", "c + 6", "6 - c", "6c"]
+answer = "6c"
+difficulty = 0.15
+generated = true
 
 [[concepts.questions]]
 prompt = "A bus has n rows of 4 seats. Which expression gives the number of seats?"
@@ -76,6 +183,43 @@ answer = "4n"
 difficulty = 0.2
 
 [[concepts.questions]]
+prompt = "Which expression means '11 more than p'?"
+type = "multiple_choice"
+options = ["p + 11", "p - 11", "11 - p", "11p"]
+answer = "p + 11"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
+prompt = "Which expression means '8 less than y'?"
+type = "multiple_choice"
+options = ["8 - y", "y - 8", "8y", "y/8"]
+answer = "y - 8"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "True or false: 'm shared equally among 5 people' can be written m/5."
+type = "true_false"
+answer = "True"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "A pen costs b naira. Which expression gives the cost of 2 pens, in naira?"
+type = "multiple_choice"
+options = ["b/2", "2 - b", "2b", "b + 2"]
+answer = "2b"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "Which expression means 'k multiplied by 2'?"
+type = "multiple_choice"
+options = ["k + 2", "k2", "2k", "k/2"]
+answer = "2k"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
 prompt = "Which expression means 'twice k, then add 9'?"
 type = "multiple_choice"
 options = ["2(k + 9)", "2k + 9", "k + 2 + 9", "9k + 2"]
@@ -83,10 +227,68 @@ answer = "2k + 9"
 difficulty = 0.4
 
 [[concepts.questions]]
-prompt = "True or false: 'm shared equally among 5 people' can be written m/5."
-type = "true_false"
-answer = "True"
-difficulty = 0.3
+prompt = "Tunde is a years old. Which expression gives his age in 9 years' time?"
+type = "multiple_choice"
+options = ["a + 9", "a - 9", "a/9", "9a"]
+answer = "a + 9"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
+prompt = "Which expression means 'd shared equally among 6 people'?"
+type = "multiple_choice"
+options = ["6d", "d/6", "d - 6", "6/d"]
+answer = "d/6"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "A rope x m long is cut into 8 equal pieces. Which expression gives the length of each piece, in m?"
+type = "multiple_choice"
+options = ["8/x", "x/8", "x - 8", "8x"]
+answer = "x/8"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
+prompt = "A bus has r rows of 2 seats and 4 extra seats at the back. Which expression gives the number of seats?"
+type = "multiple_choice"
+options = ["2r + 4", "4r + 2", "2(r + 4)", "r + 2 + 4"]
+answer = "2r + 4"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "A bus has d rows of 3 seats and 9 extra seats at the back. Which expression gives the number of seats?"
+type = "multiple_choice"
+options = ["d + 3 + 9", "3d + 9", "3(d + 9)", "9d + 3"]
+answer = "3d + 9"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "Which expression means '2 times the sum of p and 6'?"
+type = "multiple_choice"
+options = ["2(p + 6)", "2p + 6", "2p6", "2 + p + 6"]
+answer = "2(p + 6)"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "Ngozi had n naira. She bought 5 oranges at 9 naira each. Which expression gives the money she has left, in naira?"
+type = "multiple_choice"
+options = ["45 - n", "n - 45", "n - 5 - 9", "n + 45"]
+answer = "n - 45"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "Which expression means 'half of x, minus 3'?"
+type = "multiple_choice"
+options = ["(x - 3)/2", "2x - 3", "3 - x/2", "x/2 - 3"]
+answer = "x/2 - 3"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -123,6 +325,7 @@ Find the value of 5x - 2y when x = 4 and y = 3.
 
 Answer: 14.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Using a negative value"
@@ -135,6 +338,118 @@ Find the value of 3m + 10 when m = -5.
 
 Answer: -5.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Substituting values"
+body = """
+Find the value of 8b + 18 when b = 10.
+
+1. Replace b by 10: 8 × 10 + 18.
+2. = 80 + 18 = 98.
+
+Answer: 98
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Substituting values"
+body = """
+Find the value of 2d + 10 when d = 3.
+
+1. Replace d by 3: 2 × 3 + 10.
+2. = 6 + 10 = 16.
+
+Answer: 16
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Substituting values"
+body = """
+Find the value of 2b - 8q when b = 2 and q = 2.
+
+1. Replace the letters: 2 × 2 - 8 × 2.
+2. = 4 - 16 = -12.
+
+Answer: -12
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Substituting values"
+body = """
+Find the value of 2a + 20 when a = -9.
+
+1. Replace a by (-9): 2 × (-9) + 20.
+2. 2 × (-9) = -18, and -18 + 20 = 2.
+
+Answer: 2
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Substituting values"
+body = """
+Find the value of 8t + 13 when t = -1.
+
+1. Replace t by (-1): 8 × (-1) + 13.
+2. 8 × (-1) = -8, and -8 + 13 = 5.
+
+Answer: 5
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Substituting values"
+body = """
+Find the value of 3r² - 5 when r = -6.
+
+1. Square first: r² = (-6)² = 36.
+2. Then 3 × 36 - 5 = 108 - 5 = 103.
+
+Answer: 103
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Using a formula"
+body = """
+A taxi charges ₦200 plus ₦50 for each kilometre, so the fare for r km is 200 + 50r naira. What is the fare, in naira, for 3 km?
+
+1. Put r = 3: 200 + 50 × 3.
+2. = 200 + 150 = 350.
+
+Answer: ₦350
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Using a formula"
+body = """
+A taxi charges ₦300 plus ₦200 for each kilometre, so the fare for a km is 300 + 200a naira. What is the fare, in naira, for 13 km?
+
+1. Put a = 13: 300 + 200 × 13.
+2. = 300 + 2600 = 2900.
+
+Answer: ₦2,900
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the value of 2y + 5 when y = 2."
+type = "short_answer"
+answer = "9"
+difficulty = 0.15
+generated = true
 
 [[concepts.questions]]
 prompt = "Find 7p + 3 when p = 6."
@@ -144,11 +459,39 @@ check = "7 * 6 + 3"
 difficulty = 0.2
 
 [[concepts.questions]]
+prompt = "Find the value of 4y + 7 when y = 11."
+type = "short_answer"
+answer = "51"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the value of 4q + 2 when q = 7."
+type = "short_answer"
+answer = "30"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the value of 4q - 8y when q = 9 and y = 9."
+type = "short_answer"
+answer = "-36"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
 prompt = "Find 4a - 3b when a = 5 and b = 2."
 type = "short_answer"
 answer = "14"
 check = "4 * 5 - 3 * 2"
 difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Find the value of 2y - 6t when y = 2 and t = 1."
+type = "short_answer"
+answer = "-2"
+difficulty = 0.44
+generated = true
 
 [[concepts.questions]]
 prompt = "Find 2n + 9 when n = -7."
@@ -163,6 +506,55 @@ type = "short_answer"
 answer = "2100"
 check = "300 + 150 * 12"
 difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Find the value of 8p + 19 when p = -3."
+type = "short_answer"
+answer = "-5"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the value of 5m + 1 when m = -6."
+type = "short_answer"
+answer = "-29"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the value of 4t² - 8 when t = 4."
+type = "short_answer"
+answer = "56"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the value of 5n² - 8 when n = -4."
+type = "short_answer"
+answer = "72"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "A taxi charges ₦200 plus ₦50 for each kilometre, so the fare for b km is 200 + 50b naira. What is the fare, in naira, for 15 km?"
+type = "short_answer"
+answer = "950"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "A taxi charges ₦300 plus ₦250 for each kilometre, so the fare for q km is 300 + 250q naira. What is the fare, in naira, for 4 km? Give the number without commas."
+type = "short_answer"
+answer = "1300"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "A taxi charges ₦800 plus ₦150 for each kilometre, so the fare for k km is 800 + 150k naira. What is the fare, in naira, for 8 km? Give the number without commas."
+type = "short_answer"
+answer = "2000"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -197,6 +589,7 @@ Simplify 6m + 4n - 2m + 5n.
 
 Answer: 4m + 9n.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Watching the signs"
@@ -208,6 +601,125 @@ Simplify 3x - 7y - 8x + 2y.
 
 Answer: -5x - 5y.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Collecting like terms"
+body = """
+Simplify 9b + 7b - 8b.
+
+1. All the terms are like terms in b.
+2. 9 + 7 - 8 = 8, so the answer is 8b.
+
+Answer: 8b
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Collecting like terms"
+body = """
+Simplify 7c + 12c - 2c.
+
+1. All the terms are like terms in c.
+2. 7 + 12 - 2 = 17, so the answer is 17c.
+
+Answer: 17c
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Collecting like terms"
+body = """
+Simplify 2t + 4d + 8t - 9d.
+
+1. Collect the t terms: 2 + 8 = 10, giving 10t.
+2. Collect the d terms: 4 + (-9) = -5, giving -5d.
+3. t and d are unlike terms, so the answer is 10t - 5d.
+
+Answer: 10t - 5d
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Collecting like terms"
+body = """
+Simplify 4d + 8k + 5d - k.
+
+1. Collect the d terms: 4 + 5 = 9, giving 9d.
+2. Collect the k terms: 8 + (-1) = 7, giving 7k.
+3. d and k are unlike terms, so the answer is 9d + 7k.
+
+Answer: 9d + 7k
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Collecting like terms"
+body = """
+Simplify 7n + 3m + 5n - 6m.
+
+1. Collect the n terms: 7 + 5 = 12, giving 12n.
+2. Collect the m terms: 3 + (-6) = -3, giving -3m.
+3. n and m are unlike terms, so the answer is 12n - 3m.
+
+Answer: 12n - 3m
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Collecting like terms"
+body = """
+Simplify 10n - 5d + 8n + 3d.
+
+1. Collect the n terms: 10 + 8 = 18, giving 18n.
+2. Collect the d terms: -5 + 3 = -2, giving -2d.
+3. n and d are unlike terms, so the answer is 18n - 2d.
+
+Answer: 18n - 2d
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Collecting like terms"
+body = """
+Simplify -6r² + 8r - 6r² - 4r - 3.
+
+1. r² terms and r terms are unlike, so collect them separately.
+2. r² terms: -6 + (-6) = -12. r terms: 8 + (-4) = 4.
+3. The number -3 has no like term. The answer is -12r² + 4r - 3.
+
+Answer: -12r² + 4r - 3
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Collecting like terms"
+body = """
+Simplify 7a² + 4a - 4a² + 7a + 1.
+
+1. a² terms and a terms are unlike, so collect them separately.
+2. a² terms: 7 + (-4) = 3. a terms: 4 + 7 = 11.
+3. The number 1 has no like term. The answer is 3a² + 11a + 1.
+
+Answer: 3a² + 11a + 1
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "Simplify 12p + 5p - 8p."
+type = "multiple_choice"
+options = ["9p²", "9p", "9", "25p"]
+answer = "9p"
+difficulty = 0.15
+generated = true
 
 [[concepts.questions]]
 prompt = "Simplify 8k + 5k - 3k."
@@ -217,11 +729,65 @@ answer = "10k"
 difficulty = 0.2
 
 [[concepts.questions]]
+prompt = "Simplify 9d + 11d - 9d."
+type = "multiple_choice"
+options = ["11", "29d", "11d", "11d²"]
+answer = "11d"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
+prompt = "True or false: 4x + 3y simplifies to 7xy."
+type = "true_false"
+answer = "False"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Simplify 12y + 2y - 7y."
+type = "multiple_choice"
+options = ["21y", "7y²", "7y", "7"]
+answer = "7y"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "Simplify 10n + 9d + 6n - 4d."
+type = "multiple_choice"
+options = ["16n + 5d", "16n + 13d", "21nd", "4n + 5d"]
+answer = "16n + 5d"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
 prompt = "Simplify 7a + 2b - 4a + 6b."
 type = "multiple_choice"
 options = ["3a + 8b", "11a + 8b", "3a - 4b", "11ab"]
 answer = "3a + 8b"
 difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Simplify 2k + 9a + 2k + 5a."
+type = "multiple_choice"
+options = ["4k + 14a", "14a", "18ka", "4k + 4a"]
+answer = "4k + 14a"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
+prompt = "Simplify 8r + 2b + 9r - 3b."
+type = "multiple_choice"
+options = ["17r + 5b", "-r - b", "16rb", "17r - b"]
+answer = "17r - b"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Simplify 6n - 7r + 6n + 3r."
+type = "multiple_choice"
+options = ["12n - 4r", "12n - 10r", "-4r", "8nr"]
+answer = "12n - 4r"
+difficulty = 0.59
+generated = true
 
 [[concepts.questions]]
 prompt = "Simplify 2p - 9q - 5p + 4q."
@@ -231,10 +797,44 @@ answer = "-3p - 5q"
 difficulty = 0.6
 
 [[concepts.questions]]
-prompt = "True or false: 4x + 3y simplifies to 7xy."
-type = "true_false"
-answer = "False"
-difficulty = 0.3
+prompt = "Simplify 5p - 3n + 9p - 5n."
+type = "multiple_choice"
+options = ["14p - 8n", "14p + 2n", "6pn", "-4p - 8n"]
+answer = "14p - 8n"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "Simplify 7r + 2t + 4r + 8t."
+type = "multiple_choice"
+options = ["11r - 6t", "21rt", "3r + 10t", "11r + 10t"]
+answer = "11r + 10t"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "Simplify -a² - 7a + 6a² - a - 5."
+type = "multiple_choice"
+options = ["5a² - 6a - 5", "-8a", "-3a² - 5", "5a² - 8a - 5"]
+answer = "5a² - 8a - 5"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "Simplify 5y² + y - 4y² - 6y + 7."
+type = "multiple_choice"
+options = ["-4y² + 7", "3y", "y² + 7y + 7", "y² - 5y + 7"]
+answer = "y² - 5y + 7"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "Simplify 8d² + 5d + 3d² + 7d + 5."
+type = "multiple_choice"
+options = ["28d", "11d² - 2d + 5", "23d² + 5", "11d² + 12d + 5"]
+answer = "11d² + 12d + 5"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -273,6 +873,7 @@ Simplify 4(2x + 3) + 5x.
 
 Answer: 13x + 12.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Subtracting a bracket"
@@ -285,6 +886,128 @@ Simplify 5(a + 2) - 3(a - 1).
 
 Answer: 2a + 13.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Removing brackets"
+body = """
+Expand 8(4y + 7).
+
+1. Multiply each term inside by 8: 8 × 4y = 32y and 8 × 7 = 56.
+
+Answer: 32y + 56
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Removing brackets"
+body = """
+Expand 2(6c + 9).
+
+1. Multiply each term inside by 2: 2 × 6c = 12c and 2 × 9 = 18.
+
+Answer: 12c + 18
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Removing brackets"
+body = """
+Expand 2(2k - 1).
+
+1. Multiply each term inside by 2: 2 × 2k = 4k and 2 × -1 = -2.
+
+Answer: 4k - 2
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Removing brackets"
+body = """
+Expand -7(6p + 9).
+
+1. Multiply each term by -7. A negative times a negative is positive.
+2. -7 × 6p = -42p and -7 × 9 = -63.
+
+Answer: -42p - 63
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Removing brackets"
+body = """
+Simplify 6(5q - 2) + 4(3q + 8).
+
+1. First bracket: 30q - 12.
+2. Second bracket (multiply by 4): 12q + 32.
+3. Collect like terms: q terms 30 + 12 = 42, numbers -12 + 32 = 20.
+
+Answer: 42q + 20
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Removing brackets"
+body = """
+Simplify 5(3k - 3) + 2(4k - 9).
+
+1. First bracket: 15k - 15.
+2. Second bracket (multiply by 2): 8k - 18.
+3. Collect like terms: k terms 15 + 8 = 23, numbers -15 + (-18) = -33.
+
+Answer: 23k - 33
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Removing brackets"
+body = """
+Simplify 4(3k + 1) - 5(4k + 3).
+
+1. First bracket: 12k + 4.
+2. Second bracket (multiply by -5): -20k - 15.
+3. Collect like terms: k terms 12 + (-20) = -8, numbers 4 + (-15) = -11.
+
+Answer: -8k - 11
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Removing brackets"
+body = """
+Simplify 3(3x - 8) - 3(2x + 7).
+
+1. First bracket: 9x - 24.
+2. Second bracket (multiply by -3): -6x - 21.
+3. Collect like terms: x terms 9 + (-6) = 3, numbers -24 + (-21) = -45.
+
+Answer: 3x - 45
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "Expand 9(5a + 12)."
+type = "multiple_choice"
+options = ["5a + 108", "45a - 108", "45a + 12", "45a + 108"]
+answer = "45a + 108"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "Expand 4(2y + 9)."
+type = "multiple_choice"
+options = ["8y + 9", "8y + 36", "2y + 36", "8y - 36"]
+answer = "8y + 36"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "Expand 6(m - 2)."
@@ -294,11 +1017,51 @@ answer = "6m - 12"
 difficulty = 0.3
 
 [[concepts.questions]]
+prompt = "Expand 5(6y - 5)."
+type = "multiple_choice"
+options = ["6y - 25", "30y + 25", "30y - 25", "30y - 5"]
+answer = "30y - 25"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "Expand 4(6r + 7)."
+type = "multiple_choice"
+options = ["24r + 28", "6r + 28", "24r - 28", "24r + 7"]
+answer = "24r + 28"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
+prompt = "Expand -6(5k + 9)."
+type = "multiple_choice"
+options = ["-30k + 9", "-30k - 54", "-30k + 54", "30k - 54"]
+answer = "-30k - 54"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
 prompt = "Expand -4(x - 3)."
 type = "multiple_choice"
 options = ["-4x - 12", "-4x + 12", "4x - 12", "-4x - 3"]
 answer = "-4x + 12"
 difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Expand -2(4m - 12)."
+type = "multiple_choice"
+options = ["-8m - 12", "-8m + 24", "8m + 24", "-8m - 24"]
+answer = "-8m + 24"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Expand -9(2b + 2)."
+type = "multiple_choice"
+options = ["-18b + 18", "18b - 18", "-18b - 18", "-18b + 2"]
+answer = "-18b - 18"
+difficulty = 0.59
+generated = true
 
 [[concepts.questions]]
 prompt = "Simplify 2(3y + 1) + 4(y - 2)."
@@ -308,11 +1071,51 @@ answer = "10y - 6"
 difficulty = 0.6
 
 [[concepts.questions]]
+prompt = "Simplify 3(2c - 7) + 5(3c - 2)."
+type = "multiple_choice"
+options = ["5c - 9", "21c - 31", "21c - 11", "-9c - 31"]
+answer = "21c - 31"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
 prompt = "Simplify 7(n + 1) - 2(n + 5)."
 type = "multiple_choice"
 options = ["5n - 3", "5n + 17", "5n - 9", "9n - 3"]
 answer = "5n - 3"
 difficulty = 0.7
+
+[[concepts.questions]]
+prompt = "Simplify 6(5t - 4) + 6(5t - 8)."
+type = "multiple_choice"
+options = ["10t - 12", "60t - 72", "60t + 24", "-72"]
+answer = "60t - 72"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "Simplify 3(a + 2) - 2(5a + 7)."
+type = "multiple_choice"
+options = ["13a - 8", "-7a - 8", "-7a + 20", "6a + 9"]
+answer = "-7a - 8"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "Simplify 4(3n + 1) - 5(3n - 2)."
+type = "multiple_choice"
+options = ["27n + 14", "6n - 1", "-3n - 6", "-3n + 14"]
+answer = "-3n + 14"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "Simplify 6(a + 8) - 5(2a + 6)."
+type = "multiple_choice"
+options = ["16a + 18", "-4a + 18", "-4a + 78", "3a + 14"]
+answer = "-4a + 18"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -354,6 +1157,7 @@ Check: 27 + 36 = 63. ✓
 
 Answer: 36.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "A word statement"
@@ -366,6 +1170,115 @@ sentence and find the number.
 
 Answer: □ × 5 = 45, and the number is 9.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Finding the missing number"
+body = """
+Find the missing number: □ + 43 = 50.
+
+1. Undo adding 43 by subtracting: 50 - 43 = 7.
+
+Answer: 7
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Finding the missing number"
+body = """
+Find the missing number: □ + 47 = 61.
+
+1. Undo adding 47 by subtracting: 61 - 47 = 14.
+
+Answer: 14
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Finding the missing number"
+body = """
+Find the missing number: 36 ÷ □ = 12.
+
+1. 36 ÷ 3 = 12, so the box is 36 ÷ 12 = 3.
+
+Answer: 3
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "An open sentence with two steps"
+body = """
+Find the missing number: 5 × □ + 19 = 109.
+
+1. Undo the + 19: 109 - 19 = 90, so 5 × □ = 90.
+2. Undo the × 5: 90 ÷ 5 = 18.
+
+Answer: 18
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "An open sentence with two steps"
+body = """
+Find the missing number: 5 × □ + 20 = 130.
+
+1. Undo the + 20: 130 - 20 = 110, so 5 × □ = 110.
+2. Undo the × 5: 110 ÷ 5 = 22.
+
+Answer: 22
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "An open sentence with two steps"
+body = """
+Find the missing number: □ ÷ 3 - 6 = 14.
+
+1. Undo the - 6: 14 + 6 = 20, so □ ÷ 3 = 20.
+2. Undo the ÷ 3: 20 × 3 = 60.
+
+Answer: 60
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "An open sentence with two steps"
+body = """
+Find the missing number: □ ÷ 2 - 7 = 23.
+
+1. Undo the - 7: 23 + 7 = 30, so □ ÷ 2 = 30.
+2. Undo the ÷ 2: 30 × 2 = 60.
+
+Answer: 60
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "An open sentence with two steps"
+body = """
+Find the missing number: □ ÷ 2 - 2 = 5.
+
+1. Undo the - 2: 5 + 2 = 7, so □ ÷ 2 = 7.
+2. Undo the ÷ 2: 7 × 2 = 14.
+
+Answer: 14
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the missing number: □ + 28 = 34."
+type = "short_answer"
+answer = "6"
+difficulty = 0.15
+generated = true
 
 [[concepts.questions]]
 prompt = "Find the missing number: □ + 19 = 50."
@@ -375,11 +1288,45 @@ check = "50 - 19"
 difficulty = 0.2
 
 [[concepts.questions]]
+prompt = "Find the missing number: □ + 56 = 65."
+type = "short_answer"
+answer = "9"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
+prompt = "True or false: the open sentence □ - 6 = 6 is made true by 0."
+type = "true_false"
+answer = "False"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Find the missing number: □ + 29 = 37."
+type = "short_answer"
+answer = "8"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the missing number: 110 ÷ □ = 11."
+type = "short_answer"
+answer = "10"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
 prompt = "Find the missing number: 96 ÷ □ = 8."
 type = "short_answer"
 answer = "12"
 check = "96 / 8"
 difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Find the missing number: 54 ÷ □ = 3."
+type = "short_answer"
+answer = "18"
+difficulty = 0.44
+generated = true
 
 [[concepts.questions]]
 prompt = "Which number makes the open sentence 3 × □ + 4 = 25 true?"
@@ -389,7 +1336,50 @@ answer = "7"
 difficulty = 0.5
 
 [[concepts.questions]]
-prompt = "True or false: the open sentence □ - 6 = 6 is made true by 0."
-type = "true_false"
-answer = "False"
-difficulty = 0.3
+prompt = "Find the missing number: 3 × □ + 10 = 52."
+type = "short_answer"
+answer = "14"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the missing number: 6 × □ + 16 = 28."
+type = "short_answer"
+answer = "2"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the missing number: 2 × □ + 5 = 61."
+type = "short_answer"
+answer = "28"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the missing number: □ ÷ 3 - 4 = -1."
+type = "short_answer"
+answer = "9"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the missing number: □ ÷ 6 - 1 = 22."
+type = "short_answer"
+answer = "138"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the missing number: □ ÷ 2 - 2 = 17."
+type = "short_answer"
+answer = "38"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the missing number: □ ÷ 5 - 4 = 38."
+type = "short_answer"
+answer = "210"
+difficulty = 0.95
+generated = true

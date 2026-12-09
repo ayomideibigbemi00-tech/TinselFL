@@ -40,6 +40,7 @@ Write 36/48 in its lowest terms.
 
 Answer: 36/48 = 3/4.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Finding a missing number"
@@ -51,6 +52,132 @@ Find the missing numerator: 5/6 = ?/42.
 
 Answer: 5/6 = 35/42.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Making an equivalent fraction"
+body = """
+Fill the gap: 1/5 = ?/20.
+
+1. 5 × 4 = 20, so the denominator was multiplied by 4.
+2. Multiply the numerator by 4 too: 1 × 4 = 4.
+
+Answer: 4/20.
+"""
+difficulty = 0.15
+generated = true
+
+[[concepts.examples]]
+title = "Lowest terms"
+body = """
+Reduce 6/36 to its lowest terms.
+
+1. The HCF of 6 and 36 is 6.
+2. Divide both by 6: 6 ÷ 6 = 1 and 36 ÷ 6 = 6.
+
+Answer: 1/6.
+"""
+difficulty = 0.24
+generated = true
+
+[[concepts.examples]]
+title = "Making an equivalent fraction"
+body = """
+Fill the gap: 9/10 = ?/70.
+
+1. 10 × 7 = 70, so the denominator was multiplied by 7.
+2. Multiply the numerator by 7 too: 9 × 7 = 63.
+
+Answer: 63/70.
+"""
+difficulty = 0.34
+generated = true
+
+[[concepts.examples]]
+title = "Lowest terms"
+body = """
+Reduce 6/24 to its lowest terms.
+
+1. The HCF of 6 and 24 is 6.
+2. Divide both by 6: 6 ÷ 6 = 1 and 24 ÷ 6 = 4.
+
+Answer: 1/4.
+"""
+difficulty = 0.43
+generated = true
+
+[[concepts.examples]]
+title = "Making an equivalent fraction"
+body = """
+Fill the gap: 1/2 = ?/6.
+
+1. 2 × 3 = 6, so the denominator was multiplied by 3.
+2. Multiply the numerator by 3 too: 1 × 3 = 3.
+
+Answer: 3/6.
+"""
+difficulty = 0.52
+generated = true
+
+[[concepts.examples]]
+title = "Lowest terms"
+body = """
+Reduce 18/27 to its lowest terms.
+
+1. The HCF of 18 and 27 is 9.
+2. Divide both by 9: 18 ÷ 9 = 2 and 27 ÷ 9 = 3.
+
+Answer: 2/3.
+"""
+difficulty = 0.61
+generated = true
+
+[[concepts.examples]]
+title = "Making an equivalent fraction"
+body = """
+Fill the gap: 1/6 = ?/30.
+
+1. 6 × 5 = 30, so the denominator was multiplied by 5.
+2. Multiply the numerator by 5 too: 1 × 5 = 5.
+
+Answer: 5/30.
+"""
+difficulty = 0.71
+generated = true
+
+[[concepts.examples]]
+title = "Lowest terms"
+body = """
+Reduce 24/40 to its lowest terms.
+
+1. The HCF of 24 and 40 is 8.
+2. Divide both by 8: 24 ÷ 8 = 3 and 40 ÷ 8 = 5.
+
+Answer: 3/5.
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "Fill the gap: 1/2 = ?/6. Type the missing number."
+type = "short_answer"
+answer = "3"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "Write 9/12 in its lowest terms. Give a fraction like 2/3."
+type = "short_answer"
+answer = "3/4"
+difficulty = 0.21
+generated = true
+
+[[concepts.questions]]
+prompt = "Fill the gap: 2/3 = ?/30. Type the missing number."
+type = "short_answer"
+answer = "20"
+difficulty = 0.28
+generated = true
 
 [[concepts.questions]]
 prompt = "Write 18/24 in its lowest terms (for example 2/5)."
@@ -67,6 +194,13 @@ answer = "6/8"
 difficulty = 0.3
 
 [[concepts.questions]]
+prompt = "Write 5/10 in its lowest terms. Give a fraction like 2/3."
+type = "short_answer"
+answer = "1/2"
+difficulty = 0.34
+generated = true
+
+[[concepts.questions]]
 prompt = "2/7 = ?/56. What is the missing numerator?"
 type = "short_answer"
 answer = "16"
@@ -74,11 +208,67 @@ check = "2 * 56 / 7"
 difficulty = 0.4
 
 [[concepts.questions]]
+prompt = "Fill the gap: 1/4 = ?/24. Type the missing number."
+type = "short_answer"
+answer = "6"
+difficulty = 0.4
+generated = true
+
+[[concepts.questions]]
+prompt = "Write 7/21 in its lowest terms. Give a fraction like 2/3."
+type = "short_answer"
+answer = "1/3"
+difficulty = 0.47
+generated = true
+
+[[concepts.questions]]
+prompt = "Fill the gap: 3/7 = ?/42. Type the missing number."
+type = "short_answer"
+answer = "18"
+difficulty = 0.53
+generated = true
+
+[[concepts.questions]]
 prompt = "Write 84/126 in its lowest terms (for example 2/5)."
 type = "short_answer"
 answer = "2/3"
 check = "84/126"
 difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "Write 18/27 in its lowest terms. Give a fraction like 2/3."
+type = "short_answer"
+answer = "2/3"
+difficulty = 0.6
+generated = true
+
+[[concepts.questions]]
+prompt = "Fill the gap: 1/2 = ?/14. Type the missing number."
+type = "short_answer"
+answer = "7"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "Write 32/72 in its lowest terms. Give a fraction like 2/3."
+type = "short_answer"
+answer = "4/9"
+difficulty = 0.72
+generated = true
+
+[[concepts.questions]]
+prompt = "Fill the gap: 1/9 = ?/90. Type the missing number."
+type = "short_answer"
+answer = "10"
+difficulty = 0.79
+generated = true
+
+[[concepts.questions]]
+prompt = "Write 56/64 in its lowest terms. Give a fraction like 2/3."
+type = "short_answer"
+answer = "7/8"
+difficulty = 0.85
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -113,6 +303,7 @@ Which is larger, 5/8 or 7/12?
 
 Answer: 5/8 is larger.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Putting three fractions in order"
@@ -125,6 +316,157 @@ Arrange 2/3, 3/5 and 7/10 from smallest to largest.
 
 Answer: 3/5, 2/3, 7/10.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Comparing 6/11 and 1/4"
+body = """
+Which is larger, 6/11 or 1/4?
+
+1. Use a common denominator, the LCM of 11 and 4: 44.
+2. 6/11 = 24/44 and 1/4 = 11/44.
+3. Compare the numerators.
+
+Answer: 6/11 is larger.
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Comparing 1/2 and 2/3"
+body = """
+Which is larger, 1/2 or 2/3?
+
+1. Use a common denominator, the LCM of 2 and 3: 6.
+2. 1/2 = 3/6 and 2/3 = 4/6.
+3. Compare the numerators.
+
+Answer: 2/3 is larger.
+"""
+difficulty = 0.29
+generated = true
+
+[[concepts.examples]]
+title = "Comparing 5/8 and 3/4"
+body = """
+Which is larger, 5/8 or 3/4?
+
+1. Use a common denominator, the LCM of 8 and 4: 8.
+2. 5/8 = 5/8 and 3/4 = 6/8.
+3. Compare the numerators.
+
+Answer: 3/4 is larger.
+"""
+difficulty = 0.39
+generated = true
+
+[[concepts.examples]]
+title = "Comparing 1/7 and 5/11"
+body = """
+Which is larger, 1/7 or 5/11?
+
+1. Use a common denominator, the LCM of 7 and 11: 77.
+2. 1/7 = 11/77 and 5/11 = 35/77.
+3. Compare the numerators.
+
+Answer: 5/11 is larger.
+"""
+difficulty = 0.48
+generated = true
+
+[[concepts.examples]]
+title = "Comparing 2/5 and 5/9"
+body = """
+Which is larger, 2/5 or 5/9?
+
+1. Use a common denominator, the LCM of 5 and 9: 45.
+2. 2/5 = 18/45 and 5/9 = 25/45.
+3. Compare the numerators.
+
+Answer: 5/9 is larger.
+"""
+difficulty = 0.57
+generated = true
+
+[[concepts.examples]]
+title = "Comparing 3/4 and 4/5"
+body = """
+Which is larger, 3/4 or 4/5?
+
+1. Use a common denominator, the LCM of 4 and 5: 20.
+2. 3/4 = 15/20 and 4/5 = 16/20.
+3. Compare the numerators.
+
+Answer: 4/5 is larger.
+"""
+difficulty = 0.66
+generated = true
+
+[[concepts.examples]]
+title = "Comparing 3/10 and 1/7"
+body = """
+Which is larger, 3/10 or 1/7?
+
+1. Use a common denominator, the LCM of 10 and 7: 70.
+2. 3/10 = 21/70 and 1/7 = 10/70.
+3. Compare the numerators.
+
+Answer: 3/10 is larger.
+"""
+difficulty = 0.76
+generated = true
+
+[[concepts.examples]]
+title = "Comparing 3/4 and 3/11"
+body = """
+Which is larger, 3/4 or 3/11?
+
+1. Use a common denominator, the LCM of 4 and 11: 44.
+2. 3/4 = 33/44 and 3/11 = 12/44.
+3. Compare the numerators.
+
+Answer: 3/4 is larger.
+"""
+difficulty = 0.85
+generated = true
+
+[[concepts.questions]]
+prompt = "Which is larger: 1/5 or 4/5?"
+type = "multiple_choice"
+options = ["1/5", "4/5"]
+answer = "4/5"
+difficulty = 0.2
+generated = true
+
+[[concepts.questions]]
+prompt = "Which is larger: 1/2 or 3/4?"
+type = "multiple_choice"
+options = ["3/4", "1/2"]
+answer = "3/4"
+difficulty = 0.26
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the lowest common denominator of 5/6 and 3/8?"
+type = "short_answer"
+answer = "24"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Which is larger: 7/8 or 1/8?"
+type = "multiple_choice"
+options = ["7/8", "1/8"]
+answer = "7/8"
+difficulty = 0.33
+generated = true
+
+[[concepts.questions]]
+prompt = "Which is larger: 3/10 or 3/4?"
+type = "multiple_choice"
+options = ["3/10", "3/4"]
+answer = "3/4"
+difficulty = 0.39
+generated = true
 
 [[concepts.questions]]
 prompt = "Which is the largest fraction?"
@@ -134,28 +476,81 @@ answer = "3/4"
 difficulty = 0.4
 
 [[concepts.questions]]
+prompt = "Which is larger: 10/11 or 5/7?"
+type = "multiple_choice"
+options = ["10/11", "5/7"]
+answer = "10/11"
+difficulty = 0.45
+generated = true
+
+[[concepts.questions]]
 prompt = "True or false: 4/9 is greater than 3/7."
 type = "true_false"
 answer = "True"
 difficulty = 0.5
 
 [[concepts.questions]]
+prompt = "Which is larger: 4/13 or 2/13?"
+type = "multiple_choice"
+options = ["2/13", "4/13"]
+answer = "4/13"
+difficulty = 0.52
+generated = true
+
+[[concepts.questions]]
+prompt = "Which is larger: 1/6 or 5/12?"
+type = "multiple_choice"
+options = ["5/12", "1/6"]
+answer = "5/12"
+difficulty = 0.58
+generated = true
+
+[[concepts.questions]]
+prompt = "Which is larger: 2/3 or 3/4?"
+type = "multiple_choice"
+options = ["3/4", "2/3"]
+answer = "3/4"
+difficulty = 0.65
+generated = true
+
+[[concepts.questions]]
 prompt = "Which list is in order from smallest to largest?"
 type = "multiple_choice"
-options = [
-    "1/2, 4/7, 5/9",
-    "1/2, 5/9, 4/7",
-    "5/9, 4/7, 1/2",
-    "4/7, 1/2, 5/9",
-]
+options = ["1/2, 4/7, 5/9", "1/2, 5/9, 4/7", "5/9, 4/7, 1/2", "4/7, 1/2, 5/9"]
 answer = "1/2, 5/9, 4/7"
 difficulty = 0.7
 
 [[concepts.questions]]
-prompt = "What is the lowest common denominator of 5/6 and 3/8?"
-type = "short_answer"
-answer = "24"
-difficulty = 0.3
+prompt = "Put these fractions in order, smallest first: 1/7, 1/9, 7/11."
+type = "multiple_choice"
+options = ["1/9, 1/7, 7/11", "1/7, 1/9, 7/11", "7/11, 1/7, 1/9"]
+answer = "1/9, 1/7, 7/11"
+difficulty = 0.71
+generated = true
+
+[[concepts.questions]]
+prompt = "Put these fractions in order, smallest first: 5/12, 2/5, 1/11."
+type = "multiple_choice"
+options = ["5/12, 2/5, 1/11", "1/11, 2/5, 5/12", "2/5, 1/11, 5/12"]
+answer = "1/11, 2/5, 5/12"
+difficulty = 0.77
+generated = true
+
+[[concepts.questions]]
+prompt = "Put these fractions in order, smallest first: 5/6, 3/4, 4/7."
+type = "multiple_choice"
+options = ["3/4, 4/7, 5/6", "3/4, 5/6, 4/7", "5/6, 3/4, 4/7", "4/7, 3/4, 5/6"]
+answer = "4/7, 3/4, 5/6"
+difficulty = 0.84
+generated = true
+
+[[concepts.questions]]
+prompt = "Put these fractions in order, smallest first: 1/6, 3/4, 1/2."
+type = "multiple_choice"
+options = ["1/2, 3/4, 1/6", "1/2, 1/6, 3/4", "3/4, 1/2, 1/6", "1/6, 1/2, 3/4"]
+answer = "1/6, 1/2, 3/4"
+difficulty = 0.9
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -192,6 +587,7 @@ Write 7/20 as a percentage.
 
 Answer: 35%.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Decimal to fraction"
@@ -204,6 +600,132 @@ Write 0.125 as a fraction in its lowest terms.
 
 Answer: 1/8.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Fraction to decimal and percentage"
+body = """
+Write 17/50 as a decimal and as a percentage.
+
+1. Divide: 17 ÷ 50 = 0.34.
+2. Multiply by 100 for the percentage: 0.34 × 100 = 34%.
+
+Answer: 0.34 and 34%.
+"""
+difficulty = 0.15
+generated = true
+
+[[concepts.examples]]
+title = "Percentage to fraction"
+body = """
+Write 25% as a fraction in its lowest terms.
+
+1. 25% means 25 out of 100.
+2. Write it over 100 and simplify: 1/4.
+
+Answer: 1/4.
+"""
+difficulty = 0.24
+generated = true
+
+[[concepts.examples]]
+title = "Decimal to fraction"
+body = """
+Write 0.2 as a fraction in its lowest terms.
+
+1. Use the place value of the last digit to write it over 10, 100 or 1000.
+2. Simplify: 1/5.
+
+Answer: 1/5.
+"""
+difficulty = 0.34
+generated = true
+
+[[concepts.examples]]
+title = "Fraction to decimal and percentage"
+body = """
+Write 2/5 as a decimal and as a percentage.
+
+1. Divide: 2 ÷ 5 = 0.4.
+2. Multiply by 100 for the percentage: 0.4 × 100 = 40%.
+
+Answer: 0.4 and 40%.
+"""
+difficulty = 0.43
+generated = true
+
+[[concepts.examples]]
+title = "Percentage to fraction"
+body = """
+Write 12.5% as a fraction in its lowest terms.
+
+1. 12.5% means 12.5 out of 100.
+2. Write it over 100 and simplify: 1/8.
+
+Answer: 1/8.
+"""
+difficulty = 0.52
+generated = true
+
+[[concepts.examples]]
+title = "Decimal to fraction"
+body = """
+Write 0.5 as a fraction in its lowest terms.
+
+1. Use the place value of the last digit to write it over 10, 100 or 1000.
+2. Simplify: 1/2.
+
+Answer: 1/2.
+"""
+difficulty = 0.61
+generated = true
+
+[[concepts.examples]]
+title = "Fraction to decimal and percentage"
+body = """
+Write 24/25 as a decimal and as a percentage.
+
+1. Divide: 24 ÷ 25 = 0.96.
+2. Multiply by 100 for the percentage: 0.96 × 100 = 96%.
+
+Answer: 0.96 and 96%.
+"""
+difficulty = 0.71
+generated = true
+
+[[concepts.examples]]
+title = "Percentage to fraction"
+body = """
+Write 10% as a fraction in its lowest terms.
+
+1. 10% means 10 out of 100.
+2. Write it over 100 and simplify: 1/10.
+
+Answer: 1/10.
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "Write 3/4 as a decimal."
+type = "short_answer"
+answer = "0.75"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "Write 3/5 as a percentage. Give the number only, without the % sign."
+type = "short_answer"
+answer = "60"
+difficulty = 0.21
+generated = true
+
+[[concepts.questions]]
+prompt = "Write 80% as a fraction in its lowest terms."
+type = "short_answer"
+answer = "4/5"
+difficulty = 0.28
+generated = true
 
 [[concepts.questions]]
 prompt = "Write 3/5 as a decimal."
@@ -213,11 +735,32 @@ check = "3/5"
 difficulty = 0.3
 
 [[concepts.questions]]
+prompt = "Write 7/10 as a decimal."
+type = "short_answer"
+answer = "0.7"
+difficulty = 0.34
+generated = true
+
+[[concepts.questions]]
 prompt = "Which is equal to 0.45?"
 type = "multiple_choice"
 options = ["9/20", "4/5", "4.5%", "9/2"]
 answer = "9/20"
 difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Write 9/10 as a percentage. Give the number only, without the % sign."
+type = "short_answer"
+answer = "90"
+difficulty = 0.4
+generated = true
+
+[[concepts.questions]]
+prompt = "Write 30% as a fraction in its lowest terms."
+type = "short_answer"
+answer = "3/10"
+difficulty = 0.47
+generated = true
 
 [[concepts.questions]]
 prompt = "Write 24% as a fraction in its lowest terms (for example 2/5)."
@@ -227,11 +770,53 @@ check = "24/100"
 difficulty = 0.5
 
 [[concepts.questions]]
+prompt = "Write 7/20 as a decimal."
+type = "short_answer"
+answer = "0.35"
+difficulty = 0.53
+generated = true
+
+[[concepts.questions]]
 prompt = "Write 5/8 as a decimal."
 type = "short_answer"
 answer = "0.625"
 check = "5/8"
 difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "Write 16/25 as a percentage. Give the number only, without the % sign."
+type = "short_answer"
+answer = "64"
+difficulty = 0.6
+generated = true
+
+[[concepts.questions]]
+prompt = "Write 92% as a fraction in its lowest terms."
+type = "short_answer"
+answer = "23/25"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "Write 12/25 as a decimal."
+type = "short_answer"
+answer = "0.48"
+difficulty = 0.72
+generated = true
+
+[[concepts.questions]]
+prompt = "Write 1/50 as a percentage. Give the number only, without the % sign."
+type = "short_answer"
+answer = "2"
+difficulty = 0.79
+generated = true
+
+[[concepts.questions]]
+prompt = "Write 82% as a fraction in its lowest terms."
+type = "short_answer"
+answer = "41/50"
+difficulty = 0.85
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -272,6 +857,7 @@ Write 23/6 as a mixed number.
 
 Answer: 23/6 = 3 5/6.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Mixed to improper"
@@ -283,6 +869,119 @@ Write 4 3/8 as an improper fraction.
 
 Answer: 4 3/8 = 35/8.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Improper fraction to mixed number"
+body = """
+Write 33/8 as a mixed number.
+
+1. Divide 33 by 8: 4 remainder 1.
+2. The whole number is 4 and the remainder goes over 8.
+
+Answer: 4 1/8.
+"""
+difficulty = 0.15
+generated = true
+
+[[concepts.examples]]
+title = "Mixed number to improper fraction"
+body = """
+Write 6 1/2 as an improper fraction.
+
+1. Multiply the whole number by the denominator: 6 × 2 = 12.
+2. Add the numerator: 12 + 1 = 13.
+
+Answer: 13/2.
+"""
+difficulty = 0.24
+generated = true
+
+[[concepts.examples]]
+title = "Improper fraction to mixed number"
+body = """
+Write 9/2 as a mixed number.
+
+1. Divide 9 by 2: 4 remainder 1.
+2. The whole number is 4 and the remainder goes over 2.
+
+Answer: 4 1/2.
+"""
+difficulty = 0.34
+generated = true
+
+[[concepts.examples]]
+title = "Mixed number to improper fraction"
+body = """
+Write 9 7/10 as an improper fraction.
+
+1. Multiply the whole number by the denominator: 9 × 10 = 90.
+2. Add the numerator: 90 + 7 = 97.
+
+Answer: 97/10.
+"""
+difficulty = 0.43
+generated = true
+
+[[concepts.examples]]
+title = "Improper fraction to mixed number"
+body = """
+Write 29/10 as a mixed number.
+
+1. Divide 29 by 10: 2 remainder 9.
+2. The whole number is 2 and the remainder goes over 10.
+
+Answer: 2 9/10.
+"""
+difficulty = 0.52
+generated = true
+
+[[concepts.examples]]
+title = "Mixed number to improper fraction"
+body = """
+Write 1 1/10 as an improper fraction.
+
+1. Multiply the whole number by the denominator: 1 × 10 = 10.
+2. Add the numerator: 10 + 1 = 11.
+
+Answer: 11/10.
+"""
+difficulty = 0.61
+generated = true
+
+[[concepts.examples]]
+title = "Improper fraction to mixed number"
+body = """
+Write 71/10 as a mixed number.
+
+1. Divide 71 by 10: 7 remainder 1.
+2. The whole number is 7 and the remainder goes over 10.
+
+Answer: 7 1/10.
+"""
+difficulty = 0.71
+generated = true
+
+[[concepts.examples]]
+title = "Mixed number to improper fraction"
+body = """
+Write 6 7/11 as an improper fraction.
+
+1. Multiply the whole number by the denominator: 6 × 11 = 66.
+2. Add the numerator: 66 + 7 = 73.
+
+Answer: 73/11.
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "What kind of fraction is 5/8?"
+type = "multiple_choice"
+options = ["improper fraction", "proper fraction", "mixed number"]
+answer = "proper fraction"
+difficulty = 0.15
+generated = true
 
 [[concepts.questions]]
 prompt = "Which of these is an improper fraction?"
@@ -292,11 +991,35 @@ answer = "7/3"
 difficulty = 0.2
 
 [[concepts.questions]]
+prompt = "What kind of fraction is 11/9?"
+type = "multiple_choice"
+options = ["mixed number", "proper fraction", "improper fraction"]
+answer = "improper fraction"
+difficulty = 0.21
+generated = true
+
+[[concepts.questions]]
+prompt = "What kind of fraction is 8 1/5?"
+type = "multiple_choice"
+options = ["improper fraction", "proper fraction", "mixed number"]
+answer = "mixed number"
+difficulty = 0.28
+generated = true
+
+[[concepts.questions]]
 prompt = "Write 2 3/4 as an improper fraction (for example 9/2)."
 type = "short_answer"
 answer = "11/4"
 check = "2 + 3/4"
 difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "What kind of fraction is 7/9?"
+type = "multiple_choice"
+options = ["mixed number", "improper fraction", "proper fraction"]
+answer = "proper fraction"
+difficulty = 0.34
+generated = true
 
 [[concepts.questions]]
 prompt = "Write 29/5 as a mixed number."
@@ -306,8 +1029,64 @@ answer = "5 4/5"
 difficulty = 0.4
 
 [[concepts.questions]]
+prompt = "Write 33/4 as a mixed number, with a space, for example 2 1/3."
+type = "short_answer"
+answer = "8 1/4"
+difficulty = 0.4
+generated = true
+
+[[concepts.questions]]
+prompt = "Write 10 9/10 as an improper fraction."
+type = "short_answer"
+answer = "109/10"
+difficulty = 0.47
+generated = true
+
+[[concepts.questions]]
+prompt = "Write 55/6 as a mixed number, with a space, for example 2 1/3."
+type = "short_answer"
+answer = "9 1/6"
+difficulty = 0.53
+generated = true
+
+[[concepts.questions]]
 prompt = "A mother cuts each of 3 loaves into 4 equal pieces. Her children eat 10 pieces. What fraction of a loaf is that, as an improper fraction in lowest terms?"
 type = "short_answer"
 answer = "5/2"
 check = "10/4"
 difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "Write 9 1/2 as an improper fraction."
+type = "short_answer"
+answer = "19/2"
+difficulty = 0.6
+generated = true
+
+[[concepts.questions]]
+prompt = "Write 93/11 as a mixed number, with a space, for example 2 1/3."
+type = "short_answer"
+answer = "8 5/11"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "Write 4 2/9 as an improper fraction."
+type = "short_answer"
+answer = "38/9"
+difficulty = 0.72
+generated = true
+
+[[concepts.questions]]
+prompt = "Write 21/2 as a mixed number, with a space, for example 2 1/3."
+type = "short_answer"
+answer = "10 1/2"
+difficulty = 0.79
+generated = true
+
+[[concepts.questions]]
+prompt = "Write 1 2/11 as an improper fraction."
+type = "short_answer"
+answer = "13/11"
+difficulty = 0.85
+generated = true
