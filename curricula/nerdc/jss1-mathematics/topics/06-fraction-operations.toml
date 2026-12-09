@@ -145,7 +145,7 @@ check = "3/5 * 10/21"
 difficulty = 0.4
 
 [[concepts.questions]]
-prompt = "What is 2/3 of ₦1,500? Give the number of naira only."
+prompt = "What is 2/3 of ₦1,500? Give the number of naira without commas."
 type = "short_answer"
 answer = "1000"
 check = "2/3 * 1500"

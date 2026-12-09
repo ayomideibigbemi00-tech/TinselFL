@@ -1,0 +1,249 @@
+[topic]
+id = "jss2_equations_inequalities"
+name = "Equations and linear inequalities"
+subject = "jss2_mathematics"
+description = "Equations with brackets and fractions, and solving and showing linear inequalities."
+alignment = "JSS2 · Algebraic Processes · Simple equations; linear inequalities"
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss2_equations_with_fractions"
+name = "Equations with brackets and fractions"
+description = "Solve linear equations that contain brackets or fractions, including word problems."
+prerequisites = ["jss1_two_step_equations", "jss2_algebraic_fractions"]
+
+[[concepts.lessons]]
+title = "Clear the fractions first"
+body = """
+An expression, such as 3x + 2, has no equals sign and cannot be solved. An
+equation, such as 3x + 2 = 17, says two things are equal, and can be solved.
+
+When an equation contains fractions, multiply every term on both sides by the
+LCM of the denominators. This clears the fractions in one step.
+
+    x/3 + x/4 = 7
+    Multiply every term by 12:  4x + 3x = 84
+    7x = 84, so x = 12
+
+When the equation contains brackets, expand them first. Then collect the letter
+terms on one side and the numbers on the other.
+
+Always check the answer in the original equation.
+"""
+
+[[concepts.examples]]
+title = "Fractions on both sides"
+body = """
+Solve (x + 2)/3 = (x - 1)/2.
+
+1. The LCM of 3 and 2 is 6. Multiply both sides by 6:
+   2(x + 2) = 3(x - 1).
+2. Expand: 2x + 4 = 3x - 3.
+3. Rearrange: 4 + 3 = 3x - 2x, so x = 7.
+
+Check: (7 + 2)/3 = 3 and (7 - 1)/2 = 3. ✓
+
+Answer: x = 7.
+"""
+
+[[concepts.examples]]
+title = "A word problem with a fraction"
+body = """
+Half of a number added to a third of the same number gives 20. Find the number.
+
+1. Let the number be n: n/2 + n/3 = 20.
+2. Multiply every term by 6: 3n + 2n = 120.
+3. 5n = 120, so n = 24.
+
+Check: 12 + 8 = 20. ✓
+
+Answer: 24.
+"""
+
+[[concepts.questions]]
+prompt = "Solve 4(x - 3) = 2x + 6. Give the value of x."
+type = "short_answer"
+answer = "9"
+check = "(6 + 12) / (4 - 2)"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Solve y/5 = 7. Give the value of y."
+type = "short_answer"
+answer = "35"
+check = "7 * 5"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "Solve x/2 - x/5 = 6. Give the value of x."
+type = "short_answer"
+answer = "20"
+check = "6 / (1/2 - 1/5)"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "Solve (2m + 1)/3 = (m + 4)/2. Give the value of m."
+type = "short_answer"
+answer = "10"
+check = "(12 - 2) / (4 - 3)"
+difficulty = 0.7
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss2_linear_inequalities"
+name = "Solving linear inequalities"
+description = "Write and solve linear inequalities in one variable."
+prerequisites = ["jss1_two_step_equations", "jss1_number_line", "jss2_multiply_divide_directed"]
+
+[[concepts.lessons]]
+title = "Equations that allow many answers"
+body = """
+An inequality compares two amounts that need not be equal:
+
+- x > 3 means x is greater than 3.
+- x < 3 means x is less than 3.
+- x ≥ 3 means x is greater than or equal to 3.
+- x ≤ 3 means x is less than or equal to 3.
+
+"Pupils must be at least 10 years old" is a ≥ 10. "The lift holds at most 8
+people" is p ≤ 8.
+
+Solve an inequality like an equation: do the same thing to both sides. There
+is one important difference. When you multiply or divide both sides by a
+negative number, reverse the inequality sign.
+
+    -2x < 6
+    Divide by -2 and reverse the sign:  x > -3
+
+The answer is usually a range of values, not a single number.
+"""
+
+[[concepts.examples]]
+title = "A two-step inequality"
+body = """
+Solve 3x + 5 ≤ 20.
+
+1. Subtract 5 from both sides: 3x ≤ 15.
+2. Divide both sides by 3 (positive, so no change): x ≤ 5.
+
+Answer: x ≤ 5.
+"""
+
+[[concepts.examples]]
+title = "Dividing by a negative"
+body = """
+Solve 7 - 2y > 1.
+
+1. Subtract 7 from both sides: -2y > -6.
+2. Divide both sides by -2 and reverse the sign: y < 3.
+
+Check with y = 0: 7 - 0 = 7, and 7 > 1 is true. ✓
+
+Answer: y < 3.
+"""
+
+[[concepts.questions]]
+prompt = "Solve x - 4 > 9."
+type = "multiple_choice"
+options = ["x > 13", "x > 5", "x < 13", "x ≥ 13"]
+answer = "x > 13"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "Solve 5n - 2 ≥ 18."
+type = "multiple_choice"
+options = ["n ≥ 4", "n ≥ 3.2", "n ≤ 4", "n > 4"]
+answer = "n ≥ 4"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Solve -3k < 12."
+type = "multiple_choice"
+options = ["k < -4", "k > -4", "k < 4", "k > 4"]
+answer = "k > -4"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "What is the largest whole number x for which 2x + 1 ≤ 9 is true?"
+type = "short_answer"
+answer = "4"
+difficulty = 0.5
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss2_inequalities_number_line"
+name = "Showing inequalities on a number line"
+description = "Represent the solution of an inequality on a number line, and read one back."
+prerequisites = ["jss2_linear_inequalities"]
+
+[[concepts.lessons]]
+title = "Circles and arrows"
+body = """
+The solution of an inequality can be shown on a number line.
+
+- Draw a circle at the boundary number.
+- Use an open (empty) circle for < or >, because the boundary is not included.
+- Use a closed (filled) circle for ≤ or ≥, because the boundary is included.
+- Draw an arrow from the circle in the direction of the solutions: right for
+  "greater than", left for "less than".
+
+So x ≥ 2 is a filled circle at 2 with an arrow pointing right.
+
+A double inequality such as -1 < x ≤ 4 means x is more than -1 and at most 4.
+It is a line segment from an open circle at -1 to a filled circle at 4.
+
+When the letter stands for a whole number (an integer), you can list the
+solutions instead: for -1 < x ≤ 4, the integers are 0, 1, 2, 3 and 4.
+"""
+
+[[concepts.examples]]
+title = "Reading a number line"
+body = """
+A number line shows an open circle at 3 and an arrow pointing left. Write the
+inequality.
+
+1. Open circle: 3 is not included, so the sign is < or >.
+2. Arrow left: the values are less than 3.
+
+Answer: x < 3.
+"""
+
+[[concepts.examples]]
+title = "Integers in a range"
+body = """
+List the integers that satisfy -2 ≤ x < 3.
+
+1. -2 is included (≤), 3 is not (<).
+2. The integers from -2 up to, but not including, 3: -2, -1, 0, 1, 2.
+
+Answer: -2, -1, 0, 1, 2.
+"""
+
+[[concepts.questions]]
+prompt = "On a number line, which inequality is shown by a filled circle at -1 with an arrow to the right?"
+type = "multiple_choice"
+options = ["x > -1", "x ≥ -1", "x < -1", "x ≤ -1"]
+answer = "x ≥ -1"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "How many integers satisfy -3 < x ≤ 2?"
+type = "short_answer"
+answer = "5"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "For x < 5, is the circle at 5 open or closed?"
+type = "multiple_choice"
+options = ["Open", "Closed"]
+answer = "Open"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "What is the smallest integer that satisfies 2x - 3 > 4?"
+type = "short_answer"
+answer = "4"
+difficulty = 0.6

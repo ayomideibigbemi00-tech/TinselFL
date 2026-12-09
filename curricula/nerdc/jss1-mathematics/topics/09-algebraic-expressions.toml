@@ -158,7 +158,7 @@ check = "2 * (-7) + 9"
 difficulty = 0.5
 
 [[concepts.questions]]
-prompt = "A taxi charges ₦300 plus ₦150 for each kilometre, so the fare for k km is 300 + 150k naira. What is the fare for 12 km? Give the number of naira only."
+prompt = "A taxi charges ₦300 plus ₦150 for each kilometre, so the fare for k km is 300 + 150k naira. What is the fare for 12 km? Give the number of naira without commas."
 type = "short_answer"
 answer = "2100"
 check = "300 + 150 * 12"

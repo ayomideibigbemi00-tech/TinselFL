@@ -1,0 +1,175 @@
+[topic]
+id = "jss2_number"
+name = "Standard form, squares and square roots"
+subject = "jss2_mathematics"
+description = "Writing very large and very small numbers compactly, and working with squares and square roots."
+alignment = "JSS2 · Number and Numeration · Whole numbers and decimals"
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss2_standard_form"
+name = "Standard form"
+description = "Write large and small numbers as A × 10^n, with A between 1 and 10."
+prerequisites = ["jss1_large_numbers", "jss1_decimal_operations"]
+
+[[concepts.lessons]]
+title = "A short way to write very big and very small numbers"
+body = """
+Nigeria's population is about 230,000,000 people, and the width of a human hair
+is about 0.00008 m. Numbers like these are easier to read and compare in
+standard form:
+
+    A × 10^n,   where A is at least 1 but less than 10, and n is a whole number.
+
+Powers of ten: 10^1 = 10, 10^2 = 100, 10^3 = 1,000, 10^6 = 1,000,000. Negative
+powers give small numbers: 10^-1 = 0.1, 10^-2 = 0.01, 10^-3 = 0.001.
+
+To write a number in standard form:
+
+1. Place the decimal point after the first non-zero digit. That gives A.
+2. Count how many places the point moved. That is n.
+3. If the original number is 10 or more, n is positive. If it is less than 1,
+   n is negative.
+
+    230,000,000 = 2.3 × 10^8     (the point moved 8 places)
+    0.00008     = 8 × 10^-5      (the point moved 5 places)
+
+To change back, move the point n places: right if n is positive, left if n is
+negative.
+"""
+
+[[concepts.examples]]
+title = "A large number"
+body = """
+Write 4,750,000 in standard form.
+
+1. Put the point after the first digit: 4.75.
+2. From 4,750,000 to 4.75 the point moves 6 places to the left.
+3. The number is bigger than 10, so the power is positive.
+
+Answer: 4.75 × 10^6.
+"""
+
+[[concepts.examples]]
+title = "A small number"
+body = """
+Write 0.000306 in standard form.
+
+1. The first non-zero digit is 3, so A = 3.06.
+2. From 0.000306 to 3.06 the point moves 4 places to the right.
+3. The number is less than 1, so the power is negative.
+
+Answer: 3.06 × 10^-4.
+"""
+
+[[concepts.questions]]
+prompt = "Which is 52,000 in standard form?"
+type = "multiple_choice"
+options = ["52 × 10^3", "5.2 × 10^4", "5.2 × 10^3", "0.52 × 10^5"]
+answer = "5.2 × 10^4"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Which is 0.0047 in standard form?"
+type = "multiple_choice"
+options = ["4.7 × 10^-3", "4.7 × 10^3", "47 × 10^-4", "4.7 × 10^-2"]
+answer = "4.7 × 10^-3"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Write 3.8 × 10^5 as an ordinary number, without commas."
+type = "short_answer"
+answer = "380000"
+check = "3.8 * 10**5"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Write 6.1 × 10^-3 as an ordinary decimal."
+type = "short_answer"
+answer = "0.0061"
+check = "6.1 * 10**-3"
+difficulty = 0.6
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss2_squares_square_roots"
+name = "Squares and square roots"
+description = "Find squares and square roots, including square roots by prime factors."
+prerequisites = ["jss1_prime_factorisation"]
+
+[[concepts.lessons]]
+title = "Undoing a square"
+body = """
+The square of a number is the number multiplied by itself: 7² = 7 × 7 = 49.
+Numbers like 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144 are perfect squares.
+
+The square root of a number is the number that, multiplied by itself, gives it.
+We write √49 = 7, because 7 × 7 = 49.
+
+To find the square root of a larger perfect square, use prime factors:
+
+1. Write the number as a product of primes in index form.
+2. Halve every power.
+3. Multiply out.
+
+    576 = 2^6 × 3^2,  so √576 = 2^3 × 3 = 24.
+
+A number is a perfect square exactly when every power in its prime
+factorisation is even.
+
+Squares and square roots of fractions and decimals work the same way:
+(3/5)² = 9/25, √(16/49) = 4/7, and 0.3² = 0.09.
+"""
+
+[[concepts.examples]]
+title = "Square root by prime factors"
+body = """
+Find √1,764.
+
+1. 1,764 = 2 × 2 × 3 × 3 × 7 × 7 = 2² × 3² × 7².
+2. Halve each power: 2 × 3 × 7.
+3. 2 × 3 × 7 = 42.
+
+Check: 42 × 42 = 1,764. ✓
+
+Answer: √1,764 = 42.
+"""
+
+[[concepts.examples]]
+title = "Is it a perfect square?"
+body = """
+Is 180 a perfect square?
+
+1. 180 = 2² × 3² × 5.
+2. The power of 5 is 1, which is odd.
+
+Answer: no. (Multiplying 180 by 5 would give 900 = 30², which is a perfect
+square.)
+"""
+
+[[concepts.questions]]
+prompt = "What is 13²?"
+type = "short_answer"
+answer = "169"
+check = "13**2"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "What is √324?"
+type = "short_answer"
+answer = "18"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "What is √(25/64)? Give a fraction, for example 2/3."
+type = "short_answer"
+answer = "5/8"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "What is the smallest whole number you can multiply 72 by to make a perfect square?"
+type = "short_answer"
+answer = "2"
+difficulty = 0.7

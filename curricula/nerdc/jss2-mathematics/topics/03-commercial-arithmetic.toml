@@ -1,0 +1,313 @@
+[topic]
+id = "jss2_commercial_arithmetic"
+name = "Arithmetic in the home and office"
+subject = "jss2_mathematics"
+description = "Profit and loss, simple interest, discount, commission, bills and income tax."
+alignment = "JSS2 · Number and Numeration · Commercial arithmetic"
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss2_profit_loss"
+name = "Profit and loss"
+description = "Find profit or loss, and profit or loss as a percentage of the cost price."
+prerequisites = ["jss2_percentages"]
+
+[[concepts.lessons]]
+title = "Did the trader gain or lose?"
+body = """
+The cost price (C.P.) is what a trader paid for an item. The selling price
+(S.P.) is what she sells it for.
+
+- If S.P. is more than C.P., she makes a profit: profit = S.P. - C.P.
+- If S.P. is less than C.P., she makes a loss: loss = C.P. - S.P.
+
+Profit and loss are usually given as a percentage of the cost price:
+
+    profit % = profit ÷ C.P. × 100
+    loss %   = loss ÷ C.P. × 100
+
+To find a selling price for a given profit, increase the cost price by that
+percentage: a 25% profit on ₦8,000 means S.P. = 8,000 × 1.25 = ₦10,000.
+"""
+
+[[concepts.examples]]
+title = "Profit percentage"
+body = """
+A trader buys a bag of garri for ₦24,000 and sells it for ₦30,000. Find her
+profit percentage.
+
+1. Profit = ₦30,000 - ₦24,000 = ₦6,000.
+2. Profit % = 6,000 ÷ 24,000 × 100 = 25%.
+
+Answer: 25% profit.
+"""
+
+[[concepts.examples]]
+title = "Loss percentage"
+body = """
+A bicycle bought for ₦45,000 is sold for ₦36,000. Find the loss percentage.
+
+1. Loss = ₦45,000 - ₦36,000 = ₦9,000.
+2. Loss % = 9,000 ÷ 45,000 × 100 = 20%.
+
+Answer: 20% loss.
+"""
+
+[[concepts.questions]]
+prompt = "A pair of shoes is bought for ₦5,000 and sold for ₦6,500. What is the profit in naira? Give the number without commas."
+type = "short_answer"
+answer = "1500"
+check = "6500 - 5000"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "A radio bought for ₦12,000 is sold for ₦15,000. What is the profit percentage? Give the number only."
+type = "short_answer"
+answer = "25"
+check = "(15000 - 12000) / 12000 * 100"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "A table bought for ₦20,000 is sold at a loss of 15%. What is the selling price in naira? Give the number without commas."
+type = "short_answer"
+answer = "17000"
+check = "20000 * 0.85"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "True or false: if the selling price is less than the cost price, the trader makes a profit."
+type = "true_false"
+answer = "False"
+difficulty = 0.2
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss2_simple_interest"
+name = "Simple interest"
+description = "Use I = PRT/100 to find interest, amount, principal, rate or time."
+prerequisites = ["jss2_percentages", "jss1_one_step_equations"]
+
+[[concepts.lessons]]
+title = "Paying for the use of money"
+body = """
+When you save money in a bank, the bank pays you interest. When you borrow, you
+pay interest. With simple interest, the interest is the same every year.
+
+    I = P × R × T ÷ 100
+
+- P is the principal: the amount saved or borrowed.
+- R is the rate: the percentage per year (per annum).
+- T is the time in years. Change months to years: 6 months = 1/2 year.
+
+The amount is the principal plus the interest: A = P + I.
+
+The formula can be rearranged to find any one of P, R or T when the other
+values are known. For example, R = 100 × I ÷ (P × T).
+"""
+
+[[concepts.examples]]
+title = "Interest on savings"
+body = """
+Find the simple interest on ₦50,000 for 3 years at 8% per annum, and the
+amount at the end.
+
+1. I = 50,000 × 8 × 3 ÷ 100 = 1,200,000 ÷ 100 = ₦12,000.
+2. A = ₦50,000 + ₦12,000 = ₦62,000.
+"""
+
+[[concepts.examples]]
+title = "Finding the rate"
+body = """
+₦40,000 earns ₦6,000 simple interest in 2 years. Find the rate.
+
+1. R = 100 × I ÷ (P × T) = 100 × 6,000 ÷ (40,000 × 2).
+2. = 600,000 ÷ 80,000 = 7.5.
+
+Answer: 7.5% per annum.
+"""
+
+[[concepts.questions]]
+prompt = "Find the simple interest on ₦20,000 for 2 years at 5% per annum. Give the number of naira without commas."
+type = "short_answer"
+answer = "2000"
+check = "20000 * 5 * 2 / 100"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "₦15,000 is borrowed for 4 years at 10% simple interest per annum. What is the total amount to repay, in naira? Give the number without commas."
+type = "short_answer"
+answer = "21000"
+check = "15000 + 15000 * 10 * 4 / 100"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Find the simple interest on ₦60,000 for 9 months at 12% per annum. Give the number of naira without commas."
+type = "short_answer"
+answer = "5400"
+check = "60000 * 12 * (9/12) / 100"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "How many years does it take ₦25,000 to earn ₦9,000 simple interest at 6% per annum?"
+type = "short_answer"
+answer = "6"
+check = "100 * 9000 / (25000 * 6)"
+difficulty = 0.7
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss2_discount_commission"
+name = "Discount and commission"
+description = "Calculate discounts on prices and commission on sales."
+prerequisites = ["jss2_percentages"]
+
+[[concepts.lessons]]
+title = "Money off, and money earned on sales"
+body = """
+A discount is an amount taken off a price, often to encourage buyers to pay
+cash or buy in bulk. It is usually a percentage of the marked price.
+
+    discount = rate × marked price
+    price paid = marked price - discount
+
+A 10% discount on ₦15,000 is ₦1,500, so the buyer pays ₦13,500. In one step:
+15,000 × 0.90 = ₦13,500.
+
+Commission is money paid to an agent or salesperson for selling goods or
+property. It is a percentage of the value of the sales.
+
+    commission = rate × value of sales
+
+An agent who sells a plot of land for ₦2,000,000 at 5% commission earns
+₦100,000.
+"""
+
+[[concepts.examples]]
+title = "A cash discount"
+body = """
+A television is marked ₦180,000. A 7.5% discount is given for cash payment.
+How much does a cash buyer pay?
+
+1. Discount = 7.5% of 180,000 = 0.075 × 180,000 = ₦13,500.
+2. Price paid = ₦180,000 - ₦13,500 = ₦166,500.
+"""
+
+[[concepts.examples]]
+title = "Salary plus commission"
+body = """
+A sales girl earns ₦40,000 a month plus 2% commission on her sales. In March
+she sells goods worth ₦600,000. What does she earn in March?
+
+1. Commission = 2% of 600,000 = ₦12,000.
+2. Total = ₦40,000 + ₦12,000 = ₦52,000.
+"""
+
+[[concepts.questions]]
+prompt = "A shirt is marked ₦8,000. A discount of 15% is given. How much is the discount, in naira? Give the number without commas."
+type = "short_answer"
+answer = "1200"
+check = "0.15 * 8000"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "A cooker is marked ₦96,000. After a 25% discount, what is the price paid, in naira? Give the number without commas."
+type = "short_answer"
+answer = "72000"
+check = "96000 * 0.75"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "An agent earns 3% commission. She sells a car for ₦4,500,000. What is her commission, in naira? Give the number without commas."
+type = "short_answer"
+answer = "135000"
+check = "0.03 * 4500000"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "After a 20% discount, a bag costs ₦6,400. What was its marked price, in naira? Give the number without commas."
+type = "short_answer"
+answer = "8000"
+check = "6400 / 0.8"
+difficulty = 0.7
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss2_bills_and_tax"
+name = "Bills and income tax"
+description = "Work out household bills from rates and readings, and simple income tax."
+prerequisites = ["jss2_percentages", "jss1_decimal_operations"]
+
+[[concepts.lessons]]
+title = "Reading bills and payslips"
+body = """
+Many bills are a rate times a quantity, plus fixed charges.
+
+- Electricity: units used (kWh) = present meter reading - previous reading.
+  Cost = units × price per unit, plus any fixed charge, plus VAT.
+- Water, phone data, school fees and transport work in the same way.
+
+Value Added Tax (VAT) is added to the price of many goods and services. In
+Nigeria the VAT rate is 7.5%, so a ₦10,000 bill becomes ₦10,750 with VAT.
+
+Income tax is a percentage of taxable income. Taxable income is gross income
+minus any allowances (parts of income that are not taxed).
+
+    taxable income = gross income - allowances
+    tax = rate × taxable income
+
+Real tax rules use several bands with different rates. In this lesson we use a
+single rate to learn the idea. Always use the rates given in the question.
+"""
+
+[[concepts.examples]]
+title = "An electricity bill"
+body = """
+A meter read 4,215 units last month and 4,395 units this month. Each unit costs
+₦68, and there is a fixed charge of ₦1,500. Find the bill before VAT.
+
+1. Units used = 4,395 - 4,215 = 180.
+2. Energy cost = 180 × ₦68 = ₦12,240.
+3. Bill = ₦12,240 + ₦1,500 = ₦13,740.
+"""
+
+[[concepts.examples]]
+title = "Income tax at one rate"
+body = """
+Mr Okoro earns ₦3,600,000 a year. His allowances are ₦1,000,000. Tax is
+charged at 10% of taxable income. How much tax does he pay?
+
+1. Taxable income = ₦3,600,000 - ₦1,000,000 = ₦2,600,000.
+2. Tax = 10% of ₦2,600,000 = ₦260,000.
+"""
+
+[[concepts.questions]]
+prompt = "A meter reading went from 1,250 to 1,340 units. How many units were used?"
+type = "short_answer"
+answer = "90"
+check = "1340 - 1250"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "A family uses 150 units of electricity at ₦70 per unit. What is the cost in naira? Give the number without commas."
+type = "short_answer"
+answer = "10500"
+check = "150 * 70"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "A restaurant bill is ₦8,000 before VAT. VAT is 7.5%. What is the total bill in naira? Give the number without commas."
+type = "short_answer"
+answer = "8600"
+check = "8000 * 1.075"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "A woman earns ₦2,400,000 a year with allowances of ₦600,000. Tax is 8% of taxable income. How much tax does she pay, in naira? Give the number without commas."
+type = "short_answer"
+answer = "144000"
+check = "0.08 * (2400000 - 600000)"
+difficulty = 0.7

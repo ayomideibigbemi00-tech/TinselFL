@@ -1,5 +1,6 @@
 """Tests for loading curricula from TOML data files."""
 
+import re
 from fractions import Fraction
 from pathlib import Path
 
@@ -453,3 +454,46 @@ def test_seed_command_accepts_several_bundles(tmp_path: Path) -> None:
     )
 
     assert exit_code == 0
+
+
+@pytest.mark.parametrize("directory", BUNDLED, ids=lambda path: path.name)
+def test_bundled_curriculum_coverage_names_every_concept(directory: Path) -> None:
+    coverage_file = directory / "COVERAGE.md"
+    assert coverage_file.exists(), f"{directory.name} has no COVERAGE.md"
+
+    loaded = load_curriculum(directory)
+    own_subjects = {
+        subject.subject_id
+        for subject in loaded.curriculum.subjects
+        if subject.subject_id.startswith(directory.name.split("-")[0])
+    }
+    own = {
+        concept.concept_id
+        for concept in loaded.curriculum.concepts
+        if concept.subject_id in own_subjects
+    }
+    every = {concept.concept_id for concept in loaded.curriculum.concepts}
+    named = set(re.findall(r"`([a-z0-9]+_[a-z0-9_]+)`", coverage_file.read_text()))
+
+    assert own, directory.name
+    assert own <= named, f"Not in COVERAGE.md: {sorted(own - named)}"
+    assert named <= every, f"COVERAGE.md names unknown concepts: {named - every}"
+
+
+@pytest.mark.parametrize("directory", BUNDLED, ids=lambda path: path.name)
+def test_bundled_long_numeric_answers_say_how_to_write_them(directory: Path) -> None:
+    loaded = load_curriculum(directory)
+
+    for question in loaded.curriculum.questions:
+        if question.question_type != "short_answer":
+            continue
+
+        answer = question.correct_answer
+
+        if re.fullmatch(r"-?\d{4,}", answer):
+            assert (
+                "without commas" in question.prompt or "digits only" in question.prompt
+            ), question.question_id
+
+        if re.fullmatch(r"-?\d{1,3}(,\d{3})+", answer):
+            assert "with commas" in question.prompt, question.question_id
