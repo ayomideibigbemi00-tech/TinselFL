@@ -1,0 +1,492 @@
+[topic]
+id = "jss3_proportion_variation"
+name = "Proportion, variation and number types"
+subject = "jss3_mathematics"
+description = "Word problems as expressions, proportion, variation, rational and irrational numbers, and compound interest."
+alignment = "JSS3 · Number and Numeration · Whole numbers; proportion and variation; rational and non-rational numbers"
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss3_word_problems_expressions"
+name = "Word problems as numerical expressions"
+description = "Translate word problems into expressions with brackets and fractions, then evaluate them."
+prerequisites = ["jss1_bodmas"]
+
+[[concepts.lessons]]
+title = "Turning sentences into calculations"
+body = """
+Many problems can be written as a single numerical expression before you
+calculate. Key words tell you which operation to use:
+
+- sum, total, more than, increased by: +
+- difference, less than, reduced by: -
+- product, times, of: ×
+- quotient, shared equally, per: ÷
+
+Use brackets to show what must be done first. "Add 5 to 7, then multiply by 3"
+is (7 + 5) × 3 = 36. Without brackets, 7 + 5 × 3 = 22, which is a different
+calculation.
+
+"Subtract 4 from 10" means 10 - 4: the number after "from" comes first.
+
+Fractions follow the same idea: "two-thirds of the sum of 9 and 12" is
+2/3 × (9 + 12) = 14.
+"""
+
+[[concepts.examples]]
+title = "Writing the expression first"
+body = """
+A man shares ₦12,000 equally among his 3 children, and each child then spends
+₦1,500. How much does each child have left? Write a single expression.
+
+1. Each share: 12,000 ÷ 3.
+2. Then subtract what was spent: (12,000 ÷ 3) - 1,500.
+3. = 4,000 - 1,500 = 2,500.
+
+Answer: ₦2,500.
+"""
+
+[[concepts.examples]]
+title = "Fractions in an expression"
+body = """
+Find three-quarters of the difference between 50 and 18.
+
+1. Difference first: (50 - 18).
+2. Three-quarters of it: 3/4 × (50 - 18) = 3/4 × 32.
+3. = 24.
+
+Answer: 24.
+"""
+
+[[concepts.questions]]
+prompt = "Which expression means 'subtract 6 from the product of 8 and 4'?"
+type = "multiple_choice"
+options = ["6 - 8 × 4", "8 × 4 - 6", "8 × (4 - 6)", "(8 - 6) × 4"]
+answer = "8 × 4 - 6"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Find two-fifths of the sum of 17 and 28."
+type = "short_answer"
+answer = "18"
+check = "2/5 * (17 + 28)"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Divide the difference between 100 and 64 by the sum of 2 and 4."
+type = "short_answer"
+answer = "6"
+check = "(100 - 64) / (2 + 4)"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Ada buys 4 pens at ₦250 each and 3 books at ₦1,200 each. She pays with ₦5,000. How much change does she get, in naira?"
+type = "short_answer"
+answer = "400"
+check = "5000 - (4 * 250 + 3 * 1200)"
+difficulty = 0.6
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss3_direct_inverse_proportion"
+name = "Direct and inverse proportion"
+description = "Solve problems where quantities change in the same or the opposite ratio."
+prerequisites = ["jss2_ratio"]
+
+[[concepts.lessons]]
+title = "More means more, or more means less"
+body = """
+Two quantities are in direct proportion when they increase in the same ratio.
+If 1 kg of beans costs ₦1,500, then 3 kg cost 3 × ₦1,500 = ₦4,500. Doubling one
+doubles the other.
+
+Two quantities are in inverse proportion when one increases in the same ratio
+as the other decreases. If 4 workers build a fence in 6 days, then 8 workers
+take 3 days. Doubling the workers halves the time. Their product stays the
+same: 4 × 6 = 8 × 3 = 24 worker-days.
+
+The unitary method works for both:
+1. Find the value for one unit.
+2. Multiply (or divide) to get the value you need.
+
+Before calculating, ask: "If there is more of the first quantity, will there be
+more or less of the second?"
+"""
+
+[[concepts.examples]]
+title = "Direct proportion"
+body = """
+A car uses 8 litres of fuel to travel 100 km. How much fuel does it use for
+275 km?
+
+1. More distance means more fuel: direct proportion.
+2. For 1 km: 8 ÷ 100 = 0.08 litres.
+3. For 275 km: 0.08 × 275 = 22 litres.
+
+Answer: 22 litres.
+"""
+
+[[concepts.examples]]
+title = "Inverse proportion"
+body = """
+Food in a boarding house lasts 30 days for 120 students. How long would it last
+for 150 students?
+
+1. More students means fewer days: inverse proportion.
+2. Total = 120 × 30 = 3,600 student-days.
+3. For 150 students: 3,600 ÷ 150 = 24 days.
+
+Answer: 24 days.
+"""
+
+[[concepts.questions]]
+prompt = "5 exercise books cost ₦2,000. How much do 8 cost, in naira? Give the number without commas."
+type = "short_answer"
+answer = "3200"
+check = "2000 / 5 * 8"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "6 men can harvest a farm in 10 days. How many days would 15 men take, working at the same rate?"
+type = "short_answer"
+answer = "4"
+check = "6 * 10 / 15"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "A journey takes 3 hours at 80 km/h. How many hours does it take at 60 km/h?"
+type = "short_answer"
+answer = "4"
+check = "3 * 80 / 60"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Which of these pairs is in inverse proportion?"
+type = "multiple_choice"
+options = [
+    "Number of loaves bought and total cost",
+    "Speed and time for a fixed journey",
+    "Hours worked and wages at a fixed hourly rate",
+    "Length of cloth and its cost",
+]
+answer = "Speed and time for a fixed journey"
+difficulty = 0.4
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss3_direct_inverse_variation"
+name = "Direct and inverse variation"
+description = "Write and use equations of the form y = kx and y = k/x."
+prerequisites = ["jss3_direct_inverse_proportion", "jss1_one_step_equations"]
+
+[[concepts.lessons]]
+title = "Proportion as an equation"
+body = """
+Variation writes proportion as an equation with a constant k.
+
+- y varies directly as x, written y ∝ x, means y = kx.
+- y varies inversely as x, written y ∝ 1/x, means y = k/x.
+- y can also vary as a power or a root: y ∝ x² means y = kx², and y ∝ √x means
+  y = k√x.
+
+Method:
+1. Write the equation with k.
+2. Substitute the pair of values you are given to find k.
+3. Write the equation with the value of k.
+4. Use it to find the unknown.
+"""
+
+[[concepts.examples]]
+title = "Direct variation"
+body = """
+y varies directly as x, and y = 12 when x = 4. Find y when x = 7.
+
+1. y = kx.
+2. 12 = k × 4, so k = 3.
+3. y = 3x.
+4. When x = 7: y = 21.
+
+Answer: y = 21.
+"""
+
+[[concepts.examples]]
+title = "Inverse square variation"
+body = """
+P varies inversely as the square of r. P = 5 when r = 2. Find P when r = 5.
+
+1. P = k/r².
+2. 5 = k/4, so k = 20.
+3. P = 20/r².
+4. When r = 5: P = 20/25 = 4/5.
+
+Answer: P = 4/5.
+"""
+
+[[concepts.questions]]
+prompt = "y varies directly as x, and y = 15 when x = 5. Find y when x = 9."
+type = "short_answer"
+answer = "27"
+check = "15 / 5 * 9"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "y varies inversely as x, and y = 8 when x = 3. Find y when x = 6."
+type = "short_answer"
+answer = "4"
+check = "8 * 3 / 6"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "A varies directly as the square of r, and A = 12 when r = 2. Find A when r = 5."
+type = "short_answer"
+answer = "75"
+check = "12 / 2**2 * 5**2"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "Which equation shows that m varies inversely as n?"
+type = "multiple_choice"
+options = ["m = kn", "m = k/n", "m = n + k", "m = kn²"]
+answer = "m = k/n"
+difficulty = 0.3
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss3_joint_partial_variation"
+name = "Joint and partial variation"
+description = "Solve problems where a quantity depends on two others, or is part fixed and part varying."
+prerequisites = ["jss3_direct_inverse_variation", "jss3_simultaneous_elimination"]
+
+[[concepts.lessons]]
+title = "Two causes, or a fixed part plus a varying part"
+body = """
+Joint variation: a quantity varies with two or more others at once.
+"y varies directly as x and inversely as z" means y = kx/z. Find k from one set
+of values, as before.
+
+Partial variation: a quantity is partly fixed and partly varies. A tailor's
+charge might be a fixed fee plus an amount for each metre of cloth:
+
+    C = a + bn
+
+There are two unknown constants, a and b, so you need two sets of values. Each
+set gives an equation; solve the two equations together (simultaneously) to
+find a and b.
+"""
+
+[[concepts.examples]]
+title = "Joint variation"
+body = """
+y varies directly as x and inversely as z. y = 6 when x = 4 and z = 2. Find y
+when x = 9 and z = 3.
+
+1. y = kx/z.
+2. 6 = k × 4/2 = 2k, so k = 3.
+3. y = 3x/z.
+4. y = 3 × 9/3 = 9.
+
+Answer: y = 9.
+"""
+
+[[concepts.examples]]
+title = "Partial variation"
+body = """
+The cost C of hiring a hall is partly fixed and partly varies with the number of
+hours h. 3 hours cost ₦35,000 and 5 hours cost ₦45,000. Find the cost of 8
+hours.
+
+1. C = a + bh.
+2. a + 3b = 35,000 and a + 5b = 45,000.
+3. Subtract: 2b = 10,000, so b = 5,000. Then a = 35,000 - 15,000 = 20,000.
+4. C = 20,000 + 5,000h. For h = 8: C = 20,000 + 40,000 = 60,000.
+
+Answer: ₦60,000.
+"""
+
+[[concepts.questions]]
+prompt = "P varies jointly as q and r, and P = 24 when q = 2 and r = 3. Find P when q = 5 and r = 4."
+type = "short_answer"
+answer = "80"
+check = "24 / (2 * 3) * 5 * 4"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "y varies directly as x and inversely as z. y = 10 when x = 5 and z = 2. Find y when x = 6 and z = 4."
+type = "short_answer"
+answer = "6"
+check = "10 * 2 / 5 * 6 / 4"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "C is partly constant and partly varies as n. C = 50 when n = 2, and C = 80 when n = 5. Find C when n = 10."
+type = "short_answer"
+answer = "130"
+check = "50 + (80 - 50) / (5 - 2) * (10 - 2)"
+difficulty = 0.7
+
+[[concepts.questions]]
+prompt = "Which equation shows 'T is partly constant and partly varies as the square of v'?"
+type = "multiple_choice"
+options = ["T = kv²", "T = a + bv²", "T = a + bv", "T = k/v²"]
+answer = "T = a + bv²"
+difficulty = 0.4
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss3_rational_irrational"
+name = "Rational and irrational numbers"
+description = "Tell rational numbers from non-rational (irrational) ones."
+prerequisites = ["jss2_squares_square_roots", "jss1_fractions_decimals_percentages"]
+
+[[concepts.lessons]]
+title = "Can it be written as a fraction?"
+body = """
+A rational number can be written as a fraction a/b, where a and b are whole
+numbers (integers) and b is not zero.
+
+- Every integer is rational: 5 = 5/1, and -3 = -3/1.
+- Every terminating decimal is rational: 0.75 = 3/4.
+- Every recurring decimal is rational: 0.333... = 1/3, and 0.1818... = 2/11.
+- The square root of a perfect square is rational: √49 = 7.
+
+A non-rational (irrational) number cannot be written as such a fraction. Its
+decimal goes on for ever without repeating. Examples: √2 = 1.41421...,
+√3, √5, and π = 3.14159...
+
+Note: 22/7 is rational. It is only an approximation to π, which is irrational.
+"""
+
+[[concepts.examples]]
+title = "Sorting numbers"
+body = """
+Which of these are rational: √16, √10, 0.4, π, -2/3?
+
+1. √16 = 4: rational.
+2. √10: 10 is not a perfect square, so irrational.
+3. 0.4 = 2/5: rational.
+4. π: irrational.
+5. -2/3: rational.
+
+Answer: √16, 0.4 and -2/3 are rational.
+"""
+
+[[concepts.examples]]
+title = "A recurring decimal as a fraction"
+body = """
+Show that 0.777... is rational.
+
+1. Let x = 0.777...
+2. Then 10x = 7.777...
+3. Subtract: 10x - x = 7, so 9x = 7 and x = 7/9.
+
+Since 0.777... = 7/9, it is rational.
+"""
+
+[[concepts.questions]]
+prompt = "Which number is irrational?"
+type = "multiple_choice"
+options = ["√25", "0.125", "√7", "-4"]
+answer = "√7"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "True or false: 22/7 is exactly equal to π."
+type = "true_false"
+answer = "False"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Write the recurring decimal 0.444... as a fraction (for example 2/9)."
+type = "short_answer"
+answer = "4/9"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "Which of these is rational?"
+type = "multiple_choice"
+options = ["√2", "√3", "√36", "π"]
+answer = "√36"
+difficulty = 0.3
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss3_compound_interest"
+name = "Compound interest"
+description = "Calculate compound interest year by year and with A = P(1 + R/100)^n."
+prerequisites = ["jss2_simple_interest"]
+
+[[concepts.lessons]]
+title = "Interest on interest"
+body = """
+With simple interest, the interest each year is worked out on the original
+principal only. With compound interest, each year's interest is added to the
+principal, and the next year's interest is worked out on the new, larger
+amount. So the interest grows every year.
+
+Year by year:
+1. Interest for the year = R% of the amount at the start of the year.
+2. Add it on to get the amount at the end of the year.
+3. Repeat for each year.
+
+The formula does all the years at once:
+
+    A = P × (1 + R/100)^n,   compound interest = A - P.
+
+Here P is the principal, R the rate per year, and n the number of years.
+"""
+
+[[concepts.examples]]
+title = "Year by year"
+body = """
+₦10,000 is saved at 10% compound interest per year. Find the amount after 2
+years.
+
+1. Year 1: interest = 10% of 10,000 = 1,000. Amount = 11,000.
+2. Year 2: interest = 10% of 11,000 = 1,100. Amount = 12,100.
+
+Answer: ₦12,100. (Simple interest would give only ₦12,000.)
+"""
+
+[[concepts.examples]]
+title = "Using the formula"
+body = """
+Find the compound interest on ₦50,000 for 3 years at 8% per year.
+
+1. A = 50,000 × 1.08³ = 50,000 × 1.259712 = 62,985.60.
+2. Compound interest = 62,985.60 - 50,000 = 12,985.60.
+
+Answer: ₦12,985.60.
+"""
+
+[[concepts.questions]]
+prompt = "₦20,000 is saved at 5% compound interest per year. What is the amount after 2 years, in naira? Give the number without commas."
+type = "short_answer"
+answer = "22050"
+check = "20000 * 1.05**2"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Find the compound interest on ₦8,000 for 2 years at 10% per year, in naira. Give the number without commas."
+type = "short_answer"
+answer = "1680"
+check = "8000 * 1.1**2 - 8000"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "₦100,000 is invested at 20% compound interest per year. What is it worth after 3 years, in naira? Give the number without commas."
+type = "short_answer"
+answer = "172800"
+check = "100000 * 1.2**3"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "True or false: for the same principal, rate and time (more than one year), compound interest is more than simple interest."
+type = "true_false"
+answer = "True"
+difficulty = 0.4

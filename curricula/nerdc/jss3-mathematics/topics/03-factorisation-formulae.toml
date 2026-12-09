@@ -1,0 +1,483 @@
+[topic]
+id = "jss3_factorisation_formulae"
+name = "Factorisation, equations and formulae"
+subject = "jss3_mathematics"
+description = "Factorising by grouping, special products and general quadratics; equations with the unknown in a denominator; changing the subject of a formula."
+alignment = "JSS3 · Algebraic Processes · Factorisation; simple equations involving fractions; change of subject of formulae"
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss3_factorising_grouping"
+name = "Factorising by grouping"
+description = "Factorise four-term expressions such as ax + ay + bx + by by grouping."
+prerequisites = ["jss2_factorising_common_factor"]
+
+[[concepts.lessons]]
+title = "Pair the terms, then find the common bracket"
+body = """
+Some expressions with four terms have no factor common to all four, but can be
+factorised in pairs.
+
+    ax + ay + bx + by
+    = a(x + y) + b(x + y)      factorise each pair
+    = (x + y)(a + b)           (x + y) is now a common factor
+
+If the brackets do not match after the first step, try pairing the terms
+differently, or take out a negative factor from the second pair:
+
+    3m + pq + 3p + mq
+    Rearrange: 3m + 3p + mq + pq = 3(m + p) + q(m + p) = (m + p)(3 + q)
+
+Check by expanding your answer.
+"""
+
+[[concepts.examples]]
+title = "A straightforward grouping"
+body = """
+Factorise 2x + 2y + kx + ky.
+
+1. Group: (2x + 2y) + (kx + ky).
+2. Factorise each pair: 2(x + y) + k(x + y).
+3. Take out (x + y): (x + y)(2 + k).
+
+Answer: (x + y)(2 + k).
+"""
+
+[[concepts.examples]]
+title = "Taking out a negative"
+body = """
+Factorise ab - ac - 4b + 4c.
+
+1. Group: (ab - ac) + (-4b + 4c).
+2. First pair: a(b - c). Second pair: take out -4 to get -4(b - c).
+3. a(b - c) - 4(b - c) = (b - c)(a - 4).
+
+Answer: (b - c)(a - 4).
+"""
+
+[[concepts.questions]]
+prompt = "Factorise mx + my + nx + ny."
+type = "multiple_choice"
+options = ["(m + n)(x + y)", "(m + x)(n + y)", "mn(x + y)", "(mx + ny)(x + y)"]
+answer = "(m + n)(x + y)"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Factorise 3a + 3b + ac + bc."
+type = "multiple_choice"
+options = ["(a + b)(3 + c)", "(a + 3)(b + c)", "3c(a + b)", "(3 + a)(3 + b)"]
+answer = "(a + b)(3 + c)"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Factorise pq - 2p + 5q - 10."
+type = "multiple_choice"
+options = ["(p + 5)(q - 2)", "(p - 5)(q + 2)", "(p + 2)(q - 5)", "(p - 2)(q + 5)"]
+answer = "(p + 5)(q - 2)"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "Factorise xy - 3x - 4y + 12."
+type = "multiple_choice"
+options = ["(x - 4)(y - 3)", "(x + 4)(y - 3)", "(x - 3)(y - 4)", "(x - 4)(y + 3)"]
+answer = "(x - 4)(y - 3)"
+difficulty = 0.7
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss3_difference_of_two_squares"
+name = "Difference of two squares"
+description = "Factorise a² - b² as (a + b)(a - b), and use it to simplify calculations."
+prerequisites = ["jss2_factorising_quadratics", "jss2_squares_square_roots"]
+
+[[concepts.lessons]]
+title = "a² - b² = (a + b)(a - b)"
+body = """
+Expanding (a + b)(a - b) gives a² - ab + ab - b² = a² - b². The middle terms
+cancel. So, reading it backwards:
+
+    a² - b² = (a + b)(a - b)
+
+To use it, write each term as a square:
+
+    x² - 49 = x² - 7² = (x + 7)(x - 7)
+    9m² - 4n² = (3m)² - (2n)² = (3m + 2n)(3m - 2n)
+
+Take out any common factor first: 2x² - 50 = 2(x² - 25) = 2(x + 5)(x - 5).
+
+It also makes some calculations quick:
+
+    67² - 33² = (67 + 33)(67 - 33) = 100 × 34 = 3,400.
+
+A sum of two squares, such as x² + 9, does not factorise this way.
+"""
+
+[[concepts.examples]]
+title = "Factorising"
+body = """
+Factorise 16y² - 25.
+
+1. 16y² = (4y)² and 25 = 5².
+2. (4y)² - 5² = (4y + 5)(4y - 5).
+
+Answer: (4y + 5)(4y - 5).
+"""
+
+[[concepts.examples]]
+title = "A quick calculation"
+body = """
+Evaluate 105² - 95² without a calculator.
+
+1. a² - b² = (a + b)(a - b).
+2. (105 + 95)(105 - 95) = 200 × 10 = 2,000.
+
+Answer: 2,000.
+"""
+
+[[concepts.questions]]
+prompt = "Factorise x² - 81."
+type = "multiple_choice"
+options = ["(x + 9)(x - 9)", "(x - 9)²", "(x + 9)²", "(x - 81)(x + 1)"]
+answer = "(x + 9)(x - 9)"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Factorise 4a² - 9b²."
+type = "multiple_choice"
+options = ["(2a + 3b)(2a - 3b)", "(4a + 9b)(a - b)", "(2a - 3b)²", "(4a - 3b)(a + 3b)"]
+answer = "(2a + 3b)(2a - 3b)"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Evaluate 54² - 46² without a calculator. Give the number without commas."
+type = "short_answer"
+answer = "800"
+check = "54**2 - 46**2"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Factorise fully 3x² - 75."
+type = "multiple_choice"
+options = ["3(x + 5)(x - 5)", "(3x + 5)(x - 15)", "3(x - 5)²", "(3x - 25)(x + 3)"]
+answer = "3(x + 5)(x - 5)"
+difficulty = 0.6
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss3_perfect_squares"
+name = "Perfect squares"
+description = "Recognise and factorise a² + 2ab + b² and a² - 2ab + b², and complete a perfect square."
+prerequisites = ["jss2_factorising_quadratics"]
+
+[[concepts.lessons]]
+title = "When both brackets are the same"
+body = """
+Expanding a squared bracket gives a perfect square:
+
+    (a + b)² = a² + 2ab + b²
+    (a - b)² = a² - 2ab + b²
+
+To spot a perfect square, check three things:
+1. The first term is a square (a²).
+2. The last term is a square (b²) and is positive.
+3. The middle term is twice the product of a and b (±2ab).
+
+    x² + 10x + 25:  25 = 5², and 2 × x × 5 = 10x.  So it is (x + 5)².
+    4m² - 12m + 9:  (2m)², 3², and 2 × 2m × 3 = 12m.  So it is (2m - 3)².
+
+To make an expression into a perfect square, the missing last term is the
+square of half the coefficient of x: x² + 6x + ___ needs (6 ÷ 2)² = 9.
+"""
+
+[[concepts.examples]]
+title = "Factorising a perfect square"
+body = """
+Factorise y² - 14y + 49.
+
+1. y² is a square; 49 = 7².
+2. 2 × y × 7 = 14y, and the middle sign is minus.
+
+Answer: (y - 7)².
+"""
+
+[[concepts.examples]]
+title = "Completing the square"
+body = """
+What number must be added to x² + 18x to make a perfect square?
+
+1. Half of 18 is 9.
+2. 9² = 81.
+
+Answer: 81, since x² + 18x + 81 = (x + 9)².
+"""
+
+[[concepts.questions]]
+prompt = "Factorise x² + 8x + 16."
+type = "multiple_choice"
+options = ["(x + 4)²", "(x + 8)(x + 2)", "(x - 4)²", "(x + 16)(x + 1)"]
+answer = "(x + 4)²"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Factorise 9p² - 6p + 1."
+type = "multiple_choice"
+options = ["(3p - 1)²", "(3p + 1)²", "(9p - 1)(p - 1)", "(3p - 1)(3p + 1)"]
+answer = "(3p - 1)²"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "What number must be added to x² - 12x to make a perfect square?"
+type = "short_answer"
+answer = "36"
+check = "(12 / 2)**2"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "True or false: x² + 6x + 8 is a perfect square."
+type = "true_false"
+answer = "False"
+difficulty = 0.5
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss3_factorising_general_quadratics"
+name = "Factorising quadratics with a leading coefficient"
+description = "Factorise ax² + bx + c where a is not 1, by splitting the middle term."
+prerequisites = ["jss3_factorising_grouping", "jss2_factorising_quadratics"]
+
+[[concepts.lessons]]
+title = "Split the middle term, then group"
+body = """
+To factorise ax² + bx + c when a is not 1:
+
+1. Multiply a × c.
+2. Find two numbers that multiply to a × c and add to b.
+3. Use them to split bx into two terms.
+4. Factorise by grouping.
+
+    2x² + 7x + 3:   a × c = 6. Numbers: 1 and 6 (1 × 6 = 6, 1 + 6 = 7).
+    = 2x² + x + 6x + 3
+    = x(2x + 1) + 3(2x + 1)
+    = (2x + 1)(x + 3)
+
+Always take out any common factor first, and check by expanding.
+"""
+
+[[concepts.examples]]
+title = "A negative constant"
+body = """
+Factorise 3x² - 4x - 4.
+
+1. a × c = 3 × (-4) = -12.
+2. Two numbers multiplying to -12 and adding to -4: 2 and -6.
+3. 3x² + 2x - 6x - 4 = x(3x + 2) - 2(3x + 2).
+4. = (3x + 2)(x - 2).
+
+Answer: (3x + 2)(x - 2).
+"""
+
+[[concepts.examples]]
+title = "Common factor first"
+body = """
+Factorise 4x² + 10x + 6.
+
+1. Common factor 2: 2(2x² + 5x + 3).
+2. For 2x² + 5x + 3: a × c = 6; numbers 2 and 3.
+3. 2x² + 2x + 3x + 3 = 2x(x + 1) + 3(x + 1) = (2x + 3)(x + 1).
+
+Answer: 2(2x + 3)(x + 1).
+"""
+
+[[concepts.questions]]
+prompt = "Factorise 2x² + 5x + 2."
+type = "multiple_choice"
+options = ["(2x + 1)(x + 2)", "(2x + 2)(x + 1)", "(x + 1)(x + 2)", "(2x - 1)(x - 2)"]
+answer = "(2x + 1)(x + 2)"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Factorise 3y² - 10y + 3."
+type = "multiple_choice"
+options = ["(3y - 1)(y - 3)", "(3y + 1)(y + 3)", "(3y - 3)(y - 1)", "(y - 1)(y - 3)"]
+answer = "(3y - 1)(y - 3)"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "Factorise 6m² + m - 2."
+type = "multiple_choice"
+options = ["(3m + 2)(2m - 1)", "(3m - 2)(2m + 1)", "(6m - 1)(m + 2)", "(2m + 2)(3m - 1)"]
+answer = "(3m + 2)(2m - 1)"
+difficulty = 0.7
+
+[[concepts.questions]]
+prompt = "For 5x² + 13x + 6, what is a × c?"
+type = "short_answer"
+answer = "30"
+check = "5 * 6"
+difficulty = 0.3
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss3_equations_unknown_denominator"
+name = "Equations with the unknown in a fraction"
+description = "Solve equations with fractions, including the unknown in a denominator, and word problems that lead to them."
+prerequisites = ["jss2_equations_with_fractions"]
+
+[[concepts.lessons]]
+title = "Multiply through by the denominators"
+body = """
+When the unknown is in a denominator, as in 12/x = 3, multiply both sides by
+the denominator to clear it:
+
+    12/x = 3   ->   12 = 3x   ->   x = 4.
+
+When there is a fraction on each side, you can cross-multiply:
+
+    a/b = c/d   ->   a × d = b × c.
+
+    5/(x + 1) = 3/(x - 1)
+    5(x - 1) = 3(x + 1)
+    5x - 5 = 3x + 3
+    2x = 8, so x = 4.
+
+A denominator can never be zero, so check that your answer does not make any
+denominator zero. Always check the answer in the original equation.
+"""
+
+[[concepts.examples]]
+title = "Cross-multiplying"
+body = """
+Solve 3/(2x - 1) = 1/(x - 1).
+
+1. Cross-multiply: 3(x - 1) = 1(2x - 1).
+2. Expand: 3x - 3 = 2x - 1.
+3. Rearrange: 3x - 2x = -1 + 3, so x = 2.
+
+Check: 3/(4 - 1) = 1 and 1/(2 - 1) = 1. ✓
+
+Answer: x = 2.
+"""
+
+[[concepts.examples]]
+title = "A sharing problem"
+body = """
+₦600 is shared equally among some pupils, and each gets ₦50. How many pupils
+are there?
+
+1. Let the number of pupils be n: 600/n = 50.
+2. Multiply both sides by n: 600 = 50n.
+3. n = 12.
+
+Answer: 12 pupils.
+"""
+
+[[concepts.questions]]
+prompt = "Solve 36/x = 9. Give the value of x."
+type = "short_answer"
+answer = "4"
+check = "36 / 9"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "Solve 3/(x - 2) = 1. Give the value of x."
+type = "short_answer"
+answer = "5"
+check = "3 + 2"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Solve 6/(x + 2) = 4/x. Give the value of x."
+type = "short_answer"
+answer = "4"
+check = "8 / (6 - 4)"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "When a number is divided into 45, the result is 3 more than when it is divided into 30. What is the number?"
+type = "short_answer"
+answer = "5"
+check = "(45 - 30) / 3"
+difficulty = 0.8
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss3_change_of_subject"
+name = "Changing the subject of a formula"
+description = "Rearrange formulae involving the four operations, squares and square roots."
+prerequisites = ["jss2_equations_with_fractions", "jss2_squares_square_roots"]
+
+[[concepts.lessons]]
+title = "Solving for a letter"
+body = """
+The subject of a formula is the letter on its own on one side. In v = u + at,
+the subject is v. Changing the subject means rearranging the formula so that a
+different letter is on its own.
+
+Use the same steps as solving an equation: undo what has been done to the
+letter, in reverse order, doing the same thing to both sides.
+
+    v = u + at        make t the subject
+    v - u = at        subtract u
+    t = (v - u)/a     divide by a
+
+Squares and square roots undo each other:
+
+    A = πr²   ->   r² = A/π   ->   r = √(A/π)
+    a = √(b + c)   ->   a² = b + c   ->   b = a² - c
+"""
+
+[[concepts.examples]]
+title = "A linear formula"
+body = """
+Make x the subject of y = 3x - 7.
+
+1. Add 7 to both sides: y + 7 = 3x.
+2. Divide by 3: x = (y + 7)/3.
+
+Answer: x = (y + 7)/3.
+"""
+
+[[concepts.examples]]
+title = "A formula with a square"
+body = """
+Make r the subject of V = πr²h.
+
+1. Divide both sides by πh: V/(πh) = r².
+2. Take the square root: r = √(V/(πh)).
+
+Answer: r = √(V/(πh)).
+"""
+
+[[concepts.questions]]
+prompt = "Make a the subject of P = a + b + c."
+type = "multiple_choice"
+options = ["a = P - b - c", "a = P + b + c", "a = P/(b + c)", "a = b + c - P"]
+answer = "a = P - b - c"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "Make t the subject of v = u + at."
+type = "multiple_choice"
+options = ["t = (v - u)/a", "t = v - u - a", "t = (v + u)/a", "t = a/(v - u)"]
+answer = "t = (v - u)/a"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Make r the subject of A = πr²."
+type = "multiple_choice"
+options = ["r = √(A/π)", "r = A/(2π)", "r = √A/π", "r = (A/π)²"]
+answer = "r = √(A/π)"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Make b the subject of a = √(b + c)."
+type = "multiple_choice"
+options = ["b = a² - c", "b = √a - c", "b = a² + c", "b = (a - c)²"]
+answer = "b = a² - c"
+difficulty = 0.6
