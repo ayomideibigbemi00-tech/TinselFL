@@ -157,3 +157,49 @@ def test_unknown_auth_mode_is_refused(monkeypatch):
 
     with pytest.raises(AuthenticationError):
         auth.auth_mode()
+
+
+def _pem(public_key):
+    from cryptography.hazmat.primitives import serialization
+
+    return public_key.public_bytes(
+        serialization.Encoding.PEM,
+        serialization.PublicFormat.SubjectPublicKeyInfo,
+    ).decode()
+
+
+def test_a_configured_public_key_verifies_without_fetching_keys(keys, monkeypatch):
+    private, public = keys
+    one_line = _pem(public).strip().replace("\n", "\\n")
+    monkeypatch.setenv("TINSEL_CLERK_ISSUER", ISSUER)
+    monkeypatch.setenv("TINSEL_CLERK_JWT_KEY", one_line)
+    monkeypatch.setenv("TINSEL_CLERK_AUTHORIZED_PARTIES", "http://localhost:5173")
+
+    def no_network(url):
+        raise AssertionError("must not fetch Clerk's keys")
+
+    monkeypatch.setattr(auth, "_jwks_client", no_network)
+
+    identity = auth.clerk_verifier().verify(f"Bearer {make_token(private)}")
+
+    assert identity.subject == "user_123"
+
+
+def test_a_configured_public_key_rejects_tokens_signed_by_another_key(
+    keys, monkeypatch
+):
+    _, public = keys
+    other = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    monkeypatch.setenv("TINSEL_CLERK_ISSUER", ISSUER)
+    monkeypatch.setenv("TINSEL_CLERK_JWT_KEY", _pem(public))
+
+    with pytest.raises(AuthenticationError, match="Invalid or expired"):
+        auth.clerk_verifier().verify(f"Bearer {make_token(other)}")
+
+
+def test_a_malformed_public_key_fails_closed(monkeypatch):
+    monkeypatch.setenv("TINSEL_CLERK_ISSUER", ISSUER)
+    monkeypatch.setenv("TINSEL_CLERK_JWT_KEY", "not a key")
+
+    with pytest.raises(AuthenticationError, match="not a PEM public key"):
+        auth.clerk_verifier()

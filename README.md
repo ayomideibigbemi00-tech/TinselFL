@@ -110,6 +110,7 @@ the API only checks Clerk session tokens and never stores passwords.
 |---|---|
 | `TINSEL_AUTH_MODE` | `clerk` (default) or `development` |
 | `TINSEL_CLERK_ISSUER` | Your Clerk instance URL, e.g. `https://your-app.clerk.accounts.dev`. Without it every request is refused (fails closed). |
+| `TINSEL_CLERK_JWT_KEY` | Optional PEM public key of the Clerk instance (Clerk dashboard, API keys). When set, tokens are checked with it and Clerk's key endpoint is never called (needed on PythonAnywhere's free plan) |
 | `TINSEL_CLERK_AUTHORIZED_PARTIES` | Optional comma-separated list of web origins allowed to use tokens, e.g. `http://localhost:5173` |
 
 The client sends `Authorization: Bearer <Clerk session token>`. Keys are fetched
