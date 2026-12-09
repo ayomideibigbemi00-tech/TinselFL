@@ -47,3 +47,6 @@ node_modules/
 *.tsbuildinfo
 deploy/pythonanywhere.env
 deploy/clerk.pem
+
+# Wrangler (Cloudflare) local state
+.wrangler/

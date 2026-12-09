@@ -1,0 +1,13 @@
+// Cloudflare Workers config for the tester website (see docs/hosting.md).
+// Workers Builds runs `npm ci && npm run build` here, then `npx wrangler deploy`
+// uploads dist/ as static assets. No Worker script: the site is static.
+{
+  "name": "tinsel-edu",
+  "compatibility_date": "2026-12-09",
+  "assets": {
+    "directory": "./dist",
+    // Any path that isn't a file (e.g. /sign-in, /learn/...) gets index.html,
+    // so the React router can handle it.
+    "not_found_handling": "single-page-application"
+  }
+}

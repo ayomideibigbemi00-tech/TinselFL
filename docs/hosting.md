@@ -8,7 +8,7 @@ unreviewed AI draft.
 | Part | Host | Why |
 |---|---|---|
 | API (`apps/api`) | PythonAnywhere free plan | No card. Does not sleep. Its 512 MB disk keeps the SQLite databases between restarts (Maths is about 2.5 MB) |
-| Web app (`apps/web`) | Cloudflare Pages | No card. Free static hosting; `public/_redirects` sends every route to `index.html` |
+| Web app (`apps/web`) | Cloudflare Workers (static assets) | No card. Free static hosting; `apps/web/wrangler.jsonc` serves `dist/` and sends every other route to `index.html` |
 | Sign-in | Clerk development instance | Works on any web address with no domain of our own. Up to 100 users; shows a "development" label |
 
 ## Trade-offs
@@ -23,7 +23,7 @@ unreviewed AI draft.
 - **WSGI, not ASGI.** PythonAnywhere's ASGI hosting is a beta, so
   `deploy/wsgi.py` wraps FastAPI with `a2wsgi` and runs as an ordinary free web
   app.
-- **Manual updates.** The website redeploys on every push to `main`; the API
+- **Manual API updates.** The website rebuilds and redeploys on every push to `main`; the API
   updates only after `git pull` and Reload on PythonAnywhere.
 - **Backups.** Download `data/directory.db` and `data/institutions/*.db` from
   the Files tab now and then.
@@ -51,16 +51,23 @@ The step-by-step guide for E is in the project thread. In short:
    `deploy/pythonanywhere.env` (both git-ignored):
    ```
    TINSEL_CLERK_ISSUER=https://actual-bee-7744.clerk.accounts.dev
-   TINSEL_CORS_ORIGINS=https://<pages-project>.pages.dev
-   TINSEL_CLERK_AUTHORIZED_PARTIES=https://<pages-project>.pages.dev
+   TINSEL_CORS_ORIGINS=https://tinsel-edu.<subdomain>.workers.dev
+   TINSEL_CLERK_AUTHORIZED_PARTIES=https://tinsel-edu.<subdomain>.workers.dev
    ```
 3. Web tab: add a web app with **Manual configuration**, choose the virtualenv,
    and replace the WSGI file's contents with the three lines in
    `deploy/wsgi.py`'s docstring. Reload, then check `/ready`.
-4. Cloudflare Pages: root directory `apps/web`, build `npm ci && npm run build`,
-   output `dist`, variables `NODE_VERSION=22`,
+4. Cloudflare (Workers & Pages › Create application › Import a repository /
+   From Git repository): pick the repository, name the Worker `tinsel-edu`
+   (it must match `name` in `apps/web/wrangler.jsonc`), root directory
+   `apps/web`, build command `npm ci && npm run build`, deploy command
+   `npx wrangler deploy`, and build variables
    `VITE_API_URL=https://<username>.pythonanywhere.com` and
    `VITE_CLERK_PUBLISHABLE_KEY` (the development instance's `pk_test_...`).
+   `apps/web/.node-version` pins Node 22 (the version CI tests).
+   The site is then at `https://tinsel-edu.<subdomain>.workers.dev`.
+   Cloudflare Pages would also work, but its "create" option no longer shows
+   in new dashboards, so the repository uses a Worker with static assets.
 
 Never set `TINSEL_AUTH_MODE=development` or `VITE_AUTH_MODE=development` on a
 hosted build. `deploy/wsgi.py` refuses to start in development mode.
