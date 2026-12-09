@@ -1,0 +1,451 @@
+[topic]
+id = "sss1_sets_logic"
+name = "Sets and logical reasoning"
+subject = "sss1_mathematics"
+description = "Set notation and operations, Venn diagrams for two and three sets, and simple and compound statements."
+alignment = "SS1 · Number and Numeration · Sets; Logical reasoning"
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss1_set_notation"
+name = "Set notation and types of sets"
+description = "Describe sets in words, by listing and by rule; recognise empty, finite, infinite, equal and universal sets and subsets."
+prerequisites = ["jss1_large_numbers"]
+
+[[concepts.lessons]]
+title = "Writing sets down"
+body = """
+A set is a well-defined collection of objects, called its elements or members.
+We use capital letters for sets and curly brackets { } for their members.
+
+A set can be described in three ways:
+- in words: A is the set of odd numbers less than 10,
+- by listing: A = {1, 3, 5, 7, 9},
+- by a rule (set-builder notation): A = {x : x is odd, x < 10}.
+
+Symbols:
+- 3 ∈ A means 3 is a member of A; 4 ∉ A means 4 is not.
+- n(A) is the number of elements in A. Here n(A) = 5.
+- ∅ or { } is the empty (null) set, with no elements.
+- U (or ξ) is the universal set: everything under discussion.
+- B ⊆ A means B is a subset of A: every member of B is in A.
+
+Types: finite (can be counted), infinite (goes on forever), equal sets (same
+members, in any order), equivalent sets (same number of members).
+
+A set with n elements has 2ⁿ subsets, including ∅ and the set itself.
+"""
+
+[[concepts.examples]]
+title = "Listing from a rule"
+body = """
+List P = {x : x is a prime number, 10 < x < 30} and find n(P).
+
+1. The primes between 10 and 30 are 11, 13, 17, 19, 23, 29.
+2. P = {11, 13, 17, 19, 23, 29}, so n(P) = 6.
+"""
+
+[[concepts.examples]]
+title = "Counting subsets"
+body = """
+How many subsets does {a, b, c} have? List them.
+
+1. There are 3 elements, so 2³ = 8 subsets.
+2. ∅, {a}, {b}, {c}, {a, b}, {a, c}, {b, c}, {a, b, c}.
+"""
+
+[[concepts.questions]]
+prompt = "If A = {x : x is a factor of 12}, what is n(A)?"
+type = "short_answer"
+answer = "6"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "How many subsets does a set with 4 elements have?"
+type = "short_answer"
+answer = "16"
+check = "2**4"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Which of these is an empty set?"
+type = "multiple_choice"
+options = ["{x : x is a whole number and 3 < x < 4}", "{0}", "{x : x is an even prime}", "{x : x² = 9}"]
+answer = "{x : x is a whole number and 3 < x < 4}"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "True or false: {2, 4, 6} and {6, 2, 4} are equal sets."
+type = "true_false"
+answer = "True"
+difficulty = 0.3
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss1_set_operations"
+name = "Union, intersection and complement"
+description = "Find the union, intersection and complement of sets."
+prerequisites = ["sss1_set_notation"]
+
+[[concepts.lessons]]
+title = "Combining sets"
+body = """
+- Union, A ∪ B: every element in A or B (or both). Do not list repeats.
+- Intersection, A ∩ B: elements in both A and B.
+- Complement, A' : elements of the universal set U that are not in A.
+- Disjoint sets have no common elements: A ∩ B = ∅.
+
+Example. U = {1, 2, 3, ..., 10}, A = {2, 4, 6, 8}, B = {1, 2, 3, 4}.
+    A ∪ B = {1, 2, 3, 4, 6, 8}
+    A ∩ B = {2, 4}
+    A' = {1, 3, 5, 7, 9, 10}
+
+A useful counting rule for two sets:
+    n(A ∪ B) = n(A) + n(B) - n(A ∩ B)
+(we subtract the overlap because it was counted twice).
+"""
+
+[[concepts.examples]]
+title = "Complement of a union"
+body = """
+U = {a, b, c, d, e, f}, P = {a, b, c}, Q = {c, d}. Find (P ∪ Q)'.
+
+1. P ∪ Q = {a, b, c, d}.
+2. (P ∪ Q)' = {e, f}.
+"""
+
+[[concepts.examples]]
+title = "Using the counting rule"
+body = """
+n(A) = 12, n(B) = 9 and n(A ∩ B) = 4. Find n(A ∪ B).
+
+n(A ∪ B) = 12 + 9 - 4 = 17.
+"""
+
+[[concepts.questions]]
+prompt = "A = {1, 3, 5, 7} and B = {3, 4, 5, 6}. What is A ∩ B?"
+type = "multiple_choice"
+options = ["{3, 5}", "{1, 3, 4, 5, 6, 7}", "{1, 7}", "{4, 6}"]
+answer = "{3, 5}"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "A = {1, 3, 5, 7} and B = {3, 4, 5, 6}. What is n(A ∪ B)?"
+type = "short_answer"
+answer = "6"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "U = {1, 2, 3, 4, 5, 6, 7, 8}, M = {2, 3, 5, 7}. What is M'?"
+type = "multiple_choice"
+options = ["{1, 4, 6, 8}", "{4, 6, 8}", "{1, 2, 4, 6, 8}", "{2, 3, 5, 7}"]
+answer = "{1, 4, 6, 8}"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "n(X) = 15, n(Y) = 10 and n(X ∪ Y) = 20. What is n(X ∩ Y)?"
+type = "short_answer"
+answer = "5"
+check = "15 + 10 - 20"
+difficulty = 0.6
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss1_venn_two_sets"
+name = "Venn diagrams with two sets"
+description = "Use two-set Venn diagrams to solve counting problems."
+prerequisites = ["sss1_set_operations"]
+
+[[concepts.lessons]]
+title = "Fill the overlap first"
+body = """
+A Venn diagram shows the universal set as a rectangle and each set as a
+circle. Two overlapping circles, A and B, make four regions:
+
+- only A: n(A) - n(A ∩ B)
+- both: n(A ∩ B)
+- only B: n(B) - n(A ∩ B)
+- neither (outside both circles): n(U) - n(A ∪ B)
+
+Method for word problems:
+1. Put the overlap (both) in first. If it is unknown, call it x.
+2. Work out "only A" and "only B" from the totals.
+3. Add all regions and set equal to the total; solve for x if needed.
+"""
+
+[[concepts.examples]]
+title = "Students and subjects"
+body = """
+In a class of 40, 25 study Biology, 18 study Chemistry and 8 study both. How
+many study neither?
+
+1. Both: 8. Only Biology: 25 - 8 = 17. Only Chemistry: 18 - 8 = 10.
+2. In at least one: 17 + 8 + 10 = 35.
+3. Neither: 40 - 35 = 5.
+"""
+
+[[concepts.examples]]
+title = "Finding an unknown overlap"
+body = """
+Of 50 traders, 32 sell rice, 26 sell beans and every trader sells at least one.
+How many sell both?
+
+1. Let x sell both. Only rice: 32 - x. Only beans: 26 - x.
+2. (32 - x) + x + (26 - x) = 50, so 58 - x = 50 and x = 8.
+"""
+
+[[concepts.questions]]
+prompt = "In a group of 30, 18 like football, 12 like basketball and 5 like both. How many like neither?"
+type = "short_answer"
+answer = "5"
+check = "30 - (18 + 12 - 5)"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "In a group of 30, 18 like football, 12 like basketball and 5 like both. How many like football only?"
+type = "short_answer"
+answer = "13"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Of 45 pupils, 28 take French, 22 take Yoruba and 3 take neither. How many take both?"
+type = "short_answer"
+answer = "8"
+check = "28 + 22 - (45 - 3)"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "In a Venn diagram, the region inside A but outside B is described by which set?"
+type = "multiple_choice"
+options = ["A ∩ B'", "A ∪ B'", "A' ∩ B", "(A ∪ B)'"]
+answer = "A ∩ B'"
+difficulty = 0.6
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss1_venn_three_sets"
+name = "Venn diagrams with three sets"
+description = "Use three-set Venn diagrams to solve counting problems."
+prerequisites = ["sss1_venn_two_sets"]
+
+[[concepts.lessons]]
+title = "Work from the centre outwards"
+body = """
+Three overlapping circles make eight regions: the centre (all three), three
+"exactly two" regions, three "only one" regions, and the outside.
+
+1. Fill in the centre, n(A ∩ B ∩ C), first (use x if unknown).
+2. For each pair, the "exactly these two" region is the pair total minus the
+   centre. For example, A and B but not C = n(A ∩ B) - n(A ∩ B ∩ C).
+3. For each set, "only that set" is its total minus the three other regions
+   inside its circle.
+4. The sum of all eight regions equals n(U).
+"""
+
+[[concepts.examples]]
+title = "Three newspapers"
+body = """
+In a survey of 100 people: 50 read paper P, 40 read Q, 30 read R; 15 read P and
+Q, 10 read Q and R, 12 read P and R, and 5 read all three. How many read none?
+
+1. Centre: 5.
+2. P and Q only: 15 - 5 = 10. Q and R only: 10 - 5 = 5. P and R only: 12 - 5 = 7.
+3. P only: 50 - 10 - 7 - 5 = 28. Q only: 40 - 10 - 5 - 5 = 20.
+   R only: 30 - 7 - 5 - 5 = 13.
+4. At least one: 28 + 20 + 13 + 10 + 5 + 7 + 5 = 88. None: 100 - 88 = 12.
+"""
+
+[[concepts.examples]]
+title = "Exactly one"
+body = """
+Using the survey above, how many read exactly one paper?
+
+28 + 20 + 13 = 61.
+"""
+
+[[concepts.questions]]
+prompt = "n(A ∩ B) = 9 and n(A ∩ B ∩ C) = 4. How many elements are in A and B but not C?"
+type = "short_answer"
+answer = "5"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "n(A) = 20. Inside circle A, the regions 'A and B only', 'A and C only' and 'all three' hold 4, 3 and 2. How many are in A only?"
+type = "short_answer"
+answer = "11"
+check = "20 - 4 - 3 - 2"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "In a survey, the seven regions inside the circles of a three-set Venn diagram add to 74. The universal set has 80 members. How many are in none of the sets?"
+type = "short_answer"
+answer = "6"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Of 60 pupils: 30 play football (F), 25 play volleyball (V), 20 play tennis (T); 10 play F and V, 8 play V and T, 6 play F and T, and 3 play all three. How many play none?"
+type = "short_answer"
+answer = "6"
+check = "60 - (30 + 25 + 20 - 10 - 8 - 6 + 3)"
+difficulty = 0.8
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss1_simple_statements"
+name = "Simple statements, truth values and negation"
+description = "Recognise statements, give their truth values and write negations."
+prerequisites = []
+
+[[concepts.lessons]]
+title = "What counts as a statement"
+body = """
+In logic, a statement (proposition) is a sentence that is either true or false,
+but not both.
+
+- "Abuja is the capital of Nigeria." is a true statement.
+- "7 is an even number." is a false statement.
+- "Close the door." and "Is it raining?" are not statements: they cannot be
+  true or false.
+
+We label statements with letters such as p and q. The truth value is T (true)
+or F (false).
+
+The negation of p, written ~p (read "not p"), has the opposite truth value.
+    p: 5 is greater than 3.        (T)
+    ~p: 5 is not greater than 3.   (F)
+
+Be careful with "all" and "some":
+- The negation of "All students passed" is "Some students did not pass"
+  (at least one failed), not "All students failed".
+"""
+
+[[concepts.examples]]
+title = "Statement or not?"
+body = """
+Which are statements?
+
+1. "2 + 2 = 5." Yes, a false statement.
+2. "Please sit down." No, it is a command.
+3. "Lagos is in Nigeria." Yes, a true statement.
+"""
+
+[[concepts.examples]]
+title = "Negating 'all'"
+body = """
+Negate: "All the mangoes are ripe."
+
+The negation is "Some of the mangoes are not ripe", or "Not all the mangoes are
+ripe". It is not "None of the mangoes are ripe".
+"""
+
+[[concepts.questions]]
+prompt = "Which of these is a statement in logic?"
+type = "multiple_choice"
+options = ["The sum of the angles in a triangle is 180°.", "Sit down quietly.", "Who won the match?", "What a lovely day!"]
+answer = "The sum of the angles in a triangle is 180°."
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "p is the statement '12 is a multiple of 5'. What is the truth value of ~p?"
+type = "multiple_choice"
+options = ["True", "False"]
+answer = "True"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "What is the negation of 'All the buses are full'?"
+type = "multiple_choice"
+options = ["Some of the buses are not full.", "None of the buses are full.", "All the buses are empty.", "Some of the buses are full."]
+answer = "Some of the buses are not full."
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "True or false: if p is false, then ~(~p) is false."
+type = "true_false"
+answer = "True"
+difficulty = 0.5
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss1_compound_statements"
+name = "Compound statements and truth tables"
+description = "Use and, or, if...then and if and only if; build truth tables; find the converse and contrapositive."
+prerequisites = ["sss1_simple_statements"]
+
+[[concepts.lessons]]
+title = "Joining statements"
+body = """
+Simple statements can be joined into compound statements.
+
+- Conjunction, p ∧ q ("p and q"): true only when both are true.
+- Disjunction, p ∨ q ("p or q"): true when at least one is true; false only when
+  both are false.
+- Implication, p ⇒ q ("if p then q"): false only when p is true and q is false.
+- Bi-implication, p ⇔ q ("p if and only if q"): true when p and q have the same
+  truth value.
+
+    p  q | p ∧ q  p ∨ q  p ⇒ q  p ⇔ q
+    T  T |   T      T      T      T
+    T  F |   F      T      F      F
+    F  T |   F      T      T      F
+    F  F |   F      F      T      T
+
+From an implication p ⇒ q:
+- converse: q ⇒ p (may not be true),
+- contrapositive: ~q ⇒ ~p (always has the same truth value as p ⇒ q).
+"""
+
+[[concepts.examples]]
+title = "Truth value of a compound statement"
+body = """
+p: 4 is even (T). q: 9 is prime (F). Find the truth values of p ∧ q, p ∨ q and
+p ⇒ q.
+
+1. p ∧ q: T and F gives F.
+2. p ∨ q: T or F gives T.
+3. p ⇒ q: T then F gives F.
+"""
+
+[[concepts.examples]]
+title = "Converse and contrapositive"
+body = """
+Statement: "If it rains, the ground is wet."
+
+1. Converse: "If the ground is wet, it rains." (Not necessarily true: someone
+   may have watered it.)
+2. Contrapositive: "If the ground is not wet, it did not rain." (True whenever
+   the original is true.)
+"""
+
+[[concepts.questions]]
+prompt = "p is true and q is false. What is the truth value of p ∨ q?"
+type = "multiple_choice"
+options = ["True", "False"]
+answer = "True"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "p is false and q is false. What is the truth value of p ⇒ q?"
+type = "multiple_choice"
+options = ["True", "False"]
+answer = "True"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "What is the contrapositive of 'If a shape is a square, then it has four sides'?"
+type = "multiple_choice"
+options = ["If a shape does not have four sides, then it is not a square.", "If a shape has four sides, then it is a square.", "If a shape is not a square, then it does not have four sides.", "A shape is a square and it has four sides."]
+answer = "If a shape does not have four sides, then it is not a square."
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "In how many of the four rows of a truth table is p ∧ q true?"
+type = "short_answer"
+answer = "1"
+difficulty = 0.4

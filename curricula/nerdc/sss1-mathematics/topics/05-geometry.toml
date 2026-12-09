@@ -1,0 +1,315 @@
+[topic]
+id = "sss1_geometry"
+name = "Loci and plane geometry"
+subject = "sss1_mathematics"
+description = "Loci, angle and triangle theorems, congruent triangles, and parallelograms and the intercept theorem."
+alignment = "SS1 · Geometry · Loci; Deductive proofs: triangles, congruence, parallelograms, intercept theorem"
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss1_loci"
+name = "Loci"
+description = "Describe the four standard loci and combine them to locate points."
+prerequisites = ["jss1_parallel_perpendicular", "jss2_scale_drawing"]
+
+[[concepts.lessons]]
+title = "Paths that follow a rule"
+body = """
+A locus (plural loci) is the set of all points that obey a rule. Four standard
+loci in a plane:
+
+1. Points a fixed distance r from a fixed point O: a circle, centre O, radius r.
+2. Points equidistant from two fixed points A and B: the perpendicular bisector
+   of AB.
+3. Points a fixed distance d from a straight line: a pair of parallel lines, one
+   on each side, d away from it.
+4. Points equidistant from two intersecting lines: the pair of lines bisecting
+   the angles between them.
+
+To find points obeying two rules, draw both loci; the answer is where they
+meet. "Less than r from O" means the region inside the circle.
+
+In three dimensions, points a fixed distance from a point form a sphere.
+"""
+
+[[concepts.examples]]
+title = "Where to put a well"
+body = """
+A well must be the same distance from two houses, P and Q, 60 m apart, and
+40 m from P. How many places are possible?
+
+1. Same distance from P and Q: the perpendicular bisector of PQ.
+2. 40 m from P: a circle, centre P, radius 40 m.
+3. The bisector is 30 m from P at its nearest point, and 30 < 40, so the
+   circle cuts the bisector twice.
+
+Answer: two possible places.
+"""
+
+[[concepts.examples]]
+title = "A goat on a rope"
+body = """
+A goat is tied by a 5 m rope to a post in an open field. Describe where it can
+graze.
+
+It can reach every point within 5 m of the post: the region inside and on a
+circle of radius 5 m, centred at the post.
+"""
+
+[[concepts.questions]]
+prompt = "What is the locus of points 3 cm from a fixed point O (in a plane)?"
+type = "multiple_choice"
+options = ["A circle, centre O, radius 3 cm", "A straight line 3 cm long", "Two parallel lines", "A square of side 3 cm"]
+answer = "A circle, centre O, radius 3 cm"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "What is the locus of points equidistant from two fixed points A and B?"
+type = "multiple_choice"
+options = ["The perpendicular bisector of AB", "The circle with diameter AB", "The line AB itself", "A line parallel to AB"]
+answer = "The perpendicular bisector of AB"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "What is the locus of points equidistant from two intersecting straight lines?"
+type = "multiple_choice"
+options = ["The bisectors of the angles between the lines", "A circle through the point of intersection", "A line parallel to both lines", "The perpendicular bisector of one line"]
+answer = "The bisectors of the angles between the lines"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Points X and Y are 10 cm apart. How many points are both 4 cm from X and equidistant from X and Y?"
+type = "short_answer"
+answer = "0"
+difficulty = 0.7
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss1_triangle_theorems"
+name = "Angle theorems for triangles and polygons"
+description = "Use and prove the angle sum of a triangle, the exterior angle theorem and isosceles triangle facts."
+prerequisites = ["jss1_angles_parallel_lines", "jss1_angles_in_triangle", "jss2_polygon_angles"]
+
+[[concepts.lessons]]
+title = "From facts to proofs"
+body = """
+In SS1 we prove angle facts step by step, giving a reason for each step.
+
+Theorem 1. The angles of a triangle add up to 180°.
+Proof idea: draw a line through one vertex parallel to the opposite side.
+Alternate angles are equal, and the three angles at that vertex lie on a
+straight line, so they add up to 180°.
+
+Theorem 2. An exterior angle of a triangle equals the sum of the two interior
+opposite angles.
+Reason: the exterior angle and the adjacent interior angle make 180°, and so do
+the three interior angles.
+
+Theorem 3. In an isosceles triangle, the angles opposite the equal sides are
+equal (base angles). Conversely, if two angles are equal, the sides opposite
+them are equal.
+
+Writing a geometric reason: state the fact used, such as "alternate angles",
+"angles on a straight line", "base angles of isosceles triangle" or
+"exterior angle of triangle".
+"""
+
+[[concepts.examples]]
+title = "Exterior angle"
+body = """
+In triangle ABC, angle A = 48° and angle B = 67°. Side BC is extended past C to
+D. Find angle ACD.
+
+Angle ACD = angle A + angle B (exterior angle of triangle) = 48° + 67° = 115°.
+"""
+
+[[concepts.examples]]
+title = "Isosceles triangle"
+body = """
+In triangle PQR, PQ = PR and angle P = 40°. Find angle Q.
+
+1. Angles Q and R are equal (base angles of isosceles triangle).
+2. Q + R = 180° - 40° = 140°, so Q = 70°.
+"""
+
+[[concepts.questions]]
+prompt = "An exterior angle of a triangle is 125°. One interior opposite angle is 70°. What is the other interior opposite angle, in degrees?"
+type = "short_answer"
+answer = "55"
+check = "125 - 70"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "In an isosceles triangle, each base angle is 52°. What is the third angle, in degrees?"
+type = "short_answer"
+answer = "76"
+check = "180 - 2 * 52"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "In proving that the angles of a triangle add up to 180°, a line is drawn through one vertex parallel to the opposite side. Which angle fact is then used?"
+type = "multiple_choice"
+options = ["Alternate angles are equal", "Vertically opposite angles are equal", "Angles in a semicircle are 90°", "Base angles of an isosceles triangle are equal"]
+answer = "Alternate angles are equal"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "The angles of a triangle are x°, 2x° and 3x°. What is the largest angle, in degrees?"
+type = "short_answer"
+answer = "90"
+check = "3 * 180 / 6"
+difficulty = 0.5
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss1_congruent_triangles"
+name = "Congruent triangles"
+description = "Recognise congruent triangles using SSS, SAS, ASA (AAS) and RHS, and use congruence to find sides and angles."
+prerequisites = ["sss1_triangle_theorems"]
+
+[[concepts.lessons]]
+title = "Same shape and same size"
+body = """
+Two triangles are congruent if they are identical in shape and size: one would
+fit exactly on top of the other (possibly after turning it over). Corresponding
+sides and angles are equal.
+
+You do not need to check all six measurements. Any one of these is enough:
+
+- SSS: all three sides equal.
+- SAS: two sides and the angle between them (the included angle) equal.
+- ASA (or AAS): two angles and a corresponding side equal.
+- RHS: both right-angled, with equal hypotenuses and one other equal side.
+
+AAA is not enough: it gives similar triangles, which can differ in size.
+SSA (two sides and an angle that is not between them) is not enough either.
+
+Name congruent triangles in matching order: if triangle ABC ≡ triangle PQR,
+then A matches P, B matches Q and C matches R, so AB = PQ, angle B = angle Q,
+and so on.
+"""
+
+[[concepts.examples]]
+title = "Choosing the condition"
+body = """
+In triangles ABC and DEF, AB = DE = 5 cm, angle B = angle E = 60°, and
+BC = EF = 7 cm. Are they congruent?
+
+Yes. Two sides and the included angle are equal, so they are congruent (SAS).
+"""
+
+[[concepts.examples]]
+title = "Using congruence"
+body = """
+A kite ABCD has AB = AD and CB = CD. Show that angle ABC = angle ADC.
+
+1. In triangles ABC and ADC: AB = AD (given), CB = CD (given), and AC is common.
+2. So triangle ABC ≡ triangle ADC (SSS).
+3. Corresponding angles are equal, so angle ABC = angle ADC.
+"""
+
+[[concepts.questions]]
+prompt = "Which condition is NOT enough to prove two triangles congruent?"
+type = "multiple_choice"
+options = ["AAA", "SSS", "SAS", "RHS"]
+answer = "AAA"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Two right-angled triangles have equal hypotenuses and one other pair of equal sides. Which condition shows they are congruent?"
+type = "multiple_choice"
+options = ["RHS", "SAS", "ASA", "SSS"]
+answer = "RHS"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Triangle XYZ ≡ triangle LMN. Which side is equal to YZ?"
+type = "multiple_choice"
+options = ["MN", "LM", "LN", "XZ"]
+answer = "MN"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "In triangles PQR and STU, angle P = angle S, angle Q = angle T and PQ = ST. Which condition proves them congruent?"
+type = "multiple_choice"
+options = ["ASA", "SAS", "SSS", "RHS"]
+answer = "ASA"
+difficulty = 0.5
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss1_parallelograms_intercept"
+name = "Parallelogram theorems and the intercept theorem"
+description = "Use the properties of parallelograms, the mid-point theorem and the intercept theorem."
+prerequisites = ["sss1_congruent_triangles", "jss2_quadrilateral_properties", "jss3_similar_shapes"]
+
+[[concepts.lessons]]
+title = "What parallel lines do to lengths"
+body = """
+Parallelogram theorems (each can be proved with congruent triangles, using a
+diagonal):
+- opposite sides are equal,
+- opposite angles are equal,
+- the diagonals bisect each other (cut each other in half).
+If a quadrilateral has one pair of opposite sides both equal and parallel, it
+is a parallelogram.
+
+Mid-point theorem. The line joining the mid-points of two sides of a triangle
+is parallel to the third side and half its length.
+
+Intercept theorem. If three or more parallel lines cut off equal lengths on one
+transversal, they cut off equal lengths on every transversal.
+
+A related fact: a line drawn parallel to one side of a triangle divides the
+other two sides in the same ratio. If DE is parallel to BC, with D on AB and E
+on AC, then AD/DB = AE/EC.
+"""
+
+[[concepts.examples]]
+title = "Mid-point theorem"
+body = """
+In triangle ABC, M and N are the mid-points of AB and AC, and BC = 14 cm. Find
+MN.
+
+MN is parallel to BC and half its length: MN = 7 cm.
+"""
+
+[[concepts.examples]]
+title = "Dividing sides in the same ratio"
+body = """
+In triangle PQR, ST is parallel to QR, with S on PQ and T on PR. PS = 4 cm,
+SQ = 6 cm and PT = 5 cm. Find TR.
+
+1. PS/SQ = PT/TR, so 4/6 = 5/TR.
+2. TR = 5 × 6 / 4 = 7.5 cm.
+"""
+
+[[concepts.questions]]
+prompt = "In parallelogram ABCD, angle A = 65°. What is angle C, in degrees?"
+type = "short_answer"
+answer = "65"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "In parallelogram ABCD, the diagonals meet at O and AC = 18 cm. What is AO, in cm?"
+type = "short_answer"
+answer = "9"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "X and Y are the mid-points of sides PQ and PR of triangle PQR. If XY = 6.5 cm, what is QR, in cm?"
+type = "short_answer"
+answer = "13"
+check = "2 * 6.5"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "In triangle ABC, DE is parallel to BC, with D on AB and E on AC. AD = 3 cm, DB = 9 cm and AE = 2 cm. What is EC, in cm?"
+type = "short_answer"
+answer = "6"
+check = "2 * 9 / 3"
+difficulty = 0.6

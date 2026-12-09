@@ -1,0 +1,96 @@
+[topic]
+id = "sss1_statistics"
+name = "Statistics"
+subject = "sss1_mathematics"
+description = "Grouped frequency distributions, class boundaries, histograms and frequency polygons."
+alignment = "SS1 · Statistics · Data presentation: frequency distributions, histograms, frequency polygons"
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss1_frequency_distributions"
+name = "Grouped frequency distributions, histograms and frequency polygons"
+description = "Use class intervals, class boundaries, class widths and class marks to draw and read histograms and frequency polygons."
+prerequisites = ["jss3_grouped_data", "jss1_data_collection"]
+
+[[concepts.lessons]]
+title = "Grouping data and drawing it"
+body = """
+When there are many different values, group them into classes such as 10-19,
+20-29, 30-39. A grouped frequency table lists each class and its frequency.
+
+For a class written 10-19 (data recorded to the nearest whole number):
+- class boundaries: 9.5 and 19.5 (halfway to the next class),
+- class width (class size): upper boundary - lower boundary = 10,
+- class mark (mid-point): (10 + 19)/2 = 14.5.
+
+Histogram: a bar chart for grouped data with no gaps between bars. Bars start
+and end at the class boundaries. When all class widths are equal, the height of
+each bar is its frequency. When widths differ, the height is the frequency
+density = frequency ÷ class width, so that the area of each bar shows the
+frequency.
+
+Frequency polygon: plot each frequency against its class mark and join the
+points with straight lines. It can be drawn by joining the mid-points of the
+tops of the histogram bars.
+
+The modal class is the class with the highest frequency (or highest frequency
+density when widths differ).
+"""
+
+[[concepts.examples]]
+title = "Boundaries and class marks"
+body = """
+Scores in a test: 1-10 (4 pupils), 11-20 (9), 21-30 (12), 31-40 (5).
+
+1. Class boundaries of 11-20: 10.5 and 20.5. Width: 10.
+2. Class marks: 5.5, 15.5, 25.5, 35.5.
+3. Modal class: 21-30.
+4. Total number of pupils: 4 + 9 + 12 + 5 = 30.
+"""
+
+[[concepts.examples]]
+title = "Unequal class widths"
+body = """
+Ages of customers: 0-9 (20), 10-14 (15), 15-24 (30). Find the heights of the
+histogram bars.
+
+1. Widths: 10, 5, 10.
+2. Frequency densities: 20 ÷ 10 = 2, 15 ÷ 5 = 3, 30 ÷ 10 = 3.
+3. Bar heights are 2, 3 and 3.
+"""
+
+[[concepts.questions]]
+prompt = "What is the class mark (mid-point) of the class 20-29?"
+type = "short_answer"
+answer = "24.5"
+check = "(20 + 29) / 2"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Marks are recorded as whole numbers. What are the class boundaries of the class 40-49?"
+type = "multiple_choice"
+options = ["39.5 and 49.5", "40 and 49", "40 and 50", "39 and 50"]
+answer = "39.5 and 49.5"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "In a histogram with unequal class widths, a class of width 4 has frequency 12. What is the height of its bar (frequency density)?"
+type = "short_answer"
+answer = "3"
+check = "12 / 4"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "A frequency polygon is drawn by plotting each frequency against what?"
+type = "multiple_choice"
+options = ["The class mark", "The lower class boundary", "The upper class boundary", "The class width"]
+answer = "The class mark"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Heights: 150-154 (3 pupils), 155-159 (8), 160-164 (11), 165-169 (6). How many pupils are 160 cm or taller (heights to the nearest cm)?"
+type = "short_answer"
+answer = "17"
+check = "11 + 6"
+difficulty = 0.4

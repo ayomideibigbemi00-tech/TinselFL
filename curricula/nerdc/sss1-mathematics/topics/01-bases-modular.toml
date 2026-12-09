@@ -1,0 +1,321 @@
+[topic]
+id = "sss1_bases_modular"
+name = "Number bases and modular arithmetic"
+subject = "sss1_mathematics"
+description = "Fractions in other bases, finding an unknown base, and arithmetic that wraps around."
+alignment = "SS1 · Number and Numeration · Number bases; modular arithmetic"
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss1_bases_fractions"
+name = "Fractions in other bases"
+description = "Convert numbers with a fractional part between base ten and other bases."
+prerequisites = ["jss3_other_bases"]
+
+[[concepts.lessons]]
+title = "Places to the right of the point"
+body = """
+In base ten, the places after the point are worth 1/10, 1/100, 1/1000, ... In
+base b they are worth 1/b, 1/b², 1/b³, ...
+
+So in base two: 0.1 = 1/2, 0.01 = 1/4, 0.001 = 1/8.
+
+To change to base ten, multiply each digit by its place value and add, on both
+sides of the point:
+
+    10.11 (base 2) = 2 + 0 + 1/2 + 1/4 = 2.75
+
+To change a base ten fraction to base b, multiply the fractional part by b again
+and again. Each time, the whole-number part of the answer is the next digit, and
+you carry on with the fractional part. Stop when the fractional part is 0 (or
+after enough digits). Read the digits from the top down.
+
+    0.375 to base two:
+    0.375 × 2 = 0.75   -> digit 0
+    0.75  × 2 = 1.5    -> digit 1
+    0.5   × 2 = 1.0    -> digit 1
+    So 0.375 = 0.011 (base 2).
+"""
+
+[[concepts.examples]]
+title = "Base five to base ten"
+body = """
+Change 23.4 (base 5) to base ten.
+
+1. Whole part: 2 × 5 + 3 = 13.
+2. Fractional part: 4 × 1/5 = 0.8.
+
+Answer: 13.8.
+"""
+
+[[concepts.examples]]
+title = "Base ten to base two"
+body = """
+Change 5.625 to base two.
+
+1. Whole part: 5 = 101 (base 2).
+2. Fractional part: 0.625 × 2 = 1.25 -> 1; 0.25 × 2 = 0.5 -> 0; 0.5 × 2 = 1.0 -> 1.
+3. So 0.625 = 0.101 (base 2).
+
+Answer: 101.101 (base 2).
+"""
+
+[[concepts.questions]]
+prompt = "Change 0.11 (base 2) to base ten."
+type = "short_answer"
+answer = "0.75"
+check = "1/2 + 1/4"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Change 12.3 (base 4) to base ten."
+type = "short_answer"
+answer = "6.75"
+check = "1 * 4 + 2 + 3/4"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Change 0.25 (base ten) to base two. Type the digits with the point, for example 0.1."
+type = "short_answer"
+answer = "0.01"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Change 3.5 (base ten) to base two. Type the digits with the point."
+type = "short_answer"
+answer = "11.1"
+difficulty = 0.6
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss1_unknown_base"
+name = "Finding an unknown base"
+description = "Form and solve an equation to find the base in which a statement is true."
+prerequisites = ["sss1_bases_fractions", "jss3_factorising_general_quadratics"]
+
+[[concepts.lessons]]
+title = "Let the base be b"
+body = """
+A common question asks: in which base is a statement true? For example, find b
+if 23 (base b) = 17 (base ten).
+
+1. Write the number in base b using place values with b:
+   23 (base b) = 2b + 3.
+2. Set it equal to the base ten value and solve: 2b + 3 = 17, so b = 7.
+3. Check that every digit is less than b. Here 2 and 3 are less than 7. ✓
+
+With a three-digit number the equation is quadratic:
+   121 (base b) = 49  ->  b² + 2b + 1 = 49  ->  b² + 2b - 48 = 0
+   ->  (b + 8)(b - 6) = 0  ->  b = 6 (a base cannot be negative).
+
+The same idea works for sums: 13 (base b) + 24 (base b) = 41 (base b) gives
+(b + 3) + (2b + 4) = 4b + 1, so b = 6.
+"""
+
+[[concepts.examples]]
+title = "A linear equation in b"
+body = """
+Find b if 34 (base b) = 25 (base ten).
+
+1. 3b + 4 = 25.
+2. 3b = 21, so b = 7.
+3. Digits 3 and 4 are less than 7. ✓
+
+Answer: b = 7.
+"""
+
+[[concepts.examples]]
+title = "A quadratic equation in b"
+body = """
+Find b if 132 (base b) = 42 (base ten).
+
+1. b² + 3b + 2 = 42, so b² + 3b - 40 = 0.
+2. (b + 8)(b - 5) = 0, so b = 5 or b = -8.
+3. A base must be a whole number greater than every digit: b = 5 (3 < 5 ✓).
+
+Answer: b = 5.
+"""
+
+[[concepts.questions]]
+prompt = "Find the base b if 41 (base b) = 29 (base ten)."
+type = "short_answer"
+answer = "7"
+check = "(29 - 1) / 4"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Find the base b if 25 (base b) = 17 (base ten)."
+type = "short_answer"
+answer = "6"
+check = "(17 - 5) / 2"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Find the base b if 111 (base b) = 31 (base ten)."
+type = "short_answer"
+answer = "5"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "Find the base b if 15 (base b) + 23 (base b) = 40 (base b)."
+type = "short_answer"
+answer = "8"
+difficulty = 0.7
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss1_modular_arithmetic"
+name = "Modular arithmetic"
+description = "Add, subtract and multiply in modulo n, and solve simple congruences."
+prerequisites = ["jss2_multiply_divide_directed"]
+
+[[concepts.lessons]]
+title = "Numbers that wrap around"
+body = """
+A clock shows how modular arithmetic works. Five hours after 10 o'clock is 3
+o'clock, not 15 o'clock: the numbers wrap around after 12.
+
+In modulo n (written mod n), every whole number is replaced by its remainder
+after dividing by n. So the only values are 0, 1, 2, ..., n - 1.
+
+    17 mod 5 = 2, because 17 = 3 × 5 + 2.
+
+To add, subtract or multiply in mod n, do the calculation as usual, then take
+the remainder:
+
+    (4 + 6) mod 7 = 10 mod 7 = 3
+    (3 × 5) mod 4 = 15 mod 4 = 3
+
+For a negative result, add n until it is between 0 and n - 1:
+(2 - 5) mod 6 = -3 mod 6 = 3.
+
+To solve an equation such as 3x ≡ 2 (mod 5), try each value 0, 1, 2, 3, 4.
+3 × 4 = 12 ≡ 2 (mod 5), so x = 4.
+"""
+
+[[concepts.examples]]
+title = "Working in mod 9"
+body = """
+Find (7 × 8 + 5) mod 9.
+
+1. 7 × 8 + 5 = 56 + 5 = 61.
+2. 61 = 6 × 9 + 7.
+
+Answer: 7.
+"""
+
+[[concepts.examples]]
+title = "Solving a congruence"
+body = """
+Solve 4x ≡ 3 (mod 7).
+
+1. Try x = 0 to 6: 4 × 0 = 0, 4 × 1 = 4, 4 × 2 = 8 ≡ 1, 4 × 3 = 12 ≡ 5,
+   4 × 4 = 16 ≡ 2, 4 × 5 = 20 ≡ 6, 4 × 6 = 24 ≡ 3. ✓
+
+Answer: x = 6.
+"""
+
+[[concepts.questions]]
+prompt = "What is 29 mod 6?"
+type = "short_answer"
+answer = "5"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "Find (6 × 7) mod 5."
+type = "short_answer"
+answer = "2"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Find (3 - 8) mod 7."
+type = "short_answer"
+answer = "2"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Solve 2x + 1 ≡ 4 (mod 5), where x is 0, 1, 2, 3 or 4."
+type = "short_answer"
+answer = "4"
+difficulty = 0.6
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss1_modular_applications"
+name = "Applications of modular arithmetic"
+description = "Use modular arithmetic for clock times, days of the week and repeating rotas."
+prerequisites = ["sss1_modular_arithmetic"]
+
+[[concepts.lessons]]
+title = "Cycles in everyday life"
+body = """
+Anything that repeats in a cycle can be handled with modular arithmetic.
+
+- Days of the week repeat every 7 days, so use mod 7.
+- A 24-hour clock repeats every 24 hours, so use mod 24. A 12-hour clock uses
+  mod 12.
+- A duty rota for 4 people repeats every 4 days, so use mod 4.
+
+Method:
+1. Number the items in the cycle from 0, starting from the known one.
+2. Add the number of steps.
+3. Take the remainder mod the length of the cycle.
+4. Count that many places from the start.
+
+For example, if today is Monday, what day is it in 100 days? 100 mod 7 = 2, so
+it is 2 days after Monday: Wednesday.
+"""
+
+[[concepts.examples]]
+title = "A 24-hour clock"
+body = """
+It is 20:00. What time will it be in 50 hours?
+
+1. 20 + 50 = 70.
+2. 70 mod 24 = 70 - 48 = 22.
+
+Answer: 22:00.
+"""
+
+[[concepts.examples]]
+title = "A market day cycle"
+body = """
+A village market holds every 4 days. One is held on a Tuesday. On what day of
+the week is the 10th market after that one?
+
+1. 10 markets later is 10 × 4 = 40 days later.
+2. 40 mod 7 = 5.
+3. 5 days after Tuesday: Wednesday, Thursday, Friday, Saturday, Sunday.
+
+Answer: Sunday.
+"""
+
+[[concepts.questions]]
+prompt = "Today is Friday. What day of the week will it be in 30 days?"
+type = "multiple_choice"
+options = ["Saturday", "Sunday", "Monday", "Thursday"]
+answer = "Sunday"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "It is 9 o'clock on a 12-hour clock. What hour will it show after 40 hours?"
+type = "short_answer"
+answer = "1"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Four security men, A, B, C and D, take night duty in that order, starting with A on day 1. Who is on duty on day 23?"
+type = "multiple_choice"
+options = ["A", "B", "C", "D"]
+answer = "C"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "It is 15:00 on a 24-hour clock. What hour will it be 100 hours later? Give the hour as a number from 0 to 23."
+type = "short_answer"
+answer = "19"
+difficulty = 0.6
