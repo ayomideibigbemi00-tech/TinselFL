@@ -21,6 +21,10 @@ api = [
     "uvicorn[standard]>=0.30",
     "pyjwt[crypto]>=2.8",
 ]
+# Hosting on PythonAnywhere's free plan (WSGI); see docs/hosting.md.
+pythonanywhere = [
+    "a2wsgi>=1.10",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]

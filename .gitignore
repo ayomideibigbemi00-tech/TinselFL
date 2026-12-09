@@ -45,3 +45,4 @@ htmlcov/
 # Web app
 node_modules/
 *.tsbuildinfo
+deploy/pythonanywhere.env

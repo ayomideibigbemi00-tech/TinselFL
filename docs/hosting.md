@@ -1,66 +1,66 @@
-# Hosting a tester build (proposal)
+# Hosting a tester build
 
-Status: **proposal, not a decision.** Nothing here is deployed. It covers a small
-round of testers (tens of learners), not a launch. The API still has no rate
-limiting and all curriculum content is an unreviewed AI draft.
-
-## Recommended set-up
+Status: **chosen for the tester round (E, 2026-12-09): free tools only, no
+payment card.** It covers a small round of testers (tens of learners), not a
+launch. The API has no rate limiting and all curriculum content is an
+unreviewed AI draft.
 
 | Part | Host | Why |
 |---|---|---|
-| API (`apps/api`) | Fly.io, one `shared-cpu-1x` machine with a 1 GB volume | SQLite needs a disk that survives restarts. Fly volumes do, and the machine never sleeps. The Free plan includes $5 of usage a month, which covers one small machine running all month |
-| Web app (`apps/web`) | Cloudflare Pages | Free static hosting with no bandwidth bill. `public/_redirects` sends every route to `index.html` |
-| Sign-in | Clerk **development** instance (the one we have) | Works on any web address with no domain of our own. Allows up to 100 users and shows a "development" notice. A production instance needs a domain we own |
+| API (`apps/api`) | PythonAnywhere free plan | No card. Does not sleep. Its 512 MB disk keeps the SQLite databases between restarts (Maths is about 2.5 MB) |
+| Web app (`apps/web`) | Cloudflare Pages | No card. Free static hosting; `public/_redirects` sends every route to `index.html` |
+| Sign-in | Clerk development instance | Works on any web address with no domain of our own. Up to 100 users; shows a "development" label |
 
-### Options ruled out
+## Trade-offs
 
-- **Render free web service.** Its disk is wiped whenever the service sleeps
-  (after 15 idle minutes) or redeploys, so every learner's answers would be lost.
-  Persistent disks are paid only.
-- **PythonAnywhere free.** The web app expires monthly unless renewed by hand,
-  ASGI (FastAPI) support is still in beta, and outbound internet is limited,
-  which may block fetching Clerk's signing keys.
-- **Moving to a hosted database.** That would replace the one-SQLite-file-per-institution
-  design and isn't needed for a tester round.
+- **Monthly click.** A free PythonAnywhere web app stops after a month unless
+  someone presses "Run until 1 month from today" on its Web tab.
+- **One worker.** Requests are served one at a time. Fine for a few testers.
+- **Limited outbound internet.** Free accounts can only reach allow-listed
+  sites, and Clerk's key endpoint isn't one. So the API checks sign-ins with the
+  Clerk instance's PEM public key from `TINSEL_CLERK_JWT_KEY` and never calls
+  Clerk.
+- **WSGI, not ASGI.** PythonAnywhere's ASGI hosting is a beta, so
+  `deploy/wsgi.py` wraps FastAPI with `a2wsgi` and runs as an ordinary free web
+  app.
+- **Manual updates.** The website redeploys on every push to `main`; the API
+  updates only after `git pull` and Reload on PythonAnywhere.
+- **Backups.** Download `data/directory.db` and `data/institutions/*.db` from
+  the Files tab now and then.
 
-### Trade-offs to know
+## Options ruled out
 
-- Fly.io asks for a payment card at sign-up. Usage beyond the $5 allowance is
-  billed rather than stopped. Expected usage is well under that.
-- One machine with one volume means no redundancy. Back up with
-  `fly ssh sftp get /app/data/institutions/tinsel_independent.db` (and
-  `/app/data/directory.db`).
-- The first boot of an empty volume loads all of Maths (JSS1 to SS3). Later
-  deploys keep the data. To reload the curriculum, delete
-  `tinsel_independent.db` on the volume and restart. That also deletes the
-  learners' answers.
+- **Fly.io**: its free allowance needs a payment card. `Dockerfile`, `fly.toml`
+  and `deploy/start.sh` stay in the repository for a later paid host.
+- **Render free**: wipes the disk whenever the service sleeps (after 15 idle
+  minutes) or redeploys. Persistent disks are paid.
+- **Hugging Face Spaces (free CPU)**: the disk is wiped on every restart.
+- **Koyeb, Oracle Cloud Free**: need a payment card.
+- **A hosted database (e.g. Turso)**: would replace the one-SQLite-file-per-
+  institution design. Not needed for a tester round.
 
-## Steps (when E has approved and created the accounts)
+## Steps
 
-API on Fly.io (from the repository root, with `flyctl` installed):
+The step-by-step guide for E is in the project thread. In short:
 
-```powershell
-fly auth login
-# Edit fly.toml: set `app` to a free name, e.g. tinsel-api-test.
-fly launch --no-deploy --copy-config
-fly volumes create tinsel_data --size 1 --region lhr
-fly secrets set TINSEL_CLERK_ISSUER=https://actual-bee-7744.clerk.accounts.dev `
-  TINSEL_CORS_ORIGINS=https://<pages-project>.pages.dev `
-  TINSEL_CLERK_AUTHORIZED_PARTIES=https://<pages-project>.pages.dev
-fly deploy
-curl https://<app>.fly.dev/ready
-```
+1. On PythonAnywhere (Bash console):
+   `git clone https://github.com/ayomideibigbemi00-tech/TinselFL.git`, create a
+   virtualenv, `pip install -e ".[api,pythonanywhere]"`, and seed Maths with
+   `python -m tinsel_edu.seed --institution tinsel_independent --curriculum curricula/nerdc/sss3-mathematics`.
+2. Create `deploy/pythonanywhere.env` (git-ignored):
+   ```
+   TINSEL_CLERK_ISSUER=https://actual-bee-7744.clerk.accounts.dev
+   TINSEL_CLERK_JWT_KEY=<PEM public key from Clerk, on one line with \n>
+   TINSEL_CORS_ORIGINS=https://<pages-project>.pages.dev
+   TINSEL_CLERK_AUTHORIZED_PARTIES=https://<pages-project>.pages.dev
+   ```
+3. Web tab: add a web app with **Manual configuration**, choose the virtualenv,
+   and replace the WSGI file's contents with the three lines in
+   `deploy/wsgi.py`'s docstring. Reload, then check `/ready`.
+4. Cloudflare Pages: root directory `apps/web`, build `npm ci && npm run build`,
+   output `dist`, variables `NODE_VERSION=22`,
+   `VITE_API_URL=https://<username>.pythonanywhere.com` and
+   `VITE_CLERK_PUBLISHABLE_KEY` (the development instance's `pk_test_...`).
 
-Web app on Cloudflare Pages (connect the GitHub repository in the dashboard):
-
-| Setting | Value |
-|---|---|
-| Root directory | `apps/web` |
-| Build command | `npm ci && npm run build` |
-| Output directory | `dist` |
-| `NODE_VERSION` | `22` |
-| `VITE_CLERK_PUBLISHABLE_KEY` | the development instance's `pk_test_...` key |
-| `VITE_API_URL` | `https://<app>.fly.dev` |
-
-Never set `VITE_AUTH_MODE=development` or `TINSEL_AUTH_MODE=development` on a hosted
-build. `deploy/start.sh` refuses to start the API in development mode.
+Never set `TINSEL_AUTH_MODE=development` or `VITE_AUTH_MODE=development` on a
+hosted build. `deploy/wsgi.py` refuses to start in development mode.

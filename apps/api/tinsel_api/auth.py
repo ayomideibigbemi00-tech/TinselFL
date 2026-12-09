@@ -6,7 +6,10 @@ Two modes, chosen with ``TINSEL_AUTH_MODE``:
   ``Authorization: Bearer <token>``. It is verified against Clerk's public keys
   at ``<TINSEL_CLERK_ISSUER>/.well-known/jwks.json`` (RS256, ``exp``, ``nbf``,
   ``iss`` and, when configured, ``azp``). Without ``TINSEL_CLERK_ISSUER`` every
-  request is refused, so a misconfigured deployment fails closed.
+  request is refused, so a misconfigured deployment fails closed. On hosts
+  that block outbound requests (PythonAnywhere's free plan), set
+  ``TINSEL_CLERK_JWT_KEY`` to the instance's PEM public key (Clerk dashboard,
+  API keys, "JWT public key") and keys are never fetched.
 - ``development``: the caller names themselves in ``X-Tinsel-Dev-User``. For
   local work and tests only; never enable it on a reachable server.
 
@@ -19,6 +22,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 
 import jwt
+from cryptography.hazmat.primitives.serialization import load_pem_public_key
 
 DEVELOPMENT = "development"
 CLERK = "clerk"
@@ -36,6 +40,31 @@ class Identity:
     email: str = ""
 
 
+class StaticKeyClient:
+    """Verify with one known public key instead of fetching Clerk's key set."""
+
+    def __init__(self, pem: str) -> None:
+        # Environment variables often carry the PEM on one line with "\\n".
+        pem = pem.strip().replace("\\n", "\n")
+
+        try:
+            load_pem_public_key(pem.encode())
+        except ValueError as exc:
+            raise AuthenticationError(
+                "TINSEL_CLERK_JWT_KEY is not a PEM public key"
+            ) from exc
+
+        self.key = pem
+
+    def get_signing_key_from_jwt(self, token: str) -> "StaticKeyClient":
+        return self
+
+
+@lru_cache(maxsize=4)
+def _static_key_client(pem: str) -> StaticKeyClient:
+    return StaticKeyClient(pem)
+
+
 @lru_cache(maxsize=4)
 def _jwks_client(jwks_url: str) -> jwt.PyJWKClient:
     return jwt.PyJWKClient(jwks_url, cache_keys=True)
@@ -48,7 +77,7 @@ class ClerkVerifier:
         self,
         issuer: str,
         authorized_parties: tuple[str, ...] = (),
-        jwks_client: jwt.PyJWKClient | None = None,
+        jwks_client: "jwt.PyJWKClient | StaticKeyClient | None" = None,
     ) -> None:
         self.issuer = issuer.rstrip("/")
         self.authorized_parties = authorized_parties
@@ -124,4 +153,7 @@ def clerk_verifier() -> ClerkVerifier:
         if party.strip()
     )
 
-    return ClerkVerifier(issuer, parties)
+    pem = os.getenv("TINSEL_CLERK_JWT_KEY", "").strip()
+    key_client = _static_key_client(pem) if pem else None
+
+    return ClerkVerifier(issuer, parties, key_client)
