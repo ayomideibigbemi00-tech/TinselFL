@@ -248,6 +248,18 @@ class Database:
                         ON DELETE RESTRICT
                 );
 
+                CREATE TABLE IF NOT EXISTS content_completions (
+                    completion_id TEXT PRIMARY KEY,
+                    learner_id TEXT NOT NULL,
+                    content_id TEXT NOT NULL,
+                    timestamp INTEGER NOT NULL
+                        CHECK (timestamp >= 0),
+
+                    FOREIGN KEY (content_id)
+                        REFERENCES learning_content(content_id)
+                        ON DELETE RESTRICT
+                );
+
                 CREATE INDEX IF NOT EXISTS idx_subjects_field
                     ON subjects(field_id);
 
@@ -286,6 +298,9 @@ class Database:
 
                 CREATE INDEX IF NOT EXISTS idx_learning_content_concept
                     ON learning_content(concept_id);
+
+                CREATE INDEX IF NOT EXISTS idx_content_completions_learner
+                    ON content_completions(learner_id);
                 """
             )
 

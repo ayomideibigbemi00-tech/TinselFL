@@ -1,0 +1,102 @@
+"""Tests for learning-path and content-completion endpoints."""
+
+import pytest
+from fastapi.testclient import TestClient
+from tinsel_api.main import create_app
+
+from tinsel_edu.seed import seed_institution
+
+
+@pytest.fixture
+def client(monkeypatch, tmp_path):
+    from tinsel_api import dependencies
+
+    monkeypatch.setenv("TINSEL_INSTITUTION_ID", "learning_api_test")
+    monkeypatch.chdir(tmp_path)
+    dependencies.get_database.cache_clear()
+
+    try:
+        seed_institution(dependencies.get_repositories()["database"])
+        yield TestClient(create_app())
+    finally:
+        dependencies.get_database.cache_clear()
+
+
+def next_activity(client, **params):
+    return client.get("/api/v1/learners/ana/next-activity", params=params)
+
+
+def test_default_path_is_lessons_first_and_starts_with_a_lesson(client):
+    response = next_activity(client)
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["path"] == "lessons_first"
+    assert body["source"] == "recommendation"
+    assert body["concept_id"] == "place_value"
+    assert body["activity_type"] == "lesson"
+    assert body["content"]["content_id"] == "place_value_lesson"
+    assert body["question"] is None
+    assert body["prerequisite_warning"] == []
+
+
+def test_evaluation_first_starts_with_a_question_without_the_answer(client):
+    body = next_activity(client, path="evaluation_first").json()
+
+    assert body["activity_type"] == "question"
+    assert body["content"] is None
+    assert "correct_answer" not in body["question"]
+
+
+def test_unknown_path_returns_422(client):
+    assert next_activity(client, path="videos_first").status_code == 422
+
+
+def test_chosen_concept_is_served_with_prerequisite_warning(client):
+    body = next_activity(client, concept_id="long_division").json()
+
+    assert body["source"] == "learner_choice"
+    assert body["concept_id"] == "long_division"
+    assert [item["prerequisite_id"] for item in body["prerequisite_warning"]] == [
+        "place_value",
+        "short_division",
+    ]
+
+
+def test_unknown_chosen_concept_returns_404(client):
+    assert next_activity(client, concept_id="nope").status_code == 404
+
+
+def test_completing_content_records_it_and_advances_the_path(client):
+    response = client.post("/api/v1/learners/ana/content/place_value_lesson/complete")
+
+    assert response.status_code == 201
+    assert response.json()["content_id"] == "place_value_lesson"
+
+    body = next_activity(client).json()
+    assert body["activity_type"] == "worked_example"
+    assert body["content"]["content_id"] == "place_value_example_1"
+
+
+def test_completing_unknown_content_returns_404(client):
+    response = client.post("/api/v1/learners/ana/content/nope/complete")
+
+    assert response.status_code == 404
+
+
+def test_reanswering_returns_409_until_examples_are_completed(client):
+    def submit():
+        return client.post(
+            "/api/v1/learners/ana/answers",
+            json={"question_id": "pv_q1", "submitted_answer": "400"},
+        )
+
+    assert submit().status_code == 200
+    blocked = submit()
+    assert blocked.status_code == 409
+    assert "worked examples" in blocked.json()["detail"]
+
+    for content_id in ("place_value_example_1", "place_value_example_2"):
+        client.post(f"/api/v1/learners/ana/content/{content_id}/complete")
+
+    assert submit().status_code == 200

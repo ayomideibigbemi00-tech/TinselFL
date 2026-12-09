@@ -8,9 +8,11 @@ from fastapi import Depends
 
 from tinsel_edu.assessment_service import AssessmentService
 from tinsel_edu.database import Database
+from tinsel_edu.learning_service import LearningService
 from tinsel_edu.repositories import (
     AcademicFieldRepository,
     ConceptRepository,
+    ContentCompletionRepository,
     InteractionRepository,
     LearningContentRepository,
     QuestionRepository,
@@ -64,6 +66,7 @@ def get_repositories(institution_id: str | None = None) -> dict:
         "responses": ResponseRepository(database),
         "interactions": InteractionRepository(database),
         "content": LearningContentRepository(database),
+        "completions": ContentCompletionRepository(database),
     }
 
 
@@ -77,6 +80,8 @@ def create_assessment_service(repositories: dict) -> AssessmentService:
         responses=repositories["responses"],
         school_id=database.institution_id,
         interactions=repositories["interactions"],
+        content=repositories["content"],
+        completions=repositories["completions"],
     )
 
 
@@ -94,3 +99,20 @@ def get_request_assessment_service(
     """Provide an institution-scoped assessment service."""
 
     return create_assessment_service(repositories)
+
+
+def get_request_learning_service(
+    repositories: Annotated[dict, Depends(get_request_repositories)],
+    assessment: Annotated[
+        AssessmentService,
+        Depends(get_request_assessment_service),
+    ],
+) -> LearningService:
+    """Provide an institution-scoped learning service."""
+
+    return LearningService(
+        assessment=assessment,
+        concepts=repositories["concepts"],
+        content=repositories["content"],
+        completions=repositories["completions"],
+    )

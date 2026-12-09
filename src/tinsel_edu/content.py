@@ -47,3 +47,31 @@ class LearningContent:
 
         if self.position < 0:
             raise ValueError("position cannot be negative")
+
+
+@dataclass(frozen=True, slots=True)
+class ContentCompletion:
+    """Record that a learner finished a lesson or worked example."""
+
+    completion_id: str
+    learner_id: str
+    content_id: str
+    timestamp: int
+
+    def __post_init__(self) -> None:
+        """Validate the completion record."""
+
+        for field_name in ("completion_id", "learner_id", "content_id"):
+            value = getattr(self, field_name)
+
+            if not isinstance(value, str):
+                raise TypeError(f"{field_name} must be a string")
+
+            if not value.strip():
+                raise ValueError(f"{field_name} cannot be empty")
+
+        if isinstance(self.timestamp, bool) or not isinstance(self.timestamp, int):
+            raise TypeError("timestamp must be an integer")
+
+        if self.timestamp < 0:
+            raise ValueError("timestamp cannot be negative")

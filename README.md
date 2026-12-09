@@ -88,6 +88,8 @@ Open `http://127.0.0.1:8000/docs` for the interactive API documentation.
 | GET | `/api/v1/learners/{learner_id}/performance-trend` | Get learner performance trend |
 | GET | `/api/v1/learners/{learner_id}/recommendations` | Recommend a concept |
 | GET | `/api/v1/learners/{learner_id}/next-question` | Select the next question |
+| GET | `/api/v1/learners/{learner_id}/next-activity` | Next lesson, worked example or question on a learning path |
+| POST | `/api/v1/learners/{learner_id}/content/{content_id}/complete` | Record a completed lesson or worked example |
 | POST | `/api/v1/learners/{learner_id}/answers` | Grade and save an answer |
 
 ## Institution isolation and security status

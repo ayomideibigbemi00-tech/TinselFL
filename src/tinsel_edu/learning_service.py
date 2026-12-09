@@ -1,0 +1,288 @@
+"""Choose a learner's next activity: a lesson, a worked example or a question."""
+
+from .assessment_service import AssessmentService
+from .content import LESSON, WORKED_EXAMPLE, ContentCompletion, LearningContent
+from .learning_paths import (
+    ACTIVITY_LESSON,
+    ACTIVITY_QUESTION,
+    ACTIVITY_REVIEW_EXAMPLE,
+    ACTIVITY_WORKED_EXAMPLE,
+    LEARNING_PATHS,
+    ConceptState,
+    next_step,
+)
+from .recommender import (
+    LOW_MASTERY_THRESHOLD,
+    PREREQUISITE_MASTERY_THRESHOLD,
+    PREREQUISITES_NOT_MET,
+    STRONG_MASTERY_THRESHOLD,
+    NoEligibleConceptError,
+)
+from .repositories import (
+    ConceptRepository,
+    ContentCompletionRepository,
+    LearningContentRepository,
+)
+
+SOURCE_LEARNER_CHOICE = "learner_choice"
+SOURCE_RECOMMENDATION = "recommendation"
+SOURCE_PREREQUISITE_REVIEW = "prerequisite_review"
+
+
+class LearningService:
+    """Coordinate learning paths over an institution's content and questions.
+
+    Mastery estimation and concept recommendation are unchanged: this service
+    decides what to do on a concept, not which concept is valid to recommend.
+    Completing content never counts as mastery evidence.
+    """
+
+    def __init__(
+        self,
+        assessment: AssessmentService,
+        concepts: ConceptRepository,
+        content: LearningContentRepository,
+        completions: ContentCompletionRepository,
+    ) -> None:
+        database_path = assessment.interactions.database.database_path
+
+        for repository in (concepts, content, completions):
+            if repository.database.database_path != database_path:
+                raise ValueError(
+                    "Learning repositories must use the assessment database"
+                )
+
+        if assessment.content is None or assessment.completions is None:
+            raise ValueError(
+                "AssessmentService needs content and completion repositories"
+            )
+
+        self.assessment = assessment
+        self.concepts = concepts
+        self.content = content
+        self.completions = completions
+
+    def complete_content(
+        self,
+        learner_id: str,
+        content_id: str,
+        completion_id: str,
+        timestamp: int,
+    ) -> ContentCompletion:
+        """Record that a learner finished a lesson or worked example."""
+
+        self.content.get(content_id)
+
+        completion = ContentCompletion(
+            completion_id=completion_id,
+            learner_id=learner_id,
+            content_id=content_id,
+            timestamp=timestamp,
+        )
+        self.completions.add(completion)
+
+        return completion
+
+    def prerequisite_warning(
+        self,
+        learner_id: str,
+        concept_id: str,
+    ) -> list[dict[str, object]]:
+        """List direct prerequisites the learner has not yet mastered."""
+
+        concept = self.concepts.get(concept_id)
+        mastery = self.assessment.get_mastery(learner_id)
+        warnings = []
+
+        for prerequisite_id in concept.prerequisites:
+            value = mastery.get((learner_id, prerequisite_id))
+
+            if value is None or value < PREREQUISITE_MASTERY_THRESHOLD:
+                warnings.append(
+                    {
+                        "prerequisite_id": prerequisite_id,
+                        "name": self.concepts.get(prerequisite_id).name,
+                        "mastery": value,
+                    }
+                )
+
+        return warnings
+
+    def next_activity(
+        self,
+        learner_id: str,
+        path: str,
+        concept_id: str | None = None,
+    ) -> dict[str, object]:
+        """Return the learner's next activity on a learning path.
+
+        With ``concept_id``, the learner's own choice is used, with a warning
+        listing unmastered prerequisites. Without it, the recommender chooses.
+        If the recommender is blocked by unmet prerequisites, the learner is
+        sent to the first blocking prerequisite instead of a dead end.
+        """
+
+        if path not in LEARNING_PATHS:
+            raise ValueError(f"Unknown learning path: {path}")
+
+        warning: list[dict[str, object]] = []
+
+        if concept_id is not None:
+            warning = self.prerequisite_warning(learner_id, concept_id)
+            source = SOURCE_LEARNER_CHOICE
+
+        else:
+            concept_id, source = self._choose_concept(learner_id)
+
+        concept = self.concepts.get(concept_id)
+        activity_type, item, question = self._select(learner_id, path, concept_id)
+
+        return {
+            "learner_id": learner_id,
+            "path": path,
+            "concept_id": concept_id,
+            "concept_name": concept.name,
+            "source": source,
+            "activity_type": activity_type,
+            "content": item,
+            "question": question,
+            "prerequisite_warning": warning,
+        }
+
+    def _choose_concept(self, learner_id: str) -> tuple[str, str]:
+        concept_ids = [concept.concept_id for concept in self.concepts.get_all()]
+
+        try:
+            recommendation = self.assessment.recommend_next(learner_id, concept_ids)
+
+        except NoEligibleConceptError as exc:
+            if exc.reason != PREREQUISITES_NOT_MET or not exc.blockers:
+                raise
+
+            blocker_ids = sorted(
+                blocker.prerequisite_id
+                for blockers in exc.blockers.values()
+                for blocker in blockers
+            )
+
+            return (
+                self._foundation(learner_id, blocker_ids[0]),
+                SOURCE_PREREQUISITE_REVIEW,
+            )
+
+        return str(recommendation["recommended_concept"]), SOURCE_RECOMMENDATION
+
+    def _foundation(self, learner_id: str, concept_id: str) -> str:
+        """Follow unmastered prerequisites down to the first concept to fix."""
+
+        visited = {concept_id}
+
+        while True:
+            unmet = self.prerequisite_warning(learner_id, concept_id)
+            next_ids = [
+                item["prerequisite_id"]
+                for item in unmet
+                if item["prerequisite_id"] not in visited
+            ]
+
+            if not next_ids:
+                return concept_id
+
+            concept_id = str(next_ids[0])
+            visited.add(concept_id)
+
+    def _select(
+        self,
+        learner_id: str,
+        path: str,
+        concept_id: str,
+    ) -> tuple[str, LearningContent | None, object]:
+        items = self.content.get_by_concept(concept_id)
+        lessons = [item for item in items if item.kind == LESSON]
+        examples = [item for item in items if item.kind == WORKED_EXAMPLE]
+
+        completed_at: dict[str, int] = {}
+
+        for completion in self.completions.get_by_learner(learner_id):
+            completed_at.setdefault(completion.content_id, completion.timestamp)
+
+        lessons_left = [item for item in lessons if item.content_id not in completed_at]
+        examples_left = [
+            item for item in examples if item.content_id not in completed_at
+        ]
+
+        first_lesson_done = min(
+            (
+                completed_at[item.content_id]
+                for item in lessons
+                if item not in lessons_left
+            ),
+            default=None,
+        )
+        concept_question_ids = {
+            question.question_id
+            for question in self.assessment.questions.get_by_concept(concept_id)
+        }
+        diagnostic_answered = sum(
+            1
+            for response in self.assessment.responses.get_by_learner(learner_id)
+            if response.question_id in concept_question_ids
+            and (first_lesson_done is None or response.timestamp < first_lesson_done)
+        )
+
+        question = self.assessment.get_next_question(
+            learner_id=learner_id,
+            concept_id=concept_id,
+            starting_difficulty=self._starting_difficulty(learner_id, concept_id),
+        )
+
+        activity = next_step(
+            path,
+            ConceptState(
+                lessons_remaining=len(lessons_left),
+                examples_remaining=len(examples_left),
+                examples_total=len(examples),
+                diagnostic_answered=diagnostic_answered,
+                question_available=question is not None,
+            ),
+        )
+
+        if activity == ACTIVITY_QUESTION:
+            return activity, None, question
+
+        if activity == ACTIVITY_LESSON:
+            return activity, lessons_left[0], None
+
+        if activity == ACTIVITY_WORKED_EXAMPLE:
+            return activity, examples_left[0], None
+
+        if activity == ACTIVITY_REVIEW_EXAMPLE:
+            return activity, self._least_recent_example(learner_id, examples), None
+
+        return activity, None, None
+
+    def _least_recent_example(
+        self,
+        learner_id: str,
+        examples: list[LearningContent],
+    ) -> LearningContent:
+        latest: dict[str, int] = {}
+
+        for completion in self.completions.get_by_learner(learner_id):
+            latest[completion.content_id] = completion.timestamp
+
+        return min(
+            examples,
+            key=lambda item: (latest.get(item.content_id, -1), item.position),
+        )
+
+    def _starting_difficulty(self, learner_id: str, concept_id: str) -> float:
+        mastery = self.assessment.get_mastery(learner_id).get((learner_id, concept_id))
+
+        if mastery is None or mastery < LOW_MASTERY_THRESHOLD:
+            return 0.30
+
+        if mastery < STRONG_MASTERY_THRESHOLD:
+            return 0.50
+
+        return 0.70

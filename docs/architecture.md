@@ -43,7 +43,7 @@ directory is `data/institutions/`, and the default API institution is `tinsel_de
 Institution identifiers are validated before being used to construct database
 filenames. Foreign-key enforcement is enabled on every SQLite connection. The schema
 contains academic fields, subjects, topics, concepts, concept prerequisites, questions,
-learning content, responses, and interactions.
+learning content, content completions, responses, and interactions.
 
 `learning_content` holds teaching material per concept: `lesson` and
 `worked_example` rows, ordered by `position` within each kind. A concept's lessons
@@ -108,6 +108,8 @@ their isolation tests are implemented.
 | GET | `/api/v1/learners/{learner_id}/performance-trend` | Learner performance trend |
 | GET | `/api/v1/learners/{learner_id}/recommendations` | Next concept recommendation |
 | GET | `/api/v1/learners/{learner_id}/next-question` | Adaptive next question |
+| GET | `/api/v1/learners/{learner_id}/next-activity` | Next lesson, example or question (`path`, optional `concept_id`) |
+| POST | `/api/v1/learners/{learner_id}/content/{content_id}/complete` | Record a completed lesson or example |
 | POST | `/api/v1/learners/{learner_id}/answers` | Grade and persist an answer |
 
 ## 5. Learning model reference
@@ -129,7 +131,7 @@ informative. Defaults: `prior_strength = 2.0`, `prior_mean = 0.5`.
 
 **Recommendation** (`recommender.py`) uses only the learner's own interactions:
 
-1. Keep concepts that still have unanswered questions.
+1. Keep concepts that still have questions open to the learner (see section 6).
 2. Exclude concepts whose direct prerequisites are unattempted or below
    `PREREQUISITE_MASTERY_THRESHOLD` (0.70).
 3. With no attempts, or every attempted concept at or above
@@ -150,19 +152,48 @@ closest to the target is selected.
 **Grading** (`grader.py`): trimmed, whitespace-collapsed, case-insensitive exact
 match.
 
-## 6. Known gaps (audit, December 2026)
+## 6. Learning paths and the repeat rule
 
-- A learner can become stuck: when a weak prerequisite has no unanswered
-  questions left, the dependent concepts stay blocked and recommendations return
-  409.
-- Answers to already-answered questions are accepted and counted again.
-- `ConceptRepository.add` does not reject prerequisite cycles; a cycle blocks every
-  concept in it.
+`learning_service.py` decides *what to do* on a concept; the recommender still
+decides *which* concept. Completing a lesson or example is recorded in
+`content_completions` and never counts as mastery evidence.
+
+**Paths** (`learning_paths.py`) are data, so stages can be reordered or new paths
+added without changing the selection code:
+
+| Path | Stages |
+| --- | --- |
+| `lessons_first` (default) | lesson, worked examples, questions |
+| `evaluation_first` | 2 diagnostic questions, lesson, worked examples, questions |
+
+A stage is skipped when it is done or has nothing to offer. When every stage is
+done and no question is open, the learner reviews the concept's worked examples.
+
+**Learner choice.** A learner may pick any concept. If a direct prerequisite is
+unattempted or below 0.70 mastery, the activity is still served, with a
+`prerequisite_warning` listing those prerequisites, on either path.
+
+**Repeat rule.** An answered question is closed to that learner. It reopens once
+the learner has completed every worked example of its concept at or after their
+latest answer to it. The learner-facing API enforces this (409 on a closed
+question); `AssessmentService.submit_answer` still accepts deliberate retakes
+unless called with `require_open=True`.
+
+**No dead end.** If the recommender finds no eligible concept because
+prerequisites are unmet, the learner is sent to the deepest unmastered
+prerequisite (`source = "prerequisite_review"`). With its questions used up,
+that means reviewing its worked examples, which reopens its questions.
+
+## 7. Known gaps (audit, December 2026)
+
+- Prerequisite cycles cannot be created through `ConceptRepository.add`
+  (prerequisites must already exist and there is no update method), and the seed
+  validates cycles, but raw SQL can still insert one.
 - The default database directory is relative to the process working directory.
-- Lessons and worked examples are stored and served, but completion is not yet
-  tracked and they are not yet part of the learner's activity sequence.
+- New questions are not generated when a concept's questions run out; reviewing
+  worked examples and reopening questions is the interim behaviour.
 
-## 7. Development and quality checks
+## 8. Development and quality checks
 
 Supported Python version: 3.12 or newer.
 
@@ -176,7 +207,7 @@ python -m ruff check .
 python -m ruff format --check .
 ```
 
-## 8. Planned development sequence
+## 9. Planned development sequence
 
 1. Finish hardening the learning API and its request/response contracts.
 2. Strengthen institution isolation and establish authenticated, membership-based
