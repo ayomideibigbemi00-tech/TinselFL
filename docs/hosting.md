@@ -47,10 +47,10 @@ The step-by-step guide for E is in the project thread. In short:
    `git clone https://github.com/ayomideibigbemi00-tech/TinselFL.git`, create a
    virtualenv, `pip install -e ".[api,pythonanywhere]"`, and seed Maths with
    `python -m tinsel_edu.seed --institution tinsel_independent --curriculum curricula/nerdc/sss3-mathematics`.
-2. Create `deploy/pythonanywhere.env` (git-ignored):
+2. Paste the Clerk instance's PEM public key into `deploy/clerk.pem` and create
+   `deploy/pythonanywhere.env` (both git-ignored):
    ```
    TINSEL_CLERK_ISSUER=https://actual-bee-7744.clerk.accounts.dev
-   TINSEL_CLERK_JWT_KEY=<PEM public key from Clerk, on one line with \n>
    TINSEL_CORS_ORIGINS=https://<pages-project>.pages.dev
    TINSEL_CLERK_AUTHORIZED_PARTIES=https://<pages-project>.pages.dev
    ```
