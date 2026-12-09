@@ -660,6 +660,31 @@ a:hover {
   background: var(--white);
 }
 
+.signin-panel {
+  align-content: center;
+  gap: 16px;
+}
+
+.signin-privacy {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.privacy section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.privacy p,
+.privacy ul {
+  margin: 0;
+}
+
+.privacy li + li {
+  margin-top: 6px;
+}
+
 .signin-dev {
   width: min(100%, 400px);
 }
@@ -792,6 +817,7 @@ a:hover {
 
   .signin-panel {
     place-items: start center;
+    align-content: start;
     padding: 20px 16px 40px;
   }
 

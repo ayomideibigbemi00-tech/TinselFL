@@ -4,6 +4,7 @@ import { Header } from "./components/Header";
 import { ConceptPage } from "./pages/ConceptPage";
 import { DashboardPage } from "./pages/DashboardPage";
 import { LearnPage } from "./pages/LearnPage";
+import { PrivacyPage } from "./pages/PrivacyPage";
 import { SchoolPage } from "./pages/SchoolPage";
 import { SignInPage } from "./pages/SignInPage";
 import { LearnerProvider } from "./session/learner";
@@ -26,6 +27,11 @@ export function AppRoutes() {
 
 export function App() {
   const session = useSession();
+
+  // Readable whether or not the visitor is signed in.
+  if (window.location.pathname === "/privacy") {
+    return <PrivacyPage />;
+  }
 
   if (session.status === "loading") {
     return <div className="page-message">Loading…</div>;

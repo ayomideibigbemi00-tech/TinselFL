@@ -20,6 +20,9 @@ export function SignInPage() {
         ) : (
           <DevelopmentSignIn />
         )}
+        <a className="signin-privacy" href="/privacy">
+          Privacy and cookies
+        </a>
       </section>
     </div>
   );
