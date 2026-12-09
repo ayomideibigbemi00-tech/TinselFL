@@ -1,0 +1,303 @@
+[topic]
+id = "sss3_coordinate_geometry_trigonometry"
+name = "Coordinate geometry, parallelogram areas and trigonometric equations"
+subject = "sss3_mathematics"
+description = "Distance, mid-point and equations of straight lines; parallelograms and triangles of equal area; exact values with surds and trigonometric equations."
+alignment = "SS3 · Geometry · Coordinate geometry of straight lines; Equal-area parallelograms; Trigonometry: surds and trigonometric equations"
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss3_distance_midpoint"
+name = "Distance and mid-point between two points"
+description = "Find the distance between two points and the mid-point of the line joining them."
+prerequisites = ["jss2_cartesian_plane", "jss2_pythagoras"]
+
+[[concepts.lessons]]
+title = "Pythagoras on a grid"
+body = """
+For points A(x₁, y₁) and B(x₂, y₂):
+
+Distance. The horizontal and vertical changes form a right-angled triangle
+with AB as hypotenuse, so
+    AB = √((x₂ - x₁)² + (y₂ - y₁)²).
+
+Mid-point. The point halfway between A and B averages the coordinates:
+    M = ((x₁ + x₂)/2, (y₁ + y₂)/2).
+
+If you know one end A and the mid-point M, the other end is
+    B = (2 × Mₓ - x₁, 2 × Mᵧ - y₁).
+
+Squaring makes negative differences positive, so it does not matter which
+point you call A.
+"""
+
+[[concepts.examples]]
+title = "Distance"
+body = """
+Find the distance between (1, 2) and (4, 6).
+
+√((4 - 1)² + (6 - 2)²) = √(9 + 16) = √25 = 5.
+"""
+
+[[concepts.examples]]
+title = "The other end"
+body = """
+M(3, 4) is the mid-point of AB, and A is (1, 1). Find B.
+
+B = (2 × 3 - 1, 2 × 4 - 1) = (5, 7).
+"""
+
+[[concepts.questions]]
+prompt = "What is the distance between (-1, 3) and (5, -5)?"
+type = "short_answer"
+answer = "10"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "What is the mid-point of the line joining (2, -3) and (6, 5)?"
+type = "multiple_choice"
+options = ["(4, 1)", "(4, 4)", "(2, 4)", "(8, 2)"]
+answer = "(4, 1)"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "M(0, 2) is the mid-point of PQ and P is (-3, 5). What is Q?"
+type = "multiple_choice"
+options = ["(3, -1)", "(-1.5, 3.5)", "(3, 1)", "(-6, 8)"]
+answer = "(3, -1)"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "The distance from (2, k) to (5, 1) is 5 and k > 1. What is k?"
+type = "short_answer"
+answer = "5"
+difficulty = 0.7
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss3_line_equations"
+name = "Equations of straight lines: intercepts, parallel and perpendicular lines"
+description = "Find intercepts and gradients from any form of a line's equation, and write equations of parallel and perpendicular lines."
+prerequisites = ["sss2_gradient_straight_line", "sss3_distance_midpoint"]
+
+[[concepts.lessons]]
+title = "Reading and writing line equations"
+body = """
+A straight line can be written as y = mx + c or in the general form
+ax + by + c = 0.
+
+Intercepts:
+- y-intercept: put x = 0.
+- x-intercept: put y = 0.
+For 2x + 3y = 12, the x-intercept is 6 and the y-intercept is 4.
+
+Gradient from the general form: rearrange to y = ... . For ax + by + c = 0,
+m = -a/b.
+
+Through a point (x₁, y₁) with gradient m:  y - y₁ = m(x - x₁).
+
+Parallel lines have equal gradients. Perpendicular lines have gradients whose
+product is -1, so if one gradient is m, the other is -1/m.
+"""
+
+[[concepts.examples]]
+title = "A parallel line"
+body = """
+Find the equation of the line through (2, 1) parallel to y = 3x - 1.
+
+1. m = 3.
+2. y - 1 = 3(x - 2), so y = 3x - 5.
+"""
+
+[[concepts.examples]]
+title = "A perpendicular line"
+body = """
+Find the equation of the line through (0, 4) perpendicular to y = 2x + 1.
+
+1. Perpendicular gradient: -1/2.
+2. y = -x/2 + 4, or x + 2y - 8 = 0.
+"""
+
+[[concepts.questions]]
+prompt = "What is the y-intercept of 5x + 2y = 10?"
+type = "short_answer"
+answer = "5"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "What is the gradient of 3x - 4y + 8 = 0? Give a fraction."
+type = "short_answer"
+answer = "3/4"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Which is the equation of the line through (2, 1) parallel to y = 3x - 1?"
+type = "multiple_choice"
+options = ["y = 3x - 5", "y = 3x + 1", "y = -x/3 + 5/3", "y = 3x - 1"]
+answer = "y = 3x - 5"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Which line is perpendicular to y = 2x + 1 and passes through (0, 4)?"
+type = "multiple_choice"
+options = ["x + 2y - 8 = 0", "2x - y + 4 = 0", "x - 2y + 8 = 0", "2x + y - 4 = 0"]
+answer = "x + 2y - 8 = 0"
+difficulty = 0.7
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss3_equal_area_parallelograms"
+name = "Parallelograms and triangles of equal area"
+description = "Use the theorems on parallelograms and triangles on the same base and between the same parallels."
+prerequisites = ["sss1_parallelograms_intercept", "jss1_area_triangles_parallelograms"]
+
+[[concepts.lessons]]
+title = "Same base, same height, same area"
+body = """
+The area of a parallelogram is base × perpendicular height, and the area of a
+triangle is (1/2) × base × height. Two shapes "between the same parallels" have
+the same perpendicular height.
+
+Theorem 1. Parallelograms on the same base (or equal bases) and between the
+same parallels are equal in area.
+
+Theorem 2. A triangle and a parallelogram on the same base and between the
+same parallels: the triangle has half the area of the parallelogram.
+
+Theorem 3. Triangles on the same base (or equal bases) and between the same
+parallels are equal in area.
+
+So if ABCD is a parallelogram and E is any point on DC, triangle ABE has half
+the area of ABCD.
+"""
+
+[[concepts.examples]]
+title = "A triangle in a parallelogram"
+body = """
+ABCD is a parallelogram of area 48 cm². E is any point on DC. Find the area of
+triangle ABE.
+
+Same base AB, between the parallels AB and DC: area = 48/2 = 24 cm².
+"""
+
+[[concepts.examples]]
+title = "Finding a height"
+body = """
+Parallelograms ABCD and ABEF share base AB = 8 cm and lie between the same
+parallels. ABCD has area 40 cm². Find the area of ABEF and the distance
+between the parallels.
+
+1. Area of ABEF = 40 cm² (same base, same parallels).
+2. Height = 40 ÷ 8 = 5 cm.
+"""
+
+[[concepts.questions]]
+prompt = "ABCD is a parallelogram of area 60 cm². P is a point on DC. What is the area of triangle ABP, in cm²?"
+type = "short_answer"
+answer = "30"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Two parallelograms stand on the same base and between the same parallels. One has area 45 cm². What is the area of the other, in cm²?"
+type = "short_answer"
+answer = "45"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "Triangles PQR and PQS lie on the same base PQ, with RS parallel to PQ. Triangle PQR has area 18 cm². What is the area of triangle PQS, in cm²?"
+type = "short_answer"
+answer = "18"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "A triangle and a parallelogram stand on the same 10 cm base between the same parallels. The triangle's area is 35 cm². What is the distance between the parallels, in cm?"
+type = "short_answer"
+answer = "7"
+check = "2 * 35 / 10"
+difficulty = 0.6
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss3_trig_equations"
+name = "Surds in trigonometry and trigonometric equations"
+description = "Simplify expressions with exact trigonometric values, and solve trigonometric equations from 0° to 360° by calculation and from graphs."
+prerequisites = ["sss1_trig_graphs", "sss2_surds_rationalise"]
+
+[[concepts.lessons]]
+title = "Exact values and every solution"
+body = """
+Exact values with surds. Use the special values and the rules for surds:
+    sin 60° × cos 30° = (√3/2)(√3/2) = 3/4
+    tan 30° = 1/√3 = √3/3 (rationalised)
+    sin²45° + cos²45° = 1/2 + 1/2 = 1
+In fact sin²θ + cos²θ = 1 for every angle θ.
+
+Solving a trigonometric equation for 0° ≤ x ≤ 360°:
+1. Rearrange to sin x = k, cos x = k or tan x = k.
+2. Find the reference (acute) angle from the size of k.
+3. Use the signs in the four quadrants to find every solution.
+
+    2 cos x + 1 = 0  ->  cos x = -1/2  ->  reference 60°
+    cosine negative in quadrants 2 and 3: x = 120° or 240°.
+
+Graphical method. To solve sin x = 0.5, draw y = sin x and the line y = 0.5 and
+read the x-values where they meet. To solve an equation such as
+sin x = x/180 - 0.5, draw both sides as graphs on the same axes.
+"""
+
+[[concepts.examples]]
+title = "Tangent equation"
+body = """
+Solve tan x = 1 for 0° ≤ x ≤ 360°.
+
+1. Reference angle 45°.
+2. Tangent is positive in quadrants 1 and 3: x = 45° or 225°.
+"""
+
+[[concepts.examples]]
+title = "Exact expression"
+body = """
+Find the exact value of (1 + tan 45°)/(1 - tan 30°), with a rational
+denominator.
+
+1. (1 + 1)/(1 - 1/√3) = 2/((√3 - 1)/√3) = 2√3/(√3 - 1).
+2. Multiply by (√3 + 1)/(√3 + 1): 2√3(√3 + 1)/2 = √3(√3 + 1) = 3 + √3.
+"""
+
+[[concepts.questions]]
+prompt = "What is the exact value of sin 60° × cos 30°? Give a fraction."
+type = "short_answer"
+answer = "3/4"
+check = "3 / 4"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Solve 2 cos x + 1 = 0 for 0° ≤ x ≤ 360°."
+type = "multiple_choice"
+options = ["x = 120° or 240°", "x = 60° or 300°", "x = 150° or 210°", "x = 120° or 300°"]
+answer = "x = 120° or 240°"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "Solve tan x = 1 for 0° ≤ x ≤ 360°."
+type = "multiple_choice"
+options = ["x = 45° or 225°", "x = 45° or 135°", "x = 45° or 315°", "x = 45° only"]
+answer = "x = 45° or 225°"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "What is sin²50° + cos²50°?"
+type = "short_answer"
+answer = "1"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Write tan 30° with a rational denominator."
+type = "multiple_choice"
+options = ["√3/3", "1/√3", "√3", "3/√3"]
+answer = "√3/3"
+difficulty = 0.4

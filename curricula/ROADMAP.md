@@ -82,7 +82,7 @@ The core compulsory subjects come first, then the electives.
 
 | Subject | Group | SSS1 | SSS2 | SSS3 | Needs |
 | --- | --- | --- | --- | --- | --- |
-| General Mathematics | Core | Draft (coverage: [COVERAGE.md](nerdc/sss1-mathematics/COVERAGE.md)) | Draft (coverage: [COVERAGE.md](nerdc/sss2-mathematics/COVERAGE.md)) | Planned, step 1 | |
+| General Mathematics | Core | Draft (coverage: [COVERAGE.md](nerdc/sss1-mathematics/COVERAGE.md)) | Draft (coverage: [COVERAGE.md](nerdc/sss2-mathematics/COVERAGE.md)) | Draft (coverage: [COVERAGE.md](nerdc/sss3-mathematics/COVERAGE.md)) | |
 | English Language | Core | Planned, step 2 | Planned, step 2 | Planned, step 2 | Essay writing deferred |
 | Citizenship and Heritage Studies | Core | Planned, step 5 | Planned, step 5 | Planned, step 5 | |
 | Digital Technologies | Core | Planned, step 6 | Planned, step 6 | Planned, step 6 | |

@@ -1,0 +1,303 @@
+[topic]
+id = "sss3_financial_arithmetic"
+name = "Rates and financial arithmetic"
+subject = "sss3_mathematics"
+description = "Rates, partnership and foreign exchange; hire purchase and depreciation; annuities and amortisation; shares, bonds and the capital market."
+alignment = "SS3 · Number and Numeration · Ratio and rates; Arithmetic of finance; Capital market"
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss3_rates_exchange"
+name = "Rates, partnership and foreign exchange"
+description = "Solve problems on speed, density, rates of work, sharing profit in a partnership, and currency exchange."
+prerequisites = ["jss2_ratio", "jss3_direct_inverse_proportion"]
+
+[[concepts.lessons]]
+title = "One quantity per unit of another"
+body = """
+A rate compares two different kinds of quantity.
+
+- Speed = distance ÷ time (km/h, m/s).
+- Density = mass ÷ volume (g/cm³, kg/m³).
+- Rate of work: if a job takes 6 days, 1/6 of it is done each day. Working
+  together, add the fractions done per unit of time.
+- Exchange rate: how much of one currency buys one unit of another. If
+  $1 = ₦1500, then $40 = ₦60000 and ₦3000 = $2.
+
+Partnership. When partners invest different amounts for different times, the
+profit is shared in the ratio of (amount × time) for each partner.
+"""
+
+[[concepts.examples]]
+title = "Working together"
+body = """
+Pipe A fills a tank in 4 hours and pipe B in 12 hours. How long do they take
+together?
+
+1. Per hour: 1/4 + 1/12 = 3/12 + 1/12 = 4/12 = 1/3 of the tank.
+2. Time: 3 hours.
+"""
+
+[[concepts.examples]]
+title = "Partnership"
+body = """
+A invests ₦200000 for 12 months and B invests ₦300000 for 6 months. The profit
+is ₦70000. How much does A get?
+
+1. A: 200000 × 12 = 2400000. B: 300000 × 6 = 1800000. Ratio 4 : 3.
+2. A gets 4/7 × 70000 = ₦40000.
+"""
+
+[[concepts.questions]]
+prompt = "A metal block has mass 540 g and volume 200 cm³. What is its density, in g/cm³?"
+type = "short_answer"
+answer = "2.7"
+check = "540 / 200"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "The exchange rate is $1 = ₦1500. How many naira do you get for $40? Give the number without commas."
+type = "short_answer"
+answer = "60000"
+check = "40 * 1500"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Ade can paint a hall in 6 days and Bisi in 3 days. How many days do they take working together?"
+type = "short_answer"
+answer = "2"
+check = "1 / (1 / 6 + 1 / 3)"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Two partners invest ₦400000 for 6 months and ₦300000 for 12 months. They share a profit of ₦50000 by amount × time. How much does the first partner get, in naira? Give the number without commas."
+type = "short_answer"
+answer = "20000"
+check = "50000 * (400000 * 6) / (400000 * 6 + 300000 * 12)"
+difficulty = 0.7
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss3_hire_purchase_depreciation"
+name = "Hire purchase and depreciation"
+description = "Compare hire purchase with cash prices, and find depreciated values by straight-line and reducing-balance methods."
+prerequisites = ["jss3_compound_interest", "jss2_percentages"]
+
+[[concepts.lessons]]
+title = "Paying later and losing value"
+body = """
+Hire purchase (HP). Instead of paying the cash price at once, the buyer pays a
+deposit and then equal instalments.
+    HP price = deposit + (number of instalments × instalment).
+The extra paid (HP price - cash price) is the cost of the credit; it can be
+written as a percentage of the cash price.
+
+Depreciation is the loss in value of an asset, such as a car or machine, over
+time.
+
+- Straight-line method: the same amount is lost each year.
+    yearly depreciation = (cost - scrap value) ÷ useful life in years
+- Reducing-balance method: a fixed percentage of the current value is lost each
+  year (like compound interest in reverse).
+    value after n years = P(1 - r/100)ⁿ
+"""
+
+[[concepts.examples]]
+title = "Hire purchase"
+body = """
+A fridge costs ₦150000 cash. On HP it needs a ₦30000 deposit and 12 monthly
+payments of ₦12000. How much more does HP cost?
+
+1. HP price = 30000 + 12 × 12000 = ₦174000.
+2. Extra = 174000 - 150000 = ₦24000 (16% of the cash price).
+"""
+
+[[concepts.examples]]
+title = "Reducing balance"
+body = """
+A machine bought for ₦800000 depreciates by 10% a year on the reducing balance.
+Find its value after 2 years.
+
+800000 × 0.9² = 800000 × 0.81 = ₦648000.
+"""
+
+[[concepts.questions]]
+prompt = "A phone costs ₦90000 cash. On HP it is a ₦20000 deposit and 10 monthly payments of ₦8000. What is the HP price, in naira? Give the number without commas."
+type = "short_answer"
+answer = "100000"
+check = "20000 + 10 * 8000"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "A generator costs ₦500000 and has a scrap value of ₦100000 after 5 years. Using the straight-line method, what is the yearly depreciation, in naira? Give the number without commas."
+type = "short_answer"
+answer = "80000"
+check = "(500000 - 100000) / 5"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "A car bought for ₦2000000 depreciates by 20% a year on the reducing balance. What is it worth after 2 years, in naira? Give the number without commas."
+type = "short_answer"
+answer = "1280000"
+check = "2000000 * 0.8**2"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "A TV costs ₦200000 cash. The HP price is ₦230000. What percentage of the cash price is the extra cost? Give the number only."
+type = "short_answer"
+answer = "15"
+check = "(230000 - 200000) / 200000 * 100"
+difficulty = 0.5
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss3_annuities_amortisation"
+name = "Annuities and amortisation"
+description = "Find the value of a series of equal payments with interest, and the equal payment that repays a loan."
+prerequisites = ["sss3_hire_purchase_depreciation", "sss2_geometric_series"]
+
+[[concepts.lessons]]
+title = "Equal payments and compound interest"
+body = """
+An annuity is a series of equal payments made at equal intervals, such as a
+yearly saving or a pension.
+
+Value of an annuity. If P is paid at the end of each year for n years at r per
+year compound interest (r as a decimal), the payments grow into a geometric
+series:
+    amount = P[(1 + r)ⁿ - 1] / r.
+
+Amortisation means repaying a loan, with its interest, by equal instalments.
+The equal yearly payment for a loan L over n years at rate r is
+    payment = L × r(1 + r)ⁿ / [(1 + r)ⁿ - 1].
+
+The total interest paid is (payment × n) - L.
+"""
+
+[[concepts.examples]]
+title = "Saving every year"
+body = """
+₦10000 is saved at the end of each year for 3 years at 10% compound interest.
+Find the amount at the end.
+
+10000 × (1.1³ - 1)/0.1 = 10000 × 0.331/0.1 = ₦33100.
+
+Check by hand: 10000 × 1.21 + 10000 × 1.1 + 10000 = 12100 + 11000 + 10000.
+"""
+
+[[concepts.examples]]
+title = "Repaying a loan"
+body = """
+A loan of ₦21000 at 10% a year is repaid in 2 equal yearly payments. Find each
+payment.
+
+1. (1.1)² = 1.21.
+2. Payment = 21000 × 0.1 × 1.21 / 0.21 = 21000 × 0.121/0.21 = ₦12100.
+3. Total interest = 2 × 12100 - 21000 = ₦3200.
+"""
+
+[[concepts.questions]]
+prompt = "₦1000 is saved at the end of each year for 2 years at 10% compound interest. What is the amount at the end of the 2nd year, in naira? Give the number without commas."
+type = "short_answer"
+answer = "2100"
+check = "1000 * (1.1**2 - 1) / 0.1"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "What does it mean to amortise a loan?"
+type = "multiple_choice"
+options = ["To repay it with interest by equal instalments", "To cancel it without paying", "To pay only the interest each year", "To borrow more money to repay it"]
+answer = "To repay it with interest by equal instalments"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "A loan is repaid in 3 yearly payments of ₦40000. The loan was ₦100000. How much interest was paid in total, in naira? Give the number without commas."
+type = "short_answer"
+answer = "20000"
+check = "3 * 40000 - 100000"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "₦5000 is saved at the end of each year for 3 years at 20% compound interest. What is the total at the end, in naira? Give the number without commas."
+type = "short_answer"
+answer = "18200"
+check = "5000 * (1.2**3 - 1) / 0.2"
+difficulty = 0.6
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss3_capital_market"
+name = "Shares, dividends, bonds and the capital market"
+description = "Calculate costs of shares, dividends, yields, bond interest and brokerage."
+prerequisites = ["jss2_percentages", "jss2_discount_commission"]
+
+[[concepts.lessons]]
+title = "Owning and lending"
+body = """
+The capital market is where companies and governments raise long-term money.
+In Nigeria it is regulated by the Securities and Exchange Commission (SEC) and
+shares are traded on the Nigerian Exchange.
+
+Shares (stocks). Buying shares makes you a part-owner of a company.
+- Nominal (face) value: the value printed on the share.
+- Market price: what it costs to buy now.
+- Dividend: the part of the profit paid to shareholders, often as a percentage
+  of the nominal value or as an amount per share.
+- Yield (%) = (dividend per share ÷ market price) × 100.
+
+Bonds and debentures. Buying them means lending money to a government or
+company. The holder receives fixed interest (the coupon) every year and the
+face value back at the end. Debenture holders are creditors, not owners.
+
+A stockbroker charges a commission (brokerage), usually a percentage of the
+value traded.
+"""
+
+[[concepts.examples]]
+title = "Dividend"
+body = """
+An investor owns 2000 shares of nominal value ₦1. The company declares a dividend
+of 15%. How much does the investor receive?
+
+Dividend = 15% of 2000 × ₦1 = ₦300.
+"""
+
+[[concepts.examples]]
+title = "Yield"
+body = """
+A share is bought for ₦4 and pays a dividend of ₦0.20. Find the yield.
+
+Yield = 0.20/4 × 100 = 5%.
+"""
+
+[[concepts.questions]]
+prompt = "How much do 1000 shares cost at a market price of ₦5 each, in naira? Give the number without commas."
+type = "short_answer"
+answer = "5000"
+check = "1000 * 5"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "A ₦100000 government bond pays 8% interest a year. How much interest does it pay each year, in naira? Give the number without commas."
+type = "short_answer"
+answer = "8000"
+check = "0.08 * 100000"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "A share costs ₦8 and pays a yearly dividend of ₦0.40. What is the yield, in percent? Give the number only."
+type = "short_answer"
+answer = "5"
+check = "0.40 / 8 * 100"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Which statement about debenture holders is true?"
+type = "multiple_choice"
+options = ["They have lent money to the company", "They are part-owners of the company", "They receive dividends that change with profit", "They do not get their money back"]
+answer = "They have lent money to the company"
+difficulty = 0.4

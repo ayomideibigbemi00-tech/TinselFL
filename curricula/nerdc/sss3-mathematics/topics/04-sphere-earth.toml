@@ -1,0 +1,439 @@
+[topic]
+id = "sss3_sphere_earth"
+name = "The sphere and the earth"
+subject = "sss3_mathematics"
+description = "Surface area and volume of spheres and hemispheres; latitude and longitude, distances on the earth and time differences."
+alignment = "SS3 · Mensuration · Spheres; Longitude and latitude"
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss3_sphere_surface_area"
+name = "Surface area of a sphere and hemisphere"
+description = "Find the surface area of spheres, solid hemispheres and hollow hemispherical bowls."
+prerequisites = ["sss1_surface_areas", "jss2_circle_measure"]
+
+[[concepts.lessons]]
+title = "Four great circles' worth"
+body = """
+A sphere of radius r has surface area
+    A = 4πr²,
+four times the area of a circle with the same radius.
+
+A hemisphere is half a sphere.
+- Curved surface area of a hemisphere = 2πr².
+- A solid hemisphere also has a flat circular face, so its total surface area
+  is 2πr² + πr² = 3πr².
+- An open hemispherical bowl has only its curved surface (outside, or inside,
+  or both if asked).
+
+To find the radius from the surface area, divide by 4π and take the square
+root.
+"""
+
+[[concepts.examples]]
+title = "A ball"
+body = """
+Find the surface area of a ball of radius 7 cm. (π = 22/7)
+
+4 × (22/7) × 49 = 616 cm².
+"""
+
+[[concepts.examples]]
+title = "A solid hemisphere"
+body = """
+Find the total surface area of a solid hemisphere of radius 14 cm. (π = 22/7)
+
+3 × (22/7) × 196 = 1848 cm².
+"""
+
+[[concepts.questions]]
+prompt = "What is the surface area of a sphere of radius 14 cm, in cm²? (π = 22/7) Give the number without commas."
+type = "short_answer"
+answer = "2464"
+check = "4 * 22 / 7 * 14**2"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "What is the total surface area of a solid hemisphere of radius 7 cm, in cm²? (π = 22/7)"
+type = "short_answer"
+answer = "462"
+check = "3 * 22 / 7 * 7**2"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "A sphere has surface area 616 cm². What is its radius, in cm? (π = 22/7)"
+type = "short_answer"
+answer = "7"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "An open hemispherical bowl has radius 21 cm. What is the area of its outer curved surface, in cm²? (π = 22/7) Give the number without commas."
+type = "short_answer"
+answer = "2772"
+check = "2 * 22 / 7 * 21**2"
+difficulty = 0.5
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss3_sphere_volume"
+name = "Volume of a sphere and hemisphere"
+description = "Find volumes of spheres, hemispheres and hollow spheres, and solve problems with them."
+prerequisites = ["sss3_sphere_surface_area", "sss1_volume_prisms_pyramids"]
+
+[[concepts.lessons]]
+title = "Four-thirds pi r cubed"
+body = """
+A sphere of radius r has volume
+    V = (4/3)πr³.
+A hemisphere has half of that: (2/3)πr³.
+
+A hollow sphere (a shell) with outer radius R and inner radius r has volume of
+material
+    (4/3)π(R³ - r³).
+
+Useful facts:
+- Melting and recasting keeps the volume the same: the volume of the new
+  shape equals the volume of the old one.
+- Compound solids (a cone on a hemisphere, a cylinder with hemispherical ends):
+  add the parts.
+"""
+
+[[concepts.examples]]
+title = "A ball"
+body = """
+Find the volume of a ball of radius 21 cm. (π = 22/7)
+
+(4/3) × (22/7) × 21³ = (4/3) × (22/7) × 9261 = 38808 cm³.
+"""
+
+[[concepts.examples]]
+title = "Melting and recasting"
+body = """
+A metal sphere of radius 6 cm is melted and made into small spheres of radius
+2 cm. How many are made?
+
+1. Volume ratio = (6/2)³ = 27.
+2. 27 small spheres.
+"""
+
+[[concepts.questions]]
+prompt = "What is the volume of a hemisphere of radius 21 cm, in cm³? (π = 22/7) Give the number without commas."
+type = "short_answer"
+answer = "19404"
+check = "2 / 3 * 22 / 7 * 21**3"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "What is the volume of a sphere of radius 3 cm, in cm³? (π = 3.14)"
+type = "short_answer"
+answer = "113.04"
+check = "4 / 3 * 3.14 * 3**3"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "A hollow ball has outer radius 6 cm and inner radius 3 cm. What volume of material is it made of, in cm³? (π = 3.14)"
+type = "short_answer"
+answer = "791.28"
+check = "4 / 3 * 3.14 * (6**3 - 3**3)"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "A sphere of radius 9 cm is melted and recast into spheres of radius 3 cm. How many spheres are made?"
+type = "short_answer"
+answer = "27"
+check = "(9 / 3)**3"
+difficulty = 0.6
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss3_earth_latitude_longitude"
+name = "Latitude, longitude and the earth as a sphere"
+description = "Describe positions with latitude and longitude, recognise great and small circles, and find the radius of a parallel of latitude."
+prerequisites = ["sss3_sphere_surface_area", "jss3_trig_ratios"]
+
+[[concepts.lessons]]
+title = "A grid on a ball"
+body = """
+We treat the earth as a sphere of radius R (about 6400 km), centre O, turning
+about the axis through the North and South Poles.
+
+- A great circle is a circle on the sphere whose centre is O. The equator and
+  every meridian (circle through both poles) are great circles.
+- A small circle has its centre elsewhere. Parallels of latitude (other than
+  the equator) are small circles.
+
+Latitude: the angle north or south of the equator, measured at O. The equator
+is 0°; the poles are 90°N and 90°S.
+Longitude: the angle east or west of the Greenwich meridian (0°), from 0° to
+180°E or 180°W.
+
+Difference in latitude: subtract if both are on the same side of the equator;
+add if they are on opposite sides. Longitude differences work the same way
+with east and west.
+
+The parallel of latitude θ is a circle of radius
+    r = R cos θ.
+"""
+
+[[concepts.examples]]
+title = "Radius of a parallel"
+body = """
+Find the radius of the parallel of latitude 60°N. (R = 6400 km, cos 60° = 0.5)
+
+r = 6400 × 0.5 = 3200 km.
+"""
+
+[[concepts.examples]]
+title = "Differences"
+body = """
+Find the difference in latitude between 25°N and 15°S, and the difference in
+longitude between 20°E and 35°E.
+
+1. Opposite sides of the equator: 25° + 15° = 40°.
+2. Same side of Greenwich: 35° - 20° = 15°.
+"""
+
+[[concepts.questions]]
+prompt = "What is the latitude of the equator, in degrees?"
+type = "short_answer"
+answer = "0"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "Which of these is a great circle?"
+type = "multiple_choice"
+options = ["A meridian of longitude", "The parallel of latitude 30°N", "The parallel of latitude 60°S", "The Arctic Circle"]
+answer = "A meridian of longitude"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "What is the difference in latitude between 32°N and 18°S, in degrees?"
+type = "short_answer"
+answer = "50"
+check = "32 + 18"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Taking R = 6400 km and cos 60° = 0.5, what is the radius of the parallel of latitude 60°S, in km? Give the number without commas."
+type = "short_answer"
+answer = "3200"
+check = "6400 * 0.5"
+difficulty = 0.4
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss3_distance_along_meridian"
+name = "Distance along a meridian"
+description = "Find the distance between two places on the same meridian, in kilometres and nautical miles."
+prerequisites = ["sss3_earth_latitude_longitude", "jss3_sector_area_arc"]
+
+[[concepts.lessons]]
+title = "An arc of a great circle"
+body = """
+Two places on the same meridian (same longitude) lie on a great circle of
+radius R. The distance between them along the meridian is an arc:
+
+    distance = (θ/360) × 2πR,
+
+where θ is their difference in latitude.
+
+Nautical miles. One nautical mile (nm) is the length of an arc of a great
+circle that subtends 1 minute (1/60 of a degree) at the centre. So along a
+meridian,
+
+    distance = 60θ nautical miles.
+
+The shortest distance between two points on the earth is along a great circle.
+Places on the same meridian (or on opposite meridians through a pole) are
+joined by a great circle.
+"""
+
+[[concepts.examples]]
+title = "In nautical miles"
+body = """
+P is at (20°N, 10°E) and Q is at (40°S, 10°E). Find the distance PQ along the
+meridian in nautical miles.
+
+1. Difference in latitude: 20° + 40° = 60°.
+2. Distance = 60 × 60 = 3600 nm.
+"""
+
+[[concepts.examples]]
+title = "In kilometres"
+body = """
+Same places, R = 6400 km, π = 22/7. Find PQ in km, to the nearest km.
+
+(60/360) × 2 × (22/7) × 6400 = 6704.76..., so about 6705 km.
+"""
+
+[[concepts.questions]]
+prompt = "Two towns on the same meridian have latitudes 10°N and 35°N. What is the distance between them along the meridian, in nautical miles? Give the number without commas."
+type = "short_answer"
+answer = "1500"
+check = "60 * (35 - 10)"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "A is at (15°S, 8°E) and B is at (30°N, 8°E). Taking R = 6400 km and π = 22/7, find AB along the meridian to the nearest km. Give the number without commas."
+type = "short_answer"
+answer = "5029"
+difficulty = 0.7
+
+[[concepts.questions]]
+prompt = "How many nautical miles along a meridian correspond to a difference in latitude of 1°?"
+type = "short_answer"
+answer = "60"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "A ship sails due north along a meridian for 900 nautical miles, starting from 5°S. What is its new latitude?"
+type = "multiple_choice"
+options = ["10°N", "15°N", "20°S", "10°S"]
+answer = "10°N"
+difficulty = 0.6
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss3_distance_along_parallel"
+name = "Distance along a parallel of latitude"
+description = "Find the distance between two places on the same parallel of latitude."
+prerequisites = ["sss3_distance_along_meridian"]
+
+[[concepts.lessons]]
+title = "An arc of a small circle"
+body = """
+Two places on the same parallel of latitude θ lie on a small circle of radius
+R cos θ. If their difference in longitude is φ, the distance along the
+parallel is
+
+    distance = (φ/360) × 2πR cos θ.
+
+In nautical miles:
+    distance = 60φ cos θ nm.
+
+On the equator, cos 0° = 1, so this is the same as along a great circle.
+
+Note: the distance along a parallel is not the shortest route between the two
+places (except on the equator), because a parallel is not a great circle.
+"""
+
+[[concepts.examples]]
+title = "In nautical miles"
+body = """
+X is at (60°N, 10°W) and Y is at (60°N, 30°E). Find XY along the parallel in
+nautical miles. (cos 60° = 0.5)
+
+1. Difference in longitude: 10° + 30° = 40°.
+2. Distance = 60 × 40 × 0.5 = 1200 nm.
+"""
+
+[[concepts.examples]]
+title = "In kilometres"
+body = """
+Same places, R = 6400 km, π = 22/7. Find XY in km to the nearest km.
+
+(40/360) × 2 × (22/7) × 6400 × 0.5 = 2234.92..., so about 2235 km.
+"""
+
+[[concepts.questions]]
+prompt = "Two places on the equator differ in longitude by 20°. What is the distance between them, in nautical miles? Give the number without commas."
+type = "short_answer"
+answer = "1200"
+check = "60 * 20 * 1"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "P is at (60°S, 25°E) and Q is at (60°S, 35°W). Find PQ along the parallel in nautical miles. (cos 60° = 0.5) Give the number without commas."
+type = "short_answer"
+answer = "1800"
+check = "60 * (25 + 35) * 0.5"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Two towns on latitude 60°N differ in longitude by 90°. Taking R = 6400 km, π = 22/7 and cos 60° = 0.5, find the distance along the parallel to the nearest km. Give the number without commas."
+type = "short_answer"
+answer = "5029"
+difficulty = 0.7
+
+[[concepts.questions]]
+prompt = "True or false: the distance along a parallel of latitude (not the equator) is the shortest distance between two places on it."
+type = "true_false"
+answer = "False"
+difficulty = 0.5
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss3_longitude_time"
+name = "Longitude and time"
+description = "Use the 15° per hour rule to find local time differences between places."
+prerequisites = ["sss3_earth_latitude_longitude"]
+
+[[concepts.lessons]]
+title = "The earth turns 15° an hour"
+body = """
+The earth turns through 360° in 24 hours, so 15° of longitude corresponds to 1
+hour of local (sun) time, and 1° to 4 minutes.
+
+The earth turns from west to east, so places further east see the sun first:
+- going east, local time is ahead (add),
+- going west, local time is behind (subtract).
+
+Steps:
+1. Find the difference in longitude (subtract if on the same side of
+   Greenwich, add if on opposite sides).
+2. Convert to time: divide by 15 for hours (or multiply by 4 for minutes).
+3. Add if the place is further east; subtract if further west.
+
+These are local sun times; official time zones are set by countries and may
+differ.
+"""
+
+[[concepts.examples]]
+title = "East of Greenwich"
+body = """
+It is 12 noon at Greenwich (0°). What is the local time at 45°E?
+
+45 ÷ 15 = 3 hours ahead: 3 p.m.
+"""
+
+[[concepts.examples]]
+title = "Opposite sides"
+body = """
+It is 2 p.m. at A (30°E). What is the local time at B (45°W)?
+
+1. Difference: 30° + 45° = 75°, which is 75 ÷ 15 = 5 hours.
+2. B is west of A, so subtract: 9 a.m.
+"""
+
+[[concepts.questions]]
+prompt = "How many minutes of local time correspond to 1° of longitude?"
+type = "short_answer"
+answer = "4"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "It is 12 noon at Greenwich (0°). What is the local time at 75°W?"
+type = "multiple_choice"
+options = ["7 a.m.", "5 p.m.", "5 a.m.", "7 p.m."]
+answer = "7 a.m."
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "It is 2 p.m. at a town on 30°E. What is the local time at a town on 45°W?"
+type = "multiple_choice"
+options = ["9 a.m.", "7 p.m.", "1 p.m.", "11 a.m."]
+answer = "9 a.m."
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Two places have a local time difference of 2 hours 20 minutes. What is their difference in longitude, in degrees?"
+type = "short_answer"
+answer = "35"
+check = "(2 * 60 + 20) / 4"
+difficulty = 0.6
