@@ -13,6 +13,12 @@ describe("signInHint", () => {
     );
   });
 
+  it("tells the learner the server is missing its Clerk settings", () => {
+    expect(signInHint("clerk", "Sign-in is not configured on this server")).toMatch(
+      /TINSEL_CLERK_ISSUER/,
+    );
+  });
+
   it("otherwise passes the server's reason on", () => {
     expect(signInHint("clerk", "Invalid or expired session")).toBe(
       "Invalid or expired session. Sign out and sign in again.",

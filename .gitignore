@@ -17,6 +17,8 @@ env/
 .env
 .env.*
 !.env.example
+# Public, non-secret defaults for `npm run dev` (Clerk development key).
+!apps/web/.env.development
 
 *.db
 *.sqlite

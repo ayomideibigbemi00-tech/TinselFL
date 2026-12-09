@@ -20,60 +20,54 @@ school approval keeps learning independently; no streaks.
 
 ## Run it locally
 
-From the repository root, start the API in development sign-in mode and load
-the demo curriculum:
+`npm run dev` shows the real sign-in, the same as learners see: sign up with
+first and last name, email and password (with a show-password button), or
+Google; sign in the same way; "Forgot password?" emails a code. It uses Tinsel's
+Clerk development instance, whose public key is in `.env.development`, so there
+is no file to edit.
+
+From the repository root, start the API (first window):
 
 ```powershell
-$env:TINSEL_AUTH_MODE = "development"
-python -m tinsel_edu.seed --institution tinsel_independent --curriculum curricula/nerdc/sss3-mathematics
-python -m uvicorn tinsel_api.main:app --app-dir apps/api --reload
-```
-
-Then, in another terminal:
-
-```powershell
-cd apps/web
-copy .env.example .env.local   # VITE_AUTH_MODE=development
-npm install
-npm run dev
-```
-
-Open http://localhost:5173 and sign in with any name. The dev server proxies
-`/api` to the API on port 8000.
-
-## See the real sign-in locally
-
-Development mode (above) shows a developer-only name box. To see what learners
-see (sign up with first and last name, email and password, or Google; sign in
-the same way; "Forgot password?" sends a code by email), run both apps in Clerk
-mode. In PowerShell, from the repository root:
-
-```powershell
+.\.venv\Scripts\Activate.ps1
 $env:TINSEL_AUTH_MODE = "clerk"
 $env:TINSEL_CLERK_ISSUER = "https://actual-bee-7744.clerk.accounts.dev"
 $env:TINSEL_CLERK_AUTHORIZED_PARTIES = "http://localhost:5173"
 python -m uvicorn tinsel_api.main:app --app-dir apps/api --reload
 ```
 
-and in `apps/web/.env.local` remove `VITE_AUTH_MODE=development` and set:
+Then the web app (second window):
 
-```
-VITE_CLERK_PUBLISHABLE_KEY=pk_test_YWN0dWFsLWJlZS03NzQ0LmNsZXJrLmFjY291bnRzLmRldiQ
+```powershell
+cd apps/web
+npm install
+npm run dev
 ```
 
-Restart `npm run dev`. The key belongs to Tinsel's Clerk development instance and
-is public by design.
+Open http://localhost:5173. The dev server proxies `/api` to the API on port 8000.
+
+If you see an orange "Developer sign-in" strip at the top, an old
+`apps/web/.env.local` still asks for developer mode: delete that file and
+restart `npm run dev`.
+
+### Quick developer sign-in (optional)
+
+For fast local testing without Clerk, put `VITE_AUTH_MODE=development` in
+`apps/web/.env.local` and start the API with `$env:TINSEL_AUTH_MODE = "development"`.
+Every page then shows an orange "Developer sign-in" strip and a name box.
+Never use this on a server anyone else can reach.
 
 ## Sign-in with Clerk
 
-1. Create a Clerk application (free tier) and enable Email and Google.
-   Under **User & authentication › User model**, turn on **First and last
-   name** and make it required, so sign-up asks for names. If a learner has
-   no name, the dashboard asks for one once and Tinsel stores it.
-2. Put its publishable key in `.env.local` as `VITE_CLERK_PUBLISHABLE_KEY` and
-   remove `VITE_AUTH_MODE=development`.
-3. Start the API with `TINSEL_AUTH_MODE=clerk` and `TINSEL_CLERK_ISSUER` set to
-   the instance URL (see the main README).
+The app uses Clerk unless `VITE_AUTH_MODE=development` is set on purpose. If the
+publishable key is missing or malformed it shows "Sign-in isn't set up" instead
+of quietly switching to developer sign-in.
+
+A hosted build (`npm run build`) does not read `.env.development`: set
+`VITE_CLERK_PUBLISHABLE_KEY` in the host's build settings. To use another Clerk
+application, create one (free tier) with Email and Google on and first and last
+name required, put its key in `.env.development.local`, and start the API with
+its instance URL as `TINSEL_CLERK_ISSUER`.
 
 Only the publishable key goes in the web app. Never put Clerk's secret key here.
 
