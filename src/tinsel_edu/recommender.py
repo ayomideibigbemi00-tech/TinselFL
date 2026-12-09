@@ -126,7 +126,8 @@ def recommend_next_concept(
     - Concepts with unmet prerequisites are excluded.
     - Prerequisites must meet PREREQUISITE_MASTERY_THRESHOLD.
     - Unattempted concepts are ordered by total prerequisite count,
-      including indirect prerequisites, then by concept ID.
+      including indirect prerequisites, then by curriculum position
+      (teaching order; 0 means unordered), then by concept ID.
     - Blocked recommendations include diagnostic information.
 
     Without concept records, the original alphabetical ID-only behaviour
@@ -247,6 +248,7 @@ def recommend_next_concept(
         unattempted.sort(
             key=lambda item: (
                 prerequisite_counts.get(item["concept_id"], 0),
+                concept_map[item["concept_id"]].position,
                 item["concept_id"],
             )
         )
@@ -254,9 +256,18 @@ def recommend_next_concept(
     if not attempted:
         recommendation = unattempted[0]
 
-        reason = (
-            "No recorded attempts. Start with this concept to establish a baseline."
-        )
+        if learner_rows:
+            # The learner has history, but every concept they practised is
+            # unavailable now (for example, no unanswered questions are left).
+            reason = (
+                "The concepts you have practised have no new questions right "
+                "now. Start this concept next."
+            )
+
+        else:
+            reason = (
+                "No recorded attempts. Start with this concept to establish a baseline."
+            )
 
     elif unattempted and all(
         item["mastery"] >= STRONG_MASTERY_THRESHOLD for item in attempted

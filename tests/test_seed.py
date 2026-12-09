@@ -14,6 +14,7 @@ from tinsel_edu.repositories import (
     LearningContentRepository,
     QuestionRepository,
     ResponseRepository,
+    TopicRepository,
 )
 from tinsel_edu.seed import (
     build_demo_curriculum,
@@ -166,3 +167,47 @@ def test_command_line_seeds_and_then_refuses(tmp_path, capsys):
         main(arguments)
 
     assert exit_info.value.code == 1
+
+
+def test_seed_keeps_the_curriculum_teaching_order(database):
+    curriculum = build_demo_curriculum()
+    seed_institution(database)
+
+    topics = TopicRepository(database).get_all()
+    concepts = ConceptRepository(database).get_all()
+
+    assert [t.topic_id for t in topics] == [t.topic_id for t in curriculum.topics]
+    assert [c.concept_id for c in concepts] == [
+        c.concept_id for c in curriculum.concepts
+    ]
+    assert [c.position for c in concepts] == list(range(1, len(concepts) + 1))
+
+
+def test_seeded_nerdc_maths_lists_topics_and_concepts_in_teaching_order(
+    database,
+):
+    from pathlib import Path
+
+    from tinsel_edu.curriculum_files import load_curriculum
+
+    root = Path(__file__).resolve().parents[1]
+    loaded = load_curriculum(root / "curricula" / "nerdc" / "jss2-mathematics")
+    seed_institution(database, loaded.curriculum)
+
+    topics = TopicRepository(database).get_by_subject("jss1_mathematics")
+    first_topic = topics[0]
+    concepts = ConceptRepository(database).get_by_topic(first_topic.topic_id)
+    expected = [
+        c.concept_id
+        for c in loaded.curriculum.concepts
+        if c.topic_id == first_topic.topic_id
+    ]
+
+    # JSS1 starts with whole numbers (topic file 01), not alphabetically.
+    assert first_topic.topic_id == loaded.curriculum.topics[0].topic_id
+    assert [c.concept_id for c in concepts] == expected
+    # JSS1 concepts come before JSS2 ones in the whole list.
+    all_ids = [c.concept_id for c in ConceptRepository(database).get_all()]
+    assert all_ids.index("jss1_large_numbers") < all_ids.index(
+        next(i for i in all_ids if i.startswith("jss2_"))
+    )

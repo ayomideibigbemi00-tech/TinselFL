@@ -1,6 +1,7 @@
 """Grade learner answers against registered question answers."""
 
 import re
+from decimal import Decimal, InvalidOperation
 
 from .questions import Question
 from .responses import LearnerResponse
@@ -10,6 +11,58 @@ def normalize_answer(answer: str) -> str:
     """Normalize an answer for consistent comparison."""
 
     return re.sub(r"\s+", " ", answer.strip()).casefold()
+
+
+# A plain number: optional sign, digits (thousands may be grouped in threes
+# with commas or spaces) and an optional decimal part. No fractions, exponents
+# or units.
+_PLAIN_NUMBER = re.compile(r"[-+]?(?:\d{1,3}(?:[, ]\d{3})+|\d+)?(?:\.\d+)?")
+
+
+def _as_number(answer: str) -> Decimal | None:
+    """Read a normalized answer as a plain number, or return None.
+
+    Accepts a leading naira sign, thousands separators (commas or spaces) and
+    a Unicode minus sign, so "₦28,800", "28 800", "28800" and "28800.00" all
+    read as the same number.
+    """
+
+    text = answer.replace("\u2212", "-").removeprefix("₦").strip()
+
+    if not any(character.isdigit() for character in text):
+        return None
+
+    if _PLAIN_NUMBER.fullmatch(text) is None:
+        return None
+
+    try:
+        return Decimal(text.replace(",", "").replace(" ", ""))
+    except InvalidOperation:
+        return None
+
+
+def answers_match(submitted_answer: str, correct_answer: str) -> bool:
+    """Compare two answers after normalization.
+
+    Two plain numbers match when they are equal in value (so "0.50" matches
+    "0.5" and "1,200" matches "1200"). Everything else, including fractions,
+    must match as text: "2/4" does not match "1/2".
+    """
+
+    submitted = normalize_answer(submitted_answer)
+    correct = normalize_answer(correct_answer)
+
+    if submitted == correct:
+        return True
+
+    submitted_number = _as_number(submitted)
+    correct_number = _as_number(correct)
+
+    return (
+        submitted_number is not None
+        and correct_number is not None
+        and submitted_number == correct_number
+    )
 
 
 def grade_response(
@@ -27,9 +80,7 @@ def grade_response(
     if not question.correct_answer.strip():
         raise ValueError("Cannot grade a question without a correct answer")
 
-    is_correct = normalize_answer(submitted_answer) == normalize_answer(
-        question.correct_answer
-    )
+    is_correct = answers_match(submitted_answer, question.correct_answer)
 
     return LearnerResponse(
         response_id=response_id,

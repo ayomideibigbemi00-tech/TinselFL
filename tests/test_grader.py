@@ -2,7 +2,7 @@
 
 import pytest
 
-from tinsel_edu.grader import grade_response, normalize_answer
+from tinsel_edu.grader import answers_match, grade_response, normalize_answer
 from tinsel_edu.questions import Question
 
 
@@ -185,3 +185,62 @@ def test_grader_rejects_question_without_correct_answer():
             submitted_answer="A biological community",
             timestamp=1009,
         )
+
+
+@pytest.mark.parametrize(
+    ("submitted", "correct"),
+    [
+        ("28800", "28800"),
+        ("28,800", "28800"),
+        ("₦28,800", "28800"),
+        ("₦ 28800", "28800"),
+        ("28 800", "28,800"),
+        ("400000000", "400,000,000"),
+        ("0.50", "0.5"),
+        (".5", "0.5"),
+        ("120.470", "120.47"),
+        ("12.0", "12"),
+        ("−5", "-5"),
+        ("+7", "7"),
+        (" 31 ", "31"),
+    ],
+)
+def test_equal_numbers_in_different_forms_match(submitted, correct):
+    assert answers_match(submitted, correct)
+
+
+@pytest.mark.parametrize(
+    ("submitted", "correct"),
+    [
+        ("2/4", "1/2"),
+        ("0.5", "1/2"),
+        ("120.5", "120.47"),
+        ("28,80", "2880"),
+        ("1e3", "1000"),
+        ("31 cm", "31"),
+        ("1 5", "15"),
+        ("2 80", "280"),
+        ("x = 31", "31"),
+        ("10 2/3", "32/3"),
+        ("", "0"),
+        ("₦", "0"),
+    ],
+)
+def test_different_values_or_forms_do_not_match(submitted, correct):
+    assert not answers_match(submitted, correct)
+
+
+def test_numeric_short_answer_with_thousands_commas_is_graded_correct():
+    question = Question(
+        question_id="q_money",
+        concept_id="maths.interest",
+        prompt="How much interest, in naira?",
+        difficulty=0.4,
+        question_type="short_answer",
+        correct_answer="28800",
+    )
+
+    response = grade_response(question, "r1", "student_001", "₦28,800", 1761000000)
+
+    assert response.is_correct
+    assert response.submitted_answer == "₦28,800"

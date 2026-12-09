@@ -8,6 +8,15 @@ import { NamePrompt } from "../components/NamePrompt";
 import { firstName, learnerName } from "../lib/name";
 import { INDEPENDENT, useLearner } from "../session/learner";
 
+// Gaps first, then concepts in progress, then mastered ones. Array.sort is
+// stable, so each group keeps the curriculum order from the API.
+const BAND_ORDER: Record<ConceptMastery["band"], number> = {
+  needs_work: 0,
+  developing: 1,
+  mastered: 2,
+  not_started: 3,
+};
+
 function greeting(now = new Date()): string {
   const hour = now.getHours();
   return hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
@@ -55,6 +64,11 @@ export function DashboardPage() {
   const inSchool = me.memberships.some(
     (item) => item.institution_id !== INDEPENDENT && item.status === "active",
   );
+  // With a full curriculum (hundreds of concepts) the dashboard shows only the
+  // concepts the learner has started, gaps first; Learn lists everything.
+  const started = (concepts ?? [])
+    .filter((item) => item.band !== "not_started")
+    .sort((a, b) => BAND_ORDER[a.band] - BAND_ORDER[b.band]);
   const recommended = concepts?.find(
     (item) => item.concept_id === recommendation?.recommended_concept,
   );
@@ -153,9 +167,14 @@ export function DashboardPage() {
           <p className="muted">
             No curriculum yet. Concepts appear here once a curriculum is loaded.
           </p>
+        ) : started.length === 0 ? (
+          <p className="muted">
+            You haven't started any concepts yet. Begin with the recommendation
+            above, or <Link to="/learn">choose any concept</Link>.
+          </p>
         ) : (
           <ul className="concept-grid">
-            {concepts.map((concept) => (
+            {started.map((concept) => (
               <li key={concept.concept_id}>
                 <Link
                   className="concept-tile"
