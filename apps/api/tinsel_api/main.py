@@ -10,7 +10,9 @@ from typing import Annotated, Literal
 from fastapi import Depends, FastAPI, HTTPException, Path, Query
 
 from tinsel_api.dependencies import (
-    get_repositories,
+    CurrentAccount,
+    CurrentContext,
+    get_directory,
     get_request_assessment_service,
     get_request_learning_service,
     get_request_repositories,
@@ -22,7 +24,14 @@ from tinsel_api.schemas import (
     ConceptResponse,
     ContentCompletionResponse,
     HealthResponse,
+    InstitutionResponse,
+    InviteCodeRedemption,
+    InviteCodeRequest,
+    InviteCodeResponse,
+    JoinDecision,
     LearningContentResponse,
+    MembershipResponse,
+    MeResponse,
     NextActivityResponse,
     NextQuestionResponse,
     PerformanceTrendResponse,
@@ -30,6 +39,7 @@ from tinsel_api.schemas import (
     PublicQuestion,
     ReadinessResponse,
     RecommendationResponse,
+    SchoolApplication,
     SubjectResponse,
     TopicResponse,
 )
@@ -37,6 +47,7 @@ from tinsel_edu.assessment_service import (
     AssessmentService,
     QuestionAlreadyAnsweredError,
 )
+from tinsel_edu.directory import ACTIVE, SCHOOL, DirectoryError
 from tinsel_edu.learning_service import LearningService
 from tinsel_edu.recommender import NoEligibleConceptError
 
@@ -58,6 +69,36 @@ def _validate_path_identifier(value: str, field_name: str) -> None:
             status_code=422,
             detail=f"{field_name} cannot be empty",
         )
+
+
+def _require_self(learner_id: str, context) -> None:
+    """Learners may only read and write their own learning record.
+
+    Teacher and school admin views of other learners come with the portal.
+    """
+
+    _validate_path_identifier(learner_id, "learner_id")
+
+    if learner_id != context.account.account_id:
+        raise HTTPException(
+            status_code=403,
+            detail="You can only access your own learning record",
+        )
+
+
+def _directory_call(action):
+    """Run a directory action and translate its errors to HTTP responses."""
+
+    try:
+        return action()
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail="Not found") from exc
+    except DirectoryError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 
 def _get_recommendation(
@@ -99,9 +140,9 @@ def _get_recommendation(
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Initialize the configured institution database."""
+    """Initialize the platform directory and Tinsel Independent."""
 
-    get_repositories()
+    get_directory()
     yield
 
 
@@ -126,18 +167,18 @@ def create_app() -> FastAPI:
 
     @application.get("/ready", response_model=ReadinessResponse)
     def readiness():
-        """Check whether the configured institution database is reachable."""
+        """Check whether the platform directory is reachable."""
 
         try:
-            database = get_repositories()["database"]
+            directory = get_directory()
 
-            with closing(database.connect()) as connection:
+            with closing(directory.connect()) as connection:
                 connection.execute("SELECT 1").fetchone()
 
         except (OSError, sqlite3.Error, ValueError) as exc:
             raise HTTPException(
                 status_code=503,
-                detail="The configured database is unavailable",
+                detail="The platform directory is unavailable",
             ) from exc
 
         return {
@@ -224,11 +265,12 @@ def create_app() -> FastAPI:
     )
     def get_learner_progress(
         learner_id: LearnerId,
+        context: CurrentContext,
         assessment: Assessment,
     ):
         """Return a learner's progress report."""
 
-        _validate_path_identifier(learner_id, "learner_id")
+        _require_self(learner_id, context)
         return assessment.get_progress(learner_id)
 
     @application.get(
@@ -237,11 +279,12 @@ def create_app() -> FastAPI:
     )
     def get_learner_performance_trend(
         learner_id: LearnerId,
+        context: CurrentContext,
         assessment: Assessment,
     ):
         """Return the learner's recent performance trend."""
 
-        _validate_path_identifier(learner_id, "learner_id")
+        _require_self(learner_id, context)
         return assessment.get_performance_trend(learner_id)
 
     @application.get(
@@ -250,12 +293,13 @@ def create_app() -> FastAPI:
     )
     def get_learner_recommendations(
         learner_id: LearnerId,
+        context: CurrentContext,
         repositories: Repositories,
         assessment: Assessment,
     ):
         """Return the learner's next recommended concept."""
 
-        _validate_path_identifier(learner_id, "learner_id")
+        _require_self(learner_id, context)
 
         return _get_recommendation(
             learner_id=learner_id,
@@ -269,12 +313,13 @@ def create_app() -> FastAPI:
     )
     def get_next_question(
         learner_id: LearnerId,
+        context: CurrentContext,
         repositories: Repositories,
         assessment: Assessment,
     ):
         """Select the next question using the learner's recommendation."""
 
-        _validate_path_identifier(learner_id, "learner_id")
+        _require_self(learner_id, context)
 
         recommendation = _get_recommendation(
             learner_id=learner_id,
@@ -320,6 +365,7 @@ def create_app() -> FastAPI:
     )
     def get_next_activity(
         learner_id: LearnerId,
+        context: CurrentContext,
         learning: Learning,
         path: Literal["lessons_first", "evaluation_first"] = "lessons_first",
         concept_id: Annotated[
@@ -334,7 +380,7 @@ def create_app() -> FastAPI:
         with a warning.
         """
 
-        _validate_path_identifier(learner_id, "learner_id")
+        _require_self(learner_id, context)
 
         if concept_id is not None:
             _validate_path_identifier(concept_id, "concept_id")
@@ -391,12 +437,13 @@ def create_app() -> FastAPI:
     )
     def complete_content(
         learner_id: LearnerId,
+        context: CurrentContext,
         content_id: ResourceId,
         learning: Learning,
     ):
         """Record that the learner finished a lesson or worked example."""
 
-        _validate_path_identifier(learner_id, "learner_id")
+        _require_self(learner_id, context)
         _validate_path_identifier(content_id, "content_id")
 
         try:
@@ -421,12 +468,13 @@ def create_app() -> FastAPI:
     )
     def submit_learner_answer(
         learner_id: LearnerId,
+        context: CurrentContext,
         submission: AnswerSubmission,
         assessment: Assessment,
     ):
         """Grade and persist a learner's answer."""
 
-        _validate_path_identifier(learner_id, "learner_id")
+        _require_self(learner_id, context)
 
         try:
             response = assessment.submit_answer(
@@ -464,6 +512,173 @@ def create_app() -> FastAPI:
             is_correct=response.is_correct,
             timestamp=response.timestamp,
         )
+
+    # Accounts, schools and memberships
+
+    @application.get("/api/v1/me", response_model=MeResponse)
+    def get_me(account: CurrentAccount):
+        """Return the signed-in account and all of its memberships."""
+
+        memberships = get_directory().memberships(account.account_id)
+
+        return MeResponse(
+            account={
+                "account_id": account.account_id,
+                "display_name": account.display_name,
+                "email": account.email,
+                "is_platform_admin": account.is_platform_admin,
+            },
+            memberships=[vars_safe(item) for item in memberships],
+        )
+
+    @application.get("/api/v1/schools", response_model=list[InstitutionResponse])
+    def list_schools(account: CurrentAccount):
+        """List onboarded (active) schools a learner can ask to join."""
+
+        return [
+            vars_safe(item)
+            for item in get_directory().list_institutions(status=ACTIVE)
+            if item.kind == SCHOOL
+        ]
+
+    @application.post(
+        "/api/v1/schools/apply",
+        response_model=InstitutionResponse,
+        status_code=201,
+    )
+    def apply_for_school(application_form: SchoolApplication, account: CurrentAccount):
+        """Ask Tinsel to onboard a school. A Tinsel admin approves it."""
+
+        institution = _directory_call(
+            lambda: get_directory().apply_for_school(
+                account_id=account.account_id,
+                institution_id=application_form.institution_id,
+                name=application_form.name,
+            )
+        )
+
+        return vars_safe(institution)
+
+    @application.post(
+        "/api/v1/schools/{institution_id}/approve",
+        response_model=InstitutionResponse,
+    )
+    def approve_school(institution_id: ResourceId, account: CurrentAccount):
+        """Activate a pending school and its applicant (Tinsel admins only)."""
+
+        institution = _directory_call(
+            lambda: get_directory().approve_school(
+                institution_id,
+                approved_by=account.account_id,
+            )
+        )
+
+        return vars_safe(institution)
+
+    @application.post(
+        "/api/v1/schools/{institution_id}/join-requests",
+        response_model=MembershipResponse,
+        status_code=201,
+    )
+    def request_to_join(institution_id: ResourceId, account: CurrentAccount):
+        """Ask to join an onboarded school as a student.
+
+        Until a teacher or school admin approves, the learner keeps learning
+        in Tinsel Independent.
+        """
+
+        membership = _directory_call(
+            lambda: get_directory().request_to_join(
+                account.account_id,
+                institution_id,
+            )
+        )
+
+        return vars_safe(membership)
+
+    @application.get(
+        "/api/v1/schools/{institution_id}/join-requests",
+        response_model=list[MembershipResponse],
+    )
+    def list_join_requests(institution_id: ResourceId, account: CurrentAccount):
+        """List pending requests (teachers, school admins and Tinsel admins)."""
+
+        directory = get_directory()
+
+        if not _directory_call(
+            lambda: directory.can_manage(account.account_id, institution_id)
+        ):
+            raise HTTPException(
+                status_code=403,
+                detail="Not allowed to view requests for this school",
+            )
+
+        return [vars_safe(item) for item in directory.pending_requests(institution_id)]
+
+    @application.post(
+        "/api/v1/schools/{institution_id}/join-requests/{membership_id}",
+        response_model=MembershipResponse,
+    )
+    def decide_join_request(
+        institution_id: ResourceId,
+        membership_id: ResourceId,
+        decision: JoinDecision,
+        account: CurrentAccount,
+    ):
+        """Approve or reject a pending join request."""
+
+        directory = get_directory()
+        membership = _directory_call(lambda: directory.get_membership(membership_id))
+
+        if membership.institution_id != institution_id:
+            raise HTTPException(status_code=404, detail="Not found")
+
+        decided = _directory_call(
+            lambda: directory.decide_request(
+                membership_id,
+                approve=decision.approve,
+                decided_by=account.account_id,
+            )
+        )
+
+        return vars_safe(decided)
+
+    @application.post(
+        "/api/v1/invite-codes",
+        response_model=InviteCodeResponse,
+        status_code=201,
+    )
+    def create_invite_code(request: InviteCodeRequest, context: CurrentContext):
+        """Issue an invite code for the school the caller is acting for."""
+
+        invite = _directory_call(
+            lambda: get_directory().create_invite_code(
+                institution_id=context.institution_id,
+                role=request.role,
+                created_by=context.account.account_id,
+                valid_days=request.valid_days,
+                max_uses=request.max_uses,
+            )
+        )
+
+        return vars_safe(invite)
+
+    @application.post(
+        "/api/v1/me/invite-codes/redeem",
+        response_model=MembershipResponse,
+        status_code=201,
+    )
+    def redeem_invite_code(redemption: InviteCodeRedemption, account: CurrentAccount):
+        """Join a school with an invite code from a teacher or school admin."""
+
+        membership = _directory_call(
+            lambda: get_directory().redeem_invite_code(
+                account.account_id,
+                redemption.code,
+            )
+        )
+
+        return vars_safe(membership)
 
     return application
 

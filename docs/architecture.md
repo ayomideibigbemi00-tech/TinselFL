@@ -69,29 +69,59 @@ The FastAPI application currently provides:
 Request and response schemas are defined separately in `schemas.py`. Public question
 responses are constructed explicitly and never include the stored correct answer.
 
-The institution is currently selected from the server-side
-`TINSEL_INSTITUTION_ID` environment variable. The API does not accept a tenant ID
-from the request body or URL.
+The institution is resolved per request from the signed-in caller's active
+membership (section 3). The API never trusts an institution ID on its own.
 
-## 3. Institution isolation and current security boundary
+## 3. Accounts, sign-in and institution isolation
 
-Each institution's records live in a separate database file. Repositories and
-assessment services for a request are constructed against the database selected by
-the server-side institution dependency. Assessment services reject repositories
-that point to different database files or a mismatched institution identifier.
+Each institution's records live in a separate database file. Who a caller is and
+which institutions they belong to live in a separate central directory.
 
-This provides a development foundation for institution data separation. It is not
-yet a complete multi-tenant identity or authorisation system:
+**Identity (Clerk, hosted).** Clerk runs sign-up, login, password resets and
+email verification on its free tier. The API verifies Clerk session tokens
+itself (RS256 against the instance's JWKS, checking `exp`, `nbf`, `iss`, and
+`azp` when configured), so it stores no passwords and calls Clerk on no request.
+`TINSEL_AUTH_MODE=development` swaps in a header-named user for local work and
+tests. Without `TINSEL_CLERK_ISSUER`, clerk mode refuses every request.
 
-- One configured institution is selected per running API process.
-- Learners are not authenticated.
-- The API does not yet prove that a caller owns or is authorised to access a
-  requested `learner_id`.
-- Institution membership and authenticated tenant resolution are future work.
+**Directory (`src/tinsel_edu/directory.py`, `data/directory.db`).**
 
-The API must not be exposed publicly or used with real learner data until
-authentication, institution membership checks, learner-level authorisation, and
-their isolation tests are implemented.
+| Table | Holds |
+|---|---|
+| `institutions` | schools (`pending`, `active`, `suspended`) and the built-in `tinsel_independent` |
+| `accounts` | one per login-provider user, plus the Tinsel admin flag |
+| `memberships` | account, institution, role (`student`, `teacher`, `school_admin`), status (`pending`, `active`, `rejected`) |
+| `invite_codes` | school codes for students or teachers, with expiry and use limits |
+
+No learning data is stored in the directory.
+
+**Request flow.** Verify the caller, find or create their account, then take the
+institution from `X-Tinsel-Institution` (default Tinsel Independent) only if
+the caller holds an active membership in that active institution; otherwise 403.
+Learner routes also require `learner_id` to be the caller's own account ID.
+
+**Defaults chosen for the prototype** (each can be changed):
+
+- Every new account gets an active student membership in Tinsel Independent and
+  can start learning immediately.
+- Schools are onboarded first: a school applies, a Tinsel admin approves, and the
+  applicant becomes its school admin.
+- Joining a school: invite codes are the main route (teachers issue student
+  codes, school admins issue student or teacher codes); a join request that a
+  teacher or school admin approves is the fallback.
+- While a request is pending, the learner keeps learning in Tinsel Independent.
+- Progress is kept per institution. Independent progress is not copied into a
+  school when a learner joins.
+- Tinsel admins are flagged with a script (`Directory.make_platform_admin`); there
+  is no admin screen yet.
+
+**Not done yet.** Teacher and school admin views of other learners' records;
+account deletion and data export; audit logs; rate limiting; directory migrations.
+
+**Age and consent (placeholder).** The prototype assumes Nigeria. Rules for
+minors (minimum age, parental consent under the Nigeria Data Protection Act 2023,
+and what a school may consent to on a parent's behalf) are not implemented and
+need legal review before real learners under 18 sign up.
 
 ## 4. Current API routes
 

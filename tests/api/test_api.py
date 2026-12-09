@@ -10,79 +10,71 @@ from tinsel_edu.questions import Question
 
 
 @pytest.fixture
-def learner_api(monkeypatch, tmp_path):
-    """Create an API client with a populated institution database."""
+def learner_api(sign_in):
+    """Create a signed-in API client with a populated institution database."""
 
-    from tinsel_api import dependencies
+    signed_in = sign_in("learner_api_test", "student_1")
 
-    monkeypatch.setenv("TINSEL_INSTITUTION_ID", "learner_api_test")
-    monkeypatch.chdir(tmp_path)
-    dependencies.get_database.cache_clear()
+    repositories = signed_in.repositories
 
-    try:
-        repositories = dependencies.get_repositories()
-
-        repositories["fields"].add(
-            AcademicField(
-                field_id="science",
-                name="Science",
-            )
+    repositories["fields"].add(
+        AcademicField(
+            field_id="science",
+            name="Science",
         )
+    )
 
-        repositories["subjects"].add(
-            Subject(
-                subject_id="biology",
-                name="Biology",
-                field_id="science",
-            )
+    repositories["subjects"].add(
+        Subject(
+            subject_id="biology",
+            name="Biology",
+            field_id="science",
         )
+    )
 
-        repositories["topics"].add(
-            Topic(
-                topic_id="cells",
-                name="Cells",
-                subject_id="biology",
-            )
+    repositories["topics"].add(
+        Topic(
+            topic_id="cells",
+            name="Cells",
+            subject_id="biology",
         )
+    )
 
-        repositories["concepts"].add(
-            Concept(
-                concept_id="cell_structure",
-                name="Cell Structure",
-                subject_id="biology",
-                topic_id="cells",
-            )
+    repositories["concepts"].add(
+        Concept(
+            concept_id="cell_structure",
+            name="Cell Structure",
+            subject_id="biology",
+            topic_id="cells",
         )
+    )
 
-        repositories["questions"].add(
-            Question(
-                question_id="cell_question_1",
-                concept_id="cell_structure",
-                prompt="Which organelle contains genetic material?",
-                difficulty=0.3,
-                question_type="multiple_choice",
-                options=("Nucleus", "Ribosome", "Cell membrane"),
-                correct_answer="Nucleus",
-            )
+    repositories["questions"].add(
+        Question(
+            question_id="cell_question_1",
+            concept_id="cell_structure",
+            prompt="Which organelle contains genetic material?",
+            difficulty=0.3,
+            question_type="multiple_choice",
+            options=("Nucleus", "Ribosome", "Cell membrane"),
+            correct_answer="Nucleus",
         )
+    )
 
-        repositories["questions"].add(
-            Question(
-                question_id="cell_question_2",
-                concept_id="cell_structure",
-                prompt="Which organelle produces energy?",
-                difficulty=0.6,
-                question_type="multiple_choice",
-                options=("Mitochondrion", "Vacuole", "Cell wall"),
-                correct_answer="Mitochondrion",
-            )
+    repositories["questions"].add(
+        Question(
+            question_id="cell_question_2",
+            concept_id="cell_structure",
+            prompt="Which organelle produces energy?",
+            difficulty=0.6,
+            question_type="multiple_choice",
+            options=("Mitochondrion", "Vacuole", "Cell wall"),
+            correct_answer="Mitochondrion",
         )
+    )
 
-        with TestClient(create_app()) as client:
-            yield client, repositories
-
-    finally:
-        dependencies.get_database.cache_clear()
+    with TestClient(create_app(), headers=signed_in.headers) as client:
+        yield client, repositories
 
 
 def test_health_endpoint():
@@ -97,119 +89,78 @@ def test_health_endpoint():
     }
 
 
-def test_fields_endpoint(monkeypatch, tmp_path):
-    from tinsel_api import dependencies
+def test_fields_endpoint(sign_in):
+    signed_in = sign_in("api_test", "student_1")
+    client = TestClient(create_app(), headers=signed_in.headers)
 
-    monkeypatch.setenv("TINSEL_INSTITUTION_ID", "api_test")
-    monkeypatch.chdir(tmp_path)
-    dependencies.get_database.cache_clear()
+    response = client.get("/api/v1/fields")
 
-    try:
-        client = TestClient(create_app())
-
-        response = client.get("/api/v1/fields")
-
-        assert response.status_code == 200
-        assert response.json() == []
-    finally:
-        dependencies.get_database.cache_clear()
+    assert response.status_code == 200
+    assert response.json() == []
 
 
-def test_missing_subject_returns_404(monkeypatch, tmp_path):
-    from tinsel_api import dependencies
+def test_missing_subject_returns_404(sign_in):
+    signed_in = sign_in("api_test", "student_1")
+    client = TestClient(create_app(), headers=signed_in.headers)
 
-    monkeypatch.setenv("TINSEL_INSTITUTION_ID", "api_test")
-    monkeypatch.chdir(tmp_path)
-    dependencies.get_database.cache_clear()
+    response = client.get("/api/v1/subjects/missing/topics")
 
-    try:
-        client = TestClient(create_app())
-
-        response = client.get("/api/v1/subjects/missing/topics")
-
-        assert response.status_code == 404
-        assert response.json()["detail"] == "Subject not found"
-    finally:
-        dependencies.get_database.cache_clear()
+    assert response.status_code == 404
+    assert response.json()["detail"] == "Subject not found"
 
 
-def test_api_isolates_data_between_institutions(tmp_path, monkeypatch):
-    from tinsel_api import dependencies
+def test_api_isolates_data_between_institutions(sign_in):
+    school_a = sign_in("school_a", "student_1")
+    school_b = sign_in("school_b", "student_1")
 
-    dependencies.get_database.cache_clear()
-    monkeypatch.chdir(tmp_path)
-
-    try:
-        monkeypatch.setenv("TINSEL_INSTITUTION_ID", "school_a")
-
-        school_a_database = dependencies.get_repositories()["database"]
-
-        with school_a_database.connect() as connection:
-            connection.execute(
-                """
-                INSERT INTO academic_fields (field_id, name)
-                VALUES (?, ?)
-                """,
-                ("science", "Science"),
-            )
-
-        with TestClient(create_app()) as client:
-            school_a_response = client.get("/api/v1/fields")
-
-            assert school_a_response.status_code == 200
-            assert len(school_a_response.json()) == 1
-            assert school_a_response.json()[0]["field_id"] == "science"
-
-            monkeypatch.setenv("TINSEL_INSTITUTION_ID", "school_b")
-
-            school_b_response = client.get("/api/v1/fields")
-
-            assert school_b_response.status_code == 200
-            assert school_b_response.json() == []
-
-    finally:
-        dependencies.get_database.cache_clear()
-
-
-def test_request_repositories_use_resolved_institution(tmp_path, monkeypatch):
-    from tinsel_api import dependencies
-
-    monkeypatch.chdir(tmp_path)
-    monkeypatch.setenv("TINSEL_INSTITUTION_ID", "school_b")
-    dependencies.get_database.cache_clear()
-
-    try:
-        repositories = dependencies.get_request_repositories("school_a")
-
-        assert repositories["database"].database_path.name == "school_a.db"
-
-    finally:
-        dependencies.get_database.cache_clear()
-
-
-def test_assessment_service_uses_institution_scoped_repositories(
-    tmp_path,
-    monkeypatch,
-):
-    from tinsel_api import dependencies
-
-    monkeypatch.chdir(tmp_path)
-    monkeypatch.setenv("TINSEL_INSTITUTION_ID", "school_a")
-    dependencies.get_database.cache_clear()
-
-    try:
-        repositories = dependencies.get_repositories()
-        service = dependencies.create_assessment_service(repositories)
-
-        assert service.school_id == "school_a"
-        assert (
-            service.questions.database.database_path
-            == service.responses.database.database_path
-            == service.interactions.database.database_path
+    with school_a.repositories["database"].connect() as connection:
+        connection.execute(
+            """
+            INSERT INTO academic_fields (field_id, name)
+            VALUES (?, ?)
+            """,
+            ("science", "Science"),
         )
 
-    finally:
-        dependencies.get_database.cache_clear()
+    with TestClient(create_app()) as client:
+        school_a_response = client.get("/api/v1/fields", headers=school_a.headers)
+
+        assert school_a_response.status_code == 200
+        assert len(school_a_response.json()) == 1
+        assert school_a_response.json()[0]["field_id"] == "science"
+
+        school_b_response = client.get("/api/v1/fields", headers=school_b.headers)
+
+        assert school_b_response.status_code == 200
+        assert school_b_response.json() == []
+
+
+def test_request_repositories_use_resolved_institution(sign_in):
+    from tinsel_api import dependencies
+
+    signed_in = sign_in("school_a", "student_1")
+    account = dependencies.get_directory().get_account("student_1")
+    context = dependencies.get_request_context(account, "school_a")
+
+    repositories = dependencies.get_request_repositories(context)
+
+    assert context.institution_id == "school_a"
+    assert repositories["database"].database_path.name == "school_a.db"
+    assert signed_in.repositories["database"].database_path.name == "school_a.db"
+
+
+def test_assessment_service_uses_institution_scoped_repositories(sign_in):
+    from tinsel_api import dependencies
+
+    repositories = sign_in("school_a", "student_1").repositories
+    service = dependencies.create_assessment_service(repositories)
+
+    assert service.school_id == "school_a"
+    assert (
+        service.questions.database.database_path
+        == service.responses.database.database_path
+        == service.interactions.database.database_path
+    )
 
 
 def test_learner_progress_endpoint(learner_api):
@@ -481,41 +432,33 @@ def test_next_question_returns_conflict_when_question_bank_is_exhausted(
     assert response.json()["detail"] == "No concepts have available questions"
 
 
-def test_readiness_endpoint_reports_database_available(monkeypatch, tmp_path):
+def test_readiness_endpoint_reports_database_available(api_environment):
+    client = TestClient(create_app())
+    response = client.get("/ready")
+
+    assert response.status_code == 200
+    assert response.json() == {
+        "status": "ready",
+        "service": "tinsel-api",
+    }
+
+
+def test_readiness_endpoint_reports_directory_unavailable(
+    api_environment,
+    monkeypatch,
+):
     from tinsel_api import dependencies
 
-    monkeypatch.setenv("TINSEL_INSTITUTION_ID", "readiness_test")
-    monkeypatch.chdir(tmp_path)
-    dependencies.get_database.cache_clear()
+    client = TestClient(create_app())
 
-    try:
-        client = TestClient(create_app())
-        response = client.get("/ready")
+    def unavailable():
+        raise OSError("disk gone")
 
-        assert response.status_code == 200
-        assert response.json() == {
-            "status": "ready",
-            "service": "tinsel-api",
-        }
-    finally:
-        dependencies.get_database.cache_clear()
+    monkeypatch.setattr(dependencies.get_directory(), "connect", unavailable)
+    response = client.get("/ready")
 
-
-def test_readiness_endpoint_reports_database_unavailable(monkeypatch, tmp_path):
-    from tinsel_api import dependencies
-
-    monkeypatch.setenv("TINSEL_INSTITUTION_ID", "../invalid")
-    monkeypatch.chdir(tmp_path)
-    dependencies.get_database.cache_clear()
-
-    try:
-        client = TestClient(create_app())
-        response = client.get("/ready")
-
-        assert response.status_code == 503
-        assert response.json()["detail"] == ("The configured database is unavailable")
-    finally:
-        dependencies.get_database.cache_clear()
+    assert response.status_code == 503
+    assert response.json()["detail"] == "The platform directory is unavailable"
 
 
 def test_whitespace_only_learner_id_returns_422(learner_api):

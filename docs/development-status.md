@@ -36,26 +36,25 @@ question responses.
 
 ## Current boundaries
 
-- One institution is selected per API process through
-  `TINSEL_INSTITUTION_ID`.
+- Sign-in through Clerk (or development mode), with the institution resolved
+  from the caller's active membership in the central directory.
 - Institution data is stored in separate SQLite database files.
-- The API does not yet authenticate learners or enforce learner-level access
-  permissions.
+- Learners can only access their own record; teacher and admin views of other
+  learners are not built.
+- Age and parental-consent rules for minors are a placeholder only.
 - The student-facing web application does not exist yet.
 - Curriculum upload/ingestion is not implemented.
 - Federated-learning clients, coordinator, aggregation, and privacy evaluation
   are future work.
 - Versioned database migrations have not yet been introduced.
 
-Do not expose the current API publicly or use real learner data until identity,
-institution membership, learner-level authorisation, and the associated isolation
-tests are implemented.
+Do not use real learner data until consent rules, account deletion and audit
+logging are in place.
 
 ## Next development sequence
 
-1. Design and implement authenticated institution membership and learner-level
-   authorisation without trusting client-supplied institution identifiers.
-2. Expand institution-isolation tests around the authenticated request context.
+1. Done: accounts, sign-in (Clerk), memberships and institution isolation tests.
+2. Frontend-ready API: CORS, curriculum tree, mastery map, migrations.
 3. Build the blue-and-white Tinsel student experience and connect it to the API.
 4. Implement curriculum ingestion and generation of structured learning content
    and assessments.

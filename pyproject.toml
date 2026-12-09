@@ -19,6 +19,7 @@ dev = [
 api = [
     "fastapi>=0.115",
     "uvicorn[standard]>=0.30",
+    "pyjwt[crypto]>=2.8",
 ]
 
 [tool.setuptools.packages.find]
