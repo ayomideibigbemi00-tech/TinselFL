@@ -1,0 +1,304 @@
+[topic]
+id = "sss1_trigonometry"
+name = "Trigonometry"
+subject = "sss1_mathematics"
+description = "Exact values for special angles, trigonometric ratios from 0° to 360°, their graphs, and bearings solved with trigonometry."
+alignment = "SS1 · Trigonometry · Trigonometric ratios, special angles, angles 0°–360°, graphs of sine and cosine; bearings"
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss1_special_angles"
+name = "Exact ratios for 30°, 45° and 60°"
+description = "Find exact sine, cosine and tangent values of 30°, 45° and 60° from special triangles."
+prerequisites = ["jss3_trig_sides_angles", "jss2_pythagoras"]
+
+[[concepts.lessons]]
+title = "Two triangles to remember"
+body = """
+Some angles have exact trigonometric ratios, worked out from two triangles.
+
+Half-square: a right-angled isosceles triangle with shorter sides 1 and 1. Its
+hypotenuse is √2 and both acute angles are 45°.
+    sin 45° = 1/√2 = √2/2,  cos 45° = 1/√2 = √2/2,  tan 45° = 1
+
+Half-equilateral: cut an equilateral triangle of side 2 in half. The halves
+have sides 1, √3 and 2, with angles 30°, 60° and 90°.
+    sin 30° = 1/2,   cos 30° = √3/2,  tan 30° = 1/√3 = √3/3
+    sin 60° = √3/2,  cos 60° = 1/2,   tan 60° = √3
+
+Also: sin 0° = 0, cos 0° = 1, sin 90° = 1, cos 90° = 0, tan 0° = 0, and tan 90°
+is not defined.
+
+Notice that sin 30° = cos 60° and sin 60° = cos 30°: in general
+sin θ = cos(90° - θ).
+"""
+
+[[concepts.examples]]
+title = "Evaluating an expression"
+body = """
+Find the exact value of sin 30° + cos 60°.
+
+sin 30° = 1/2 and cos 60° = 1/2, so the sum is 1.
+"""
+
+[[concepts.examples]]
+title = "Finding a side exactly"
+body = """
+A ladder 8 m long leans against a wall at 60° to the ground. How high up the
+wall does it reach?
+
+height = 8 sin 60° = 8 × √3/2 = 4√3 m (about 6.93 m).
+"""
+
+[[concepts.questions]]
+prompt = "What is the exact value of cos 60°? Give your answer as a fraction."
+type = "short_answer"
+answer = "1/2"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "What is the exact value of tan 60°?"
+type = "multiple_choice"
+options = ["√3", "1/√3", "√3/2", "1"]
+answer = "√3"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "What is the exact value of 2 sin 30° × tan 45°?"
+type = "short_answer"
+answer = "1"
+check = "2 * (1 / 2) * 1"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "A kite string 20 m long makes an angle of 30° with the level ground. How high is the kite, in m?"
+type = "short_answer"
+answer = "10"
+check = "20 * (1 / 2)"
+difficulty = 0.5
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss1_trig_0_to_360"
+name = "Trigonometric ratios of angles from 0° to 360°"
+description = "Use the four quadrants to find the sign and value of sine, cosine and tangent of any angle from 0° to 360°."
+prerequisites = ["sss1_special_angles", "jss2_cartesian_plane"]
+
+[[concepts.lessons]]
+title = "The four quadrants"
+body = """
+Picture a point P on a circle of radius 1, centre O, with OP making angle θ
+with the positive x-axis (measured anticlockwise). Then
+    cos θ = x-coordinate of P,   sin θ = y-coordinate of P,   tan θ = y/x.
+
+So the signs depend on the quadrant:
+- 0° to 90° (first): all ratios positive.
+- 90° to 180° (second): only sine positive.
+- 180° to 270° (third): only tangent positive.
+- 270° to 360° (fourth): only cosine positive.
+A memory aid, going anticlockwise from the first quadrant: All, Sine, Tan, Cos.
+
+To find a ratio of a larger angle, use its acute "reference angle" (the angle to
+the nearest part of the x-axis) and attach the sign:
+- second quadrant: 180° - θ,  third: θ - 180°,  fourth: 360° - θ.
+
+    sin 150° = +sin 30° = 1/2
+    cos 240° = -cos 60° = -1/2
+    tan 315° = -tan 45° = -1
+
+An equation like sin x = 1/2 has two solutions between 0° and 360°: x = 30°
+and x = 180° - 30° = 150°.
+"""
+
+[[concepts.examples]]
+title = "Using the reference angle"
+body = """
+Find cos 210° exactly.
+
+1. 210° is in the third quadrant, where cosine is negative.
+2. Reference angle: 210° - 180° = 30°.
+3. cos 210° = -cos 30° = -√3/2.
+"""
+
+[[concepts.examples]]
+title = "Solving an equation"
+body = """
+Solve cos x = -1/2 for 0° ≤ x ≤ 360°.
+
+1. cos 60° = 1/2, so the reference angle is 60°.
+2. Cosine is negative in the second and third quadrants.
+3. x = 180° - 60° = 120°, or x = 180° + 60° = 240°.
+"""
+
+[[concepts.questions]]
+prompt = "In which quadrant are both sine and cosine negative?"
+type = "multiple_choice"
+options = ["Third (180° to 270°)", "Second (90° to 180°)", "Fourth (270° to 360°)", "First (0° to 90°)"]
+answer = "Third (180° to 270°)"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "What is the exact value of sin 150°? Give your answer as a fraction."
+type = "short_answer"
+answer = "1/2"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "What is the exact value of tan 135°?"
+type = "short_answer"
+answer = "-1"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Solve sin x = √3/2 for 0° ≤ x ≤ 360°."
+type = "multiple_choice"
+options = ["x = 60° or 120°", "x = 60° or 240°", "x = 30° or 150°", "x = 60° or 300°"]
+answer = "x = 60° or 120°"
+difficulty = 0.7
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss1_trig_graphs"
+name = "Graphs of sine and cosine"
+description = "Draw and read graphs of y = sin x, y = cos x and simple multiples for 0° to 360°."
+prerequisites = ["sss1_trig_0_to_360", "jss2_linear_graphs"]
+
+[[concepts.lessons]]
+title = "Waves that repeat"
+body = """
+Plot y = sin x for x from 0° to 360° using a table of values (every 30° is
+enough). The curve is a smooth wave:
+- y = sin x starts at 0, rises to 1 at 90°, falls to 0 at 180°, down to -1 at
+  270°, and back to 0 at 360°.
+- y = cos x starts at 1, falls to 0 at 90°, -1 at 180°, 0 at 270°, and back to 1
+  at 360°.
+
+Both repeat every 360° (the period). Their values always lie between -1 and 1.
+
+For y = a sin x, the curve is stretched vertically: it goes from -a to a. For
+example, y = 3 cos x has maximum 3 and minimum -3.
+
+To solve sin x = k from a graph, draw the line y = k and read off the x-values
+where it meets the curve.
+"""
+
+[[concepts.examples]]
+title = "Reading a table of values"
+body = """
+Complete y = 2 sin x at x = 0°, 90°, 180°, 270°, 360°.
+
+sin x is 0, 1, 0, -1, 0, so y = 0, 2, 0, -2, 0. The maximum value is 2, at
+x = 90°.
+"""
+
+[[concepts.examples]]
+title = "Solving from a graph"
+body = """
+How many solutions does cos x = 0.4 have for 0° ≤ x ≤ 360°?
+
+The line y = 0.4 crosses the cosine curve once between 0° and 90° and once
+between 270° and 360°. Two solutions (about 66° and 294°).
+"""
+
+[[concepts.questions]]
+prompt = "What is the maximum value of y = 4 sin x?"
+type = "short_answer"
+answer = "4"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "At what value of x between 0° and 360° does y = cos x reach its minimum?"
+type = "multiple_choice"
+options = ["180°", "90°", "270°", "360°"]
+answer = "180°"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "After how many degrees does the graph of y = sin x repeat itself?"
+type = "short_answer"
+answer = "360"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "How many solutions does sin x = 0.5 have for 0° ≤ x ≤ 360°?"
+type = "short_answer"
+answer = "2"
+difficulty = 0.5
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss1_bearings_trigonometry"
+name = "Bearings and distances with trigonometry"
+description = "Solve bearing problems using right-angled triangles, back bearings and trigonometric ratios."
+prerequisites = ["jss2_bearings", "jss3_trig_sides_angles", "jss2_pythagoras"]
+
+[[concepts.lessons]]
+title = "Break the journey into north and east"
+body = """
+A three-figure bearing is measured clockwise from north (000° to 360°).
+
+Back bearing: if the bearing of B from A is θ, the bearing of A from B is
+θ + 180° (if θ < 180°) or θ - 180° (if θ ≥ 180°).
+
+A journey of distance d on bearing θ (0° < θ < 90°) moves
+    d sin θ  east,   and   d cos θ  north.
+For other bearings, use the angle with the north-south line and decide the
+directions from a sketch.
+
+For two legs at right angles to each other, use Pythagoras for the distance
+and tan for the angle, then convert that angle into a bearing.
+
+Always draw a clear sketch with a north line at every point.
+"""
+
+[[concepts.examples]]
+title = "How far east?"
+body = """
+A boat sails 20 km on a bearing of 050°. How far east of its start is it?
+(sin 50° = 0.766)
+
+East distance = 20 sin 50° = 20 × 0.766 = 15.32 km.
+"""
+
+[[concepts.examples]]
+title = "Two legs at right angles"
+body = """
+A man walks 6 km due east, then 8 km due north. Find his distance and bearing
+from the start. (tan 36.9° = 0.75)
+
+1. Distance = √(6² + 8²) = 10 km.
+2. The angle at the start between north and his position: tan α = 6/8 = 0.75,
+   so α = 36.9°.
+3. Bearing = 036.9°.
+"""
+
+[[concepts.questions]]
+prompt = "The bearing of B from A is 070°. What is the bearing of A from B, in degrees?"
+type = "short_answer"
+answer = "250"
+check = "70 + 180"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "A plane flies 200 km on a bearing of 060°. How far north of its start is it, in km? (cos 60° = 0.5)"
+type = "short_answer"
+answer = "100"
+check = "200 * 0.5"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "A ship sails 10 km on a bearing of 030°. How far east of its start is it, in km? (sin 30° = 0.5)"
+type = "short_answer"
+answer = "5"
+check = "10 * 0.5"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "A cyclist rides 5 km due south, then 12 km due west. How far is the cyclist from the start, in km?"
+type = "short_answer"
+answer = "13"
+difficulty = 0.5

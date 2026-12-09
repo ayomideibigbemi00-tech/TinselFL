@@ -53,7 +53,7 @@ curriculum in 2028.
 
 | Subject | JSS1 | JSS2 | JSS3 | Needs |
 | --- | --- | --- | --- | --- |
-| Mathematics | Draft (coverage: [COVERAGE.md](nerdc/jss1-mathematics/COVERAGE.md)) | Planned, step 1 | Planned, step 1 | |
+| Mathematics | Draft (coverage: [COVERAGE.md](nerdc/jss1-mathematics/COVERAGE.md)) | Draft (coverage: [COVERAGE.md](nerdc/jss2-mathematics/COVERAGE.md)) | Draft (coverage: [COVERAGE.md](nerdc/jss3-mathematics/COVERAGE.md)) | |
 | English Studies | Planned, step 2 | Planned, step 2 | Planned, step 2 | Writing and composition skills are deferred until a review feature exists |
 | Intermediate Science | Planned, step 3 | Planned, step 3 | Planned, step 3 | |
 | Social and Citizenship Studies | Planned, step 5 | Planned, step 5 | Planned, step 5 | |
@@ -82,7 +82,7 @@ The core compulsory subjects come first, then the electives.
 
 | Subject | Group | SSS1 | SSS2 | SSS3 | Needs |
 | --- | --- | --- | --- | --- | --- |
-| General Mathematics | Core | Planned, step 1 | Planned, step 1 | Planned, step 1 | |
+| General Mathematics | Core | Draft (coverage: [COVERAGE.md](nerdc/sss1-mathematics/COVERAGE.md)) | Planned, step 1 | Planned, step 1 | |
 | English Language | Core | Planned, step 2 | Planned, step 2 | Planned, step 2 | Essay writing deferred |
 | Citizenship and Heritage Studies | Core | Planned, step 5 | Planned, step 5 | Planned, step 5 | |
 | Digital Technologies | Core | Planned, step 6 | Planned, step 6 | Planned, step 6 | |

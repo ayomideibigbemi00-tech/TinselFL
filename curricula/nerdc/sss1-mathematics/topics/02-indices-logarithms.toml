@@ -1,0 +1,396 @@
+[topic]
+id = "sss1_indices_logarithms"
+name = "Indices and logarithms"
+subject = "sss1_mathematics"
+description = "Laws of indices, indicial equations, logarithms and their laws, and calculations with logarithms."
+alignment = "SS1 · Number and Numeration · Indices; logarithms"
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss1_laws_of_indices"
+name = "Laws of indices"
+description = "Use the laws of indices, including zero, negative and fractional indices."
+prerequisites = ["jss2_standard_form", "jss2_squares_square_roots"]
+
+[[concepts.lessons]]
+title = "Rules for powers"
+body = """
+In aⁿ, a is the base and n is the index (power). The laws of indices, for the
+same base a:
+
+1. aᵐ × aⁿ = aᵐ⁺ⁿ          (multiply: add the indices)
+2. aᵐ ÷ aⁿ = aᵐ⁻ⁿ          (divide: subtract the indices)
+3. (aᵐ)ⁿ = aᵐⁿ             (power of a power: multiply)
+4. a⁰ = 1                  (any non-zero base)
+5. a⁻ⁿ = 1/aⁿ              (negative index: take the reciprocal)
+6. a^(1/n) = ⁿ√a           (fractional index: a root)
+7. a^(m/n) = (ⁿ√a)ᵐ        (root first, then power)
+
+Examples:
+    2³ × 2⁴ = 2⁷ = 128
+    5⁻² = 1/25
+    27^(1/3) = 3
+    8^(2/3) = (∛8)² = 2² = 4
+    (1/4)^(-1/2) = 4^(1/2) = 2
+
+With a fractional index, take the root first: the numbers stay small.
+"""
+
+[[concepts.examples]]
+title = "Simplifying with letters"
+body = """
+Simplify (2a³)² × 3a⁻⁴.
+
+1. (2a³)² = 4a⁶.
+2. 4a⁶ × 3a⁻⁴ = 12a⁶⁻⁴ = 12a².
+
+Answer: 12a².
+"""
+
+[[concepts.examples]]
+title = "A fractional and negative index"
+body = """
+Evaluate 16^(-3/4).
+
+1. Negative index: 16^(-3/4) = 1 / 16^(3/4).
+2. 16^(3/4) = (⁴√16)³ = 2³ = 8.
+
+Answer: 1/8.
+"""
+
+[[concepts.questions]]
+prompt = "Evaluate 3⁴ ÷ 3². Give a number."
+type = "short_answer"
+answer = "9"
+check = "3**4 / 3**2"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "Evaluate 25^(1/2) × 2⁻³. Give a fraction in lowest terms, for example 3/4."
+type = "short_answer"
+answer = "5/8"
+check = "5 * 2**-3"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Evaluate 32^(3/5)."
+type = "short_answer"
+answer = "8"
+check = "2**3"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Simplify (x⁴)³ ÷ x⁵."
+type = "multiple_choice"
+options = ["x⁷", "x²", "x¹²", "x⁶⁰"]
+answer = "x⁷"
+difficulty = 0.4
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss1_indicial_equations"
+name = "Indicial equations"
+description = "Solve equations in which the unknown is an index."
+prerequisites = ["sss1_laws_of_indices", "jss1_two_step_equations"]
+
+[[concepts.lessons]]
+title = "Same base, equal indices"
+body = """
+An indicial equation has the unknown in an index, such as 2ˣ = 32.
+
+Method: write both sides as powers of the same base. If aᵐ = aⁿ (with a not 0,
+1 or -1), then m = n.
+
+    2ˣ = 32 = 2⁵, so x = 5.
+    9ˣ⁺¹ = 27: write both as powers of 3: 3²⁽ˣ⁺¹⁾ = 3³, so 2x + 2 = 3, x = 1/2.
+    (1/8)ˣ = 4: 2⁻³ˣ = 2², so -3x = 2, x = -2/3.
+
+Some equations turn into quadratics. For 2²ˣ - 6 × 2ˣ + 8 = 0, let y = 2ˣ:
+y² - 6y + 8 = 0, so y = 2 or y = 4, giving x = 1 or x = 2.
+"""
+
+[[concepts.examples]]
+title = "Different bases, same prime"
+body = """
+Solve 4ˣ = 8.
+
+1. 4 = 2² and 8 = 2³, so (2²)ˣ = 2³.
+2. 2²ˣ = 2³, so 2x = 3.
+
+Answer: x = 3/2.
+"""
+
+[[concepts.examples]]
+title = "A negative index"
+body = """
+Solve 5^(x - 1) = 1/125.
+
+1. 1/125 = 5⁻³.
+2. x - 1 = -3, so x = -2.
+
+Answer: x = -2.
+"""
+
+[[concepts.questions]]
+prompt = "Solve 3ˣ = 81. Give the value of x."
+type = "short_answer"
+answer = "4"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "Solve 2^(x + 3) = 64. Give the value of x."
+type = "short_answer"
+answer = "3"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Solve 27ˣ = 9. Give x as a fraction, for example 1/2."
+type = "short_answer"
+answer = "2/3"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "Solve 10^(2x - 1) = 0.001. Give the value of x."
+type = "short_answer"
+answer = "-1"
+difficulty = 0.7
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss1_logarithms"
+name = "Logarithms as indices"
+description = "Change between index form and logarithm form, and evaluate simple logarithms."
+prerequisites = ["sss1_laws_of_indices"]
+
+[[concepts.lessons]]
+title = "A logarithm is an index"
+body = """
+A logarithm answers the question "what power?". Since 10³ = 1,000, the
+logarithm of 1,000 to base 10 is 3:
+
+    if aˣ = N, then logₐ N = x.
+
+The two forms say the same thing:
+
+    2⁵ = 32        <->   log₂ 32 = 5
+    10⁻² = 0.01    <->   log₁₀ 0.01 = -2
+    9^(1/2) = 3    <->   log₉ 3 = 1/2
+
+Useful facts, for any base a: logₐ a = 1, and logₐ 1 = 0.
+
+Logarithms to base 10 are called common logarithms, often written just log.
+log 100 = 2 and log 0.1 = -1. For numbers that are not exact powers of 10, the
+common logarithm is found from tables or a calculator, for example
+log 2 ≈ 0.3010.
+"""
+
+[[concepts.examples]]
+title = "Evaluating a logarithm"
+body = """
+Find log₃ 81.
+
+1. Ask: 3 to what power gives 81?
+2. 3⁴ = 81.
+
+Answer: 4.
+"""
+
+[[concepts.examples]]
+title = "Solving with a logarithm"
+body = """
+Find x if log₂ x = 6.
+
+1. Change to index form: x = 2⁶.
+2. x = 64.
+
+Answer: x = 64.
+"""
+
+[[concepts.questions]]
+prompt = "Find log₅ 125."
+type = "short_answer"
+answer = "3"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "Find log₁₀ 0.001."
+type = "short_answer"
+answer = "-3"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Find x if logₓ 49 = 2."
+type = "short_answer"
+answer = "7"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Find log₄ 8."
+type = "multiple_choice"
+options = ["2", "3/2", "2/3", "1/2"]
+answer = "3/2"
+difficulty = 0.7
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss1_laws_of_logarithms"
+name = "Laws of logarithms"
+description = "Use the product, quotient and power laws to simplify and evaluate logarithms."
+prerequisites = ["sss1_logarithms"]
+
+[[concepts.lessons]]
+title = "Indices laws in disguise"
+body = """
+Because logarithms are indices, the laws of indices give laws of logarithms
+(for the same base):
+
+1. log(MN) = log M + log N        (product)
+2. log(M/N) = log M - log N       (quotient)
+3. log(Mᵏ) = k log M              (power)
+
+Watch out: log(M + N) is NOT log M + log N.
+
+Examples:
+    log₂ 8 + log₂ 4 = log₂ 32 = 5
+    log 500 - log 5 = log 100 = 2
+    2 log 5 + log 4 = log 25 + log 4 = log 100 = 2
+
+The laws also let you work out logarithms from a few known values. If
+log 2 = 0.3010 and log 3 = 0.4771, then log 6 = 0.3010 + 0.4771 = 0.7781.
+"""
+
+[[concepts.examples]]
+title = "Combining logarithms"
+body = """
+Simplify log₃ 54 - log₃ 2.
+
+1. Quotient law: log₃ (54 ÷ 2) = log₃ 27.
+2. 3³ = 27.
+
+Answer: 3.
+"""
+
+[[concepts.examples]]
+title = "Using known values"
+body = """
+Given log 2 = 0.3010, find log 8 and log 5.
+
+1. log 8 = log 2³ = 3 × 0.3010 = 0.9030.
+2. log 5 = log (10 ÷ 2) = log 10 - log 2 = 1 - 0.3010 = 0.6990.
+"""
+
+[[concepts.questions]]
+prompt = "Simplify log₂ 12 + log₂ 2 - log₂ 3."
+type = "short_answer"
+answer = "3"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Given log 2 = 0.3010 and log 3 = 0.4771, find log 18."
+type = "short_answer"
+answer = "1.2552"
+check = "0.3010 + 2 * 0.4771"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Simplify 2 log 5 + log 40 - log 10."
+type = "short_answer"
+answer = "2"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "True or false: log(3 + 7) = log 3 + log 7."
+type = "true_false"
+answer = "False"
+difficulty = 0.3
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss1_log_calculations"
+name = "Calculating with logarithm tables"
+description = "Use logarithms (characteristic and mantissa) and antilogarithms to multiply, divide and find powers and roots."
+prerequisites = ["sss1_laws_of_logarithms", "jss2_standard_form"]
+
+[[concepts.lessons]]
+title = "Turning multiplication into addition"
+body = """
+Before calculators, long calculations were done with logarithm tables. The idea
+is to change hard operations into easy ones:
+
+- multiplying becomes adding logarithms,
+- dividing becomes subtracting them,
+- a power becomes multiplying the logarithm,
+- a root becomes dividing the logarithm.
+
+The logarithm of a number has two parts. Write the number in standard form,
+A × 10ⁿ:
+
+- the characteristic is n (the whole-number part of the log),
+- the mantissa is log A, from the tables (the decimal part).
+
+    log 345 = log (3.45 × 10²) = 2 + 0.5378 = 2.5378
+
+At the end, the antilogarithm turns the answer back into an ordinary number: the
+characteristic tells you where the decimal point goes.
+
+Numbers less than 1 have a negative characteristic, written with a bar:
+log 0.0345 = log (3.45 × 10⁻²) = 2̄.5378, meaning -2 + 0.5378.
+
+In these questions, the table values you need are given.
+"""
+
+[[concepts.examples]]
+title = "Multiplying with logarithms"
+body = """
+Use logarithms to find 34.5 × 2.4. (log 3.45 = 0.5378, log 2.4 = 0.3802,
+antilog of 0.9180 = 8.28.)
+
+1. log 34.5 = 1.5378 and log 2.4 = 0.3802.
+2. Add: 1.5378 + 0.3802 = 1.9180.
+3. Characteristic 1, mantissa 0.9180 -> 8.28 × 10¹ = 82.8.
+
+Answer: 82.8.
+"""
+
+[[concepts.examples]]
+title = "A square root"
+body = """
+Use logarithms to find √625. (log 6.25 = 0.7959; antilog of 0.3979 = 2.5.)
+
+1. log 625 = 2.7959.
+2. Square root: divide by 2: 1.39795, which rounds to 1.3979 (or 1.3980).
+3. Characteristic 1, mantissa 0.3979 -> 2.5 × 10¹ = 25.
+
+Answer: 25.
+"""
+
+[[concepts.questions]]
+prompt = "What is the characteristic of log 4,520?"
+type = "short_answer"
+answer = "3"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "log 2.5 = 0.3979. What is log 250?"
+type = "short_answer"
+answer = "2.3979"
+check = "2 + 0.3979"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "The logarithm of a number is 3.6990. The antilog of 0.6990 is 5. What is the number? Give it without commas."
+type = "short_answer"
+answer = "5000"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Which number has logarithm 2̄.3010 (that is, -2 + 0.3010)? (log 2 = 0.3010.)"
+type = "multiple_choice"
+options = ["0.02", "0.2", "200", "0.002"]
+answer = "0.02"
+difficulty = 0.7

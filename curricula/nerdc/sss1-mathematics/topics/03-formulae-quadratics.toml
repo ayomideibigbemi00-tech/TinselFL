@@ -1,0 +1,548 @@
+[topic]
+id = "sss1_formulae_quadratics"
+name = "Formulae and quadratic equations"
+subject = "sss1_mathematics"
+description = "Harder changes of subject, and solving, forming, graphing and applying quadratic equations."
+alignment = "SS1 · Algebraic Processes · Simple equations and variation; quadratic equations"
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss1_change_of_subject_advanced"
+name = "Changing the subject: brackets, roots and repeated letters"
+description = "Rearrange formulae with brackets, roots and powers, including where the new subject appears twice."
+prerequisites = ["jss3_change_of_subject", "jss2_factorising_common_factor"]
+
+[[concepts.lessons]]
+title = "Collect, factorise, divide"
+body = """
+For harder formulae, the same rule applies: undo the operations in reverse
+order. Two extra techniques are often needed.
+
+1. Clear fractions and roots first. Multiply by denominators; square both sides
+   to remove a square root.
+
+       T = 2π√(l/g)   ->   T/(2π) = √(l/g)   ->   T²/(4π²) = l/g
+       ->   l = gT²/(4π²)
+
+2. When the new subject appears in two places, collect all its terms on one
+   side, factorise it out, then divide.
+
+       y = (x + 2)/(x - 1)
+       y(x - 1) = x + 2
+       xy - y = x + 2
+       xy - x = y + 2           (collect the x terms)
+       x(y - 1) = y + 2         (factorise)
+       x = (y + 2)/(y - 1)
+
+After rearranging, substitute values to check.
+"""
+
+[[concepts.examples]]
+title = "A formula with a square root"
+body = """
+Make r the subject of V = (1/3)πr²h.
+
+1. Multiply by 3: 3V = πr²h.
+2. Divide by πh: r² = 3V/(πh).
+3. Square root: r = √(3V/(πh)).
+"""
+
+[[concepts.examples]]
+title = "The subject in two terms"
+body = """
+Make a the subject of p = (a + b)/(a - c).
+
+1. p(a - c) = a + b, so pa - pc = a + b.
+2. Collect a terms: pa - a = b + pc.
+3. Factorise: a(p - 1) = b + pc.
+4. a = (b + pc)/(p - 1).
+"""
+
+[[concepts.questions]]
+prompt = "Make u the subject of v² = u² + 2as."
+type = "multiple_choice"
+options = ["u = √(v² - 2as)", "u = v - √(2as)", "u = (v² - 2as)²", "u = v² - 2as"]
+answer = "u = √(v² - 2as)"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Make l the subject of T = 2π√(l/g)."
+type = "multiple_choice"
+options = ["l = gT²/(4π²)", "l = gT/(2π)", "l = T²/(4π²g)", "l = 4π²g/T²"]
+answer = "l = gT²/(4π²)"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "Make x the subject of y = (2x + 1)/(x - 3)."
+type = "multiple_choice"
+options = ["x = (3y + 1)/(y - 2)", "x = (3y - 1)/(y + 2)", "x = (y + 1)/(2 - 3y)", "x = (3y + 1)/(y + 2)"]
+answer = "x = (3y + 1)/(y - 2)"
+difficulty = 0.7
+
+[[concepts.questions]]
+prompt = "If T = 2π√(l/g), find l when T = 2π and g = 10."
+type = "short_answer"
+answer = "10"
+difficulty = 0.5
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss1_quadratic_factorisation"
+name = "Solving quadratic equations by factorisation"
+description = "Solve ax² + bx + c = 0 by factorising and using the zero-product rule."
+prerequisites = ["jss3_factorising_general_quadratics", "jss3_difference_of_two_squares"]
+
+[[concepts.lessons]]
+title = "If a product is zero, a factor is zero"
+body = """
+A quadratic equation has the form ax² + bx + c = 0, with a not zero. Unlike a
+linear equation, it usually has two solutions (roots).
+
+The key fact: if A × B = 0, then A = 0 or B = 0.
+
+1. Rearrange so one side is 0.
+2. Factorise the other side.
+3. Set each factor equal to 0 and solve.
+
+    x² - 5x + 6 = 0
+    (x - 2)(x - 3) = 0
+    x = 2 or x = 3
+
+Do not divide both sides by x: you would lose the root x = 0.
+    x² = 7x  ->  x² - 7x = 0  ->  x(x - 7) = 0  ->  x = 0 or x = 7.
+"""
+
+[[concepts.examples]]
+title = "Rearranging first"
+body = """
+Solve 2x² + 3 = 7x.
+
+1. Rearrange: 2x² - 7x + 3 = 0.
+2. Factorise: (2x - 1)(x - 3) = 0.
+3. 2x - 1 = 0 gives x = 1/2; x - 3 = 0 gives x = 3.
+
+Answer: x = 1/2 or x = 3.
+"""
+
+[[concepts.examples]]
+title = "Difference of two squares"
+body = """
+Solve 9y² - 16 = 0.
+
+1. (3y + 4)(3y - 4) = 0.
+2. y = -4/3 or y = 4/3.
+"""
+
+[[concepts.questions]]
+prompt = "Solve x² - 7x + 12 = 0. What are the roots?"
+type = "multiple_choice"
+options = ["3 and 4", "-3 and -4", "2 and 6", "-2 and -6"]
+answer = "3 and 4"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Solve x² + 2x - 15 = 0. What are the roots?"
+type = "multiple_choice"
+options = ["-5 and 3", "5 and -3", "-5 and -3", "5 and 3"]
+answer = "-5 and 3"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Solve 3x² = 12x. What are the roots?"
+type = "multiple_choice"
+options = ["0 and 4", "4 only", "0 and -4", "2 and -2"]
+answer = "0 and 4"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Solve 2x² - x - 6 = 0. What are the roots?"
+type = "multiple_choice"
+options = ["2 and -3/2", "-2 and 3/2", "3 and -2", "1/2 and -6"]
+answer = "2 and -3/2"
+difficulty = 0.7
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss1_completing_the_square"
+name = "Completing the square"
+description = "Solve quadratic equations by rewriting them as (x + p)² = q."
+prerequisites = ["sss1_quadratic_factorisation", "jss3_perfect_squares"]
+
+[[concepts.lessons]]
+title = "Make a perfect square, then square-root"
+body = """
+Not every quadratic factorises neatly. Completing the square works for any
+quadratic.
+
+For x² + bx + c = 0:
+1. Move c to the right: x² + bx = -c.
+2. Add (b/2)² to both sides. The left side is now a perfect square:
+   (x + b/2)² = (b/2)² - c.
+3. Take the square root of both sides, remembering ±.
+4. Solve for x.
+
+If the coefficient of x² is not 1, divide every term by it first.
+
+    x² + 6x - 7 = 0
+    x² + 6x = 7
+    x² + 6x + 9 = 16
+    (x + 3)² = 16
+    x + 3 = ±4
+    x = 1 or x = -7
+"""
+
+[[concepts.examples]]
+title = "Roots that are not whole numbers"
+body = """
+Solve x² - 4x - 1 = 0 by completing the square.
+
+1. x² - 4x = 1.
+2. Add (4/2)² = 4: x² - 4x + 4 = 5, so (x - 2)² = 5.
+3. x - 2 = ±√5.
+4. x = 2 + √5 ≈ 4.24 or x = 2 - √5 ≈ -0.24.
+"""
+
+[[concepts.examples]]
+title = "Leading coefficient not 1"
+body = """
+Solve 2x² + 8x - 10 = 0.
+
+1. Divide by 2: x² + 4x - 5 = 0.
+2. x² + 4x = 5; add 4: (x + 2)² = 9.
+3. x + 2 = ±3, so x = 1 or x = -5.
+"""
+
+[[concepts.questions]]
+prompt = "What number must be added to both sides of x² + 10x = 3 to complete the square?"
+type = "short_answer"
+answer = "25"
+check = "(10 / 2)**2"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "x² - 8x + 5 = 0 is rewritten as (x - 4)² = k. What is k?"
+type = "short_answer"
+answer = "11"
+check = "4**2 - 5"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Solve (x + 1)² = 36. What are the roots?"
+type = "multiple_choice"
+options = ["5 and -7", "-5 and 7", "35 and -37", "6 and -6"]
+answer = "5 and -7"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Solve x² + 2x - 2 = 0 by completing the square."
+type = "multiple_choice"
+options = ["x = -1 ± √3", "x = 1 ± √3", "x = -1 ± √2", "x = -2 ± √3"]
+answer = "x = -1 ± √3"
+difficulty = 0.7
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss1_quadratic_formula"
+name = "The quadratic formula"
+description = "Solve any quadratic equation with the formula, and use the discriminant."
+prerequisites = ["sss1_completing_the_square"]
+
+[[concepts.lessons]]
+title = "One formula for every quadratic"
+body = """
+Completing the square on ax² + bx + c = 0 in general gives the quadratic
+formula:
+
+    x = (-b ± √(b² - 4ac)) / (2a)
+
+1. Write the equation as ax² + bx + c = 0 and read off a, b and c, with their
+   signs.
+2. Substitute carefully, using brackets around negative values.
+3. Work out b² - 4ac first.
+
+The quantity b² - 4ac is the discriminant. It tells you how many roots there
+are:
+- b² - 4ac > 0: two different real roots,
+- b² - 4ac = 0: two equal roots (one repeated root),
+- b² - 4ac < 0: no real roots.
+"""
+
+[[concepts.examples]]
+title = "Using the formula"
+body = """
+Solve 2x² - 5x + 1 = 0, correct to 2 decimal places.
+
+1. a = 2, b = -5, c = 1.
+2. b² - 4ac = 25 - 8 = 17.
+3. x = (5 ± √17)/4 = (5 ± 4.123)/4.
+4. x = 9.123/4 = 2.28 or x = 0.877/4 = 0.22.
+"""
+
+[[concepts.examples]]
+title = "Equal roots"
+body = """
+Find k if x² + kx + 9 = 0 has equal roots (k > 0).
+
+1. Equal roots: b² - 4ac = 0, so k² - 36 = 0.
+2. k² = 36, and k > 0, so k = 6.
+
+Check: x² + 6x + 9 = (x + 3)². ✓
+"""
+
+[[concepts.questions]]
+prompt = "For 3x² - 2x - 5 = 0, what is the value of b² - 4ac?"
+type = "short_answer"
+answer = "64"
+check = "(-2)**2 - 4 * 3 * (-5)"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "How many real roots does x² + 4x + 7 = 0 have?"
+type = "short_answer"
+answer = "0"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Use the formula to solve x² - 6x + 4 = 0."
+type = "multiple_choice"
+options = ["x = 3 ± √5", "x = -3 ± √5", "x = 3 ± √13", "x = 6 ± √5"]
+answer = "x = 3 ± √5"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "Find the positive value of k for which 4x² + kx + 1 = 0 has equal roots."
+type = "short_answer"
+answer = "4"
+difficulty = 0.7
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss1_forming_quadratics"
+name = "Forming a quadratic equation from its roots"
+description = "Write the quadratic equation with given roots, and use the sum and product of roots."
+prerequisites = ["sss1_quadratic_factorisation"]
+
+[[concepts.lessons]]
+title = "Working backwards from the answers"
+body = """
+If the roots of a quadratic are α and β, then the equation is
+
+    (x - α)(x - β) = 0,
+
+which expands to
+
+    x² - (α + β)x + αβ = 0.
+
+So: x² - (sum of roots)x + (product of roots) = 0.
+
+For roots 2 and -5: sum = -3, product = -10, so x² + 3x - 10 = 0.
+
+For fractional roots, multiply through to clear fractions. Roots 1/2 and 3:
+sum = 7/2, product = 3/2, so x² - (7/2)x + 3/2 = 0, which is 2x² - 7x + 3 = 0.
+
+Going the other way, for ax² + bx + c = 0, the sum of the roots is -b/a and the
+product is c/a.
+"""
+
+[[concepts.examples]]
+title = "Two whole-number roots"
+body = """
+Form the quadratic equation with roots 4 and -1.
+
+1. Sum = 3, product = -4.
+2. x² - 3x - 4 = 0.
+
+Check: (x - 4)(x + 1) = x² - 3x - 4. ✓
+"""
+
+[[concepts.examples]]
+title = "Sum and product from an equation"
+body = """
+For 3x² - 6x + 2 = 0, find the sum and product of the roots.
+
+1. Sum = -b/a = -(-6)/3 = 2.
+2. Product = c/a = 2/3.
+"""
+
+[[concepts.questions]]
+prompt = "Which equation has roots 3 and 5?"
+type = "multiple_choice"
+options = ["x² - 8x + 15 = 0", "x² + 8x + 15 = 0", "x² - 2x - 15 = 0", "x² + 2x - 15 = 0"]
+answer = "x² - 8x + 15 = 0"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Which equation has roots -2 and 6?"
+type = "multiple_choice"
+options = ["x² - 4x - 12 = 0", "x² + 4x - 12 = 0", "x² - 8x + 12 = 0", "x² + 4x + 12 = 0"]
+answer = "x² - 4x - 12 = 0"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "What is the product of the roots of 2x² + 7x - 8 = 0?"
+type = "short_answer"
+answer = "-4"
+check = "-8 / 2"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Which equation has roots 2/3 and -1?"
+type = "multiple_choice"
+options = ["3x² + x - 2 = 0", "3x² - x - 2 = 0", "3x² + x + 2 = 0", "2x² + x - 3 = 0"]
+answer = "3x² + x - 2 = 0"
+difficulty = 0.7
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss1_quadratic_graphs"
+name = "Graphs of quadratic functions"
+description = "Use the graph of y = ax² + bx + c: roots, turning point and line of symmetry."
+prerequisites = ["sss1_quadratic_factorisation", "jss2_linear_graphs"]
+
+[[concepts.lessons]]
+title = "The parabola"
+body = """
+The graph of y = ax² + bx + c is a U-shaped curve called a parabola.
+
+- If a > 0 it opens upwards and has a minimum (lowest) point.
+- If a < 0 it opens downwards and has a maximum (highest) point.
+
+Key features:
+- The roots of ax² + bx + c = 0 are where the curve crosses the x-axis (y = 0).
+- The y-intercept is c (put x = 0).
+- The curve is symmetrical about a vertical line through its turning point:
+  x = -b/(2a). Halfway between the two roots is the same line.
+- Substitute that x into the equation to find the minimum or maximum value of y.
+
+To draw the graph, make a table of values for a range of x, plot the points and
+join them with a smooth curve (not straight lines).
+
+Where the curve meets a straight line y = mx + k, the x-values solve
+ax² + bx + c = mx + k.
+"""
+
+[[concepts.examples]]
+title = "Reading the features"
+body = """
+For y = x² - 2x - 3, find the roots, the line of symmetry and the minimum value.
+
+1. Roots: x² - 2x - 3 = (x - 3)(x + 1) = 0, so x = 3 or x = -1.
+2. Line of symmetry: x = -(-2)/(2 × 1) = 1 (halfway between -1 and 3).
+3. Minimum: y = 1 - 2 - 3 = -4, at (1, -4).
+"""
+
+[[concepts.examples]]
+title = "A maximum"
+body = """
+For y = -x² + 4x + 5, find the maximum value of y.
+
+1. a = -1 < 0, so there is a maximum.
+2. x = -4/(2 × -1) = 2.
+3. y = -4 + 8 + 5 = 9.
+
+Answer: maximum value 9, at x = 2.
+"""
+
+[[concepts.questions]]
+prompt = "Where does the graph of y = x² - 4 cross the x-axis?"
+type = "multiple_choice"
+options = ["x = 2 and x = -2", "x = 4 only", "x = -4 only", "It does not cross"]
+answer = "x = 2 and x = -2"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "What is the equation of the line of symmetry of y = x² + 6x + 1?"
+type = "multiple_choice"
+options = ["x = -3", "x = 3", "x = -6", "y = 1"]
+answer = "x = -3"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "What is the minimum value of y = x² - 6x + 11?"
+type = "short_answer"
+answer = "2"
+check = "3**2 - 6 * 3 + 11"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "Does the graph of y = -2x² + 3x + 1 have a maximum or a minimum point?"
+type = "multiple_choice"
+options = ["Maximum", "Minimum"]
+answer = "Maximum"
+difficulty = 0.3
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss1_quadratic_applications"
+name = "Problems leading to quadratic equations"
+description = "Form and solve quadratic equations from word problems, rejecting impossible roots."
+prerequisites = ["sss1_quadratic_formula"]
+
+[[concepts.lessons]]
+title = "Check the answer makes sense"
+body = """
+Many problems about area, numbers, ages and speed lead to quadratic equations.
+
+1. Choose a letter for the unknown.
+2. Form the equation from the facts, then rearrange to = 0.
+3. Solve by factorising or the formula.
+4. Reject any root that is impossible in the situation: a negative length, a
+   fraction of a person, a negative age.
+5. Answer the question asked.
+"""
+
+[[concepts.examples]]
+title = "Area of a plot"
+body = """
+A rectangular plot is 3 m longer than it is wide. Its area is 70 m². Find its
+width.
+
+1. Let the width be w m; the length is w + 3.
+2. w(w + 3) = 70, so w² + 3w - 70 = 0.
+3. (w + 10)(w - 7) = 0, so w = 7 or w = -10.
+4. A width cannot be negative.
+
+Answer: the width is 7 m.
+"""
+
+[[concepts.examples]]
+title = "Consecutive numbers"
+body = """
+The product of two consecutive positive whole numbers is 156. Find them.
+
+1. n(n + 1) = 156, so n² + n - 156 = 0.
+2. (n + 13)(n - 12) = 0, so n = 12 (positive).
+
+Answer: 12 and 13.
+"""
+
+[[concepts.questions]]
+prompt = "A square's side is increased by 2 cm, and its area becomes 49 cm². What was the original side, in cm?"
+type = "short_answer"
+answer = "5"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "A rectangle has length 4 m more than its width and area 45 m². What is its width, in m?"
+type = "short_answer"
+answer = "5"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "The sum of a positive number and its square is 72. What is the number?"
+type = "short_answer"
+answer = "8"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "A ball's height is h = 20t - 5t² metres after t seconds. After how many seconds does it land (h = 0, t > 0)?"
+type = "short_answer"
+answer = "4"
+difficulty = 0.7
