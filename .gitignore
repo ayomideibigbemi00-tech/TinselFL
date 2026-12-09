@@ -46,3 +46,4 @@ htmlcov/
 node_modules/
 *.tsbuildinfo
 deploy/pythonanywhere.env
+deploy/clerk.pem

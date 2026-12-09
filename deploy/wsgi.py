@@ -11,7 +11,8 @@ The host's WSGI file only needs:
 
 Configuration comes from /home/<username>/TinselFL/deploy/pythonanywhere.env
 (KEY=value lines, git-ignored), because PythonAnywhere's free web apps have
-no settings page for environment variables.
+no settings page for environment variables. Clerk's PEM public key may instead
+be pasted as-is into deploy/clerk.pem (also git-ignored).
 """
 
 import os
@@ -20,6 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ENV_FILE = Path(__file__).resolve().parent / "pythonanywhere.env"
+KEY_FILE = Path(__file__).resolve().parent / "clerk.pem"
 
 
 def _load_env(path: Path) -> None:
@@ -35,6 +37,11 @@ def _load_env(path: Path) -> None:
 
 
 _load_env(ENV_FILE)
+
+if KEY_FILE.exists():
+    os.environ.setdefault(
+        "TINSEL_CLERK_JWT_KEY", KEY_FILE.read_text(encoding="utf-8-sig").strip()
+    )
 
 if os.getenv("TINSEL_AUTH_MODE", "clerk").strip().lower() == "development":
     raise RuntimeError(
