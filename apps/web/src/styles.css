@@ -53,8 +53,7 @@ body {
 
 h1,
 h2,
-h3,
-.display {
+h3 {
   font-family: var(--display);
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -89,6 +88,14 @@ a:hover {
   outline-offset: 2px;
 }
 
+/* On navy and blue backgrounds a blue focus ring would be hard to see. */
+.lp-band :focus-visible,
+.lp-cta :focus-visible,
+.lp-footer :focus-visible,
+.signin-hero :focus-visible {
+  outline-color: var(--white);
+}
+
 .muted {
   color: var(--muted);
   margin: 0;
@@ -104,7 +111,6 @@ a:hover {
 }
 
 /* Small uppercase label above a heading. */
-.kicker,
 .eyebrow {
   margin: 0;
   font-size: 12px;
@@ -112,10 +118,6 @@ a:hover {
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--blue);
-}
-
-.kicker-muted {
-  color: var(--muted);
 }
 
 /* Buttons and fields */
