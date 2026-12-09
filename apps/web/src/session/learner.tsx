@@ -1,0 +1,130 @@
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
+
+import { createApi, type Api } from "../api/client";
+import type { Me, Membership } from "../api/types";
+import { useSession } from "./session";
+
+export const INDEPENDENT = "tinsel_independent";
+const INSTITUTION_KEY = "tinsel.institution";
+
+/** The signed-in learner, the API client, and the institution they act for. */
+export interface LearnerContextValue {
+  api: Api;
+  me: Me;
+  learnerId: string;
+  institutionId: string;
+  activeMemberships: Membership[];
+  setInstitutionId: (institutionId: string) => void;
+  refreshMe: () => Promise<void>;
+}
+
+export const LearnerContext = createContext<LearnerContextValue | null>(null);
+
+export function useLearner(): LearnerContextValue {
+  const value = useContext(LearnerContext);
+
+  if (!value) {
+    throw new Error("useLearner must be used inside LearnerProvider");
+  }
+
+  return value;
+}
+
+export function LearnerProvider({
+  children,
+  apiFactory = createApi,
+}: {
+  children: ReactNode;
+  apiFactory?: typeof createApi;
+}) {
+  const session = useSession();
+  const [institutionId, setInstitution] = useState<string>(
+    () => localStorage.getItem(INSTITUTION_KEY) ?? INDEPENDENT,
+  );
+  const [me, setMe] = useState<Me | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  const api = useMemo(
+    () => apiFactory(session.authHeaders, () => institutionId),
+    [apiFactory, session.authHeaders, institutionId],
+  );
+  // /me does not depend on the institution, so it uses its own client.
+  const accountApi = useMemo(
+    () => apiFactory(session.authHeaders, () => null),
+    [apiFactory, session.authHeaders],
+  );
+
+  const refreshMe = useCallback(async () => {
+    try {
+      setMe(await accountApi.me());
+      setError(null);
+    } catch (exc) {
+      setError(exc instanceof Error ? exc.message : "Could not reach Tinsel");
+    }
+  }, [accountApi]);
+
+  useEffect(() => {
+    void refreshMe();
+  }, [refreshMe]);
+
+  const activeMemberships = useMemo(
+    () => (me ? me.memberships.filter((item) => item.status === "active") : []),
+    [me],
+  );
+
+  // Fall back to Tinsel Independent if the stored choice is no longer valid.
+  useEffect(() => {
+    if (
+      me &&
+      !activeMemberships.some((item) => item.institution_id === institutionId)
+    ) {
+      setInstitution(INDEPENDENT);
+      localStorage.setItem(INSTITUTION_KEY, INDEPENDENT);
+    }
+  }, [me, activeMemberships, institutionId]);
+
+  const setInstitutionId = useCallback((value: string) => {
+    localStorage.setItem(INSTITUTION_KEY, value);
+    setInstitution(value);
+  }, []);
+
+  if (error) {
+    return (
+      <div className="page-message" role="alert">
+        <h1>We couldn't load your account</h1>
+        <p>{error}</p>
+        <button className="button" onClick={() => void refreshMe()}>
+          Try again
+        </button>
+      </div>
+    );
+  }
+
+  if (!me) {
+    return <div className="page-message">Loading your account…</div>;
+  }
+
+  return (
+    <LearnerContext.Provider
+      value={{
+        api,
+        me,
+        learnerId: me.account.account_id,
+        institutionId,
+        activeMemberships,
+        setInstitutionId,
+        refreshMe,
+      }}
+    >
+      {children}
+    </LearnerContext.Provider>
+  );
+}

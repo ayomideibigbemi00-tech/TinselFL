@@ -42,7 +42,9 @@ question responses.
 - Learners can only access their own record; teacher and admin views of other
   learners are not built.
 - Age and parental-consent rules for minors are a placeholder only.
-- The student-facing web application does not exist yet.
+- The student web app (`apps/web`) covers sign-in, dashboard, choosing a
+  concept, learning paths and joining a school. Teacher and school admin
+  screens do not exist yet.
 - Curriculum upload/ingestion is not implemented.
 - Federated-learning clients, coordinator, aggregation, and privacy evaluation
   are future work.
@@ -55,7 +57,8 @@ logging are in place.
 
 1. Done: accounts, sign-in (Clerk), memberships and institution isolation tests.
 2. Frontend-ready API: CORS, curriculum tree, mastery map, migrations.
-3. Build the blue-and-white Tinsel student experience and connect it to the API.
+3. Started: the Tinsel student web app, connected to the API. Next: progress
+   page, teacher screens, hosting.
 4. Implement curriculum ingestion and generation of structured learning content
    and assessments.
 5. Introduce simulated federated schools and evaluate aggregation, privacy,

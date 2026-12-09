@@ -1,0 +1,149 @@
+import { screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it } from "vitest";
+
+import type { NextActivity } from "../api/types";
+import { CONCEPTS, ME, fakeFetch } from "../test/fakeApi";
+import { renderAs } from "../test/render";
+import { ConceptPage } from "./ConceptPage";
+
+const base = {
+  learner_id: "ada",
+  concept_id: "long_division",
+  concept_name: "Long division",
+  source: "learner_choice" as const,
+  prerequisite_warning: [],
+};
+
+const lesson: NextActivity = {
+  ...base,
+  path: "lessons_first",
+  activity_type: "lesson",
+  content: {
+    content_id: "long_division_lesson",
+    concept_id: "long_division",
+    kind: "lesson",
+    title: "Long division step by step",
+    body: "First paragraph.\n\nSecond paragraph.",
+    position: 0,
+  },
+  question: null,
+};
+
+const question: NextActivity = {
+  ...base,
+  path: "evaluation_first",
+  activity_type: "question",
+  content: null,
+  question: {
+    question_id: "ld_q1",
+    concept_id: "long_division",
+    prompt: "What is 672 / 12?",
+    difficulty: 0.5,
+    question_type: "short_answer",
+    options: [],
+  },
+};
+
+function open(routes: Record<string, unknown>) {
+  const calls = fakeFetch({
+    "GET /api/v1/me": ME,
+    "GET /api/v1/learners/ada/mastery-map": CONCEPTS,
+    ...routes,
+  });
+  renderAs(<ConceptPage />, {
+    route: "/concepts/long_division",
+    path: "/concepts/:conceptId",
+  });
+  return calls;
+}
+
+describe("ConceptPage", () => {
+  it("warns about an unmastered prerequisite but lets the learner continue", async () => {
+    open({});
+
+    expect(
+      await screen.findByText(/builds on Short division, which you haven't mastered yet/),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Study Short division first" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Start with the lesson" })).toBeEnabled();
+  });
+
+  it("runs lessons first: lesson, mark done, then the next activity", async () => {
+    let completed = false;
+    const calls = open({
+      "GET /api/v1/learners/ada/next-activity": () => (completed ? question : lesson),
+      "POST /api/v1/learners/ada/content/long_division_lesson/complete": () => {
+        completed = true;
+        return {};
+      },
+    });
+
+    await userEvent.click(await screen.findByRole("button", { name: "Start with the lesson" }));
+
+    expect(await screen.findByRole("heading", { name: "Long division step by step" })).toBeInTheDocument();
+    expect(screen.getByText("Second paragraph.")).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("button", { name: /Done/ }));
+
+    expect(await screen.findByRole("heading", { name: "What is 672 / 12?" })).toBeInTheDocument();
+    expect(
+      calls.find((call) => call.path.startsWith("/api/v1/learners/ada/next-activity"))?.path,
+    ).toBe("/api/v1/learners/ada/next-activity?path=lessons_first&concept_id=long_division");
+  });
+
+  it("evaluation first starts with a question and grades the answer", async () => {
+    const calls = open({
+      "GET /api/v1/learners/ada/next-activity": question,
+      "POST /api/v1/learners/ada/answers": {
+        response_id: "r1",
+        question_id: "ld_q1",
+        submitted_answer: "55",
+        is_correct: false,
+      },
+    });
+
+    await userEvent.click(await screen.findByRole("radio", { name: /Evaluation first/ }));
+    await userEvent.click(screen.getByRole("button", { name: "Start with questions" }));
+    await userEvent.type(await screen.findByLabelText("Your answer"), "55");
+    await userEvent.click(screen.getByRole("button", { name: "Check answer" }));
+
+    expect(await screen.findByText(/Not quite/)).toBeInTheDocument();
+    expect(screen.getByText(/answer this question again after you finish them/)).toBeInTheDocument();
+    expect(calls.find((call) => call.method === "POST")?.body).toEqual({
+      question_id: "ld_q1",
+      submitted_answer: "55",
+    });
+    expect(
+      calls.some((call) => call.path.includes("path=evaluation_first")),
+    ).toBe(true);
+  });
+
+  it("offers True and False for a true/false question", async () => {
+    open({
+      "GET /api/v1/learners/ada/next-activity": {
+        ...question,
+        question: { ...question.question!, question_type: "true_false", options: [] },
+      },
+    });
+
+    await userEvent.click(await screen.findByRole("button", { name: "Start with the lesson" }));
+
+    expect(await screen.findByRole("radio", { name: "True" })).toBeInTheDocument();
+    expect(screen.getByRole("radio", { name: "False" })).toBeInTheDocument();
+  });
+
+  it("says when everything available is done", async () => {
+    open({
+      "GET /api/v1/learners/ada/next-activity": {
+        ...lesson,
+        activity_type: "none",
+        content: null,
+      },
+    });
+
+    await userEvent.click(await screen.findByRole("button", { name: "Start with the lesson" }));
+
+    expect(await screen.findByText(/up to date on Long division/)).toBeInTheDocument();
+  });
+});

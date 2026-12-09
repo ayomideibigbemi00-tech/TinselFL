@@ -188,6 +188,19 @@ class ContentCompletionResponse(APIModel):
     timestamp: int
 
 
+class ConceptMasteryResponse(APIModel):
+    """One concept on the learner's mastery map. Bands, not numbers."""
+
+    concept_id: str
+    name: str
+    subject_id: str
+    topic_id: str
+    description: str
+    prerequisites: tuple[str, ...]
+    band: Literal["not_started", "needs_work", "developing", "mastered"]
+    attempts: int
+
+
 class PrerequisiteWarning(APIModel):
     """A direct prerequisite the learner has not yet mastered."""
 

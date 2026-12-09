@@ -39,3 +39,7 @@ Thumbs.db
 # Coverage
 .coverage
 htmlcov/
+
+# Web app
+node_modules/
+*.tsbuildinfo

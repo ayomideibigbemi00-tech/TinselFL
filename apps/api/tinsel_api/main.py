@@ -1,5 +1,6 @@
 """Tinsel API application."""
 
+import os
 import sqlite3
 import time
 import uuid
@@ -8,6 +9,7 @@ from dataclasses import asdict
 from typing import Annotated, Literal
 
 from fastapi import Depends, FastAPI, HTTPException, Path, Query
+from fastapi.middleware.cors import CORSMiddleware
 
 from tinsel_api.dependencies import (
     CurrentAccount,
@@ -21,6 +23,7 @@ from tinsel_api.schemas import (
     AcademicFieldResponse,
     AnswerSubmission,
     AnswerSubmissionResponse,
+    ConceptMasteryResponse,
     ConceptResponse,
     ContentCompletionResponse,
     HealthResponse,
@@ -49,6 +52,7 @@ from tinsel_edu.assessment_service import (
 )
 from tinsel_edu.directory import ACTIVE, SCHOOL, DirectoryError
 from tinsel_edu.learning_service import LearningService
+from tinsel_edu.mastery_bands import mastery_band
 from tinsel_edu.recommender import NoEligibleConceptError
 
 Repositories = Annotated[dict, Depends(get_request_repositories)]
@@ -69,6 +73,21 @@ def _validate_path_identifier(value: str, field_name: str) -> None:
             status_code=422,
             detail=f"{field_name} cannot be empty",
         )
+
+
+def _cors_origins() -> list[str]:
+    """Web origins allowed to call the API from a browser.
+
+    Set ``TINSEL_CORS_ORIGINS`` to a comma-separated list, for example the
+    deployed web app. Unset means no cross-origin access; local development
+    uses the web app's proxy instead.
+    """
+
+    return [
+        origin.strip()
+        for origin in os.getenv("TINSEL_CORS_ORIGINS", "").split(",")
+        if origin.strip()
+    ]
 
 
 def _require_self(learner_id: str, context) -> None:
@@ -155,6 +174,21 @@ def create_app() -> FastAPI:
         version="0.1.0",
         lifespan=lifespan,
     )
+
+    origins = _cors_origins()
+
+    if origins:
+        application.add_middleware(
+            CORSMiddleware,
+            allow_origins=origins,
+            allow_methods=["GET", "POST"],
+            allow_headers=[
+                "Authorization",
+                "Content-Type",
+                "X-Tinsel-Institution",
+                "X-Tinsel-Dev-User",
+            ],
+        )
 
     @application.get("/health", response_model=HealthResponse)
     def health():
@@ -272,6 +306,39 @@ def create_app() -> FastAPI:
 
         _require_self(learner_id, context)
         return assessment.get_progress(learner_id)
+
+    @application.get(
+        "/api/v1/learners/{learner_id}/mastery-map",
+        response_model=list[ConceptMasteryResponse],
+    )
+    def get_learner_mastery_map(
+        learner_id: LearnerId,
+        context: CurrentContext,
+        repositories: Repositories,
+        assessment: Assessment,
+    ):
+        """Every concept in the curriculum with the learner's mastery band."""
+
+        _require_self(learner_id, context)
+        progress = assessment.get_progress(learner_id)["concepts"]
+        concepts = repositories["concepts"].get_all()
+
+        return [
+            ConceptMasteryResponse(
+                concept_id=concept.concept_id,
+                name=concept.name,
+                subject_id=concept.subject_id,
+                topic_id=concept.topic_id,
+                description=concept.description,
+                prerequisites=concept.prerequisites,
+                band=mastery_band(
+                    progress.get(concept.concept_id, {}).get("mastery"),
+                    progress.get(concept.concept_id, {}).get("attempts", 0),
+                ),
+                attempts=progress.get(concept.concept_id, {}).get("attempts", 0),
+            )
+            for concept in concepts
+        ]
 
     @application.get(
         "/api/v1/learners/{learner_id}/performance-trend",
