@@ -48,6 +48,7 @@ Change 23.4 (base 5) to base ten.
 
 Answer: 13.8.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Base ten to base two"
@@ -60,6 +61,133 @@ Change 5.625 to base two.
 
 Answer: 101.101 (base 2).
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Fractions in other bases"
+body = """
+Change 0.1 (base 2) to base ten.
+
+1. The whole part 0 (base 2) = 0.
+2. The fraction part = 1 × 2⁻¹ = 0.5.
+3. Total = 0.5.
+
+Answer: 0.5
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Fractions in other bases"
+body = """
+Change 10.01 (base 2) to base ten.
+
+1. The whole part 10 (base 2) = 2.
+2. The fraction part = 0 × 2⁻¹ + 1 × 2⁻² = 0.25.
+3. Total = 2.25.
+
+Answer: 2.25
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Fractions in other bases"
+body = """
+Change 76.06 (base 8) to base ten.
+
+1. The whole part 76 (base 8) = 62.
+2. The fraction part = 0 × 8⁻¹ + 6 × 8⁻² = 0.09375.
+3. Total = 62.09375.
+
+Answer: 62.09375
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Fractions in other bases"
+body = """
+Change 1.01 (base 2) to base ten.
+
+1. The whole part 1 (base 2) = 1.
+2. The fraction part = 0 × 2⁻¹ + 1 × 2⁻² = 0.25.
+3. Total = 1.25.
+
+Answer: 1.25
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Decimal fractions to base two"
+body = """
+Change 8.625 (base ten) to base two. Type the digits with the point, for example 101.01.
+
+1. Whole part: 8 = 1000 (base two).
+2. Fraction part: multiply by 2 again and again, × 2 → 1.25 (digit 1); × 2 → 0.5 (digit 0); × 2 → 1 (digit 1).
+3. So 8.625 = 1000.101 (base two).
+
+Answer: 1000.101
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Decimal fractions to base two"
+body = """
+Change 11.875 (base ten) to base two. Type the digits with the point, for example 101.01.
+
+1. Whole part: 11 = 1011 (base two).
+2. Fraction part: multiply by 2 again and again, × 2 → 1.75 (digit 1); × 2 → 1.5 (digit 1); × 2 → 1 (digit 1).
+3. So 11.875 = 1011.111 (base two).
+
+Answer: 1011.111
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Decimal fractions to base two"
+body = """
+Change 11.25 (base ten) to base two. Type the digits with the point, for example 101.01.
+
+1. Whole part: 11 = 1011 (base two).
+2. Fraction part: multiply by 2 again and again, × 2 → 0.5 (digit 0); × 2 → 1 (digit 1).
+3. So 11.25 = 1011.01 (base two).
+
+Answer: 1011.01
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Decimal fractions to base two"
+body = """
+Change 14.75 (base ten) to base two. Type the digits with the point, for example 101.01.
+
+1. Whole part: 14 = 1110 (base two).
+2. Fraction part: multiply by 2 again and again, × 2 → 1.5 (digit 1); × 2 → 1 (digit 1).
+3. So 14.75 = 1110.11 (base two).
+
+Answer: 1110.11
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "Change 0.111 (base 2) to base ten."
+type = "short_answer"
+answer = "0.875"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "Change 11.1 (base 2) to base ten."
+type = "short_answer"
+answer = "3.5"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "Change 0.11 (base 2) to base ten."
@@ -67,6 +195,27 @@ type = "short_answer"
 answer = "0.75"
 check = "1/2 + 1/4"
 difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Change 10.001 (base 2) to base ten."
+type = "short_answer"
+answer = "2.125"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "Change 12.32 (base 5) to base ten."
+type = "short_answer"
+answer = "7.68"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
+prompt = "Change 23.01 (base 4) to base ten."
+type = "short_answer"
+answer = "11.0625"
+difficulty = 0.44
+generated = true
 
 [[concepts.questions]]
 prompt = "Change 12.3 (base 4) to base ten."
@@ -82,10 +231,59 @@ answer = "0.01"
 difficulty = 0.5
 
 [[concepts.questions]]
+prompt = "Change 11.011 (base 2) to base ten."
+type = "short_answer"
+answer = "3.375"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Change 9.75 (base ten) to base two. Type the digits with the point, for example 101.01."
+type = "short_answer"
+answer = "1001.11"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
 prompt = "Change 3.5 (base ten) to base two. Type the digits with the point."
 type = "short_answer"
 answer = "11.1"
 difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "Change 0.5 (base ten) to base two. Type the digits with the point, for example 101.01."
+type = "short_answer"
+answer = "0.1"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "Change 12.75 (base ten) to base two. Type the digits with the point, for example 101.01."
+type = "short_answer"
+answer = "1100.11"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "Change 8.3125 (base ten) to base two. Type the digits with the point, for example 101.01."
+type = "short_answer"
+answer = "1000.0101"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "Change 0.75 (base ten) to base two. Type the digits with the point, for example 101.01."
+type = "short_answer"
+answer = "0.11"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "Change 6.6875 (base ten) to base two. Type the digits with the point, for example 101.01."
+type = "short_answer"
+answer = "110.1011"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -125,6 +323,7 @@ Find b if 34 (base b) = 25 (base ten).
 
 Answer: b = 7.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "A quadratic equation in b"
@@ -137,6 +336,147 @@ Find b if 132 (base b) = 42 (base ten).
 
 Answer: b = 5.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Finding the base"
+body = """
+Find the base b if 31 (base b) = 19 (base ten).
+
+1. 31 (base b) = 3b + 1.
+2. Set it equal to 19 and solve for a whole number b bigger than every digit: b = 6.
+3. Check: 31 (base 6) = 19. ✓
+
+Answer: 6
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Finding the base"
+body = """
+Find the base b if 27 (base b) = 23 (base ten).
+
+1. 27 (base b) = 2b + 7.
+2. Set it equal to 23 and solve for a whole number b bigger than every digit: b = 8.
+3. Check: 27 (base 8) = 23. ✓
+
+Answer: 8
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Finding the base"
+body = """
+Find the base b if 406 (base b) = 202 (base ten).
+
+1. 406 (base b) = 4b² + 0b + 6.
+2. Set it equal to 202 and solve for a whole number b bigger than every digit: b = 7.
+3. Check: 406 (base 7) = 202. ✓
+
+Answer: 7
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Finding the base"
+body = """
+Find the base b if 235 (base b) = 194 (base ten).
+
+1. 235 (base b) = 2b² + 3b + 5.
+2. Set it equal to 194 and solve for a whole number b bigger than every digit: b = 9.
+3. Check: 235 (base 9) = 194. ✓
+
+Answer: 9
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Finding the base from a sum"
+body = """
+Find the base b if 24 (base b) + 55 (base b) = 112 (base b).
+
+1. Try bases bigger than the largest digit used.
+2. In base 7: 24 = 18, 55 = 40 and 112 = 58; 18 + 40 = 58. ✓
+3. So b = 7.
+
+Answer: 7
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Finding the base from a sum"
+body = """
+Find the base b if 54 (base b) + 15 (base b) = 113 (base b).
+
+1. Try bases bigger than the largest digit used.
+2. In base 6: 54 = 34, 15 = 11 and 113 = 45; 34 + 11 = 45. ✓
+3. So b = 6.
+
+Answer: 6
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Finding the base from a product"
+body = """
+In base b, 3 × 4 = 22. What is b?
+
+1. In base ten, 3 × 4 = 12.
+2. 22 (base b) = 2b + 2, so 2b + 2 = 12.
+3. 2b = 10, so b = 5.
+
+Answer: 5
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Finding the base from a product"
+body = """
+In base b, 3 × 2 = 12. What is b?
+
+1. In base ten, 3 × 2 = 6.
+2. 12 (base b) = 1b + 2, so 1b + 2 = 6.
+3. 1b = 4, so b = 4.
+
+Answer: 4
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the base b if 13 (base b) = 12 (base ten)."
+type = "short_answer"
+answer = "9"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the base b if 30 (base b) = 21 (base ten)."
+type = "short_answer"
+answer = "7"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the base b if 15 (base b) = 12 (base ten)."
+type = "short_answer"
+answer = "7"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the base b if 130 (base b) = 28 (base ten)."
+type = "short_answer"
+answer = "4"
+difficulty = 0.37
+generated = true
 
 [[concepts.questions]]
 prompt = "Find the base b if 41 (base b) = 29 (base ten)."
@@ -153,16 +493,72 @@ check = "(17 - 5) / 2"
 difficulty = 0.4
 
 [[concepts.questions]]
+prompt = "Find the base b if 220 (base b) = 84 (base ten)."
+type = "short_answer"
+answer = "6"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the base b if 127 (base b) = 87 (base ten)."
+type = "short_answer"
+answer = "8"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the base b if 43 (base b) + 17 (base b) = 61 (base b)."
+type = "short_answer"
+answer = "9"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
 prompt = "Find the base b if 111 (base b) = 31 (base ten)."
 type = "short_answer"
 answer = "5"
 difficulty = 0.6
 
 [[concepts.questions]]
+prompt = "Find the base b if 54 (base b) + 13 (base b) = 100 (base b)."
+type = "short_answer"
+answer = "7"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
 prompt = "Find the base b if 15 (base b) + 23 (base b) = 40 (base b)."
 type = "short_answer"
 answer = "8"
 difficulty = 0.7
+
+[[concepts.questions]]
+prompt = "Find the base b if 31 (base b) + 22 (base b) = 103 (base b)."
+type = "short_answer"
+answer = "5"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "In base b, 3 × 3 = 21. What is b?"
+type = "short_answer"
+answer = "4"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "In base b, 6 × 3 = 24. What is b?"
+type = "short_answer"
+answer = "7"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "In base b, 4 × 4 = 31. What is b?"
+type = "short_answer"
+answer = "5"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -206,6 +602,7 @@ Find (7 × 8 + 5) mod 9.
 
 Answer: 7.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Solving a congruence"
@@ -217,6 +614,120 @@ Solve 4x ≡ 3 (mod 7).
 
 Answer: x = 6.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Remainders"
+body = """
+What is 37 mod 4?
+
+1. 37 = 4 × 9 + 1.
+2. The remainder is 1.
+
+Answer: 1
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Remainders"
+body = """
+What is 111 mod 4?
+
+1. 111 = 4 × 27 + 3.
+2. The remainder is 3.
+
+Answer: 3
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Working mod m"
+body = """
+Find (29 × 9) mod 10.
+
+1. 29 × 9 = 261.
+2. 261 = 10 × 26 + 1, so the answer is 1.
+
+Answer: 1
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Subtracting mod m"
+body = """
+Find (9 - 23) mod 11.
+
+1. 9 - 23 = -14.
+2. Add 11 until the result is between 0 and 10: 8.
+
+Answer: 8
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Subtracting mod m"
+body = """
+Find (17 - 19) mod 7.
+
+1. 17 - 19 = -2.
+2. Add 7 until the result is between 0 and 6: 5.
+
+Answer: 5
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Modular equations"
+body = """
+Solve 4x + 3 ≡ 1 (mod 5), where x is a whole number from 0 to 4.
+
+1. Try each value of x from 0 to 4.
+2. x = 2: 4 × 2 + 3 = 11, and 11 mod 5 = 1. ✓
+
+Answer: 2
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Powers mod m"
+body = """
+Find 2¹² mod 6.
+
+1. Work out the powers of 2 mod 6 one at a time and look for a repeating pattern.
+2. 2¹ ≡ 2, 2² ≡ 4, 2³ ≡ 2, 2⁴ ≡ 4, 2⁵ ≡ 2, 2⁶ ≡ 4...
+3. So 2¹² mod 6 = 4.
+
+Answer: 4
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Powers mod m"
+body = """
+Find 3¹² mod 4.
+
+1. Work out the powers of 3 mod 4 one at a time and look for a repeating pattern.
+2. 3¹ ≡ 3, 3² ≡ 1, 3³ ≡ 3, 3⁴ ≡ 1, 3⁵ ≡ 3, 3⁶ ≡ 1...
+3. So 3¹² mod 4 = 1.
+
+Answer: 1
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "What is 140 mod 4?"
+type = "short_answer"
+answer = "0"
+difficulty = 0.15
+generated = true
 
 [[concepts.questions]]
 prompt = "What is 29 mod 6?"
@@ -225,10 +736,38 @@ answer = "5"
 difficulty = 0.2
 
 [[concepts.questions]]
+prompt = "What is 130 mod 12?"
+type = "short_answer"
+answer = "10"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
 prompt = "Find (6 × 7) mod 5."
 type = "short_answer"
 answer = "2"
 difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "What is 66 mod 9?"
+type = "short_answer"
+answer = "3"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "Find (27 × 13) mod 4."
+type = "short_answer"
+answer = "3"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
+prompt = "Find (19 + 27) mod 10."
+type = "short_answer"
+answer = "6"
+difficulty = 0.44
+generated = true
 
 [[concepts.questions]]
 prompt = "Find (3 - 8) mod 7."
@@ -237,10 +776,59 @@ answer = "2"
 difficulty = 0.5
 
 [[concepts.questions]]
+prompt = "Find (7 - 10) mod 12."
+type = "short_answer"
+answer = "9"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Find (2 - 24) mod 3."
+type = "short_answer"
+answer = "2"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
 prompt = "Solve 2x + 1 ≡ 4 (mod 5), where x is 0, 1, 2, 3 or 4."
 type = "short_answer"
 answer = "4"
 difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "Solve 3x + 4 ≡ 3 (mod 5), where x is a whole number from 0 to 4."
+type = "short_answer"
+answer = "3"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "Solve 2x + 1 ≡ 1 (mod 5), where x is a whole number from 0 to 4."
+type = "short_answer"
+answer = "0"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "Find 8⁸ mod 5."
+type = "short_answer"
+answer = "1"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "Find 5⁴ mod 9."
+type = "short_answer"
+answer = "4"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "Find 3¹⁰ mod 4."
+type = "short_answer"
+answer = "1"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -280,6 +868,7 @@ It is 20:00. What time will it be in 50 hours?
 
 Answer: 22:00.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "A market day cycle"
@@ -293,6 +882,142 @@ the week is the 10th market after that one?
 
 Answer: Sunday.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Days of the week"
+body = """
+Today is Friday. What day of the week will it be in 18 days?
+
+1. 18 mod 7 = 4.
+2. 4 days after Friday is Tuesday.
+
+Answer: Tuesday
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Days of the week"
+body = """
+Today is Friday. What day of the week will it be in 20 days?
+
+1. 20 mod 7 = 6.
+2. 6 days after Friday is Thursday.
+
+Answer: Thursday
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Days of the week"
+body = """
+Today is Monday. What day of the week will it be in 90 days?
+
+1. 90 mod 7 = 6.
+2. 6 days after Monday is Sunday.
+
+Answer: Sunday
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Clock arithmetic"
+body = """
+It is 11 o'clock on a 12-hour clock. What hour will it show after 85 hours?
+
+1. 85 mod 12 = 1.
+2. 11 + 1 = 12.
+
+Answer: 12
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Clock arithmetic"
+body = """
+It is 10 o'clock on a 12-hour clock. What hour will it show after 197 hours?
+
+1. 197 mod 12 = 5.
+2. 10 + 5 = 15, which is 3 on the clock.
+
+Answer: 3
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "The 24-hour clock"
+body = """
+It is 16:00 on a 24-hour clock. What hour will it be 47 hours later? Give the hour as a number from 0 to 23.
+
+1. (16 + 47) mod 24 = 63 mod 24 = 15.
+
+Answer: 15
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Rotas"
+body = """
+4 guards, A, B, C and D, take night duty in that order, starting with A on day 1. Who is on duty on day 6?
+
+1. The pattern repeats every 4 days.
+2. (6 - 1) mod 4 = 1, so it is guard number 2: B.
+
+Answer: B
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Rotas"
+body = """
+4 guards, A, B, C and D, take night duty in that order, starting with A on day 1. Who is on duty on day 71?
+
+1. The pattern repeats every 4 days.
+2. (71 - 1) mod 4 = 2, so it is guard number 3: C.
+
+Answer: C
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "Today is Monday. What day of the week will it be in 18 days?"
+type = "multiple_choice"
+options = ["Tuesday", "Saturday", "Sunday", "Friday"]
+answer = "Friday"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "Today is Tuesday. What day of the week will it be in 38 days?"
+type = "multiple_choice"
+options = ["Tuesday", "Friday", "Monday", "Sunday"]
+answer = "Friday"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
+prompt = "Today is Saturday. What day of the week will it be in 29 days?"
+type = "multiple_choice"
+options = ["Sunday", "Thursday", "Saturday", "Friday"]
+answer = "Sunday"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "Today is Thursday. What day of the week will it be in 118 days?"
+type = "multiple_choice"
+options = ["Wednesday", "Saturday", "Thursday", "Sunday"]
+answer = "Wednesday"
+difficulty = 0.37
+generated = true
 
 [[concepts.questions]]
 prompt = "Today is Friday. What day of the week will it be in 30 days?"
@@ -308,6 +1033,28 @@ answer = "1"
 difficulty = 0.4
 
 [[concepts.questions]]
+prompt = "Today is Thursday. What day of the week will it be in 212 days?"
+type = "multiple_choice"
+options = ["Monday", "Saturday", "Tuesday", "Wednesday"]
+answer = "Saturday"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
+prompt = "It is 4 o'clock on a 12-hour clock. What hour will it show after 144 hours?"
+type = "short_answer"
+answer = "4"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "It is 8 o'clock on a 12-hour clock. What hour will it show after 66 hours?"
+type = "short_answer"
+answer = "2"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
 prompt = "Four security men, A, B, C and D, take night duty in that order, starting with A on day 1. Who is on duty on day 23?"
 type = "multiple_choice"
 options = ["A", "B", "C", "D"]
@@ -319,3 +1066,41 @@ prompt = "It is 15:00 on a 24-hour clock. What hour will it be 100 hours later? 
 type = "short_answer"
 answer = "19"
 difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "It is 15:00 on a 24-hour clock. What hour will it be 27 hours later? Give the hour as a number from 0 to 23."
+type = "short_answer"
+answer = "18"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "It is 06:00 on a 24-hour clock. What hour will it be 81 hours later? Give the hour as a number from 0 to 23."
+type = "short_answer"
+answer = "15"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "5 guards, A, B, C, D and E, take night duty in that order, starting with A on day 1. Who is on duty on day 65?"
+type = "multiple_choice"
+options = ["E", "B", "C", "A"]
+answer = "E"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "5 guards, A, B, C, D and E, take night duty in that order, starting with A on day 1. Who is on duty on day 94?"
+type = "multiple_choice"
+options = ["D", "B", "C", "A"]
+answer = "D"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "4 guards, A, B, C and D, take night duty in that order, starting with A on day 1. Who is on duty on day 32?"
+type = "multiple_choice"
+options = ["B", "A", "D", "C"]
+answer = "D"
+difficulty = 0.95
+generated = true

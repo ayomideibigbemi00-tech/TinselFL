@@ -46,6 +46,7 @@ A well must be the same distance from two houses, P and Q, 60 m apart, and
 
 Answer: two possible places.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "A goat on a rope"
@@ -56,6 +57,119 @@ graze.
 It can reach every point within 5 m of the post: the region inside and on a
 circle of radius 5 m, centred at the post.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Fixed distance from a point"
+body = """
+What is the locus of points 6 cm from a fixed point O (in a plane)?
+
+1. Every point at a fixed distance from O lies on a circle round O.
+2. The radius is the distance: 6 cm.
+
+Answer: A circle, centre O, radius 6 cm
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Fixed distance from a point"
+body = """
+What is the locus of points 4 cm from a fixed point O (in a plane)?
+
+1. Every point at a fixed distance from O lies on a circle round O.
+2. The radius is the distance: 4 cm.
+
+Answer: A circle, centre O, radius 4 cm
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Fixed distance from a line"
+body = """
+What is the locus of points 12 cm from a straight line ZY (in a plane, with ZY extended both ways)?
+
+1. Points at a fixed distance from a line lie on both sides of it.
+2. So the locus is two lines parallel to it, one on each side.
+
+Answer: A pair of lines parallel to ZY, each 12 cm from it
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Fixed distance from a line"
+body = """
+What is the locus of points 7 cm from a straight line CB (in a plane, with CB extended both ways)?
+
+1. Points at a fixed distance from a line lie on both sides of it.
+2. So the locus is two lines parallel to it, one on each side.
+
+Answer: A pair of lines parallel to CB, each 7 cm from it
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Equidistant from two lines"
+body = """
+Lines WD and WX meet at W, and angle DWX = 75°. What is the locus of points inside angle DWX that are equidistant from the two lines?
+
+1. Points equally far from two meeting lines lie on the line that halves the angle between them.
+2. So the locus is the bisector of angle DWX, making 37.5° with each line.
+
+Answer: The bisector of angle DWX
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Equidistant from two lines"
+body = """
+Lines VJ and VH meet at V, and angle JVH = 111°. What is the locus of points inside angle JVH that are equidistant from the two lines?
+
+1. Points equally far from two meeting lines lie on the line that halves the angle between them.
+2. So the locus is the bisector of angle JVH, making 55.5° with each line.
+
+Answer: The bisector of angle JVH
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Intersecting loci"
+body = """
+Points R and K are 6 cm apart. How many points are 9 cm from R and 10 cm from K?
+
+1. Locus 1: circle, centre R, radius 9 cm. Locus 2: circle, centre K, radius 10 cm.
+2. 1 < 6 < 19, so the circles cross: 2 points.
+
+Answer: 2
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Intersecting loci"
+body = """
+Points G and U are 14 cm apart. How many points are 7 cm from G and 11 cm from U?
+
+1. Locus 1: circle, centre G, radius 7 cm. Locus 2: circle, centre U, radius 11 cm.
+2. 4 < 14 < 18, so the circles cross: 2 points.
+
+Answer: 2
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "A goat is tied to a post by a rope 11 m long. What shape is the region it can graze?"
+type = "multiple_choice"
+options = ["A circular region, centre the post, radius 5.5 m", "A circular region, centre the post, radius 11 m", "A strip 11 m wide", "A square region of side 11 m"]
+answer = "A circular region, centre the post, radius 11 m"
+difficulty = 0.15
+generated = true
 
 [[concepts.questions]]
 prompt = "What is the locus of points 3 cm from a fixed point O (in a plane)?"
@@ -65,11 +179,43 @@ answer = "A circle, centre O, radius 3 cm"
 difficulty = 0.2
 
 [[concepts.questions]]
+prompt = "What is the locus of points 8.5 cm from a fixed point O (in a plane)?"
+type = "multiple_choice"
+options = ["A circle, centre O, radius 17 cm", "A straight line 8.5 cm from O", "A circle, centre O, radius 8.5 cm", "A pair of parallel lines 8.5 cm apart"]
+answer = "A circle, centre O, radius 8.5 cm"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
 prompt = "What is the locus of points equidistant from two fixed points A and B?"
 type = "multiple_choice"
 options = ["The perpendicular bisector of AB", "The circle with diameter AB", "The line AB itself", "A line parallel to AB"]
 answer = "The perpendicular bisector of AB"
 difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "What is the locus of points 11 cm from a fixed point O (in a plane)?"
+type = "multiple_choice"
+options = ["A straight line 11 cm from O", "A circle, centre O, radius 22 cm", "A circle, centre O, radius 11 cm", "A pair of parallel lines 11 cm apart"]
+answer = "A circle, centre O, radius 11 cm"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "Points G and W are 24 cm apart. What is the locus of points equidistant from G and W?"
+type = "multiple_choice"
+options = ["The line GW", "A circle of radius 12 cm round G", "A circle with diameter GW", "The perpendicular bisector of GW"]
+answer = "The perpendicular bisector of GW"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the locus of points 15 cm from a straight line WR (in a plane, with WR extended both ways)?"
+type = "multiple_choice"
+options = ["A circle of radius 15 cm round W", "A pair of lines perpendicular to WR, 15 cm apart", "One line parallel to WR, 15 cm from it", "A pair of lines parallel to WR, each 15 cm from it"]
+answer = "A pair of lines parallel to WR, each 15 cm from it"
+difficulty = 0.44
+generated = true
 
 [[concepts.questions]]
 prompt = "What is the locus of points equidistant from two intersecting straight lines?"
@@ -79,10 +225,63 @@ answer = "The bisectors of the angles between the lines"
 difficulty = 0.5
 
 [[concepts.questions]]
+prompt = "What is the locus of points 6 cm from a straight line DU (in a plane, with DU extended both ways)?"
+type = "multiple_choice"
+options = ["A circle of radius 6 cm round D", "One line parallel to DU, 6 cm from it", "A pair of lines perpendicular to DU, 6 cm apart", "A pair of lines parallel to DU, each 6 cm from it"]
+answer = "A pair of lines parallel to DU, each 6 cm from it"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Lines GL and GN meet at G, and angle LGN = 139°. What is the locus of points inside angle LGN that are equidistant from the two lines?"
+type = "multiple_choice"
+options = ["A circle, centre G", "The bisector of angle LGN", "The perpendicular bisector of LN", "A line through G perpendicular to GL"]
+answer = "The bisector of angle LGN"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
+prompt = "Lines EB and ET meet at E, and angle BET = 129°. What is the locus of points inside angle BET that are equidistant from the two lines?"
+type = "multiple_choice"
+options = ["The perpendicular bisector of BT", "The bisector of angle BET", "A circle, centre E", "A line through E perpendicular to EB"]
+answer = "The bisector of angle BET"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
 prompt = "Points X and Y are 10 cm apart. How many points are both 4 cm from X and equidistant from X and Y?"
 type = "short_answer"
 answer = "0"
 difficulty = 0.7
+
+[[concepts.questions]]
+prompt = "Lines DA and DE meet at D, and angle ADE = 74°. What is the locus of points inside angle ADE that are equidistant from the two lines?"
+type = "multiple_choice"
+options = ["A line through D perpendicular to DA", "The bisector of angle ADE", "A circle, centre D", "The perpendicular bisector of AE"]
+answer = "The bisector of angle ADE"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "Points E and U are 5 cm apart. How many points are 5 cm from E and 6 cm from U?"
+type = "short_answer"
+answer = "2"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "Points J and T are 11 cm apart. How many points are 6 cm from J and 2 cm from T?"
+type = "short_answer"
+answer = "0"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "Points W and K are 7 cm apart. How many points are 10 cm from W and 3 cm from K?"
+type = "short_answer"
+answer = "1"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -124,6 +323,7 @@ D. Find angle ACD.
 
 Angle ACD = angle A + angle B (exterior angle of triangle) = 48° + 67° = 115°.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Isosceles triangle"
@@ -133,6 +333,128 @@ In triangle PQR, PQ = PR and angle P = 40°. Find angle Q.
 1. Angles Q and R are equal (base angles of isosceles triangle).
 2. Q + R = 180° - 40° = 140°, so Q = 70°.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Exterior angle theorem"
+body = """
+An exterior angle of a triangle is 71°. One interior opposite angle is 38°. What is the other interior opposite angle, in degrees?
+
+1. An exterior angle equals the sum of the two interior opposite angles.
+2. 71 - 38 = 33°.
+
+Answer: 33
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Exterior angle theorem"
+body = """
+An exterior angle of a triangle is 108°. One interior opposite angle is 66°. What is the other interior opposite angle, in degrees?
+
+1. An exterior angle equals the sum of the two interior opposite angles.
+2. 108 - 66 = 42°.
+
+Answer: 42
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Angle sum of a triangle"
+body = """
+The angles of a triangle are in the ratio 2 : 3 : 4. What is the largest angle, in degrees?
+
+1. 2 + 3 + 4 = 9 parts = 180°, so one part is 20°.
+2. The largest angle is 4 × 20 = 80°.
+
+Answer: 80
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Angles of polygons"
+body = """
+What is the sum of the interior angles of a decagon, in degrees?
+
+1. Sum = (n - 2) × 180°.
+2. (10 - 2) × 180 = 1,440°.
+
+Answer: 1440
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Angles of polygons"
+body = """
+What is the sum of the interior angles of an 11-sided polygon, in degrees?
+
+1. Sum = (n - 2) × 180°.
+2. (11 - 2) × 180 = 1,620°.
+
+Answer: 1620
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Angle sum with algebra"
+body = """
+The angles of a triangle are (x + 1)°, (x - 11)° and (2x + 86)°. What is x?
+
+1. The angles add up to 180°.
+2. 4x + 76 = 180.
+3. 4x = 104, so x = 26.
+
+Answer: 26
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Exterior angle with algebra"
+body = """
+An exterior angle of a triangle is (4x + 1)°. The two interior opposite angles are (x + 14)° and (x + 9)°. What is the size of the exterior angle, in degrees?
+
+1. Exterior angle = sum of the interior opposite angles.
+2. 4x + 1 = 2x + 23, so 2x = 22 and x = 11.
+3. Exterior angle = 4 × 11 + 1 = 45°.
+
+Answer: 45
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Exterior angle with algebra"
+body = """
+An exterior angle of a triangle is (7x - 30)°. The two interior opposite angles are (3x + 20)° and (2x)°. What is the size of the exterior angle, in degrees?
+
+1. Exterior angle = sum of the interior opposite angles.
+2. 7x - 30 = 5x + 20, so 2x = 50 and x = 25.
+3. Exterior angle = 7 × 25 - 30 = 145°.
+
+Answer: 145
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "The angle between the equal sides of an isosceles triangle is 92°. What is each base angle, in degrees?"
+type = "short_answer"
+answer = "44"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "An exterior angle of a triangle is 88°. One interior opposite angle is 46°. What is the other interior opposite angle, in degrees?"
+type = "short_answer"
+answer = "42"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "An exterior angle of a triangle is 125°. One interior opposite angle is 70°. What is the other interior opposite angle, in degrees?"
@@ -149,6 +471,27 @@ check = "180 - 2 * 52"
 difficulty = 0.3
 
 [[concepts.questions]]
+prompt = "An exterior angle of a triangle is 151°. One interior opposite angle is 77°. What is the other interior opposite angle, in degrees?"
+type = "short_answer"
+answer = "74"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "The angles of a triangle are in the ratio 1 : 4 : 5. What is the largest angle, in degrees?"
+type = "short_answer"
+answer = "90"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
+prompt = "The angles of a triangle are in the ratio 1 : 3 : 6. What is the largest angle, in degrees?"
+type = "short_answer"
+answer = "108"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
 prompt = "In proving that the angles of a triangle add up to 180°, a line is drawn through one vertex parallel to the opposite side. Which angle fact is then used?"
 type = "multiple_choice"
 options = ["Alternate angles are equal", "Vertically opposite angles are equal", "Angles in a semicircle are 90°", "Base angles of an isosceles triangle are equal"]
@@ -161,6 +504,55 @@ type = "short_answer"
 answer = "90"
 check = "3 * 180 / 6"
 difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Each interior angle of a regular polygon is 120°. How many sides does it have?"
+type = "short_answer"
+answer = "6"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the sum of the interior angles of a 7-sided polygon, in degrees?"
+type = "short_answer"
+answer = "900"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
+prompt = "The angles of a triangle are (2x + 27)°, (2x + 29)° and (3x + 5)°. What is x?"
+type = "short_answer"
+answer = "17"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "The angles of a triangle are (2x + 21)°, (2x + 8)° and (2x + 91)°. What is x?"
+type = "short_answer"
+answer = "10"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "An exterior angle of a triangle is (5x)°. The two interior opposite angles are (x + 13)° and (3x - 2)°. What is the size of the exterior angle, in degrees?"
+type = "short_answer"
+answer = "55"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "An exterior angle of a triangle is (5x + 6)°. The two interior opposite angles are (2x + 6)° and (2x + 12)°. What is the size of the exterior angle, in degrees?"
+type = "short_answer"
+answer = "66"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "An exterior angle of a triangle is (7x - 17)°. The two interior opposite angles are (3x - 1)° and (3x)°. What is the size of the exterior angle, in degrees?"
+type = "short_answer"
+answer = "95"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -200,6 +592,7 @@ BC = EF = 7 cm. Are they congruent?
 
 Yes. Two sides and the included angle are equal, so they are congruent (SAS).
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Using congruence"
@@ -210,6 +603,129 @@ A kite ABCD has AB = AD and CB = CD. Show that angle ABC = angle ADC.
 2. So triangle ABC ≡ triangle ADC (SSS).
 3. Corresponding angles are equal, so angle ABC = angle ADC.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Conditions for congruence"
+body = """
+In triangles GTZ and JFC, angle G = angle J = 76°, angle T = angle F = 49° and angle Z = angle C = 55°. Which condition proves them congruent?
+
+1. Equal angles alone (AAA) give similar triangles, which may differ in size.
+2. So the answer is: Not enough to prove congruence.
+
+Answer: Not enough to prove congruence
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Conditions for congruence"
+body = """
+In triangles VFK and SAW, VF = SA = 9 cm, FK = AW = 11 cm and angle K = angle W = 55°. Which condition proves them congruent?
+
+1. The equal angle is not between the equal sides (SSA), which does not fix the triangle.
+2. So the answer is: Not enough to prove congruence.
+
+Answer: Not enough to prove congruence
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Corresponding parts"
+body = """
+Triangle UMP ≡ triangle ESC. Which side is equal to UP?
+
+1. Matching letters are in the same order: U ↔ E, M ↔ S, P ↔ C.
+2. So UP matches EC.
+
+Answer: EC
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Corresponding parts"
+body = """
+Triangle XBG ≡ triangle FAL. Which angle is equal to angle G?
+
+1. Matching letters are in the same order: X ↔ F, B ↔ A, G ↔ L.
+2. So angle G matches angle L.
+
+Answer: Angle L
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Using congruence"
+body = """
+Triangle XUD ≡ triangle TVR. Angle X = 54° and angle U = 80°. What is angle R, in degrees?
+
+1. Angle R matches angle D.
+2. Angle D = 180 - 54 - 80 = 46°, so angle R = 46°.
+
+Answer: 46
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Using congruence"
+body = """
+Triangle JEZ ≡ triangle CKV. JE = 8 cm, EZ = 14 cm and the perimeter of JEZ is 39 cm. What is CV, in cm?
+
+1. JZ = 39 - 8 - 14 = 17 cm.
+2. CV matches JZ, so CV = 17 cm.
+
+Answer: 17
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Using congruence"
+body = """
+Triangle KYG ≡ triangle VBQ. KY = (5x - 37) cm and VB = (x + 3) cm. How long is KY, in cm?
+
+1. KY and VB are corresponding sides, so 5x - 37 = x + 3.
+2. 4x = 40, so x = 10.
+3. KY = 5 × 10 - 37 = 13 cm.
+
+Answer: 13
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Using congruence"
+body = """
+Triangle LKH ≡ triangle TSZ. LK = (4x + 9) cm and TS = (3x + 12) cm. How long is LK, in cm?
+
+1. LK and TS are corresponding sides, so 4x + 9 = 3x + 12.
+2. x = 3.
+3. LK = 4 × 3 + 9 = 21 cm.
+
+Answer: 21
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "In triangles QZE and WPN, angle Q = angle W = 72°, angle Z = angle P = 48° and angle E = angle N = 60°. Which condition proves them congruent?"
+type = "multiple_choice"
+options = ["ASA (or AAS)", "Not enough to prove congruence", "SSS", "SAS"]
+answer = "Not enough to prove congruence"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "In triangles MJY and KXN, MJ = KX = 3 cm, JY = XN = 12 cm and angle Y = angle N = 61°. Which condition proves them congruent?"
+type = "multiple_choice"
+options = ["ASA (or AAS)", "SSS", "Not enough to prove congruence", "SAS"]
+answer = "Not enough to prove congruence"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "Which condition is NOT enough to prove two triangles congruent?"
@@ -226,6 +742,30 @@ answer = "RHS"
 difficulty = 0.3
 
 [[concepts.questions]]
+prompt = "In triangles FVN and TQX, FV = TQ = 4 cm, VN = QX = 4 cm and angle N = angle X = 30°. Which condition proves them congruent?"
+type = "multiple_choice"
+options = ["SSS", "SAS", "Not enough to prove congruence", "ASA (or AAS)"]
+answer = "Not enough to prove congruence"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "Triangle GQZ ≡ triangle JVN. Which angle is equal to angle G?"
+type = "multiple_choice"
+options = ["Angle N", "Angle V", "Angle Q", "Angle J"]
+answer = "Angle J"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
+prompt = "Triangle JXZ ≡ triangle LCU. Which side is equal to XZ?"
+type = "multiple_choice"
+options = ["JZ", "LU", "LC", "CU"]
+answer = "CU"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
 prompt = "Triangle XYZ ≡ triangle LMN. Which side is equal to YZ?"
 type = "multiple_choice"
 options = ["MN", "LM", "LN", "XZ"]
@@ -238,6 +778,56 @@ type = "multiple_choice"
 options = ["ASA", "SAS", "SSS", "RHS"]
 answer = "ASA"
 difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Triangle XZS ≡ triangle KLM. Which angle is equal to angle Z?"
+type = "multiple_choice"
+options = ["Angle K", "Angle M", "Angle L", "Angle S"]
+answer = "Angle L"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Triangle GPD ≡ triangle FJV. GP = 14 cm, PD = 12 cm and the perimeter of GPD is 44 cm. What is FV, in cm?"
+type = "short_answer"
+answer = "18"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
+prompt = "Triangle REF ≡ triangle ZNQ. RE = 13 cm, EF = 6 cm and the perimeter of REF is 35 cm. What is ZQ, in cm?"
+type = "short_answer"
+answer = "16"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "Triangle HZL ≡ triangle NRV. Angle H = 31° and angle Z = 71°. What is angle V, in degrees?"
+type = "short_answer"
+answer = "78"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "Triangle AQP ≡ triangle EHL. AQ = (4x - 11) cm and EH = (3x + 1) cm. How long is AQ, in cm?"
+type = "short_answer"
+answer = "37"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "Triangle VDN ≡ triangle QTJ. VD = (5x - 11) cm and QT = (x + 9) cm. How long is VD, in cm?"
+type = "short_answer"
+answer = "14"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "Triangle QLX ≡ triangle DPE. QL = (5x + 3) cm and DP = (2x + 12) cm. How long is QL, in cm?"
+type = "short_answer"
+answer = "18"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -277,6 +867,7 @@ MN.
 
 MN is parallel to BC and half its length: MN = 7 cm.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Dividing sides in the same ratio"
@@ -287,6 +878,118 @@ SQ = 6 cm and PT = 5 cm. Find TR.
 1. PS/SQ = PT/TR, so 4/6 = 5/TR.
 2. TR = 5 × 6 / 4 = 7.5 cm.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Diagonals of a parallelogram"
+body = """
+In parallelogram VJEM, the diagonals meet at G and VE = 28 cm. What is VG, in cm?
+
+1. The diagonals of a parallelogram bisect each other.
+2. VG = 28 ÷ 2 = 14 cm.
+
+Answer: 14
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Diagonals of a parallelogram"
+body = """
+In parallelogram NUEK, the diagonals meet at G and NE = 27 cm. What is NG, in cm?
+
+1. The diagonals of a parallelogram bisect each other.
+2. NG = 27 ÷ 2 = 13.5 cm.
+
+Answer: 13.5
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Mid-point theorem"
+body = """
+F and W are the mid-points of sides SZ and SY of triangle SZY. If ZY = 14 cm, what is FW, in cm?
+
+1. The line joining the mid-points of two sides is parallel to the third side and half as long.
+2. FW = 14 ÷ 2 = 7 cm.
+
+Answer: 7
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Mid-point theorem"
+body = """
+W and Y are the mid-points of sides GT and GZ of triangle GTZ. If WY = 8 cm, what is TZ, in cm?
+
+1. The line joining the mid-points of two sides is half as long as the third side.
+2. TZ = 2 × 8 = 16 cm.
+
+Answer: 16
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Intercept theorem"
+body = """
+In triangle MGX, RL is parallel to GX, with R on MG and L on MX. MR = 2 cm, RG = 11 cm and ML = 6 cm. What is LX, in cm?
+
+1. The parallel line cuts the sides in the same ratio: MR : RG = ML : LX.
+2. 2 : 11 = 6 : LX, so LX = 6 × 11 ÷ 2 = 33 cm.
+
+Answer: 33
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Intercept theorem"
+body = """
+In triangle THX, JA is parallel to HX, with J on TH and A on TX. TJ = 12 cm, JH = 8 cm and TA = 6 cm. What is AX, in cm?
+
+1. The parallel line cuts the sides in the same ratio: TJ : JH = TA : AX.
+2. 12 : 8 = 6 : AX, so AX = 6 × 8 ÷ 12 = 4 cm.
+
+Answer: 4
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Parallelogram algebra"
+body = """
+In parallelogram PSGV, angle P = (3t + 28)° and angle S = (2t + 112)°. What is t?
+
+1. Angles P and S are adjacent, so they add up to 180°.
+2. 5t + 140 = 180, so 5t = 40 and t = 8.
+
+Answer: 8
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Parallelogram algebra"
+body = """
+In parallelogram ZLXN, angle Z = (3t + 18)° and angle X = (4t - 3)°. What is t?
+
+1. Angles Z and X are opposite, so 3t + 18 = 4t - 3.
+2. t = 21.
+
+Answer: 21
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "In parallelogram TGPH, angle T = 78°. What is angle P, in degrees?"
+type = "short_answer"
+answer = "78"
+difficulty = 0.15
+generated = true
 
 [[concepts.questions]]
 prompt = "In parallelogram ABCD, angle A = 65°. What is angle C, in degrees?"
@@ -295,10 +998,31 @@ answer = "65"
 difficulty = 0.2
 
 [[concepts.questions]]
+prompt = "In parallelogram KNHX, angle K = 101°. What is angle H, in degrees?"
+type = "short_answer"
+answer = "101"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
 prompt = "In parallelogram ABCD, the diagonals meet at O and AC = 18 cm. What is AO, in cm?"
 type = "short_answer"
 answer = "9"
 difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "In parallelogram EQXS, the diagonals meet at M and EX = 25 cm. What is EM, in cm?"
+type = "short_answer"
+answer = "12.5"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "J and Y are the mid-points of sides HU and HL of triangle HUL. If JY = 9 cm, what is UL, in cm?"
+type = "short_answer"
+answer = "18"
+difficulty = 0.37
+generated = true
 
 [[concepts.questions]]
 prompt = "X and Y are the mid-points of sides PQ and PR of triangle PQR. If XY = 6.5 cm, what is QR, in cm?"
@@ -308,8 +1032,64 @@ check = "2 * 6.5"
 difficulty = 0.4
 
 [[concepts.questions]]
+prompt = "Z and V are the mid-points of sides TA and TR of triangle TAR. If AR = 27 cm, what is ZV, in cm?"
+type = "short_answer"
+answer = "13.5"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
+prompt = "U and Q are the mid-points of sides JV and JL of triangle JVL. If UQ = 24 cm, what is VL, in cm?"
+type = "short_answer"
+answer = "48"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "In triangle ABK, MW is parallel to BK, with M on AB and W on AK. AM = 12 cm, MB = 4 cm and AW = 6 cm. What is WK, in cm?"
+type = "short_answer"
+answer = "2"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
 prompt = "In triangle ABC, DE is parallel to BC, with D on AB and E on AC. AD = 3 cm, DB = 9 cm and AE = 2 cm. What is EC, in cm?"
 type = "short_answer"
 answer = "6"
 check = "2 * 9 / 3"
 difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "In triangle SNR, QU is parallel to NR, with Q on SN and U on SR. SQ = 3 cm, QN = 9 cm and SU = 12 cm. What is UR, in cm?"
+type = "short_answer"
+answer = "36"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "In triangle EVQ, NH is parallel to VQ, with N on EV and H on EQ. EN = 3 cm, NV = 3 cm and EH = 6 cm. What is HQ, in cm?"
+type = "short_answer"
+answer = "6"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "In parallelogram FKZD, angle F = (4t + 72)° and angle K = (3t - 11)°. What is t?"
+type = "short_answer"
+answer = "17"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "In parallelogram KGPW, angle K = (2t - 15)° and angle G = (4t + 57)°. What is t?"
+type = "short_answer"
+answer = "23"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "In parallelogram KJNT, angle K = (5t - 1)° and angle N = (3t + 43)°. What is t?"
+type = "short_answer"
+answer = "22"
+difficulty = 0.95
+generated = true

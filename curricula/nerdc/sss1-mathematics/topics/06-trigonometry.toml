@@ -41,6 +41,7 @@ Find the exact value of sin 30° + cos 60°.
 
 sin 30° = 1/2 and cos 60° = 1/2, so the sum is 1.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Finding a side exactly"
@@ -50,6 +51,119 @@ wall does it reach?
 
 height = 8 sin 60° = 8 × √3/2 = 4√3 m (about 6.93 m).
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Exact values"
+body = """
+What is the exact value of cos 60°?
+
+1. Use the half-equilateral triangle (sides 1, √3, 2) for 30° and 60°, and the right isosceles triangle (sides 1, 1, √2) for 45°.
+2. cos 60° = 1/2.
+
+Answer: 1/2
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Angles from exact values"
+body = """
+For which acute angle θ is sin θ = 1/2?
+
+1. sin 30° = 1/2.
+2. So θ = 30°.
+
+Answer: 30°
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Products of exact values"
+body = """
+Find the exact value of 4 sin 30° × cos 60°. Give a fraction or whole number.
+
+1. sin 30° = 1/2 and cos 60° = 1/2.
+2. 4 × 1/2 × 1/2 = 1.
+
+Answer: 1
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Products of exact values"
+body = """
+Find the exact value of 2 cos 30° × tan 60°. Give a fraction or whole number.
+
+1. cos 30° = √3/2 and tan 60° = √3.
+2. 2 × √3/2 × √3 = 3.
+
+Answer: 3
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Squares of exact values"
+body = """
+Find the exact value of 4 tan² 45° + 3 sin² 45°. Give a fraction or whole number.
+
+1. tan² 45° = (1)² = 1; sin² 45° = (√2/2)² = 1/2.
+2. 4 × 1 + 3 × 1/2 = 11/2.
+
+Answer: 11/2
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Squares of exact values"
+body = """
+Find the exact value of 4 cos² 60° + 5 sin² 60°. Give a fraction or whole number.
+
+1. cos² 60° = (1/2)² = 1/4; sin² 60° = (√3/2)² = 3/4.
+2. 4 × 1/4 + 5 × 3/4 = 19/4.
+
+Answer: 19/4
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Using exact values"
+body = """
+A ladder reaches 30 m up a wall and makes 45° with the ground. How far is its foot from the wall, in m?
+
+1. tan 45° = height ÷ distance = 1.
+2. So the distance equals the height: 30 m.
+
+Answer: 30
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Using exact values"
+body = """
+A kite string 8 m long makes an angle of 30° with the level ground. How high does its top end reach, in m?
+
+1. Height = length × sin 30°.
+2. 8 × 1/2 = 4 m.
+
+Answer: 4
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "For which acute angle θ is tan θ = √3?"
+type = "multiple_choice"
+options = ["45°", "30°", "60°", "90°"]
+answer = "60°"
+difficulty = 0.15
+generated = true
 
 [[concepts.questions]]
 prompt = "What is the exact value of cos 60°? Give your answer as a fraction."
@@ -58,11 +172,41 @@ answer = "1/2"
 difficulty = 0.2
 
 [[concepts.questions]]
+prompt = "For which acute angle θ is sin θ = √2/2?"
+type = "multiple_choice"
+options = ["60°", "90°", "30°", "45°"]
+answer = "45°"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the exact value of cos 30°?"
+type = "multiple_choice"
+options = ["1/2", "√3/2", "√2/2", "√3/3"]
+answer = "√3/2"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the exact value of 11 tan 30° × sin 60°. Give a fraction or whole number."
+type = "short_answer"
+answer = "11/2"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
 prompt = "What is the exact value of tan 60°?"
 type = "multiple_choice"
 options = ["√3", "1/√3", "√3/2", "1"]
 answer = "√3"
 difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Find the exact value of 2 sin 45° × cos 45°. Give a fraction or whole number."
+type = "short_answer"
+answer = "1"
+difficulty = 0.44
+generated = true
 
 [[concepts.questions]]
 prompt = "What is the exact value of 2 sin 30° × tan 45°?"
@@ -77,6 +221,56 @@ type = "short_answer"
 answer = "10"
 check = "20 * (1 / 2)"
 difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Find the exact value of 3 cos 60° × tan 45°. Give a fraction or whole number."
+type = "short_answer"
+answer = "3/2"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the exact value of 6 tan² 60° + 5 cos² 30°. Give a fraction or whole number."
+type = "short_answer"
+answer = "87/4"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the exact value of 5 sin² 30° + 4 sin² 60°. Give a fraction or whole number."
+type = "short_answer"
+answer = "17/4"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "Find the exact value of 6 tan² 30° + 4 cos² 60°. Give a fraction or whole number."
+type = "short_answer"
+answer = "3"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "A rope 38 m long makes an angle of 30° with the level ground. How high does its top end reach, in m?"
+type = "short_answer"
+answer = "19"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "A ladder 32 m long leans against a wall at 60° to the ground. How high up the wall does it reach? Give the exact value in m."
+type = "multiple_choice"
+options = ["32√3", "16√3", "16√2", "16"]
+answer = "16√3"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "A kite string 14 m long makes an angle of 30° with the level ground. How high does its top end reach, in m?"
+type = "short_answer"
+answer = "7"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -121,6 +315,7 @@ Find cos 210° exactly.
 2. Reference angle: 210° - 180° = 30°.
 3. cos 210° = -cos 30° = -√3/2.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Solving an equation"
@@ -131,6 +326,129 @@ Solve cos x = -1/2 for 0° ≤ x ≤ 360°.
 2. Cosine is negative in the second and third quadrants.
 3. x = 180° - 60° = 120°, or x = 180° + 60° = 240°.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Signs in the four quadrants"
+body = """
+Is sin 196° positive or negative?
+
+1. 196° is in the third quadrant.
+2. There, sin is negative (All, Sine, Tan, Cos).
+
+Answer: Negative
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Signs in the four quadrants"
+body = """
+Is cos 278° positive or negative?
+
+1. 278° is in the fourth quadrant.
+2. There, cos is positive (All, Sine, Tan, Cos).
+
+Answer: Positive
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Related acute angles"
+body = """
+Which is equal to tan 303°?
+
+1. 303° is in the fourth quadrant; its acute angle with the x-axis is 57°.
+2. tan is negative there, so tan 303° = -tan 57°.
+
+Answer: -tan 57°
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Related acute angles"
+body = """
+Which is equal to tan 177°?
+
+1. 177° is in the second quadrant; its acute angle with the x-axis is 3°.
+2. tan is negative there, so tan 177° = -tan 3°.
+
+Answer: -tan 3°
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Exact values of larger angles"
+body = """
+What is the exact value of cos 240°?
+
+1. cos 240° = -cos 60° (third quadrant).
+2. cos 60° = 1/2, so cos 240° = -1/2.
+
+Answer: -1/2
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Exact values of larger angles"
+body = """
+What is the exact value of tan 240°?
+
+1. tan 240° = tan 60° (third quadrant).
+2. tan 60° = √3, so tan 240° = √3.
+
+Answer: √3
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Solving trigonometric equations"
+body = """
+Solve sin x = 0.940 for 0° ≤ x ≤ 360°.
+
+1. The acute angle with sin = 0.940 is 70°.
+2. sin is positive in the first and second quadrants.
+3. So x = 70° or 110°.
+
+Answer: x = 70° or 110°
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Solving trigonometric equations"
+body = """
+Solve cos x = √3/2 for 0° ≤ x ≤ 360°.
+
+1. The acute angle with cos = √3/2 is 30°.
+2. cos is positive in the first and fourth quadrants.
+3. So x = 30° or 330°.
+
+Answer: x = 30° or 330°
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "Is sin 257° positive or negative?"
+type = "multiple_choice"
+options = ["Negative", "Zero", "Positive"]
+answer = "Negative"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "Is cos 149° positive or negative?"
+type = "multiple_choice"
+options = ["Zero", "Negative", "Positive"]
+answer = "Negative"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "In which quadrant are both sine and cosine negative?"
@@ -140,10 +458,34 @@ answer = "Third (180° to 270°)"
 difficulty = 0.3
 
 [[concepts.questions]]
+prompt = "Is cos 112° positive or negative?"
+type = "multiple_choice"
+options = ["Zero", "Negative", "Positive"]
+answer = "Negative"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "Which is equal to cos 207°?"
+type = "multiple_choice"
+options = ["-cos 27°", "-cos 63°", "cos 27°", "cos 63°"]
+answer = "-cos 27°"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
 prompt = "What is the exact value of sin 150°? Give your answer as a fraction."
 type = "short_answer"
 answer = "1/2"
 difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Which is equal to tan 294°?"
+type = "multiple_choice"
+options = ["tan 66°", "-tan 24°", "-tan 66°", "tan 24°"]
+answer = "-tan 66°"
+difficulty = 0.44
+generated = true
 
 [[concepts.questions]]
 prompt = "What is the exact value of tan 135°?"
@@ -152,11 +494,67 @@ answer = "-1"
 difficulty = 0.5
 
 [[concepts.questions]]
+prompt = "Which is equal to cos 335°?"
+type = "multiple_choice"
+options = ["-cos 65°", "cos 25°", "-cos 25°", "cos 65°"]
+answer = "cos 25°"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the exact value of sin 225°?"
+type = "multiple_choice"
+options = ["1/2", "√3/2", "-√2/2", "√2/2"]
+answer = "-√2/2"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the exact value of sin 330°?"
+type = "multiple_choice"
+options = ["-1/2", "√2/2", "1/2", "√3/2"]
+answer = "-1/2"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
 prompt = "Solve sin x = √3/2 for 0° ≤ x ≤ 360°."
 type = "multiple_choice"
 options = ["x = 60° or 120°", "x = 60° or 240°", "x = 30° or 150°", "x = 60° or 300°"]
 answer = "x = 60° or 120°"
 difficulty = 0.7
+
+[[concepts.questions]]
+prompt = "What is the exact value of sin 315°?"
+type = "multiple_choice"
+options = ["√2/2", "1/2", "√3/2", "-√2/2"]
+answer = "-√2/2"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "Solve cos x = -√2/2 for 0° ≤ x ≤ 360°."
+type = "multiple_choice"
+options = ["x = 135° or 225°", "x = 45° or 135°", "x = 225° or 315°", "x = 45° or 225°"]
+answer = "x = 135° or 225°"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "Solve sin x = 0.766 for 0° ≤ x ≤ 360°."
+type = "multiple_choice"
+options = ["x = 130° or 230°", "x = 50° or 130°", "x = 50° or 230°", "x = 230° or 310°"]
+answer = "x = 50° or 130°"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "Solve cos x = -0.342 for 0° ≤ x ≤ 360°."
+type = "multiple_choice"
+options = ["x = 70° or 250°", "x = 70° or 110°", "x = 110° or 250°", "x = 250° or 290°"]
+answer = "x = 110° or 250°"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -193,6 +591,7 @@ Complete y = 2 sin x at x = 0°, 90°, 180°, 270°, 360°.
 sin x is 0, 1, 0, -1, 0, so y = 0, 2, 0, -2, 0. The maximum value is 2, at
 x = 90°.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Solving from a graph"
@@ -202,12 +601,154 @@ How many solutions does cos x = 0.4 have for 0° ≤ x ≤ 360°?
 The line y = 0.4 crosses the cosine curve once between 0° and 90° and once
 between 270° and 360°. Two solutions (about 66° and 294°).
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Maximum and minimum"
+body = """
+What is the minimum value of y = 2 sin x?
+
+1. sin x goes from -1 to 1.
+2. So 2 sin x goes from -2 to 2.
+3. The minimum is -2.
+
+Answer: -2
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Maximum and minimum"
+body = """
+What is the minimum value of y = 3 sin x?
+
+1. sin x goes from -1 to 1.
+2. So 3 sin x goes from -3 to 3.
+3. The minimum is -3.
+
+Answer: -3
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Where the maximum and minimum occur"
+body = """
+For 0° ≤ x ≤ 360°, where does y = -cos x reach its minimum?
+
+1. cos x is largest (1) at x = 0° and 360° and smallest (-1) at x = 180°.
+2. The coefficient is -1, so the minimum of y comes at the opposite place: x = 0° and x = 360°.
+
+Answer: x = 0° and x = 360°
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Where the maximum and minimum occur"
+body = """
+For 0° ≤ x ≤ 360°, where does y = 3 cos x reach its minimum?
+
+1. cos x is largest (1) at x = 0° and 360° and smallest (-1) at x = 180°.
+2. The coefficient is 3, so the minimum of y comes at the same place: x = 180°.
+
+Answer: x = 180°
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Reading values"
+body = """
+For y = 18 cos x, what is y when x = 0°?
+
+1. cos 0° = 1.
+2. y = 18 × 1 = 18.
+
+Answer: 18
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Reading values"
+body = """
+For y = -14 cos x, what is y when x = 240°?
+
+1. cos 240° = -0.5.
+2. y = -14 × (-0.5) = 7.
+
+Answer: 7
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Counting solutions from the graph"
+body = """
+How many solutions does 8 cos x = -1 have for 0° ≤ x ≤ 360°?
+
+1. cos x = -1/8.
+2. The line y = -1/8 cuts the curve y = cos x twice between 0° and 360°. Number of solutions: 2.
+
+Answer: 2
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Counting solutions from the graph"
+body = """
+How many solutions does 6 cos x = 6 have for 0° ≤ x ≤ 360°?
+
+1. cos x = 6/6 = 1.
+2. x = 0° and 360° both work. Number of solutions: 2.
+
+Answer: 2
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the minimum value of y = 4 cos x?"
+type = "short_answer"
+answer = "-4"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the maximum value of y = 6 cos x?"
+type = "short_answer"
+answer = "6"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "What is the maximum value of y = 4 sin x?"
 type = "short_answer"
 answer = "4"
 difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "After how many degrees does the graph of y = sin x repeat itself?"
+type = "short_answer"
+answer = "360"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "What is the minimum value of y = 7 cos x?"
+type = "short_answer"
+answer = "-7"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "For 0° ≤ x ≤ 360°, where does y = -9 sin x reach its maximum?"
+type = "multiple_choice"
+options = ["x = 0° and x = 360°", "x = 180°", "x = 90°", "x = 270°"]
+answer = "x = 270°"
+difficulty = 0.37
+generated = true
 
 [[concepts.questions]]
 prompt = "At what value of x between 0° and 360° does y = cos x reach its minimum?"
@@ -217,16 +758,68 @@ answer = "180°"
 difficulty = 0.4
 
 [[concepts.questions]]
-prompt = "After how many degrees does the graph of y = sin x repeat itself?"
-type = "short_answer"
-answer = "360"
-difficulty = 0.3
+prompt = "For 0° ≤ x ≤ 360°, where does y = 5 cos x reach its minimum?"
+type = "multiple_choice"
+options = ["x = 0° and x = 360°", "x = 90°", "x = 180°", "x = 270°"]
+answer = "x = 180°"
+difficulty = 0.44
+generated = true
 
 [[concepts.questions]]
 prompt = "How many solutions does sin x = 0.5 have for 0° ≤ x ≤ 360°?"
 type = "short_answer"
 answer = "2"
 difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "For 0° ≤ x ≤ 360°, where does y = 6 sin x reach its minimum?"
+type = "multiple_choice"
+options = ["x = 270°", "x = 180°", "x = 0° and x = 360°", "x = 90°"]
+answer = "x = 270°"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "For y = -4 sin x, what is y when x = 210°?"
+type = "short_answer"
+answer = "2"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
+prompt = "For y = 14 sin x, what is y when x = 270°?"
+type = "short_answer"
+answer = "-14"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "For y = 4 sin x, what is y when x = 30°?"
+type = "short_answer"
+answer = "2"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "How many solutions does 4 cos x = 4 have for 0° ≤ x ≤ 360°?"
+type = "short_answer"
+answer = "2"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "How many solutions does 2 sin x = -2 have for 0° ≤ x ≤ 360°?"
+type = "short_answer"
+answer = "1"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "How many solutions does 9 sin x = 8 have for 0° ≤ x ≤ 360°?"
+type = "short_answer"
+answer = "2"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -263,6 +856,7 @@ A boat sails 20 km on a bearing of 050°. How far east of its start is it?
 
 East distance = 20 sin 50° = 20 × 0.766 = 15.32 km.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Two legs at right angles"
@@ -275,6 +869,127 @@ from the start. (tan 36.9° = 0.75)
    so α = 36.9°.
 3. Bearing = 036.9°.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Back bearings"
+body = """
+The bearing of W from D is 258°. What is the bearing of D from W?
+
+1. The back bearing differs by 180°.
+2. 258 - 180 = 78, so the bearing is 078°.
+
+Answer: 078°
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Back bearings"
+body = """
+The bearing of V from K is 337°. What is the bearing of K from V?
+
+1. The back bearing differs by 180°.
+2. 337 - 180 = 157, so the bearing is 157°.
+
+Answer: 157°
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Distance from two legs"
+body = """
+A car drives 60 km due south, then 63 km due east. How far is it from the start, in km?
+
+1. The two legs are at right angles.
+2. Distance = √(60² + 63²) = √7569 = 87 km.
+
+Answer: 87
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Distance from two legs"
+body = """
+A boat sails 24 km due south, then 45 km due east. How far is it from the start, in km?
+
+1. The two legs are at right angles.
+2. Distance = √(24² + 45²) = √2601 = 51 km.
+
+Answer: 51
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Distance north or east"
+body = """
+A plane flies 95 km on a bearing of 040°. How far east of its start is it, in km, correct to 1 decimal place? (sin 40° = 0.643)
+
+1. The bearing is measured from north, so the eastward part uses sin 40°.
+2. 95 × 0.643 = 61.085 ≈ 61.1 km.
+
+Answer: 61.1
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Distance north or east"
+body = """
+A plane flies 55 km on a bearing of 070°. How far north of its start is it, in km, correct to 1 decimal place? (cos 70° = 0.342)
+
+1. The bearing is measured from north, so the northward part uses cos 70°.
+2. 55 × 0.342 = 18.81 ≈ 18.8 km.
+
+Answer: 18.8
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Bearings in any direction"
+body = """
+A ship sails 400 km on a bearing of 220°. How far west of its start is it, in km, correct to 1 decimal place? (sin 40° = 0.643, cos 40° = 0.766)
+
+1. A bearing of 220° is 40° from due south, towards the west.
+2. Westward distance = 400 × sin 40° = 400 × 0.643 = 257.2 km.
+
+Answer: 257.2
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Bearings in any direction"
+body = """
+A ship sails 40 km on a bearing of 120°. How far east of its start is it, in km, correct to 1 decimal place? (sin 60° = 0.866, cos 60° = 0.5)
+
+1. A bearing of 120° is 60° from due south, towards the east.
+2. Eastward distance = 40 × sin 60° = 40 × 0.866 = 34.64 ≈ 34.6 km.
+
+Answer: 34.6
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "The bearing of C from E is 239°. What is the bearing of E from C?"
+type = "multiple_choice"
+options = ["059°", "069°", "329°", "121°"]
+answer = "059°"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "The bearing of E from V is 013°. What is the bearing of V from E?"
+type = "multiple_choice"
+options = ["193°", "103°", "347°", "203°"]
+answer = "193°"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "The bearing of B from A is 070°. What is the bearing of A from B, in degrees?"
@@ -284,11 +999,19 @@ check = "70 + 180"
 difficulty = 0.3
 
 [[concepts.questions]]
-prompt = "A plane flies 200 km on a bearing of 060°. How far north of its start is it, in km? (cos 60° = 0.5)"
+prompt = "The bearing of T from Q is 154°. What is the bearing of Q from T?"
+type = "multiple_choice"
+options = ["244°", "334°", "206°", "344°"]
+answer = "334°"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "A car drives 80 km due north, then 84 km due west. How far is it from the start, in km?"
 type = "short_answer"
-answer = "100"
-check = "200 * 0.5"
-difficulty = 0.5
+answer = "116"
+difficulty = 0.37
+generated = true
 
 [[concepts.questions]]
 prompt = "A ship sails 10 km on a bearing of 030°. How far east of its start is it, in km? (sin 30° = 0.5)"
@@ -298,7 +1021,70 @@ check = "10 * 0.5"
 difficulty = 0.4
 
 [[concepts.questions]]
+prompt = "A boat sails 12 km due north, then 16 km due east. How far is it from the start, in km?"
+type = "short_answer"
+answer = "20"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
+prompt = "A plane flies 200 km on a bearing of 060°. How far north of its start is it, in km? (cos 60° = 0.5)"
+type = "short_answer"
+answer = "100"
+check = "200 * 0.5"
+difficulty = 0.5
+
+[[concepts.questions]]
 prompt = "A cyclist rides 5 km due south, then 12 km due west. How far is the cyclist from the start, in km?"
 type = "short_answer"
 answer = "13"
 difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "A boat sails 40 km due north, then 42 km due west. How far is it from the start, in km?"
+type = "short_answer"
+answer = "58"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "A plane flies 145 km on a bearing of 035°. How far north of its start is it, in km, correct to 1 decimal place? (cos 35° = 0.819)"
+type = "short_answer"
+answer = "118.8"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
+prompt = "A plane flies 100 km on a bearing of 030°. How far north of its start is it, in km, correct to 1 decimal place? (cos 30° = 0.866)"
+type = "short_answer"
+answer = "86.6"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "A plane flies 140 km on a bearing of 060°. How far east of its start is it, in km, correct to 1 decimal place? (sin 60° = 0.866)"
+type = "short_answer"
+answer = "121.2"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "A ship sails 150 km on a bearing of 335°. How far west of its start is it, in km, correct to 1 decimal place? (sin 25° = 0.423, cos 25° = 0.906)"
+type = "short_answer"
+answer = "63.5"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "A ship sails 145 km on a bearing of 330°. How far west of its start is it, in km, correct to 1 decimal place? (sin 30° = 0.5, cos 30° = 0.866)"
+type = "short_answer"
+answer = "72.5"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "A ship sails 180 km on a bearing of 250°. How far south of its start is it, in km, correct to 1 decimal place? (sin 70° = 0.940, cos 70° = 0.342)"
+type = "short_answer"
+answer = "61.6"
+difficulty = 0.95
+generated = true

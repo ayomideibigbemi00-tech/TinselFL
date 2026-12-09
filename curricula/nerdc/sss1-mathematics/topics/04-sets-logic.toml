@@ -45,6 +45,7 @@ List P = {x : x is a prime number, 10 < x < 30} and find n(P).
 1. The primes between 10 and 30 are 11, 13, 17, 19, 23, 29.
 2. P = {11, 13, 17, 19, 23, 29}, so n(P) = 6.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Counting subsets"
@@ -54,12 +55,151 @@ How many subsets does {a, b, c} have? List them.
 1. There are 3 elements, so 2³ = 8 subsets.
 2. ∅, {a}, {b}, {c}, {a, b}, {a, c}, {b, c}, {a, b, c}.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Listing a set from a rule"
+body = """
+A = {x : x is a multiple of 6, 8 ≤ x ≤ 25}. What is n(A)?
+
+1. List the members: A = {12, 18, 24}.
+2. Count them: n(A) = 3.
+
+Answer: 3
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Listing a set from a rule"
+body = """
+A = {x : x is a multiple of 3, 8 ≤ x ≤ 42}. What is n(A)?
+
+1. List the members: A = {9, 12, 15, 18, 21, 24, 27, 30, 33, 36, 39, 42}.
+2. Count them: n(A) = 12.
+
+Answer: 12
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Counting subsets"
+body = """
+How many proper subsets does {21, 27, 36} have?
+
+1. The set has 3 elements, so it has 2³ = 8 subsets.
+2. Leave out the set itself: 8 - 1 = 7 proper subsets.
+
+Answer: 7
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Counting subsets"
+body = """
+How many proper subsets does {26, 28, 29, 30, 38, 39} have?
+
+1. The set has 6 elements, so it has 2⁶ = 64 subsets.
+2. Leave out the set itself: 64 - 1 = 63 proper subsets.
+
+Answer: 63
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Subsets"
+body = """
+F = {x : x is a factor of 48}. {8, 12, 16} ⊆ F.
+
+1. F = {1, 2, 3, 4, 6, 8, 12, 16, 24, 48}.
+2. Every member of {8, 12, 16} is in F, so it is a subset.
+
+Answer: True
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Subsets"
+body = """
+F = {x : x is a factor of 28}. {7, 14, 28} ⊆ F.
+
+1. F = {1, 2, 4, 7, 14, 28}.
+2. Every member of {7, 14, 28} is in F, so it is a subset.
+
+Answer: True
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Equal and equivalent sets"
+body = """
+P = {21, 14, 5} and Q = {28, 19, 2, 13}. How are P and Q related?
+
+1. n(P) = 3, n(Q) = 4.
+2. n(P) = 3 and n(Q) = 4, so they are neither.
+
+Answer: Neither equal nor equivalent
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Equal and equivalent sets"
+body = """
+P = {19, 3, 13} and Q = {3, 19, 13}. How are P and Q related?
+
+1. n(P) = 3, n(Q) = 3.
+2. They have exactly the same members (order does not matter), so they are equal.
+
+Answer: Equal
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "A = {x : x is a factor of 45}. What is n(A)?"
+type = "short_answer"
+answer = "6"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "A = {x : x is a prime number, 14 ≤ x ≤ 29}. What is n(A)?"
+type = "short_answer"
+answer = "4"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "If A = {x : x is a factor of 12}, what is n(A)?"
 type = "short_answer"
 answer = "6"
 difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "True or false: {2, 4, 6} and {6, 2, 4} are equal sets."
+type = "true_false"
+answer = "True"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "A = {x : x is a prime number, 15 ≤ x ≤ 31}. What is n(A)?"
+type = "short_answer"
+answer = "5"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "How many proper subsets does {4, 7, 11, 24, 28, 39} have?"
+type = "short_answer"
+answer = "63"
+difficulty = 0.37
+generated = true
 
 [[concepts.questions]]
 prompt = "How many subsets does a set with 4 elements have?"
@@ -69,6 +209,13 @@ check = "2**4"
 difficulty = 0.4
 
 [[concepts.questions]]
+prompt = "How many subsets does {20, 24} have?"
+type = "short_answer"
+answer = "4"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
 prompt = "Which of these is an empty set?"
 type = "multiple_choice"
 options = ["{x : x is a whole number and 3 < x < 4}", "{0}", "{x : x is an even prime}", "{x : x² = 9}"]
@@ -76,10 +223,56 @@ answer = "{x : x is a whole number and 3 < x < 4}"
 difficulty = 0.5
 
 [[concepts.questions]]
-prompt = "True or false: {2, 4, 6} and {6, 2, 4} are equal sets."
+prompt = "How many subsets does {18, 19, 27, 30} have?"
+type = "short_answer"
+answer = "16"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "F = {x : x is a factor of 24}. {3, 12, 21} ⊆ F."
+type = "true_false"
+answer = "False"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
+prompt = "F = {x : x is a factor of 72}. {6, 11} ⊆ F."
+type = "true_false"
+answer = "False"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "F = {x : x is a factor of 40}. {5, 10} ⊆ F."
 type = "true_false"
 answer = "True"
-difficulty = 0.3
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "P = {12, 1, 10, 7} and Q = {7, 29, 5, 22, 6}. How are P and Q related?"
+type = "multiple_choice"
+options = ["Equivalent but not equal", "Neither equal nor equivalent", "Equal", "Disjoint and equal"]
+answer = "Neither equal nor equivalent"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "P = {9, 11, 13} and Q = {1, 12, 2}. How are P and Q related?"
+type = "multiple_choice"
+options = ["Equal", "Neither equal nor equivalent", "Equivalent but not equal", "Disjoint and equal"]
+answer = "Equivalent but not equal"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "P = {6, 13, 23, 20} and Q = {28, 20, 10}. How are P and Q related?"
+type = "multiple_choice"
+options = ["Disjoint and equal", "Equivalent but not equal", "Neither equal nor equivalent", "Equal"]
+answer = "Neither equal nor equivalent"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -115,6 +308,7 @@ U = {a, b, c, d, e, f}, P = {a, b, c}, Q = {c, d}. Find (P ∪ Q)'.
 1. P ∪ Q = {a, b, c, d}.
 2. (P ∪ Q)' = {e, f}.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Using the counting rule"
@@ -123,6 +317,120 @@ n(A) = 12, n(B) = 9 and n(A ∩ B) = 4. Find n(A ∪ B).
 
 n(A ∪ B) = 12 + 9 - 4 = 17.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "The counting rule"
+body = """
+n(A) = 35, n(B) = 8 and n(A ∪ B) = 38. What is n(A ∩ B)?
+
+1. n(A ∩ B) = n(A) + n(B) - n(A ∪ B).
+2. = 35 + 8 - 38 = 5.
+
+Answer: 5
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "The counting rule"
+body = """
+n(A) = 18, n(B) = 33 and n(A ∩ B) = 4. What is n(A ∪ B)?
+
+1. n(A ∪ B) = n(A) + n(B) - n(A ∩ B).
+2. = 18 + 33 - 4 = 47.
+
+Answer: 47
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Union"
+body = """
+U = {1, 2, 3, ..., 11}, A = {2, 6, 8, 10, 11} and B = {1, 2, 4, 6, 7, 9}. What is n(A ∪ B)?
+
+1. A ∪ B = {1, 2, 4, 6, 7, 8, 9, 10, 11} (each member listed once).
+2. n(A ∪ B) = 9.
+
+Answer: 9
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Intersection"
+body = """
+U = {1, 2, 3, ..., 15}, A = {1, 6, 8, 10, 12} and B = {3, 4, 5, 8, 11, 13}. What is A ∩ B?
+
+1. The only member in both A and B is 8.
+2. A ∩ B = {8}.
+
+Answer: {8}
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Complement"
+body = """
+U = {1, 2, 3, ..., 12}, A = {2, 5, 6, 9, 10, 11} and B = {2, 6, 8, 9}. What is A'?
+
+1. A' holds the members of U that are not in A.
+2. A' = {1, 3, 4, 7, 8, 12}.
+
+Answer: {1, 3, 4, 7, 8, 12}
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Complement"
+body = """
+U = {1, 2, 3, ..., 15}, A = {5, 6, 8, 11, 12} and B = {1, 2, 3, 4, 7, 11}. What is A'?
+
+1. A' holds the members of U that are not in A.
+2. A' = {1, 2, 3, 4, 7, 9, 10, 13, 14, 15}.
+
+Answer: {1, 2, 3, 4, 7, 9, 10, 13, 14, 15}
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Intersection with a complement"
+body = """
+U = {1, 2, 3, ..., 15}, A = {5, 7, 10, 14} and B = {1, 3, 4, 9, 11, 14}. What is n(A ∩ B')?
+
+1. B' = {2, 5, 6, 7, 8, 10, 12, 13, 15}.
+2. A ∩ B' = members of A that are not in B = {5, 7, 10}.
+3. n(A ∩ B') = 3.
+
+Answer: 3
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Intersection with a complement"
+body = """
+U = {1, 2, 3, ..., 14}, A = {2, 3, 4, 7, 11} and B = {2, 6, 7, 10, 14}. What is n(A ∩ B')?
+
+1. B' = {1, 3, 4, 5, 8, 9, 11, 12, 13}.
+2. A ∩ B' = members of A that are not in B = {3, 4, 11}.
+3. n(A ∩ B') = 3.
+
+Answer: 3
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "n(A) = 24, n(B) = 23 and n(A ∪ B) = 31. What is n(A ∩ B)?"
+type = "short_answer"
+answer = "16"
+difficulty = 0.15
+generated = true
 
 [[concepts.questions]]
 prompt = "A = {1, 3, 5, 7} and B = {3, 4, 5, 6}. What is A ∩ B?"
@@ -132,10 +440,31 @@ answer = "{3, 5}"
 difficulty = 0.2
 
 [[concepts.questions]]
+prompt = "n(A) = 25, n(B) = 39 and n(A ∩ B) = 5. What is n(A ∪ B)?"
+type = "short_answer"
+answer = "59"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
 prompt = "A = {1, 3, 5, 7} and B = {3, 4, 5, 6}. What is n(A ∪ B)?"
 type = "short_answer"
 answer = "6"
 difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "n(A) = 19, n(B) = 21 and n(A ∪ B) = 34. What is n(A ∩ B)?"
+type = "short_answer"
+answer = "6"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "U = {1, 2, 3, ..., 12}, A = {2, 4, 6, 9, 10} and B = {1, 3, 4, 6, 8, 11}. What is n(A ∪ B)?"
+type = "short_answer"
+answer = "9"
+difficulty = 0.37
+generated = true
 
 [[concepts.questions]]
 prompt = "U = {1, 2, 3, 4, 5, 6, 7, 8}, M = {2, 3, 5, 7}. What is M'?"
@@ -145,11 +474,68 @@ answer = "{1, 4, 6, 8}"
 difficulty = 0.4
 
 [[concepts.questions]]
+prompt = "U = {1, 2, 3, ..., 15}, A = {8, 9, 10, 11, 15} and B = {2, 3, 11, 14}. What is n(A ∪ B)?"
+type = "short_answer"
+answer = "8"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
+prompt = "U = {1, 2, 3, ..., 12}, A = {3, 4, 5, 11} and B = {1, 3, 6, 7, 8, 11}. What is n(A ∪ B)?"
+type = "short_answer"
+answer = "8"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "U = {1, 2, 3, ..., 12}, A = {5, 7, 8, 9, 11} and B = {6, 8, 9, 11}. What is n((A ∪ B)')?"
+type = "short_answer"
+answer = "6"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
 prompt = "n(X) = 15, n(Y) = 10 and n(X ∪ Y) = 20. What is n(X ∩ Y)?"
 type = "short_answer"
 answer = "5"
 check = "15 + 10 - 20"
 difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "U = {1, 2, 3, ..., 11}, A = {1, 4, 6, 9, 10} and B = {3, 5, 6, 11}. What is A'?"
+type = "multiple_choice"
+options = ["{3, 5, 11}", "{2, 3, 5, 7, 8, 11}", "{1, 2, 4, 7, 8, 9, 10}", "{2, 3, 5, 7, 8}"]
+answer = "{2, 3, 5, 7, 8, 11}"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "U = {1, 2, 3, ..., 10}, A = {2, 3, 4, 9} and B = {2, 4, 5, 9, 10}. What is n((A ∪ B)')?"
+type = "short_answer"
+answer = "4"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "U = {1, 2, 3, ..., 11}, A = {1, 4, 5, 7, 8, 9} and B = {3, 5, 7, 8, 9, 10}. What is n(A ∩ B')?"
+type = "short_answer"
+answer = "2"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "U = {1, 2, 3, ..., 13}, A = {3, 4, 8, 10, 11, 13} and B = {1, 2, 10, 11, 13}. What is n((A ∩ B)')?"
+type = "short_answer"
+answer = "10"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "U = {1, 2, 3, ..., 14}, A = {2, 5, 10, 11, 13, 14} and B = {3, 4, 8, 11}. What is n((A ∩ B)')?"
+type = "short_answer"
+answer = "13"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -186,6 +572,7 @@ many study neither?
 2. In at least one: 17 + 8 + 10 = 35.
 3. Neither: 40 - 35 = 5.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Finding an unknown overlap"
@@ -196,6 +583,145 @@ How many sell both?
 1. Let x sell both. Only rice: 32 - x. Only beans: 26 - x.
 2. (32 - x) + x + (26 - x) = 50, so 58 - x = 50 and x = 8.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Finding 'neither'"
+body = """
+Of 63 students, 32 play football, 31 play basketball, and 10 do both. How many do neither?
+
+1. Only the first: 32 - 10 = 22. Only the second: 31 - 10 = 21.
+2. At least one: 22 + 10 + 21 = 53.
+3. Neither: 63 - 53 = 10.
+
+Answer: 10
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Finding 'neither'"
+body = """
+Of 39 pupils, 10 study Biology, 22 study Chemistry, and 3 do both. How many do neither?
+
+1. Only the first: 10 - 3 = 7. Only the second: 22 - 3 = 19.
+2. At least one: 7 + 3 + 19 = 29.
+3. Neither: 39 - 29 = 10.
+
+Answer: 10
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Only one set"
+body = """
+Of 40 traders, 11 sell rice, 32 sell beans, and 4 do both. How many sell rice only?
+
+1. Take the overlap out of the first circle: 11 - 4 = 7.
+
+Answer: 7
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Only one set"
+body = """
+Of 64 pupils, 37 like mathematics, 38 like English, and 14 do both. How many like mathematics only?
+
+1. Take the overlap out of the first circle: 37 - 14 = 23.
+
+Answer: 23
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Unknown overlap"
+body = """
+Of 50 students, 27 play football and 31 play basketball. Every one of them does at least one. How many do both?
+
+1. Let x do both. Then (27 - x) + x + (31 - x) = 50.
+2. 58 - x = 50, so x = 8.
+
+Answer: 8
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Unknown overlap"
+body = """
+Of 21 people, 8 read the morning paper and 15 read the evening paper. Every one of them does at least one. How many do both?
+
+1. Let x do both. Then (8 - x) + x + (15 - x) = 21.
+2. 23 - x = 21, so x = 2.
+
+Answer: 2
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Exactly one"
+body = """
+Of 68 customers, 32 bought bread, 30 bought milk, and 9 do neither. How many do exactly one of the two?
+
+1. Both: 32 + 30 - (68 - 9) = 3.
+2. Exactly one: (32 - 3) + (30 - 3) = 29 + 27 = 56.
+
+Answer: 56
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Exactly one"
+body = """
+Of 71 people, 39 read the morning paper, 38 read the evening paper, and 7 do neither. How many do exactly one of the two?
+
+1. Both: 39 + 38 - (71 - 7) = 13.
+2. Exactly one: (39 - 13) + (38 - 13) = 26 + 25 = 51.
+
+Answer: 51
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "Of 31 customers, 24 bought bread, 18 bought milk, and 12 do both. How many do neither?"
+type = "short_answer"
+answer = "1"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "Of 62 pupils, 35 study Biology, 28 study Chemistry, and 6 do both. How many do neither?"
+type = "short_answer"
+answer = "5"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
+prompt = "In a group of 30, 18 like football, 12 like basketball and 5 like both. How many like football only?"
+type = "short_answer"
+answer = "13"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Of 45 teachers, 12 speak Yoruba, 29 speak Hausa, and 3 do both. How many do neither?"
+type = "short_answer"
+answer = "7"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "Of 76 pupils, 39 like mathematics, 41 like English, and 12 do both. How many like mathematics only?"
+type = "short_answer"
+answer = "27"
+difficulty = 0.37
+generated = true
 
 [[concepts.questions]]
 prompt = "In a group of 30, 18 like football, 12 like basketball and 5 like both. How many like neither?"
@@ -205,10 +731,25 @@ check = "30 - (18 + 12 - 5)"
 difficulty = 0.4
 
 [[concepts.questions]]
-prompt = "In a group of 30, 18 like football, 12 like basketball and 5 like both. How many like football only?"
+prompt = "Of 34 pupils, 14 like mathematics, 11 like English, and 3 do both. How many like mathematics only?"
 type = "short_answer"
-answer = "13"
-difficulty = 0.3
+answer = "11"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
+prompt = "Of 61 pupils, 31 study Biology, 30 study Chemistry, and 11 do both. How many study Biology only?"
+type = "short_answer"
+answer = "20"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Of 18 traders, 12 sell rice and 8 sell beans. Every one of them does at least one. How many do both?"
+type = "short_answer"
+answer = "2"
+difficulty = 0.59
+generated = true
 
 [[concepts.questions]]
 prompt = "Of 45 pupils, 28 take French, 22 take Yoruba and 3 take neither. How many take both?"
@@ -223,6 +764,41 @@ type = "multiple_choice"
 options = ["A ∩ B'", "A ∪ B'", "A' ∩ B", "(A ∪ B)'"]
 answer = "A ∩ B'"
 difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "Of 39 pupils, 21 like mathematics and 20 like English. Every one of them does at least one. How many do both?"
+type = "short_answer"
+answer = "2"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "Of 55 people, 25 read the morning paper and 45 read the evening paper. Every one of them does at least one. How many do both?"
+type = "short_answer"
+answer = "15"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "Of 69 traders, 33 sell rice, 42 sell beans, and 6 do neither. How many do exactly one of the two?"
+type = "short_answer"
+answer = "51"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "Of 31 farmers, 12 grow maize, 15 grow cassava, and 11 do neither. How many do exactly one of the two?"
+type = "short_answer"
+answer = "13"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "Of 30 farmers, 12 grow maize, 21 grow cassava, and 2 do neither. How many do exactly one of the two?"
+type = "short_answer"
+answer = "23"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -258,6 +834,7 @@ Q, 10 read Q and R, 12 read P and R, and 5 read all three. How many read none?
    R only: 30 - 7 - 5 - 5 = 13.
 4. At least one: 28 + 20 + 13 + 10 + 5 + 7 + 5 = 88. None: 100 - 88 = 12.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Exactly one"
@@ -266,12 +843,166 @@ Using the survey above, how many read exactly one paper?
 
 28 + 20 + 13 = 61.
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Only one set"
+body = """
+n(P) = 35. Inside circle P, the regions 'P and C only', 'P and B only' and 'all three' hold 6, 7 and 1. How many are in P only?
+
+1. P only = 35 - 6 - 7 - 1 = 21.
+
+Answer: 21
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Exactly two sets"
+body = """
+n(R ∩ T) = 14 and n(R ∩ T ∩ C) = 5. How many are in R and T but not C?
+
+1. Subtract the centre from the pair total: 14 - 5 = 9.
+
+Answer: 9
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Only one set"
+body = """
+Of 40 people, 18 read paper P, 25 read paper Q and 16 read paper R; 10 read P and Q, 10 read Q and R, 3 read P and R, and 1 read all three. How many read paper P only?
+
+1. Centre: 1.
+2. P and Q only: 10 - 1 = 9. P and R only: 3 - 1 = 2.
+3. P only: 18 - 9 - 2 - 1 = 6.
+
+Answer: 6
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Exactly one"
+body = """
+Of 59 students, 26 offer Physics (P), 14 offer Chemistry (C) and 32 offer Biology (B); 7 offer P and C, 10 offer C and B, 10 offer P and B, and 6 offer all three. How many offer exactly one of the three?
+
+1. Centre: 6.
+2. P and C only: 7 - 6 = 1. C and B only: 10 - 6 = 4. P and B only: 10 - 6 = 4.
+3. P only: 26 - 1 - 4 - 6 = 15. C only: 14 - 1 - 4 - 6 = 3. B only: 32 - 4 - 4 - 6 = 18.
+4. Exactly one: 15 + 3 + 18 = 36.
+
+Answer: 36
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Exactly one"
+body = """
+Of 52 students, 33 offer Physics (P), 17 offer Chemistry (C) and 23 offer Biology (B); 13 offer P and C, 8 offer C and B, 15 offer P and B, and 7 offer all three. How many offer exactly one of the three?
+
+1. Centre: 7.
+2. P and C only: 13 - 7 = 6. C and B only: 8 - 7 = 1. P and B only: 15 - 7 = 8.
+3. P only: 33 - 6 - 8 - 7 = 12. C only: 17 - 6 - 1 - 7 = 3. B only: 23 - 1 - 8 - 7 = 7.
+4. Exactly one: 12 + 3 + 7 = 22.
+
+Answer: 22
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "None of the three"
+body = """
+Of 92 households, 35 own a radio (R), 48 own a television (T) and 45 own a computer (C); 15 own R and T, 16 own T and C, 16 own R and C, and 8 own all three. How many own none of the three?
+
+1. Centre: 8.
+2. R and T only: 15 - 8 = 7. T and C only: 16 - 8 = 8. R and C only: 16 - 8 = 8.
+3. R only: 35 - 7 - 8 - 8 = 12. T only: 48 - 7 - 8 - 8 = 25. C only: 45 - 8 - 8 - 8 = 21.
+4. At least one: 12 + 25 + 21 + 7 + 8 + 8 + 8 = 89.
+5. None: 92 - 89 = 3.
+
+Answer: 3
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Unknown centre"
+body = """
+Of 63 students, 23 offer Physics (P), 22 offer Chemistry (C) and 34 offer Biology (B); 4 offer P and C, 8 offer C and B, 8 offer P and B, and 3 offer none of them. How many offer all three?
+
+1. n(U) - none = n(A) + n(B) + n(C) - (sum of the pair totals) + x, where x is the centre.
+2. 63 - 3 = 23 + 22 + 34 - (4 + 8 + 8) + x.
+3. 60 = 79 - 20 + x = 59 + x, so x = 1.
+
+Answer: 1
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Unknown centre"
+body = """
+Of 57 households, 39 own a radio (R), 26 own a television (T) and 18 own a computer (C); 14 own R and T, 7 own T and C, 12 own R and C, and 2 own none of them. How many own all three?
+
+1. n(U) - none = n(A) + n(B) + n(C) - (sum of the pair totals) + x, where x is the centre.
+2. 57 - 2 = 39 + 26 + 18 - (14 + 7 + 12) + x.
+3. 55 = 83 - 33 + x = 50 + x, so x = 5.
+
+Answer: 5
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "n(P) = 15. Inside circle P, the regions 'P and Q only', 'P and R only' and 'all three' hold 2, 4 and 3. How many are in P only?"
+type = "short_answer"
+answer = "6"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "n(Y) = 36. Inside circle Y, the regions 'Y and G only', 'Y and R only' and 'all three' hold 3, 5 and 7. How many are in Y only?"
+type = "short_answer"
+answer = "21"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
+prompt = "n(P) = 18. Inside circle P, the regions 'P and Q only', 'P and R only' and 'all three' hold 4, 5 and 6. How many are in P only?"
+type = "short_answer"
+answer = "3"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "Of 69 pupils, 39 play football (F), 26 play volleyball (V) and 18 play tennis (T); 7 play F and V, 8 play V and T, 10 play F and T, and 3 play all three. How many play football (F) only?"
+type = "short_answer"
+answer = "25"
+difficulty = 0.37
+generated = true
 
 [[concepts.questions]]
 prompt = "n(A ∩ B) = 9 and n(A ∩ B ∩ C) = 4. How many elements are in A and B but not C?"
 type = "short_answer"
 answer = "5"
 difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "In a survey, the seven regions inside the circles of a three-set Venn diagram add to 74. The universal set has 80 members. How many are in none of the sets?"
+type = "short_answer"
+answer = "6"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Of 70 pupils, 31 play football (F), 31 play volleyball (V) and 28 play tennis (T); 16 play F and V, 11 play V and T, 9 play F and T, and 8 play all three. How many play football (F) only?"
+type = "short_answer"
+answer = "14"
+difficulty = 0.44
+generated = true
 
 [[concepts.questions]]
 prompt = "n(A) = 20. Inside circle A, the regions 'A and B only', 'A and C only' and 'all three' hold 4, 3 and 2. How many are in A only?"
@@ -281,10 +1012,32 @@ check = "20 - 4 - 3 - 2"
 difficulty = 0.5
 
 [[concepts.questions]]
-prompt = "In a survey, the seven regions inside the circles of a three-set Venn diagram add to 74. The universal set has 80 members. How many are in none of the sets?"
+prompt = "Of 72 people, 18 read paper P, 32 read paper Q and 31 read paper R; 3 read P and Q, 9 read Q and R, 6 read P and R, and 1 read all three. How many read exactly one of the three?"
 type = "short_answer"
-answer = "6"
-difficulty = 0.4
+answer = "48"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "Of 75 people, 24 read paper P, 37 read paper Q and 36 read paper R; 14 read P and Q, 10 read Q and R, 10 read P and R, and 7 read all three. How many read exactly one of the three?"
+type = "short_answer"
+answer = "50"
+difficulty = 0.59
+generated = true
+
+[[concepts.questions]]
+prompt = "Of 75 households, 27 own a radio (R), 31 own a television (T) and 29 own a computer (C); 11 own R and T, 7 own T and C, 11 own R and C, and 5 own all three. How many own none of the three?"
+type = "short_answer"
+answer = "12"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "Of 51 pupils, 29 play football (F), 27 play volleyball (V) and 17 play tennis (T); 9 play F and V, 9 play V and T, 10 play F and T, and 5 play all three. How many play none of the three?"
+type = "short_answer"
+answer = "1"
+difficulty = 0.73
+generated = true
 
 [[concepts.questions]]
 prompt = "Of 60 pupils: 30 play football (F), 25 play volleyball (V), 20 play tennis (T); 10 play F and V, 8 play V and T, 6 play F and T, and 3 play all three. How many play none?"
@@ -292,6 +1045,27 @@ type = "short_answer"
 answer = "6"
 check = "60 - (30 + 25 + 20 - 10 - 8 - 6 + 3)"
 difficulty = 0.8
+
+[[concepts.questions]]
+prompt = "Of 75 people, 34 read paper P, 22 read paper Q and 38 read paper R; 7 read P and Q, 14 read Q and R, 15 read P and R, and 11 read none of them. How many read all three?"
+type = "short_answer"
+answer = "6"
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "Of 82 traders, 33 sell yams (Y), 37 sell garri (G) and 22 sell rice (R); 4 sell Y and G, 10 sell G and R, 8 sell Y and R, and 11 sell none of them. How many sell all three?"
+type = "short_answer"
+answer = "1"
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "Of 97 traders, 36 sell yams (Y), 36 sell garri (G) and 37 sell rice (R); 10 sell Y and G, 7 sell G and R, 13 sell Y and R, and 12 sell none of them. How many sell all three?"
+type = "short_answer"
+answer = "6"
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -333,6 +1107,7 @@ Which are statements?
 2. "Please sit down." No, it is a command.
 3. "Lagos is in Nigeria." Yes, a true statement.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Negating 'all'"
@@ -342,6 +1117,119 @@ Negate: "All the mangoes are ripe."
 The negation is "Some of the mangoes are not ripe", or "Not all the mangoes are
 ripe". It is not "None of the mangoes are ripe".
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Statement or not?"
+body = """
+Is the sentence '34 is a prime number.' a statement? If so, what is its truth value?
+
+1. 34 = 2 × 17.
+2. It is either true or false, so it is a statement: a false statement.
+
+Answer: Yes, a false statement
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Statement or not?"
+body = """
+Is the sentence '9 is greater than 48.' a statement? If so, what is its truth value?
+
+1. 9 is not greater than 48.
+2. It is either true or false, so it is a statement: a false statement.
+
+Answer: Yes, a false statement
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Negation"
+body = """
+p: 6² is greater than 28. Which is ~p?
+
+1. ~p says the opposite of p.
+2. ~p: 6² is not greater than 28.
+
+Answer: 6² is not greater than 28
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Negation"
+body = """
+p: 155 is a perfect square. Which is ~p?
+
+1. ~p says the opposite of p.
+2. ~p: 155 is not a perfect square.
+
+Answer: 155 is not a perfect square
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Truth value of a negation"
+body = """
+p: 98 is an even number. What is the truth value of ~p?
+
+1. 98 ends in 8, so it is even.
+2. So p is true, and ~p is false.
+
+Answer: False
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Truth value of a negation"
+body = """
+p: 16 is an even number. What is the truth value of ~p?
+
+1. 16 ends in 6, so it is even.
+2. So p is true, and ~p is false.
+
+Answer: False
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Negating 'all', 'some' and 'none'"
+body = """
+What is the negation of 'All 25 lamps in the hall are working.'?
+
+1. 'All' is denied by 'at least one ... not'; 'some' is denied by 'none'.
+2. Negation: At least one of the 25 lamps in the hall is not working.
+
+Answer: At least one of the 25 lamps in the hall is not working.
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Negating 'all', 'some' and 'none'"
+body = """
+What is the negation of 'All 30 lamps in the hall are working.'?
+
+1. 'All' is denied by 'at least one ... not'; 'some' is denied by 'none'.
+2. Negation: At least one of the 30 lamps in the hall is not working.
+
+Answer: At least one of the 30 lamps in the hall is not working.
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "Is the sentence '2 × 2 = 6.' a statement? If so, what is its truth value?"
+type = "multiple_choice"
+options = ["Yes, a false statement", "Yes, a true statement", "No, it is a question"]
+answer = "Yes, a false statement"
+difficulty = 0.15
+generated = true
 
 [[concepts.questions]]
 prompt = "Which of these is a statement in logic?"
@@ -351,11 +1239,65 @@ answer = "The sum of the angles in a triangle is 180°."
 difficulty = 0.2
 
 [[concepts.questions]]
+prompt = "Is the sentence '135 is a multiple of 8.' a statement? If so, what is its truth value?"
+type = "multiple_choice"
+options = ["Yes, a false statement", "Yes, a true statement", "No, it is a question"]
+answer = "Yes, a false statement"
+difficulty = 0.22
+generated = true
+
+[[concepts.questions]]
+prompt = "Is the sentence '66 is an even number.' a statement? If so, what is its truth value?"
+type = "multiple_choice"
+options = ["Yes, a true statement", "No, it is a question", "Yes, a false statement"]
+answer = "Yes, a true statement"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "p: 42 is a prime number. Which is ~p?"
+type = "multiple_choice"
+options = ["43 is not a prime number", "42 is not a prime number", "42 is a prime number", "42 is an even number"]
+answer = "42 is not a prime number"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
 prompt = "p is the statement '12 is a multiple of 5'. What is the truth value of ~p?"
 type = "multiple_choice"
 options = ["True", "False"]
 answer = "True"
 difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "p: 16 is a perfect square. Which is ~p?"
+type = "multiple_choice"
+options = ["16 is a perfect cube", "17 is not a perfect square", "16 is a perfect square", "16 is not a perfect square"]
+answer = "16 is not a perfect square"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
+prompt = "True or false: if p is false, then ~(~p) is false."
+type = "true_false"
+answer = "True"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "p: 55 is an even number. Which is ~p?"
+type = "multiple_choice"
+options = ["55 is an even number greater than 10", "55 is not an even number", "55 is an even number", "56 is not an even number"]
+answer = "55 is not an even number"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "p: 60 is a multiple of 4. What is the truth value of ~p?"
+type = "multiple_choice"
+options = ["False", "True"]
+answer = "False"
+difficulty = 0.59
+generated = true
 
 [[concepts.questions]]
 prompt = "What is the negation of 'All the buses are full'?"
@@ -365,10 +1307,44 @@ answer = "Some of the buses are not full."
 difficulty = 0.6
 
 [[concepts.questions]]
-prompt = "True or false: if p is false, then ~(~p) is false."
-type = "true_false"
+prompt = "p: 225 is a perfect square. What is the truth value of ~p?"
+type = "multiple_choice"
+options = ["True", "False"]
+answer = "False"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "p: 112 is a multiple of 9. What is the truth value of ~p?"
+type = "multiple_choice"
+options = ["False", "True"]
 answer = "True"
-difficulty = 0.5
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the negation of 'Every one of the 37 buses arrived on time.'?"
+type = "multiple_choice"
+options = ["None of the 37 buses arrived on time.", "Some of the 37 buses arrived on time.", "At least one of the 37 buses did not arrive on time.", "Every one of the 37 buses arrived late."]
+answer = "At least one of the 37 buses did not arrive on time."
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the negation of 'Some of the 12 mangoes are ripe.'?"
+type = "multiple_choice"
+options = ["At least one of the 12 mangoes is ripe.", "Some of the 12 mangoes are not ripe.", "All the 12 mangoes are ripe.", "None of the 12 mangoes is ripe."]
+answer = "None of the 12 mangoes is ripe."
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the negation of 'All 22 lamps in the hall are working.'?"
+type = "multiple_choice"
+options = ["At least one of the 22 lamps in the hall is not working.", "None of the 22 lamps in the hall is working.", "Some of the 22 lamps in the hall are working.", "All 22 lamps in the hall are broken."]
+answer = "At least one of the 22 lamps in the hall is not working."
+difficulty = 0.95
+generated = true
 
 # ---------------------------------------------------------------------------
 
@@ -411,6 +1387,7 @@ p ⇒ q.
 2. p ∨ q: T or F gives T.
 3. p ⇒ q: T then F gives F.
 """
+difficulty = 0.1
 
 [[concepts.examples]]
 title = "Converse and contrapositive"
@@ -422,6 +1399,133 @@ Statement: "If it rains, the ground is wet."
 2. Contrapositive: "If the ground is not wet, it did not rain." (True whenever
    the original is true.)
 """
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Truth value of a compound statement"
+body = """
+p: 2² is greater than 59. q: 89 is an even number. What is the truth value of p ∨ q?
+
+1. p is false: 2² = 4, which is not greater than 59.
+2. q is false: 89 ends in 9, so it is odd.
+3. p ∨ q (or) is false only when both parts are false, so it is false.
+
+Answer: False
+"""
+difficulty = 0.2
+generated = true
+
+[[concepts.examples]]
+title = "Truth value of a compound statement"
+body = """
+p: 5² is greater than 20. q: 100 is a perfect square. What is the truth value of p ∧ q?
+
+1. p is true: 5² = 25, which is greater than 20.
+2. q is true: 10² = 100.
+3. p ∧ q (and) is true only when both parts are true, so it is true.
+
+Answer: True
+"""
+difficulty = 0.3
+generated = true
+
+[[concepts.examples]]
+title = "Truth value of a compound statement"
+body = """
+p: 29 is a perfect square. q: 186 is a perfect square. What is the truth value of p ⇔ q?
+
+1. p is false: 5² = 25 and 6² = 36.
+2. q is false: 13² = 169 and 14² = 196.
+3. p ⇔ q (if and only if) is true when p and q have the same truth value, so it is true.
+
+Answer: True
+"""
+difficulty = 0.4
+generated = true
+
+[[concepts.examples]]
+title = "Truth value of a compound statement"
+body = """
+p: 6 × 3 = 24. q: 7 is greater than 18. What is the truth value of p ⇒ q?
+
+1. p is false: 6 × 3 = 18.
+2. q is false: 7 is not greater than 18.
+3. p ⇒ q (if ... then) is false only when p is true and q is false, so it is true.
+
+Answer: True
+"""
+difficulty = 0.5
+generated = true
+
+[[concepts.examples]]
+title = "Negation inside a compound statement"
+body = """
+p: 96 is an even number. q: 81 is an even number. What is the truth value of ~(p ∧ q)?
+
+1. p is true: 96 ends in 6, so it is even.
+2. q is false: 81 ends in 1, so it is odd.
+3. p ∧ q is false, so ~(p ∧ q) is true.
+
+Answer: True
+"""
+difficulty = 0.6
+generated = true
+
+[[concepts.examples]]
+title = "Negation inside a compound statement"
+body = """
+p: 25 is a perfect square. q: 3 × 8 = 24. What is the truth value of ~(p ∧ q)?
+
+1. p is true: 5² = 25.
+2. q is true: 3 × 8 = 24.
+3. p ∧ q is true, so ~(p ∧ q) is false.
+
+Answer: False
+"""
+difficulty = 0.7
+generated = true
+
+[[concepts.examples]]
+title = "Converse and contrapositive"
+body = """
+What is the contrapositive of 'If shape S has 6 equal sides and 6 equal angles, then S is a regular hexagon.'?
+
+1. Converse of p ⇒ q: q ⇒ p. Contrapositive: ~q ⇒ ~p.
+2. The contrapositive is 'If S is not a regular hexagon, then S does not have 6 equal sides and 6 equal angles.'
+
+Answer: If S is not a regular hexagon, then S does not have 6 equal sides and 6 equal angles.
+"""
+difficulty = 0.8
+generated = true
+
+[[concepts.examples]]
+title = "Converse and contrapositive"
+body = """
+What is the converse of 'If n ends in 0, then n is divisible by 5.'?
+
+1. Converse of p ⇒ q: q ⇒ p. Contrapositive: ~q ⇒ ~p.
+2. The converse is 'If n is divisible by 5, then n ends in 0.'
+
+Answer: If n is divisible by 5, then n ends in 0.
+"""
+difficulty = 0.9
+generated = true
+
+[[concepts.questions]]
+prompt = "p: 4 is greater than 28. q: 96 is a prime number. What is the truth value of p ∨ q?"
+type = "multiple_choice"
+options = ["False", "True"]
+answer = "False"
+difficulty = 0.15
+generated = true
+
+[[concepts.questions]]
+prompt = "p: 131 is a perfect square. q: 4 is greater than 50. What is the truth value of p ∧ q?"
+type = "multiple_choice"
+options = ["False", "True"]
+answer = "False"
+difficulty = 0.22
+generated = true
 
 [[concepts.questions]]
 prompt = "p is true and q is false. What is the truth value of p ∨ q?"
@@ -429,6 +1533,52 @@ type = "multiple_choice"
 options = ["True", "False"]
 answer = "True"
 difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "p: 36 is a multiple of 7. q: 26 is a prime number. What is the truth value of p ∨ q?"
+type = "multiple_choice"
+options = ["True", "False"]
+answer = "False"
+difficulty = 0.3
+generated = true
+
+[[concepts.questions]]
+prompt = "p: 7² is greater than 14. q: 26 is an even number. What is the truth value of p ⇒ q?"
+type = "multiple_choice"
+options = ["True", "False"]
+answer = "True"
+difficulty = 0.37
+generated = true
+
+[[concepts.questions]]
+prompt = "In how many of the four rows of a truth table is p ∧ q true?"
+type = "short_answer"
+answer = "1"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "p: 3 × 4 = 12. q: 38 is an even number. What is the truth value of p ⇔ q?"
+type = "multiple_choice"
+options = ["True", "False"]
+answer = "True"
+difficulty = 0.44
+generated = true
+
+[[concepts.questions]]
+prompt = "p: 4² is greater than 19. q: 17 is an even number. What is the truth value of p ⇒ q?"
+type = "multiple_choice"
+options = ["False", "True"]
+answer = "True"
+difficulty = 0.51
+generated = true
+
+[[concepts.questions]]
+prompt = "p: 12 × 2 = 25. q: 35 is a prime number. What is the truth value of ~(p ∧ q)?"
+type = "multiple_choice"
+options = ["False", "True"]
+answer = "True"
+difficulty = 0.59
+generated = true
 
 [[concepts.questions]]
 prompt = "p is false and q is false. What is the truth value of p ⇒ q?"
@@ -445,7 +1595,41 @@ answer = "If a shape does not have four sides, then it is not a square."
 difficulty = 0.6
 
 [[concepts.questions]]
-prompt = "In how many of the four rows of a truth table is p ∧ q true?"
-type = "short_answer"
-answer = "1"
-difficulty = 0.4
+prompt = "p: 8² is greater than 52. q: 90 is a multiple of 6. What is the truth value of p ∨ ~q?"
+type = "multiple_choice"
+options = ["False", "True"]
+answer = "True"
+difficulty = 0.66
+generated = true
+
+[[concepts.questions]]
+prompt = "p: 106 is a multiple of 3. q: 100 is a perfect square. What is the truth value of ~(p ∧ q)?"
+type = "multiple_choice"
+options = ["False", "True"]
+answer = "True"
+difficulty = 0.73
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the contrapositive of 'If x = 4, then x² = 16.'?"
+type = "multiple_choice"
+options = ["If x = 4, then x² = 16.", "If x² ≠ 16, then x ≠ 4.", "If x ≠ 4, then x² ≠ 16.", "If x² = 16, then x = 4."]
+answer = "If x² ≠ 16, then x ≠ 4."
+difficulty = 0.8
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the converse of 'If n ends in 5, then n is divisible by 5.'?"
+type = "multiple_choice"
+options = ["If n does not end in 5, then n is not divisible by 5.", "If n is divisible by 5, then n ends in 5.", "If n is not divisible by 5, then n does not end in 5.", "If n ends in 5, then n is divisible by 5."]
+answer = "If n is divisible by 5, then n ends in 5."
+difficulty = 0.88
+generated = true
+
+[[concepts.questions]]
+prompt = "What is the converse of 'If x = 10, then x² = 100.'?"
+type = "multiple_choice"
+options = ["If x = 10, then x² = 100.", "If x² = 100, then x = 10.", "If x ≠ 10, then x² ≠ 100.", "If x² ≠ 100, then x ≠ 10."]
+answer = "If x² = 100, then x = 10."
+difficulty = 0.95
+generated = true
