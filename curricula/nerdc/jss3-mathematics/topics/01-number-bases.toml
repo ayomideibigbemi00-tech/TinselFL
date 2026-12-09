@@ -1,0 +1,313 @@
+[topic]
+id = "jss3_number_bases"
+name = "Number bases and binary codes"
+subject = "jss3_mathematics"
+description = "Bases other than ten and two, arithmetic in them, division in base two, and binary codes."
+alignment = "JSS3 · Number and Numeration · Number bases; computer application"
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss3_other_bases"
+name = "Converting between base ten and other bases"
+description = "Convert whole numbers between base ten and bases three to nine."
+prerequisites = ["jss1_base_two_to_base_ten"]
+
+[[concepts.lessons]]
+title = "Base two was only the beginning"
+body = """
+In base b, there are b digits (0 up to b - 1), and each place is worth b times
+the place on its right. In base five the digits are 0 to 4, and the place
+values are 1, 5, 25, 125, ...
+
+To change a base ten number to base b, divide by b again and again, writing
+down each remainder, until the answer is 0. Read the remainders from the bottom
+up. This is the same method you used for base two.
+
+To change a number in base b to base ten, multiply each digit by its place
+value and add:
+
+    243 (base 5) = 2 × 25 + 4 × 5 + 3 × 1 = 50 + 20 + 3 = 73.
+
+A digit can never be equal to or bigger than its base. So 352 cannot be a
+base five number, because 5 is not a base five digit.
+"""
+
+[[concepts.examples]]
+title = "Base ten to base eight"
+body = """
+Change 200 (base ten) to base eight.
+
+    200 ÷ 8 = 25 remainder 0
+     25 ÷ 8 =  3 remainder 1
+      3 ÷ 8 =  0 remainder 3
+
+Read the remainders from the bottom up: 3 1 0.
+
+Answer: 200 = 310 (base 8). Check: 3 × 64 + 1 × 8 + 0 = 200. ✓
+"""
+
+[[concepts.examples]]
+title = "Base three to base ten"
+body = """
+Change 2101 (base 3) to base ten.
+
+1. Place values from the right: 1, 3, 9, 27.
+2. 2 × 27 + 1 × 9 + 0 × 3 + 1 × 1 = 54 + 9 + 0 + 1 = 64.
+
+Answer: 2101 (base 3) = 64.
+"""
+
+[[concepts.questions]]
+prompt = "Change 34 (base 5) to base ten."
+type = "short_answer"
+answer = "19"
+check = "3 * 5 + 4"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Change 47 (base ten) to base six. Type the digits only."
+type = "short_answer"
+answer = "115"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Change 1202 (base 3) to base ten."
+type = "short_answer"
+answer = "47"
+check = "1 * 27 + 2 * 9 + 0 * 3 + 2"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Which of these could NOT be a number in base seven?"
+type = "multiple_choice"
+options = ["6501", "1234", "7012", "6666"]
+answer = "7012"
+difficulty = 0.4
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss3_arithmetic_other_bases"
+name = "Adding, subtracting and multiplying in other bases"
+description = "Do column arithmetic in bases other than ten, carrying and borrowing in the base."
+prerequisites = ["jss3_other_bases", "jss1_base_two_multiply"]
+
+[[concepts.lessons]]
+title = "Carry in fives, borrow in fives"
+body = """
+Column arithmetic works in any base. The only change is what you carry and
+borrow.
+
+- Adding in base b: when a column adds up to b or more, write the remainder
+  after taking away b, and carry 1. In base five, 3 + 4 = 7 = 1 five and 2, so
+  write 2 and carry 1.
+- Subtracting in base b: when you borrow 1 from the next column, it is worth b
+  in this column, not ten.
+- Multiplying: multiply in base ten in your head, then change each product into
+  the base before writing and carrying.
+
+You can always check by changing everything to base ten, doing the sum, and
+changing back.
+"""
+
+[[concepts.examples]]
+title = "Adding in base five"
+body = """
+Work out 243 + 134 in base five.
+
+1. Units: 3 + 4 = 7 = 1 five + 2. Write 2, carry 1.
+2. Fives: 4 + 3 + 1 = 8 = 1 five + 3. Write 3, carry 1.
+3. Twenty-fives: 2 + 1 + 1 = 4. Write 4.
+
+Answer: 432 (base 5). Check: 73 + 44 = 117, and 432 (base 5) = 100 + 15 + 2 = 117. ✓
+"""
+
+[[concepts.examples]]
+title = "Subtracting in base eight"
+body = """
+Work out 52 - 37 in base eight.
+
+1. Units: 2 - 7 needs a borrow. Borrow 1 eight from the 5: the units become
+   2 + 8 = 10 (in base ten), and 10 - 7 = 3.
+2. Eights: 4 - 3 = 1.
+
+Answer: 13 (base 8). Check: 42 - 31 = 11, and 13 (base 8) = 8 + 3 = 11. ✓
+"""
+
+[[concepts.questions]]
+prompt = "Work out 12 + 21 in base three. Type the digits only."
+type = "short_answer"
+answer = "110"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Work out 34 + 23 in base five. Type the digits only."
+type = "short_answer"
+answer = "112"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Work out 61 - 25 in base seven. Type the digits only."
+type = "short_answer"
+answer = "33"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "Work out 23 × 4 in base five. Type the digits only."
+type = "short_answer"
+answer = "202"
+difficulty = 0.7
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss3_binary_division"
+name = "Dividing in base two"
+description = "Divide binary numbers using long division."
+prerequisites = ["jss1_base_two_multiply"]
+
+[[concepts.lessons]]
+title = "Long division with only 0 and 1"
+body = """
+Binary long division follows the same steps as base ten long division, but each
+step is simple: the divisor either goes into the part you are looking at once
+(write 1) or not at all (write 0).
+
+1. Working from the left, take enough digits to make a number at least as big as
+   the divisor.
+2. Write 1 in the answer and subtract the divisor (in base two).
+3. Bring down the next digit. If the divisor does not go, write 0 and bring down
+   another digit.
+4. Repeat until all digits have been used.
+
+Check by multiplying the answer by the divisor in base two, or by changing to
+base ten.
+"""
+
+[[concepts.examples]]
+title = "Exact division"
+body = """
+Work out 1111 ÷ 11 in base two.
+
+1. 11 goes into 11 (the first two digits) once. Write 1. 11 - 11 = 0.
+2. Bring down 1: 1. 11 does not go into 1. Write 0.
+3. Bring down 1: 11. 11 goes once. Write 1. 11 - 11 = 0.
+
+Answer: 101 (base 2). Check: 15 ÷ 3 = 5 = 101 (base 2). ✓
+"""
+
+[[concepts.examples]]
+title = "Dividing by 10 in base two"
+body = """
+Work out 10110 ÷ 10 in base two.
+
+1. 10 (base 2) is 2, and dividing by 2 in base two removes the last 0, just as
+   dividing by 10 in base ten does.
+
+Answer: 1011 (base 2). Check: 22 ÷ 2 = 11 = 1011 (base 2). ✓
+"""
+
+[[concepts.questions]]
+prompt = "Work out 1100 ÷ 10 in base two. Type the digits only."
+type = "short_answer"
+answer = "110"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Work out 1001 ÷ 11 in base two. Type the digits only."
+type = "short_answer"
+answer = "11"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Work out 11110 ÷ 101 in base two. Type the digits only."
+type = "short_answer"
+answer = "110"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "Work out 100011 ÷ 111 in base two. Type the digits only."
+type = "short_answer"
+answer = "101"
+difficulty = 0.7
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss3_binary_codes"
+name = "Binary codes for information"
+description = "Store letters and numbers as fixed-length binary codes, and decode them."
+prerequisites = ["jss1_base_ten_to_base_two", "jss1_base_two_to_base_ten"]
+
+[[concepts.lessons]]
+title = "How a computer stores words"
+body = """
+A computer stores everything as patterns of 0s and 1s. Each 0 or 1 is called a
+bit. Older machines used punched cards, where a hole meant 1 and no hole meant
+0. The idea is the same.
+
+To store letters, we give each letter a number and write the number in binary
+with a fixed number of bits. With 5 bits there are 2^5 = 32 possible codes,
+enough for the 26 letters of the alphabet.
+
+A simple code: A = 1, B = 2, C = 3, ..., Z = 26, each written with 5 bits.
+
+    A = 00001    E = 00101    Z = 11010
+
+To decode, split the message into groups of 5 bits, change each group to base
+ten, and look up the letter.
+
+With n bits you can make 2^n different codes. So 8 bits (one byte) give 256
+codes.
+"""
+
+[[concepts.examples]]
+title = "Coding a word"
+body = """
+Using A = 1, ..., Z = 26 with 5-bit codes, write CAB.
+
+1. C = 3 = 00011.
+2. A = 1 = 00001.
+3. B = 2 = 00010.
+
+Answer: 00011 00001 00010.
+"""
+
+[[concepts.examples]]
+title = "Decoding a message"
+body = """
+Decode 01000 01001 using the same code.
+
+1. 01000 = 8, which is H.
+2. 01001 = 9, which is I.
+
+Answer: HI.
+"""
+
+[[concepts.questions]]
+prompt = "With the 5-bit code A = 1, B = 2, ..., Z = 26, what is the code for the letter G? Type the 5 digits only."
+type = "short_answer"
+answer = "00111"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "With the same code, which letter is 01111?"
+type = "multiple_choice"
+options = ["M", "N", "O", "P"]
+answer = "O"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "How many different codes can be made with 6 bits?"
+type = "short_answer"
+answer = "64"
+check = "2**6"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "With the same 5-bit code, decode 00010 00001 00100."
+type = "multiple_choice"
+options = ["BAD", "CAB", "DAB", "BED"]
+answer = "BAD"
+difficulty = 0.5

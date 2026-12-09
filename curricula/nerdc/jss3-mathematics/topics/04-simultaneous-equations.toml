@@ -1,0 +1,327 @@
+[topic]
+id = "jss3_simultaneous_equations"
+name = "Simultaneous linear equations"
+subject = "jss3_mathematics"
+description = "Solving pairs of linear equations by elimination, substitution and graphs, and using them in problems."
+alignment = "JSS3 · Algebraic Processes · Simultaneous linear equations"
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss3_simultaneous_elimination"
+name = "Simultaneous equations by elimination"
+description = "Solve two linear equations in two unknowns by adding or subtracting them."
+prerequisites = ["jss1_two_step_equations", "jss2_multiply_divide_directed"]
+
+[[concepts.lessons]]
+title = "Get rid of one letter"
+body = """
+Two equations with the same two unknowns, such as
+
+    x + y = 10
+    x - y = 4,
+
+are simultaneous equations: we want values of x and y that make both true at
+the same time.
+
+Elimination method:
+
+1. Make the coefficients of one letter the same size in both equations,
+   multiplying an equation through if needed.
+2. If the signs are different, add the equations. If the signs are the same,
+   subtract them. That letter disappears (is eliminated).
+3. Solve for the letter that is left.
+4. Substitute back into either equation to find the other letter.
+5. Check in the other equation.
+
+Above: adding gives 2x = 14, so x = 7; then 7 + y = 10, so y = 3.
+"""
+
+[[concepts.examples]]
+title = "Subtracting to eliminate"
+body = """
+Solve 3x + 2y = 16 and x + 2y = 8.
+
+1. Both have +2y: subtract the second from the first.
+2. (3x - x) + (2y - 2y) = 16 - 8, so 2x = 8 and x = 4.
+3. Substitute into x + 2y = 8: 4 + 2y = 8, so y = 2.
+
+Check: 3(4) + 2(2) = 16. ✓
+
+Answer: x = 4, y = 2.
+"""
+
+[[concepts.examples]]
+title = "Multiplying first"
+body = """
+Solve 2x + 3y = 12 and 5x - y = 13.
+
+1. Multiply the second equation by 3: 15x - 3y = 39.
+2. Now +3y and -3y: add to the first equation: 17x = 51, so x = 3.
+3. Substitute into 5x - y = 13: 15 - y = 13, so y = 2.
+
+Check: 2(3) + 3(2) = 12. ✓
+
+Answer: x = 3, y = 2.
+"""
+
+[[concepts.questions]]
+prompt = "Solve x + y = 12 and x - y = 2. What is x?"
+type = "short_answer"
+answer = "7"
+check = "(12 + 2) / 2"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "Solve 2a + b = 11 and a + b = 7. What is b?"
+type = "short_answer"
+answer = "3"
+check = "7 - (11 - 7)"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Solve 3x + 2y = 13 and x + 4y = 11. What is y?"
+type = "short_answer"
+answer = "2"
+check = "(3 * 11 - 13) / (3 * 4 - 2)"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "Solve 4p - 3q = 2 and 2p + 5q = 14. What is p?"
+type = "short_answer"
+answer = "2"
+check = "(2 * 5 + 14 * 3) / (4 * 5 + 2 * 3)"
+difficulty = 0.7
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss3_simultaneous_substitution"
+name = "Simultaneous equations by substitution"
+description = "Solve two linear equations by making one letter the subject and substituting."
+prerequisites = ["jss3_simultaneous_elimination", "jss1_expanding_brackets"]
+
+[[concepts.lessons]]
+title = "Replace one letter with an expression"
+body = """
+Substitution is easiest when one equation already has a letter on its own, or
+with coefficient 1.
+
+1. Make one letter the subject of one equation.
+2. Substitute that expression into the other equation. It now has only one
+   unknown.
+3. Solve it.
+4. Substitute back to find the other letter.
+
+    y = 2x - 1
+    3x + y = 14
+    Substitute: 3x + (2x - 1) = 14, so 5x = 15 and x = 3.
+    Then y = 2(3) - 1 = 5.
+
+Both methods give the same answer. Choose whichever makes the working simpler.
+"""
+
+[[concepts.examples]]
+title = "Making a letter the subject"
+body = """
+Solve x - 2y = 1 and 3x + y = 17.
+
+1. From the first: x = 1 + 2y.
+2. Substitute: 3(1 + 2y) + y = 17, so 3 + 6y + y = 17.
+3. 7y = 14, so y = 2.
+4. x = 1 + 2(2) = 5.
+
+Answer: x = 5, y = 2.
+"""
+
+[[concepts.examples]]
+title = "A ready-made subject"
+body = """
+Solve a = 3b and 2a + b = 21.
+
+1. Substitute a = 3b: 2(3b) + b = 21, so 7b = 21 and b = 3.
+2. a = 3 × 3 = 9.
+
+Answer: a = 9, b = 3.
+"""
+
+[[concepts.questions]]
+prompt = "Solve y = x + 3 and 2x + y = 18. What is x?"
+type = "short_answer"
+answer = "5"
+check = "(18 - 3) / 3"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Solve m = 2n and 3m - n = 25. What is m?"
+type = "short_answer"
+answer = "10"
+check = "2 * 25 / 5"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Solve x + 3y = 10 and 2x - y = 6. What is y?"
+type = "short_answer"
+answer = "2"
+check = "(2 * 10 - 6) / 7"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "Solve y = 4 - x and y = 2x - 5. What is y?"
+type = "short_answer"
+answer = "1"
+check = "4 - 3"
+difficulty = 0.5
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss3_simultaneous_graphical"
+name = "Simultaneous equations by graphs"
+description = "Solve two linear equations by finding where their straight-line graphs cross."
+prerequisites = ["jss3_simultaneous_elimination", "jss2_linear_graphs"]
+
+[[concepts.lessons]]
+title = "Where the lines cross"
+body = """
+Every point on the graph of a linear equation makes that equation true. The
+point where two lines cross is on both lines, so its coordinates make both
+equations true. That point is the solution of the simultaneous equations.
+
+1. Make a table of values for each equation (three points each is enough).
+2. Draw both lines on the same axes.
+3. Read the coordinates of the point where they cross: (x, y).
+
+Graphs give a picture of the solution, but reading them can be inexact. Check
+the answer by substituting into both equations.
+
+If the lines are parallel (same steepness), they never cross, and there is no
+solution.
+"""
+
+[[concepts.examples]]
+title = "Reading the crossing point"
+body = """
+Solve y = x + 1 and y = 7 - x by drawing graphs.
+
+1. y = x + 1: points (0, 1), (2, 3), (4, 5).
+2. y = 7 - x: points (0, 7), (2, 5), (4, 3).
+3. The lines cross at (3, 4).
+
+Check: 4 = 3 + 1 ✓ and 4 = 7 - 3 ✓.
+
+Answer: x = 3, y = 4.
+"""
+
+[[concepts.examples]]
+title = "Parallel lines"
+body = """
+Do y = 2x + 1 and y = 2x - 3 have a solution?
+
+1. Both lines go up 2 for every 1 across, so they are parallel.
+2. Parallel lines never meet.
+
+Answer: no solution.
+"""
+
+[[concepts.questions]]
+prompt = "The lines y = 2x and y = x + 3 cross at which point?"
+type = "multiple_choice"
+options = ["(3, 6)", "(2, 4)", "(1, 2)", "(3, 3)"]
+answer = "(3, 6)"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Two lines cross at (-1, 5). What is the value of y in the solution of their equations?"
+type = "short_answer"
+answer = "5"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "True or false: the equations y = 3x + 2 and y = 3x - 4 have no solution."
+type = "true_false"
+answer = "True"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "The lines x + y = 6 and y = x - 2 cross at which point?"
+type = "multiple_choice"
+options = ["(4, 2)", "(2, 4)", "(3, 3)", "(6, 0)"]
+answer = "(4, 2)"
+difficulty = 0.5
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss3_simultaneous_word_problems"
+name = "Problems leading to simultaneous equations"
+description = "Form and solve simultaneous equations from real-life problems."
+prerequisites = ["jss3_simultaneous_elimination"]
+
+[[concepts.lessons]]
+title = "Two unknowns, two facts"
+body = """
+When a problem has two unknown quantities and gives two separate facts about
+them, form two equations.
+
+1. Choose a letter for each unknown, and say what it means.
+2. Turn each fact into an equation.
+3. Solve the pair by elimination or substitution.
+4. Answer the question in words, with units, and check against both facts.
+
+Typical problems: the cost of two kinds of items; two numbers with a given sum
+and difference; ages now and in the future; tickets at two prices.
+"""
+
+[[concepts.examples]]
+title = "Buying two items"
+body = """
+3 pens and 2 rulers cost ₦1,300. 1 pen and 2 rulers cost ₦700. Find the cost of
+a pen.
+
+1. Let a pen cost p and a ruler cost r (naira).
+2. 3p + 2r = 1,300 and p + 2r = 700.
+3. Subtract: 2p = 600, so p = 300.
+4. Then 300 + 2r = 700, so r = 200.
+
+Answer: a pen costs ₦300 (and a ruler ₦200).
+"""
+
+[[concepts.examples]]
+title = "Sum and difference"
+body = """
+The sum of two numbers is 45 and their difference is 9. Find the numbers.
+
+1. x + y = 45 and x - y = 9.
+2. Add: 2x = 54, so x = 27. Then y = 18.
+
+Answer: 27 and 18.
+"""
+
+[[concepts.questions]]
+prompt = "The sum of two numbers is 30 and their difference is 8. What is the larger number?"
+type = "short_answer"
+answer = "19"
+check = "(30 + 8) / 2"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "2 bags of rice and 1 bag of beans cost ₦170,000. 1 bag of rice and 1 bag of beans cost ₦100,000. How much is a bag of rice, in naira? Give the number without commas."
+type = "short_answer"
+answer = "70000"
+check = "170000 - 100000"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Adult tickets cost ₦500 and child tickets cost ₦200. 40 tickets were sold for ₦14,000. How many adult tickets were sold?"
+type = "short_answer"
+answer = "20"
+check = "(14000 - 200 * 40) / (500 - 200)"
+difficulty = 0.7
+
+[[concepts.questions]]
+prompt = "A father is 4 times as old as his son. In 5 years' time, he will be 3 times as old. How old is the son now?"
+type = "short_answer"
+answer = "10"
+check = "(15 - 5) / (4 - 3)"
+difficulty = 0.8

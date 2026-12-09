@@ -1,0 +1,394 @@
+[topic]
+id = "jss3_similar_shapes_areas"
+name = "Similar shapes and areas of plane figures"
+subject = "jss3_mathematics"
+description = "Enlargement and similar figures, and areas of composite shapes, sectors and segments."
+alignment = "JSS3 · Mensuration and Geometry · Similar shapes; area of plane figures"
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss3_similar_shapes"
+name = "Similar shapes and scale factors"
+description = "Recognise similar figures and use the scale factor of an enlargement to find lengths."
+prerequisites = ["jss2_ratio", "jss2_scale_drawing"]
+
+[[concepts.lessons]]
+title = "Same shape, different size"
+body = """
+Two shapes are similar when one is an enlargement of the other: every angle is
+the same, and every length is multiplied by the same number, the scale factor.
+
+    scale factor = length on the new shape ÷ matching length on the old shape
+
+A scale factor bigger than 1 makes the shape larger; between 0 and 1 makes it
+smaller.
+
+Two triangles are similar if their angles are equal. Then their matching sides
+are in the same ratio:
+
+    if triangle ABC is similar to triangle PQR, then AB/PQ = BC/QR = CA/RP.
+
+To find a missing length: work out the scale factor from a pair of matching
+sides you know, then multiply (or divide) by it. Match sides carefully: the
+side opposite the equal angle in each triangle.
+
+All squares are similar, and all circles are similar. Two rectangles are similar
+only when their sides are in the same ratio.
+"""
+
+[[concepts.examples]]
+title = "A missing side"
+body = """
+Triangle ABC is similar to triangle DEF. AB = 4 cm, BC = 6 cm, and DE = 10 cm.
+Find EF.
+
+1. AB matches DE, so the scale factor = 10 ÷ 4 = 2.5.
+2. BC matches EF, so EF = 6 × 2.5 = 15.
+
+Answer: EF = 15 cm.
+"""
+
+[[concepts.examples]]
+title = "Shadows"
+body = """
+A pole 2 m tall casts a shadow 3 m long. At the same time, a tree casts a shadow
+18 m long. How tall is the tree?
+
+1. The sun's rays make the same angle, so the triangles are similar.
+2. Scale factor = 18 ÷ 3 = 6.
+3. Tree height = 2 × 6 = 12.
+
+Answer: 12 m.
+"""
+
+[[concepts.questions]]
+prompt = "A photo 6 cm wide is enlarged to 15 cm wide. What is the scale factor?"
+type = "short_answer"
+answer = "2.5"
+check = "15 / 6"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Two similar triangles have matching sides 5 cm and 8 cm. Another side of the smaller triangle is 10 cm. How long is the matching side of the larger one, in cm?"
+type = "short_answer"
+answer = "16"
+check = "10 * 8 / 5"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Which pair of shapes is always similar?"
+type = "multiple_choice"
+options = ["Two rectangles", "Two squares", "Two triangles", "Two parallelograms"]
+answer = "Two squares"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "A 1.5 m tall girl casts a 2 m shadow. At the same time, a building casts a 24 m shadow. How tall is the building, in metres?"
+type = "short_answer"
+answer = "18"
+check = "1.5 * 24 / 2"
+difficulty = 0.6
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss3_similar_areas_volumes"
+name = "Areas and volumes of similar figures"
+description = "Use the square and cube of the scale factor for areas and volumes."
+prerequisites = ["jss3_similar_shapes", "jss2_squares_square_roots"]
+
+[[concepts.lessons]]
+title = "Square it for area, cube it for volume"
+body = """
+If a shape is enlarged by a scale factor k:
+
+- lengths are multiplied by k,
+- areas are multiplied by k²,
+- volumes are multiplied by k³.
+
+Doubling every length of a square makes it 2 × 2 = 4 times the area. Doubling
+every length of a cube makes it 2 × 2 × 2 = 8 times the volume.
+
+Going the other way: if you know the ratio of areas, take the square root to
+find the length scale factor. If you know the ratio of volumes, take the cube
+root.
+"""
+
+[[concepts.examples]]
+title = "Area of an enlargement"
+body = """
+A rectangle of area 12 cm² is enlarged with scale factor 3. Find the new area.
+
+1. Area scale factor = 3² = 9.
+2. New area = 12 × 9 = 108.
+
+Answer: 108 cm².
+"""
+
+[[concepts.examples]]
+title = "Volume of similar tins"
+body = """
+Two similar tins have heights 6 cm and 12 cm. The smaller holds 250 ml. How
+much does the larger hold?
+
+1. Length scale factor = 12 ÷ 6 = 2.
+2. Volume scale factor = 2³ = 8.
+3. 250 × 8 = 2,000.
+
+Answer: 2,000 ml (2 litres).
+"""
+
+[[concepts.questions]]
+prompt = "Two similar triangles have a length scale factor of 4. How many times bigger is the area of the larger triangle?"
+type = "short_answer"
+answer = "16"
+check = "4**2"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "A cube is enlarged so that each edge is 3 times as long. How many times bigger is its volume?"
+type = "short_answer"
+answer = "27"
+check = "3**3"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Two similar maps have areas in the ratio 1 : 25. What is the ratio of their lengths?"
+type = "multiple_choice"
+options = ["1 : 5", "1 : 25", "1 : 625", "5 : 1"]
+answer = "1 : 5"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "A model car is made with scale factor 1/20. The real car's roof has area 3 m². What is the area of the model's roof, in cm²? (1 m² = 10,000 cm².)"
+type = "short_answer"
+answer = "75"
+check = "3 * 10000 / 20**2"
+difficulty = 0.8
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss3_composite_areas"
+name = "Areas of composite plane figures"
+description = "Find areas of shapes made from rectangles, triangles, trapeziums and circles."
+prerequisites = ["jss1_area_triangles_parallelograms", "jss2_circle_measure"]
+
+[[concepts.lessons]]
+title = "Add the pieces, or subtract the holes"
+body = """
+Many real shapes, such as a compound, a window or a logo, are made of simpler
+shapes. To find the area:
+
+1. Split the shape into rectangles, triangles, trapeziums, semicircles and
+   circles.
+2. Find the area of each piece with its formula.
+3. Add the pieces, or subtract any piece that is cut out.
+
+Formulas you need:
+- rectangle: l × w
+- triangle: 1/2 × b × h
+- parallelogram: b × h
+- trapezium: 1/2 × (a + b) × h
+- circle: πr²; semicircle: 1/2 × πr²
+
+Draw a sketch and label every length before you calculate.
+"""
+
+[[concepts.examples]]
+title = "A rectangle with a semicircle"
+body = """
+A window is a rectangle 1.4 m wide and 2 m tall, with a semicircle of diameter
+1.4 m on top. Find its area. (Take π = 22/7.)
+
+1. Rectangle: 1.4 × 2 = 2.8 m².
+2. Semicircle: radius 0.7 m. 1/2 × 22/7 × 0.7 × 0.7 = 0.77 m².
+3. Total: 2.8 + 0.77 = 3.57 m².
+
+Answer: 3.57 m².
+"""
+
+[[concepts.examples]]
+title = "A ring"
+body = """
+A circular path is 3.5 m wide around a circular pond of radius 7 m. Find the
+area of the path. (Take π = 22/7.)
+
+1. Outer circle: radius 7 + 3.5 = 10.5 m. Area = 22/7 × 10.5² = 346.5 m².
+2. Pond: 22/7 × 7² = 154 m².
+3. Path = 346.5 - 154 = 192.5 m².
+
+Answer: 192.5 m².
+"""
+
+[[concepts.questions]]
+prompt = "A shape is a square of side 10 cm with a right-angled triangle on top, of base 10 cm and height 6 cm. What is the total area in cm²?"
+type = "short_answer"
+answer = "130"
+check = "10 * 10 + 1/2 * 10 * 6"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "A square tile of side 14 cm has a circle of radius 7 cm cut out of it. What area is left, in cm²? Take π = 22/7."
+type = "short_answer"
+answer = "42"
+check = "14**2 - 22/7 * 7**2"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "A semicircle has diameter 28 cm. What is its area, in cm²? Take π = 22/7."
+type = "short_answer"
+answer = "308"
+check = "1/2 * 22/7 * 14**2"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "A trapezium-shaped plot has parallel sides 30 m and 50 m, 20 m apart. A square shed of side 6 m is built on it. What area of the plot is left, in m²?"
+type = "short_answer"
+answer = "764"
+check = "1/2 * (30 + 50) * 20 - 6**2"
+difficulty = 0.6
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss3_sector_area_arc"
+name = "Arcs and sectors"
+description = "Find the length of an arc and the area of a sector from the angle at the centre."
+prerequisites = ["jss2_circle_measure"]
+
+[[concepts.lessons]]
+title = "A fraction of a circle"
+body = """
+A sector is a slice of a circle, like a slice of pie, between two radii. Its
+curved edge is an arc. The angle θ between the two radii, at the centre, tells
+you what fraction of the whole circle the sector is: θ/360.
+
+    arc length  = θ/360 × 2πr
+    sector area = θ/360 × πr²
+
+A semicircle is a sector with θ = 180°, and a quarter circle has θ = 90°.
+
+The perimeter of a sector is the arc length plus the two radii.
+"""
+
+[[concepts.examples]]
+title = "Arc and area"
+body = """
+A sector has radius 14 cm and angle 90°. Find its arc length and area.
+(Take π = 22/7.)
+
+1. Fraction: 90/360 = 1/4.
+2. Arc = 1/4 × 2 × 22/7 × 14 = 1/4 × 88 = 22 cm.
+3. Area = 1/4 × 22/7 × 14 × 14 = 1/4 × 616 = 154 cm².
+"""
+
+[[concepts.examples]]
+title = "Perimeter of a sector"
+body = """
+Find the perimeter of a sector of radius 21 cm and angle 60°. (Take π = 22/7.)
+
+1. Arc = 60/360 × 2 × 22/7 × 21 = 1/6 × 132 = 22 cm.
+2. Perimeter = 22 + 21 + 21 = 64 cm.
+"""
+
+[[concepts.questions]]
+prompt = "What fraction of a circle is a sector with angle 120°? Give a fraction in lowest terms."
+type = "short_answer"
+answer = "1/3"
+check = "120 / 360"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "Find the area of a sector with radius 7 cm and angle 72°. Take π = 22/7. Give the number of cm²."
+type = "short_answer"
+answer = "30.8"
+check = "72/360 * 22/7 * 7**2"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "Find the arc length of a sector with radius 21 cm and angle 120°. Take π = 22/7. Give the number of cm."
+type = "short_answer"
+answer = "44"
+check = "120/360 * 2 * 22/7 * 21"
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "A sector of radius 10 cm has area 50π cm². What is its angle, in degrees?"
+type = "short_answer"
+answer = "180"
+check = "50 / 10**2 * 360"
+difficulty = 0.7
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss3_segment_area"
+name = "Area of a segment"
+description = "Find the area of a segment as a sector minus a triangle."
+prerequisites = ["jss3_sector_area_arc", "jss1_area_triangles_parallelograms"]
+
+[[concepts.lessons]]
+title = "Sector minus triangle"
+body = """
+A chord is a straight line joining two points on a circle. It cuts the circle
+into two segments. The smaller one is the minor segment.
+
+    area of minor segment = area of sector - area of triangle
+
+The triangle is formed by the two radii and the chord.
+
+When the angle at the centre is 90°, the triangle is right-angled with both
+shorter sides equal to the radius, so its area is 1/2 × r × r. For other
+angles, the triangle's area is given, or found with trigonometry in SSS.
+"""
+
+[[concepts.examples]]
+title = "A right-angled segment"
+body = """
+A chord cuts off a 90° sector from a circle of radius 14 cm. Find the area of
+the minor segment. (Take π = 22/7.)
+
+1. Sector: 90/360 × 22/7 × 14² = 154 cm².
+2. Triangle: 1/2 × 14 × 14 = 98 cm².
+3. Segment: 154 - 98 = 56 cm².
+"""
+
+[[concepts.examples]]
+title = "Using a given triangle area"
+body = """
+A sector of a circle has area 38.5 cm². The triangle formed by its two radii and
+chord has area 21.2 cm². Find the area of the segment.
+
+1. Segment = sector - triangle = 38.5 - 21.2 = 17.3.
+
+Answer: 17.3 cm².
+"""
+
+[[concepts.questions]]
+prompt = "A sector has area 100 cm², and its triangle has area 64 cm². What is the area of the segment, in cm²?"
+type = "short_answer"
+answer = "36"
+check = "100 - 64"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "A 90° sector is cut from a circle of radius 7 cm. What is the area of the minor segment, in cm²? Take π = 22/7."
+type = "short_answer"
+answer = "14"
+check = "90/360 * 22/7 * 7**2 - 1/2 * 7 * 7"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "True or false: a chord divides a circle into two segments."
+type = "true_false"
+answer = "True"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "A 90° sector is cut from a circle of radius 10 cm. What is the area of the minor segment, in cm²? Take π = 3.14."
+type = "short_answer"
+answer = "28.5"
+check = "90/360 * 3.14 * 10**2 - 1/2 * 10 * 10"
+difficulty = 0.6

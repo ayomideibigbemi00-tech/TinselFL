@@ -1,0 +1,29 @@
+# JSS3 Mathematics for Tinsel Independent. Builds on JSS1 and JSS2 Mathematics.
+#
+# Aligned to the NERDC Basic Education Mathematics themes for Junior Secondary 3.
+# All wording is Tinsel's own; no text is copied from NERDC documents, schemes of
+# work or textbooks. See COVERAGE.md for the scheme-of-work check.
+
+[curriculum]
+id = "nerdc_jss3_mathematics"
+name = "JSS3 Mathematics (NERDC-aligned)"
+status = "draft"
+alignment = "NERDC 9-Year Basic Education Curriculum, Mathematics, JSS3"
+requires = ["jss2-mathematics"]
+notes = """
+AI-drafted by Claude for Tinsel and not yet reviewed by a Nigerian mathematics
+teacher. Review before any real launch. Mapped to the established NERDC JSS3
+themes because the detailed 2025 revised subject documents were not public when
+this was written.
+"""
+
+[[fields]]
+id = "mathematics"
+name = "Mathematics"
+description = "Number, algebra, geometry and data."
+
+[[subjects]]
+id = "jss3_mathematics"
+name = "JSS3 Mathematics"
+field = "mathematics"
+description = "Junior Secondary 3 Mathematics, aligned to the NERDC themes."

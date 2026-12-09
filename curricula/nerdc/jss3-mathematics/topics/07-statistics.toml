@@ -1,0 +1,172 @@
+[topic]
+id = "jss3_statistics"
+name = "Using averages and grouped data"
+subject = "jss3_mathematics"
+description = "Choosing and using averages to compare data, and working with grouped data and histograms."
+alignment = "JSS3 · Everyday Statistics · Measures of central tendency; data presentation"
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss3_comparing_data_sets"
+name = "Choosing and using averages"
+description = "Choose a suitable average, and compare two sets of data using an average and the range."
+prerequisites = ["jss2_averages_frequency_tables"]
+
+[[concepts.lessons]]
+title = "Which average tells the truth?"
+body = """
+The mean, median and mode each describe the "middle" of the data in a different
+way, and each suits different data.
+
+- Mean: uses every value. Good when the values are fairly even, but one very
+  large or very small value (an outlier) can pull it a long way.
+- Median: the middle value. Not affected by outliers, so it suits data such as
+  incomes or house prices.
+- Mode: the most common value. The only average that works for non-number
+  data, such as favourite colours or shoe styles.
+
+To compare two sets of data, give one average and one measure of spread, such
+as the range:
+
+- the average says which set is generally higher,
+- the range says which set is more consistent (a smaller range is more
+  consistent).
+"""
+
+[[concepts.examples]]
+title = "An outlier"
+body = """
+Monthly pay in a small shop (in thousands of naira): 70, 75, 80, 80, 500. Which
+average best describes a typical worker's pay?
+
+1. Mean = 805 ÷ 5 = 161. Four of the five workers earn much less than this.
+2. Median = 80 (the middle value).
+3. The 500 (the owner's pay) pulls the mean up.
+
+Answer: the median, ₦80,000, describes a typical worker best.
+"""
+
+[[concepts.examples]]
+title = "Comparing two players"
+body = """
+Points scored in five matches:
+Bola: 12, 15, 14, 13, 16. Musa: 5, 25, 10, 22, 8.
+
+1. Means: Bola 70 ÷ 5 = 14; Musa 70 ÷ 5 = 14. Equal on average.
+2. Ranges: Bola 16 - 12 = 4; Musa 25 - 5 = 20.
+
+Answer: they score the same on average, but Bola is far more consistent.
+"""
+
+[[concepts.questions]]
+prompt = "Which average is the only one you can use for favourite colours?"
+type = "multiple_choice"
+options = ["Mean", "Median", "Mode", "Range"]
+answer = "Mode"
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "House rents (thousands of naira): 300, 320, 350, 360, 2000. Which average best shows a typical rent?"
+type = "multiple_choice"
+options = ["Mean", "Median", "Mode", "None of them"]
+answer = "Median"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Class A's test marks have range 12, and Class B's have range 35. Which class's marks are more consistent?"
+type = "multiple_choice"
+options = ["Class A", "Class B", "They are the same", "You cannot tell"]
+answer = "Class A"
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "The mean of 6 numbers is 15. One number, 30, is removed. What is the mean of the other 5?"
+type = "short_answer"
+answer = "12"
+check = "(6 * 15 - 30) / 5"
+difficulty = 0.7
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss3_grouped_data"
+name = "Grouped data and histograms"
+description = "Group data into class intervals, find the modal class, and read histograms from their tables."
+prerequisites = ["jss2_averages_frequency_tables"]
+
+[[concepts.lessons]]
+title = "When there are too many different values"
+body = """
+When data has many different values, such as the heights or ages of 60 people,
+we group it into class intervals: 0–9, 10–19, 20–29, and so on. A grouped
+frequency table shows how many values fall in each class.
+
+- Choose classes that do not overlap and cover all the data. Equal widths are
+  easiest.
+- The modal class is the class with the highest frequency.
+- The class mark (mid-point) of a class is halfway between its ends:
+  for 10–19 it is (10 + 19) ÷ 2 = 14.5.
+- An estimate of the mean uses class marks as the values:
+  mean ≈ Σ(f × class mark) ÷ Σf.
+
+A histogram shows grouped data. It looks like a bar chart, but the bars touch,
+because the classes join on to each other. With equal class widths, the height
+of each bar is the frequency.
+
+A bar chart shows separate categories, so its bars have gaps between them.
+"""
+
+[[concepts.examples]]
+title = "Modal class and class marks"
+body = """
+Ages of 30 customers:
+
+    Age        10–19   20–29   30–39   40–49
+    Frequency    6      11       9       4
+
+Find the modal class and the class mark of 30–39.
+
+1. Highest frequency: 11, for 20–29. That is the modal class.
+2. Class mark of 30–39 = (30 + 39) ÷ 2 = 34.5.
+"""
+
+[[concepts.examples]]
+title = "Estimating the mean"
+body = """
+Estimate the mean age from the table above.
+
+1. Class marks: 14.5, 24.5, 34.5, 44.5.
+2. f × mark: 87, 269.5, 310.5, 178. Total = 845.
+3. Mean ≈ 845 ÷ 30 ≈ 28.2.
+
+Answer: about 28 years. (It is an estimate because we do not know the exact
+ages within each class.)
+"""
+
+[[concepts.questions]]
+prompt = "What is the class mark (mid-point) of the class 40–49?"
+type = "short_answer"
+answer = "44.5"
+check = "(40 + 49) / 2"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Marks: 0–9 -> 3 pupils, 10–19 -> 8 pupils, 20–29 -> 12 pupils, 30–39 -> 7 pupils. What is the modal class?"
+type = "multiple_choice"
+options = ["0–9", "10–19", "20–29", "30–39"]
+answer = "20–29"
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Using class marks, estimate the mean of: 0–4 -> 2 values, 5–9 -> 6 values, 10–14 -> 2 values."
+type = "short_answer"
+answer = "7"
+check = "(2 * 2 + 7 * 6 + 12 * 2) / 10"
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "True or false: the bars of a histogram have gaps between them."
+type = "true_false"
+answer = "False"
+difficulty = 0.3
