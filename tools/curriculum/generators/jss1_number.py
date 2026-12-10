@@ -249,6 +249,18 @@ def _prime_factors(n: int) -> list[int]:
     return result
 
 
+def _division_chain(n: int) -> str:
+    """'98 ÷ 2 = 49, 49 ÷ 7 = 7, 7 ÷ 7 = 1': how n breaks into primes."""
+
+    parts = []
+
+    for p in _prime_factors(n):
+        parts.append(f"{n} ÷ {p} = {n // p}")
+        n //= p
+
+    return ", ".join(parts)
+
+
 def _index_form(factors: list[int]) -> str:
     parts = []
 
@@ -375,19 +387,35 @@ def hcf(rng: random.Random) -> Extra:
         h = math.gcd(a, b)
 
         if index < 4:
-            fa = [d for d in _factors(a)]
-            fb = [d for d in _factors(b)]
+            fa = _factors(a)
+            fb = _factors(b)
             common = [d for d in fa if d in fb]
             x.example(
                 f"HCF of {a} and {b} by listing factors",
                 worked(
                     f"Find the HCF of {a} and {b}.",
                     [
-                        f"Factors of {a}: " + ", ".join(map(str, fa)) + ".",
-                        f"Factors of {b}: " + ", ".join(map(str, fb)) + ".",
-                        "Common factors: " + ", ".join(map(str, common)) + ".",
+                        (
+                            f"List the factors of {a}. These are the numbers that "
+                            f"divide {a} exactly: " + ", ".join(map(str, fa)) + "."
+                        ),
+                        (
+                            f"List the factors of {b} the same way: "
+                            + ", ".join(map(str, fb))
+                            + "."
+                        ),
+                        (
+                            "Find the numbers that are in both lists: "
+                            + ", ".join(map(str, common))
+                            + ". These are the common factors."
+                        ),
+                        f"Pick the biggest common factor. It is {h}.",
+                        (
+                            f"Check: {a} ÷ {h} = {a // h} and {b} ÷ {h} = {b // h}. "
+                            f"Both divide exactly, so {h} is a factor of both."
+                        ),
                     ],
-                    f"the highest common factor is {h}.",
+                    f"the HCF of {a} and {b} is {h}.",
                 ),
                 ed[index],
             )
@@ -401,18 +429,44 @@ def hcf(rng: random.Random) -> Extra:
                     shared.append(p)
                     rest.remove(p)
 
+            if len(shared) == 1:
+                match = f"Only one prime is in both lists: {shared[0]}."
+                multiply = f"There is nothing else to multiply, so the HCF is {h}."
+            else:
+                match = (
+                    "Match the primes that are in both lists, one pair at a time: "
+                    + ", ".join(map(str, shared))
+                    + "."
+                )
+                multiply = (
+                    "Multiply the matched primes together: "
+                    + " × ".join(map(str, shared))
+                    + f" = {h}."
+                )
+
             x.example(
                 f"HCF of {a} and {b} by prime factors",
                 worked(
                     f"Use prime factors to find the HCF of {a} and {b}.",
                     [
-                        f"{a} = " + " × ".join(map(str, pa)) + ".",
-                        f"{b} = " + " × ".join(map(str, pb)) + ".",
-                        "Multiply the prime factors they share: "
-                        + " × ".join(map(str, shared))
-                        + f" = {h}.",
+                        (
+                            f"Break {a} into primes. Keep dividing by the smallest "
+                            f"prime that goes in: {_division_chain(a)}. "
+                            f"So {a} = " + " × ".join(map(str, pa)) + "."
+                        ),
+                        (
+                            f"Break {b} into primes the same way: "
+                            f"{_division_chain(b)}. "
+                            f"So {b} = " + " × ".join(map(str, pb)) + "."
+                        ),
+                        match,
+                        multiply,
+                        (
+                            f"Check: {a} ÷ {h} = {a // h} and {b} ÷ {h} = {b // h}. "
+                            "Both divide exactly."
+                        ),
                     ],
-                    f"{h}.",
+                    f"the HCF of {a} and {b} is {h}.",
                 ),
                 ed[index],
             )

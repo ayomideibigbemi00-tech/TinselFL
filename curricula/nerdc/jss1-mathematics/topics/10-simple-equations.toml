@@ -285,63 +285,113 @@ description = "Solve equations such as 3x + 5 = 20, including ones with the unkn
 prerequisites = ["jss1_one_step_equations", "jss1_expanding_brackets"]
 
 [[concepts.lessons]]
-title = "Undo in reverse order"
+title = "What solving an equation means"
 body = """
-In 3x + 5 = 20, two things have happened to x: it was multiplied by 3, then 5
-was added. To solve, undo them in reverse order:
+An equation says that two things are equal. It always has an equals sign (=).
 
-1. Subtract 5 from both sides: 3x = 15.
-2. Divide both sides by 3: x = 5.
+Think of an equation as a balance, like the scale a trader uses in the market. The left side and the right side weigh the same.
 
-When the letter appears on both sides, first move all the letter terms to one
-side and all the plain numbers to the other. Then collect like terms and finish
-as before.
+The letter (x, y, n, and so on) stands for a number we do not know yet. We call it the unknown.
 
-    5x - 4 = 2x + 11
-    5x - 2x = 11 + 4     (subtract 2x, add 4 on both sides)
+To solve the equation means to find the number that the letter stands for.
+
+The golden rule: whatever you do to one side, you must do the same to the other side. Then the balance stays level.
+"""
+
+[[concepts.lessons]]
+title = "Two steps: undo them in reverse order"
+body = """
+Look at 3x + 5 = 20.
+
+3x means 3 × x. So two things happened to x:
+1. First, x was multiplied by 3.
+2. Then, 5 was added.
+
+To find x, we undo these two things in reverse order. The last thing done is the first thing we undo. It is like dressing: you put on socks before shoes, but you take off your shoes first.
+
+Every operation has an opposite that undoes it:
+- The opposite of adding is taking away.
+- The opposite of taking away is adding.
+- The opposite of multiplying is dividing.
+- The opposite of dividing is multiplying.
+
+Step 1. Undo "add 5" by taking 5 away from both sides.
+    3x + 5 - 5 = 20 - 5
     3x = 15
+
+Step 2. Undo "multiply by 3" by dividing both sides by 3.
+    3x ÷ 3 = 15 ÷ 3
     x = 5
 
-If there are brackets, expand them first.
+Step 3. Always check. Put 5 in place of x in the first equation.
+    3 × 5 + 5 = 15 + 5 = 20
+That matches the right side, so x = 5 is correct.
+"""
+
+[[concepts.lessons]]
+title = "When the letter is on both sides"
+body = """
+Sometimes the letter appears on both sides, like 5x - 4 = 2x + 11.
+
+Our plan: get all the letter terms on one side and all the plain numbers on the other side.
+
+Step 1. Take the smaller letter term, 2x, away from both sides. Now x is only on the left.
+    5x - 2x - 4 = 2x - 2x + 11
+    3x - 4 = 11
+
+Step 2. Now it is an ordinary two-step equation. Add 4 to both sides.
+    3x = 15
+
+Step 3. Divide both sides by 3.
+    x = 5
+
+Step 4. Check both sides with x = 5.
+    Left: 5 × 5 - 4 = 25 - 4 = 21
+    Right: 2 × 5 + 11 = 10 + 11 = 21
+Both sides are 21, so x = 5 is correct.
+"""
+
+[[concepts.lessons]]
+title = "When there are brackets"
+body = """
+3(x + 4) = 27 means 3 times the whole of (x + 4).
+
+The last thing done was multiplying by 3, so undo that first. Divide both sides by 3.
+    x + 4 = 27 ÷ 3
+    x + 4 = 9
+
+Now take 4 away from both sides.
+    x = 9 - 4
+    x = 5
+
+Check: 5 + 4 = 9, and 3 × 9 = 27. ✓
+
+You can also remove the brackets first: 3(x + 4) = 3x + 12. Then solve 3x + 12 = 27. You get the same answer.
 """
 
 [[concepts.examples]]
-title = "Two steps"
+title = "Buying exercise books"
 body = """
-Solve 4a - 7 = 21.
+Ada buys 4 exercise books. She also pays ₦50 for a biro. She pays ₦450 in all. If one exercise book costs x naira, then 4x + 50 = 450. Find the cost of one exercise book.
 
-1. Add 7 to both sides: 4a = 28.
-2. Divide both sides by 4: a = 7.
+1. Look at what was done to x: it was multiplied by 4 (four books), then 50 was added (the biro). We undo these in reverse order, so we deal with the + 50 first.
+2. The opposite of adding 50 is taking away 50. Take 50 from both sides: 4x = 450 - 50 = 400. This means the 4 books cost ₦400 together.
+3. The opposite of multiplying by 4 is dividing by 4. Divide both sides by 4: x = 400 ÷ 4 = 100.
+4. Check: 4 × 100 + 50 = 400 + 50 = 450. ✓
 
-Check: 4 × 7 - 7 = 28 - 7 = 21. ✓
-
-Answer: a = 7.
+Answer: x = 100, so one exercise book costs ₦100.
 """
 difficulty = 0.1
-
-[[concepts.examples]]
-title = "Letters on both sides"
-body = """
-Solve 7y + 3 = 3y + 23.
-
-1. Subtract 3y from both sides: 4y + 3 = 23.
-2. Subtract 3 from both sides: 4y = 20.
-3. Divide by 4: y = 5.
-
-Check: 7(5) + 3 = 38 and 3(5) + 23 = 38. ✓
-
-Answer: y = 5.
-"""
-difficulty = 0.15
 
 [[concepts.examples]]
 title = "Solving a two-step equation"
 body = """
 Solve 7q + 3 = 101. Give the value of q.
 
-1. Subtract 3 from both sides: 7q = 98.
-2. Divide by 7: q = 14.
-3. Check: put q = 14 into both sides.
+1. Look at what was done to q: it was multiplied by 7, then 3 was added. We undo these in reverse order, so we deal with the + 3 first.
+2. The opposite of adding 3 is taking away 3. Take 3 from both sides: 7q = 101 - 3 = 98.
+3. The opposite of multiplying by 7 is dividing by 7. Divide both sides by 7: q = 98 ÷ 7 = 14.
+4. Check: 7 × 14 + 3 = 98 + 3 = 101. ✓
 
 Answer: q = 14
 """
@@ -353,9 +403,10 @@ title = "Solving a two-step equation"
 body = """
 Solve 4y + 7 = 47. Give the value of y.
 
-1. Subtract 7 from both sides: 4y = 40.
-2. Divide by 4: y = 10.
-3. Check: put y = 10 into both sides.
+1. Look at what was done to y: it was multiplied by 4, then 7 was added. We undo these in reverse order, so we deal with the + 7 first.
+2. The opposite of adding 7 is taking away 7. Take 7 from both sides: 4y = 47 - 7 = 40.
+3. The opposite of multiplying by 4 is dividing by 4. Divide both sides by 4: y = 40 ÷ 4 = 10.
+4. Check: 4 × 10 + 7 = 40 + 7 = 47. ✓
 
 Answer: y = 10
 """
@@ -367,9 +418,10 @@ title = "Solving a two-step equation"
 body = """
 Solve 7k - 13 = 78. Give the value of k.
 
-1. Add 13 to both sides: 7k = 91.
-2. Divide by 7: k = 13.
-3. Check: put k = 13 into both sides.
+1. Look at what was done to k: it was multiplied by 7, then 13 was taken away. We undo these in reverse order, so we deal with the - 13 first.
+2. The opposite of taking away 13 is adding 13. Add 13 to both sides: 7k = 78 + 13 = 91.
+3. The opposite of multiplying by 7 is dividing by 7. Divide both sides by 7: k = 91 ÷ 7 = 13.
+4. Check: 7 × 13 - 13 = 91 - 13 = 78. ✓
 
 Answer: k = 13
 """
@@ -381,9 +433,10 @@ title = "Solving a two-step equation"
 body = """
 Solve 2k - 4 = -2. Give the value of k.
 
-1. Add 4 to both sides: 2k = 2.
-2. Divide by 2: k = 1.
-3. Check: put k = 1 into both sides.
+1. Look at what was done to k: it was multiplied by 2, then 4 was taken away. We undo these in reverse order, so we deal with the - 4 first.
+2. The opposite of taking away 4 is adding 4. Add 4 to both sides: 2k = -2 + 4 = 2.
+3. The opposite of multiplying by 2 is dividing by 2. Divide both sides by 2: k = 2 ÷ 2 = 1.
+4. Check: 2 × 1 - 4 = 2 - 4 = -2. ✓
 
 Answer: k = 1
 """
@@ -395,9 +448,10 @@ title = "Solving a two-step equation"
 body = """
 Solve 4(b - 9) = -52. Give the value of b.
 
-1. Divide both sides by 4: b - 9 = -13.
-2. Add 9: b = -4.
-3. Check: put b = -4 into both sides.
+1. 4(b - 9) means 4 times the whole of (b - 9). The last thing done was multiplying by 4, so undo that first.
+2. Divide both sides by 4: b - 9 = -52 ÷ 4 = -13. Now it is a one-step equation.
+3. The opposite of taking away 9 is adding 9. Add 9 to both sides: b = (-13) + 9 = -4.
+4. Check: (-4) - 9 = -13, and 4 × (-13) = -52. ✓
 
 Answer: b = -4
 """
@@ -405,14 +459,28 @@ difficulty = 0.6
 generated = true
 
 [[concepts.examples]]
+title = "Letters on both sides"
+body = """
+Solve 7y + 3 = 3y + 23.
+
+1. y is on both sides. We want it on one side only. 3y is the smaller y term, so take 3y away from both sides. 7y + 3 - 3y = 3y + 23 - 3y, which leaves 4y + 3 = 23.
+2. Now take 3 from both sides, to leave the y term alone: 4y = 23 - 3 = 20.
+3. Divide both sides by 4: y = 20 ÷ 4 = 5.
+4. Check both sides with y = 5. Left: 7 × 5 + 3 = 38. Right: 3 × 5 + 23 = 38. They are equal. ✓
+
+Answer: y = 5.
+"""
+difficulty = 0.65
+
+[[concepts.examples]]
 title = "Solving a two-step equation"
 body = """
 Solve 9a + 7 = 7a - 9. Give the value of a.
 
-1. Take 7a from both sides: 2a + 7 = -9.
-2. Move the number: 2a = -16.
-3. Divide by 2: a = -8.
-4. Check: put a = -8 into both sides.
+1. a is on both sides. We want it on one side only. 7a is the smaller a term, so take 7a away from both sides. 9a + 7 - 7a = 7a - 9 - 7a, which leaves 2a + 7 = -9.
+2. Now take 7 from both sides, to leave the a term alone: 2a = -9 - 7 = -16.
+3. Divide both sides by 2: a = -16 ÷ 2 = -8.
+4. Check both sides with a = -8. Left: 9 × (-8) + 7 = -65. Right: 7 × (-8) - 9 = -65. They are equal. ✓
 
 Answer: a = -8
 """
@@ -424,10 +492,9 @@ title = "Solving a two-step equation"
 body = """
 Solve 9c + 9 = 8c + 17. Give the value of c.
 
-1. Take 8c from both sides: c + 9 = 17.
-2. Move the number: c = 8.
-3. Divide by 1: c = 8.
-4. Check: put c = 8 into both sides.
+1. c is on both sides. We want it on one side only. 8c is the smaller c term, so take 8c away from both sides. 9c + 9 - 8c = 8c + 17 - 8c, which leaves c + 9 = 17.
+2. Now take 9 from both sides, to leave the c term alone: c = 17 - 9 = 8.
+3. Check both sides with c = 8. Left: 9 × 8 + 9 = 81. Right: 8 × 8 + 17 = 81. They are equal. ✓
 
 Answer: c = 8
 """
@@ -439,10 +506,10 @@ title = "Solving a two-step equation"
 body = """
 Solve 6t + 13 = t + 23. Give the value of t.
 
-1. Take t from both sides: 5t + 13 = 23.
-2. Move the number: 5t = 10.
-3. Divide by 5: t = 2.
-4. Check: put t = 2 into both sides.
+1. t is on both sides. We want it on one side only. t is the smaller t term, so take t away from both sides. 6t + 13 - t = t + 23 - t, which leaves 5t + 13 = 23.
+2. Now take 13 from both sides, to leave the t term alone: 5t = 23 - 13 = 10.
+3. Divide both sides by 5: t = 10 ÷ 5 = 2.
+4. Check both sides with t = 2. Left: 6 × 2 + 13 = 25. Right: 2 + 23 = 25. They are equal. ✓
 
 Answer: t = 2
 """

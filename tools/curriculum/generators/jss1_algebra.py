@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import random
 
-from ..qlib import Problem, build, commas, linear
+from ..qlib import Problem, build, commas, linear, signed
 
 LETTERS = "abcdkmnpqrtxy"
 
@@ -521,16 +521,40 @@ def two_step_equations(rng: random.Random, level: float) -> Problem:
         c = a * x + b
         prompt = f"Solve {a}{v} + {b} = {c}."
         steps = [
-            f"Subtract {b} from both sides: {a}{v} = {c - b}.",
-            f"Divide by {a}: {v} = {x}.",
+            (
+                f"Look at what was done to {v}: it was multiplied by {a}, then {b} "
+                "was added. We undo these in reverse order, so we deal "
+                f"with the + {b} first."
+            ),
+            (
+                f"The opposite of adding {b} is taking away {b}. Take {b} from "
+                f"both sides: {a}{v} = {c} - {b} = {c - b}."
+            ),
+            (
+                f"The opposite of multiplying by {a} is dividing by {a}. Divide "
+                f"both sides by {a}: {v} = {c - b} ÷ {a} = {x}."
+            ),
+            f"Check: {a} × {_paren(x)} + {b} = {a * x} + {b} = {c}. ✓",
         ]
     elif level < 0.5:
         a, b = r(2, 9), r(1, 20)
         c = a * x - b
         prompt = f"Solve {a}{v} - {b} = {c}."
         steps = [
-            f"Add {b} to both sides: {a}{v} = {c + b}.",
-            f"Divide by {a}: {v} = {x}.",
+            (
+                f"Look at what was done to {v}: it was multiplied by {a}, then {b} "
+                "was taken away. We undo these in reverse order, so we "
+                f"deal with the - {b} first."
+            ),
+            (
+                f"The opposite of taking away {b} is adding {b}. Add {b} to both "
+                f"sides: {a}{v} = {c} + {b} = {c + b}."
+            ),
+            (
+                f"The opposite of multiplying by {a} is dividing by {a}. Divide "
+                f"both sides by {a}: {v} = {c + b} ÷ {a} = {x}."
+            ),
+            f"Check: {a} × {_paren(x)} - {b} = {a * x} - {b} = {c}. ✓",
         ]
     elif level < 0.7:
         a, b = r(2, 6), r(-9, 9)
@@ -539,10 +563,29 @@ def two_step_equations(rng: random.Random, level: float) -> Problem:
             b = 4
 
         c = a * (x + b)
-        prompt = f"Solve {a}({linear([(1, v), (b, '')])}) = {c}."
+        inside = linear([(1, v), (b, "")])
+        undo = (
+            f"The opposite of adding {b} is taking away {b}. Take {b} from both "
+            f"sides: {v} = {c // a} - {b} = {x}."
+            if b > 0
+            else f"The opposite of taking away {-b} is adding {-b}. Add {-b} to "
+            f"both sides: {v} = {_paren(c // a)} + {-b} = {x}."
+        )
+        prompt = f"Solve {a}({inside}) = {c}."
         steps = [
-            f"Divide both sides by {a}: {linear([(1, v), (b, '')])} = {c // a}.",
-            f"{'Subtract' if b > 0 else 'Add'} {abs(b)}: {v} = {x}.",
+            (
+                f"{a}({inside}) means {a} times the whole of ({inside}). The last "
+                f"thing done was multiplying by {a}, so undo that first."
+            ),
+            (
+                f"Divide both sides by {a}: {inside} = {c} ÷ {a} = {c // a}. "
+                "Now it is a one-step equation."
+            ),
+            undo,
+            (
+                f"Check: {_paren(x)} {'+' if b > 0 else '-'} {abs(b)} = "
+                f"{x + b}, and {a} × {_paren(x + b)} = {c}. ✓"
+            ),
         ]
     else:
         a, c = r(3, 9), r(1, 8)
@@ -555,17 +598,43 @@ def two_step_equations(rng: random.Random, level: float) -> Problem:
 
         b = r(-15, 15)
         d = (a - c) * x + b
-        prompt = f"Solve {linear([(a, v), (b, '')])} = {linear([(c, v), (d, '')])}."
+        left = linear([(a, v), (b, "")])
+        right = linear([(c, v), (d, "")])
+        small = linear([(c, v)])
+        rest = linear([(a - c, v)])
+        prompt = f"Solve {left} = {right}."
         steps = [
             (
-                f"Take {linear([(c, v)])} from both sides: "
+                f"{v} is on both sides. We want it on one side only. {small} is "
+                f"the smaller {v} term, so take {small} away from both sides. "
+                f"{left} - {small} = {right} - {small}, which leaves "
                 f"{linear([(a - c, v), (b, '')])} = {d}."
             ),
-            f"Move the number: {linear([(a - c, v)])} = {d - b}.",
-            f"Divide by {a - c}: {v} = {x}.",
         ]
 
-    steps.append(f"Check: put {v} = {x} into both sides.")
+        if b > 0:
+            steps.append(
+                f"Now take {b} from both sides, to leave the {v} term alone: "
+                f"{rest} = {d} - {b} = {d - b}."
+            )
+        elif b < 0:
+            steps.append(
+                f"Now add {-b} to both sides, to leave the {v} term alone: "
+                f"{rest} = {_paren(d)} + {-b} = {d - b}."
+            )
+
+        if a - c > 1:
+            steps.append(
+                f"Divide both sides by {a - c}: {v} = {d - b} ÷ {a - c} = {x}."
+            )
+
+        steps.append(
+            f"Check both sides with {v} = {x}. Left: {a} × {_paren(x)}"
+            f"{signed(b) if b else ''} = {a * x + b}. Right: "
+            f"{_coefficient(c)}{_paren(x)}{signed(d) if d else ''} = {c * x + d}. "
+            "They are equal. ✓"
+        )
+
     return Problem(
         f"{prompt} Give the value of {v}.",
         x,
@@ -573,6 +642,12 @@ def two_step_equations(rng: random.Random, level: float) -> Problem:
         shown=f"{v} = {x}",
         title="Solving a two-step equation",
     )
+
+
+def _coefficient(value: int) -> str:
+    """'3 × ' before a bracketed value, or nothing when the coefficient is 1."""
+
+    return "" if value == 1 else f"{value} × "
 
 
 def equation_word_problems(rng: random.Random, level: float) -> Problem:
