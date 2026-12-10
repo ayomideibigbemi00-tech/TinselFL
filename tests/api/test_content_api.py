@@ -33,6 +33,7 @@ def test_concept_content_returns_lesson_then_examples(client):
         "title",
         "body",
         "position",
+        "regular_body",
     }
 
 

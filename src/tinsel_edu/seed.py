@@ -588,8 +588,8 @@ def refresh_content(database: Database, curriculum: Curriculum) -> RefreshSummar
         current = {
             row[0]: tuple(row[1:])
             for row in connection.execute(
-                "SELECT content_id, concept_id, kind, title, body, position "
-                "FROM learning_content"
+                "SELECT content_id, concept_id, kind, title, body, position, "
+                "regular_body FROM learning_content"
             )
         }
         updated = added = unchanged = 0
@@ -603,6 +603,7 @@ def refresh_content(database: Database, curriculum: Curriculum) -> RefreshSummar
                         item.title,
                         item.body,
                         item.position,
+                        item.regular_body,
                     )
                     old = current.get(item.content_id)
 
@@ -617,12 +618,13 @@ def refresh_content(database: Database, curriculum: Curriculum) -> RefreshSummar
 
                     connection.execute(
                         "INSERT INTO learning_content "
-                        "(content_id, concept_id, kind, title, body, position) "
-                        "VALUES (?, ?, ?, ?, ?, ?) "
+                        "(content_id, concept_id, kind, title, body, position, "
+                        "regular_body) VALUES (?, ?, ?, ?, ?, ?, ?) "
                         "ON CONFLICT (content_id) DO UPDATE SET "
                         "concept_id = excluded.concept_id, kind = excluded.kind, "
                         "title = excluded.title, body = excluded.body, "
-                        "position = excluded.position",
+                        "position = excluded.position, "
+                        "regular_body = excluded.regular_body",
                         (item.content_id, *values),
                     )
         except sqlite3.IntegrityError as exc:

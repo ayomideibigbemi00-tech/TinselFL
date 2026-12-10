@@ -8,8 +8,8 @@ SEPARATOR = "# " + "-" * 75
 
 TOPIC_KEYS = ("id", "name", "subject", "description", "alignment")
 CONCEPT_KEYS = ("id", "name", "description", "alignment", "prerequisites")
-LESSON_KEYS = ("title", "body")
-EXAMPLE_KEYS = ("title", "body", "difficulty", "generated")
+LESSON_KEYS = ("title", "body", "regular")
+EXAMPLE_KEYS = ("title", "body", "regular", "difficulty", "generated")
 QUESTION_KEYS = (
     "prompt",
     "type",

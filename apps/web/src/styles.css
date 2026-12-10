@@ -2348,3 +2348,50 @@ a:hover {
   font-size: 14px;
   text-align: center;
 }
+
+/* Simplified / Regular explanation switch */
+.explain-toggle {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 4px 0 12px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+.explain-toggle-label {
+  padding: 0 8px 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.explain-option {
+  border: 0;
+  border-radius: 999px;
+  padding: 6px 14px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.explain-option:hover {
+  background: var(--blue-tint);
+}
+
+.explain-option:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.explain-option-selected,
+.explain-option-selected:hover {
+  background: var(--blue);
+  color: var(--white);
+}

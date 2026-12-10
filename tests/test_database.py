@@ -958,3 +958,32 @@ def test_initialize_adds_position_to_a_database_from_an_older_version(tmp_path):
     # Old rows have no teaching order yet, so they stay in name order.
     assert [c.concept_id for c in concepts] == ["a", "b"]
     assert all(c.position == 0 for c in concepts)
+
+
+def test_initialize_adds_regular_body_to_older_learning_content(tmp_path):
+    database = Database("legacy_content", database_directory=tmp_path)
+    connection = sqlite3.connect(database.database_path)
+    connection.executescript(
+        """
+        CREATE TABLE learning_content (
+            content_id TEXT PRIMARY KEY,
+            concept_id TEXT NOT NULL,
+            kind TEXT NOT NULL,
+            title TEXT NOT NULL,
+            body TEXT NOT NULL,
+            position INTEGER NOT NULL DEFAULT 0
+        );
+        INSERT INTO learning_content VALUES ('c1', 'a', 'lesson', 'T', 'B', 0);
+        """
+    )
+    connection.close()
+
+    database.initialize()
+    database.initialize()
+
+    with closing(database.connect()) as connection:
+        row = connection.execute(
+            "SELECT body, regular_body FROM learning_content"
+        ).fetchone()
+
+    assert (row["body"], row["regular_body"]) == ("B", "")

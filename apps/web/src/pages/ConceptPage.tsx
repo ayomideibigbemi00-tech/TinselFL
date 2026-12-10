@@ -10,6 +10,8 @@ import type {
 } from "../api/types";
 import { BandPill } from "../components/BandPill";
 import { unmetPrerequisites } from "../lib/bands";
+import { ExplanationToggle } from "../components/ExplanationToggle";
+import { explanationText, useExplanationLevel } from "../lib/explanations";
 import { contentParagraphs, paragraphSegments } from "../lib/text";
 import { useLearner } from "../session/learner";
 
@@ -166,6 +168,7 @@ function StudySession({
   const [activity, setActivity] = useState<NextActivity | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [level, setLevel] = useExplanationLevel();
 
   const load = useCallback(async () => {
     setBusy(true);
@@ -242,8 +245,9 @@ function StudySession({
       {activity.content && (
         <>
           <h2>{activity.content.title}</h2>
+          <ExplanationToggle level={level} onChange={setLevel} />
           <div className="content-body">
-            {contentParagraphs(activity.content.body).map((paragraph, index) => (
+            {contentParagraphs(explanationText(activity.content, level)).map((paragraph, index) => (
               <p key={index}>
                 {paragraphSegments(paragraph).map((segment, part) =>
                   segment.kind === "figure" ? (

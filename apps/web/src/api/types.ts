@@ -93,8 +93,11 @@ export interface LearningContent {
   concept_id: string;
   kind: "lesson" | "worked_example";
   title: string;
+  /** The Simplified explanation. */
   body: string;
   position: number;
+  /** The shorter Regular explanation; "" when Regular shows `body`. */
+  regular_body?: string;
 }
 
 export interface PublicQuestion {

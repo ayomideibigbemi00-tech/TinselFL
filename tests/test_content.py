@@ -49,3 +49,12 @@ def test_position_must_be_an_integer(position):
 def test_negative_position_is_rejected():
     with pytest.raises(ValueError, match="position"):
         make_content(position=-1)
+
+
+def test_regular_body_must_be_text():
+    import pytest
+
+    from tinsel_edu.content import LESSON, LearningContent
+
+    with pytest.raises(TypeError, match="regular_body"):
+        LearningContent("c", "a", LESSON, "T", "B", 0, regular_body=None)

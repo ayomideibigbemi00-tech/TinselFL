@@ -409,6 +409,7 @@ def _load_topic_file(
                     title=_text(lesson, "title", concept_where),
                     body=_body(lesson, concept_where),
                     position=position,
+                    regular_body=_regular(lesson, concept_where),
                 )
             )
 
@@ -441,6 +442,7 @@ def _load_topic_file(
                     title=_text(example, "title", concept_where),
                     body=_body(example, concept_where),
                     position=position,
+                    regular_body=_regular(example, concept_where),
                 )
             )
 
@@ -692,3 +694,12 @@ def _text(data: dict[str, Any], key: str, where: str) -> str:
 
 def _body(data: dict[str, Any], where: str) -> str:
     return _text(data, "body", where).strip()
+
+
+def _regular(data: dict[str, Any], where: str) -> str:
+    """Read the optional Regular version of a lesson or worked example."""
+
+    if "regular" not in data:
+        return ""
+
+    return _text(data, "regular", where).strip()

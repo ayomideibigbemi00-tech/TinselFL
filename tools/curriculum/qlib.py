@@ -12,6 +12,7 @@ import re
 from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, field
 from fractions import Fraction
+from typing import Self
 
 LONG_NUMBER = re.compile(r"-?\d{4,}")
 NO_COMMAS = "Give the number without commas."
@@ -27,14 +28,15 @@ class Extra:
     questions: list[dict] = field(default_factory=list)
 
     def example(self, title: str, body: str, difficulty: float) -> None:
-        self.examples.append(
-            {
-                "title": title,
-                "body": body.strip() + "\n",
-                "difficulty": round(difficulty, 2),
-                "generated": True,
-            }
-        )
+        item = {"title": title, "body": str(body).strip() + "\n"}
+        regular = getattr(body, "regular", "")
+
+        if regular:
+            item["regular"] = regular.strip() + "\n"
+
+        item["difficulty"] = round(difficulty, 2)
+        item["generated"] = True
+        self.examples.append(item)
 
     def short(self, prompt: str, answer: object, difficulty: float) -> None:
         text = answer if isinstance(answer, str) else fmt(answer)
@@ -200,9 +202,45 @@ def near_numbers(answer: int, rng: random.Random, spread_by: Sequence[int]) -> l
     return values
 
 
-def worked(question: str, steps: Sequence[str], answer: str) -> str:
-    """A worked-example body: the question, numbered steps, the answer."""
+class Step(str):
+    """A worked-example step whose Regular wording differs from its Simplified
+    wording. The string itself is the Simplified text; ``regular`` is the
+    Regular text, or None to leave the step out of Regular."""
 
+    regular: str | None
+
+    def __new__(cls, simplified: str, regular: str | None) -> Self:
+        step = super().__new__(cls, simplified)
+        step.regular = regular
+        return step
+
+
+def simple(text: str) -> Step:
+    """A step for Simplified only: an explanation of a word or idea that a
+    Regular reader already knows."""
+
+    return Step(text, None)
+
+
+def both(simplified: str, regular: str) -> Step:
+    """A step said one way in Simplified and more briefly in Regular."""
+
+    return Step(simplified, regular)
+
+
+class Worked(str):
+    """A worked-example body (the Simplified one) that also carries its
+    Regular body, or "" when Regular is the same."""
+
+    regular: str
+
+    def __new__(cls, body: str, regular: str) -> Self:
+        text = super().__new__(cls, body)
+        text.regular = "" if regular == body else regular
+        return text
+
+
+def _worked_text(question: str, steps: Sequence[str], answer: str) -> str:
     lines = [question, ""]
 
     for number, step in enumerate(steps, start=1):
@@ -210,6 +248,32 @@ def worked(question: str, steps: Sequence[str], answer: str) -> str:
 
     lines += ["", f"Answer: {answer}"]
     return "\n".join(lines)
+
+
+def regular_steps(steps: Sequence[str]) -> list[str]:
+    """The steps as a Regular reader sees them."""
+
+    shown = []
+
+    for step in steps:
+        if isinstance(step, Step):
+            if step.regular is not None:
+                shown.append(str(step.regular))
+        else:
+            shown.append(str(step))
+
+    return shown
+
+
+def worked(question: str, steps: Sequence[str], answer: str) -> Worked:
+    """A worked-example body: the question, numbered steps, the answer. Steps
+    made with ``simple`` or ``both`` also give it a different Regular body."""
+
+    plain = [str(step) for step in steps]
+    return Worked(
+        _worked_text(question, plain, answer),
+        _worked_text(question, regular_steps(steps), answer),
+    )
 
 
 ONES = [

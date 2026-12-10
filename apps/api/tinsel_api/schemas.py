@@ -97,6 +97,8 @@ class LearningContentResponse(APIModel):
     title: str
     body: str
     position: int
+    # The shorter Regular explanation; empty means Regular shows ``body``.
+    regular_body: str = ""
 
 
 class ConceptProgressResponse(APIModel):
