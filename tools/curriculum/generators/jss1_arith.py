@@ -9,6 +9,7 @@ from fractions import Fraction
 
 from ..qlib import (
     Problem,
+    both,
     build,
     commas,
     dec,
@@ -16,6 +17,7 @@ from ..qlib import (
     frac,
     frac_answer,
     mixed,
+    simple,
 )
 
 # ---------------------------------------------------------------- fractions
@@ -79,19 +81,27 @@ def _add_steps(a: Fraction, b: Fraction, sign: int) -> list[str]:
 
     if a.denominator == b.denominator:
         steps.append(
-            f"The bottom numbers are the same ({d}), so the pieces are the same "
-            f"size. Just {verb} the top numbers and keep the bottom number: "
-            f"{an} {op} {bn} = {an + sign * bn}, so the answer is "
-            f"{an + sign * bn}/{d}."
+            both(
+                f"The bottom numbers are the same ({d}), so the pieces are the same "
+                f"size. Just {verb} the top numbers and keep the bottom number: "
+                f"{an} {op} {bn} = {an + sign * bn}, so the answer is "
+                f"{an + sign * bn}/{d}.",
+                f"Same denominator, so {verb} the numerators: {an} {op} {bn} = {an + sign * bn}, giving {an + sign * bn}/{d}.",
+            )
         )
     else:
         steps.append(
-            "The bottom numbers are different, so the pieces are different "
-            "sizes. First make the bottom numbers the same."
+            simple(
+                "The bottom numbers are different, so the pieces are different "
+                "sizes. First make the bottom numbers the same."
+            )
         )
         steps.append(
-            f"The LCM of {a.denominator} and {b.denominator} is {d}, so use "
-            f"{d} as the new bottom number."
+            both(
+                f"The LCM of {a.denominator} and {b.denominator} is {d}, so use "
+                f"{d} as the new bottom number.",
+                f"Use the LCM of {a.denominator} and {b.denominator}, {d}, as the denominator.",
+            )
         )
 
         for f in (a, b):
@@ -104,8 +114,11 @@ def _add_steps(a: Fraction, b: Fraction, sign: int) -> list[str]:
                 )
 
         steps.append(
-            f"Now {verb} the top numbers and keep the bottom: {an}/{d} {op} "
-            f"{bn}/{d} = {an + sign * bn}/{d}."
+            both(
+                f"Now {verb} the top numbers and keep the bottom: {an}/{d} {op} "
+                f"{bn}/{d} = {an + sign * bn}/{d}.",
+                f"{an}/{d} {op} {bn}/{d} = {an + sign * bn}/{d}.",
+            )
         )
 
     steps += _tidy(an + sign * bn, d)
@@ -155,9 +168,12 @@ def add_subtract_fractions(rng: random.Random, level: float) -> Problem:
 
     if level >= 0.75:
         steps.append(
-            "Change each mixed number to an improper fraction. Multiply the "
-            "whole number by the bottom, then add the top. "
-            f"{_to_improper(a)}. {_to_improper(b)}."
+            both(
+                "Change each mixed number to an improper fraction. Multiply the "
+                "whole number by the bottom, then add the top. "
+                f"{_to_improper(a)}. {_to_improper(b)}.",
+                f"As improper fractions: {_to_improper(a)}. {_to_improper(b)}.",
+            )
         )
 
     steps += _add_steps(a, b, sign)
@@ -183,7 +199,7 @@ def multiply_divide_fractions(rng: random.Random, level: float) -> Problem:
             f"What is {frac(f)} of ₦{commas(amount)}? Give the number of naira.",
             int(answer),
             [
-                (
+                simple(
                     f"{frac(f)} means: share into {f.denominator} equal parts and "
                     f"take {f.numerator} of them."
                 ),
@@ -227,17 +243,23 @@ def multiply_divide_fractions(rng: random.Random, level: float) -> Problem:
     if level >= 0.75:
         changes = [_to_improper(f) for f in (a, b) if f > 1]
         steps.append(
-            "First change each mixed number to an improper fraction. Multiply "
-            "the whole number by the bottom, then add the top. "
-            + ". ".join(changes)
-            + "."
+            both(
+                "First change each mixed number to an improper fraction. Multiply "
+                "the whole number by the bottom, then add the top. "
+                + ". ".join(changes)
+                + ".",
+                f"As improper fractions: {_to_improper(a)}. {_to_improper(b)}.",
+            )
         )
 
     if divide:
         steps.append(
-            "To divide by a fraction: keep the first fraction, change ÷ to ×, "
-            f"and turn the second fraction upside down. {frac(b)} upside down is "
-            f"{b.denominator}/{b.numerator}."
+            both(
+                "To divide by a fraction: keep the first fraction, change ÷ to ×, "
+                f"and turn the second fraction upside down. {frac(b)} upside down is "
+                f"{b.denominator}/{b.numerator}.",
+                f"Keep, change, flip: {frac(b)} becomes {b.denominator}/{b.numerator}.",
+            )
         )
         steps.append(
             f"So {frac(a)} ÷ {frac(b)} = {frac(a)} × {b.denominator}/{b.numerator}."
@@ -251,10 +273,13 @@ def multiply_divide_fractions(rng: random.Random, level: float) -> Problem:
     else:
         top, bottom = a.numerator * b.numerator, a.denominator * b.denominator
         steps.append(
-            "To multiply fractions, multiply the tops together and the bottoms "
-            "together. The bottoms do not need to be the same: "
-            f"({a.numerator} × {b.numerator})/({a.denominator} × {b.denominator})"
-            f" = {top}/{bottom}."
+            both(
+                "To multiply fractions, multiply the tops together and the bottoms "
+                "together. The bottoms do not need to be the same: "
+                f"({a.numerator} × {b.numerator})/({a.denominator} × {b.denominator})"
+                f" = {top}/{bottom}.",
+                f"Multiply the numerators and the denominators: ({a.numerator} × {b.numerator})/({a.denominator} × {b.denominator}) = {top}/{bottom}.",
+            )
         )
 
     steps += _tidy(top, bottom)
@@ -383,9 +408,10 @@ def bodmas(rng: random.Random, level: float) -> Problem:
         a, b, c = r(2, 20), r(2, 9), r(2, 9)
         text, value = f"{a} + {b} × {c}", a + b * c
         steps = [
-            (
+            both(
                 "There is a + and a ×. In BODMAS, M (multiply) comes before A "
-                "(add), so do the × first, even though it is on the right."
+                "(add), so do the × first, even though it is on the right.",
+                "× comes before +.",
             ),
             f"Multiply: {b} × {c} = {b * c}. Now we have {a} + {b * c}.",
             f"Then add: {a} + {b * c} = {a + b * c}.",
@@ -396,11 +422,15 @@ def bodmas(rng: random.Random, level: float) -> Problem:
         d = r(2, 6)
         text, value = f"{a} - {b} × {c} + {d}", a - b * c + d
         steps = [
-            "Multiplication comes before adding and taking away, so do the × first.",
+            both(
+                "Multiplication comes before adding and taking away, so do the × first.",
+                "× first.",
+            ),
             f"Multiply: {b} × {c} = {b * c}. Now we have {a} - {b * c} + {d}.",
-            (
+            both(
                 "Only - and + are left. They are equal in rank, so work from "
-                f"left to right: {a} - {b * c} = {a - b * c}."
+                f"left to right: {a} - {b * c} = {a - b * c}.",
+                f"Left to right: {a} - {b * c} = {a - b * c}.",
             ),
             f"Then {a - b * c} + {d} = {value}.",
         ]
@@ -408,13 +438,15 @@ def bodmas(rng: random.Random, level: float) -> Problem:
         a, b, c, d = r(2, 9), r(2, 15), r(1, 9), r(1, 20)
         text, value = f"{a} × ({b} + {c}) - {d}", a * (b + c) - d
         steps = [
-            (
+            both(
                 f"B in BODMAS is brackets. Always work out the brackets first: "
-                f"{b} + {c} = {b + c}. Now we have {a} × {b + c} - {d}."
+                f"{b} + {c} = {b + c}. Now we have {a} × {b + c} - {d}.",
+                f"Brackets first: {b} + {c} = {b + c}. Now {a} × {b + c} - {d}.",
             ),
-            (
+            both(
                 f"Multiplication comes before taking away: {a} × {b + c} = "
-                f"{a * (b + c)}. Now we have {a * (b + c)} - {d}."
+                f"{a * (b + c)}. Now we have {a * (b + c)} - {d}.",
+                f"Then ×: {a} × {b + c} = {a * (b + c)}.",
             ),
             f"Take away: {a * (b + c)} - {d} = {value}.",
         ]
@@ -425,7 +457,7 @@ def bodmas(rng: random.Random, level: float) -> Problem:
         e = r(1, 9)
         text, value = f"{a} ÷ {b} + {c} × {d} - {e}", q + c * d - e
         steps = [
-            (
+            simple(
                 "There are no brackets or powers. Division and multiplication "
                 "(D and M) come next, before adding and taking away."
             ),
@@ -433,10 +465,11 @@ def bodmas(rng: random.Random, level: float) -> Problem:
                 f"Divide: {a} ÷ {b} = {q}. Multiply: {c} × {d} = {c * d}. Now we "
                 f"have {q} + {c * d} - {e}."
             ),
-            (
+            both(
                 "Adding and taking away are equal in rank, so work from left to "
                 f"right: {q} + {c * d} = {q + c * d}, then {q + c * d} - {e} = "
-                f"{value}."
+                f"{value}.",
+                f"Left to right: {q} + {c * d} = {q + c * d}, then {q + c * d} - {e} = {value}.",
             ),
         ]
     else:
@@ -449,17 +482,20 @@ def bodmas(rng: random.Random, level: float) -> Problem:
         text = f"{a} × ({b} - {c}) + {d}²"
         value = total + d * d
         steps = [
-            (
+            both(
                 f"Brackets first: {b} - {c} = {inner}. (Taking a bigger number "
-                "from a smaller one gives a negative answer.)"
+                "from a smaller one gives a negative answer.)",
+                f"Brackets first: {b} - {c} = {inner}.",
             ),
-            (
+            both(
                 f"O in BODMAS includes powers. {d}² means {d} × {d} = {d * d}. "
-                f"Now we have {a} × ({inner}) + {d * d}."
+                f"Now we have {a} × ({inner}) + {d * d}.",
+                f"Power: {d}² = {d * d}.",
             ),
-            (
+            both(
                 f"Multiply next: {a} × ({inner}) = {total}. A positive times a "
-                "negative is negative."
+                "negative is negative.",
+                f"Multiply: {a} × ({inner}) = {total}.",
             ),
             f"Add last: {total} + {d * d} = {value}.",
         ]
@@ -568,9 +604,10 @@ def _dp_steps(value: Fraction, places: int, digit: int, answer: str) -> list[str
     kept, rest = after[:places], after[places:]
     plural = "s" if places > 1 else ""
     return [
-        (
+        both(
             "Decimal places are the digits after the point. Keep "
-            f"{places} digit{plural} after the point: {whole}.{kept} | {rest}."
+            f"{places} digit{plural} after the point: {whole}.{kept} | {rest}.",
+            f"Keep {places} digit{plural} after the point: {whole}.{kept} | {rest}.",
         ),
         f"Look at the next digit, just after the line. It is {digit}.",
         (
@@ -590,14 +627,15 @@ def _sf_steps(
     following = math.floor(value / unit * 10) % 10
     digits = ", ".join(str(kept))
     steps = [
-        (
+        both(
             "Significant figures are counted from the first digit that is not "
             f"zero. In {shown}, that is the {str(kept)[0]}."
             + (
                 " The zeros in front of it only show the size, so they do not count."
                 if value < 1
                 else ""
-            )
+            ),
+            f"Start counting at the first non-zero digit, the {str(kept)[0]}.",
         ),
         f"Count {figures} significant figures from there: {digits}.",
         (
@@ -689,24 +727,27 @@ def estimation(rng: random.Random, level: float) -> Problem:
                 f"{commas(a)} × {b}.",
                 answer,
                 [
-                    (
+                    simple(
                         "To estimate, make each number simpler first. Round each "
                         "one to 1 significant figure, so it has only one digit "
                         "that is not zero."
                     ),
-                    (
+                    both(
                         f"{commas(a)} ≈ {commas(ra)} and {b} ≈ {rb}. (≈ means "
-                        "'is about'.)"
+                        "'is about'.)",
+                        f"{commas(a)} ≈ {commas(ra)} and {b} ≈ {rb}.",
                     ),
-                    (
+                    both(
                         f"Now multiply the simple numbers: {commas(ra)} × {rb} = "
                         f"{commas(answer)}. Tip: multiply the first digits, then "
-                        "add on the zeros."
+                        "add on the zeros.",
+                        f"{commas(ra)} × {rb} = {commas(answer)}.",
                     ),
-                    (
+                    both(
                         f"The exact answer is {commas(a * b)}, which is close to "
                         f"{commas(answer)}. The estimate tells us roughly how big "
-                        "the answer should be."
+                        "the answer should be.",
+                        f"(Exact: {commas(a * b)}, close to the estimate.)",
                     ),
                 ],
                 title="Estimating a product",
@@ -722,7 +763,7 @@ def estimation(rng: random.Random, level: float) -> Problem:
                 f"{commas(a)} ÷ {b}.",
                 answer,
                 [
-                    (
+                    simple(
                         "Round each number to 1 significant figure, so it has "
                         "only one digit that is not zero."
                     ),
@@ -749,7 +790,7 @@ def estimation(rng: random.Random, level: float) -> Problem:
             "naira?",
             answer,
             [
-                (
+                simple(
                     "The total cost is the number of cartons times the price of "
                     "one carton. We only need a rough answer, so round first."
                 ),
@@ -819,7 +860,7 @@ def estimating_measurements(rng: random.Random, level: float) -> Problem:
             f"Which is the best estimate of {thing}?",
             answer,
             [
-                (
+                simple(
                     "Compare with things whose size you know: a school ruler is "
                     "30 cm long, a classroom door is about 2 m high, a bag of "
                     "sugar is 1 kg, a bucket holds about 10 litres."
@@ -840,7 +881,7 @@ def estimating_measurements(rng: random.Random, level: float) -> Problem:
             f"Which unit is most sensible for measuring {thing}?",
             answer,
             [
-                (
+                simple(
                     "Small things need small units, and big things need big "
                     "units. A good unit gives a number that is not tiny and not "
                     "huge."
@@ -1034,11 +1075,12 @@ def base_two_add_subtract(rng: random.Random, level: float) -> Problem:
                     "Set the numbers out in columns, lined up on the right:\n"
                     + _binary_layout(a, b, "+", a + b)
                 ),
-                (
+                both(
                     "Add column by column from the right. Remember: in base "
                     "two there is no digit 2. 1 + 1 = 2, which is written 10₂ "
                     "(write 0, carry 1). 1 + 1 + 1 = 3, which is 11₂ (write 1, "
-                    "carry 1)."
+                    "carry 1).",
+                    "Add from the right: 1 + 1 = 10₂ (write 0, carry 1); 1 + 1 + 1 = 11₂ (write 1, carry 1).",
                 ),
             ]
             + _binary_add_steps(a, b),
@@ -1086,10 +1128,11 @@ def base_two_add_subtract(rng: random.Random, level: float) -> Problem:
                 "Set the numbers out in columns, lined up on the right:\n"
                 + _binary_layout(a, b, "-", a - b)
             ),
-            (
+            both(
                 "Take away column by column from the right. When the top digit "
                 "is too small, borrow 1 from the next column on the left. In "
-                "base two, a borrowed 1 is worth 2 (not 10)."
+                "base two, a borrowed 1 is worth 2 (not 10).",
+                "Take away from the right. A borrowed 1 is worth 2 in base two.",
             ),
             *_binary_sub_steps(a, b),
             (
@@ -1134,7 +1177,7 @@ def base_two_multiply(rng: random.Random, level: float) -> Problem:
             f"Work out {_bin(a)} × {_bin(b)} in base two. Type the digits only.",
             _bin(a * b),
             [
-                (
+                simple(
                     "In base ten, × 10 puts one 0 on the end, and × 100 puts "
                     "two. Base two works the same way with 10₂, 100₂ and 1000₂."
                 ),

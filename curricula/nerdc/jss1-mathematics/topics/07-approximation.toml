@@ -399,6 +399,16 @@ Round 51.769 to 1 decimal place.
 
 Answer: 51.8
 """
+regular = """
+Round 51.769 to 1 decimal place.
+
+1. Keep 1 digit after the point: 51.7 | 69.
+2. Look at the next digit, just after the line. It is 6.
+3. 6 is 5 or more, so round up: add 1 to the last digit you kept.
+4. Drop every digit after the line. So 51.769 becomes 51.8.
+
+Answer: 51.8
+"""
 difficulty = 0.2
 generated = true
 
@@ -408,6 +418,16 @@ body = """
 Round 93.1785 to 1 decimal place.
 
 1. Decimal places are the digits after the point. Keep 1 digit after the point: 93.1 | 785.
+2. Look at the next digit, just after the line. It is 7.
+3. 7 is 5 or more, so round up: add 1 to the last digit you kept.
+4. Drop every digit after the line. So 93.1785 becomes 93.2.
+
+Answer: 93.2
+"""
+regular = """
+Round 93.1785 to 1 decimal place.
+
+1. Keep 1 digit after the point: 93.1 | 785.
 2. Look at the next digit, just after the line. It is 7.
 3. 7 is 5 or more, so round up: add 1 to the last digit you kept.
 4. Drop every digit after the line. So 93.1785 becomes 93.2.
@@ -429,6 +449,16 @@ Round 90.4105 to 2 decimal places.
 
 Answer: 90.41
 """
+regular = """
+Round 90.4105 to 2 decimal places.
+
+1. Keep 2 digits after the point: 90.41 | 05.
+2. Look at the next digit, just after the line. It is 0.
+3. 0 is less than 5, so leave the digits you kept as they are.
+4. Drop every digit after the line. So 90.4105 becomes 90.41.
+
+Answer: 90.41
+"""
 difficulty = 0.4
 generated = true
 
@@ -438,6 +468,16 @@ body = """
 Round 83.5565 to 2 decimal places.
 
 1. Decimal places are the digits after the point. Keep 2 digits after the point: 83.55 | 65.
+2. Look at the next digit, just after the line. It is 6.
+3. 6 is 5 or more, so round up: add 1 to the last digit you kept.
+4. Drop every digit after the line. So 83.5565 becomes 83.56.
+
+Answer: 83.56
+"""
+regular = """
+Round 83.5565 to 2 decimal places.
+
+1. Keep 2 digits after the point: 83.55 | 65.
 2. Look at the next digit, just after the line. It is 6.
 3. 6 is 5 or more, so round up: add 1 to the last digit you kept.
 4. Drop every digit after the line. So 83.5565 becomes 83.56.
@@ -459,6 +499,16 @@ Round 0.5134 to 2 significant figures.
 
 Answer: 0.51
 """
+regular = """
+Round 0.5134 to 2 significant figures.
+
+1. Start counting at the first non-zero digit, the 5.
+2. Count 2 significant figures from there: 5, 1.
+3. Look at the next digit. It is 3. Less than 5, so the digits you kept stay as they are.
+4. Drop the digits after them: 0.51.
+
+Answer: 0.51
+"""
 difficulty = 0.6
 generated = true
 
@@ -468,6 +518,16 @@ body = """
 Round 224,525 to 2 significant figures.
 
 1. Significant figures are counted from the first digit that is not zero. In 224,525, that is the 2.
+2. Count 2 significant figures from there: 2, 2.
+3. Look at the next digit. It is 4. Less than 5, so the digits you kept stay as they are.
+4. Change the places after them to zeros, so the number stays about the same size: 220,000.
+
+Answer: 220000
+"""
+regular = """
+Round 224,525 to 2 significant figures.
+
+1. Start counting at the first non-zero digit, the 2.
 2. Count 2 significant figures from there: 2, 2.
 3. Look at the next digit. It is 4. Less than 5, so the digits you kept stay as they are.
 4. Change the places after them to zeros, so the number stays about the same size: 220,000.
@@ -489,6 +549,16 @@ Round 233,066 to 2 significant figures.
 
 Answer: 230000
 """
+regular = """
+Round 233,066 to 2 significant figures.
+
+1. Start counting at the first non-zero digit, the 2.
+2. Count 2 significant figures from there: 2, 3.
+3. Look at the next digit. It is 3. Less than 5, so the digits you kept stay as they are.
+4. Change the places after them to zeros, so the number stays about the same size: 230,000.
+
+Answer: 230000
+"""
 difficulty = 0.8
 generated = true
 
@@ -498,6 +568,16 @@ body = """
 Round 54,783 to 2 significant figures.
 
 1. Significant figures are counted from the first digit that is not zero. In 54,783, that is the 5.
+2. Count 2 significant figures from there: 5, 4.
+3. Look at the next digit. It is 7. 5 or more, so round up: add 1 to the last digit you kept.
+4. Change the places after them to zeros, so the number stays about the same size: 55,000.
+
+Answer: 55000
+"""
+regular = """
+Round 54,783 to 2 significant figures.
+
+1. Start counting at the first non-zero digit, the 5.
 2. Count 2 significant figures from there: 5, 4.
 3. Look at the next digit. It is 7. 5 or more, so round up: add 1 to the last digit you kept.
 4. Change the places after them to zeros, so the number stays about the same size: 55,000.
@@ -691,6 +771,15 @@ Using 1 significant figure for each number, estimate 69 × 23.
 
 Answer: 1400
 """
+regular = """
+Using 1 significant figure for each number, estimate 69 × 23.
+
+1. 69 ≈ 70 and 23 ≈ 20.
+2. 70 × 20 = 1,400.
+3. (Exact: 1,587, close to the estimate.)
+
+Answer: 1400
+"""
 difficulty = 0.2
 generated = true
 
@@ -703,6 +792,15 @@ Using 1 significant figure for each number, estimate 45 × 54.
 2. 45 ≈ 50 and 54 ≈ 50. (≈ means 'is about'.)
 3. Now multiply the simple numbers: 50 × 50 = 2,500. Tip: multiply the first digits, then add on the zeros.
 4. The exact answer is 2,430, which is close to 2,500. The estimate tells us roughly how big the answer should be.
+
+Answer: 2500
+"""
+regular = """
+Using 1 significant figure for each number, estimate 45 × 54.
+
+1. 45 ≈ 50 and 54 ≈ 50.
+2. 50 × 50 = 2,500.
+3. (Exact: 2,430, close to the estimate.)
 
 Answer: 2500
 """
@@ -721,6 +819,15 @@ Using 1 significant figure for each number, estimate 37 × 88.
 
 Answer: 3600
 """
+regular = """
+Using 1 significant figure for each number, estimate 37 × 88.
+
+1. 37 ≈ 40 and 88 ≈ 90.
+2. 40 × 90 = 3,600.
+3. (Exact: 3,256, close to the estimate.)
+
+Answer: 3600
+"""
 difficulty = 0.4
 generated = true
 
@@ -733,6 +840,15 @@ Using 1 significant figure for each number, estimate 1,773 × 39.
 2. 1,773 ≈ 2,000 and 39 ≈ 40. (≈ means 'is about'.)
 3. Now multiply the simple numbers: 2,000 × 40 = 80,000. Tip: multiply the first digits, then add on the zeros.
 4. The exact answer is 69,147, which is close to 80,000. The estimate tells us roughly how big the answer should be.
+
+Answer: 80000
+"""
+regular = """
+Using 1 significant figure for each number, estimate 1,773 × 39.
+
+1. 1,773 ≈ 2,000 and 39 ≈ 40.
+2. 2,000 × 40 = 80,000.
+3. (Exact: 69,147, close to the estimate.)
 
 Answer: 80000
 """
@@ -751,6 +867,15 @@ Using 1 significant figure for each number, estimate 144 × 14.
 
 Answer: 1000
 """
+regular = """
+Using 1 significant figure for each number, estimate 144 × 14.
+
+1. 144 ≈ 100 and 14 ≈ 10.
+2. 100 × 10 = 1,000.
+3. (Exact: 2,016, close to the estimate.)
+
+Answer: 1000
+"""
 difficulty = 0.6
 generated = true
 
@@ -762,6 +887,14 @@ Using 1 significant figure for each number, estimate 8,912 ÷ 32.
 1. Round each number to 1 significant figure, so it has only one digit that is not zero.
 2. 8,912 ≈ 9,000 and 32 ≈ 30.
 3. Now divide the simple numbers: 9,000 ÷ 30 = 300. Check: 300 × 30 = 9,000.
+
+Answer: 300
+"""
+regular = """
+Using 1 significant figure for each number, estimate 8,912 ÷ 32.
+
+1. 8,912 ≈ 9,000 and 32 ≈ 30.
+2. Now divide the simple numbers: 9,000 ÷ 30 = 300. Check: 300 × 30 = 9,000.
 
 Answer: 300
 """
@@ -779,6 +912,14 @@ A trader buys 76 cartons at ₦43,150 each. Rounding each number to 1 significan
 
 Answer: About ₦3,200,000
 """
+regular = """
+A trader buys 76 cartons at ₦43,150 each. Rounding each number to 1 significant figure, roughly how much does she spend, in naira?
+
+1. Round each number to 1 significant figure: ₦43,150 ≈ ₦40,000 and 76 ≈ 80.
+2. Multiply: 80 × ₦40,000 = ₦3,200,000.
+
+Answer: About ₦3,200,000
+"""
 difficulty = 0.8
 generated = true
 
@@ -790,6 +931,14 @@ A trader buys 18 cartons at ₦50,060 each. Rounding each number to 1 significan
 1. The total cost is the number of cartons times the price of one carton. We only need a rough answer, so round first.
 2. Round each number to 1 significant figure: ₦50,060 ≈ ₦50,000 and 18 ≈ 20.
 3. Multiply: 20 × ₦50,000 = ₦1,000,000.
+
+Answer: About ₦1,000,000
+"""
+regular = """
+A trader buys 18 cartons at ₦50,060 each. Rounding each number to 1 significant figure, roughly how much does she spend, in naira?
+
+1. Round each number to 1 significant figure: ₦50,060 ≈ ₦50,000 and 18 ≈ 20.
+2. Multiply: 20 × ₦50,000 = ₦1,000,000.
 
 Answer: About ₦1,000,000
 """
@@ -977,6 +1126,14 @@ Which is the best estimate of the length of a new pencil?
 
 Answer: 15 cm
 """
+regular = """
+Which is the best estimate of the length of a new pencil?
+
+1. Think about each choice. The wrong ones are about ten times too big or too small.
+2. Only 15 cm is a sensible size for the length of a new pencil.
+
+Answer: 15 cm
+"""
 difficulty = 0.2
 generated = true
 
@@ -1004,6 +1161,14 @@ Which is the best estimate of the mass of a bag of cement?
 
 Answer: 50 kg
 """
+regular = """
+Which is the best estimate of the mass of a bag of cement?
+
+1. Think about each choice. The wrong ones are about ten times too big or too small.
+2. Only 50 kg is a sensible size for the mass of a bag of cement.
+
+Answer: 50 kg
+"""
 difficulty = 0.4
 generated = true
 
@@ -1018,6 +1183,14 @@ Which is the best estimate of the mass of a hen's egg?
 
 Answer: 60 g
 """
+regular = """
+Which is the best estimate of the mass of a hen's egg?
+
+1. Think about each choice. The wrong ones are about ten times too big or too small.
+2. Only 60 g is a sensible size for the mass of a hen's egg.
+
+Answer: 60 g
+"""
 difficulty = 0.5
 generated = true
 
@@ -1028,6 +1201,13 @@ Which unit is most sensible for measuring a dose of cough medicine?
 
 1. Small things need small units, and big things need big units. A good unit gives a number that is not tiny and not huge.
 2. For a dose of cough medicine, the sensible unit is millilitres.
+
+Answer: millilitres
+"""
+regular = """
+Which unit is most sensible for measuring a dose of cough medicine?
+
+1. For a dose of cough medicine, the sensible unit is millilitres.
 
 Answer: millilitres
 """
@@ -1058,6 +1238,14 @@ Which is the best estimate of the mass of a loaded lorry?
 
 Answer: 20 tonnes
 """
+regular = """
+Which is the best estimate of the mass of a loaded lorry?
+
+1. Think about each choice. The wrong ones are about ten times too big or too small.
+2. Only 20 tonnes is a sensible size for the mass of a loaded lorry.
+
+Answer: 20 tonnes
+"""
 difficulty = 0.8
 generated = true
 
@@ -1068,6 +1256,13 @@ Which unit is most sensible for measuring the thickness of a coin?
 
 1. Small things need small units, and big things need big units. A good unit gives a number that is not tiny and not huge.
 2. For the thickness of a coin, the sensible unit is millimetres.
+
+Answer: millimetres
+"""
+regular = """
+Which unit is most sensible for measuring the thickness of a coin?
+
+1. For the thickness of a coin, the sensible unit is millimetres.
 
 Answer: millimetres
 """
