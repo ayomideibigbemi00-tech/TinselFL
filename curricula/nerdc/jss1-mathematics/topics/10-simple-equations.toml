@@ -65,8 +65,8 @@ title = "Solving a one-step equation"
 body = """
 Solve m + 11 = 16. Give the value of m.
 
-1. Subtract 11 from both sides: m = 16 - 11 = 5.
-2. Check: put m = 5 back into the equation.
+1. 11 was added to m. To undo adding, take away. Take 11 from both sides to keep the balance: m = 16 - 11 = 5.
+2. Check: 5 + 11 = 16. ✓
 
 Answer: m = 5
 """
@@ -78,8 +78,8 @@ title = "Solving a one-step equation"
 body = """
 Solve x + 15 = 26. Give the value of x.
 
-1. Subtract 15 from both sides: x = 26 - 15 = 11.
-2. Check: put x = 11 back into the equation.
+1. 15 was added to x. To undo adding, take away. Take 15 from both sides to keep the balance: x = 26 - 15 = 11.
+2. Check: 11 + 15 = 26. ✓
 
 Answer: x = 11
 """
@@ -91,8 +91,8 @@ title = "Solving a one-step equation"
 body = """
 Solve y - 9 = 12. Give the value of y.
 
-1. Add 9 to both sides: y = 12 + 9 = 21.
-2. Check: put y = 21 back into the equation.
+1. 9 was taken away from y. To undo taking away, add. Add 9 to both sides to keep the balance: y = 12 + 9 = 21.
+2. Check: 21 - 9 = 12. ✓
 
 Answer: y = 21
 """
@@ -104,8 +104,8 @@ title = "Solving a one-step equation"
 body = """
 Solve r - 8 = -14. Give the value of r.
 
-1. Add 8 to both sides: r = -14 + 8 = -6.
-2. Check: put r = -6 back into the equation.
+1. 8 was taken away from r. To undo taking away, add. Add 8 to both sides to keep the balance: r = (-14) + 8 = -6.
+2. Check: (-6) - 8 = -14. ✓
 
 Answer: r = -6
 """
@@ -117,8 +117,8 @@ title = "Solving a one-step equation"
 body = """
 Solve 5x = -70. Give the value of x.
 
-1. Divide both sides by 5: x = -70 ÷ 5 = -14.
-2. Check: put x = -14 back into the equation.
+1. 5x means 5 × x. To undo multiplying, divide. Divide both sides by 5: x = -70 ÷ 5 = -14.
+2. Check: 5 × (-14) = -70. ✓
 
 Answer: x = -14
 """
@@ -130,8 +130,8 @@ title = "Solving a one-step equation"
 body = """
 Solve 12x = -180. Give the value of x.
 
-1. Divide both sides by 12: x = -180 ÷ 12 = -15.
-2. Check: put x = -15 back into the equation.
+1. 12x means 12 × x. To undo multiplying, divide. Divide both sides by 12: x = -180 ÷ 12 = -15.
+2. Check: 12 × (-15) = -180. ✓
 
 Answer: x = -15
 """
@@ -143,8 +143,8 @@ title = "Solving a one-step equation"
 body = """
 Solve k/7 = 20. Give the value of k.
 
-1. Multiply both sides by 7: k = 20 × 7 = 140.
-2. Check: put k = 140 back into the equation.
+1. k/7 means k ÷ 7. To undo dividing, multiply. Multiply both sides by 7: k = 20 × 7 = 140.
+2. Check: 140 ÷ 7 = 20. ✓
 
 Answer: k = 140
 """
@@ -156,8 +156,8 @@ title = "Solving a one-step equation"
 body = """
 Solve q/2 = 27. Give the value of q.
 
-1. Multiply both sides by 2: q = 27 × 2 = 54.
-2. Check: put q = 54 back into the equation.
+1. q/2 means q ÷ 2. To undo dividing, multiply. Multiply both sides by 2: q = 27 × 2 = 54.
+2. Check: 54 ÷ 2 = 27. ✓
 
 Answer: q = 54
 """
@@ -686,8 +686,11 @@ title = "Think of a number"
 body = """
 I think of a number, multiply it by 9 and add 17. The answer is 170. What is the number?
 
-1. Let the number be n. Then 9n + 17 = 170.
-2. 9n = 153, so n = 153 ÷ 9 = 17.
+1. We do not know the number, so call it n.
+2. Turn the words into an equation. 'Multiply it by 9' gives 9n. 'Add 17' gives 9n + 17. 'The answer is 170' gives 9n + 17 = 170.
+3. Undo the + 17: take 17 from both sides. 9n = 153.
+4. Undo the × 9: divide both sides by 9. n = 153 ÷ 9 = 17.
+5. Check with the story: 17 × 9 = 153, and 153 + 17 = 170. ✓
 
 Answer: 17
 """
@@ -699,8 +702,11 @@ title = "Think of a number"
 body = """
 I think of a number, multiply it by 7 and add 9. The answer is 65. What is the number?
 
-1. Let the number be n. Then 7n + 9 = 65.
-2. 7n = 56, so n = 56 ÷ 7 = 8.
+1. We do not know the number, so call it n.
+2. Turn the words into an equation. 'Multiply it by 7' gives 7n. 'Add 9' gives 7n + 9. 'The answer is 65' gives 7n + 9 = 65.
+3. Undo the + 9: take 9 from both sides. 7n = 56.
+4. Undo the × 7: divide both sides by 7. n = 56 ÷ 7 = 8.
+5. Check with the story: 8 × 7 = 56, and 56 + 9 = 65. ✓
 
 Answer: 8
 """
@@ -712,8 +718,11 @@ title = "Consecutive numbers"
 body = """
 The sum of 5 consecutive whole numbers is 260. What is the smallest of them?
 
-1. Call them n, n + 1, n + 2 and so on. Their sum is 5n + 10.
-2. 5n + 10 = 260, so 5n = 250 and n = 50.
+1. Consecutive means one after the other, like 7, 8, 9. Each number is 1 more than the one before.
+2. Call the smallest number n. Then the numbers are n, n + 1, n + 2, n + 3, n + 4.
+3. Add them: there are 5 n's and the plain numbers add to 10. So the sum is 5n + 10.
+4. The sum is 260, so 5n + 10 = 260. Take 10 from both sides: 5n = 250. Divide by 5: n = 50.
+5. Check: 50 + 51 + 52 + 53 + 54 = 260. ✓
 
 Answer: 50
 """
@@ -725,8 +734,11 @@ title = "Ages"
 body = """
 Chidi's father is 5 times as old as Chidi. Their ages add up to 72 years. How old is Chidi, in years?
 
-1. Let Chidi be c years old. His father is 5c.
-2. c + 5c = 72, so 6c = 72 and c = 12.
+1. We do not know Chidi's age, so call it c. His father is 5 times as old, so the father's age is 5c.
+2. Their ages add up to 72: c + 5c = 72.
+3. c is the same as 1c. So c + 5c = 6c, and 6c = 72.
+4. Divide both sides by 6: c = 72 ÷ 6 = 12.
+5. Check: the father is 5 × 12 = 60, and 12 + 60 = 72. ✓
 
 Answer: 12
 """
@@ -738,8 +750,11 @@ title = "Ages"
 body = """
 Chidi's father is 5 times as old as Chidi. Their ages add up to 60 years. How old is Chidi, in years?
 
-1. Let Chidi be c years old. His father is 5c.
-2. c + 5c = 60, so 6c = 60 and c = 10.
+1. We do not know Chidi's age, so call it c. His father is 5 times as old, so the father's age is 5c.
+2. Their ages add up to 60: c + 5c = 60.
+3. c is the same as 1c. So c + 5c = 6c, and 6c = 60.
+4. Divide both sides by 6: c = 60 ÷ 6 = 10.
+5. Check: the father is 5 × 10 = 50, and 10 + 50 = 60. ✓
 
 Answer: 10
 """
@@ -751,9 +766,11 @@ title = "Perimeter"
 body = """
 A rectangle is 7 cm longer than it is wide. Its perimeter is 58 cm. What is its width, in cm?
 
-1. Let the width be w cm. The length is w + 7.
-2. Perimeter: 2(w + w + 7) = 58, so 4w + 14 = 58.
-3. 4w = 44, so w = 11.
+1. Call the width w cm. The length is 7 cm more, so the length is w + 7.
+2. The perimeter is the distance all the way round: width + length + width + length. So w + (w + 7) + w + (w + 7) = 58.
+3. Collect like terms: 4w + 14 = 58.
+4. Take 14 from both sides: 4w = 44. Divide by 4: w = 11.
+5. Check: the length is 18 cm, and 11 + 18 + 11 + 18 = 58. ✓
 
 Answer: 11
 """
@@ -765,9 +782,11 @@ title = "Shopping"
 body = """
 A pen costs ₦60 more than a pencil. 3 pens and 3 pencils cost ₦360 altogether. How much does one pencil cost, in naira?
 
-1. Let a pencil cost p naira. A pen costs p + 60.
-2. 3(p + 60) + 3p = 360, so 6p + 180 = 360.
-3. 6p = 180, so p = 30.
+1. Call the cost of one pencil p naira. A pen costs ₦60 more, so one pen costs p + 60.
+2. 3 pens cost 3(p + 60) = 3p + 180. 3 pencils cost 3p.
+3. Altogether: 3p + 180 + 3p = 360. Collect the p terms: 6p + 180 = 360.
+4. Take 180 from both sides: 6p = 180. Divide by 6: p = 30.
+5. Check: a pen costs 30 + 60 = 90. 3 × 90 + 3 × 30 = 270 + 90 = 360. ✓
 
 Answer: ₦30
 """
@@ -779,9 +798,11 @@ title = "Shopping"
 body = """
 A pen costs ₦260 more than a pencil. 4 pens and 5 pencils cost ₦1,490 altogether. How much does one pencil cost, in naira?
 
-1. Let a pencil cost p naira. A pen costs p + 260.
-2. 4(p + 260) + 5p = 1490, so 9p + 1040 = 1490.
-3. 9p = 450, so p = 50.
+1. Call the cost of one pencil p naira. A pen costs ₦260 more, so one pen costs p + 260.
+2. 4 pens cost 4(p + 260) = 4p + 1040. 5 pencils cost 5p.
+3. Altogether: 4p + 1040 + 5p = 1490. Collect the p terms: 9p + 1040 = 1490.
+4. Take 1040 from both sides: 9p = 450. Divide by 9: p = 50.
+5. Check: a pen costs 50 + 260 = 310. 4 × 310 + 5 × 50 = 1240 + 250 = 1,490. ✓
 
 Answer: ₦50
 """
