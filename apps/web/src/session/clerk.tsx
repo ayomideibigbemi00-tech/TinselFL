@@ -76,6 +76,8 @@ function appearance(theme: Theme) {
   }
 
   // Matches the dark tokens in styles.css.
+  const darkLink = { color: "#93B2FF" };
+
   return {
     variables: {
       ...shared,
@@ -90,6 +92,15 @@ function appearance(theme: Theme) {
       colorDanger: "#FF8A8A",
       colorSuccess: "#93DFB0",
       colorWarning: "#FFCB94",
+    },
+    // Clerk colours its links with colorPrimary, which is too dark to read
+    // on a dark card; use the same light blue as Tinsel's own links.
+    elements: {
+      footerActionLink: darkLink,
+      formFieldAction: darkLink,
+      formResendCodeLink: darkLink,
+      identityPreviewEditButton: darkLink,
+      backLink: darkLink,
     },
     captcha: { theme: "dark" as const },
   };
