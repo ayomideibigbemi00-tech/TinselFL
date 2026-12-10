@@ -312,3 +312,13 @@ def test_tinsel_admin_approves_suspends_and_reinstates(client, directory):
     assert not directory.is_school_admin("founder", "new_school")
     assert change("active").json()["status"] == "active"
     assert change("suspended", "tinsel_independent").status_code == 409
+
+
+def test_class_report_names_what_students_are_stuck_on(client, directory):
+    staff(directory, "head", SCHOOL_ADMIN)
+
+    report = client.get("/api/v1/teaching/classes/jss1", headers=as_user("head")).json()
+    stuck = [name for row in report["students"] for name in row["struggling_with"]]
+
+    assert stuck
+    assert not any(name.startswith("jss") for name in stuck)

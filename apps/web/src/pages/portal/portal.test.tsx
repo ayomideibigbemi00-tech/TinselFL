@@ -104,7 +104,7 @@ const REPORT: ClassReport = {
       class_level: "jss1",
       awaiting_confirmation: false,
       needs_attention: true,
-      struggling_with: ["c2"],
+      struggling_with: ["Base two"],
       band_counts: counts(0, 1, 1, 1),
       bands: { c1: "developing", c2: "needs_work", c3: "not_started" },
       last_answer_at: null,

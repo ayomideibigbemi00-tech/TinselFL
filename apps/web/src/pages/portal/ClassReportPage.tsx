@@ -43,7 +43,6 @@ export function ClassReportPage() {
 
   const label = known ? CLASS_LABEL[classLevel as ClassLevel] : classLevel;
   const attention = report?.students.filter((student) => student.needs_attention) ?? [];
-  const names = new Map(report?.concepts.map((item) => [item.concept_id, item.name]));
 
   return (
     <main className="page">
@@ -123,10 +122,7 @@ export function ClassReportPage() {
                       {student.needs_attention && (
                         <span className="warn-tag">
                           Stuck on{" "}
-                          {student.struggling_with
-                            .slice(0, 2)
-                            .map((id) => names.get(id) ?? "an earlier concept")
-                            .join(", ")}
+                          {student.struggling_with.slice(0, 2).join(", ")}
                           {student.struggling_with.length > 2 &&
                             ` and ${student.struggling_with.length - 2} more`}
                         </span>

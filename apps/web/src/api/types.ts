@@ -171,6 +171,7 @@ export interface ClassStudent {
   class_level: ClassLevel;
   awaiting_confirmation: boolean;
   needs_attention: boolean;
+  /** Names of concepts they are stuck on (any class). */
   struggling_with: string[];
   band_counts: BandCounts;
   bands: Record<string, Band>;

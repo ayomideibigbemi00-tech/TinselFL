@@ -405,7 +405,7 @@ class ClassStudentResponse(APIModel):
     class_level: ClassLevel
     awaiting_confirmation: bool
     needs_attention: bool
-    # Concept IDs in "needs work" after several answers (any class).
+    # Names of concepts in "needs work" after several answers (any class).
     struggling_with: list[str]
     band_counts: BandCounts
     bands: dict[str, Band]

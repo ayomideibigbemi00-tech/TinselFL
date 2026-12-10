@@ -1083,9 +1083,7 @@ def create_app() -> FastAPI:
             for concept_id, info in catalogue.items()
             if info.class_level == learner.class_level
         ]
-        summary, all_bands = teaching.summarise_learner(
-            learner, class_ids, int(time.time())
-        )
+        summary, all_bands = teaching.summarise_learner(learner, class_ids)
 
         def concept_view(concept_id: str, band: str) -> dict:
             info = catalogue[concept_id]

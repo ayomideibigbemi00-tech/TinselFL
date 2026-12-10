@@ -56,6 +56,7 @@ class LearnerSummary:
     bands: dict[str, str]
     band_counts: dict[str, int]
     needs_attention: bool
+    # Concept IDs from ``summarise_learner``; names in a ``ClassReport``.
     struggling_with: list[str]
     last_answer_at: int | None
     answers: int
@@ -126,7 +127,6 @@ class TeachingService:
         self,
         learner: Learner,
         concept_ids: Sequence[str],
-        now: int,
     ) -> tuple[LearnerSummary, dict[str, str]]:
         """A learner's bands on the given concepts, plus bands on everything."""
 
@@ -190,7 +190,7 @@ class TeachingService:
         missing: dict[str, ConceptGap] = {}
 
         for learner in learners:
-            summary, all_bands = self.summarise_learner(learner, concept_ids, now)
+            summary, all_bands = self.summarise_learner(learner, concept_ids)
             summaries.append(summary)
             name = learner.display_name
 
@@ -218,6 +218,14 @@ class TeachingService:
 
                     if name not in entry.students:
                         entry.students.append(name)
+
+        # Teachers read names; stuck concepts may be from earlier classes.
+        for summary in summaries:
+            summary.struggling_with = [
+                catalogue[concept_id].name
+                for concept_id in summary.struggling_with
+                if concept_id in catalogue
+            ]
 
         totals = Counter()
 
