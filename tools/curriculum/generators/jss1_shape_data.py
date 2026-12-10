@@ -32,7 +32,17 @@ def perimeter(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"What is the perimeter of a square of side {s} cm, in cm?",
             4 * s,
-            [f"A square has 4 equal sides: 4 × {s} = {4 * s} cm."],
+            [
+                (
+                    "Perimeter means the distance all the way round the edge of "
+                    "the shape. Add up the lengths of all the sides."
+                ),
+                (
+                    f"A square has 4 sides, all the same length. So add {s} four "
+                    f"times: {s} + {s} + {s} + {s}."
+                ),
+                f"That is the same as 4 × {s} = {4 * s} cm.",
+            ],
             shown=f"{4 * s} cm",
             title="Perimeter of a square",
         )
@@ -44,8 +54,16 @@ def perimeter(rng: random.Random, level: float) -> Problem:
             "in metres?",
             2 * (a + b),
             [
-                "Perimeter = 2 × (length + width).",
-                f"2 × ({a} + {b}) = 2 × {a + b} = {2 * (a + b)} m.",
+                (
+                    "Perimeter means the distance all the way round. A rectangle "
+                    "has two long sides and two short sides."
+                ),
+                f"Add all four sides: {a} + {b} + {a} + {b}.",
+                (
+                    f"A quick way: one length and one width make {a} + {b} = "
+                    f"{a + b}. Going all the way round is twice that: 2 × {a + b} "
+                    f"= {2 * (a + b)} m."
+                ),
             ],
             shown=f"{2 * (a + b)} m",
             title="Perimeter of a rectangle",
@@ -59,8 +77,11 @@ def perimeter(rng: random.Random, level: float) -> Problem:
             "in cm?",
             n * s,
             [
-                f"A {POLYGONS[n]} has {n} sides, all equal in a regular one.",
-                f"{n} × {s} = {n * s} cm.",
+                (
+                    f"A {POLYGONS[n]} has {n} sides. Regular means all the sides "
+                    "are the same length."
+                ),
+                f"So the perimeter is {n} sides of {s} cm each: {n} × {s} = {n * s} cm.",
             ],
             shown=f"{n * s} cm",
             title="Perimeter of a regular polygon",
@@ -76,7 +97,14 @@ def perimeter(rng: random.Random, level: float) -> Problem:
                 f"A square plot has a perimeter of {4 * s} m. How long is each "
                 "side, in metres?",
                 s,
-                [f"The 4 sides are equal: {4 * s} ÷ 4 = {s} m."],
+                [
+                    (
+                        f"The perimeter is all 4 sides added together, and the "
+                        f"sides of a square are equal. So 4 sides make {4 * s} m."
+                    ),
+                    f"Share the perimeter into 4 equal parts: {4 * s} ÷ 4 = {s} m.",
+                    f"Check: 4 × {s} = {4 * s}. ✓",
+                ],
                 shown=f"{s} m",
                 title="Working back from the perimeter",
             )
@@ -86,8 +114,13 @@ def perimeter(rng: random.Random, level: float) -> Problem:
             "width, in cm?",
             width,
             [
-                f"Length + width is half the perimeter: {p} ÷ 2 = {p // 2}.",
-                f"Width = {p // 2} - {length} = {width} cm.",
+                (
+                    "Going round a rectangle, you walk one length and one width, "
+                    "then the same again. So one length plus one width is half "
+                    f"the perimeter: {p} ÷ 2 = {p // 2} cm."
+                ),
+                f"Take away the length to leave the width: {p // 2} - {length} = {width} cm.",
+                f"Check: 2 × ({length} + {width}) = {p}. ✓",
             ],
             shown=f"{width} cm",
             title="Working back from the perimeter",
@@ -105,12 +138,16 @@ def perimeter(rng: random.Random, level: float) -> Problem:
             p,
             [
                 (
-                    "Cutting a rectangle from a corner moves two edges inwards but "
-                    "does not change their total length."
+                    "Imagine the full rectangle with the corner still in. Cutting "
+                    "out the corner pushes two edges inwards, like a step."
                 ),
                 (
-                    f"So the perimeter equals that of the full rectangle: 2 × ({big_l}"
-                    f" + {big_w}) = {p} m."
+                    "The step's two edges are exactly as long as the two edges "
+                    "they replace. So the distance round does not change."
+                ),
+                (
+                    "So the perimeter is the same as the full rectangle's: "
+                    f"2 × ({big_l} + {big_w}) = 2 × {big_l + big_w} = {p} m."
                 ),
             ],
             shown=f"{p} m",
@@ -128,9 +165,19 @@ def perimeter(rng: random.Random, level: float) -> Problem:
         "metre. What is the cost of the fencing, in naira?",
         cost,
         [
-            f"Perimeter = 2 × ({length} + {width}) = {2 * (length + width)} m.",
-            f"Leave out the gate: {2 * (length + width)} - {gate} = {fence} m.",
-            f"Cost = {fence} × ₦{commas(rate)} = ₦{commas(cost)}.",
+            (
+                "First find the distance all the way round (the perimeter): "
+                f"2 × ({length} + {width}) = 2 × {length + width} = "
+                f"{2 * (length + width)} m."
+            ),
+            (
+                f"The gate needs no fence, so take it away: {2 * (length + width)}"
+                f" - {gate} = {fence} m of fencing."
+            ),
+            (
+                f"Each metre costs ₦{commas(rate)}, so multiply: {fence} × "
+                f"₦{commas(rate)} = ₦{commas(cost)}."
+            ),
         ],
         shown=f"₦{commas(cost)}",
         title="Cost of fencing",
@@ -149,7 +196,16 @@ def area_rectangles(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"What is the area of a rectangle {a} cm long and {b} cm wide, in cm²?",
             a * b,
-            [f"Area = length × width = {a} × {b} = {a * b} cm²."],
+            [
+                (
+                    "Area is the amount of flat space inside the shape. We measure "
+                    "it in squares. 1 cm² is a square 1 cm long and 1 cm wide."
+                ),
+                (
+                    f"The rectangle holds {b} rows of {a} small squares. So "
+                    f"multiply: area = length × width = {a} × {b} = {a * b} cm²."
+                ),
+            ],
             shown=f"{a * b} cm²",
             title="Area of a rectangle",
         )
@@ -160,8 +216,15 @@ def area_rectangles(rng: random.Random, level: float) -> Problem:
             f"A square has an area of {s * s} m². How long is each side, in metres?",
             s,
             [
-                f"Area of a square = side × side, so side × side = {s * s}.",
-                f"{s} × {s} = {s * s}, so each side is {s} m.",
+                (
+                    "The area of a square is side × side. So we need a number "
+                    f"that, multiplied by itself, makes {s * s}."
+                ),
+                (
+                    f"Try numbers: {s} × {s} = {s * s}. That is the one. (This "
+                    f"is called the square root of {s * s}.)"
+                ),
+                f"So each side is {s} m.",
             ],
             shown=f"{s} m",
             title="Side from area",
@@ -173,7 +236,17 @@ def area_rectangles(rng: random.Random, level: float) -> Problem:
             f"A rectangle has area {a * b} cm² and length {a} cm. What is its "
             "width, in cm?",
             b,
-            [f"Width = area ÷ length = {a * b} ÷ {a} = {b} cm."],
+            [
+                (
+                    "Area = length × width. We know the area and the length, so "
+                    f"{a} × width = {a * b}."
+                ),
+                (
+                    "Dividing undoes multiplying. Width = area ÷ length = "
+                    f"{a * b} ÷ {a} = {b} cm."
+                ),
+                f"Check: {a} × {b} = {a * b}. ✓",
+            ],
             shown=f"{b} cm",
             title="A missing side",
         )
@@ -187,9 +260,10 @@ def area_rectangles(rng: random.Random, level: float) -> Problem:
             f"{c} m by {d} m. What is its total area, in m²?",
             total,
             [
+                "Split the L-shape into its two rectangles. Find each area, then add.",
                 f"First rectangle: {a} × {b} = {a * b} m².",
                 f"Second rectangle: {c} × {d} = {c * d} m².",
-                f"Total: {a * b} + {c * d} = {total} m².",
+                f"Add the two areas: {a * b} + {c * d} = {total} m².",
             ],
             shown=f"{total} m²",
             title="Area of an L-shape",
@@ -210,9 +284,15 @@ def area_rectangles(rng: random.Random, level: float) -> Problem:
             "m². How many whole tins must be bought?",
             tins,
             [
-                f"Area of the wall: {a} × {b} = {a * b} m².",
-                f"{a * b} ÷ {cover} = {mixed(Fraction(a * b, cover))} tins.",
-                f"Part of a tin is not enough, so round up: {tins} tins.",
+                f"Find the area of the wall: {a} × {b} = {a * b} m².",
+                (
+                    f"Each tin covers {cover} m². How many lots of {cover} are in "
+                    f"{a * b}? {a * b} ÷ {cover} = {mixed(Fraction(a * b, cover))}."
+                ),
+                (
+                    "You cannot buy part of a tin, and fewer tins would leave some "
+                    f"wall unpainted. So round up to {tins} tins."
+                ),
             ],
             title="Tins of paint",
         )
@@ -225,12 +305,19 @@ def area_rectangles(rng: random.Random, level: float) -> Problem:
         "How many tiles are needed?",
         per_row * rows,
         [
-            f"Change to cm: {a} m = {a * 100} cm and {b} m = {b * 100} cm.",
             (
-                f"Tiles along the length: {a * 100} ÷ {tile} = {per_row}. Along the "
-                f"width: {b * 100} ÷ {tile} = {rows}."
+                "The floor is in metres but the tiles are in centimetres. Change "
+                f"to the same unit: 1 m = 100 cm, so {a} m = {a * 100} cm and "
+                f"{b} m = {b * 100} cm."
             ),
-            f"Total: {per_row} × {rows} = {per_row * rows} tiles.",
+            (
+                f"How many tiles fit along the length? {a * 100} ÷ {tile} = "
+                f"{per_row}. Along the width? {b * 100} ÷ {tile} = {rows}."
+            ),
+            (
+                f"So there are {rows} rows with {per_row} tiles in each row: "
+                f"{per_row} × {rows} = {per_row * rows} tiles."
+            ),
         ],
         title="Tiling a floor",
     )
@@ -245,7 +332,14 @@ def area_triangles_parallelograms(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"A triangle has base {b} cm and height {h} cm. What is its area, in cm²?",
             b * h // 2,
-            [f"Area = 1/2 × base × height = 1/2 × {b} × {h} = {b * h // 2} cm²."],
+            [
+                (
+                    "A triangle is half of a rectangle with the same base and "
+                    "height. So area = 1/2 × base × height."
+                ),
+                f"Multiply base and height: {b} × {h} = {b * h}.",
+                f"Take half: {b * h} ÷ 2 = {b * h // 2} cm².",
+            ],
             shown=f"{b * h // 2} cm²",
             title="Area of a triangle",
         )
@@ -259,10 +353,15 @@ def area_triangles_parallelograms(rng: random.Random, level: float) -> Problem:
             b * h,
             [
                 (
-                    "Area of a parallelogram = base × perpendicular height. The "
-                    "slanting side is not used."
+                    "Cut a triangle off one end of a parallelogram and move it to "
+                    "the other end. You get a rectangle. So area = base × height."
                 ),
-                f"{b} × {h} = {b * h} m².",
+                (
+                    "The height must be perpendicular: measured straight up, at "
+                    f"a right angle to the base. The slanting side ({slant} m) is "
+                    "not the height, so we do not use it."
+                ),
+                f"Area = {b} × {h} = {b * h} m².",
             ],
             shown=f"{b * h} m²",
             title="Area of a parallelogram",
@@ -276,8 +375,13 @@ def area_triangles_parallelograms(rng: random.Random, level: float) -> Problem:
             "What is its area, in cm²?",
             area,
             [
-                "Area = 1/2 × (sum of parallel sides) × height.",
-                f"1/2 × ({a} + {c}) × {h} = 1/2 × {a + c} × {h} = {area} cm².",
+                (
+                    "A trapezium has two parallel sides. Area = 1/2 × (add the "
+                    "parallel sides) × height."
+                ),
+                f"Add the parallel sides: {a} + {c} = {a + c}.",
+                f"Multiply by the height: {a + c} × {h} = {(a + c) * h}.",
+                f"Take half: {(a + c) * h} ÷ 2 = {area} cm².",
             ],
             shown=f"{area} cm²",
             title="Area of a trapezium",
@@ -292,10 +396,12 @@ def area_triangles_parallelograms(rng: random.Random, level: float) -> Problem:
             h,
             [
                 (
-                    f"Area = 1/2 × base × height, so {area} = 1/2 × {b} × height = "
-                    f"{b // 2} × height."
+                    "Area = 1/2 × base × height. Put in what we know: "
+                    f"{area} = 1/2 × {b} × height."
                 ),
-                f"Height = {area} ÷ {b // 2} = {h} cm.",
+                f"Half of {b} is {b // 2}, so {area} = {b // 2} × height.",
+                f"Divide to undo the ×: height = {area} ÷ {b // 2} = {h} cm.",
+                f"Check: 1/2 × {b} × {h} = {area}. ✓",
             ],
             shown=f"{h} cm",
             title="Height from area",
@@ -309,10 +415,12 @@ def area_triangles_parallelograms(rng: random.Random, level: float) -> Problem:
             b * h,
             [
                 (
-                    "The two shorter sides of a right-angled triangle are at right "
-                    "angles, so one is the base and the other the height."
+                    "In a right-angled triangle, the two shorter sides meet at the "
+                    "right angle. So one can be the base and the other is the "
+                    "perpendicular height."
                 ),
-                f"Area = 1/2 × {b} × {2 * h} = {b * h} cm².",
+                f"Area = 1/2 × base × height = 1/2 × {b} × {2 * h}.",
+                f"{b} × {2 * h} = {2 * b * h}, and half of that is {b * h} cm².",
             ],
             shown=f"{b * h} cm²",
             title="A right-angled triangle",
@@ -327,8 +435,12 @@ def area_triangles_parallelograms(rng: random.Random, level: float) -> Problem:
         "area of the front, in m²?",
         area,
         [
-            f"Rectangle: {w} × {length} = {w * length} m².",
-            f"Triangle: 1/2 × {w} × {roof} = {w * roof // 2} m².",
+            "Split the shape into a rectangle and a triangle. Find each area, then add.",
+            f"Rectangle: length × width = {w} × {length} = {w * length} m².",
+            (
+                f"Triangle: 1/2 × base × height = 1/2 × {w} × {roof} = "
+                f"{w * roof // 2} m²."
+            ),
             f"Total: {w * length} + {w * roof // 2} = {area} m².",
         ],
         shown=f"{area} m²",
@@ -342,44 +454,49 @@ SHAPE_FACTS = [
         "How many sides does a pentagon have?",
         "5",
         ["4", "6", "8"],
-        "Penta- means five.",
+        "Shape names tell you the number of sides. Penta- means five (like the five-sided Pentagon building).",
     ),
-    ("How many sides does a hexagon have?", "6", ["5", "7", "8"], "Hexa- means six."),
+    (
+        "How many sides does a hexagon have?",
+        "6",
+        ["5", "7", "8"],
+        "Shape names tell you the number of sides. Hexa- means six, like the cells of a honeycomb.",
+    ),
     (
         "Which shape has four equal sides and four right angles?",
         "Square",
         ["Rhombus", "Rectangle", "Kite"],
-        ("A rhombus has equal sides but need not have right angles."),
+        "Four equal sides could be a square or a rhombus. Only the square must also have four right angles.",
     ),
     (
         "A triangle has all three sides equal. What kind of triangle is it?",
         "Equilateral",
         ["Isosceles", "Scalene", "Right-angled"],
-        "All sides equal means equilateral.",
+        "Equi- means equal and -lateral means sides. All three sides equal means equilateral.",
     ),
     (
         "A triangle has no two sides equal. What kind of triangle is it?",
         "Scalene",
         ["Isosceles", "Equilateral", "Right-angled"],
-        "No equal sides means scalene.",
+        "Equilateral has 3 equal sides, isosceles has 2. A triangle with no equal sides is scalene.",
     ),
     (
         "Which shape has two pairs of equal adjacent sides and one line of symmetry?",
         "Kite",
         ["Rhombus", "Trapezium", "Parallelogram"],
-        "In a kite the equal sides are next to each other.",
+        "A kite (like the ones children fly) has two short equal sides next to each other and two long equal sides next to each other.",
     ),
     (
         "How many lines of symmetry does a square have?",
         "4",
         ["2", "1", "8"],
-        "Two through opposite corners and two through midpoints of opposite sides.",
+        "A line of symmetry folds a shape into two matching halves. A square folds exactly along both diagonals (corner to corner) and along both lines through the middles of opposite sides.",
     ),
     (
         "How many lines of symmetry does a rectangle (that is not a square) have?",
         "2",
         ["4", "1", "0"],
-        "Only the two lines through midpoints of opposite sides.",
+        "A line of symmetry folds a shape into two matching halves. A rectangle folds exactly only along the two lines through the middles of opposite sides. Folding corner to corner does not match.",
     ),
     (
         (
@@ -388,25 +505,25 @@ SHAPE_FACTS = [
         ),
         "Parallelogram",
         ["Rectangle", "Rhombus", "Kite"],
-        "That describes a general parallelogram.",
+        "Opposite sides parallel and equal makes a parallelogram. With no right angles it is not a rectangle, and with unequal sides next to each other it is not a rhombus.",
     ),
     (
         "What is the name of a polygon with 8 sides?",
         "Octagon",
         ["Hexagon", "Heptagon", "Decagon"],
-        "Octa- means eight.",
+        "Octa- means eight, like an octopus with eight arms.",
     ),
     (
         "How many lines of symmetry does an equilateral triangle have?",
         "3",
         ["1", "0", "6"],
-        "One from each corner to the middle of the opposite side.",
+        "A line of symmetry folds a shape into two matching halves. An equilateral triangle folds exactly along a line from each corner to the middle of the opposite side.",
     ),
     (
         "What is the name of a polygon with 10 sides?",
         "Decagon",
         ["Nonagon", "Octagon", "Dodecagon"],
-        "Deca- means ten.",
+        "Deca- means ten. (A decade is ten years.)",
     ),
 ]
 
@@ -419,7 +536,14 @@ def plane_shape_properties(rng: random.Random, level: float) -> Problem:
             return Problem(
                 f"A circle has radius {r} cm. What is its diameter, in cm?",
                 2 * r,
-                ["The diameter is twice the radius.", f"2 × {r} = {2 * r} cm."],
+                [
+                    (
+                        "The radius goes from the centre to the edge. The diameter "
+                        "goes right across, through the centre. It is two radii "
+                        "long."
+                    ),
+                    f"So the diameter is 2 × {r} = {2 * r} cm.",
+                ],
                 shown=f"{2 * r} cm",
                 title="Radius and diameter",
             )
@@ -427,7 +551,14 @@ def plane_shape_properties(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"A circle has diameter {2 * r} cm. What is its radius, in cm?",
             r,
-            ["The radius is half the diameter.", f"{2 * r} ÷ 2 = {r} cm."],
+            [
+                (
+                    "The diameter goes right across the circle through the "
+                    "centre. The radius goes only from the centre to the edge, "
+                    "so it is half the diameter."
+                ),
+                f"So the radius is {2 * r} ÷ 2 = {r} cm.",
+            ],
             shown=f"{r} cm",
             title="Radius and diameter",
         )
@@ -439,7 +570,7 @@ def plane_shape_properties(rng: random.Random, level: float) -> Problem:
     return Problem(
         question,
         answer,
-        [reason],
+        [reason, f"So the answer is {answer}."],
         distractors=wrong,
         title="Properties of plane shapes",
     )
@@ -462,8 +593,17 @@ def cubes_cuboids(rng: random.Random, level: float) -> Problem:
             f"How many {part} does a {solid} have?",
             counts[part],
             [
-                f"A {solid} has 6 faces, 12 edges and 8 vertices.",
-                f"So it has {counts[part]} {part}.",
+                (
+                    "Faces are the flat surfaces. Edges are the lines where two "
+                    "faces meet. Vertices are the corners."
+                ),
+                (
+                    f"Think of a {'die (dice)' if solid == 'cube' else 'carton or brick'}. "
+                    "It has 6 faces (top, bottom, front, back, left, right), 12 "
+                    "edges (4 round the top, 4 round the bottom, 4 going up) and "
+                    "8 vertices (4 at the top, 4 at the bottom)."
+                ),
+                f"So a {solid} has {counts[part]} {part}.",
             ],
             title="Faces, edges and vertices",
         )
@@ -493,7 +633,15 @@ def cubes_cuboids(rng: random.Random, level: float) -> Problem:
             f"A solid has {f} faces and {e} edges. Using Euler's rule F + V - E = 2, "
             "how many vertices does it have?",
             v,
-            [f"F + V - E = 2, so {f} + V - {e} = 2.", f"V = 2 - {f} + {e} = {v}."],
+            [
+                (
+                    "Euler's rule links faces (F), vertices (V) and edges (E) for "
+                    "solids with flat faces: F + V - E = 2."
+                ),
+                f"Put in what we know: {f} + V - {e} = 2.",
+                f"{f} - {e} = {f - e}, so V + ({f - e}) = 2.",
+                f"Add {e - f} to both sides: V = 2 + {e - f} = {v}.",
+            ],
             title="Euler's rule",
         )
 
@@ -501,7 +649,14 @@ def cubes_cuboids(rng: random.Random, level: float) -> Problem:
     return Problem(
         f"How many {part} does {a_name} have?",
         counts[part],
-        [reason, f"So it has {counts[part]} {part}."],
+        [
+            (
+                "Faces are flat surfaces, edges are where two faces meet, and "
+                "vertices are corners."
+            ),
+            reason,
+            f"So it has {counts[part]} {part}.",
+        ],
         title="Faces, edges and vertices",
     )
 
@@ -515,7 +670,17 @@ def volume_cuboid(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"What is the volume of a cube of side {s} cm, in cm³?",
             s**3,
-            [f"Volume = side × side × side = {s} × {s} × {s} = {s**3} cm³."],
+            [
+                (
+                    "Volume is the amount of space inside a solid. We measure it "
+                    "in cubes. 1 cm³ is a cube 1 cm on every side."
+                ),
+                (
+                    "All the sides of a cube are equal. Volume = side × side × "
+                    f"side = {s} × {s} × {s}."
+                ),
+                f"{s} × {s} = {s * s}, and {s * s} × {s} = {s**3} cm³.",
+            ],
             shown=f"{s**3} cm³",
             title="Volume of a cube",
         )
@@ -525,7 +690,16 @@ def volume_cuboid(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"A cuboid is {a} cm by {b} cm by {c} cm. What is its volume, in cm³?",
             a * b * c,
-            [f"Volume = length × width × height = {a} × {b} × {c} = {a * b * c} cm³."],
+            [
+                (
+                    f"Volume = length × width × height. Think of layers: the "
+                    f"bottom layer holds {a} × {b} = {a * b} small cubes."
+                ),
+                (
+                    f"There are {c} layers, so multiply by the height: {a * b} × "
+                    f"{c} = {a * b * c} cm³."
+                ),
+            ],
             shown=f"{a * b * c} cm³",
             title="Volume of a cuboid",
         )
@@ -537,8 +711,13 @@ def volume_cuboid(rng: random.Random, level: float) -> Problem:
             f"width is {b} cm. What is its height, in cm?",
             c,
             [
-                f"Base area = {a} × {b} = {a * b} cm².",
-                f"Height = volume ÷ base area = {a * b * c} ÷ {a * b} = {c} cm.",
+                (
+                    "Volume = length × width × height. First multiply the two "
+                    f"lengths we know: {a} × {b} = {a * b}. This is the area of "
+                    "the base."
+                ),
+                f"So {a * b} × height = {a * b * c}.",
+                (f"Divide to undo the ×: height = {a * b * c} ÷ {a * b} = {c} cm."),
             ],
             shown=f"{c} cm",
             title="A missing length",
@@ -552,11 +731,15 @@ def volume_cuboid(rng: random.Random, level: float) -> Problem:
             "does it hold when full?",
             litres,
             [
-                f"Volume = {a} × {b} × {c} = {commas(a * b * c)} cm³.",
                 (
-                    f"1 litre = 1,000 cm³, so {commas(a * b * c)} ÷ 1,000 = {litres} "
-                    "litres."
+                    f"Find the volume: length × width × height = {a} × {b} × {c} = "
+                    f"{commas(a * b * c)} cm³."
                 ),
+                (
+                    "1 litre is the same as 1,000 cm³ (a cube 10 cm on each side). "
+                    "So divide by 1,000 to change cm³ to litres."
+                ),
+                f"{commas(a * b * c)} ÷ 1,000 = {litres} litres.",
             ],
             shown=f"{litres} litres",
             title="Volume and capacity",
@@ -572,10 +755,15 @@ def volume_cuboid(rng: random.Random, level: float) -> Problem:
             count,
             [
                 (
-                    f"Along each edge: {a} ÷ {s} = {a // s}, {b} ÷ {s} = {b // s}, "
-                    f"{c} ÷ {s} = {c // s}."
+                    f"Find how many cubes fit along each edge of the box. Along "
+                    f"the length: {a} ÷ {s} = {a // s}. Along the width: {b} ÷ "
+                    f"{s} = {b // s}. Up the height: {c} ÷ {s} = {c // s}."
                 ),
-                f"Number of cubes: {a // s} × {b // s} × {c // s} = {count}.",
+                (
+                    f"One layer holds {a // s} × {b // s} = {(a // s) * (b // s)} "
+                    f"cubes, and there are {c // s} layers."
+                ),
+                f"Number of cubes: {(a // s) * (b // s)} × {c // s} = {count}.",
             ],
             title="Packing cubes",
         )
@@ -587,7 +775,14 @@ def volume_cuboid(rng: random.Random, level: float) -> Problem:
         f"A swimming pool is {a} m long and {b} m wide, and the water is "
         f"{dstr(depth)} m deep. What volume of water is in it, in m³?",
         dstr(volume),
-        [f"Volume = {a} × {b} × {dstr(depth)} = {dstr(volume)} m³."],
+        [
+            (
+                "The water is a cuboid shape: the pool's length and width, and "
+                "the water's depth as the height."
+            ),
+            f"Volume = length × width × depth = {a} × {b} × {dstr(depth)}.",
+            f"{a} × {b} = {a * b}, and {a * b} × {dstr(depth)} = {dstr(volume)} m³.",
+        ],
         shown=f"{dstr(volume)} m³",
         title="Volume in metres",
     )
