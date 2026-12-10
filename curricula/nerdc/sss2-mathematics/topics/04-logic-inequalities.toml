@@ -116,6 +116,15 @@ title = "Converse, inverse and contrapositive"
 body = """
 What is the converse of 'If it rains, then the match is cancelled.'?
 
+1. From 'if p then q': the converse swaps the parts, the inverse puts 'not' on both, and the contrapositive does both.
+2. For p ⇒ q: converse q ⇒ p, inverse ~p ⇒ ~q, contrapositive ~q ⇒ ~p.
+3. The converse is 'If the match is cancelled, then it rains.'
+
+Answer: If the match is cancelled, then it rains.
+"""
+regular = """
+What is the converse of 'If it rains, then the match is cancelled.'?
+
 1. For p ⇒ q: converse q ⇒ p, inverse ~p ⇒ ~q, contrapositive ~q ⇒ ~p.
 2. The converse is 'If the match is cancelled, then it rains.'
 
@@ -127,6 +136,15 @@ generated = true
 [[concepts.examples]]
 title = "Converse, inverse and contrapositive"
 body = """
+What is the inverse of 'If x = 12, then x² = 144.'?
+
+1. From 'if p then q': the converse swaps the parts, the inverse puts 'not' on both, and the contrapositive does both.
+2. For p ⇒ q: converse q ⇒ p, inverse ~p ⇒ ~q, contrapositive ~q ⇒ ~p.
+3. The inverse is 'If x ≠ 12, then x² ≠ 144.'
+
+Answer: If x ≠ 12, then x² ≠ 144.
+"""
+regular = """
 What is the inverse of 'If x = 12, then x² = 144.'?
 
 1. For p ⇒ q: converse q ⇒ p, inverse ~p ⇒ ~q, contrapositive ~q ⇒ ~p.
@@ -142,6 +160,15 @@ title = "Converse, inverse and contrapositive"
 body = """
 What is the contrapositive of 'If Tolu scores 86% or more, then Tolu gets a prize.'?
 
+1. From 'if p then q': the converse swaps the parts, the inverse puts 'not' on both, and the contrapositive does both.
+2. For p ⇒ q: converse q ⇒ p, inverse ~p ⇒ ~q, contrapositive ~q ⇒ ~p.
+3. The contrapositive is 'If Tolu does not get a prize, then Tolu scores less than 86%.'
+
+Answer: If Tolu does not get a prize, then Tolu scores less than 86%.
+"""
+regular = """
+What is the contrapositive of 'If Tolu scores 86% or more, then Tolu gets a prize.'?
+
 1. For p ⇒ q: converse q ⇒ p, inverse ~p ⇒ ~q, contrapositive ~q ⇒ ~p.
 2. The contrapositive is 'If Tolu does not get a prize, then Tolu scores less than 86%.'
 
@@ -153,6 +180,15 @@ generated = true
 [[concepts.examples]]
 title = "Converse, inverse and contrapositive"
 body = """
+What is the contrapositive of 'If n is a multiple of 4, then n is even.'?
+
+1. From 'if p then q': the converse swaps the parts, the inverse puts 'not' on both, and the contrapositive does both.
+2. For p ⇒ q: converse q ⇒ p, inverse ~p ⇒ ~q, contrapositive ~q ⇒ ~p.
+3. The contrapositive is 'If n is not even, then n is not a multiple of 4.'
+
+Answer: If n is not even, then n is not a multiple of 4.
+"""
+regular = """
 What is the contrapositive of 'If n is a multiple of 4, then n is even.'?
 
 1. For p ⇒ q: converse q ⇒ p, inverse ~p ⇒ ~q, contrapositive ~q ⇒ ~p.
@@ -168,6 +204,15 @@ title = "Valid arguments"
 body = """
 Premises: 'If n is a multiple of 6, then n is even.' 'n is even.' Conclusion: 'n is a multiple of 6.' This argument is valid.
 
+1. An argument is valid only if the conclusion MUST be true whenever the premises are true.
+2. Knowing q does not tell us p: q could be true for another reason.
+3. So the argument is not valid.
+
+Answer: False
+"""
+regular = """
+Premises: 'If n is a multiple of 6, then n is even.' 'n is even.' Conclusion: 'n is a multiple of 6.' This argument is valid.
+
 1. Knowing q does not tell us p: q could be true for another reason.
 2. So the argument is not valid.
 
@@ -179,6 +224,15 @@ generated = true
 [[concepts.examples]]
 title = "Valid arguments"
 body = """
+Premises: 'If Tolu scores 86% or more, then Tolu gets a prize.' 'Tolu gets a prize.' Conclusion: 'Tolu scores 86% or more.' This argument is valid.
+
+1. An argument is valid only if the conclusion MUST be true whenever the premises are true.
+2. Knowing q does not tell us p: q could be true for another reason.
+3. So the argument is not valid.
+
+Answer: False
+"""
+regular = """
 Premises: 'If Tolu scores 86% or more, then Tolu gets a prize.' 'Tolu gets a prize.' Conclusion: 'Tolu scores 86% or more.' This argument is valid.
 
 1. Knowing q does not tell us p: q could be true for another reason.
@@ -194,6 +248,15 @@ title = "Drawing a valid conclusion"
 body = """
 Premises: 'All pawpaws in the basket are ripe.' 'This fruit is a pawpaw from the basket.' Which conclusion is valid?
 
+1. Read the first premise as a rule about a group, then see whether the second premise puts this case in that group.
+2. The second premise puts this case inside the group in the first premise.
+3. So: This fruit is ripe.
+
+Answer: This fruit is ripe.
+"""
+regular = """
+Premises: 'All pawpaws in the basket are ripe.' 'This fruit is a pawpaw from the basket.' Which conclusion is valid?
+
 1. The second premise puts this case inside the group in the first premise.
 2. So: This fruit is ripe.
 
@@ -205,6 +268,15 @@ generated = true
 [[concepts.examples]]
 title = "Drawing a valid conclusion"
 body = """
+Premises: 'Every pupil in JSS3 wears a blue uniform.' 'Bisi is a pupil in JSS3.' Which conclusion is valid?
+
+1. Read the first premise as a rule about a group, then see whether the second premise puts this case in that group.
+2. The second premise puts this case inside the group in the first premise.
+3. So: Bisi wears a blue uniform.
+
+Answer: Bisi wears a blue uniform.
+"""
+regular = """
 Premises: 'Every pupil in JSS3 wears a blue uniform.' 'Bisi is a pupil in JSS3.' Which conclusion is valid?
 
 1. The second premise puts this case inside the group in the first premise.
@@ -435,6 +507,15 @@ title = "Solving an inequality"
 body = """
 Solve 10 + 4x ≥ -2.
 
+1. Solve it like an equation. Only if you multiply or divide by a negative number, turn the sign round.
+2. 4x ≥ -2 - 10 = -12.
+3. Divide by 4: x ≥ -3.
+
+Answer: x ≥ -3
+"""
+regular = """
+Solve 10 + 4x ≥ -2.
+
 1. 4x ≥ -2 - 10 = -12.
 2. Divide by 4: x ≥ -3.
 
@@ -446,6 +527,15 @@ generated = true
 [[concepts.examples]]
 title = "Solving an inequality"
 body = """
+Solve -8 - 5x < -18.
+
+1. Solve it like an equation. Only if you multiply or divide by a negative number, turn the sign round.
+2. -5x < -18 - (-8) = -10.
+3. Divide by -5, which reverses the sign: x > 2.
+
+Answer: x > 2
+"""
+regular = """
 Solve -8 - 5x < -18.
 
 1. -5x < -18 - (-8) = -10.
@@ -461,6 +551,15 @@ title = "Integer solutions"
 body = """
 What is the largest integer x for which 3x - 4 ≤ 2x - 2?
 
+1. Solve it like an equation: get the x terms on one side and the numbers on the other.
+2. Collect x terms on the left: 3x - 2x ≤ -2 - (-4), so x ≤ 2.
+3. The largest integer is 2.
+
+Answer: 2
+"""
+regular = """
+What is the largest integer x for which 3x - 4 ≤ 2x - 2?
+
 1. Collect x terms on the left: 3x - 2x ≤ -2 - (-4), so x ≤ 2.
 2. The largest integer is 2.
 
@@ -472,6 +571,16 @@ generated = true
 [[concepts.examples]]
 title = "Integer solutions"
 body = """
+What is the largest integer x for which 5x - 11 < 3x - 24?
+
+1. Solve it like an equation: get the x terms on one side and the numbers on the other.
+2. Collect x terms on the left: 5x - 3x < -24 - (-11), so 2x < -13.
+3. Divide by 2: x < -13/2.
+4. The largest integer is -7.
+
+Answer: -7
+"""
+regular = """
 What is the largest integer x for which 5x - 11 < 3x - 24?
 
 1. Collect x terms on the left: 5x - 3x < -24 - (-11), so 2x < -13.
@@ -488,6 +597,15 @@ title = "Counting integer solutions"
 body = """
 How many integers satisfy -8 < x + 4 < 4?
 
+1. Do the same thing to all three parts until x is alone in the middle, then count the whole numbers in between.
+2. Subtract 4 and divide by 1: -12 < x < 0.
+3. The integers are -11, -10, -9, -8, -7, -6, -5, -4, -3, -2, -1: there are 11.
+
+Answer: 11
+"""
+regular = """
+How many integers satisfy -8 < x + 4 < 4?
+
 1. Subtract 4 and divide by 1: -12 < x < 0.
 2. The integers are -11, -10, -9, -8, -7, -6, -5, -4, -3, -2, -1: there are 11.
 
@@ -499,6 +617,15 @@ generated = true
 [[concepts.examples]]
 title = "Counting integer solutions"
 body = """
+How many integers satisfy -6 ≤ 2x < 5?
+
+1. Do the same thing to all three parts until x is alone in the middle, then count the whole numbers in between.
+2. Divide by 2: -3 ≤ x < 5/2.
+3. The integers are -3, -2, -1, 0, 1, 2: there are 6.
+
+Answer: 6
+"""
+regular = """
 How many integers satisfy -6 ≤ 2x < 5?
 
 1. Divide by 2: -3 ≤ x < 5/2.
@@ -514,6 +641,15 @@ title = "Double inequalities"
 body = """
 Solve -3 ≤ (x + 1)/5 ≤ 2.
 
+1. A double inequality is two inequalities at once. Do the same thing to all three parts.
+2. Multiply through by 5: -15 ≤ x + 1 ≤ 10.
+3. Subtract 1: -16 ≤ x ≤ 9.
+
+Answer: -16 ≤ x ≤ 9
+"""
+regular = """
+Solve -3 ≤ (x + 1)/5 ≤ 2.
+
 1. Multiply through by 5: -15 ≤ x + 1 ≤ 10.
 2. Subtract 1: -16 ≤ x ≤ 9.
 
@@ -525,6 +661,15 @@ generated = true
 [[concepts.examples]]
 title = "Double inequalities"
 body = """
+Solve 1 < (x - 4)/3 < 2.
+
+1. A double inequality is two inequalities at once. Do the same thing to all three parts.
+2. Multiply through by 3: 3 < x - 4 < 6.
+3. Add 4: 7 < x < 10.
+
+Answer: 7 < x < 10
+"""
+regular = """
 Solve 1 < (x - 4)/3 < 2.
 
 1. Multiply through by 3: 3 < x - 4 < 6.
@@ -741,6 +886,15 @@ title = "Testing a point"
 body = """
 The point (2, -3) satisfies 4x - 2y > -3.
 
+1. Put the point's x and y into the left side, then see whether the inequality is true.
+2. 4 × 2 - 2 × (-3) = 14.
+3. 14 > -3 is true.
+
+Answer: True
+"""
+regular = """
+The point (2, -3) satisfies 4x - 2y > -3.
+
 1. 4 × 2 - 2 × (-3) = 14.
 2. 14 > -3 is true.
 
@@ -752,6 +906,15 @@ generated = true
 [[concepts.examples]]
 title = "Testing a point"
 body = """
+The point (1, 1) satisfies 3x + 2y ≥ 5.
+
+1. Put the point's x and y into the left side, then see whether the inequality is true.
+2. 3 × 1 + 2 × 1 = 5.
+3. 5 ≥ 5 is true.
+
+Answer: True
+"""
+regular = """
 The point (1, 1) satisfies 3x + 2y ≥ 5.
 
 1. 3 × 1 + 2 × 1 = 5.
@@ -767,6 +930,15 @@ title = "Boundary lines"
 body = """
 When showing y > x + 2, how should the boundary line y = x + 2 be drawn?
 
+1. The line is solid when points on it are included, and broken (dashed) when they are not.
+2. ≤ and ≥ include the line, so it is solid; < and > do not, so it is broken.
+3. Here the sign is >: broken (dashed).
+
+Answer: Broken (dashed)
+"""
+regular = """
+When showing y > x + 2, how should the boundary line y = x + 2 be drawn?
+
 1. ≤ and ≥ include the line, so it is solid; < and > do not, so it is broken.
 2. Here the sign is >: broken (dashed).
 
@@ -778,6 +950,15 @@ generated = true
 [[concepts.examples]]
 title = "Boundary lines"
 body = """
+When showing y > -2x + 6, how should the boundary line y = -2x + 6 be drawn?
+
+1. The line is solid when points on it are included, and broken (dashed) when they are not.
+2. ≤ and ≥ include the line, so it is solid; < and > do not, so it is broken.
+3. Here the sign is >: broken (dashed).
+
+Answer: Broken (dashed)
+"""
+regular = """
 When showing y > -2x + 6, how should the boundary line y = -2x + 6 be drawn?
 
 1. ≤ and ≥ include the line, so it is solid; < and > do not, so it is broken.
@@ -793,6 +974,15 @@ title = "Points in a region"
 body = """
 Which point lies in the region x ≥ 0, y ≥ 0, x + y ≤ 9?
 
+1. A point is in the region only if it makes EVERY inequality true. Test each one.
+2. (1, 7): both coordinates are at least 0, and 1 + 7 = 8 ≤ 9.
+3. It meets all three conditions, so it lies in the region; a point with a negative coordinate or a larger sum does not.
+
+Answer: (1, 7)
+"""
+regular = """
+Which point lies in the region x ≥ 0, y ≥ 0, x + y ≤ 9?
+
 1. (1, 7): both coordinates are at least 0, and 1 + 7 = 8 ≤ 9.
 2. It meets all three conditions, so it lies in the region; a point with a negative coordinate or a larger sum does not.
 
@@ -804,6 +994,15 @@ generated = true
 [[concepts.examples]]
 title = "Points in a region"
 body = """
+Which point lies in the region x ≥ 0, y ≥ 0, x + y ≤ 10?
+
+1. A point is in the region only if it makes EVERY inequality true. Test each one.
+2. (0, 3): both coordinates are at least 0, and 0 + 3 = 3 ≤ 10.
+3. It meets all three conditions, so it lies in the region; a point with a negative coordinate or a larger sum does not.
+
+Answer: (0, 3)
+"""
+regular = """
 Which point lies in the region x ≥ 0, y ≥ 0, x + y ≤ 10?
 
 1. (0, 3): both coordinates are at least 0, and 0 + 3 = 3 ≤ 10.
@@ -819,6 +1018,15 @@ title = "Describing a region"
 body = """
 A region lies below the solid line y = 4 and above the broken line y = x. Which pair of inequalities describes it?
 
+1. Each boundary line gives one inequality. Decide which side is wanted and whether the line is included.
+2. Below y = 4 means y ≤ 4 (solid line).
+3. Above y = x means y > x.
+
+Answer: y ≤ 4 and y > x
+"""
+regular = """
+A region lies below the solid line y = 4 and above the broken line y = x. Which pair of inequalities describes it?
+
 1. Below y = 4 means y ≤ 4 (solid line).
 2. Above y = x means y > x.
 
@@ -830,6 +1038,15 @@ generated = true
 [[concepts.examples]]
 title = "Describing a region"
 body = """
+A region lies below the broken line y = 1 and above the solid line y = x. Which pair of inequalities describes it?
+
+1. Each boundary line gives one inequality. Decide which side is wanted and whether the line is included.
+2. Below y = 1 means y < 1 (broken line).
+3. Above y = x means y ≥ x.
+
+Answer: y < 1 and y ≥ x
+"""
+regular = """
 A region lies below the broken line y = 1 and above the solid line y = x. Which pair of inequalities describes it?
 
 1. Below y = 1 means y < 1 (broken line).
@@ -1059,6 +1276,15 @@ title = "Forming inequalities"
 body = """
 A school bus can carry at most 76 pupils. There are x boys and y girls on it. Which inequality shows this?
 
+1. Turn the words into an inequality: give each amount its letter, then pick the right sign.
+2. 'At most' means ≤ and 'at least' means ≥.
+3. So: x + y ≤ 76.
+
+Answer: x + y ≤ 76
+"""
+regular = """
+A school bus can carry at most 76 pupils. There are x boys and y girls on it. Which inequality shows this?
+
 1. 'At most' means ≤ and 'at least' means ≥.
 2. So: x + y ≤ 76.
 
@@ -1072,6 +1298,15 @@ title = "Forming inequalities"
 body = """
 A trader has ₦2900 to spend on x pens at ₦100 each and y books at ₦300 each. Which inequality shows this?
 
+1. Turn the words into an inequality: give each amount its letter, then pick the right sign.
+2. 'At most' means ≤ and 'at least' means ≥.
+3. Cost: 100x + 300y ≤ 2900. Divide by 100: x + 3y ≤ 29.
+
+Answer: x + 3y ≤ 29
+"""
+regular = """
+A trader has ₦2900 to spend on x pens at ₦100 each and y books at ₦300 each. Which inequality shows this?
+
 1. 'At most' means ≤ and 'at least' means ≥.
 2. Cost: 100x + 300y ≤ 2900. Divide by 100: x + 3y ≤ 29.
 
@@ -1083,6 +1318,16 @@ generated = true
 [[concepts.examples]]
 title = "Maximum at a vertex"
 body = """
+The feasible region has vertices (0, 0), (6, 0), (5, 3) and (0, 8). What is the maximum value of x + 3y?
+
+1. The feasible region is where all the rules are true. The biggest value is always at a corner, so check every corner.
+2. The maximum of a linear expression over the region occurs at a vertex.
+3. Values: (0, 0) → 0, (6, 0) → 6, (5, 3) → 14, (0, 8) → 24.
+4. The maximum is 24, at (0, 8).
+
+Answer: 24
+"""
+regular = """
 The feasible region has vertices (0, 0), (6, 0), (5, 3) and (0, 8). What is the maximum value of x + 3y?
 
 1. The maximum of a linear expression over the region occurs at a vertex.
@@ -1099,6 +1344,16 @@ title = "Maximum at a vertex"
 body = """
 The feasible region has vertices (0, 0), (9, 0), (3, 5) and (0, 7). What is the maximum value of 9x + 2y?
 
+1. The feasible region is where all the rules are true. The biggest value is always at a corner, so check every corner.
+2. The maximum of a linear expression over the region occurs at a vertex.
+3. Values: (0, 0) → 0, (9, 0) → 81, (3, 5) → 37, (0, 7) → 14.
+4. The maximum is 81, at (9, 0).
+
+Answer: 81
+"""
+regular = """
+The feasible region has vertices (0, 0), (9, 0), (3, 5) and (0, 7). What is the maximum value of 9x + 2y?
+
 1. The maximum of a linear expression over the region occurs at a vertex.
 2. Values: (0, 0) → 0, (9, 0) → 81, (3, 5) → 37, (0, 7) → 14.
 3. The maximum is 81, at (9, 0).
@@ -1111,6 +1366,16 @@ generated = true
 [[concepts.examples]]
 title = "Minimum at a vertex"
 body = """
+The feasible region has vertices (4, 2), (7, 2) and (4, 6). What is the minimum value of C = 6x + 3y?
+
+1. The smallest value is always at a corner of the region, so work it out at every corner.
+2. Check C at each vertex.
+3. Values: (4, 2) → 30, (7, 2) → 48, (4, 6) → 42.
+4. The minimum is 30.
+
+Answer: 30
+"""
+regular = """
 The feasible region has vertices (4, 2), (7, 2) and (4, 6). What is the minimum value of C = 6x + 3y?
 
 1. Check C at each vertex.
@@ -1127,6 +1392,16 @@ title = "Minimum at a vertex"
 body = """
 The feasible region has vertices (2, 1), (6, 1) and (2, 5). What is the minimum value of C = 2x + 7y?
 
+1. The smallest value is always at a corner of the region, so work it out at every corner.
+2. Check C at each vertex.
+3. Values: (2, 1) → 11, (6, 1) → 19, (2, 5) → 39.
+4. The minimum is 11.
+
+Answer: 11
+"""
+regular = """
+The feasible region has vertices (2, 1), (6, 1) and (2, 5). What is the minimum value of C = 2x + 7y?
+
 1. Check C at each vertex.
 2. Values: (2, 1) → 11, (6, 1) → 19, (2, 5) → 39.
 3. The minimum is 11.
@@ -1141,6 +1416,16 @@ title = "Maximum profit"
 body = """
 A factory makes x chairs and y tables a day. The feasible region has vertices (0, 0), (9, 0), (6, 6) and (0, 6). Profit P = 90x + 70y naira. What is the maximum profit, in naira?
 
+1. The best profit is always at a corner of the region, so work out the profit at every corner.
+2. Work out P at each vertex.
+3. (0, 0) → 0, (9, 0) → 810, (6, 6) → 960, (0, 6) → 420.
+4. The maximum profit is ₦960.
+
+Answer: 960
+"""
+regular = """
+A factory makes x chairs and y tables a day. The feasible region has vertices (0, 0), (9, 0), (6, 6) and (0, 6). Profit P = 90x + 70y naira. What is the maximum profit, in naira?
+
 1. Work out P at each vertex.
 2. (0, 0) → 0, (9, 0) → 810, (6, 6) → 960, (0, 6) → 420.
 3. The maximum profit is ₦960.
@@ -1153,6 +1438,16 @@ generated = true
 [[concepts.examples]]
 title = "Maximum profit"
 body = """
+A factory makes x chairs and y tables a day. The feasible region has vertices (0, 0), (9, 0), (2, 6) and (0, 7). Profit P = 80x + 70y naira. What is the maximum profit, in naira?
+
+1. The best profit is always at a corner of the region, so work out the profit at every corner.
+2. Work out P at each vertex.
+3. (0, 0) → 0, (9, 0) → 720, (2, 6) → 580, (0, 7) → 490.
+4. The maximum profit is ₦720.
+
+Answer: 720
+"""
+regular = """
 A factory makes x chairs and y tables a day. The feasible region has vertices (0, 0), (9, 0), (2, 6) and (0, 7). Profit P = 80x + 70y naira. What is the maximum profit, in naira?
 
 1. Work out P at each vertex.

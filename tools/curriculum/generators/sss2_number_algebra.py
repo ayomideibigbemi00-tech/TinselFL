@@ -8,7 +8,7 @@ import random
 from dataclasses import replace
 from fractions import Fraction
 
-from ..qlib import Problem, build, commas, dec, dstr, frac, linear
+from ..qlib import Problem, build, commas, dec, dstr, frac, linear, simple
 
 BAR = "̄"
 LOGS = {
@@ -100,6 +100,9 @@ def logs_less_than_one(rng: random.Random, level: float) -> Problem:
             f"What is the characteristic of log {text}? Write it as a negative whole number, for example -2.",
             char,
             [
+                simple(
+                    "The characteristic is the power of 10 when the number is written as (a number from 1 to 10) × 10 to a power."
+                ),
                 f"{text} = {digits[0]}{'.' + digits[1:] if len(digits) > 1 else ''} ÷ {_n(10**-char)}, which is between 10^{char} and 10^{char + 1}.",
                 f"The characteristic is the power of ten: {char}.",
             ],
@@ -116,6 +119,9 @@ def logs_less_than_one(rng: random.Random, level: float) -> Problem:
             f"log {number} = {mantissa}. Which is log {text}?",
             _bar(log),
             [
+                simple(
+                    "The log of a small number = a negative whole number (the bar part) + the log of its digits (the decimal part)."
+                ),
                 f"{text} = {number} ÷ {_n(10**power)}.",
                 f"log {text} = -{power} + {mantissa} = {_bar(log)}.",
             ],
@@ -136,6 +142,9 @@ def logs_less_than_one(rng: random.Random, level: float) -> Problem:
                 f"Work out {_bar(a)} + {_bar(b)} in bar notation.",
                 _bar(total),
                 [
+                    simple(
+                        "The bar part is negative and the decimal part is positive. Add the decimal parts first, then the bar parts, with any carry."
+                    ),
                     f"Add the decimal parts: 0.{_bar(a)[-4:]} + 0.{_bar(b)[-4:]} = {dstr((a - (a.numerator // a.denominator)) + (b - (b.numerator // b.denominator)))}.",
                     f"Add the characteristics, including any carry: the total is {_bar(total)}.",
                 ],
@@ -151,6 +160,9 @@ def logs_less_than_one(rng: random.Random, level: float) -> Problem:
             f"Work out {_bar(a)} - {_bar(b)}.",
             _bar(total),
             [
+                simple(
+                    "The easiest way: change each bar number to an ordinary signed number, subtract, then change back."
+                ),
                 f"As signed numbers: {dstr(a)} - ({dstr(b)}) = {dstr(total)}.",
                 f"In bar notation: {_bar(total)}.",
             ],
@@ -168,6 +180,9 @@ def logs_less_than_one(rng: random.Random, level: float) -> Problem:
             f"Work out {_bar(value)} ÷ {n} in bar notation.",
             _bar(result),
             [
+                simple(
+                    "Change the bar number to an ordinary signed number, divide, then change back to bar form."
+                ),
                 f"As a signed number, {_bar(value)} = {dstr(value)}.",
                 f"{dstr(value)} ÷ {n} = {dstr(result)}, which is {_bar(result)}.",
             ],
@@ -182,6 +197,9 @@ def logs_less_than_one(rng: random.Random, level: float) -> Problem:
         f"log {number} = {mantissa}. Which number has logarithm {_bar(log)}?",
         dstr(value),
         [
+            simple(
+                "An antilog goes backwards: from the log to the number. The decimal part gives the digits; the bar part says where the point goes."
+            ),
             f"The decimal part {mantissa} gives the digits {number}.",
             f"The characteristic -{power} means × 10^-{power}: {dstr(value)}.",
         ],
@@ -228,6 +246,9 @@ def percentage_error(rng: random.Random, level: float) -> Problem:
                 f"A quantity is measured as {_n(value)} {unit} {what}. What is the greatest possible error, in {unit}?",
                 half,
                 [
+                    simple(
+                        "A measurement rounded to a unit could be wrong by up to half of that unit, either way."
+                    ),
                     "The greatest possible error is half the unit of measurement.",
                     f"{dstr(step)} ÷ 2 = {dstr(half)} {unit}.",
                 ],
@@ -238,6 +259,9 @@ def percentage_error(rng: random.Random, level: float) -> Problem:
             f"A quantity is given as {_n(value)} {unit} {what}. Which are its lower and upper limits?",
             f"{_n(low)} {unit} and {_n(high)} {unit}",
             [
+                simple(
+                    "The true value could be up to half a unit below or above the measurement. Those are the lower and upper limits."
+                ),
                 f"Half of {dstr(step)} is {dstr(half)}.",
                 f"Limits: {_n(value)} - {dstr(half)} = {_n(low)} and {_n(value)} + {dstr(half)} = {_n(high)}.",
             ],
@@ -263,6 +287,9 @@ def percentage_error(rng: random.Random, level: float) -> Problem:
             f"What is the percentage error{note}? Give the number only.",
             answer,
             [
+                simple(
+                    "Error = how far the measured value is from the true value. Percentage error = error ÷ true value × 100%."
+                ),
                 f"Error = |{measured} - {actual}| = {error} {'litre' if unit == 'litres' and error == 1 else unit}.",
                 f"Percentage error = {error} ÷ {actual} × 100 = {answer if exact else frac(pct) + ' ≈ ' + answer}%.",
             ],
@@ -280,6 +307,9 @@ def percentage_error(rng: random.Random, level: float) -> Problem:
         f"What is the percentage error{'' if exact else ' correct to 2 decimal places'}? Give the number only.",
         answer,
         [
+            simple(
+                "We do not know the true value, so use the greatest possible error and divide by the measured value."
+            ),
             f"Greatest possible error = {dstr(step)} ÷ 2 = {dstr(half)} {unit}.",
             f"Percentage error = {dstr(half)} ÷ {_n(value)} × 100 = {answer if exact else frac(pct) + ' ≈ ' + answer}%.",
         ],
@@ -306,6 +336,9 @@ def arithmetic_sequences(rng: random.Random, level: float) -> Problem:
             f"What is the {_th(n)} term of the AP {_ap(a, d)}?",
             a + (n - 1) * d,
             [
+                simple(
+                    "In an AP you add d each time. To reach the nth term you add d (n - 1) times: Tₙ = a + (n - 1)d."
+                ),
                 f"a = {a}, d = {d}.",
                 f"T{n} = a + ({n} - 1)d = {a} + {n - 1} × {_p(d)} = {a + (n - 1) * d}.",
             ],
@@ -318,7 +351,13 @@ def arithmetic_sequences(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"Which expression gives the nth term of {_ap(a, d, 4)}?",
             answer,
-            [f"a = {a}, d = {d}.", f"Tn = {a} + (n - 1) × {_p(d)} = {answer}."],
+            [
+                simple(
+                    "The nth term of an AP is a + (n - 1)d. Put in a and d, then tidy the expression."
+                ),
+                f"a = {a}, d = {d}.",
+                f"Tn = {a} + (n - 1) × {_p(d)} = {answer}.",
+            ],
             distractors=[
                 linear([(d, "n"), (a, "")]),
                 linear([(a, "n"), (d, "")]),
@@ -334,6 +373,9 @@ def arithmetic_sequences(rng: random.Random, level: float) -> Problem:
             f"Which term of the AP {_ap(a, d)} is {target}?",
             n,
             [
+                simple(
+                    "Set the nth term equal to the number and solve for n. n must be a positive whole number."
+                ),
                 f"{a} + (n - 1) × {_p(d)} = {target}.",
                 f"n - 1 = ({target} - {_p(a)}) ÷ {_p(d)} = {n - 1}, so n = {n}.",
             ],
@@ -347,6 +389,9 @@ def arithmetic_sequences(rng: random.Random, level: float) -> Problem:
         f"The {_th(p)} term of an AP is {tp} and the {_th(q)} term is {tq}. What is the {ask}?",
         a if ask == "first term" else d,
         [
+            simple(
+                "Write each term as a + (term number - 1)d. Subtracting one from the other gets rid of a and leaves d."
+            ),
             f"({q} - {p})d = {tq} - {_p(tp)}, so d = {tq - tp} ÷ {q - p} = {d}.",
             f"a = {tp} - {p - 1} × {_p(d)} = {a}."
             if ask == "first term"
@@ -369,6 +414,9 @@ def arithmetic_series(rng: random.Random, level: float) -> Problem:
             f"What is the sum of the first {n} terms of {_ap(a, d)}?",
             total,
             [
+                simple(
+                    "A series is the terms of a sequence added together. Use the sum formula for an AP."
+                ),
                 "Sn = n/2 × (2a + (n - 1)d).",
                 f"{n}/2 × (2 × {_p(a)} + {n - 1} × {_p(d)}) = {_n(total)}.",
             ],
@@ -384,6 +432,9 @@ def arithmetic_series(rng: random.Random, level: float) -> Problem:
                 f"What is the arithmetic mean of {x} and {y}?",
                 (x + y) // 2,
                 [
+                    simple(
+                        "The arithmetic mean of two numbers is the number exactly halfway between them."
+                    ),
                     "Arithmetic mean = (first + second) ÷ 2.",
                     f"({x} + {_p(y)}) ÷ 2 = {(x + y) // 2}.",
                 ],
@@ -394,6 +445,9 @@ def arithmetic_series(rng: random.Random, level: float) -> Problem:
             f"What is the sum of all the whole numbers from 1 to {top}?",
             top * (top + 1) // 2,
             [
+                simple(
+                    "1, 2, 3, ... is an AP. Pair the first and last terms: every pair adds to the same total."
+                ),
                 f"This is an AP with a = 1, d = 1 and n = {top}.",
                 f"S = {top}/2 × (1 + {top}) = {_n(top * (top + 1) // 2)}.",
             ],
@@ -428,6 +482,9 @@ def arithmetic_series(rng: random.Random, level: float) -> Problem:
             f"{word} inserted between {a} and {last}. What {'is it' if k == 1 else 'are they'}?",
             text,
             [
+                simple(
+                    "Inserting means fills the gap with equal steps, so the numbers make an AP."
+                ),
                 f"There are {k + 1} equal steps from {a} to {last}, so d = ({last} - {_p(a)}) ÷ {k + 1} = {d}.",
                 f"The means are {text}.",
             ],
@@ -448,6 +505,9 @@ def arithmetic_series(rng: random.Random, level: float) -> Problem:
         f"How many terms of the AP {_ap(a, d)} must be added to give a sum of {_n(total)}?",
         n,
         [
+            simple(
+                "Put a and d into the sum formula, then try values of n (or solve) until the sum is right."
+            ),
             f"n/2 × (2 × {a} + (n - 1) × {d}) = {total}.",
             f"Try n = {n}: {n}/2 × ({2 * a} + {(n - 1) * d}) = {_n(total)}. So n = {n} (the other root is negative).",
         ],
@@ -482,6 +542,9 @@ def geometric_sequences(rng: random.Random, level: float) -> Problem:
                 f"What is the common ratio of {_gp(a, ratio)}? Give a fraction or whole number.",
                 frac(ratio),
                 [
+                    simple(
+                        "In a GP you multiply by the same number each time. That number is the common ratio r."
+                    ),
                     "r = any term ÷ the term before it.",
                     f"{frac(a * ratio)} ÷ {frac(a)} = {frac(ratio)}.",
                 ],
@@ -494,6 +557,9 @@ def geometric_sequences(rng: random.Random, level: float) -> Problem:
             f"What is the {_th(n)} term of the GP {_gp(a, ratio)}?",
             frac(a * ratio ** (n - 1)),
             [
+                simple(
+                    "In a GP you multiply by r each time. To reach the nth term you multiply by r (n - 1) times: Tₙ = arⁿ⁻¹."
+                ),
                 f"a = {frac(a)}, r = {frac(ratio)}.",
                 f"T{n} = ar^{n - 1} = {frac(a)} × {_p(ratio)}^{n - 1} = {_n(a * ratio ** (n - 1))}.",
             ],
@@ -507,7 +573,11 @@ def geometric_sequences(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"What is the positive geometric mean of {x} and {y}?",
             g,
-            ["Geometric mean = √(first × second).", f"√({x} × {y}) = √{g * g} = {g}."],
+            [
+                simple("If a, m, b is a GP then m ÷ a = b ÷ m, so m² = ab."),
+                "Geometric mean = √(first × second).",
+                f"√({x} × {y}) = √{g * g} = {g}.",
+            ],
             title="Geometric mean",
         )
 
@@ -519,6 +589,9 @@ def geometric_sequences(rng: random.Random, level: float) -> Problem:
             f"Which term of the GP {_gp(Fraction(a), Fraction(ratio))} is {_n(target)}?",
             n,
             [
+                simple(
+                    "Set the nth term equal to the number. Divide by a, then find which power of r it is."
+                ),
                 f"{a} × {_p(ratio)}^(n - 1) = {target}, so {_p(ratio)}^(n - 1) = {target // a}.",
                 f"n - 1 = {n - 1}, so n = {n}.",
             ],
@@ -534,6 +607,9 @@ def geometric_sequences(rng: random.Random, level: float) -> Problem:
         f"The {_th(p)} term of a GP is {_n(tp)} and the {_th(q)} term is {_n(tq)}. What is the {ask}?",
         ratio if ask == "common ratio" else a,
         [
+            simple(
+                "Write each term as a × r to a power. Dividing one by the other gets rid of a and leaves a power of r."
+            ),
             f"r^{q - p} = {_n(tq)} ÷ {_p(tp)} = {ratio ** (q - p)}, so r = {ratio}.",
             f"a = {_n(tp)} ÷ {_p(ratio)}^{p - 1} = {a}."
             if ask == "first term"
@@ -555,6 +631,9 @@ def geometric_series(rng: random.Random, level: float) -> Problem:
             f"What is the sum of the first {n} terms of {_gp(Fraction(a), Fraction(ratio))}?",
             total,
             [
+                simple(
+                    "A geometric series is the terms of a GP added together. Use the sum formula."
+                ),
                 "Sn = a(rⁿ - 1)/(r - 1).",
                 f"{a}({ratio}^{n} - 1)/({ratio} - 1) = {a} × {ratio**n - 1} ÷ {ratio - 1} = {_n(total)}.",
             ],
@@ -579,6 +658,9 @@ def geometric_series(rng: random.Random, level: float) -> Problem:
             f"What is the sum to infinity of {_gp(a, ratio)}? Give a fraction or whole number.",
             frac(total),
             [
+                simple(
+                    "When r is between -1 and 1 the terms shrink, so the sum gets closer and closer to a/(1 - r)."
+                ),
                 f"a = {frac(a)}, r = {frac(ratio)}, and -1 < r < 1.",
                 f"S∞ = a/(1 - r) = {frac(a)} ÷ ({frac(1 - ratio)}) = {frac(total)}.",
             ],
@@ -593,6 +675,9 @@ def geometric_series(rng: random.Random, level: float) -> Problem:
             f"What is the sum to infinity of {_gp(a, ratio)}? Give a fraction or whole number.",
             frac(total),
             [
+                simple(
+                    "A negative r makes the signs swap, but the terms still shrink when r is between -1 and 1."
+                ),
                 f"r = {frac(ratio)}, which is between -1 and 1.",
                 f"S∞ = {frac(a)} ÷ (1 - ({frac(ratio)})) = {frac(a)} ÷ ({frac(1 - ratio)}) = {frac(total)}.",
             ],
@@ -608,6 +693,7 @@ def geometric_series(rng: random.Random, level: float) -> Problem:
             f"A GP has common ratio {frac(ratio)} and sum to infinity {total}. What is its first term? Give a fraction or whole number.",
             frac(a),
             [
+                simple("Rearrange the sum to infinity formula to make a the subject."),
                 "S∞ = a/(1 - r), so a = S∞(1 - r).",
                 f"a = {total} × {frac(1 - ratio)} = {frac(a)}.",
             ],
@@ -617,6 +703,7 @@ def geometric_series(rng: random.Random, level: float) -> Problem:
         f"A GP has first term {frac(a)} and sum to infinity {total}. What is its common ratio? Give a fraction.",
         frac(ratio),
         [
+            simple("Rearrange S∞ = a/(1 - r) to find r."),
             "1 - r = a/S∞.",
             f"1 - r = {frac(a)} ÷ {total} = {frac(1 - ratio)}, so r = {frac(ratio)}.",
         ],
@@ -636,6 +723,9 @@ def sequence_word_problems(rng: random.Random, level: float) -> Problem:
             f"There are {rows} rows. How many seats are there altogether?",
             total,
             [
+                simple(
+                    "The same number of seats is added each row, so the rows make an AP."
+                ),
                 f"AP with a = {first}, d = {extra}, n = {rows}.",
                 f"S = {rows}/2 × (2 × {first} + {rows - 1} × {extra}) = {_n(total)}.",
             ],
@@ -649,6 +739,9 @@ def sequence_word_problems(rng: random.Random, level: float) -> Problem:
             f"What does the worker earn in year {year}, in naira?",
             pay + (year - 1) * rise,
             [
+                simple(
+                    "The same amount is added every year, so the salaries make an AP."
+                ),
                 f"AP with a = {_n(pay)} and d = {_n(rise)}.",
                 f"T{year} = {_n(pay)} + {year - 1} × {_n(rise)} = ₦{_n(pay + (year - 1) * rise)}.",
             ],
@@ -663,6 +756,9 @@ def sequence_word_problems(rng: random.Random, level: float) -> Problem:
             f"How much does the worker earn altogether in the first {years} years, in naira?",
             total,
             [
+                simple(
+                    "A total over several years is a sum, so use the AP sum formula."
+                ),
                 f"Sum of an AP: {years}/2 × (2 × {_n(pay)} + {years - 1} × {_n(rise)}).",
                 f"= ₦{_n(total)}.",
             ],
@@ -678,6 +774,9 @@ def sequence_word_problems(rng: random.Random, level: float) -> Problem:
                 f"What height, in m, does it reach after bounce {bounce}?",
                 Fraction(height, 2**bounce),
                 [
+                    simple(
+                        "Each bounce is half the height of the last one, so the heights make a GP."
+                    ),
                     "GP with ratio 1/2.",
                     f"{height} × (1/2)^{bounce} = {dstr(Fraction(height, 2**bounce))} m.",
                 ],
@@ -694,6 +793,9 @@ def sequence_word_problems(rng: random.Random, level: float) -> Problem:
             f"A machine bought for ₦{_n(price)} loses {pct}% of its value each year. What is it worth after {years} years, in naira?",
             worth,
             [
+                simple(
+                    "Losing the same percentage each year means multiplying by the same number each year: a GP."
+                ),
                 f"Each year it keeps {100 - pct}% of its value: a GP with r = {dstr(Fraction(100 - pct, 100))}.",
                 f"{_n(price)} × {dstr(Fraction(100 - pct, 100))}^{years} = ₦{_n(worth)}.",
             ],
@@ -710,6 +812,9 @@ def sequence_word_problems(rng: random.Random, level: float) -> Problem:
         f"How much has the trader saved altogether after {months} months, in naira?",
         total,
         [
+            simple(
+                "Each month is the month before multiplied by the same number, so the savings make a GP."
+            ),
             f"GP with a = {_n(start)}, r = {growth}, n = {months}.",
             f"S = {_n(start)}({growth}^{months} - 1)/({growth} - 1) = ₦{_n(total)}.",
         ],
@@ -744,6 +849,9 @@ def simultaneous_linear_quadratic(rng: random.Random, level: float) -> Problem:
             f"Solve x + y = {s} and xy = {prod}.",
             _pts([(p, q), (q, p)]),
             [
+                simple(
+                    "Use the linear equation to write y in terms of x, then substitute into the other equation."
+                ),
                 f"y = {s} - x, so x({s} - x) = {prod}.",
                 f"{linear([(1, 'x²'), (-s, 'x'), (prod, '')])} = 0 gives x = {min(p, q)} or {max(p, q)}, and y = {s} - x.",
             ],
@@ -772,6 +880,9 @@ def simultaneous_linear_quadratic(rng: random.Random, level: float) -> Problem:
             f"Solve {line} and {curve}.",
             answer,
             [
+                simple(
+                    "Both equations say what y is, so set them equal and solve the quadratic."
+                ),
                 f"Set the right-hand sides equal: {linear([(1, 'x²'), (b - m, 'x'), (d - c, '')])} = 0.",
                 f"(x {'-' if r1 >= 0 else '+'} {abs(r1)})(x {'-' if r2 >= 0 else '+'} {abs(r2)}) = 0, so x = {r1} or {r2}.",
                 f"Substitute into the line: {answer}.",
@@ -792,6 +903,9 @@ def simultaneous_linear_quadratic(rng: random.Random, level: float) -> Problem:
             f"Solve {line} and {curve}. What is the {ask} value of x?",
             r2 if ask == "larger" else r1,
             [
+                simple(
+                    "Where the line meets the curve, both y-values are equal. Set them equal and solve."
+                ),
                 f"{linear([(1, 'x²'), (b - m, 'x'), (d - c, '')])} = 0.",
                 f"x = {r1} or x = {r2}; the {ask} is {r2 if ask == 'larger' else r1}.",
             ],
@@ -803,6 +917,9 @@ def simultaneous_linear_quadratic(rng: random.Random, level: float) -> Problem:
         f"Solve {line_text} and {curve}. What is the sum of the two x-values?",
         r1 + r2,
         [
+            simple(
+                "Make y the subject of the line, then substitute it into the curve."
+            ),
             f"y = {linear([(m, 'x'), (c, '')])}; substitute: {linear([(1, 'x²'), (b - m, 'x'), (d - c, '')])} = 0.",
             f"The roots are {r1} and {r2}, so the sum is {r1 + r2}.",
         ],
@@ -821,6 +938,9 @@ def simultaneous_graphs(rng: random.Random, level: float) -> Problem:
             f"How many times does the line y = {k} meet the curve y = x²?",
             count,
             [
+                simple(
+                    "The graphs cross where both equations are true. The number of solutions is the number of crossing points."
+                ),
                 f"Solve x² = {k}.",
                 "A positive number has two square roots, 0 has one, and a negative number has none."
                 + f" So {count}.",
@@ -837,6 +957,9 @@ def simultaneous_graphs(rng: random.Random, level: float) -> Problem:
             f"The graph of y = {curve} is drawn. Which line must be drawn to solve {linear([(1, 'x²'), (b, 'x'), (c - k, '')])} = 0?",
             f"y = {k}",
             [
+                simple(
+                    "Rearrange the equation so one side is exactly the drawn curve. The other side is the line to draw."
+                ),
                 f"{linear([(1, 'x²'), (b, 'x'), (c - k, '')])} = 0 means {curve} = {k}.",
                 f"So draw y = {k} and read the x-values where it meets the curve.",
             ],
@@ -858,6 +981,9 @@ def simultaneous_graphs(rng: random.Random, level: float) -> Problem:
         f"The graph of y = {curve} is drawn. Which line must be drawn to solve {linear([(1, 'x²'), (p, 'x'), (q, '')])} = 0?",
         answer,
         [
+            simple(
+                "Make one side exactly the drawn curve. Whatever is left on the other side is the line to draw."
+            ),
             f"Subtract: ({curve}) - ({linear([(1, 'x²'), (p, 'x'), (q, '')])}) = {linear([(m, 'x'), (cc, '')])}.",
             f"So {linear([(1, 'x²'), (p, 'x'), (q, '')])} = 0 is the same as {curve} = {linear([(m, 'x'), (cc, '')])}: draw {answer}.",
         ],
@@ -894,6 +1020,9 @@ def gradient_straight_line(rng: random.Random, level: float) -> Problem:
             f"What is the gradient of the line through ({x1}, {y1}) and ({x2}, {frac(Fraction(y2))})? Give a fraction or whole number.",
             frac(Fraction(m)),
             [
+                simple(
+                    "Gradient = change in y ÷ change in x. Take the points in the same order both times."
+                ),
                 "Gradient = (y₂ - y₁)/(x₂ - x₁).",
                 f"({frac(Fraction(y2))} - {_p(y1)}) ÷ ({x2} - {_p(x1)}) = {frac(Fraction(y2 - y1))} ÷ {_p(x2 - x1)} = {frac(Fraction(m))}.",
             ],
@@ -910,6 +1039,9 @@ def gradient_straight_line(rng: random.Random, level: float) -> Problem:
                 f"What is the gradient of the line {k}y = {linear([(a, 'x'), (c, '')])}? Give a fraction or whole number.",
                 frac(m),
                 [
+                    simple(
+                        "Make y the subject first. Then the number in front of x is the gradient."
+                    ),
                     f"Divide by {k}: y = ({linear([(a, 'x'), (c, '')])})/{k}.",
                     f"The gradient is the coefficient of x: {frac(m)}.",
                 ],
@@ -920,6 +1052,9 @@ def gradient_straight_line(rng: random.Random, level: float) -> Problem:
             f"A line is perpendicular to y = {linear([(m, 'x'), (c, '')])}. What is its gradient? Give a fraction or whole number.",
             frac(Fraction(-1, m)),
             [
+                simple(
+                    "Perpendicular lines meet at a right angle. Their gradients multiply to give -1."
+                ),
                 "Perpendicular gradients multiply to -1.",
                 f"m = -1 ÷ {_p(m)} = {frac(Fraction(-1, m))}.",
             ],
@@ -932,7 +1067,13 @@ def gradient_straight_line(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"Which is the equation of the line through (0, {c}) with gradient {m}?",
             answer,
-            [f"y = mx + c with m = {m} and c = {c} (the y-intercept).", f"{answer}."],
+            [
+                simple(
+                    "In y = mx + c, m is the gradient and c is where the line crosses the y-axis."
+                ),
+                f"y = mx + c with m = {m} and c = {c} (the y-intercept).",
+                f"{answer}.",
+            ],
             distractors=[
                 f"y = {linear([(c, 'x'), (m, '')])}" if c else f"y = {m}",
                 f"y = {linear([(-m, 'x'), (c, '')])}",
@@ -950,6 +1091,9 @@ def gradient_straight_line(rng: random.Random, level: float) -> Problem:
         f"Which is the equation of the line through ({x1}, {y1}) and ({x2}, {y2})?",
         answer,
         [
+            simple(
+                "First find the gradient from the two points, then use one point to find c."
+            ),
             f"m = ({y2} - {_p(y1)}) ÷ ({x2} - {_p(x1)}) = {m}.",
             f"c = {y1} - {_p(m)} × {_p(x1)} = {c}, so {answer}.",
         ],
@@ -984,6 +1128,9 @@ def gradient_of_curve(rng: random.Random, level: float) -> Problem:
             "What is the gradient of the curve at the point of contact? Give a fraction or whole number.",
             frac(Fraction(m)),
             [
+                simple(
+                    "A tangent just touches the curve at one point. Its gradient is the curve's gradient there."
+                ),
                 "The gradient of a curve at a point is the gradient of the tangent there.",
                 f"({frac(Fraction(y2))} - {_p(y1)}) ÷ ({x2} - {_p(x1)}) = {frac(Fraction(m))}.",
             ],
@@ -1001,6 +1148,9 @@ def gradient_of_curve(rng: random.Random, level: float) -> Problem:
             f"The curve {curve} is drawn. Is its gradient at x = {x} positive, negative or zero?",
             word,
             [
+                simple(
+                    "Going up from left to right means a positive gradient; going down means negative; at the turning point it is 0."
+                ),
                 f"The curve is a {'valley' if sign > 0 else 'hill'} with its turning point at x = 0.",
                 f"At x = {x} the curve is {'rising' if slope > 0 else 'falling'} from left to right, so the gradient is {word.lower()}.",
             ],
@@ -1022,8 +1172,9 @@ def gradient_of_curve(rng: random.Random, level: float) -> Problem:
             f"What is the speed at t = {t}, in m/s?",
             Fraction(speed),
             [
+                simple("On a distance-time graph, the gradient tells you the speed."),
                 "Speed is the gradient of a distance-time graph.",
-                f"({frac(Fraction(d2))} - {d1}) ÷ ({t2} - {t1}) = {dstr(Fraction(speed))} m/s.",
+                f"({frac(Fraction(d2))} - {_p(d1)}) ÷ ({t2} - {_p(t1)}) = {dstr(Fraction(speed))} m/s.",
             ],
             title="Speed from a tangent",
         )
@@ -1032,8 +1183,11 @@ def gradient_of_curve(rng: random.Random, level: float) -> Problem:
         f"What is the acceleration at t = {t}, in m/s²?",
         Fraction(speed),
         [
+            simple(
+                "On a velocity-time graph, the gradient tells you the acceleration."
+            ),
             "Acceleration is the gradient of a velocity-time graph.",
-            f"({frac(Fraction(d2))} - {d1}) ÷ ({t2} - {t1}) = {dstr(Fraction(speed))} m/s².",
+            f"({frac(Fraction(d2))} - {_p(d1)}) ÷ ({t2} - {_p(t1)}) = {dstr(Fraction(speed))} m/s².",
         ],
         title="Acceleration from a tangent",
     )

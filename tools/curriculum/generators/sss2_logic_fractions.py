@@ -7,7 +7,7 @@ import math
 import random
 from fractions import Fraction
 
-from ..qlib import Problem, build, frac, linear
+from ..qlib import Problem, build, frac, linear, simple
 
 
 def _wrap(maker, title):
@@ -138,6 +138,9 @@ def logical_arguments(rng: random.Random, level: float) -> Problem:
             f"What is the {ask} of '{original}'?",
             forms[ask],
             [
+                simple(
+                    "From 'if p then q': the converse swaps the parts, the inverse puts 'not' on both, and the contrapositive does both."
+                ),
                 "For p ⇒ q: converse q ⇒ p, inverse ~p ⇒ ~q, contrapositive ~q ⇒ ~p.",
                 f"The {ask} is '{forms[ask]}'",
             ],
@@ -181,7 +184,13 @@ def logical_arguments(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"Premises: '{original}' '{premise}' Conclusion: '{conclusion}' This argument is valid.",
             None,
-            [why, "So the argument is " + ("valid." if valid else "not valid.")],
+            [
+                simple(
+                    "An argument is valid only if the conclusion MUST be true whenever the premises are true."
+                ),
+                why,
+                "So the argument is " + ("valid." if valid else "not valid."),
+            ],
             truth=valid,
             title="Valid arguments",
         )
@@ -214,6 +223,9 @@ def logical_arguments(rng: random.Random, level: float) -> Problem:
         f"Premises: '{first}' '{second}' Which conclusion is valid?",
         conclusion,
         [
+            simple(
+                "Read the first premise as a rule about a group, then see whether the second premise puts this case in that group."
+            ),
             "The second premise puts this case inside the group in the first premise.",
             f"So: {conclusion}",
         ],
@@ -248,6 +260,9 @@ def combined_inequalities(rng: random.Random, level: float) -> Problem:
             f"Solve {linear([(b, ''), (a, 'x')]) if b else linear([(a, 'x')])} {sign} {c}.",
             answer,
             [
+                simple(
+                    "Solve it like an equation. Only if you multiply or divide by a negative number, turn the sign round."
+                ),
                 f"{linear([(a, 'x')])} {sign} {c} - {_p(b)} = {c - b}."
                 if b
                 else f"{linear([(a, 'x')])} {sign} {c}.",
@@ -287,8 +302,11 @@ def combined_inequalities(rng: random.Random, level: float) -> Problem:
             f"What is the {ask} integer x for which {left} {sign} {right}?",
             value,
             [
+                simple(
+                    "Solve it like an equation: get the x terms on one side and the numbers on the other."
+                ),
                 (
-                    f"Collect x terms on the left: {a}x - {c}x {sign} {int(d)} - {_p(b)}, "
+                    f"Collect x terms on the left: {linear([(a, 'x')])} - {_p(linear([(c, 'x')])) if c < 0 else linear([(c, 'x')])} {sign} {int(d)} - {_p(b)}, "
                     f"so {linear([(a - c, 'x')])} {sign} {int(d) - b}."
                 ),
             ]
@@ -323,6 +341,9 @@ def combined_inequalities(rng: random.Random, level: float) -> Problem:
             f"How many integers satisfy {lo} {low_sign} {middle} {high_sign} {hi}?",
             len(ints),
             [
+                simple(
+                    "Do the same thing to all three parts until x is alone in the middle, then count the whole numbers in between."
+                ),
                 f"Subtract {b} and divide by {a}: {frac(left_x)} {low_sign} x {high_sign} {frac(right_x)}."
                 if b
                 else f"Divide by {a}: {frac(left_x)} {low_sign} x {high_sign} {frac(right_x)}.",
@@ -339,6 +360,9 @@ def combined_inequalities(rng: random.Random, level: float) -> Problem:
         f"Solve {lo} {low_sign} (x {'-' if shift >= 0 else '+'} {abs(shift)})/{k} {high_sign} {hi}.",
         answer,
         [
+            simple(
+                "A double inequality is two inequalities at once. Do the same thing to all three parts."
+            ),
             f"Multiply through by {k}: {k * lo} {low_sign} x {'-' if shift >= 0 else '+'} {abs(shift)} {high_sign} {k * hi}.",
             f"{'Add' if shift >= 0 else 'Subtract'} {abs(shift)}: {answer}.",
         ],
@@ -365,6 +389,9 @@ def inequalities_two_variables(rng: random.Random, level: float) -> Problem:
             f"The point ({x}, {y}) satisfies {linear([(a, 'x'), (b, 'y')])} {sign} {c}.",
             None,
             [
+                simple(
+                    "Put the point's x and y into the left side, then see whether the inequality is true."
+                ),
                 f"{a} × {_p(x)} {'+' if b > 0 else '-'} {abs(b)} × {_p(y)} = {value}.",
                 f"{value} {sign} {c} is {'true' if truth else 'false'}.",
             ],
@@ -381,6 +408,9 @@ def inequalities_two_variables(rng: random.Random, level: float) -> Problem:
             f"When showing y {sign} {line}, how should the boundary line y = {line} be drawn?",
             answer,
             [
+                simple(
+                    "The line is solid when points on it are included, and broken (dashed) when they are not."
+                ),
                 "≤ and ≥ include the line, so it is solid; < and > do not, so it is broken.",
                 f"Here the sign is {sign}: {answer.lower()}.",
             ],
@@ -402,6 +432,9 @@ def inequalities_two_variables(rng: random.Random, level: float) -> Problem:
             f"Which point lies in the region x ≥ 0, y ≥ 0, x + y ≤ {total}?",
             f"({good[0]}, {good[1]})",
             [
+                simple(
+                    "A point is in the region only if it makes EVERY inequality true. Test each one."
+                ),
                 f"({good[0]}, {good[1]}): both coordinates are at least 0, and {good[0]} + {good[1]} = {sum(good)} ≤ {total}.",
                 "It meets all three conditions, so it lies in the region; a point with a negative coordinate or a larger sum does not.",
             ],
@@ -421,6 +454,9 @@ def inequalities_two_variables(rng: random.Random, level: float) -> Problem:
         f"{'broken' if upper_solid else 'solid'} line y = {line}. Which pair of inequalities describes it?",
         answer,
         [
+            simple(
+                "Each boundary line gives one inequality. Decide which side is wanted and whether the line is included."
+            ),
             f"Below y = {k} means y {'≤' if upper_solid else '<'} {k} ({'solid' if upper_solid else 'broken'} line).",
             f"Above y = {line} means y {lower} {line}.",
         ],
@@ -461,7 +497,12 @@ def linear_programming(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"{thing.format(cap=cap)} Which inequality shows this?",
             a.format(cap=cap),
-            ["'At most' means ≤ and 'at least' means ≥."]
+            [
+                simple(
+                    "Turn the words into an inequality: give each amount its letter, then pick the right sign."
+                ),
+                "'At most' means ≤ and 'at least' means ≥.",
+            ]
             + (
                 [f"Cost: 100x + 300y ≤ {cap}00. Divide by 100: {a.format(cap=cap)}."]
                 if "₦" in thing
@@ -487,6 +528,9 @@ def linear_programming(rng: random.Random, level: float) -> Problem:
             f"What is the maximum value of {linear([(p, 'x'), (q, 'y')])}?",
             best,
             [
+                simple(
+                    "The feasible region is where all the rules are true. The biggest value is always at a corner, so check every corner."
+                ),
                 "The maximum of a linear expression over the region occurs at a vertex.",
                 "Values: "
                 + ", ".join(
@@ -510,6 +554,9 @@ def linear_programming(rng: random.Random, level: float) -> Problem:
             f"What is the minimum value of C = {linear([(p, 'x'), (q, 'y')])}?",
             best,
             [
+                simple(
+                    "The smallest value is always at a corner of the region, so work it out at every corner."
+                ),
                 "Check C at each vertex.",
                 "Values: "
                 + ", ".join(
@@ -530,6 +577,9 @@ def linear_programming(rng: random.Random, level: float) -> Problem:
         f"Profit P = {p}x + {q}y naira. What is the maximum profit, in naira?",
         best,
         [
+            simple(
+                "The best profit is always at a corner of the region, so work out the profit at every corner."
+            ),
             "Work out P at each vertex.",
             ", ".join(
                 f"({x}, {y}) → {v}" for (x, y), v in zip(corners, values, strict=True)
@@ -562,6 +612,9 @@ def algebraic_fraction_operations(rng: random.Random, level: float) -> Problem:
             f"Simplify ({top})/({bottom}).",
             answer,
             [
+                simple(
+                    "Factorise the top and the bottom first. Then cancel any bracket that is on both."
+                ),
                 f"Factorise: (({_f(a)})({_f(b)}))/(({_f(a)})({_f(c)})).",
                 f"Cancel ({_f(a)}): {answer}.",
             ],
@@ -593,6 +646,9 @@ def algebraic_fraction_operations(rng: random.Random, level: float) -> Problem:
             f"Simplify ({top})/({bottom}).",
             answer,
             [
+                simple(
+                    "a² - b² = (a - b)(a + b). Use it to factorise, then cancel the common bracket."
+                ),
                 f"Numerator: {first}. Denominator: ({_f(a)})({_f(-a)}).",
                 f"Cancel ({_f(a)}): {answer}.",
             ],
@@ -612,6 +668,9 @@ def algebraic_fraction_operations(rng: random.Random, level: float) -> Problem:
             f"Simplify {p}/({_f(a)}) {op} {q}/({_f(b)}).",
             answer,
             [
+                simple(
+                    "To add or take away fractions, first give them the same bottom (denominator)."
+                ),
                 f"Common denominator ({_f(a)})({_f(b)}) = {bottom}.",
                 f"Numerator: {p}({_f(b)}) {op} {q}({_f(a)}) = {top}.",
             ],
@@ -631,6 +690,9 @@ def algebraic_fraction_operations(rng: random.Random, level: float) -> Problem:
         f"Simplify ({linear([(k, 'x'), (k * b, '')])})/({_quad(0, -a * a)}) ÷ ({_f(b)})/({_f(a)}).",
         answer,
         [
+            simple(
+                "Dividing by a fraction is the same as multiplying by it turned upside down."
+            ),
             f"Turn the division into multiplication by ({_f(a)})/({_f(b)}).",
             f"{k}({_f(b)})/(({_f(a)})({_f(-a)})) × ({_f(a)})/({_f(b)}) = {answer}.",
         ],
@@ -654,6 +716,9 @@ def algebraic_fraction_equations(rng: random.Random, level: float) -> Problem:
                 f"For which values of x is ({_f(b)})/({_quad(0, -k * k)}) undefined?",
                 answer,
                 [
+                    simple(
+                        "You cannot divide by 0, so a fraction has no value when its bottom is 0."
+                    ),
                     f"A fraction is undefined when its denominator is 0: x² - {k * k} = 0.",
                     f"x² = {k * k}, so {answer}.",
                 ],
@@ -664,7 +729,13 @@ def algebraic_fraction_equations(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"For which values of x is 5/({_quad(a + b, a * b)}) undefined?",
             answer,
-            [f"Set the denominator to 0: ({_f(a)})({_f(b)}) = 0.", f"So {answer}."],
+            [
+                simple(
+                    "You cannot divide by 0, so a fraction has no value when its bottom is 0."
+                ),
+                f"Set the denominator to 0: ({_f(a)})({_f(b)}) = 0.",
+                f"So {answer}.",
+            ],
             distractors=[
                 f"x = {min(a, b)} or x = {max(a, b)}",
                 f"x = {a * b}",
@@ -686,6 +757,9 @@ def algebraic_fraction_equations(rng: random.Random, level: float) -> Problem:
             f"Find the value of ({_quad(0, a)})/({_f(b)}) when x = {x}. Give a fraction or whole number.",
             frac(value),
             [
+                simple(
+                    "Put the number in place of x, using brackets, in the top and in the bottom. Then divide."
+                ),
                 f"Numerator: {_p(x)}² {'+' if a >= 0 else '-'} {abs(a)} = {x * x + a}. Denominator: {x} {'+' if b >= 0 else '-'} {abs(b)} = {x + b}.",
                 f"{x * x + a} ÷ {_p(x + b)} = {frac(value)}.",
             ],
@@ -704,6 +778,9 @@ def algebraic_fraction_equations(rng: random.Random, level: float) -> Problem:
             f"Solve {p}/({_f(a)}) = {q}/({_f(b)}).",
             x,
             [
+                simple(
+                    "When one fraction equals another, cross-multiply to clear the fractions, then solve."
+                ),
                 f"Cross-multiply: {p}({_f(b)}) = {q}({_f(a)}).",
                 f"{linear([(p, 'x'), (p * b, '')])} = {linear([(q, 'x'), (q * a, '')])}, so "
                 + (
@@ -725,6 +802,9 @@ def algebraic_fraction_equations(rng: random.Random, level: float) -> Problem:
         f"Solve x/{m} + y/{n} = {frac(s)} and x/{m} - y/{n} = {frac(d)}. What is {ask}?",
         x if ask == "x" else y,
         [
+            simple(
+                "The fractions match, so adding (or subtracting) the equations gets rid of one letter."
+            ),
             f"Add the equations: 2x/{m} = {frac(s + d)}, so x = {x}."
             if ask == "x"
             else f"Subtract the equations: 2y/{n} = {frac(s - d)}, so y = {y}.",
@@ -761,6 +841,9 @@ def surds_simplify(rng: random.Random, level: float) -> Problem:
             f"Write √{n} in its simplest form.",
             answer,
             [
+                simple(
+                    "Find the biggest perfect square (4, 9, 16, 25, ...) that divides the number, and take its root out."
+                ),
                 f"{n} = {k * k} × {m}, and {k * k} is a perfect square.",
                 f"√{n} = √{k * k} × √{m} = {answer}.",
             ],
@@ -798,6 +881,9 @@ def surds_simplify(rng: random.Random, level: float) -> Problem:
         f"Simplify {expression}.",
         answer,
         [
+            simple(
+                "You can only add or take away like surds (the same number under the root). Simplify each one first."
+            ),
             "Write each term as a multiple of √" + f"{m}: " + "; ".join(notes) + ".",
             f"Collect like surds: {answer}.",
         ],
@@ -821,6 +907,7 @@ def surds_rationalise(rng: random.Random, level: float) -> Problem:
             f"What is √{x} × √{y}?",
             product,
             [
+                simple("√a × √b = √(a × b). Multiply the numbers under the roots."),
                 f"√{x} × √{y} = √{x * y}.",
                 f"{x * y} = {product}², so √{x * y} = {product}.",
             ],
@@ -833,7 +920,13 @@ def surds_rationalise(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"Rationalise {k}/√{m}.",
             answer,
-            [f"Multiply top and bottom by √{m}: {k}√{m}/{m}.", f"= {answer}."],
+            [
+                simple(
+                    "To get the root out of the bottom, multiply the top and the bottom by that root."
+                ),
+                f"Multiply top and bottom by √{m}: {k}√{m}/{m}.",
+                f"= {answer}.",
+            ],
             distractors=[
                 _surd(k, m),
                 f"√{m}/{k // m}" if k // m > 1 else f"√{m}/{m}",
@@ -848,7 +941,13 @@ def surds_rationalise(rng: random.Random, level: float) -> Problem:
             return Problem(
                 f"What is (√{m} + {a})(√{m} - {a})?",
                 m - a * a,
-                ["(p + q)(p - q) = p² - q².", f"{m} - {a * a} = {m - a * a}."],
+                [
+                    simple(
+                        "(p + q)(p - q) = p² - q². The middle terms cancel, so the surd disappears."
+                    ),
+                    "(p + q)(p - q) = p² - q².",
+                    f"{m} - {a * a} = {m - a * a}.",
+                ],
                 title="Conjugate pairs",
             )
         b = r(1, 4)
@@ -856,6 +955,9 @@ def surds_rationalise(rng: random.Random, level: float) -> Problem:
             f"What is ({_surd(b, m)} + {a})({_surd(b, m)} - {a})?",
             b * b * m - a * a,
             [
+                simple(
+                    "(p + q)(p - q) = p² - q². The middle terms cancel, so the surd disappears."
+                ),
                 "(p + q)(p - q) = p² - q².",
                 f"({_surd(b, m)})² - {a}² = {b * b * m} - {a * a} = {b * b * m - a * a}.",
             ],
@@ -869,6 +971,9 @@ def surds_rationalise(rng: random.Random, level: float) -> Problem:
             f"Expand ({a} + √{m})².",
             answer,
             [
+                simple(
+                    "Square the bracket like (a + b)² = a² + 2ab + b², remembering √m × √m = m."
+                ),
                 f"({a} + √{m})² = {a}² + 2 × {a} × √{m} + (√{m})².",
                 f"= {a * a} + {_surd(2 * a, m)} + {m} = {answer}.",
             ],
@@ -902,6 +1007,9 @@ def surds_rationalise(rng: random.Random, level: float) -> Problem:
         f"Rationalise 1/({a} {sign} √{mm}).",
         answer,
         [
+            simple(
+                "Multiply the top and the bottom by the conjugate (the same two numbers with the opposite sign in the middle)."
+            ),
             f"Multiply top and bottom by the conjugate {a} {conj} √{mm}.",
             f"Denominator: {a}² - {mm} = {diff}. So the result is {answer}.",
         ],

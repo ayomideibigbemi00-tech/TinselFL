@@ -6,7 +6,7 @@ from __future__ import annotations
 import random
 from fractions import Fraction
 
-from ..qlib import Problem, dstr, frac
+from ..qlib import Problem, dstr, frac, simple
 from .sss2_geometry_trig import _root, _tidy, _val, _wrap
 
 
@@ -57,7 +57,13 @@ def grouped_mean(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"For a grouped distribution, Σfx = {total} and Σf = {n}. What is the mean?{note}",
             answer,
-            ["Mean = Σfx ÷ Σf.", f"Mean = {total} ÷ {n} = {work}."],
+            [
+                simple(
+                    "Σfx is the total of all the values, and Σf is how many values there are. The mean is the total shared equally."
+                ),
+                "Mean = Σfx ÷ Σf.",
+                f"Mean = {total} ÷ {n} = {work}.",
+            ],
             title="Mean from the totals",
         )
 
@@ -73,6 +79,9 @@ def grouped_mean(rng: random.Random, level: float) -> Problem:
             f"Class marks {_list(marks)} have frequencies {_list(freqs)}. What is the mean?{note}",
             answer,
             [
+                simple(
+                    "Use each class mark (the middle of the class) to stand for every value in that class."
+                ),
                 f"Σfx = {' + '.join(f'{m} × {f}' for m, f in zip(marks, freqs, strict=True))} = {sum(fx)}; Σf = {sum(freqs)}.",
                 f"Mean = {sum(fx)} ÷ {sum(freqs)} = {work}.",
             ],
@@ -91,6 +100,9 @@ def grouped_mean(rng: random.Random, level: float) -> Problem:
             f"Using an assumed mean A = {a}, a grouped distribution has Σfd = {sfd} and Σf = {n}, where d = x - A. What is the mean?{note}",
             answer,
             [
+                simple(
+                    "The assumed mean A is a guess near the middle. Σfd ÷ Σf corrects the guess."
+                ),
                 "Mean = A + Σfd ÷ Σf.",
                 f"Mean = {a} + ({sfd}) ÷ {n} = {a} + ({dstr(Fraction(sfd, n)) if Fraction(sfd, n) * 10000 % 1 == 0 else frac(Fraction(sfd, n))}) = {work}.",
             ],
@@ -107,6 +119,9 @@ def grouped_mean(rng: random.Random, level: float) -> Problem:
         f"Classes {_list(_cls(c) for c in classes)} have frequencies {_list(freqs)}. What is the mean?{note}",
         answer,
         [
+            simple(
+                "The class mark is the middle of the class. Multiply each one by its frequency, add, and divide by the total frequency."
+            ),
             f"Class marks: {_list(dstr(m) for m in marks)}.",
             f"Σfx = {dstr(sum(fx))} and Σf = {sum(freqs)}.",
             f"Mean = {dstr(sum(fx))} ÷ {sum(freqs)} = {work}.",
@@ -144,6 +159,7 @@ def grouped_median_mode(rng: random.Random, level: float) -> Problem:
                 f"Classes {_list(_cls(c) for c in classes)} have frequencies {_list(freqs)}. Which is the modal class?",
                 _cls(mode),
                 [
+                    simple("The modal class is the class with the most values in it."),
                     "The modal class has the highest frequency.",
                     f"The highest frequency is {max(freqs)}, for {_cls(mode)}.",
                 ],
@@ -160,6 +176,9 @@ def grouped_median_mode(rng: random.Random, level: float) -> Problem:
             f"Classes {_list(_cls(c) for c in classes)} have frequencies {_list(freqs)}. Which class contains the median?",
             _cls(classes[idx]),
             [
+                simple(
+                    "The median is the middle value. Keep a running total of the frequencies until you pass the middle."
+                ),
                 f"N = {n}, so the median is about the {_ordinal(n // 2)} value.",
                 f"Cumulative frequencies: {_list(cumulative)}. The {_ordinal(n // 2)} value is in {_cls(classes[idx])}.",
             ],
@@ -181,6 +200,9 @@ def grouped_median_mode(rng: random.Random, level: float) -> Problem:
             f"Find the mode.{note}",
             answer,
             [
+                simple(
+                    "L is the lower class boundary of the modal class. d₁ and d₂ compare its frequency with the classes either side."
+                ),
                 f"Mode = L + (d₁ ÷ (d₁ + d₂)) × c, with L = {dstr(lower)}, c = {width}.",
                 f"d₁ = {fm} - {before} = {d1}, d₂ = {fm} - {after} = {d2}.",
                 f"Mode = {dstr(lower)} + ({d1} ÷ {d1 + d2}) × {width} = {work}.",
@@ -198,6 +220,9 @@ def grouped_median_mode(rng: random.Random, level: float) -> Problem:
         f"Find the median.{note}",
         answer,
         [
+            simple(
+                "L is the lower class boundary of the median class, F is the total before it, f is its frequency and c is the class width."
+            ),
             f"Median = L + ((N/2 - F) ÷ f) × c, with L = {dstr(lower)}, c = {width}.",
             f"Median = {dstr(lower)} + (({n // 2} - {before}) ÷ {f}) × {width} = {work}.",
         ],
@@ -224,6 +249,9 @@ def cumulative_frequency(rng: random.Random, level: float) -> Problem:
             f"Frequencies are {_list(freqs)}. What is the cumulative frequency of class number {i + 1}?",
             cumulative[i],
             [
+                simple(
+                    "Start with the first frequency, then keep adding the next one."
+                ),
                 "Cumulative frequency is the running total.",
                 f"{' + '.join(map(str, freqs[: i + 1]))} = {cumulative[i]}.",
             ],
@@ -235,6 +263,9 @@ def cumulative_frequency(rng: random.Random, level: float) -> Problem:
             f"Cumulative frequencies are {_list(cumulative)} for classes {_list(_cls(c) for c in classes)}. How many values are in the class {_cls(classes[i])}?",
             freqs[i],
             [
+                simple(
+                    "Cumulative frequency is a running total, so taking away the one before gives back each frequency."
+                ),
                 "Each frequency is a cumulative frequency minus the one before it.",
                 f"{cumulative[i]} - {cumulative[i - 1]} = {freqs[i]}.",
             ],
@@ -247,6 +278,9 @@ def cumulative_frequency(rng: random.Random, level: float) -> Problem:
             f"Cumulative frequencies are {_list(cumulative)} for classes {_list(_cls(c) for c in classes)}. How many values are less than {dstr(boundary)}?",
             cumulative[i],
             [
+                simple(
+                    "The cumulative frequency up to a class tells you how many values are below its upper boundary."
+                ),
                 f"{dstr(boundary)} is the upper class boundary of {_cls(classes[i])}.",
                 f"The cumulative frequency there is {cumulative[i]}.",
             ],
@@ -259,6 +293,7 @@ def cumulative_frequency(rng: random.Random, level: float) -> Problem:
         f"Cumulative frequencies are {_list(cumulative)} for classes {_list(_cls(c) for c in classes)}. How many values are greater than {dstr(edge)}?",
         above,
         [
+            simple("Values above = total - values below."),
             f"Values below {dstr(edge)}: the cumulative frequency of {_cls(classes[i - 1])}, which is {cumulative[i - 1]}.",
             f"Values above: {cumulative[-1]} - {cumulative[i - 1]} = {above}.",
         ],
@@ -291,6 +326,9 @@ def quartiles_percentiles(rng: random.Random, level: float) -> Problem:
             f"An ogive is drawn for {n} values. At what cumulative frequency do you read the {ask}?",
             value,
             [
+                simple(
+                    "Find the right fraction of the total frequency, go across to the curve, then down to read the value."
+                ),
                 f"The {ask} is {frac(share)} of the way through the data.",
                 f"{frac(share)} × {n} = {dstr(value)}.",
             ],
@@ -304,7 +342,13 @@ def quartiles_percentiles(rng: random.Random, level: float) -> Problem:
             return Problem(
                 f"From an ogive, Q₁ = {q1} and Q₃ = {q3}. What is the interquartile range?",
                 q3 - q1,
-                ["Interquartile range = Q₃ - Q₁.", f"{q3} - {q1} = {q3 - q1}."],
+                [
+                    simple(
+                        "The interquartile range is the spread of the middle half of the data."
+                    ),
+                    "Interquartile range = Q₃ - Q₁.",
+                    f"{q3} - {q1} = {q3 - q1}.",
+                ],
                 title="Interquartile range",
             )
         semi = Fraction(q3 - q1, 2)
@@ -312,6 +356,9 @@ def quartiles_percentiles(rng: random.Random, level: float) -> Problem:
             f"From an ogive, Q₁ = {q1} and Q₃ = {q3}. What is the semi-interquartile range?",
             semi,
             [
+                simple(
+                    "The semi-interquartile range is half of the interquartile range."
+                ),
                 "Semi-interquartile range = (Q₃ - Q₁) ÷ 2.",
                 f"({q3} - {q1}) ÷ 2 = {dstr(semi)}.",
             ],
@@ -335,6 +382,9 @@ def quartiles_percentiles(rng: random.Random, level: float) -> Problem:
             f"Find the {ask} of {_list(shown)}.",
             value,
             [
+                simple(
+                    "Put the data in order first. Q₁ is a quarter of the way through and Q₃ is three quarters of the way through."
+                ),
                 f"In order: {_list(data)}.",
                 f"With n = {n}, Q₁ is the {_ordinal(k)} value ({q1}) and Q₃ is the {_ordinal(n + 1 - k)} value ({q3}).",
                 f"The {ask} is {value}."
@@ -365,6 +415,9 @@ def quartiles_percentiles(rng: random.Random, level: float) -> Problem:
         f"Classes {_list(_cls(c) for c in classes)} have frequencies {_list(freqs)}. Use the formula to find {name}.{note}",
         answer,
         [
+            simple(
+                "Use the same formula as the median, with the quartile's position instead of N/2."
+            ),
             f"N = {n}, so {name} is the {_ordinal(target)} value, in class {_cls(classes[idx])} (F = {running} before it, f = {freqs[idx]}).",
             f"{name} = L + ((position - F) ÷ f) × c = {dstr(lower)} + (({target} - {running}) ÷ {freqs[idx]}) × {width} = {work}.",
         ],
@@ -391,6 +444,9 @@ def dispersion(rng: random.Random, level: float) -> Problem:
             f"What is the range of {_list(data)}?",
             max(data) - min(data),
             [
+                simple(
+                    "The range shows how spread out the data is: from the smallest to the largest."
+                ),
                 "Range = largest - smallest.",
                 f"{max(data)} - {min(data)} = {max(data) - min(data)}.",
             ],
@@ -409,6 +465,9 @@ def dispersion(rng: random.Random, level: float) -> Problem:
             f"What is the mean deviation of {_list(data)}?{note}",
             answer,
             [
+                simple(
+                    "Mean deviation is the average distance from the mean, ignoring minus signs."
+                ),
                 f"Mean = {sum(data)} ÷ {n} = {mean}.",
                 f"|x - mean|: {_list(abs(d) for d in deviations)}; their total is {sum(abs(d) for d in deviations)}.",
                 f"Mean deviation = {sum(abs(d) for d in deviations)} ÷ {n} = {work}.",
@@ -425,6 +484,9 @@ def dispersion(rng: random.Random, level: float) -> Problem:
             f"What is the variance of {_list(data)}?{note}",
             answer,
             [
+                simple(
+                    "Variance is the average of the squared distances from the mean."
+                ),
                 f"Mean = {sum(data)} ÷ {n} = {mean}.",
                 f"(x - mean)²: {_list(squares)}; total {sum(squares)}.",
                 f"Variance = {sum(squares)} ÷ {n} = {work}.",
@@ -437,6 +499,7 @@ def dispersion(rng: random.Random, level: float) -> Problem:
         f"What is the standard deviation of {_list(data)}?{note}",
         answer,
         [
+            simple("Standard deviation is the square root of the variance."),
             f"Mean = {sum(data)} ÷ {n} = {mean}.",
             f"(x - mean)²: {_list(squares)}; variance = {sum(squares)} ÷ {n} = {dstr(variance) if variance * 10000 % 1 == 0 else frac(variance)}.",
             f"Standard deviation = {work}.",
@@ -508,6 +571,9 @@ def theoretical_probability(rng: random.Random, level: float) -> Problem:
             f"A bag holds {_bag_text(bag)} balls. One is picked at random. What is the probability that it is {colour}? Give a fraction in lowest terms.",
             frac(p),
             [
+                simple(
+                    "Probability = favourable outcomes ÷ total outcomes, when each ball is equally likely."
+                ),
                 f"There are {total} balls and {count} are {colour}.",
                 f"P({colour}) = {_ratio(count, total)}.",
             ],
@@ -522,6 +588,9 @@ def theoretical_probability(rng: random.Random, level: float) -> Problem:
                 f"A fair die is thrown. What is the probability of {name}? Give a fraction in lowest terms.",
                 frac(p),
                 [
+                    simple(
+                        "A die has 6 equally likely outcomes. Count the ones that fit the event."
+                    ),
                     f"Favourable outcomes: {_list(sorted(event))} ({len(event)} of 6).",
                     f"P = {_ratio(len(event), 6)}.",
                 ],
@@ -534,6 +603,9 @@ def theoretical_probability(rng: random.Random, level: float) -> Problem:
             f"Cards numbered 1 to {n} are shuffled and one is drawn. What is the probability that it shows {name}? Give a fraction in lowest terms.",
             frac(p),
             [
+                simple(
+                    "Each card is equally likely. Count the numbers that fit, then divide by how many cards there are."
+                ),
                 f"Favourable numbers: {_list(sorted(event))} ({len(event)} of {n}).",
                 f"P = {_ratio(len(event), n)}.",
             ],
@@ -567,6 +639,9 @@ def theoretical_probability(rng: random.Random, level: float) -> Problem:
             f"Two fair dice are thrown. What is the probability that {name}? Give a fraction in lowest terms.",
             frac(p),
             [
+                simple(
+                    "List or draw a 6 by 6 table of the two dice, then count the boxes that fit."
+                ),
                 "There are 6 × 6 = 36 equally likely outcomes.",
                 f"Favourable: {', '.join(f'({a}, {b})' for a, b in event)}: {len(event)} outcomes.",
                 f"P = {_ratio(len(event), 36)}.",
@@ -594,6 +669,7 @@ def theoretical_probability(rng: random.Random, level: float) -> Problem:
         f"A card is drawn from a well-shuffled pack of 52 playing cards. What is the probability that it is {name}? Give a fraction in lowest terms.",
         frac(p),
         [
+            simple("Count the cards that fit, then divide by 52."),
             "A pack has 4 suits of 13 cards: 26 red, 26 black, and 12 picture cards.",
             f"Favourable cards: {count}. P = {_ratio(count, 52)}.",
         ],
@@ -620,7 +696,13 @@ def addition_rule(rng: random.Random, level: float) -> Problem:
             return Problem(
                 f"The probability that {event} is {dstr(p)}. What is the probability that it does not happen?",
                 1 - p,
-                ["P(not A) = 1 - P(A).", f"1 - {dstr(p)} = {dstr(1 - p)}."],
+                [
+                    simple(
+                        "An event either happens or it does not, so the two probabilities add up to 1."
+                    ),
+                    "P(not A) = 1 - P(A).",
+                    f"1 - {dstr(p)} = {dstr(1 - p)}.",
+                ],
                 title="Complementary events",
             )
         p = Fraction(r(1, 11), 12)
@@ -629,7 +711,13 @@ def addition_rule(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"The probability that Kemi is chosen is {frac(p)}. What is the probability that she is not chosen? Give a fraction in lowest terms.",
             frac(1 - p),
-            ["P(not A) = 1 - P(A).", f"1 - {frac(p)} = {frac(1 - p)}."],
+            [
+                simple(
+                    "An event either happens or it does not, so the two probabilities add up to 1."
+                ),
+                "P(not A) = 1 - P(A).",
+                f"1 - {frac(p)} = {frac(1 - p)}.",
+            ],
             title="Complementary events",
         )
 
@@ -642,6 +730,9 @@ def addition_rule(rng: random.Random, level: float) -> Problem:
             f"A bag holds {_bag_text(bag)} beads. One is picked at random. What is the probability that it is {c1} or {c2}? Give a fraction in lowest terms.",
             frac(p),
             [
+                simple(
+                    "Mutually exclusive events cannot happen together, so P(A or B) = P(A) + P(B)."
+                ),
                 "A bead cannot be both colours, so the events are mutually exclusive: add.",
                 f"P = {n1}/{total} + {n2}/{total} = {_ratio(n1 + n2, total)}.",
             ],
@@ -658,6 +749,9 @@ def addition_rule(rng: random.Random, level: float) -> Problem:
             f"A number is chosen at random from 1 to {n}. What is the probability that it is {na} or {nb}? Give a fraction in lowest terms.",
             frac(p),
             [
+                simple(
+                    "When events can happen together, take away the overlap once so it is not counted twice."
+                ),
                 f"{_plural(na)}: {len(a)}. {_plural(nb)}: {len(b)}. Both: {len(both)}{' (' + _list(sorted(both)) + ')' if both else ''}.",
                 f"P(A or B) = P(A) + P(B) - P(A and B) = ({len(a)} + {len(b)} - {len(both)})/{n} = {_ratio(len(union), n)}.",
             ],
@@ -685,7 +779,10 @@ def addition_rule(rng: random.Random, level: float) -> Problem:
             f"A card is drawn from a pack of 52. What is the probability that it is {rn} or {sn}? Give a fraction in lowest terms.",
             frac(p),
             [
-                f"P({rn[2:] if rn.startswith('a ') else rn[3:]}) = {rc}/52 and P({sn[2:]}) = {sc}/52; {overlap} cards are both.",
+                simple(
+                    "Some cards are in both groups. Take away the overlap once so it is not counted twice."
+                ),
+                f"P({rn[2:] if rn.startswith('a ') else rn[3:]}) = {rc}/52 and P({sn[2:]}) = {sc}/52; {overlap} {'card is' if overlap == 1 else 'cards are'} both.",
                 f"P = ({rc} + {sc} - {overlap})/52 = {_ratio(rc + sc - overlap, 52)}.",
             ],
             title="Cards that overlap",
@@ -703,6 +800,9 @@ def addition_rule(rng: random.Random, level: float) -> Problem:
         f"P(A) = {dstr(pa)}, P(B) = {dstr(pb)} and P(A and B) = {dstr(pab)}. What is P(A or B)?",
         p,
         [
+            simple(
+                "Adding P(A) and P(B) counts the overlap twice, so take it away once."
+            ),
             "P(A or B) = P(A) + P(B) - P(A and B).",
             f"{dstr(pa)} + {dstr(pb)} - {dstr(pab)} = {dstr(p)}.",
         ],
@@ -722,6 +822,9 @@ def multiplication_rule(rng: random.Random, level: float) -> Problem:
             f"A coin is tossed and a die is thrown. What is the probability of a {side} and {name}? Give a fraction in lowest terms.",
             frac(p),
             [
+                simple(
+                    "Independent events do not affect each other, so P(A and B) = P(A) × P(B)."
+                ),
                 "The events are independent, so multiply.",
                 f"P = 1/2 × {len(event)}/6 = {frac(p)}.",
             ],
@@ -738,6 +841,9 @@ def multiplication_rule(rng: random.Random, level: float) -> Problem:
             f"A bag has {n1} {c1} and {n2} {c2} balls. One is taken, replaced, and another taken. What is the probability that both are {c1}? Give a fraction in lowest terms.",
             frac(p),
             [
+                simple(
+                    "With replacement, the ball goes back, so the second draw has the same chances as the first."
+                ),
                 "With replacement, the draws are independent.",
                 f"P = {n1}/{total} × {n1}/{total} = {frac(p)}.",
             ],
@@ -751,6 +857,9 @@ def multiplication_rule(rng: random.Random, level: float) -> Problem:
                 f"A bag has {n1} {c1} and {n2} {c2} sweets. Two are taken without replacement. What is the probability that both are {c1}? Give a fraction in lowest terms.",
                 frac(p),
                 [
+                    simple(
+                        "Without replacement, the first sweet is not put back, so there is one fewer for the second draw."
+                    ),
                     "Without replacement, the second draw has one fewer sweet.",
                     f"P = {n1}/{total} × {n1 - 1}/{total - 1} = {frac(p)}.",
                 ],
@@ -761,6 +870,9 @@ def multiplication_rule(rng: random.Random, level: float) -> Problem:
             f"A bag has {n1} {c1} and {n2} {c2} sweets. Two are taken without replacement. What is the probability of one of each colour? Give a fraction in lowest terms.",
             frac(p),
             [
+                simple(
+                    "There are two orders, this colour then that one, or that then this. Find each and add them."
+                ),
                 f"{c1.capitalize()} then {c2}: {n1}/{total} × {n2}/{total - 1}. {c2.capitalize()} then {c1}: {n2}/{total} × {n1}/{total - 1}.",
                 f"Add: 2 × {n1 * n2}/{total * (total - 1)} = {frac(p)}.",
             ],
@@ -784,7 +896,13 @@ def multiplication_rule(rng: random.Random, level: float) -> Problem:
     return Problem(
         f"The probabilities that Ada and Bayo hit a target are {dstr(pa)} and {dstr(pb)}, independently. What is the probability that {ask if ask != 'neither' else 'neither'} hit{'s' if ask in ('at least one', 'exactly one') else ''} it?",
         value,
-        ["The two shots are independent, so multiply probabilities.", steps],
+        [
+            simple(
+                "Independent events do not affect each other, so multiply the probabilities."
+            ),
+            "The two shots are independent, so multiply probabilities.",
+            steps,
+        ],
         title="Independent events with decimals",
     )
 
