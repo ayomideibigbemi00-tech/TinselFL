@@ -14,27 +14,67 @@ description = "Factorise four-term expressions such as ax + ay + bx + by by grou
 prerequisites = ["jss2_factorising_common_factor"]
 
 [[concepts.lessons]]
-title = "Pair the terms, then find the common bracket"
+title = "When no factor is in every term"
 body = """
-Some expressions with four terms have no factor common to all four, but can be
-factorised in pairs.
+To factorise means to write an expression as things multiplied together (with brackets).
+
+Some expressions have four terms but nothing that is common to all four. For example, ax + ay + bx + by. But pairs of terms do share something:
+- ax and ay both have a.
+- bx and by both have b.
+
+So we factorise in pairs. This is called grouping.
+"""
+regular = """
+Some four-term expressions have no factor common to all four terms but can be factorised in pairs (grouping).
+"""
+
+[[concepts.lessons]]
+title = "The method"
+body = """
+1. Put the terms into two pairs that share something.
+2. Factorise each pair on its own.
+3. If the two brackets are the same, that bracket is now a common factor. Take it out.
 
     ax + ay + bx + by
+    = a(x + y) + b(x + y)      (each pair factorised)
+    = (x + y)(a + b)           ((x + y) taken out)
+
+If the brackets do not match:
+- try pairing the terms differently, or
+- take out a negative number from the second pair, so the signs inside match.
+
+    3m + pq + 3p + mq
+    Rearrange: 3m + 3p + mq + pq
+    = 3(m + p) + q(m + p) = (m + p)(3 + q)
+
+Always check by expanding your answer.
+"""
+regular = """
+ax + ay + bx + by
     = a(x + y) + b(x + y)      factorise each pair
     = (x + y)(a + b)           (x + y) is now a common factor
 
-If the brackets do not match after the first step, try pairing the terms
-differently, or take out a negative factor from the second pair:
+If the brackets do not match, pair the terms differently or take out a negative factor from the second pair:
 
-    3m + pq + 3p + mq
-    Rearrange: 3m + 3p + mq + pq = 3(m + p) + q(m + p) = (m + p)(3 + q)
+    3m + pq + 3p + mq = 3(m + p) + q(m + p) = (m + p)(3 + q)
 
-Check by expanding your answer.
+Check by expanding.
 """
 
 [[concepts.examples]]
 title = "A straightforward grouping"
 body = """
+Factorise 2x + 2y + kx + ky.
+
+1. Pair the terms: (2x + 2y) and (kx + ky).
+2. The first pair shares 2: 2x + 2y = 2(x + y).
+3. The second pair shares k: kx + ky = k(x + y).
+4. Now we have 2(x + y) + k(x + y). Both parts contain the bracket (x + y), so take it out: (x + y)(2 + k).
+5. Check by expanding: (x + y)(2 + k) = 2x + kx + 2y + ky, the same four terms. ✓
+
+Answer: (x + y)(2 + k).
+"""
+regular = """
 Factorise 2x + 2y + kx + ky.
 
 1. Group: (2x + 2y) + (kx + ky).
@@ -48,6 +88,17 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Taking out a negative"
 body = """
+Factorise ab - ac - 4b + 4c.
+
+1. Pair the terms: (ab - ac) and (-4b + 4c).
+2. First pair: a is common, so ab - ac = a(b - c).
+3. Second pair: we want the bracket (b - c) again. Take out -4: -4b + 4c = -4(b - c). (Check: -4 × b = -4b and -4 × (-c) = +4c.)
+4. Now we have a(b - c) - 4(b - c). Take out the common bracket (b - c): (b - c)(a - 4).
+5. Check by expanding: (b - c)(a - 4) = ab - 4b - ac + 4c. ✓
+
+Answer: (b - c)(a - 4).
+"""
+regular = """
 Factorise ab - ac - 4b + 4c.
 
 1. Group: (ab - ac) + (-4b + 4c).
@@ -303,30 +354,68 @@ description = "Factorise a² - b² as (a + b)(a - b), and use it to simplify cal
 prerequisites = ["jss2_factorising_quadratics", "jss2_squares_square_roots"]
 
 [[concepts.lessons]]
-title = "a² - b² = (a + b)(a - b)"
+title = "Where the rule comes from"
 body = """
-Expanding (a + b)(a - b) gives a² - ab + ab - b² = a² - b². The middle terms
-cancel. So, reading it backwards:
+A square number is a number times itself: 49 = 7 × 7 = 7². In algebra, x² = x × x.
+
+A difference of two squares is one square take away another, such as x² - 49.
+
+Expand (a + b)(a - b):
+    a × a = a²
+    a × (-b) = -ab
+    b × a = +ab
+    b × (-b) = -b²
+The middle terms -ab and +ab cancel. So (a + b)(a - b) = a² - b².
+
+Read it backwards to factorise:
+    a² - b² = (a + b)(a - b)
+"""
+regular = """
+Expanding (a + b)(a - b) gives a² - ab + ab - b² = a² - b²; the middle terms cancel. So
 
     a² - b² = (a + b)(a - b)
+"""
 
-To use it, write each term as a square:
+[[concepts.lessons]]
+title = "Using the rule"
+body = """
+1. Take out any common factor first.
+2. Write each term as something squared.
+3. Use a² - b² = (a + b)(a - b).
 
     x² - 49 = x² - 7² = (x + 7)(x - 7)
     9m² - 4n² = (3m)² - (2n)² = (3m + 2n)(3m - 2n)
+    2x² - 50 = 2(x² - 25) = 2(x + 5)(x - 5)
 
-Take out any common factor first: 2x² - 50 = 2(x² - 25) = 2(x + 5)(x - 5).
+It also makes some sums quick:
+    67² - 33² = (67 + 33)(67 - 33) = 100 × 34 = 3,400
 
-It also makes some calculations quick:
+Warning: a sum of two squares, such as x² + 9, does not factorise this way. The rule needs a minus sign.
+"""
+regular = """
+Write each term as a square, taking out any common factor first:
 
-    67² - 33² = (67 + 33)(67 - 33) = 100 × 34 = 3,400.
+    x² - 49 = (x + 7)(x - 7)
+    9m² - 4n² = (3m + 2n)(3m - 2n)
+    2x² - 50 = 2(x + 5)(x - 5)
 
-A sum of two squares, such as x² + 9, does not factorise this way.
+It also shortens calculations: 67² - 33² = 100 × 34 = 3,400. A sum of two squares such as x² + 9 does not factorise this way.
 """
 
 [[concepts.examples]]
 title = "Factorising"
 body = """
+Factorise 16y² - 25.
+
+1. Check for a common factor: 16 and 25 share none.
+2. Write each term as a square. 16y² = 4y × 4y = (4y)². 25 = 5 × 5 = 5².
+3. So 16y² - 25 = (4y)² - 5². This is a² - b² with a = 4y and b = 5.
+4. Use a² - b² = (a + b)(a - b): (4y + 5)(4y - 5).
+5. Check by expanding: 16y² - 20y + 20y - 25 = 16y² - 25. ✓
+
+Answer: (4y + 5)(4y - 5).
+"""
+regular = """
 Factorise 16y² - 25.
 
 1. 16y² = (4y)² and 25 = 5².
@@ -339,6 +428,16 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "A quick calculation"
 body = """
+Evaluate 105² - 95² without a calculator.
+
+1. This is one square take away another, so use a² - b² = (a + b)(a - b) with a = 105 and b = 95.
+2. a + b = 105 + 95 = 200.
+3. a - b = 105 - 95 = 10.
+4. Multiply: 200 × 10 = 2,000.
+
+Answer: 2,000. (Much quicker than working out 11,025 - 9,025.)
+"""
+regular = """
 Evaluate 105² - 95² without a calculator.
 
 1. a² - b² = (a + b)(a - b).
@@ -581,28 +680,63 @@ description = "Recognise and factorise a² + 2ab + b² and a² - 2ab + b², and 
 prerequisites = ["jss2_factorising_quadratics"]
 
 [[concepts.lessons]]
-title = "When both brackets are the same"
+title = "What a perfect square looks like"
 body = """
-Expanding a squared bracket gives a perfect square:
-
+A perfect square expression is a bracket times itself. Expanding gives:
     (a + b)² = a² + 2ab + b²
     (a - b)² = a² - 2ab + b²
 
-To spot a perfect square, check three things:
+So a perfect square has three terms:
 1. The first term is a square (a²).
 2. The last term is a square (b²) and is positive.
-3. The middle term is twice the product of a and b (±2ab).
+3. The middle term is 2 × a × b. Its sign (+ or -) goes into the bracket.
 
-    x² + 10x + 25:  25 = 5², and 2 × x × 5 = 10x.  So it is (x + 5)².
-    4m² - 12m + 9:  (2m)², 3², and 2 × 2m × 3 = 12m.  So it is (2m - 3)².
+Example: x² + 10x + 25.
+    x² is a square (a = x). 25 = 5² (b = 5). 2 × x × 5 = 10x, which matches the middle term.
+    So x² + 10x + 25 = (x + 5)².
 
-To make an expression into a perfect square, the missing last term is the
-square of half the coefficient of x: x² + 6x + ___ needs (6 ÷ 2)² = 9.
+Example: 4m² - 12m + 9.
+    4m² = (2m)², 9 = 3², and 2 × 2m × 3 = 12m. The middle sign is minus.
+    So 4m² - 12m + 9 = (2m - 3)².
+"""
+regular = """
+(a + b)² = a² + 2ab + b²
+    (a - b)² = a² - 2ab + b²
+
+To spot one: the first and last terms are squares (the last positive) and the middle term is ±2ab. So x² + 10x + 25 = (x + 5)² and 4m² - 12m + 9 = (2m - 3)².
+"""
+
+[[concepts.lessons]]
+title = "Making a perfect square"
+body = """
+Sometimes we need to add a number to make a perfect square. This is called completing the square.
+
+For x² + bx, the missing last term is (half of b)².
+
+Why? (x + b/2)² = x² + bx + (b/2)². The middle term is right, so the last term must be (b/2)².
+
+Example: x² + 6x + ___
+    Half of 6 is 3. 3² = 9.
+    So x² + 6x + 9 = (x + 3)².
+"""
+regular = """
+To complete the square, the missing last term is the square of half the coefficient of x: x² + 6x needs (6 ÷ 2)² = 9.
 """
 
 [[concepts.examples]]
 title = "Factorising a perfect square"
 body = """
+Factorise y² - 14y + 49.
+
+1. First term: y² is a square, so a = y.
+2. Last term: 49 = 7 × 7, a square, so b = 7.
+3. Middle term: 2 × y × 7 = 14y. It matches, so this is a perfect square.
+4. The middle sign is minus, so the bracket has a minus: (y - 7)².
+5. Check: (y - 7)² = y² - 7y - 7y + 49 = y² - 14y + 49. ✓
+
+Answer: (y - 7)².
+"""
+regular = """
 Factorise y² - 14y + 49.
 
 1. y² is a square; 49 = 7².
@@ -615,6 +749,16 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Completing the square"
 body = """
+What number must be added to x² + 18x to make a perfect square?
+
+1. The number in front of x is 18.
+2. Take half of it: 18 ÷ 2 = 9.
+3. Square that: 9 × 9 = 81.
+4. Check: (x + 9)² = x² + 9x + 9x + 81 = x² + 18x + 81. ✓
+
+Answer: 81.
+"""
+regular = """
 What number must be added to x² + 18x to make a perfect square?
 
 1. Half of 18 is 9.
@@ -854,26 +998,65 @@ description = "Factorise ax² + bx + c where a is not 1, by splitting the middle
 prerequisites = ["jss3_factorising_grouping", "jss2_factorising_quadratics"]
 
 [[concepts.lessons]]
+title = "When the x² has a number in front"
+body = """
+A quadratic expression is written ax² + bx + c.
+- a is the number in front of x².
+- b is the number in front of x.
+- c is the number on its own.
+
+In JSS2, a was always 1, as in x² + 5x + 6. You found two numbers that multiply to c and add to b.
+
+When a is not 1, as in 2x² + 7x + 3, there is one extra step: you multiply a × c first. Then you split the middle term and factorise by grouping.
+"""
+regular = """
+For ax² + bx + c with a ≠ 1, split the middle term using a × c, then factorise by grouping.
+"""
+
+[[concepts.lessons]]
 title = "Split the middle term, then group"
 body = """
-To factorise ax² + bx + c when a is not 1:
+1. Take out any common factor first.
+2. Work out a × c.
+3. Find two numbers that multiply to a × c and add to b.
+4. Use them to split bx into two terms.
+5. Factorise by grouping (in pairs).
+6. Check by expanding.
 
+Example: 2x² + 7x + 3
+2. a × c = 2 × 3 = 6.
+3. Two numbers that multiply to 6 and add to 7: 1 and 6.
+4. Split 7x into x + 6x: 2x² + x + 6x + 3.
+5. Pairs: x(2x + 1) + 3(2x + 1) = (2x + 1)(x + 3).
+6. Check: (2x + 1)(x + 3) = 2x² + 6x + x + 3 = 2x² + 7x + 3. ✓
+"""
+regular = """
 1. Multiply a × c.
 2. Find two numbers that multiply to a × c and add to b.
 3. Use them to split bx into two terms.
 4. Factorise by grouping.
 
-    2x² + 7x + 3:   a × c = 6. Numbers: 1 and 6 (1 × 6 = 6, 1 + 6 = 7).
-    = 2x² + x + 6x + 3
-    = x(2x + 1) + 3(2x + 1)
-    = (2x + 1)(x + 3)
+    2x² + 7x + 3 = 2x² + x + 6x + 3 = x(2x + 1) + 3(2x + 1) = (2x + 1)(x + 3)
 
-Always take out any common factor first, and check by expanding.
+Take out any common factor first, and check by expanding.
 """
 
 [[concepts.examples]]
 title = "A negative constant"
 body = """
+Factorise 3x² - 4x - 4.
+
+Here a = 3, b = -4, c = -4.
+1. a × c = 3 × (-4) = -12.
+2. Find two numbers that multiply to -12 and add to -4. The product is negative, so one is positive and one is negative. Try pairs: 2 and -6 multiply to -12 and add to -4. ✓
+3. Split -4x into +2x - 6x: 3x² + 2x - 6x - 4.
+4. First pair: 3x² + 2x = x(3x + 2). Second pair: -6x - 4 = -2(3x + 2).
+5. Take out (3x + 2): (3x + 2)(x - 2).
+6. Check: (3x + 2)(x - 2) = 3x² - 6x + 2x - 4 = 3x² - 4x - 4. ✓
+
+Answer: (3x + 2)(x - 2).
+"""
+regular = """
 Factorise 3x² - 4x - 4.
 
 1. a × c = 3 × (-4) = -12.
@@ -888,6 +1071,19 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Common factor first"
 body = """
+Factorise 4x² + 10x + 6.
+
+1. Look for a common factor first. 4, 10 and 6 are all even, so take out 2: 2(2x² + 5x + 3).
+2. Now factorise 2x² + 5x + 3. a × c = 2 × 3 = 6.
+3. Two numbers that multiply to 6 and add to 5: 2 and 3.
+4. Split 5x into 2x + 3x: 2x² + 2x + 3x + 3.
+5. Pairs: 2x(x + 1) + 3(x + 1) = (2x + 3)(x + 1).
+6. Don't forget the 2 from step 1.
+7. Check: 2(2x + 3)(x + 1) = 2(2x² + 5x + 3) = 4x² + 10x + 6. ✓
+
+Answer: 2(2x + 3)(x + 1).
+"""
+regular = """
 Factorise 4x² + 10x + 6.
 
 1. Common factor 2: 2(2x² + 5x + 3).
@@ -1132,29 +1328,58 @@ description = "Solve equations with fractions, including the unknown in a denomi
 prerequisites = ["jss2_equations_with_fractions"]
 
 [[concepts.lessons]]
-title = "Multiply through by the denominators"
+title = "The letter on the bottom"
 body = """
-When the unknown is in a denominator, as in 12/x = 3, multiply both sides by
-the denominator to clear it:
+Sometimes the unknown letter is in the denominator (the bottom of a fraction), as in 12/x = 3.
 
-    12/x = 3   ->   12 = 3x   ->   x = 4.
+To get it out of the bottom, multiply both sides by the denominator:
+    12/x = 3
+    12 = 3x       (both sides × x)
+    x = 4         (both sides ÷ 3)
+Check: 12/4 = 3. ✓
 
-When there is a fraction on each side, you can cross-multiply:
+Important: a denominator can never be 0, because you cannot divide by 0. So check that your answer does not make any denominator 0.
+"""
+regular = """
+When the unknown is in a denominator, multiply both sides by the denominator to clear it: 12/x = 3 gives 12 = 3x, so x = 4. A denominator can never be zero, so check that your answer does not make one zero.
+"""
 
-    a/b = c/d   ->   a × d = b × c.
+[[concepts.lessons]]
+title = "A fraction on each side: cross-multiply"
+body = """
+When the equation is one fraction equals another fraction, you can cross-multiply:
+    a/b = c/d   becomes   a × d = b × c
+(Multiply each top by the other side's bottom.)
 
-    5/(x + 1) = 3/(x - 1)
-    5(x - 1) = 3(x + 1)
-    5x - 5 = 3x + 3
-    2x = 8, so x = 4.
+Example: 5/(x + 1) = 3/(x - 1)
+1. Cross-multiply: 5(x - 1) = 3(x + 1).
+2. Expand: 5x - 5 = 3x + 3.
+3. Collect: 5x - 3x = 3 + 5, so 2x = 8.
+4. x = 4.
+5. Check: 5/(4 + 1) = 5/5 = 1, and 3/(4 - 1) = 3/3 = 1. Both sides are 1. ✓
+"""
+regular = """
+With a fraction on each side, cross-multiply: a/b = c/d gives a × d = b × c.
 
-A denominator can never be zero, so check that your answer does not make any
-denominator zero. Always check the answer in the original equation.
+    5/(x + 1) = 3/(x - 1)  →  5(x - 1) = 3(x + 1)  →  2x = 8, so x = 4.
+
+Always check in the original equation.
 """
 
 [[concepts.examples]]
 title = "Cross-multiplying"
 body = """
+Solve 3/(2x - 1) = 1/(x - 1).
+
+1. One fraction equals another, so cross-multiply. Each top times the other bottom: 3(x - 1) = 1(2x - 1).
+2. Expand the brackets: 3x - 3 = 2x - 1.
+3. Take 2x from both sides: x - 3 = -1.
+4. Add 3 to both sides: x = 2.
+5. Check: no denominator is 0 (2 × 2 - 1 = 3 and 2 - 1 = 1). Left: 3/3 = 1. Right: 1/1 = 1. Equal. ✓
+
+Answer: x = 2.
+"""
+regular = """
 Solve 3/(2x - 1) = 1/(x - 1).
 
 1. Cross-multiply: 3(x - 1) = 1(2x - 1).
@@ -1170,8 +1395,18 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "A sharing problem"
 body = """
-₦600 is shared equally among some pupils, and each gets ₦50. How many pupils
-are there?
+₦600 is shared equally among some pupils, and each gets ₦50. How many pupils are there?
+
+1. We don't know the number of pupils. Call it n.
+2. Sharing equally means dividing: each pupil gets 600/n. That equals 50, so 600/n = 50.
+3. n is on the bottom. Multiply both sides by n: 600 = 50n.
+4. Divide both sides by 50: n = 600 ÷ 50 = 12.
+5. Check: ₦600 ÷ 12 = ₦50. ✓
+
+Answer: 12 pupils.
+"""
+regular = """
+₦600 is shared equally among some pupils, and each gets ₦50. How many pupils are there?
 
 1. Let the number of pupils be n: 600/n = 50.
 2. Multiply both sides by n: 600 = 50n.
@@ -1409,28 +1644,62 @@ description = "Rearrange formulae involving the four operations, squares and squ
 prerequisites = ["jss2_equations_with_fractions", "jss2_squares_square_roots"]
 
 [[concepts.lessons]]
-title = "Solving for a letter"
+title = "What the subject is"
 body = """
-The subject of a formula is the letter on its own on one side. In v = u + at,
-the subject is v. Changing the subject means rearranging the formula so that a
-different letter is on its own.
+A formula is a rule that links letters, such as v = u + at.
 
-Use the same steps as solving an equation: undo what has been done to the
-letter, in reverse order, doing the same thing to both sides.
+The subject of a formula is the letter on its own on one side of the = sign. In v = u + at, the subject is v.
 
-    v = u + at        make t the subject
-    v - u = at        subtract u
-    t = (v - u)/a     divide by a
+Changing the subject means rearranging the formula so a different letter is on its own. For example, making t the subject of v = u + at gives t = (v - u)/a.
 
-Squares and square roots undo each other:
+Why do it? If you know v, u and a and want t, it is easier to have a formula that starts "t = ...".
+"""
+regular = """
+The subject of a formula is the letter on its own on one side: in v = u + at, the subject is v. Changing the subject means rearranging so a different letter is on its own.
+"""
 
-    A = πr²   ->   r² = A/π   ->   r = √(A/π)
-    a = √(b + c)   ->   a² = b + c   ->   b = a² - c
+[[concepts.lessons]]
+title = "Undo, in reverse order"
+body = """
+Use the same steps as solving an equation:
+1. Look at what has been done to the letter you want.
+2. Undo it in reverse order: the last thing done is the first thing undone.
+3. Do the same thing to both sides each time.
+
+    v = u + at     (make t the subject)
+    v - u = at     (subtract u from both sides)
+    t = (v - u)/a  (divide both sides by a)
+
+Opposites that undo each other:
+- + and -
+- × and ÷
+- squaring and square root
+
+    A = πr²  →  r² = A/π  →  r = √(A/π)
+    a = √(b + c)  →  a² = b + c  →  b = a² - c
+"""
+regular = """
+Undo what has been done to the letter, in reverse order, doing the same to both sides:
+
+    v = u + at  →  v - u = at  →  t = (v - u)/a
+
+Squares and square roots undo each other: A = πr² gives r = √(A/π); a = √(b + c) gives b = a² - c.
 """
 
 [[concepts.examples]]
 title = "A linear formula"
 body = """
+Make x the subject of y = 3x - 7.
+
+What was done to x: first × 3, then - 7. Undo in reverse order: first + 7, then ÷ 3.
+1. Add 7 to both sides: y + 7 = 3x.
+2. Divide both sides by 3: (y + 7)/3 = x.
+3. Turn it round so x is on the left: x = (y + 7)/3.
+4. Check with numbers: if x = 4, y = 3 × 4 - 7 = 5. Then (5 + 7)/3 = 12/3 = 4. ✓
+
+Answer: x = (y + 7)/3.
+"""
+regular = """
 Make x the subject of y = 3x - 7.
 
 1. Add 7 to both sides: y + 7 = 3x.
@@ -1443,6 +1712,16 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "A formula with a square"
 body = """
+Make r the subject of V = πr²h.
+
+r is squared, then multiplied by π and by h.
+1. Undo the multiplying: divide both sides by πh. V/(πh) = r².
+2. Undo the squaring: take the square root of both sides. √(V/(πh)) = r.
+3. Turn it round: r = √(V/(πh)).
+
+Answer: r = √(V/(πh)).
+"""
+regular = """
 Make r the subject of V = πr²h.
 
 1. Divide both sides by πh: V/(πh) = r².

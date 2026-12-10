@@ -14,31 +14,50 @@ description = "Choose a suitable average, and compare two sets of data using an 
 prerequisites = ["jss2_averages_frequency_tables"]
 
 [[concepts.lessons]]
-title = "Which average tells the truth?"
+title = "Which average to use"
 body = """
-The mean, median and mode each describe the "middle" of the data in a different
-way, and each suits different data.
+An average is one number that describes the "middle" of a set of data. There are three, and each suits different data.
 
-- Mean: uses every value. Good when the values are fairly even, but one very
-  large or very small value (an outlier) can pull it a long way.
-- Median: the middle value. Not affected by outliers, so it suits data such as
-  incomes or house prices.
-- Mode: the most common value. The only average that works for non-number
-  data, such as favourite colours or shoe styles.
+- Mean: add all the values and divide by how many there are. It uses every value. But one very large or very small value (called an outlier) can pull it a long way.
+- Median: the middle value when the data is in order. Outliers do not affect it, so it suits data such as pay or house prices, where a few values are much bigger.
+- Mode: the most common value. It is the only average that works for data that is not numbers, such as favourite colours or shoe styles.
+"""
+regular = """
+- Mean: uses every value, but an outlier can pull it a long way.
+- Median: the middle value; not affected by outliers, so it suits incomes or house prices.
+- Mode: the most common value; the only average for non-number data.
+"""
 
-To compare two sets of data, give one average and one measure of spread, such
-as the range:
+[[concepts.lessons]]
+title = "Comparing two sets of data"
+body = """
+To compare two sets of data, give two things:
+1. An average. It tells you which set is generally higher.
+2. A measure of spread, such as the range (largest - smallest). It tells you which set is more consistent (steady).
 
-- the average says which set is generally higher,
-- the range says which set is more consistent (a smaller range is more
-  consistent).
+A smaller range means the values are closer together, so that set is more consistent.
+
+Example: two players both average 14 points. One has a range of 4 and the other a range of 20. They score the same on average, but the first is much more reliable.
+"""
+regular = """
+To compare two data sets, give one average (which set is generally higher) and one measure of spread such as the range (a smaller range is more consistent).
 """
 
 [[concepts.examples]]
 title = "An outlier"
 body = """
-Monthly pay in a small shop (in thousands of naira): 70, 75, 80, 80, 500. Which
-average best describes a typical worker's pay?
+Monthly pay in a small shop (in thousands of naira): 70, 75, 80, 80, 500. Which average best describes a typical worker's pay?
+
+1. Mean: add them: 70 + 75 + 80 + 80 + 500 = 805. Divide by 5: 805 ÷ 5 = 161.
+2. But four of the five people earn 80 or less. 161 is much more than a typical worker gets.
+3. The 500 (the owner's pay) is an outlier. It pulls the mean up.
+4. Median: the values are already in order. The middle (3rd) value is 80.
+5. The median is not pulled by the 500, so it describes a typical worker better.
+
+Answer: the median, ₦80,000.
+"""
+regular = """
+Monthly pay in a small shop (in thousands of naira): 70, 75, 80, 80, 500. Which average best describes a typical worker's pay?
 
 1. Mean = 805 ÷ 5 = 161. Four of the five workers earn much less than this.
 2. Median = 80 (the middle value).
@@ -51,6 +70,16 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Comparing two players"
 body = """
+Points scored in five matches:
+Bola: 12, 15, 14, 13, 16. Musa: 5, 25, 10, 22, 8.
+
+1. Average first. Bola's total: 12 + 15 + 14 + 13 + 16 = 70, so mean = 70 ÷ 5 = 14. Musa's total: 5 + 25 + 10 + 22 + 8 = 70, so mean = 14. Equal on average.
+2. Now spread. Bola's range: 16 - 12 = 4. Musa's range: 25 - 5 = 20.
+3. Bola's range is much smaller, so his scores are much steadier.
+
+Answer: they score the same on average, but Bola is far more consistent.
+"""
+regular = """
 Points scored in five matches:
 Bola: 12, 15, 14, 13, 16. Musa: 5, 25, 10, 22, 8.
 
@@ -295,30 +324,63 @@ description = "Group data into class intervals, find the modal class, and read h
 prerequisites = ["jss2_averages_frequency_tables"]
 
 [[concepts.lessons]]
-title = "When there are too many different values"
+title = "Grouping data into classes"
 body = """
-When data has many different values, such as the heights or ages of 60 people,
-we group it into class intervals: 0–9, 10–19, 20–29, and so on. A grouped
-frequency table shows how many values fall in each class.
+When data has many different values, such as the ages of 60 people, a table with every value would be too long. So we group the values into class intervals, such as 10–19, 20–29, 30–39.
 
-- Choose classes that do not overlap and cover all the data. Equal widths are
-  easiest.
+A grouped frequency table shows how many values (the frequency) fall into each class.
+
+Rules for choosing classes:
+- They must not overlap (a value must fit in only one class).
+- Together they must cover all the data.
+- Equal widths are easiest.
+
+Words you need:
 - The modal class is the class with the highest frequency.
-- The class mark (mid-point) of a class is halfway between its ends:
-  for 10–19 it is (10 + 19) ÷ 2 = 14.5.
-- An estimate of the mean uses class marks as the values:
-  mean ≈ Σ(f × class mark) ÷ Σf.
+- The class mark is the middle of a class: (lowest + highest) ÷ 2. For 10–19 it is (10 + 19) ÷ 2 = 14.5.
+"""
+regular = """
+Data with many different values is grouped into class intervals (0–9, 10–19, ...) in a grouped frequency table. Classes must not overlap and must cover all the data; equal widths are easiest.
 
-A histogram shows grouped data. It looks like a bar chart, but the bars touch,
-because the classes join on to each other. With equal class widths, the height
-of each bar is the frequency.
+The modal class has the highest frequency. The class mark is the mid-point: for 10–19 it is 14.5.
+"""
 
-A bar chart shows separate categories, so its bars have gaps between them.
+[[concepts.lessons]]
+title = "Estimating the mean, and histograms"
+body = """
+In grouped data we do not know the exact values. So we pretend every value in a class is at its class mark. This gives an estimate of the mean:
+1. Multiply each class mark by its frequency (f × class mark).
+2. Add these up.
+3. Divide by the total frequency.
+    mean ≈ Σ(f × class mark) ÷ Σf
+(≈ means "is about equal to".)
+
+A histogram is a picture of grouped data. It looks like a bar chart, but the bars touch, because each class runs straight into the next. With equal class widths, the height of each bar is its frequency.
+
+A bar chart shows separate things (such as favourite fruits), so its bars have gaps.
+"""
+regular = """
+An estimate of the mean uses class marks as the values: mean ≈ Σ(f × class mark) ÷ Σf.
+
+A histogram shows grouped data with touching bars, because the classes join; with equal widths, bar height is frequency. A bar chart shows separate categories, so its bars have gaps.
 """
 
 [[concepts.examples]]
 title = "Modal class and class marks"
 body = """
+Ages of 30 customers:
+
+    Age        10–19   20–29   30–39   40–49
+    Frequency    6      11       9       4
+
+Find the modal class and the class mark of 30–39.
+
+1. The modal class has the highest frequency. The frequencies are 6, 11, 9 and 4. The highest is 11, for 20–29.
+2. The class mark is the middle of the class: (30 + 39) ÷ 2 = 69 ÷ 2 = 34.5.
+
+Answer: modal class 20–29; class mark of 30–39 is 34.5.
+"""
+regular = """
 Ages of 30 customers:
 
     Age        10–19   20–29   30–39   40–49
@@ -334,14 +396,30 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Estimating the mean"
 body = """
-Estimate the mean age from the table above.
+Estimate the mean age from the same table.
+
+    Age        10–19   20–29   30–39   40–49
+    Frequency    6      11       9       4
+
+1. Class marks (the middle of each class): 14.5, 24.5, 34.5, 44.5.
+2. Multiply each class mark by its frequency: 14.5 × 6 = 87, 24.5 × 11 = 269.5, 34.5 × 9 = 310.5, 44.5 × 4 = 178.
+3. Add them: 87 + 269.5 + 310.5 + 178 = 845.
+4. Total frequency: 6 + 11 + 9 + 4 = 30.
+5. Mean ≈ 845 ÷ 30 ≈ 28.2.
+
+Answer: about 28 years. (It is only an estimate, because we do not know the exact ages inside each class.)
+"""
+regular = """
+Estimate the mean age from the same table.
+
+    Age        10–19   20–29   30–39   40–49
+    Frequency    6      11       9       4
 
 1. Class marks: 14.5, 24.5, 34.5, 44.5.
 2. f × mark: 87, 269.5, 310.5, 178. Total = 845.
 3. Mean ≈ 845 ÷ 30 ≈ 28.2.
 
-Answer: about 28 years. (It is an estimate because we do not know the exact
-ages within each class.)
+Answer: about 28 years. (It is an estimate because we do not know the exact ages within each class.)
 """
 difficulty = 0.15
 

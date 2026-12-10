@@ -16,32 +16,60 @@ prerequisites = ["jss2_ratio", "jss2_scale_drawing"]
 [[concepts.lessons]]
 title = "Same shape, different size"
 body = """
-Two shapes are similar when one is an enlargement of the other: every angle is
-the same, and every length is multiplied by the same number, the scale factor.
+Two shapes are similar when one is an enlargement of the other. They have exactly the same shape, but may be a different size. A photo and a bigger print of it are similar.
 
-    scale factor = length on the new shape ÷ matching length on the old shape
+In similar shapes:
+- every angle is the same,
+- every length is multiplied by the same number. This number is the scale factor.
 
-A scale factor bigger than 1 makes the shape larger; between 0 and 1 makes it
-smaller.
+    scale factor = a length on the new shape ÷ the matching length on the old shape
 
-Two triangles are similar if their angles are equal. Then their matching sides
-are in the same ratio:
+- A scale factor bigger than 1 makes the shape bigger.
+- A scale factor between 0 and 1 makes it smaller.
 
-    if triangle ABC is similar to triangle PQR, then AB/PQ = BC/QR = CA/RP.
+All squares are similar. All circles are similar. Two rectangles are similar only if their sides are in the same ratio (a 2 × 3 and a 4 × 6 rectangle are similar; a 2 × 3 and a 4 × 5 are not).
+"""
+regular = """
+Two shapes are similar when one is an enlargement of the other: every angle is the same and every length is multiplied by the same scale factor.
 
-To find a missing length: work out the scale factor from a pair of matching
-sides you know, then multiply (or divide) by it. Match sides carefully: the
-side opposite the equal angle in each triangle.
+    scale factor = new length ÷ matching old length
 
-All squares are similar, and all circles are similar. Two rectangles are similar
-only when their sides are in the same ratio.
+A factor above 1 enlarges; between 0 and 1 reduces. All squares and all circles are similar; rectangles are similar only when their sides are in the same ratio.
+"""
+
+[[concepts.lessons]]
+title = "Similar triangles and missing sides"
+body = """
+Two triangles are similar if their angles are equal. Then their matching sides are in the same ratio.
+
+Matching sides are the sides opposite equal angles. If triangle ABC is similar to triangle PQR (A matches P, B matches Q, C matches R), then
+    AB/PQ = BC/QR = CA/RP.
+
+To find a missing length:
+1. Find a pair of matching sides where you know both lengths.
+2. Work out the scale factor: big triangle ÷ small triangle.
+3. Small to big: multiply by the scale factor. Big to small: divide.
+"""
+regular = """
+Triangles with equal angles are similar, and their matching sides are in the same ratio: if ABC is similar to PQR, then AB/PQ = BC/QR = CA/RP.
+
+To find a missing length, get the scale factor from a known pair of matching sides (opposite equal angles), then multiply or divide.
 """
 
 [[concepts.examples]]
 title = "A missing side"
 body = """
-Triangle ABC is similar to triangle DEF. AB = 4 cm, BC = 6 cm, and DE = 10 cm.
-Find EF.
+Triangle ABC is similar to triangle DEF. AB = 4 cm, BC = 6 cm, and DE = 10 cm. Find EF.
+
+1. The letters match in order: A with D, B with E, C with F. So AB matches DE, and BC matches EF.
+2. We know both AB and DE. Scale factor = DE ÷ AB = 10 ÷ 4 = 2.5. (DEF is the bigger triangle.)
+3. EF matches BC. Small to big, so multiply: EF = 6 × 2.5 = 15.
+4. Check: EF ÷ BC = 15 ÷ 6 = 2.5, the same scale factor. ✓
+
+Answer: EF = 15 cm.
+"""
+regular = """
+Triangle ABC is similar to triangle DEF. AB = 4 cm, BC = 6 cm, and DE = 10 cm. Find EF.
 
 1. AB matches DE, so the scale factor = 10 ÷ 4 = 2.5.
 2. BC matches EF, so EF = 6 × 2.5 = 15.
@@ -53,8 +81,17 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Shadows"
 body = """
-A pole 2 m tall casts a shadow 3 m long. At the same time, a tree casts a shadow
-18 m long. How tall is the tree?
+A pole 2 m tall casts a shadow 3 m long. At the same time, a tree casts a shadow 18 m long. How tall is the tree?
+
+1. The pole and its shadow make a right-angled triangle. So do the tree and its shadow.
+2. At the same time of day, the sun's rays hit both at the same angle. So the two triangles have equal angles. They are similar.
+3. The shadows match. Scale factor = tree's shadow ÷ pole's shadow = 18 ÷ 3 = 6.
+4. The heights match too. Tree height = pole height × 6 = 2 × 6 = 12.
+
+Answer: 12 m.
+"""
+regular = """
+A pole 2 m tall casts a shadow 3 m long. At the same time, a tree casts a shadow 18 m long. How tall is the tree?
 
 1. The sun's rays make the same angle, so the triangles are similar.
 2. Scale factor = 18 ÷ 3 = 6.
@@ -289,23 +326,47 @@ prerequisites = ["jss3_similar_shapes", "jss2_squares_square_roots"]
 [[concepts.lessons]]
 title = "Square it for area, cube it for volume"
 body = """
-If a shape is enlarged by a scale factor k:
-
+When a shape is enlarged by a scale factor k:
 - lengths are multiplied by k,
-- areas are multiplied by k²,
-- volumes are multiplied by k³.
+- areas are multiplied by k² (k × k),
+- volumes are multiplied by k³ (k × k × k).
 
-Doubling every length of a square makes it 2 × 2 = 4 times the area. Doubling
-every length of a cube makes it 2 × 2 × 2 = 8 times the volume.
+Why? Area uses two lengths multiplied together (length × width), and both are multiplied by k. Volume uses three lengths, and all three are multiplied by k.
 
-Going the other way: if you know the ratio of areas, take the square root to
-find the length scale factor. If you know the ratio of volumes, take the cube
-root.
+Example: double every side of a 1 cm square. It becomes 2 cm by 2 cm. Its area goes from 1 cm² to 4 cm². That is 2 × 2 = 4 times bigger, not 2 times.
+Example: double every edge of a 1 cm cube. Its volume goes from 1 cm³ to 2 × 2 × 2 = 8 cm³.
+"""
+regular = """
+Enlarging by scale factor k multiplies lengths by k, areas by k² and volumes by k³. Doubling a square's sides gives 4 times the area; doubling a cube's edges gives 8 times the volume.
+"""
+
+[[concepts.lessons]]
+title = "Going backwards"
+body = """
+Sometimes you know how many times bigger the area or volume is, and you want the length scale factor.
+
+- From an area ratio, take the square root. If one area is 9 times the other, the lengths are √9 = 3 times bigger.
+- From a volume ratio, take the cube root. If one volume is 8 times the other, the lengths are ∛8 = 2 times bigger (because 2 × 2 × 2 = 8).
+
+Then use the length scale factor to find whatever you need.
+"""
+regular = """
+From an area ratio, take the square root to get the length scale factor; from a volume ratio, take the cube root.
 """
 
 [[concepts.examples]]
 title = "Area of an enlargement"
 body = """
+A rectangle of area 12 cm² is enlarged with scale factor 3. Find the new area.
+
+1. The scale factor for lengths is 3.
+2. Area uses two lengths, so the area is multiplied by 3 × 3 = 9.
+3. New area = 12 × 9 = 108.
+4. Check with real sides: a 3 cm × 4 cm rectangle has area 12. Enlarged, it is 9 cm × 12 cm, with area 108. ✓
+
+Answer: 108 cm².
+"""
+regular = """
 A rectangle of area 12 cm² is enlarged with scale factor 3. Find the new area.
 
 1. Area scale factor = 3² = 9.
@@ -318,8 +379,17 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Volume of similar tins"
 body = """
-Two similar tins have heights 6 cm and 12 cm. The smaller holds 250 ml. How
-much does the larger hold?
+Two similar tins have heights 6 cm and 12 cm. The smaller holds 250 ml. How much does the larger hold?
+
+1. Heights are lengths. Length scale factor = 12 ÷ 6 = 2.
+2. What a tin holds is a volume. Volume scale factor = 2 × 2 × 2 = 8.
+3. The larger tin holds 250 × 8 = 2,000 ml.
+4. 1,000 ml = 1 litre, so that is 2 litres.
+
+Answer: 2,000 ml (2 litres).
+"""
+regular = """
+Two similar tins have heights 6 cm and 12 cm. The smaller holds 250 ml. How much does the larger hold?
 
 1. Length scale factor = 12 ÷ 6 = 2.
 2. Volume scale factor = 2³ = 8.
@@ -559,31 +629,60 @@ description = "Find areas of shapes made from rectangles, triangles, trapeziums 
 prerequisites = ["jss1_area_triangles_parallelograms", "jss2_circle_measure"]
 
 [[concepts.lessons]]
-title = "Add the pieces, or subtract the holes"
+title = "The area formulas you need"
 body = """
-Many real shapes, such as a compound, a window or a logo, are made of simpler
-shapes. To find the area:
+A composite shape is made of simpler shapes joined together. To find its area, you need the area of each simple shape.
 
-1. Split the shape into rectangles, triangles, trapeziums, semicircles and
-   circles.
-2. Find the area of each piece with its formula.
-3. Add the pieces, or subtract any piece that is cut out.
+- Rectangle: length × width.
+- Triangle: 1/2 × base × height.
+- Parallelogram: base × height.
+- Trapezium: 1/2 × (sum of the two parallel sides) × height, or 1/2 × (a + b) × h.
+- Circle: πr².
+- Semicircle (half a circle): 1/2 × πr².
 
-Formulas you need:
+The height is always measured straight up (at right angles to the base), not along a sloping side.
+"""
+regular = """
+Formulas needed:
 - rectangle: l × w
 - triangle: 1/2 × b × h
 - parallelogram: b × h
 - trapezium: 1/2 × (a + b) × h
 - circle: πr²; semicircle: 1/2 × πr²
+"""
 
-Draw a sketch and label every length before you calculate.
+[[concepts.lessons]]
+title = "Add the pieces, or take away the holes"
+body = """
+Many real shapes, such as a school compound, a window or a logo, are made of simpler shapes.
+
+1. Draw a sketch. Label every length you know.
+2. Split the shape into simple pieces: rectangles, triangles, trapeziums, circles, semicircles.
+3. Find the area of each piece.
+4. Add the pieces together.
+5. If a piece is cut out (a hole, such as a pond in a garden), take its area away instead.
+
+Careful: a semicircle on top of a rectangle often uses the rectangle's width as its diameter. Halve it to get the radius.
+"""
+regular = """
+Split the shape into rectangles, triangles, trapeziums, semicircles and circles; find each area; add the pieces and subtract any piece that is cut out. Sketch and label every length first.
 """
 
 [[concepts.examples]]
 title = "A rectangle with a semicircle"
 body = """
-A window is a rectangle 1.4 m wide and 2 m tall, with a semicircle of diameter
-1.4 m on top. Find its area. (Take π = 22/7.)
+A window is a rectangle 1.4 m wide and 2 m tall, with a semicircle of diameter 1.4 m on top. Find its area. (Take π = 22/7.)
+
+1. Split the window into two pieces: a rectangle and a semicircle.
+2. Rectangle: width × height = 1.4 × 2 = 2.8 m².
+3. Semicircle: the diameter is 1.4 m, so the radius is 1.4 ÷ 2 = 0.7 m.
+4. Semicircle area = 1/2 × πr² = 1/2 × 22/7 × 0.7 × 0.7. 22/7 × 0.7 = 2.2, then 2.2 × 0.7 = 1.54, then half of 1.54 = 0.77 m².
+5. Add the pieces: 2.8 + 0.77 = 3.57 m².
+
+Answer: 3.57 m².
+"""
+regular = """
+A window is a rectangle 1.4 m wide and 2 m tall, with a semicircle of diameter 1.4 m on top. Find its area. (Take π = 22/7.)
 
 1. Rectangle: 1.4 × 2 = 2.8 m².
 2. Semicircle: radius 0.7 m. 1/2 × 22/7 × 0.7 × 0.7 = 0.77 m².
@@ -596,8 +695,18 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "A ring"
 body = """
-A circular path is 3.5 m wide around a circular pond of radius 7 m. Find the
-area of the path. (Take π = 22/7.)
+A circular path is 3.5 m wide around a circular pond of radius 7 m. Find the area of the path. (Take π = 22/7.)
+
+The path is a ring: a big circle with the pond cut out of the middle.
+1. Big circle: its radius is the pond's radius plus the path's width: 7 + 3.5 = 10.5 m.
+2. Big circle area = 22/7 × 10.5 × 10.5. 10.5 ÷ 7 = 1.5, so 22 × 1.5 × 10.5 = 33 × 10.5 = 346.5 m².
+3. Pond area = 22/7 × 7 × 7 = 22 × 7 = 154 m².
+4. Path = big circle - pond = 346.5 - 154 = 192.5 m².
+
+Answer: 192.5 m².
+"""
+regular = """
+A circular path is 3.5 m wide around a circular pond of radius 7 m. Find the area of the path. (Take π = 22/7.)
 
 1. Outer circle: radius 7 + 3.5 = 10.5 m. Area = 22/7 × 10.5² = 346.5 m².
 2. Pond: 22/7 × 7² = 154 m².
@@ -839,16 +948,38 @@ description = "Find the length of an arc and the area of a sector from the angle
 prerequisites = ["jss2_circle_measure"]
 
 [[concepts.lessons]]
-title = "A fraction of a circle"
+title = "Sectors and arcs"
 body = """
-A sector is a slice of a circle, like a slice of pie, between two radii. Its
-curved edge is an arc. The angle θ between the two radii, at the centre, tells
-you what fraction of the whole circle the sector is: θ/360.
+A sector is a slice of a circle, like a slice of pie. It is the part between two radii (two lines from the centre to the edge).
 
-    arc length  = θ/360 × 2πr
+The curved edge of a sector is called an arc.
+
+The angle between the two radii, at the centre, is written θ (the Greek letter theta).
+
+A whole circle is 360°. So a sector with angle θ is the fraction θ/360 of the whole circle.
+- A semicircle has θ = 180°, which is 180/360 = 1/2 of the circle.
+- A quarter circle has θ = 90°, which is 90/360 = 1/4.
+"""
+regular = """
+A sector is a slice of a circle between two radii; its curved edge is an arc. The angle θ at the centre makes the sector θ/360 of the whole circle: a semicircle has θ = 180°, a quarter circle θ = 90°.
+"""
+
+[[concepts.lessons]]
+title = "The formulas"
+body = """
+Take the fraction θ/360 of the whole circle's measure.
+
+    arc length = θ/360 × 2πr     (a fraction of the circumference)
+    sector area = θ/360 × πr²    (a fraction of the circle's area)
+
+The perimeter of a sector is the distance all the way round its edge: the arc plus the two straight radii.
+    perimeter = arc length + r + r
+
+Tip: simplify θ/360 first. 60/360 = 1/6, 120/360 = 1/3, 45/360 = 1/8.
+"""
+regular = """
+arc length = θ/360 × 2πr
     sector area = θ/360 × πr²
-
-A semicircle is a sector with θ = 180°, and a quarter circle has θ = 90°.
 
 The perimeter of a sector is the arc length plus the two radii.
 """
@@ -856,8 +987,18 @@ The perimeter of a sector is the arc length plus the two radii.
 [[concepts.examples]]
 title = "Arc and area"
 body = """
-A sector has radius 14 cm and angle 90°. Find its arc length and area.
-(Take π = 22/7.)
+A sector has radius 14 cm and angle 90°. Find its arc length and area. (Take π = 22/7.)
+
+1. What fraction of the circle? 90/360 = 1/4. It is a quarter circle.
+2. Whole circumference: 2 × 22/7 × 14 = 2 × 22 × 2 = 88 cm.
+3. Arc = 1/4 of 88 = 22 cm.
+4. Whole area: 22/7 × 14 × 14 = 22 × 2 × 14 = 616 cm².
+5. Sector area = 1/4 of 616 = 154 cm².
+
+Answer: arc 22 cm, area 154 cm².
+"""
+regular = """
+A sector has radius 14 cm and angle 90°. Find its arc length and area. (Take π = 22/7.)
 
 1. Fraction: 90/360 = 1/4.
 2. Arc = 1/4 × 2 × 22/7 × 14 = 1/4 × 88 = 22 cm.
@@ -868,6 +1009,16 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Perimeter of a sector"
 body = """
+Find the perimeter of a sector of radius 21 cm and angle 60°. (Take π = 22/7.)
+
+1. Fraction of the circle: 60/360 = 1/6.
+2. Whole circumference: 2 × 22/7 × 21 = 2 × 22 × 3 = 132 cm.
+3. Arc = 1/6 of 132 = 22 cm.
+4. The perimeter goes along the arc and down both radii: 22 + 21 + 21 = 64 cm.
+
+Answer: 64 cm.
+"""
+regular = """
 Find the perimeter of a sector of radius 21 cm and angle 60°. (Take π = 22/7.)
 
 1. Arc = 60/360 × 2 × 22/7 × 21 = 1/6 × 132 = 22 cm.
@@ -1098,25 +1249,50 @@ description = "Find the area of a segment as a sector minus a triangle."
 prerequisites = ["jss3_sector_area_arc", "jss1_area_triangles_parallelograms"]
 
 [[concepts.lessons]]
+title = "Chords and segments"
+body = """
+A chord is a straight line joining two points on the edge of a circle.
+
+A chord cuts the circle into two pieces called segments. The smaller piece is the minor segment. The bigger piece is the major segment.
+
+Look at the minor segment together with the centre of the circle. Join the ends of the chord to the centre. You get a sector (the pie slice), and inside it a triangle (two radii and the chord). The segment is the part of the sector that is not the triangle.
+"""
+regular = """
+A chord joins two points on a circle and cuts it into two segments; the smaller is the minor segment. Joining the chord's ends to the centre gives a sector containing a triangle.
+"""
+
+[[concepts.lessons]]
 title = "Sector minus triangle"
 body = """
-A chord is a straight line joining two points on a circle. It cuts the circle
-into two segments. The smaller one is the minor segment.
+area of minor segment = area of sector - area of triangle
 
-    area of minor segment = area of sector - area of triangle
+1. Find the sector area: θ/360 × πr².
+2. Find the triangle area.
+3. Subtract.
 
-The triangle is formed by the two radii and the chord.
+The triangle: when the angle at the centre is 90°, the triangle has a right angle. Its two shorter sides are both radii. So its area is 1/2 × r × r.
 
-When the angle at the centre is 90°, the triangle is right-angled with both
-shorter sides equal to the radius, so its area is 1/2 × r × r. For other
-angles, the triangle's area is given, or found with trigonometry in SSS.
+For other angles, the question will give you the triangle's area. (In SSS you will find it with trigonometry.)
+"""
+regular = """
+area of minor segment = area of sector - area of triangle
+
+The triangle is formed by the two radii and the chord. With a 90° angle at the centre its area is 1/2 × r × r; otherwise it is given (or found with trigonometry in SSS).
 """
 
 [[concepts.examples]]
 title = "A right-angled segment"
 body = """
-A chord cuts off a 90° sector from a circle of radius 14 cm. Find the area of
-the minor segment. (Take π = 22/7.)
+A chord cuts off a 90° sector from a circle of radius 14 cm. Find the area of the minor segment. (Take π = 22/7.)
+
+1. Sector: 90/360 = 1/4 of the circle. Whole circle = 22/7 × 14 × 14 = 616 cm². Sector = 616 ÷ 4 = 154 cm².
+2. Triangle: the angle at the centre is 90°, so the two radii are the base and height. Area = 1/2 × 14 × 14 = 98 cm².
+3. Segment = sector - triangle = 154 - 98 = 56 cm².
+
+Answer: 56 cm².
+"""
+regular = """
+A chord cuts off a 90° sector from a circle of radius 14 cm. Find the area of the minor segment. (Take π = 22/7.)
 
 1. Sector: 90/360 × 22/7 × 14² = 154 cm².
 2. Triangle: 1/2 × 14 × 14 = 98 cm².
@@ -1127,8 +1303,16 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Using a given triangle area"
 body = """
-A sector of a circle has area 38.5 cm². The triangle formed by its two radii and
-chord has area 21.2 cm². Find the area of the segment.
+A sector of a circle has area 38.5 cm². The triangle formed by its two radii and chord has area 21.2 cm². Find the area of the segment.
+
+1. The segment is the part of the sector outside the triangle.
+2. So take the triangle away from the sector: 38.5 - 21.2 = 17.3.
+3. Check: 17.3 + 21.2 = 38.5. ✓
+
+Answer: 17.3 cm².
+"""
+regular = """
+A sector of a circle has area 38.5 cm². The triangle formed by its two radii and chord has area 21.2 cm². Find the area of the segment.
 
 1. Segment = sector - triangle = 38.5 - 21.2 = 17.3.
 

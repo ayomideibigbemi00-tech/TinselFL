@@ -14,32 +14,60 @@ description = "Solve two linear equations in two unknowns by adding or subtracti
 prerequisites = ["jss1_two_step_equations", "jss2_multiply_divide_directed"]
 
 [[concepts.lessons]]
-title = "Get rid of one letter"
+title = "What simultaneous equations are"
 body = """
-Two equations with the same two unknowns, such as
+Simultaneous means "at the same time".
 
+Simultaneous equations are two equations with the same two unknown letters, such as:
     x + y = 10
-    x - y = 4,
+    x - y = 4
+We want values of x and y that make both equations true at the same time.
 
-are simultaneous equations: we want values of x and y that make both true at
-the same time.
+One equation on its own has many answers (x + y = 10 could be 1 and 9, or 2 and 8, ...). With two equations there is usually only one pair that works for both. Here it is x = 7, y = 3: 7 + 3 = 10 and 7 - 3 = 4.
+"""
+regular = """
+Simultaneous equations are two equations in the same two unknowns, such as x + y = 10 and x - y = 4. We want the values that make both true at the same time.
+"""
 
-Elimination method:
+[[concepts.lessons]]
+title = "The elimination method"
+body = """
+Eliminate means "get rid of". We add or subtract the equations so that one letter disappears.
 
-1. Make the coefficients of one letter the same size in both equations,
-   multiplying an equation through if needed.
-2. If the signs are different, add the equations. If the signs are the same,
-   subtract them. That letter disappears (is eliminated).
+1. Look at one letter. Make its number (coefficient) the same size in both equations. If needed, multiply a whole equation by a number. (Multiply every term.)
+2. Look at the signs of that letter:
+   - different signs (one + and one -): add the equations;
+   - same signs: subtract one equation from the other.
+   The letter disappears.
+3. Solve the equation that is left (it has only one letter).
+4. Put that value into either first equation to find the other letter.
+5. Check both values in the other equation.
+
+Example: x + y = 10 and x - y = 4. The y's have different signs, so add: 2x = 14, x = 7. Then 7 + y = 10, so y = 3.
+"""
+regular = """
+1. Make the coefficients of one letter the same size, multiplying an equation through if needed.
+2. Different signs: add the equations. Same signs: subtract. That letter is eliminated.
 3. Solve for the letter that is left.
-4. Substitute back into either equation to find the other letter.
-5. Check in the other equation.
+4. Substitute back to find the other letter, and check in the other equation.
 
-Above: adding gives 2x = 14, so x = 7; then 7 + y = 10, so y = 3.
+x + y = 10 and x - y = 4: adding gives 2x = 14, so x = 7 and y = 3.
 """
 
 [[concepts.examples]]
 title = "Subtracting to eliminate"
 body = """
+Solve 3x + 2y = 16 and x + 2y = 8.
+
+1. Look at y: both equations have +2y. Same number, same sign. So subtract to get rid of y.
+2. First minus second: (3x - x) + (2y - 2y) = 16 - 8. That gives 2x + 0 = 8, so 2x = 8.
+3. Divide by 2: x = 4.
+4. Put x = 4 into x + 2y = 8: 4 + 2y = 8. Take 4 from both sides: 2y = 4, so y = 2.
+5. Check in the other equation: 3 × 4 + 2 × 2 = 12 + 4 = 16. ✓
+
+Answer: x = 4, y = 2.
+"""
+regular = """
 Solve 3x + 2y = 16 and x + 2y = 8.
 
 1. Both have +2y: subtract the second from the first.
@@ -55,6 +83,17 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Multiplying first"
 body = """
+Solve 2x + 3y = 12 and 5x - y = 13.
+
+1. Neither letter has the same number in both equations yet. The y's are 3y and -y. Multiply every term of the second equation by 3 to make -3y: 15x - 3y = 39.
+2. Now we have +3y and -3y. Different signs, so add the equations: (2x + 15x) + (3y - 3y) = 12 + 39. That gives 17x = 51.
+3. Divide by 17: x = 3.
+4. Put x = 3 into 5x - y = 13: 15 - y = 13. So y = 15 - 13 = 2.
+5. Check in the first equation: 2 × 3 + 3 × 2 = 6 + 6 = 12. ✓
+
+Answer: x = 3, y = 2.
+"""
+regular = """
 Solve 2x + 3y = 12 and 5x - y = 13.
 
 1. Multiply the second equation by 3: 15x - 3y = 39.
@@ -300,28 +339,60 @@ description = "Solve two linear equations by making one letter the subject and s
 prerequisites = ["jss3_simultaneous_elimination", "jss1_expanding_brackets"]
 
 [[concepts.lessons]]
-title = "Replace one letter with an expression"
+title = "Replace one letter"
 body = """
-Substitution is easiest when one equation already has a letter on its own, or
-with coefficient 1.
+Substitute means "put in place of".
 
-1. Make one letter the subject of one equation.
-2. Substitute that expression into the other equation. It now has only one
-   unknown.
-3. Solve it.
-4. Substitute back to find the other letter.
+In the substitution method, you use one equation to say what one letter is equal to. Then you put that into the other equation. The other equation then has only one letter, so you can solve it.
+
+It is easiest when one equation already has a letter on its own (y = 2x - 1), or a letter with no number in front (x - 2y = 1).
+"""
+regular = """
+Substitution is easiest when one equation already has a letter on its own, or with coefficient 1.
+"""
+
+[[concepts.lessons]]
+title = "The substitution method"
+body = """
+1. Make one letter the subject of one equation (get it on its own).
+2. Put that expression into the other equation, in brackets.
+3. Solve the new equation. It has only one letter.
+4. Put the answer back to find the other letter.
+5. Check in both equations.
 
     y = 2x - 1
     3x + y = 14
-    Substitute: 3x + (2x - 1) = 14, so 5x = 15 and x = 3.
-    Then y = 2(3) - 1 = 5.
+    Put (2x - 1) in place of y: 3x + (2x - 1) = 14
+    5x - 1 = 14, so 5x = 15 and x = 3.
+    y = 2 × 3 - 1 = 5.
 
-Both methods give the same answer. Choose whichever makes the working simpler.
+Both elimination and substitution give the same answer. Choose the one that makes the working simpler.
+"""
+regular = """
+1. Make one letter the subject of one equation.
+2. Substitute that expression into the other equation.
+3. Solve it, then substitute back to find the other letter.
+
+    y = 2x - 1 and 3x + y = 14: 3x + (2x - 1) = 14, so x = 3 and y = 5.
+
+Both methods give the same answer; choose the simpler working.
 """
 
 [[concepts.examples]]
 title = "Making a letter the subject"
 body = """
+Solve x - 2y = 1 and 3x + y = 17.
+
+1. In the first equation, x has no number in front, so get x on its own. Add 2y to both sides: x = 1 + 2y.
+2. Put (1 + 2y) in place of x in the second equation: 3(1 + 2y) + y = 17.
+3. Expand: 3 + 6y + y = 17, so 3 + 7y = 17.
+4. Take 3 from both sides: 7y = 14. Divide by 7: y = 2.
+5. Put y = 2 into x = 1 + 2y: x = 1 + 4 = 5.
+6. Check in the second equation: 3 × 5 + 2 = 17. ✓
+
+Answer: x = 5, y = 2.
+"""
+regular = """
 Solve x - 2y = 1 and 3x + y = 17.
 
 1. From the first: x = 1 + 2y.
@@ -336,6 +407,18 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "A ready-made subject"
 body = """
+Solve a = 3b and 2a + b = 21.
+
+1. The first equation already says what a is: a = 3b.
+2. Put 3b in place of a in the second equation: 2(3b) + b = 21.
+3. 2 × 3b = 6b, so 6b + b = 21, which is 7b = 21.
+4. Divide by 7: b = 3.
+5. Then a = 3b = 3 × 3 = 9.
+6. Check: 2 × 9 + 3 = 18 + 3 = 21. ✓
+
+Answer: a = 9, b = 3.
+"""
+regular = """
 Solve a = 3b and 2a + b = 21.
 
 1. Substitute a = 3b: 2(3b) + b = 21, so 7b = 21 and b = 3.
@@ -574,26 +657,50 @@ description = "Solve two linear equations by finding where their straight-line g
 prerequisites = ["jss3_simultaneous_elimination", "jss2_linear_graphs"]
 
 [[concepts.lessons]]
-title = "Where the lines cross"
+title = "The crossing point is the answer"
 body = """
-Every point on the graph of a linear equation makes that equation true. The
-point where two lines cross is on both lines, so its coordinates make both
-equations true. That point is the solution of the simultaneous equations.
+The graph of an equation such as y = x + 1 is a straight line. Every point on that line makes the equation true.
 
-1. Make a table of values for each equation (three points each is enough).
+If you draw two lines on the same grid, the point where they cross is on both lines. So its x and y make both equations true. That point is the solution of the simultaneous equations.
+
+If the two lines are parallel (equally steep), they never cross. Then there is no solution.
+"""
+regular = """
+Every point on a line satisfies its equation, so the point where two lines cross satisfies both: it is the solution of the simultaneous equations. Parallel lines never cross, so they give no solution.
+"""
+
+[[concepts.lessons]]
+title = "How to solve by drawing"
+body = """
+1. For each equation, make a small table of values. Choose three x values, such as 0, 2 and 4, and work out y.
+2. Plot the points and draw both lines on the same axes with a ruler.
+3. Find where the lines cross. Read the x-coordinate and the y-coordinate.
+4. Check by putting them into both equations.
+
+Graphs show the answer as a picture, but reading a graph can be a little inaccurate. That is why the check in step 4 matters.
+"""
+regular = """
+1. Make a table of values for each equation (three points each).
 2. Draw both lines on the same axes.
-3. Read the coordinates of the point where they cross: (x, y).
+3. Read the coordinates of the crossing point.
 
-Graphs give a picture of the solution, but reading them can be inexact. Check
-the answer by substituting into both equations.
-
-If the lines are parallel (same steepness), they never cross, and there is no
-solution.
+Readings can be inexact, so check by substituting into both equations.
 """
 
 [[concepts.examples]]
 title = "Reading the crossing point"
 body = """
+Solve y = x + 1 and y = 7 - x by drawing graphs.
+
+1. Table for y = x + 1. When x = 0, y = 1. When x = 2, y = 3. When x = 4, y = 5. Points: (0, 1), (2, 3), (4, 5).
+2. Table for y = 7 - x. When x = 0, y = 7. When x = 2, y = 5. When x = 4, y = 3. Points: (0, 7), (2, 5), (4, 3).
+3. Plot both sets of points and join each set with a ruler.
+4. The lines cross at (3, 4). So x = 3 and y = 4.
+5. Check in both equations: 3 + 1 = 4 ✓ and 7 - 3 = 4 ✓.
+
+Answer: x = 3, y = 4.
+"""
+regular = """
 Solve y = x + 1 and y = 7 - x by drawing graphs.
 
 1. y = x + 1: points (0, 1), (2, 3), (4, 5).
@@ -609,6 +716,16 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Parallel lines"
 body = """
+Do y = 2x + 1 and y = 2x - 3 have a solution?
+
+1. In both equations the number in front of x is 2. This means both lines go up 2 for every 1 across. They are equally steep.
+2. They cross the y-axis at different places (1 and -3), so they are not the same line.
+3. Two equally steep, different lines are parallel. Parallel lines never meet.
+4. No crossing point means no pair (x, y) fits both equations.
+
+Answer: no solution.
+"""
+regular = """
 Do y = 2x + 1 and y = 2x - 3 have a solution?
 
 1. Both lines go up 2 for every 1 across, so they are parallel.
@@ -847,25 +964,52 @@ description = "Form and solve simultaneous equations from real-life problems."
 prerequisites = ["jss3_simultaneous_elimination"]
 
 [[concepts.lessons]]
-title = "Two unknowns, two facts"
+title = "Two unknowns need two facts"
 body = """
-When a problem has two unknown quantities and gives two separate facts about
-them, form two equations.
+Some problems have two unknown amounts, such as the price of a pen and the price of a ruler. If the problem gives two separate facts about them, you can write two equations and solve them together.
 
-1. Choose a letter for each unknown, and say what it means.
+Common types:
+- the cost of two kinds of items,
+- two numbers with a given sum and difference,
+- ages now and in some years' time,
+- tickets sold at two different prices.
+"""
+regular = """
+When a problem has two unknown quantities and gives two separate facts about them, form two equations. Typical problems: costs of two items, sum and difference, ages, tickets at two prices.
+"""
+
+[[concepts.lessons]]
+title = "The steps"
+body = """
+1. Choose a letter for each unknown. Write down what it means, with units. ("Let p be the cost of one pen, in naira.")
 2. Turn each fact into an equation.
 3. Solve the pair by elimination or substitution.
-4. Answer the question in words, with units, and check against both facts.
-
-Typical problems: the cost of two kinds of items; two numbers with a given sum
-and difference; ages now and in the future; tickets at two prices.
+4. Answer the question in words, with units.
+5. Check your answer against both facts in the question.
+"""
+regular = """
+1. Choose a letter for each unknown and say what it means.
+2. Turn each fact into an equation.
+3. Solve the pair by elimination or substitution.
+4. Answer in words, with units, and check against both facts.
 """
 
 [[concepts.examples]]
 title = "Buying two items"
 body = """
-3 pens and 2 rulers cost ₦1,300. 1 pen and 2 rulers cost ₦700. Find the cost of
-a pen.
+3 pens and 2 rulers cost ₦1,300. 1 pen and 2 rulers cost ₦700. Find the cost of a pen.
+
+1. Let p be the cost of one pen and r the cost of one ruler, in naira.
+2. First fact: 3p + 2r = 1,300. Second fact: p + 2r = 700.
+3. Both have +2r, so subtract the second from the first. The r's cancel: 2p = 600.
+4. Divide by 2: p = 300.
+5. Put p = 300 into p + 2r = 700: 300 + 2r = 700, so 2r = 400 and r = 200.
+6. Check the first fact: 3 × 300 + 2 × 200 = 900 + 400 = 1,300. ✓
+
+Answer: a pen costs ₦300 (and a ruler ₦200).
+"""
+regular = """
+3 pens and 2 rulers cost ₦1,300. 1 pen and 2 rulers cost ₦700. Find the cost of a pen.
 
 1. Let a pen cost p and a ruler cost r (naira).
 2. 3p + 2r = 1,300 and p + 2r = 700.
@@ -879,6 +1023,17 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Sum and difference"
 body = """
+The sum of two numbers is 45 and their difference is 9. Find the numbers.
+
+1. Let the bigger number be x and the smaller be y.
+2. "Sum is 45": x + y = 45. "Difference is 9": x - y = 9.
+3. The y's have different signs, so add the equations: 2x = 54. So x = 27.
+4. Put x = 27 into x + y = 45: 27 + y = 45, so y = 18.
+5. Check: 27 + 18 = 45 ✓ and 27 - 18 = 9 ✓.
+
+Answer: 27 and 18.
+"""
+regular = """
 The sum of two numbers is 45 and their difference is 9. Find the numbers.
 
 1. x + y = 45 and x - y = 9.

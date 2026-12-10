@@ -14,33 +14,65 @@ description = "Name the sides of a right-angled triangle and write the sine, cos
 prerequisites = ["jss2_pythagoras", "jss3_similar_shapes"]
 
 [[concepts.lessons]]
-title = "Ratios of sides"
+title = "Naming the sides"
 body = """
-In a right-angled triangle, pick one of the acute angles and call it θ. Name the
-sides from θ's point of view:
+Trigonometry is about the sides and angles of right-angled triangles.
 
-- hypotenuse: the longest side, opposite the right angle,
-- opposite: the side across from θ,
-- adjacent: the side next to θ that is not the hypotenuse.
+In a right-angled triangle, choose one of the two smaller angles (not the right angle). Call it θ (theta).
 
-All right-angled triangles with the same angle θ are similar, so these ratios
-depend only on θ:
+Now name the three sides from θ's point of view:
+- Hypotenuse: the longest side. It is opposite the right angle. It never changes.
+- Opposite: the side across from θ. It does not touch θ.
+- Adjacent: the side next to θ that is not the hypotenuse. ("Adjacent" means "next to".)
+
+If you choose the other small angle, the opposite and adjacent sides swap.
+"""
+regular = """
+In a right-angled triangle, label the sides from an acute angle θ: the hypotenuse is opposite the right angle, the opposite side is across from θ, and the adjacent side is next to θ (not the hypotenuse).
+"""
+
+[[concepts.lessons]]
+title = "Sine, cosine and tangent"
+body = """
+All right-angled triangles with the same angle θ are similar. So the ratios (divisions) of their sides are always the same for that angle. These ratios have names:
+
+    sin θ = opposite ÷ hypotenuse
+    cos θ = adjacent ÷ hypotenuse
+    tan θ = opposite ÷ adjacent
+
+Memory aid: SOH CAH TOA.
+- SOH: Sin = Opposite / Hypotenuse
+- CAH: Cos = Adjacent / Hypotenuse
+- TOA: Tan = Opposite / Adjacent
+
+Some values are worth remembering: sin 30° = 1/2, cos 60° = 1/2, tan 45° = 1. Other values come from tables or a calculator.
+"""
+regular = """
+All right-angled triangles with the same angle θ are similar, so these ratios depend only on θ:
 
     sin θ = opposite / hypotenuse
     cos θ = adjacent / hypotenuse
     tan θ = opposite / adjacent
 
-A memory aid is SOH CAH TOA.
-
-Some values are worth remembering: sin 30° = 1/2, cos 60° = 1/2, tan 45° = 1.
-Other values come from tables or a calculator.
+Memory aid: SOH CAH TOA. Useful values: sin 30° = 1/2, cos 60° = 1/2, tan 45° = 1.
 """
 
 [[concepts.examples]]
 title = "Writing the ratios"
 body = """
-A right-angled triangle has sides 3, 4 and 5, with angle θ opposite the side 3.
-Write sin θ, cos θ and tan θ.
+A right-angled triangle has sides 3, 4 and 5, with angle θ opposite the side 3. Write sin θ, cos θ and tan θ.
+
+1. The hypotenuse is the longest side: 5.
+2. The opposite side is across from θ: 3 (the question says so).
+3. The adjacent side is the one left: 4.
+4. sin θ = opposite ÷ hypotenuse = 3/5.
+5. cos θ = adjacent ÷ hypotenuse = 4/5.
+6. tan θ = opposite ÷ adjacent = 3/4.
+
+Answer: sin θ = 3/5, cos θ = 4/5, tan θ = 3/4.
+"""
+regular = """
+A right-angled triangle has sides 3, 4 and 5, with angle θ opposite the side 3. Write sin θ, cos θ and tan θ.
 
 1. Hypotenuse = 5, opposite = 3, adjacent = 4.
 2. sin θ = 3/5, cos θ = 4/5, tan θ = 3/4.
@@ -50,6 +82,16 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Finding the third ratio"
 body = """
+θ is acute and sin θ = 5/13. Find cos θ and tan θ.
+
+1. sin θ = opposite ÷ hypotenuse = 5/13. So draw a right-angled triangle with opposite = 5 and hypotenuse = 13.
+2. Find the adjacent side with Pythagoras: adjacent² = 13² - 5² = 169 - 25 = 144. So adjacent = √144 = 12.
+3. cos θ = adjacent ÷ hypotenuse = 12/13.
+4. tan θ = opposite ÷ adjacent = 5/12.
+
+Answer: cos θ = 12/13 and tan θ = 5/12.
+"""
+regular = """
 θ is acute and sin θ = 5/13. Find cos θ and tan θ.
 
 1. Draw a triangle with opposite = 5 and hypotenuse = 13.
@@ -285,33 +327,60 @@ description = "Use sine, cosine and tangent to find a missing side or angle of a
 prerequisites = ["jss3_trig_ratios", "jss3_change_of_subject"]
 
 [[concepts.lessons]]
-title = "Choose the ratio that links what you know"
+title = "Finding a missing side"
 body = """
-To find a missing side:
-
-1. Label the sides opposite, adjacent and hypotenuse from the known angle.
-2. Choose the ratio that uses the side you know and the side you want.
+1. Label the sides from the angle you know: opposite, adjacent, hypotenuse.
+2. Which side do you know? Which side do you want? Choose the ratio that uses exactly those two:
+   - opposite and hypotenuse: sin
+   - adjacent and hypotenuse: cos
+   - opposite and adjacent: tan
 3. Write the equation and solve it.
 
-    In a triangle with angle 30° and hypotenuse 12 cm, the opposite side is
-    x: sin 30° = x/12, so x = 12 × sin 30° = 12 × 0.5 = 6 cm.
+Example: the angle is 30° and the hypotenuse is 12 cm. Find the opposite side x.
+    Opposite and hypotenuse, so use sin.
+    sin 30° = x/12
+    x = 12 × sin 30° = 12 × 0.5 = 6 cm.
 
-If the unknown is in the denominator, rearrange: cos θ = 8/h gives
-h = 8 / cos θ.
+If the unknown ends up on the bottom, rearrange: cos θ = 8/h gives h = 8 ÷ cos θ.
 
-To find a missing angle, work out the ratio of the two sides you know, then use
-the inverse function (sin⁻¹, cos⁻¹ or tan⁻¹) on a calculator or in tables.
-For example, tan θ = 1 gives θ = 45°.
+In these questions, any value you need is given, such as "take sin 40° = 0.643".
+"""
+regular = """
+Label the sides from the known angle, choose the ratio that uses the side you know and the side you want, then solve:
 
-In the questions here, any value you need will be given, such as
-"take sin 40° = 0.643".
+    sin 30° = x/12, so x = 12 × 0.5 = 6 cm.
+
+If the unknown is in the denominator, rearrange: cos θ = 8/h gives h = 8 / cos θ. Values needed are given, such as "take sin 40° = 0.643".
+"""
+
+[[concepts.lessons]]
+title = "Finding a missing angle"
+body = """
+1. Label the two sides you know.
+2. Choose sin, cos or tan for those two sides.
+3. Divide to get the ratio as a number.
+4. Find the angle with that ratio. On a calculator this is the inverse button: sin⁻¹, cos⁻¹ or tan⁻¹. Or look it up in tables.
+
+Example: opposite = 7 and adjacent = 7. tan θ = 7/7 = 1. tan 45° = 1, so θ = 45°.
+"""
+regular = """
+To find an angle, work out the ratio of the two known sides and use the inverse function (sin⁻¹, cos⁻¹ or tan⁻¹) or tables: tan θ = 1 gives θ = 45°.
 """
 
 [[concepts.examples]]
 title = "Finding an opposite side"
 body = """
-In a right-angled triangle, the angle is 40° and the adjacent side is 10 m. Find
-the opposite side. (Take tan 40° = 0.839.)
+In a right-angled triangle, the angle is 40° and the adjacent side is 10 m. Find the opposite side. (Take tan 40° = 0.839.)
+
+1. We know the adjacent side and want the opposite side. Opposite and adjacent: use tan (TOA).
+2. tan 40° = opposite ÷ adjacent = x/10.
+3. Multiply both sides by 10: x = 10 × tan 40° = 10 × 0.839 = 8.39.
+4. Check it is sensible: tan 40° is less than 1, so the opposite side should be a bit shorter than 10 m. It is. ✓
+
+Answer: 8.39 m.
+"""
+regular = """
+In a right-angled triangle, the angle is 40° and the adjacent side is 10 m. Find the opposite side. (Take tan 40° = 0.839.)
 
 1. Opposite and adjacent: use tan.
 2. tan 40° = x/10, so x = 10 × 0.839 = 8.39.
@@ -323,6 +392,16 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Finding an angle"
 body = """
+A right-angled triangle has opposite 5 cm and hypotenuse 10 cm. Find the angle.
+
+1. We know the opposite and the hypotenuse. Use sin (SOH).
+2. sin θ = opposite ÷ hypotenuse = 5/10 = 0.5.
+3. Which angle has sin = 0.5? sin 30° = 0.5. (On a calculator: sin⁻¹ 0.5 = 30.)
+4. So θ = 30°.
+
+Answer: 30°.
+"""
+regular = """
 A right-angled triangle has opposite 5 cm and hypotenuse 10 cm. Find the angle.
 
 1. sin θ = 5/10 = 0.5.
@@ -554,31 +633,56 @@ description = "Use trigonometric ratios with angles of elevation and depression 
 prerequisites = ["jss3_trig_sides_angles", "jss2_elevation_depression"]
 
 [[concepts.lessons]]
-title = "Calculating instead of drawing"
+title = "From drawing to calculating"
 body = """
-In JSS2 you found heights with scale drawings. Trigonometry does the same job by
-calculation, and more accurately.
+In JSS2 you found heights with scale drawings. Trigonometry does the same job by calculation, and it is more accurate.
 
+Reminder:
+- The angle of elevation is measured up from the horizontal (flat) line to the line you look along.
+- The angle of depression is measured down from the horizontal.
+
+A clinometer is a simple instrument for measuring an angle of elevation.
+"""
+regular = """
+Trigonometry replaces the JSS2 scale drawings for heights and distances, and is more accurate. A clinometer measures angles of elevation.
+"""
+
+[[concepts.lessons]]
+title = "The steps"
+body = """
 1. Sketch the situation. Draw the horizontal line and the line of sight.
-2. Mark the right angle (usually where a wall, tree or mast meets the ground).
-3. Put the angle of elevation or depression at the observer, measured from the
-   horizontal.
+2. Mark the right angle. It is usually where a wall, tree or mast meets the ground.
+3. Put the angle of elevation (or depression) at the person looking, measured from the horizontal.
+4. Label the sides opposite, adjacent and hypotenuse from that angle.
+5. Choose sin, cos or tan, and solve.
+
+Two things to watch:
+- If the person's eyes are above the ground, add their eye height to the height you calculate.
+- An angle of depression from the top of a cliff to a boat is equal to the angle of elevation from the boat to the cliff top (alternate angles). So you can use the same angle in the triangle at the boat.
+"""
+regular = """
+1. Sketch the situation with the horizontal and the line of sight.
+2. Mark the right angle (where the wall, tree or mast meets the ground).
+3. Put the angle at the observer, measured from the horizontal.
 4. Choose sin, cos or tan, and solve.
 
-A clinometer is a simple instrument for measuring an angle of elevation. If the
-observer's eyes are above the ground, add the eye height to the calculated
-height.
-
-An angle of depression from the top of a cliff equals the angle of elevation
-from the boat to the top (alternate angles), so you can use it inside the
-triangle at the boat.
+Add the observer's eye height if needed. An angle of depression from a cliff top equals the angle of elevation from the boat (alternate angles).
 """
 
 [[concepts.examples]]
 title = "Height of a tree"
 body = """
-From a point 30 m from the foot of a tree, the angle of elevation of the top is
-35°. Find the height of the tree. (Take tan 35° = 0.700.)
+From a point 30 m from the foot of a tree, the angle of elevation of the top is 35°. Find the height of the tree. (Take tan 35° = 0.700.)
+
+1. Sketch: the ground (30 m) and the tree make a right angle. The line of sight goes from the point to the top of the tree. The 35° angle is at the point on the ground.
+2. From the 35° angle: the tree's height is opposite, and the 30 m is adjacent.
+3. Opposite and adjacent: use tan. tan 35° = h/30.
+4. Multiply both sides by 30: h = 30 × 0.700 = 21.
+
+Answer: 21 m.
+"""
+regular = """
+From a point 30 m from the foot of a tree, the angle of elevation of the top is 35°. Find the height of the tree. (Take tan 35° = 0.700.)
 
 1. The height is opposite the angle; the 30 m is adjacent. Use tan.
 2. h = 30 × tan 35° = 30 × 0.700 = 21.
@@ -590,8 +694,17 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Distance of a boat"
 body = """
-From the top of a cliff 60 m high, the angle of depression of a boat is 30°. How
-far is the boat from the foot of the cliff? (Take tan 30° = 0.577.)
+From the top of a cliff 60 m high, the angle of depression of a boat is 30°. How far is the boat from the foot of the cliff? (Take tan 30° = 0.577.)
+
+1. The angle of depression from the cliff top equals the angle of elevation from the boat (alternate angles). So at the boat, the angle is 30°.
+2. From the boat's angle: the cliff (60 m) is opposite, and the distance d along the sea is adjacent.
+3. Opposite and adjacent: use tan. tan 30° = 60/d.
+4. d is on the bottom. Multiply both sides by d, then divide by tan 30°: d = 60 ÷ 0.577 = 104.0 (to 1 decimal place).
+
+Answer: about 104 m.
+"""
+regular = """
+From the top of a cliff 60 m high, the angle of depression of a boat is 30°. How far is the boat from the foot of the cliff? (Take tan 30° = 0.577.)
 
 1. At the boat, the angle of elevation of the cliff top is also 30°.
 2. tan 30° = 60/d, so d = 60 ÷ 0.577 = 104.0 (to 1 d.p.).

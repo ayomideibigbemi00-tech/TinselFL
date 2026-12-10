@@ -14,31 +14,59 @@ description = "Translate word problems into expressions with brackets and fracti
 prerequisites = ["jss1_bodmas"]
 
 [[concepts.lessons]]
-title = "Turning sentences into calculations"
+title = "Key words for each operation"
 body = """
-Many problems can be written as a single numerical expression before you
-calculate. Key words tell you which operation to use:
+Many word problems can be written as one calculation (a numerical expression) before you work anything out.
 
-- sum, total, more than, increased by: +
-- difference, less than, reduced by: -
-- product, times, of: ×
-- quotient, shared equally, per: ÷
+Look for key words. They tell you which operation to use:
+- Add (+): sum, total, more than, increased by, altogether.
+- Subtract (-): difference, less than, reduced by, take away, left.
+- Multiply (×): product, times, of, each (when finding a total).
+- Divide (÷): quotient, shared equally, per, each (when sharing).
 
-Use brackets to show what must be done first. "Add 5 to 7, then multiply by 3"
-is (7 + 5) × 3 = 36. Without brackets, 7 + 5 × 3 = 22, which is a different
-calculation.
+Careful with "from" and "less than". The order is turned round:
+- "Subtract 4 from 10" means 10 - 4.
+- "4 less than 10" also means 10 - 4.
+"""
+regular = """
+Key words show the operation: sum, total, more than, increased by (+); difference, less than, reduced by (-); product, times, of (×); quotient, shared equally, per (÷).
 
 "Subtract 4 from 10" means 10 - 4: the number after "from" comes first.
+"""
 
-Fractions follow the same idea: "two-thirds of the sum of 9 and 12" is
-2/3 × (9 + 12) = 14.
+[[concepts.lessons]]
+title = "Brackets show what comes first"
+body = """
+Without brackets, we multiply and divide before we add and subtract. So use brackets when something else must be done first.
+
+"Add 5 to 7, then multiply by 3":
+- Correct: (7 + 5) × 3 = 12 × 3 = 36.
+- Without brackets, 7 + 5 × 3 means 7 + 15 = 22. That is a different calculation.
+
+Fractions work the same way. "Two-thirds of the sum of 9 and 12":
+1. The sum comes first, so put it in brackets: (9 + 12).
+2. "Of" means multiply: 2/3 × (9 + 12) = 2/3 × 21 = 14.
+"""
+regular = """
+Use brackets to show what must be done first: "add 5 to 7, then multiply by 3" is (7 + 5) × 3 = 36, while 7 + 5 × 3 = 22.
+
+"Two-thirds of the sum of 9 and 12" is 2/3 × (9 + 12) = 14.
 """
 
 [[concepts.examples]]
 title = "Writing the expression first"
 body = """
-A man shares ₦12,000 equally among his 3 children, and each child then spends
-₦1,500. How much does each child have left? Write a single expression.
+A man shares ₦12,000 equally among his 3 children, and each child then spends ₦1,500. How much does each child have left? Write a single expression.
+
+1. "Shares equally among 3" means divide: each child gets 12,000 ÷ 3.
+2. "Spends ₦1,500" means take away from that share. The share must be found first, so put it in brackets: (12,000 ÷ 3) - 1,500.
+3. Work it out: 12,000 ÷ 3 = 4,000, then 4,000 - 1,500 = 2,500.
+4. Check: 3 children × (₦2,500 left + ₦1,500 spent) = 3 × ₦4,000 = ₦12,000. ✓
+
+Answer: ₦2,500.
+"""
+regular = """
+A man shares ₦12,000 equally among his 3 children, and each child then spends ₦1,500. How much does each child have left? Write a single expression.
 
 1. Each share: 12,000 ÷ 3.
 2. Then subtract what was spent: (12,000 ÷ 3) - 1,500.
@@ -51,6 +79,16 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Fractions in an expression"
 body = """
+Find three-quarters of the difference between 50 and 18.
+
+1. "The difference between 50 and 18" means take the smaller from the larger: 50 - 18. It must be done first, so it goes in brackets: (50 - 18).
+2. "Three-quarters of" means multiply by 3/4: 3/4 × (50 - 18).
+3. Brackets first: 50 - 18 = 32.
+4. 3/4 × 32: one quarter of 32 is 32 ÷ 4 = 8, so three quarters is 3 × 8 = 24.
+
+Answer: 24.
+"""
+regular = """
 Find three-quarters of the difference between 50 and 18.
 
 1. Difference first: (50 - 18).
@@ -293,30 +331,72 @@ description = "Solve problems where quantities change in the same or the opposit
 prerequisites = ["jss2_ratio"]
 
 [[concepts.lessons]]
-title = "More means more, or more means less"
+title = "Direct proportion: more means more"
 body = """
-Two quantities are in direct proportion when they increase in the same ratio.
-If 1 kg of beans costs ₦1,500, then 3 kg cost 3 × ₦1,500 = ₦4,500. Doubling one
-doubles the other.
+Two amounts are in direct proportion when they go up (or down) together at the same rate. If one doubles, the other doubles. If one is cut in half, so is the other.
 
-Two quantities are in inverse proportion when one increases in the same ratio
-as the other decreases. If 4 workers build a fence in 6 days, then 8 workers
-take 3 days. Doubling the workers halves the time. Their product stays the
-same: 4 × 6 = 8 × 3 = 24 worker-days.
+Example: 1 kg of beans costs ₦1,500.
+    2 kg cost 2 × ₦1,500 = ₦3,000.
+    3 kg cost 3 × ₦1,500 = ₦4,500.
+More beans, more money.
 
-The unitary method works for both:
-1. Find the value for one unit.
-2. Multiply (or divide) to get the value you need.
+Other examples: distance and fuel used, hours worked and pay, number of exercise books and their cost.
+"""
+regular = """
+Two quantities are in direct proportion when they increase in the same ratio: if 1 kg of beans costs ₦1,500, 3 kg cost ₦4,500. Doubling one doubles the other.
+"""
 
-Before calculating, ask: "If there is more of the first quantity, will there be
-more or less of the second?"
+[[concepts.lessons]]
+title = "Inverse proportion: more means less"
+body = """
+Two amounts are in inverse proportion when one goes up as the other goes down at the same rate. If one doubles, the other is cut in half.
+
+Example: 4 workers build a fence in 6 days. With 8 workers (twice as many), the job takes 3 days (half as long).
+More workers, fewer days.
+
+The two amounts always multiply to the same number: 4 × 6 = 24 and 8 × 3 = 24. This 24 is the total work, in "worker-days".
+
+Other examples: speed and journey time, number of people and how long the food lasts.
+"""
+regular = """
+Two quantities are in inverse proportion when one increases in the same ratio as the other decreases: if 4 workers build a fence in 6 days, 8 workers take 3 days. Their product stays the same: 4 × 6 = 8 × 3 = 24 worker-days.
+"""
+
+[[concepts.lessons]]
+title = "The unitary method"
+body = """
+"Unitary" means "for one". The method works for both kinds of proportion.
+
+First ask: "If there is more of the first amount, will there be more or less of the second?" More gives direct proportion. Less gives inverse proportion.
+
+Direct:
+1. Divide to find the value for 1.
+2. Multiply to find the value you need.
+    5 pens cost ₦750. 1 pen costs 750 ÷ 5 = ₦150. 8 pens cost 8 × 150 = ₦1,200.
+
+Inverse:
+1. Multiply to find the total (for example, worker-days).
+2. Divide by the new number.
+    6 workers take 10 days: 6 × 10 = 60 worker-days. 4 workers take 60 ÷ 4 = 15 days.
+"""
+regular = """
+Decide first: more of one gives more of the other (direct) or less (inverse). Then use the unitary method: find the value for one unit, then multiply or divide to get the value you need.
 """
 
 [[concepts.examples]]
 title = "Direct proportion"
 body = """
-A car uses 8 litres of fuel to travel 100 km. How much fuel does it use for
-275 km?
+A car uses 8 litres of fuel to travel 100 km. How much fuel does it use for 275 km?
+
+1. Ask: more distance means more fuel or less? More. So this is direct proportion.
+2. Find the fuel for 1 km: 8 ÷ 100 = 0.08 litres.
+3. Multiply for 275 km: 0.08 × 275 = 22 litres.
+4. Check: 275 km is 2.75 times 100 km, and 2.75 × 8 = 22. ✓
+
+Answer: 22 litres.
+"""
+regular = """
+A car uses 8 litres of fuel to travel 100 km. How much fuel does it use for 275 km?
 
 1. More distance means more fuel: direct proportion.
 2. For 1 km: 8 ÷ 100 = 0.08 litres.
@@ -329,8 +409,17 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Inverse proportion"
 body = """
-Food in a boarding house lasts 30 days for 120 students. How long would it last
-for 150 students?
+Food in a boarding house lasts 30 days for 120 students. How long would it last for 150 students?
+
+1. Ask: more students means more days or fewer? Fewer, because the food is eaten faster. So this is inverse proportion.
+2. Find the total amount of food in "student-days": 120 × 30 = 3,600. (Enough for 1 student for 3,600 days.)
+3. Share it among 150 students: 3,600 ÷ 150 = 24 days.
+4. Check: 150 × 24 = 3,600. ✓ And 24 is less than 30, as expected.
+
+Answer: 24 days.
+"""
+regular = """
+Food in a boarding house lasts 30 days for 120 students. How long would it last for 150 students?
 
 1. More students means fewer days: inverse proportion.
 2. Total = 120 × 30 = 3,600 student-days.
@@ -566,25 +655,61 @@ description = "Write and use equations of the form y = kx and y = k/x."
 prerequisites = ["jss3_direct_inverse_proportion", "jss1_one_step_equations"]
 
 [[concepts.lessons]]
-title = "Proportion as an equation"
+title = "Variation as an equation"
 body = """
-Variation writes proportion as an equation with a constant k.
+Variation is proportion written as an equation. We use a letter, k, for the fixed number that links the two amounts. k is called the constant (it does not change).
 
-- y varies directly as x, written y ∝ x, means y = kx.
-- y varies inversely as x, written y ∝ 1/x, means y = k/x.
-- y can also vary as a power or a root: y ∝ x² means y = kx², and y ∝ √x means
-  y = k√x.
+- "y varies directly as x" is written y ∝ x. It means y = kx. (∝ means "is proportional to".)
+- "y varies inversely as x" is written y ∝ 1/x. It means y = k/x.
 
-Method:
+Sometimes y varies with a square or a square root:
+- y ∝ x² means y = kx².
+- y ∝ √x means y = k√x.
+- "y varies inversely as the square of x" means y = k/x².
+"""
+regular = """
+Variation writes proportion as an equation with a constant k:
+
+- y ∝ x means y = kx (direct).
+- y ∝ 1/x means y = k/x (inverse).
+- y ∝ x² means y = kx², and y ∝ √x means y = k√x.
+"""
+
+[[concepts.lessons]]
+title = "The four steps"
+body = """
+1. Write the equation with k. For example, y = kx.
+2. Put in the pair of values you are given and solve for k.
+3. Write the equation again with the number in place of k.
+4. Use it to find the unknown.
+
+Example: y varies directly as x, and y = 10 when x = 2. Find y when x = 6.
+1. y = kx.
+2. 10 = k × 2, so k = 10 ÷ 2 = 5.
+3. y = 5x.
+4. When x = 6: y = 5 × 6 = 30.
+"""
+regular = """
 1. Write the equation with k.
-2. Substitute the pair of values you are given to find k.
-3. Write the equation with the value of k.
+2. Substitute the given pair of values to find k.
+3. Rewrite the equation with that value of k.
 4. Use it to find the unknown.
 """
 
 [[concepts.examples]]
 title = "Direct variation"
 body = """
+y varies directly as x, and y = 12 when x = 4. Find y when x = 7.
+
+1. "Varies directly" means y = kx.
+2. Put in y = 12 and x = 4: 12 = k × 4. Divide both sides by 4: k = 3.
+3. So the rule is y = 3x.
+4. When x = 7: y = 3 × 7 = 21.
+5. Check: x went from 4 to 7 and y from 12 to 21. 12/4 = 3 and 21/7 = 3. Same constant. ✓
+
+Answer: y = 21.
+"""
+regular = """
 y varies directly as x, and y = 12 when x = 4. Find y when x = 7.
 
 1. y = kx.
@@ -599,6 +724,16 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Inverse square variation"
 body = """
+P varies inversely as the square of r. P = 5 when r = 2. Find P when r = 5.
+
+1. "Inversely as the square of r" means P = k/r².
+2. Put in P = 5 and r = 2. r² = 2 × 2 = 4, so 5 = k/4. Multiply both sides by 4: k = 20.
+3. So the rule is P = 20/r².
+4. When r = 5: r² = 25, so P = 20/25. Simplify by dividing top and bottom by 5: 4/5.
+
+Answer: P = 4/5.
+"""
+regular = """
 P varies inversely as the square of r. P = 5 when r = 2. Find P when r = 5.
 
 1. P = k/r².
@@ -835,27 +970,56 @@ description = "Solve problems where a quantity depends on two others, or is part
 prerequisites = ["jss3_direct_inverse_variation", "jss3_simultaneous_elimination"]
 
 [[concepts.lessons]]
-title = "Two causes, or a fixed part plus a varying part"
+title = "Joint variation: two causes at once"
 body = """
-Joint variation: a quantity varies with two or more others at once.
-"y varies directly as x and inversely as z" means y = kx/z. Find k from one set
-of values, as before.
+Joint variation means one amount depends on two (or more) others at the same time.
 
-Partial variation: a quantity is partly fixed and partly varies. A tailor's
-charge might be a fixed fee plus an amount for each metre of cloth:
+"y varies directly as x and inversely as z" means:
+- more x gives more y (x goes on top),
+- more z gives less y (z goes underneath).
+So y = kx/z.
 
+Find k in the usual way: put in one set of values and solve.
+
+Example: y = kx/z, and y = 10 when x = 5 and z = 2. Then 10 = k × 5/2, so 10 = 2.5k and k = 4.
+"""
+regular = """
+Joint variation: a quantity varies with two or more others at once. "y varies directly as x and inversely as z" means y = kx/z. Find k from one set of values.
+"""
+
+[[concepts.lessons]]
+title = "Partial variation: a fixed part plus a changing part"
+body = """
+Partial variation means an amount is made of two parts: one part that is always the same, and one part that changes.
+
+Example: a tailor charges a fixed fee, plus an amount for each metre of cloth.
     C = a + bn
+- a is the fixed part (paid every time).
+- b is the cost per metre; n is the number of metres.
 
-There are two unknown constants, a and b, so you need two sets of values. Each
-set gives an equation; solve the two equations together (simultaneously) to
-find a and b.
+There are two unknown numbers, a and b. So you need two sets of values.
+1. Put each set into C = a + bn. You get two equations.
+2. Solve the two equations together (simultaneously). Subtracting one from the other usually removes a.
+3. Write the rule with the numbers, and use it.
+"""
+regular = """
+Partial variation: a quantity is partly fixed and partly varies, such as C = a + bn. There are two constants, so use two sets of values to get two equations and solve them simultaneously.
 """
 
 [[concepts.examples]]
 title = "Joint variation"
 body = """
-y varies directly as x and inversely as z. y = 6 when x = 4 and z = 2. Find y
-when x = 9 and z = 3.
+y varies directly as x and inversely as z. y = 6 when x = 4 and z = 2. Find y when x = 9 and z = 3.
+
+1. Directly as x (on top), inversely as z (underneath): y = kx/z.
+2. Put in y = 6, x = 4, z = 2: 6 = k × 4/2. 4/2 = 2, so 6 = 2k and k = 3.
+3. The rule is y = 3x/z.
+4. Put in x = 9 and z = 3: y = 3 × 9 ÷ 3 = 27 ÷ 3 = 9.
+
+Answer: y = 9.
+"""
+regular = """
+y varies directly as x and inversely as z. y = 6 when x = 4 and z = 2. Find y when x = 9 and z = 3.
 
 1. y = kx/z.
 2. 6 = k × 4/2 = 2k, so k = 3.
@@ -869,9 +1033,20 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Partial variation"
 body = """
-The cost C of hiring a hall is partly fixed and partly varies with the number of
-hours h. 3 hours cost ₦35,000 and 5 hours cost ₦45,000. Find the cost of 8
-hours.
+The cost C of hiring a hall is partly fixed and partly varies with the number of hours h. 3 hours cost ₦35,000 and 5 hours cost ₦45,000. Find the cost of 8 hours.
+
+1. Partly fixed, partly varying: C = a + bh. Here a is the fixed charge and b is the charge per hour.
+2. Use both facts: a + 3b = 35,000 and a + 5b = 45,000.
+3. Take the first equation from the second. The a's cancel: 2b = 10,000, so b = 5,000 (₦5,000 per hour).
+4. Put b = 5,000 into the first: a + 15,000 = 35,000, so a = 20,000 (the fixed charge).
+5. The rule is C = 20,000 + 5,000h.
+6. For h = 8: C = 20,000 + 5,000 × 8 = 20,000 + 40,000 = 60,000.
+7. Check with 5 hours: 20,000 + 25,000 = 45,000. ✓
+
+Answer: ₦60,000.
+"""
+regular = """
+The cost C of hiring a hall is partly fixed and partly varies with the number of hours h. 3 hours cost ₦35,000 and 5 hours cost ₦45,000. Find the cost of 8 hours.
 
 1. C = a + bh.
 2. a + 3b = 35,000 and a + 5b = 45,000.
@@ -1111,26 +1286,54 @@ description = "Tell rational numbers from non-rational (irrational) ones."
 prerequisites = ["jss2_squares_square_roots", "jss1_fractions_decimals_percentages"]
 
 [[concepts.lessons]]
-title = "Can it be written as a fraction?"
+title = "Rational numbers"
 body = """
-A rational number can be written as a fraction a/b, where a and b are whole
-numbers (integers) and b is not zero.
+An integer is a whole number. It can be positive, negative or zero: ..., -2, -1, 0, 1, 2, ...
 
-- Every integer is rational: 5 = 5/1, and -3 = -3/1.
-- Every terminating decimal is rational: 0.75 = 3/4.
-- Every recurring decimal is rational: 0.333... = 1/3, and 0.1818... = 2/11.
-- The square root of a perfect square is rational: √49 = 7.
+A rational number is any number that can be written as a fraction a/b, where a and b are integers and b is not 0. ("Ratio-nal": it is a ratio of two integers.)
 
-A non-rational (irrational) number cannot be written as such a fraction. Its
-decimal goes on for ever without repeating. Examples: √2 = 1.41421...,
-√3, √5, and π = 3.14159...
+These are all rational:
+- Every integer: 5 = 5/1, and -3 = -3/1.
+- Every decimal that stops (terminates): 0.75 = 75/100 = 3/4.
+- Every decimal that repeats for ever in a pattern (recurs): 0.333... = 1/3, and 0.1818... = 2/11.
+- The square root of a perfect square: √49 = 7.
+"""
+regular = """
+A rational number can be written as a fraction a/b of integers with b ≠ 0. All integers, terminating decimals (0.75 = 3/4), recurring decimals (0.333... = 1/3) and square roots of perfect squares (√49 = 7) are rational.
+"""
 
-Note: 22/7 is rational. It is only an approximation to π, which is irrational.
+[[concepts.lessons]]
+title = "Irrational numbers"
+body = """
+An irrational number cannot be written as a fraction of two integers. Its decimal goes on for ever and never falls into a repeating pattern.
+
+Examples:
+- √2 = 1.41421356... and the square roots of other numbers that are not perfect squares, such as √3, √5, √10.
+- π = 3.14159265...
+
+How to decide for a square root: is the number under the √ a perfect square (1, 4, 9, 16, 25, ...)? If yes, the root is rational. If no, it is irrational.
+
+Note: 22/7 is rational, because it is a fraction. It is only close to π. It is not exactly π, which is irrational.
+"""
+regular = """
+An irrational number cannot be written as such a fraction; its decimal never ends or repeats. Examples: √2, √3, √5 and π. Note that 22/7 is rational: it only approximates π.
 """
 
 [[concepts.examples]]
 title = "Sorting numbers"
 body = """
+Which of these are rational: √16, √10, 0.4, π, -2/3?
+
+Ask of each one: can it be written as a fraction of two integers?
+1. √16: 16 = 4 × 4 is a perfect square, so √16 = 4 = 4/1. Rational.
+2. √10: 10 is not a perfect square (3² = 9 and 4² = 16). Irrational.
+3. 0.4: it stops, and 0.4 = 4/10 = 2/5. Rational.
+4. π: its decimal never ends or repeats. Irrational.
+5. -2/3: it is already a fraction of two integers. Rational.
+
+Answer: √16, 0.4 and -2/3 are rational.
+"""
+regular = """
 Which of these are rational: √16, √10, 0.4, π, -2/3?
 
 1. √16 = 4: rational.
@@ -1146,6 +1349,19 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "A recurring decimal as a fraction"
 body = """
+Show that 0.777... is rational.
+
+To show it is rational, we must write it as a fraction.
+1. Call the number x: x = 0.777...
+2. Multiply by 10. This moves the point one place right: 10x = 7.777...
+3. Take the first line from the second. The repeating parts after the point are the same, so they cancel: 10x - x = 7.777... - 0.777... = 7.
+4. 10x - x is 9x, so 9x = 7.
+5. Divide by 9: x = 7/9.
+6. Check: 7 ÷ 9 = 0.777... ✓
+
+Since 0.777... = 7/9, it is rational.
+"""
+regular = """
 Show that 0.777... is rational.
 
 1. Let x = 0.777...
@@ -1383,28 +1599,58 @@ prerequisites = ["jss2_simple_interest"]
 [[concepts.lessons]]
 title = "Interest on interest"
 body = """
-With simple interest, the interest each year is worked out on the original
-principal only. With compound interest, each year's interest is added to the
-principal, and the next year's interest is worked out on the new, larger
-amount. So the interest grows every year.
+Remember simple interest: the interest is worked out on the first amount (the principal) every year, so it is the same each year.
+
+With compound interest, each year's interest is added on to the money. Next year, the interest is worked out on this bigger amount. So you earn interest on your interest, and it grows every year.
 
 Year by year:
-1. Interest for the year = R% of the amount at the start of the year.
-2. Add it on to get the amount at the end of the year.
-3. Repeat for each year.
+1. Interest for the year = R% of the amount at the start of that year.
+2. Add it on. This is the amount at the end of the year.
+3. Use this new amount for the next year. Repeat.
+"""
+regular = """
+With simple interest, each year's interest is worked out on the original principal. With compound interest, each year's interest is added to the principal and the next year's interest is worked out on the new amount, so it grows every year.
 
-The formula does all the years at once:
+Year by year: interest = R% of the amount at the start of the year; add it on; repeat.
+"""
 
-    A = P × (1 + R/100)^n,   compound interest = A - P.
+[[concepts.lessons]]
+title = "The compound interest formula"
+body = """
+Adding R% is the same as multiplying by (1 + R/100). For 10%, multiply by 1.1. For 8%, multiply by 1.08.
 
-Here P is the principal, R the rate per year, and n the number of years.
+Doing that every year for n years means multiplying n times:
+    A = P × (1 + R/100)^n
+- P is the principal (the money at the start).
+- R is the rate per year.
+- n is the number of years.
+- A is the amount at the end.
+
+The compound interest is the extra money earned:
+    compound interest = A - P
+
+Example: ₦10,000 at 10% for 2 years. A = 10,000 × 1.1 × 1.1 = 10,000 × 1.21 = ₦12,100. Interest = 12,100 - 10,000 = ₦2,100.
+"""
+regular = """
+A = P × (1 + R/100)^n
+    compound interest = A - P
+
+P is the principal, R the rate per year and n the number of years.
 """
 
 [[concepts.examples]]
 title = "Year by year"
 body = """
-₦10,000 is saved at 10% compound interest per year. Find the amount after 2
-years.
+₦10,000 is saved at 10% compound interest per year. Find the amount after 2 years.
+
+1. Year 1 starts with ₦10,000. Interest = 10% of 10,000 = 10,000 ÷ 10 = ₦1,000. Amount at the end = 10,000 + 1,000 = ₦11,000.
+2. Year 2 starts with ₦11,000 (the interest was added on). Interest = 10% of 11,000 = ₦1,100. Amount = 11,000 + 1,100 = ₦12,100.
+3. Check with the formula: 10,000 × 1.1² = 10,000 × 1.21 = 12,100. ✓
+
+Answer: ₦12,100. (Simple interest would give only ₦12,000, because it would pay ₦1,000 both years.)
+"""
+regular = """
+₦10,000 is saved at 10% compound interest per year. Find the amount after 2 years.
 
 1. Year 1: interest = 10% of 10,000 = 1,000. Amount = 11,000.
 2. Year 2: interest = 10% of 11,000 = 1,100. Amount = 12,100.
@@ -1416,6 +1662,17 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Using the formula"
 body = """
+Find the compound interest on ₦50,000 for 3 years at 8% per year.
+
+1. Write what we know: P = 50,000, R = 8, n = 3.
+2. 1 + R/100 = 1 + 0.08 = 1.08.
+3. 1.08³ = 1.08 × 1.08 × 1.08. 1.08 × 1.08 = 1.1664, and 1.1664 × 1.08 = 1.259712.
+4. A = 50,000 × 1.259712 = 62,985.60.
+5. Compound interest = A - P = 62,985.60 - 50,000 = 12,985.60.
+
+Answer: ₦12,985.60.
+"""
+regular = """
 Find the compound interest on ₦50,000 for 3 years at 8% per year.
 
 1. A = 50,000 × 1.08³ = 50,000 × 1.259712 = 62,985.60.
