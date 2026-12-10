@@ -10,6 +10,7 @@ from typing import Annotated, Literal
 
 from fastapi import Depends, FastAPI, HTTPException, Path, Query
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 
 from tinsel_api.dependencies import (
     CurrentAccount,
@@ -183,6 +184,10 @@ def create_app() -> FastAPI:
         version="0.1.0",
         lifespan=lifespan,
     )
+
+    # The mastery map lists every concept (about 80 KB for all of Maths);
+    # compressed it is a fraction of that on a slow phone connection.
+    application.add_middleware(GZipMiddleware, minimum_size=1024)
 
     origins = _cors_origins()
 
