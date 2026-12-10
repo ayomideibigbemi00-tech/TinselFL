@@ -5,7 +5,7 @@ import lockup from "../assets/tinsel-edu-lockup.svg";
 import lockupReversed from "../assets/tinsel-edu-lockup-reversed.svg";
 import { useTheme } from "../lib/theme";
 import { initials, learnerName } from "../lib/name";
-import { INDEPENDENT, useLearner } from "../session/learner";
+import { INDEPENDENT, isSchoolStaff, useLearner } from "../session/learner";
 import { useSession } from "../session/session";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -18,8 +18,7 @@ const ROLE_LABEL = {
 export function Header() {
   const { api, me, institutionId, activeMemberships, setInstitutionId, role } =
     useLearner();
-  const managesSchool =
-    institutionId !== INDEPENDENT && (role === "teacher" || role === "school_admin");
+  const managesSchool = isSchoolStaff(role, institutionId);
   const session = useSession();
   const { theme } = useTheme();
   const [names, setNames] = useState<Record<string, string>>({
@@ -47,12 +46,22 @@ export function Header() {
           <img src={theme === "dark" ? lockupReversed : lockup} alt="Tinsel Edu" height={32} />
         </NavLink>
         <nav className="header-nav" aria-label="Main">
-          <NavLink to="/" end>
-            Home
-          </NavLink>
-          <NavLink to="/learn">Learn</NavLink>
+          {managesSchool ? (
+            <>
+              <NavLink to="/teach">Classes</NavLink>
+              <NavLink to="/classes">Students</NavLink>
+              {role === "school_admin" && <NavLink to="/school-admin">School</NavLink>}
+            </>
+          ) : (
+            <>
+              <NavLink to="/" end>
+                Home
+              </NavLink>
+              <NavLink to="/learn">Learn</NavLink>
+            </>
+          )}
           <NavLink to="/school">My school</NavLink>
-          {managesSchool && <NavLink to="/classes">Classes</NavLink>}
+          {me.account.is_platform_admin && <NavLink to="/platform">Tinsel admin</NavLink>}
         </nav>
         <div className="header-space">
           {activeMemberships.length > 1 ? (

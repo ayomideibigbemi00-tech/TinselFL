@@ -82,5 +82,20 @@ workon <virtualenv> && python -m tinsel_edu.seed --institution tinsel_independen
 
 A new concept or question still needs a full seed into an empty database.
 
+### The demo school and staff roles
+
+To add the simulated demo school (safe to run again), and give people roles
+once they have signed in to the live site at least once:
+
+```
+cd ~/TinselFL && workon <virtualenv>
+python -m tinsel_edu.demo_school seed
+python -m tinsel_edu.demo_school accounts
+python -m tinsel_edu.demo_school grant --email <email> --role school_admin
+python -m tinsel_edu.demo_school grant --email <email> --role platform_admin
+```
+
+Then press Reload on the Web tab.
+
 Never set `TINSEL_AUTH_MODE=development` or `VITE_AUTH_MODE=development` on a
 hosted build. `deploy/wsgi.py` refuses to start in development mode.

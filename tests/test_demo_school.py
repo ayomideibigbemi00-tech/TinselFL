@@ -127,3 +127,25 @@ def test_command_line_seeds_and_grants(tmp_path, capsys):
 
     with pytest.raises(SystemExit):
         main([*arguments, "grant", "--email", "x@example.com", "--role", "teacher"])
+
+
+def test_command_line_lists_real_accounts_only(tmp_path, capsys, directory):
+    arguments = ["--directory", str(tmp_path / "directory.db")]
+    arguments += ["--institutions", str(tmp_path / "institutions")]
+    seed_demo_school(directory, JSS2, now=2_000_000_000)
+    directory.sign_in("clerk", "user_9", "Ene", "ene@example.com")
+
+    assert main([*arguments, "accounts"]) == 0
+    out = capsys.readouterr().out
+    assert "Ene <ene@example.com>" in out
+    assert "Adaeze" not in out
+
+
+def test_sign_in_fills_a_missing_email(directory):
+    first = directory.sign_in("clerk", "user_5", "Ene")
+    again = directory.sign_in("clerk", "user_5", "Ene", "ene@example.com")
+    later = directory.sign_in("clerk", "user_5", "Ene", "other@example.com")
+
+    assert first.email == ""
+    assert again.email == "ene@example.com"
+    assert later.email == "ene@example.com"

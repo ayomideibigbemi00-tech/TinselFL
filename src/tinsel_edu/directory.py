@@ -392,6 +392,16 @@ class Directory:
         existing = self._account_by_subject(provider, subject)
 
         if existing is not None:
+            # Accounts made before the provider sent emails get one now, so
+            # admin scripts can find people by email.
+            if not existing.email and email.strip():
+                with closing(self.connect()) as connection, connection:
+                    connection.execute(
+                        "UPDATE accounts SET email = ? WHERE account_id = ?",
+                        (email.strip(), existing.account_id),
+                    )
+                existing = self.get_account(existing.account_id)
+
             # Fill a missing name from the login provider, but never overwrite
             # a name the learner chose in Tinsel.
             if not existing.display_name and display_name:
@@ -466,6 +476,19 @@ class Directory:
             )
 
         return self.get_account(account_id)
+
+    def recent_accounts(self, limit: int = 20) -> list[Account]:
+        """Newest signed-in accounts, simulated demo people left out."""
+
+        with closing(self.connect()) as connection:
+            rows = connection.execute(
+                "SELECT account_id, provider, subject, display_name, email, "
+                "is_platform_admin FROM accounts WHERE provider != 'demo' "
+                "ORDER BY created_at DESC LIMIT ?",
+                (limit,),
+            ).fetchall()
+
+        return [_account(row) for row in rows]
 
     def accounts_by_email(self, email: str) -> list[Account]:
         """Accounts whose email matches, ignoring case (admin scripts)."""

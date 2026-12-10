@@ -12,6 +12,7 @@ Run from the repository root (the API's working directory)::
     python -m tinsel_edu.demo_school grant --email you+teacher@example.com \\
         --role teacher --classes jss1,jss2
     python -m tinsel_edu.demo_school grant --email you@example.com --role platform_admin
+    python -m tinsel_edu.demo_school accounts      # who has signed in, and their roles
 
 ``seed`` is safe to run again: it only adds what is missing. ``grant`` needs the
 person to have signed in to Tinsel once, so their account exists.
@@ -444,6 +445,8 @@ def main(argv: list[str] | None = None) -> int:
     seed_command = commands.add_parser("seed", help="create the demo school")
     seed_command.add_argument("--curriculum", type=Path, default=DEFAULT_CURRICULUM)
 
+    commands.add_parser("accounts", help="list people who have signed in")
+
     grant_command = commands.add_parser("grant", help="give a person a role")
     grant_command.add_argument("--email", required=True)
     grant_command.add_argument(
@@ -472,6 +475,17 @@ def main(argv: list[str] | None = None) -> int:
             )
             print(f"Student invite code: {report.student_code}")
             print(f"Teacher invite code: {report.teacher_code}")
+        elif args.command == "accounts":
+            for account in directory.recent_accounts():
+                roles = [
+                    f"{m.role} of {m.institution_id} ({m.status})"
+                    for m in directory.memberships(account.account_id)
+                ]
+                admin = ", Tinsel admin" if account.is_platform_admin else ""
+                print(
+                    f"{account.display_name or '(no name)'} <{account.email or 'no email'}>"
+                    f"{admin}: {'; '.join(roles) or 'no memberships'}"
+                )
         else:
             classes = tuple(
                 level.strip() for level in args.classes.split(",") if level.strip()

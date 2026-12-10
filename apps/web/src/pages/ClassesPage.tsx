@@ -80,10 +80,10 @@ export function ClassesPage() {
     return (
       <main className="page page-narrow">
         <div className="page-head">
-          <h1>Classes</h1>
+          <h1>Students</h1>
           <p className="muted">
             Switch to a school where you are a teacher or school admin to see its
-            classes.
+            students.
           </p>
         </div>
       </main>
@@ -99,9 +99,10 @@ export function ClassesPage() {
   return (
     <main className="page">
       <div className="page-head">
-        <h1>Classes</h1>
+        <h1>Students</h1>
         <p className="muted">
-          Students choose their class and you confirm it. You can also set a
+          Join requests, class changes, and who is in each class. Students
+          choose their class and you confirm it. You can also set a
           student's class yourself.
         </p>
       </div>
