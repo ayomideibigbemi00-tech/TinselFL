@@ -104,6 +104,14 @@ title = "Words to an expression"
 body = """
 Which expression means 'subtract 16 from the product of 5 and 7'?
 
+1. 'Product' means multiply, so 'the product of 5 and 7' is 5 × 7.
+2. 'Subtract 16 from' something means that something - 16. So we get 5 × 7 - 16 = 35 - 16 = 19.
+
+Answer: 5 × 7 - 16
+"""
+regular = """
+Which expression means 'subtract 16 from the product of 5 and 7'?
+
 1. 'The product of 5 and 7' is 5 × 7.
 2. Subtracting 16 from it gives 5 × 7 - 16 = 19.
 
@@ -115,6 +123,14 @@ generated = true
 [[concepts.examples]]
 title = "Words to an expression"
 body = """
+Which expression means 'subtract 4 from the product of 11 and 7'?
+
+1. 'Product' means multiply, so 'the product of 11 and 7' is 11 × 7.
+2. 'Subtract 4 from' something means that something - 4. So we get 11 × 7 - 4 = 77 - 4 = 73.
+
+Answer: 11 × 7 - 4
+"""
+regular = """
 Which expression means 'subtract 4 from the product of 11 and 7'?
 
 1. 'The product of 11 and 7' is 11 × 7.
@@ -130,6 +146,14 @@ title = "A fraction of a sum"
 body = """
 Find 7/8 of the sum of 42 and 6.
 
+1. 'Sum' means add. Work it out first: 42 + 6 = 48.
+2. 'Of' means multiply. To find 7/8 of 48, divide by 8 and multiply by 7: 48 ÷ 8 = 6, and 6 × 7 = 42.
+
+Answer: 42
+"""
+regular = """
+Find 7/8 of the sum of 42 and 6.
+
 1. The sum is 42 + 6 = 48.
 2. 7/8 of 48 = 48 ÷ 8 × 7 = 42.
 
@@ -141,6 +165,16 @@ generated = true
 [[concepts.examples]]
 title = "Difference divided by a sum"
 body = """
+Divide the difference between 159 and 71 by the sum of 5 and 6.
+
+1. As one expression: (159 - 71) ÷ (5 + 6). The brackets are worked out first.
+2. Difference: 159 - 71 = 88.
+3. Sum: 5 + 6 = 11.
+4. 88 ÷ 11 = 8.
+
+Answer: 8
+"""
+regular = """
 Divide the difference between 159 and 71 by the sum of 5 and 6.
 
 1. Difference: 159 - 71 = 88.
@@ -157,6 +191,16 @@ title = "Difference divided by a sum"
 body = """
 Divide the difference between 141 and 86 by the sum of 5 and 6.
 
+1. As one expression: (141 - 86) ÷ (5 + 6). The brackets are worked out first.
+2. Difference: 141 - 86 = 55.
+3. Sum: 5 + 6 = 11.
+4. 55 ÷ 11 = 5.
+
+Answer: 5
+"""
+regular = """
+Divide the difference between 141 and 86 by the sum of 5 and 6.
+
 1. Difference: 141 - 86 = 55.
 2. Sum: 5 + 6 = 11.
 3. 55 ÷ 11 = 5.
@@ -169,6 +213,14 @@ generated = true
 [[concepts.examples]]
 title = "Shopping"
 body = """
+Musa buys 4 pens at ₦350 each and 3 books at ₦500 each, and pays with ₦3,000. How much change is given, in naira?
+
+1. Find the total cost. Pens: 4 × 350 = 1,400. Books: 3 × 500 = 1,500. Total: 1,400 + 1,500 = 2,900.
+2. Change is what is left of the money paid: 3,000 - 2,900 = 100.
+
+Answer: ₦100
+"""
+regular = """
 Musa buys 4 pens at ₦350 each and 3 books at ₦500 each, and pays with ₦3,000. How much change is given, in naira?
 
 1. Cost = 4 × 350 + 3 × 500 = 1,400 + 1,500 = 2,900.
@@ -184,6 +236,16 @@ title = "Several steps"
 body = """
 Multiply the sum of 8 and 18 by 4, then subtract the square of 6. What is the result?
 
+1. Write it as one expression: (8 + 18) × 4 - 6². The sum must come first, so it goes in brackets.
+2. (8 + 18) × 4 = 26 × 4 = 104.
+3. The square of 6 is 6 × 6 = 36.
+4. 104 - 36 = 68.
+
+Answer: 68
+"""
+regular = """
+Multiply the sum of 8 and 18 by 4, then subtract the square of 6. What is the result?
+
 1. (8 + 18) × 4 = 26 × 4 = 104.
 2. The square of 6 is 36.
 3. 104 - 36 = 68.
@@ -196,6 +258,16 @@ generated = true
 [[concepts.examples]]
 title = "Several steps"
 body = """
+Multiply the sum of 3 and 22 by 9, then subtract the square of 3. What is the result?
+
+1. Write it as one expression: (3 + 22) × 9 - 3². The sum must come first, so it goes in brackets.
+2. (3 + 22) × 9 = 25 × 9 = 225.
+3. The square of 3 is 3 × 3 = 9.
+4. 225 - 9 = 216.
+
+Answer: 216
+"""
+regular = """
 Multiply the sum of 3 and 22 by 9, then subtract the square of 3. What is the result?
 
 1. (3 + 22) × 9 = 25 × 9 = 225.
@@ -434,6 +506,15 @@ title = "Direct proportion"
 body = """
 6 bottles of water cost ₦7,500. How much do 12 cost, in naira?
 
+1. More items cost more money: direct proportion. Find the cost of one first.
+2. One costs 7,500 ÷ 6 = 1,250.
+3. 12 cost 12 × 1,250 = 15,000.
+
+Answer: ₦15,000
+"""
+regular = """
+6 bottles of water cost ₦7,500. How much do 12 cost, in naira?
+
 1. One costs 7,500 ÷ 6 = 1,250.
 2. 12 cost 12 × 1,250 = 15,000.
 
@@ -445,6 +526,15 @@ generated = true
 [[concepts.examples]]
 title = "Direct proportion"
 body = """
+6 pencils cost ₦4,200. How much do 14 cost, in naira?
+
+1. More items cost more money: direct proportion. Find the cost of one first.
+2. One costs 4,200 ÷ 6 = 700.
+3. 14 cost 14 × 700 = 9,800.
+
+Answer: ₦9,800
+"""
+regular = """
 6 pencils cost ₦4,200. How much do 14 cost, in naira?
 
 1. One costs 4,200 ÷ 6 = 700.
@@ -461,6 +551,15 @@ body = """
 10 men can clear a farm in 9 days. How many days would 2 men take, working at the same rate?
 
 1. More men means fewer days: inverse proportion.
+2. Find the total work: 10 men × 9 days = 90 man-days. (1 man would need 90 days.)
+3. Share the work among 2 men: 90 ÷ 2 = 45 days.
+
+Answer: 45 days
+"""
+regular = """
+10 men can clear a farm in 9 days. How many days would 2 men take, working at the same rate?
+
+1. More men means fewer days: inverse proportion.
 2. Total work = 10 × 9 = 90 man-days.
 3. 90 ÷ 2 = 45 days.
 
@@ -472,6 +571,15 @@ generated = true
 [[concepts.examples]]
 title = "Speed and time"
 body = """
+A journey takes 6 hours at 50 km/h. How many hours does it take at 100 km/h?
+
+1. Faster speed means less time: inverse proportion. The distance stays the same.
+2. Distance = speed × time = 50 × 6 = 300 km.
+3. Time = distance ÷ speed = 300 ÷ 100 = 3 hours.
+
+Answer: 3 hours
+"""
+regular = """
 A journey takes 6 hours at 50 km/h. How many hours does it take at 100 km/h?
 
 1. Distance = 50 × 6 = 300 km.
@@ -487,6 +595,15 @@ title = "Speed and time"
 body = """
 A journey takes 3 hours at 120 km/h. How many hours does it take at 90 km/h?
 
+1. Faster speed means less time: inverse proportion. The distance stays the same.
+2. Distance = speed × time = 120 × 3 = 360 km.
+3. Time = distance ÷ speed = 360 ÷ 90 = 4 hours.
+
+Answer: 4 hours
+"""
+regular = """
+A journey takes 3 hours at 120 km/h. How many hours does it take at 90 km/h?
+
 1. Distance = 120 × 3 = 360 km.
 2. Time = 360 ÷ 90 = 4 hours.
 
@@ -498,6 +615,15 @@ generated = true
 [[concepts.examples]]
 title = "Inverse proportion"
 body = """
+A store of food lasts 25 students for 18 days. If 20 more students join, how many days will it last?
+
+1. More students means the food runs out sooner: inverse proportion.
+2. Total food = 25 × 18 = 450 student-days (enough for 1 student for 450 days).
+3. Now there are 25 + 20 = 45 students: 450 ÷ 45 = 10 days.
+
+Answer: 10 days
+"""
+regular = """
 A store of food lasts 25 students for 18 days. If 20 more students join, how many days will it last?
 
 1. Total = 25 × 18 = 450 student-days.
@@ -513,6 +639,15 @@ title = "How many workers?"
 body = """
 7 painters can paint a school in 6 days. How many painters are needed to finish it in 7 days?
 
+1. Fewer days needs more painters: inverse proportion.
+2. Total work = 7 × 6 = 42 painter-days.
+3. To do 42 painter-days of work in 7 days: 42 ÷ 7 = 6 painters.
+
+Answer: 6
+"""
+regular = """
+7 painters can paint a school in 6 days. How many painters are needed to finish it in 7 days?
+
 1. Total work = 7 × 6 = 42 painter-days.
 2. 42 ÷ 7 = 6 painters.
 
@@ -524,6 +659,15 @@ generated = true
 [[concepts.examples]]
 title = "How many workers?"
 body = """
+5 painters can paint a school in 15 days. How many painters are needed to finish it in 5 days?
+
+1. Fewer days needs more painters: inverse proportion.
+2. Total work = 5 × 15 = 75 painter-days.
+3. To do 75 painter-days of work in 5 days: 75 ÷ 5 = 15 painters.
+
+Answer: 15
+"""
+regular = """
 5 painters can paint a school in 15 days. How many painters are needed to finish it in 5 days?
 
 1. Total work = 5 × 15 = 75 painter-days.
@@ -750,6 +894,14 @@ title = "Direct variation"
 body = """
 y varies directly as x, and y = 45 when x = 9. Find y when x = 12.
 
+1. 'Varies directly' means y = kx. Put in y = 45 and x = 9: 45 = k × 9. Divide by 9: k = 5.
+2. So y = 5x. When x = 12: y = 5 × 12 = 60.
+
+Answer: 60
+"""
+regular = """
+y varies directly as x, and y = 45 when x = 9. Find y when x = 12.
+
 1. y = kx, so 45 = k × 9 and k = 5.
 2. y = 5 × 12 = 60.
 
@@ -761,6 +913,14 @@ generated = true
 [[concepts.examples]]
 title = "Direct variation"
 body = """
+y varies directly as x, and y = 18 when x = 2. Find y when x = 4.
+
+1. 'Varies directly' means y = kx. Put in y = 18 and x = 2: 18 = k × 2. Divide by 2: k = 9.
+2. So y = 9x. When x = 4: y = 9 × 4 = 36.
+
+Answer: 36
+"""
+regular = """
 y varies directly as x, and y = 18 when x = 2. Find y when x = 4.
 
 1. y = kx, so 18 = k × 2 and k = 9.
@@ -776,6 +936,14 @@ title = "Inverse variation"
 body = """
 y varies inversely as x, and y = 18 when x = 4. Find y when x = 9.
 
+1. 'Varies inversely' means y = k/x. Multiply both sides by x: k = xy = 4 × 18 = 72.
+2. So y = 72/x. When x = 9: y = 72 ÷ 9 = 8.
+
+Answer: 8
+"""
+regular = """
+y varies inversely as x, and y = 18 when x = 4. Find y when x = 9.
+
 1. y = k/x, so k = xy = 4 × 18 = 72.
 2. y = 72 ÷ 9 = 8.
 
@@ -787,6 +955,14 @@ generated = true
 [[concepts.examples]]
 title = "Varying as a square"
 body = """
+A varies directly as the square of r, and A = 24 when r = 2. Find A when r = 8.
+
+1. 'Directly as the square of r' means A = kr². Put in r = 2: r² = 4, so 24 = k × 4. Divide: k = 6.
+2. So A = 6r². When r = 8: A = 6 × 8 × 8 = 384.
+
+Answer: 384
+"""
+regular = """
 A varies directly as the square of r, and A = 24 when r = 2. Find A when r = 8.
 
 1. A = kr², so 24 = k × 4 and k = 6.
@@ -802,6 +978,14 @@ title = "Varying as a square"
 body = """
 A varies directly as the square of r, and A = 20 when r = 2. Find A when r = 4.
 
+1. 'Directly as the square of r' means A = kr². Put in r = 2: r² = 4, so 20 = k × 4. Divide: k = 5.
+2. So A = 5r². When r = 4: A = 5 × 4 × 4 = 80.
+
+Answer: 80
+"""
+regular = """
+A varies directly as the square of r, and A = 20 when r = 2. Find A when r = 4.
+
 1. A = kr², so 20 = k × 4 and k = 5.
 2. A = 5 × 4² = 80.
 
@@ -813,6 +997,14 @@ generated = true
 [[concepts.examples]]
 title = "Inverse square variation"
 body = """
+F varies inversely as the square of d, and F = 4 when d = 10. Find F when d = 4.
+
+1. 'Inversely as the square of d' means F = k/d². Multiply both sides by d²: k = F × d² = 4 × 100 = 400.
+2. So F = 400/d². When d = 4: d² = 16, so F = 400 ÷ 16 = 25.
+
+Answer: 25
+"""
+regular = """
 F varies inversely as the square of d, and F = 4 when d = 10. Find F when d = 4.
 
 1. F = k/d², so k = F × d² = 4 × 100 = 400.
@@ -828,6 +1020,14 @@ title = "Working backwards"
 body = """
 y varies directly as x, and y = 25 when x = 5. Find x when y = 20.
 
+1. 'Varies directly' means y = kx. Use y = 25 when x = 5: k = 25 ÷ 5 = 5.
+2. So y = 5x. This time we know y = 20 and want x: 20 = 5x. Divide both sides by 5: x = 4.
+
+Answer: 4
+"""
+regular = """
+y varies directly as x, and y = 25 when x = 5. Find x when y = 20.
+
 1. y = kx, so k = 25 ÷ 5 = 5.
 2. 20 = 5x, so x = 20 ÷ 5 = 4.
 
@@ -839,6 +1039,14 @@ generated = true
 [[concepts.examples]]
 title = "Working backwards"
 body = """
+y varies directly as x, and y = 36 when x = 6. Find x when y = 42.
+
+1. 'Varies directly' means y = kx. Use y = 36 when x = 6: k = 36 ÷ 6 = 6.
+2. So y = 6x. This time we know y = 42 and want x: 42 = 6x. Divide both sides by 6: x = 7.
+
+Answer: 7
+"""
+regular = """
 y varies directly as x, and y = 36 when x = 6. Find x when y = 42.
 
 1. y = kx, so k = 36 ÷ 6 = 6.
@@ -1062,6 +1270,14 @@ title = "Joint variation"
 body = """
 P varies jointly as q and r, and P = 20 when q = 2 and r = 2. Find P when q = 7 and r = 5.
 
+1. 'Jointly as q and r' means P = kqr. Put in the first values: 20 = k × 2 × 2 = 4k. Divide by 4: k = 5.
+2. So P = 5qr. Now P = 5 × 7 × 5 = 175.
+
+Answer: 175
+"""
+regular = """
+P varies jointly as q and r, and P = 20 when q = 2 and r = 2. Find P when q = 7 and r = 5.
+
 1. P = kqr, so 20 = k × 2 × 2 and k = 5.
 2. P = 5 × 7 × 5 = 175.
 
@@ -1073,6 +1289,14 @@ generated = true
 [[concepts.examples]]
 title = "Joint variation"
 body = """
+P varies jointly as q and r, and P = 24 when q = 3 and r = 2. Find P when q = 6 and r = 4.
+
+1. 'Jointly as q and r' means P = kqr. Put in the first values: 24 = k × 3 × 2 = 6k. Divide by 6: k = 4.
+2. So P = 4qr. Now P = 4 × 6 × 4 = 96.
+
+Answer: 96
+"""
+regular = """
 P varies jointly as q and r, and P = 24 when q = 3 and r = 2. Find P when q = 6 and r = 4.
 
 1. P = kqr, so 24 = k × 3 × 2 and k = 4.
@@ -1088,6 +1312,14 @@ title = "Joint variation"
 body = """
 P varies jointly as q and r, and P = 150 when q = 5 and r = 6. Find P when q = 2 and r = 6.
 
+1. 'Jointly as q and r' means P = kqr. Put in the first values: 150 = k × 5 × 6 = 30k. Divide by 30: k = 5.
+2. So P = 5qr. Now P = 5 × 2 × 6 = 60.
+
+Answer: 60
+"""
+regular = """
+P varies jointly as q and r, and P = 150 when q = 5 and r = 6. Find P when q = 2 and r = 6.
+
 1. P = kqr, so 150 = k × 5 × 6 and k = 5.
 2. P = 5 × 2 × 6 = 60.
 
@@ -1099,6 +1331,14 @@ generated = true
 [[concepts.examples]]
 title = "Direct and inverse together"
 body = """
+y varies directly as x and inversely as z. y = 3 when x = 9 and z = 6. Find y when x = 2 and z = 1.
+
+1. Directly as x (on top), inversely as z (underneath): y = kx/z. Rearranged, k = yz/x = 3 × 6 ÷ 9 = 2.
+2. So y = 2x/z. Now y = 2 × 2 ÷ 1 = 4 ÷ 1 = 4.
+
+Answer: 4
+"""
+regular = """
 y varies directly as x and inversely as z. y = 3 when x = 9 and z = 6. Find y when x = 2 and z = 1.
 
 1. y = kx/z, so k = yz/x = 3 × 6 ÷ 9 = 2.
@@ -1114,6 +1354,14 @@ title = "Direct and inverse together"
 body = """
 y varies directly as x and inversely as z. y = 5 when x = 6 and z = 6. Find y when x = 3 and z = 1.
 
+1. Directly as x (on top), inversely as z (underneath): y = kx/z. Rearranged, k = yz/x = 5 × 6 ÷ 6 = 5.
+2. So y = 5x/z. Now y = 5 × 3 ÷ 1 = 15 ÷ 1 = 15.
+
+Answer: 15
+"""
+regular = """
+y varies directly as x and inversely as z. y = 5 when x = 6 and z = 6. Find y when x = 3 and z = 1.
+
 1. y = kx/z, so k = yz/x = 5 × 6 ÷ 6 = 5.
 2. y = 5 × 3 ÷ 1 = 15.
 
@@ -1125,6 +1373,16 @@ generated = true
 [[concepts.examples]]
 title = "Partial variation"
 body = """
+C is partly constant and partly varies as n. C = 109 when n = 2, and C = 137 when n = 6. Find C when n = 12.
+
+1. Partly constant and partly varying: C = a + bn. a is the constant part and b is the amount for each n.
+2. Write both facts: a + 2b = 109 and a + 6b = 137. Subtract to remove a: 137 - 109 = 4b, so 28 = 4b and b = 7.
+3. Then a = 109 - 7 × 2 = 95.
+4. C = 95 + 7 × 12 = 179.
+
+Answer: 179
+"""
+regular = """
 C is partly constant and partly varies as n. C = 109 when n = 2, and C = 137 when n = 6. Find C when n = 12.
 
 1. C = a + bn.
@@ -1142,6 +1400,16 @@ title = "Partial variation in real life"
 body = """
 A hall's hire charge is partly fixed and partly varies as the number of hours. It is ₦12,900 for 7 hours and ₦14,100 for 8 hours. What is it for 15 hours, in naira?
 
+1. Charge = a + bn, where a is the fixed part and b is the amount for each hour.
+2. The two charges differ by 14,100 - 12,900 = 1,200. The fixed part is the same in both, so this difference comes from 1 hour more. So b = 1,200 ÷ 1 = 1,200.
+3. a = 12,900 - 1,200 × 7 = 4,500.
+4. For 15 hours: 4,500 + 1,200 × 15 = 22,500.
+
+Answer: ₦22,500
+"""
+regular = """
+A hall's hire charge is partly fixed and partly varies as the number of hours. It is ₦12,900 for 7 hours and ₦14,100 for 8 hours. What is it for 15 hours, in naira?
+
 1. Charge = a + bn. The difference 14,100 - 12,900 comes from 1 hour, so b = 1,200.
 2. a = 12,900 - 1,200 × 7 = 4,500.
 3. For 15 hours: 4,500 + 1,200 × 15 = 22,500.
@@ -1154,6 +1422,16 @@ generated = true
 [[concepts.examples]]
 title = "Partial variation in real life"
 body = """
+A hall's hire charge is partly fixed and partly varies as the number of hours. It is ₦10,700 for 1 hour and ₦17,900 for 7 hours. What is it for 12 hours, in naira?
+
+1. Charge = a + bn, where a is the fixed part and b is the amount for each hour.
+2. The two charges differ by 17,900 - 10,700 = 7,200. The fixed part is the same in both, so this difference comes from 6 hours more. So b = 7,200 ÷ 6 = 1,200.
+3. a = 10,700 - 1,200 × 1 = 9,500.
+4. For 12 hours: 9,500 + 1,200 × 12 = 23,900.
+
+Answer: ₦23,900
+"""
+regular = """
 A hall's hire charge is partly fixed and partly varies as the number of hours. It is ₦10,700 for 1 hour and ₦17,900 for 7 hours. What is it for 12 hours, in naira?
 
 1. Charge = a + bn. The difference 17,900 - 10,700 comes from 6 hours, so b = 1,200.
@@ -1377,6 +1655,15 @@ title = "Square roots"
 body = """
 True or false: √34 is a rational number.
 
+1. The square root of a whole number is rational only if the number is a perfect square (1, 4, 9, 16, 25, ...).
+2. 34 is not a perfect square: 5² = 25 and 6² = 36, and 34 is neither.
+3. So √34 is irrational.
+
+Answer: False
+"""
+regular = """
+True or false: √34 is a rational number.
+
 1. 34 is not a perfect square.
 2. So √34 is irrational.
 
@@ -1388,6 +1675,15 @@ generated = true
 [[concepts.examples]]
 title = "Square roots"
 body = """
+True or false: √36 is a rational number.
+
+1. The square root of a whole number is rational only if the number is a perfect square (1, 4, 9, 16, 25, ...).
+2. 36 is a perfect square: 6 × 6 = 36.
+3. So √36 is rational. (√36 = 6)
+
+Answer: True
+"""
+regular = """
 True or false: √36 is a rational number.
 
 1. 36 is a perfect square.
@@ -1403,6 +1699,15 @@ title = "Recurring decimals"
 body = """
 Write the recurring decimal 0.4444... as a fraction in lowest terms (for example 2/9).
 
+1. Let x = 0.4444... One digit repeats, so multiply by 10. This moves the point one place right: 10x = 4.444...
+2. Subtract x from 10x. The repeating parts after the point are the same, so they cancel.
+3. 10x - x = 4, so 9x = 4 and x = 4/9.
+
+Answer: 4/9
+"""
+regular = """
+Write the recurring decimal 0.4444... as a fraction in lowest terms (for example 2/9).
+
 1. Let x = 0.4444... Then 10x = 4.444...
 2. 10x - x = 4, so 9x = 4 and x = 4/9.
 
@@ -1414,6 +1719,15 @@ generated = true
 [[concepts.examples]]
 title = "Two repeating digits"
 body = """
+Write the recurring decimal 0.595959... as a fraction in lowest terms (for example 2/9).
+
+1. Let x = 0.595959... Two digits repeat, so multiply by 100. This moves the point two places right: 100x = 59.5959...
+2. Subtract x from 100x. The repeating parts after the point cancel.
+3. 100x - x = 59, so 99x = 59 and x = 59/99.
+
+Answer: 59/99
+"""
+regular = """
 Write the recurring decimal 0.595959... as a fraction in lowest terms (for example 2/9).
 
 1. Let x = 0.595959... Two digits repeat, so multiply by 100.
@@ -1429,6 +1743,15 @@ title = "Two repeating digits"
 body = """
 Write the recurring decimal 0.434343... as a fraction in lowest terms (for example 2/9).
 
+1. Let x = 0.434343... Two digits repeat, so multiply by 100. This moves the point two places right: 100x = 43.4343...
+2. Subtract x from 100x. The repeating parts after the point cancel.
+3. 100x - x = 43, so 99x = 43 and x = 43/99.
+
+Answer: 43/99
+"""
+regular = """
+Write the recurring decimal 0.434343... as a fraction in lowest terms (for example 2/9).
+
 1. Let x = 0.434343... Two digits repeat, so multiply by 100.
 2. 100x - x = 43, so 99x = 43 and x = 43/99.
 
@@ -1440,6 +1763,15 @@ generated = true
 [[concepts.examples]]
 title = "Estimating a square root"
 body = """
+√43 lies between which two whole numbers?
+
+1. Find the perfect squares just below and just above 43.
+2. 6² = 36 and 7² = 49.
+3. 43 is between them, so √43 is between 6 and 7.
+
+Answer: 6 and 7
+"""
+regular = """
 √43 lies between which two whole numbers?
 
 1. 6² = 36 and 7² = 49.
@@ -1455,6 +1787,15 @@ title = "A recurring decimal above 1"
 body = """
 Write 2.7777... as an improper fraction in lowest terms (for example 14/9).
 
+1. Split it into the whole number 2 and the recurring part 0.7777...
+2. One repeating digit over 9: 0.7777... = 7/9.
+3. 2 + 7/9 = 25/9.
+
+Answer: 25/9
+"""
+regular = """
+Write 2.7777... as an improper fraction in lowest terms (for example 14/9).
+
 1. 0.7777... = 7/9.
 2. 2 + 7/9 = 25/9.
 
@@ -1466,6 +1807,15 @@ generated = true
 [[concepts.examples]]
 title = "A recurring decimal above 1"
 body = """
+Write 2.4444... as an improper fraction in lowest terms (for example 14/9).
+
+1. Split it into the whole number 2 and the recurring part 0.4444...
+2. One repeating digit over 9: 0.4444... = 4/9.
+3. 2 + 4/9 = 22/9.
+
+Answer: 22/9
+"""
+regular = """
 Write 2.4444... as an improper fraction in lowest terms (for example 14/9).
 
 1. 0.4444... = 4/9.
@@ -1687,6 +2037,16 @@ title = "Compound amount"
 body = """
 ₦33,000 is saved at 20% compound interest per year. What is the amount after 2 years, in naira?
 
+1. With compound interest, each year's interest is added on, and next year's interest is worked out on the new amount.
+2. Adding 20% is the same as multiplying by 100% + 20% = 120%, which is 1.2. So each year multiply by 1.2.
+3. Year 1: 33,000 × 1.2 = 39,600.
+4. Year 2: 39,600 × 1.2 = 47,520.
+
+Answer: ₦47,520
+"""
+regular = """
+₦33,000 is saved at 20% compound interest per year. What is the amount after 2 years, in naira?
+
 1. Each year multiply by 1 + 20/100 = 1.2.
 2. Year 1: 33,000 × 1.2 = 39,600.
 3. Year 2: 39,600 × 1.2 = 47,520.
@@ -1699,6 +2059,16 @@ generated = true
 [[concepts.examples]]
 title = "Compound amount"
 body = """
+₦9,000 is saved at 20% compound interest per year. What is the amount after 2 years, in naira?
+
+1. With compound interest, each year's interest is added on, and next year's interest is worked out on the new amount.
+2. Adding 20% is the same as multiplying by 100% + 20% = 120%, which is 1.2. So each year multiply by 1.2.
+3. Year 1: 9,000 × 1.2 = 10,800.
+4. Year 2: 10,800 × 1.2 = 12,960.
+
+Answer: ₦12,960
+"""
+regular = """
 ₦9,000 is saved at 20% compound interest per year. What is the amount after 2 years, in naira?
 
 1. Each year multiply by 1 + 20/100 = 1.2.
@@ -1715,6 +2085,16 @@ title = "Compound interest"
 body = """
 Find the compound interest on ₦2,000 for 2 years at 20% per year, in naira.
 
+1. Find the amount first. Each year the money is multiplied by 100% + 20% = 120% = 1.2.
+2. Year 1: 2,000 × 1.2 = 2,400.
+3. Year 2: 2,400 × 1.2 = 2,880.
+4. The compound interest is the extra money: amount - principal = 2,880 - 2,000 = 880.
+
+Answer: ₦880
+"""
+regular = """
+Find the compound interest on ₦2,000 for 2 years at 20% per year, in naira.
+
 1. Year 1: 2,000 × 1.2 = 2,400.
 2. Year 2: 2,400 × 1.2 = 2,880.
 3. Interest = 2,880 - 2,000 = 880.
@@ -1727,6 +2107,16 @@ generated = true
 [[concepts.examples]]
 title = "Compound amount"
 body = """
+₦21,000 is saved at 20% compound interest per year. What is the amount after 2 years, in naira?
+
+1. With compound interest, each year's interest is added on, and next year's interest is worked out on the new amount.
+2. Adding 20% is the same as multiplying by 100% + 20% = 120%, which is 1.2. So each year multiply by 1.2.
+3. Year 1: 21,000 × 1.2 = 25,200.
+4. Year 2: 25,200 × 1.2 = 30,240.
+
+Answer: ₦30,240
+"""
+regular = """
 ₦21,000 is saved at 20% compound interest per year. What is the amount after 2 years, in naira?
 
 1. Each year multiply by 1 + 20/100 = 1.2.
@@ -1743,6 +2133,16 @@ title = "Compound amount"
 body = """
 ₦16,000 is saved at 20% compound interest per year. What is the amount after 2 years, in naira?
 
+1. With compound interest, each year's interest is added on, and next year's interest is worked out on the new amount.
+2. Adding 20% is the same as multiplying by 100% + 20% = 120%, which is 1.2. So each year multiply by 1.2.
+3. Year 1: 16,000 × 1.2 = 19,200.
+4. Year 2: 19,200 × 1.2 = 23,040.
+
+Answer: ₦23,040
+"""
+regular = """
+₦16,000 is saved at 20% compound interest per year. What is the amount after 2 years, in naira?
+
 1. Each year multiply by 1 + 20/100 = 1.2.
 2. Year 1: 16,000 × 1.2 = 19,200.
 3. Year 2: 19,200 × 1.2 = 23,040.
@@ -1755,6 +2155,16 @@ generated = true
 [[concepts.examples]]
 title = "Compound interest"
 body = """
+Find the compound interest on ₦31,000 for 2 years at 10% per year, in naira.
+
+1. Find the amount first. Each year the money is multiplied by 100% + 10% = 110% = 1.1.
+2. Year 1: 31,000 × 1.1 = 34,100.
+3. Year 2: 34,100 × 1.1 = 37,510.
+4. The compound interest is the extra money: amount - principal = 37,510 - 31,000 = 6,510.
+
+Answer: ₦6,510
+"""
+regular = """
 Find the compound interest on ₦31,000 for 2 years at 10% per year, in naira.
 
 1. Year 1: 31,000 × 1.1 = 34,100.
@@ -1771,6 +2181,15 @@ title = "Depreciation"
 body = """
 A machine bought for ₦320,000 loses 20% of its value each year. What is it worth after 2 years, in naira?
 
+1. Losing 20% each year leaves 100% - 20% = 80% of the value. So each year multiply by 0.8.
+2. Year 1: 320,000 × 0.8 = 256,000.
+3. Year 2: 256,000 × 0.8 = 204,800.
+
+Answer: ₦204,800
+"""
+regular = """
+A machine bought for ₦320,000 loses 20% of its value each year. What is it worth after 2 years, in naira?
+
 1. Each year multiply by 1 - 20/100 = 0.8.
 2. Year 1: 320,000 × 0.8 = 256,000.
 3. Year 2: 256,000 × 0.8 = 204,800.
@@ -1783,6 +2202,15 @@ generated = true
 [[concepts.examples]]
 title = "Depreciation"
 body = """
+A machine bought for ₦590,000 loses 10% of its value each year. What is it worth after 2 years, in naira?
+
+1. Losing 10% each year leaves 100% - 10% = 90% of the value. So each year multiply by 0.9.
+2. Year 1: 590,000 × 0.9 = 531,000.
+3. Year 2: 531,000 × 0.9 = 477,900.
+
+Answer: ₦477,900
+"""
+regular = """
 A machine bought for ₦590,000 loses 10% of its value each year. What is it worth after 2 years, in naira?
 
 1. Each year multiply by 1 - 10/100 = 0.9.

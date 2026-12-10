@@ -95,6 +95,15 @@ title = "Choosing an average"
 body = """
 House rents (thousands of naira): 330, 340, 340, 360, 1800. Which average best shows a typical rent?
 
+1. The mean adds everything and shares it equally, so one very big value pulls it up. The median is the middle value when the data is in order.
+2. Step 1: 1800 is far bigger than the rest and would pull the mean up.
+3. Step 2: The median is not affected by one extreme value, so it is the best choice.
+
+Answer: Median
+"""
+regular = """
+House rents (thousands of naira): 330, 340, 340, 360, 1800. Which average best shows a typical rent?
+
 1. 1800 is far bigger than the rest and would pull the mean up.
 2. The median is not affected by one extreme value, so it is the best choice.
 
@@ -106,6 +115,15 @@ generated = true
 [[concepts.examples]]
 title = "Choosing an average"
 body = """
+House rents (thousands of naira): 250, 280, 290, 330, 1250. Which average best shows a typical rent?
+
+1. The mean adds everything and shares it equally, so one very big value pulls it up. The median is the middle value when the data is in order.
+2. Step 1: 1250 is far bigger than the rest and would pull the mean up.
+3. Step 2: The median is not affected by one extreme value, so it is the best choice.
+
+Answer: Median
+"""
+regular = """
 House rents (thousands of naira): 250, 280, 290, 330, 1250. Which average best shows a typical rent?
 
 1. 1250 is far bigger than the rest and would pull the mean up.
@@ -121,6 +139,15 @@ title = "Comparing spread"
 body = """
 Class B's test marks have range 9, and Class A's have range 41. The means are the same. Whose marks are more consistent?
 
+1. Consistent means the marks stay close together. The range (highest minus lowest) shows how spread out they are.
+2. Step 1: A smaller range means the marks are closer together.
+3. Step 2: 9 is smaller than 41, so Class B is more consistent.
+
+Answer: Class B
+"""
+regular = """
+Class B's test marks have range 9, and Class A's have range 41. The means are the same. Whose marks are more consistent?
+
 1. A smaller range means the marks are closer together.
 2. Class B has the smaller range.
 
@@ -132,6 +159,16 @@ generated = true
 [[concepts.examples]]
 title = "Removing a value"
 body = """
+The mean of 10 numbers is 26. One number, 44, is removed. What is the mean of the other 9?
+
+1. Mean = total ÷ how many. So total = mean × how many.
+2. Step 1: Total of all 10 = 10 × 26 = 260.
+3. Step 2: Take away the removed number: 260 - 44 = 216.
+4. Step 3: Share among the 9 left: 216 ÷ 9 = 24.
+
+Answer: 24
+"""
+regular = """
 The mean of 10 numbers is 26. One number, 44, is removed. What is the mean of the other 9?
 
 1. Total = 10 × 26 = 260.
@@ -148,6 +185,16 @@ title = "Removing a value"
 body = """
 The mean of 10 numbers is 12. One number, 21, is removed. What is the mean of the other 9?
 
+1. Mean = total ÷ how many. So total = mean × how many.
+2. Step 1: Total of all 10 = 10 × 12 = 120.
+3. Step 2: Take away the removed number: 120 - 21 = 99.
+4. Step 3: Share among the 9 left: 99 ÷ 9 = 11.
+
+Answer: 11
+"""
+regular = """
+The mean of 10 numbers is 12. One number, 21, is removed. What is the mean of the other 9?
+
 1. Total = 10 × 12 = 120.
 2. New total = 120 - 21 = 99.
 3. New mean = 99 ÷ 9 = 11.
@@ -160,6 +207,16 @@ generated = true
 [[concepts.examples]]
 title = "Combining two groups"
 body = """
+A class of 13 pupils has mean mark 44. Another class of 26 pupils has mean mark 80. What is the mean mark of all 39 pupils?
+
+1. You cannot just average the two means, because the classes are different sizes. Find each class's total, add them, then divide by all the pupils.
+2. Step 1: Totals: 13 × 44 = 572 and 26 × 80 = 2,080.
+3. Step 2: Together: 572 + 2,080 = 2,652 marks, from 13 + 26 = 39 pupils.
+4. Step 3: Mean = 2,652 ÷ 39 = 68.
+
+Answer: 68
+"""
+regular = """
 A class of 13 pupils has mean mark 44. Another class of 26 pupils has mean mark 80. What is the mean mark of all 39 pupils?
 
 1. Totals: 13 × 44 = 572 and 26 × 80 = 2,080.
@@ -175,6 +232,16 @@ title = "How the median moves"
 body = """
 The data 1, 1, 7, 8, 10, 13, 14, 14, 30 has median 10. The value 56 is added. By how much does the median increase?
 
+1. The median is the middle value when the data is in order. With an even number of values, it is halfway between the two middle ones.
+2. Step 1: In order, the new data is 1, 1, 7, 8, 10, 13, 14, 14, 30, 56.
+3. Step 2: There are 10 values now, so the new median is halfway between 10 and 13, which is 11.5.
+4. Step 3: Increase = 11.5 - 10 = 1.5.
+
+Answer: 1.5
+"""
+regular = """
+The data 1, 1, 7, 8, 10, 13, 14, 14, 30 has median 10. The value 56 is added. By how much does the median increase?
+
 1. In order the new data is 1, 1, 7, 8, 10, 13, 14, 14, 30, 56.
 2. New median = 11.5.
 3. Increase = 11.5 - 10 = 1.5.
@@ -187,6 +254,16 @@ generated = true
 [[concepts.examples]]
 title = "How the median moves"
 body = """
+The data 7, 7, 10, 13, 17, 23, 27 has median 13. The value 35 is added. By how much does the median increase?
+
+1. The median is the middle value when the data is in order. With an even number of values, it is halfway between the two middle ones.
+2. Step 1: In order, the new data is 7, 7, 10, 13, 17, 23, 27, 35.
+3. Step 2: There are 8 values now, so the new median is halfway between 13 and 17, which is 15.
+4. Step 3: Increase = 15 - 13 = 2.
+
+Answer: 2
+"""
+regular = """
 The data 7, 7, 10, 13, 17, 23, 27 has median 13. The value 35 is added. By how much does the median increase?
 
 1. In order the new data is 7, 7, 10, 13, 17, 23, 27, 35.
@@ -428,6 +505,14 @@ title = "Class marks"
 body = """
 What is the class mark (mid-point) of the class 25–29?
 
+1. The class mark is the middle of the class: add the two ends and divide by 2.
+2. Step 1: Class mark = (25 + 29) ÷ 2 = 54 ÷ 2 = 27.
+
+Answer: 27
+"""
+regular = """
+What is the class mark (mid-point) of the class 25–29?
+
 1. Class mark = (25 + 29) ÷ 2 = 27.
 
 Answer: 27
@@ -440,6 +525,14 @@ title = "Class marks"
 body = """
 What is the class mark (mid-point) of the class 90–99?
 
+1. The class mark is the middle of the class: add the two ends and divide by 2.
+2. Step 1: Class mark = (90 + 99) ÷ 2 = 189 ÷ 2 = 94.5.
+
+Answer: 94.5
+"""
+regular = """
+What is the class mark (mid-point) of the class 90–99?
+
 1. Class mark = (90 + 99) ÷ 2 = 94.5.
 
 Answer: 94.5
@@ -450,6 +543,15 @@ generated = true
 [[concepts.examples]]
 title = "Modal class"
 body = """
+Marks (class: number of pupils) 25–29: 9, 30–34: 8, 35–39: 13, 40–44: 5. What is the modal class?
+
+1. Frequency means how many. The modal class is the class with the most.
+2. Step 1: Look for the biggest frequency in the list.
+3. Step 2: The biggest is 13, for 35–39.
+
+Answer: 35–39
+"""
+regular = """
 Marks (class: number of pupils) 25–29: 9, 30–34: 8, 35–39: 13, 40–44: 5. What is the modal class?
 
 1. The modal class has the highest frequency.
@@ -465,6 +567,15 @@ title = "Median class"
 body = """
 Marks (class: number of pupils) 25–29: 4, 30–34: 12, 35–39: 9, 40–44: 15, 45–49: 13. In which class does the median lie?
 
+1. The median is the middle pupil when all pupils are in order. Find that pupil's position, then count through the classes.
+2. Step 1: There are 53 pupils, so the median position is (53 + 1) ÷ 2 = 27.
+3. Step 2: Running totals: up to 29: 4, up to 34: 16, up to 39: 25, up to 44: 40, up to 49: 53. The first to reach 27 is 40–44.
+
+Answer: 40–44
+"""
+regular = """
+Marks (class: number of pupils) 25–29: 4, 30–34: 12, 35–39: 9, 40–44: 15, 45–49: 13. In which class does the median lie?
+
 1. There are 53 pupils, so the median position is (53 + 1) ÷ 2 = 27.
 2. Add frequencies until the running total reaches it: the class is 40–44.
 
@@ -478,6 +589,15 @@ title = "Median class"
 body = """
 Marks (class: number of pupils) 5–9: 10, 10–14: 6, 15–19: 5, 20–24: 1, 25–29: 4. In which class does the median lie?
 
+1. The median is the middle pupil when all pupils are in order. Find that pupil's position, then count through the classes.
+2. Step 1: There are 26 pupils, so the median position is (26 + 1) ÷ 2 = 13.5.
+3. Step 2: Running totals: up to 9: 10, up to 14: 16, up to 19: 21, up to 24: 22, up to 29: 26. The first to reach 13.5 is 10–14.
+
+Answer: 10–14
+"""
+regular = """
+Marks (class: number of pupils) 5–9: 10, 10–14: 6, 15–19: 5, 20–24: 1, 25–29: 4. In which class does the median lie?
+
 1. There are 26 pupils, so the median position is (26 + 1) ÷ 2 = 13.5.
 2. Add frequencies until the running total reaches it: the class is 10–14.
 
@@ -489,6 +609,17 @@ generated = true
 [[concepts.examples]]
 title = "Estimated mean"
 body = """
+Using class marks, estimate the mean of: 25–29: 11, 30–34: 7, 35–39: 3, 40–44: 5, 45–49: 12 (class: frequency).
+
+1. We do not know each exact value, so use the class mark (the middle) for everyone in that class. Mean ≈ Σfx ÷ Σf. Σ means 'add them all up', f is the frequency and x is the class mark.
+2. Step 1: Class marks: 27, 32, 37, 42, 47.
+3. Step 2: Multiply each class mark by its frequency: 27 × 11 = 297, 32 × 7 = 224, 37 × 3 = 111, 42 × 5 = 210, 47 × 12 = 564.
+4. Step 3: Add them: Σfx = 1,406. Add the frequencies: Σf = 38.
+5. Step 4: Mean ≈ 1,406 ÷ 38 = 37.
+
+Answer: 37
+"""
+regular = """
 Using class marks, estimate the mean of: 25–29: 11, 30–34: 7, 35–39: 3, 40–44: 5, 45–49: 12 (class: frequency).
 
 1. Class marks: 27, 32, 37, 42, 47.
@@ -506,6 +637,14 @@ body = """
 True or false: the class width of 50–59 is 9.
 
 1. The width is the gap between lower limits: 10, not 9.
+2. So the statement is false.
+
+Answer: False
+"""
+regular = """
+True or false: the class width of 50–59 is 9.
+
+1. The width is the gap between lower limits: 10, not 9.
 
 Answer: False
 """
@@ -515,6 +654,14 @@ generated = true
 [[concepts.examples]]
 title = "Facts about grouped data"
 body = """
+True or false: in a histogram with equal class widths, the height of each bar shows the frequency.
+
+1. With equal widths, height is proportional to frequency.
+2. So the statement is true.
+
+Answer: True
+"""
+regular = """
 True or false: in a histogram with equal class widths, the height of each bar shows the frequency.
 
 1. With equal widths, height is proportional to frequency.

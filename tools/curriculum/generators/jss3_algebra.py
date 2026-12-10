@@ -8,7 +8,7 @@ import re
 from fractions import Fraction
 from math import gcd
 
-from ..qlib import Problem, build, commas, dstr, linear
+from ..qlib import Problem, both, build, commas, dstr, linear, simple
 
 LETTERS = "abcdkmnpqrstxy"
 
@@ -95,12 +95,32 @@ def factorising_grouping(rng: random.Random, level: float) -> Problem:
         f"Factorise {expanded}.",
         answer,
         [
-            f"Group the terms in pairs: ({first}) + ({second}).",
-            (
-                f"Take out common factors: {linear([(a, x)])}{_bracket(c, y, q)} "
-                f"{'+' if p > 0 else '-'} {abs(p)}{_bracket(c, y, q)}."
+            simple(
+                "Grouping means splitting the four terms into two pairs, taking out "
+                "what each pair has in common, then spotting a bracket that both "
+                "parts share."
             ),
-            f"The bracket {_bracket(c, y, q)} is common, so the answer is {answer}.",
+            both(
+                f"Step 1: Put the first two terms together and the last two terms "
+                f"together: ({first}) + ({second}).",
+                f"Group the terms in pairs: ({first}) + ({second}).",
+            ),
+            both(
+                f"Step 2: From ({first}) take out {linear([(a, x)])}, which leaves "
+                f"{_bracket(c, y, q)}. From ({second}) take out {_p(p)}, which also "
+                f"leaves {_bracket(c, y, q)}. This gives "
+                f"{linear([(a, x)])}{_bracket(c, y, q)} "
+                f"{'+' if p > 0 else '-'} {abs(p)}{_bracket(c, y, q)}.",
+                f"Take out common factors: {linear([(a, x)])}{_bracket(c, y, q)} "
+                f"{'+' if p > 0 else '-'} {abs(p)}{_bracket(c, y, q)}.",
+            ),
+            both(
+                f"Step 3: Both parts have the bracket {_bracket(c, y, q)}. Take it out as "
+                f"a common factor. What is left is {_bracket(a, x, p)}. So the answer is "
+                f"{answer}.",
+                f"The bracket {_bracket(c, y, q)} is common, so the answer is {answer}.",
+            ),
+            simple(f"Check: multiply out {answer} and you get {expanded} again."),
         ],
         distractors=wrong,
         title="Factorising by grouping",
@@ -122,8 +142,24 @@ def difference_of_two_squares(rng: random.Random, level: float) -> Problem:
             f"Factorise {x}² - {a * a}.",
             answer,
             [
-                f"{a * a} = {a}², so this is {x}² - {a}².",
-                f"a² - b² = (a + b)(a - b): {answer}.",
+                simple(
+                    "A difference of two squares is one square taken away from another, "
+                    "A² - B². It always factorises as (A + B)(A - B)."
+                ),
+                both(
+                    f"Step 1: {a * a} = {a} × {a} = {a}². So {x}² - {a * a} is the same "
+                    f"as {x}² - {a}².",
+                    f"{a * a} = {a}², so this is {x}² - {a}².",
+                ),
+                both(
+                    f"Step 2: Use A² - B² = (A + B)(A - B) with A = {x} and B = {a}. "
+                    f"The answer is {answer}.",
+                    f"a² - b² = (a + b)(a - b): {answer}.",
+                ),
+                simple(
+                    f"Check: ({x} + {a})({x} - {a}) = {x}² - {a}{x} + {a}{x} - {a * a}. "
+                    f"The middle terms cancel, leaving {x}² - {a * a}."
+                ),
             ],
             distractors=[f"({x} - {a})²", f"({x} + {a})²", f"({x} - {a * a})({x} + 1)"],
             title="Difference of two squares",
@@ -143,8 +179,25 @@ def difference_of_two_squares(rng: random.Random, level: float) -> Problem:
             f"Factorise {p * p}{x}² - {q * q if q > 1 else ''}{y}².",
             answer,
             [
-                f"{p * p}{x}² = ({first})² and {q * q if q > 1 else ''}{y}² = ({second})².",
-                f"So the answer is {answer}.",
+                simple(
+                    "A difference of two squares, A² - B², always factorises as "
+                    "(A + B)(A - B). First write each term as something squared."
+                ),
+                both(
+                    f"Step 1: {p * p}{x}² = ({first})², because {p} × {p} = {p * p}. "
+                    f"And {q * q if q > 1 else ''}{y}² = ({second})²"
+                    + (f", because {q} × {q} = {q * q}." if q > 1 else "."),
+                    f"{p * p}{x}² = ({first})² and {q * q if q > 1 else ''}{y}² = ({second})².",
+                ),
+                both(
+                    f"Step 2: Use A² - B² = (A + B)(A - B) with A = {first} and "
+                    f"B = {second}. The answer is {answer}.",
+                    f"So the answer is {answer}.",
+                ),
+                simple(
+                    "Check: when you multiply out, the two middle terms cancel, leaving "
+                    f"{p * p}{x}² - {q * q if q > 1 else ''}{y}²."
+                ),
             ],
             distractors=[
                 f"({first} - {second})²",
@@ -162,8 +215,27 @@ def difference_of_two_squares(rng: random.Random, level: float) -> Problem:
             f"Use the difference of two squares to work out {big}² - {small}².",
             product,
             [
-                f"{big}² - {small}² = ({big} + {small})({big} - {small}).",
-                f"= {big + small} × {big - small} = {commas(product)}.",
+                simple(
+                    "Squaring two big numbers is slow. A² - B² = (A + B)(A - B) turns it "
+                    "into one addition, one subtraction and one multiplication."
+                ),
+                both(
+                    f"Step 1: {big}² - {small}² = ({big} + {small})({big} - {small}).",
+                    f"{big}² - {small}² = ({big} + {small})({big} - {small}).",
+                ),
+                simple(
+                    f"Step 2: {big} + {small} = {big + small} and {big} - {small} = "
+                    f"{big - small}."
+                ),
+                both(
+                    f"Step 3: {big + small} × {big - small} = {commas(product)}.",
+                    f"= {big + small} × {big - small} = {commas(product)}.",
+                ),
+                simple(
+                    f"Check: {big}² = {commas(big * big)} and {small}² = "
+                    f"{commas(small * small)}. {commas(big * big)} - "
+                    f"{commas(small * small)} = {commas(product)}."
+                ),
             ],
             shown=commas(product),
             title="Using it to calculate",
@@ -176,9 +248,28 @@ def difference_of_two_squares(rng: random.Random, level: float) -> Problem:
             f"Factorise fully {k}{x}² - {k * a * a}.",
             answer,
             [
-                f"Take out the common factor {k}: {k}({x}² - {a * a}).",
-                f"Then {x}² - {a * a} = ({x} + {a})({x} - {a}).",
-                f"Answer: {answer}.",
+                simple(
+                    "Factorise fully means keep going until no part can be factorised "
+                    "any more. Always look for a common factor first."
+                ),
+                both(
+                    f"Step 1: Both {k}{x}² and {k * a * a} divide by {k}. Take out {k}: "
+                    f"{k}({x}² - {a * a}).",
+                    f"Take out the common factor {k}: {k}({x}² - {a * a}).",
+                ),
+                both(
+                    f"Step 2: {x}² - {a * a} is a difference of two squares, because "
+                    f"{a * a} = {a}². So {x}² - {a * a} = ({x} + {a})({x} - {a}).",
+                    f"Then {x}² - {a * a} = ({x} + {a})({x} - {a}).",
+                ),
+                both(
+                    f"Step 3: Keep the {k} in front. The answer is {answer}.",
+                    f"Answer: {answer}.",
+                ),
+                simple(
+                    f"Check: ({x} + {a})({x} - {a}) = {x}² - {a * a}, and "
+                    f"{k} × ({x}² - {a * a}) = {k}{x}² - {k * a * a}."
+                ),
             ],
             distractors=[
                 f"({k}{x} + {a})({x} - {a})",
@@ -193,8 +284,23 @@ def difference_of_two_squares(rng: random.Random, level: float) -> Problem:
         f"Solve {x}² - {n * n} = 0. Give the positive value of {x}.",
         n,
         [
-            f"{x}² - {n * n} = ({x} + {n})({x} - {n}) = 0.",
-            f"So {x} = {n} or {x} = -{n}. The positive value is {n}.",
+            simple(
+                f"Solving means finding the value of {x} that makes the equation true."
+            ),
+            both(
+                f"Step 1: Factorise the left side. {n * n} = {n}², so "
+                f"{x}² - {n * n} = ({x} + {n})({x} - {n}) = 0.",
+                f"{x}² - {n * n} = ({x} + {n})({x} - {n}) = 0.",
+            ),
+            simple(
+                "Step 2: When two things multiply to make 0, one of them must be 0. "
+                f"So {x} + {n} = 0 or {x} - {n} = 0."
+            ),
+            both(
+                f"Step 3: So {x} = -{n} or {x} = {n}. The positive value is {n}.",
+                f"So {x} = {n} or {x} = -{n}. The positive value is {n}.",
+            ),
+            simple(f"Check: {n}² = {n * n}, and {n * n} - {n * n} = 0."),
         ],
         title="Solving with two squares",
     )
@@ -216,8 +322,24 @@ def perfect_squares(rng: random.Random, level: float) -> Problem:
             f"Factorise {x}² {sign} {2 * abs(a)}{x} + {a * a}.",
             answer,
             [
-                f"{a * a} = {abs(a)}² and {2 * abs(a)}{x} = 2 × {x} × {abs(a)}.",
-                f"So it is a perfect square: {answer}.",
+                simple(
+                    "A perfect square is a bracket multiplied by itself. "
+                    f"({x} + k)² = {x}² + 2k{x} + k² and ({x} - k)² = {x}² - 2k{x} + k²."
+                ),
+                both(
+                    f"Step 1: Look at the last term. {a * a} = {abs(a)} × {abs(a)} = "
+                    f"{abs(a)}², so k = {abs(a)}.",
+                    f"{a * a} = {abs(a)}² and {2 * abs(a)}{x} = 2 × {x} × {abs(a)}.",
+                ),
+                simple(
+                    f"Step 2: Check the middle term. 2 × {x} × {abs(a)} = "
+                    f"{2 * abs(a)}{x}. It matches, so this is a perfect square."
+                ),
+                both(
+                    f"Step 3: The middle sign is {sign}, so the bracket has {sign} too. "
+                    f"The answer is {answer}.",
+                    f"So it is a perfect square: {answer}.",
+                ),
             ],
             distractors=[
                 f"({x} {'-' if a > 0 else '+'} {abs(a)})²",
@@ -234,10 +356,23 @@ def perfect_squares(rng: random.Random, level: float) -> Problem:
             f"What number must be added to {x}² {sign} {2 * a}{x} to make a perfect square?",
             a * a,
             [
-                f"Halve the coefficient of {x}: {2 * a} ÷ 2 = {a}.",
-                (
+                simple(
+                    f"In a perfect square {x}² + 2k{x} + k², the number on its own is "
+                    f"always (half the number in front of {x})²."
+                ),
+                both(
+                    f"Step 1: The coefficient of {x} (the number in front of {x}) is "
+                    f"{2 * a}. Halve it: {2 * a} ÷ 2 = {a}.",
+                    f"Halve the coefficient of {x}: {2 * a} ÷ 2 = {a}.",
+                ),
+                both(
+                    f"Step 2: Square it: {a}² = {a} × {a} = {a * a}. So add {a * a}.",
                     f"Square it: {a}² = {a * a}. Then {x}² {sign} {2 * a}{x} + {a * a} = "
-                    f"({x} {sign} {a})²."
+                    f"({x} {sign} {a})².",
+                ),
+                simple(
+                    f"Check: {x}² {sign} {2 * a}{x} + {a * a} = ({x} {sign} {a})², a "
+                    "bracket times itself."
                 ),
             ],
             title="Completing the square",
@@ -251,8 +386,25 @@ def perfect_squares(rng: random.Random, level: float) -> Problem:
             f"True or false: {x}² + {2 * a}{x} + {b} is a perfect square.",
             None,
             [
-                f"For a perfect square, the number term must be (half of {2 * a})² = {a * a}.",
-                f"Here it is {b}, so it is {'' if square else 'not '}a perfect square.",
+                simple(
+                    f"In a perfect square {x}² + 2k{x} + k², the number on its own is "
+                    f"always (half the number in front of {x})²."
+                ),
+                both(
+                    f"Step 1: Half of {2 * a} is {a}, and {a}² = {a * a}. So for a "
+                    f"perfect square, the number on its own must be {a * a}.",
+                    f"For a perfect square, the number term must be (half of {2 * a})² = "
+                    f"{a * a}.",
+                ),
+                both(
+                    f"Step 2: Here it is {b}"
+                    + (
+                        f", which equals {a * a}. So it is a perfect square: ({x} + {a})²."
+                        if square
+                        else f", not {a * a}. So it is not a perfect square."
+                    ),
+                    f"Here it is {b}, so it is {'' if square else 'not '}a perfect square.",
+                ),
             ],
             truth=square,
             title="Is it a perfect square?",
@@ -270,9 +422,26 @@ def perfect_squares(rng: random.Random, level: float) -> Problem:
             f"Factorise {p * p}{x}² {sign} {2 * p * abs(q)}{x} + {q * q}.",
             answer,
             [
-                f"{p * p}{x}² = ({p}{x})² and {q * q} = {abs(q)}².",
-                f"2 × {p}{x} × {abs(q)} = {2 * p * abs(q)}{x}, which matches the middle term.",
-                f"Answer: {answer}.",
+                simple(
+                    "A perfect square is a bracket multiplied by itself: "
+                    "(A + B)² = A² + 2AB + B². Check the first and last terms are "
+                    "squares, then check the middle."
+                ),
+                both(
+                    f"Step 1: {p * p}{x}² = ({p}{x})², because {p} × {p} = {p * p}. "
+                    f"And {q * q} = {abs(q)}².",
+                    f"{p * p}{x}² = ({p}{x})² and {q * q} = {abs(q)}².",
+                ),
+                both(
+                    f"Step 2: 2 × {p}{x} × {abs(q)} = {2 * p * abs(q)}{x}. This matches "
+                    "the middle term, so it is a perfect square.",
+                    f"2 × {p}{x} × {abs(q)} = {2 * p * abs(q)}{x}, which matches the "
+                    "middle term.",
+                ),
+                both(
+                    f"Step 3: The middle sign is {sign}, so the answer is {answer}.",
+                    f"Answer: {answer}.",
+                ),
             ],
             distractors=[
                 f"({p}{x} {'-' if q > 0 else '+'} {abs(q)})²",
@@ -287,8 +456,20 @@ def perfect_squares(rng: random.Random, level: float) -> Problem:
         f"x² + kx + {a * a} is a perfect square and k is positive. What is k?",
         2 * a,
         [
-            f"{a * a} = {a}², so the square is (x + {a})².",
-            f"(x + {a})² = x² + {2 * a}x + {a * a}, so k = {2 * a}.",
+            simple(
+                "(x + b)² = x² + 2bx + b². The middle number is 2 × b, where b² is the "
+                "number on its own."
+            ),
+            both(
+                f"Step 1: {a * a} = {a} × {a} = {a}², so b = {a} and the square is "
+                f"(x + {a})².",
+                f"{a * a} = {a}², so the square is (x + {a})².",
+            ),
+            both(
+                f"Step 2: (x + {a})² = x² + {2 * a}x + {a * a}. The middle number is "
+                f"2 × {a} = {2 * a}, so k = {2 * a}.",
+                f"(x + {a})² = x² + {2 * a}x + {a * a}, so k = {2 * a}.",
+            ),
         ],
         title="Finding the middle term",
     )
@@ -321,9 +502,24 @@ def factorising_general_quadratics(rng: random.Random, level: float) -> Problem:
             f"{expression} = {_bracket(p, x, q)}({linear([(c, x)])} + k). What is k?",
             s,
             [
-                f"The number terms multiply to {c2}: {_p(q)} × k = {c2}.",
-                f"So k = {c2} ÷ {_p(q)} = {s}.",
-                f"Check the middle: {p} × {_p(s)} + {_p(q)} × {c} = {b2}.",
+                simple(
+                    "When two brackets are multiplied, their number terms multiply to "
+                    "give the number on its own in the answer."
+                ),
+                both(
+                    f"Step 1: The number terms are {_p(q)} and k. They must multiply to "
+                    f"{c2}: {_p(q)} × k = {c2}.",
+                    f"The number terms multiply to {c2}: {_p(q)} × k = {c2}.",
+                ),
+                both(
+                    f"Step 2: Divide both sides by {_p(q)}: k = {c2} ÷ {_p(q)} = {s}.",
+                    f"So k = {c2} ÷ {_p(q)} = {s}.",
+                ),
+                both(
+                    f"Check the middle term: {p} × {_p(s)} + {_p(q)} × {c} = {b2}. "
+                    "That matches.",
+                    f"Check the middle: {p} × {_p(s)} + {_p(q)} × {c} = {b2}.",
+                ),
             ],
             title="Finding the missing number",
         )
@@ -334,10 +530,22 @@ def factorising_general_quadratics(rng: random.Random, level: float) -> Problem:
             "term)?",
             a2 * c2,
             [
-                f"a = {a2} and c = {c2}.",
-                (
+                simple(
+                    f"In ax² + bx + c, a is the number in front of {x}², b is the number "
+                    f"in front of {x}, and c is the number on its own."
+                ),
+                both(
+                    f"Step 1: Here a = {a2} and c = {c2}.",
+                    f"a = {a2} and c = {c2}.",
+                ),
+                both(
+                    f"Step 2: a × c = {a2} × {_p(c2)} = {a2 * c2}.",
                     f"a × c = {a2 * c2}. Then find two numbers that multiply to {a2 * c2} "
-                    f"and add to {b2}: {p * s} and {q * c}."
+                    f"and add to {b2}: {p * s} and {q * c}.",
+                ),
+                simple(
+                    f"This number helps you split the middle term: two numbers that "
+                    f"multiply to {a2 * c2} and add to {b2} are {p * s} and {q * c}."
                 ),
             ],
             title="The a × c method",
@@ -359,11 +567,34 @@ def factorising_general_quadratics(rng: random.Random, level: float) -> Problem:
         f"Factorise {expression}.",
         answer,
         [
-            (
-                f"a × c = {a2} × {_p(c2)} = {a2 * c2}. Two numbers that multiply to {a2 * c2} and "
-                f"add to {b2} are {p * s} and {q * c}."
+            simple(
+                "The a × c method: multiply the first number by the last, find two "
+                "numbers that multiply to that and add to the middle number, split the "
+                "middle term, then group."
             ),
-            f"Split the middle term and group: {answer}.",
+            both(
+                f"Step 1: a × c = {a2} × {_p(c2)} = {a2 * c2}.",
+                f"a × c = {a2} × {_p(c2)} = {a2 * c2}. Two numbers that multiply to "
+                f"{a2 * c2} and add to {b2} are {p * s} and {q * c}.",
+            ),
+            simple(
+                f"Step 2: Find two numbers that multiply to {a2 * c2} and add to {b2}: "
+                f"{q * c} and {p * s}."
+            ),
+            simple(
+                f"Step 3: Split the middle term: "
+                f"{linear([(a2, f'{x}²'), (q * c, x), (p * s, x), (c2, '')])}."
+            ),
+            simple(
+                f"Step 4: Take out what each pair shares: "
+                f"{linear([(c, x)])}{_bracket(p, x, q)} {'+' if s > 0 else '-'} "
+                f"{abs(s)}{_bracket(p, x, q)}."
+            ),
+            both(
+                f"Step 5: The bracket {_bracket(p, x, q)} is common, so the answer is "
+                f"{answer}.",
+                f"Split the middle term and group: {answer}.",
+            ),
         ],
         distractors=wrong,
         title="Factorising ax² + bx + c",
@@ -382,7 +613,21 @@ def equations_unknown_denominator(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"Solve {x * k}/x = {k}. Give the value of x.",
             x,
-            [f"Multiply both sides by x: {x * k} = {k}x.", f"x = {x * k} ÷ {k} = {x}."],
+            [
+                simple(
+                    "When x is on the bottom of a fraction, multiply both sides by x to "
+                    "bring it to the top."
+                ),
+                both(
+                    f"Step 1: Multiply both sides by x: {x * k} = {k}x.",
+                    f"Multiply both sides by x: {x * k} = {k}x.",
+                ),
+                both(
+                    f"Step 2: Divide both sides by {k}: x = {x * k} ÷ {k} = {x}.",
+                    f"x = {x * k} ÷ {k} = {x}.",
+                ),
+                simple(f"Check: {x * k} ÷ {x} = {k}."),
+            ],
             title="Unknown in the denominator",
         )
 
@@ -398,10 +643,29 @@ def equations_unknown_denominator(rng: random.Random, level: float) -> Problem:
             f"Solve {num}/({bracket}) = {k}. Give the value of x.",
             x,
             [
-                f"Multiply both sides by ({bracket}): {num} = {k}({bracket}).",
-                (
-                    f"{num} = {k}x {'+' if k * p > 0 else '-'} {abs(k * p)}, so {k}x = {k * x} "
-                    f"and x = {x}."
+                simple(
+                    "Multiply both sides by the bracket on the bottom. This clears the "
+                    "fraction."
+                ),
+                both(
+                    f"Step 1: Multiply both sides by ({bracket}): {num} = "
+                    f"{k if k > 1 else ''}({bracket}).",
+                    f"Multiply both sides by ({bracket}): {num} = "
+                    f"{k if k > 1 else ''}({bracket}).",
+                ),
+                simple(
+                    f"Step 2: Expand the bracket: {num} = {linear([(k, 'x'), (k * p, '')])}."
+                ),
+                both(
+                    f"Step 3: {'Take away' if k * p > 0 else 'Add'} {abs(k * p)} on both "
+                    f"sides: {linear([(k, 'x')])} = {k * x}."
+                    + (f" Divide both sides by {k}: x = {x}." if k > 1 else ""),
+                    f"{num} = {linear([(k, 'x'), (k * p, '')])}, so "
+                    f"{linear([(k, 'x')])} = {k * x} and x = {x}.",
+                ),
+                simple(
+                    f"Check: {x} {'+' if p > 0 else '-'} {abs(p)} = {x + p}, and "
+                    f"{num} ÷ {x + p} = {k}."
                 ),
             ],
             title="A bracket underneath",
@@ -425,9 +689,29 @@ def equations_unknown_denominator(rng: random.Random, level: float) -> Problem:
             f"Solve {a}/({left}) = {b}/({right}). Give the value of x.",
             x,
             [
-                f"Cross-multiply: {a}({right}) = {b}({left}).",
-                f"{a}x + {a * q} = {b}x + {b * p}.",
-                f"{linear([(a - b, 'x')])} = {b * p - a * q}, so x = {x}.",
+                simple(
+                    "Cross-multiplying: if A/B = C/D, then A × D = C × B. It clears both "
+                    "fractions in one go."
+                ),
+                both(
+                    f"Step 1: Cross-multiply: {a}({right}) = {b}({left}).",
+                    f"Cross-multiply: {a}({right}) = {b}({left}).",
+                ),
+                both(
+                    f"Step 2: Expand both brackets: {linear([(a, 'x'), (a * q, '')])} = "
+                    f"{linear([(b, 'x'), (b * p, '')])}.",
+                    f"{a}x + {a * q} = {b}x + {b * p}.",
+                ),
+                both(
+                    f"Step 3: Move the x terms to one side and the numbers to the other: "
+                    f"{linear([(a - b, 'x')])} = {b * p - a * q}."
+                    + (f" Divide by {a - b}: x = {x}." if a - b != 1 else ""),
+                    f"{linear([(a - b, 'x')])} = {b * p - a * q}, so x = {x}.",
+                ),
+                simple(
+                    f"Check: {a}/{x + p} and {b}/{x + q} are both equal to "
+                    f"{Fraction(a, x + p)}."
+                ),
             ],
             title="Cross-multiplying",
         )
@@ -445,8 +729,27 @@ def equations_unknown_denominator(rng: random.Random, level: float) -> Problem:
         f"divided into {b}. What is the number?",
         n,
         [
-            f"Let the number be x: {a}/x - {b}/x = {diff}.",
-            f"{a - b}/x = {diff}, so x = {a - b} ÷ {diff} = {n}.",
+            simple(
+                f"'A number divided into {a}' means {a} ÷ the number. Call the unknown "
+                "number x."
+            ),
+            both(
+                f"Step 1: Write the sentence as an equation: {a}/x - {b}/x = {diff}.",
+                f"Let the number be x: {a}/x - {b}/x = {diff}.",
+            ),
+            simple(
+                f"Step 2: The fractions have the same bottom, so take away the tops: "
+                f"{a - b}/x = {diff}."
+            ),
+            both(
+                f"Step 3: Multiply both sides by x, then divide by {diff}: "
+                f"x = {a - b} ÷ {diff} = {n}.",
+                f"{a - b}/x = {diff}, so x = {a - b} ÷ {diff} = {n}.",
+            ),
+            simple(
+                f"Check: {a} ÷ {n} = {a // n} and {b} ÷ {n} = {b // n}. "
+                f"{a // n} - {b // n} = {diff}."
+            ),
         ],
         title="A word problem",
     )
@@ -525,6 +828,67 @@ REARRANGE = [
 ]
 
 
+# How to rearrange each formula, one operation at a time (Simplified only).
+REARRANGE_STEPS = {
+    (
+        "P = a + b + c",
+        "a",
+    ): "Take away b from both sides: P - b = a + c. Then take away "
+    "c from both sides: P - b - c = a.",
+    ("v = u + at", "t"): "Take away u from both sides: v - u = at. Then divide both "
+    "sides by a: (v - u)/a = t.",
+    ("v = u + at", "u"): "Take away at from both sides: v - at = u.",
+    ("y = mx + c", "x"): "Take away c from both sides: y - c = mx. Then divide both "
+    "sides by m: (y - c)/m = x.",
+    ("y = mx + c", "m"): "Take away c from both sides: y - c = mx. Then divide both "
+    "sides by x: (y - c)/x = m.",
+    ("A = lb", "b"): "b is multiplied by l, so divide both sides by l: A/l = b.",
+    ("P = 2(l + b)", "l"): "Divide both sides by 2: P/2 = l + b. Then take away b from "
+    "both sides: P/2 - b = l.",
+    ("A = ½bh", "h"): "Multiply both sides by 2: 2A = bh. Then divide both sides by b: "
+    "2A/b = h.",
+    ("V = lbh", "h"): "h is multiplied by lb, so divide both sides by lb: V/(lb) = h.",
+    ("C = 2πr", "r"): "r is multiplied by 2π, so divide both sides by 2π: C/(2π) = r.",
+    ("A = πr²", "r"): "Divide both sides by π: A/π = r². Then take the square root of "
+    "both sides: √(A/π) = r.",
+    ("V = πr²h", "h"): "h is multiplied by πr², so divide both sides by πr²: "
+    "V/(πr²) = h.",
+    ("I = PRT/100", "R"): "Multiply both sides by 100: 100I = PRT. Then divide both "
+    "sides by PT: 100I/(PT) = R.",
+    ("I = PRT/100", "P"): "Multiply both sides by 100: 100I = PRT. Then divide both "
+    "sides by RT: 100I/(RT) = P.",
+    (
+        "F = 9C/5 + 32",
+        "C",
+    ): "Take away 32 from both sides: F - 32 = 9C/5. Multiply both "
+    "sides by 5: 5(F - 32) = 9C. Then divide both sides by 9: 5(F - 32)/9 = C.",
+    (
+        "s = (u + v)t/2",
+        "t",
+    ): "Multiply both sides by 2: 2s = (u + v)t. Then divide both "
+    "sides by (u + v): 2s/(u + v) = t.",
+    (
+        "a = √(b + c)",
+        "b",
+    ): "Square both sides to undo the square root: a² = b + c. Then "
+    "take away c from both sides: a² - c = b.",
+    ("E = mc²", "c"): "Divide both sides by m: E/m = c². Then take the square root of "
+    "both sides: √(E/m) = c.",
+    ("y = k/x", "x"): "Multiply both sides by x: xy = k. Then divide both sides by y: "
+    "x = k/y.",
+    ("T = a + (n - 1)d", "n"): "Take away a from both sides: T - a = (n - 1)d. Divide "
+    "both sides by d: (T - a)/d = n - 1. Then add 1 to both sides: (T - a)/d + 1 = n.",
+    (
+        "V = ⅓πr²h",
+        "h",
+    ): "Multiply both sides by 3: 3V = πr²h. Then divide both sides by "
+    "πr²: 3V/(πr²) = h.",
+    ("A = P + PRT/100", "R"): "Take away P from both sides: A - P = PRT/100. Multiply "
+    "both sides by 100: 100(A - P) = PRT. Then divide both sides by PT: "
+    "100(A - P)/(PT) = R.",
+}
+
+
 def change_of_subject(rng: random.Random, level: float) -> Problem:
     r = rng.randint
 
@@ -535,11 +899,19 @@ def change_of_subject(rng: random.Random, level: float) -> Problem:
             f"Make {letter} the subject of {formula}.",
             answer,
             [
-                (
-                    f"Undo the operations around {letter} in reverse order, doing the same to "
-                    "both sides."
+                simple(
+                    f"The subject is the letter on its own on one side of the = sign. "
+                    f"To make {letter} the subject, get {letter} on its own."
                 ),
-                f"Result: {answer}.",
+                both(
+                    f"Step 1: Look at what is being done to {letter}. Undo each "
+                    "operation in reverse order, last one first. Whatever you do to one "
+                    "side, do to the other side too.",
+                    f"Undo the operations around {letter} in reverse order, doing the "
+                    "same to both sides.",
+                ),
+                simple(f"Step 2: {REARRANGE_STEPS[(formula, letter)]}"),
+                both(f"Step 3: Write {letter} first: {answer}.", f"Result: {answer}."),
             ],
             distractors=wrong,
             title="Changing the subject",
@@ -553,7 +925,23 @@ def change_of_subject(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"Using v = u + at, find t when v = {v}, u = {u} and a = {a}.",
             t,
-            ["t = (v - u)/a.", f"t = ({v} - {u}) ÷ {a} = {v - u} ÷ {a} = {t}."],
+            [
+                simple(
+                    "First rearrange the formula so t is on its own, then put in "
+                    "the numbers."
+                ),
+                both(
+                    "Step 1: Take away u from both sides, then divide both sides by a: "
+                    "t = (v - u)/a.",
+                    "t = (v - u)/a.",
+                ),
+                both(
+                    f"Step 2: Put in the numbers: t = ({v} - {u}) ÷ {a} = {v - u} ÷ {a} "
+                    f"= {t}.",
+                    f"t = ({v} - {u}) ÷ {a} = {v - u} ÷ {a} = {t}.",
+                ),
+                simple(f"Check: {u} + {a} × {t} = {u} + {a * t} = {v}."),
+            ],
             title="Rearrange, then substitute",
         )
 
@@ -564,7 +952,25 @@ def change_of_subject(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"Using y = mx + c, find x when y = {y}, m = {m} and c = {c}.",
             x,
-            ["x = (y - c)/m.", f"x = ({y} - ({c})) ÷ {m} = {y - c} ÷ {m} = {x}."],
+            [
+                simple(
+                    "First rearrange the formula so x is on its own, then put in "
+                    "the numbers."
+                ),
+                both(
+                    "Step 1: Take away c from both sides, then divide both sides by m: "
+                    "x = (y - c)/m.",
+                    "x = (y - c)/m.",
+                ),
+                both(
+                    f"Step 2: Put in the numbers: x = ({y} - {_p(c)}) ÷ {m} = {y - c} ÷ "
+                    f"{m} = {x}.",
+                    f"x = ({y} - ({c})) ÷ {m} = {y - c} ÷ {m} = {x}.",
+                ),
+                simple(
+                    f"Check: {m} × {_p(x)} {'+' if c >= 0 else '-'} {abs(c)} = {y}."
+                ),
+            ],
             title="Rearrange, then substitute",
         )
 
@@ -578,8 +984,24 @@ def change_of_subject(rng: random.Random, level: float) -> Problem:
             f"P = {commas(p)} and T = {t}.",
             rate,
             [
-                "R = 100I/(PT).",
-                f"R = 100 × {commas(int(interest))} ÷ ({commas(p)} × {t}) = {rate}.",
+                simple(
+                    "First rearrange the formula so R is on its own, then put in "
+                    "the numbers."
+                ),
+                both(
+                    "Step 1: Multiply both sides by 100, then divide both sides by PT: "
+                    "R = 100I/(PT).",
+                    "R = 100I/(PT).",
+                ),
+                both(
+                    f"Step 2: Put in the numbers: R = 100 × {commas(int(interest))} ÷ "
+                    f"({commas(p)} × {t}) = {commas(100 * int(interest))} ÷ "
+                    f"{commas(p * t)} = {rate}.",
+                    f"R = 100 × {commas(int(interest))} ÷ ({commas(p)} × {t}) = {rate}.",
+                ),
+                simple(
+                    f"Check: {commas(p)} × {rate} × {t} ÷ 100 = {commas(int(interest))}."
+                ),
             ],
             title="Rearrange, then substitute",
         )
@@ -590,7 +1012,23 @@ def change_of_subject(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"Using F = 9C/5 + 32, find C when F = {f}.",
             c,
-            ["C = 5(F - 32)/9.", f"C = 5 × ({f} - 32) ÷ 9 = 5 × {f - 32} ÷ 9 = {c}."],
+            [
+                simple(
+                    "First rearrange the formula so C is on its own, then put in "
+                    "the numbers."
+                ),
+                both(
+                    "Step 1: Take away 32 from both sides, multiply both sides by 5, "
+                    "then divide both sides by 9: C = 5(F - 32)/9.",
+                    "C = 5(F - 32)/9.",
+                ),
+                both(
+                    f"Step 2: C = 5 × ({f} - 32) ÷ 9 = 5 × {_p(f - 32)} ÷ 9 = "
+                    f"{5 * (f - 32)} ÷ 9 = {c}.",
+                    f"C = 5 × ({f} - 32) ÷ 9 = 5 × {f - 32} ÷ 9 = {c}.",
+                ),
+                simple(f"Check: 9 × {_p(c)} ÷ 5 + 32 = {9 * c // 5} + 32 = {f}."),
+            ],
             title="Rearrange, then substitute",
         )
 
@@ -599,7 +1037,21 @@ def change_of_subject(rng: random.Random, level: float) -> Problem:
     return Problem(
         f"Using A = ½bh, find h when A = {dstr(area)} and b = {b}.",
         h,
-        ["h = 2A/b.", f"h = 2 × {dstr(area)} ÷ {b} = {b * h} ÷ {b} = {h}."],
+        [
+            simple(
+                "First rearrange the formula so h is on its own, then put in the "
+                "numbers."
+            ),
+            both(
+                "Step 1: Multiply both sides by 2, then divide both sides by b: h = 2A/b.",
+                "h = 2A/b.",
+            ),
+            both(
+                f"Step 2: h = 2 × {dstr(area)} ÷ {b} = {b * h} ÷ {b} = {h}.",
+                f"h = 2 × {dstr(area)} ÷ {b} = {b * h} ÷ {b} = {h}.",
+            ),
+            simple(f"Check: ½ × {b} × {h} = {dstr(area)}."),
+        ],
         title="Rearrange, then substitute",
     )
 
@@ -636,13 +1088,25 @@ def simultaneous_elimination(rng: random.Random, level: float) -> Problem:
     answer = x if ask == "x" else y
 
     if b1 == b2:
+        why = (
+            f"Both equations have {linear([(b1, 'y')])}. Taking one equation away from "
+            "the other makes the y terms cancel."
+        )
         first = f"Subtract the equations: {linear([(a1 - a2, 'x')])} = {c1 - c2}, so x = {x}."
     elif b1 == -b2:
+        why = (
+            f"One equation has {linear([(b1, 'y')])} and the other has "
+            f"{linear([(b2, 'y')])}. Adding the equations makes the y terms cancel."
+        )
         first = (
             f"Add the equations: {linear([(a1 + a2, 'x')])} = {c1 + c2}, so x = {x}."
         )
     else:
         m1, m2 = abs(b2), abs(b1)
+        why = (
+            f"The y terms are {linear([(b1, 'y')])} and {linear([(b2, 'y')])}. First "
+            "multiply so they become the same size, then they can cancel."
+        )
         same = b1 * m1 == b2 * m2
         coefficient = a1 * m1 - a2 * m2 if same else a1 * m1 + a2 * m2
         total = c1 * m1 - c2 * m2 if same else c1 * m1 + c2 * m2
@@ -659,10 +1123,19 @@ def simultaneous_elimination(rng: random.Random, level: float) -> Problem:
         f"Solve {_eq(a1, b1, c1)} and {_eq(a2, b2, c2)}. What is {ask}?",
         answer,
         [
-            first,
-            (
+            simple(
+                "Elimination means adding or taking away the two equations so that one "
+                "letter disappears. Then you can solve for the other letter."
+            ),
+            simple(f"Step 1: {why}"),
+            both(f"Step 2: {first}", first),
+            both(
+                f"Step 3: Put x = {x} into {_eq(a1, b1, c1)}: {_times(a1, x)} "
+                f"{'+' if b1 > 0 else '-'} {linear([(abs(b1), 'y')])} = {c1}. So "
+                f"{linear([(b1, 'y')])} = {c1 - a1 * x}"
+                + ("." if b1 == 1 else f". Divide by {b1}: y = {y}."),
                 f"Put x = {x} into {_eq(a1, b1, c1)}: {linear([(b1, 'y')])} = "
-                f"{c1 - a1 * x}" + ("." if b1 == 1 else f", so y = {y}.")
+                f"{c1 - a1 * x}" + ("." if b1 == 1 else f", so y = {y}."),
             ),
             f"Check in the second: {check}. ✓",
         ],
@@ -687,13 +1160,31 @@ def simultaneous_substitution(rng: random.Random, level: float) -> Problem:
             f"Solve {sub} and {_eq(a, b, total)}. What is x?",
             x,
             [
-                (
-                    f"Substitute: {linear([(a, 'x')])} + {b if b > 1 else ''}(x {'+' if c >= 0 else '-'} "
-                    f"{abs(c)}) = {total}."
+                simple(
+                    "Substitution means putting what a letter equals in its place. Then "
+                    "you have one equation with only one letter."
                 ),
-                (
+                both(
+                    f"Step 1: The first equation says what y is. Put (x "
+                    f"{'+' if c >= 0 else '-'} {abs(c)}) in place of y in the second: "
+                    f"{linear([(a, 'x')])} + {b if b > 1 else ''}(x "
+                    f"{'+' if c >= 0 else '-'} {abs(c)}) = {total}.",
+                    f"Substitute: {linear([(a, 'x')])} + {b if b > 1 else ''}(x "
+                    f"{'+' if c >= 0 else '-'} {abs(c)}) = {total}.",
+                ),
+                simple(
+                    f"Step 2: Expand and collect the x terms: "
+                    f"{linear([(a + b, 'x'), (b * c, '')])} = {total}."
+                ),
+                both(
+                    f"Step 3: {'Take away' if b * c > 0 else 'Add'} {abs(b * c)} on both "
+                    f"sides: {a + b}x = {total - b * c}. Divide by {a + b}: x = {x}.",
                     f"{a + b}x {'+' if b * c >= 0 else '-'} {abs(b * c)} = {total}, so "
-                    f"{a + b}x = {total - b * c} and x = {x}."
+                    f"{a + b}x = {total - b * c} and x = {x}.",
+                ),
+                simple(
+                    f"Check: y = {_p(x)} {'+' if c >= 0 else '-'} {abs(c)} = {y}, and "
+                    f"{_times(a, x)} + {_times(b, y)} = {total}."
                 ),
             ],
             title="Substituting for y",
@@ -709,11 +1200,29 @@ def simultaneous_substitution(rng: random.Random, level: float) -> Problem:
             f"Solve m = {m}n and {linear([(a, 'm'), (b, 'n')])} = {total}. What is m?",
             y,
             [
-                (
-                    f"Substitute m = {m}n: {a}({m}n) {'+' if b > 0 else '-'} "
-                    f"{abs(b) if abs(b) != 1 else ''}n = {total}."
+                simple(
+                    "Substitution means putting what a letter equals in its place. Then "
+                    "you have one equation with only one letter."
                 ),
-                f"{a * m + b}n = {total}, so n = {x} and m = {m} × {x} = {y}.",
+                both(
+                    f"Step 1: Put {m}n in place of m: {a}({m}n) {'+' if b > 0 else '-'} "
+                    f"{abs(b) if abs(b) != 1 else ''}n = {total}.",
+                    f"Substitute m = {m}n: {a}({m}n) {'+' if b > 0 else '-'} "
+                    f"{abs(b) if abs(b) != 1 else ''}n = {total}.",
+                ),
+                simple(
+                    f"Step 2: {a} × {m}n = {a * m}n. Collect the n terms: "
+                    f"{a * m + b}n = {total}."
+                ),
+                both(
+                    f"Step 3: Divide by {a * m + b}: n = {total} ÷ {a * m + b} = {x}. "
+                    f"Then m = {m} × {x} = {y}.",
+                    f"{a * m + b}n = {total}, so n = {x} and m = {m} × {x} = {y}.",
+                ),
+                simple(
+                    f"Check: {a} × {y} {'+' if b > 0 else '-'} {_times(abs(b), x)} = "
+                    f"{total}."
+                ),
             ],
             title="Substituting a multiple",
         )
@@ -727,12 +1236,38 @@ def simultaneous_substitution(rng: random.Random, level: float) -> Problem:
             f"Solve {_eq(a1, b1, c1)} and {_eq(a2, b2, c2)}. What is {ask}?",
             x if ask == "x" else y,
             [
-                f"From the first: x = {c1} - {b1}y.",
-                (
-                    f"Substitute into the second: {a2}({c1} - {b1}y) "
-                    f"{'+' if b2 > 0 else '-'} {abs(b2) if abs(b2) != 1 else ''}y = {c2}."
+                simple(
+                    "Make one letter the subject of one equation, then put that into "
+                    "the other equation."
                 ),
-                f"{a2 * c1} - {a2 * b1 - b2}y = {c2}, so y = {y}; then x = {x}.",
+                both(
+                    f"Step 1: Make x the subject of the first equation. Take away {b1}y "
+                    f"from both sides: x = {c1} - {b1}y.",
+                    f"From the first: x = {c1} - {b1}y.",
+                ),
+                both(
+                    f"Step 2: Put ({c1} - {b1}y) in place of x in the second: "
+                    f"{a2}({c1} - {b1}y) {'+' if b2 > 0 else '-'} "
+                    f"{abs(b2) if abs(b2) != 1 else ''}y = {c2}.",
+                    f"Substitute into the second: {a2}({c1} - {b1}y) "
+                    f"{'+' if b2 > 0 else '-'} {abs(b2) if abs(b2) != 1 else ''}y = {c2}.",
+                ),
+                simple(
+                    f"Step 3: Expand: "
+                    f"{linear([(a2 * c1, ''), (-a2 * b1, 'y'), (b2, 'y')])} = {c2}. "
+                    f"Collect the y terms: {linear([(a2 * c1, ''), (b2 - a2 * b1, 'y')])} "
+                    f"= {c2}."
+                ),
+                both(
+                    f"Step 4: Move {_p(a2 * c1)} to the other side: "
+                    f"{linear([(b2 - a2 * b1, 'y')])} = {c2 - a2 * c1}. Divide by "
+                    f"{b2 - a2 * b1}: y = {y}. Then x = {c1} - {b1} × {_p(y)} = {x}.",
+                    f"{a2 * c1} - {a2 * b1 - b2}y = {c2}, so y = {y}; then x = {x}.",
+                ),
+                simple(
+                    f"Check in the second: {_times(a2, x)} {'+' if b2 > 0 else '-'} "
+                    f"{_times(abs(b2), y)} = {c2}."
+                ),
             ],
             title="Making x the subject first",
         )
@@ -751,11 +1286,35 @@ def simultaneous_substitution(rng: random.Random, level: float) -> Problem:
         "What is y?",
         y,
         [
-            f"Set them equal: {linear([(m1, 'x'), (c1, '')])} = {linear([(m2, 'x'), (c2, '')])}.",
-            f"{linear([(m1 - m2, 'x')])} = {c2 - c1}, so x = {x}.",
-            f"y = {_times(m1, x)}"
-            + (f" {'+' if c1 > 0 else '-'} {abs(c1)}" if c1 else "")
-            + f" = {y}.",
+            simple(
+                "Both equations say what y equals, so the two right-hand sides must be "
+                "equal to each other."
+            ),
+            both(
+                f"Step 1: Set them equal: {linear([(m1, 'x'), (c1, '')])} = "
+                f"{linear([(m2, 'x'), (c2, '')])}.",
+                f"Set them equal: {linear([(m1, 'x'), (c1, '')])} = "
+                f"{linear([(m2, 'x'), (c2, '')])}.",
+            ),
+            both(
+                f"Step 2: Move the x terms to one side and the numbers to the other: "
+                f"{linear([(m1 - m2, 'x')])} = {c2 - c1}."
+                + (f" Divide by {m1 - m2}: x = {x}." if m1 - m2 != 1 else ""),
+                f"{linear([(m1 - m2, 'x')])} = {c2 - c1}, so x = {x}.",
+            ),
+            both(
+                f"Step 3: Put x = {x} into the first: y = {_times(m1, x)}"
+                + (f" {'+' if c1 > 0 else '-'} {abs(c1)}" if c1 else "")
+                + f" = {y}.",
+                f"y = {_times(m1, x)}"
+                + (f" {'+' if c1 > 0 else '-'} {abs(c1)}" if c1 else "")
+                + f" = {y}.",
+            ),
+            simple(
+                f"Check in the second: {_times(m2, x)}"
+                + (f" {'+' if c2 > 0 else '-'} {abs(c2)}" if c2 else "")
+                + f" = {y}."
+            ),
         ],
         title="Two expressions for y",
     )
@@ -781,8 +1340,15 @@ def simultaneous_graphical(rng: random.Random, level: float) -> Problem:
             "solution of their two equations?",
             x,
             [
+                simple(
+                    "The solution of two equations is the pair of values that makes "
+                    "both true. On a graph, that is where the two lines cross."
+                ),
                 "The crossing point lies on both lines, so it solves both equations.",
-                f"x = {x}.",
+                both(
+                    f"A point is written (x, y), so x is the first number: x = {x}.",
+                    f"x = {x}.",
+                ),
             ],
             title="Reading the crossing point",
         )
@@ -802,11 +1368,25 @@ def simultaneous_graphical(rng: random.Random, level: float) -> Problem:
             f"The lines {l1} and {l2} cross at which point?",
             f"({x}, {y})",
             [
-                (
-                    f"Where they cross, {linear([(m1, 'x'), (c1, '')])} = "
-                    f"{linear([(m2, 'x'), (c2, '')])}."
+                simple(
+                    "Two lines cross where they have the same y for the same x. So set "
+                    "the two expressions for y equal."
                 ),
-                f"{linear([(m1 - m2, 'x')])} = {c2 - c1}, so x = {x} and y = {y}.",
+                both(
+                    f"Step 1: Where they cross, {linear([(m1, 'x'), (c1, '')])} = "
+                    f"{linear([(m2, 'x'), (c2, '')])}.",
+                    f"Where they cross, {linear([(m1, 'x'), (c1, '')])} = "
+                    f"{linear([(m2, 'x'), (c2, '')])}.",
+                ),
+                both(
+                    f"Step 2: Move the x terms to one side and the numbers to the "
+                    f"other: {linear([(m1 - m2, 'x')])} = {c2 - c1}, so x = {x}.",
+                    f"{linear([(m1 - m2, 'x')])} = {c2 - c1}, so x = {x} and y = {y}.",
+                ),
+                simple(
+                    f"Step 3: Put x = {x} into {l1}: y = {y}. The lines cross at "
+                    f"({x}, {y})."
+                ),
             ],
             distractors=wrong,
             title="Where two lines cross",
@@ -819,6 +1399,10 @@ def simultaneous_graphical(rng: random.Random, level: float) -> Problem:
         f"True or false: the equations {l1} and {l3} have no solution.",
         None,
         [
+            simple(
+                "The gradient is the number in front of x. It tells you how steep the "
+                f"line is. In {l1} it is {m1}; in {l3} it is {m1 if parallel else m2}."
+            ),
             "Lines with the same gradient and different intercepts are parallel and "
             "never meet."
             if parallel
@@ -849,8 +1433,24 @@ def simultaneous_word_problems(rng: random.Random, level: float) -> Problem:
             f"{big - small}. What is the {ask} number?",
             big if ask == "larger" else small,
             [
-                f"x + y = {big + small} and x - y = {big - small}.",
-                f"Add: 2x = {2 * big}, so x = {big}; then y = {small}.",
+                simple(
+                    "Call the larger number x and the smaller number y. Write one "
+                    "equation for the sum and one for the difference."
+                ),
+                both(
+                    f"Step 1: x + y = {big + small} and x - y = {big - small}.",
+                    f"x + y = {big + small} and x - y = {big - small}.",
+                ),
+                both(
+                    f"Step 2: Add the two equations. The y terms cancel: "
+                    f"2x = {2 * big}. Divide by 2: x = {big}.",
+                    f"Add: 2x = {2 * big}, so x = {big}; then y = {small}.",
+                ),
+                simple(
+                    f"Step 3: Put x = {big} into x + y = {big + small}: "
+                    f"y = {big + small} - {big} = {small}."
+                ),
+                simple(f"Check: {big} - {small} = {big - small}."),
             ],
             title="Sum and difference",
         )
@@ -864,11 +1464,32 @@ def simultaneous_word_problems(rng: random.Random, level: float) -> Problem:
             "of rice, in naira?",
             rice,
             [
-                (
-                    f"Subtract: {n - 1} bag{'s' if n > 2 else ''} of rice cost "
-                    f"{commas(n * rice + beans)} - {commas(rice + beans)} = {commas((n - 1) * rice)}."
+                simple(
+                    "Both shopping lists have 1 bag of beans. Taking one total away "
+                    "from the other removes the beans and leaves only rice."
                 ),
-                f"One bag costs {commas(rice)}.",
+                both(
+                    f"Step 1: Take away: {n - 1} bag{'s' if n > 2 else ''} of rice cost "
+                    f"₦{commas(n * rice + beans)} - ₦{commas(rice + beans)} = "
+                    f"₦{commas((n - 1) * rice)}.",
+                    f"Subtract: {n - 1} bag{'s' if n > 2 else ''} of rice cost "
+                    f"{commas(n * rice + beans)} - {commas(rice + beans)} = "
+                    f"{commas((n - 1) * rice)}.",
+                ),
+                both(
+                    (
+                        f"Step 2: Divide by {n - 1}: one bag of rice costs "
+                        f"₦{commas(rice)}."
+                        if n > 2
+                        else f"Step 2: So one bag of rice costs ₦{commas(rice)}."
+                    ),
+                    f"One bag costs {commas(rice)}.",
+                ),
+                simple(
+                    f"Check: beans cost ₦{commas(rice + beans)} - ₦{commas(rice)} = "
+                    f"₦{commas(beans)}, and {n} × ₦{commas(rice)} + ₦{commas(beans)} = "
+                    f"₦{commas(n * rice + beans)}."
+                ),
             ],
             shown=f"₦{commas(rice)}",
             title="Two prices",
@@ -889,11 +1510,34 @@ def simultaneous_word_problems(rng: random.Random, level: float) -> Problem:
             "sold?",
             a if ask == "adult" else c,
             [
-                f"a + c = {a + c} and {commas(adult)}a + {child}c = {commas(total)}.",
-                f"Multiply the first by {child}: {child}a + {child}c = {commas(child * (a + c))}.",
-                (
-                    f"Subtract: {adult - child}a = {commas(total - child * (a + c))}, so a = {a} and "
-                    f"c = {c}."
+                simple(
+                    "Let a be the number of adult tickets and c the number of child "
+                    "tickets. Write one equation for the number of tickets and one for "
+                    "the money."
+                ),
+                both(
+                    f"Step 1: a + c = {a + c} and {commas(adult)}a + {child}c = "
+                    f"{commas(total)}.",
+                    f"a + c = {a + c} and {commas(adult)}a + {child}c = {commas(total)}.",
+                ),
+                both(
+                    f"Step 2: Multiply the first equation by {child} so the c terms "
+                    f"match: {child}a + {child}c = {commas(child * (a + c))}.",
+                    f"Multiply the first by {child}: {child}a + {child}c = "
+                    f"{commas(child * (a + c))}.",
+                ),
+                both(
+                    f"Step 3: Take this away from the money equation. The c terms "
+                    f"cancel: {commas(adult - child)}a = "
+                    f"{commas(total - child * (a + c))}. Divide by {commas(adult - child)}: "
+                    f"a = {a}.",
+                    f"Subtract: {adult - child}a = {commas(total - child * (a + c))}, so "
+                    f"a = {a} and c = {c}.",
+                ),
+                simple(f"Step 4: c = {a + c} - {a} = {c}."),
+                simple(
+                    f"Check: {a} × ₦{commas(adult)} + {c} × ₦{commas(child)} = "
+                    f"₦{commas(adult * a)} + ₦{commas(child * c)} = ₦{commas(total)}."
                 ),
             ],
             title="Tickets",
@@ -916,9 +1560,33 @@ def simultaneous_word_problems(rng: random.Random, level: float) -> Problem:
             f"{k} times as old. How old is the son now?",
             son,
             [
-                f"Let the son be s, so the father is {m}s.",
-                f"{m}s + {years} = {k}(s + {years}), so {m}s + {years} = {k}s + {k * years}.",
-                f"{linear([(m - k, 's')])} = {k * years - years}, so s = {son}.",
+                simple(
+                    "Let the son's age now be s. Write the father's age using s, then "
+                    f"add {years} to both ages for the future."
+                ),
+                both(
+                    f"Step 1: Son now = s, so father now = {m}s.",
+                    f"Let the son be s, so the father is {m}s.",
+                ),
+                both(
+                    f"Step 2: In {years} years the son will be s + {years} and the father "
+                    f"{m}s + {years}. Then the father is {k} times as old: "
+                    f"{m}s + {years} = {k}(s + {years}).",
+                    f"{m}s + {years} = {k}(s + {years}), so {m}s + {years} = "
+                    f"{k}s + {k * years}.",
+                ),
+                both(
+                    f"Step 3: Expand: {m}s + {years} = {k}s + {k * years}. Take {k}s and "
+                    f"{years} from both sides: {linear([(m - k, 's')])} = "
+                    f"{k * years - years}."
+                    + (f" Divide by {m - k}: s = {son}." if m - k != 1 else ""),
+                    f"{linear([(m - k, 's')])} = {k * years - years}, so s = {son}.",
+                ),
+                simple(
+                    f"Check: the father is {father} now. In {years} years the son is "
+                    f"{son + years} and the father is {father + years}, and "
+                    f"{k} × {son + years} = {father + years}."
+                ),
             ],
             title="Ages",
         )
@@ -936,12 +1604,33 @@ def simultaneous_word_problems(rng: random.Random, level: float) -> Problem:
         "number?",
         number,
         [
-            f"Let the digits be t and u: t + u = {tens + units}.",
-            (
-                f"(10t + u) - (10u + t) = {number - (10 * units + tens)}, so 9(t - u) = "
-                f"{number - (10 * units + tens)} and t - u = {tens - units}."
+            simple(
+                "A two-digit number with tens digit t and units digit u is worth "
+                "10t + u. For example, 52 = 10 × 5 + 2."
             ),
-            f"So t = {tens}, u = {units}, and the number is {number}.",
+            both(
+                f"Step 1: Let the tens digit be t and the units digit be u: "
+                f"t + u = {tens + units}.",
+                f"Let the digits be t and u: t + u = {tens + units}.",
+            ),
+            both(
+                f"Step 2: Reversed, the number is 10u + t. So (10t + u) - (10u + t) = "
+                f"{number - (10 * units + tens)}. That is 9t - 9u = 9(t - u) = "
+                f"{number - (10 * units + tens)}, so t - u = "
+                f"{number - (10 * units + tens)} ÷ 9 = {tens - units}.",
+                f"(10t + u) - (10u + t) = {number - (10 * units + tens)}, so 9(t - u) = "
+                f"{number - (10 * units + tens)} and t - u = {tens - units}.",
+            ),
+            both(
+                f"Step 3: Add t + u = {tens + units} and t - u = {tens - units}: "
+                f"2t = {2 * tens}, so t = {tens}. Then u = {tens + units} - {tens} = "
+                f"{units}. The number is {number}.",
+                f"So t = {tens}, u = {units}, and the number is {number}.",
+            ),
+            simple(
+                f"Check: {number} reversed is {10 * units + tens}, and {number} - "
+                f"{10 * units + tens} = {number - (10 * units + tens)}."
+            ),
         ],
         title="Digits",
     )

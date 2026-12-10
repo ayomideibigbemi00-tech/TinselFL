@@ -105,6 +105,16 @@ title = "Naming the ratios"
 body = """
 In a right-angled triangle, the side opposite θ is 3, the side adjacent to θ is 4 and the hypotenuse is 5. Which ratio equals 3/5?
 
+1. The opposite side is across from θ. The adjacent side is next to θ but is not the hypotenuse.
+2. SOH CAH TOA: Sin = Opposite ÷ Hypotenuse, Cos = Adjacent ÷ Hypotenuse, Tan = Opposite ÷ Adjacent. The hypotenuse is the longest side, across from the right angle.
+3. Step 1: 3/5 is opposite ÷ hypotenuse.
+4. Step 2: Opposite ÷ hypotenuse is sin θ.
+
+Answer: sin θ
+"""
+regular = """
+In a right-angled triangle, the side opposite θ is 3, the side adjacent to θ is 4 and the hypotenuse is 5. Which ratio equals 3/5?
+
 1. 3/5 is opposite ÷ hypotenuse.
 2. SOH CAH TOA: that is sin θ.
 
@@ -116,6 +126,16 @@ generated = true
 [[concepts.examples]]
 title = "Naming the ratios"
 body = """
+In a right-angled triangle, the side opposite θ is 9, the side adjacent to θ is 12 and the hypotenuse is 15. Which ratio equals 12/15?
+
+1. The opposite side is across from θ. The adjacent side is next to θ but is not the hypotenuse.
+2. SOH CAH TOA: Sin = Opposite ÷ Hypotenuse, Cos = Adjacent ÷ Hypotenuse, Tan = Opposite ÷ Adjacent. The hypotenuse is the longest side, across from the right angle.
+3. Step 1: 12/15 is adjacent ÷ hypotenuse.
+4. Step 2: Adjacent ÷ hypotenuse is cos θ.
+
+Answer: cos θ
+"""
+regular = """
 In a right-angled triangle, the side opposite θ is 9, the side adjacent to θ is 12 and the hypotenuse is 15. Which ratio equals 12/15?
 
 1. 12/15 is adjacent ÷ hypotenuse.
@@ -131,6 +151,15 @@ title = "Ratios from the sides"
 body = """
 A right-angled triangle has sides 3, 4 and 5. The angle θ is opposite the side 3. What is cos θ? Give a fraction in lowest terms.
 
+1. SOH CAH TOA: Sin = Opposite ÷ Hypotenuse, Cos = Adjacent ÷ Hypotenuse, Tan = Opposite ÷ Adjacent. The hypotenuse is the longest side, across from the right angle.
+2. Step 1: The hypotenuse is the longest side, 5. The side opposite θ is 3, so the other side, 4, is adjacent.
+3. Step 2: cos θ = adjacent ÷ hypotenuse = 4/5.
+
+Answer: 4/5
+"""
+regular = """
+A right-angled triangle has sides 3, 4 and 5. The angle θ is opposite the side 3. What is cos θ? Give a fraction in lowest terms.
+
 1. Opposite = 3, adjacent = 4, hypotenuse = 5.
 2. cos θ = 4/5.
 
@@ -142,6 +171,15 @@ generated = true
 [[concepts.examples]]
 title = "Ratios from the sides"
 body = """
+A right-angled triangle has sides 8, 15 and 17. The angle θ is opposite the side 8. What is cos θ? Give a fraction in lowest terms.
+
+1. SOH CAH TOA: Sin = Opposite ÷ Hypotenuse, Cos = Adjacent ÷ Hypotenuse, Tan = Opposite ÷ Adjacent. The hypotenuse is the longest side, across from the right angle.
+2. Step 1: The hypotenuse is the longest side, 17. The side opposite θ is 8, so the other side, 15, is adjacent.
+3. Step 2: cos θ = adjacent ÷ hypotenuse = 15/17.
+
+Answer: 15/17
+"""
+regular = """
 A right-angled triangle has sides 8, 15 and 17. The angle θ is opposite the side 8. What is cos θ? Give a fraction in lowest terms.
 
 1. Opposite = 8, adjacent = 15, hypotenuse = 17.
@@ -157,6 +195,15 @@ title = "Ratios from the sides"
 body = """
 A right-angled triangle has sides 3, 4 and 5. The angle θ is opposite the side 3. What is tan θ? Give a fraction in lowest terms.
 
+1. SOH CAH TOA: Sin = Opposite ÷ Hypotenuse, Cos = Adjacent ÷ Hypotenuse, Tan = Opposite ÷ Adjacent. The hypotenuse is the longest side, across from the right angle.
+2. Step 1: The hypotenuse is the longest side, 5. The side opposite θ is 3, so the other side, 4, is adjacent.
+3. Step 2: tan θ = opposite ÷ adjacent = 3/4.
+
+Answer: 3/4
+"""
+regular = """
+A right-angled triangle has sides 3, 4 and 5. The angle θ is opposite the side 3. What is tan θ? Give a fraction in lowest terms.
+
 1. Opposite = 3, adjacent = 4, hypotenuse = 5.
 2. tan θ = 3/4.
 
@@ -168,6 +215,16 @@ generated = true
 [[concepts.examples]]
 title = "One ratio from another"
 body = """
+θ is acute and tan θ = 20/21. What is cos θ? Give a fraction in lowest terms.
+
+1. SOH CAH TOA: Sin = Opposite ÷ Hypotenuse, Cos = Adjacent ÷ Hypotenuse, Tan = Opposite ÷ Adjacent. The hypotenuse is the longest side, across from the right angle.
+2. Step 1: tan θ = opposite ÷ adjacent = 20/21. Draw a right-angled triangle with those two sides.
+3. Step 2: Find the third side with Pythagoras: hypotenuse = √(20² + 21²) = √(400 + 441) = √841 = 29.
+4. Step 3: cos θ = adjacent ÷ hypotenuse = 21/29.
+
+Answer: 21/29
+"""
+regular = """
 θ is acute and tan θ = 20/21. What is cos θ? Give a fraction in lowest terms.
 
 1. Draw a right-angled triangle matching tan θ = 20/21.
@@ -184,6 +241,15 @@ title = "Special angles"
 body = """
 Without tables, work out cos 90° + sin 0°. Give a fraction or whole number.
 
+1. Learn these special values: sin 30° = cos 60° = 1/2, tan 45° = 1, sin 90° = cos 0° = 1, and sin 0° = cos 90° = tan 0° = 0.
+2. Step 1: cos 90° = 0 and sin 0° = 0.
+3. Step 2: Add: 0 + 0 = 0.
+
+Answer: 0
+"""
+regular = """
+Without tables, work out cos 90° + sin 0°. Give a fraction or whole number.
+
 1. cos 90° = 0 and sin 0° = 0.
 2. Sum = 0.
 
@@ -195,6 +261,15 @@ generated = true
 [[concepts.examples]]
 title = "Special angles"
 body = """
+Without tables, work out cos 0° + tan 0°. Give a fraction or whole number.
+
+1. Learn these special values: sin 30° = cos 60° = 1/2, tan 45° = 1, sin 90° = cos 0° = 1, and sin 0° = cos 90° = tan 0° = 0.
+2. Step 1: cos 0° = 1 and tan 0° = 0.
+3. Step 2: Add: 1 + 0 = 1.
+
+Answer: 1
+"""
+regular = """
 Without tables, work out cos 0° + tan 0°. Give a fraction or whole number.
 
 1. cos 0° = 1 and tan 0° = 0.
@@ -416,6 +491,15 @@ title = "Using sin 30°"
 body = """
 A right-angled triangle has hypotenuse 10 cm and an angle of 30°. How long is the side opposite the 30° angle, in cm? (sin 30° = 0.5.)
 
+1. sin = opposite ÷ hypotenuse. So opposite = hypotenuse × sin.
+2. Step 1: Opposite = hypotenuse × sin 30° = 10 × 0.5 = 5 cm.
+3. Check: multiplying by 0.5 is halving, and half of 10 is 5.
+
+Answer: 5 cm
+"""
+regular = """
+A right-angled triangle has hypotenuse 10 cm and an angle of 30°. How long is the side opposite the 30° angle, in cm? (sin 30° = 0.5.)
+
 1. Opposite = hyp × sin 30° = 10 × 0.5 = 5 cm.
 
 Answer: 5 cm
@@ -428,6 +512,15 @@ title = "Using sin 30°"
 body = """
 A right-angled triangle has hypotenuse 28 cm and an angle of 30°. How long is the side opposite the 30° angle, in cm? (sin 30° = 0.5.)
 
+1. sin = opposite ÷ hypotenuse. So opposite = hypotenuse × sin.
+2. Step 1: Opposite = hypotenuse × sin 30° = 28 × 0.5 = 14 cm.
+3. Check: multiplying by 0.5 is halving, and half of 28 is 14.
+
+Answer: 14 cm
+"""
+regular = """
+A right-angled triangle has hypotenuse 28 cm and an angle of 30°. How long is the side opposite the 30° angle, in cm? (sin 30° = 0.5.)
+
 1. Opposite = hyp × sin 30° = 28 × 0.5 = 14 cm.
 
 Answer: 14 cm
@@ -438,6 +531,15 @@ generated = true
 [[concepts.examples]]
 title = "Finding a side"
 body = """
+In a right-angled triangle, an angle is 35° and the hypotenuse is 17 cm. Find the adjacent side, in cm, correct to 1 decimal place. Take cos 35° = 0.819.
+
+1. cos = adjacent ÷ hypotenuse. So adjacent = hypotenuse × cos.
+2. Step 1: Adjacent = hypotenuse × cos 35° = 17 × 0.819 = 13.923.
+3. Step 2: Round to 1 decimal place. Look at the second decimal digit: 5 or more rounds up. The answer is 13.9 cm.
+
+Answer: 13.9 cm
+"""
+regular = """
 In a right-angled triangle, an angle is 35° and the hypotenuse is 17 cm. Find the adjacent side, in cm, correct to 1 decimal place. Take cos 35° = 0.819.
 
 1. Adjacent = hypotenuse × cos 35° = 17 × 0.819 = 13.923.
@@ -453,6 +555,15 @@ title = "Finding a side"
 body = """
 In a right-angled triangle, an angle is 55° and the hypotenuse is 20 cm. Find the adjacent side, in cm, correct to 1 decimal place. Take cos 55° = 0.574.
 
+1. cos = adjacent ÷ hypotenuse. So adjacent = hypotenuse × cos.
+2. Step 1: Adjacent = hypotenuse × cos 55° = 20 × 0.574 = 11.48.
+3. Step 2: Round to 1 decimal place. Look at the second decimal digit: 5 or more rounds up. The answer is 11.5 cm.
+
+Answer: 11.5 cm
+"""
+regular = """
+In a right-angled triangle, an angle is 55° and the hypotenuse is 20 cm. Find the adjacent side, in cm, correct to 1 decimal place. Take cos 55° = 0.574.
+
 1. Adjacent = hypotenuse × cos 55° = 20 × 0.574 = 11.48.
 2. Correct to 1 decimal place: 11.5 cm.
 
@@ -464,6 +575,15 @@ generated = true
 [[concepts.examples]]
 title = "Finding a side"
 body = """
+In a right-angled triangle, an angle is 25° and the hypotenuse is 5 cm. Find the adjacent side, in cm, correct to 1 decimal place. Take cos 25° = 0.906.
+
+1. cos = adjacent ÷ hypotenuse. So adjacent = hypotenuse × cos.
+2. Step 1: Adjacent = hypotenuse × cos 25° = 5 × 0.906 = 4.53.
+3. Step 2: Round to 1 decimal place. Look at the second decimal digit: 5 or more rounds up. The answer is 4.5 cm.
+
+Answer: 4.5 cm
+"""
+regular = """
 In a right-angled triangle, an angle is 25° and the hypotenuse is 5 cm. Find the adjacent side, in cm, correct to 1 decimal place. Take cos 25° = 0.906.
 
 1. Adjacent = hypotenuse × cos 25° = 5 × 0.906 = 4.53.
@@ -479,6 +599,15 @@ title = "Using tan"
 body = """
 In a right-angled triangle, an angle is 25° and the side adjacent to it is 11 cm. Find the opposite side, in cm, correct to 1 decimal place. Take tan 25° = 0.466.
 
+1. tan = opposite ÷ adjacent. So opposite = adjacent × tan.
+2. Step 1: Opposite = adjacent × tan 25° = 11 × 0.466 = 5.126.
+3. Step 2: Round to 1 decimal place. Look at the second decimal digit: 5 or more rounds up. The answer is 5.1 cm.
+
+Answer: 5.1 cm
+"""
+regular = """
+In a right-angled triangle, an angle is 25° and the side adjacent to it is 11 cm. Find the opposite side, in cm, correct to 1 decimal place. Take tan 25° = 0.466.
+
 1. Opposite = adjacent × tan 25° = 11 × 0.466 = 5.126.
 2. Correct to 1 decimal place: 5.1 cm.
 
@@ -492,6 +621,15 @@ title = "Finding an angle"
 body = """
 A right-angled triangle has adjacent 3 cm and hypotenuse 6 cm. What is the angle θ, in degrees?
 
+1. SOH CAH TOA: Sin = Opposite ÷ Hypotenuse, Cos = Adjacent ÷ Hypotenuse, Tan = Opposite ÷ Adjacent. The hypotenuse is the longest side, across from the right angle.
+2. Step 1: cos θ = adjacent ÷ hypotenuse = 3 ÷ 6 = 0.5.
+3. Step 2: From the special angles, cos 60° = 0.5, so θ = 60°.
+
+Answer: 60°
+"""
+regular = """
+A right-angled triangle has adjacent 3 cm and hypotenuse 6 cm. What is the angle θ, in degrees?
+
 1. cos θ = 3 ÷ 6 = 0.5.
 2. cos 60° = 0.5, so θ = 60°.
 
@@ -503,6 +641,15 @@ generated = true
 [[concepts.examples]]
 title = "Finding an angle"
 body = """
+A right-angled triangle has opposite 18 cm and hypotenuse 36 cm. What is the angle θ, in degrees?
+
+1. SOH CAH TOA: Sin = Opposite ÷ Hypotenuse, Cos = Adjacent ÷ Hypotenuse, Tan = Opposite ÷ Adjacent. The hypotenuse is the longest side, across from the right angle.
+2. Step 1: sin θ = opposite ÷ hypotenuse = 18 ÷ 36 = 0.5.
+3. Step 2: From the special angles, sin 30° = 0.5, so θ = 30°.
+
+Answer: 30°
+"""
+regular = """
 A right-angled triangle has opposite 18 cm and hypotenuse 36 cm. What is the angle θ, in degrees?
 
 1. sin θ = 18 ÷ 36 = 0.5.
@@ -718,6 +865,14 @@ title = "The 45° case"
 body = """
 From 32 m away, the angle of elevation of the top of a mast is 45°. How tall is the mast, in metres? (tan 45° = 1.)
 
+1. The angle of elevation is the angle you look up from flat ground to the top. tan = opposite ÷ adjacent, so height = distance × tan.
+2. Step 1: Height = 32 × tan 45° = 32 × 1 = 32 m.
+
+Answer: 32 m
+"""
+regular = """
+From 32 m away, the angle of elevation of the top of a mast is 45°. How tall is the mast, in metres? (tan 45° = 1.)
+
 1. Height = 32 × tan 45° = 32 × 1 = 32 m.
 
 Answer: 32 m
@@ -730,6 +885,14 @@ title = "The 45° case"
 body = """
 From 39 m away, the angle of elevation of the top of a mast is 45°. How tall is the mast, in metres? (tan 45° = 1.)
 
+1. The angle of elevation is the angle you look up from flat ground to the top. tan = opposite ÷ adjacent, so height = distance × tan.
+2. Step 1: Height = 39 × tan 45° = 39 × 1 = 39 m.
+
+Answer: 39 m
+"""
+regular = """
+From 39 m away, the angle of elevation of the top of a mast is 45°. How tall is the mast, in metres? (tan 45° = 1.)
+
 1. Height = 39 × tan 45° = 39 × 1 = 39 m.
 
 Answer: 39 m
@@ -740,6 +903,15 @@ generated = true
 [[concepts.examples]]
 title = "Height from elevation"
 body = """
+From 36 m away, the angle of elevation of the top of a tower is 25°. Take tan 25° = 0.466. How tall is the tower, in metres, correct to 1 decimal place?
+
+1. The angle of elevation is the angle you look up from flat ground to the top. The height is opposite the angle; the distance on the ground is adjacent.
+2. Step 1: tan = opposite ÷ adjacent, so tan 25° = height ÷ 36.
+3. Step 2: Multiply both sides by 36: height = 36 × 0.466 = 16.776 ≈ 16.8 m.
+
+Answer: 16.8 m
+"""
+regular = """
 From 36 m away, the angle of elevation of the top of a tower is 25°. Take tan 25° = 0.466. How tall is the tower, in metres, correct to 1 decimal place?
 
 1. tan 25° = height ÷ 36.
@@ -755,6 +927,15 @@ title = "Height from elevation"
 body = """
 From 24 m away, the angle of elevation of the top of a tower is 40°. Take tan 40° = 0.839. How tall is the tower, in metres, correct to 1 decimal place?
 
+1. The angle of elevation is the angle you look up from flat ground to the top. The height is opposite the angle; the distance on the ground is adjacent.
+2. Step 1: tan = opposite ÷ adjacent, so tan 40° = height ÷ 24.
+3. Step 2: Multiply both sides by 24: height = 24 × 0.839 = 20.136 ≈ 20.1 m.
+
+Answer: 20.1 m
+"""
+regular = """
+From 24 m away, the angle of elevation of the top of a tower is 40°. Take tan 40° = 0.839. How tall is the tower, in metres, correct to 1 decimal place?
+
 1. tan 40° = height ÷ 24.
 2. Height = 24 × 0.839 = 20.136 ≈ 20.1 m.
 
@@ -766,6 +947,15 @@ generated = true
 [[concepts.examples]]
 title = "Height from elevation"
 body = """
+From 18 m away, the angle of elevation of the top of a tower is 25°. Take tan 25° = 0.466. How tall is the tower, in metres, correct to 1 decimal place?
+
+1. The angle of elevation is the angle you look up from flat ground to the top. The height is opposite the angle; the distance on the ground is adjacent.
+2. Step 1: tan = opposite ÷ adjacent, so tan 25° = height ÷ 18.
+3. Step 2: Multiply both sides by 18: height = 18 × 0.466 = 8.388 ≈ 8.4 m.
+
+Answer: 8.4 m
+"""
+regular = """
 From 18 m away, the angle of elevation of the top of a tower is 25°. Take tan 25° = 0.466. How tall is the tower, in metres, correct to 1 decimal place?
 
 1. tan 25° = height ÷ 18.
@@ -781,6 +971,15 @@ title = "A ladder"
 body = """
 A ladder 11 m long leans against a wall, making 40° with the ground. Take sin 40° = 0.643. How high up the wall does it reach, in metres, correct to 1 decimal place?
 
+1. The ladder is the hypotenuse (the longest side). The height up the wall is opposite the angle at the ground.
+2. Step 1: sin = opposite ÷ hypotenuse, so sin 40° = height ÷ 11.
+3. Step 2: Multiply both sides by 11: height = 11 × 0.643 = 7.073 ≈ 7.1 m.
+
+Answer: 7.1 m
+"""
+regular = """
+A ladder 11 m long leans against a wall, making 40° with the ground. Take sin 40° = 0.643. How high up the wall does it reach, in metres, correct to 1 decimal place?
+
 1. sin 40° = height ÷ 11.
 2. Height = 11 × 0.643 = 7.073 ≈ 7.1 m.
 
@@ -794,6 +993,15 @@ title = "Allowing for eye height"
 body = """
 A boy whose eyes are 1.2 m above the ground stands 29 m from a building. The angle of elevation of the top is 20°. Take tan 20° = 0.364. How tall is the building, in metres, correct to 1 decimal place?
 
+1. The angle is measured from the boy's eyes, not from the ground. Find the height above his eyes with tan, then add his eye height.
+2. Step 1: Height above eye level = 29 × tan 20° = 29 × 0.364 = 10.556 m.
+3. Step 2: Add the eye height: 10.556 + 1.2 = 11.756 ≈ 11.8 m.
+
+Answer: 11.8 m
+"""
+regular = """
+A boy whose eyes are 1.2 m above the ground stands 29 m from a building. The angle of elevation of the top is 20°. Take tan 20° = 0.364. How tall is the building, in metres, correct to 1 decimal place?
+
 1. Height above eye level = 29 × 0.364 = 10.556 m.
 2. Add the eye height: 10.556 + 1.2 = 11.756 ≈ 11.8 m.
 
@@ -805,6 +1013,15 @@ generated = true
 [[concepts.examples]]
 title = "Allowing for eye height"
 body = """
+A boy whose eyes are 1.8 m above the ground stands 16 m from a building. The angle of elevation of the top is 55°. Take tan 55° = 1.428. How tall is the building, in metres, correct to 1 decimal place?
+
+1. The angle is measured from the boy's eyes, not from the ground. Find the height above his eyes with tan, then add his eye height.
+2. Step 1: Height above eye level = 16 × tan 55° = 16 × 1.428 = 22.848 m.
+3. Step 2: Add the eye height: 22.848 + 1.8 = 24.648 ≈ 24.6 m.
+
+Answer: 24.6 m
+"""
+regular = """
 A boy whose eyes are 1.8 m above the ground stands 16 m from a building. The angle of elevation of the top is 55°. Take tan 55° = 1.428. How tall is the building, in metres, correct to 1 decimal place?
 
 1. Height above eye level = 16 × 1.428 = 22.848 m.
