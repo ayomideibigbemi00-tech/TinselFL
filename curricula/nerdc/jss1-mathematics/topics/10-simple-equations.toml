@@ -84,6 +84,14 @@ Solve m + 11 = 16. Give the value of m.
 
 Answer: m = 5
 """
+regular = """
+Solve m + 11 = 16. Give the value of m.
+
+1. Take 11 from both sides: m = 16 - 11 = 5.
+2. Check: 5 + 11 = 16. ✓
+
+Answer: m = 5
+"""
 difficulty = 0.2
 generated = true
 
@@ -93,6 +101,14 @@ body = """
 Solve x + 15 = 26. Give the value of x.
 
 1. 15 was added to x. To undo adding, take away. Take 15 from both sides to keep the balance: x = 26 - 15 = 11.
+2. Check: 11 + 15 = 26. ✓
+
+Answer: x = 11
+"""
+regular = """
+Solve x + 15 = 26. Give the value of x.
+
+1. Take 15 from both sides: x = 26 - 15 = 11.
 2. Check: 11 + 15 = 26. ✓
 
 Answer: x = 11
@@ -110,6 +126,14 @@ Solve y - 9 = 12. Give the value of y.
 
 Answer: y = 21
 """
+regular = """
+Solve y - 9 = 12. Give the value of y.
+
+1. Add 9 to both sides: y = 12 + 9 = 21.
+2. Check: 21 - 9 = 12. ✓
+
+Answer: y = 21
+"""
 difficulty = 0.4
 generated = true
 
@@ -119,6 +143,14 @@ body = """
 Solve r - 8 = -14. Give the value of r.
 
 1. 8 was taken away from r. To undo taking away, add. Add 8 to both sides to keep the balance: r = (-14) + 8 = -6.
+2. Check: (-6) - 8 = -14. ✓
+
+Answer: r = -6
+"""
+regular = """
+Solve r - 8 = -14. Give the value of r.
+
+1. Add 8 to both sides: r = (-14) + 8 = -6.
 2. Check: (-6) - 8 = -14. ✓
 
 Answer: r = -6
@@ -136,6 +168,14 @@ Solve 5x = -70. Give the value of x.
 
 Answer: x = -14
 """
+regular = """
+Solve 5x = -70. Give the value of x.
+
+1. Divide both sides by 5: x = -70 ÷ 5 = -14.
+2. Check: 5 × (-14) = -70. ✓
+
+Answer: x = -14
+"""
 difficulty = 0.6
 generated = true
 
@@ -145,6 +185,14 @@ body = """
 Solve 12x = -180. Give the value of x.
 
 1. 12x means 12 × x. To undo multiplying, divide. Divide both sides by 12: x = -180 ÷ 12 = -15.
+2. Check: 12 × (-15) = -180. ✓
+
+Answer: x = -15
+"""
+regular = """
+Solve 12x = -180. Give the value of x.
+
+1. Divide both sides by 12: x = -180 ÷ 12 = -15.
 2. Check: 12 × (-15) = -180. ✓
 
 Answer: x = -15
@@ -162,6 +210,14 @@ Solve k/7 = 20. Give the value of k.
 
 Answer: k = 140
 """
+regular = """
+Solve k/7 = 20. Give the value of k.
+
+1. Multiply both sides by 7: k = 20 × 7 = 140.
+2. Check: 140 ÷ 7 = 20. ✓
+
+Answer: k = 140
+"""
 difficulty = 0.8
 generated = true
 
@@ -171,6 +227,14 @@ body = """
 Solve q/2 = 27. Give the value of q.
 
 1. q/2 means q ÷ 2. To undo dividing, multiply. Multiply both sides by 2: q = 27 × 2 = 54.
+2. Check: 54 ÷ 2 = 27. ✓
+
+Answer: q = 54
+"""
+regular = """
+Solve q/2 = 27. Give the value of q.
+
+1. Multiply both sides by 2: q = 27 × 2 = 54.
 2. Check: 54 ÷ 2 = 27. ✓
 
 Answer: q = 54
@@ -409,6 +473,15 @@ Solve 7q + 3 = 101. Give the value of q.
 
 Answer: q = 14
 """
+regular = """
+Solve 7q + 3 = 101. Give the value of q.
+
+1. Take 3 from both sides: 7q = 101 - 3 = 98.
+2. Divide both sides by 7: q = 98 ÷ 7 = 14.
+3. Check: 7 × 14 + 3 = 98 + 3 = 101. ✓
+
+Answer: q = 14
+"""
 difficulty = 0.2
 generated = true
 
@@ -421,6 +494,15 @@ Solve 4y + 7 = 47. Give the value of y.
 2. The opposite of adding 7 is taking away 7. Take 7 from both sides: 4y = 47 - 7 = 40.
 3. The opposite of multiplying by 4 is dividing by 4. Divide both sides by 4: y = 40 ÷ 4 = 10.
 4. Check: 4 × 10 + 7 = 40 + 7 = 47. ✓
+
+Answer: y = 10
+"""
+regular = """
+Solve 4y + 7 = 47. Give the value of y.
+
+1. Take 7 from both sides: 4y = 47 - 7 = 40.
+2. Divide both sides by 4: y = 40 ÷ 4 = 10.
+3. Check: 4 × 10 + 7 = 40 + 7 = 47. ✓
 
 Answer: y = 10
 """
@@ -439,6 +521,15 @@ Solve 7k - 13 = 78. Give the value of k.
 
 Answer: k = 13
 """
+regular = """
+Solve 7k - 13 = 78. Give the value of k.
+
+1. Add 13 to both sides: 7k = 78 + 13 = 91.
+2. Divide both sides by 7: k = 91 ÷ 7 = 13.
+3. Check: 7 × 13 - 13 = 91 - 13 = 78. ✓
+
+Answer: k = 13
+"""
 difficulty = 0.4
 generated = true
 
@@ -454,6 +545,15 @@ Solve 2k - 4 = -2. Give the value of k.
 
 Answer: k = 1
 """
+regular = """
+Solve 2k - 4 = -2. Give the value of k.
+
+1. Add 4 to both sides: 2k = -2 + 4 = 2.
+2. Divide both sides by 2: k = 2 ÷ 2 = 1.
+3. Check: 2 × 1 - 4 = 2 - 4 = -2. ✓
+
+Answer: k = 1
+"""
 difficulty = 0.5
 generated = true
 
@@ -466,6 +566,15 @@ Solve 4(b - 9) = -52. Give the value of b.
 2. Divide both sides by 4: b - 9 = -52 ÷ 4 = -13. Now it is a one-step equation.
 3. The opposite of taking away 9 is adding 9. Add 9 to both sides: b = (-13) + 9 = -4.
 4. Check: (-4) - 9 = -13, and 4 × (-13) = -52. ✓
+
+Answer: b = -4
+"""
+regular = """
+Solve 4(b - 9) = -52. Give the value of b.
+
+1. Divide both sides by 4: b - 9 = -52 ÷ 4 = -13. Now it is a one-step equation.
+2. The opposite of taking away 9 is adding 9. Add 9 to both sides: b = (-13) + 9 = -4.
+3. Check: (-4) - 9 = -13, and 4 × (-13) = -52. ✓
 
 Answer: b = -4
 """
@@ -498,6 +607,16 @@ Solve 9a + 7 = 7a - 9. Give the value of a.
 
 Answer: a = -8
 """
+regular = """
+Solve 9a + 7 = 7a - 9. Give the value of a.
+
+1. Take 7a from both sides: 2a + 7 = -9.
+2. Now take 7 from both sides, to leave the a term alone: 2a = -9 - 7 = -16.
+3. Divide both sides by 2: a = -16 ÷ 2 = -8.
+4. Check both sides with a = -8. Left: 9 × (-8) + 7 = -65. Right: 7 × (-8) - 9 = -65. They are equal. ✓
+
+Answer: a = -8
+"""
 difficulty = 0.7
 generated = true
 
@@ -512,6 +631,15 @@ Solve 9c + 9 = 8c + 17. Give the value of c.
 
 Answer: c = 8
 """
+regular = """
+Solve 9c + 9 = 8c + 17. Give the value of c.
+
+1. Take 8c from both sides: c + 9 = 17.
+2. Now take 9 from both sides, to leave the c term alone: c = 17 - 9 = 8.
+3. Check both sides with c = 8. Left: 9 × 8 + 9 = 81. Right: 8 × 8 + 17 = 81. They are equal. ✓
+
+Answer: c = 8
+"""
 difficulty = 0.8
 generated = true
 
@@ -521,6 +649,16 @@ body = """
 Solve 6t + 13 = t + 23. Give the value of t.
 
 1. t is on both sides. We want it on one side only. t is the smaller t term, so take t away from both sides. 6t + 13 - t = t + 23 - t, which leaves 5t + 13 = 23.
+2. Now take 13 from both sides, to leave the t term alone: 5t = 23 - 13 = 10.
+3. Divide both sides by 5: t = 10 ÷ 5 = 2.
+4. Check both sides with t = 2. Left: 6 × 2 + 13 = 25. Right: 2 + 23 = 25. They are equal. ✓
+
+Answer: t = 2
+"""
+regular = """
+Solve 6t + 13 = t + 23. Give the value of t.
+
+1. Take t from both sides: 5t + 13 = 23.
 2. Now take 13 from both sides, to leave the t term alone: 5t = 23 - 13 = 10.
 3. Divide both sides by 5: t = 10 ÷ 5 = 2.
 4. Check both sides with t = 2. Left: 6 × 2 + 13 = 25. Right: 2 + 23 = 25. They are equal. ✓
@@ -747,6 +885,16 @@ The sum of 5 consecutive whole numbers is 260. What is the smallest of them?
 3. Add them: there are 5 n's and the plain numbers add to 10. So the sum is 5n + 10.
 4. The sum is 260, so 5n + 10 = 260. Take 10 from both sides: 5n = 250. Divide by 5: n = 50.
 5. Check: 50 + 51 + 52 + 53 + 54 = 260. ✓
+
+Answer: 50
+"""
+regular = """
+The sum of 5 consecutive whole numbers is 260. What is the smallest of them?
+
+1. Call the smallest number n. Then the numbers are n, n + 1, n + 2, n + 3, n + 4.
+2. Add them: there are 5 n's and the plain numbers add to 10. So the sum is 5n + 10.
+3. The sum is 260, so 5n + 10 = 260. Take 10 from both sides: 5n = 250. Divide by 5: n = 50.
+4. Check: 50 + 51 + 52 + 53 + 54 = 260. ✓
 
 Answer: 50
 """

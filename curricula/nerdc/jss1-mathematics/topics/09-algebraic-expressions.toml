@@ -89,6 +89,14 @@ A pen costs n naira. Which expression gives the cost of 5 pens, in naira?
 
 Answer: 5n
 """
+regular = """
+A pen costs n naira. Which expression gives the cost of 5 pens, in naira?
+
+1. 5 pens cost 5 lots of n.
+2. So the expression is 5n.
+
+Answer: 5n
+"""
 difficulty = 0.2
 generated = true
 
@@ -100,6 +108,14 @@ Which expression means '5 less than p'?
 1. Read the words slowly and turn each part into maths.
 2. '5 less than p' starts with p and takes 5 away.
 3. So the expression is p - 5.
+
+Answer: p - 5
+"""
+regular = """
+Which expression means '5 less than p'?
+
+1. '5 less than p' starts with p and takes 5 away.
+2. So the expression is p - 5.
 
 Answer: p - 5
 """
@@ -117,6 +133,14 @@ Which expression means 'm multiplied by 4'?
 
 Answer: 4m
 """
+regular = """
+Which expression means 'm multiplied by 4'?
+
+1. A number times a letter is written number first, with no × sign.
+2. So the expression is 4m.
+
+Answer: 4m
+"""
 difficulty = 0.4
 generated = true
 
@@ -128,6 +152,14 @@ Which expression means 'd shared equally among 5 people'?
 1. Read the words slowly and turn each part into maths.
 2. Sharing equally means dividing.
 3. So the expression is d/5.
+
+Answer: d/5
+"""
+regular = """
+Which expression means 'd shared equally among 5 people'?
+
+1. Sharing equally means dividing.
+2. So the expression is d/5.
 
 Answer: d/5
 """
@@ -145,6 +177,14 @@ Which expression means '6 times r, then add 11'?
 
 Answer: 6r + 11
 """
+regular = """
+Which expression means '6 times r, then add 11'?
+
+1. Multiply r by 6 first, then add 11.
+2. So the expression is 6r + 11.
+
+Answer: 6r + 11
+"""
 difficulty = 0.6
 generated = true
 
@@ -156,6 +196,14 @@ Which expression means '9 times the sum of n and 5'?
 1. Read the words slowly and turn each part into maths.
 2. Brackets show the sum is worked out first, then multiplied.
 3. So the expression is 9(n + 5).
+
+Answer: 9(n + 5)
+"""
+regular = """
+Which expression means '9 times the sum of n and 5'?
+
+1. Brackets show the sum is worked out first, then multiplied.
+2. So the expression is 9(n + 5).
 
 Answer: 9(n + 5)
 """
@@ -173,6 +221,14 @@ Which expression means '4 times the sum of x and 2'?
 
 Answer: 4(x + 2)
 """
+regular = """
+Which expression means '4 times the sum of x and 2'?
+
+1. Brackets show the sum is worked out first, then multiplied.
+2. So the expression is 4(x + 2).
+
+Answer: 4(x + 2)
+"""
 difficulty = 0.8
 generated = true
 
@@ -184,6 +240,14 @@ Which expression means 'the square of d, plus 4'?
 1. Read the words slowly and turn each part into maths.
 2. The square of d is d².
 3. So the expression is d² + 4.
+
+Answer: d² + 4
+"""
+regular = """
+Which expression means 'the square of d, plus 4'?
+
+1. The square of d is d².
+2. So the expression is d² + 4.
 
 Answer: d² + 4
 """
@@ -423,6 +487,15 @@ Find the value of 2a + 20 when a = -9.
 
 Answer: 2
 """
+regular = """
+Find the value of 2a + 20 when a = -9.
+
+1. Substitute a = -9: 2 × (-9) + 20.
+2. Multiply first: 2 × (-9) = -18.
+3. Then add: -18 + 20 = 2.
+
+Answer: 2
+"""
 difficulty = 0.5
 generated = true
 
@@ -433,6 +506,15 @@ Find the value of 8t + 13 when t = -1.
 
 1. Replace t with -1. Put the negative number in brackets so the signs do not get mixed up: 8 × (-1) + 13.
 2. Multiply first. A positive times a negative is negative: 8 × (-1) = -8.
+3. Then add: -8 + 13 = 5.
+
+Answer: 5
+"""
+regular = """
+Find the value of 8t + 13 when t = -1.
+
+1. Substitute t = -1: 8 × (-1) + 13.
+2. Multiply first: 8 × (-1) = -8.
 3. Then add: -8 + 13 = 5.
 
 Answer: 5
@@ -675,6 +757,15 @@ Simplify 9b + 7b - 8b.
 
 Answer: 8b
 """
+regular = """
+Simplify 9b + 7b - 8b.
+
+1. All the terms are like terms (they all have b).
+2. Work with the numbers in front and keep the letter: 9 + 7 - 8 = 8.
+3. So the answer is 8b.
+
+Answer: 8b
+"""
 difficulty = 0.2
 generated = true
 
@@ -684,6 +775,15 @@ body = """
 Simplify 7c + 12c - 2c.
 
 1. All the terms have the same letter, c, so they are like terms. Think of c as one mango: 7 mangoes + 12 mangoes - 2 mangoes.
+2. Work with the numbers in front and keep the letter: 7 + 12 - 2 = 17.
+3. So the answer is 17c.
+
+Answer: 17c
+"""
+regular = """
+Simplify 7c + 12c - 2c.
+
+1. All the terms are like terms (they all have c).
 2. Work with the numbers in front and keep the letter: 7 + 12 - 2 = 17.
 3. So the answer is 17c.
 
@@ -704,6 +804,15 @@ Simplify 2t + 4d + 8t - 9d.
 
 Answer: 10t - 5d
 """
+regular = """
+Simplify 2t + 4d + 8t - 9d.
+
+1. Collect the t terms: 2 + 8 = 10, giving 10t.
+2. Collect the d terms: 4 + (-9) = -5, giving -5d.
+3. t and d are different letters (like mangoes and oranges), so they cannot be joined. The answer is 10t - 5d.
+
+Answer: 10t - 5d
+"""
 difficulty = 0.4
 generated = true
 
@@ -716,6 +825,15 @@ Simplify 4d + 8k + 5d - k.
 2. Collect the d terms: 4 + 5 = 9, giving 9d.
 3. Collect the k terms: 8 + (-1) = 7, giving 7k.
 4. d and k are different letters (like mangoes and oranges), so they cannot be joined. The answer is 9d + 7k.
+
+Answer: 9d + 7k
+"""
+regular = """
+Simplify 4d + 8k + 5d - k.
+
+1. Collect the d terms: 4 + 5 = 9, giving 9d.
+2. Collect the k terms: 8 + (-1) = 7, giving 7k.
+3. d and k are different letters (like mangoes and oranges), so they cannot be joined. The answer is 9d + 7k.
 
 Answer: 9d + 7k
 """
@@ -734,6 +852,15 @@ Simplify 7n + 3m + 5n - 6m.
 
 Answer: 12n - 3m
 """
+regular = """
+Simplify 7n + 3m + 5n - 6m.
+
+1. Collect the n terms: 7 + 5 = 12, giving 12n.
+2. Collect the m terms: 3 + (-6) = -3, giving -3m.
+3. n and m are different letters (like mangoes and oranges), so they cannot be joined. The answer is 12n - 3m.
+
+Answer: 12n - 3m
+"""
 difficulty = 0.6
 generated = true
 
@@ -746,6 +873,15 @@ Simplify 10n - 5d + 8n + 3d.
 2. Collect the n terms: 10 + 8 = 18, giving 18n.
 3. Collect the d terms: -5 + 3 = -2, giving -2d.
 4. n and d are different letters (like mangoes and oranges), so they cannot be joined. The answer is 18n - 2d.
+
+Answer: 18n - 2d
+"""
+regular = """
+Simplify 10n - 5d + 8n + 3d.
+
+1. Collect the n terms: 10 + 8 = 18, giving 18n.
+2. Collect the d terms: -5 + 3 = -2, giving -2d.
+3. n and d are different letters (like mangoes and oranges), so they cannot be joined. The answer is 18n - 2d.
 
 Answer: 18n - 2d
 """
@@ -968,6 +1104,15 @@ Expand 8(4y + 7).
 
 Answer: 32y + 56
 """
+regular = """
+Expand 8(4y + 7).
+
+1. Multiply the first term by 8: 8 × 4y = 32y.
+2. Multiply the second term by 8, keeping its sign: 8 × 7 = 56.
+3. Put them together: 32y + 56.
+
+Answer: 32y + 56
+"""
 difficulty = 0.2
 generated = true
 
@@ -980,6 +1125,15 @@ Expand 2(6c + 9).
 2. Multiply the first term by 2: 2 × 6c = 12c.
 3. Multiply the second term by 2, keeping its sign: 2 × 9 = 18.
 4. Put them together: 12c + 18.
+
+Answer: 12c + 18
+"""
+regular = """
+Expand 2(6c + 9).
+
+1. Multiply the first term by 2: 2 × 6c = 12c.
+2. Multiply the second term by 2, keeping its sign: 2 × 9 = 18.
+3. Put them together: 12c + 18.
 
 Answer: 12c + 18
 """
@@ -998,6 +1152,15 @@ Expand 2(2k - 1).
 
 Answer: 4k - 2
 """
+regular = """
+Expand 2(2k - 1).
+
+1. Multiply the first term by 2: 2 × 2k = 4k.
+2. Multiply the second term by 2, keeping its sign: 2 × (-1) = -2.
+3. Put them together: 4k - 2.
+
+Answer: 4k - 2
+"""
 difficulty = 0.4
 generated = true
 
@@ -1007,6 +1170,16 @@ body = """
 Expand -7(6p + 9).
 
 1. Multiply every term inside by -7. Remember the sign rules: negative × positive = negative, and negative × negative = positive.
+2. First term: -7 × 6p = -42p.
+3. Second term: -7 × 9 = -63. A negative times a positive is negative.
+4. Put them together: -42p - 63.
+
+Answer: -42p - 63
+"""
+regular = """
+Expand -7(6p + 9).
+
+1. Multiply every term by -7, minding the signs.
 2. First term: -7 × 6p = -42p.
 3. Second term: -7 × 9 = -63. A negative times a positive is negative.
 4. Put them together: -42p - 63.
@@ -1029,6 +1202,16 @@ Simplify 6(5q - 2) + 4(3q + 8).
 
 Answer: 42q + 20
 """
+regular = """
+Simplify 6(5q - 2) + 4(3q + 8).
+
+1. First bracket: 6 × 5q = 30q and 6 × (-2) = -12, giving 30q - 12.
+2. Second bracket: the number in front is 4. 4 × 3q = 12q and 4 × 8 = 32, giving 12q + 32.
+3. Collect like terms. The q terms: 30 + 12 = 42. The numbers: -12 + 32 = 20.
+4. So the answer is 42q + 20.
+
+Answer: 42q + 20
+"""
 difficulty = 0.6
 generated = true
 
@@ -1042,6 +1225,16 @@ Simplify 5(3k - 3) + 2(4k - 9).
 3. Second bracket: the number in front is 2. 2 × 4k = 8k and 2 × (-9) = -18, giving 8k - 18.
 4. Collect like terms. The k terms: 15 + 8 = 23. The numbers: -15 + (-18) = -33.
 5. So the answer is 23k - 33.
+
+Answer: 23k - 33
+"""
+regular = """
+Simplify 5(3k - 3) + 2(4k - 9).
+
+1. First bracket: 5 × 3k = 15k and 5 × (-3) = -15, giving 15k - 15.
+2. Second bracket: the number in front is 2. 2 × 4k = 8k and 2 × (-9) = -18, giving 8k - 18.
+3. Collect like terms. The k terms: 15 + 8 = 23. The numbers: -15 + (-18) = -33.
+4. So the answer is 23k - 33.
 
 Answer: 23k - 33
 """
@@ -1061,6 +1254,16 @@ Simplify 4(3k + 1) - 5(4k + 3).
 
 Answer: -8k - 11
 """
+regular = """
+Simplify 4(3k + 1) - 5(4k + 3).
+
+1. First bracket: 4 × 3k = 12k and 4 × 1 = 4, giving 12k + 4.
+2. Second bracket: the number in front is -5 (the minus sign belongs to it). -5 × 4k = -20k and -5 × 3 = -15, giving -20k - 15.
+3. Collect like terms. The k terms: 12 + (-20) = -8. The numbers: 4 + (-15) = -11.
+4. So the answer is -8k - 11.
+
+Answer: -8k - 11
+"""
 difficulty = 0.8
 generated = true
 
@@ -1074,6 +1277,16 @@ Simplify 3(3x - 8) - 3(2x + 7).
 3. Second bracket: the number in front is -3 (the minus sign belongs to it). -3 × 2x = -6x and -3 × 7 = -21, giving -6x - 21.
 4. Collect like terms. The x terms: 9 + (-6) = 3. The numbers: -24 + (-21) = -45.
 5. So the answer is 3x - 45.
+
+Answer: 3x - 45
+"""
+regular = """
+Simplify 3(3x - 8) - 3(2x + 7).
+
+1. First bracket: 3 × 3x = 9x and 3 × (-8) = -24, giving 9x - 24.
+2. Second bracket: the number in front is -3 (the minus sign belongs to it). -3 × 2x = -6x and -3 × 7 = -21, giving -6x - 21.
+3. Collect like terms. The x terms: 9 + (-6) = 3. The numbers: -24 + (-21) = -45.
+4. So the answer is 3x - 45.
 
 Answer: 3x - 45
 """
@@ -1289,6 +1502,14 @@ Find the missing number: □ + 43 = 50.
 
 Answer: 7
 """
+regular = """
+Find the missing number: □ + 43 = 50.
+
+1. 50 - 43 = 7.
+2. Check: 7 + 43 = 50. ✓
+
+Answer: 7
+"""
 difficulty = 0.2
 generated = true
 
@@ -1300,6 +1521,14 @@ Find the missing number: □ + 47 = 61.
 1. Ask: what number, added to 47, makes 61?
 2. Taking away undoes adding. So take 47 away from 61: 61 - 47 = 14.
 3. Check: 14 + 47 = 61. ✓
+
+Answer: 14
+"""
+regular = """
+Find the missing number: □ + 47 = 61.
+
+1. 61 - 47 = 14.
+2. Check: 14 + 47 = 61. ✓
 
 Answer: 14
 """
@@ -1317,6 +1546,14 @@ Find the missing number: 36 ÷ □ = 12.
 
 Answer: 3
 """
+regular = """
+Find the missing number: 36 ÷ □ = 12.
+
+1. 36 ÷ 12 = 3.
+2. Check: 36 ÷ 3 = 12. ✓
+
+Answer: 3
+"""
 difficulty = 0.4
 generated = true
 
@@ -1326,6 +1563,16 @@ body = """
 Find the missing number: 5 × □ + 19 = 109.
 
 1. Two things happened to the box: it was multiplied by 5, then 19 was added. Undo them in reverse order.
+2. Undo the + 19 by taking away 19: 109 - 19 = 90. So 5 × □ = 90.
+3. Undo the × 5 by dividing: 90 ÷ 5 = 18.
+4. Check: 5 × 18 + 19 = 90 + 19 = 109. ✓
+
+Answer: 18
+"""
+regular = """
+Find the missing number: 5 × □ + 19 = 109.
+
+1. Undo the steps in reverse order.
 2. Undo the + 19 by taking away 19: 109 - 19 = 90. So 5 × □ = 90.
 3. Undo the × 5 by dividing: 90 ÷ 5 = 18.
 4. Check: 5 × 18 + 19 = 90 + 19 = 109. ✓
@@ -1347,6 +1594,16 @@ Find the missing number: 5 × □ + 20 = 130.
 
 Answer: 22
 """
+regular = """
+Find the missing number: 5 × □ + 20 = 130.
+
+1. Undo the steps in reverse order.
+2. Undo the + 20 by taking away 20: 130 - 20 = 110. So 5 × □ = 110.
+3. Undo the × 5 by dividing: 110 ÷ 5 = 22.
+4. Check: 5 × 22 + 20 = 110 + 20 = 130. ✓
+
+Answer: 22
+"""
 difficulty = 0.6
 generated = true
 
@@ -1356,6 +1613,16 @@ body = """
 Find the missing number: □ ÷ 3 - 6 = 14.
 
 1. Two things happened to the box: it was divided by 3, then 6 was taken away. Undo them in reverse order.
+2. Undo the - 6 by adding 6: 14 + 6 = 20. So □ ÷ 3 = 20.
+3. Undo the ÷ 3 by multiplying: 20 × 3 = 60.
+4. Check: 60 ÷ 3 = 20, and 20 - 6 = 14. ✓
+
+Answer: 60
+"""
+regular = """
+Find the missing number: □ ÷ 3 - 6 = 14.
+
+1. Undo the steps in reverse order.
 2. Undo the - 6 by adding 6: 14 + 6 = 20. So □ ÷ 3 = 20.
 3. Undo the ÷ 3 by multiplying: 20 × 3 = 60.
 4. Check: 60 ÷ 3 = 20, and 20 - 6 = 14. ✓
@@ -1377,6 +1644,16 @@ Find the missing number: □ ÷ 2 - 7 = 23.
 
 Answer: 60
 """
+regular = """
+Find the missing number: □ ÷ 2 - 7 = 23.
+
+1. Undo the steps in reverse order.
+2. Undo the - 7 by adding 7: 23 + 7 = 30. So □ ÷ 2 = 30.
+3. Undo the ÷ 2 by multiplying: 30 × 2 = 60.
+4. Check: 60 ÷ 2 = 30, and 30 - 7 = 23. ✓
+
+Answer: 60
+"""
 difficulty = 0.8
 generated = true
 
@@ -1386,6 +1663,16 @@ body = """
 Find the missing number: □ ÷ 2 - 2 = 5.
 
 1. Two things happened to the box: it was divided by 2, then 2 was taken away. Undo them in reverse order.
+2. Undo the - 2 by adding 2: 5 + 2 = 7. So □ ÷ 2 = 7.
+3. Undo the ÷ 2 by multiplying: 7 × 2 = 14.
+4. Check: 14 ÷ 2 = 7, and 7 - 2 = 5. ✓
+
+Answer: 14
+"""
+regular = """
+Find the missing number: □ ÷ 2 - 2 = 5.
+
+1. Undo the steps in reverse order.
 2. Undo the - 2 by adding 2: 5 + 2 = 7. So □ ÷ 2 = 7.
 3. Undo the ÷ 2 by multiplying: 7 × 2 = 14.
 4. Check: 14 ÷ 2 = 7, and 7 - 2 = 5. ✓
