@@ -16,26 +16,59 @@ prerequisites = ["sss3_distance_midpoint"]
 [[concepts.lessons]]
 title = "Size and direction"
 body = """
-A scalar has size only (mass, time, distance). A vector has size and direction
-(displacement, velocity, force). A vector can be drawn as a directed line
-segment, an arrow from A to B, written AB with an arrow over it, or a bold
-letter such as a.
+The words:
+- A scalar has size only. Examples: mass (5 kg), time (3 s), distance (10 km).
+- A vector has size AND direction. Examples: "10 km north", a velocity, a force.
 
-In the Cartesian plane, a vector is written as a column vector giving its x
-and y components. In this app a column vector is written (x; y):
+A vector is drawn as an arrow. The arrow from A to B is written AB with an arrow over it, or as a bold letter such as a.
+
+Column vectors: on a graph, a vector is written as how far it goes across (x) and how far up (y). In this app it is written (x; y).
+
     (3; 4) means 3 units right and 4 units up.
-Negative components mean left or down.
+    (-2; -5) means 2 units left and 5 units down.
 
-The vector from A(x₁, y₁) to B(x₂, y₂) is
-    AB = (x₂ - x₁; y₂ - y₁).
-The position vector of a point P(x, y) is OP = (x; y), from the origin O.
+The magnitude of a vector is its length. Use Pythagoras:
 
-Magnitude (length) of (x; y) = √(x² + y²). The magnitude of (3; 4) is 5.
+    magnitude of (x; y) = √(x² + y²)
+
+    (3; 4) has magnitude √(9 + 16) = √25 = 5.
+"""
+regular = """
+A scalar has size only; a vector has size and direction, drawn as an arrow AB or written in bold, a. In the plane it is a column vector, written here as (x; y): (3; 4) is 3 right and 4 up; negatives mean left or down. The magnitude of (x; y) is √(x² + y²), so (3; 4) has magnitude 5.
+"""
+
+[[concepts.lessons]]
+title = "Vectors between points"
+body = """
+The vector from A(x₁, y₁) to B(x₂, y₂) is "where you finish minus where you start":
+
+    AB = (x₂ - x₁; y₂ - y₁)
+
+Example: A(1, 2) to B(4, 6) is (4 - 1; 6 - 2) = (3; 4).
+
+The position vector of a point P(x, y) is the arrow from the origin O(0, 0) to P:
+
+    OP = (x; y)
+
+Going backwards: to find the end point B, start at A and add the vector.
+"""
+regular = """
+The vector from A(x₁, y₁) to B(x₂, y₂) is AB = (x₂ - x₁; y₂ - y₁). The position vector of P(x, y) is OP = (x; y).
 """
 
 [[concepts.examples]]
 title = "Vector between two points"
 body = """
+A is (1, 2) and B is (4, -2). Find AB and its magnitude.
+
+1. AB = finish minus start. x: 4 - 1 = 3. y: -2 - 2 = -4.
+2. So AB = (3; -4): 3 right and 4 down.
+3. Magnitude = √(3² + (-4)²) = √(9 + 16) = √25 = 5.
+4. Check: start at A(1, 2), go 3 right and 4 down: (4, -2) = B. ✓
+
+Answer: AB = (3; -4), magnitude 5.
+"""
+regular = """
 A is (1, 2) and B is (4, -2). Find AB and its magnitude.
 
 1. AB = (4 - 1; -2 - 2) = (3; -4).
@@ -48,6 +81,16 @@ title = "Finding an end point"
 body = """
 AB = (2; 5) and A is (1, 1). Find B.
 
+1. AB tells you how to get from A to B: 2 right and 5 up.
+2. Start at A(1, 1). Add 2 to x: 1 + 2 = 3. Add 5 to y: 1 + 5 = 6.
+3. So B = (3, 6).
+4. Check: B - A = (3 - 1; 6 - 1) = (2; 5). ✓
+
+Answer: B = (3, 6).
+"""
+regular = """
+AB = (2; 5) and A is (1, 1). Find B.
+
 B = (1 + 2, 1 + 5) = (3, 6).
 """
 difficulty = 0.15
@@ -55,6 +98,15 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Magnitude of a vector"
 body = """
+What is the magnitude of the vector (7; 24)?
+
+1. The magnitude is the length of the arrow. The two components make a right-angled triangle, so use Pythagoras.
+2. |(x; y)| = √(x² + y²).
+3. √(7² + 24²) = √625 = 25.
+
+Answer: 25
+"""
+regular = """
 What is the magnitude of the vector (7; 24)?
 
 1. |(x; y)| = √(x² + y²).
@@ -70,6 +122,15 @@ title = "Magnitude of a vector"
 body = """
 What is the magnitude of the vector (15; -8)?
 
+1. The magnitude is the length of the arrow. The two components make a right-angled triangle, so use Pythagoras.
+2. |(x; y)| = √(x² + y²).
+3. √(15² + (-8)²) = √289 = 17.
+
+Answer: 17
+"""
+regular = """
+What is the magnitude of the vector (15; -8)?
+
 1. |(x; y)| = √(x² + y²).
 2. √(15² + (-8)²) = √289 = 17.
 
@@ -81,6 +142,15 @@ generated = true
 [[concepts.examples]]
 title = "The vector between two points"
 body = """
+P is (5, -5) and Q is (1, -1). What is the vector PQ?
+
+1. The vector from P to Q is where you finish minus where you start.
+2. PQ = q - p: subtract the coordinates of P from those of Q.
+3. PQ = (1 - 5; -1 - (-5)) = (-4; 4).
+
+Answer: (-4; 4)
+"""
+regular = """
 P is (5, -5) and Q is (1, -1). What is the vector PQ?
 
 1. PQ = q - p: subtract the coordinates of P from those of Q.
@@ -96,6 +166,15 @@ title = "The vector between two points"
 body = """
 P is (2, -3) and Q is (5, 5). What is the vector PQ?
 
+1. The vector from P to Q is where you finish minus where you start.
+2. PQ = q - p: subtract the coordinates of P from those of Q.
+3. PQ = (5 - 2; 5 - (-3)) = (3; 8).
+
+Answer: (3; 8)
+"""
+regular = """
+P is (2, -3) and Q is (5, 5). What is the vector PQ?
+
 1. PQ = q - p: subtract the coordinates of P from those of Q.
 2. PQ = (5 - 2; 5 - (-3)) = (3; 8).
 
@@ -107,6 +186,15 @@ generated = true
 [[concepts.examples]]
 title = "Finding a point"
 body = """
+AB = (1; -11) and B is (-6, -3). What is A?
+
+1. AB tells you how to get from A to B. Go backwards from B to find A.
+2. AB = b - a, so a = b - AB.
+3. A = (-6 - 1, -3 - (-11)) = (-7, 8).
+
+Answer: (-7, 8)
+"""
+regular = """
 AB = (1; -11) and B is (-6, -3). What is A?
 
 1. AB = b - a, so a = b - AB.
@@ -122,6 +210,15 @@ title = "Finding a point"
 body = """
 AB = (11; -6) and A is (-4, 5). What is B?
 
+1. AB tells you how to get from A to B. Start at A and add AB to reach B.
+2. AB = b - a, so b = a + AB.
+3. B = (-4 + 11, 5 + (-6)) = (7, -1).
+
+Answer: (7, -1)
+"""
+regular = """
+AB = (11; -6) and A is (-4, 5). What is B?
+
 1. AB = b - a, so b = a + AB.
 2. B = (-4 + 11, 5 + (-6)) = (7, -1).
 
@@ -135,6 +232,15 @@ title = "Length from position vectors"
 body = """
 The position vectors of A and B are (-3; -2) and (9; -7). What is |AB|?
 
+1. Find the vector AB first (finish minus start), then its length with Pythagoras.
+2. AB = b - a = (9 - (-3); -7 - (-2)) = (12; -5).
+3. |AB| = √(12² + (-5)²) = √169 = 13.
+
+Answer: 13
+"""
+regular = """
+The position vectors of A and B are (-3; -2) and (9; -7). What is |AB|?
+
 1. AB = b - a = (9 - (-3); -7 - (-2)) = (12; -5).
 2. |AB| = √(12² + (-5)²) = √169 = 13.
 
@@ -146,6 +252,15 @@ generated = true
 [[concepts.examples]]
 title = "Length from position vectors"
 body = """
+The position vectors of A and B are (-2; 1) and (6; 7). What is |AB|?
+
+1. Find the vector AB first (finish minus start), then its length with Pythagoras.
+2. AB = b - a = (6 - (-2); 7 - 1) = (8; 6).
+3. |AB| = √(8² + 6²) = √100 = 10.
+
+Answer: 10
+"""
+regular = """
 The position vectors of A and B are (-2; 1) and (6; 7). What is |AB|?
 
 1. AB = b - a = (6 - (-2); 7 - 1) = (8; 6).
@@ -282,31 +397,62 @@ description = "Add and subtract vectors, multiply by a scalar, and recognise equ
 prerequisites = ["sss3_vectors_components"]
 
 [[concepts.lessons]]
-title = "Combining arrows"
+title = "Adding and subtracting vectors"
 body = """
-Adding vectors: add the components. On a diagram, place the arrows nose to
-tail; the sum goes from the start of the first to the end of the second.
-    (2; 3) + (-1; 4) = (1; 7).
-So AB + BC = AC (the triangle law).
+Adding: add the top numbers, and add the bottom numbers.
 
-Subtracting: subtract the components. -a has the same size as a but the
-opposite direction, and BA = -AB.
+    (2; 3) + (-1; 4) = (2 + (-1); 3 + 4) = (1; 7)
 
-Scalar multiplication: multiply each component.
-    3(2; -1) = (6; -3).
-ka is parallel to a, k times as long, in the same direction if k > 0 and the
-opposite direction if k < 0.
+On a diagram: put the arrows nose to tail (the second starts where the first ends). The sum goes from the start of the first to the end of the second. So:
 
-- Equal vectors have equal components (same size and direction).
+    AB + BC = AC   (the triangle law)
+
+Subtracting: take away the top numbers, and take away the bottom numbers.
+
+-a is the same length as a, but points the opposite way. So BA = -AB.
+
+From position vectors: if A and B have position vectors a and b, then
+
+    AB = b - a   (finish minus start)
+"""
+regular = """
+Add or subtract vectors component by component: (2; 3) + (-1; 4) = (1; 7). Nose to tail, AB + BC = AC (the triangle law). -a is the same size, opposite direction, so BA = -AB. With position vectors, AB = b - a.
+"""
+
+[[concepts.lessons]]
+title = "Multiplying by a number"
+body = """
+Scalar multiplication: multiply both numbers by the scalar (an ordinary number).
+
+    3(2; -1) = (6; -3)
+
+ka points along the same line as a and is k times as long.
+- If k is positive, it points the same way.
+- If k is negative, it points the opposite way.
+
+Facts:
+- Equal vectors have equal components: same size and same direction.
 - The zero vector is (0; 0).
-- Two vectors are parallel if one is a scalar multiple of the other.
-
-    AB = b - a, where a and b are the position vectors of A and B.
+- Two vectors are parallel if one is a number times the other.
+"""
+regular = """
+Scalar multiplication multiplies each component: 3(2; -1) = (6; -3). ka is parallel to a, k times as long, reversed if k < 0. Equal vectors have equal components; the zero vector is (0; 0); vectors are parallel if one is a scalar multiple of the other.
 """
 
 [[concepts.examples]]
 title = "A combination"
 body = """
+a = (2; 3) and b = (-1; 4). Find 2a - b and its magnitude.
+
+1. 2a: multiply both numbers by 2. 2a = (4; 6).
+2. 2a - b: take away top from top and bottom from bottom.
+   Top: 4 - (-1) = 4 + 1 = 5. Bottom: 6 - 4 = 2.
+3. So 2a - b = (5; 2).
+4. Magnitude = √(5² + 2²) = √(25 + 4) = √29.
+
+Answer: (5; 2), magnitude √29.
+"""
+regular = """
 a = (2; 3) and b = (-1; 4). Find 2a - b and its magnitude.
 
 1. 2a - b = (4 + 1; 6 - 4) = (5; 2).
@@ -319,6 +465,16 @@ title = "Parallel vectors"
 body = """
 (k; 6) is parallel to (2; 3). Find k.
 
+1. Parallel means one vector is a number times the other.
+2. Compare the bottoms: 6 = 2 × 3. So the number is 2.
+3. The tops must follow the same rule: k = 2 × 2 = 4.
+4. Check: 2 × (2; 3) = (4; 6). ✓
+
+Answer: k = 4.
+"""
+regular = """
+(k; 6) is parallel to (2; 3). Find k.
+
 (k; 6) = 2 × (2; 3) = (4; 6), so k = 4.
 """
 difficulty = 0.15
@@ -326,6 +482,15 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Adding vectors"
 body = """
+a = (-5; 2) and b = (-4; 1). What is a + b?
+
+1. Add the top numbers together, and add the bottom numbers together.
+2. Add the matching components.
+3. (-5 + (-4); 2 + 1) = (-9; 3).
+
+Answer: (-9; 3)
+"""
+regular = """
 a = (-5; 2) and b = (-4; 1). What is a + b?
 
 1. Add the matching components.
@@ -341,6 +506,15 @@ title = "Adding vectors"
 body = """
 a = (6; -6) and b = (-2; -1). What is a + b?
 
+1. Add the top numbers together, and add the bottom numbers together.
+2. Add the matching components.
+3. (6 + (-2); -6 + (-1)) = (4; -7).
+
+Answer: (4; -7)
+"""
+regular = """
+a = (6; -6) and b = (-2; -1). What is a + b?
+
 1. Add the matching components.
 2. (6 + (-2); -6 + (-1)) = (4; -7).
 
@@ -352,6 +526,15 @@ generated = true
 [[concepts.examples]]
 title = "Combining vectors"
 body = """
+p = (4; -6) and q = (5; 6). What is 2p - 2q?
+
+1. Multiply each vector by its number first, then add or take away.
+2. 2p = (8; -12) and -2q = (-10; -12).
+3. Add the components: (-2; -24).
+
+Answer: (-2; -24)
+"""
+regular = """
 p = (4; -6) and q = (5; 6). What is 2p - 2q?
 
 1. 2p = (8; -12) and -2q = (-10; -12).
@@ -367,6 +550,15 @@ title = "Combining vectors"
 body = """
 p = (-5; -3) and q = (6; 2). What is 4p - 2q?
 
+1. Multiply each vector by its number first, then add or take away.
+2. 4p = (-20; -12) and -2q = (-12; -4).
+3. Add the components: (-32; -16).
+
+Answer: (-32; -16)
+"""
+regular = """
+p = (-5; -3) and q = (6; 2). What is 4p - 2q?
+
 1. 4p = (-20; -12) and -2q = (-12; -4).
 2. Add the components: (-32; -16).
 
@@ -378,6 +570,15 @@ generated = true
 [[concepts.examples]]
 title = "Parallel vectors"
 body = """
+(t; 12) is parallel to (1; 4). What is t?
+
+1. Parallel vectors point along the same line, so one is a number times the other.
+2. Parallel vectors are multiples: (t; 12) = k(1; 4).
+3. k = 12 ÷ 4 = 3, so t = 3 × 1 = 3.
+
+Answer: 3
+"""
+regular = """
 (t; 12) is parallel to (1; 4). What is t?
 
 1. Parallel vectors are multiples: (t; 12) = k(1; 4).
@@ -393,6 +594,15 @@ title = "Parallel vectors"
 body = """
 (6; t) is parallel to (-3; 6). What is t?
 
+1. Parallel vectors point along the same line, so one is a number times the other.
+2. Parallel vectors are multiples: (6; t) = k(-3; 6).
+3. k = 6 ÷ (-3) = -2, so t = -2 × 6 = -12.
+
+Answer: -12
+"""
+regular = """
+(6; t) is parallel to (-3; 6). What is t?
+
 1. Parallel vectors are multiples: (6; t) = k(-3; 6).
 2. k = 6 ÷ (-3) = -2, so t = -2 × 6 = -12.
 
@@ -406,6 +616,15 @@ title = "Magnitude of a combination"
 body = """
 a = (-5; 4) and b = (3; -21). What is |3a + b|?
 
+1. Work out the combined vector first, then its length with Pythagoras.
+2. 3a + b = (-15; 12) + (3; -21) = (-12; -9).
+3. |(-12; -9)| = √((-12)² + (-9)²) = √225 = 15.
+
+Answer: 15
+"""
+regular = """
+a = (-5; 4) and b = (3; -21). What is |3a + b|?
+
 1. 3a + b = (-15; 12) + (3; -21) = (-12; -9).
 2. |(-12; -9)| = √((-12)² + (-9)²) = √225 = 15.
 
@@ -417,6 +636,15 @@ generated = true
 [[concepts.examples]]
 title = "Magnitude of a combination"
 body = """
+a = (5; 1) and b = (-19; 0). What is |3a + b|?
+
+1. Work out the combined vector first, then its length with Pythagoras.
+2. 3a + b = (15; 3) + (-19; 0) = (-4; 3).
+3. |(-4; 3)| = √((-4)² + 3²) = √25 = 5.
+
+Answer: 5
+"""
+regular = """
 a = (5; 1) and b = (-19; 0). What is |3a + b|?
 
 1. 3a + b = (15; 3) + (-19; 0) = (-4; 3).
@@ -552,27 +780,56 @@ description = "Reflect points and shapes in the axes, in y = x and y = -x, and i
 prerequisites = ["jss2_cartesian_plane", "sss1_loci"]
 
 [[concepts.lessons]]
-title = "A mirror line"
+title = "What a reflection does"
 body = """
-A reflection flips a shape over a mirror line. Each point and its image are the
-same distance from the mirror line, on opposite sides, and the line joining
-them is perpendicular to the mirror. The image is the same size and shape but
-reversed (left and right swap).
+A reflection flips a shape over a mirror line, like your face in a mirror.
 
-Rules for a point (x, y):
-- in the x-axis (y = 0): (x, -y)
-- in the y-axis (x = 0): (-x, y)
-- in the line y = x: (y, x)
-- in the line y = -x: (-y, -x)
-- in the vertical line x = a: (2a - x, y)
-- in the horizontal line y = b: (x, 2b - y)
+- A point and its image are the same distance from the mirror line, on opposite sides.
+- The line joining a point to its image crosses the mirror at a right angle.
+- The image is the same size and shape, but it is reversed (left and right swap).
+- Points ON the mirror line do not move. They are called invariant.
+"""
+regular = """
+A reflection flips a shape over a mirror line. Each point and its image are equidistant from the mirror, on opposite sides, joined by a perpendicular line. The image is congruent but reversed; points on the mirror line are invariant.
+"""
 
-Points on the mirror line do not move (they are invariant).
+[[concepts.lessons]]
+title = "Rules for reflecting a point"
+body = """
+For a point (x, y):
+
+    in the x-axis (y = 0):          (x, -y)       the y changes sign
+    in the y-axis (x = 0):          (-x, y)       the x changes sign
+    in the line y = x:              (y, x)        swap them
+    in the line y = -x:             (-y, -x)      swap them and change both signs
+    in the upright line x = a:      (2a - x, y)
+    in the flat line y = b:         (x, 2b - y)
+
+Why 2a - x? If the point is d units right of the line x = a, the image is d units left of it. That works out to 2a - x.
+
+If you forget a rule, draw a quick sketch and count squares.
+"""
+regular = """
+Reflecting (x, y):
+- in the x-axis: (x, -y); in the y-axis: (-x, y)
+- in y = x: (y, x); in y = -x: (-y, -x)
+- in x = a: (2a - x, y); in y = b: (x, 2b - y)
 """
 
 [[concepts.examples]]
 title = "In y = x"
 body = """
+Triangle ABC has A(1, 2), B(4, 2), C(1, 5). Reflect it in y = x.
+
+1. Reflecting in y = x swaps the two coordinates: (x, y) -> (y, x).
+2. A(1, 2) -> A'(2, 1).
+3. B(4, 2) -> B'(2, 4).
+4. C(1, 5) -> C'(5, 1).
+5. Check: AB is 3 long (from x = 1 to x = 4), and A'B' is 3 long (from y = 1 to y = 4). Same size. ✓
+
+Answer: A'(2, 1), B'(2, 4), C'(5, 1).
+"""
+regular = """
 Triangle ABC has A(1, 2), B(4, 2), C(1, 5). Reflect it in y = x.
 
 Swap the coordinates: A'(2, 1), B'(2, 4), C'(5, 1).
@@ -584,6 +841,17 @@ title = "In x = 2"
 body = """
 Reflect P(5, 1) in the line x = 2.
 
+1. x = 2 is an upright line. Only the x-coordinate changes; y stays 1.
+2. P is at x = 5, which is 5 - 2 = 3 units to the right of the line.
+3. The image is 3 units to the LEFT of the line: 2 - 3 = -1.
+4. Using the rule: 2a - x = 2 × 2 - 5 = -1. ✓
+5. So P' = (-1, 1).
+
+Answer: P'(-1, 1).
+"""
+regular = """
+Reflect P(5, 1) in the line x = 2.
+
 P is 3 units right of x = 2, so P' is 3 units left: (2 × 2 - 5, 1) = (-1, 1).
 """
 difficulty = 0.15
@@ -591,6 +859,15 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Reflection"
 body = """
+What is the image of (-9, 8) after reflection in the x-axis?
+
+1. A reflection flips the point over the mirror line. Use the rule for that line.
+2. Reflection in the x-axis: (x, y) → (x, -y).
+3. (-9, 8) → (-9, -8).
+
+Answer: (-9, -8)
+"""
+regular = """
 What is the image of (-9, 8) after reflection in the x-axis?
 
 1. Reflection in the x-axis: (x, y) → (x, -y).
@@ -606,6 +883,15 @@ title = "Reflection"
 body = """
 What is the image of (7, 6) after reflection in the y-axis?
 
+1. A reflection flips the point over the mirror line. Use the rule for that line.
+2. Reflection in the y-axis: (x, y) → (-x, y).
+3. (7, 6) → (-7, 6).
+
+Answer: (-7, 6)
+"""
+regular = """
+What is the image of (7, 6) after reflection in the y-axis?
+
 1. Reflection in the y-axis: (x, y) → (-x, y).
 2. (7, 6) → (-7, 6).
 
@@ -617,6 +903,15 @@ generated = true
 [[concepts.examples]]
 title = "Reflection"
 body = """
+What is the image of (-6, 2) after reflection in the line y = x?
+
+1. A reflection flips the point over the mirror line. Use the rule for that line.
+2. Reflection in the line y = x: (x, y) → (y, x).
+3. (-6, 2) → (2, -6).
+
+Answer: (2, -6)
+"""
+regular = """
 What is the image of (-6, 2) after reflection in the line y = x?
 
 1. Reflection in the line y = x: (x, y) → (y, x).
@@ -632,6 +927,15 @@ title = "Reflection"
 body = """
 What is the image of (-2, 9) after reflection in the line y = -x?
 
+1. A reflection flips the point over the mirror line. Use the rule for that line.
+2. Reflection in the line y = -x: (x, y) → (-y, -x).
+3. (-2, 9) → (-9, 2).
+
+Answer: (-9, 2)
+"""
+regular = """
+What is the image of (-2, 9) after reflection in the line y = -x?
+
 1. Reflection in the line y = -x: (x, y) → (-y, -x).
 2. (-2, 9) → (-9, 2).
 
@@ -643,6 +947,15 @@ generated = true
 [[concepts.examples]]
 title = "Reflection in y = k"
 body = """
+What is the image of (-9, -2) after reflection in the line y = 1?
+
+1. The image is the same distance from the mirror line, on the other side.
+2. The point is 3 units below y = 1; the image is the same distance on the other side.
+3. y-coordinate = 2 × 1 - (-2) = 4, so the image is (-9, 4).
+
+Answer: (-9, 4)
+"""
+regular = """
 What is the image of (-9, -2) after reflection in the line y = 1?
 
 1. The point is 3 units below y = 1; the image is the same distance on the other side.
@@ -658,6 +971,15 @@ title = "Reflection in x = k"
 body = """
 What is the image of (1, -5) after reflection in the line x = 4?
 
+1. The image is the same distance from the mirror line, on the other side.
+2. The point is 3 units left of x = 4; the image is the same distance on the other side.
+3. x-coordinate = 2 × 4 - 1 = 7, so the image is (7, -5).
+
+Answer: (7, -5)
+"""
+regular = """
+What is the image of (1, -5) after reflection in the line x = 4?
+
 1. The point is 3 units left of x = 4; the image is the same distance on the other side.
 2. x-coordinate = 2 × 4 - 1 = 7, so the image is (7, -5).
 
@@ -671,6 +993,15 @@ title = "Two reflections"
 body = """
 (-6, -2) is reflected in the x-axis, and the image is then reflected in the line y = -x. What is the final image?
 
+1. Do the first reflection, then reflect that image in the second line.
+2. Reflection in the x-axis: (-6, -2) → (-6, 2).
+3. Reflection in the line y = -x: (-6, 2) → (-2, 6).
+
+Answer: (-2, 6)
+"""
+regular = """
+(-6, -2) is reflected in the x-axis, and the image is then reflected in the line y = -x. What is the final image?
+
 1. Reflection in the x-axis: (-6, -2) → (-6, 2).
 2. Reflection in the line y = -x: (-6, 2) → (-2, 6).
 
@@ -682,6 +1013,15 @@ generated = true
 [[concepts.examples]]
 title = "Two reflections"
 body = """
+(-3, -2) is reflected in the y-axis, and the image is then reflected in the x-axis. What is the final image?
+
+1. Do the first reflection, then reflect that image in the second line.
+2. Reflection in the y-axis: (-3, -2) → (3, -2).
+3. Reflection in the x-axis: (3, -2) → (3, 2).
+
+Answer: (3, 2)
+"""
+regular = """
 (-3, -2) is reflected in the y-axis, and the image is then reflected in the x-axis. What is the final image?
 
 1. Reflection in the y-axis: (-3, -2) → (3, -2).
@@ -825,27 +1165,58 @@ description = "Rotate points and shapes about the origin through 90°, 180° and
 prerequisites = ["sss3_reflection", "sss1_trig_0_to_360"]
 
 [[concepts.lessons]]
-title = "Turning about a centre"
+title = "What a rotation does"
 body = """
-A rotation turns a shape about a fixed point (the centre of rotation) through
-a given angle, anticlockwise (positive) or clockwise (negative). The image is
-the same size and shape and is not reversed. Every point stays the same
-distance from the centre.
+A rotation turns a shape about a fixed point, the centre of rotation.
 
-Rules for rotating (x, y) about the origin:
-- 90° anticlockwise (or 270° clockwise): (-y, x)
-- 180° (either way): (-x, -y)
-- 90° clockwise (or 270° anticlockwise): (y, -x)
+- Anticlockwise turns are positive. Clockwise turns are negative.
+- Every point stays the same distance from the centre.
+- The image is the same size and shape, and it is NOT reversed.
 
-To describe a rotation fully, give the centre, the angle and the direction.
+To describe a rotation fully, give all three:
+1. the centre,
+2. the angle,
+3. the direction (clockwise or anticlockwise).
+"""
+regular = """
+A rotation turns a shape about a centre through an angle, anticlockwise (positive) or clockwise (negative). The image is congruent and not reversed. To describe one fully, give the centre, angle and direction.
+"""
 
-A quick check: rotate the point (1, 0). Through 90° anticlockwise it goes to
-(0, 1), which matches (-y, x).
+[[concepts.lessons]]
+title = "Rules for rotating about the origin"
+body = """
+For a point (x, y), rotating about the origin O(0, 0):
+
+    90° anticlockwise (same as 270° clockwise):   (-y, x)
+    180° (either way):                            (-x, -y)
+    90° clockwise (same as 270° anticlockwise):   (y, -x)
+
+Quick check you remembered the rule: rotate the point (1, 0).
+- 90° anticlockwise moves it from "east" to "north", which is (0, 1).
+- The rule (-y, x) gives (-0, 1) = (0, 1). ✓
+"""
+regular = """
+About the origin:
+- 90° anticlockwise: (-y, x)
+- 180°: (-x, -y)
+- 90° clockwise: (y, -x)
+
+Check with (1, 0): 90° anticlockwise gives (0, 1).
 """
 
 [[concepts.examples]]
 title = "90° anticlockwise"
 body = """
+Rotate A(3, 1) through 90° anticlockwise about the origin.
+
+1. The rule for 90° anticlockwise is (x, y) -> (-y, x).
+2. Here x = 3 and y = 1.
+3. -y = -1, and x = 3. So A' = (-1, 3).
+4. Check the distance from O: √(3² + 1²) = √10 and √((-1)² + 3²) = √10. The same. ✓
+
+Answer: A'(-1, 3).
+"""
+regular = """
 Rotate A(3, 1) through 90° anticlockwise about the origin.
 
 (-y, x) = (-1, 3).
@@ -857,6 +1228,17 @@ title = "Half turn"
 body = """
 Rotate triangle P(1, 2), Q(3, 2), R(3, 5) through 180° about the origin.
 
+1. A half turn (180°) changes the sign of both coordinates: (x, y) -> (-x, -y).
+2. P(1, 2) -> P'(-1, -2).
+3. Q(3, 2) -> Q'(-3, -2).
+4. R(3, 5) -> R'(-3, -5).
+5. Check: PQ is 2 long, and P'Q' is 2 long. ✓
+
+Answer: P'(-1, -2), Q'(-3, -2), R'(-3, -5).
+"""
+regular = """
+Rotate triangle P(1, 2), Q(3, 2), R(3, 5) through 180° about the origin.
+
 P'(-1, -2), Q'(-3, -2), R'(-3, -5).
 """
 difficulty = 0.15
@@ -864,6 +1246,15 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Rotation about the origin"
 body = """
+What is the image of (5, 7) after a rotation of 180° about the origin?
+
+1. A rotation turns the point about the origin. Use the rule for that angle and direction.
+2. Rotation of 180° about O: (x, y) → (-x, -y).
+3. (5, 7) → (-5, -7).
+
+Answer: (-5, -7)
+"""
+regular = """
 What is the image of (5, 7) after a rotation of 180° about the origin?
 
 1. Rotation of 180° about O: (x, y) → (-x, -y).
@@ -879,6 +1270,15 @@ title = "Rotation about the origin"
 body = """
 What is the image of (4, -9) after a rotation of 180° about the origin?
 
+1. A rotation turns the point about the origin. Use the rule for that angle and direction.
+2. Rotation of 180° about O: (x, y) → (-x, -y).
+3. (4, -9) → (-4, 9).
+
+Answer: (-4, 9)
+"""
+regular = """
+What is the image of (4, -9) after a rotation of 180° about the origin?
+
 1. Rotation of 180° about O: (x, y) → (-x, -y).
 2. (4, -9) → (-4, 9).
 
@@ -890,6 +1290,15 @@ generated = true
 [[concepts.examples]]
 title = "Rotation about the origin"
 body = """
+What is the image of (2, -8) after a rotation of 90° anticlockwise about the origin?
+
+1. A rotation turns the point about the origin. Use the rule for that angle and direction.
+2. Rotation of 90° anticlockwise about O: (x, y) → (-y, x).
+3. (2, -8) → (8, 2).
+
+Answer: (8, 2)
+"""
+regular = """
 What is the image of (2, -8) after a rotation of 90° anticlockwise about the origin?
 
 1. Rotation of 90° anticlockwise about O: (x, y) → (-y, x).
@@ -905,6 +1314,15 @@ title = "Rotation about the origin"
 body = """
 What is the image of (-1, 2) after a rotation of 90° anticlockwise about the origin?
 
+1. A rotation turns the point about the origin. Use the rule for that angle and direction.
+2. Rotation of 90° anticlockwise about O: (x, y) → (-y, x).
+3. (-1, 2) → (-2, -1).
+
+Answer: (-2, -1)
+"""
+regular = """
+What is the image of (-1, 2) after a rotation of 90° anticlockwise about the origin?
+
 1. Rotation of 90° anticlockwise about O: (x, y) → (-y, x).
 2. (-1, 2) → (-2, -1).
 
@@ -916,6 +1334,15 @@ generated = true
 [[concepts.examples]]
 title = "Rotation about the origin"
 body = """
+What is the image of (9, 6) after a rotation of 90° clockwise about the origin?
+
+1. A rotation turns the point about the origin. Use the rule for that angle and direction.
+2. Rotation of 90° clockwise about O: (x, y) → (y, -x).
+3. (9, 6) → (6, -9).
+
+Answer: (6, -9)
+"""
+regular = """
 What is the image of (9, 6) after a rotation of 90° clockwise about the origin?
 
 1. Rotation of 90° clockwise about O: (x, y) → (y, -x).
@@ -931,6 +1358,15 @@ title = "Rotation about the origin"
 body = """
 What is the image of (4, 7) after a rotation of 90° clockwise about the origin?
 
+1. A rotation turns the point about the origin. Use the rule for that angle and direction.
+2. Rotation of 90° clockwise about O: (x, y) → (y, -x).
+3. (4, 7) → (7, -4).
+
+Answer: (7, -4)
+"""
+regular = """
+What is the image of (4, 7) after a rotation of 90° clockwise about the origin?
+
 1. Rotation of 90° clockwise about O: (x, y) → (y, -x).
 2. (4, 7) → (7, -4).
 
@@ -944,6 +1380,15 @@ title = "Rotation about a point"
 body = """
 What is the image of (6, -9) after a rotation of 90° anticlockwise about the point (-1, -3)?
 
+1. Rotating about a point that is not the origin: move everything so the centre is at the origin, rotate, then move back.
+2. Move the centre to the origin: (6, -9) - (-1, -3) = (7, -6).
+3. Rotate: (7, -6) → (6, 7). Move back: + (-1, -3) gives (5, 4).
+
+Answer: (5, 4)
+"""
+regular = """
+What is the image of (6, -9) after a rotation of 90° anticlockwise about the point (-1, -3)?
+
 1. Move the centre to the origin: (6, -9) - (-1, -3) = (7, -6).
 2. Rotate: (7, -6) → (6, 7). Move back: + (-1, -3) gives (5, 4).
 
@@ -955,6 +1400,15 @@ generated = true
 [[concepts.examples]]
 title = "Rotation about a point"
 body = """
+What is the image of (-6, -5) after a rotation of 180° about the point (-3, 3)?
+
+1. Rotating about a point that is not the origin: move everything so the centre is at the origin, rotate, then move back.
+2. Move the centre to the origin: (-6, -5) - (-3, 3) = (-3, -8).
+3. Rotate: (-3, -8) → (3, 8). Move back: + (-3, 3) gives (0, 11).
+
+Answer: (0, 11)
+"""
+regular = """
 What is the image of (-6, -5) after a rotation of 180° about the point (-3, 3)?
 
 1. Move the centre to the origin: (-6, -5) - (-3, 3) = (-3, -8).
@@ -1099,24 +1553,47 @@ prerequisites = ["sss3_vector_operations", "sss3_rotation"]
 [[concepts.lessons]]
 title = "Sliding without turning"
 body = """
-A translation slides every point of a shape the same distance in the same
-direction. It is described by a column vector (a; b): a units across and b
-units up.
+A translation slides every point of a shape the same distance in the same direction. Nothing turns or flips.
+
+It is described by a column vector (a; b): a units across (right if positive) and b units up (up if positive).
 
     (x, y) translated by (a; b) gives (x + a, y + b).
 
-The image is the same size, shape and way round: nothing is turned or flipped.
+The image is the same size, same shape and the same way round.
 
-To find the vector of a translation, subtract: the image minus the object.
+To find the vector of a translation: image minus object.
+    (2, 3) moves to (6, 2): the vector is (6 - 2; 2 - 3) = (4; -1).
+"""
+regular = """
+A translation slides every point the same distance in the same direction, described by a column vector (a; b): (x, y) goes to (x + a, y + b). The image is congruent and the same way round. Find the vector by subtracting: image minus object.
+"""
 
-Combined transformations: do them in the order given. A translation followed
-by a reflection usually gives a different result from the reflection followed
-by the translation.
+[[concepts.lessons]]
+title = "One transformation after another"
+body = """
+Combined transformations: do them in the order given. Use the image from the first one as the starting point for the second.
+
+The order matters. A translation and then a reflection usually ends in a different place from the reflection and then the translation.
+
+Tip: write down the coordinates after each step, so you can check your work.
+"""
+regular = """
+For combined transformations, apply them in the order given: a translation then a reflection usually differs from the reflection then the translation.
 """
 
 [[concepts.examples]]
 title = "Translating a point"
 body = """
+Translate (2, 3) by (4; -1).
+
+1. The vector (4; -1) means 4 right and 1 down.
+2. x: 2 + 4 = 6.
+3. y: 3 + (-1) = 2.
+4. Check: image minus object = (6 - 2; 2 - 3) = (4; -1). ✓
+
+Answer: (6, 2).
+"""
+regular = """
 Translate (2, 3) by (4; -1).
 
 (2 + 4, 3 - 1) = (6, 2).
@@ -1128,6 +1605,15 @@ title = "One after another"
 body = """
 Translate P(1, 2) by (2; 0), then reflect the image in the x-axis.
 
+1. First the translation: 2 right, 0 up. (1 + 2, 2 + 0) = (3, 2).
+2. Then reflect (3, 2) in the x-axis: the y changes sign. (3, -2).
+3. Check the other order: reflect first gives (1, -2), then translate gives (3, -2). Here both orders happen to agree, because sliding sideways does not change the distance from the x-axis.
+
+Answer: (3, -2).
+"""
+regular = """
+Translate P(1, 2) by (2; 0), then reflect the image in the x-axis.
+
 1. Translation: (3, 2).
 2. Reflection in the x-axis: (3, -2).
 """
@@ -1136,6 +1622,15 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Translation"
 body = """
+What is the image of (-3, 2) after a translation by (4; -4)?
+
+1. A translation slides the point. Add the vector to the coordinates.
+2. Add the translation vector to the point.
+3. (-3 + 4, 2 + (-4)) = (1, -2).
+
+Answer: (1, -2)
+"""
+regular = """
 What is the image of (-3, 2) after a translation by (4; -4)?
 
 1. Add the translation vector to the point.
@@ -1151,6 +1646,15 @@ title = "Translation"
 body = """
 What is the image of (1, -8) after a translation by (-6; 3)?
 
+1. A translation slides the point. Add the vector to the coordinates.
+2. Add the translation vector to the point.
+3. (1 + (-6), -8 + 3) = (-5, -5).
+
+Answer: (-5, -5)
+"""
+regular = """
+What is the image of (1, -8) after a translation by (-6; 3)?
+
 1. Add the translation vector to the point.
 2. (1 + (-6), -8 + 3) = (-5, -5).
 
@@ -1162,6 +1666,15 @@ generated = true
 [[concepts.examples]]
 title = "Finding the translation vector"
 body = """
+A translation maps (7, 8) to (3, 6). What is the translation vector?
+
+1. The vector is how far the point moved: image minus object.
+2. Vector = image - object.
+3. (3 - 7; 6 - 8) = (-4; -2).
+
+Answer: (-4; -2)
+"""
+regular = """
 A translation maps (7, 8) to (3, 6). What is the translation vector?
 
 1. Vector = image - object.
@@ -1177,6 +1690,15 @@ title = "Finding the translation vector"
 body = """
 A translation maps (-7, -8) to (-10, -1). What is the translation vector?
 
+1. The vector is how far the point moved: image minus object.
+2. Vector = image - object.
+3. (-10 - (-7); -1 - (-8)) = (-3; 7).
+
+Answer: (-3; 7)
+"""
+regular = """
+A translation maps (-7, -8) to (-10, -1). What is the translation vector?
+
 1. Vector = image - object.
 2. (-10 - (-7); -1 - (-8)) = (-3; 7).
 
@@ -1188,6 +1710,15 @@ generated = true
 [[concepts.examples]]
 title = "Finding the object"
 body = """
+A translation by (-7; 5) maps P to (-15, -4). What are the coordinates of P?
+
+1. The object is where the point started. Undo the slide.
+2. Work backwards: subtract the translation vector from the image.
+3. (-15 - (-7), -4 - 5) = (-8, -9).
+
+Answer: (-8, -9)
+"""
+regular = """
 A translation by (-7; 5) maps P to (-15, -4). What are the coordinates of P?
 
 1. Work backwards: subtract the translation vector from the image.
@@ -1203,6 +1734,15 @@ title = "Finding the object"
 body = """
 A translation by (6; 7) maps P to (3, 3). What are the coordinates of P?
 
+1. The object is where the point started. Undo the slide.
+2. Work backwards: subtract the translation vector from the image.
+3. (3 - 6, 3 - 7) = (-3, -4).
+
+Answer: (-3, -4)
+"""
+regular = """
+A translation by (6; 7) maps P to (3, 3). What are the coordinates of P?
+
 1. Work backwards: subtract the translation vector from the image.
 2. (3 - 6, 3 - 7) = (-3, -4).
 
@@ -1216,6 +1756,15 @@ title = "Reflection then translation"
 body = """
 (-4, 3) is reflected in the line y = x, and the image is then translated by (4; 6). What is the final image?
 
+1. Do the transformations in the order given. Use each image as the start of the next step.
+2. Reflection in the line y = x: (-4, 3) → (3, -4).
+3. Translation: (3 + 4, -4 + 6) = (7, 2).
+
+Answer: (7, 2)
+"""
+regular = """
+(-4, 3) is reflected in the line y = x, and the image is then translated by (4; 6). What is the final image?
+
 1. Reflection in the line y = x: (-4, 3) → (3, -4).
 2. Translation: (3 + 4, -4 + 6) = (7, 2).
 
@@ -1227,6 +1776,15 @@ generated = true
 [[concepts.examples]]
 title = "Reflection then translation"
 body = """
+(5, -2) is reflected in the x-axis, and the image is then translated by (-4; 1). What is the final image?
+
+1. Do the transformations in the order given. Use each image as the start of the next step.
+2. Reflection in the x-axis: (5, -2) → (5, 2).
+3. Translation: (5 + (-4), 2 + 1) = (1, 3).
+
+Answer: (1, 3)
+"""
+regular = """
 (5, -2) is reflected in the x-axis, and the image is then translated by (-4; 1). What is the final image?
 
 1. Reflection in the x-axis: (5, -2) → (5, 2).

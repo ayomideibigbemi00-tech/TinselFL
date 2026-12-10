@@ -16,26 +16,58 @@ prerequisites = ["jss1_substitution", "jss1_two_step_equations"]
 [[concepts.lessons]]
 title = "A new rule for combining two numbers"
 body = """
-A binary operation combines two elements of a set to give one result. Addition
-and multiplication are binary operations. We can define new ones with a symbol
-such as *, ∘ or Δ.
+A binary operation takes TWO numbers and gives ONE answer. "Binary" means two. Adding and multiplying are binary operations: 3 + 4 gives 7.
 
-    a * b = 2a + b      means: twice the first, plus the second.
-    3 * 4 = 2(3) + 4 = 10, but 4 * 3 = 2(4) + 3 = 11.
+We can make up new ones, using a symbol such as *, ∘ or Δ, and a rule:
 
-The order matters unless the operation is commutative, so always substitute
-the first number for a and the second for b.
+    a * b = 2a + b    means: twice the first number, plus the second.
 
-Operations can also be given by a table: find the row for the first element
-and the column for the second; the answer is where they meet.
+Method:
+1. Put the FIRST number in place of a.
+2. Put the SECOND number in place of b.
+3. Work it out.
 
-With brackets, work out the inside first: (1 * 2) * 3 means find 1 * 2, then
-combine the result with 3.
+    3 * 4 = 2(3) + 4 = 10
+    4 * 3 = 2(4) + 3 = 11
+
+The order matters! 3 * 4 and 4 * 3 are different here.
+"""
+regular = """
+A binary operation combines two elements of a set to give one result. With a * b = 2a + b, 3 * 4 = 2(3) + 4 = 10 but 4 * 3 = 11, so always substitute the first number for a and the second for b.
+"""
+
+[[concepts.lessons]]
+title = "Tables and brackets"
+body = """
+Tables: some operations are given as a table instead of a rule.
+1. Find the row for the FIRST number (down the left side).
+2. Find the column for the SECOND number (along the top).
+3. The answer is where they meet.
+
+Brackets: work out the inside first.
+(1 * 2) * 3 means:
+1. Work out 1 * 2.
+2. Combine that answer with 3.
+
+Equations: put the letter in the rule, then solve as usual. If a * b = 3a + b and x * 2 = 11, then 3x + 2 = 11.
+"""
+regular = """
+For an operation given by a table, take the row of the first element and the column of the second. With brackets, work out the inside first: (1 * 2) * 3 means find 1 * 2, then combine the result with 3.
 """
 
 [[concepts.examples]]
 title = "Evaluating"
 body = """
+a ∘ b = a² - b. Find (-2) ∘ 3.
+
+1. The first number, -2, goes in place of a. The second number, 3, goes in place of b.
+2. (-2) ∘ 3 = (-2)² - 3.
+3. (-2)² = (-2) × (-2) = 4. (Minus times minus is plus.)
+4. 4 - 3 = 1.
+
+Answer: 1.
+"""
+regular = """
 a ∘ b = a² - b. Find (-2) ∘ 3.
 
 (-2)² - 3 = 4 - 3 = 1.
@@ -47,6 +79,17 @@ title = "Solving"
 body = """
 a * b = 3a + b. Find x if x * 2 = 11.
 
+1. x is the first number, so it goes in place of a. 2 goes in place of b.
+2. x * 2 = 3x + 2. So 3x + 2 = 11.
+3. Take 2 from both sides: 3x = 9.
+4. Divide by 3: x = 3.
+5. Check: 3 * 2 = 3(3) + 2 = 11. ✓
+
+Answer: x = 3.
+"""
+regular = """
+a * b = 3a + b. Find x if x * 2 = 11.
+
 3x + 2 = 11, so 3x = 9 and x = 3.
 """
 difficulty = 0.15
@@ -54,6 +97,15 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Using a binary operation"
 body = """
+a Δ b = ab - a. What is 8 Δ 6?
+
+1. Put the first number in place of a and the second in place of b, then work it out.
+2. Put a = 8 and b = 6 into ab - a.
+3. 8 Δ 6 = 40.
+
+Answer: 40
+"""
+regular = """
 a Δ b = ab - a. What is 8 Δ 6?
 
 1. Put a = 8 and b = 6 into ab - a.
@@ -69,6 +121,15 @@ title = "Using a binary operation"
 body = """
 a ∘ b = 4a - b. What is 6 ∘ 8?
 
+1. Put the first number in place of a and the second in place of b, then work it out.
+2. Put a = 6 and b = 8 into 4a - b.
+3. 6 ∘ 8 = 16.
+
+Answer: 16
+"""
+regular = """
+a ∘ b = 4a - b. What is 6 ∘ 8?
+
 1. Put a = 6 and b = 8 into 4a - b.
 2. 6 ∘ 8 = 16.
 
@@ -80,6 +141,15 @@ generated = true
 [[concepts.examples]]
 title = "Using a binary operation"
 body = """
+a * b = 2a + b. What is (-2) * 6?
+
+1. Put the first number in place of a and the second in place of b, then work it out.
+2. Put a = -2 and b = 6 into 2a + b.
+3. (-2) * 6 = 2.
+
+Answer: 2
+"""
+regular = """
 a * b = 2a + b. What is (-2) * 6?
 
 1. Put a = -2 and b = 6 into 2a + b.
@@ -95,6 +165,15 @@ title = "Using a binary operation"
 body = """
 a * b = a + b - ab. What is (-5) * 2?
 
+1. Put the first number in place of a and the second in place of b, then work it out.
+2. Put a = -5 and b = 2 into a + b - ab.
+3. (-5) * 2 = 7.
+
+Answer: 7
+"""
+regular = """
+a * b = a + b - ab. What is (-5) * 2?
+
 1. Put a = -5 and b = 2 into a + b - ab.
 2. (-5) * 2 = 7.
 
@@ -106,6 +185,15 @@ generated = true
 [[concepts.examples]]
 title = "Solving with a binary operation"
 body = """
+a ∘ b = ab + a + b. Find x if x ∘ (-2) = -1.
+
+1. Use the rule with x as the first number, then solve the equation.
+2. x ∘ (-2) = -x - 2.
+3. -x - 2 = -1, so x = -1.
+
+Answer: -1
+"""
+regular = """
 a ∘ b = ab + a + b. Find x if x ∘ (-2) = -1.
 
 1. x ∘ (-2) = -x - 2.
@@ -121,6 +209,15 @@ title = "Solving with a binary operation"
 body = """
 a ⊕ b = 3a - 2b. Find x if x ⊕ 7 = -2.
 
+1. Use the rule with x as the first number, then solve the equation.
+2. x ⊕ 7 = 3x - 14.
+3. 3x - 14 = -2, so x = 4.
+
+Answer: 4
+"""
+regular = """
+a ⊕ b = 3a - 2b. Find x if x ⊕ 7 = -2.
+
 1. x ⊕ 7 = 3x - 14.
 2. 3x - 14 = -2, so x = 4.
 
@@ -134,6 +231,15 @@ title = "Two operations in a row"
 body = """
 a ∘ b = 4a - b. What is ((-1) ∘ (-2)) ∘ 1?
 
+1. Work out the brackets first, then use that answer in the next operation.
+2. Brackets first: (-1) ∘ (-2) = -2.
+3. Then (-2) ∘ 1 = -9.
+
+Answer: -9
+"""
+regular = """
+a ∘ b = 4a - b. What is ((-1) ∘ (-2)) ∘ 1?
+
 1. Brackets first: (-1) ∘ (-2) = -2.
 2. Then (-2) ∘ 1 = -9.
 
@@ -145,6 +251,15 @@ generated = true
 [[concepts.examples]]
 title = "Two operations in a row"
 body = """
+a Δ b = a - 2b. What is (0 Δ 2) Δ 2?
+
+1. Work out the brackets first, then use that answer in the next operation.
+2. Brackets first: 0 Δ 2 = -4.
+3. Then (-4) Δ 2 = -8.
+
+Answer: -8
+"""
+regular = """
 a Δ b = a - 2b. What is (0 Δ 2) Δ 2?
 
 1. Brackets first: 0 Δ 2 = -4.
@@ -274,29 +389,64 @@ description = "Test closure, commutativity and associativity, and find identity 
 prerequisites = ["sss3_binary_operations"]
 
 [[concepts.lessons]]
-title = "Closure, order, grouping, identity, inverse"
+title = "Properties of an operation"
 body = """
+For an operation * on a set S (a collection of numbers):
+
+- Closure: the answer a * b is always in S too.
+  Example: taking away whole numbers can give -3 (2 - 5), which is not a whole number. So subtraction is NOT closed on whole numbers.
+- Commutative: the order does not matter. a * b = b * a for every a and b.
+- Associative: the grouping does not matter. (a * b) * c = a * (b * c).
+- Distributive (* over ∘): a * (b ∘ c) = (a * b) ∘ (a * c), like 2 × (3 + 4) = 2 × 3 + 2 × 4.
+
+To test commutative: work out b * a from the rule and see if it simplifies to the same as a * b.
+"""
+regular = """
 For a binary operation * on a set S:
+- Closure: a * b is always in S (subtraction is not closed on whole numbers: 2 - 5 = -3).
+- Commutative: a * b = b * a.
+- Associative: (a * b) * c = a * (b * c).
+- Distributive (* over ∘): a * (b ∘ c) = (a * b) ∘ (a * c).
+"""
 
-- Closure: a * b is always in S. (Subtraction is closed on integers, but not on
-  whole numbers: 2 - 5 = -3.)
-- Commutative: a * b = b * a for all a, b.
-- Associative: (a * b) * c = a * (b * c) for all a, b, c.
-- Distributive (of * over ∘): a * (b ∘ c) = (a * b) ∘ (a * c).
-- Identity element e: a * e = e * a = a for every a. For addition on numbers
-  e = 0; for multiplication e = 1.
-- Inverse of a: the element a⁻¹ with a * a⁻¹ = a⁻¹ * a = e.
+[[concepts.lessons]]
+title = "Identity and inverse"
+body = """
+Identity element e: the number that changes nothing. a * e = a for every a.
+- For adding, e = 0, because a + 0 = a.
+- For multiplying, e = 1, because a × 1 = a.
 
-To find e for a rule: solve a * e = a for e. It must not depend on a.
-To find an inverse: solve a * a⁻¹ = e.
+To find e for a new rule:
+1. Write a * e = a using the rule.
+2. Solve for e. The answer must not have a in it.
 
-    a * b = a + b + 2:   a + e + 2 = a, so e = -2.
-    Inverse of 3:  3 + x + 2 = -2, so x = -7.
+Inverse of a: the number that combines with a to give the identity e.
+To find it: write a * x = e using the rule, and solve for x.
+
+Example: a * b = a + b + 2.
+- Identity: a + e + 2 = a. Take a from both sides: e + 2 = 0, so e = -2.
+- Inverse of 3: 3 + x + 2 = -2 (the identity). So x + 5 = -2 and x = -7.
+"""
+regular = """
+The identity e satisfies a * e = e * a = a (0 for addition, 1 for multiplication); solve a * e = a, and e must not depend on a. The inverse a⁻¹ satisfies a * a⁻¹ = e.
+
+    a * b = a + b + 2: a + e + 2 = a gives e = -2; the inverse of 3 solves 3 + x + 2 = -2, so x = -7.
 """
 
 [[concepts.examples]]
 title = "Is it commutative?"
 body = """
+Is a * b = a + b - 3ab commutative?
+
+1. Commutative means a * b = b * a for every a and b.
+2. Use the rule with the numbers swapped: b * a = b + a - 3ba.
+3. b + a is the same as a + b, and 3ba is the same as 3ab.
+4. So b * a = a + b - 3ab, which is a * b.
+5. Check with numbers: 1 * 2 = 1 + 2 - 6 = -3, and 2 * 1 = 2 + 1 - 6 = -3. ✓
+
+Answer: yes, it is commutative.
+"""
+regular = """
 Is a * b = a + b - 3ab commutative?
 
 b * a = b + a - 3ba = a + b - 3ab = a * b. Yes, it is commutative.
@@ -308,6 +458,17 @@ title = "Identity for multiplication-type rules"
 body = """
 a ∘ b = 2ab on the non-zero real numbers. Find the identity.
 
+1. The identity e changes nothing: a ∘ e = a.
+2. Use the rule: 2ae = a.
+3. Divide both sides by 2a (allowed, because a is not 0): e = 1/2.
+4. e does not depend on a, so it works for every a.
+5. Check: 5 ∘ ½ = 2 × 5 × ½ = 5. ✓
+
+Answer: e = 1/2.
+"""
+regular = """
+a ∘ b = 2ab on the non-zero real numbers. Find the identity.
+
 2ae = a, so e = 1/2 (for every a ≠ 0).
 """
 difficulty = 0.15
@@ -315,6 +476,15 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Identity element"
 body = """
+a * b = a + b - 7 on the real numbers. What is the identity element?
+
+1. The identity e changes nothing: a combined with e gives a back. Solve for e.
+2. The identity e satisfies a * e = a: a + e - 7 = a.
+3. So e = 7.
+
+Answer: 7
+"""
+regular = """
 a * b = a + b - 7 on the real numbers. What is the identity element?
 
 1. The identity e satisfies a * e = a: a + e - 7 = a.
@@ -330,6 +500,15 @@ title = "Identity element"
 body = """
 a ⊕ b = a + b - 9 on the real numbers. What is the identity element?
 
+1. The identity e changes nothing: a combined with e gives a back. Solve for e.
+2. The identity e satisfies a ⊕ e = a: a + e - 9 = a.
+3. So e = 9.
+
+Answer: 9
+"""
+regular = """
+a ⊕ b = a + b - 9 on the real numbers. What is the identity element?
+
 1. The identity e satisfies a ⊕ e = a: a + e - 9 = a.
 2. So e = 9.
 
@@ -341,6 +520,15 @@ generated = true
 [[concepts.examples]]
 title = "Inverse element"
 body = """
+a ∘ b = a + b + 6 on the real numbers, with identity -6. What is the inverse of 5?
+
+1. The inverse of a number combines with it to give the identity.
+2. The inverse q satisfies 5 ∘ q = -6: 5 + q + 6 = -6.
+3. So q = -17.
+
+Answer: -17
+"""
+regular = """
 a ∘ b = a + b + 6 on the real numbers, with identity -6. What is the inverse of 5?
 
 1. The inverse q satisfies 5 ∘ q = -6: 5 + q + 6 = -6.
@@ -356,6 +544,15 @@ title = "Inverse element"
 body = """
 a ⊕ b = a + b - 6 on the real numbers, with identity 6. What is the inverse of 1?
 
+1. The inverse of a number combines with it to give the identity.
+2. The inverse q satisfies 1 ⊕ q = 6: 1 + q - 6 = 6.
+3. So q = 11.
+
+Answer: 11
+"""
+regular = """
+a ⊕ b = a + b - 6 on the real numbers, with identity 6. What is the inverse of 1?
+
 1. The inverse q satisfies 1 ⊕ q = 6: 1 + q - 6 = 6.
 2. So q = 11.
 
@@ -367,6 +564,15 @@ generated = true
 [[concepts.examples]]
 title = "Commutativity"
 body = """
+The operation a ∘ b = ab - a - b on the real numbers is commutative.
+
+1. Commutative means the order does not matter. Swap a and b in the rule and see if it is the same.
+2. Commutative means a ∘ b = b ∘ a for all a and b: swap a and b and compare.
+3. Swapping gives the same expression, so it is commutative.
+
+Answer: True
+"""
+regular = """
 The operation a ∘ b = ab - a - b on the real numbers is commutative.
 
 1. Commutative means a ∘ b = b ∘ a for all a and b: swap a and b and compare.
@@ -382,6 +588,15 @@ title = "Commutativity"
 body = """
 The operation a * b = a² - b on the real numbers is commutative.
 
+1. Commutative means the order does not matter. Swap a and b in the rule and see if it is the same.
+2. Commutative means a * b = b * a for all a and b: swap a and b and compare.
+3. Swapping changes the expression (try a = 1, b = 2), so it is not commutative.
+
+Answer: False
+"""
+regular = """
+The operation a * b = a² - b on the real numbers is commutative.
+
 1. Commutative means a * b = b * a for all a and b: swap a and b and compare.
 2. Swapping changes the expression (try a = 1, b = 2), so it is not commutative.
 
@@ -395,6 +610,15 @@ title = "Closure"
 body = """
 Multiplication is closed on the set of odd numbers.
 
+1. Closed means every answer is still inside the set. One example outside the set is enough to say no.
+2. Closed means the result is always in the set.
+3. Odd × odd is always odd.
+
+Answer: True
+"""
+regular = """
+Multiplication is closed on the set of odd numbers.
+
 1. Closed means the result is always in the set.
 2. Odd × odd is always odd.
 
@@ -406,6 +630,15 @@ generated = true
 [[concepts.examples]]
 title = "Closure"
 body = """
+Addition is closed on the set {0, 1}.
+
+1. Closed means every answer is still inside the set. One example outside the set is enough to say no.
+2. Closed means the result is always in the set.
+3. 1 + 1 = 2 is not in the set.
+
+Answer: False
+"""
+regular = """
 Addition is closed on the set {0, 1}.
 
 1. Closed means the result is always in the set.
@@ -534,32 +767,49 @@ description = "Use function notation, find domain and range, and recognise one-t
 prerequisites = ["jss1_substitution", "jss2_cartesian_plane"]
 
 [[concepts.lessons]]
-title = "Every input has exactly one output"
+title = "What a function is"
 body = """
-A relation pairs elements of one set (the domain) with elements of another
-(the co-domain). It is a function (or mapping) if every element of the domain
-is paired with exactly one element of the co-domain.
+The words:
+- The domain is the set of inputs.
+- The co-domain is the set the outputs are allowed to come from.
+- A relation pairs inputs with outputs.
+- A function (or mapping) is a relation where EVERY input has EXACTLY ONE output.
+- The range (image set) is the set of outputs you actually get. It is part of the co-domain.
 
-Notation: f: x → 2x + 3, or f(x) = 2x + 3. Then f(4) = 2(4) + 3 = 11.
+Writing functions: f: x → 2x + 3, or f(x) = 2x + 3. Both mean "double the input and add 3".
+To find f(4), put 4 in place of x: f(4) = 2(4) + 3 = 11.
+"""
+regular = """
+A relation pairs elements of the domain with elements of the co-domain; it is a function (mapping) if every element of the domain has exactly one image. f: x → 2x + 3 or f(x) = 2x + 3, so f(4) = 11. The range is the set of outputs actually produced.
+"""
 
-The range (image set) is the set of outputs actually produced. It is part of
-the co-domain.
+[[concepts.lessons]]
+title = "Types of mapping"
+body = """
+- One-to-one: different inputs always give different outputs.
+- Many-to-one: two or more inputs can give the same output. f(x) = x² gives f(2) = 4 and f(-2) = 4.
+- Onto: every member of the co-domain is an output. (The range is the whole co-domain.)
+- One-to-many: one input gives two or more outputs, like x → ±√x. This is NOT a function.
 
-Types of mapping:
-- one-to-one: different inputs always give different outputs,
-- many-to-one: two or more inputs can give the same output (f(x) = x² gives
-  f(2) = f(-2) = 4),
-- onto: every element of the co-domain is an output (range = co-domain).
-
-A one-to-many relation (such as x → ±√x) is not a function.
-
-Graph test: a graph shows a function if no vertical line crosses it more than
-once.
+Graph test: draw (or imagine) straight up-and-down lines across the graph. If any of them crosses the graph more than once, one input has two outputs, so it is not a function.
+"""
+regular = """
+One-to-one: different inputs give different outputs. Many-to-one: inputs can share an output (x² gives f(2) = f(-2) = 4). Onto: range = co-domain. A one-to-many relation (x → ±√x) is not a function. A graph is a function if no vertical line crosses it more than once.
 """
 
 [[concepts.examples]]
 title = "Range from a domain"
 body = """
+f(x) = x² with domain {-2, -1, 0, 1, 2}. Find the range.
+
+1. Put each input into the rule:
+   f(-2) = 4, f(-1) = 1, f(0) = 0, f(1) = 1, f(2) = 4.
+2. The range is the set of outputs. List each one once: {0, 1, 4}.
+3. -2 and 2 both give 4, so two inputs share an output. The mapping is many-to-one.
+
+Answer: range = {0, 1, 4}; the mapping is many-to-one.
+"""
+regular = """
 f(x) = x² with domain {-2, -1, 0, 1, 2}. Find the range.
 
 Outputs: 4, 1, 0, 1, 4. Range = {0, 1, 4}. The mapping is many-to-one.
@@ -571,6 +821,16 @@ title = "Finding an input"
 body = """
 g(x) = 5x - 2. Find x if g(x) = 13.
 
+1. g(x) = 13 means the output is 13. So 5x - 2 = 13.
+2. Add 2 to both sides: 5x = 15.
+3. Divide by 5: x = 3.
+4. Check: g(3) = 5(3) - 2 = 15 - 2 = 13. ✓
+
+Answer: x = 3.
+"""
+regular = """
+g(x) = 5x - 2. Find x if g(x) = 13.
+
 5x - 2 = 13, so x = 3.
 """
 difficulty = 0.15
@@ -578,6 +838,15 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Evaluating a function"
 body = """
+f(x) = -4x + 3. What is f(4)?
+
+1. f(k) means: put k in place of x in the rule.
+2. Replace x with 4.
+3. f(4) = -4 × 4 + 3 = -13.
+
+Answer: -13
+"""
+regular = """
 f(x) = -4x + 3. What is f(4)?
 
 1. Replace x with 4.
@@ -593,6 +862,15 @@ title = "Evaluating a function"
 body = """
 h(x) = -3x - 9. What is h(6)?
 
+1. f(k) means: put k in place of x in the rule.
+2. Replace x with 6.
+3. h(6) = -3 × 6 - 9 = -27.
+
+Answer: -27
+"""
+regular = """
+h(x) = -3x - 9. What is h(6)?
+
 1. Replace x with 6.
 2. h(6) = -3 × 6 - 9 = -27.
 
@@ -604,6 +882,16 @@ generated = true
 [[concepts.examples]]
 title = "Domain and range"
 body = """
+g(x) = x² - 2x + 4 with domain {-2, 0, 1, 2}. What is the range?
+
+1. The range is the set of outputs. Put each input into the rule.
+2. Work out the image of each value in the domain.
+3. g(-2) = 12, g(0) = 4, g(1) = 3, g(2) = 4.
+4. The range is {3, 4, 12}.
+
+Answer: {3, 4, 12}
+"""
+regular = """
 g(x) = x² - 2x + 4 with domain {-2, 0, 1, 2}. What is the range?
 
 1. Work out the image of each value in the domain.
@@ -620,6 +908,16 @@ title = "Domain and range"
 body = """
 h(x) = x² + 2x - 5 with domain {-3, -2, 0, 3}. What is the range?
 
+1. The range is the set of outputs. Put each input into the rule.
+2. Work out the image of each value in the domain.
+3. h(-3) = -2, h(-2) = -5, h(0) = -5, h(3) = 10.
+4. The range is {-5, -2, 10}.
+
+Answer: {-5, -2, 10}
+"""
+regular = """
+h(x) = x² + 2x - 5 with domain {-3, -2, 0, 3}. What is the range?
+
 1. Work out the image of each value in the domain.
 2. h(-3) = -2, h(-2) = -5, h(0) = -5, h(3) = 10.
 3. The range is {-5, -2, 10}.
@@ -634,6 +932,14 @@ title = "Solving f(x) = k"
 body = """
 h(x) = 2x. For what value of x is h(x) = 2?
 
+1. f(x) = k means the output is k. Set the rule equal to k and solve for x.
+2. 2x = 2, so x = 2 ÷ 2 = 1.
+
+Answer: 1
+"""
+regular = """
+h(x) = 2x. For what value of x is h(x) = 2?
+
 1. 2x = 2, so x = 2 ÷ 2 = 1.
 
 Answer: 1
@@ -644,6 +950,15 @@ generated = true
 [[concepts.examples]]
 title = "Solving f(x) = k"
 body = """
+g(x) = 4 - 2x. For what value of x is g(x) = -4?
+
+1. f(x) = k means the output is k. Set the rule equal to k and solve for x.
+2. 4 - 2x = -4.
+3. -2x = -8, so x = 4.
+
+Answer: 4
+"""
+regular = """
 g(x) = 4 - 2x. For what value of x is g(x) = -4?
 
 1. 4 - 2x = -4.
@@ -659,6 +974,15 @@ title = "Combining values"
 body = """
 g(x) = x² + 5x + 6. What is g(-1) - g(4)?
 
+1. Work out each value of the function first, then combine them.
+2. g(-1) = 2 and g(4) = 42.
+3. 2 - 42 = -40.
+
+Answer: -40
+"""
+regular = """
+g(x) = x² + 5x + 6. What is g(-1) - g(4)?
+
 1. g(-1) = 2 and g(4) = 42.
 2. 2 - 42 = -40.
 
@@ -670,6 +994,15 @@ generated = true
 [[concepts.examples]]
 title = "Combining values"
 body = """
+h(x) = 3x². What is h(1) + h(0)?
+
+1. Work out each value of the function first, then combine them.
+2. h(1) = 3 and h(0) = 0.
+3. 3 + 0 = 3.
+
+Answer: 3
+"""
+regular = """
 h(x) = 3x². What is h(1) + h(0)?
 
 1. h(1) = 3 and h(0) = 0.
@@ -803,31 +1136,58 @@ description = "Combine functions into composite functions and find the inverse o
 prerequisites = ["sss3_functions_mappings", "jss3_change_of_subject"]
 
 [[concepts.lessons]]
-title = "One after another, and undoing"
+title = "One function after another"
 body = """
-Composite function. fg(x), also written f(g(x)) or (f ∘ g)(x), means apply g
-first, then f.
+A composite function does one function and then another.
 
-    f(x) = 2x + 1, g(x) = x²
-    fg(2) = f(g(2)) = f(4) = 9
-    gf(2) = g(f(2)) = g(5) = 25
+fg(x) (also written f(g(x)) or (f ∘ g)(x)) means: do g FIRST, then f. Work from the inside out.
+
+    f(x) = 2x + 1 and g(x) = x²
+    fg(2) = f(g(2)): first g(2) = 4, then f(4) = 9.
+    gf(2) = g(f(2)): first f(2) = 5, then g(5) = 25.
+
 So fg and gf are usually different.
 
-Inverse function. f⁻¹ undoes f: if f(a) = b then f⁻¹(b) = a. Only one-to-one
-functions have inverses.
+As a formula: to find fg(x), put the whole of g(x) in place of x in f.
+"""
+regular = """
+fg(x), also f(g(x)) or (f ∘ g)(x), means apply g first, then f. With f(x) = 2x + 1 and g(x) = x², fg(2) = f(4) = 9 but gf(2) = g(5) = 25, so fg and gf are usually different.
+"""
+
+[[concepts.lessons]]
+title = "Undoing a function"
+body = """
+The inverse function f⁻¹ undoes f. If f turns a into b, then f⁻¹ turns b back into a.
+
+Only one-to-one functions have inverses. (If two inputs gave the same output, you would not know which one to go back to.)
 
 To find f⁻¹(x):
 1. Write y = f(x).
-2. Make x the subject.
-3. Swap x and y (or just rename): that expression is f⁻¹(x).
+2. Rearrange to make x the subject.
+3. Swap the letters: write x where you have y. That is f⁻¹(x).
 
-    y = 2x + 1  ->  x = (y - 1)/2  ->  f⁻¹(x) = (x - 1)/2.
-Check: f⁻¹(f(3)) = f⁻¹(7) = 3.
+    f(x) = 2x + 1
+    y = 2x + 1  ->  y - 1 = 2x  ->  x = (y - 1)/2
+    So f⁻¹(x) = (x - 1)/2.
+
+Check: f(3) = 7, and f⁻¹(7) = (7 - 1)/2 = 3. ✓
+"""
+regular = """
+f⁻¹ undoes f: if f(a) = b then f⁻¹(b) = a. Only one-to-one functions have inverses. Write y = f(x), make x the subject, then rename: y = 2x + 1 gives f⁻¹(x) = (x - 1)/2. Check: f⁻¹(f(3)) = f⁻¹(7) = 3.
 """
 
 [[concepts.examples]]
 title = "Composite as a formula"
 body = """
+f(x) = x + 3 and g(x) = 2x. Find fg(x) and gf(x).
+
+1. fg(x): do g first. g(x) = 2x. Now put 2x into f: f(2x) = 2x + 3.
+2. gf(x): do f first. f(x) = x + 3. Now put x + 3 into g: g(x + 3) = 2(x + 3) = 2x + 6.
+3. Check with x = 1: g(1) = 2, f(2) = 5, and 2(1) + 3 = 5 ✓. f(1) = 4, g(4) = 8, and 2(1) + 6 = 8 ✓.
+
+Answer: fg(x) = 2x + 3; gf(x) = 2x + 6.
+"""
+regular = """
 f(x) = x + 3 and g(x) = 2x. Find fg(x) and gf(x).
 
 fg(x) = f(2x) = 2x + 3. gf(x) = g(x + 3) = 2x + 6.
@@ -839,6 +1199,18 @@ title = "Inverse of a fraction"
 body = """
 f(x) = (3x - 2)/5. Find f⁻¹(x).
 
+1. Write y = (3x - 2)/5.
+2. Multiply both sides by 5: 5y = 3x - 2.
+3. Add 2: 5y + 2 = 3x.
+4. Divide by 3: x = (5y + 2)/3.
+5. Swap the letters: f⁻¹(x) = (5x + 2)/3.
+6. Check: f(4) = (12 - 2)/5 = 2, and f⁻¹(2) = (10 + 2)/3 = 4. ✓
+
+Answer: f⁻¹(x) = (5x + 2)/3.
+"""
+regular = """
+f(x) = (3x - 2)/5. Find f⁻¹(x).
+
 1. y = (3x - 2)/5, so 5y = 3x - 2, and x = (5y + 2)/3.
 2. f⁻¹(x) = (5x + 2)/3.
 """
@@ -847,6 +1219,15 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Composite functions"
 body = """
+f(x) = 5x - 1 and g(x) = x² - 2. What is f(g(1))?
+
+1. fg(x) means do g first, then f. Work from the inside out.
+2. g(1) = 1² - 2 = -1.
+3. f(-1) = 5 × (-1) - 1 = -6.
+
+Answer: -6
+"""
+regular = """
 f(x) = 5x - 1 and g(x) = x² - 2. What is f(g(1))?
 
 1. g(1) = 1² - 2 = -1.
@@ -862,6 +1243,15 @@ title = "Composite functions"
 body = """
 f(x) = -2x - 5 and g(x) = x² + 1. What is f(g(2))?
 
+1. fg(x) means do g first, then f. Work from the inside out.
+2. g(2) = 2² + 1 = 5.
+3. f(5) = -2 × 5 - 5 = -15.
+
+Answer: -15
+"""
+regular = """
+f(x) = -2x - 5 and g(x) = x² + 1. What is f(g(2))?
+
 1. g(2) = 2² + 1 = 5.
 2. f(5) = -2 × 5 - 5 = -15.
 
@@ -873,6 +1263,15 @@ generated = true
 [[concepts.examples]]
 title = "Composite functions"
 body = """
+f(x) = 2x - 2 and g(x) = x² - 3. What is g(f(1))?
+
+1. fg(x) means do g first, then f. Work from the inside out.
+2. f(1) = 0.
+3. g(0) = 0² - 3 = -3.
+
+Answer: -3
+"""
+regular = """
 f(x) = 2x - 2 and g(x) = x² - 3. What is g(f(1))?
 
 1. f(1) = 0.
@@ -888,6 +1287,15 @@ title = "Composite functions"
 body = """
 f(x) = 5x + 2 and g(x) = x² - 4. What is g(f(2))?
 
+1. fg(x) means do g first, then f. Work from the inside out.
+2. f(2) = 12.
+3. g(12) = 12² - 4 = 140.
+
+Answer: 140
+"""
+regular = """
+f(x) = 5x + 2 and g(x) = x² - 4. What is g(f(2))?
+
 1. f(2) = 12.
 2. g(12) = 12² - 4 = 140.
 
@@ -899,6 +1307,15 @@ generated = true
 [[concepts.examples]]
 title = "Inverse functions"
 body = """
+f(x) = 4x + 4. Which is f⁻¹(x)?
+
+1. The inverse undoes the function. Make x the subject, then swap the letters.
+2. Write y = 4x + 4 and make x the subject: x = (y - 4)/4.
+3. So f⁻¹(x) = (x - 4)/4.
+
+Answer: (x - 4)/4
+"""
+regular = """
 f(x) = 4x + 4. Which is f⁻¹(x)?
 
 1. Write y = 4x + 4 and make x the subject: x = (y - 4)/4.
@@ -914,6 +1331,15 @@ title = "Inverse functions"
 body = """
 f(x) = 5x - 3. Which is f⁻¹(x)?
 
+1. The inverse undoes the function. Make x the subject, then swap the letters.
+2. Write y = 5x - 3 and make x the subject: x = (y + 3)/5.
+3. So f⁻¹(x) = (x + 3)/5.
+
+Answer: (x + 3)/5
+"""
+regular = """
+f(x) = 5x - 3. Which is f⁻¹(x)?
+
 1. Write y = 5x - 3 and make x the subject: x = (y + 3)/5.
 2. So f⁻¹(x) = (x + 3)/5.
 
@@ -927,6 +1353,15 @@ title = "Using an inverse"
 body = """
 f(x) = (x + 4)/2. What is f⁻¹(9)?
 
+1. f⁻¹(k) is the input that gives the output k. Set f(x) = k and solve.
+2. f⁻¹(9) is the x with f(x) = 9: (x + 4)/2 = 9.
+3. x + 4 = 18, so x = 14.
+
+Answer: 14
+"""
+regular = """
+f(x) = (x + 4)/2. What is f⁻¹(9)?
+
 1. f⁻¹(9) is the x with f(x) = 9: (x + 4)/2 = 9.
 2. x + 4 = 18, so x = 14.
 
@@ -938,6 +1373,15 @@ generated = true
 [[concepts.examples]]
 title = "Using an inverse"
 body = """
+f(x) = (x + 7)/4. What is f⁻¹(8)?
+
+1. f⁻¹(k) is the input that gives the output k. Set f(x) = k and solve.
+2. f⁻¹(8) is the x with f(x) = 8: (x + 7)/4 = 8.
+3. x + 7 = 32, so x = 25.
+
+Answer: 25
+"""
+regular = """
 f(x) = (x + 7)/4. What is f⁻¹(8)?
 
 1. f⁻¹(8) is the x with f(x) = 8: (x + 7)/4 = 8.

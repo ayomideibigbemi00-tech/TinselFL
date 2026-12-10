@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import random
 
-from ..qlib import Problem
+from ..qlib import Problem, simple
 from .sss2_geometry_trig import _wrap
 
 TRIPLES = [
@@ -62,6 +62,9 @@ def vectors_components(rng: random.Random, level: float) -> Problem:
             f"What is the magnitude of the vector {_col(x, y)}?",
             m,
             [
+                simple(
+                    "The magnitude is the length of the arrow. The two components make a right-angled triangle, so use Pythagoras."
+                ),
                 "|(x; y)| = √(x² + y²).",
                 f"√({_p(x)}² + {_p(y)}²) = √{x * x + y * y} = {m}.",
             ],
@@ -80,6 +83,9 @@ def vectors_components(rng: random.Random, level: float) -> Problem:
             f"P is {_pt(x1, y1)} and Q is {_pt(x2, y2)}. What is the vector PQ?",
             answer,
             [
+                simple(
+                    "The vector from P to Q is where you finish minus where you start."
+                ),
                 "PQ = q - p: subtract the coordinates of P from those of Q.",
                 f"PQ = ({x2} - {_p(x1)}; {y2} - {_p(y1)}) = {answer}.",
             ],
@@ -97,6 +103,9 @@ def vectors_components(rng: random.Random, level: float) -> Problem:
                 f"AB = {_col(dx, dy)} and B is {_pt(x2, y2)}. What is A?",
                 answer,
                 [
+                    simple(
+                        "AB tells you how to get from A to B. Go backwards from B to find A."
+                    ),
                     "AB = b - a, so a = b - AB.",
                     f"A = ({x2} - {_p(dx)}, {y2} - {_p(dy)}) = {answer}.",
                 ],
@@ -116,6 +125,9 @@ def vectors_components(rng: random.Random, level: float) -> Problem:
             f"AB = {_col(dx, dy)} and A is {_pt(x1, y1)}. What is B?",
             answer,
             [
+                simple(
+                    "AB tells you how to get from A to B. Start at A and add AB to reach B."
+                ),
                 "AB = b - a, so b = a + AB.",
                 f"B = ({x1} + {_p(dx)}, {y1} + {_p(dy)}) = {answer}.",
             ],
@@ -138,6 +150,9 @@ def vectors_components(rng: random.Random, level: float) -> Problem:
         f"The position vectors of A and B are {_col(x1, y1)} and {_col(x2, y2)}. What is |AB|?",
         m,
         [
+            simple(
+                "Find the vector AB first (finish minus start), then its length with Pythagoras."
+            ),
             f"AB = b - a = ({x2} - {_p(x1)}; {y2} - {_p(y1)}) = {_col(dx, dy)}.",
             f"|AB| = √({_p(dx)}² + {_p(dy)}²) = √{m * m} = {m}.",
         ],
@@ -161,6 +176,9 @@ def vector_operations(rng: random.Random, level: float) -> Problem:
                 f"a = {_col(*a)} and b = {_col(*b)}. What is a + b?",
                 answer,
                 [
+                    simple(
+                        "Add the top numbers together, and add the bottom numbers together."
+                    ),
                     "Add the matching components.",
                     f"({a[0]} + {_p(b[0])}; {a[1]} + {_p(b[1])}) = {answer}.",
                 ],
@@ -181,6 +199,7 @@ def vector_operations(rng: random.Random, level: float) -> Problem:
             f"a = {_col(*a)} and b = {_col(*b)}. What is a - b?",
             answer,
             [
+                simple("Take away the top numbers, and take away the bottom numbers."),
                 "Subtract the matching components.",
                 f"({a[0]} - {_p(b[0])}; {a[1]} - {_p(b[1])}) = {answer}.",
             ],
@@ -206,6 +225,9 @@ def vector_operations(rng: random.Random, level: float) -> Problem:
             f"p = {_col(*a)} and q = {_col(*b)}. What is {expr}?",
             answer,
             [
+                simple(
+                    "Multiply each vector by its number first, then add or take away."
+                ),
                 f"{m}p = {_col(m * a[0], m * a[1])} and {({1: '', -1: '-'}).get(n, n)}q = {_col(n * b[0], n * b[1])}.",
                 f"Add the components: {answer}.",
             ],
@@ -231,6 +253,9 @@ def vector_operations(rng: random.Random, level: float) -> Problem:
                 f"({k * p}; t) is parallel to {_col(p, q)}. What is t?",
                 k * q,
                 [
+                    simple(
+                        "Parallel vectors point along the same line, so one is a number times the other."
+                    ),
                     f"Parallel vectors are multiples: ({k * p}; t) = k{_col(p, q)}.",
                     f"k = {k * p} ÷ {_p(p)} = {k}, so t = {k} × {_p(q)} = {k * q}.",
                 ],
@@ -240,6 +265,9 @@ def vector_operations(rng: random.Random, level: float) -> Problem:
             f"(t; {k * q}) is parallel to {_col(p, q)}. What is t?",
             k * p,
             [
+                simple(
+                    "Parallel vectors point along the same line, so one is a number times the other."
+                ),
                 f"Parallel vectors are multiples: (t; {k * q}) = k{_col(p, q)}.",
                 f"k = {k * q} ÷ {_p(q)} = {k}, so t = {k} × {_p(p)} = {k * p}.",
             ],
@@ -254,6 +282,9 @@ def vector_operations(rng: random.Random, level: float) -> Problem:
         f"a = {_col(*a)} and b = {_col(*b)}. What is |{m}a + b|?",
         mag,
         [
+            simple(
+                "Work out the combined vector first, then its length with Pythagoras."
+            ),
             f"{m}a + b = {_col(m * a[0], m * a[1])} + {_col(*b)} = {_col(tx, ty)}.",
             f"|{_col(tx, ty)}| = √({_p(tx)}² + {_p(ty)}²) = √{mag * mag} = {mag}.",
         ],
@@ -315,7 +346,13 @@ def reflection(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"What is the image of {_pt(x, y)} after reflection in {line}?",
             answer,
-            [f"Reflection in {line}: {RULES[line]}.", f"{_pt(x, y)} → {answer}."],
+            [
+                simple(
+                    "A reflection flips the point over the mirror line. Use the rule for that line."
+                ),
+                f"Reflection in {line}: {RULES[line]}.",
+                f"{_pt(x, y)} → {answer}.",
+            ],
             distractors=_wrong_images(answer, x, y),
             title="Reflection",
         )
@@ -331,6 +368,9 @@ def reflection(rng: random.Random, level: float) -> Problem:
                 f"What is the image of {_pt(x, y)} after reflection in the line x = {k}?",
                 answer,
                 [
+                    simple(
+                        "The image is the same distance from the mirror line, on the other side."
+                    ),
                     f"The point is {abs(x - k)} unit{'s' if abs(x - k) != 1 else ''} {'right' if x > k else 'left'} of x = {k}; the image is the same distance on the other side.",
                     f"x-coordinate = 2 × {_p(k)} - {_p(x)} = {ix}, so the image is {answer}.",
                 ],
@@ -346,6 +386,9 @@ def reflection(rng: random.Random, level: float) -> Problem:
             f"What is the image of {_pt(x, y)} after reflection in the line y = {k}?",
             answer,
             [
+                simple(
+                    "The image is the same distance from the mirror line, on the other side."
+                ),
                 f"The point is {abs(y - k)} unit{'s' if abs(y - k) != 1 else ''} {'above' if y > k else 'below'} y = {k}; the image is the same distance on the other side.",
                 f"y-coordinate = 2 × {_p(k)} - {_p(y)} = {iy}, so the image is {answer}.",
             ],
@@ -364,6 +407,9 @@ def reflection(rng: random.Random, level: float) -> Problem:
         f"{_pt(x, y)} is reflected in {first}, and the image is then reflected in {second}. What is the final image?",
         answer,
         [
+            simple(
+                "Do the first reflection, then reflect that image in the second line."
+            ),
             f"Reflection in {first}: {_pt(x, y)} → {_pt(mx, my)}.",
             f"Reflection in {second}: {_pt(mx, my)} → {answer}.",
         ],
@@ -421,6 +467,9 @@ def rotation(rng: random.Random, level: float) -> Problem:
                     f"What is the image of {_pt(x, y)} after a rotation of 270° anticlockwise about the origin?",
                     answer,
                     [
+                        simple(
+                            "Turning 270° one way ends in the same place as turning 90° the other way."
+                        ),
                         "270° anticlockwise is the same as 90° clockwise: (x, y) → (y, -x).",
                         f"{_pt(x, y)} → {answer}.",
                     ],
@@ -433,6 +482,9 @@ def rotation(rng: random.Random, level: float) -> Problem:
             f"What is the image of {_pt(x, y)} after a rotation of {_turn(quarter, clockwise)} about the origin?",
             answer,
             [
+                simple(
+                    "A rotation turns the point about the origin. Use the rule for that angle and direction."
+                ),
                 f"Rotation of {_turn(quarter, clockwise)} about O: {ROT_RULES[quarter]}.",
                 f"{_pt(x, y)} → {answer}.",
             ],
@@ -452,6 +504,9 @@ def rotation(rng: random.Random, level: float) -> Problem:
         f"What is the image of {_pt(x, y)} after a rotation of {_turn(angle, False)} about the point {_pt(cx, cy)}?",
         answer,
         [
+            simple(
+                "Rotating about a point that is not the origin: move everything so the centre is at the origin, rotate, then move back."
+            ),
             f"Move the centre to the origin: {_pt(x, y)} - {_pt(cx, cy)} = {_pt(x - cx, y - cy)}.",
             f"Rotate: {_pt(x - cx, y - cy)} → {_pt(rx, ry)}. Move back: + {_pt(cx, cy)} gives {answer}.",
         ],
@@ -481,6 +536,9 @@ def translation(rng: random.Random, level: float) -> Problem:
             f"What is the image of {_pt(x, y)} after a translation by {_col(a, b)}?",
             answer,
             [
+                simple(
+                    "A translation slides the point. Add the vector to the coordinates."
+                ),
                 "Add the translation vector to the point.",
                 f"({x} + {_p(a)}, {y} + {_p(b)}) = {answer}.",
             ],
@@ -497,6 +555,7 @@ def translation(rng: random.Random, level: float) -> Problem:
             f"A translation maps {_pt(x, y)} to {_pt(ix, iy)}. What is the translation vector?",
             answer,
             [
+                simple("The vector is how far the point moved: image minus object."),
                 "Vector = image - object.",
                 f"({ix} - {_p(x)}; {iy} - {_p(y)}) = {answer}.",
             ],
@@ -512,6 +571,7 @@ def translation(rng: random.Random, level: float) -> Problem:
             f"A translation by {_col(a, b)} maps P to {_pt(ix, iy)}. What are the coordinates of P?",
             answer,
             [
+                simple("The object is where the point started. Undo the slide."),
                 "Work backwards: subtract the translation vector from the image.",
                 f"({ix} - {_p(a)}, {iy} - {_p(b)}) = {answer}.",
             ],
@@ -537,6 +597,9 @@ def translation(rng: random.Random, level: float) -> Problem:
         f"{_pt(x, y)} is reflected in {line}, and the image is then translated by {_col(a, b)}. What is the final image?",
         answer,
         [
+            simple(
+                "Do the transformations in the order given. Use each image as the start of the next step."
+            ),
             f"Reflection in {line}: {_pt(x, y)} → {_pt(mx, my)}.",
             f"Translation: ({mx} + {_p(a)}, {my} + {_p(b)}) = {answer}.",
         ],

@@ -6,7 +6,7 @@ from __future__ import annotations
 import random
 from fractions import Fraction
 
-from ..qlib import Problem, frac, linear, sup
+from ..qlib import Problem, frac, linear, simple, sup
 from .sss2_geometry_trig import _tidy, _wrap
 
 
@@ -84,6 +84,9 @@ def binary_operations(rng: random.Random, level: float) -> Problem:
             f"a {sym} b = {text}. What is {_p(a)} {sym} {_p(b)}?",
             value,
             [
+                simple(
+                    "Put the first number in place of a and the second in place of b, then work it out."
+                ),
                 f"Put a = {a} and b = {b} into {text}.",
                 f"{_p(a)} {sym} {_p(b)} = {value}.",
             ],
@@ -102,6 +105,9 @@ def binary_operations(rng: random.Random, level: float) -> Problem:
             f"a {sym} b = {text}. Find x if x {sym} {_p(k)} = {v}.",
             x,
             [
+                simple(
+                    "Use the rule with x as the first number, then solve the equation."
+                ),
                 f"x {sym} {_p(k)} = {linear([(coef(k), 'x'), (const(k), '')])}.",
                 f"{linear([(coef(k), 'x'), (const(k), '')])} = {v}, so x = {x}.",
             ],
@@ -117,6 +123,9 @@ def binary_operations(rng: random.Random, level: float) -> Problem:
         f"a {sym} b = {text}. What is ({_p(a)} {sym} {_p(b)}) {sym} {_p(c)}?",
         value,
         [
+            simple(
+                "Work out the brackets first, then use that answer in the next operation."
+            ),
             f"Brackets first: {_p(a)} {sym} {_p(b)} = {first}.",
             f"Then {_p(first)} {sym} {_p(c)} = {value}.",
         ],
@@ -198,6 +207,9 @@ def binary_operation_properties(rng: random.Random, level: float) -> Problem:
             f"a {sym} b = {op} on the real numbers. What is the identity element?",
             -c,
             [
+                simple(
+                    "The identity e changes nothing: a combined with e gives a back. Solve for e."
+                ),
                 f"The identity e satisfies a {sym} e = a: a + e {'+' if c > 0 else '-'} {abs(c)} = a.",
                 f"So e = {-c}.",
             ],
@@ -214,6 +226,9 @@ def binary_operation_properties(rng: random.Random, level: float) -> Problem:
             f"a {sym} b = {op} on the real numbers, with identity {-c}. What is the inverse of {p}?",
             inv,
             [
+                simple(
+                    "The inverse of a number combines with it to give the identity."
+                ),
                 f"The inverse q satisfies {_p(p)} {sym} q = {-c}: {p} + q {'+' if c > 0 else '-'} {abs(c)} = {-c}.",
                 f"So q = {inv}.",
             ],
@@ -227,6 +242,9 @@ def binary_operation_properties(rng: random.Random, level: float) -> Problem:
             f"The operation a {sym} b = {text} on the real numbers is commutative.",
             None,
             [
+                simple(
+                    "Commutative means the order does not matter. Swap a and b in the rule and see if it is the same."
+                ),
                 f"Commutative means a {sym} b = b {sym} a for all a and b: swap a and b and compare.",
                 "Swapping gives the same expression, so it is commutative."
                 if comm
@@ -240,7 +258,13 @@ def binary_operation_properties(rng: random.Random, level: float) -> Problem:
     return Problem(
         text,
         None,
-        ["Closed means the result is always in the set.", f"{why[0].upper()}{why[1:]}"],
+        [
+            simple(
+                "Closed means every answer is still inside the set. One example outside the set is enough to say no."
+            ),
+            "Closed means the result is always in the set.",
+            f"{why[0].upper()}{why[1:]}",
+        ],
         truth=closed,
         title="Closure",
     )
@@ -261,6 +285,7 @@ def functions_mappings(rng: random.Random, level: float) -> Problem:
             f"{name}(x) = {rule}. What is {name}({k})?",
             a * k + b,
             [
+                simple("f(k) means: put k in place of x in the rule."),
                 f"Replace x with {k}.",
                 f"{name}({k}) = {a} × {_p(k)}{' + ' + str(b) if b > 0 else ' - ' + str(-b) if b else ''} = {a * k + b}.",
             ],
@@ -277,6 +302,9 @@ def functions_mappings(rng: random.Random, level: float) -> Problem:
             f"{name}(x) = {rule} with domain {{{', '.join(map(str, domain))}}}. What is the range?",
             answer,
             [
+                simple(
+                    "The range is the set of outputs. Put each input into the rule."
+                ),
                 "Work out the image of each value in the domain.",
                 ", ".join(f"{name}({x}) = {x * x + b * x + c}" for x in domain) + ".",
                 f"The range is {answer}.",
@@ -303,9 +331,16 @@ def functions_mappings(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"{name}(x) = {rule}. For what value of x is {name}(x) = {v}?",
             x,
-            [f"{rule} = {v}.", f"{linear([(a, 'x')])} = {v - b}, so x = {x}."]
-            if b
-            else [f"{rule} = {v}, so x = {v} ÷ {_p(a)} = {x}."],
+            [
+                simple(
+                    "f(x) = k means the output is k. Set the rule equal to k and solve for x."
+                )
+            ]
+            + (
+                [f"{rule} = {v}.", f"{linear([(a, 'x')])} = {v - b}, so x = {x}."]
+                if b
+                else [f"{rule} = {v}, so x = {v} ÷ {_p(a)} = {x}."]
+            ),
             title="Solving f(x) = k",
         )
 
@@ -319,6 +354,7 @@ def functions_mappings(rng: random.Random, level: float) -> Problem:
         f"{name}(x) = {rule}. What is {name}({p}) {op} {name}({q})?",
         value,
         [
+            simple("Work out each value of the function first, then combine them."),
             f"{name}({p}) = {fp} and {name}({q}) = {fq}.",
             f"{fp} {op} {_p(fq)} = {value}.",
         ],
@@ -356,6 +392,7 @@ def composite_inverse_functions(rng: random.Random, level: float) -> Problem:
                 f"f(x) = {f} and g(x) = {g}. What is f(g({k}))?",
                 value,
                 [
+                    simple("fg(x) means do g first, then f. Work from the inside out."),
                     f"g({k}) = {_p(k)}² {'+' if g_shift >= 0 else '-'} {abs(g_shift)} = {inner}.",
                     f"f({inner}) = {a} × {_p(inner)}{' + ' + str(b) if b > 0 else ' - ' + str(-b) if b else ''} = {value}.",
                 ],
@@ -367,6 +404,7 @@ def composite_inverse_functions(rng: random.Random, level: float) -> Problem:
             f"f(x) = {f} and g(x) = {g}. What is g(f({k}))?",
             value,
             [
+                simple("fg(x) means do g first, then f. Work from the inside out."),
                 f"f({k}) = {inner}.",
                 f"g({inner}) = {_p(inner)}² {'+' if g_shift >= 0 else '-'} {abs(g_shift)} = {value}.",
             ],
@@ -379,6 +417,9 @@ def composite_inverse_functions(rng: random.Random, level: float) -> Problem:
             f"f(x) = {f}. Which is f⁻¹(x)?",
             answer,
             [
+                simple(
+                    "The inverse undoes the function. Make x the subject, then swap the letters."
+                ),
                 f"Write y = {f} and make x the subject: x = {answer.replace('x', 'y')}.",
                 f"So f⁻¹(x) = {answer}.",
             ],
@@ -406,6 +447,9 @@ def composite_inverse_functions(rng: random.Random, level: float) -> Problem:
         f"f(x) = (x {'+' if pp >= 0 else '-'} {abs(pp)})/{q}. What is f⁻¹({k})?",
         inv,
         [
+            simple(
+                "f⁻¹(k) is the input that gives the output k. Set f(x) = k and solve."
+            ),
             f"f⁻¹({k}) is the x with f(x) = {k}: (x {'+' if pp >= 0 else '-'} {abs(pp)})/{q} = {k}.",
             f"x {'+' if pp >= 0 else '-'} {abs(pp)} = {q * k}, so x = {inv}.",
         ],
@@ -430,6 +474,9 @@ def limits_first_principles(rng: random.Random, level: float) -> Problem:
             f"What is lim(x → {a}) ({_poly(terms)})?",
             int(value),
             [
+                simple(
+                    "Try putting the value straight in. If you get a normal number, that is the limit."
+                ),
                 "A polynomial is continuous, so substitute directly.",
                 f"{_poly(terms).replace('x', f'({a})')} = {int(value)}.",
             ],
@@ -447,6 +494,9 @@ def limits_first_principles(rng: random.Random, level: float) -> Problem:
             f"What is lim(x → {root}) ({top})/({bottom})?",
             value,
             [
+                simple(
+                    "Putting the value in gives 0/0, so factorise, cancel the common bracket, then put the value in."
+                ),
                 f"Direct substitution gives 0/0, so factorise: ({bottom})({linear([(1, 'x'), (-other, '')])}).",
                 f"Cancel ({bottom}) and substitute x = {root}: {root} {'-' if other >= 0 else '+'} {abs(other)} = {value}.",
             ],
@@ -462,6 +512,9 @@ def limits_first_principles(rng: random.Random, level: float) -> Problem:
             f"For f(x) = {f}, [f(x + h) - f(x)]/h simplifies to which expression?",
             answer,
             [
+                simple(
+                    "Work out f(x + h) - f(x) by expanding the brackets. The terms without h cancel."
+                ),
                 f"f(x + h) - f(x) = {k}(2xh + h²){' + ' + str(m) + 'h' if m > 0 else ' - ' + str(-m) + 'h' if m else ''}.",
                 f"Divide by h: {answer}.",
             ],
@@ -486,6 +539,9 @@ def limits_first_principles(rng: random.Random, level: float) -> Problem:
         f"From first principles, what is the derivative of y = {_poly(terms)}?",
         answer,
         [
+            simple(
+                "Divide by h, then let h shrink to 0. Any term with h in it disappears."
+            ),
             f"[f(x + h) - f(x)]/h = {linear([(2 * k, 'x'), (k, 'h'), (m, '')])}.",
             f"As h → 0 this becomes {answer}.",
         ],
@@ -513,7 +569,11 @@ def differentiation_rules(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"Differentiate y = {_poly({n: a})}.",
             answer,
-            ["d/dx (axⁿ) = naxⁿ⁻¹.", f"dy/dx = {n} × {_p(a)}{_x(n - 1)} = {answer}."],
+            [
+                simple("Bring the power down to multiply, then take 1 off the power."),
+                "d/dx (axⁿ) = naxⁿ⁻¹.",
+                f"dy/dx = {n} × {_p(a)}{_x(n - 1)} = {answer}.",
+            ],
             distractors=_distinct(
                 answer,
                 [
@@ -536,7 +596,13 @@ def differentiation_rules(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"Differentiate y = {_poly(terms)}.",
             answer,
-            ["Differentiate term by term; a constant gives 0.", f"dy/dx = {answer}."],
+            [
+                simple(
+                    "Do each term on its own: bring the power down, take 1 off the power."
+                ),
+                "Differentiate term by term; a constant gives 0.",
+                f"dy/dx = {answer}.",
+            ],
             distractors=_distinct(
                 answer,
                 [
@@ -562,8 +628,11 @@ def differentiation_rules(rng: random.Random, level: float) -> Problem:
             f"Differentiate y = {a}/{x_n}.",
             answer,
             [
-                f"Write y = {a}x⁻{sup(n)}.",
-                f"dy/dx = {-n} × {_p(a)}x⁻{sup(n + 1)} = {answer}.",
+                simple(
+                    "Write the fraction as a negative power first, then use the power rule."
+                ),
+                f"Write y = {'' if a == 1 else '-' if a == -1 else a}x⁻{sup(n)}.",
+                f"dy/dx = {-n} × {'' if a == 1 else _p(a)}x⁻{sup(n + 1)} = {answer}.",
             ],
             distractors=_distinct(
                 answer,
@@ -588,7 +657,13 @@ def differentiation_rules(rng: random.Random, level: float) -> Problem:
     return Problem(
         f"Differentiate y = ({left})({right}).",
         answer,
-        [f"Expand first: y = {_poly(expanded)}.", f"dy/dx = {answer}."],
+        [
+            simple(
+                "The power rule needs single terms, so multiply out the brackets first."
+            ),
+            f"Expand first: y = {_poly(expanded)}.",
+            f"dy/dx = {answer}.",
+        ],
         distractors=_distinct(
             answer,
             [
@@ -614,7 +689,13 @@ def differentiation_applications(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"What is the gradient of y = {_poly(terms)} at x = {k}?",
             g,
-            [f"dy/dx = {_poly(d)}.", f"At x = {k}: {g}."],
+            [
+                simple(
+                    "dy/dx is the gradient formula. Find it, then put in the x-value."
+                ),
+                f"dy/dx = {_poly(d)}.",
+                f"At x = {k}: {g}.",
+            ],
             title="Gradient at a point",
         )
 
@@ -628,6 +709,9 @@ def differentiation_applications(rng: random.Random, level: float) -> Problem:
             f"At what value of x does y = {_poly(y_poly)} have a turning point?",
             t,
             [
+                simple(
+                    "At a turning point the gradient is 0. Find dy/dx and set it equal to 0."
+                ),
                 f"dy/dx = {_poly(_diff(y_poly))}.",
                 f"Set dy/dx = 0: {_poly(_diff(y_poly))} = 0, so x = {t}.",
             ],
@@ -644,6 +728,9 @@ def differentiation_applications(rng: random.Random, level: float) -> Problem:
                 f"A particle moves so that s = {_poly(s).replace('x', 't')} metres after t seconds. What is its velocity at t = {t}, in m/s?",
                 val,
                 [
+                    simple(
+                        "Velocity is how fast the distance changes, so differentiate s."
+                    ),
                     f"v = ds/dt = {_poly(v).replace('x', 't')}.",
                     f"At t = {t}: v = {val} m/s.",
                 ],
@@ -655,6 +742,9 @@ def differentiation_applications(rng: random.Random, level: float) -> Problem:
             f"A particle moves so that s = {_poly(s).replace('x', 't')} metres after t seconds. What is its acceleration at t = {t}, in m/s²?",
             val,
             [
+                simple(
+                    "Acceleration is how fast the velocity changes, so differentiate twice."
+                ),
                 f"v = {_poly(v).replace('x', 't')}, a = dv/dt = {_poly(acc).replace('x', 't')}.",
                 f"At t = {t}: a = {val} m/s².",
             ],
@@ -670,6 +760,9 @@ def differentiation_applications(rng: random.Random, level: float) -> Problem:
             f"A trader's profit is P = {p}x - {k if k > 1 else ''}x² thousand naira for x {thing}. For what x is the profit greatest?",
             best,
             [
+                simple(
+                    "The profit is biggest where its gradient is 0. Differentiate and set it equal to 0."
+                ),
                 f"dP/dx = {p} - {2 * k}x.",
                 f"Set it to 0: {2 * k}x = {p}, so x = {best}. (d²P/dx² = {-2 * k} < 0, so this is a maximum.)",
             ],
@@ -688,6 +781,9 @@ def differentiation_applications(rng: random.Random, level: float) -> Problem:
         f"The point ({pt}, {yv}) is a turning point of y = {_poly(terms)}. Is it a maximum or a minimum?",
         answer,
         [
+            simple(
+                "Differentiate twice. Positive means a minimum, negative means a maximum."
+            ),
             f"d²y/dx² = {_poly({1: 6, 0: -3 * (a + b)})}.",
             f"At x = {pt}: d²y/dx² = {second}, which is {'negative' if second < 0 else 'positive'}, so it is a {answer.lower()}.",
         ],
@@ -711,7 +807,11 @@ def integration(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"Find ∫ {_poly({n: a})} dx.",
             answer,
-            ["∫ axⁿ dx = axⁿ⁺¹/(n + 1) + c.", f"∫ {_poly({n: a})} dx = {answer}."],
+            [
+                simple("Add 1 to the power, then divide by the new power. Add c."),
+                "∫ axⁿ dx = axⁿ⁺¹/(n + 1) + c.",
+                f"∫ {_poly({n: a})} dx = {answer}.",
+            ],
             distractors=_distinct(
                 answer,
                 [
@@ -733,7 +833,13 @@ def integration(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"Find ∫ ({_poly(terms)}) dx.",
             answer,
-            ["Integrate term by term and add a constant c.", f"= {answer}."],
+            [
+                simple(
+                    "Do each term on its own: add 1 to the power and divide by the new power."
+                ),
+                "Integrate term by term and add a constant c.",
+                f"= {answer}.",
+            ],
             distractors=_distinct(
                 answer,
                 [
@@ -759,6 +865,9 @@ def integration(rng: random.Random, level: float) -> Problem:
             f"dy/dx = {_poly(grad)} and the curve passes through ({x0}, {y0}). What is the constant c in y = {_poly(integ)} + c?",
             c,
             [
+                simple(
+                    "Integrate the gradient to get y, then use the known point to find c."
+                ),
                 f"y = {_poly(integ)} + c.",
                 f"At ({x0}, {y0}): {y0} = {int(_value(integ, x0))} + c, so c = {c}.",
             ],
@@ -778,6 +887,9 @@ def integration(rng: random.Random, level: float) -> Problem:
         f"dy/dx = {_poly(grad)} and y = {y0} when x = {x0}. What is y when x = {x1}?",
         y1,
         [
+            simple(
+                "Integrate the gradient to get y, then put in the known point to find c."
+            ),
             f"y = {_poly(integ)} + c.",
             f"{y0} = {int(_value(integ, x0))} + c, so c = {c}.",
             f"At x = {x1}: y = {int(_value(integ, x1))} + {_p(c)} = {y1}.",
@@ -808,6 +920,9 @@ def definite_integrals(rng: random.Random, level: float) -> Problem:
             f"Find the area under y = {_poly(terms)} from x = 0 to x = {hi}, in square units.",
             area,
             [
+                simple(
+                    "The area under the curve is the definite integral. Integrate, then top limit minus bottom limit."
+                ),
                 f"Area = ∫ from 0 to {hi} of {_poly(terms)} dx = [{ {1: 'x³/3', 3: 'x³', 6: '2x³'}[a] }] from 0 to {hi}.",
                 f"= { {1: f'{hi}³/3', 3: f'{hi}³', 6: f'2 × {hi}³'}[a] } - 0 = {frac(area)}.",
             ],
@@ -824,6 +939,9 @@ def definite_integrals(rng: random.Random, level: float) -> Problem:
         f"Evaluate ∫ from {lo} to {hi} of {_poly(terms) if len(terms) == 1 else '(' + _poly(terms) + ')'} dx.",
         value,
         [
+            simple(
+                "Integrate, leave out c, then put in the top limit and take away the bottom limit."
+            ),
             f"The integral is {_poly(integ)}.",
             f"[{_poly(integ)}] from {lo} to {hi} = {frac(upper)} - {_p(lower)} = {frac(value)}.",
         ],
