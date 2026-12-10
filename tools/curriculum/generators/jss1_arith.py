@@ -501,16 +501,29 @@ def rounding(rng: random.Random, level: float) -> Problem:
     answer = _round_to(n, unit)
     kept = n // unit * unit
     digit = n // (unit // 10) % 10
+    place = n // unit % 10
+    name = UNIT_NAMES[unit]
+
+    if digit >= 5 and place == 9:
+        change = (
+            f"So round up. The {name}s digit is 9, and 9 + 1 = 10: write 0 and "
+            "carry 1 to the next place on the left."
+        )
+    elif digit >= 5:
+        change = (
+            f"5 or more means round up: the {name}s digit {place} becomes {place + 1}."
+        )
+    else:
+        change = f"Less than 5 means round down: the {name}s digit stays {place}."
+
     steps = [
-        f"Look at the digit after the {UNIT_NAMES[unit]}s place: it is {digit}.",
+        f"Find the {name}s digit in {commas(n)}. It is {place}.",
+        f"Look at the digit just to its right. It is {digit}.",
+        change,
+        f"Change every digit after the {name}s place to 0.",
         (
-            f"{digit} is 5 or more, so round up."
-            if digit >= 5
-            else f"{digit} is less than 5, so round down."
-        ),
-        (
-            f"{commas(n)} lies between {commas(kept)} and {commas(kept + unit)}; it "
-            f"rounds to {commas(answer)}."
+            f"Check: {commas(n)} is between {commas(kept)} and "
+            f"{commas(kept + unit)}, and it is nearer to {commas(answer)}."
         ),
     ]
 
@@ -550,6 +563,64 @@ def _sig_round(value: Fraction, figures: int) -> Fraction:
     return Fraction(math.floor(value / unit + Fraction(1, 2))) * unit
 
 
+def _dp_steps(value: Fraction, places: int, digit: int, answer: str) -> list[str]:
+    whole, _, after = dstr(value).partition(".")
+    kept, rest = after[:places], after[places:]
+    plural = "s" if places > 1 else ""
+    return [
+        (
+            "Decimal places are the digits after the point. Keep "
+            f"{places} digit{plural} after the point: {whole}.{kept} | {rest}."
+        ),
+        f"Look at the next digit, just after the line. It is {digit}.",
+        (
+            f"{digit} is 5 or more, so round up: add 1 to the last digit you kept."
+            if digit >= 5
+            else f"{digit} is less than 5, so leave the digits you kept as they are."
+        ),
+        f"Drop every digit after the line. So {dstr(value)} becomes {answer}.",
+    ]
+
+
+def _sf_steps(
+    value: Fraction, figures: int, shown: str, rounded: Fraction
+) -> list[str]:
+    unit = _sig_unit(value, figures)
+    kept = math.floor(value / unit)
+    following = math.floor(value / unit * 10) % 10
+    digits = ", ".join(str(kept))
+    steps = [
+        (
+            "Significant figures are counted from the first digit that is not "
+            f"zero. In {shown}, that is the {str(kept)[0]}."
+            + (
+                " The zeros in front of it only show the size, so they do not count."
+                if value < 1
+                else ""
+            )
+        ),
+        f"Count {figures} significant figures from there: {digits}.",
+        (
+            f"Look at the next digit. It is {following}. "
+            + (
+                "5 or more, so round up: add 1 to the last digit you kept."
+                if following >= 5
+                else "Less than 5, so the digits you kept stay as they are."
+            )
+        ),
+    ]
+
+    if value.denominator == 1:
+        steps.append(
+            "Change the places after them to zeros, so the number stays about "
+            f"the same size: {commas(int(rounded))}."
+        )
+    else:
+        steps.append(f"Drop the digits after them: {dstr(rounded)}.")
+
+    return steps
+
+
 def decimal_places_significant_figures(rng: random.Random, level: float) -> Problem:
     while True:
         if level < 0.5:
@@ -565,13 +636,7 @@ def decimal_places_significant_figures(rng: random.Random, level: float) -> Prob
                 f"Round {dstr(value)} to {places} decimal place"
                 f"{'s' if places > 1 else ''}.",
                 answer,
-                [
-                    (
-                        f"Keep {places} digit{'s' if places > 1 else ''} after the "
-                        f"point and look at the next one: {digit}."
-                    ),
-                    "5 or more rounds up; less than 5 leaves the kept digit as it is.",
-                ],
+                _dp_steps(value, places, digit, answer),
                 title="Rounding to decimal places",
             )
 
@@ -594,22 +659,7 @@ def decimal_places_significant_figures(rng: random.Random, level: float) -> Prob
             continue
 
         shown_value = commas(int(value)) if value.denominator == 1 else dstr(value)
-        first = "the first non-zero digit"
-        steps = [
-            f"Significant figures are counted from {first}.",
-            (
-                f"Keep {figures} of them and look at the next digit to decide "
-                "whether to round up."
-            ),
-        ]
-
-        if value.denominator == 1:
-            steps.append(
-                "Fill the places after them with zeros so the number keeps its "
-                f"size: {commas(int(rounded))}."
-            )
-        else:
-            steps.append("Zeros before the first non-zero digit are not significant.")
+        steps = _sf_steps(value, figures, shown_value, rounded)
 
         return Problem(
             f"Round {shown_value} to {figures} significant figures.",
@@ -640,10 +690,24 @@ def estimation(rng: random.Random, level: float) -> Problem:
                 answer,
                 [
                     (
-                        f"Round each number to 1 significant figure: {commas(a)} ≈ "
-                        f"{commas(ra)} and {b} ≈ {rb}."
+                        "To estimate, make each number simpler first. Round each "
+                        "one to 1 significant figure, so it has only one digit "
+                        "that is not zero."
                     ),
-                    f"Multiply: {commas(ra)} × {rb} = {commas(answer)}.",
+                    (
+                        f"{commas(a)} ≈ {commas(ra)} and {b} ≈ {rb}. (≈ means "
+                        "'is about'.)"
+                    ),
+                    (
+                        f"Now multiply the simple numbers: {commas(ra)} × {rb} = "
+                        f"{commas(answer)}. Tip: multiply the first digits, then "
+                        "add on the zeros."
+                    ),
+                    (
+                        f"The exact answer is {commas(a * b)}, which is close to "
+                        f"{commas(answer)}. The estimate tells us roughly how big "
+                        "the answer should be."
+                    ),
                 ],
                 title="Estimating a product",
             )
@@ -658,8 +722,16 @@ def estimation(rng: random.Random, level: float) -> Problem:
                 f"{commas(a)} ÷ {b}.",
                 answer,
                 [
-                    f"Round each number: {commas(a)} ≈ {commas(ra)} and {b} ≈ {rb}.",
-                    f"Divide: {commas(ra)} ÷ {rb} = {commas(answer)}.",
+                    (
+                        "Round each number to 1 significant figure, so it has "
+                        "only one digit that is not zero."
+                    ),
+                    f"{commas(a)} ≈ {commas(ra)} and {b} ≈ {rb}.",
+                    (
+                        f"Now divide the simple numbers: {commas(ra)} ÷ {rb} = "
+                        f"{commas(answer)}. Check: {commas(answer)} × {rb} = "
+                        f"{commas(ra)}."
+                    ),
                 ],
                 title="Estimating a quotient",
             )
@@ -677,8 +749,15 @@ def estimation(rng: random.Random, level: float) -> Problem:
             "naira?",
             answer,
             [
-                f"₦{commas(price)} ≈ ₦{commas(rp)} and {b} ≈ {rb}.",
-                f"Estimate: {rb} × ₦{commas(rp)} = ₦{commas(answer)}.",
+                (
+                    "The total cost is the number of cartons times the price of "
+                    "one carton. We only need a rough answer, so round first."
+                ),
+                (
+                    f"Round each number to 1 significant figure: ₦{commas(price)} "
+                    f"≈ ₦{commas(rp)} and {b} ≈ {rb}."
+                ),
+                f"Multiply: {rb} × ₦{commas(rp)} = ₦{commas(answer)}.",
             ],
             shown=f"About ₦{commas(answer)}",
             title="Estimating a cost",
@@ -741,8 +820,13 @@ def estimating_measurements(rng: random.Random, level: float) -> Problem:
             answer,
             [
                 (
-                    "Compare with something you know: a ruler is 30 cm, a door is "
-                    "about 2 m, a bag of sugar is 1 kg, a bucket holds about 10 litres."
+                    "Compare with things whose size you know: a school ruler is "
+                    "30 cm long, a classroom door is about 2 m high, a bag of "
+                    "sugar is 1 kg, a bucket holds about 10 litres."
+                ),
+                (
+                    "Think about each choice. The wrong ones are about ten times "
+                    "too big or too small."
                 ),
                 f"Only {answer} is a sensible size for {thing}.",
             ],
@@ -756,8 +840,12 @@ def estimating_measurements(rng: random.Random, level: float) -> Problem:
             f"Which unit is most sensible for measuring {thing}?",
             answer,
             [
-                "Pick the unit that gives a number that is neither tiny nor huge.",
-                f"For {thing}, that is {answer}.",
+                (
+                    "Small things need small units, and big things need big "
+                    "units. A good unit gives a number that is not tiny and not "
+                    "huge."
+                ),
+                f"For {thing}, the sensible unit is {answer}.",
             ],
             distractors=wrong,
             title="Choosing a unit",
@@ -793,17 +881,38 @@ def estimating_measurements(rng: random.Random, level: float) -> Problem:
         a = rng.choice([50, 60, 75])
         b = 3 * rng.randint(2, 4 + int(10 * level))
         answer = b * 100 // a
-        steps = [f"{b} m = {b * 100} cm.", f"{b * 100} ÷ {a} = {answer} paces."]
+        steps = [
+            (
+                "The pace is in centimetres but the corridor is in metres. Change "
+                f"to the same unit first: 1 m = 100 cm, so {b} m = {b * 100} cm."
+            ),
+            (
+                f"Each pace covers about {a} cm. How many {a}s fit into "
+                f"{b * 100}? {b * 100} ÷ {a} = {answer}."
+            ),
+        ]
     elif choice == 1:
         a = rng.choice([5, 10, 15, 20])
         answer = rng.randint(3, 10 + int(30 * level))
         b = a * answer
-        steps = [f"Each bucket is about {a} litres.", f"{b} ÷ {a} = {answer} buckets."]
+        steps = [
+            f"Each bucket adds about {a} litres to the drum.",
+            (
+                f"How many lots of {a} litres make {b} litres? Divide: {b} ÷ {a} = "
+                f"{answer}."
+            ),
+        ]
     else:
         a = rng.choice([12, 15, 20])
         b = rng.randint(2, 4 + int(8 * level))
         answer = a * b
-        steps = [f"Each km takes about {a} minutes.", f"{b} × {a} = {answer} minutes."]
+        steps = [
+            f"Each kilometre takes about {a} minutes.",
+            (
+                f"{b} km is {b} lots of {a} minutes. Multiply: {b} × {a} = "
+                f"{answer} minutes."
+            ),
+        ]
 
     return Problem(
         template.format(a=a, b=b),
