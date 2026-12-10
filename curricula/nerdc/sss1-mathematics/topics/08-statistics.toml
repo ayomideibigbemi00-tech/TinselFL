@@ -95,6 +95,15 @@ title = "Class marks"
 body = """
 What is the class mark (mid-point) of the class 12-14?
 
+1. The class mark is the middle of the class.
+2. Class mark = (lower limit + upper limit) ÷ 2.
+3. (12 + 14) ÷ 2 = 13.
+
+Answer: 13
+"""
+regular = """
+What is the class mark (mid-point) of the class 12-14?
+
 1. Class mark = (lower limit + upper limit) ÷ 2.
 2. (12 + 14) ÷ 2 = 13.
 
@@ -106,6 +115,15 @@ generated = true
 [[concepts.examples]]
 title = "Class marks"
 body = """
+What is the class mark (mid-point) of the class 80-89?
+
+1. The class mark is the middle of the class.
+2. Class mark = (lower limit + upper limit) ÷ 2.
+3. (80 + 89) ÷ 2 = 84.5.
+
+Answer: 84.5
+"""
+regular = """
 What is the class mark (mid-point) of the class 80-89?
 
 1. Class mark = (lower limit + upper limit) ÷ 2.
@@ -121,6 +139,15 @@ title = "Class boundaries"
 body = """
 Marks are recorded as whole numbers. What are the class boundaries of the class 70-79?
 
+1. Class boundaries close the gaps between classes, halfway between one class and the next.
+2. Boundaries lie halfway between neighbouring classes.
+3. 70 - 0.5 and 79 + 0.5.
+
+Answer: 69.5 and 79.5
+"""
+regular = """
+Marks are recorded as whole numbers. What are the class boundaries of the class 70-79?
+
 1. Boundaries lie halfway between neighbouring classes.
 2. 70 - 0.5 and 79 + 0.5.
 
@@ -132,6 +159,15 @@ generated = true
 [[concepts.examples]]
 title = "Reading a frequency table"
 body = """
+Results (cm, recorded to the nearest whole number): 10-19 (6), 20-29 (16), 30-39 (6), 40-49 (4), 50-59 (6). How many are 40 cm or more?
+
+1. Read the question carefully to see which classes count, then add their frequencies.
+2. Add the frequencies of the classes from 40-49 upwards.
+3. 4 + 6 = 10.
+
+Answer: 10
+"""
+regular = """
 Results (cm, recorded to the nearest whole number): 10-19 (6), 20-29 (16), 30-39 (6), 40-49 (4), 50-59 (6). How many are 40 cm or more?
 
 1. Add the frequencies of the classes from 40-49 upwards.
@@ -147,6 +183,15 @@ title = "Reading a frequency table"
 body = """
 Results (cm, recorded to the nearest whole number): 30-34 (15), 35-39 (14), 40-44 (10), 45-49 (18), 50-54 (14), 55-59 (13). How many are 35 cm or more?
 
+1. Read the question carefully to see which classes count, then add their frequencies.
+2. Add the frequencies of the classes from 35-39 upwards.
+3. 14 + 10 + 18 + 14 + 13 = 69.
+
+Answer: 69
+"""
+regular = """
+Results (cm, recorded to the nearest whole number): 30-34 (15), 35-39 (14), 40-44 (10), 45-49 (18), 50-54 (14), 55-59 (13). How many are 35 cm or more?
+
 1. Add the frequencies of the classes from 35-39 upwards.
 2. 14 + 10 + 18 + 14 + 13 = 69.
 
@@ -158,6 +203,14 @@ generated = true
 [[concepts.examples]]
 title = "Total frequency"
 body = """
+Marks: 20-29 (6), 30-39 (8), 40-49 (17), 50-59 (3), 60-69 (9), 70-79 (15). What is the total frequency?
+
+1. The total frequency is how many values there are altogether. Add up the frequency column.
+2. 6 + 8 + 17 + 3 + 9 + 15 = 58.
+
+Answer: 58
+"""
+regular = """
 Marks: 20-29 (6), 30-39 (8), 40-49 (17), 50-59 (3), 60-69 (9), 70-79 (15). What is the total frequency?
 
 1. 6 + 8 + 17 + 3 + 9 + 15 = 58.
@@ -172,6 +225,15 @@ title = "Frequency density"
 body = """
 In a histogram with unequal class widths, a class of width 10 has frequency 50. What is the height of its bar (frequency density)?
 
+1. When class widths are different, bar heights show frequency density, so that the area of each bar shows the frequency.
+2. Frequency density = frequency ÷ class width.
+3. 50 ÷ 10 = 5.
+
+Answer: 5
+"""
+regular = """
+In a histogram with unequal class widths, a class of width 10 has frequency 50. What is the height of its bar (frequency density)?
+
 1. Frequency density = frequency ÷ class width.
 2. 50 ÷ 10 = 5.
 
@@ -183,6 +245,15 @@ generated = true
 [[concepts.examples]]
 title = "Frequency from a histogram"
 body = """
+In a histogram with unequal class widths, the bar for a class of width 20 has height (frequency density) 4. What is the frequency of that class?
+
+1. In a histogram, the area of a bar shows the frequency: area = height × width.
+2. Frequency = frequency density × class width.
+3. 4 × 20 = 80.
+
+Answer: 80
+"""
+regular = """
 In a histogram with unequal class widths, the bar for a class of width 20 has height (frequency density) 4. What is the frequency of that class?
 
 1. Frequency = frequency density × class width.

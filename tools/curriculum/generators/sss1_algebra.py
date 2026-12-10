@@ -1484,7 +1484,7 @@ def quadratic_formula(rng: random.Random, level: float) -> Problem:
                     "The discriminant b² - 4ac tells you how many roots: positive means 2, zero "
                     "means 1 (repeated), negative means none."
                 ),
-                f"b² - 4ac = {b * b} - {4 * a * c} = {disc}.",
+                f"b² - 4ac = {b * b} - {_p(4 * a * c)} = {disc}.",
                 {
                     2: "It is positive, so there are 2 real roots.",
                     1: "It is zero, so there is 1 (repeated) root.",
