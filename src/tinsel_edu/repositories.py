@@ -1067,9 +1067,10 @@ class LearningContentRepository:
                     kind,
                     title,
                     body,
-                    position
+                    position,
+                    regular_body
                 )
-                VALUES (?, ?, ?, ?, ?, ?)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     content.content_id,
@@ -1078,6 +1079,7 @@ class LearningContentRepository:
                     content.title,
                     content.body,
                     content.position,
+                    content.regular_body,
                 ),
             )
 
@@ -1100,6 +1102,7 @@ class LearningContentRepository:
             title=row["title"],
             body=row["body"],
             position=row["position"],
+            regular_body=row["regular_body"],
         )
 
     def get(self, content_id: str) -> LearningContent:
@@ -1108,7 +1111,8 @@ class LearningContentRepository:
         with closing(self.database.connect()) as connection:
             row = connection.execute(
                 """
-                SELECT content_id, concept_id, kind, title, body, position
+                SELECT content_id, concept_id, kind, title, body, position,
+                    regular_body
                 FROM learning_content
                 WHERE content_id = ?
                 """,
@@ -1126,7 +1130,8 @@ class LearningContentRepository:
         with closing(self.database.connect()) as connection:
             rows = connection.execute(
                 """
-                SELECT content_id, concept_id, kind, title, body, position
+                SELECT content_id, concept_id, kind, title, body, position,
+                    regular_body
                 FROM learning_content
                 WHERE concept_id = ?
                 ORDER BY

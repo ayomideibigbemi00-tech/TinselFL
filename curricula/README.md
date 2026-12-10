@@ -94,11 +94,13 @@ alignment = "..."                              # optional; overrides the topic's
 
 [[concepts.lessons]]      # one or more, shown in this order
 title = "..."
-body = """..."""
+body = """..."""          # the Simplified explanation (the default)
+regular = """..."""       # optional: the Regular explanation
 
 [[concepts.examples]]     # worked examples of this same concept, in order
 title = "..."
 body = """..."""
+regular = """..."""       # optional
 difficulty = 0.2          # optional; required when [standards] asks for order
 
 [[concepts.questions]]
@@ -186,6 +188,20 @@ and extra spaces. So:
 - Use `check` on numeric answers wherever the answer can be recomputed.
 
 ## Content rules
+
+Learners pick how lessons and worked examples are explained:
+
+- **Simplified** (`body`, the default) is for a learner who is struggling. Define
+  every key word before using it, put one idea in each short paragraph, give a
+  method as numbered steps followed by a small example, show every step of a
+  worked example with the reason for it, and finish with a check.
+- **Regular** (`regular`) keeps every step and the reason for it, but does not
+  stop to explain everyday words or ideas from earlier classes, so it reads
+  faster. Leave it out when it would say the same as Simplified.
+
+In generators, wrap a step in `simple(...)` when it belongs to Simplified only,
+or in `both(simplified, regular)` when Regular says it more briefly. `worked()`
+then writes both versions.
 
 - All wording is Tinsel's own. Align to NERDC performance objectives, but never
   copy text from NERDC documents, schemes of work or textbooks.

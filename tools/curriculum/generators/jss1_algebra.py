@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import random
 
-from ..qlib import Problem, build, commas, linear, signed
+from ..qlib import Problem, both, build, commas, linear, signed, simple
 
 LETTERS = "abcdkmnpqrtxy"
 
@@ -156,7 +156,7 @@ def algebraic_symbols(rng: random.Random, level: float) -> Problem:
         prompt,
         answer,
         [
-            "Read the words slowly and turn each part into maths.",
+            simple("Read the words slowly and turn each part into maths."),
             reason,
             f"So the expression is {answer}.",
         ],
@@ -199,13 +199,15 @@ def substitution(rng: random.Random, level: float) -> Problem:
         text, value = f"{a}{v} + {b}", a * n + b
         given = f"{v} = {n}"
         steps = [
-            (
+            both(
                 f"Replace {v} with {n}. Put the negative number in brackets so "
-                f"the signs do not get mixed up: {a} × ({n}) + {b}."
+                f"the signs do not get mixed up: {a} × ({n}) + {b}.",
+                f"Substitute {v} = {n}: {a} × ({n}) + {b}.",
             ),
-            (
+            both(
                 f"Multiply first. A positive times a negative is negative: "
-                f"{a} × ({n}) = {a * n}."
+                f"{a} × ({n}) = {a * n}.",
+                f"Multiply first: {a} × ({n}) = {a * n}.",
             ),
             f"Then add: {a * n} + {b} = {value}.",
         ]
@@ -286,10 +288,11 @@ def like_terms(rng: random.Random, level: float) -> Problem:
         answer = linear([(total, v)])
         wrong = [linear([(a + b + c, v)]), str(total), f"{total}{v}²"]
         steps = [
-            (
+            both(
                 f"All the terms have the same letter, {v}, so they are like terms. "
                 f"Think of {v} as one mango: {a} mangoes + {b} mangoes - {c} "
-                "mangoes."
+                "mangoes.",
+                f"All the terms are like terms (they all have {v}).",
             ),
             (
                 f"Work with the numbers in front and keep the letter: {a} + {b} - "
@@ -319,7 +322,7 @@ def like_terms(rng: random.Random, level: float) -> Problem:
             linear([(a + b + c + d, v + w)]),
         ]
         steps = [
-            (
+            simple(
                 "Like terms have the same letter. Each term takes the sign in "
                 f"front of it. Group the {v} terms together and the {w} terms "
                 "together."
@@ -393,7 +396,7 @@ def expanding_brackets(rng: random.Random, level: float) -> Problem:
             linear([(k * a, v), (-k * sign * b, "")]),
         ]
         steps = [
-            (
+            simple(
                 f"{k}({inside}) means {k} times everything inside the bracket. "
                 f"Think of {k} bags, each holding {inside}."
             ),
@@ -419,10 +422,11 @@ def expanding_brackets(rng: random.Random, level: float) -> Problem:
             linear([(-k * a, v), (sign * b, "")]),
         ]
         steps = [
-            (
+            both(
                 f"Multiply every term inside by -{k}. Remember the sign rules: "
                 "negative × positive = negative, and negative × negative = "
-                "positive."
+                "positive.",
+                f"Multiply every term by -{k}, minding the signs.",
             ),
             f"First term: -{k} × {linear([(a, v)])} = {linear([(-k * a, v)])}.",
             (
@@ -465,7 +469,7 @@ def expanding_brackets(rng: random.Random, level: float) -> Problem:
             linear([(a1 + a2, v), (b1 + b2, "")]),
         ]
         steps = [
-            (
+            simple(
                 "Remove each bracket by multiplying everything inside by the "
                 "number in front of it."
             ),
@@ -505,10 +509,11 @@ def open_sentences(rng: random.Random, level: float) -> Problem:
             f"Find the missing number: □ + {a} = {x + a}.",
             x,
             [
-                f"Ask: what number, added to {a}, makes {x + a}?",
-                (
+                simple(f"Ask: what number, added to {a}, makes {x + a}?"),
+                both(
                     f"Taking away undoes adding. So take {a} away from "
-                    f"{x + a}: {x + a} - {a} = {x}."
+                    f"{x + a}: {x + a} - {a} = {x}.",
+                    f"{x + a} - {a} = {x}.",
                 ),
                 f"Check: {x} + {a} = {x + a}. ✓",
             ],
@@ -522,8 +527,13 @@ def open_sentences(rng: random.Random, level: float) -> Problem:
                 f"Find the missing number: {a} × □ = {a * x}.",
                 x,
                 [
-                    f"Ask: {a} times what number makes {a * x}?",
-                    (f"Dividing undoes multiplying. So divide: {a * x} ÷ {a} = {x}."),
+                    simple(f"Ask: {a} times what number makes {a * x}?"),
+                    both(
+                        (
+                            f"Dividing undoes multiplying. So divide: {a * x} ÷ {a} = {x}."
+                        ),
+                        f"{a * x} ÷ {a} = {x}.",
+                    ),
                     f"Check: {a} × {x} = {a * x}. ✓",
                 ],
                 title="Finding the missing number",
@@ -532,10 +542,11 @@ def open_sentences(rng: random.Random, level: float) -> Problem:
             f"Find the missing number: {a * x} ÷ □ = {a}.",
             x,
             [
-                f"Ask: {a * x} divided by what number gives {a}?",
-                (
+                simple(f"Ask: {a * x} divided by what number gives {a}?"),
+                both(
                     f"If {a * x} shared into some groups gives {a} in each, the "
-                    f"number of groups is {a * x} ÷ {a} = {x}."
+                    f"number of groups is {a * x} ÷ {a} = {x}.",
+                    f"{a * x} ÷ {a} = {x}.",
                 ),
                 f"Check: {a * x} ÷ {x} = {a}. ✓",
             ],
@@ -548,9 +559,10 @@ def open_sentences(rng: random.Random, level: float) -> Problem:
             f"Find the missing number: {a} × □ + {b} = {a * x + b}.",
             x,
             [
-                (
+                both(
                     f"Two things happened to the box: it was multiplied by {a}, "
-                    f"then {b} was added. Undo them in reverse order."
+                    f"then {b} was added. Undo them in reverse order.",
+                    "Undo the steps in reverse order.",
                 ),
                 (
                     f"Undo the + {b} by taking away {b}: {a * x + b} - {b} = "
@@ -568,9 +580,10 @@ def open_sentences(rng: random.Random, level: float) -> Problem:
         f"Find the missing number: □ ÷ {a} - {b} = {x - b}.",
         big,
         [
-            (
+            both(
                 f"Two things happened to the box: it was divided by {a}, then {b} "
-                "was taken away. Undo them in reverse order."
+                "was taken away. Undo them in reverse order.",
+                "Undo the steps in reverse order.",
             ),
             (f"Undo the - {b} by adding {b}: {x - b} + {b} = {x}. So □ ÷ {a} = {x}."),
             f"Undo the ÷ {a} by multiplying: {x} × {a} = {big}.",
@@ -597,10 +610,11 @@ def one_step_equations(rng: random.Random, level: float) -> Problem:
         prompt, steps = (
             f"Solve {v} + {a} = {x + a}.",
             [
-                (
+                both(
                     f"{a} was added to {v}. To undo adding, take away. Take {a} "
                     f"from both sides to keep the balance: {v} = {x + a} - {a} = "
-                    f"{x}."
+                    f"{x}.",
+                    f"Take {a} from both sides: {v} = {x + a} - {a} = {x}.",
                 ),
                 f"Check: {_paren(x)} + {a} = {x + a}. ✓",
             ],
@@ -610,10 +624,11 @@ def one_step_equations(rng: random.Random, level: float) -> Problem:
         prompt, steps = (
             f"Solve {v} - {a} = {x - a}.",
             [
-                (
+                both(
                     f"{a} was taken away from {v}. To undo taking away, add. Add "
                     f"{a} to both sides to keep the balance: {v} = {_paren(x - a)} "
-                    f"+ {a} = {x}."
+                    f"+ {a} = {x}.",
+                    f"Add {a} to both sides: {v} = {_paren(x - a)} + {a} = {x}.",
                 ),
                 f"Check: {_paren(x)} - {a} = {x - a}. ✓",
             ],
@@ -623,9 +638,10 @@ def one_step_equations(rng: random.Random, level: float) -> Problem:
         prompt, steps = (
             f"Solve {a}{v} = {a * x}.",
             [
-                (
+                both(
                     f"{a}{v} means {a} × {v}. To undo multiplying, divide. Divide "
-                    f"both sides by {a}: {v} = {a * x} ÷ {_paren(a)} = {x}."
+                    f"both sides by {a}: {v} = {a * x} ÷ {_paren(a)} = {x}.",
+                    f"Divide both sides by {a}: {v} = {a * x} ÷ {_paren(a)} = {x}.",
                 ),
                 f"Check: {a} × {_paren(x)} = {a * x}. ✓",
             ],
@@ -635,10 +651,11 @@ def one_step_equations(rng: random.Random, level: float) -> Problem:
         prompt, steps = (
             f"Solve {v}/{a} = {x}.",
             [
-                (
+                both(
                     f"{v}/{a} means {v} ÷ {a}. To undo dividing, multiply. "
                     f"Multiply both sides by {a}: {v} = {_paren(x)} × {a} = "
-                    f"{x * a}."
+                    f"{x * a}.",
+                    f"Multiply both sides by {a}: {v} = {_paren(x)} × {a} = {x * a}.",
                 ),
                 f"Check: {x * a} ÷ {a} = {x}. ✓",
             ],
@@ -664,18 +681,20 @@ def two_step_equations(rng: random.Random, level: float) -> Problem:
         c = a * x + b
         prompt = f"Solve {a}{v} + {b} = {c}."
         steps = [
-            (
+            simple(
                 f"Look at what was done to {v}: it was multiplied by {a}, then {b} "
                 "was added. We undo these in reverse order, so we deal "
                 f"with the + {b} first."
             ),
-            (
+            both(
                 f"The opposite of adding {b} is taking away {b}. Take {b} from "
-                f"both sides: {a}{v} = {c} - {b} = {c - b}."
+                f"both sides: {a}{v} = {c} - {b} = {c - b}.",
+                f"Take {b} from both sides: {a}{v} = {c} - {b} = {c - b}.",
             ),
-            (
+            both(
                 f"The opposite of multiplying by {a} is dividing by {a}. Divide "
-                f"both sides by {a}: {v} = {c - b} ÷ {a} = {x}."
+                f"both sides by {a}: {v} = {c - b} ÷ {a} = {x}.",
+                f"Divide both sides by {a}: {v} = {c - b} ÷ {a} = {x}.",
             ),
             f"Check: {a} × {_paren(x)} + {b} = {a * x} + {b} = {c}. ✓",
         ]
@@ -684,18 +703,20 @@ def two_step_equations(rng: random.Random, level: float) -> Problem:
         c = a * x - b
         prompt = f"Solve {a}{v} - {b} = {c}."
         steps = [
-            (
+            simple(
                 f"Look at what was done to {v}: it was multiplied by {a}, then {b} "
                 "was taken away. We undo these in reverse order, so we "
                 f"deal with the - {b} first."
             ),
-            (
+            both(
                 f"The opposite of taking away {b} is adding {b}. Add {b} to both "
-                f"sides: {a}{v} = {c} + {b} = {c + b}."
+                f"sides: {a}{v} = {c} + {b} = {c + b}.",
+                f"Add {b} to both sides: {a}{v} = {c} + {b} = {c + b}.",
             ),
-            (
+            both(
                 f"The opposite of multiplying by {a} is dividing by {a}. Divide "
-                f"both sides by {a}: {v} = {c + b} ÷ {a} = {x}."
+                f"both sides by {a}: {v} = {c + b} ÷ {a} = {x}.",
+                f"Divide both sides by {a}: {v} = {c + b} ÷ {a} = {x}.",
             ),
             f"Check: {a} × {_paren(x)} - {b} = {a * x} - {b} = {c}. ✓",
         ]
@@ -716,7 +737,7 @@ def two_step_equations(rng: random.Random, level: float) -> Problem:
         )
         prompt = f"Solve {a}({inside}) = {c}."
         steps = [
-            (
+            simple(
                 f"{a}({inside}) means {a} times the whole of ({inside}). The last "
                 f"thing done was multiplying by {a}, so undo that first."
             ),
@@ -747,11 +768,12 @@ def two_step_equations(rng: random.Random, level: float) -> Problem:
         rest = linear([(a - c, v)])
         prompt = f"Solve {left} = {right}."
         steps = [
-            (
+            both(
                 f"{v} is on both sides. We want it on one side only. {small} is "
                 f"the smaller {v} term, so take {small} away from both sides. "
                 f"{left} - {small} = {right} - {small}, which leaves "
-                f"{linear([(a - c, v), (b, '')])} = {d}."
+                f"{linear([(a - c, v), (b, '')])} = {d}.",
+                f"Take {small} from both sides: {linear([(a - c, v), (b, '')])} = {d}.",
             ),
         ]
 
@@ -826,7 +848,7 @@ def equation_word_problems(rng: random.Random, level: float) -> Problem:
             "smallest of them?",
             n,
             [
-                (
+                simple(
                     "Consecutive means one after the other, like 7, 8, 9. Each "
                     "number is 1 more than the one before."
                 ),

@@ -250,6 +250,7 @@ class Database:
                     body TEXT NOT NULL,
                     position INTEGER NOT NULL DEFAULT 0
                         CHECK (position >= 0),
+                    regular_body TEXT NOT NULL DEFAULT '',
 
                     UNIQUE (concept_id, kind, position),
 
@@ -336,6 +337,9 @@ _LATER_COLUMNS = {
     },
     "concepts": {
         "position": "INTEGER NOT NULL DEFAULT 0 CHECK (position >= 0)",
+    },
+    "learning_content": {
+        "regular_body": "TEXT NOT NULL DEFAULT ''",
     },
 }
 

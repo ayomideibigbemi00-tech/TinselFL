@@ -27,6 +27,11 @@ A full turn, all the way round, is 360°.
 A half turn is 180°. It looks like a straight line.
 A quarter turn is 90°. This is called a right angle. It is the square corner of a book or a door frame. In diagrams it is marked with a small square.
 """
+regular = """
+An angle measures the turn between two lines that meet at a point. Angles are measured in degrees (°) with a protractor.
+
+A full turn is 360°, a half turn (a straight line) is 180°, and a quarter turn is a right angle, 90°, marked with a small square.
+"""
 
 [[concepts.lessons]]
 title = "Names for angles"
@@ -41,6 +46,15 @@ We name angles by their size:
 Examples: 35° is acute. 140° is obtuse. 250° is reflex.
 
 On a clock, the 12 numbers split the full turn of 360° into 12 equal parts. Each part is 360 ÷ 12 = 30°. At 3 o'clock the hands are 3 parts apart: 3 × 30 = 90°, a right angle.
+"""
+regular = """
+- Acute: less than 90°.
+- Right: exactly 90°.
+- Obtuse: between 90° and 180°.
+- Straight: exactly 180°.
+- Reflex: between 180° and 360°.
+
+On a clock each hour space is 360 ÷ 12 = 30°, so at 3 o'clock the hands make 90°.
 """
 
 [[concepts.examples]]
@@ -82,6 +96,14 @@ What kind of angle measures 169°?
 
 Answer: Obtuse
 """
+regular = """
+What kind of angle measures 169°?
+
+1. Acute is under 90°, obtuse is between 90° and 180°, and reflex is between 180° and 360°.
+2. 169° is between 90° and 180°, so it is obtuse.
+
+Answer: Obtuse
+"""
 difficulty = 0.2
 generated = true
 
@@ -93,6 +115,14 @@ What kind of angle measures 109°?
 1. Compare the angle with a right angle (90°, a square corner) and a straight line (180°).
 2. Less than 90° is acute (sharp). Between 90° and 180° is obtuse (blunt). Between 180° and 360° is reflex.
 3. 109° is between 90° and 180°, so it is obtuse.
+
+Answer: Obtuse
+"""
+regular = """
+What kind of angle measures 109°?
+
+1. Acute is under 90°, obtuse is between 90° and 180°, and reflex is between 180° and 360°.
+2. 109° is between 90° and 180°, so it is obtuse.
 
 Answer: Obtuse
 """
@@ -110,6 +140,14 @@ What kind of angle measures 51°?
 
 Answer: Acute
 """
+regular = """
+What kind of angle measures 51°?
+
+1. Acute is under 90°, obtuse is between 90° and 180°, and reflex is between 180° and 360°.
+2. 51° is less than 90°, so it is acute.
+
+Answer: Acute
+"""
 difficulty = 0.4
 generated = true
 
@@ -121,6 +159,14 @@ What kind of angle measures 159°?
 1. Compare the angle with a right angle (90°, a square corner) and a straight line (180°).
 2. Less than 90° is acute (sharp). Between 90° and 180° is obtuse (blunt). Between 180° and 360° is reflex.
 3. 159° is between 90° and 180°, so it is obtuse.
+
+Answer: Obtuse
+"""
+regular = """
+What kind of angle measures 159°?
+
+1. Acute is under 90°, obtuse is between 90° and 180°, and reflex is between 180° and 360°.
+2. 159° is between 90° and 180°, so it is obtuse.
 
 Answer: Obtuse
 """
@@ -138,6 +184,14 @@ How many degrees are there in 1/6 of a full turn?
 
 Answer: 60°
 """
+regular = """
+How many degrees are there in 1/6 of a full turn?
+
+1. 1/6 of 360 means: divide 360 into 6 equal parts, then take 1. 360 ÷ 6 = 60.
+2. So 1/6 of a full turn is 60°.
+
+Answer: 60°
+"""
 difficulty = 0.6
 generated = true
 
@@ -147,6 +201,15 @@ body = """
 What is the smaller angle between the hands of a clock at 6 o'clock, in degrees?
 
 1. A clock face is a full turn, 360°, split into 12 equal hour spaces. So each hour space is 360 ÷ 12 = 30°.
+2. At 6 o'clock the minute hand points at 12 and the hour hand points at 6. They are 6 hour spaces apart: 6 × 30 = 180°.
+3. So the smaller angle between the hands is 180°.
+
+Answer: 180°
+"""
+regular = """
+What is the smaller angle between the hands of a clock at 6 o'clock, in degrees?
+
+1. Each hour space is 360 ÷ 12 = 30°.
 2. At 6 o'clock the minute hand points at 12 and the hour hand points at 6. They are 6 hour spaces apart: 6 × 30 = 180°.
 3. So the smaller angle between the hands is 180°.
 
@@ -168,6 +231,17 @@ What is the smaller angle between the hands of a clock at half past 9, in degree
 
 Answer: 105°
 """
+regular = """
+What is the smaller angle between the hands of a clock at half past 9, in degrees?
+
+1. Each hour space is 360 ÷ 12 = 30°.
+2. At half past, the minute hand points at 6. That is 6 × 30 = 180° from 12.
+3. The hour hand has gone half way from 9 to 10. That is 9 × 30 + 15 = 285° from 12.
+4. The gap between the hands is the difference: 105°. (If the gap is more than 180°, go the shorter way round: 360° minus the gap.)
+5. So the smaller angle between the hands is 105°.
+
+Answer: 105°
+"""
 difficulty = 0.8
 generated = true
 
@@ -177,6 +251,17 @@ body = """
 What is the smaller angle between the hands of a clock at half past 3, in degrees?
 
 1. A clock face is a full turn, 360°, split into 12 equal hour spaces. So each hour space is 360 ÷ 12 = 30°.
+2. At half past, the minute hand points at 6. That is 6 × 30 = 180° from 12.
+3. The hour hand has gone half way from 3 to 4. That is 3 × 30 + 15 = 105° from 12.
+4. The gap between the hands is the difference: 75°. (If the gap is more than 180°, go the shorter way round: 360° minus the gap.)
+5. So the smaller angle between the hands is 75°.
+
+Answer: 75°
+"""
+regular = """
+What is the smaller angle between the hands of a clock at half past 3, in degrees?
+
+1. Each hour space is 360 ÷ 12 = 30°.
 2. At half past, the minute hand points at 6. That is 6 × 30 = 180° from 12.
 3. The hour hand has gone half way from 3 to 4. That is 3 × 30 + 15 = 105° from 12.
 4. The gap between the hands is the difference: 75°. (If the gap is more than 180°, go the shorter way round: 360° minus the gap.)
@@ -326,6 +411,11 @@ All the way round is a full turn. If three angles at a point are 100°, 120° an
 Fact 3. Vertically opposite angles are equal.
 When two straight lines cross, they make an X shape with four angles. The angles opposite each other (across the point) are equal.
 """
+regular = """
+- Angles on a straight line add up to 180°.
+- Angles around a point add up to 360°.
+- Vertically opposite angles (across a crossing point) are equal.
+"""
 
 [[concepts.lessons]]
 title = "Two useful words, and angles with letters"
@@ -343,6 +433,11 @@ Example: angles of 3x and 2x sit on a straight line.
 2. So 3x + 2x = 180.
 3. 5x = 180, so x = 36.
 The angles are 3 × 36 = 108° and 2 × 36 = 72°. Check: 108 + 72 = 180. ✓
+"""
+regular = """
+Complementary angles add up to 90°; supplementary angles add up to 180°.
+
+When angles are written with letters, use the right fact to form an equation and solve it. If 3x and 2x lie on a straight line, 5x = 180, so x = 36 and the angles are 108° and 72°.
 """
 
 [[concepts.examples]]
@@ -371,6 +466,16 @@ Two angles on a straight line are 116° and x°. What is x?
 
 Answer: 64
 """
+regular = """
+Two angles on a straight line are 116° and x°. What is x?
+
+1. Angles on a straight line add up to 180°.
+2. So 116 + x = 180.
+3. Take 116 from both sides: x = 180 - 116 = 64.
+4. Check: 116 + 64 = 180. ✓
+
+Answer: 64
+"""
 difficulty = 0.2
 generated = true
 
@@ -380,6 +485,16 @@ body = """
 Two angles on a straight line are 39° and x°. What is x?
 
 1. A straight line is a half turn, which is 180°. So angles that sit together on a straight line add up to 180°.
+2. So 39 + x = 180.
+3. Take 39 from both sides: x = 180 - 39 = 141.
+4. Check: 39 + 141 = 180. ✓
+
+Answer: 141
+"""
+regular = """
+Two angles on a straight line are 39° and x°. What is x?
+
+1. Angles on a straight line add up to 180°.
 2. So 39 + x = 180.
 3. Take 39 from both sides: x = 180 - 39 = 141.
 4. Check: 39 + 141 = 180. ✓
@@ -399,6 +514,13 @@ Two straight lines cross. One angle is 101°. What is the angle next to it (not 
 
 Answer: 79°
 """
+regular = """
+Two straight lines cross. One angle is 101°. What is the angle next to it (not opposite it), in degrees?
+
+1. Angles on a straight line add up to 180°. So the angle next to it is 180 - 101 = 79°.
+
+Answer: 79°
+"""
 difficulty = 0.4
 generated = true
 
@@ -413,6 +535,15 @@ Four angles meet at a point: 60°, 84°, 62° and y°. What is y?
 
 Answer: 154
 """
+regular = """
+Four angles meet at a point: 60°, 84°, 62° and y°. What is y?
+
+1. Angles at a point add up to 360°.
+2. Add the angles you know: 60 + 84 + 62 = 206.
+3. The missing angle is what is left: y = 360 - 206 = 154.
+
+Answer: 154
+"""
 difficulty = 0.5
 generated = true
 
@@ -422,6 +553,15 @@ body = """
 Four angles meet at a point: 92°, 96°, 49° and y°. What is y?
 
 1. Angles all the way round a point make a full turn, so they add up to 360°.
+2. Add the angles you know: 92 + 96 + 49 = 237.
+3. The missing angle is what is left: y = 360 - 237 = 123.
+
+Answer: 123
+"""
+regular = """
+Four angles meet at a point: 92°, 96°, 49° and y°. What is y?
+
+1. Angles at a point add up to 360°.
 2. Add the angles you know: 92 + 96 + 49 = 237.
 3. The missing angle is what is left: y = 360 - 237 = 123.
 
@@ -458,6 +598,17 @@ Two straight lines cross. Vertically opposite angles are (3x + 26)° and (x + 96
 
 Answer: 35
 """
+regular = """
+Two straight lines cross. Vertically opposite angles are (3x + 26)° and (x + 96)°. What is x?
+
+1. Vertically opposite angles are equal.
+2. So the two expressions are equal: 3x + 26 = x + 96.
+3. Take x from both sides: 2x + 26 = 96. Take 26 from both sides: 2x = 70.
+4. x = 35, because 70 ÷ 2 = 35.
+5. Check: 3 × 35 + 26 = 131 and 1 × 35 + 96 = 131. ✓
+
+Answer: 35
+"""
 difficulty = 0.8
 generated = true
 
@@ -467,6 +618,17 @@ body = """
 Two straight lines cross. Vertically opposite angles are (2x + 1)° and (x + 40)°. What is x?
 
 1. When two straight lines cross, the angles opposite each other (vertically opposite angles) are equal.
+2. So the two expressions are equal: 2x + 1 = x + 40.
+3. Take x from both sides: x + 1 = 40. Take 1 from both sides: x = 39.
+4. x = 39.
+5. Check: 2 × 39 + 1 = 79 and 1 × 39 + 40 = 79. ✓
+
+Answer: 39
+"""
+regular = """
+Two straight lines cross. Vertically opposite angles are (2x + 1)° and (x + 40)°. What is x?
+
+1. Vertically opposite angles are equal.
 2. So the two expressions are equal: 2x + 1 = x + 40.
 3. Take x from both sides: x + 1 = 40. Take 1 from both sides: x = 39.
 4. x = 39.
@@ -621,6 +783,9 @@ Examples: the two rails of a railway track, the lines in your exercise book, the
 
 In diagrams, parallel lines are marked with matching arrows, like > on each line.
 """
+regular = """
+Parallel lines go in the same direction and stay the same distance apart, never meeting, like railway lines. They are marked with matching arrows.
+"""
 
 [[concepts.lessons]]
 title = "Perpendicular lines"
@@ -635,6 +800,13 @@ In shapes:
 - In a trapezium, there is only one pair of parallel sides.
 
 In class you will also draw these lines with a ruler, a pair of compasses and a set square. Practise that on paper, because it cannot be marked here.
+"""
+regular = """
+Perpendicular lines meet at a right angle (90°).
+
+In a rectangle, opposite sides are parallel and adjacent sides are perpendicular. A square's diagonals are perpendicular. A trapezium has one pair of parallel sides.
+
+Practise drawing these with a ruler, compasses and a set square in class.
 """
 
 [[concepts.examples]]
@@ -672,6 +844,13 @@ True or false: parallel lines are always the same distance apart.
 
 Answer: True
 """
+regular = """
+True or false: parallel lines are always the same distance apart.
+
+1. That is what parallel means: they never get closer or further apart.
+
+Answer: True
+"""
 difficulty = 0.2
 generated = true
 
@@ -681,6 +860,14 @@ body = """
 In parallelogram WXYZ, which side is parallel to XY?
 
 1. The letters name the corners in order going round: W, X, Y, Z. So the sides are WX, XY, YZ and ZW.
+2. In a parallelogram, opposite sides are parallel. The side opposite XY is ZW.
+
+Answer: ZW
+"""
+regular = """
+In parallelogram WXYZ, which side is parallel to XY?
+
+1. The sides are WX, XY, YZ and ZW.
 2. In a parallelogram, opposite sides are parallel. The side opposite XY is ZW.
 
 Answer: ZW
@@ -699,6 +886,14 @@ OA and OB are perpendicular. A line OC lies between them, with angle AOC = 84°.
 
 Answer: 6°
 """
+regular = """
+OA and OB are perpendicular. A line OC lies between them, with angle AOC = 84°. What is angle COB, in degrees?
+
+1. Perpendicular means angle AOB = 90°, and AOC + COB = 90°.
+2. So angle COB = 90 - 84 = 6°.
+
+Answer: 6°
+"""
 difficulty = 0.4
 generated = true
 
@@ -708,6 +903,14 @@ body = """
 In parallelogram EFGH, which side is parallel to HE?
 
 1. The letters name the corners in order going round: E, F, G, H. So the sides are EF, FG, GH and HE.
+2. In a parallelogram, opposite sides are parallel. The side opposite HE is FG.
+
+Answer: FG
+"""
+regular = """
+In parallelogram EFGH, which side is parallel to HE?
+
+1. The sides are EF, FG, GH and HE.
 2. In a parallelogram, opposite sides are parallel. The side opposite HE is FG.
 
 Answer: FG
@@ -726,6 +929,14 @@ OA and OB are perpendicular. A line OC lies between them, with angle AOC = 25°.
 
 Answer: 65°
 """
+regular = """
+OA and OB are perpendicular. A line OC lies between them, with angle AOC = 25°. What is angle COB, in degrees?
+
+1. Perpendicular means angle AOB = 90°, and AOC + COB = 90°.
+2. So angle COB = 90 - 25 = 65°.
+
+Answer: 65°
+"""
 difficulty = 0.6
 generated = true
 
@@ -735,6 +946,14 @@ body = """
 In parallelogram KLMN, which side is parallel to KL?
 
 1. The letters name the corners in order going round: K, L, M, N. So the sides are KL, LM, MN and NK.
+2. In a parallelogram, opposite sides are parallel. The side opposite KL is MN.
+
+Answer: MN
+"""
+regular = """
+In parallelogram KLMN, which side is parallel to KL?
+
+1. The sides are KL, LM, MN and NK.
 2. In a parallelogram, opposite sides are parallel. The side opposite KL is MN.
 
 Answer: MN
@@ -753,6 +972,14 @@ OA and OB are perpendicular. A line OC lies between them, with angle AOC = 12°.
 
 Answer: 78°
 """
+regular = """
+OA and OB are perpendicular. A line OC lies between them, with angle AOC = 12°. What is angle COB, in degrees?
+
+1. Perpendicular means angle AOB = 90°, and AOC + COB = 90°.
+2. So angle COB = 90 - 12 = 78°.
+
+Answer: 78°
+"""
 difficulty = 0.8
 generated = true
 
@@ -763,6 +990,13 @@ True or false: two lines that are both perpendicular to the same line are parall
 
 1. Parallel lines never meet and stay the same distance apart. Perpendicular lines meet at a right angle (90°).
 2. Both make 90° with the same line, so they run in the same direction.
+
+Answer: True
+"""
+regular = """
+True or false: two lines that are both perpendicular to the same line are parallel to each other (all in a flat plane).
+
+1. Both make 90° with the same line, so they run in the same direction.
 
 Answer: True
 """
@@ -902,6 +1136,9 @@ Because the lines are parallel, the transversal crosses each of them at the same
 
 This gives three rules. Each one has a letter shape to help you spot it.
 """
+regular = """
+A transversal is a line crossing two or more lines. Crossing two parallel lines, it makes 8 angles, and the four at one crossing match the four at the other.
+"""
 
 [[concepts.lessons]]
 title = "Three rules: F, Z and C"
@@ -921,6 +1158,13 @@ These rules only work when the lines are parallel.
 
 Example: alternate angles are 65° and x. Alternate angles are equal, so x = 65°.
 Example: co-interior angles are 110° and y. They add up to 180°, so y = 180 - 110 = 70°.
+"""
+regular = """
+- Corresponding angles are equal (F shape).
+- Alternate angles are equal (Z shape).
+- Co-interior (allied) angles add up to 180° (C or U shape).
+
+These rules hold only for parallel lines. Alternate angles of 65° and x give x = 65°; co-interior angles of 110° and y give y = 70°.
 """
 
 [[concepts.examples]]
@@ -947,6 +1191,14 @@ A transversal crosses two parallel lines. One of a pair of alternate angles is 9
 
 Answer: 93°
 """
+regular = """
+A transversal crosses two parallel lines. One of a pair of alternate angles is 93°. What is the other, in degrees?
+
+1. Alternate angles are between the parallel lines, on opposite sides of the transversal (a Z shape). They are equal.
+2. So the other angle is also 93°.
+
+Answer: 93°
+"""
 difficulty = 0.2
 generated = true
 
@@ -961,6 +1213,14 @@ A transversal crosses two parallel lines. One of a pair of corresponding angles 
 
 Answer: 138°
 """
+regular = """
+A transversal crosses two parallel lines. One of a pair of corresponding angles is 138°. What is the other, in degrees?
+
+1. Corresponding angles are in the same position at each crossing (an F shape). They are equal.
+2. So the other angle is also 138°.
+
+Answer: 138°
+"""
 difficulty = 0.3
 generated = true
 
@@ -970,6 +1230,14 @@ body = """
 A co-interior angle between two parallel lines is 132°. What is the other co-interior angle, in degrees?
 
 1. Co-interior angles are between the parallel lines, on the same side of the transversal (a C or U shape). They add up to 180°.
+2. So the other angle is 180 - 132 = 48°.
+
+Answer: 48°
+"""
+regular = """
+A co-interior angle between two parallel lines is 132°. What is the other co-interior angle, in degrees?
+
+1. Co-interior angles add up to 180°.
 2. So the other angle is 180 - 132 = 48°.
 
 Answer: 48°
@@ -987,6 +1255,14 @@ A transversal crosses two parallel lines, making an angle of 89° at the top lin
 
 Answer: 89°
 """
+regular = """
+A transversal crosses two parallel lines, making an angle of 89° at the top line. What is the angle vertically opposite its corresponding angle at the bottom line, in degrees?
+
+1. Corresponding angles are equal: 89°.
+2. Vertically opposite angles are equal: 89°.
+
+Answer: 89°
+"""
 difficulty = 0.5
 generated = true
 
@@ -997,6 +1273,14 @@ A transversal crosses two parallel lines, making an angle of 142° at the top li
 
 1. Corresponding angles are in the same position at each crossing, and they are equal. So the corresponding angle at the bottom line is 142°.
 2. Vertically opposite angles (across the crossing point) are also equal. So that angle is 142° too.
+
+Answer: 142°
+"""
+regular = """
+A transversal crosses two parallel lines, making an angle of 142° at the top line. What is the angle vertically opposite its corresponding angle at the bottom line, in degrees?
+
+1. Corresponding angles are equal: 142°.
+2. Vertically opposite angles are equal: 142°.
 
 Answer: 142°
 """
@@ -1195,6 +1479,9 @@ If you know two angles, you can find the third:
 
 Example: two angles are 48° and 77°. 48 + 77 = 125. 180 - 125 = 55. The third angle is 55°.
 """
+regular = """
+The angles of any triangle add up to 180°. To find the third angle, subtract the other two from 180°: 180 - (48 + 77) = 55°.
+"""
 
 [[concepts.lessons]]
 title = "Special triangles and exterior angles"
@@ -1208,6 +1495,13 @@ Right-angled triangle: one angle is 90°. So the other two add up to 180 - 90 = 
 Exterior angle: make one side of the triangle longer, past a corner. The angle between that extended line and the next side is an exterior angle. It is outside the triangle.
 The exterior angle and the inside angle next to it sit on a straight line, so they add up to 180°.
 Shortcut: the exterior angle equals the other two inside angles added together.
+"""
+regular = """
+- Equilateral triangle: each angle is 60°.
+- Isosceles triangle: the base angles are equal.
+- Right-angled triangle: the other two angles add up to 90°.
+
+An exterior angle is formed by extending a side. It equals the sum of the two opposite interior angles.
 """
 
 [[concepts.examples]]
@@ -1279,6 +1573,15 @@ The base angles of an isosceles triangle are each 39°. What is the third angle,
 
 Answer: 102°
 """
+regular = """
+The base angles of an isosceles triangle are each 39°. What is the third angle, in degrees?
+
+1. The base angles are equal: both 39°.
+2. Together they make 2 × 39 = 78°.
+3. The three angles add up to 180°, so the third angle is 180 - 78 = 102°.
+
+Answer: 102°
+"""
 difficulty = 0.4
 generated = true
 
@@ -1293,6 +1596,15 @@ The angle between the two equal sides of an isosceles triangle is 42°. What is 
 
 Answer: 69°
 """
+regular = """
+The angle between the two equal sides of an isosceles triangle is 42°. What is each base angle, in degrees?
+
+1. The three angles of a triangle add up to 180°.
+2. Take away the top angle: 180 - 42 = 138°. That is what the two base angles share.
+3. The base angles are equal: 138 ÷ 2 = 69°.
+
+Answer: 69°
+"""
 difficulty = 0.5
 generated = true
 
@@ -1304,6 +1616,14 @@ Two interior angles of a triangle are 58° and 48°. What is the exterior angle 
 1. An exterior angle is outside the triangle. You make it by extending one side past a corner.
 2. The third interior angle is 180 - 58 - 48 = 74°. The exterior angle sits next to it on a straight line, so it is 180 - 74 = 106°.
 3. Shortcut: the exterior angle always equals the two opposite interior angles added: 58 + 48 = 106°.
+
+Answer: 106°
+"""
+regular = """
+Two interior angles of a triangle are 58° and 48°. What is the exterior angle at the third corner, in degrees?
+
+1. The third interior angle is 180 - 58 - 48 = 74°. The exterior angle sits next to it on a straight line, so it is 180 - 74 = 106°.
+2. Shortcut: the exterior angle always equals the two opposite interior angles added: 58 + 48 = 106°.
 
 Answer: 106°
 """

@@ -26,6 +26,9 @@ Do not add the bottom numbers. 2/7 + 3/7 is not 5/14. The pieces are still seven
 
 Taking away works the same way: 5/9 - 2/9 = 3/9 = 1/3.
 """
+regular = """
+With the same denominator, add or subtract the numerators and keep the denominator: 2/7 + 3/7 = 5/7, and 5/9 - 2/9 = 3/9 = 1/3. Never add the denominators.
+"""
 
 [[concepts.lessons]]
 title = "Different bottom numbers"
@@ -40,6 +43,15 @@ body = """
     3/6 + 2/6 = 5/6
 4. Simplify the answer if you can. If the top is bigger than the bottom, change it to a mixed number.
 """
+regular = """
+With different denominators:
+1. Use the LCM of the denominators as the common denominator.
+2. Rewrite each fraction over it.
+3. Add or subtract the numerators.
+4. Simplify, and change an improper answer to a mixed number.
+
+1/2 + 1/3 = 3/6 + 2/6 = 5/6.
+"""
 
 [[concepts.lessons]]
 title = "Mixed numbers"
@@ -53,6 +65,11 @@ Then add or take away as usual. At the end, change the answer back to a mixed nu
 Another method: add the whole numbers, then add the fractions, then put them together.
     2 1/3 + 1 1/3 = (2 + 1) + (1/3 + 1/3) = 3 + 2/3 = 3 2/3.
 This is quick for adding, but taking away can be harder this way, so use the first method when you are not sure.
+"""
+regular = """
+Change mixed numbers to improper fractions first, work as usual, then change back. 2 1/3 = 7/3.
+
+For adding, you can also add the whole numbers and the fractions separately: 2 1/3 + 1 1/3 = 3 2/3.
 """
 
 [[concepts.examples]]
@@ -80,6 +97,13 @@ Work out 1/7 + 3/7. Give a fraction in lowest terms, for example 3/7.
 
 Answer: 4/7
 """
+regular = """
+Work out 1/7 + 3/7. Give a fraction in lowest terms, for example 3/7.
+
+1. Same denominator, so add the numerators: 1 + 3 = 4, giving 4/7.
+
+Answer: 4/7
+"""
 difficulty = 0.2
 generated = true
 
@@ -89,6 +113,13 @@ body = """
 Work out 5/7 - 1/7. Give a fraction in lowest terms, for example 3/7.
 
 1. The bottom numbers are the same (7), so the pieces are the same size. Just take away the top numbers and keep the bottom number: 5 - 1 = 4, so the answer is 4/7.
+
+Answer: 4/7
+"""
+regular = """
+Work out 5/7 - 1/7. Give a fraction in lowest terms, for example 3/7.
+
+1. Same denominator, so take away the numerators: 5 - 1 = 4, giving 4/7.
 
 Answer: 4/7
 """
@@ -108,6 +139,16 @@ Work out 3/7 + 1/3. Give a fraction in lowest terms, for example 3/7.
 
 Answer: 16/21
 """
+regular = """
+Work out 3/7 + 1/3. Give a fraction in lowest terms, for example 3/7.
+
+1. Use the LCM of 7 and 3, 21, as the denominator.
+2. 3/7: 7 × 3 = 21, so multiply the top and bottom by 3. 3/7 = 9/21.
+3. 1/3: 3 × 7 = 21, so multiply the top and bottom by 7. 1/3 = 7/21.
+4. 9/21 + 7/21 = 16/21.
+
+Answer: 16/21
+"""
 difficulty = 0.4
 generated = true
 
@@ -121,6 +162,16 @@ Work out 1/6 + 1/9. Give a fraction in lowest terms, for example 3/7.
 3. 1/6: 6 × 3 = 18, so multiply the top and bottom by 3. 1/6 = 3/18.
 4. 1/9: 9 × 2 = 18, so multiply the top and bottom by 2. 1/9 = 2/18.
 5. Now add the top numbers and keep the bottom: 3/18 + 2/18 = 5/18.
+
+Answer: 5/18
+"""
+regular = """
+Work out 1/6 + 1/9. Give a fraction in lowest terms, for example 3/7.
+
+1. Use the LCM of 6 and 9, 18, as the denominator.
+2. 1/6: 6 × 3 = 18, so multiply the top and bottom by 3. 1/6 = 3/18.
+3. 1/9: 9 × 2 = 18, so multiply the top and bottom by 2. 1/9 = 2/18.
+4. 3/18 + 2/18 = 5/18.
 
 Answer: 5/18
 """
@@ -140,6 +191,16 @@ Work out 5/11 - 1/3. Give a fraction in lowest terms, for example 3/7.
 
 Answer: 4/33
 """
+regular = """
+Work out 5/11 - 1/3. Give a fraction in lowest terms, for example 3/7.
+
+1. Use the LCM of 11 and 3, 33, as the denominator.
+2. 5/11: 11 × 3 = 33, so multiply the top and bottom by 3. 5/11 = 15/33.
+3. 1/3: 3 × 11 = 33, so multiply the top and bottom by 11. 1/3 = 11/33.
+4. 15/33 - 11/33 = 4/33.
+
+Answer: 4/33
+"""
 difficulty = 0.6
 generated = true
 
@@ -153,6 +214,16 @@ Ada had 4/5 of a cake and gave away 2/9 of the cake. What fraction of the cake d
 3. 4/5: 5 × 9 = 45, so multiply the top and bottom by 9. 4/5 = 36/45.
 4. 2/9: 9 × 5 = 45, so multiply the top and bottom by 5. 2/9 = 10/45.
 5. Now take away the top numbers and keep the bottom: 36/45 - 10/45 = 26/45.
+
+Answer: 26/45
+"""
+regular = """
+Ada had 4/5 of a cake and gave away 2/9 of the cake. What fraction of the cake does she have left? Give a fraction in lowest terms, for example 3/7.
+
+1. Use the LCM of 5 and 9, 45, as the denominator.
+2. 4/5: 5 × 9 = 45, so multiply the top and bottom by 9. 4/5 = 36/45.
+3. 2/9: 9 × 5 = 45, so multiply the top and bottom by 5. 2/9 = 10/45.
+4. 36/45 - 10/45 = 26/45.
 
 Answer: 26/45
 """
@@ -174,6 +245,18 @@ Work out 1 6/7 + 1 1/3. Give a mixed number in lowest terms, for example 2 3/4.
 
 Answer: 3 4/21
 """
+regular = """
+Work out 1 6/7 + 1 1/3. Give a mixed number in lowest terms, for example 2 3/4.
+
+1. As improper fractions: 1 6/7: 1 × 7 + 6 = 13, so 1 6/7 = 13/7. 1 1/3: 1 × 3 + 1 = 4, so 1 1/3 = 4/3.
+2. Use the LCM of 7 and 3, 21, as the denominator.
+3. 13/7: 7 × 3 = 21, so multiply the top and bottom by 3. 13/7 = 39/21.
+4. 4/3: 3 × 7 = 21, so multiply the top and bottom by 7. 4/3 = 28/21.
+5. 39/21 + 28/21 = 67/21.
+6. The top is bigger than the bottom, so change 67/21 to a mixed number: 67 ÷ 21 = 3 remainder 4, so 67/21 = 3 4/21.
+
+Answer: 3 4/21
+"""
 difficulty = 0.8
 generated = true
 
@@ -188,6 +271,17 @@ Work out 1 1/2 + 3 5/8. Give a mixed number in lowest terms, for example 2 3/4.
 4. 3/2: 2 × 4 = 8, so multiply the top and bottom by 4. 3/2 = 12/8.
 5. Now add the top numbers and keep the bottom: 12/8 + 29/8 = 41/8.
 6. The top is bigger than the bottom, so change 41/8 to a mixed number: 41 ÷ 8 = 5 remainder 1, so 41/8 = 5 1/8.
+
+Answer: 5 1/8
+"""
+regular = """
+Work out 1 1/2 + 3 5/8. Give a mixed number in lowest terms, for example 2 3/4.
+
+1. As improper fractions: 1 1/2: 1 × 2 + 1 = 3, so 1 1/2 = 3/2. 3 5/8: 3 × 8 + 5 = 29, so 3 5/8 = 29/8.
+2. Use the LCM of 2 and 8, 8, as the denominator.
+3. 3/2: 2 × 4 = 8, so multiply the top and bottom by 4. 3/2 = 12/8.
+4. 12/8 + 29/8 = 41/8.
+5. The top is bigger than the bottom, so change 41/8 to a mixed number: 41 ÷ 8 = 5 remainder 1, so 41/8 = 5 1/8.
 
 Answer: 5 1/8
 """
@@ -346,6 +440,13 @@ A shortcut called cancelling: before you multiply, you may divide any top number
 
 If there is a mixed number, change it to an improper fraction first.
 """
+regular = """
+Multiply the numerators and multiply the denominators, then simplify: 2/3 × 4/5 = 8/15.
+
+You may cancel first, dividing a numerator and a denominator by a common factor: 3/4 × 8/9 = (1 × 2)/(1 × 3) = 2/3.
+
+Change mixed numbers to improper fractions first.
+"""
 
 [[concepts.lessons]]
 title = "A fraction of an amount"
@@ -360,6 +461,9 @@ Example: 3/4 of ₦2,000.
 1. Share ₦2,000 into 4 equal parts: ₦2,000 ÷ 4 = ₦500. That is 1/4.
 2. Take 3 parts: ₦500 × 3 = ₦1,500.
 So 3/4 of ₦2,000 is ₦1,500.
+"""
+regular = """
+"Of" means multiply. To find 3/4 of ₦2,000, divide by the denominator and multiply by the numerator: ₦2,000 ÷ 4 × 3 = ₦1,500.
 """
 
 [[concepts.lessons]]
@@ -376,6 +480,13 @@ Then multiply as usual.
 Why does this work? Dividing asks "how many of these fit?". How many halves fit into 3? Six halves, because each whole holds 2 halves. And 3 ÷ 1/2 = 3 × 2/1 = 6. ✓
 
 Change mixed numbers to improper fractions before you divide.
+"""
+regular = """
+To divide by a fraction, multiply by its reciprocal (keep, change, flip):
+
+    2/3 ÷ 4/5 = 2/3 × 5/4 = 10/12 = 5/6
+
+This works because division asks how many fit: 3 ÷ 1/2 = 3 × 2 = 6 halves.
 """
 
 [[concepts.examples]]
@@ -402,6 +513,13 @@ Work out 2/7 × 1/7. Give a fraction in lowest terms, for example 3/7.
 
 Answer: 2/49
 """
+regular = """
+Work out 2/7 × 1/7. Give a fraction in lowest terms, for example 3/7.
+
+1. Multiply the numerators and the denominators: (2 × 1)/(7 × 7) = 2/49.
+
+Answer: 2/49
+"""
 difficulty = 0.2
 generated = true
 
@@ -411,6 +529,13 @@ body = """
 Work out 3/5 × 1/5. Give a fraction in lowest terms, for example 3/7.
 
 1. To multiply fractions, multiply the tops together and the bottoms together. The bottoms do not need to be the same: (3 × 1)/(5 × 5) = 3/25.
+
+Answer: 3/25
+"""
+regular = """
+Work out 3/5 × 1/5. Give a fraction in lowest terms, for example 3/7.
+
+1. Multiply the numerators and the denominators: (3 × 1)/(5 × 5) = 3/25.
 
 Answer: 3/25
 """
@@ -427,6 +552,13 @@ What is 1/8 of ₦4,800? Give the number of naira.
 
 Answer: ₦600
 """
+regular = """
+What is 1/8 of ₦4,800? Give the number of naira.
+
+1. Share into 8 equal parts: ₦4,800 ÷ 8 = ₦600. That is 1/8.
+
+Answer: ₦600
+"""
 difficulty = 0.4
 generated = true
 
@@ -438,6 +570,14 @@ What is 4/9 of ₦13,500? Give the number of naira.
 1. 4/9 means: share into 9 equal parts and take 4 of them.
 2. Share into 9 equal parts: ₦13,500 ÷ 9 = ₦1,500. That is 1/9.
 3. Take 4 of those parts: ₦1,500 × 4 = ₦6,000.
+
+Answer: ₦6,000
+"""
+regular = """
+What is 4/9 of ₦13,500? Give the number of naira.
+
+1. Share into 9 equal parts: ₦13,500 ÷ 9 = ₦1,500. That is 1/9.
+2. Take 4 of those parts: ₦1,500 × 4 = ₦6,000.
 
 Answer: ₦6,000
 """
@@ -456,6 +596,16 @@ Work out 5/7 ÷ 1/3. Give a mixed number in lowest terms, for example 2 3/4.
 
 Answer: 2 1/7
 """
+regular = """
+Work out 5/7 ÷ 1/3. Give a mixed number in lowest terms, for example 2 3/4.
+
+1. Keep, change, flip: 1/3 becomes 3/1.
+2. So 5/7 ÷ 1/3 = 5/7 × 3/1.
+3. Multiply the tops together and the bottoms together: (5 × 3)/(7 × 1) = 15/7.
+4. The top is bigger than the bottom, so change 15/7 to a mixed number: 15 ÷ 7 = 2 remainder 1, so 15/7 = 2 1/7.
+
+Answer: 2 1/7
+"""
 difficulty = 0.6
 generated = true
 
@@ -465,6 +615,17 @@ body = """
 Work out 5/6 ÷ 1/6. Give a whole number.
 
 1. To divide by a fraction: keep the first fraction, change ÷ to ×, and turn the second fraction upside down. 1/6 upside down is 6/1.
+2. So 5/6 ÷ 1/6 = 5/6 × 6/1.
+3. Multiply the tops together and the bottoms together: (5 × 6)/(6 × 1) = 30/6.
+4. Simplify 30/6. The HCF of 30 and 6 is 6. Divide the top and bottom by 6: 30/6 = 5/1.
+5. A bottom number of 1 means a whole number: 5/1 = 5.
+
+Answer: 5
+"""
+regular = """
+Work out 5/6 ÷ 1/6. Give a whole number.
+
+1. Keep, change, flip: 1/6 becomes 6/1.
 2. So 5/6 ÷ 1/6 = 5/6 × 6/1.
 3. Multiply the tops together and the bottoms together: (5 × 6)/(6 × 1) = 30/6.
 4. Simplify 30/6. The HCF of 30 and 6 is 6. Divide the top and bottom by 6: 30/6 = 5/1.
@@ -489,6 +650,18 @@ Work out 2 1/2 ÷ 2 1/8. Give a mixed number in lowest terms, for example 2 3/4.
 
 Answer: 1 3/17
 """
+regular = """
+Work out 2 1/2 ÷ 2 1/8. Give a mixed number in lowest terms, for example 2 3/4.
+
+1. As improper fractions: 2 1/2: 2 × 2 + 1 = 5, so 2 1/2 = 5/2. 2 1/8: 2 × 8 + 1 = 17, so 2 1/8 = 17/8.
+2. Keep, change, flip: 17/8 becomes 8/17.
+3. So 5/2 ÷ 17/8 = 5/2 × 8/17.
+4. Multiply the tops together and the bottoms together: (5 × 8)/(2 × 17) = 40/34.
+5. Simplify 40/34. The HCF of 40 and 34 is 2. Divide the top and bottom by 2: 40/34 = 20/17.
+6. The top is bigger than the bottom, so change 20/17 to a mixed number: 20 ÷ 17 = 1 remainder 3, so 20/17 = 1 3/17.
+
+Answer: 1 3/17
+"""
 difficulty = 0.8
 generated = true
 
@@ -499,6 +672,16 @@ Work out 1 1/2 ÷ 2 2/3. Give a fraction in lowest terms, for example 3/7.
 
 1. First change each mixed number to an improper fraction. Multiply the whole number by the bottom, then add the top. 1 1/2: 1 × 2 + 1 = 3, so 1 1/2 = 3/2. 2 2/3: 2 × 3 + 2 = 8, so 2 2/3 = 8/3.
 2. To divide by a fraction: keep the first fraction, change ÷ to ×, and turn the second fraction upside down. 8/3 upside down is 3/8.
+3. So 3/2 ÷ 8/3 = 3/2 × 3/8.
+4. Multiply the tops together and the bottoms together: (3 × 3)/(2 × 8) = 9/16.
+
+Answer: 9/16
+"""
+regular = """
+Work out 1 1/2 ÷ 2 2/3. Give a fraction in lowest terms, for example 3/7.
+
+1. As improper fractions: 1 1/2: 1 × 2 + 1 = 3, so 1 1/2 = 3/2. 2 2/3: 2 × 3 + 2 = 8, so 2 2/3 = 8/3.
+2. Keep, change, flip: 8/3 becomes 3/8.
 3. So 3/2 ÷ 8/3 = 3/2 × 3/8.
 4. Multiply the tops together and the bottoms together: (3 × 3)/(2 × 8) = 9/16.
 

@@ -134,3 +134,31 @@ def test_database_rejects_invalid_kind(database):
             )
     finally:
         connection.close()
+
+
+def test_regular_body_is_stored_and_read_back(tmp_path):
+    import dataclasses
+
+    from tinsel_edu.content import LESSON, LearningContent
+    from tinsel_edu.database import Database
+    from tinsel_edu.repositories import LearningContentRepository
+    from tinsel_edu.seed import build_demo_curriculum, seed_institution
+
+    database = Database("regular_school", database_directory=tmp_path)
+    curriculum = build_demo_curriculum()
+    seed_institution(database, curriculum)
+    concept_id = curriculum.concepts[0].concept_id
+    item = LearningContent(
+        content_id="extra_lesson",
+        concept_id=concept_id,
+        kind=LESSON,
+        title="Extra",
+        body="Long and careful.",
+        position=9,
+        regular_body="Short.",
+    )
+    repository = LearningContentRepository(database)
+    repository.add(item)
+
+    assert repository.get("extra_lesson") == item
+    assert dataclasses.replace(item, regular_body="") != item

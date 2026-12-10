@@ -13,6 +13,10 @@ class LearningContent:
 
     A concept's lessons are shown before its worked examples. Within each kind,
     ``position`` sets the order, starting from 0.
+
+    ``body`` is the Simplified explanation (every word explained, every step
+    shown). ``regular_body`` is an optional shorter Regular explanation for
+    learners who choose it; when it is empty, Regular shows ``body``.
     """
 
     content_id: str
@@ -21,9 +25,13 @@ class LearningContent:
     title: str
     body: str
     position: int = 0
+    regular_body: str = ""
 
     def __post_init__(self) -> None:
         """Validate teaching content."""
+
+        if not isinstance(self.regular_body, str):
+            raise TypeError("regular_body must be a string")
 
         for field_name in (
             "content_id",

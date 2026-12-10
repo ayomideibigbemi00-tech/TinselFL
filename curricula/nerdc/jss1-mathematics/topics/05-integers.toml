@@ -28,6 +28,11 @@ Zero is neither positive nor negative.
 The integers are all the whole numbers, together with their negatives:
 ..., -3, -2, -1, 0, 1, 2, 3, ...
 """
+regular = """
+Negative numbers are below zero, such as a freezer at -18 °C or a debt of ₦500 (-₦500). Zero is neither positive nor negative.
+
+The integers are the whole numbers and their negatives: ..., -3, -2, -1, 0, 1, 2, 3, ...
+"""
 
 [[concepts.lessons]]
 title = "The number line"
@@ -45,6 +50,13 @@ This can feel strange, because 5 is bigger than 2. But owing ₦5 is worse than 
 
 The sign > means "is greater than", and < means "is less than". The open side faces the bigger number.
 -2 > -5 means "-2 is greater than -5".
+"""
+regular = """
+On a number line, every number is bigger than all the numbers to its left.
+
+    -5  -4  -3  -2  -1   0   1   2   3   4   5
+
+So -2 > -5 (owing ₦2 is better than owing ₦5). The sign > means "is greater than" and < means "is less than".
 """
 
 [[concepts.examples]]
@@ -86,6 +98,14 @@ Arrange in order, smallest first: -8, 6, -15, 12, 1.
 
 Answer: -15, -8, 1, 6, 12.
 """
+regular = """
+Arrange in order, smallest first: -8, 6, -15, 12, 1.
+
+1. Negatives first; the further from 0, the smaller: -15, -8.
+2. Then come the numbers that are 0 or bigger, smallest first: 1, 6, 12.
+
+Answer: -15, -8, 1, 6, 12.
+"""
 difficulty = 0.15
 generated = true
 
@@ -110,6 +130,14 @@ Arrange in order, smallest first: -17, -6, 17, -11, 4.
 1. Picture a number line. Numbers get bigger as you go right and smaller as you go left.
 2. The negative numbers are smallest. The further a negative number is from 0, the smaller it is (owing ₦20 is worse than owing ₦5). So the negatives in order are -17, -11, -6.
 3. Then come the numbers that are 0 or bigger, smallest first: 4, 17.
+
+Answer: -17, -11, -6, 4, 17.
+"""
+regular = """
+Arrange in order, smallest first: -17, -6, 17, -11, 4.
+
+1. Negatives first; the further from 0, the smaller: -17, -11, -6.
+2. Then come the numbers that are 0 or bigger, smallest first: 4, 17.
 
 Answer: -17, -11, -6, 4, 17.
 """
@@ -140,6 +168,14 @@ Arrange in order, smallest first: -7, 13, 0, -16, -4.
 
 Answer: -16, -7, -4, 0, 13.
 """
+regular = """
+Arrange in order, smallest first: -7, 13, 0, -16, -4.
+
+1. Negatives first; the further from 0, the smaller: -16, -7, -4.
+2. Then come the numbers that are 0 or bigger, smallest first: 0, 13.
+
+Answer: -16, -7, -4, 0, 13.
+"""
 difficulty = 0.52
 generated = true
 
@@ -164,6 +200,14 @@ Arrange in order, smallest first: 8, 19, -14, -8, -13.
 1. Picture a number line. Numbers get bigger as you go right and smaller as you go left.
 2. The negative numbers are smallest. The further a negative number is from 0, the smaller it is (owing ₦20 is worse than owing ₦5). So the negatives in order are -14, -13, -8.
 3. Then come the numbers that are 0 or bigger, smallest first: 8, 19.
+
+Answer: -14, -13, -8, 8, 19.
+"""
+regular = """
+Arrange in order, smallest first: 8, 19, -14, -8, -13.
+
+1. Negatives first; the further from 0, the smaller: -14, -13, -8.
+2. Then come the numbers that are 0 or bigger, smallest first: 8, 19.
 
 Answer: -14, -13, -8, 8, 19.
 """
@@ -325,6 +369,15 @@ The two minus signs next to each other become a plus.
 
 We put brackets around a negative number, like (-3), so the signs do not get mixed up.
 """
+regular = """
+Start at the first number on the number line:
+- adding a positive: move right. -2 + 5 = 3.
+- subtracting a positive: move left. 4 - 6 = -2.
+- adding a negative is subtracting: 5 + (-3) = 2.
+- subtracting a negative is adding: 5 - (-3) = 8.
+
+Put negative numbers in brackets to keep the signs clear.
+"""
 
 [[concepts.lessons]]
 title = "Thinking with money"
@@ -338,6 +391,13 @@ A positive number is money you have. A negative number is money you owe.
 -7 + 10: you owe ₦7, then you get ₦10. You pay back the ₦7 and have ₦3 left. So -7 + 10 = 3.
 
 3 - 8: you have ₦3, but you spend ₦8. You pay ₦3 and still owe ₦5. So 3 - 8 = -5.
+"""
+regular = """
+Think of positives as money you have and negatives as money you owe:
+
+-4 + (-6) = -10 (owe ₦4, borrow ₦6 more).
+-7 + 10 = 3 (owe ₦7, receive ₦10).
+3 - 8 = -5 (have ₦3, spend ₦8).
 """
 
 [[concepts.examples]]
@@ -378,6 +438,15 @@ Work out -4 + (-16).
 
 Answer: -20.
 """
+regular = """
+Work out -4 + (-16).
+
+1. Start at -4 on the number line.
+2. Move 16 steps to the left.
+3. You land on -20.
+
+Answer: -20.
+"""
 difficulty = 0.2
 generated = true
 
@@ -392,6 +461,14 @@ Work out -5 - 15.
 
 Answer: -20.
 """
+regular = """
+Work out -5 - 15.
+
+1. Start at -5 and move 15 steps to the left.
+2. You land on -20.
+
+Answer: -20.
+"""
 difficulty = 0.29
 generated = true
 
@@ -402,6 +479,15 @@ Work out 6 + (-14).
 
 1. Start at 6 on the number line.
 2. Adding a positive number moves you right. Adding a negative number moves you left. So move 14 steps to the left.
+3. From 6 it takes 6 steps to reach 0. The other 8 steps take you to -8.
+
+Answer: -8.
+"""
+regular = """
+Work out 6 + (-14).
+
+1. Start at 6 on the number line.
+2. Move 14 steps to the left.
 3. From 6 it takes 6 steps to reach 0. The other 8 steps take you to -8.
 
 Answer: -8.
@@ -420,6 +506,14 @@ Work out 20 - 6.
 
 Answer: 14.
 """
+regular = """
+Work out 20 - 6.
+
+1. Start at 20 and move 6 steps to the left.
+2. You land on 14.
+
+Answer: 14.
+"""
 difficulty = 0.48
 generated = true
 
@@ -430,6 +524,15 @@ Work out -3 + 7.
 
 1. Start at -3 on the number line.
 2. Adding a positive number moves you right. Adding a negative number moves you left. So move 7 steps to the right.
+3. From -3 it takes 3 steps to reach 0. The other 4 steps take you to 4.
+
+Answer: 4.
+"""
+regular = """
+Work out -3 + 7.
+
+1. Start at -3 on the number line.
+2. Move 7 steps to the right.
 3. From -3 it takes 3 steps to reach 0. The other 4 steps take you to 4.
 
 Answer: 4.
@@ -448,6 +551,14 @@ Work out -20 - 7.
 
 Answer: -27.
 """
+regular = """
+Work out -20 - 7.
+
+1. Start at -20 and move 7 steps to the left.
+2. You land on -27.
+
+Answer: -27.
+"""
 difficulty = 0.66
 generated = true
 
@@ -458,6 +569,15 @@ Work out -18 + 18.
 
 1. Start at -18 on the number line.
 2. Adding a positive number moves you right. Adding a negative number moves you left. So move 18 steps to the right.
+3. You land on 0.
+
+Answer: 0.
+"""
+regular = """
+Work out -18 + 18.
+
+1. Start at -18 on the number line.
+2. Move 18 steps to the right.
 3. You land on 0.
 
 Answer: 0.
@@ -473,6 +593,14 @@ Work out -5 - 10.
 1. Taking away a positive number moves you to the left on the number line.
 2. Start at -5 and move 10 steps to the left.
 3. You land on -15.
+
+Answer: -15.
+"""
+regular = """
+Work out -5 - 10.
+
+1. Start at -5 and move 10 steps to the left.
+2. You land on -15.
 
 Answer: -15.
 """

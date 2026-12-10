@@ -92,6 +92,42 @@ describe("ConceptPage", () => {
     ).toBe("/api/v1/learners/ada/next-activity?path=lessons_first&concept_id=long_division");
   });
 
+  it("switches between Simplified and Regular explanations and remembers the choice", async () => {
+    localStorage.removeItem("tinsel.explanations");
+    open({
+      "GET /api/v1/learners/ada/next-activity": {
+        ...lesson,
+        content: { ...lesson.content!, regular_body: "Short version." },
+      },
+    });
+
+    await userEvent.click(await screen.findByRole("button", { name: "Start with the lesson" }));
+
+    expect(await screen.findByText("Second paragraph.")).toBeInTheDocument();
+    expect(screen.getByRole("radio", { name: "Simplified" })).toHaveAttribute(
+      "aria-checked",
+      "true",
+    );
+
+    await userEvent.click(screen.getByRole("radio", { name: "Regular" }));
+
+    expect(screen.getByText("Short version.")).toBeInTheDocument();
+    expect(screen.queryByText("Second paragraph.")).not.toBeInTheDocument();
+    expect(localStorage.getItem("tinsel.explanations")).toBe("regular");
+    localStorage.removeItem("tinsel.explanations");
+  });
+
+  it("shows the Simplified text in Regular mode when no Regular text exists", async () => {
+    localStorage.setItem("tinsel.explanations", "regular");
+    open({ "GET /api/v1/learners/ada/next-activity": lesson });
+
+    await userEvent.click(await screen.findByRole("button", { name: "Start with the lesson" }));
+
+    expect(await screen.findByText("Second paragraph.")).toBeInTheDocument();
+    expect(screen.getByRole("radio", { name: "Regular" })).toHaveAttribute("aria-checked", "true");
+    localStorage.removeItem("tinsel.explanations");
+  });
+
   it("evaluation first starts with a question and grades the answer", async () => {
     const calls = open({
       "GET /api/v1/learners/ada/next-activity": question,

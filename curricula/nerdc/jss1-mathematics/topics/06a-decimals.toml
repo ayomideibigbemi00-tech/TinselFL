@@ -27,6 +27,11 @@ Money works the same way. ₦6.48 would be 6 naira and 48 kobo, because 100 kobo
 
 A whole number has a hidden point at its end: 7 = 7.0 = 7.00. Adding zeros at the end, after the point, does not change the value.
 """
+regular = """
+After the decimal point come tenths, hundredths, thousandths. In 6.48, the 4 means 4/10 and the 8 means 8/100.
+
+Zeros at the end of the decimal part do not change the value: 7 = 7.0 = 7.00.
+"""
 
 [[concepts.lessons]]
 title = "Adding and taking away decimals"
@@ -51,6 +56,14 @@ Example: 9 - 3.47. Write 9 as 9.00.
     - 3.47
     ------
       5.53
+"""
+regular = """
+To add or subtract decimals, line up the decimal points, fill gaps with zeros, and work as with whole numbers. The point in the answer goes under the others.
+
+      12.50
+    +  3.76
+    -------
+      16.26
 """
 
 [[concepts.examples]]

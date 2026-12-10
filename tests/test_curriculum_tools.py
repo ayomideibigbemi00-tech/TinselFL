@@ -104,3 +104,30 @@ def test_build_rises_in_difficulty_and_never_repeats() -> None:
     assert "What is 5 + 1?" not in prompts
     difficulties = [item["difficulty"] for item in extra.questions]
     assert difficulties == sorted(difficulties)
+
+
+def test_worked_examples_carry_a_regular_version() -> None:
+    from tools.curriculum.qlib import Extra, both, simple, worked
+
+    body = worked(
+        "What is 2 + 3?",
+        [
+            simple("Adding means putting together."),
+            both("2 + 3 = 5.", "So 5."),
+            "Done.",
+        ],
+        "5",
+    )
+
+    assert body == (
+        "What is 2 + 3?\n\n1. Adding means putting together.\n2. 2 + 3 = 5.\n"
+        "3. Done.\n\nAnswer: 5"
+    )
+    assert body.regular == "What is 2 + 3?\n\n1. So 5.\n2. Done.\n\nAnswer: 5"
+
+    extra = Extra()
+    extra.example("Adding", body, 0.2)
+    extra.example("Plain", worked("Q?", ["Step."], "A"), 0.3)
+
+    assert extra.examples[0]["regular"].startswith("What is 2 + 3?\n\n1. So 5.")
+    assert "regular" not in extra.examples[1]

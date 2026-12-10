@@ -325,3 +325,20 @@ def test_command_line_refreshes_content(tmp_path, capsys):
 
     assert main([*arguments, "--refresh-content"]) == 0
     assert "0 updated, 0 added" in capsys.readouterr().out
+
+
+def test_refresh_content_updates_the_regular_text(database):
+    from tinsel_edu.seed import refresh_content
+
+    curriculum = build_demo_curriculum()
+    seed_institution(database, curriculum)
+    first = curriculum.content[0]
+    changed = dataclasses.replace(first, regular_body="Fewer words.")
+
+    summary = refresh_content(
+        database, _with_content(curriculum, (changed, *curriculum.content[1:]))
+    )
+
+    assert summary.updated == 1
+    stored = LearningContentRepository(database).get(first.content_id)
+    assert stored.regular_body == "Fewer words."

@@ -644,3 +644,28 @@ def test_bundled_nerdc_subjects_name_their_class(directory: Path) -> None:
     ]
 
     assert own and all(item.class_level == expected for item in own)
+
+
+def test_reads_the_optional_regular_explanation(tmp_path: Path) -> None:
+    block = concept_block("a", lesson=False, example=False).replace(
+        "[[concepts.questions]]",
+        '[[concepts.lessons]]\ntitle = "Lesson"\nbody = "Every word explained."\n'
+        'regular = "  In fewer words.  "\n\n'
+        '[[concepts.examples]]\ntitle = "Example"\nbody = "Show."\n\n'
+        "[[concepts.questions]]",
+    )
+    loaded = load_curriculum(write_curriculum(tmp_path, block))
+
+    lesson, example = loaded.curriculum.content
+    assert lesson.body == "Every word explained."
+    assert lesson.regular_body == "In fewer words."
+    assert example.regular_body == ""
+
+
+def test_rejects_a_blank_regular_explanation(tmp_path: Path) -> None:
+    block = concept_block("a").replace(
+        'body = "Teach."\n', 'body = "Teach."\nregular = "  "\n'
+    )
+
+    with pytest.raises(CurriculumFileError, match="'regular' must be non-empty"):
+        load_curriculum(write_curriculum(tmp_path, block))
