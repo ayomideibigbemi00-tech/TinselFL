@@ -2,9 +2,12 @@ import { useEffect, useState } from "react";
 import { NavLink } from "react-router";
 
 import lockup from "../assets/tinsel-edu-lockup.svg";
+import lockupReversed from "../assets/tinsel-edu-lockup-reversed.svg";
+import { useTheme } from "../lib/theme";
 import { initials, learnerName } from "../lib/name";
 import { INDEPENDENT, useLearner } from "../session/learner";
 import { useSession } from "../session/session";
+import { ThemeToggle } from "./ThemeToggle";
 
 const ROLE_LABEL = {
   student: "Student",
@@ -18,6 +21,7 @@ export function Header() {
   const managesSchool =
     institutionId !== INDEPENDENT && (role === "teacher" || role === "school_admin");
   const session = useSession();
+  const { theme } = useTheme();
   const [names, setNames] = useState<Record<string, string>>({
     [INDEPENDENT]: "Independent learning",
   });
@@ -40,7 +44,7 @@ export function Header() {
     <header className="header">
       <div className="header-inner">
         <NavLink to="/" className="header-logo" aria-label="Tinsel Edu home">
-          <img src={lockup} alt="Tinsel Edu" height={32} />
+          <img src={theme === "dark" ? lockupReversed : lockup} alt="Tinsel Edu" height={32} />
         </NavLink>
         <nav className="header-nav" aria-label="Main">
           <NavLink to="/" end>
@@ -80,6 +84,7 @@ export function Header() {
           )}
         </div>
         <div className="header-account">
+          <ThemeToggle />
           <span className="avatar" title={name ?? undefined} aria-hidden="true">
             {name ? (
               initials(name)

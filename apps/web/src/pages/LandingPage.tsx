@@ -3,9 +3,12 @@ import type { ReactNode } from "react";
 import lockup from "../assets/tinsel-edu-lockup.svg";
 import lockupReversed from "../assets/tinsel-edu-lockup-reversed.svg";
 import mark from "../assets/tinsel-mark.svg";
+import markReversed from "../assets/tinsel-mark-reversed.svg";
 import { BandPill } from "../components/BandPill";
 import { ConceptGraph } from "../components/ConceptGraph";
 import { PlainLink } from "../components/PlainLink";
+import { ThemeToggle } from "../components/ThemeToggle";
+import { useTheme } from "../lib/theme";
 import { PRIVACY_PATH, SIGN_IN_PATH, SIGN_UP_PATH } from "../session/paths";
 
 /*
@@ -81,12 +84,14 @@ const FAQ: { question: string; answer: string }[] = [
 ];
 
 export function LandingPage() {
+  const { theme } = useTheme();
+
   return (
     <div className="lp">
       <header className="lp-nav">
         <div className="lp-wrap lp-nav-inner">
           <PlainLink href="/" className="lp-logo" aria-label="Tinsel Edu home">
-            <img src={lockup} alt="Tinsel Edu" height={30} />
+            <img src={theme === "dark" ? lockupReversed : lockup} alt="Tinsel Edu" height={30} />
           </PlainLink>
           <nav className="lp-links" aria-label="On this page">
             <a href="#how-it-works">How it works</a>
@@ -95,6 +100,7 @@ export function LandingPage() {
             <a href="#faq">FAQ</a>
           </nav>
           <div className="lp-account">
+            <ThemeToggle className="lp-nav-theme" />
             <PlainLink href={SIGN_IN_PATH} className="lp-signin">
               Sign in
             </PlainLink>
@@ -473,6 +479,8 @@ export function LandingPage() {
           <div className="lp-footer-base">
             <span>© {new Date().getFullYear()} Tinsel</span>
             <span>Made for learners in Nigeria</span>
+            {/* On phones the nav has no room, so the switch sits here. */}
+            <ThemeToggle className="lp-footer-theme" />
           </div>
         </div>
       </footer>
@@ -504,13 +512,15 @@ function SectionHead({
 
 /** The hero picture: the dashboard on a laptop and a question on a phone. */
 function HeroStage() {
+  const brandMark = useTheme().theme === "dark" ? markReversed : mark;
+
   return (
     <div className="lp-stage" role="img" aria-label="Tinsel on a laptop and a phone, with example data">
       <ConceptGraph className="lp-graph" />
 
       <div className="lp-laptop" aria-hidden="true">
         <div className="lp-screen-bar">
-          <img src={mark} alt="" height={16} />
+          <img src={brandMark} alt="" height={16} />
           <span className="lp-screen-tab-on">Home</span>
           <span>Learn</span>
           <span>My school</span>
@@ -551,7 +561,7 @@ function HeroStage() {
       <div className="lp-phone" aria-hidden="true">
         <div className="lp-phone-screen">
           <div className="lp-phone-top">
-            <img src={mark} alt="" height={16} />
+            <img src={brandMark} alt="" height={16} />
             <span>Question 4 of 16</span>
           </div>
           <div className="lp-phone-body">
@@ -665,8 +675,8 @@ function Feature({
 function Tick() {
   return (
     <svg className="lp-tick" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
-      <circle cx="10" cy="10" r="10" fill="#eaf0fd" />
-      <path d="M6 10.5l2.6 2.6L14 7.6" stroke="#1e4fd6" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="10" cy="10" r="10" style={{ fill: "var(--blue-tint)" }} />
+      <path d="M6 10.5l2.6 2.6L14 7.6" style={{ stroke: "var(--link)" }} strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }

@@ -19,6 +19,14 @@ Decisions applied (E, 2026-12-09): mastery shows as bands, not numbers; Google
 sign-in is allowed (switched on in the Clerk dashboard); a learner waiting for
 school approval keeps learning independently; no streaks.
 
+Light and dark (E, 2026-12-10): every page follows the device's light/dark
+setting. The sun/moon button switches it and saves the choice on that device;
+switching back to the device's own setting forgets the choice. Colours live in
+role tokens at the top of `src/styles.css` (`--card`, `--link`, `--on-accent`,
+`--navy-fill`, ...), and the dark values are in the `[data-theme="dark"]` block
+below them. Use a role token, not a raw brand colour, so new screens work in
+both. `index.html` sets the theme before the page draws.
+
 ## Run it locally
 
 `npm run dev` shows the real sign-in, the same as learners see: sign up with

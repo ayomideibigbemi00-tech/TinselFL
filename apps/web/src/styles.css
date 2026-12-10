@@ -30,6 +30,24 @@
   --ok-bg: #e7f4ec;
   --ok-text: #1f6b3a;
   --amber: #f59e0b;
+
+  /* Roles. Use these rather than the raw brand colours above, so dark mode
+     only has to change values, not rules. --navy, --blue and --white stay the
+     brand colours in both themes. */
+  --card: #ffffff; /* cards, panels, the header */
+  --on-accent: #ffffff; /* text on blue or navy fills */
+  --navy-fill: #0b1f4d; /* navy bands: landing band and footer, sign-in hero */
+  --ink-fill: #0b1f4d; /* small solid marks: avatar, step numbers, chips */
+  --on-ink: #ffffff;
+  --link: #1e4fd6; /* blue text and icons */
+  --link-hover: #163ca6;
+  --accent-edge: #1e4fd6; /* focus rings, selected borders, active tab line */
+  --nav-bg: rgba(255, 255, 255, 0.97);
+  --graph-line: #c9d7f7;
+  --graph-node: #9ab3f5;
+  --graph-fill: #ffffff;
+
+  color-scheme: light;
   --radius: 14px;
   --radius-small: 10px;
   --display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
@@ -41,6 +59,48 @@
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+/*
+ * Dark mode. src/lib/theme.ts sets data-theme on <html> from the device's
+ * setting, or from the learner's own choice once they press the toggle.
+ * Deep navy page, slightly lighter navy cards, Tinsel blue kept for buttons
+ * and a lighter blue for text, so every pairing stays at WCAG AA or better.
+ */
+:root[data-theme="dark"] {
+  --sky: #172449;
+  --blue-dark: #3a66e6; /* button hover: lighter, not darker, on a dark page */
+  --blue-tint: #1c2d60;
+  --text: #e8eefc;
+  --muted: #a9b6d6;
+  --rule: #223159;
+  --border: #27375f;
+  --border-strong: #3b4e7e;
+  --page: #0a1228;
+  --surface: #172449;
+  --warn-bg: #3a2614;
+  --warn-text: #ffcb94;
+  --warn-edge: #9a5f26;
+  --error-bg: #401a1e;
+  --error-text: #ffb8b8;
+  --purple: #c8b9ff;
+  --purple-tint: #2b2357;
+  --ok-bg: #12351f;
+  --ok-text: #93dfb0;
+
+  --card: #111b38;
+  --navy-fill: #0d1a42;
+  --ink-fill: #d3defa;
+  --on-ink: #0b1f4d;
+  --link: #93b2ff;
+  --link-hover: #bccfff;
+  --accent-edge: #7c9cf6;
+  --nav-bg: rgba(17, 27, 56, 0.97);
+  --graph-line: #23366b;
+  --graph-node: #3d5ab0;
+  --graph-fill: #111b38;
+
+  color-scheme: dark;
 }
 
 * {
@@ -75,16 +135,16 @@ h3 {
 }
 
 a {
-  color: var(--blue);
+  color: var(--link);
   text-underline-offset: 3px;
 }
 
 a:hover {
-  color: var(--blue-dark);
+  color: var(--link-hover);
 }
 
 :focus-visible {
-  outline: 2px solid var(--blue);
+  outline: 2px solid var(--accent-edge);
   outline-offset: 2px;
 }
 
@@ -93,7 +153,7 @@ a:hover {
 .lp-cta :focus-visible,
 .lp-footer :focus-visible,
 .signin-hero :focus-visible {
-  outline-color: var(--white);
+  outline-color: var(--on-accent);
 }
 
 .muted {
@@ -117,7 +177,7 @@ a:hover {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--blue);
+  color: var(--link);
 }
 
 /* Buttons and fields */
@@ -131,7 +191,7 @@ a:hover {
   border: 1.5px solid var(--blue);
   border-radius: var(--radius-small);
   background: var(--blue);
-  color: var(--white);
+  color: var(--on-accent);
   font: inherit;
   font-size: 15px;
   font-weight: 600;
@@ -144,7 +204,7 @@ a:hover {
 .button:hover {
   background: var(--blue-dark);
   border-color: var(--blue-dark);
-  color: var(--white);
+  color: var(--on-accent);
 }
 
 .button:disabled {
@@ -159,16 +219,16 @@ a:hover {
 
 .button-secondary,
 .button-secondary:disabled:hover {
-  background: var(--white);
-  color: var(--navy);
+  background: var(--card);
+  color: var(--text);
   border-color: var(--border-strong);
   box-shadow: none;
 }
 
 .button-secondary:hover {
-  background: var(--white);
-  border-color: var(--navy);
-  color: var(--navy);
+  background: var(--card);
+  border-color: var(--text);
+  color: var(--text);
 }
 
 .button-small {
@@ -184,8 +244,8 @@ a:hover {
 
 .button-white,
 .button-white:hover {
-  background: var(--white);
-  border-color: var(--white);
+  background: var(--on-accent);
+  border-color: var(--on-accent);
   color: var(--navy);
   box-shadow: none;
 }
@@ -201,13 +261,13 @@ a:hover {
   background: none;
   padding: 0;
   font: inherit;
-  color: var(--blue);
+  color: var(--link);
   cursor: pointer;
   min-height: 44px;
 }
 
 .link-button:hover {
-  color: var(--blue-dark);
+  color: var(--link-hover);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -230,12 +290,12 @@ a:hover {
   font: inherit;
   font-weight: 400;
   color: var(--text);
-  background: var(--white);
+  background: var(--card);
 }
 
 .field input:focus,
 .field select:focus {
-  border-color: var(--blue);
+  border-color: var(--accent-edge);
 }
 
 .field-inline {
@@ -270,7 +330,7 @@ a:hover {
 /* Header */
 
 .header {
-  background: var(--white);
+  background: var(--card);
   border-bottom: 1px solid var(--rule);
 }
 
@@ -312,12 +372,12 @@ a:hover {
 }
 
 .header-nav a:hover {
-  color: var(--navy);
+  color: var(--text);
 }
 
 .header-nav a.active {
-  color: var(--navy);
-  box-shadow: inset 0 -2px 0 var(--blue);
+  color: var(--text);
+  box-shadow: inset 0 -2px 0 var(--accent-edge);
 }
 
 .header-account {
@@ -334,8 +394,8 @@ a:hover {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: var(--navy);
-  color: var(--white);
+  background: var(--ink-fill);
+  color: var(--on-ink);
   font-weight: 600;
   font-size: 12px;
   letter-spacing: 0.02em;
@@ -377,7 +437,7 @@ a:hover {
 
 /* A box for something you act on. */
 .card {
-  background: var(--white);
+  background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 28px;
@@ -418,7 +478,7 @@ a:hover {
 }
 
 .why strong {
-  color: var(--navy);
+  color: var(--text);
 }
 
 .header-logo,
@@ -447,7 +507,7 @@ a:hover {
   border-radius: var(--radius-small);
   padding: 14px 18px;
   background: var(--blue-tint);
-  color: var(--navy);
+  color: var(--text);
   margin: 0;
 }
 
@@ -486,7 +546,7 @@ a:hover {
 
 .band-mastered {
   background: var(--blue-tint);
-  color: var(--blue-dark);
+  color: var(--link-hover);
 }
 
 .band-developing {
@@ -542,7 +602,7 @@ a:hover {
 }
 
 .concept-row:hover .concept-row-name {
-  color: var(--blue);
+  color: var(--link);
 }
 
 .concept-row-main {
@@ -581,12 +641,12 @@ a:hover {
 }
 
 .tab:hover {
-  color: var(--navy);
+  color: var(--text);
 }
 
 .tab[aria-selected="true"] {
-  color: var(--navy);
-  box-shadow: inset 0 -2px 0 var(--blue);
+  color: var(--text);
+  box-shadow: inset 0 -2px 0 var(--accent-edge);
 }
 
 /* Path choice */
@@ -606,12 +666,12 @@ a:hover {
   padding: 22px;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius);
-  background: var(--white);
+  background: var(--card);
   cursor: pointer;
 }
 
 .path-card:hover {
-  border-color: var(--navy);
+  border-color: var(--text);
 }
 
 .path-card input {
@@ -620,14 +680,14 @@ a:hover {
 }
 
 .path-card:has(input:focus-visible) {
-  outline: 2px solid var(--blue);
+  outline: 2px solid var(--accent-edge);
   outline-offset: 2px;
 }
 
 .path-card-selected,
 .path-card-selected:hover {
-  border-color: var(--blue);
-  box-shadow: inset 0 0 0 1px var(--blue);
+  border-color: var(--accent-edge);
+  box-shadow: inset 0 0 0 1px var(--accent-edge);
 }
 
 .path-card-title {
@@ -640,7 +700,7 @@ a:hover {
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.02em;
-  color: var(--blue);
+  color: var(--link);
 }
 
 /* Study */
@@ -709,7 +769,7 @@ a:hover {
 }
 
 .choice:hover {
-  border-color: var(--navy);
+  border-color: var(--text);
 }
 
 .choice input {
@@ -718,8 +778,8 @@ a:hover {
 
 .choice-selected,
 .choice-selected:hover {
-  border-color: var(--blue);
-  box-shadow: inset 0 0 0 1px var(--blue);
+  border-color: var(--accent-edge);
+  box-shadow: inset 0 0 0 1px var(--accent-edge);
 }
 
 .result {
@@ -766,7 +826,7 @@ a:hover {
 /* Landing page (signed out, at /). Classes start lp-. */
 
 .lp {
-  background: var(--white);
+  background: var(--card);
 }
 
 .lp-wrap {
@@ -780,7 +840,7 @@ a:hover {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgba(255, 255, 255, 0.97);
+  background: var(--nav-bg);
   border-bottom: 1px solid var(--rule);
 }
 
@@ -809,7 +869,7 @@ a:hover {
 }
 
 .lp-links a:hover {
-  color: var(--navy);
+  color: var(--text);
 }
 
 .lp-account .button {
@@ -824,20 +884,20 @@ a:hover {
 
 .lp-signin {
   white-space: nowrap;
-  color: var(--navy);
+  color: var(--text);
   font-size: 15px;
   font-weight: 600;
   text-decoration: none;
 }
 
 .lp-signin:hover {
-  color: var(--blue);
+  color: var(--link);
 }
 
 /* Hero */
 
 .lp-hero {
-  background: linear-gradient(180deg, var(--white) 0%, var(--sky) 100%);
+  background: linear-gradient(180deg, var(--card) 0%, var(--sky) 100%);
   overflow: hidden;
 }
 
@@ -858,7 +918,7 @@ a:hover {
   padding: 6px 14px 6px 8px;
   border: 1px solid var(--rule);
   border-radius: 999px;
-  background: var(--white);
+  background: var(--card);
   font-size: 13.5px;
   font-weight: 600;
 }
@@ -867,7 +927,7 @@ a:hover {
   padding: 2px 8px;
   border-radius: 999px;
   background: var(--blue-tint);
-  color: var(--blue);
+  color: var(--link);
   font-size: 12px;
 }
 
@@ -879,7 +939,7 @@ a:hover {
 }
 
 .lp-hero h1 span {
-  color: var(--blue);
+  color: var(--link);
 }
 
 .lp-lede {
@@ -938,9 +998,9 @@ a:hover {
   width: 540px;
   max-width: 92%;
   overflow: hidden;
-  border: 1px solid #d4dceb;
+  border: 1px solid var(--border);
   border-radius: 14px;
-  background: var(--white);
+  background: var(--card);
   box-shadow: 0 30px 60px -28px rgba(11, 31, 77, 0.45), 0 2px 6px rgba(11, 31, 77, 0.06);
 }
 
@@ -959,9 +1019,9 @@ a:hover {
   display: flex;
   align-items: center;
   align-self: stretch;
-  color: var(--navy);
+  color: var(--text);
   font-weight: 600;
-  box-shadow: inset 0 -2px 0 var(--blue);
+  box-shadow: inset 0 -2px 0 var(--accent-edge);
 }
 
 .lp-screen {
@@ -991,7 +1051,7 @@ a:hover {
   padding: 14px;
   border: 1px solid var(--rule);
   border-radius: 10px;
-  background: var(--white);
+  background: var(--card);
 }
 
 .lp-screen-kicker {
@@ -999,12 +1059,12 @@ a:hover {
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--blue);
+  color: var(--link);
 }
 
 .lp-screen-kicker-navy {
   margin-bottom: 4px;
-  color: var(--navy);
+  color: var(--text);
 }
 
 .lp-screen-title {
@@ -1028,14 +1088,14 @@ a:hover {
 }
 
 .lp-screen-why b {
-  color: var(--navy);
+  color: var(--text);
 }
 
 .lp-screen-button {
   padding: 7px 10px;
   border-radius: 6px;
   background: var(--blue);
-  color: var(--white);
+  color: var(--on-accent);
   font-size: 11px;
   font-weight: 600;
 }
@@ -1069,14 +1129,14 @@ a:hover {
   width: 220px;
   padding: 8px;
   border-radius: 30px;
-  background: var(--navy);
+  background: var(--navy-fill);
   box-shadow: 0 30px 60px -20px rgba(11, 31, 77, 0.55);
 }
 
 .lp-phone-screen {
   overflow: hidden;
   border-radius: 23px;
-  background: var(--white);
+  background: var(--card);
 }
 
 .lp-phone-top {
@@ -1119,7 +1179,7 @@ a:hover {
   flex: none;
   width: 12px;
   height: 12px;
-  border: 1.5px solid #9aa8c4;
+  border: 1.5px solid var(--border-strong);
   border-radius: 50%;
 }
 
@@ -1154,7 +1214,7 @@ a:hover {
   padding: 10px 14px;
   border: 1px solid var(--rule);
   border-radius: 12px;
-  background: var(--white);
+  background: var(--card);
   box-shadow: 0 14px 30px -14px rgba(11, 31, 77, 0.35);
   font-size: 13px;
 }
@@ -1172,7 +1232,7 @@ a:hover {
   height: 30px;
   border-radius: 8px;
   background: var(--blue-tint);
-  color: var(--blue);
+  color: var(--link);
 }
 
 .lp-float-icon .lp-spark {
@@ -1212,15 +1272,15 @@ a:hover {
   padding: 20px;
   border: 1px solid var(--rule);
   border-radius: 14px;
-  background: var(--white);
-  color: var(--navy);
+  background: var(--card);
+  color: var(--text);
   text-decoration: none;
   transition: border-color 0.15s, box-shadow 0.15s;
 }
 
 .lp-role:hover {
-  border-color: var(--blue);
-  color: var(--navy);
+  border-color: var(--accent-edge);
+  color: var(--text);
   box-shadow: 0 10px 24px -16px rgba(30, 79, 214, 0.5);
 }
 
@@ -1235,7 +1295,7 @@ a:hover {
 
 .lp-tone-blue {
   background: var(--blue-tint);
-  color: var(--blue);
+  color: var(--link);
 }
 
 .lp-tone-violet {
@@ -1265,7 +1325,7 @@ a:hover {
 .lp-arrow {
   flex: none;
   margin-left: auto;
-  color: var(--blue);
+  color: var(--link);
 }
 
 /* Sections */
@@ -1293,7 +1353,7 @@ a:hover {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--blue);
+  color: var(--link);
 }
 
 .lp-head h2 {
@@ -1333,8 +1393,8 @@ a:hover {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: var(--navy);
-  color: var(--white);
+  background: var(--ink-fill);
+  color: var(--on-ink);
   font: 800 14px var(--display);
 }
 
@@ -1360,7 +1420,7 @@ a:hover {
   padding: 14px;
   border: 1px solid var(--rule);
   border-radius: 12px;
-  background: var(--white);
+  background: var(--card);
 }
 
 .lp-step p + .lp-step-art {
@@ -1381,15 +1441,15 @@ a:hover {
 }
 
 .lp-chip-on {
-  border-color: var(--navy);
-  background: var(--navy);
-  color: var(--white);
+  border-color: var(--ink-fill);
+  background: var(--ink-fill);
+  color: var(--on-ink);
 }
 
 .lp-path {
   font-size: 12px;
   font-weight: 600;
-  color: var(--blue);
+  color: var(--link);
 }
 
 .lp-progress {
@@ -1455,7 +1515,7 @@ a:hover {
   padding: 14px 16px;
   border: 1px solid var(--rule);
   border-radius: 12px;
-  background: var(--white);
+  background: var(--card);
   font-size: 15px;
   font-weight: 600;
   box-shadow: 0 8px 20px -16px rgba(11, 31, 77, 0.4);
@@ -1487,7 +1547,7 @@ a:hover {
   padding: 24px;
   border: 1px solid var(--rule);
   border-radius: 16px;
-  background: var(--white);
+  background: var(--card);
   box-shadow: 0 20px 40px -28px rgba(11, 31, 77, 0.4);
 }
 
@@ -1528,9 +1588,9 @@ a:hover {
 .lp-legend i {
   display: block;
   height: 22px;
-  border: 1px dashed #cbd5e6;
+  border: 1px dashed var(--border-strong);
   border-radius: 5px;
-  background: #eef2f9;
+  background: var(--surface);
 }
 
 .lp i.lp-cell-mastered {
@@ -1575,8 +1635,8 @@ a:hover {
   margin-top: 72px;
   padding-top: 96px;
   padding-bottom: 96px;
-  background: var(--navy);
-  color: var(--white);
+  background: var(--navy-fill);
+  color: var(--on-accent);
   scroll-margin-top: 72px;
 }
 
@@ -1683,7 +1743,7 @@ a:hover {
   margin-bottom: 14px;
   border-radius: 10px;
   background: var(--blue-tint);
-  color: var(--blue);
+  color: var(--link);
 }
 
 .lp-feature b {
@@ -1725,7 +1785,7 @@ a:hover {
   display: flex;
   flex-direction: column;
   padding: 28px;
-  color: var(--blue);
+  color: var(--link);
 }
 
 .lp-values li + li {
@@ -1735,7 +1795,7 @@ a:hover {
 .lp-values b {
   margin: 14px 0 6px;
   font: 700 18px var(--display);
-  color: var(--navy);
+  color: var(--text);
 }
 
 .lp-values span {
@@ -1781,7 +1841,7 @@ a:hover {
   font-size: 22px;
   font-weight: 400;
   line-height: 1;
-  color: var(--blue);
+  color: var(--link);
 }
 
 .lp-qa[open] summary::after {
@@ -1805,7 +1865,7 @@ a:hover {
   overflow: hidden;
   border-radius: 24px;
   background: var(--blue);
-  color: var(--white);
+  color: var(--on-accent);
 }
 
 .lp-cta h2 {
@@ -1824,7 +1884,7 @@ a:hover {
 
 .lp-footer {
   margin-top: 96px;
-  background: var(--navy);
+  background: var(--navy-fill);
   color: #c9d6f5;
 }
 
@@ -1844,7 +1904,7 @@ a:hover {
 .lp-footer h3 {
   margin: 0 0 14px;
   font: 600 14px var(--sans);
-  color: var(--white);
+  color: var(--on-accent);
 }
 
 .lp-footer nav a {
@@ -1857,7 +1917,7 @@ a:hover {
 }
 
 .lp-footer nav a:hover {
-  color: var(--white);
+  color: var(--on-accent);
   text-decoration: underline;
 }
 
@@ -2082,8 +2142,8 @@ a:hover {
   display: flex;
   flex-direction: column;
   gap: 40px;
-  background: var(--navy);
-  color: var(--white);
+  background: var(--navy-fill);
+  color: var(--on-accent);
 }
 
 .signin-graph {
@@ -2156,7 +2216,7 @@ a:hover {
   align-content: center;
   gap: 16px;
   padding: 32px 24px;
-  background: var(--white);
+  background: var(--card);
 }
 
 .signin-privacy {
@@ -2341,9 +2401,9 @@ a:hover {
 /* Shown on every page in developer sign-in mode, so it is never mistaken
    for what learners see. */
 .dev-banner {
-  background: #fff4e5;
-  color: #7a4100;
-  border-bottom: 1px solid #f0c78a;
+  background: var(--warn-bg);
+  color: var(--warn-text);
+  border-bottom: 1px solid var(--warn-edge);
   padding: 8px 16px;
   font-size: 14px;
   text-align: center;
@@ -2386,12 +2446,119 @@ a:hover {
 }
 
 .explain-option:focus-visible {
-  outline: 2px solid var(--blue);
+  outline: 2px solid var(--accent-edge);
   outline-offset: 2px;
 }
 
 .explain-option-selected,
 .explain-option-selected:hover {
   background: var(--blue);
-  color: var(--white);
+  color: var(--on-accent);
+}
+
+/* Light / dark switch: a round icon button, 44px to tap on phones. */
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  border-color: var(--border-strong);
+  background: var(--blue-tint);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent-edge);
+  outline-offset: 2px;
+}
+
+/* Top right of the page: over the form panel on wide screens, beside the
+   logo on the navy hero on phones. */
+.signin {
+  position: relative;
+}
+
+.signin-theme {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 1;
+}
+
+@media (max-width: 640px) {
+  .signin-theme {
+    border-color: rgba(255, 255, 255, 0.3);
+    color: var(--on-accent);
+  }
+
+  .signin-theme:hover {
+    border-color: rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .signin-theme:focus-visible {
+    outline-color: var(--on-accent);
+  }
+}
+
+.privacy-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Landing page: in the nav on wide screens, in the footer on phones. */
+.lp-footer-theme {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .lp-nav-theme {
+    display: none;
+  }
+
+  .lp-footer-theme {
+    display: inline-grid;
+    border-color: rgba(255, 255, 255, 0.3);
+    color: var(--on-accent);
+  }
+
+  .lp-footer-theme:hover {
+    border-color: rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .lp-footer-theme:focus-visible {
+    outline-color: var(--on-accent);
+  }
+}
+
+@media (max-width: 640px) {
+  .header-account {
+    gap: 8px;
+  }
+}
+
+/* The smallest phones: a slightly smaller logo leaves room for the switch. */
+@media (max-width: 374px) {
+  .header-logo img {
+    height: 22px;
+  }
+}
+
+@media (pointer: coarse) {
+  .theme-toggle {
+    width: 44px;
+    height: 44px;
+  }
 }

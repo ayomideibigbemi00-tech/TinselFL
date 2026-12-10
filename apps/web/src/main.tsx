@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 
 import { App } from "./App";
 import { authConfig } from "./config";
+import { ThemeProvider } from "./lib/theme";
 import { ClerkSessionProvider } from "./session/clerk";
 import { DevelopmentSessionProvider } from "./session/session";
 import "./styles.css";
@@ -42,6 +43,8 @@ function Root() {
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <Root />
+    <ThemeProvider>
+      <Root />
+    </ThemeProvider>
   </StrictMode>,
 );

@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import lockup from "../assets/tinsel-edu-lockup-reversed.svg";
 import { ConceptGraph } from "../components/ConceptGraph";
 import { PlainLink } from "../components/PlainLink";
+import { ThemeToggle } from "../components/ThemeToggle";
 import { PRIVACY_PATH, SIGN_IN_PATH, SIGN_UP_PATH, signedOutPage } from "../session/paths";
 import { useSession } from "../session/session";
 
@@ -12,12 +13,13 @@ export function SignInPage() {
 
   return (
     <div className="signin">
+      <ThemeToggle className="signin-theme" />
       <section className="signin-hero">
         <ConceptGraph
           className="signin-graph"
           line="rgba(255, 255, 255, 0.14)"
           node="rgba(143, 176, 255, 0.7)"
-          fill="#0b1f4d"
+          fill="var(--navy-fill)"
         />
         <PlainLink href="/" className="signin-logo" aria-label="Tinsel Edu home">
           <img src={lockup} alt="Tinsel Edu" height={30} />
