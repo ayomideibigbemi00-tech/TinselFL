@@ -3,15 +3,23 @@ import type {
   Account,
   AnswerResult,
   ClassLevel,
+  ClassReport,
+  ClassSummary,
   ConceptMastery,
   Institution,
+  InstitutionSummary,
+  InviteCode,
   LearningPath,
   Me,
   Membership,
   NextActivity,
   Recommendation,
+  SchoolOverview,
+  StaffMember,
   Student,
+  StudentDetail,
   Subject,
+  TeachingScope,
   Topic,
 } from "./types";
 
@@ -104,6 +112,34 @@ export function createApi(
         `/api/v1/schools/${enc(schoolId)}/students/${enc(membershipId)}/class`,
         { class_level: classLevel },
       ),
+
+    // Teacher portal (the current school, from the caller's membership).
+    teachingScope: () => request<TeachingScope>("/api/v1/teaching/scope"),
+    teachingClasses: () => request<ClassSummary[]>("/api/v1/teaching/classes"),
+    classReport: (classLevel: ClassLevel) =>
+      request<ClassReport>(`/api/v1/teaching/classes/${enc(classLevel)}`),
+    studentDetail: (membershipId: string) =>
+      request<StudentDetail>(`/api/v1/teaching/students/${enc(membershipId)}`),
+
+    // School admin portal.
+    schoolOverview: () => request<SchoolOverview>("/api/v1/school/overview"),
+    staff: () => request<StaffMember[]>("/api/v1/school/staff"),
+    setTeacherClasses: (membershipId: string, classLevels: ClassLevel[]) =>
+      post<StaffMember>(`/api/v1/school/staff/${enc(membershipId)}/classes`, {
+        class_levels: classLevels,
+      }),
+    inviteCodes: () => request<InviteCode[]>("/api/v1/school/invite-codes"),
+    createInviteCode: (role: InviteCode["role"], validDays: number) =>
+      post<InviteCode>("/api/v1/invite-codes", { role, valid_days: validDays }),
+    revokeInviteCode: (code: string) =>
+      post<InviteCode>(`/api/v1/school/invite-codes/${enc(code)}/revoke`),
+
+    // Tinsel admin portal.
+    institutions: () => request<InstitutionSummary[]>("/api/v1/platform/institutions"),
+    setInstitutionStatus: (institutionId: string, status: "active" | "suspended") =>
+      post<Institution>(`/api/v1/platform/institutions/${enc(institutionId)}/status`, {
+        status,
+      }),
 
     subjects: () => request<Subject[]>("/api/v1/subjects"),
     topics: (subjectId: string) =>

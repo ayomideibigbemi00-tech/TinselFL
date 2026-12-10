@@ -17,7 +17,7 @@ from contextlib import closing
 from dataclasses import dataclass
 from pathlib import Path
 
-from .class_levels import validate_class_level
+from .class_levels import CLASS_LEVELS, validate_class_level
 from .database import Database
 
 INDEPENDENT_INSTITUTION_ID = "tinsel_independent"
@@ -100,6 +100,46 @@ class StudentRecord:
 
 
 @dataclass(frozen=True, slots=True)
+class RosterEntry:
+    """A current student as their teachers see them (learner ID included).
+
+    ``class_level`` is the class they are taught at: the confirmed class, else
+    the one they asked for (``awaiting_confirmation`` is then True).
+    """
+
+    membership_id: str
+    account_id: str
+    display_name: str
+    class_level: str
+    awaiting_confirmation: bool
+
+
+@dataclass(frozen=True, slots=True)
+class StaffRecord:
+    """A teacher or school admin of one school, with the classes they teach."""
+
+    membership_id: str
+    display_name: str
+    email: str
+    role: str
+    classes: tuple[str, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class InstitutionSummary:
+    """Counts for Tinsel admins. Directory data only: no learning records."""
+
+    institution_id: str
+    name: str
+    kind: str
+    status: str
+    students: int
+    teachers: int
+    school_admins: int
+    pending_requests: int
+
+
+@dataclass(frozen=True, slots=True)
 class InviteCode:
     code: str
     institution_id: str
@@ -153,6 +193,14 @@ CREATE TABLE IF NOT EXISTS invite_codes (
     expires_at INTEGER NOT NULL,
     max_uses INTEGER CHECK (max_uses IS NULL OR max_uses > 0),
     uses INTEGER NOT NULL DEFAULT 0 CHECK (uses >= 0)
+);
+
+-- Which classes (CLASS_LEVELS) a teacher teaches. Set by a school admin.
+CREATE TABLE IF NOT EXISTS teacher_classes (
+    membership_id TEXT NOT NULL REFERENCES memberships(membership_id),
+    class_level TEXT NOT NULL,
+
+    PRIMARY KEY (membership_id, class_level)
 );
 
 CREATE INDEX IF NOT EXISTS idx_memberships_account ON memberships(account_id);
@@ -344,6 +392,16 @@ class Directory:
         existing = self._account_by_subject(provider, subject)
 
         if existing is not None:
+            # Accounts made before the provider sent emails get one now, so
+            # admin scripts can find people by email.
+            if not existing.email and email.strip():
+                with closing(self.connect()) as connection, connection:
+                    connection.execute(
+                        "UPDATE accounts SET email = ? WHERE account_id = ?",
+                        (email.strip(), existing.account_id),
+                    )
+                existing = self.get_account(existing.account_id)
+
             # Fill a missing name from the login provider, but never overwrite
             # a name the learner chose in Tinsel.
             if not existing.display_name and display_name:
@@ -418,6 +476,32 @@ class Directory:
             )
 
         return self.get_account(account_id)
+
+    def recent_accounts(self, limit: int = 20) -> list[Account]:
+        """Newest signed-in accounts, simulated demo people left out."""
+
+        with closing(self.connect()) as connection:
+            rows = connection.execute(
+                "SELECT account_id, provider, subject, display_name, email, "
+                "is_platform_admin FROM accounts WHERE provider != 'demo' "
+                "ORDER BY created_at DESC LIMIT ?",
+                (limit,),
+            ).fetchall()
+
+        return [_account(row) for row in rows]
+
+    def accounts_by_email(self, email: str) -> list[Account]:
+        """Accounts whose email matches, ignoring case (admin scripts)."""
+
+        with closing(self.connect()) as connection:
+            rows = connection.execute(
+                "SELECT account_id, provider, subject, display_name, email, "
+                "is_platform_admin FROM accounts "
+                "WHERE lower(email) = lower(?) AND email != ''",
+                (email.strip(),),
+            ).fetchall()
+
+        return [_account(row) for row in rows]
 
     def _account_by_subject(self, provider: str, subject: str) -> Account | None:
         with closing(self.connect()) as connection:
@@ -682,6 +766,165 @@ class Directory:
 
         return [StudentRecord(**dict(row)) for row in rows]
 
+    def roster(self, institution_id: str) -> list[RosterEntry]:
+        """Active students with the class they are taught at, by name."""
+
+        self.get_institution(institution_id)
+
+        with closing(self.connect()) as connection:
+            rows = connection.execute(
+                """
+                SELECT m.membership_id, m.account_id, a.display_name,
+                       m.class_level, m.requested_class_level
+                FROM memberships m
+                JOIN accounts a ON a.account_id = m.account_id
+                WHERE m.institution_id = ? AND m.role = 'student'
+                  AND m.status = 'active'
+                ORDER BY a.display_name COLLATE NOCASE, m.membership_id
+                """,
+                (institution_id,),
+            ).fetchall()
+
+        return [
+            RosterEntry(
+                membership_id=row["membership_id"],
+                account_id=row["account_id"],
+                display_name=row["display_name"],
+                class_level=row["class_level"] or row["requested_class_level"],
+                awaiting_confirmation=not row["class_level"]
+                and bool(row["requested_class_level"]),
+            )
+            for row in rows
+        ]
+
+    # Staff
+
+    def is_school_admin(self, account_id: str, institution_id: str) -> bool:
+        membership = self.active_membership(account_id, institution_id)
+        return membership is not None and membership.role == SCHOOL_ADMIN
+
+    def teacher_classes(self, membership_id: str) -> tuple[str, ...]:
+        """The classes a teacher membership teaches, in school order."""
+
+        with closing(self.connect()) as connection:
+            rows = connection.execute(
+                "SELECT class_level FROM teacher_classes WHERE membership_id = ?",
+                (membership_id,),
+            ).fetchall()
+
+        levels = {row["class_level"] for row in rows}
+        return tuple(level for level in CLASS_LEVELS if level in levels)
+
+    def set_teacher_classes(
+        self,
+        membership_id: str,
+        class_levels: list[str] | tuple[str, ...],
+        set_by: str,
+    ) -> tuple[str, ...]:
+        """A school admin links a teacher to the classes they teach."""
+
+        for level in class_levels:
+            validate_class_level(level)
+
+        membership = self.get_membership(membership_id)
+
+        if not self.is_school_admin(set_by, membership.institution_id):
+            raise PermissionError("Only a school admin links teachers to classes")
+
+        if membership.role != TEACHER or membership.status != ACTIVE:
+            raise DirectoryError("Only current teachers teach classes")
+
+        with closing(self.connect()) as connection, connection:
+            connection.execute(
+                "DELETE FROM teacher_classes WHERE membership_id = ?",
+                (membership_id,),
+            )
+            connection.executemany(
+                "INSERT INTO teacher_classes (membership_id, class_level) "
+                "VALUES (?, ?)",
+                [(membership_id, level) for level in set(class_levels)],
+            )
+
+        return self.teacher_classes(membership_id)
+
+    def visible_classes(self, account_id: str, institution_id: str) -> tuple[str, ...]:
+        """Classes whose learning records the account may see in a school.
+
+        School admins see every class; teachers see the classes they are
+        linked to; anyone else (students, Tinsel admins without a staff role)
+        sees none. Tinsel admins do not read schools' learner data.
+        """
+
+        membership = self.active_membership(account_id, institution_id)
+
+        if membership is None:
+            return ()
+
+        if membership.role == SCHOOL_ADMIN:
+            return CLASS_LEVELS
+
+        if membership.role == TEACHER:
+            return self.teacher_classes(membership.membership_id)
+
+        return ()
+
+    def staff(self, institution_id: str) -> list[StaffRecord]:
+        """Active teachers and school admins, admins first, then by name."""
+
+        self.get_institution(institution_id)
+
+        with closing(self.connect()) as connection:
+            rows = connection.execute(
+                """
+                SELECT m.membership_id, a.display_name, a.email, m.role
+                FROM memberships m
+                JOIN accounts a ON a.account_id = m.account_id
+                WHERE m.institution_id = ? AND m.status = 'active'
+                  AND m.role IN ('teacher', 'school_admin')
+                ORDER BY m.role != 'school_admin', a.display_name COLLATE NOCASE
+                """,
+                (institution_id,),
+            ).fetchall()
+
+        return [
+            StaffRecord(
+                membership_id=row["membership_id"],
+                display_name=row["display_name"],
+                email=row["email"],
+                role=row["role"],
+                classes=(
+                    self.teacher_classes(row["membership_id"])
+                    if row["role"] == TEACHER
+                    else ()
+                ),
+            )
+            for row in rows
+        ]
+
+    def institution_summaries(self) -> list[InstitutionSummary]:
+        """Every institution with member counts (Tinsel admin overview)."""
+
+        with closing(self.connect()) as connection:
+            rows = connection.execute(
+                """
+                SELECT i.institution_id, i.name, i.kind, i.status,
+                  COALESCE(SUM(m.role = 'student' AND m.status = 'active'), 0)
+                    AS students,
+                  COALESCE(SUM(m.role = 'teacher' AND m.status = 'active'), 0)
+                    AS teachers,
+                  COALESCE(SUM(m.role = 'school_admin' AND m.status = 'active'), 0)
+                    AS school_admins,
+                  COALESCE(SUM(m.role = 'student' AND m.status = 'pending'), 0)
+                    AS pending_requests
+                FROM institutions i
+                LEFT JOIN memberships m ON m.institution_id = i.institution_id
+                GROUP BY i.institution_id
+                ORDER BY i.kind DESC, i.name COLLATE NOCASE
+                """
+            ).fetchall()
+
+        return [InstitutionSummary(**dict(row)) for row in rows]
+
     def _set_classes(
         self,
         membership_id: str,
@@ -755,6 +998,41 @@ class Directory:
             )
 
         return self._invite(code)
+
+    def invite_codes(self, institution_id: str) -> list[InviteCode]:
+        """Codes for a school that can still be used, newest expiry first."""
+
+        with closing(self.connect()) as connection:
+            rows = connection.execute(
+                "SELECT code, institution_id, role, expires_at, max_uses, uses "
+                "FROM invite_codes WHERE institution_id = ? AND expires_at >= ? "
+                "AND (max_uses IS NULL OR uses < max_uses) "
+                "ORDER BY expires_at DESC",
+                (institution_id, _now()),
+            ).fetchall()
+
+        return [InviteCode(**dict(row)) for row in rows]
+
+    def get_invite_code(self, code: str) -> InviteCode:
+        """Look up a code as a person would type it (KeyError if unknown)."""
+
+        return self._invite(code.strip().upper())
+
+    def revoke_invite_code(self, code: str, revoked_by: str) -> InviteCode:
+        """Stop a code working at once. School admins of its school only."""
+
+        invite = self._invite(code.strip().upper())
+
+        if not self.is_school_admin(revoked_by, invite.institution_id):
+            raise PermissionError("Only a school admin revokes invite codes")
+
+        with closing(self.connect()) as connection, connection:
+            connection.execute(
+                "UPDATE invite_codes SET expires_at = ? WHERE code = ?",
+                (_now() - 1, invite.code),
+            )
+
+        return self._invite(invite.code)
 
     def redeem_invite_code(self, account_id: str, code: str) -> Membership:
         """Join a school with an invite code."""

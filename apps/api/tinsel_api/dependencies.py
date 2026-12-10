@@ -33,6 +33,7 @@ from tinsel_edu.repositories import (
     SubjectRepository,
     TopicRepository,
 )
+from tinsel_edu.teaching import TeachingService
 
 
 @lru_cache(maxsize=16)
@@ -198,4 +199,21 @@ def get_request_learning_service(
         concepts=repositories["concepts"],
         content=repositories["content"],
         completions=repositories["completions"],
+    )
+
+
+def get_request_teaching_service(
+    repositories: Annotated[dict, Depends(get_request_repositories)],
+    assessment: Annotated[
+        AssessmentService,
+        Depends(get_request_assessment_service),
+    ],
+) -> TeachingService:
+    """Provide class and student summaries for the caller's institution."""
+
+    return TeachingService(
+        assessment=assessment,
+        concepts=repositories["concepts"],
+        subjects=repositories["subjects"],
+        topics=repositories["topics"],
     )

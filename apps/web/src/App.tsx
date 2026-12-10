@@ -10,16 +10,33 @@ import { LandingPage } from "./pages/LandingPage";
 import { PrivacyPage } from "./pages/PrivacyPage";
 import { SchoolPage } from "./pages/SchoolPage";
 import { SignInPage } from "./pages/SignInPage";
-import { LearnerProvider } from "./session/learner";
+import { ClassReportPage } from "./pages/portal/ClassReportPage";
+import { PlatformPage } from "./pages/portal/PlatformPage";
+import { SchoolAdminPage } from "./pages/portal/SchoolAdminPage";
+import { StudentDetailPage } from "./pages/portal/StudentDetailPage";
+import { TeachPage } from "./pages/portal/TeachPage";
+import { isSchoolStaff, LearnerProvider, useLearner } from "./session/learner";
 import { onNavigate, signedOutView } from "./session/paths";
 import { useSession } from "./session/session";
 
 export function AppRoutes() {
+  const { role, institutionId } = useLearner();
+  // Teachers and school admins start at their classes, not a learner dashboard.
+  const staff = isSchoolStaff(role, institutionId);
+
   return (
     <>
       <Header />
       <Routes>
-        <Route path="/" element={<DashboardPage />} />
+        <Route
+          path="/"
+          element={staff ? <Navigate to="/teach" replace /> : <DashboardPage />}
+        />
+        <Route path="/teach" element={<TeachPage />} />
+        <Route path="/teach/students/:membershipId" element={<StudentDetailPage />} />
+        <Route path="/teach/:classLevel" element={<ClassReportPage />} />
+        <Route path="/school-admin" element={<SchoolAdminPage />} />
+        <Route path="/platform" element={<PlatformPage />} />
         <Route path="/learn" element={<LearnPage />} />
         <Route path="/concepts/:conceptId" element={<ConceptPage />} />
         <Route path="/school" element={<SchoolPage />} />

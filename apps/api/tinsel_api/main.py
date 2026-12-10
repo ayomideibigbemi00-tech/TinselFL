@@ -19,6 +19,7 @@ from tinsel_api.dependencies import (
     get_request_assessment_service,
     get_request_learning_service,
     get_request_repositories,
+    get_request_teaching_service,
 )
 from tinsel_api.schemas import (
     AcademicFieldResponse,
@@ -26,11 +27,15 @@ from tinsel_api.schemas import (
     AnswerSubmission,
     AnswerSubmissionResponse,
     ClassChoice,
+    ClassReportResponse,
+    ClassSummaryResponse,
     ConceptMasteryResponse,
     ConceptResponse,
     ContentCompletionResponse,
     HealthResponse,
     InstitutionResponse,
+    InstitutionStatusChange,
+    InstitutionSummaryResponse,
     InviteCodeRedemption,
     InviteCodeRequest,
     InviteCodeResponse,
@@ -48,18 +53,32 @@ from tinsel_api.schemas import (
     ReadinessResponse,
     RecommendationResponse,
     SchoolApplication,
+    SchoolOverviewResponse,
+    StaffResponse,
+    StudentDetailResponse,
     StudentResponse,
     SubjectResponse,
+    TeacherClasses,
+    TeachingScopeResponse,
     TopicResponse,
 )
 from tinsel_edu.assessment_service import (
     AssessmentService,
     QuestionAlreadyAnsweredError,
 )
-from tinsel_edu.directory import ACTIVE, SCHOOL, DirectoryError
+from tinsel_edu.class_levels import CLASS_LEVELS
+from tinsel_edu.directory import (
+    ACTIVE,
+    PENDING,
+    SCHOOL,
+    SCHOOL_ADMIN,
+    TEACHER,
+    DirectoryError,
+)
 from tinsel_edu.learning_service import LearningService
 from tinsel_edu.mastery_bands import mastery_band
 from tinsel_edu.recommender import NoEligibleConceptError
+from tinsel_edu.teaching import Learner, TeachingService
 
 Repositories = Annotated[dict, Depends(get_request_repositories)]
 Assessment = Annotated[
@@ -67,6 +86,11 @@ Assessment = Annotated[
     Depends(get_request_assessment_service),
 ]
 Learning = Annotated[LearningService, Depends(get_request_learning_service)]
+Teaching = Annotated[TeachingService, Depends(get_request_teaching_service)]
+ClassLevelPath = Annotated[
+    Literal["jss1", "jss2", "jss3", "ss1", "ss2", "ss3"],
+    Path(),
+]
 LearnerId = Annotated[str, Path(min_length=1, max_length=128)]
 # The subject a learner chose to study (an academic field such as
 # "mathematics", which spans every class). Empty or absent means all subjects.
@@ -133,6 +157,49 @@ def _class_level(context) -> str:
     """The class the caller learns at in this institution ("" if none)."""
 
     return context.membership.effective_class_level
+
+
+def _teaching_classes(context) -> tuple[str, ...]:
+    """Classes whose learning records the caller may see in this school.
+
+    Only teachers and school admins of the school they are acting for. Tinsel
+    admins do not read schools' learner data, so they get nothing here unless
+    they also hold a staff role in that school.
+    """
+
+    if context.membership.role not in (TEACHER, SCHOOL_ADMIN):
+        raise HTTPException(
+            status_code=403,
+            detail="Only teachers and school admins of this school can see this",
+        )
+
+    return get_directory().visible_classes(
+        context.account.account_id, context.institution_id
+    )
+
+
+def _require_school_admin(context) -> None:
+    if context.membership.role != SCHOOL_ADMIN:
+        raise HTTPException(
+            status_code=403,
+            detail="Only a school admin of this school can do this",
+        )
+
+
+def _learners(context, class_levels) -> list[Learner]:
+    """Active students of the caller's school in the given classes."""
+
+    return [
+        Learner(
+            membership_id=entry.membership_id,
+            learner_id=entry.account_id,
+            display_name=entry.display_name or "Unnamed student",
+            class_level=entry.class_level,
+            awaiting_confirmation=entry.awaiting_confirmation,
+        )
+        for entry in get_directory().roster(context.institution_id)
+        if entry.class_level in class_levels
+    ]
 
 
 def _get_recommendation(
@@ -909,6 +976,309 @@ def create_app() -> FastAPI:
         )
 
         return vars_safe(membership)
+
+    # Teacher portal: what each class knows. Reads one school's database, the
+    # one the caller's own active membership names.
+
+    @application.get("/api/v1/teaching/scope", response_model=TeachingScopeResponse)
+    def get_teaching_scope(context: CurrentContext):
+        """The caller's staff role here and the classes they can see."""
+
+        classes = _teaching_classes(context)
+        return TeachingScopeResponse(
+            role=context.membership.role,
+            classes=list(classes),
+        )
+
+    @application.get(
+        "/api/v1/teaching/classes",
+        response_model=list[ClassSummaryResponse],
+    )
+    def list_teaching_classes(context: CurrentContext, teaching: Teaching):
+        """Each class the caller can see, with its size and band totals."""
+
+        classes = _teaching_classes(context)
+        learners = _learners(context, classes)
+        now = int(time.time())
+        summaries = []
+
+        for class_level in classes:
+            members = [item for item in learners if item.class_level == class_level]
+
+            if not members and context.membership.role == SCHOOL_ADMIN:
+                continue
+
+            report = teaching.class_report(class_level, members, now)
+            summaries.append(
+                ClassSummaryResponse(
+                    class_level=class_level,
+                    students=len(members),
+                    awaiting_confirmation=sum(
+                        1 for item in members if item.awaiting_confirmation
+                    ),
+                    needs_attention=sum(
+                        1 for item in report.students if item.needs_attention
+                    ),
+                    active_this_week=report.active_this_week,
+                    band_totals=report.band_totals,
+                )
+            )
+
+        return summaries
+
+    @application.get(
+        "/api/v1/teaching/classes/{class_level}",
+        response_model=ClassReportResponse,
+    )
+    def get_class_report(
+        class_level: ClassLevelPath,
+        context: CurrentContext,
+        teaching: Teaching,
+    ):
+        """Every student by concept, as bands, plus the class's gaps."""
+
+        if class_level not in _teaching_classes(context):
+            raise HTTPException(
+                status_code=403,
+                detail="You are not linked to this class",
+            )
+
+        report = teaching.class_report(
+            class_level,
+            _learners(context, (class_level,)),
+            int(time.time()),
+        )
+        return ClassReportResponse.model_validate(asdict(report))
+
+    @application.get(
+        "/api/v1/teaching/students/{membership_id}",
+        response_model=StudentDetailResponse,
+    )
+    def get_student_detail(
+        membership_id: ResourceId,
+        context: CurrentContext,
+        teaching: Teaching,
+        learning: Learning,
+    ):
+        """One student's bands, gaps, next step and recent answers."""
+
+        classes = _teaching_classes(context)
+        learner = next(
+            (
+                item
+                for item in _learners(context, classes)
+                if item.membership_id == membership_id
+            ),
+            None,
+        )
+
+        if learner is None:
+            # Not in this school, not a current student, or not in a class the
+            # caller teaches: all look the same.
+            raise HTTPException(status_code=404, detail="Student not found")
+
+        catalogue = teaching.concept_catalogue()
+        class_ids = [
+            concept_id
+            for concept_id, info in catalogue.items()
+            if info.class_level == learner.class_level
+        ]
+        summary, all_bands = teaching.summarise_learner(learner, class_ids)
+
+        def concept_view(concept_id: str, band: str) -> dict:
+            info = catalogue[concept_id]
+            return {
+                "concept_id": concept_id,
+                "name": info.name,
+                "topic_name": info.topic_name,
+                "class_level": info.class_level,
+                "band": band,
+            }
+
+        earlier_levels = CLASS_LEVELS[: CLASS_LEVELS.index(learner.class_level)]
+        earlier = [
+            concept_view(concept_id, all_bands[concept_id])
+            for concept_id, info in catalogue.items()
+            if info.class_level in earlier_levels and concept_id in all_bands
+        ]
+
+        try:
+            recommendation = learning.recommend(learner.learner_id, learner.class_level)
+            next_step = {
+                "concept_id": recommendation["recommended_concept"],
+                "concept_name": recommendation.get("concept_name")
+                or recommendation["recommended_concept"],
+                "reason": recommendation["reason"],
+            }
+        except (NoEligibleConceptError, KeyError, ValueError):
+            next_step = None
+
+        return StudentDetailResponse(
+            membership_id=learner.membership_id,
+            display_name=learner.display_name,
+            class_level=learner.class_level,
+            awaiting_confirmation=learner.awaiting_confirmation,
+            band_counts=summary.band_counts,
+            concepts=[
+                concept_view(concept_id, summary.bands[concept_id])
+                for concept_id in class_ids
+            ],
+            earlier_concepts=earlier,
+            struggling_with=[
+                catalogue[concept_id].name
+                for concept_id in summary.struggling_with
+                if concept_id in catalogue
+            ],
+            next_step=next_step,
+            recent_answers=teaching.recent_answers(learner.learner_id),
+            last_answer_at=summary.last_answer_at,
+        )
+
+    # School admin portal: people, classes and invite codes of one school.
+    # Directory data only; the school is the caller's own active membership.
+
+    @application.get("/api/v1/school/overview", response_model=SchoolOverviewResponse)
+    def get_school_overview(context: CurrentContext):
+        _require_school_admin(context)
+        directory = get_directory()
+        institution = directory.get_institution(context.institution_id)
+        roster = directory.roster(context.institution_id)
+        students = directory.students(context.institution_id)
+        staff = directory.staff(context.institution_id)
+        by_class = {
+            level: sum(1 for entry in roster if entry.class_level == level)
+            for level in CLASS_LEVELS
+        }
+
+        return SchoolOverviewResponse(
+            institution_id=institution.institution_id,
+            name=institution.name,
+            students=len(roster),
+            teachers=sum(1 for item in staff if item.role == TEACHER),
+            school_admins=sum(1 for item in staff if item.role == SCHOOL_ADMIN),
+            pending_requests=sum(1 for item in students if item.status == PENDING),
+            class_changes=sum(
+                1
+                for item in students
+                if item.status == ACTIVE and item.requested_class_level
+            ),
+            students_by_class=by_class,
+            unassigned_students=sum(1 for entry in roster if not entry.class_level),
+        )
+
+    @application.get("/api/v1/school/staff", response_model=list[StaffResponse])
+    def list_staff(context: CurrentContext):
+        _require_school_admin(context)
+        return [
+            vars_safe(item) for item in get_directory().staff(context.institution_id)
+        ]
+
+    @application.post(
+        "/api/v1/school/staff/{membership_id}/classes",
+        response_model=StaffResponse,
+    )
+    def set_staff_classes(
+        membership_id: ResourceId,
+        choice: TeacherClasses,
+        context: CurrentContext,
+    ):
+        """Link a teacher to the classes they teach (school admins)."""
+
+        _require_school_admin(context)
+        directory = get_directory()
+        membership = _directory_call(lambda: directory.get_membership(membership_id))
+
+        if membership.institution_id != context.institution_id:
+            raise HTTPException(status_code=404, detail="Not found")
+
+        _directory_call(
+            lambda: directory.set_teacher_classes(
+                membership_id,
+                choice.class_levels,
+                set_by=context.account.account_id,
+            )
+        )
+
+        return next(
+            vars_safe(item)
+            for item in directory.staff(context.institution_id)
+            if item.membership_id == membership_id
+        )
+
+    @application.get(
+        "/api/v1/school/invite-codes",
+        response_model=list[InviteCodeResponse],
+    )
+    def list_invite_codes(context: CurrentContext):
+        """Codes that still work (school admins)."""
+
+        _require_school_admin(context)
+        return [
+            vars_safe(item)
+            for item in get_directory().invite_codes(context.institution_id)
+        ]
+
+    @application.post(
+        "/api/v1/school/invite-codes/{code}/revoke",
+        response_model=InviteCodeResponse,
+    )
+    def revoke_invite_code(code: ResourceId, context: CurrentContext):
+        _require_school_admin(context)
+        directory = get_directory()
+        invite = _directory_call(lambda: directory.get_invite_code(code))
+
+        if invite.institution_id != context.institution_id:
+            raise HTTPException(status_code=404, detail="Not found")
+
+        return vars_safe(
+            _directory_call(
+                lambda: directory.revoke_invite_code(
+                    code, revoked_by=context.account.account_id
+                )
+            )
+        )
+
+    # Tinsel admin: every institution, counts only, never learning records.
+
+    def _require_platform_admin(account) -> None:
+        if not account.is_platform_admin:
+            raise HTTPException(status_code=403, detail="Tinsel admins only")
+
+    @application.get(
+        "/api/v1/platform/institutions",
+        response_model=list[InstitutionSummaryResponse],
+    )
+    def list_institution_summaries(account: CurrentAccount):
+        _require_platform_admin(account)
+        return [vars_safe(item) for item in get_directory().institution_summaries()]
+
+    @application.post(
+        "/api/v1/platform/institutions/{institution_id}/status",
+        response_model=InstitutionResponse,
+    )
+    def change_institution_status(
+        institution_id: ResourceId,
+        change: InstitutionStatusChange,
+        account: CurrentAccount,
+    ):
+        """Approve, suspend or reinstate a school (Tinsel admins)."""
+
+        _require_platform_admin(account)
+        directory = get_directory()
+        institution = _directory_call(lambda: directory.get_institution(institution_id))
+
+        if change.status == ACTIVE and institution.status == PENDING:
+            updated = _directory_call(
+                lambda: directory.approve_school(
+                    institution_id, approved_by=account.account_id
+                )
+            )
+        else:
+            updated = _directory_call(
+                lambda: directory.set_institution_status(institution_id, change.status)
+            )
+
+        return vars_safe(updated)
 
     return application
 

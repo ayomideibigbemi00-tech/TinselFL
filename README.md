@@ -166,6 +166,38 @@ by default no cross-origin access is allowed.
 | POST | `/api/v1/schools/{id}/students/{membership_id}/class` | Set a student's class |
 | POST | `/api/v1/invite-codes` | Issue an invite code for the current school |
 | POST | `/api/v1/me/invite-codes/redeem` | Join a school with an invite code |
+| GET | `/api/v1/teaching/scope` | Your staff role here and the classes you can see |
+| GET | `/api/v1/teaching/classes` | Your classes with band totals (teacher: linked classes; school admin: all) |
+| GET | `/api/v1/teaching/classes/{class_level}` | Students by concept as bands, hardest concepts, foundations to revisit |
+| GET | `/api/v1/teaching/students/{membership_id}` | One student's bands, next step and recent answers |
+| GET | `/api/v1/school/overview` | Counts for the current school (school admin) |
+| GET | `/api/v1/school/staff` | Teachers and school admins, with teachers' classes (school admin) |
+| POST | `/api/v1/school/staff/{membership_id}/classes` | Link a teacher to classes (school admin) |
+| GET | `/api/v1/school/invite-codes` | Codes that still work (school admin) |
+| POST | `/api/v1/school/invite-codes/{code}/revoke` | Stop a code working (school admin) |
+| GET | `/api/v1/platform/institutions` | Every institution with member counts (Tinsel admin) |
+| POST | `/api/v1/platform/institutions/{id}/status` | Approve, suspend or reinstate a school (Tinsel admin) |
+
+## Teacher, school admin and Tinsel admin portals
+
+Teachers see only the classes a school admin links them to; school admins see
+every class in their school. Both see mastery as bands, never numbers, and only
+for the school they are acting for. Tinsel admins see member counts per school
+and can approve, suspend or reinstate schools; they do not see learning records.
+
+A simulated demo school fills these screens with data (invented names, answers
+written through the real mastery estimator):
+
+```
+python -m tinsel_edu.demo_school seed                                   # safe to run again
+python -m tinsel_edu.demo_school accounts                               # who has signed in
+python -m tinsel_edu.demo_school grant --email you@example.com --role school_admin
+python -m tinsel_edu.demo_school grant --email you+teacher@example.com --role teacher --classes jss1,jss2
+python -m tinsel_edu.demo_school grant --email you@example.com --role platform_admin
+```
+
+`grant` needs the person to have signed in once. Teachers can also join with a
+teacher invite code from the School admin page.
 
 ## Institution isolation and security status
 
@@ -175,8 +207,7 @@ holds no learning data. Each request is identified (Clerk token, or the
 development header), and its institution comes from the caller's active
 membership, never from an ID the client sends on its own.
 
-This is still a prototype. Not yet done: teacher and school admin views of other
-learners' records, account deletion, audit logs, rate limiting, and the age and
+This is still a prototype. Not yet done: account deletion, audit logs, rate limiting, and the age and
 parental-consent rules for minors (see `docs/architecture.md`). Do not use real
 learner records yet.
 
