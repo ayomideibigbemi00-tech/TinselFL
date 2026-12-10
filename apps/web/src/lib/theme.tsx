@@ -1,4 +1,12 @@
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
 
 /** The colours the app is drawn in. */
 export type Theme = "light" | "dark";
@@ -59,14 +67,11 @@ export function applyTheme(theme: Theme): void {
 
 type ThemeState = {
   theme: Theme;
-  /** True while the app follows the device's setting. */
-  followsDevice: boolean;
   toggle: () => void;
 };
 
 const ThemeContext = createContext<ThemeState>({
   theme: "light",
-  followsDevice: true,
   toggle: () => undefined,
 });
 
@@ -97,11 +102,9 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     setSaved(choice);
   }, [theme, device]);
 
-  return (
-    <ThemeContext.Provider value={{ theme, followsDevice: saved === null, toggle }}>
-      {children}
-    </ThemeContext.Provider>
-  );
+  const value = useMemo(() => ({ theme, toggle }), [theme, toggle]);
+
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
 
 export function useTheme(): ThemeState {

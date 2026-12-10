@@ -42,6 +42,7 @@ export function ClerkSessionProvider({
   children: ReactNode;
 }) {
   const { theme } = useTheme();
+  const clerkAppearance = useMemo(() => appearance(theme), [theme]);
 
   return (
     <ClerkProvider
@@ -51,7 +52,7 @@ export function ClerkSessionProvider({
       signUpUrl={SIGN_UP_PATH}
       signInFallbackRedirectUrl="/"
       signUpFallbackRedirectUrl="/"
-      appearance={appearance(theme)}
+      appearance={clerkAppearance}
     >
       <ClerkSessionBridge>{children}</ClerkSessionBridge>
     </ClerkProvider>
