@@ -83,6 +83,14 @@ What is the perimeter of a square of side 9 cm, in cm?
 
 Answer: 36 cm
 """
+regular = """
+What is the perimeter of a square of side 9 cm, in cm?
+
+1. A square has 4 equal sides.
+2. That is the same as 4 × 9 = 36 cm.
+
+Answer: 36 cm
+"""
 difficulty = 0.2
 generated = true
 
@@ -94,6 +102,14 @@ What is the perimeter of a square of side 20 cm, in cm?
 1. Perimeter means the distance all the way round the edge of the shape. Add up the lengths of all the sides.
 2. A square has 4 sides, all the same length. So add 20 four times: 20 + 20 + 20 + 20.
 3. That is the same as 4 × 20 = 80 cm.
+
+Answer: 80 cm
+"""
+regular = """
+What is the perimeter of a square of side 20 cm, in cm?
+
+1. A square has 4 equal sides.
+2. That is the same as 4 × 20 = 80 cm.
 
 Answer: 80 cm
 """
@@ -111,6 +127,13 @@ A rectangle is 31 m long and 12 m wide. What is its perimeter, in metres?
 
 Answer: 86 m
 """
+regular = """
+A rectangle is 31 m long and 12 m wide. What is its perimeter, in metres?
+
+1. Perimeter = 2 × (31 + 12) = 2 × 43 = 86 m.
+
+Answer: 86 m
+"""
 difficulty = 0.4
 generated = true
 
@@ -121,6 +144,13 @@ A regular heptagon has sides of 3 cm. What is its perimeter, in cm?
 
 1. A heptagon has 7 sides. Regular means all the sides are the same length.
 2. So the perimeter is 7 sides of 3 cm each: 7 × 3 = 21 cm.
+
+Answer: 21 cm
+"""
+regular = """
+A regular heptagon has sides of 3 cm. What is its perimeter, in cm?
+
+1. So the perimeter is 7 sides of 3 cm each: 7 × 3 = 21 cm.
 
 Answer: 21 cm
 """
@@ -138,6 +168,14 @@ A square plot has a perimeter of 80 m. How long is each side, in metres?
 
 Answer: 20 m
 """
+regular = """
+A square plot has a perimeter of 80 m. How long is each side, in metres?
+
+1. Share the perimeter into 4 equal parts: 80 ÷ 4 = 20 m.
+2. Check: 4 × 20 = 80. ✓
+
+Answer: 20 m
+"""
 difficulty = 0.6
 generated = true
 
@@ -149,6 +187,14 @@ An L-shaped room is a 13 m by 11 m rectangle with a 5 m by 2 m rectangle cut fro
 1. Imagine the full rectangle with the corner still in. Cutting out the corner pushes two edges inwards, like a step.
 2. The step's two edges are exactly as long as the two edges they replace. So the distance round does not change.
 3. So the perimeter is the same as the full rectangle's: 2 × (13 + 11) = 2 × 24 = 48 m.
+
+Answer: 48 m
+"""
+regular = """
+An L-shaped room is a 13 m by 11 m rectangle with a 5 m by 2 m rectangle cut from one corner. What is the perimeter of the room, in metres?
+
+1. Cutting out the corner moves two edges inwards but does not change their total length.
+2. So the perimeter is the same as the full rectangle's: 2 × (13 + 11) = 2 × 24 = 48 m.
 
 Answer: 48 m
 """
@@ -358,6 +404,13 @@ What is the area of a rectangle 6 cm long and 12 cm wide, in cm²?
 
 Answer: 72 cm²
 """
+regular = """
+What is the area of a rectangle 6 cm long and 12 cm wide, in cm²?
+
+1. Area = length × width = 6 × 12 = 72 cm².
+
+Answer: 72 cm²
+"""
 difficulty = 0.2
 generated = true
 
@@ -368,6 +421,13 @@ What is the area of a rectangle 15 cm long and 6 cm wide, in cm²?
 
 1. Area is the amount of flat space inside the shape. We measure it in squares. 1 cm² is a square 1 cm long and 1 cm wide.
 2. The rectangle holds 6 rows of 15 small squares. So multiply: area = length × width = 15 × 6 = 90 cm².
+
+Answer: 90 cm²
+"""
+regular = """
+What is the area of a rectangle 15 cm long and 6 cm wide, in cm²?
+
+1. Area = length × width = 15 × 6 = 90 cm².
 
 Answer: 90 cm²
 """
@@ -385,6 +445,15 @@ A square has an area of 324 m². How long is each side, in metres?
 
 Answer: 18 m
 """
+regular = """
+A square has an area of 324 m². How long is each side, in metres?
+
+1. Side × side = 324, so the side is the square root of 324.
+2. 18 × 18 = 324.
+3. So each side is 18 m.
+
+Answer: 18 m
+"""
 difficulty = 0.4
 generated = true
 
@@ -395,6 +464,15 @@ A rectangle has area 468 cm² and length 26 cm. What is its width, in cm?
 
 1. Area = length × width. We know the area and the length, so 26 × width = 468.
 2. Dividing undoes multiplying. Width = area ÷ length = 468 ÷ 26 = 18 cm.
+3. Check: 26 × 18 = 468. ✓
+
+Answer: 18 cm
+"""
+regular = """
+A rectangle has area 468 cm² and length 26 cm. What is its width, in cm?
+
+1. Area = length × width. We know the area and the length, so 26 × width = 468.
+2. Width = area ÷ length = 468 ÷ 26 = 18 cm.
 3. Check: 26 × 18 = 468. ✓
 
 Answer: 18 cm
@@ -425,6 +503,15 @@ A wall is 12 m long and 5 m high. One tin of paint covers 8 m². How many whole 
 1. Find the area of the wall: 12 × 5 = 60 m².
 2. Each tin covers 8 m². How many lots of 8 are in 60? 60 ÷ 8 = 7 1/2.
 3. You cannot buy part of a tin, and fewer tins would leave some wall unpainted. So round up to 8 tins.
+
+Answer: 8
+"""
+regular = """
+A wall is 12 m long and 5 m high. One tin of paint covers 8 m². How many whole tins must be bought?
+
+1. Find the area of the wall: 12 × 5 = 60 m².
+2. Each tin covers 8 m². How many lots of 8 are in 60? 60 ÷ 8 = 7 1/2.
+3. Round up (part of a tin is not enough): 8 tins.
 
 Answer: 8
 """
@@ -659,6 +746,15 @@ A triangle has base 40 cm and height 4 cm. What is its area, in cm²?
 
 Answer: 80 cm²
 """
+regular = """
+A triangle has base 40 cm and height 4 cm. What is its area, in cm²?
+
+1. Area of a triangle = 1/2 × base × height.
+2. Multiply base and height: 40 × 4 = 160.
+3. Take half: 160 ÷ 2 = 80 cm².
+
+Answer: 80 cm²
+"""
 difficulty = 0.2
 generated = true
 
@@ -668,6 +764,15 @@ body = """
 A triangle has base 18 cm and height 8 cm. What is its area, in cm²?
 
 1. A triangle is half of a rectangle with the same base and height. So area = 1/2 × base × height.
+2. Multiply base and height: 18 × 8 = 144.
+3. Take half: 144 ÷ 2 = 72 cm².
+
+Answer: 72 cm²
+"""
+regular = """
+A triangle has base 18 cm and height 8 cm. What is its area, in cm²?
+
+1. Area of a triangle = 1/2 × base × height.
 2. Multiply base and height: 18 × 8 = 144.
 3. Take half: 144 ÷ 2 = 72 cm².
 
@@ -687,6 +792,15 @@ A parallelogram has base 9 m and perpendicular height 8 m. Its slanting sides ar
 
 Answer: 72 m²
 """
+regular = """
+A parallelogram has base 9 m and perpendicular height 8 m. Its slanting sides are 13 m long. What is its area, in m²?
+
+1. Area of a parallelogram = base × perpendicular height.
+2. Use the perpendicular height, not the slanting side (13 m).
+3. Area = 9 × 8 = 72 m².
+
+Answer: 72 m²
+"""
 difficulty = 0.4
 generated = true
 
@@ -696,6 +810,16 @@ body = """
 A trapezium has parallel sides 5 cm and 7 cm, and height 14 cm. What is its area, in cm²?
 
 1. A trapezium has two parallel sides. Area = 1/2 × (add the parallel sides) × height.
+2. Add the parallel sides: 5 + 7 = 12.
+3. Multiply by the height: 12 × 14 = 168.
+4. Take half: 168 ÷ 2 = 84 cm².
+
+Answer: 84 cm²
+"""
+regular = """
+A trapezium has parallel sides 5 cm and 7 cm, and height 14 cm. What is its area, in cm²?
+
+1. Area = 1/2 × (sum of parallel sides) × height.
 2. Add the parallel sides: 5 + 7 = 12.
 3. Multiply by the height: 12 × 14 = 168.
 4. Take half: 168 ÷ 2 = 84 cm².
@@ -726,6 +850,15 @@ body = """
 A right-angled triangle has the two shorter sides 14 cm and 4 cm. What is its area, in cm²?
 
 1. In a right-angled triangle, the two shorter sides meet at the right angle. So one can be the base and the other is the perpendicular height.
+2. Area = 1/2 × base × height = 1/2 × 14 × 4.
+3. 14 × 4 = 56, and half of that is 28 cm².
+
+Answer: 28 cm²
+"""
+regular = """
+A right-angled triangle has the two shorter sides 14 cm and 4 cm. What is its area, in cm²?
+
+1. The two shorter sides are the base and the perpendicular height.
 2. Area = 1/2 × base × height = 1/2 × 14 × 4.
 3. 14 × 4 = 56, and half of that is 28 cm².
 
@@ -1012,6 +1145,14 @@ A circle has diameter 12 cm. What is its radius, in cm?
 
 Answer: 6 cm
 """
+regular = """
+A circle has diameter 12 cm. What is its radius, in cm?
+
+1. The radius is half the diameter.
+2. So the radius is 12 ÷ 2 = 6 cm.
+
+Answer: 6 cm
+"""
 difficulty = 0.5
 generated = true
 
@@ -1038,6 +1179,14 @@ A circle has diameter 30 cm. What is its radius, in cm?
 
 Answer: 15 cm
 """
+regular = """
+A circle has diameter 30 cm. What is its radius, in cm?
+
+1. The radius is half the diameter.
+2. So the radius is 30 ÷ 2 = 15 cm.
+
+Answer: 15 cm
+"""
 difficulty = 0.7
 generated = true
 
@@ -1047,6 +1196,14 @@ body = """
 A circle has radius 48 cm. What is its diameter, in cm?
 
 1. The radius goes from the centre to the edge. The diameter goes right across, through the centre. It is two radii long.
+2. So the diameter is 2 × 48 = 96 cm.
+
+Answer: 96 cm
+"""
+regular = """
+A circle has radius 48 cm. What is its diameter, in cm?
+
+1. The diameter is twice the radius.
 2. So the diameter is 2 × 48 = 96 cm.
 
 Answer: 96 cm

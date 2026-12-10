@@ -7,7 +7,18 @@ import math
 import random
 from fractions import Fraction
 
-from ..qlib import Problem, article, build, commas, dstr, frac, linear, mixed
+from ..qlib import (
+    Problem,
+    article,
+    both,
+    build,
+    commas,
+    dstr,
+    frac,
+    linear,
+    mixed,
+    simple,
+)
 
 # ---------------------------------------------------------------- perimeter
 
@@ -33,13 +44,14 @@ def perimeter(rng: random.Random, level: float) -> Problem:
             f"What is the perimeter of a square of side {s} cm, in cm?",
             4 * s,
             [
-                (
+                simple(
                     "Perimeter means the distance all the way round the edge of "
                     "the shape. Add up the lengths of all the sides."
                 ),
-                (
+                both(
                     f"A square has 4 sides, all the same length. So add {s} four "
-                    f"times: {s} + {s} + {s} + {s}."
+                    f"times: {s} + {s} + {s} + {s}.",
+                    "A square has 4 equal sides.",
                 ),
                 f"That is the same as 4 × {s} = {4 * s} cm.",
             ],
@@ -54,15 +66,16 @@ def perimeter(rng: random.Random, level: float) -> Problem:
             "in metres?",
             2 * (a + b),
             [
-                (
+                simple(
                     "Perimeter means the distance all the way round. A rectangle "
                     "has two long sides and two short sides."
                 ),
-                f"Add all four sides: {a} + {b} + {a} + {b}.",
-                (
+                simple(f"Add all four sides: {a} + {b} + {a} + {b}."),
+                both(
                     f"A quick way: one length and one width make {a} + {b} = "
                     f"{a + b}. Going all the way round is twice that: 2 × {a + b} "
-                    f"= {2 * (a + b)} m."
+                    f"= {2 * (a + b)} m.",
+                    f"Perimeter = 2 × ({a} + {b}) = 2 × {a + b} = {2 * (a + b)} m.",
                 ),
             ],
             shown=f"{2 * (a + b)} m",
@@ -77,7 +90,7 @@ def perimeter(rng: random.Random, level: float) -> Problem:
             "in cm?",
             n * s,
             [
-                (
+                simple(
                     f"A {POLYGONS[n]} has {n} sides. Regular means all the sides "
                     "are the same length."
                 ),
@@ -98,7 +111,7 @@ def perimeter(rng: random.Random, level: float) -> Problem:
                 "side, in metres?",
                 s,
                 [
-                    (
+                    simple(
                         f"The perimeter is all 4 sides added together, and the "
                         f"sides of a square are equal. So 4 sides make {4 * s} m."
                     ),
@@ -114,10 +127,11 @@ def perimeter(rng: random.Random, level: float) -> Problem:
             "width, in cm?",
             width,
             [
-                (
+                both(
                     "Going round a rectangle, you walk one length and one width, "
                     "then the same again. So one length plus one width is half "
-                    f"the perimeter: {p} ÷ 2 = {p // 2} cm."
+                    f"the perimeter: {p} ÷ 2 = {p // 2} cm.",
+                    f"Length + width = half the perimeter: {p} ÷ 2 = {p // 2} cm.",
                 ),
                 f"Take away the length to leave the width: {p // 2} - {length} = {width} cm.",
                 f"Check: 2 × ({length} + {width}) = {p}. ✓",
@@ -137,11 +151,12 @@ def perimeter(rng: random.Random, level: float) -> Problem:
             "perimeter of the room, in metres?",
             p,
             [
-                (
+                both(
                     "Imagine the full rectangle with the corner still in. Cutting "
-                    "out the corner pushes two edges inwards, like a step."
+                    "out the corner pushes two edges inwards, like a step.",
+                    "Cutting out the corner moves two edges inwards but does not change their total length.",
                 ),
-                (
+                simple(
                     "The step's two edges are exactly as long as the two edges "
                     "they replace. So the distance round does not change."
                 ),
@@ -197,13 +212,14 @@ def area_rectangles(rng: random.Random, level: float) -> Problem:
             f"What is the area of a rectangle {a} cm long and {b} cm wide, in cm²?",
             a * b,
             [
-                (
+                simple(
                     "Area is the amount of flat space inside the shape. We measure "
                     "it in squares. 1 cm² is a square 1 cm long and 1 cm wide."
                 ),
-                (
+                both(
                     f"The rectangle holds {b} rows of {a} small squares. So "
-                    f"multiply: area = length × width = {a} × {b} = {a * b} cm²."
+                    f"multiply: area = length × width = {a} × {b} = {a * b} cm².",
+                    f"Area = length × width = {a} × {b} = {a * b} cm².",
                 ),
             ],
             shown=f"{a * b} cm²",
@@ -216,13 +232,15 @@ def area_rectangles(rng: random.Random, level: float) -> Problem:
             f"A square has an area of {s * s} m². How long is each side, in metres?",
             s,
             [
-                (
+                both(
                     "The area of a square is side × side. So we need a number "
-                    f"that, multiplied by itself, makes {s * s}."
+                    f"that, multiplied by itself, makes {s * s}.",
+                    f"Side × side = {s * s}, so the side is the square root of {s * s}.",
                 ),
-                (
+                both(
                     f"Try numbers: {s} × {s} = {s * s}. That is the one. (This "
-                    f"is called the square root of {s * s}.)"
+                    f"is called the square root of {s * s}.)",
+                    f"{s} × {s} = {s * s}.",
                 ),
                 f"So each side is {s} m.",
             ],
@@ -241,9 +259,10 @@ def area_rectangles(rng: random.Random, level: float) -> Problem:
                     "Area = length × width. We know the area and the length, so "
                     f"{a} × width = {a * b}."
                 ),
-                (
+                both(
                     "Dividing undoes multiplying. Width = area ÷ length = "
-                    f"{a * b} ÷ {a} = {b} cm."
+                    f"{a * b} ÷ {a} = {b} cm.",
+                    f"Width = area ÷ length = {a * b} ÷ {a} = {b} cm.",
                 ),
                 f"Check: {a} × {b} = {a * b}. ✓",
             ],
@@ -289,9 +308,10 @@ def area_rectangles(rng: random.Random, level: float) -> Problem:
                     f"Each tin covers {cover} m². How many lots of {cover} are in "
                     f"{a * b}? {a * b} ÷ {cover} = {mixed(Fraction(a * b, cover))}."
                 ),
-                (
+                both(
                     "You cannot buy part of a tin, and fewer tins would leave some "
-                    f"wall unpainted. So round up to {tins} tins."
+                    f"wall unpainted. So round up to {tins} tins.",
+                    f"Round up (part of a tin is not enough): {tins} tins.",
                 ),
             ],
             title="Tins of paint",
@@ -333,9 +353,10 @@ def area_triangles_parallelograms(rng: random.Random, level: float) -> Problem:
             f"A triangle has base {b} cm and height {h} cm. What is its area, in cm²?",
             b * h // 2,
             [
-                (
+                both(
                     "A triangle is half of a rectangle with the same base and "
-                    "height. So area = 1/2 × base × height."
+                    "height. So area = 1/2 × base × height.",
+                    "Area of a triangle = 1/2 × base × height.",
                 ),
                 f"Multiply base and height: {b} × {h} = {b * h}.",
                 f"Take half: {b * h} ÷ 2 = {b * h // 2} cm².",
@@ -352,14 +373,16 @@ def area_triangles_parallelograms(rng: random.Random, level: float) -> Problem:
             f"slanting sides are {slant} m long. What is its area, in m²?",
             b * h,
             [
-                (
+                both(
                     "Cut a triangle off one end of a parallelogram and move it to "
-                    "the other end. You get a rectangle. So area = base × height."
+                    "the other end. You get a rectangle. So area = base × height.",
+                    "Area of a parallelogram = base × perpendicular height.",
                 ),
-                (
+                both(
                     "The height must be perpendicular: measured straight up, at "
                     f"a right angle to the base. The slanting side ({slant} m) is "
-                    "not the height, so we do not use it."
+                    "not the height, so we do not use it.",
+                    f"Use the perpendicular height, not the slanting side ({slant} m).",
                 ),
                 f"Area = {b} × {h} = {b * h} m².",
             ],
@@ -375,9 +398,10 @@ def area_triangles_parallelograms(rng: random.Random, level: float) -> Problem:
             "What is its area, in cm²?",
             area,
             [
-                (
+                both(
                     "A trapezium has two parallel sides. Area = 1/2 × (add the "
-                    "parallel sides) × height."
+                    "parallel sides) × height.",
+                    "Area = 1/2 × (sum of parallel sides) × height.",
                 ),
                 f"Add the parallel sides: {a} + {c} = {a + c}.",
                 f"Multiply by the height: {a + c} × {h} = {(a + c) * h}.",
@@ -414,10 +438,11 @@ def area_triangles_parallelograms(rng: random.Random, level: float) -> Problem:
             f"{2 * h} cm. What is its area, in cm²?",
             b * h,
             [
-                (
+                both(
                     "In a right-angled triangle, the two shorter sides meet at the "
                     "right angle. So one can be the base and the other is the "
-                    "perpendicular height."
+                    "perpendicular height.",
+                    "The two shorter sides are the base and the perpendicular height.",
                 ),
                 f"Area = 1/2 × base × height = 1/2 × {b} × {2 * h}.",
                 f"{b} × {2 * h} = {2 * b * h}, and half of that is {b * h} cm².",
@@ -537,10 +562,11 @@ def plane_shape_properties(rng: random.Random, level: float) -> Problem:
                 f"A circle has radius {r} cm. What is its diameter, in cm?",
                 2 * r,
                 [
-                    (
+                    both(
                         "The radius goes from the centre to the edge. The diameter "
                         "goes right across, through the centre. It is two radii "
-                        "long."
+                        "long.",
+                        "The diameter is twice the radius.",
                     ),
                     f"So the diameter is 2 × {r} = {2 * r} cm.",
                 ],
@@ -552,10 +578,11 @@ def plane_shape_properties(rng: random.Random, level: float) -> Problem:
             f"A circle has diameter {2 * r} cm. What is its radius, in cm?",
             r,
             [
-                (
+                both(
                     "The diameter goes right across the circle through the "
                     "centre. The radius goes only from the centre to the edge, "
-                    "so it is half the diameter."
+                    "so it is half the diameter.",
+                    "The radius is half the diameter.",
                 ),
                 f"So the radius is {2 * r} ÷ 2 = {r} cm.",
             ],
@@ -593,15 +620,16 @@ def cubes_cuboids(rng: random.Random, level: float) -> Problem:
             f"How many {part} does a {solid} have?",
             counts[part],
             [
-                (
+                simple(
                     "Faces are the flat surfaces. Edges are the lines where two "
                     "faces meet. Vertices are the corners."
                 ),
-                (
+                both(
                     f"Think of a {'die (dice)' if solid == 'cube' else 'carton or brick'}. "
                     "It has 6 faces (top, bottom, front, back, left, right), 12 "
                     "edges (4 round the top, 4 round the bottom, 4 going up) and "
-                    "8 vertices (4 at the top, 4 at the bottom)."
+                    "8 vertices (4 at the top, 4 at the bottom).",
+                    "It has 6 faces, 12 edges and 8 vertices.",
                 ),
                 f"So a {solid} has {counts[part]} {part}.",
             ],
@@ -634,9 +662,10 @@ def cubes_cuboids(rng: random.Random, level: float) -> Problem:
             "how many vertices does it have?",
             v,
             [
-                (
+                both(
                     "Euler's rule links faces (F), vertices (V) and edges (E) for "
-                    "solids with flat faces: F + V - E = 2."
+                    "solids with flat faces: F + V - E = 2.",
+                    "Euler's rule: F + V - E = 2.",
                 ),
                 f"Put in what we know: {f} + V - {e} = 2.",
                 f"{f} - {e} = {f - e}, so V + ({f - e}) = 2.",
@@ -650,7 +679,7 @@ def cubes_cuboids(rng: random.Random, level: float) -> Problem:
         f"How many {part} does {a_name} have?",
         counts[part],
         [
-            (
+            simple(
                 "Faces are flat surfaces, edges are where two faces meet, and "
                 "vertices are corners."
             ),
@@ -671,13 +700,14 @@ def volume_cuboid(rng: random.Random, level: float) -> Problem:
             f"What is the volume of a cube of side {s} cm, in cm³?",
             s**3,
             [
-                (
+                simple(
                     "Volume is the amount of space inside a solid. We measure it "
                     "in cubes. 1 cm³ is a cube 1 cm on every side."
                 ),
-                (
+                both(
                     "All the sides of a cube are equal. Volume = side × side × "
-                    f"side = {s} × {s} × {s}."
+                    f"side = {s} × {s} × {s}.",
+                    f"Volume = side³ = {s} × {s} × {s}.",
                 ),
                 f"{s} × {s} = {s * s}, and {s * s} × {s} = {s**3} cm³.",
             ],
@@ -691,13 +721,15 @@ def volume_cuboid(rng: random.Random, level: float) -> Problem:
             f"A cuboid is {a} cm by {b} cm by {c} cm. What is its volume, in cm³?",
             a * b * c,
             [
-                (
+                both(
                     f"Volume = length × width × height. Think of layers: the "
-                    f"bottom layer holds {a} × {b} = {a * b} small cubes."
+                    f"bottom layer holds {a} × {b} = {a * b} small cubes.",
+                    f"Volume = length × width × height. Base: {a} × {b} = {a * b}.",
                 ),
-                (
+                both(
                     f"There are {c} layers, so multiply by the height: {a * b} × "
-                    f"{c} = {a * b * c} cm³."
+                    f"{c} = {a * b * c} cm³.",
+                    f"{a * b} × {c} = {a * b * c} cm³.",
                 ),
             ],
             shown=f"{a * b * c} cm³",
@@ -735,9 +767,10 @@ def volume_cuboid(rng: random.Random, level: float) -> Problem:
                     f"Find the volume: length × width × height = {a} × {b} × {c} = "
                     f"{commas(a * b * c)} cm³."
                 ),
-                (
+                both(
                     "1 litre is the same as 1,000 cm³ (a cube 10 cm on each side). "
-                    "So divide by 1,000 to change cm³ to litres."
+                    "So divide by 1,000 to change cm³ to litres.",
+                    "1 litre = 1,000 cm³, so divide by 1,000.",
                 ),
                 f"{commas(a * b * c)} ÷ 1,000 = {litres} litres.",
             ],
@@ -776,7 +809,7 @@ def volume_cuboid(rng: random.Random, level: float) -> Problem:
         f"{dstr(depth)} m deep. What volume of water is in it, in m³?",
         dstr(volume),
         [
-            (
+            simple(
                 "The water is a cuboid shape: the pool's length and width, and "
                 "the water's depth as the height."
             ),
@@ -821,13 +854,14 @@ def angle_types(rng: random.Random, level: float) -> Problem:
             f"What kind of angle measures {angle}°?",
             kind,
             [
-                (
+                simple(
                     "Compare the angle with a right angle (90°, a square corner) "
                     "and a straight line (180°)."
                 ),
-                (
+                both(
                     "Less than 90° is acute (sharp). Between 90° and 180° is "
-                    "obtuse (blunt). Between 180° and 360° is reflex."
+                    "obtuse (blunt). Between 180° and 360° is reflex.",
+                    "Acute < 90° < obtuse < 180° < reflex < 360°.",
                 ),
                 f"{angle}° is {_angle_band(angle)}, so it is {kind.lower()}.",
             ],
@@ -844,7 +878,7 @@ def angle_types(rng: random.Random, level: float) -> Problem:
             f"How many degrees are there in {frac(f)} of a full turn?",
             int(360 * f),
             [
-                "A full turn (all the way round) is 360°.",
+                simple("A full turn (all the way round) is 360°."),
                 (
                     f"{frac(f)} of 360 means: divide 360 into {f.denominator} "
                     f"equal parts, then take {f.numerator}. 360 ÷ {f.denominator}"
@@ -868,9 +902,10 @@ def angle_types(rng: random.Random, level: float) -> Problem:
     angle = min(angle, 360 - angle)
     time = f"{hour} o'clock" if minute == 0 else f"half past {hour}"
     steps = [
-        (
+        both(
             "A clock face is a full turn, 360°, split into 12 equal hour spaces. "
-            "So each hour space is 360 ÷ 12 = 30°."
+            "So each hour space is 360 ÷ 12 = 30°.",
+            "Each hour space is 360 ÷ 12 = 30°.",
         )
     ]
 
@@ -921,9 +956,10 @@ def angle_facts(rng: random.Random, level: float) -> Problem:
             f"Two angles on a straight line are {a}° and x°. What is x?",
             180 - a,
             [
-                (
+                both(
                     "A straight line is a half turn, which is 180°. So angles "
-                    "that sit together on a straight line add up to 180°."
+                    "that sit together on a straight line add up to 180°.",
+                    "Angles on a straight line add up to 180°.",
                 ),
                 f"So {a} + x = 180.",
                 f"Take {a} from both sides: x = 180 - {a} = {180 - a}.",
@@ -939,7 +975,7 @@ def angle_facts(rng: random.Random, level: float) -> Problem:
             "next to it (not opposite it), in degrees?",
             180 - a,
             [
-                (
+                simple(
                     "Where two lines cross, an angle and the angle next to it "
                     "sit together on one straight line."
                 ),
@@ -964,9 +1000,10 @@ def angle_facts(rng: random.Random, level: float) -> Problem:
             f"Four angles meet at a point: {shown} and y°. What is y?",
             rest,
             [
-                (
+                both(
                     "Angles all the way round a point make a full turn, so they "
-                    "add up to 360°."
+                    "add up to 360°.",
+                    "Angles at a point add up to 360°.",
                 ),
                 (
                     "Add the angles you know: "
@@ -1017,9 +1054,10 @@ def angle_facts(rng: random.Random, level: float) -> Problem:
         f"and ({linear([(d, 'x'), (c, '')])})°. What is x?",
         x,
         [
-            (
+            both(
                 "When two straight lines cross, the angles opposite each other "
-                "(vertically opposite angles) are equal."
+                "(vertically opposite angles) are equal.",
+                "Vertically opposite angles are equal.",
             ),
             f"So the two expressions are equal: {a}x + {b} = {linear([(d, 'x'), (c, '')])}.",
             (
@@ -1056,11 +1094,12 @@ def parallel_perpendicular(rng: random.Random, level: float) -> Problem:
             f"In {shape} {names}, which side is parallel to {side}?",
             opposite,
             [
-                (
+                both(
                     f"The letters name the corners in order going round: "
                     f"{', '.join(names)}. So the sides are {names[0]}{names[1]}, "
                     f"{names[1]}{names[2]}, {names[2]}{names[3]} and "
-                    f"{names[3]}{names[0]}."
+                    f"{names[3]}{names[0]}.",
+                    f"The sides are {names[0]}{names[1]}, {names[1]}{names[2]}, {names[2]}{names[3]} and {names[3]}{names[0]}.",
                 ),
                 (
                     f"In a {shape}, opposite sides are parallel. The side opposite "
@@ -1078,11 +1117,12 @@ def parallel_perpendicular(rng: random.Random, level: float) -> Problem:
             f"AOC = {a}°. What is angle COB, in degrees?",
             90 - a,
             [
-                (
+                both(
                     "Perpendicular lines meet at a right angle, 90°. So the "
-                    "whole angle AOB is 90°."
+                    "whole angle AOB is 90°.",
+                    "Perpendicular means angle AOB = 90°, and AOC + COB = 90°.",
                 ),
-                (
+                simple(
                     "OC splits that right angle into two parts: AOC and COB. "
                     "The two parts add up to 90°."
                 ),
@@ -1132,7 +1172,7 @@ def parallel_perpendicular(rng: random.Random, level: float) -> Problem:
         prompt,
         None,
         [
-            (
+            simple(
                 "Parallel lines never meet and stay the same distance apart. "
                 "Perpendicular lines meet at a right angle (90°)."
             ),
@@ -1155,7 +1195,7 @@ def angles_parallel_lines(rng: random.Random, level: float) -> Problem:
             f"angles is {a}°. What is the other, in degrees?",
             a,
             [
-                (
+                simple(
                     "A transversal is a line that crosses the parallel lines. "
                     "Because the lines are parallel, it crosses each one at the "
                     "same slant."
@@ -1183,10 +1223,11 @@ def angles_parallel_lines(rng: random.Random, level: float) -> Problem:
             "other co-interior angle, in degrees?",
             180 - a,
             [
-                (
+                both(
                     "Co-interior angles are between the parallel lines, on the "
                     "same side of the transversal (a C or U shape). They add up "
-                    "to 180°."
+                    "to 180°.",
+                    "Co-interior angles add up to 180°.",
                 ),
                 f"So the other angle is 180 - {a} = {180 - a}°.",
             ],
@@ -1202,14 +1243,16 @@ def angles_parallel_lines(rng: random.Random, level: float) -> Problem:
             "corresponding angle at the bottom line, in degrees?",
             a,
             [
-                (
+                both(
                     "Corresponding angles are in the same position at each "
                     "crossing, and they are equal. So the corresponding angle at "
-                    f"the bottom line is {a}°."
+                    f"the bottom line is {a}°.",
+                    f"Corresponding angles are equal: {a}°.",
                 ),
-                (
+                both(
                     "Vertically opposite angles (across the crossing point) are "
-                    f"also equal. So that angle is {a}° too."
+                    f"also equal. So that angle is {a}° too.",
+                    f"Vertically opposite angles are equal: {a}°.",
                 ),
             ],
             shown=f"{a}°",
@@ -1297,9 +1340,10 @@ def angles_in_triangle(rng: random.Random, level: float) -> Problem:
             "the third angle, in degrees?",
             180 - 2 * base,
             [
-                (
+                both(
                     "An isosceles triangle has two equal sides, and the two "
-                    f"base angles are equal. So both base angles are {base}°."
+                    f"base angles are equal. So both base angles are {base}°.",
+                    f"The base angles are equal: both {base}°.",
                 ),
                 f"Together they make 2 × {base} = {2 * base}°.",
                 (
@@ -1324,9 +1368,10 @@ def angles_in_triangle(rng: random.Random, level: float) -> Problem:
                     f"Take away the top angle: 180 - {top} = {180 - top}°. That "
                     "is what the two base angles share."
                 ),
-                (
+                both(
                     "In an isosceles triangle the two base angles are equal, so "
-                    f"share equally: {180 - top} ÷ 2 = {base}°."
+                    f"share equally: {180 - top} ÷ 2 = {base}°.",
+                    f"The base angles are equal: {180 - top} ÷ 2 = {base}°.",
                 ),
             ],
             shown=f"{base}°",
@@ -1340,7 +1385,7 @@ def angles_in_triangle(rng: random.Random, level: float) -> Problem:
             "exterior angle at the third corner, in degrees?",
             a + b,
             [
-                (
+                simple(
                     "An exterior angle is outside the triangle. You make it by "
                     "extending one side past a corner."
                 ),
@@ -1430,7 +1475,7 @@ def data_collection(rng: random.Random, level: float) -> Problem:
             "How many items is that?",
             5 * bundles + singles,
             [
-                (
+                simple(
                     "A tally counts things with short strokes. We draw four strokes, "
                     "then the fifth stroke goes across them. That makes a bundle of 5."
                 ),
@@ -1459,7 +1504,7 @@ def data_collection(rng: random.Random, level: float) -> Problem:
             "asked?",
             sum(counts),
             [
-                (
+                simple(
                     "The frequency is how many times something happens. Here it is "
                     "the number of pupils for each shoe size."
                 ),
@@ -1481,7 +1526,7 @@ def data_collection(rng: random.Random, level: float) -> Problem:
             f"shows {shown} symbols. How many bags is that?",
             value,
             [
-                (
+                simple(
                     "A pictogram uses small pictures (symbols) to show numbers. "
                     "The key tells you what one symbol stands for."
                 ),
@@ -1517,7 +1562,7 @@ def data_collection(rng: random.Random, level: float) -> Problem:
             f"more pupils chose {fruits[i]} than {fruits[j]}?",
             counts[i] - counts[j],
             [
-                (
+                simple(
                     "In a bar chart, the height of each bar tells you how many pupils "
                     "chose that thing."
                 ),
@@ -1525,7 +1570,7 @@ def data_collection(rng: random.Random, level: float) -> Problem:
                     f"{fruits[i].capitalize()}: {counts[i]} pupils. "
                     f"{fruits[j].capitalize()}: {counts[j]} pupils."
                 ),
-                '"How many more" means take away the smaller from the bigger.',
+                simple('"How many more" means take away the smaller from the bigger.'),
                 f"{counts[i]} - {counts[j]} = {counts[i] - counts[j]}.",
                 f"Check: {counts[j]} + {counts[i] - counts[j]} = {counts[i]}.",
             ],
@@ -1539,9 +1584,10 @@ def data_collection(rng: random.Random, level: float) -> Problem:
         f"fraction of the pupils chose {top}? Give a fraction in lowest terms.",
         frac(share),
         [
-            (
+            both(
                 "First find how many pupils there are in all. Add the heights of "
-                "all the bars."
+                "all the bars.",
+                "Add all the bars for the total.",
             ),
             f"Total pupils: {' + '.join(map(str, counts))} = {sum(counts)}.",
             f"{top.capitalize()} has the tallest bar: {max(counts)} pupils.",
@@ -1582,8 +1628,8 @@ def mode_median(rng: random.Random, level: float) -> Problem:
             f"What is the mode of {_list_text(values)}?",
             modes[0],
             [
-                "The mode is the value that appears most often.",
-                "Count how many times each value appears.",
+                simple("The mode is the value that appears most often."),
+                simple("Count how many times each value appears."),
                 (
                     f"{modes[0]} appears {top} times. Every other value appears "
                     "fewer times."
@@ -1619,7 +1665,7 @@ def mode_median(rng: random.Random, level: float) -> Problem:
         f"What is the median of {_list_text(values)}?",
         dstr(median),
         [
-            (
+            simple(
                 "The median is the middle value when the values are put in order "
                 "from smallest to biggest."
             ),
@@ -1647,9 +1693,10 @@ def mean(rng: random.Random, level: float) -> Problem:
             f"What is the mean of {_list_text(values)}?",
             m,
             [
-                (
+                both(
                     "The mean shares the total out equally. Add all the values, then "
-                    "divide by how many values there are."
+                    "divide by how many values there are.",
+                    "Mean = total ÷ number of values.",
                 ),
                 f"Add them: {' + '.join(map(str, values))} = {sum(values)}.",
                 f"Count them: there are {count} values.",
@@ -1666,7 +1713,7 @@ def mean(rng: random.Random, level: float) -> Problem:
             "their ages, in years?",
             count * m,
             [
-                (
+                simple(
                     "The mean is the total shared equally. So if each child had the "
                     f"mean age, {m} years, the total would be the same."
                 ),
@@ -1721,9 +1768,10 @@ def mean(rng: random.Random, level: float) -> Problem:
         f"What is the mean of {_list_text(values)}?",
         dstr(m),
         [
-            (
+            both(
                 "Add all the values, then divide by how many there are. Line up the "
-                "decimal points when you add."
+                "decimal points when you add.",
+                "Mean = total ÷ number of values.",
             ),
             f"Add them: {' + '.join(dstr(v) for v in values)} = {dstr(sum(values))}.",
             f"There are {count} values, so divide by {count}.",
@@ -1757,7 +1805,10 @@ def simple_probability(rng: random.Random, level: float) -> Problem:
             f"A fair die is rolled. What is the probability of getting {words}? {tail}",
             frac(p),
             [
-                "Probability = number of ways we want ÷ number of ways in all.",
+                both(
+                    "Probability = number of ways we want ÷ number of ways in all.",
+                    "P = ways we want ÷ ways in all.",
+                ),
                 (
                     "A die can land on 1, 2, 3, 4, 5 or 6. That is 6 ways in all, and "
                     "each is equally likely because the die is fair."
@@ -1790,7 +1841,10 @@ def simple_probability(rng: random.Random, level: float) -> Problem:
             f"is the probability it is {colours[pick]}? {tail}",
             frac(p),
             [
-                "Probability = number of ways we want ÷ number of ways in all.",
+                both(
+                    "Probability = number of ways we want ÷ number of ways in all.",
+                    "P = ways we want ÷ ways in all.",
+                ),
                 (
                     f"Every bead is one way. Total beads: "
                     f"{' + '.join(map(str, counts))} = {sum(counts)}."
@@ -1817,11 +1871,14 @@ def simple_probability(rng: random.Random, level: float) -> Problem:
             f"probability that it does not rain? {tail}",
             frac(1 - p),
             [
-                (
+                simple(
                     "Something certain has probability 1. It is certain that tomorrow "
                     "it either rains or does not rain."
                 ),
-                "So P(rain) + P(no rain) = 1, which means P(no rain) = 1 - P(rain).",
+                both(
+                    "So P(rain) + P(no rain) = 1, which means P(no rain) = 1 - P(rain).",
+                    "P(no rain) = 1 - P(rain).",
+                ),
                 (
                     f"Write 1 as 20/20 so both have the same bottom number: "
                     f"20/20 - {p.numerator * (20 // p.denominator)}/20 = "
@@ -1849,7 +1906,10 @@ def simple_probability(rng: random.Random, level: float) -> Problem:
         f"probability that it shows {kind_of}? {tail}",
         frac(p),
         [
-            "Probability = number of ways we want ÷ number of ways in all.",
+            both(
+                "Probability = number of ways we want ÷ number of ways in all.",
+                "P = ways we want ÷ ways in all.",
+            ),
             (
                 f"There are {top} cards and each is equally likely, so there are "
                 f"{top} ways in all."
@@ -1889,9 +1949,10 @@ def pie_charts(rng: random.Random, level: float) -> Problem:
             "angle of the rice sector, in degrees?",
             angle,
             [
-                (
+                both(
                     "A pie chart is a circle cut into slices called sectors. The whole "
-                    f"circle is 360° and it stands for all {total} pupils."
+                    f"circle is 360° and it stands for all {total} pupils.",
+                    f"The whole circle, 360°, stands for all {total} pupils.",
                 ),
                 (
                     f"Share the 360° between the pupils: 360 ÷ {total} = "
@@ -1940,10 +2001,11 @@ def pie_charts(rng: random.Random, level: float) -> Problem:
                     f"The bus sector is {angle}° out of 360°: {angle}/360 = "
                     f"{frac(Fraction(angle, 360))} of the circle."
                 ),
-                (
+                both(
                     f"So the bus is {frac(Fraction(angle, 360))} of the {total} students. "
                     "To find it, divide by the bottom number, then multiply by the "
-                    "top number."
+                    "top number.",
+                    f"Find {frac(Fraction(angle, 360))} of {total}:",
                 ),
                 (
                     f"{total} ÷ {Fraction(angle, 360).denominator} = "
@@ -2003,7 +2065,7 @@ def pie_charts(rng: random.Random, level: float) -> Problem:
                 f"Food is {angle}° out of 360°: {angle}/360 = "
                 f"{frac(Fraction(angle, 360))} of the budget."
             ),
-            (
+            simple(
                 f"To find {frac(Fraction(angle, 360))} of an amount, divide by the "
                 "bottom number, then multiply by the top number."
             ),

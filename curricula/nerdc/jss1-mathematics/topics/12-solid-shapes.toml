@@ -86,6 +86,14 @@ How many edges does a cuboid have?
 
 Answer: 12
 """
+regular = """
+How many edges does a cuboid have?
+
+1. It has 6 faces, 12 edges and 8 vertices.
+2. So a cuboid has 12 edges.
+
+Answer: 12
+"""
 difficulty = 0.2
 generated = true
 
@@ -97,6 +105,14 @@ How many edges does a triangular prism have?
 1. Faces are flat surfaces, edges are where two faces meet, and vertices are corners.
 2. The end faces have 3 sides. A prism has 2 ends and 3 side faces (5 faces), 3 edges on each end plus 3 joining them (9 edges), and 3 corners at each end (6 vertices).
 3. So it has 9 edges.
+
+Answer: 9
+"""
+regular = """
+How many edges does a triangular prism have?
+
+1. The end faces have 3 sides. A prism has 2 ends and 3 side faces (5 faces), 3 edges on each end plus 3 joining them (9 edges), and 3 corners at each end (6 vertices).
+2. So it has 9 edges.
 
 Answer: 9
 """
@@ -114,6 +130,14 @@ How many vertices does a triangular prism have?
 
 Answer: 6
 """
+regular = """
+How many vertices does a triangular prism have?
+
+1. The end faces have 3 sides. A prism has 2 ends and 3 side faces (5 faces), 3 edges on each end plus 3 joining them (9 edges), and 3 corners at each end (6 vertices).
+2. So it has 6 vertices.
+
+Answer: 6
+"""
 difficulty = 0.4
 generated = true
 
@@ -125,6 +149,14 @@ How many edges does an octagonal prism have?
 1. Faces are flat surfaces, edges are where two faces meet, and vertices are corners.
 2. The end faces have 8 sides. A prism has 2 ends and 8 side faces (10 faces), 8 edges on each end plus 8 joining them (24 edges), and 8 corners at each end (16 vertices).
 3. So it has 24 edges.
+
+Answer: 24
+"""
+regular = """
+How many edges does an octagonal prism have?
+
+1. The end faces have 8 sides. A prism has 2 ends and 8 side faces (10 faces), 8 edges on each end plus 8 joining them (24 edges), and 8 corners at each end (16 vertices).
+2. So it has 24 edges.
 
 Answer: 24
 """
@@ -142,6 +174,14 @@ How many edges does an octagonal-based pyramid have?
 
 Answer: 16
 """
+regular = """
+How many edges does an octagonal-based pyramid have?
+
+1. The base has 8 sides. A pyramid has the base plus 8 triangular faces (9 faces), 8 base edges and 8 slant edges (16 edges), and 8 base corners plus the apex (9 vertices).
+2. So it has 16 edges.
+
+Answer: 16
+"""
 difficulty = 0.6
 generated = true
 
@@ -153,6 +193,14 @@ How many faces does a hexagonal prism have?
 1. Faces are flat surfaces, edges are where two faces meet, and vertices are corners.
 2. The end faces have 6 sides. A prism has 2 ends and 6 side faces (8 faces), 6 edges on each end plus 6 joining them (18 edges), and 6 corners at each end (12 vertices).
 3. So it has 8 faces.
+
+Answer: 8
+"""
+regular = """
+How many faces does a hexagonal prism have?
+
+1. The end faces have 6 sides. A prism has 2 ends and 6 side faces (8 faces), 6 edges on each end plus 6 joining them (18 edges), and 6 corners at each end (12 vertices).
+2. So it has 8 faces.
 
 Answer: 8
 """
@@ -171,6 +219,16 @@ A solid has 5 faces and 9 edges. Using Euler's rule F + V - E = 2, how many vert
 
 Answer: 6
 """
+regular = """
+A solid has 5 faces and 9 edges. Using Euler's rule F + V - E = 2, how many vertices does it have?
+
+1. Euler's rule: F + V - E = 2.
+2. Put in what we know: 5 + V - 9 = 2.
+3. 5 - 9 = -4, so V + (-4) = 2.
+4. Add 4 to both sides: V = 2 + 4 = 6.
+
+Answer: 6
+"""
 difficulty = 0.8
 generated = true
 
@@ -180,6 +238,16 @@ body = """
 A solid has 7 faces and 15 edges. Using Euler's rule F + V - E = 2, how many vertices does it have?
 
 1. Euler's rule links faces (F), vertices (V) and edges (E) for solids with flat faces: F + V - E = 2.
+2. Put in what we know: 7 + V - 15 = 2.
+3. 7 - 15 = -8, so V + (-8) = 2.
+4. Add 8 to both sides: V = 2 + 8 = 10.
+
+Answer: 10
+"""
+regular = """
+A solid has 7 faces and 15 edges. Using Euler's rule F + V - E = 2, how many vertices does it have?
+
+1. Euler's rule: F + V - E = 2.
 2. Put in what we know: 7 + V - 15 = 2.
 3. 7 - 15 = -8, so V + (-8) = 2.
 4. Add 8 to both sides: V = 2 + 8 = 10.
@@ -361,6 +429,14 @@ What is the volume of a cube of side 3 cm, in cm³?
 
 Answer: 27 cm³
 """
+regular = """
+What is the volume of a cube of side 3 cm, in cm³?
+
+1. Volume = side³ = 3 × 3 × 3.
+2. 3 × 3 = 9, and 9 × 3 = 27 cm³.
+
+Answer: 27 cm³
+"""
 difficulty = 0.2
 generated = true
 
@@ -375,6 +451,14 @@ What is the volume of a cube of side 5 cm, in cm³?
 
 Answer: 125 cm³
 """
+regular = """
+What is the volume of a cube of side 5 cm, in cm³?
+
+1. Volume = side³ = 5 × 5 × 5.
+2. 5 × 5 = 25, and 25 × 5 = 125 cm³.
+
+Answer: 125 cm³
+"""
 difficulty = 0.3
 generated = true
 
@@ -385,6 +469,14 @@ A cuboid is 6 cm by 4 cm by 4 cm. What is its volume, in cm³?
 
 1. Volume = length × width × height. Think of layers: the bottom layer holds 6 × 4 = 24 small cubes.
 2. There are 4 layers, so multiply by the height: 24 × 4 = 96 cm³.
+
+Answer: 96 cm³
+"""
+regular = """
+A cuboid is 6 cm by 4 cm by 4 cm. What is its volume, in cm³?
+
+1. Volume = length × width × height. Base: 6 × 4 = 24.
+2. 24 × 4 = 96 cm³.
 
 Answer: 96 cm³
 """
@@ -412,6 +504,15 @@ A water tank measures 70 cm by 20 cm by 50 cm. How many litres does it hold when
 
 1. Find the volume: length × width × height = 70 × 20 × 50 = 70,000 cm³.
 2. 1 litre is the same as 1,000 cm³ (a cube 10 cm on each side). So divide by 1,000 to change cm³ to litres.
+3. 70,000 ÷ 1,000 = 70 litres.
+
+Answer: 70 litres
+"""
+regular = """
+A water tank measures 70 cm by 20 cm by 50 cm. How many litres does it hold when full?
+
+1. Find the volume: length × width × height = 70 × 20 × 50 = 70,000 cm³.
+2. 1 litre = 1,000 cm³, so divide by 1,000.
 3. 70,000 ÷ 1,000 = 70 litres.
 
 Answer: 70 litres
@@ -444,6 +545,14 @@ A swimming pool is 8 m long and 3 m wide, and the water is 2 m deep. What volume
 
 Answer: 48 m³
 """
+regular = """
+A swimming pool is 8 m long and 3 m wide, and the water is 2 m deep. What volume of water is in it, in m³?
+
+1. Volume = length × width × depth = 8 × 3 × 2.
+2. 8 × 3 = 24, and 24 × 2 = 48 m³.
+
+Answer: 48 m³
+"""
 difficulty = 0.8
 generated = true
 
@@ -455,6 +564,14 @@ A swimming pool is 9 m long and 8 m wide, and the water is 1.5 m deep. What volu
 1. The water is a cuboid shape: the pool's length and width, and the water's depth as the height.
 2. Volume = length × width × depth = 9 × 8 × 1.5.
 3. 9 × 8 = 72, and 72 × 1.5 = 108 m³.
+
+Answer: 108 m³
+"""
+regular = """
+A swimming pool is 9 m long and 8 m wide, and the water is 1.5 m deep. What volume of water is in it, in m³?
+
+1. Volume = length × width × depth = 9 × 8 × 1.5.
+2. 9 × 8 = 72, and 72 × 1.5 = 108 m³.
 
 Answer: 108 m³
 """
