@@ -14,23 +14,39 @@ description = "Use BODMAS to work out calculations with whole numbers, integers 
 prerequisites = ["jss1_add_subtract_integers", "jss1_multiply_divide_fractions"]
 
 [[concepts.lessons]]
-title = "Which part to do first"
+title = "Why we need an order"
 body = """
-When a calculation has more than one operation, everyone must do them in the
-same order, or we would get different answers. The order is often remembered as
-BODMAS:
+What is 2 + 3 × 4?
 
-- B: Brackets first.
-- O: Of (as in "1/2 of"), and powers.
-- D, M: Division and Multiplication, working from left to right.
-- A, S: Addition and Subtraction, working from left to right.
+If you add first: 2 + 3 = 5, then 5 × 4 = 20.
+If you multiply first: 3 × 4 = 12, then 2 + 12 = 14.
 
-Division and multiplication have equal rank, so do whichever comes first from
-the left. The same goes for addition and subtraction.
+Two different answers! So everyone in the world agrees on one order. The correct answer is 14.
 
-    8 + 4 × 3 = 8 + 12 = 20        (not 12 × 3 = 36)
-    (8 + 4) × 3 = 12 × 3 = 36
-    20 - 6 + 2 = 14 + 2 = 16       (left to right)
+The order is remembered with the word BODMAS.
+"""
+
+[[concepts.lessons]]
+title = "BODMAS, letter by letter"
+body = """
+B: Brackets. Work out anything inside brackets ( ) first.
+O: Of and Orders. "Of", as in "1/2 of 10", and powers, like 3² = 3 × 3.
+D: Division.
+M: Multiplication.
+A: Addition.
+S: Subtraction.
+
+Two important points:
+1. D and M are equal partners. When both appear, work from left to right.
+    12 ÷ 3 × 2 = 4 × 2 = 8 (not 12 ÷ 6 = 2)
+2. A and S are equal partners too. Work from left to right.
+    20 - 6 + 2 = 14 + 2 = 16 (not 20 - 8 = 12)
+
+Examples:
+    8 + 4 × 3 = 8 + 12 = 20 (multiply before adding)
+    (8 + 4) × 3 = 12 × 3 = 36 (brackets first)
+
+Tip: after each step, write the whole calculation again with that part done. This stops you losing numbers.
 """
 
 [[concepts.examples]]
@@ -38,25 +54,15 @@ title = "Whole numbers"
 body = """
 Work out 36 ÷ (4 + 5) × 2 - 3.
 
-1. Brackets: 4 + 5 = 9. Now 36 ÷ 9 × 2 - 3.
-2. Division and multiplication, left to right: 36 ÷ 9 = 4, then 4 × 2 = 8.
-3. Subtraction: 8 - 3 = 5.
+1. B: brackets first. 4 + 5 = 9. Now we have 36 ÷ 9 × 2 - 3.
+2. There is no "of" or power.
+3. D and M: there is a ÷ and a ×. Work from left to right. 36 ÷ 9 = 4. Now we have 4 × 2 - 3.
+4. Then 4 × 2 = 8. Now we have 8 - 3.
+5. S: 8 - 3 = 5.
 
 Answer: 5.
 """
 difficulty = 0.1
-
-[[concepts.examples]]
-title = "Fractions"
-body = """
-Work out 1/2 + 3/4 × 2/3.
-
-1. Multiplication before addition: 3/4 × 2/3 = 6/12 = 1/2.
-2. Then add: 1/2 + 1/2 = 1.
-
-Answer: 1.
-"""
-difficulty = 0.15
 
 [[concepts.examples]]
 title = "Using BODMAS"
@@ -172,6 +178,20 @@ Answer: 5
 """
 difficulty = 0.9
 generated = true
+
+[[concepts.examples]]
+title = "Fractions"
+body = """
+Work out 1/2 + 3/4 × 2/3.
+
+1. There is a + and a ×. Multiplication comes before addition, so do 3/4 × 2/3 first.
+2. Multiply the tops and the bottoms: (3 × 2)/(4 × 3) = 6/12.
+3. Simplify: 6/12 = 1/2. Now we have 1/2 + 1/2.
+4. Add: 1/2 + 1/2 = 2/2 = 1.
+
+Answer: 1.
+"""
+difficulty = 0.95
 
 [[concepts.questions]]
 prompt = "Work out 20 + 6 × 9."

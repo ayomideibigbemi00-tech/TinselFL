@@ -14,39 +14,61 @@ description = "Add and subtract decimals by lining up the decimal points, includ
 prerequisites = ["jss1_fractions_decimals_percentages"]
 
 [[concepts.lessons]]
-title = "Line up the points"
+title = "What the digits after the point mean"
 body = """
-In a decimal, the digits after the point are tenths, hundredths, thousandths,
-and so on. In 6.48 the 4 is worth 4 tenths and the 8 is worth 8 hundredths.
+In a decimal, the point separates the whole number part from the part that is less than one.
 
-To add or subtract decimals, write them in a column with the decimal points
-exactly under each other. This puts tenths under tenths, hundredths under
-hundredths, and so on. Fill empty places with zeros so every number has the
-same number of decimal places. Then add or subtract as with whole numbers, and
-put the point in the answer directly below the other points.
+In 6.48:
+- 6 is the whole number part (6 ones).
+- 4 is in the tenths place. It means 4/10.
+- 8 is in the hundredths place. It means 8/100.
 
-    12.5 + 3.76        12.50
-                     +  3.76
-                     -------
-                       16.26
+Money works the same way. ₦6.48 would be 6 naira and 48 kobo, because 100 kobo make 1 naira.
 
-A whole number has its decimal point at the end: 7 = 7.0 = 7.00.
+A whole number has a hidden point at its end: 7 = 7.0 = 7.00. Adding zeros at the end, after the point, does not change the value.
+"""
+
+[[concepts.lessons]]
+title = "Adding and taking away decimals"
+body = """
+The one big rule: line up the decimal points, one exactly under the other.
+
+This puts ones under ones, tenths under tenths, and hundredths under hundredths. Then you are adding the same kind of thing.
+
+1. Write the numbers in a column with the points lined up.
+2. Fill any empty places with zeros, so every number has the same number of digits after the point.
+3. Add or take away from the right, just as with whole numbers. Carry or borrow as usual.
+4. Put the point in the answer straight below the other points.
+
+Example: 12.5 + 3.76
+      12.50
+    +  3.76
+    -------
+      16.26
+
+Example: 9 - 3.47. Write 9 as 9.00.
+      9.00
+    - 3.47
+    ------
+      5.53
 """
 
 [[concepts.examples]]
 title = "Adding money"
 body = """
-Ife buys a notebook for ₦350.50 and a ruler for ₦125.75. How much does she
-spend?
+Ife buys a notebook for ₦350.50 and a ruler for ₦125.75. How much does she spend?
 
-        350.50
-      + 125.75
-      --------
-        476.25
-
-1. Hundredths: 0 + 5 = 5.
-2. Tenths: 5 + 7 = 12. Write 2, carry 1.
-3. Ones: 0 + 5 + 1 = 6, and so on.
+1. "How much does she spend" means add the two prices.
+2. Line up the decimal points:
+      350.50
+    + 125.75
+    --------
+      476.25
+3. Hundredths: 0 + 5 = 5.
+4. Tenths: 5 + 7 = 12. Write 2 and carry 1 to the ones.
+5. Ones: 0 + 5 + 1 (carried) = 6.
+6. Tens: 5 + 2 = 7. Hundreds: 3 + 1 = 4.
+7. Put the point straight below the other points.
 
 Answer: ₦476.25.
 """
@@ -57,11 +79,15 @@ title = "Subtracting from a whole number"
 body = """
 Work out 9 - 3.47.
 
-1. Write 9 as 9.00 so both numbers have two decimal places.
-2.      9.00
-      - 3.47
-      ------
-        5.53
+1. 9 is a whole number. Its point is at the end, so write it as 9.00. Now both numbers have 2 digits after the point.
+2. Line up the points:
+      9.00
+    - 3.47
+    ------
+      5.53
+3. Hundredths: 0 - 7 cannot be done, so borrow. In the end, 10 - 7 = 3.
+4. Tenths: after lending, 9 - 4 = 5.
+5. Ones: after lending, 8 - 3 = 5.
 
 Answer: 5.53.
 """
