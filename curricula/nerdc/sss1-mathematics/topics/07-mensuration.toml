@@ -14,31 +14,53 @@ description = "Use the perpendicular from the centre to a chord, and find arc le
 prerequisites = ["jss3_sector_area_arc", "jss3_segment_area", "jss3_trig_ratios", "jss2_pythagoras"]
 
 [[concepts.lessons]]
-title = "The perpendicular from the centre"
+title = "Chords and the centre"
 body = """
 A chord is a straight line joining two points on a circle.
 
-Key fact: the perpendicular from the centre of a circle to a chord bisects the
-chord. So the radius, half the chord and the distance from the centre form a
-right-angled triangle:
+Key fact: a line from the centre that meets a chord at a right angle cuts the chord exactly in half.
+
+This makes a right-angled triangle. Its sides are the radius (the hypotenuse), half the chord, and the distance from the centre to the chord. By Pythagoras:
 
     radius² = (half chord)² + (distance from centre)²
+"""
+regular = """
+The perpendicular from the centre to a chord bisects it, so radius² = (half chord)² + (distance from centre)².
+"""
 
+[[concepts.lessons]]
+title = "Arcs, sectors and segments"
+body = """
 For a sector with angle θ at the centre and radius r:
-    arc length = (θ/360) × 2πr
-    sector area = (θ/360) × πr²
+- arc length = (θ/360) × 2πr
+- sector area = (θ/360) × πr²
 
-The area of the triangle formed by the two radii and the chord is
-    (1/2) r² sin θ,
-so for any angle θ,
-    segment area = (θ/360) × πr²  -  (1/2) r² sin θ.
+The triangle made by the two radii and the chord has area ½ × r × r × sin θ = ½r² sin θ.
+
+A segment is the part between the chord and the arc. Segment = sector - triangle, so for any angle θ:
+
+    segment area = (θ/360) × πr² - ½r² sin θ
 
 The perimeter of a segment is the arc length plus the chord length.
+"""
+regular = """
+Arc length = (θ/360) × 2πr and sector area = (θ/360) × πr². The triangle of the two radii and the chord has area ½r² sin θ, so segment area = (θ/360) × πr² - ½r² sin θ. A segment's perimeter is arc + chord.
 """
 
 [[concepts.examples]]
 title = "Distance of a chord from the centre"
 body = """
+A chord of length 16 cm is in a circle of radius 10 cm. How far is it from the centre?
+
+1. The line from the centre at a right angle to the chord cuts it in half: half the chord = 16 ÷ 2 = 8 cm.
+2. Right-angled triangle: hypotenuse = radius = 10 cm, one side = 8 cm, the other side = the distance d.
+3. Pythagoras: d² = 10² - 8² = 100 - 64 = 36.
+4. d = √36 = 6 cm.
+5. Check: 6² + 8² = 36 + 64 = 100 = 10². ✓
+
+Answer: 6 cm.
+"""
+regular = """
 A chord of length 16 cm is in a circle of radius 10 cm. How far is it from the
 centre?
 
@@ -50,6 +72,16 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Segment area for 60°"
 body = """
+Find the area of the minor segment cut off by a chord that subtends 60° at the centre of a circle of radius 7 cm. (π = 22/7, sin 60° = 0.866)
+
+1. "Subtends 60° at the centre" means the two radii to the ends of the chord make a 60° angle.
+2. Sector area = (60/360) × (22/7) × 7 × 7 = (1/6) × 154 = 25.67 cm² (2 d.p.).
+3. Triangle area = ½ × 7 × 7 × sin 60° = ½ × 49 × 0.866 = 21.22 cm² (2 d.p.).
+4. Segment = sector - triangle = 25.67 - 21.22 = 4.45 cm².
+
+Answer: 4.45 cm².
+"""
+regular = """
 Find the area of the minor segment cut off by a chord that subtends 60° at the
 centre of a circle of radius 7 cm. (π = 22/7, sin 60° = 0.866)
 
@@ -62,6 +94,15 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Perpendicular from the centre"
 body = """
+A circle has radius 5 cm. A chord is 6 cm long. How far is the chord from the centre, in cm?
+
+1. A chord is a straight line across a circle. A line from the centre at a right angle to the chord cuts it in half.
+2. The perpendicular from the centre bisects the chord, making a right-angled triangle.
+3. Half the chord is 3 cm, so distance = √(5² - 3²) = √16 = 4 cm.
+
+Answer: 4
+"""
+regular = """
 A circle has radius 5 cm. A chord is 6 cm long. How far is the chord from the centre, in cm?
 
 1. The perpendicular from the centre bisects the chord, making a right-angled triangle.
@@ -77,6 +118,15 @@ title = "Perpendicular from the centre"
 body = """
 A circle has radius 20 cm. A chord is 24 cm long. How far is the chord from the centre, in cm?
 
+1. A chord is a straight line across a circle. A line from the centre at a right angle to the chord cuts it in half.
+2. The perpendicular from the centre bisects the chord, making a right-angled triangle.
+3. Half the chord is 12 cm, so distance = √(20² - 12²) = √256 = 16 cm.
+
+Answer: 16
+"""
+regular = """
+A circle has radius 20 cm. A chord is 24 cm long. How far is the chord from the centre, in cm?
+
 1. The perpendicular from the centre bisects the chord, making a right-angled triangle.
 2. Half the chord is 12 cm, so distance = √(20² - 12²) = √256 = 16 cm.
 
@@ -88,6 +138,15 @@ generated = true
 [[concepts.examples]]
 title = "Arc length"
 body = """
+Find the length of the arc of a sector with angle 90° and radius 28 cm, in cm. (π = 22/7)
+
+1. An arc is part of the circle's edge. The whole edge is 2πr, and the arc is θ/360 of it.
+2. Arc length = (θ/360) × 2πr.
+3. (90/360) × 2 × 22/7 × 28 = 44 cm.
+
+Answer: 44
+"""
+regular = """
 Find the length of the arc of a sector with angle 90° and radius 28 cm, in cm. (π = 22/7)
 
 1. Arc length = (θ/360) × 2πr.
@@ -103,6 +162,15 @@ title = "Arc length"
 body = """
 Find the length of the arc of a sector with angle 45° and radius 7 cm, in cm. (π = 22/7)
 
+1. An arc is part of the circle's edge. The whole edge is 2πr, and the arc is θ/360 of it.
+2. Arc length = (θ/360) × 2πr.
+3. (45/360) × 2 × 22/7 × 7 = 5.5 cm.
+
+Answer: 5.5
+"""
+regular = """
+Find the length of the arc of a sector with angle 45° and radius 7 cm, in cm. (π = 22/7)
+
 1. Arc length = (θ/360) × 2πr.
 2. (45/360) × 2 × 22/7 × 7 = 5.5 cm.
 
@@ -116,6 +184,15 @@ title = "Sector area"
 body = """
 Find the area of a sector with angle 72° and radius 21 cm, in cm². (π = 22/7)
 
+1. A sector is a slice of the circle. The whole area is πr², and the sector is θ/360 of it.
+2. Sector area = (θ/360) × πr².
+3. (72/360) × 22/7 × 21² = 277.2 cm².
+
+Answer: 277.2
+"""
+regular = """
+Find the area of a sector with angle 72° and radius 21 cm, in cm². (π = 22/7)
+
 1. Sector area = (θ/360) × πr².
 2. (72/360) × 22/7 × 21² = 277.2 cm².
 
@@ -127,6 +204,16 @@ generated = true
 [[concepts.examples]]
 title = "Angle from an arc"
 body = """
+An arc of length 77 cm subtends an angle at the centre of a circle of radius 21 cm. What is the angle, in degrees? (π = 22/7)
+
+1. Put the numbers you know into the arc formula, then solve for θ.
+2. Arc length = (θ/360) × 2πr.
+3. 77 = (θ/360) × 2 × 22/7 × 21 = (θ/360) × 132.
+4. θ = 77 × 360 ÷ 132 = 210°.
+
+Answer: 210
+"""
+regular = """
 An arc of length 77 cm subtends an angle at the centre of a circle of radius 21 cm. What is the angle, in degrees? (π = 22/7)
 
 1. Arc length = (θ/360) × 2πr.
@@ -143,6 +230,16 @@ title = "Area of a segment"
 body = """
 A chord subtends 30° at the centre of a circle of radius 14 cm. Find the area of the minor segment, in cm². (π = 22/7, sin 30° = 0.5) Give your answer correct to 2 decimal places.
 
+1. A segment is the part between a chord and the arc. Segment = sector - triangle, and the triangle has area ½r² sin θ.
+2. Sector = (30/360) × 22/7 × 14² = 154/3 cm².
+3. Triangle = ½ × 14² × sin 30° = ½ × 196 × 0.5 = 49 cm².
+4. Segment = sector - triangle = 154/3 - 49 = 7/3 ≈ 2.33 cm².
+
+Answer: 2.33
+"""
+regular = """
+A chord subtends 30° at the centre of a circle of radius 14 cm. Find the area of the minor segment, in cm². (π = 22/7, sin 30° = 0.5) Give your answer correct to 2 decimal places.
+
 1. Sector = (30/360) × 22/7 × 14² = 154/3 cm².
 2. Triangle = ½ × 14² × sin 30° = ½ × 196 × 0.5 = 49 cm².
 3. Segment = sector - triangle = 154/3 - 49 = 7/3 ≈ 2.33 cm².
@@ -155,6 +252,16 @@ generated = true
 [[concepts.examples]]
 title = "Area of a segment"
 body = """
+A chord subtends 30° at the centre of a circle of radius 7 cm. Find the area of the minor segment, in cm². (π = 22/7, sin 30° = 0.5) Give your answer correct to 2 decimal places.
+
+1. A segment is the part between a chord and the arc. Segment = sector - triangle, and the triangle has area ½r² sin θ.
+2. Sector = (30/360) × 22/7 × 7² = 77/6 cm².
+3. Triangle = ½ × 7² × sin 30° = ½ × 49 × 0.5 = 12.25 cm².
+4. Segment = sector - triangle = 77/6 - 12.25 = 7/12 ≈ 0.58 cm².
+
+Answer: 0.58
+"""
+regular = """
 A chord subtends 30° at the centre of a circle of radius 7 cm. Find the area of the minor segment, in cm². (π = 22/7, sin 30° = 0.5) Give your answer correct to 2 decimal places.
 
 1. Sector = (30/360) × 22/7 × 7² = 77/6 cm².
@@ -286,24 +393,48 @@ prerequisites = ["sss1_chords_segments", "jss2_cone_volume"]
 [[concepts.lessons]]
 title = "Bend the sector round"
 body = """
-If a sector of a circle is bent round until its two straight edges meet, it
-forms the curved surface of a cone.
+Cut a sector out of paper and bend it round until its two straight edges meet. It makes a cone with no base.
 
-- The radius of the sector becomes the slant height l of the cone.
-- The arc length of the sector becomes the circumference of the base.
+Two things change names:
+- The radius of the sector becomes the slant height l of the cone (the length down its sloping side).
+- The arc of the sector goes all the way round the bottom, so the arc length becomes the circumference of the base.
+"""
+regular = """
+Folding a sector into a cone: the sector's radius becomes the slant height l, and its arc length becomes the circumference of the base.
+"""
 
-So, for a sector of angle θ and radius l, making a cone of base radius r:
-    (θ/360) × 2πl = 2πr,   which simplifies to   r = (θ/360) × l.
+[[concepts.lessons]]
+title = "The formulas"
+body = """
+For a sector of angle θ and radius l, making a cone with base radius r:
+    arc length = base circumference
+    (θ/360) × 2πl = 2πr
+Divide both sides by 2π:
+    r = (θ/360) × l
 
-The area of the sector is the curved surface area of the cone:
-    curved surface area = πrl.
+The area of the sector becomes the curved surface of the cone:
+    curved surface area = πrl
 
-The vertical height h comes from Pythagoras: l² = r² + h².
+The vertical height h comes from Pythagoras, because h, r and l make a right-angled triangle with l as the hypotenuse:
+    l² = r² + h²
+"""
+regular = """
+(θ/360) × 2πl = 2πr, so r = (θ/360) × l. The curved surface area is πrl, and the height comes from l² = r² + h².
 """
 
 [[concepts.examples]]
 title = "Base radius from the sector"
 body = """
+A sector of angle 120° and radius 12 cm is folded into a cone. Find the base radius and the height of the cone.
+
+1. The sector radius becomes the slant height: l = 12 cm.
+2. Base radius: r = (θ/360) × l = (120/360) × 12 = (1/3) × 12 = 4 cm.
+3. Height, by Pythagoras: h² = l² - r² = 12² - 4² = 144 - 16 = 128.
+4. h = √128 = √(64 × 2) = 8√2 ≈ 11.31 cm.
+
+Answer: base radius 4 cm, height 8√2 ≈ 11.31 cm.
+"""
+regular = """
 A sector of angle 120° and radius 12 cm is folded into a cone. Find the base
 radius and the height of the cone.
 
@@ -315,6 +446,15 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Curved surface area"
 body = """
+Find the curved surface area of a cone with base radius 7 cm and slant height 10 cm. (π = 22/7)
+
+1. Curved surface area = πrl.
+2. Put in r = 7 and l = 10: (22/7) × 7 × 10.
+3. The 7s cancel: 22 × 10 = 220.
+
+Answer: 220 cm².
+"""
+regular = """
 Find the curved surface area of a cone with base radius 7 cm and slant height
 10 cm. (π = 22/7)
 
@@ -325,6 +465,15 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Base radius from a sector"
 body = """
+A sector of angle 240° and radius 18 cm is formed into a cone. What is the base radius, in cm?
+
+1. Bending a sector into a cone: the arc goes round the base, and the sector's radius runs down the sloping side.
+2. The arc becomes the base circumference, and the sector radius becomes the slant height.
+3. 2πr = (240/360) × 2π × 18, so r = 240 × 18 ÷ 360 = 12 cm.
+
+Answer: 12
+"""
+regular = """
 A sector of angle 240° and radius 18 cm is formed into a cone. What is the base radius, in cm?
 
 1. The arc becomes the base circumference, and the sector radius becomes the slant height.
@@ -340,6 +489,15 @@ title = "Base radius from a sector"
 body = """
 A sector of angle 270° and radius 12 cm is formed into a cone. What is the base radius, in cm?
 
+1. Bending a sector into a cone: the arc goes round the base, and the sector's radius runs down the sloping side.
+2. The arc becomes the base circumference, and the sector radius becomes the slant height.
+3. 2πr = (270/360) × 2π × 12, so r = 270 × 12 ÷ 360 = 9 cm.
+
+Answer: 9
+"""
+regular = """
+A sector of angle 270° and radius 12 cm is formed into a cone. What is the base radius, in cm?
+
 1. The arc becomes the base circumference, and the sector radius becomes the slant height.
 2. 2πr = (270/360) × 2π × 12, so r = 270 × 12 ÷ 360 = 9 cm.
 
@@ -351,6 +509,15 @@ generated = true
 [[concepts.examples]]
 title = "Sector angle for a cone"
 body = """
+A cone has base radius 3 cm and slant height 6 cm. What angle, in degrees, must the sector have to make it?
+
+1. The arc of the sector becomes the base circle: (θ/360) × 2πl = 2πr. Dividing by 2πl gives the rule below.
+2. θ/360 = r/l.
+3. θ = 360 × 3 ÷ 6 = 180°.
+
+Answer: 180
+"""
+regular = """
 A cone has base radius 3 cm and slant height 6 cm. What angle, in degrees, must the sector have to make it?
 
 1. θ/360 = r/l.
@@ -366,6 +533,15 @@ title = "Sector angle for a cone"
 body = """
 A cone has base radius 1 cm and slant height 10 cm. What angle, in degrees, must the sector have to make it?
 
+1. The arc of the sector becomes the base circle: (θ/360) × 2πl = 2πr. Dividing by 2πl gives the rule below.
+2. θ/360 = r/l.
+3. θ = 360 × 1 ÷ 10 = 36°.
+
+Answer: 36
+"""
+regular = """
+A cone has base radius 1 cm and slant height 10 cm. What angle, in degrees, must the sector have to make it?
+
 1. θ/360 = r/l.
 2. θ = 360 × 1 ÷ 10 = 36°.
 
@@ -377,6 +553,15 @@ generated = true
 [[concepts.examples]]
 title = "Height of the cone"
 body = """
+A sector of radius 37 cm is formed into a cone with base radius 12 cm. What is the vertical height of the cone, in cm?
+
+1. The height, the base radius and the slant height make a right-angled triangle. The slant height is the hypotenuse.
+2. The slant height is 37 cm.
+3. h = √(37² - 12²) = √1225 = 35 cm.
+
+Answer: 35
+"""
+regular = """
 A sector of radius 37 cm is formed into a cone with base radius 12 cm. What is the vertical height of the cone, in cm?
 
 1. The slant height is 37 cm.
@@ -392,6 +577,15 @@ title = "Height of the cone"
 body = """
 A sector of radius 75 cm is formed into a cone with base radius 21 cm. What is the vertical height of the cone, in cm?
 
+1. The height, the base radius and the slant height make a right-angled triangle. The slant height is the hypotenuse.
+2. The slant height is 75 cm.
+3. h = √(75² - 21²) = √5184 = 72 cm.
+
+Answer: 72
+"""
+regular = """
+A sector of radius 75 cm is formed into a cone with base radius 21 cm. What is the vertical height of the cone, in cm?
+
 1. The slant height is 75 cm.
 2. h = √(75² - 21²) = √5184 = 72 cm.
 
@@ -405,6 +599,15 @@ title = "Sector angle for a cone"
 body = """
 A cone of base radius 7 cm and slant height 19 cm is opened out into a sector. What is the angle of the sector, in degrees? Give your answer correct to 1 decimal place.
 
+1. The arc of the sector becomes the base circle, so θ/360 = r/l. Multiply both sides by 360.
+2. θ = 360 × r ÷ l.
+3. 360 × 7 ÷ 19 = 2520/19 ≈ 132.6°.
+
+Answer: 132.6
+"""
+regular = """
+A cone of base radius 7 cm and slant height 19 cm is opened out into a sector. What is the angle of the sector, in degrees? Give your answer correct to 1 decimal place.
+
 1. θ = 360 × r ÷ l.
 2. 360 × 7 ÷ 19 = 2520/19 ≈ 132.6°.
 
@@ -416,6 +619,15 @@ generated = true
 [[concepts.examples]]
 title = "Curved surface area"
 body = """
+What is the curved surface area of a cone with base radius 14 cm and slant height 17 cm, in cm²? (π = 22/7)
+
+1. The curved surface of a cone is the sector it was made from. Its area is π × radius × slant height.
+2. Curved surface area = πrl.
+3. 22/7 × 14 × 17 = 748 cm².
+
+Answer: 748
+"""
+regular = """
 What is the curved surface area of a cone with base radius 14 cm and slant height 17 cm, in cm²? (π = 22/7)
 
 1. Curved surface area = πrl.
@@ -548,24 +760,49 @@ prerequisites = ["sss1_sector_to_cone", "jss2_cylinder", "jss1_cubes_cuboids"]
 [[concepts.lessons]]
 title = "Add up every face"
 body = """
-The total surface area of a solid is the sum of the areas of all its faces.
-Picturing the net (the solid unfolded flat) helps you see every face.
+The total surface area of a solid is the area of all its faces added together. It is the amount of paper you would need to cover it.
 
-    cube, side a:              6a²
-    cuboid, l × b × h:         2(lb + lh + bh)
-    prism:                     2 × (cross-section area) + (perimeter of cross-section) × length
-    closed cylinder:           2πr² + 2πrh = 2πr(r + h)
-    open cylinder (one end):   πr² + 2πrh
-    cone (with base):          πr² + πrl = πr(r + l)
-    pyramid:                   base area + area of the triangular faces
+Imagine the solid unfolded flat. This flat shape is called a net. It helps you see every face.
 
-Read the question carefully: is the solid open or closed? Does a pipe have
-ends? Does a tent have a floor?
+Read the question carefully. Is the solid open or closed? Does a pipe have ends? Does a tent have a floor? Leave out any face that is not there.
+"""
+regular = """
+Total surface area is the sum of the areas of all faces; picture the net. Check whether the solid is open or closed.
+"""
+
+[[concepts.lessons]]
+title = "The formulas"
+body = """
+cube, side a:             6a² (6 square faces)
+    cuboid, l × b × h:        2(lb + lh + bh) (3 pairs of rectangles)
+    prism:                    2 × (end area) + (perimeter of end) × length
+    closed cylinder:          2πr² + 2πrh = 2πr(r + h) (two circles plus the curved side)
+    open cylinder (one end):  πr² + 2πrh
+    cone with base:           πr² + πrl = πr(r + l)
+    pyramid:                  base area + area of each triangular face
+
+The curved side of a cylinder unrolls into a rectangle. Its length is the circumference 2πr and its width is the height h. That is why its area is 2πrh.
+"""
+regular = """
+cube 6a²;  cuboid 2(lb + lh + bh);  prism 2 × end area + perimeter × length
+    closed cylinder 2πr(r + h);  open cylinder πr² + 2πrh;  cone πr(r + l)
+    pyramid: base + triangular faces
 """
 
 [[concepts.examples]]
 title = "Closed cylinder"
 body = """
+Find the total surface area of a closed cylinder of radius 7 cm and height 10 cm. (π = 22/7)
+
+1. A closed cylinder has two circular ends and one curved side.
+2. Two ends: 2 × πr² = 2 × (22/7) × 7 × 7 = 2 × 154 = 308 cm².
+3. Curved side: 2πrh = 2 × (22/7) × 7 × 10 = 440 cm².
+4. Total: 308 + 440 = 748 cm².
+5. Check with the short formula: 2πr(r + h) = 2 × (22/7) × 7 × 17 = 44 × 17 = 748. ✓
+
+Answer: 748 cm².
+"""
+regular = """
 Find the total surface area of a closed cylinder of radius 7 cm and height
 10 cm. (π = 22/7)
 
@@ -576,6 +813,17 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Square-based pyramid"
 body = """
+A pyramid has a square base of side 6 cm. Each triangular face has a height (slant height) of 5 cm. Find its total surface area.
+
+1. The faces are 1 square base and 4 triangles.
+2. Base: 6 × 6 = 36 cm².
+3. Each triangle: ½ × base × height = ½ × 6 × 5 = 15 cm².
+4. Four triangles: 4 × 15 = 60 cm².
+5. Total: 36 + 60 = 96 cm².
+
+Answer: 96 cm².
+"""
+regular = """
 A pyramid has a square base of side 6 cm. Each triangular face has a height
 (slant height) of 5 cm. Find its total surface area.
 
@@ -588,6 +836,15 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Cuboid"
 body = """
+What is the total surface area of a cuboid 19 cm by 6 cm by 4 cm, in cm²?
+
+1. A cuboid has 3 pairs of equal rectangles: top and bottom, front and back, two ends.
+2. TSA = 2(lb + bh + lh).
+3. 2(19 × 6 + 6 × 4 + 19 × 4) = 2(114 + 24 + 76) = 428 cm².
+
+Answer: 428
+"""
+regular = """
 What is the total surface area of a cuboid 19 cm by 6 cm by 4 cm, in cm²?
 
 1. TSA = 2(lb + bh + lh).
@@ -603,6 +860,15 @@ title = "Cuboid"
 body = """
 What is the total surface area of a cuboid 8 cm by 3 cm by 4 cm, in cm²?
 
+1. A cuboid has 3 pairs of equal rectangles: top and bottom, front and back, two ends.
+2. TSA = 2(lb + bh + lh).
+3. 2(8 × 3 + 3 × 4 + 8 × 4) = 2(24 + 12 + 32) = 136 cm².
+
+Answer: 136
+"""
+regular = """
+What is the total surface area of a cuboid 8 cm by 3 cm by 4 cm, in cm²?
+
 1. TSA = 2(lb + bh + lh).
 2. 2(8 × 3 + 3 × 4 + 8 × 4) = 2(24 + 12 + 32) = 136 cm².
 
@@ -614,6 +880,15 @@ generated = true
 [[concepts.examples]]
 title = "Cylinder"
 body = """
+What is the total surface area of a closed cylinder of radius 14 cm and height 20 cm, in cm²? (π = 22/7)
+
+1. A closed cylinder has two circles (top and bottom) and a curved side. The curved side unrolls into a rectangle 2πr long and h high.
+2. TSA = 2πr² + 2πrh = 2πr(r + h).
+3. 2 × 22/7 × 14 × (14 + 20) = 2,992 cm².
+
+Answer: 2992
+"""
+regular = """
 What is the total surface area of a closed cylinder of radius 14 cm and height 20 cm, in cm²? (π = 22/7)
 
 1. TSA = 2πr² + 2πrh = 2πr(r + h).
@@ -629,6 +904,15 @@ title = "Open cylinder"
 body = """
 A cylindrical tank of radius 7 m and height 8 m is open at the top. What is its outer surface area, in m²? (π = 22/7)
 
+1. Check which faces are there. An open tank has no lid.
+2. Open at the top: one circle plus the curved surface, πr² + 2πrh.
+3. 22/7 × 7² + 2 × 22/7 × 7 × 8 = 154 + 352 = 506 m².
+
+Answer: 506
+"""
+regular = """
+A cylindrical tank of radius 7 m and height 8 m is open at the top. What is its outer surface area, in m²? (π = 22/7)
+
 1. Open at the top: one circle plus the curved surface, πr² + 2πrh.
 2. 22/7 × 7² + 2 × 22/7 × 7 × 8 = 154 + 352 = 506 m².
 
@@ -640,6 +924,15 @@ generated = true
 [[concepts.examples]]
 title = "Cone"
 body = """
+What is the total surface area of a solid cone with base radius 14 cm and slant height 34 cm, in cm²? (π = 22/7)
+
+1. A cone with a base has a circle (πr²) and a curved surface (πrl).
+2. TSA = πr² + πrl = πr(r + l).
+3. 22/7 × 14 × (14 + 34) = 2,112 cm².
+
+Answer: 2112
+"""
+regular = """
 What is the total surface area of a solid cone with base radius 14 cm and slant height 34 cm, in cm²? (π = 22/7)
 
 1. TSA = πr² + πrl = πr(r + l).
@@ -655,6 +948,15 @@ title = "Cone"
 body = """
 What is the total surface area of a solid cone with base radius 21 cm and slant height 44 cm, in cm²? (π = 22/7)
 
+1. A cone with a base has a circle (πr²) and a curved surface (πrl).
+2. TSA = πr² + πrl = πr(r + l).
+3. 22/7 × 21 × (21 + 44) = 4,290 cm².
+
+Answer: 4290
+"""
+regular = """
+What is the total surface area of a solid cone with base radius 21 cm and slant height 44 cm, in cm²? (π = 22/7)
+
 1. TSA = πr² + πrl = πr(r + l).
 2. 22/7 × 21 × (21 + 44) = 4,290 cm².
 
@@ -666,6 +968,16 @@ generated = true
 [[concepts.examples]]
 title = "Square-based pyramid"
 body = """
+A square-based pyramid has base side 12 cm and vertical height 8 cm. What is its total surface area, in cm²?
+
+1. Each triangular face needs its slant height (up the middle of the face), not the vertical height. Use Pythagoras.
+2. Slant height of each face = √(8² + 6²) = 10 cm.
+3. Four triangles: 4 × ½ × 12 × 10 = 240 cm². Base: 12² = 144 cm².
+4. Total = 240 + 144 = 384 cm².
+
+Answer: 384
+"""
+regular = """
 A square-based pyramid has base side 12 cm and vertical height 8 cm. What is its total surface area, in cm²?
 
 1. Slant height of each face = √(8² + 6²) = 10 cm.
@@ -680,6 +992,16 @@ generated = true
 [[concepts.examples]]
 title = "Square-based pyramid"
 body = """
+A square-based pyramid has base side 16 cm and vertical height 6 cm. What is its total surface area, in cm²?
+
+1. Each triangular face needs its slant height (up the middle of the face), not the vertical height. Use Pythagoras.
+2. Slant height of each face = √(6² + 8²) = 10 cm.
+3. Four triangles: 4 × ½ × 16 × 10 = 320 cm². Base: 16² = 256 cm².
+4. Total = 320 + 256 = 576 cm².
+
+Answer: 576
+"""
+regular = """
 A square-based pyramid has base side 16 cm and vertical height 6 cm. What is its total surface area, in cm²?
 
 1. Slant height of each face = √(6² + 8²) = 10 cm.
@@ -812,27 +1134,46 @@ description = "Find volumes of prisms (V = Al) and of pyramids and cones (V = Ah
 prerequisites = ["jss1_volume_cuboid", "jss2_cone_volume", "jss2_cylinder"]
 
 [[concepts.lessons]]
-title = "Prisms and pointed solids"
+title = "Prisms"
 body = """
-A prism has the same cross-section all along its length (a cuboid and a
-cylinder are prisms).
+Volume is the amount of space inside a solid. It is measured in cubic units such as cm³ and m³.
+
+A prism has the same shape (cross-section) all along its length. Cuboids and cylinders are prisms.
+
     volume of a prism = area of cross-section × length
 
-A pyramid or cone rises from a base to a single point (the apex).
-    volume = (1/3) × base area × perpendicular height
+Units: 1 litre = 1,000 cm³, and 1 m³ = 1,000 litres.
+"""
+regular = """
+A prism has the same cross-section all along: volume = cross-section area × length. 1 litre = 1,000 cm³ and 1 m³ = 1,000 litres.
+"""
 
-So a cone has volume (1/3)πr²h: one third of the cylinder with the same base
-and height.
+[[concepts.lessons]]
+title = "Pyramids and cones"
+body = """
+A pyramid or a cone rises from a base to a single point at the top, called the apex.
 
-Use the perpendicular (vertical) height, not the slant height. If you are given
-the slant height, find the vertical height with Pythagoras first.
+    volume = ⅓ × base area × height
 
-Units: cm³, m³. 1 litre = 1000 cm³, and 1 m³ = 1000 litres.
+So a cone has volume ⅓πr²h. It holds one third of what a cylinder with the same base and height holds.
+
+Use the vertical height (straight up from the base to the apex), not the slant height (along the sloping side). If you are given the slant height, find the vertical height with Pythagoras first.
+"""
+regular = """
+For a pyramid or cone, volume = ⅓ × base area × perpendicular height, so a cone is ⅓πr²h. Use the vertical height; if given the slant height, find the height with Pythagoras.
 """
 
 [[concepts.examples]]
 title = "A triangular prism"
 body = """
+A tent is a prism 4 m long. Its cross-section is a triangle with base 3 m and height 2 m. Find its volume.
+
+1. The cross-section is the triangle at the end of the tent. Area = ½ × base × height = ½ × 3 × 2 = 3 m².
+2. Volume of a prism = cross-section area × length = 3 × 4 = 12 m³.
+
+Answer: 12 m³.
+"""
+regular = """
 A tent is a prism 4 m long. Its cross-section is a triangle with base 3 m and
 height 2 m. Find its volume.
 
@@ -846,6 +1187,16 @@ title = "A cone from its slant height"
 body = """
 A cone has base radius 7 cm and slant height 25 cm. Find its volume. (π = 22/7)
 
+1. We need the vertical height h, not the slant height. h, the radius and the slant height make a right-angled triangle with the slant height as hypotenuse.
+2. h² = 25² - 7² = 625 - 49 = 576, so h = √576 = 24 cm.
+3. Base area = πr² = (22/7) × 7 × 7 = 154 cm².
+4. Volume = ⅓ × base area × height = ⅓ × 154 × 24 = 154 × 8 = 1,232 cm³.
+
+Answer: 1,232 cm³.
+"""
+regular = """
+A cone has base radius 7 cm and slant height 25 cm. Find its volume. (π = 22/7)
+
 1. h = √(25² - 7²) = √576 = 24 cm.
 2. V = (1/3) × (22/7) × 49 × 24 = 1232 cm³.
 """
@@ -854,6 +1205,15 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Prism"
 body = """
+A prism is 4 cm long. Its cross-section is a right-angled triangle with shorter sides 9 cm and 12 cm. What is its volume, in cm³?
+
+1. A prism has the same cross-section all along. Volume = cross-section area × length.
+2. Cross-section area = ½ × 9 × 12 = 54 cm².
+3. V = area × length = 54 × 4 = 216 cm³.
+
+Answer: 216
+"""
+regular = """
 A prism is 4 cm long. Its cross-section is a right-angled triangle with shorter sides 9 cm and 12 cm. What is its volume, in cm³?
 
 1. Cross-section area = ½ × 9 × 12 = 54 cm².
@@ -869,6 +1229,15 @@ title = "Prism"
 body = """
 A prism has cross-section area 55 cm² and length 22 cm. What is its volume, in cm³?
 
+1. A prism has the same cross-section all along its length.
+2. V = cross-section area × length.
+3. 55 × 22 = 1,210 cm³.
+
+Answer: 1210
+"""
+regular = """
+A prism has cross-section area 55 cm² and length 22 cm. What is its volume, in cm³?
+
 1. V = cross-section area × length.
 2. 55 × 22 = 1,210 cm³.
 
@@ -880,6 +1249,15 @@ generated = true
 [[concepts.examples]]
 title = "Cylinder"
 body = """
+What is the volume of a cylinder of radius 7 cm and height 13 cm, in cm³? (π = 22/7)
+
+1. A cylinder is a prism with a circle as its cross-section.
+2. V = πr²h.
+3. 22/7 × 7² × 13 = 2,002 cm³.
+
+Answer: 2002
+"""
+regular = """
 What is the volume of a cylinder of radius 7 cm and height 13 cm, in cm³? (π = 22/7)
 
 1. V = πr²h.
@@ -895,6 +1273,15 @@ title = "Cylinder"
 body = """
 What is the volume of a cylinder of radius 14 cm and height 16 cm, in cm³? (π = 22/7)
 
+1. A cylinder is a prism with a circle as its cross-section.
+2. V = πr²h.
+3. 22/7 × 14² × 16 = 9,856 cm³.
+
+Answer: 9856
+"""
+regular = """
+What is the volume of a cylinder of radius 14 cm and height 16 cm, in cm³? (π = 22/7)
+
 1. V = πr²h.
 2. 22/7 × 14² × 16 = 9,856 cm³.
 
@@ -906,6 +1293,15 @@ generated = true
 [[concepts.examples]]
 title = "Pyramid"
 body = """
+A pyramid has a square base of side 13 cm and height 18 cm. What is its volume, in cm³?
+
+1. A pyramid holds one third of the prism with the same base and height.
+2. V = ⅓ × base area × height.
+3. ⅓ × 169 × 18 = 1,014 cm³.
+
+Answer: 1014
+"""
+regular = """
 A pyramid has a square base of side 13 cm and height 18 cm. What is its volume, in cm³?
 
 1. V = ⅓ × base area × height.
@@ -921,6 +1317,15 @@ title = "Pyramid"
 body = """
 A pyramid has a rectangular base 15 cm by 10 cm and height 9 cm. What is its volume, in cm³?
 
+1. A pyramid holds one third of the prism with the same base and height.
+2. V = ⅓ × base area × height.
+3. ⅓ × 150 × 9 = 450 cm³.
+
+Answer: 450
+"""
+regular = """
+A pyramid has a rectangular base 15 cm by 10 cm and height 9 cm. What is its volume, in cm³?
+
 1. V = ⅓ × base area × height.
 2. ⅓ × 150 × 9 = 450 cm³.
 
@@ -934,6 +1339,15 @@ title = "Height of a cone"
 body = """
 A cone of base radius 7 cm has volume 462 cm³. What is its height, in cm? (π = 22/7)
 
+1. Put the numbers into V = ⅓πr²h, then rearrange to find h.
+2. h = 3V ÷ (πr²).
+3. πr² = 22/7 × 7² = 154; h = 3 × 462 ÷ 154 = 9 cm.
+
+Answer: 9
+"""
+regular = """
+A cone of base radius 7 cm has volume 462 cm³. What is its height, in cm? (π = 22/7)
+
 1. h = 3V ÷ (πr²).
 2. πr² = 22/7 × 7² = 154; h = 3 × 462 ÷ 154 = 9 cm.
 
@@ -945,6 +1359,15 @@ generated = true
 [[concepts.examples]]
 title = "Height of a cone"
 body = """
+A cone of base radius 21 cm has volume 2,772 cm³. What is its height, in cm? (π = 22/7)
+
+1. Put the numbers into V = ⅓πr²h, then rearrange to find h.
+2. h = 3V ÷ (πr²).
+3. πr² = 22/7 × 21² = 1,386; h = 3 × 2,772 ÷ 1,386 = 6 cm.
+
+Answer: 6
+"""
+regular = """
 A cone of base radius 21 cm has volume 2,772 cm³. What is its height, in cm? (π = 22/7)
 
 1. h = 3V ÷ (πr²).
@@ -1076,29 +1499,45 @@ description = "Find the volume of a frustum as the difference of two similar sol
 prerequisites = ["sss1_volume_prisms_pyramids", "jss3_similar_areas_volumes"]
 
 [[concepts.lessons]]
-title = "Big solid minus small solid"
+title = "What a frustum is"
 body = """
-A frustum is what is left when the top of a cone or pyramid is cut off by a
-plane parallel to the base. Buckets, lampshades and some flower pots are
-frustums.
+A frustum is what is left when the top of a cone or pyramid is cut off by a flat cut parallel to the base. Buckets, lampshades and some flower pots are frustums.
 
-Volume of a frustum = volume of the whole cone (or pyramid)
-                      - volume of the small cone (or pyramid) removed.
+The idea: volume of a frustum = volume of the whole cone - volume of the small cone that was cut off.
 
-The small solid is similar to the whole one, so use similar triangles to find
-any missing height or radius: if the top radius is half the base radius, the
-small cone's height is half the whole height.
+The small cone is a smaller copy of the whole cone (they are similar). So use similar triangles for any missing measurement. If the top radius is half the base radius, the small cone is half as tall as the whole cone.
+"""
+regular = """
+A frustum is a cone or pyramid with its top cut off parallel to the base. Volume = whole solid - small solid removed. The small solid is similar to the whole, so use similar triangles for missing heights or radii.
+"""
 
-For a cone frustum of height h, end radii R and r, this simplifies to
-    V = (1/3)πh(R² + Rr + r²).
+[[concepts.lessons]]
+title = "A shortcut"
+body = """
+For a cone frustum of height h with end radii R (bottom) and r (top):
 
-Since the solids are similar, if the small cone has 1/k the height, it has
-1/k³ of the volume.
+    V = ⅓πh(R² + Rr + r²)
+
+Similar solids also give a quick check. If the small cone has 1/k of the height of the whole cone, it has 1/k³ of the volume. Cutting halfway up removes (1/2)³ = 1/8 of the cone, so the frustum is 7/8 of it.
+"""
+regular = """
+For a cone frustum, V = ⅓πh(R² + Rr + r²). If the small cone has 1/k of the height, it has 1/k³ of the volume.
 """
 
 [[concepts.examples]]
 title = "Cut halfway up a cone"
 body = """
+A cone of base radius 6 cm and height 12 cm is cut parallel to its base halfway up. Find the volume of the frustum. (π = 22/7)
+
+1. The small cone on top is half as tall: height 6 cm. It is a half-size copy, so its radius is 6 ÷ 2 = 3 cm.
+2. Whole cone: ⅓ × (22/7) × 6² × 12 = ⅓ × (22/7) × 36 × 12 = 3,168/7 cm³.
+3. Small cone: ⅓ × (22/7) × 3² × 6 = ⅓ × (22/7) × 9 × 6 = 396/7 cm³.
+4. Frustum = whole - small = 3,168/7 - 396/7 = 2,772/7 = 396 cm³.
+5. Check: the small cone is (1/2)³ = 1/8 of the whole, and 396/7 × 8 = 3,168/7. ✓
+
+Answer: 396 cm³.
+"""
+regular = """
 A cone of base radius 6 cm and height 12 cm is cut parallel to its base
 halfway up. Find the volume of the frustum. (π = 22/7)
 
@@ -1112,6 +1551,17 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "A pyramid frustum"
 body = """
+A pyramid frustum has square ends of sides 6 cm and 3 cm, and height 4 cm. Find its volume.
+
+1. The top (3 cm) is half the base (6 cm). So the cut-off pyramid is a half-size copy of the whole pyramid.
+2. That means the cut-off pyramid is half the whole height, and the frustum is the other half. The frustum is 4 cm tall, so the whole pyramid is 8 cm tall and the cut-off one is 4 cm tall.
+3. Whole pyramid: ⅓ × 6 × 6 × 8 = ⅓ × 288 = 96 cm³.
+4. Cut-off pyramid: ⅓ × 3 × 3 × 4 = ⅓ × 36 = 12 cm³.
+5. Frustum = 96 - 12 = 84 cm³.
+
+Answer: 84 cm³.
+"""
+regular = """
 A pyramid frustum has square ends of sides 6 cm and 3 cm, and height 4 cm.
 Find its volume.
 
@@ -1127,6 +1577,15 @@ title = "Volume scale factor"
 body = """
 A pyramid is cut parallel to its base, 1/6 of the way down from the vertex. What fraction of the pyramid's volume is the frustum?
 
+1. Similar solids: if lengths are k times as long, volumes are k³ times as big.
+2. The small pyramid is similar, with length scale factor 1/6.
+3. Volume scale factor = (1/6)³ = 1/216. Frustum = 1 - 1/216 = 215/216.
+
+Answer: 215/216
+"""
+regular = """
+A pyramid is cut parallel to its base, 1/6 of the way down from the vertex. What fraction of the pyramid's volume is the frustum?
+
 1. The small pyramid is similar, with length scale factor 1/6.
 2. Volume scale factor = (1/6)³ = 1/216. Frustum = 1 - 1/216 = 215/216.
 
@@ -1138,6 +1597,15 @@ generated = true
 [[concepts.examples]]
 title = "Volume scale factor"
 body = """
+A cone is cut parallel to its base, 1/2 of the way down from the vertex. What fraction of the cone's volume is the frustum?
+
+1. Similar solids: if lengths are k times as long, volumes are k³ times as big.
+2. The small cone is similar, with length scale factor 1/2.
+3. Volume scale factor = (1/2)³ = 1/8. Frustum = 1 - 1/8 = 7/8.
+
+Answer: 7/8
+"""
+regular = """
 A cone is cut parallel to its base, 1/2 of the way down from the vertex. What fraction of the cone's volume is the frustum?
 
 1. The small cone is similar, with length scale factor 1/2.
@@ -1153,6 +1621,15 @@ title = "Frustum of a cone"
 body = """
 A cone has volume 270 cm³. The top part, of 1/3 the height, is cut off parallel to the base. What is the volume of the frustum, in cm³?
 
+1. Frustum = whole cone - small cone cut off. The small cone is similar, so its volume is the whole volume × (scale factor)³.
+2. The top cone is similar with scale factor 1/3, so its volume is 270 × (1/3)³ = 10 cm³.
+3. Frustum = 270 - 10 = 260 cm³.
+
+Answer: 260
+"""
+regular = """
+A cone has volume 270 cm³. The top part, of 1/3 the height, is cut off parallel to the base. What is the volume of the frustum, in cm³?
+
 1. The top cone is similar with scale factor 1/3, so its volume is 270 × (1/3)³ = 10 cm³.
 2. Frustum = 270 - 10 = 260 cm³.
 
@@ -1166,6 +1643,15 @@ title = "Frustum of a cone"
 body = """
 A cone has volume 648 cm³. The top part, of 1/3 the height, is cut off parallel to the base. What is the volume of the frustum, in cm³?
 
+1. Frustum = whole cone - small cone cut off. The small cone is similar, so its volume is the whole volume × (scale factor)³.
+2. The top cone is similar with scale factor 1/3, so its volume is 648 × (1/3)³ = 24 cm³.
+3. Frustum = 648 - 24 = 624 cm³.
+
+Answer: 624
+"""
+regular = """
+A cone has volume 648 cm³. The top part, of 1/3 the height, is cut off parallel to the base. What is the volume of the frustum, in cm³?
+
 1. The top cone is similar with scale factor 1/3, so its volume is 648 × (1/3)³ = 24 cm³.
 2. Frustum = 648 - 24 = 624 cm³.
 
@@ -1177,6 +1663,16 @@ generated = true
 [[concepts.examples]]
 title = "Frustum of a pyramid"
 body = """
+A square pyramid of base side 14 cm and height 18 cm has its top cut off at height 9 cm (parallel to the base). What is the volume of the frustum, in cm³?
+
+1. Frustum = whole pyramid - small pyramid cut off. Use similar triangles to find the small pyramid's size.
+2. The cut-off pyramid has height 18 - 9 = 9 cm and base side 14 × 9/18 = 7 cm.
+3. Whole pyramid: ⅓ × 14² × 18 = 1,176 cm³. Top: ⅓ × 7² × 9 = 147 cm³.
+4. Frustum = 1,176 - 147 = 1,029 cm³.
+
+Answer: 1029
+"""
+regular = """
 A square pyramid of base side 14 cm and height 18 cm has its top cut off at height 9 cm (parallel to the base). What is the volume of the frustum, in cm³?
 
 1. The cut-off pyramid has height 18 - 9 = 9 cm and base side 14 × 9/18 = 7 cm.
@@ -1193,6 +1689,16 @@ title = "Frustum of a pyramid"
 body = """
 A square pyramid of base side 6 cm and height 6 cm has its top cut off at height 3 cm (parallel to the base). What is the volume of the frustum, in cm³?
 
+1. Frustum = whole pyramid - small pyramid cut off. Use similar triangles to find the small pyramid's size.
+2. The cut-off pyramid has height 6 - 3 = 3 cm and base side 6 × 3/6 = 3 cm.
+3. Whole pyramid: ⅓ × 6² × 6 = 72 cm³. Top: ⅓ × 3² × 3 = 9 cm³.
+4. Frustum = 72 - 9 = 63 cm³.
+
+Answer: 63
+"""
+regular = """
+A square pyramid of base side 6 cm and height 6 cm has its top cut off at height 3 cm (parallel to the base). What is the volume of the frustum, in cm³?
+
 1. The cut-off pyramid has height 6 - 3 = 3 cm and base side 6 × 3/6 = 3 cm.
 2. Whole pyramid: ⅓ × 6² × 6 = 72 cm³. Top: ⅓ × 3² × 3 = 9 cm³.
 3. Frustum = 72 - 9 = 63 cm³.
@@ -1207,6 +1713,15 @@ title = "Frustum formula"
 body = """
 A drinking cup is a cone frustum with top radius 14 cm, bottom radius 7 cm and depth 6 cm. Using V = (1/3)πh(R² + Rr + r²) and π = 22/7, find its volume in cm³.
 
+1. For a cone frustum, V = ⅓πh(R² + Rr + r²), where R and r are the radii of the two ends.
+2. R² + Rr + r² = 196 + 98 + 49 = 343.
+3. V = ⅓ × 22/7 × 6 × 343 = 2,156 cm³.
+
+Answer: 2156
+"""
+regular = """
+A drinking cup is a cone frustum with top radius 14 cm, bottom radius 7 cm and depth 6 cm. Using V = (1/3)πh(R² + Rr + r²) and π = 22/7, find its volume in cm³.
+
 1. R² + Rr + r² = 196 + 98 + 49 = 343.
 2. V = ⅓ × 22/7 × 6 × 343 = 2,156 cm³.
 
@@ -1218,6 +1733,15 @@ generated = true
 [[concepts.examples]]
 title = "Frustum formula"
 body = """
+A drinking cup is a cone frustum with top radius 28 cm, bottom radius 21 cm and depth 12 cm. Using V = (1/3)πh(R² + Rr + r²) and π = 22/7, find its volume in cm³.
+
+1. For a cone frustum, V = ⅓πh(R² + Rr + r²), where R and r are the radii of the two ends.
+2. R² + Rr + r² = 784 + 588 + 441 = 1,813.
+3. V = ⅓ × 22/7 × 12 × 1,813 = 22,792 cm³.
+
+Answer: 22792
+"""
+regular = """
 A drinking cup is a cone frustum with top radius 28 cm, bottom radius 21 cm and depth 12 cm. Using V = (1/3)πh(R² + Rr + r²) and π = 22/7, find its volume in cm³.
 
 1. R² + Rr + r² = 784 + 588 + 441 = 1,813.
@@ -1351,21 +1875,43 @@ prerequisites = ["sss1_surface_areas", "sss1_volume_prisms_pyramids"]
 [[concepts.lessons]]
 title = "Split it into parts"
 body = """
-A compound solid is made of simple solids joined together (a rocket: cylinder
-plus cone) or has a piece removed (a block with a hole).
+A compound solid is made of simple solids joined together (like a rocket: a cylinder with a cone on top), or a solid with a piece taken out (like a block with a hole).
 
-Volume: add the volumes of the parts, or subtract the part removed.
+1. Draw each part on its own and label its measurements.
+2. Work out each part.
+3. Add the parts, or take away the part that was removed.
+"""
+regular = """
+A compound solid is made of simple solids joined together or with a piece removed. Draw and label each part separately before calculating.
+"""
 
-Surface area: add only the faces you can see on the outside. Where two solids
-are joined, the touching faces are hidden and are not counted. Where a hole is
-drilled, the inside surface of the hole is added.
+[[concepts.lessons]]
+title = "Volume and surface area"
+body = """
+Volume: add the volumes of the parts. If a piece is removed, take its volume away.
 
-Draw each part separately and label its measurements before calculating.
+Surface area: count only the faces you can see from outside.
+- Where two solids are joined, the touching faces are hidden inside. Do not count them.
+- Where a hole is drilled, the inside surface of the hole is now visible, so add it.
+"""
+regular = """
+Volume: add the parts or subtract the removed part. Surface area: count only the outside faces; joined faces are hidden, and a drilled hole adds its inside surface.
 """
 
 [[concepts.examples]]
 title = "A rocket"
 body = """
+A model rocket is a cylinder of radius 7 cm and height 20 cm with a cone of height 6 cm on top. Find its volume. (π = 22/7)
+
+1. Split it into a cylinder and a cone. Both have radius 7 cm.
+2. Base area for both: πr² = (22/7) × 7 × 7 = 154 cm².
+3. Cylinder: base area × height = 154 × 20 = 3,080 cm³.
+4. Cone: ⅓ × base area × height = ⅓ × 154 × 6 = 154 × 2 = 308 cm³.
+5. Total: 3,080 + 308 = 3,388 cm³.
+
+Answer: 3,388 cm³.
+"""
+regular = """
 A model rocket is a cylinder of radius 7 cm and height 20 cm with a cone of
 height 6 cm on top. Find its volume. (π = 22/7)
 
@@ -1378,6 +1924,17 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Outside surface of a joined solid"
 body = """
+A solid cylinder (radius 7 cm, height 10 cm) has a cone (slant height 25 cm) on top. Find its total outside surface area. (π = 22/7)
+
+1. List the outside faces: the bottom circle, the curved side of the cylinder, and the curved surface of the cone. The top of the cylinder is covered by the cone, so it is hidden.
+2. Bottom circle: πr² = (22/7) × 7 × 7 = 154 cm².
+3. Curved side of cylinder: 2πrh = 2 × (22/7) × 7 × 10 = 440 cm².
+4. Curved surface of cone: πrl = (22/7) × 7 × 25 = 550 cm².
+5. Total: 154 + 440 + 550 = 1,144 cm².
+
+Answer: 1,144 cm².
+"""
+regular = """
 A solid cylinder (radius 7 cm, height 10 cm) has a cone (slant height 25 cm) on
 top. Find its total outside surface area. (π = 22/7)
 
@@ -1391,6 +1948,16 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Cuboid and pyramid"
 body = """
+A cuboid 7 cm by 7 cm by 12 cm has a square pyramid of height 12 cm on its 7 cm by 7 cm top face. What is the total volume, in cm³?
+
+1. Split the solid into parts, find each volume, then add.
+2. Cuboid: 7 × 7 × 12 = 588 cm³.
+3. Pyramid: ⅓ × 7² × 12 = 196 cm³.
+4. Total = 784 cm³.
+
+Answer: 784
+"""
+regular = """
 A cuboid 7 cm by 7 cm by 12 cm has a square pyramid of height 12 cm on its 7 cm by 7 cm top face. What is the total volume, in cm³?
 
 1. Cuboid: 7 × 7 × 12 = 588 cm³.
@@ -1407,6 +1974,16 @@ title = "Cuboid and pyramid"
 body = """
 A cuboid 10 cm by 10 cm by 12 cm has a square pyramid of height 3 cm on its 10 cm by 10 cm top face. What is the total volume, in cm³?
 
+1. Split the solid into parts, find each volume, then add.
+2. Cuboid: 10 × 10 × 12 = 1,200 cm³.
+3. Pyramid: ⅓ × 10² × 3 = 100 cm³.
+4. Total = 1,300 cm³.
+
+Answer: 1300
+"""
+regular = """
+A cuboid 10 cm by 10 cm by 12 cm has a square pyramid of height 3 cm on its 10 cm by 10 cm top face. What is the total volume, in cm³?
+
 1. Cuboid: 10 × 10 × 12 = 1,200 cm³.
 2. Pyramid: ⅓ × 10² × 3 = 100 cm³.
 3. Total = 1,300 cm³.
@@ -1419,6 +1996,16 @@ generated = true
 [[concepts.examples]]
 title = "Cone on a cylinder"
 body = """
+A cone of radius 7 cm and height 12 cm sits on a cylinder of radius 7 cm and height 12 cm. What is the total volume, in cm³? (π = 22/7)
+
+1. Split the solid into parts, find each volume, then add.
+2. Cylinder: 22/7 × 7² × 12 = 1,848 cm³.
+3. Cone: ⅓ × 22/7 × 7² × 12 = 616 cm³.
+4. Total = 2,464 cm³.
+
+Answer: 2464
+"""
+regular = """
 A cone of radius 7 cm and height 12 cm sits on a cylinder of radius 7 cm and height 12 cm. What is the total volume, in cm³? (π = 22/7)
 
 1. Cylinder: 22/7 × 7² × 12 = 1,848 cm³.
@@ -1435,6 +2022,16 @@ title = "Cone on a cylinder"
 body = """
 A cone of radius 14 cm and height 9 cm sits on a cylinder of radius 14 cm and height 20 cm. What is the total volume, in cm³? (π = 22/7)
 
+1. Split the solid into parts, find each volume, then add.
+2. Cylinder: 22/7 × 14² × 20 = 12,320 cm³.
+3. Cone: ⅓ × 22/7 × 14² × 9 = 1,848 cm³.
+4. Total = 14,168 cm³.
+
+Answer: 14168
+"""
+regular = """
+A cone of radius 14 cm and height 9 cm sits on a cylinder of radius 14 cm and height 20 cm. What is the total volume, in cm³? (π = 22/7)
+
 1. Cylinder: 22/7 × 14² × 20 = 12,320 cm³.
 2. Cone: ⅓ × 22/7 × 14² × 9 = 1,848 cm³.
 3. Total = 14,168 cm³.
@@ -1447,6 +2044,16 @@ generated = true
 [[concepts.examples]]
 title = "Solid with a hole"
 body = """
+A cylindrical hole of radius 1.75 cm is drilled right through a 7 cm cube, from one face to the opposite face. What volume of the cube remains, in cm³? (π = 22/7) Give your answer correct to 2 decimal places.
+
+1. Find the volume of the whole solid, then take away the hole.
+2. Cube: 7³ = 343 cm³.
+3. Hole: 22/7 × 1.75² × 7 = 67.375 cm³.
+4. Remaining = 343 - 67.375 = 275.625 ≈ 275.63 cm³.
+
+Answer: 275.63
+"""
+regular = """
 A cylindrical hole of radius 1.75 cm is drilled right through a 7 cm cube, from one face to the opposite face. What volume of the cube remains, in cm³? (π = 22/7) Give your answer correct to 2 decimal places.
 
 1. Cube: 7³ = 343 cm³.
@@ -1463,6 +2070,16 @@ title = "Solid with a hole"
 body = """
 A cylindrical hole of radius 7 cm is drilled right through a 16 cm cube, from one face to the opposite face. What volume of the cube remains, in cm³? (π = 22/7)
 
+1. Find the volume of the whole solid, then take away the hole.
+2. Cube: 16³ = 4,096 cm³.
+3. Hole: 22/7 × 7² × 16 = 2,464 cm³.
+4. Remaining = 4,096 - 2,464 = 1,632 cm³.
+
+Answer: 1632
+"""
+regular = """
+A cylindrical hole of radius 7 cm is drilled right through a 16 cm cube, from one face to the opposite face. What volume of the cube remains, in cm³? (π = 22/7)
+
 1. Cube: 16³ = 4,096 cm³.
 2. Hole: 22/7 × 7² × 16 = 2,464 cm³.
 3. Remaining = 4,096 - 2,464 = 1,632 cm³.
@@ -1477,6 +2094,16 @@ title = "Surface area of a compound solid"
 body = """
 A solid is a cone of radius 7 cm and vertical height 24 cm on top of a cylinder of radius 7 cm and height 18 cm. What is its total outside surface area, in cm²? (π = 22/7)
 
+1. Count only the outside surfaces. The face where the two solids join is hidden.
+2. Slant height of the cone = √(7² + 24²) = 25 cm.
+3. Cone: πrl = 22/7 × 7 × 25 = 550 cm². Cylinder side: 2πrh = 792 cm².
+4. Base: πr² = 154 cm². The joined faces are hidden, so total = 1,496 cm².
+
+Answer: 1496
+"""
+regular = """
+A solid is a cone of radius 7 cm and vertical height 24 cm on top of a cylinder of radius 7 cm and height 18 cm. What is its total outside surface area, in cm²? (π = 22/7)
+
 1. Slant height of the cone = √(7² + 24²) = 25 cm.
 2. Cone: πrl = 22/7 × 7 × 25 = 550 cm². Cylinder side: 2πrh = 792 cm².
 3. Base: πr² = 154 cm². The joined faces are hidden, so total = 1,496 cm².
@@ -1489,6 +2116,16 @@ generated = true
 [[concepts.examples]]
 title = "Surface area of a compound solid"
 body = """
+A solid is a cone of radius 21 cm and vertical height 20 cm on top of a cylinder of radius 21 cm and height 5 cm. What is its total outside surface area, in cm²? (π = 22/7)
+
+1. Count only the outside surfaces. The face where the two solids join is hidden.
+2. Slant height of the cone = √(21² + 20²) = 29 cm.
+3. Cone: πrl = 22/7 × 21 × 29 = 1,914 cm². Cylinder side: 2πrh = 660 cm².
+4. Base: πr² = 1,386 cm². The joined faces are hidden, so total = 3,960 cm².
+
+Answer: 3960
+"""
+regular = """
 A solid is a cone of radius 21 cm and vertical height 20 cm on top of a cylinder of radius 21 cm and height 5 cm. What is its total outside surface area, in cm²? (π = 22/7)
 
 1. Slant height of the cone = √(21² + 20²) = 29 cm.

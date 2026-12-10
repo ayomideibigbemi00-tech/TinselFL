@@ -5,9 +5,10 @@ from __future__ import annotations
 
 import math
 import random
+import re
 from fractions import Fraction
 
-from ..qlib import Problem, build, commas, dstr, frac, linear
+from ..qlib import Problem, build, commas, dstr, frac, linear, simple
 
 DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 SUP = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
@@ -80,6 +81,10 @@ def bases_fractions(rng: random.Random, level: float) -> Problem:
             f"Change {text} (base {base}) to base ten.",
             dstr(value),
             [
+                simple(
+                    f"In base {base}, the places after the point are worth 1/{base}, "
+                    f"1/{base * base}, and so on. Multiply each digit by its place value, then add."
+                ),
                 f"The whole part {_to_base(whole, base)} (base {base}) = {whole}.",
                 (f"The fraction part = {' + '.join(parts)} = {dstr(value - whole)}."),
                 f"Total = {dstr(value)}.",
@@ -105,6 +110,11 @@ def bases_fractions(rng: random.Random, level: float) -> Problem:
         "for example 101.01.",
         binary,
         [
+            simple(
+                "Do the whole part and the fraction part separately. For the fraction part, "
+                "multiply by 2 again and again: the whole number in front of the point is the "
+                "next digit, and you carry on with what is after the point."
+            ),
             f"Whole part: {whole} = {_to_base(whole, 2)} (base two).",
             "Fraction part: multiply by 2 again and again, " + "; ".join(steps) + ".",
             f"So {dstr(value)} = {binary} (base two).",
@@ -137,6 +147,11 @@ def unknown_base(rng: random.Random, level: float) -> Problem:
             f"Find the base b if {text} (base b) = {value} (base ten).",
             base,
             [
+                simple(
+                    "We do not know the base, so call it b. In base b the places are worth b², b "
+                    "and 1. Write the number using these, then solve. A base must be a whole number "
+                    "bigger than every digit."
+                ),
                 f"{text} (base b) = {poly}.",
                 (
                     f"Set it equal to {value} and solve for a whole number b bigger than "
@@ -164,6 +179,10 @@ def unknown_base(rng: random.Random, level: float) -> Problem:
             f"Find the base b if {x} (base b) + {y} (base b) = {z} (base b).",
             base,
             [
+                simple(
+                    "A base must be bigger than every digit used. Try each possible base and change "
+                    "every number to base ten to see if the sum works."
+                ),
                 "Try bases bigger than the largest digit used.",
                 (
                     f"In base {base}: {x} = {a}, {y} = {b} and {z} = {a + b}; {a} + {b} = "
@@ -185,6 +204,10 @@ def unknown_base(rng: random.Random, level: float) -> Problem:
         f"In base b, {a} × {c} = {product}. What is b?",
         base,
         [
+            simple(
+                "The product is the same number whatever base you write it in. Work it out in "
+                "base ten, then write the base b answer using place values b and 1."
+            ),
             f"In base ten, {a} × {c} = {a * c}.",
             (
                 f"{product} (base b) = {product[0]}b + {product[1]}, so {product[0]}b + "
@@ -209,7 +232,14 @@ def modular_arithmetic(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"What is {a} mod {m}?",
             a % m,
-            [f"{a} = {m} × {a // m} + {a % m}.", f"The remainder is {a % m}."],
+            [
+                simple(
+                    f"mod {m} means the remainder after dividing by {m}. Find how many whole {m}s fit, "
+                    "then see what is left over."
+                ),
+                f"{a} = {m} × {a // m} + {a % m}.",
+                f"The remainder is {a % m}.",
+            ],
             title="Remainders",
         )
 
@@ -221,6 +251,10 @@ def modular_arithmetic(rng: random.Random, level: float) -> Problem:
             f"Find ({a} {op} {b}) mod {m}.",
             value % m,
             [
+                simple(
+                    f"Work out the calculation as usual, then divide by {m} and keep only the "
+                    "remainder."
+                ),
                 f"{a} {op} {b} = {value}.",
                 f"{value} = {m} × {value // m} + {value % m}, so the answer is {value % m}.",
             ],
@@ -238,7 +272,19 @@ def modular_arithmetic(rng: random.Random, level: float) -> Problem:
             f"Find ({a} - {b}) mod {m}.",
             value,
             [
+                simple(
+                    f"In mod {m} the answer must be between 0 and {m - 1}. If the answer is "
+                    f"negative, add {m} until it is in that range."
+                ),
                 f"{a} - {b} = {a - b}.",
+                simple(
+                    f"Keep adding {m}: {a - b}"
+                    + "".join(
+                        f" → {a - b + m * t}"
+                        for t in range(1, (value - (a - b)) // m + 1)
+                    )
+                    + "."
+                ),
                 f"Add {m} until the result is between 0 and {m - 1}: {value}.",
             ],
             title="Subtracting mod m",
@@ -253,6 +299,10 @@ def modular_arithmetic(rng: random.Random, level: float) -> Problem:
             f"Solve {a}x + {b} ≡ {c} (mod {m}), where x is a whole number from 0 to {m - 1}.",
             x,
             [
+                simple(
+                    f"In mod {m}, x can only be 0, 1, 2, ..., {m - 1}. So you can test every "
+                    "value until one works."
+                ),
                 f"Try each value of x from 0 to {m - 1}.",
                 f"x = {x}: {a} × {x} + {b} = {a * x + b}, and {a * x + b} mod {m} = {c}. ✓",
             ],
@@ -271,6 +321,10 @@ def modular_arithmetic(rng: random.Random, level: float) -> Problem:
         f"Find {_pow(a, p)} mod {m}.",
         value,
         [
+            simple(
+                "Big powers are too large to work out directly. But remainders repeat in a "
+                "cycle, so you only need to find the pattern."
+            ),
             (
                 f"Work out the powers of {a} mod {m} one at a time and look for a repeating "
                 "pattern."
@@ -294,7 +348,17 @@ def modular_applications(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"Today is {start}. What day of the week will it be in {n} days?",
             end,
-            [f"{n} mod 7 = {n % 7}.", f"{n % 7} days after {start} is {end}."],
+            [
+                simple(
+                    "Days of the week repeat every 7 days. Each full week brings you back to the "
+                    "same day, so only the remainder after dividing by 7 matters."
+                ),
+                f"{n} mod 7 = {n % 7}.",
+                simple(
+                    f"Check: {n} = 7 × {n // 7} + {n % 7}. The {n // 7} full weeks bring you back to {start}."
+                ),
+                f"{n % 7} days after {start} is {end}.",
+            ],
             distractors=rng.sample([d for d in DAYS if d != end], 3),
             title="Days of the week",
         )
@@ -307,6 +371,10 @@ def modular_applications(rng: random.Random, level: float) -> Problem:
             f"{hours} hours?",
             later,
             [
+                simple(
+                    "A 12-hour clock repeats every 12 hours, so only the remainder after dividing by "
+                    "12 matters."
+                ),
                 f"{hours} mod 12 = {hours % 12}.",
                 f"{now} + {hours % 12} = {now + hours % 12}"
                 + (
@@ -325,7 +393,13 @@ def modular_applications(rng: random.Random, level: float) -> Problem:
             f"It is {now:02d}:00 on a 24-hour clock. What hour will it be {hours} hours "
             "later? Give the hour as a number from 0 to 23.",
             later,
-            [f"({now} + {hours}) mod 24 = {now + hours} mod 24 = {later}."],
+            [
+                simple(
+                    "A 24-hour clock repeats every 24 hours. Add the hours, then keep the remainder "
+                    "after dividing by 24."
+                ),
+                f"({now} + {hours}) mod 24 = {now + hours} mod 24 = {later}.",
+            ],
             title="The 24-hour clock",
         )
 
@@ -338,6 +412,10 @@ def modular_applications(rng: random.Random, level: float) -> Problem:
         f"order, starting with A on day 1. Who is on duty on day {day}?",
         who,
         [
+            simple(
+                f"Day 1 is guard A. Counting from 0 makes the cycle easier, so work with day "
+                f"number - 1, then take the remainder after dividing by {people}."
+            ),
             f"The pattern repeats every {people} days.",
             (
                 f"({day} - 1) mod {people} = {(day - 1) % people}, so it is guard number "
@@ -363,6 +441,12 @@ def laws_of_indices(rng: random.Random, level: float) -> Problem:
             f"Evaluate {_pow(a, m)} ÷ {_pow(a, n)}. Give a number.",
             a ** (m - n),
             [
+                simple(
+                    f"When you divide powers of the same base, take away the indices. Why? "
+                    f"{_pow(a, m)} is {m} copies of {a} multiplied together, and dividing by "
+                    f"{_pow(a, n)} "
+                    f"cancels {n} of those copies."
+                ),
                 f"Subtract the powers: {_pow(a, m)} ÷ {_pow(a, n)} = {_pow(a, m - n)}.",
                 f"= {commas(a ** (m - n))}.",
             ],
@@ -377,6 +461,10 @@ def laws_of_indices(rng: random.Random, level: float) -> Problem:
             f"Evaluate {a}{str(-n).translate(SUP)}. Give a fraction, for example 1/8.",
             frac(value),
             [
+                simple(
+                    "A negative index does not make the number negative. It means 'one over': "
+                    "flip it into a fraction and make the index positive."
+                ),
                 f"A negative power means 1 over the positive power: 1/{_pow(a, n)}.",
                 f"= {frac(value)}.",
             ],
@@ -392,6 +480,10 @@ def laws_of_indices(rng: random.Random, level: float) -> Problem:
             f"Evaluate {number}^({power}/{root}).",
             value,
             [
+                simple(
+                    "In a fraction index, the bottom number is a root and the top number is a "
+                    "power. Take the root first, so the numbers stay small."
+                ),
                 f"The {root}th root of {number} is {base}."
                 if root > 3
                 else f"The {'square' if root == 2 else 'cube'} root of {number} is {base}.",
@@ -410,6 +502,10 @@ def laws_of_indices(rng: random.Random, level: float) -> Problem:
             "terms, for example 3/4.",
             frac(value),
             [
+                simple(
+                    "Do each part on its own: a power of 1/2 is a square root, and a negative index "
+                    "means 1 over the positive power. Then multiply."
+                ),
                 f"{a}^(1/2) = √{a} = {math.isqrt(a)}.",
                 f"{b}{str(-n).translate(SUP)} = 1/{b**n}.",
                 f"{math.isqrt(a)} × 1/{b**n} = {frac(value)}.",
@@ -435,6 +531,10 @@ def laws_of_indices(rng: random.Random, level: float) -> Problem:
         f"{letter}{str(c).translate(SUP)}.",
         f"{letter}{str(result).translate(SUP)}",
         [
+            simple(
+                "Power of a power: multiply the indices. Dividing powers of the same letter: "
+                "take away the indices."
+            ),
             f"Power of a power: multiply, {a} × {b} = {a * b}.",
             f"Divide: subtract, {a * b} - {c} = {result}.",
         ],
@@ -456,7 +556,13 @@ def indicial_equations(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"Solve {a}ˣ = {commas(a**x)}. Give the value of x.",
             x,
-            [f"{commas(a**x)} = {_pow(a, x)}.", f"So x = {x}."],
+            [
+                simple(
+                    f"Write the number as a power of {a}. Then the indices must be equal."
+                ),
+                f"{commas(a**x)} = {_pow(a, x)}.",
+                f"So x = {x}.",
+            ],
             title="Same base",
         )
 
@@ -468,6 +574,10 @@ def indicial_equations(rng: random.Random, level: float) -> Problem:
             f"Solve {a}^(x + {k}) = {commas(a**total)}. Give the value of x.",
             x,
             [
+                simple(
+                    f"Write the right side as a power of {a}. If two powers of the same base are "
+                    "equal, their indices are equal."
+                ),
                 f"{commas(a**total)} = {_pow(a, total)}.",
                 f"x + {k} = {total}, so x = {x}.",
             ],
@@ -484,6 +594,10 @@ def indicial_equations(rng: random.Random, level: float) -> Problem:
             "example 2/3.",
             frac(value),
             [
+                simple(
+                    f"{left} and {right} are both powers of {prime}. Write both sides as powers of "
+                    f"{prime}, then make the indices equal."
+                ),
                 f"Write both sides as powers of {prime}: ({_pow(prime, p)})ˣ = {_pow(prime, q)}.",
                 f"{p}x = {q}, so x = {frac(value)}.",
             ],
@@ -505,6 +619,9 @@ def indicial_equations(rng: random.Random, level: float) -> Problem:
             f"Solve 10^({linear([(k, 'x'), (c, '')])}) = {rhs}. Give the value of x.",
             x,
             [
+                simple(
+                    "Write the right side as a power of 10. Then the two indices must be equal."
+                ),
                 f"{rhs} = 10{str(target).translate(SUP)}.",
                 f"{linear([(k, 'x'), (c, '')])} = {target}, so x = {x}.",
             ],
@@ -518,6 +635,10 @@ def indicial_equations(rng: random.Random, level: float) -> Problem:
         f"Solve {a}ˣ + {a}^(x + 1) = {total}. Give the value of x.",
         x,
         [
+            simple(
+                f"{a}^(x + 1) is {a}ˣ multiplied by one more {a}. So both terms contain {a}ˣ, "
+                "and you can take it out as a common factor."
+            ),
             f"{a}^(x + 1) = {a} × {a}ˣ, so {a}ˣ(1 + {a}) = {total}.",
             f"{a}ˣ = {total} ÷ {a + 1} = {a**x} = {_pow(a, x)}, so x = {x}.",
         ],
@@ -539,6 +660,9 @@ def logarithms(rng: random.Random, level: float) -> Problem:
             f"Find log{str(a).translate(SUB)} {commas(a**n)}.",
             n,
             [
+                simple(
+                    f"A logarithm is a power. Ask: {a} to what power gives {commas(a**n)}?"
+                ),
                 f"{commas(a**n)} = {_pow(a, n)}.",
                 f"So log{str(a).translate(SUB)} {commas(a**n)} = {n}.",
             ],
@@ -551,7 +675,14 @@ def logarithms(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"Find log₁₀ {number}.",
             -n,
-            [f"{number} = 10{str(-n).translate(SUP)}.", f"So the log is {-n}."],
+            [
+                simple(
+                    "Ask: 10 to what power gives this number? A number less than 1 needs a "
+                    "negative power: 10⁻¹ = 0.1, 10⁻² = 0.01, and so on."
+                ),
+                f"{number} = 10{str(-n).translate(SUP)}.",
+                f"So the log is {-n}.",
+            ],
             title="Logs of decimals",
         )
 
@@ -561,6 +692,9 @@ def logarithms(rng: random.Random, level: float) -> Problem:
             f"Find x if logₓ {x**n} = {n}.",
             x,
             [
+                simple(
+                    "Change the logarithm into index form: logₐ N = k means aᵏ = N."
+                ),
                 f"logₓ {x**n} = {n} means x{str(n).translate(SUP)} = {x**n}.",
                 f"x = {x}.",
             ],
@@ -577,6 +711,10 @@ def logarithms(rng: random.Random, level: float) -> Problem:
             f"Find log{str(base).translate(SUB)} {number}.",
             frac(value),
             [
+                simple(
+                    f"{base} is not a whole-number power of {number} or the other way round, but both "
+                    f"are powers of {prime}. Call the answer y and write both as powers of {prime}."
+                ),
                 f"Let log{str(base).translate(SUB)} {number} = y, so {base}ʸ = {number}.",
                 f"({_pow(prime, p)})ʸ = {_pow(prime, q)}, so {p}y = {q} and y = {frac(value)}.",
             ],
@@ -591,7 +729,14 @@ def logarithms(rng: random.Random, level: float) -> Problem:
     return Problem(
         f"Solve log{str(a).translate(SUB)} (x - {k}) = {n}.",
         x + k,
-        [f"x - {k} = {_pow(a, n)} = {x}.", f"x = {x + k}."],
+        [
+            simple(
+                f"Change to index form: log{str(a).translate(SUB)} (x - {k}) = {n} means "
+                f"{_pow(a, n)} = x - {k}."
+            ),
+            f"x - {k} = {_pow(a, n)} = {x}.",
+            f"x = {x + k}.",
+        ],
         title="A log equation",
     )
 
@@ -628,6 +773,10 @@ def laws_of_logarithms(rng: random.Random, level: float) -> Problem:
             f"Simplify {expr}.",
             n,
             [
+                simple(
+                    "Product law: log M + log N = log (M × N). Quotient law: log M - log N = "
+                    "log (M ÷ N). Combine everything into one log, then ask 'what power?'."
+                ),
                 "Adding logs multiplies the numbers; subtracting divides them.",
                 f"The numbers combine to {base**n} = {_pow(base, n)}, so the answer is {n}.",
             ],
@@ -654,6 +803,10 @@ def laws_of_logarithms(rng: random.Random, level: float) -> Problem:
             f"Given {given}, find log {number}.",
             f"{float(total):.4f}",
             [
+                simple(
+                    "Break the number into factors whose logs you know. Multiplying numbers means "
+                    "adding their logs. Remember log 10 = 1."
+                ),
                 f"{number} = {' × '.join(map(str, factors))}.",
                 (
                     f"log {number} = {' + '.join('1' if f == 10 else f'{float(LOG[f]):.4f}' for f in factors)} "
@@ -670,6 +823,10 @@ def laws_of_logarithms(rng: random.Random, level: float) -> Problem:
         f"Simplify 2 log {a} + log {b} - log 10.",
         target,
         [
+            simple(
+                "Power law: a number in front of a log becomes a power inside it. Then combine: "
+                "adding logs multiplies, taking away logs divides."
+            ),
             f"2 log {a} = log {a * a}.",
             (
                 f"log {a * a} + log {b} - log 10 = log ({a * a} × {b} ÷ 10) = log "
@@ -692,6 +849,11 @@ def log_calculations(rng: random.Random, level: float) -> Problem:
             f"What is the characteristic of log {commas(number)}?",
             digits - 1,
             [
+                simple(
+                    "The characteristic is the whole-number part of a log. For a number of 1 or "
+                    "more, it is one less than the number of digits before the point, because "
+                    "10 has 2 digits and log 10 = 1."
+                ),
                 f"{commas(number)} has {digits} digit{'s' if digits > 1 else ''} before the point.",
                 f"Characteristic = {digits} - 1 = {digits - 1}.",
             ],
@@ -721,6 +883,11 @@ def log_calculations(rng: random.Random, level: float) -> Problem:
             f"log {key} = {m}. What is log {_big(number)}?",
             f"{shift}{m[1:]}",
             [
+                simple(
+                    "Write the number as (a number from 1 to 10) × a power of 10. The power is the "
+                    "characteristic, and the log from the table is the mantissa (the decimal part). "
+                    "Add them."
+                ),
                 f"{_big(number)} = {key} × 10{str(shift).translate(SUP)}.",
                 f"log {_big(number)} = {shift} + {m} = {shift}{m[1:]}.",
             ],
@@ -733,6 +900,10 @@ def log_calculations(rng: random.Random, level: float) -> Problem:
             "What is the number? Give it without commas.",
             dstr(number),
             [
+                simple(
+                    "The antilog undoes a log. The decimal part (mantissa) gives the digits, and the "
+                    "characteristic tells you how far to move the point."
+                ),
                 f"The characteristic {shift} means multiply by 10{str(shift).translate(SUP)}.",
                 f"{key} × {commas(10**shift)} = {_big(number)}.",
             ],
@@ -749,6 +920,10 @@ def log_calculations(rng: random.Random, level: float) -> Problem:
             f"(log {key} = {m}.)",
             dstr(number),
             [
+                simple(
+                    "A bar over the characteristic means it is negative. A negative characteristic "
+                    "means the number is less than 1, so divide by a power of 10."
+                ),
                 f"The characteristic -{neg} means divide by 10{str(neg).translate(SUP)}.",
                 f"{key} ÷ {10**neg} = {dstr(number)}.",
             ],
@@ -764,6 +939,9 @@ def log_calculations(rng: random.Random, level: float) -> Problem:
         f"log ({a} × {b}). Give 4 decimal places.",
         f"{float(total):.4f}",
         [
+            simple(
+                "Multiplying two numbers means adding their logs (the product law)."
+            ),
             f"log ({a} × {b}) = log {a} + log {b}.",
             f"= {mantissas[a]} + {mantissas[b]} = {float(total):.4f}.",
             f"(This is log {dstr(product)}.)",
@@ -881,6 +1059,64 @@ ADVANCED = [
 ]
 
 
+ADVANCED_STEPS = {
+    ("v² = u² + 2as", "u"): "Take away 2as from both sides: v² - 2as = u². Then "
+    "square-root both sides: √(v² - 2as) = u.",
+    ("v² = u² + 2as", "s"): "Take away u² from both sides: v² - u² = 2as. Then divide "
+    "both sides by 2a: (v² - u²)/(2a) = s.",
+    ("T = 2π√(l/g)", "l"): "Divide both sides by 2π: T/(2π) = √(l/g). Square both "
+    "sides: T²/(4π²) = l/g. Then multiply both sides by g: gT²/(4π²) = l.",
+    ("T = 2π√(l/g)", "g"): "Divide both sides by 2π and square: T²/(4π²) = l/g. Flip "
+    "both sides: 4π²/T² = g/l. Then multiply both sides by l: 4π²l/T² = g.",
+    ("y = (2x + 1)/(x - 3)", "x"): "Multiply both sides by (x - 3): y(x - 3) = 2x + 1. "
+    "Expand: xy - 3y = 2x + 1. Collect the x terms: xy - 2x = 3y + 1. Factorise: "
+    "x(y - 2) = 3y + 1. Divide by (y - 2).",
+    ("y = (x + 2)/(x - 1)", "x"): "Multiply both sides by (x - 1): y(x - 1) = x + 2. "
+    "Expand: xy - y = x + 2. Collect the x terms: xy - x = y + 2. Factorise: "
+    "x(y - 1) = y + 2. Divide by (y - 1).",
+    ("a = (b - c)/(b + c)", "b"): "Multiply both sides by (b + c): a(b + c) = b - c. "
+    "Expand: ab + ac = b - c. Collect the b terms on one side: ac + c = b - ab. "
+    "Factorise: c(1 + a) = b(1 - a). Divide by (1 - a).",
+    ("1/f = 1/u + 1/v", "v"): "Take away 1/u from both sides: 1/f - 1/u = 1/v. "
+    "Combine the fractions: (u - f)/(uf) = 1/v. Then flip both sides.",
+    ("1/f = 1/u + 1/v", "u"): "Take away 1/v from both sides: 1/f - 1/v = 1/u. "
+    "Combine the fractions: (v - f)/(vf) = 1/u. Then flip both sides.",
+    ("A = P(1 + r/100)", "r"): "Divide both sides by P: A/P = 1 + r/100. Take away 1: "
+    "(A - P)/P = r/100. Then multiply both sides by 100.",
+    ("S = n(a + l)/2", "l"): "Multiply both sides by 2: 2S = n(a + l). Divide by n: "
+    "2S/n = a + l. Then take away a.",
+    ("V = ⅓πr²h", "r"): "Multiply both sides by 3: 3V = πr²h. Divide by πh: "
+    "3V/(πh) = r². Then square-root both sides.",
+    ("E = ½mv²", "v"): "Multiply both sides by 2: 2E = mv². Divide by m: 2E/m = v². "
+    "Then square-root both sides.",
+    ("x = √((y + a)/b)", "y"): "Square both sides: x² = (y + a)/b. Multiply by b: "
+    "bx² = y + a. Then take away a.",
+    ("P = k(m - n)/m", "m"): "Multiply both sides by m: Pm = k(m - n). Expand: "
+    "Pm = km - kn. Collect the m terms on one side: kn = km - Pm. Factorise: "
+    "kn = m(k - P). Divide by (k - P).",
+    ("a = b + cd²", "d"): "Take away b: a - b = cd². Divide by c: (a - b)/c = d². "
+    "Then square-root both sides.",
+    ("A = πr(r + 2h)", "h"): "Expand: A = πr² + 2πrh. Take away πr²: "
+    "A - πr² = 2πrh. Then divide both sides by 2πr.",
+    ("3x - y = xy + 2", "x"): "Collect the x terms on the left: 3x - xy = y + 2. "
+    "Factorise: x(3 - y) = y + 2. Divide by (3 - y).",
+}
+
+
+def _advanced_steps(formula: str, letter: str) -> str:
+    if (formula, letter) in ADVANCED_STEPS:
+        return ADVANCED_STEPS[(formula, letter)]
+
+    a, b, c = re.match(r"y = \((\d*)x \+ (\d+)\)/\(x - (\d+)\)", formula).groups()
+    ax = f"{a}x" if a else "x"
+    cy = f"{c}y" if c != "1" else "y"
+    return (
+        f"Multiply both sides by (x - {c}): y(x - {c}) = {ax} + {b}. Expand: "
+        f"xy - {cy} = {ax} + {b}. Collect the x terms: xy - {ax} = {cy} + {b}. "
+        f"Factorise: x(y - {a or 1}) = {cy} + {b}. Divide by (y - {a or 1})."
+    )
+
+
 def _fraction_formula(rng: random.Random) -> tuple[str, str, str, list[str]]:
     """y = (ax + b)/(x - c), made with x as the subject: x = (cy + b)/(y - a)."""
 
@@ -916,6 +1152,9 @@ def change_of_subject_advanced(rng: random.Random, level: float) -> Problem:
             f"Make {letter} the subject of {formula}.",
             answer,
             [
+                simple(
+                    f"The subject is the letter on its own. Steps: {_advanced_steps(formula, letter)}"
+                ),
                 (
                     "Clear fractions and roots first (multiply out, square both sides), then "
                     f"collect the terms containing {letter} on one side."
@@ -940,7 +1179,14 @@ def change_of_subject_advanced(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"Using v² = u² + 2as, find s when v = {v}, u = {u} and a = {a}.",
             s,
-            ["s = (v² - u²)/(2a).", f"s = ({v * v} - {u * u}) ÷ {2 * a} = {s}."],
+            [
+                simple(
+                    "First rearrange to get s on its own: take away u² from both sides, then divide "
+                    "by 2a. Then put the numbers in."
+                ),
+                "s = (v² - u²)/(2a).",
+                f"s = ({v * v} - {u * u}) ÷ {2 * a} = {s}.",
+            ],
             title="Rearrange, then substitute",
         )
 
@@ -956,6 +1202,10 @@ def change_of_subject_advanced(rng: random.Random, level: float) -> Problem:
             f"Using 1/f = 1/u + 1/v, find v when f = {f} and u = {u}.",
             v,
             [
+                simple(
+                    "First rearrange to get v on its own: take away 1/u, combine the fractions, then "
+                    "flip both sides. Then put the numbers in."
+                ),
                 "v = uf/(u - f).",
                 f"v = {u} × {f} ÷ ({u} - {f}) = {u * f} ÷ {u - f} = {v}.",
             ],
@@ -968,7 +1218,14 @@ def change_of_subject_advanced(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"Using E = ½mv², find v when E = {e} and m = {m}. (v is positive.)",
             v,
-            ["v = √(2E/m).", f"v = √(2 × {e} ÷ {m}) = √{v * v} = {v}."],
+            [
+                simple(
+                    "First rearrange to get v on its own: multiply by 2, divide by m, then take the "
+                    "square root. Then put the numbers in."
+                ),
+                "v = √(2E/m).",
+                f"v = √(2 × {e} ÷ {m}) = √{v * v} = {v}.",
+            ],
             title="Rearrange, then substitute",
         )
 
@@ -983,6 +1240,10 @@ def change_of_subject_advanced(rng: random.Random, level: float) -> Problem:
         f"Using y = (2x + 1)/(x - 3), find x when y = {y}.",
         x,
         [
+            simple(
+                "First rearrange to get x on its own: multiply by (x - 3), expand, collect the x "
+                "terms, factorise, then divide by (y - 2). Then put the numbers in."
+            ),
             "x = (3y + 1)/(y - 2).",
             f"x = (3 × {_p(y)} + 1) ÷ ({_p(y)} - 2) = {3 * y + 1} ÷ {y - 2} = {x}.",
         ],
@@ -1040,6 +1301,10 @@ def quadratic_factorisation(rng: random.Random, level: float) -> Problem:
             f"Solve {_quad(1, b, c)} = 0. What are the roots?",
             _roots_text(p, q),
             [
+                simple(
+                    "If two brackets multiply to 0, one of them must be 0. So factorise, then set "
+                    "each bracket equal to 0."
+                ),
                 f"Two numbers that multiply to {c} and add to {b}: {-p} and {-q}.",
                 f"(x {'-' if p > 0 else '+'} {abs(p)})(x {'-' if q > 0 else '+'} {abs(q)}) = 0.",
                 f"x = {p} or x = {q}.",
@@ -1054,6 +1319,9 @@ def quadratic_factorisation(rng: random.Random, level: float) -> Problem:
             f"Solve {a}x² = {linear([(a * k, 'x')])}. What are the roots?",
             _roots_text(0, k),
             [
+                simple(
+                    "Make one side 0, then factorise. Both terms contain x, so x is a common factor."
+                ),
                 f"Bring everything to one side: {a}x² {'-' if k > 0 else '+'} {abs(a * k)}x = 0.",
                 f"Factorise: {a}x(x {'-' if k > 0 else '+'} {abs(k)}) = 0.",
                 f"x = 0 or x = {k}. (Never divide by x: you would lose x = 0.)",
@@ -1080,6 +1348,11 @@ def quadratic_factorisation(rng: random.Random, level: float) -> Problem:
         f"Solve {_quad(a, b, c)} = 0. What are the roots?",
         _roots_text(p, q),
         [
+            simple(
+                f"Factorise with the a × c method: a × c = {a} × {_p(c)} = {a * c}. Find two "
+                f"numbers that multiply to {a * c} and add to {b}: {m * s} and {n}. Split the "
+                "middle term and group."
+            ),
             f"Factorise: ({linear([(m, 'x'), (n, '')])})({linear([(1, 'x'), (s, '')])}) = 0.",
             f"x = {frac(p)} or x = {frac(q)}.",
         ],
@@ -1099,7 +1372,14 @@ def completing_the_square(rng: random.Random, level: float) -> Problem:
             f"What number must be added to both sides of x² {sign} {2 * h}x = {c} to "
             "complete the square?",
             h * h,
-            [f"Half of {2 * h} is {h}.", f"Add {h}² = {h * h}."],
+            [
+                simple(
+                    "x² + 2hx + h² = (x + h)², a perfect square. So the number to add is (half the "
+                    "number in front of x)²."
+                ),
+                f"Half of {2 * h} is {h}.",
+                f"Add {h}² = {h * h}.",
+            ],
             title="The number to add",
         )
 
@@ -1111,6 +1391,10 @@ def completing_the_square(rng: random.Random, level: float) -> Problem:
             f"{_quad(1, -2 * h, c)} = 0 is rewritten as (x {sign} {abs(h)})² = k. What is k?",
             k,
             [
+                simple(
+                    "Expand the bracket to see what it gives, then adjust the number term so both "
+                    "sides match."
+                ),
                 f"(x {sign} {abs(h)})² = {_quad(1, -2 * h, h * h)}.",
                 (
                     f"So {_quad(1, -2 * h, c)} = (x {sign} {abs(h)})² - {h * h} "
@@ -1128,6 +1412,10 @@ def completing_the_square(rng: random.Random, level: float) -> Problem:
             f"Solve (x {sign} {abs(h)})² = {root * root}. What are the roots?",
             _roots_text(-h + root, -h - root),
             [
+                simple(
+                    f"A number has two square roots, one positive and one negative: "
+                    f"{root}² = {root * root} and (-{root})² = {root * root}. So use ±."
+                ),
                 f"Take square roots: x {sign} {abs(h)} = ±{root}.",
                 f"x = {-h} + {root} = {-h + root} or x = {-h} - {root} = {-h - root}.",
             ],
@@ -1143,6 +1431,11 @@ def completing_the_square(rng: random.Random, level: float) -> Problem:
         f"Solve {_quad(1, 2 * h, c)} = 0 by completing the square.",
         answer,
         [
+            simple(
+                "Completing the square: move the number term to the right, add (half the x "
+                "number)² to both sides, write the left as a bracket squared, then square-root "
+                "both sides with ±."
+            ),
             f"x² {'+' if h > 0 else '-'} {abs(2 * h)}x = {-c}.",
             f"Add {h * h}: (x {'+' if h > 0 else '-'} {abs(h)})² = {-c} + {h * h} = {d}.",
             f"x {'+' if h > 0 else '-'} {abs(h)} = ±√{d}, so {answer}.",
@@ -1169,6 +1462,10 @@ def quadratic_formula(rng: random.Random, level: float) -> Problem:
             f"For {_quad(a, b, c)} = 0, what is the value of b² - 4ac?",
             disc,
             [
+                simple(
+                    "Read off a (the number in front of x²), b (in front of x) and c (on its own), "
+                    "keeping their signs. Use brackets around negative numbers."
+                ),
                 f"a = {a}, b = {b}, c = {c}.",
                 f"b² - 4ac = {b * b} - 4 × {a} × {_p(c)} = {disc}.",
             ],
@@ -1183,7 +1480,11 @@ def quadratic_formula(rng: random.Random, level: float) -> Problem:
             f"How many real roots does {_quad(a, b, c)} = 0 have?",
             count,
             [
-                f"b² - 4ac = {b * b} - {4 * a * c} = {disc}.",
+                simple(
+                    "The discriminant b² - 4ac tells you how many roots: positive means 2, zero "
+                    "means 1 (repeated), negative means none."
+                ),
+                f"b² - 4ac = {b * b} - {_p(4 * a * c)} = {disc}.",
                 {
                     2: "It is positive, so there are 2 real roots.",
                     1: "It is zero, so there is 1 (repeated) root.",
@@ -1202,6 +1503,9 @@ def quadratic_formula(rng: random.Random, level: float) -> Problem:
             f"Use the formula to solve {_quad(1, -2 * h, c)} = 0.",
             answer,
             [
+                simple(
+                    "The quadratic formula: x = (-b ± √(b² - 4ac)) / (2a). Work out b² - 4ac first."
+                ),
                 f"a = 1, b = {-2 * h}, c = {c}.",
                 f"b² - 4ac = {4 * h * h} - 4 × {_p(c)} = {4 * d} = 4 × {d}.",
                 f"x = ({2 * h} ± 2√{d}) ÷ 2 = {h} ± √{d}.",
@@ -1220,6 +1524,9 @@ def quadratic_formula(rng: random.Random, level: float) -> Problem:
         "equal roots.",
         kk,
         [
+            simple(
+                "Equal roots happen when the part under the square root in the formula is 0."
+            ),
             "Equal roots: b² - 4ac = 0.",
             f"k² = 4 × {a} × {c} = {4 * a * c}, so k = {kk}.",
         ],
@@ -1249,6 +1556,10 @@ def forming_quadratics(rng: random.Random, level: float) -> Problem:
             f"Which equation has roots {p} and {q}?",
             answer,
             [
+                simple(
+                    f"Roots {p} and {q} come from (x - {_p(p)})(x - {_p(q)}) = 0. Expanding always "
+                    "gives this pattern:"
+                ),
                 "x² - (sum of roots)x + (product of roots) = 0.",
                 f"Sum = {s}, product = {prod}: {answer}.",
             ],
@@ -1269,6 +1580,9 @@ def forming_quadratics(rng: random.Random, level: float) -> Problem:
             "or whole number.",
             frac(value),
             [
+                simple(
+                    f"Read off a = {a}, b = {b}, c = {c}. Then use the rules below."
+                ),
                 "Sum of roots = -b/a; product of roots = c/a.",
                 f"{which.capitalize()} = {frac(value)}.",
             ],
@@ -1294,6 +1608,9 @@ def forming_quadratics(rng: random.Random, level: float) -> Problem:
         f"Which equation has roots {frac(Fraction(m, n))} and {q}?",
         answer,
         [
+            simple(
+                "Each root r gives a bracket (x - r). Multiplying through clears the fraction."
+            ),
             f"(x - {_p(frac(Fraction(m, n)))})(x - {_p(q)}) = 0; multiply by {n} to clear the fraction.",
             f"({linear([(n, 'x'), (-m, '')])})({linear([(1, 'x'), (-q, '')])}) = 0, which is {answer}.",
         ],
@@ -1312,7 +1629,13 @@ def quadratic_graphs(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"Where does the graph of y = x² - {k * k} cross the x-axis?",
             answer,
-            [f"Set y = 0: x² = {k * k}.", f"x = ±{k}."],
+            [
+                simple(
+                    "The graph crosses the x-axis where y = 0. Put y = 0 and solve."
+                ),
+                f"Set y = 0: x² = {k * k}.",
+                f"x = ±{k}.",
+            ],
             distractors=[
                 f"x = {k * k} and x = -{k * k}",
                 f"x = {k} only",
@@ -1332,7 +1655,14 @@ def quadratic_graphs(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"What is the equation of the line of symmetry of y = {_quad(a, b, c)}?",
             answer,
-            ["The line of symmetry is x = -b/(2a).", f"x = -({b}) ÷ {2 * a} = {h}."],
+            [
+                simple(
+                    f"The parabola is the same on both sides of a vertical line. Read off a = {a} and "
+                    f"b = {b}."
+                ),
+                "The line of symmetry is x = -b/(2a).",
+                f"x = -({b}) ÷ {2 * a} = {h}.",
+            ],
             distractors=[f"x = {-h}", f"y = {h}", f"x = {b}"],
             title="Line of symmetry",
         )
@@ -1345,6 +1675,10 @@ def quadratic_graphs(rng: random.Random, level: float) -> Problem:
             f"What is the minimum value of y = {_quad(a, b, c)}?",
             k,
             [
+                simple(
+                    "The lowest point is on the line of symmetry, x = -b/(2a). Find that x, then put "
+                    "it into the equation to get y."
+                ),
                 f"The minimum is at x = -b/(2a) = {h}.",
                 (
                     f"y = {a if a > 1 else ''}({h})²"
@@ -1363,6 +1697,10 @@ def quadratic_graphs(rng: random.Random, level: float) -> Problem:
         f"Does the graph of y = {_quad(a, b, c)} have a maximum or a minimum point?",
         answer,
         [
+            simple(
+                "Look at the number in front of x². Positive: U-shape with a lowest point. "
+                "Negative: upside-down U with a highest point."
+            ),
             f"The coefficient of x² is {a}.",
             "Negative: the curve opens downwards, so it has a maximum."
             if a < 0
@@ -1384,7 +1722,13 @@ def quadratic_applications(rng: random.Random, level: float) -> Problem:
             f"A square's side is increased by {k} cm, and its area becomes {area} cm². "
             "What was the original side, in cm?",
             s,
-            [f"(s + {k})² = {area}, so s + {k} = {s + k}.", f"s = {s} cm."],
+            [
+                simple(
+                    f"Let the original side be s. The new side is s + {k}, and area = side × side."
+                ),
+                f"(s + {k})² = {area}, so s + {k} = {s + k}.",
+                f"s = {s} cm.",
+            ],
             shown=f"{s} cm",
             title="A growing square",
         )
@@ -1397,6 +1741,10 @@ def quadratic_applications(rng: random.Random, level: float) -> Problem:
             "is its width, in m?",
             w,
             [
+                simple(
+                    f"Let the width be w. The length is w + {d}, and area = length × width. A width "
+                    "cannot be negative."
+                ),
                 f"w(w + {d}) = {area}, so w² + {d}w - {area} = 0.",
                 f"(w - {w})(w + {w + d}) = 0, and the width must be positive: w = {w}.",
             ],
@@ -1410,6 +1758,10 @@ def quadratic_applications(rng: random.Random, level: float) -> Problem:
             f"The sum of a positive number and its square is {n + n * n}. What is the number?",
             n,
             [
+                simple(
+                    "Let the number be n. Its square is n². Write the sum as an equation and make one "
+                    "side 0."
+                ),
                 f"n² + n - {n + n * n} = 0.",
                 f"(n - {n})(n + {n + 1}) = 0, and n is positive, so n = {n}.",
             ],
@@ -1424,6 +1776,10 @@ def quadratic_applications(rng: random.Random, level: float) -> Problem:
             "seconds does it land (h = 0, t > 0)?",
             dstr(t),
             [
+                simple(
+                    "The ball is on the ground when h = 0. Both terms contain t, so take out 5t as a "
+                    "common factor. t = 0 is when it was thrown."
+                ),
                 f"5t({dstr(t)} - t) = 0 → t = 0 or t = {dstr(t)}.",
                 f"It lands after {dstr(t)} s.",
             ],
@@ -1442,6 +1798,10 @@ def quadratic_applications(rng: random.Random, level: float) -> Problem:
         "What is the larger number?",
         big,
         [
+            simple(
+                f"If the smaller number is n, the larger is n + {big - small}. Multiply them, make "
+                "one side 0 and solve. The numbers are positive."
+            ),
             f"Let the smaller be n: n(n + {big - small}) = {big * small}.",
             f"{_quad(1, big - small, -big * small, 'n')} = 0 → (n - {small})(n + {big}) = 0.",
             f"n = {small}, so the larger is {big}.",

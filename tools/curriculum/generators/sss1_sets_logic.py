@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import random
 
-from ..qlib import Problem, build
+from ..qlib import Problem, build, simple
 
 TF = ["True", "False"]
 
@@ -80,6 +80,9 @@ def set_notation(rng: random.Random, level: float) -> Problem:
             f"A = {text}. What is n(A)?",
             len(members),
             [
+                simple(
+                    "Read the rule after the colon. It tells you which numbers belong. List them, then count them."
+                ),
                 f"List the members: A = {_set(members)}.",
                 f"Count them: n(A) = {len(members)}.",
             ],
@@ -93,6 +96,9 @@ def set_notation(rng: random.Random, level: float) -> Problem:
         count = 2**size - (1 if proper else 0)
         word = "proper subsets" if proper else "subsets"
         steps = [
+            simple(
+                "For each member you choose 'in' or 'out' of the subset: 2 choices each time. So n members give 2 × 2 × ... = 2ⁿ subsets, including ∅ and the set itself. A proper subset is any subset except the set itself."
+            ),
             f"The set has {size} elements, so it has 2{str(size).translate(_SUP)} = {2**size} subsets.",
         ]
         if proper:
@@ -122,6 +128,9 @@ def set_notation(rng: random.Random, level: float) -> Problem:
             f"F = {{x : x is a factor of {n}}}. {_set(chosen)} ⊆ F.",
             None,
             [
+                simple(
+                    "A ⊆ F means every member of A is also in F. List F, then check each member."
+                ),
                 f"F = {_set(factors)}.",
                 (
                     f"Every member of {_set(chosen)} is in F, so it is a subset."
@@ -163,7 +172,13 @@ def set_notation(rng: random.Random, level: float) -> Problem:
     return Problem(
         f"P = {p_text} and Q = {q_text}. How are P and Q related?",
         answer,
-        [f"n(P) = {len(first)}, n(Q) = {len(second)}.", reason],
+        [
+            simple(
+                "Equal sets have exactly the same members. Equivalent sets have the same number of members. Count first, then compare the members."
+            ),
+            f"n(P) = {len(first)}, n(Q) = {len(second)}.",
+            reason,
+        ],
         distractors=[
             "Equal",
             "Equivalent but not equal",
@@ -192,6 +207,9 @@ def set_operations(rng: random.Random, level: float) -> Problem:
                 f"n(A) = {a}, n(B) = {b} and n(A ∩ B) = {both}. What is n(A ∪ B)?",
                 a + b - both,
                 [
+                    simple(
+                        "Adding n(A) and n(B) counts the members in both sets twice. Take the overlap away once."
+                    ),
                     "n(A ∪ B) = n(A) + n(B) - n(A ∩ B).",
                     f"= {a} + {b} - {both} = {a + b - both}.",
                 ],
@@ -201,6 +219,9 @@ def set_operations(rng: random.Random, level: float) -> Problem:
             f"n(A) = {a}, n(B) = {b} and n(A ∪ B) = {a + b - both}. What is n(A ∩ B)?",
             both,
             [
+                simple(
+                    "Use n(A ∪ B) = n(A) + n(B) - n(A ∩ B), and rearrange it to find the overlap."
+                ),
                 "n(A ∩ B) = n(A) + n(B) - n(A ∪ B).",
                 f"= {a} + {b} - {a + b - both} = {both}.",
             ],
@@ -241,6 +262,9 @@ def set_operations(rng: random.Random, level: float) -> Problem:
             f"{head} What is n(A ∪ B)?",
             len(union),
             [
+                simple(
+                    "∪ (union) means everything in A or B or both. Write each member only once."
+                ),
                 f"A ∪ B = {_set(union)} (each member listed once).",
                 f"n(A ∪ B) = {len(union)}.",
             ],
@@ -253,7 +277,13 @@ def set_operations(rng: random.Random, level: float) -> Problem:
             return Problem(
                 f"{head} What is A'?",
                 _set(comp),
-                ["A' holds the members of U that are not in A.", f"A' = {_set(comp)}."],
+                [
+                    simple(
+                        "U is everything we are talking about. Go through U and cross out every member of A."
+                    ),
+                    "A' holds the members of U that are not in A.",
+                    f"A' = {_set(comp)}.",
+                ],
                 distractors=[
                     _set(set(universe) - b),
                     _set(comp - {max(comp)}),
@@ -266,6 +296,9 @@ def set_operations(rng: random.Random, level: float) -> Problem:
             f"{head} What is n((A ∪ B)')?",
             len(outside),
             [
+                simple(
+                    "Work out the bracket first. The ' means 'not in': everything in U outside the bracket."
+                ),
                 f"A ∪ B = {_set(a | b)}, which has {len(a | b)} members.",
                 f"n((A ∪ B)') = {top} - {len(a | b)} = {len(outside)}.",
             ],
@@ -278,6 +311,7 @@ def set_operations(rng: random.Random, level: float) -> Problem:
             f"{head} What is n(A ∩ B')?",
             len(only),
             [
+                simple("B' means not in B. A ∩ B' means in A and also not in B."),
                 f"B' = {_set(set(universe) - b)}.",
                 f"A ∩ B' = members of A that are not in B = {_set(only) if only else '∅'}.",
                 f"n(A ∩ B') = {len(only)}.",
@@ -289,6 +323,9 @@ def set_operations(rng: random.Random, level: float) -> Problem:
         f"{head} What is n((A ∩ B)')?",
         len(both_out),
         [
+            simple(
+                "Work out the bracket first. The ' means 'not in': everything in U outside the bracket."
+            ),
             f"A ∩ B = {_set(a & b)}, which has {len(a & b)} members.",
             f"n((A ∩ B)') = {top} - {len(a & b)} = {len(both_out)}.",
         ],
@@ -327,6 +364,9 @@ def venn_two_sets(rng: random.Random, level: float) -> Problem:
             f"{head}, and {both} do both. How many do neither?",
             neither,
             [
+                simple(
+                    "Fill the overlap first. Each total includes the people in both, so take the overlap away to get 'only'."
+                ),
                 f"Only the first: {a} - {both} = {only_a}. Only the second: {b} - {both} = {only_b}.",
                 f"At least one: {only_a} + {both} + {only_b} = {total - neither}.",
                 f"Neither: {total} - {total - neither} = {neither}.",
@@ -338,7 +378,12 @@ def venn_two_sets(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"{head}, and {both} do both. How many {first} only?",
             only_a,
-            [f"Take the overlap out of the first circle: {a} - {both} = {only_a}."],
+            [
+                simple(
+                    "The first total includes the people who do both. Take those away."
+                ),
+                f"Take the overlap out of the first circle: {a} - {both} = {only_a}.",
+            ],
             title="Only one set",
         )
 
@@ -348,6 +393,9 @@ def venn_two_sets(rng: random.Random, level: float) -> Problem:
             "one. How many do both?",
             both,
             [
+                simple(
+                    "We do not know the overlap, so call it x. Every region must add up to the total. Nobody is outside both circles."
+                ),
                 f"Let x do both. Then ({a} - x) + x + ({b} - x) = {total}.",
                 f"{a + b} - x = {total}, so x = {both}.",
             ],
@@ -359,6 +407,9 @@ def venn_two_sets(rng: random.Random, level: float) -> Problem:
             f"{head}, and {neither} do neither. How many do both?",
             both,
             [
+                simple(
+                    "Take away the people in neither. The rest are in at least one circle. Then call the overlap x."
+                ),
                 f"In at least one: {total} - {neither} = {total - neither}.",
                 f"Let x do both: {a} + {b} - x = {total - neither}.",
                 f"x = {a + b} - {total - neither} = {both}.",
@@ -369,6 +420,9 @@ def venn_two_sets(rng: random.Random, level: float) -> Problem:
         f"{head}, and {neither} do neither. How many do exactly one of the two?",
         only_a + only_b,
         [
+            simple(
+                "First find the overlap with the counting rule, then take it out of each circle."
+            ),
             f"Both: {a} + {b} - ({total} - {neither}) = {both}.",
             f"Exactly one: ({a} - {both}) + ({b} - {both}) = {only_a} + {only_b} = {only_a + only_b}.",
         ],
@@ -431,7 +485,12 @@ def venn_three_sets(rng: random.Random, level: float) -> Problem:
                 f"n({l1} ∩ {l2}) = {pab} and n({l1} ∩ {l2} ∩ {l3}) = {centre}. "
                 f"How many are in {l1} and {l2} but not {l3}?",
                 ab,
-                [f"Subtract the centre from the pair total: {pab} - {centre} = {ab}."],
+                [
+                    simple(
+                        "The pair total includes the people in all three (the centre). Take the centre away to get exactly those two."
+                    ),
+                    f"Subtract the centre from the pair total: {pab} - {centre} = {ab}.",
+                ],
                 title="Exactly two sets",
             )
         return Problem(
@@ -439,7 +498,12 @@ def venn_three_sets(rng: random.Random, level: float) -> Problem:
             f"'{l1} and {l3} only' and 'all three' hold {ab}, {ac} and {centre}. "
             f"How many are in {l1} only?",
             oa,
-            [f"{l1} only = {na} - {ab} - {ac} - {centre} = {oa}."],
+            [
+                simple(
+                    "The circle's total includes the three inner regions. Take them all away to get the 'only' region."
+                ),
+                f"{l1} only = {na} - {ab} - {ac} - {centre} = {oa}.",
+            ],
             title="Only one set",
         )
 
@@ -448,6 +512,11 @@ def venn_three_sets(rng: random.Random, level: float) -> Problem:
             f"{data} How many {verb} {n1} only?",
             oa,
             [
+                simple(
+                    "Work from the centre outwards. Each pair total includes the centre, "
+                    "so take the centre away to get 'exactly two'. Each set total includes "
+                    "three inner regions, so take those away to get 'only that set'."
+                ),
                 f"Centre: {centre}.",
                 f"{l1} and {l2} only: {pab} - {centre} = {ab}. {l1} and {l3} only: {pac} - {centre} = {ac}.",
                 f"{l1} only: {na} - {ab} - {ac} - {centre} = {oa}.",
@@ -460,6 +529,11 @@ def venn_three_sets(rng: random.Random, level: float) -> Problem:
             f"{data} How many {prefix} exactly one of the three?",
             oa + ob + oc,
             [
+                simple(
+                    "Work from the centre outwards. Each pair total includes the centre, "
+                    "so take the centre away to get 'exactly two'. Each set total includes "
+                    "three inner regions, so take those away to get 'only that set'."
+                ),
                 f"Centre: {centre}.",
                 *exactly_two,
                 *only_steps,
@@ -474,6 +548,11 @@ def venn_three_sets(rng: random.Random, level: float) -> Problem:
             f"{data} How many {prefix} none of the three?",
             none,
             [
+                simple(
+                    "Work from the centre outwards. Each pair total includes the centre, "
+                    "so take the centre away to get 'exactly two'. Each set total includes "
+                    "three inner regions, so take those away to get 'only that set'."
+                ),
                 f"Centre: {centre}.",
                 *exactly_two,
                 *only_steps,
@@ -493,6 +572,9 @@ def venn_three_sets(rng: random.Random, level: float) -> Problem:
         f"{known} How many {prefix} all three?",
         centre,
         [
+            simple(
+                "Call the centre x. Adding the three set totals counts the pair regions twice and the centre three times. Taking away the pair totals fixes the pairs but removes the centre completely, so add x back."
+            ),
             "n(U) - none = n(A) + n(B) + n(C) - (sum of the pair totals) + x, where x is the centre.",
             f"{total} - {none} = {na} + {nb} + {nc} - ({pab} + {pbc} + {pac}) + x.",
             f"{total - none} = {singles} - {doubles} + x = {singles - doubles} + x, so x = {centre}.",
@@ -684,6 +766,10 @@ def simple_statements(rng: random.Random, level: float) -> Problem:
             f"Is the sentence '{text}.' a statement? If so, what is its truth value?",
             answer,
             [
+                simple(
+                    "A statement is a sentence that is either true or false. First "
+                    "decide whether it is true or false."
+                ),
                 reason,
                 f"It is either true or false, so it is a statement: {answer[5:]}.",
             ],
@@ -701,6 +787,7 @@ def simple_statements(rng: random.Random, level: float) -> Problem:
             f"p: {text}. Which is ~p?",
             f"{negation}",
             [
+                simple("~p is read 'not p'. It must be true exactly when p is false."),
                 "~p says the opposite of p.",
                 f"~p: {negation}.",
             ],
@@ -714,6 +801,10 @@ def simple_statements(rng: random.Random, level: float) -> Problem:
             f"p: {text}. What is the truth value of ~p?",
             _tf(not truth),
             [
+                simple(
+                    "~p (not p) always has the opposite truth value to p. So first "
+                    "decide whether p is true."
+                ),
                 reason,
                 f"So p is {_tf(truth).lower()}, and ~p is {_tf(not truth).lower()}.",
             ],
@@ -727,6 +818,9 @@ def simple_statements(rng: random.Random, level: float) -> Problem:
         f"What is the negation of '{statement.format(n=n)}'?",
         negation.format(n=n),
         [
+            simple(
+                "The negation must be true exactly when the original is false. 'All are' is false as soon as one is not, so its negation is 'at least one is not'. It is not 'none are'."
+            ),
             "'All' is denied by 'at least one ... not'; 'some' is denied by 'none'.",
             f"Negation: {negation.format(n=n)}",
         ],
@@ -822,6 +916,7 @@ def compound_statements(rng: random.Random, level: float) -> Problem:
             [
                 f"p is {_tf(p).lower()}: {p_reason}",
                 f"q is {_tf(q).lower()}: {q_reason}",
+                simple(f"Now use the rule for '{word}'."),
                 f"p {symbol} q ({word}) is {note}, so it is {_tf(value).lower()}.",
             ],
             distractors=TF,
@@ -855,6 +950,9 @@ def compound_statements(rng: random.Random, level: float) -> Problem:
             [
                 f"p is {_tf(p).lower()}: {p_reason}",
                 f"q is {_tf(q).lower()}: {q_reason}",
+                simple(
+                    "~ flips true to false and false to true. Work out the part with ~ or the bracket first, then combine."
+                ),
                 f"{how}, so {form} is {_tf(value).lower()}.",
             ],
             distractors=TF,
@@ -873,6 +971,9 @@ def compound_statements(rng: random.Random, level: float) -> Problem:
         f"What is the {ask} of '{original}'?",
         options[ask],
         [
+            simple(
+                f"Here p is '{p}' and q is '{q}'. The converse swaps p and q. The contrapositive swaps them and puts 'not' on both."
+            ),
             "Converse of p ⇒ q: q ⇒ p. Contrapositive: ~q ⇒ ~p.",
             f"The {ask} is '{options[ask]}'",
         ],

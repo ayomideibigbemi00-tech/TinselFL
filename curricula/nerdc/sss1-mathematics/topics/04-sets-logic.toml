@@ -14,32 +14,57 @@ description = "Describe sets in words, by listing and by rule; recognise empty, 
 prerequisites = ["jss1_large_numbers"]
 
 [[concepts.lessons]]
-title = "Writing sets down"
+title = "The words"
 body = """
-A set is a well-defined collection of objects, called its elements or members.
-We use capital letters for sets and curly brackets { } for their members.
+A set is a collection of things where it is clear what belongs and what does not. The things in a set are called its elements or members.
 
-A set can be described in three ways:
-- in words: A is the set of odd numbers less than 10,
-- by listing: A = {1, 3, 5, 7, 9},
-- by a rule (set-builder notation): A = {x : x is odd, x < 10}.
+- We name sets with capital letters, like A or B.
+- We list the members inside curly brackets { }.
 
-Symbols:
-- 3 ∈ A means 3 is a member of A; 4 ∉ A means 4 is not.
-- n(A) is the number of elements in A. Here n(A) = 5.
-- ∅ or { } is the empty (null) set, with no elements.
-- U (or ξ) is the universal set: everything under discussion.
-- B ⊆ A means B is a subset of A: every member of B is in A.
+A set can be written in three ways:
+- In words: A is the set of odd numbers less than 10.
+- By listing: A = {1, 3, 5, 7, 9}.
+- By a rule (set-builder notation): A = {x : x is odd, x < 10}. Read the ":" as "such that".
+"""
+regular = """
+A set is a well-defined collection of elements (members), named with a capital letter and listed in { }. It can be described in words, by listing (A = {1, 3, 5, 7, 9}) or by a rule (A = {x : x is odd, x < 10}).
+"""
 
-Types: finite (can be counted), infinite (goes on forever), equal sets (same
-members, in any order), equivalent sets (same number of members).
+[[concepts.lessons]]
+title = "Symbols and types of set"
+body = """
+- 3 ∈ A means "3 is a member of A". 4 ∉ A means "4 is not a member of A".
+- n(A) is the number of members of A. For A = {1, 3, 5, 7, 9}, n(A) = 5.
+- ∅ or { } is the empty set (also called the null set). It has no members.
+- U is the universal set: everything we are talking about.
+- B ⊆ A means B is a subset of A: every member of B is also in A.
 
-A set with n elements has 2ⁿ subsets, including ∅ and the set itself.
+Types of set:
+- Finite: you can count all its members.
+- Infinite: it goes on forever, like {1, 2, 3, ...}.
+- Equal sets have exactly the same members (order does not matter).
+- Equivalent sets have the same number of members.
+
+Counting subsets: a set with n members has 2ⁿ subsets. This includes ∅ and the set itself. Why 2ⁿ? For each member you choose "in" or "out", which is 2 choices each time.
+"""
+regular = """
+3 ∈ A (member), 4 ∉ A (not a member), n(A) (number of elements), ∅ (empty set), U (universal set), B ⊆ A (B is a subset of A). Sets are finite or infinite; equal sets have the same members, equivalent sets the same number of members. A set with n elements has 2ⁿ subsets, including ∅ and itself.
 """
 
 [[concepts.examples]]
 title = "Listing from a rule"
 body = """
+List P = {x : x is a prime number, 10 < x < 30} and find n(P).
+
+1. Read the rule: x is prime and x is between 10 and 30 (not including 10 or 30).
+2. A prime number has exactly two factors, 1 and itself. Check each number from 11 to 29.
+3. The primes are 11, 13, 17, 19, 23 and 29. (15, 21, 25 and 27 are not prime: 15 = 3 × 5, 21 = 3 × 7, 25 = 5 × 5, 27 = 3 × 9.)
+4. P = {11, 13, 17, 19, 23, 29}.
+5. Count the members: n(P) = 6.
+
+Answer: P = {11, 13, 17, 19, 23, 29}, n(P) = 6.
+"""
+regular = """
 List P = {x : x is a prime number, 10 < x < 30} and find n(P).
 
 1. The primes between 10 and 30 are 11, 13, 17, 19, 23, 29.
@@ -52,6 +77,18 @@ title = "Counting subsets"
 body = """
 How many subsets does {a, b, c} have? List them.
 
+1. The set has 3 members, so it has 2³ = 2 × 2 × 2 = 8 subsets.
+2. List them by size. No members: ∅.
+3. One member: {a}, {b}, {c}.
+4. Two members: {a, b}, {a, c}, {b, c}.
+5. All three: {a, b, c}.
+6. Check: 1 + 3 + 3 + 1 = 8. ✓
+
+Answer: 8 subsets: ∅, {a}, {b}, {c}, {a, b}, {a, c}, {b, c}, {a, b, c}.
+"""
+regular = """
+How many subsets does {a, b, c} have? List them.
+
 1. There are 3 elements, so 2³ = 8 subsets.
 2. ∅, {a}, {b}, {c}, {a, b}, {a, c}, {b, c}, {a, b, c}.
 """
@@ -60,6 +97,15 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Listing a set from a rule"
 body = """
+A = {x : x is a multiple of 6, 8 ≤ x ≤ 25}. What is n(A)?
+
+1. Read the rule after the colon. It tells you which numbers belong. List them, then count them.
+2. List the members: A = {12, 18, 24}.
+3. Count them: n(A) = 3.
+
+Answer: 3
+"""
+regular = """
 A = {x : x is a multiple of 6, 8 ≤ x ≤ 25}. What is n(A)?
 
 1. List the members: A = {12, 18, 24}.
@@ -75,6 +121,15 @@ title = "Listing a set from a rule"
 body = """
 A = {x : x is a multiple of 3, 8 ≤ x ≤ 42}. What is n(A)?
 
+1. Read the rule after the colon. It tells you which numbers belong. List them, then count them.
+2. List the members: A = {9, 12, 15, 18, 21, 24, 27, 30, 33, 36, 39, 42}.
+3. Count them: n(A) = 12.
+
+Answer: 12
+"""
+regular = """
+A = {x : x is a multiple of 3, 8 ≤ x ≤ 42}. What is n(A)?
+
 1. List the members: A = {9, 12, 15, 18, 21, 24, 27, 30, 33, 36, 39, 42}.
 2. Count them: n(A) = 12.
 
@@ -86,6 +141,15 @@ generated = true
 [[concepts.examples]]
 title = "Counting subsets"
 body = """
+How many proper subsets does {21, 27, 36} have?
+
+1. For each member you choose 'in' or 'out' of the subset: 2 choices each time. So n members give 2 × 2 × ... = 2ⁿ subsets, including ∅ and the set itself. A proper subset is any subset except the set itself.
+2. The set has 3 elements, so it has 2³ = 8 subsets.
+3. Leave out the set itself: 8 - 1 = 7 proper subsets.
+
+Answer: 7
+"""
+regular = """
 How many proper subsets does {21, 27, 36} have?
 
 1. The set has 3 elements, so it has 2³ = 8 subsets.
@@ -101,6 +165,15 @@ title = "Counting subsets"
 body = """
 How many proper subsets does {26, 28, 29, 30, 38, 39} have?
 
+1. For each member you choose 'in' or 'out' of the subset: 2 choices each time. So n members give 2 × 2 × ... = 2ⁿ subsets, including ∅ and the set itself. A proper subset is any subset except the set itself.
+2. The set has 6 elements, so it has 2⁶ = 64 subsets.
+3. Leave out the set itself: 64 - 1 = 63 proper subsets.
+
+Answer: 63
+"""
+regular = """
+How many proper subsets does {26, 28, 29, 30, 38, 39} have?
+
 1. The set has 6 elements, so it has 2⁶ = 64 subsets.
 2. Leave out the set itself: 64 - 1 = 63 proper subsets.
 
@@ -112,6 +185,15 @@ generated = true
 [[concepts.examples]]
 title = "Subsets"
 body = """
+F = {x : x is a factor of 48}. {8, 12, 16} ⊆ F.
+
+1. A ⊆ F means every member of A is also in F. List F, then check each member.
+2. F = {1, 2, 3, 4, 6, 8, 12, 16, 24, 48}.
+3. Every member of {8, 12, 16} is in F, so it is a subset.
+
+Answer: True
+"""
+regular = """
 F = {x : x is a factor of 48}. {8, 12, 16} ⊆ F.
 
 1. F = {1, 2, 3, 4, 6, 8, 12, 16, 24, 48}.
@@ -127,6 +209,15 @@ title = "Subsets"
 body = """
 F = {x : x is a factor of 28}. {7, 14, 28} ⊆ F.
 
+1. A ⊆ F means every member of A is also in F. List F, then check each member.
+2. F = {1, 2, 4, 7, 14, 28}.
+3. Every member of {7, 14, 28} is in F, so it is a subset.
+
+Answer: True
+"""
+regular = """
+F = {x : x is a factor of 28}. {7, 14, 28} ⊆ F.
+
 1. F = {1, 2, 4, 7, 14, 28}.
 2. Every member of {7, 14, 28} is in F, so it is a subset.
 
@@ -140,6 +231,15 @@ title = "Equal and equivalent sets"
 body = """
 P = {21, 14, 5} and Q = {28, 19, 2, 13}. How are P and Q related?
 
+1. Equal sets have exactly the same members. Equivalent sets have the same number of members. Count first, then compare the members.
+2. n(P) = 3, n(Q) = 4.
+3. n(P) = 3 and n(Q) = 4, so they are neither.
+
+Answer: Neither equal nor equivalent
+"""
+regular = """
+P = {21, 14, 5} and Q = {28, 19, 2, 13}. How are P and Q related?
+
 1. n(P) = 3, n(Q) = 4.
 2. n(P) = 3 and n(Q) = 4, so they are neither.
 
@@ -151,6 +251,15 @@ generated = true
 [[concepts.examples]]
 title = "Equal and equivalent sets"
 body = """
+P = {19, 3, 13} and Q = {3, 19, 13}. How are P and Q related?
+
+1. Equal sets have exactly the same members. Equivalent sets have the same number of members. Count first, then compare the members.
+2. n(P) = 3, n(Q) = 3.
+3. They have exactly the same members (order does not matter), so they are equal.
+
+Answer: Equal
+"""
+regular = """
 P = {19, 3, 13} and Q = {3, 19, 13}. How are P and Q related?
 
 1. n(P) = 3, n(Q) = 3.
@@ -283,26 +392,50 @@ description = "Find the union, intersection and complement of sets."
 prerequisites = ["sss1_set_notation"]
 
 [[concepts.lessons]]
-title = "Combining sets"
+title = "Union, intersection and complement"
 body = """
-- Union, A ∪ B: every element in A or B (or both). Do not list repeats.
-- Intersection, A ∩ B: elements in both A and B.
-- Complement, A' : elements of the universal set U that are not in A.
-- Disjoint sets have no common elements: A ∩ B = ∅.
+- Union, A ∪ B: everything that is in A or in B (or in both). Do not write a member twice.
+- Intersection, A ∩ B: only the members that are in both A and B.
+- Complement, A': the members of the universal set U that are NOT in A.
+- Disjoint sets have nothing in common, so A ∩ B = ∅.
 
-Example. U = {1, 2, 3, ..., 10}, A = {2, 4, 6, 8}, B = {1, 2, 3, 4}.
+    U = {1, 2, 3, ..., 10}, A = {2, 4, 6, 8}, B = {1, 2, 3, 4}
     A ∪ B = {1, 2, 3, 4, 6, 8}
     A ∩ B = {2, 4}
     A' = {1, 3, 5, 7, 9, 10}
+"""
+regular = """
+A ∪ B: elements in A or B (or both). A ∩ B: elements in both. A': elements of U not in A. Disjoint sets have A ∩ B = ∅.
 
-A useful counting rule for two sets:
+    U = {1, ..., 10}, A = {2, 4, 6, 8}, B = {1, 2, 3, 4}:
+    A ∪ B = {1, 2, 3, 4, 6, 8}, A ∩ B = {2, 4}, A' = {1, 3, 5, 7, 9, 10}
+"""
+
+[[concepts.lessons]]
+title = "A counting rule"
+body = """
+To count the members of A ∪ B:
+
     n(A ∪ B) = n(A) + n(B) - n(A ∩ B)
-(we subtract the overlap because it was counted twice).
+
+Why take away n(A ∩ B)? The members in both sets are counted once in n(A) and again in n(B). Taking away the overlap once means each is counted only once.
+"""
+regular = """
+n(A ∪ B) = n(A) + n(B) - n(A ∩ B). The overlap is subtracted because it was counted twice.
 """
 
 [[concepts.examples]]
 title = "Complement of a union"
 body = """
+U = {a, b, c, d, e, f}, P = {a, b, c}, Q = {c, d}. Find (P ∪ Q)'.
+
+1. Work out the bracket first. P ∪ Q is everything in P or Q: {a, b, c, d}. (c is written once.)
+2. The complement ' means everything in U that is not in P ∪ Q.
+3. U has a, b, c, d, e, f. Remove a, b, c and d. That leaves e and f.
+
+Answer: (P ∪ Q)' = {e, f}.
+"""
+regular = """
 U = {a, b, c, d, e, f}, P = {a, b, c}, Q = {c, d}. Find (P ∪ Q)'.
 
 1. P ∪ Q = {a, b, c, d}.
@@ -315,6 +448,16 @@ title = "Using the counting rule"
 body = """
 n(A) = 12, n(B) = 9 and n(A ∩ B) = 4. Find n(A ∪ B).
 
+1. Use n(A ∪ B) = n(A) + n(B) - n(A ∩ B).
+2. Put in the numbers: 12 + 9 - 4.
+3. 12 + 9 = 21, and 21 - 4 = 17.
+4. Why take away 4? Those 4 members are in both sets, so they were counted twice in 12 + 9.
+
+Answer: n(A ∪ B) = 17.
+"""
+regular = """
+n(A) = 12, n(B) = 9 and n(A ∩ B) = 4. Find n(A ∪ B).
+
 n(A ∪ B) = 12 + 9 - 4 = 17.
 """
 difficulty = 0.15
@@ -322,6 +465,15 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "The counting rule"
 body = """
+n(A) = 35, n(B) = 8 and n(A ∪ B) = 38. What is n(A ∩ B)?
+
+1. Use n(A ∪ B) = n(A) + n(B) - n(A ∩ B), and rearrange it to find the overlap.
+2. n(A ∩ B) = n(A) + n(B) - n(A ∪ B).
+3. = 35 + 8 - 38 = 5.
+
+Answer: 5
+"""
+regular = """
 n(A) = 35, n(B) = 8 and n(A ∪ B) = 38. What is n(A ∩ B)?
 
 1. n(A ∩ B) = n(A) + n(B) - n(A ∪ B).
@@ -337,6 +489,15 @@ title = "The counting rule"
 body = """
 n(A) = 18, n(B) = 33 and n(A ∩ B) = 4. What is n(A ∪ B)?
 
+1. Adding n(A) and n(B) counts the members in both sets twice. Take the overlap away once.
+2. n(A ∪ B) = n(A) + n(B) - n(A ∩ B).
+3. = 18 + 33 - 4 = 47.
+
+Answer: 47
+"""
+regular = """
+n(A) = 18, n(B) = 33 and n(A ∩ B) = 4. What is n(A ∪ B)?
+
 1. n(A ∪ B) = n(A) + n(B) - n(A ∩ B).
 2. = 18 + 33 - 4 = 47.
 
@@ -348,6 +509,15 @@ generated = true
 [[concepts.examples]]
 title = "Union"
 body = """
+U = {1, 2, 3, ..., 11}, A = {2, 6, 8, 10, 11} and B = {1, 2, 4, 6, 7, 9}. What is n(A ∪ B)?
+
+1. ∪ (union) means everything in A or B or both. Write each member only once.
+2. A ∪ B = {1, 2, 4, 6, 7, 8, 9, 10, 11} (each member listed once).
+3. n(A ∪ B) = 9.
+
+Answer: 9
+"""
+regular = """
 U = {1, 2, 3, ..., 11}, A = {2, 6, 8, 10, 11} and B = {1, 2, 4, 6, 7, 9}. What is n(A ∪ B)?
 
 1. A ∪ B = {1, 2, 4, 6, 7, 8, 9, 10, 11} (each member listed once).
@@ -376,6 +546,15 @@ title = "Complement"
 body = """
 U = {1, 2, 3, ..., 12}, A = {2, 5, 6, 9, 10, 11} and B = {2, 6, 8, 9}. What is A'?
 
+1. U is everything we are talking about. Go through U and cross out every member of A.
+2. A' holds the members of U that are not in A.
+3. A' = {1, 3, 4, 7, 8, 12}.
+
+Answer: {1, 3, 4, 7, 8, 12}
+"""
+regular = """
+U = {1, 2, 3, ..., 12}, A = {2, 5, 6, 9, 10, 11} and B = {2, 6, 8, 9}. What is A'?
+
 1. A' holds the members of U that are not in A.
 2. A' = {1, 3, 4, 7, 8, 12}.
 
@@ -387,6 +566,15 @@ generated = true
 [[concepts.examples]]
 title = "Complement"
 body = """
+U = {1, 2, 3, ..., 15}, A = {5, 6, 8, 11, 12} and B = {1, 2, 3, 4, 7, 11}. What is A'?
+
+1. U is everything we are talking about. Go through U and cross out every member of A.
+2. A' holds the members of U that are not in A.
+3. A' = {1, 2, 3, 4, 7, 9, 10, 13, 14, 15}.
+
+Answer: {1, 2, 3, 4, 7, 9, 10, 13, 14, 15}
+"""
+regular = """
 U = {1, 2, 3, ..., 15}, A = {5, 6, 8, 11, 12} and B = {1, 2, 3, 4, 7, 11}. What is A'?
 
 1. A' holds the members of U that are not in A.
@@ -402,6 +590,16 @@ title = "Intersection with a complement"
 body = """
 U = {1, 2, 3, ..., 15}, A = {5, 7, 10, 14} and B = {1, 3, 4, 9, 11, 14}. What is n(A ∩ B')?
 
+1. B' means not in B. A ∩ B' means in A and also not in B.
+2. B' = {2, 5, 6, 7, 8, 10, 12, 13, 15}.
+3. A ∩ B' = members of A that are not in B = {5, 7, 10}.
+4. n(A ∩ B') = 3.
+
+Answer: 3
+"""
+regular = """
+U = {1, 2, 3, ..., 15}, A = {5, 7, 10, 14} and B = {1, 3, 4, 9, 11, 14}. What is n(A ∩ B')?
+
 1. B' = {2, 5, 6, 7, 8, 10, 12, 13, 15}.
 2. A ∩ B' = members of A that are not in B = {5, 7, 10}.
 3. n(A ∩ B') = 3.
@@ -414,6 +612,16 @@ generated = true
 [[concepts.examples]]
 title = "Intersection with a complement"
 body = """
+U = {1, 2, 3, ..., 14}, A = {2, 3, 4, 7, 11} and B = {2, 6, 7, 10, 14}. What is n(A ∩ B')?
+
+1. B' means not in B. A ∩ B' means in A and also not in B.
+2. B' = {1, 3, 4, 5, 8, 9, 11, 12, 13}.
+3. A ∩ B' = members of A that are not in B = {3, 4, 11}.
+4. n(A ∩ B') = 3.
+
+Answer: 3
+"""
+regular = """
 U = {1, 2, 3, ..., 14}, A = {2, 3, 4, 7, 11} and B = {2, 6, 7, 10, 14}. What is n(A ∩ B')?
 
 1. B' = {1, 3, 4, 5, 8, 9, 11, 12, 13}.
@@ -546,25 +754,49 @@ description = "Use two-set Venn diagrams to solve counting problems."
 prerequisites = ["sss1_set_operations"]
 
 [[concepts.lessons]]
-title = "Fill the overlap first"
+title = "The four regions"
 body = """
-A Venn diagram shows the universal set as a rectangle and each set as a
-circle. Two overlapping circles, A and B, make four regions:
+A Venn diagram shows the universal set as a rectangle and each set as a circle inside it. Two overlapping circles, A and B, make four regions:
 
 - only A: n(A) - n(A ∩ B)
-- both: n(A ∩ B)
+- both (the overlap): n(A ∩ B)
 - only B: n(B) - n(A ∩ B)
 - neither (outside both circles): n(U) - n(A ∪ B)
 
+All four regions together make the whole of U.
+"""
+regular = """
+Two overlapping circles make four regions: only A = n(A) - n(A ∩ B), both = n(A ∩ B), only B = n(B) - n(A ∩ B), and neither = n(U) - n(A ∪ B).
+"""
+
+[[concepts.lessons]]
+title = "Fill the overlap first"
+body = """
 Method for word problems:
-1. Put the overlap (both) in first. If it is unknown, call it x.
-2. Work out "only A" and "only B" from the totals.
-3. Add all regions and set equal to the total; solve for x if needed.
+1. Draw two overlapping circles in a rectangle and label them.
+2. Put the number in the overlap (both) first. If you do not know it, call it x.
+3. Work out "only A" and "only B" by taking the overlap away from each total.
+4. Add all the regions and set the sum equal to the total. Solve for x if needed.
+"""
+regular = """
+Put the overlap in first (call it x if unknown), work out the "only" regions from the totals, then make all regions add up to the total and solve.
 """
 
 [[concepts.examples]]
 title = "Students and subjects"
 body = """
+In a class of 40, 25 study Biology, 18 study Chemistry and 8 study both. How many study neither?
+
+1. Fill the overlap first: 8 study both.
+2. Only Biology: 25 - 8 = 17. (The 25 includes the 8 who do both.)
+3. Only Chemistry: 18 - 8 = 10.
+4. Study at least one: 17 + 8 + 10 = 35.
+5. Neither: 40 - 35 = 5.
+6. Check: 17 + 8 + 10 + 5 = 40. ✓
+
+Answer: 5 study neither.
+"""
+regular = """
 In a class of 40, 25 study Biology, 18 study Chemistry and 8 study both. How
 many study neither?
 
@@ -577,6 +809,19 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Finding an unknown overlap"
 body = """
+Of 50 traders, 32 sell rice, 26 sell beans and every trader sells at least one. How many sell both?
+
+1. We do not know the overlap, so let x traders sell both.
+2. Only rice: 32 - x. Only beans: 26 - x.
+3. Everyone sells at least one, so the neither region is 0. The three regions add up to 50:
+   (32 - x) + x + (26 - x) = 50.
+4. Simplify: the -x and +x cancel, leaving 58 - x = 50.
+5. So x = 58 - 50 = 8.
+6. Check: only rice 24, both 8, only beans 18. 24 + 8 + 18 = 50. ✓
+
+Answer: 8 traders sell both.
+"""
+regular = """
 Of 50 traders, 32 sell rice, 26 sell beans and every trader sells at least one.
 How many sell both?
 
@@ -588,6 +833,16 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Finding 'neither'"
 body = """
+Of 63 students, 32 play football, 31 play basketball, and 10 do both. How many do neither?
+
+1. Fill the overlap first. Each total includes the people in both, so take the overlap away to get 'only'.
+2. Only the first: 32 - 10 = 22. Only the second: 31 - 10 = 21.
+3. At least one: 22 + 10 + 21 = 53.
+4. Neither: 63 - 53 = 10.
+
+Answer: 10
+"""
+regular = """
 Of 63 students, 32 play football, 31 play basketball, and 10 do both. How many do neither?
 
 1. Only the first: 32 - 10 = 22. Only the second: 31 - 10 = 21.
@@ -604,6 +859,16 @@ title = "Finding 'neither'"
 body = """
 Of 39 pupils, 10 study Biology, 22 study Chemistry, and 3 do both. How many do neither?
 
+1. Fill the overlap first. Each total includes the people in both, so take the overlap away to get 'only'.
+2. Only the first: 10 - 3 = 7. Only the second: 22 - 3 = 19.
+3. At least one: 7 + 3 + 19 = 29.
+4. Neither: 39 - 29 = 10.
+
+Answer: 10
+"""
+regular = """
+Of 39 pupils, 10 study Biology, 22 study Chemistry, and 3 do both. How many do neither?
+
 1. Only the first: 10 - 3 = 7. Only the second: 22 - 3 = 19.
 2. At least one: 7 + 3 + 19 = 29.
 3. Neither: 39 - 29 = 10.
@@ -618,6 +883,14 @@ title = "Only one set"
 body = """
 Of 40 traders, 11 sell rice, 32 sell beans, and 4 do both. How many sell rice only?
 
+1. The first total includes the people who do both. Take those away.
+2. Take the overlap out of the first circle: 11 - 4 = 7.
+
+Answer: 7
+"""
+regular = """
+Of 40 traders, 11 sell rice, 32 sell beans, and 4 do both. How many sell rice only?
+
 1. Take the overlap out of the first circle: 11 - 4 = 7.
 
 Answer: 7
@@ -630,6 +903,14 @@ title = "Only one set"
 body = """
 Of 64 pupils, 37 like mathematics, 38 like English, and 14 do both. How many like mathematics only?
 
+1. The first total includes the people who do both. Take those away.
+2. Take the overlap out of the first circle: 37 - 14 = 23.
+
+Answer: 23
+"""
+regular = """
+Of 64 pupils, 37 like mathematics, 38 like English, and 14 do both. How many like mathematics only?
+
 1. Take the overlap out of the first circle: 37 - 14 = 23.
 
 Answer: 23
@@ -640,6 +921,15 @@ generated = true
 [[concepts.examples]]
 title = "Unknown overlap"
 body = """
+Of 50 students, 27 play football and 31 play basketball. Every one of them does at least one. How many do both?
+
+1. We do not know the overlap, so call it x. Every region must add up to the total. Nobody is outside both circles.
+2. Let x do both. Then (27 - x) + x + (31 - x) = 50.
+3. 58 - x = 50, so x = 8.
+
+Answer: 8
+"""
+regular = """
 Of 50 students, 27 play football and 31 play basketball. Every one of them does at least one. How many do both?
 
 1. Let x do both. Then (27 - x) + x + (31 - x) = 50.
@@ -655,6 +945,15 @@ title = "Unknown overlap"
 body = """
 Of 21 people, 8 read the morning paper and 15 read the evening paper. Every one of them does at least one. How many do both?
 
+1. We do not know the overlap, so call it x. Every region must add up to the total. Nobody is outside both circles.
+2. Let x do both. Then (8 - x) + x + (15 - x) = 21.
+3. 23 - x = 21, so x = 2.
+
+Answer: 2
+"""
+regular = """
+Of 21 people, 8 read the morning paper and 15 read the evening paper. Every one of them does at least one. How many do both?
+
 1. Let x do both. Then (8 - x) + x + (15 - x) = 21.
 2. 23 - x = 21, so x = 2.
 
@@ -668,6 +967,15 @@ title = "Exactly one"
 body = """
 Of 68 customers, 32 bought bread, 30 bought milk, and 9 do neither. How many do exactly one of the two?
 
+1. First find the overlap with the counting rule, then take it out of each circle.
+2. Both: 32 + 30 - (68 - 9) = 3.
+3. Exactly one: (32 - 3) + (30 - 3) = 29 + 27 = 56.
+
+Answer: 56
+"""
+regular = """
+Of 68 customers, 32 bought bread, 30 bought milk, and 9 do neither. How many do exactly one of the two?
+
 1. Both: 32 + 30 - (68 - 9) = 3.
 2. Exactly one: (32 - 3) + (30 - 3) = 29 + 27 = 56.
 
@@ -679,6 +987,15 @@ generated = true
 [[concepts.examples]]
 title = "Exactly one"
 body = """
+Of 71 people, 39 read the morning paper, 38 read the evening paper, and 7 do neither. How many do exactly one of the two?
+
+1. First find the overlap with the counting rule, then take it out of each circle.
+2. Both: 39 + 38 - (71 - 7) = 13.
+3. Exactly one: (39 - 13) + (38 - 13) = 26 + 25 = 51.
+
+Answer: 51
+"""
+regular = """
 Of 71 people, 39 read the morning paper, 38 read the evening paper, and 7 do neither. How many do exactly one of the two?
 
 1. Both: 39 + 38 - (71 - 7) = 13.
@@ -809,22 +1126,49 @@ description = "Use three-set Venn diagrams to solve counting problems."
 prerequisites = ["sss1_venn_two_sets"]
 
 [[concepts.lessons]]
+title = "Eight regions"
+body = """
+Three overlapping circles A, B and C make eight regions:
+- the centre: in all three,
+- three "exactly two" regions (for example, A and B but not C),
+- three "only one" regions (for example, only A),
+- the outside: in none.
+"""
+regular = """
+Three circles make eight regions: the centre (all three), three "exactly two" regions, three "only one" regions and the outside.
+"""
+
+[[concepts.lessons]]
 title = "Work from the centre outwards"
 body = """
-Three overlapping circles make eight regions: the centre (all three), three
-"exactly two" regions, three "only one" regions, and the outside.
+1. Fill in the centre, n(A ∩ B ∩ C), first. Use x if it is unknown.
+2. For each pair, "exactly these two" = the pair total - the centre.
+   For example, A and B but not C = n(A ∩ B) - n(A ∩ B ∩ C).
+3. For each set, "only that set" = its total - the three other regions inside its circle.
+4. All eight regions add up to n(U).
 
-1. Fill in the centre, n(A ∩ B ∩ C), first (use x if unknown).
-2. For each pair, the "exactly these two" region is the pair total minus the
-   centre. For example, A and B but not C = n(A ∩ B) - n(A ∩ B ∩ C).
-3. For each set, "only that set" is its total minus the three other regions
-   inside its circle.
-4. The sum of all eight regions equals n(U).
+Why start in the centre? The centre is counted inside every pair total and every set total. Once you know it, you can take it away from each of them.
+"""
+regular = """
+Fill in the centre first. Each "exactly two" region is the pair total minus the centre; each "only one" region is the set total minus the other three regions inside its circle. All eight regions add up to n(U).
 """
 
 [[concepts.examples]]
 title = "Three newspapers"
 body = """
+In a survey of 100 people: 50 read paper P, 40 read Q, 30 read R; 15 read P and Q, 10 read Q and R, 12 read P and R, and 5 read all three. How many read none?
+
+1. Centre (all three): 5.
+2. Exactly two: P and Q only = 15 - 5 = 10. Q and R only = 10 - 5 = 5. P and R only = 12 - 5 = 7.
+3. P only = 50 - 10 - 7 - 5 = 28. (Take away everything else inside P's circle.)
+4. Q only = 40 - 10 - 5 - 5 = 20.
+5. R only = 30 - 7 - 5 - 5 = 13.
+6. Read at least one: 28 + 20 + 13 + 10 + 5 + 7 + 5 = 88.
+7. None: 100 - 88 = 12.
+
+Answer: 12 read none.
+"""
+regular = """
 In a survey of 100 people: 50 read paper P, 40 read Q, 30 read R; 15 read P and
 Q, 10 read Q and R, 12 read P and R, and 5 read all three. How many read none?
 
@@ -841,6 +1185,15 @@ title = "Exactly one"
 body = """
 Using the survey above, how many read exactly one paper?
 
+1. "Exactly one" means the three "only" regions.
+2. From the diagram: P only = 28, Q only = 20, R only = 13.
+3. Add them: 28 + 20 + 13 = 61.
+
+Answer: 61.
+"""
+regular = """
+Using the survey above, how many read exactly one paper?
+
 28 + 20 + 13 = 61.
 """
 difficulty = 0.15
@@ -848,6 +1201,14 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Only one set"
 body = """
+n(P) = 35. Inside circle P, the regions 'P and C only', 'P and B only' and 'all three' hold 6, 7 and 1. How many are in P only?
+
+1. The circle's total includes the three inner regions. Take them all away to get the 'only' region.
+2. P only = 35 - 6 - 7 - 1 = 21.
+
+Answer: 21
+"""
+regular = """
 n(P) = 35. Inside circle P, the regions 'P and C only', 'P and B only' and 'all three' hold 6, 7 and 1. How many are in P only?
 
 1. P only = 35 - 6 - 7 - 1 = 21.
@@ -862,6 +1223,14 @@ title = "Exactly two sets"
 body = """
 n(R ∩ T) = 14 and n(R ∩ T ∩ C) = 5. How many are in R and T but not C?
 
+1. The pair total includes the people in all three (the centre). Take the centre away to get exactly those two.
+2. Subtract the centre from the pair total: 14 - 5 = 9.
+
+Answer: 9
+"""
+regular = """
+n(R ∩ T) = 14 and n(R ∩ T ∩ C) = 5. How many are in R and T but not C?
+
 1. Subtract the centre from the pair total: 14 - 5 = 9.
 
 Answer: 9
@@ -872,6 +1241,16 @@ generated = true
 [[concepts.examples]]
 title = "Only one set"
 body = """
+Of 40 people, 18 read paper P, 25 read paper Q and 16 read paper R; 10 read P and Q, 10 read Q and R, 3 read P and R, and 1 read all three. How many read paper P only?
+
+1. Work from the centre outwards. Each pair total includes the centre, so take the centre away to get 'exactly two'. Each set total includes three inner regions, so take those away to get 'only that set'.
+2. Centre: 1.
+3. P and Q only: 10 - 1 = 9. P and R only: 3 - 1 = 2.
+4. P only: 18 - 9 - 2 - 1 = 6.
+
+Answer: 6
+"""
+regular = """
 Of 40 people, 18 read paper P, 25 read paper Q and 16 read paper R; 10 read P and Q, 10 read Q and R, 3 read P and R, and 1 read all three. How many read paper P only?
 
 1. Centre: 1.
@@ -886,6 +1265,17 @@ generated = true
 [[concepts.examples]]
 title = "Exactly one"
 body = """
+Of 59 students, 26 offer Physics (P), 14 offer Chemistry (C) and 32 offer Biology (B); 7 offer P and C, 10 offer C and B, 10 offer P and B, and 6 offer all three. How many offer exactly one of the three?
+
+1. Work from the centre outwards. Each pair total includes the centre, so take the centre away to get 'exactly two'. Each set total includes three inner regions, so take those away to get 'only that set'.
+2. Centre: 6.
+3. P and C only: 7 - 6 = 1. C and B only: 10 - 6 = 4. P and B only: 10 - 6 = 4.
+4. P only: 26 - 1 - 4 - 6 = 15. C only: 14 - 1 - 4 - 6 = 3. B only: 32 - 4 - 4 - 6 = 18.
+5. Exactly one: 15 + 3 + 18 = 36.
+
+Answer: 36
+"""
+regular = """
 Of 59 students, 26 offer Physics (P), 14 offer Chemistry (C) and 32 offer Biology (B); 7 offer P and C, 10 offer C and B, 10 offer P and B, and 6 offer all three. How many offer exactly one of the three?
 
 1. Centre: 6.
@@ -903,6 +1293,17 @@ title = "Exactly one"
 body = """
 Of 52 students, 33 offer Physics (P), 17 offer Chemistry (C) and 23 offer Biology (B); 13 offer P and C, 8 offer C and B, 15 offer P and B, and 7 offer all three. How many offer exactly one of the three?
 
+1. Work from the centre outwards. Each pair total includes the centre, so take the centre away to get 'exactly two'. Each set total includes three inner regions, so take those away to get 'only that set'.
+2. Centre: 7.
+3. P and C only: 13 - 7 = 6. C and B only: 8 - 7 = 1. P and B only: 15 - 7 = 8.
+4. P only: 33 - 6 - 8 - 7 = 12. C only: 17 - 6 - 1 - 7 = 3. B only: 23 - 1 - 8 - 7 = 7.
+5. Exactly one: 12 + 3 + 7 = 22.
+
+Answer: 22
+"""
+regular = """
+Of 52 students, 33 offer Physics (P), 17 offer Chemistry (C) and 23 offer Biology (B); 13 offer P and C, 8 offer C and B, 15 offer P and B, and 7 offer all three. How many offer exactly one of the three?
+
 1. Centre: 7.
 2. P and C only: 13 - 7 = 6. C and B only: 8 - 7 = 1. P and B only: 15 - 7 = 8.
 3. P only: 33 - 6 - 8 - 7 = 12. C only: 17 - 6 - 1 - 7 = 3. B only: 23 - 1 - 8 - 7 = 7.
@@ -916,6 +1317,18 @@ generated = true
 [[concepts.examples]]
 title = "None of the three"
 body = """
+Of 92 households, 35 own a radio (R), 48 own a television (T) and 45 own a computer (C); 15 own R and T, 16 own T and C, 16 own R and C, and 8 own all three. How many own none of the three?
+
+1. Work from the centre outwards. Each pair total includes the centre, so take the centre away to get 'exactly two'. Each set total includes three inner regions, so take those away to get 'only that set'.
+2. Centre: 8.
+3. R and T only: 15 - 8 = 7. T and C only: 16 - 8 = 8. R and C only: 16 - 8 = 8.
+4. R only: 35 - 7 - 8 - 8 = 12. T only: 48 - 7 - 8 - 8 = 25. C only: 45 - 8 - 8 - 8 = 21.
+5. At least one: 12 + 25 + 21 + 7 + 8 + 8 + 8 = 89.
+6. None: 92 - 89 = 3.
+
+Answer: 3
+"""
+regular = """
 Of 92 households, 35 own a radio (R), 48 own a television (T) and 45 own a computer (C); 15 own R and T, 16 own T and C, 16 own R and C, and 8 own all three. How many own none of the three?
 
 1. Centre: 8.
@@ -934,6 +1347,16 @@ title = "Unknown centre"
 body = """
 Of 63 students, 23 offer Physics (P), 22 offer Chemistry (C) and 34 offer Biology (B); 4 offer P and C, 8 offer C and B, 8 offer P and B, and 3 offer none of them. How many offer all three?
 
+1. Call the centre x. Adding the three set totals counts the pair regions twice and the centre three times. Taking away the pair totals fixes the pairs but removes the centre completely, so add x back.
+2. n(U) - none = n(A) + n(B) + n(C) - (sum of the pair totals) + x, where x is the centre.
+3. 63 - 3 = 23 + 22 + 34 - (4 + 8 + 8) + x.
+4. 60 = 79 - 20 + x = 59 + x, so x = 1.
+
+Answer: 1
+"""
+regular = """
+Of 63 students, 23 offer Physics (P), 22 offer Chemistry (C) and 34 offer Biology (B); 4 offer P and C, 8 offer C and B, 8 offer P and B, and 3 offer none of them. How many offer all three?
+
 1. n(U) - none = n(A) + n(B) + n(C) - (sum of the pair totals) + x, where x is the centre.
 2. 63 - 3 = 23 + 22 + 34 - (4 + 8 + 8) + x.
 3. 60 = 79 - 20 + x = 59 + x, so x = 1.
@@ -946,6 +1369,16 @@ generated = true
 [[concepts.examples]]
 title = "Unknown centre"
 body = """
+Of 57 households, 39 own a radio (R), 26 own a television (T) and 18 own a computer (C); 14 own R and T, 7 own T and C, 12 own R and C, and 2 own none of them. How many own all three?
+
+1. Call the centre x. Adding the three set totals counts the pair regions twice and the centre three times. Taking away the pair totals fixes the pairs but removes the centre completely, so add x back.
+2. n(U) - none = n(A) + n(B) + n(C) - (sum of the pair totals) + x, where x is the centre.
+3. 57 - 2 = 39 + 26 + 18 - (14 + 7 + 12) + x.
+4. 55 = 83 - 33 + x = 50 + x, so x = 5.
+
+Answer: 5
+"""
+regular = """
 Of 57 households, 39 own a radio (R), 26 own a television (T) and 18 own a computer (C); 14 own R and T, 7 own T and C, 12 own R and C, and 2 own none of them. How many own all three?
 
 1. n(U) - none = n(A) + n(B) + n(C) - (sum of the pair totals) + x, where x is the centre.
@@ -1078,29 +1511,49 @@ prerequisites = []
 [[concepts.lessons]]
 title = "What counts as a statement"
 body = """
-In logic, a statement (proposition) is a sentence that is either true or false,
-but not both.
+In logic, a statement is a sentence that is either true or false, but not both. (It is also called a proposition.)
 
-- "Abuja is the capital of Nigeria." is a true statement.
-- "7 is an even number." is a false statement.
-- "Close the door." and "Is it raining?" are not statements: they cannot be
-  true or false.
+- "Abuja is the capital of Nigeria." This is a statement. It is true.
+- "7 is an even number." This is a statement. It is false.
+- "Close the door." This is a command. It cannot be true or false, so it is not a statement.
+- "Is it raining?" This is a question, so it is not a statement.
 
-We label statements with letters such as p and q. The truth value is T (true)
-or F (false).
+We name statements with small letters such as p and q. The truth value is T (true) or F (false).
+"""
+regular = """
+A statement (proposition) is a sentence that is true or false, but not both. Commands and questions are not statements. We label statements p, q, ... with truth value T or F.
+"""
 
-The negation of p, written ~p (read "not p"), has the opposite truth value.
-    p: 5 is greater than 3.        (T)
-    ~p: 5 is not greater than 3.   (F)
+[[concepts.lessons]]
+title = "Negation"
+body = """
+The negation of p is written ~p and read "not p". It always has the opposite truth value.
 
-Be careful with "all" and "some":
-- The negation of "All students passed" is "Some students did not pass"
-  (at least one failed), not "All students failed".
+    p: 5 is greater than 3.         (T)
+    ~p: 5 is not greater than 3.    (F)
+
+Be careful with "all" and "some".
+- "All students passed" is false if even one student failed.
+- So its negation is "Some students did not pass" (at least one failed).
+- It is NOT "All students failed". That says too much.
+"""
+regular = """
+~p ("not p") has the opposite truth value to p. The negation of "All students passed" is "Some students did not pass", not "All students failed".
 """
 
 [[concepts.examples]]
 title = "Statement or not?"
 body = """
+Which are statements: "2 + 2 = 5.", "Please sit down.", "Lagos is in Nigeria."?
+
+1. A statement must be either true or false.
+2. "2 + 2 = 5." We can say it is false. So it is a statement (a false one).
+3. "Please sit down." This is a command. It is neither true nor false, so it is not a statement.
+4. "Lagos is in Nigeria." We can say it is true. So it is a statement (a true one).
+
+Answer: "2 + 2 = 5." and "Lagos is in Nigeria." are statements.
+"""
+regular = """
 Which are statements?
 
 1. "2 + 2 = 5." Yes, a false statement.
@@ -1114,6 +1567,16 @@ title = "Negating 'all'"
 body = """
 Negate: "All the mangoes are ripe."
 
+1. The negation must be true exactly when the original is false.
+2. "All the mangoes are ripe" is false as soon as at least one mango is not ripe.
+3. So the negation is "Some of the mangoes are not ripe" (or "Not all the mangoes are ripe").
+4. "None of the mangoes are ripe" is wrong. If half are ripe, the original is false, but "none are ripe" is also false.
+
+Answer: "Some of the mangoes are not ripe."
+"""
+regular = """
+Negate: "All the mangoes are ripe."
+
 The negation is "Some of the mangoes are not ripe", or "Not all the mangoes are
 ripe". It is not "None of the mangoes are ripe".
 """
@@ -1122,6 +1585,15 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Statement or not?"
 body = """
+Is the sentence '34 is a prime number.' a statement? If so, what is its truth value?
+
+1. A statement is a sentence that is either true or false. First decide whether it is true or false.
+2. 34 = 2 × 17.
+3. It is either true or false, so it is a statement: a false statement.
+
+Answer: Yes, a false statement
+"""
+regular = """
 Is the sentence '34 is a prime number.' a statement? If so, what is its truth value?
 
 1. 34 = 2 × 17.
@@ -1137,6 +1609,15 @@ title = "Statement or not?"
 body = """
 Is the sentence '9 is greater than 48.' a statement? If so, what is its truth value?
 
+1. A statement is a sentence that is either true or false. First decide whether it is true or false.
+2. 9 is not greater than 48.
+3. It is either true or false, so it is a statement: a false statement.
+
+Answer: Yes, a false statement
+"""
+regular = """
+Is the sentence '9 is greater than 48.' a statement? If so, what is its truth value?
+
 1. 9 is not greater than 48.
 2. It is either true or false, so it is a statement: a false statement.
 
@@ -1148,6 +1629,15 @@ generated = true
 [[concepts.examples]]
 title = "Negation"
 body = """
+p: 6² is greater than 28. Which is ~p?
+
+1. ~p is read 'not p'. It must be true exactly when p is false.
+2. ~p says the opposite of p.
+3. ~p: 6² is not greater than 28.
+
+Answer: 6² is not greater than 28
+"""
+regular = """
 p: 6² is greater than 28. Which is ~p?
 
 1. ~p says the opposite of p.
@@ -1163,6 +1653,15 @@ title = "Negation"
 body = """
 p: 155 is a perfect square. Which is ~p?
 
+1. ~p is read 'not p'. It must be true exactly when p is false.
+2. ~p says the opposite of p.
+3. ~p: 155 is not a perfect square.
+
+Answer: 155 is not a perfect square
+"""
+regular = """
+p: 155 is a perfect square. Which is ~p?
+
 1. ~p says the opposite of p.
 2. ~p: 155 is not a perfect square.
 
@@ -1174,6 +1673,15 @@ generated = true
 [[concepts.examples]]
 title = "Truth value of a negation"
 body = """
+p: 98 is an even number. What is the truth value of ~p?
+
+1. ~p (not p) always has the opposite truth value to p. So first decide whether p is true.
+2. 98 ends in 8, so it is even.
+3. So p is true, and ~p is false.
+
+Answer: False
+"""
+regular = """
 p: 98 is an even number. What is the truth value of ~p?
 
 1. 98 ends in 8, so it is even.
@@ -1189,6 +1697,15 @@ title = "Truth value of a negation"
 body = """
 p: 16 is an even number. What is the truth value of ~p?
 
+1. ~p (not p) always has the opposite truth value to p. So first decide whether p is true.
+2. 16 ends in 6, so it is even.
+3. So p is true, and ~p is false.
+
+Answer: False
+"""
+regular = """
+p: 16 is an even number. What is the truth value of ~p?
+
 1. 16 ends in 6, so it is even.
 2. So p is true, and ~p is false.
 
@@ -1202,6 +1719,15 @@ title = "Negating 'all', 'some' and 'none'"
 body = """
 What is the negation of 'All 25 lamps in the hall are working.'?
 
+1. The negation must be true exactly when the original is false. 'All are' is false as soon as one is not, so its negation is 'at least one is not'. It is not 'none are'.
+2. 'All' is denied by 'at least one ... not'; 'some' is denied by 'none'.
+3. Negation: At least one of the 25 lamps in the hall is not working.
+
+Answer: At least one of the 25 lamps in the hall is not working.
+"""
+regular = """
+What is the negation of 'All 25 lamps in the hall are working.'?
+
 1. 'All' is denied by 'at least one ... not'; 'some' is denied by 'none'.
 2. Negation: At least one of the 25 lamps in the hall is not working.
 
@@ -1213,6 +1739,15 @@ generated = true
 [[concepts.examples]]
 title = "Negating 'all', 'some' and 'none'"
 body = """
+What is the negation of 'All 30 lamps in the hall are working.'?
+
+1. The negation must be true exactly when the original is false. 'All are' is false as soon as one is not, so its negation is 'at least one is not'. It is not 'none are'.
+2. 'All' is denied by 'at least one ... not'; 'some' is denied by 'none'.
+3. Negation: At least one of the 30 lamps in the hall is not working.
+
+Answer: At least one of the 30 lamps in the hall is not working.
+"""
+regular = """
 What is the negation of 'All 30 lamps in the hall are working.'?
 
 1. 'All' is denied by 'at least one ... not'; 'some' is denied by 'none'.
@@ -1357,14 +1892,21 @@ prerequisites = ["sss1_simple_statements"]
 [[concepts.lessons]]
 title = "Joining statements"
 body = """
-Simple statements can be joined into compound statements.
+A compound statement joins simple statements with connecting words.
 
-- Conjunction, p ∧ q ("p and q"): true only when both are true.
-- Disjunction, p ∨ q ("p or q"): true when at least one is true; false only when
-  both are false.
-- Implication, p ⇒ q ("if p then q"): false only when p is true and q is false.
-- Bi-implication, p ⇔ q ("p if and only if q"): true when p and q have the same
-  truth value.
+- Conjunction, p ∧ q, "p and q". True only when both are true.
+- Disjunction, p ∨ q, "p or q". True when at least one is true. False only when both are false.
+- Implication, p ⇒ q, "if p then q". False only when p is true and q is false. (A promise is only broken if the "if" happens and the "then" does not.)
+- Bi-implication, p ⇔ q, "p if and only if q". True when p and q have the same truth value.
+"""
+regular = """
+p ∧ q (and) is true only when both are true; p ∨ q (or) is false only when both are false; p ⇒ q (if... then) is false only when p is true and q is false; p ⇔ q is true when p and q match.
+"""
+
+[[concepts.lessons]]
+title = "Truth tables, converse and contrapositive"
+body = """
+A truth table lists every combination of T and F:
 
     p  q | p ∧ q  p ∨ q  p ⇒ q  p ⇔ q
     T  T |   T      T      T      T
@@ -1372,14 +1914,33 @@ Simple statements can be joined into compound statements.
     F  T |   F      T      T      F
     F  F |   F      F      T      T
 
-From an implication p ⇒ q:
-- converse: q ⇒ p (may not be true),
-- contrapositive: ~q ⇒ ~p (always has the same truth value as p ⇒ q).
+From an implication p ⇒ q you can make:
+- the converse, q ⇒ p. It swaps the parts. It may not be true.
+- the contrapositive, ~q ⇒ ~p. It swaps and negates. It is always true when p ⇒ q is true.
+"""
+regular = """
+p  q | p ∧ q  p ∨ q  p ⇒ q  p ⇔ q
+    T  T |   T      T      T      T
+    T  F |   F      T      F      F
+    F  T |   F      T      T      F
+    F  F |   F      F      T      T
+
+The converse of p ⇒ q is q ⇒ p (may not be true); the contrapositive ~q ⇒ ~p always has the same truth value as p ⇒ q.
 """
 
 [[concepts.examples]]
 title = "Truth value of a compound statement"
 body = """
+p: 4 is even (T). q: 9 is prime (F). Find the truth values of p ∧ q, p ∨ q and p ⇒ q.
+
+1. p is true. q is false, because 9 = 3 × 3 has a factor 3.
+2. p ∧ q needs both to be true. q is false, so p ∧ q is F.
+3. p ∨ q needs at least one to be true. p is true, so p ∨ q is T.
+4. p ⇒ q is false only when p is true and q is false. That is exactly this case, so p ⇒ q is F.
+
+Answer: p ∧ q is F, p ∨ q is T, p ⇒ q is F.
+"""
+regular = """
 p: 4 is even (T). q: 9 is prime (F). Find the truth values of p ∧ q, p ∨ q and
 p ⇒ q.
 
@@ -1392,6 +1953,15 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Converse and contrapositive"
 body = """
+Statement: "If it rains, the ground is wet." Write the converse and the contrapositive.
+
+1. Name the parts. p: it rains. q: the ground is wet. The statement is p ⇒ q.
+2. Converse, q ⇒ p: "If the ground is wet, it rains." This may not be true: someone may have watered the ground.
+3. Contrapositive, ~q ⇒ ~p: "If the ground is not wet, it did not rain." This is true whenever the original is true.
+
+Answer: converse "If the ground is wet, it rains"; contrapositive "If the ground is not wet, it did not rain".
+"""
+regular = """
 Statement: "If it rains, the ground is wet."
 
 1. Converse: "If the ground is wet, it rains." (Not necessarily true: someone
@@ -1404,6 +1974,16 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Truth value of a compound statement"
 body = """
+p: 2² is greater than 59. q: 89 is an even number. What is the truth value of p ∨ q?
+
+1. p is false: 2² = 4, which is not greater than 59.
+2. q is false: 89 ends in 9, so it is odd.
+3. Now use the rule for 'or'.
+4. p ∨ q (or) is false only when both parts are false, so it is false.
+
+Answer: False
+"""
+regular = """
 p: 2² is greater than 59. q: 89 is an even number. What is the truth value of p ∨ q?
 
 1. p is false: 2² = 4, which is not greater than 59.
@@ -1422,6 +2002,16 @@ p: 5² is greater than 20. q: 100 is a perfect square. What is the truth value o
 
 1. p is true: 5² = 25, which is greater than 20.
 2. q is true: 10² = 100.
+3. Now use the rule for 'and'.
+4. p ∧ q (and) is true only when both parts are true, so it is true.
+
+Answer: True
+"""
+regular = """
+p: 5² is greater than 20. q: 100 is a perfect square. What is the truth value of p ∧ q?
+
+1. p is true: 5² = 25, which is greater than 20.
+2. q is true: 10² = 100.
 3. p ∧ q (and) is true only when both parts are true, so it is true.
 
 Answer: True
@@ -1432,6 +2022,16 @@ generated = true
 [[concepts.examples]]
 title = "Truth value of a compound statement"
 body = """
+p: 29 is a perfect square. q: 186 is a perfect square. What is the truth value of p ⇔ q?
+
+1. p is false: 5² = 25 and 6² = 36.
+2. q is false: 13² = 169 and 14² = 196.
+3. Now use the rule for 'if and only if'.
+4. p ⇔ q (if and only if) is true when p and q have the same truth value, so it is true.
+
+Answer: True
+"""
+regular = """
 p: 29 is a perfect square. q: 186 is a perfect square. What is the truth value of p ⇔ q?
 
 1. p is false: 5² = 25 and 6² = 36.
@@ -1450,6 +2050,16 @@ p: 6 × 3 = 24. q: 7 is greater than 18. What is the truth value of p ⇒ q?
 
 1. p is false: 6 × 3 = 18.
 2. q is false: 7 is not greater than 18.
+3. Now use the rule for 'if ... then'.
+4. p ⇒ q (if ... then) is false only when p is true and q is false, so it is true.
+
+Answer: True
+"""
+regular = """
+p: 6 × 3 = 24. q: 7 is greater than 18. What is the truth value of p ⇒ q?
+
+1. p is false: 6 × 3 = 18.
+2. q is false: 7 is not greater than 18.
 3. p ⇒ q (if ... then) is false only when p is true and q is false, so it is true.
 
 Answer: True
@@ -1460,6 +2070,16 @@ generated = true
 [[concepts.examples]]
 title = "Negation inside a compound statement"
 body = """
+p: 96 is an even number. q: 81 is an even number. What is the truth value of ~(p ∧ q)?
+
+1. p is true: 96 ends in 6, so it is even.
+2. q is false: 81 ends in 1, so it is odd.
+3. ~ flips true to false and false to true. Work out the part with ~ or the bracket first, then combine.
+4. p ∧ q is false, so ~(p ∧ q) is true.
+
+Answer: True
+"""
+regular = """
 p: 96 is an even number. q: 81 is an even number. What is the truth value of ~(p ∧ q)?
 
 1. p is true: 96 ends in 6, so it is even.
@@ -1478,6 +2098,16 @@ p: 25 is a perfect square. q: 3 × 8 = 24. What is the truth value of ~(p ∧ q)
 
 1. p is true: 5² = 25.
 2. q is true: 3 × 8 = 24.
+3. ~ flips true to false and false to true. Work out the part with ~ or the bracket first, then combine.
+4. p ∧ q is true, so ~(p ∧ q) is false.
+
+Answer: False
+"""
+regular = """
+p: 25 is a perfect square. q: 3 × 8 = 24. What is the truth value of ~(p ∧ q)?
+
+1. p is true: 5² = 25.
+2. q is true: 3 × 8 = 24.
 3. p ∧ q is true, so ~(p ∧ q) is false.
 
 Answer: False
@@ -1488,6 +2118,15 @@ generated = true
 [[concepts.examples]]
 title = "Converse and contrapositive"
 body = """
+What is the contrapositive of 'If shape S has 6 equal sides and 6 equal angles, then S is a regular hexagon.'?
+
+1. Here p is 'shape S has 6 equal sides and 6 equal angles' and q is 'S is a regular hexagon'. The converse swaps p and q. The contrapositive swaps them and puts 'not' on both.
+2. Converse of p ⇒ q: q ⇒ p. Contrapositive: ~q ⇒ ~p.
+3. The contrapositive is 'If S is not a regular hexagon, then S does not have 6 equal sides and 6 equal angles.'
+
+Answer: If S is not a regular hexagon, then S does not have 6 equal sides and 6 equal angles.
+"""
+regular = """
 What is the contrapositive of 'If shape S has 6 equal sides and 6 equal angles, then S is a regular hexagon.'?
 
 1. Converse of p ⇒ q: q ⇒ p. Contrapositive: ~q ⇒ ~p.
@@ -1501,6 +2140,15 @@ generated = true
 [[concepts.examples]]
 title = "Converse and contrapositive"
 body = """
+What is the converse of 'If n ends in 0, then n is divisible by 5.'?
+
+1. Here p is 'n ends in 0' and q is 'n is divisible by 5'. The converse swaps p and q. The contrapositive swaps them and puts 'not' on both.
+2. Converse of p ⇒ q: q ⇒ p. Contrapositive: ~q ⇒ ~p.
+3. The converse is 'If n is divisible by 5, then n ends in 0.'
+
+Answer: If n is divisible by 5, then n ends in 0.
+"""
+regular = """
 What is the converse of 'If n ends in 0, then n is divisible by 5.'?
 
 1. Converse of p ⇒ q: q ⇒ p. Contrapositive: ~q ⇒ ~p.
