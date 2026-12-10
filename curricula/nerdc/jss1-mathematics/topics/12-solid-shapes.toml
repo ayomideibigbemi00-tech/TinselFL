@@ -26,6 +26,11 @@ We describe a solid by counting three things:
 A cuboid is shaped like a carton, a brick or a matchbox. It has 6 rectangular faces, 12 edges and 8 vertices.
 A cube is a cuboid where every face is a square, like a die (dice) or a cube of Maggi. It also has 6 faces, 12 edges and 8 vertices.
 """
+regular = """
+A solid (3D) shape has faces (flat surfaces), edges (where two faces meet) and vertices (corners).
+
+A cuboid has 6 rectangular faces, 12 edges and 8 vertices. A cube is a cuboid with square faces.
+"""
 
 [[concepts.lessons]]
 title = "Prisms and pyramids"
@@ -44,6 +49,15 @@ Other solids: a cylinder (like a tin of tomatoes), a cone (like a funnel) and a 
 
 Euler's rule works for solids with flat faces: faces + vertices - edges = 2.
 For a cube: 6 + 8 - 12 = 2. ✓
+"""
+regular = """
+A prism has the same cross-section all through. With n-sided ends it has n + 2 faces, 3n edges and 2n vertices.
+
+A pyramid with an n-sided base has n + 1 faces, 2n edges and n + 1 vertices.
+
+Other solids: cylinder, cone, sphere.
+
+Euler's rule for solids with flat faces: F + V - E = 2. For a cube, 6 + 8 - 12 = 2.
 """
 
 [[concepts.examples]]
@@ -385,6 +399,9 @@ We measure volume by counting cubes.
 
 The small 3 in cm³ reminds us that volume has three directions: length, width and height.
 """
+regular = """
+Volume is the space a solid takes up, measured in cubic units such as cm³ and m³.
+"""
 
 [[concepts.lessons]]
 title = "Volume of a cuboid and a cube"
@@ -402,6 +419,14 @@ Capacity means how much a container can hold, like water in a tank.
     1 litre = 1,000 cm³
     1 m³ = 1,000 litres
 A tank of volume 60,000 cm³ holds 60,000 ÷ 1,000 = 60 litres.
+"""
+regular = """
+Volume of a cuboid = length × width × height
+    Volume of a cube = side³
+
+A box 4 cm by 3 cm by 2 cm has volume 24 cm³.
+
+Capacity: 1 litre = 1,000 cm³ and 1 m³ = 1,000 litres. So 60,000 cm³ holds 60 litres.
 """
 
 [[concepts.examples]]

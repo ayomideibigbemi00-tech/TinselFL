@@ -30,6 +30,13 @@ Rules for writing:
 A term is a number, a letter, or numbers and letters multiplied together: 7, n, 4n, ab.
 An expression is one or more terms joined by + or -, like 4n + 7. It has no equals sign.
 """
+regular = """
+In algebra a letter stands for an unknown number. If a biro costs p naira, 5 biros cost 5p naira.
+
+Conventions: 5p = 5 × p (number first), ab = a × b, p/4 = p ÷ 4, and 1p is written p.
+
+A term is a number, a letter or a product of them (7, n, 4n, ab). An expression is terms joined by + or -, such as 4n + 7, with no equals sign.
+"""
 
 [[concepts.lessons]]
 title = "Turning words into an expression"
@@ -49,6 +56,13 @@ Examples:
 - n shared equally among 3 people: n/3
 - 3 times n, then add 4: 3n + 4
 - 3 times the sum of n and 4: 3(n + 4). The brackets show the adding happens first.
+"""
+regular = """
+Key words: more than, sum, increase (+); less than, subtract, decrease (-); times, product, twice (×); share, divide, half of (÷).
+
+"5 less than n" is n - 5, not 5 - n.
+
+Examples: n + 7, 2n, n/3, 3n + 4, and 3(n + 4) for "3 times the sum of n and 4".
 """
 
 [[concepts.examples]]
@@ -406,6 +420,15 @@ If a = 3 and b = -2:
 
 A formula is a rule written with letters, like the taxi fare F = 200 + 50k. Substituting a number for k gives the fare.
 """
+regular = """
+To substitute, replace each letter with its value and evaluate using BODMAS. Restore the hidden × signs: 4a = 4 × a, ab = a × b, a² = a × a.
+
+4a + b with a = 3, b = 5: 4 × 3 + 5 = 17.
+
+Put negative values in brackets: with b = -2, 4 × 3 + (-2) = 10.
+
+A formula such as F = 200 + 50k gives a value (a fare) when you substitute for k.
+"""
 
 [[concepts.examples]]
 title = "A two-letter expression"
@@ -700,6 +723,11 @@ The number in front of a letter is called its coefficient. In 9x the coefficient
 
 Think of letters as kinds of fruit. 4 mangoes + 9 mangoes = 13 mangoes. But 4 mangoes + 4 oranges cannot be written as 8 of one thing. It stays as 4 mangoes + 4 oranges.
 """
+regular = """
+Like terms have the same letters with the same powers: 4x and 9x are like terms; 4x and 4y are not; 3x and 3x² are not.
+
+The number in front of a letter is its coefficient (9 in 9x, 1 in x).
+"""
 
 [[concepts.lessons]]
 title = "Collecting like terms"
@@ -716,6 +744,12 @@ The b terms: +3b and -b (which is -1b). 3 - 1 = 2, so 2b.
 Answer: 7a + 2b.
 
 Watch the signs. In 3x - 7y - 8x + 2y, the x terms are +3x and -8x. 3 - 8 = -5, so -5x.
+"""
+regular = """
+To simplify, collect like terms: each term keeps the sign in front of it; add or subtract the coefficients; keep unlike terms separate.
+
+5a + 3b + 2a - b = 7a + 2b.
+3x - 7y - 8x + 2y = -5x - 5y.
 """
 
 [[concepts.examples]]
@@ -1061,6 +1095,9 @@ Removing the brackets like this is called expanding.
 
 A common mistake is to multiply only the first term. 3(x + 4) is not 3x + 4.
 """
+regular = """
+The number in front of a bracket multiplies every term inside: 3(x + 4) = 3x + 12, not 3x + 4. This is called expanding.
+"""
 
 [[concepts.lessons]]
 title = "Negative numbers in front"
@@ -1076,6 +1113,14 @@ A minus sign alone in front of a bracket means -1. It changes the sign of every 
 
 After expanding, collect any like terms.
     4(2x + 3) + 5x = 8x + 12 + 5x = 13x + 12
+"""
+regular = """
+With a negative number in front, use the sign rules (negative × negative = positive):
+
+    -2(y - 5) = -2y + 10
+    -(a - 6) = -a + 6
+
+Then collect like terms: 4(2x + 3) + 5x = 13x + 12.
 """
 
 [[concepts.examples]]
@@ -1462,6 +1507,13 @@ Opposites to remember:
 Always check: put your number in the gap. 7 + 8 = 15. ✓
 
 Open sentences are the first step to solving equations. Later, a letter like x takes the place of the box.
+"""
+regular = """
+An open sentence has a missing number, shown by a box, a blank or a letter: □ + 8 = 15.
+
+Find it by using the inverse operation: □ = 15 - 8 = 7. Adding and subtracting undo each other, as do multiplying and dividing. Check by putting the number back.
+
+Open sentences lead to equations, where a letter replaces the box.
 """
 
 [[concepts.examples]]

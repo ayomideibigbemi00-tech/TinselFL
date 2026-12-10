@@ -31,6 +31,11 @@ Dividing the top and the bottom by the same number also gives an equivalent frac
 
 Never add or take away the same number from top and bottom. That changes the size.
 """
+regular = """
+Equivalent fractions show the same amount: 1/2 = 2/4 = 3/6 = 4/8.
+
+Multiplying or dividing the numerator and denominator by the same number gives an equivalent fraction: 3/4 = 6/8 = 30/40. Adding or subtracting the same number does not.
+"""
 
 [[concepts.lessons]]
 title = "Lowest terms"
@@ -47,6 +52,11 @@ Example: 12/18. The HCF of 12 and 18 is 6. 12 ÷ 6 = 2 and 18 ÷ 6 = 3. So 12/18
 
 If you cannot find the HCF straight away, divide by any number that goes into both. Repeat until no number except 1 goes into both.
 12/18: divide by 2 to get 6/9. Divide by 3 to get 2/3. Same answer.
+"""
+regular = """
+A fraction is in lowest terms when only 1 divides both numerator and denominator. To simplify, divide both by their HCF.
+
+12/18: the HCF is 6, so 12/18 = 2/3. (Dividing by 2 and then by 3 gives the same result.)
 """
 
 [[concepts.examples]]
@@ -384,6 +394,9 @@ When two fractions have the same bottom number, the pieces are the same size. So
 
 Think of two people sharing the same kind of cake cut into 9 pieces. The one with 5 pieces has more than the one with 4 pieces.
 """
+regular = """
+With the same denominator, the larger numerator is the larger fraction: 5/9 > 4/9.
+"""
 
 [[concepts.lessons]]
 title = "Different bottom numbers: make them the same"
@@ -402,6 +415,13 @@ Example: 1/2 and 2/5.
 So 1/2 is bigger than 2/5.
 
 To put several fractions in order, do the same with all of them. Then order them by their top numbers.
+"""
+regular = """
+With different denominators, rewrite both over a common denominator (the LCM of the denominators), then compare numerators.
+
+1/2 and 2/5: the LCM of 2 and 5 is 10. 1/2 = 5/10 and 2/5 = 4/10, so 1/2 is larger.
+
+To order several fractions, rewrite them all over one denominator.
 """
 
 [[concepts.examples]]
@@ -789,6 +809,11 @@ In a decimal, the digits after the point are tenths, hundredths and thousandths.
 0.3 = 3 tenths = 3/10
 0.37 = 37 hundredths = 37/100
 """
+regular = """
+One amount can be written as a fraction, a decimal or a percentage: 1/2 = 0.5 = 50%.
+
+Per cent (%) means out of 100, so 37% = 37/100. After the decimal point come tenths, hundredths and thousandths: 0.37 = 37/100.
+"""
 
 [[concepts.lessons]]
 title = "How to change from one to another"
@@ -812,6 +837,14 @@ Percentage to fraction: write it over 100, then simplify.
 
 Fraction to percentage: make the bottom 100 if you can. The top is then the percentage.
 7/20 = 35/100 = 35%.
+"""
+regular = """
+- Fraction to decimal: make the denominator 10, 100 or 1000 (or divide). 3/4 = 75/100 = 0.75.
+- Decimal to fraction: the number of decimal places gives tenths, hundredths or thousandths. 0.45 = 45/100 = 9/20.
+- Decimal to percentage: × 100. 0.6 = 60%.
+- Percentage to decimal: ÷ 100. 35% = 0.35.
+- Percentage to fraction: over 100, then simplify. 35% = 35/100 = 7/20.
+- Fraction to percentage: make the denominator 100. 7/20 = 35/100 = 35%.
 """
 
 [[concepts.examples]]
@@ -1152,6 +1185,9 @@ A fraction has two numbers:
 
 A way to remember: the denominator is "down".
 """
+regular = """
+A fraction is part of a whole cut into equal pieces. In 3/5, the denominator (5) is how many equal pieces make the whole, and the numerator (3) is how many pieces you have.
+"""
 
 [[concepts.lessons]]
 title = "Three kinds of fraction"
@@ -1164,6 +1200,13 @@ body = """
 3. A mixed number is a whole number and a proper fraction written together. Example: 2 1/4, which we say as "two and a quarter".
 
 An improper fraction and a mixed number can show the same amount. 9/4 and 2 1/4 are the same.
+"""
+regular = """
+- A proper fraction is less than 1: the numerator is smaller (3/5).
+- An improper fraction is 1 or more: the numerator is equal or bigger (9/4).
+- A mixed number is a whole number and a proper fraction (2 1/4).
+
+9/4 and 2 1/4 are the same amount.
 """
 
 [[concepts.lessons]]
@@ -1182,6 +1225,11 @@ Mixed number to improper fraction:
 3. Keep the same bottom number.
 
 Example: 3 2/5. 3 × 5 = 15 fifths in the 3 wholes. Add 2 fifths: 15 + 2 = 17. So 3 2/5 = 17/5.
+"""
+regular = """
+Improper to mixed: divide the numerator by the denominator. The quotient is the whole number and the remainder is the new numerator. 9/4: 9 ÷ 4 = 2 r 1, so 2 1/4.
+
+Mixed to improper: whole number × denominator, plus the numerator, over the same denominator. 3 2/5 = (3 × 5 + 2)/5 = 17/5.
 """
 
 [[concepts.examples]]

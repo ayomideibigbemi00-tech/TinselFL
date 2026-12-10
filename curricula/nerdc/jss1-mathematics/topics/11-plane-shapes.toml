@@ -28,6 +28,11 @@ Perimeter is a length, so we measure it in mm, cm, m or km.
 
 Before adding, make sure every side is in the same unit. You cannot add 45 cm and 1 m straight away. Change 1 m to 100 cm first.
 """
+regular = """
+The perimeter is the distance round the edge of a shape: add the lengths of all the sides. A triangle with sides 5, 7 and 8 cm has perimeter 20 cm.
+
+Perimeter is a length (mm, cm, m, km). Change all sides to the same unit before adding.
+"""
 
 [[concepts.lessons]]
 title = "Quick ways for squares and rectangles"
@@ -43,6 +48,13 @@ Regular shape: all sides are equal. Perimeter = number of sides × length of one
     A regular hexagon (6 sides) with sides of 5 cm has perimeter 6 × 5 = 30 cm.
 
 Working backwards: if a square has perimeter 36 cm, each side is 36 ÷ 4 = 9 cm.
+"""
+regular = """
+- Square: 4 × side. Side 6 cm gives 24 cm.
+- Rectangle: 2 × (length + width). 14 m by 9 m gives 46 m.
+- Regular polygon: number of sides × side. A regular hexagon with 5 cm sides gives 30 cm.
+
+Backwards: a square with perimeter 36 cm has side 9 cm.
 """
 
 [[concepts.examples]]
@@ -362,6 +374,9 @@ The small 2 in cm² reminds us that area has two directions: length and width.
 
 Do not mix up area and perimeter. Perimeter is the distance round the edge (a length, in cm). Area is the space inside (in cm²).
 """
+regular = """
+Area is the amount of flat surface a shape covers, measured in square units such as cm² and m². Perimeter is a length round the edge; area is the space inside.
+"""
 
 [[concepts.lessons]]
 title = "Area of a rectangle and a square"
@@ -378,6 +393,14 @@ Working backwards: if a rectangle has area 40 cm² and length 8 cm, then 8 × wi
 
 Shapes made of rectangles, like an L-shape: split them into rectangles. Find each area, then add them up.
 Or find the area of the big rectangle and take away the part that is missing.
+"""
+regular = """
+Area of a rectangle = length × width
+    Area of a square = side × side
+
+A 5 cm by 3 cm rectangle has area 15 cm². If the area is 40 cm² and the length 8 cm, the width is 40 ÷ 8 = 5 cm.
+
+For an L-shape, split it into rectangles and add their areas, or subtract the missing part from a big rectangle.
 """
 
 [[concepts.examples]]
@@ -689,6 +712,9 @@ The perpendicular height is the distance straight up from the base to the top, a
 
 The height is not the slanting side. A slanting side is always longer than the height.
 """
+regular = """
+For triangles, parallelograms and trapeziums, use the base and the perpendicular height, measured at 90° to the base. A slanting side is not the height.
+"""
 
 [[concepts.lessons]]
 title = "Three area rules"
@@ -705,6 +731,15 @@ Trapezium: it has two parallel sides, a and b. Add them, multiply by the height,
     Parallel sides 9 m and 5 m, height 4 m: 9 + 5 = 14, 14 × 4 = 56, half of 56 is 28 m².
 
 In a right-angled triangle, the two shorter sides meet at the right angle. So one is the base and the other is the height.
+"""
+regular = """
+Parallelogram: area = base × height
+    Triangle: area = 1/2 × base × height
+    Trapezium: area = 1/2 × (a + b) × height
+
+A triangle with base 12 cm and height 7 cm has area 42 cm². A trapezium with parallel sides 9 m and 5 m and height 4 m has area 28 m².
+
+In a right-angled triangle, the two shorter sides are the base and height.
 """
 
 [[concepts.examples]]
@@ -1038,6 +1073,11 @@ Two words you need:
 - Parallel lines always stay the same distance apart, like railway lines. They never meet.
 - A right angle is a square corner, 90°, like the corner of a book.
 """
+regular = """
+A polygon is a flat shape with straight sides, named by its number of sides: triangle 3, quadrilateral 4, pentagon 5, hexagon 6, heptagon 7, octagon 8, nonagon 9, decagon 10.
+
+A regular polygon has all sides and all angles equal.
+"""
 
 [[concepts.lessons]]
 title = "Four-sided shapes"
@@ -1050,6 +1090,14 @@ body = """
 - Kite: two pairs of equal sides, with the equal sides next to each other. It looks like the kites children fly.
 
 A square is a special rectangle (it has 4 right angles). A rectangle is a special parallelogram.
+"""
+regular = """
+- Square: 4 equal sides, 4 right angles.
+- Rectangle: 4 right angles, opposite sides equal.
+- Parallelogram: opposite sides equal and parallel.
+- Rhombus: a parallelogram with 4 equal sides.
+- Trapezium: exactly one pair of parallel sides.
+- Kite: two pairs of equal adjacent sides.
 """
 
 [[concepts.lessons]]
@@ -1068,6 +1116,13 @@ Circles:
 - The circumference is the distance all the way round.
 
 A line of symmetry folds a shape into two halves that match exactly, like a mirror. A square has 4 lines of symmetry. A rectangle has 2.
+"""
+regular = """
+Triangles: equilateral (3 equal sides), isosceles (2), scalene (none), right-angled (one 90° angle).
+
+Circle: the radius runs from the centre to the edge; the diameter is twice the radius; the circumference is the distance round.
+
+A line of symmetry folds a shape onto itself. A square has 4, a rectangle 2.
 """
 
 [[concepts.examples]]

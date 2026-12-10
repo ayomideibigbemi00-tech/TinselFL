@@ -27,6 +27,11 @@ A full turn, all the way round, is 360°.
 A half turn is 180°. It looks like a straight line.
 A quarter turn is 90°. This is called a right angle. It is the square corner of a book or a door frame. In diagrams it is marked with a small square.
 """
+regular = """
+An angle measures the turn between two lines that meet at a point. Angles are measured in degrees (°) with a protractor.
+
+A full turn is 360°, a half turn (a straight line) is 180°, and a quarter turn is a right angle, 90°, marked with a small square.
+"""
 
 [[concepts.lessons]]
 title = "Names for angles"
@@ -41,6 +46,15 @@ We name angles by their size:
 Examples: 35° is acute. 140° is obtuse. 250° is reflex.
 
 On a clock, the 12 numbers split the full turn of 360° into 12 equal parts. Each part is 360 ÷ 12 = 30°. At 3 o'clock the hands are 3 parts apart: 3 × 30 = 90°, a right angle.
+"""
+regular = """
+- Acute: less than 90°.
+- Right: exactly 90°.
+- Obtuse: between 90° and 180°.
+- Straight: exactly 180°.
+- Reflex: between 180° and 360°.
+
+On a clock each hour space is 360 ÷ 12 = 30°, so at 3 o'clock the hands make 90°.
 """
 
 [[concepts.examples]]
@@ -85,7 +99,7 @@ Answer: Obtuse
 regular = """
 What kind of angle measures 169°?
 
-1. Acute < 90° < obtuse < 180° < reflex < 360°.
+1. Acute is under 90°, obtuse is between 90° and 180°, and reflex is between 180° and 360°.
 2. 169° is between 90° and 180°, so it is obtuse.
 
 Answer: Obtuse
@@ -107,7 +121,7 @@ Answer: Obtuse
 regular = """
 What kind of angle measures 109°?
 
-1. Acute < 90° < obtuse < 180° < reflex < 360°.
+1. Acute is under 90°, obtuse is between 90° and 180°, and reflex is between 180° and 360°.
 2. 109° is between 90° and 180°, so it is obtuse.
 
 Answer: Obtuse
@@ -129,7 +143,7 @@ Answer: Acute
 regular = """
 What kind of angle measures 51°?
 
-1. Acute < 90° < obtuse < 180° < reflex < 360°.
+1. Acute is under 90°, obtuse is between 90° and 180°, and reflex is between 180° and 360°.
 2. 51° is less than 90°, so it is acute.
 
 Answer: Acute
@@ -151,7 +165,7 @@ Answer: Obtuse
 regular = """
 What kind of angle measures 159°?
 
-1. Acute < 90° < obtuse < 180° < reflex < 360°.
+1. Acute is under 90°, obtuse is between 90° and 180°, and reflex is between 180° and 360°.
 2. 159° is between 90° and 180°, so it is obtuse.
 
 Answer: Obtuse
@@ -397,6 +411,11 @@ All the way round is a full turn. If three angles at a point are 100°, 120° an
 Fact 3. Vertically opposite angles are equal.
 When two straight lines cross, they make an X shape with four angles. The angles opposite each other (across the point) are equal.
 """
+regular = """
+- Angles on a straight line add up to 180°.
+- Angles around a point add up to 360°.
+- Vertically opposite angles (across a crossing point) are equal.
+"""
 
 [[concepts.lessons]]
 title = "Two useful words, and angles with letters"
@@ -414,6 +433,11 @@ Example: angles of 3x and 2x sit on a straight line.
 2. So 3x + 2x = 180.
 3. 5x = 180, so x = 36.
 The angles are 3 × 36 = 108° and 2 × 36 = 72°. Check: 108 + 72 = 180. ✓
+"""
+regular = """
+Complementary angles add up to 90°; supplementary angles add up to 180°.
+
+When angles are written with letters, use the right fact to form an equation and solve it. If 3x and 2x lie on a straight line, 5x = 180, so x = 36 and the angles are 108° and 72°.
 """
 
 [[concepts.examples]]
@@ -759,6 +783,9 @@ Examples: the two rails of a railway track, the lines in your exercise book, the
 
 In diagrams, parallel lines are marked with matching arrows, like > on each line.
 """
+regular = """
+Parallel lines go in the same direction and stay the same distance apart, never meeting, like railway lines. They are marked with matching arrows.
+"""
 
 [[concepts.lessons]]
 title = "Perpendicular lines"
@@ -773,6 +800,13 @@ In shapes:
 - In a trapezium, there is only one pair of parallel sides.
 
 In class you will also draw these lines with a ruler, a pair of compasses and a set square. Practise that on paper, because it cannot be marked here.
+"""
+regular = """
+Perpendicular lines meet at a right angle (90°).
+
+In a rectangle, opposite sides are parallel and adjacent sides are perpendicular. A square's diagonals are perpendicular. A trapezium has one pair of parallel sides.
+
+Practise drawing these with a ruler, compasses and a set square in class.
 """
 
 [[concepts.examples]]
@@ -1102,6 +1136,9 @@ Because the lines are parallel, the transversal crosses each of them at the same
 
 This gives three rules. Each one has a letter shape to help you spot it.
 """
+regular = """
+A transversal is a line crossing two or more lines. Crossing two parallel lines, it makes 8 angles, and the four at one crossing match the four at the other.
+"""
 
 [[concepts.lessons]]
 title = "Three rules: F, Z and C"
@@ -1121,6 +1158,13 @@ These rules only work when the lines are parallel.
 
 Example: alternate angles are 65° and x. Alternate angles are equal, so x = 65°.
 Example: co-interior angles are 110° and y. They add up to 180°, so y = 180 - 110 = 70°.
+"""
+regular = """
+- Corresponding angles are equal (F shape).
+- Alternate angles are equal (Z shape).
+- Co-interior (allied) angles add up to 180° (C or U shape).
+
+These rules hold only for parallel lines. Alternate angles of 65° and x give x = 65°; co-interior angles of 110° and y give y = 70°.
 """
 
 [[concepts.examples]]
@@ -1435,6 +1479,9 @@ If you know two angles, you can find the third:
 
 Example: two angles are 48° and 77°. 48 + 77 = 125. 180 - 125 = 55. The third angle is 55°.
 """
+regular = """
+The angles of any triangle add up to 180°. To find the third angle, subtract the other two from 180°: 180 - (48 + 77) = 55°.
+"""
 
 [[concepts.lessons]]
 title = "Special triangles and exterior angles"
@@ -1448,6 +1495,13 @@ Right-angled triangle: one angle is 90°. So the other two add up to 180 - 90 = 
 Exterior angle: make one side of the triangle longer, past a corner. The angle between that extended line and the next side is an exterior angle. It is outside the triangle.
 The exterior angle and the inside angle next to it sit on a straight line, so they add up to 180°.
 Shortcut: the exterior angle equals the other two inside angles added together.
+"""
+regular = """
+- Equilateral triangle: each angle is 60°.
+- Isosceles triangle: the base angles are equal.
+- Right-angled triangle: the other two angles add up to 90°.
+
+An exterior angle is formed by extending a side. It equals the sum of the two opposite interior angles.
 """
 
 [[concepts.examples]]

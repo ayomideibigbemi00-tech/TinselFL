@@ -25,6 +25,9 @@ Two different answers! So everyone in the world agrees on one order. The correct
 
 The order is remembered with the word BODMAS.
 """
+regular = """
+2 + 3 × 4 could give 20 or 14 depending on the order, so there is an agreed order of operations. The correct answer is 14. The order is remembered as BODMAS.
+"""
 
 [[concepts.lessons]]
 title = "BODMAS, letter by letter"
@@ -47,6 +50,15 @@ Examples:
     (8 + 4) × 3 = 12 × 3 = 36 (brackets first)
 
 Tip: after each step, write the whole calculation again with that part done. This stops you losing numbers.
+"""
+regular = """
+BODMAS: Brackets, then Of and Orders (powers), then Division and Multiplication, then Addition and Subtraction.
+
+D and M are equal: work left to right. 12 ÷ 3 × 2 = 8.
+A and S are equal: work left to right. 20 - 6 + 2 = 16.
+
+    8 + 4 × 3 = 20
+    (8 + 4) × 3 = 36
 """
 
 [[concepts.examples]]

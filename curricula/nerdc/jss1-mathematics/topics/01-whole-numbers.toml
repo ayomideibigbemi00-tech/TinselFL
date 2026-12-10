@@ -28,6 +28,11 @@ So 352 = 300 + 50 + 2.
 
 Each place is worth ten times the place on its right. After hundreds come thousands, ten thousands, hundred thousands, millions, and so on.
 """
+regular = """
+Place value means a digit's worth depends on where it stands. In 352, the 3 is worth 300, the 5 is worth 50 and the 2 is worth 2: 352 = 300 + 50 + 2.
+
+Each place is worth ten times the place on its right: ones, tens, hundreds, thousands, ten thousands, hundred thousands, millions, and so on.
+"""
 
 [[concepts.lessons]]
 title = "Reading big numbers in groups of three"
@@ -56,6 +61,15 @@ The groups are 45 | 207 | 013.
 45 million, 207 thousand, 13.
 We say: forty-five million, two hundred and seven thousand and thirteen.
 """
+regular = """
+Split a big number into groups of three digits from the right, separated by commas. From the right the groups are units, thousands, millions, billions and trillions.
+
+1 thousand = 1,000, 1 million = 1,000,000, 1 billion = 1,000,000,000.
+
+To read it, read each group as a number up to 999 and say its name, from left to right.
+
+Example: 45,207,013 is forty-five million, two hundred and seven thousand and thirteen.
+"""
 
 [[concepts.lessons]]
 title = "Writing in figures and comparing"
@@ -72,6 +86,11 @@ To compare two numbers (to find which is bigger):
 
 Example: which is bigger, 4,385,120 or 4,391,000?
 Both have 7 digits. The first two digits, 4 and 3, are the same. Next, 8 and 9 are different. 9 is bigger than 8, so 4,391,000 is bigger.
+"""
+regular = """
+Words to figures: fill each group of three digits, writing 000 for a group that is not mentioned. Two million and fifty = 2,000,050.
+
+To compare two numbers, the one with more digits is bigger. With the same number of digits, compare from the left; the first different digit decides. 4,391,000 > 4,385,120 because 9 > 8 in the ten-thousands place.
 """
 
 [[concepts.examples]]

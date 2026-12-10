@@ -29,6 +29,11 @@ How to tally:
 
 Example: 2 bundles and 3 single strokes = 5 + 5 + 3 = 13.
 """
+regular = """
+Data are facts or numbers we collect; statistics is about organising and using them.
+
+A tally counts data with strokes in bundles of five (four strokes crossed by the fifth). 2 bundles and 3 strokes = 13.
+"""
 
 [[concepts.lessons]]
 title = "Frequency tables"
@@ -42,6 +47,13 @@ A frequency table has two columns. The first lists each answer. The second gives
     Bus             3
 
 Check: the frequencies always add up to the total number of answers. If 9 pupils were asked, 6 + 3 must be 9.
+"""
+regular = """
+The frequency of a value is how often it occurs. A frequency table lists each value with its frequency, and the frequencies add up to the total.
+
+    Way to school   Frequency
+    Walk            6
+    Bus             3
 """
 
 [[concepts.lessons]]
@@ -59,6 +71,11 @@ Questions often ask:
 - "How many in all?" Add.
 - "How many more?" Take the smaller from the bigger.
 - "What fraction?" Write the part over the total, then simplify.
+"""
+regular = """
+A pictogram uses symbols; the key says what one symbol stands for. A bar chart shows frequencies as bar heights read from the scale.
+
+Read the key or scale first. "How many more" means subtract; "what fraction" means part over total, simplified.
 """
 
 [[concepts.examples]]
@@ -430,6 +447,11 @@ Example: 3, 5, 5, 2, 5, 3. The 5 appears three times, more than any other value.
 
 A set can have two modes, if two values tie for most. If every value appears just once, there is no mode.
 """
+regular = """
+An average is one value that represents a set of data.
+
+The mode is the value that occurs most often. In 3, 5, 5, 2, 5, 3 the mode is 5. A set can have two modes, or none.
+"""
 
 [[concepts.lessons]]
 title = "Averages: the median"
@@ -446,6 +468,11 @@ Example with 5 values: 2, 4, 7, 8, 9. The middle one is 7, with two values on ea
 Example with 4 values: 2, 4, 8, 9. The middle two are 4 and 8. (4 + 8) ÷ 2 = 6. The median is 6.
 
 Tip: cross off one value from each end, again and again, until you reach the middle.
+"""
+regular = """
+The median is the middle value when the data are in order. With an even number of values, it is halfway between the two middle values.
+
+2, 4, 7, 8, 9: median 7. 2, 4, 8, 9: median (4 + 8) ÷ 2 = 6.
 """
 
 [[concepts.examples]]
@@ -793,6 +820,13 @@ As a rule:
 
 Check: the mean is always between the smallest and the biggest value.
 """
+regular = """
+The mean is the total shared equally:
+
+    mean = total ÷ number of values
+
+₦100, ₦300, ₦200 and ₦400 have mean ₦1,000 ÷ 4 = ₦250. The mean always lies between the smallest and largest values.
+"""
 
 [[concepts.lessons]]
 title = "Using the mean to find the total or a missing value"
@@ -807,6 +841,11 @@ This helps when one value is missing:
 1. Find what the total must be: mean × how many values.
 2. Add the values you know.
 3. The missing value is what is left: total minus the values you know.
+"""
+regular = """
+Rearranged: total = mean × number of values.
+
+To find a missing value, work out the total from the mean, then subtract the values you know.
 """
 
 [[concepts.examples]]
@@ -1172,6 +1211,11 @@ A few useful words:
 - An outcome is one thing that can happen. Rolling a die has 6 outcomes: 1, 2, 3, 4, 5, 6.
 - Fair means every outcome has the same chance. A fair coin is not bent; a fair die is not loaded.
 """
+regular = """
+Probability measures how likely an event is, from 0 (impossible) to 1 (certain); 1/2 is an even chance.
+
+An outcome is one possible result. A fair coin or die gives every outcome the same chance.
+"""
 
 [[concepts.lessons]]
 title = "Working out a probability"
@@ -1192,6 +1236,17 @@ The chance that something does NOT happen:
     probability it does not happen = 1 - probability it happens
 
 For the bag: probability of not red = 1 - 3/8 = 8/8 - 3/8 = 5/8. That makes sense, because 5 of the 8 beads are blue.
+"""
+regular = """
+For equally likely outcomes:
+
+    P(event) = number of ways it can happen ÷ total number of outcomes
+
+3 red and 5 blue beads: P(red) = 3/8.
+
+    P(not happening) = 1 - P(happening)
+
+P(not red) = 1 - 3/8 = 5/8.
 """
 
 [[concepts.examples]]
@@ -1553,6 +1608,11 @@ Bar charts are best for comparing groups. Pie charts are best for showing how on
 
 (A histogram looks like a bar chart but its bars touch. It is used for groups like heights or ages, where one group runs straight into the next.)
 """
+regular = """
+A pie chart shows how a whole is shared out. Each sector's angle is in proportion to its frequency, and the angles add up to 360°.
+
+Bar charts compare groups; pie charts show parts of a whole. (A histogram is a bar chart with touching bars for continuous groups.)
+"""
 
 [[concepts.lessons]]
 title = "Finding the angles"
@@ -1567,6 +1627,11 @@ How to find the angles:
 
 Example: 36 pupils. 360 ÷ 36 = 10°, so each pupil gets 10°. A group of 9 pupils gets 9 × 10 = 90°.
 """
+regular = """
+angle = (frequency ÷ total) × 360°
+
+With 36 pupils, each pupil gets 10°, so a group of 9 gets 90°. Check that the angles add up to 360°.
+"""
 
 [[concepts.lessons]]
 title = "Reading a pie chart"
@@ -1579,6 +1644,11 @@ To go the other way, from an angle to an amount:
 Example: a sector of 90° in a pie chart of 40 pupils.
 1. 90/360 = 1/4.
 2. 1/4 of 40: 40 ÷ 4 = 10, then × 1 = 10 pupils.
+"""
+regular = """
+amount = (angle ÷ 360) × total
+
+A 90° sector in a chart of 40 pupils: 90/360 = 1/4, and 1/4 of 40 = 10 pupils.
 """
 
 [[concepts.examples]]
@@ -1694,7 +1764,7 @@ A pie chart shows how 30 students travel to school. The bus sector is 144°. How
 
 1. The whole circle (360°) stands for all 30 students.
 2. The bus sector is 144° out of 360°: 144/360 = 2/5 of the circle.
-3. Find 2/5 of 30:
+3. Find 2/5 of 30.
 4. 30 ÷ 5 = 6, then × 2 = 12 students.
 5. Check: 12 × 360 ÷ 30 = 144°.
 
@@ -1721,7 +1791,7 @@ A pie chart shows how 45 students travel to school. The bus sector is 120°. How
 
 1. The whole circle (360°) stands for all 45 students.
 2. The bus sector is 120° out of 360°: 120/360 = 1/3 of the circle.
-3. Find 1/3 of 45:
+3. Find 1/3 of 45.
 4. 45 ÷ 3 = 15, then × 1 = 15 students.
 5. Check: 15 × 360 ÷ 45 = 120°.
 

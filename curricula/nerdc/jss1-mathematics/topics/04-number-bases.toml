@@ -29,6 +29,13 @@ Computers and phones store every number in base two. Inside them are tiny switch
 
 We show the base with a small 2 after the number, like 1101₂, or we write "1101 (base two)".
 """
+regular = """
+In base ten each place is worth ten times the one on its right. Base two (binary) uses only the digits 0 and 1, and each place is worth twice the one on its right:
+
+    ... 32   16   8   4   2   1
+
+Computers store numbers in base two. We mark the base with a small 2, as in 1101₂.
+"""
 
 [[concepts.lessons]]
 title = "Changing base ten to base two"
@@ -48,6 +55,15 @@ Reading the remainders from the bottom up: 1, 1, 0.
 So 6 = 110 (base two).
 
 Check: in 110, the place values are 4, 2, 1. There is a 1 under 4 and a 1 under 2. 4 + 2 = 6. ✓
+"""
+regular = """
+To change base ten to base two, divide by 2 repeatedly, noting each remainder, until the quotient is 0. Then read the remainders from the bottom up.
+
+    6 ÷ 2 = 3 r 0
+    3 ÷ 2 = 1 r 1
+    1 ÷ 2 = 0 r 1
+
+So 6 = 110₂. Check: 4 + 2 = 6.
 """
 
 [[concepts.examples]]
@@ -410,6 +426,14 @@ Add the places with a 1: 8 + 2 + 1 = 11.
 So 1011 (base two) = 11 (base ten).
 
 You may also see the place values written as powers of 2: 2⁰ = 1, 2¹ = 2, 2² = 4, 2³ = 8. It is the same thing.
+"""
+regular = """
+Write the place values 1, 2, 4, 8, 16, ... over the digits, from the right, and add the place values that have a 1 under them.
+
+    8   4   2   1
+    1   0   1   1
+
+1011₂ = 8 + 2 + 1 = 11. (The place values are the powers of 2: 2⁰, 2¹, 2², 2³, ...)
 """
 
 [[concepts.examples]]

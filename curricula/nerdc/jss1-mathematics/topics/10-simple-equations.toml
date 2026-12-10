@@ -28,6 +28,11 @@ To get the letter alone, undo what was done to it, using the opposite operation:
 - If the letter was multiplied by a number, divide both sides by it.
 - If the letter was divided by a number, multiply both sides by it.
 """
+regular = """
+An equation states that two expressions are equal. Solve it by doing the same to both sides, like keeping a balance level.
+
+Undo what was done to the letter with the inverse operation: subtract what was added, add what was subtracted, divide by a multiplier, multiply by a divisor.
+"""
 
 [[concepts.lessons]]
 title = "Four examples"
@@ -45,6 +50,14 @@ k/5 = 6. k/5 means k ÷ 5. Multiply both sides by 5.
     k = 6 × 5 = 30
 
 Always check by putting your answer back in: 5 + 7 = 12. ✓
+"""
+regular = """
+x + 7 = 12, so x = 12 - 7 = 5
+    n - 9 = 4, so n = 4 + 9 = 13
+    4y = 28, so y = 28 ÷ 4 = 7
+    k/5 = 6, so k = 6 × 5 = 30
+
+Check by substituting: 5 + 7 = 12.
 """
 
 [[concepts.examples]]
@@ -375,6 +388,9 @@ To solve the equation means to find the number that the letter stands for.
 
 The golden rule: whatever you do to one side, you must do the same to the other side. Then the balance stays level.
 """
+regular = """
+An equation says two expressions are equal; solving it means finding the value of the unknown letter. Whatever you do to one side, do to the other.
+"""
 
 [[concepts.lessons]]
 title = "Two steps: undo them in reverse order"
@@ -405,6 +421,15 @@ Step 3. Always check. Put 5 in place of x in the first equation.
     3 × 5 + 5 = 15 + 5 = 20
 That matches the right side, so x = 5 is correct.
 """
+regular = """
+In 3x + 5 = 20, x was multiplied by 3 and then 5 was added. Undo these in reverse order:
+
+    3x + 5 = 20
+    3x = 15       (subtract 5)
+    x = 5         (divide by 3)
+
+Check: 3 × 5 + 5 = 20.
+"""
 
 [[concepts.lessons]]
 title = "When the letter is on both sides"
@@ -428,6 +453,16 @@ Step 4. Check both sides with x = 5.
     Right: 2 × 5 + 11 = 10 + 11 = 21
 Both sides are 21, so x = 5 is correct.
 """
+regular = """
+With the letter on both sides, subtract the smaller letter term from both sides first:
+
+    5x - 4 = 2x + 11
+    3x - 4 = 11
+    3x = 15
+    x = 5
+
+Check: both sides equal 21.
+"""
 
 [[concepts.lessons]]
 title = "When there are brackets"
@@ -445,6 +480,13 @@ Now take 4 away from both sides.
 Check: 5 + 4 = 9, and 3 × 9 = 27. ✓
 
 You can also remove the brackets first: 3(x + 4) = 3x + 12. Then solve 3x + 12 = 27. You get the same answer.
+"""
+regular = """
+With a bracket, divide by the number outside first, or expand:
+
+    3(x + 4) = 27
+    x + 4 = 9
+    x = 5
 """
 
 [[concepts.examples]]
@@ -807,6 +849,11 @@ Example: "I think of a number, double it and add 7. The result is 31."
 4. Take 7 from both sides: 2n = 24. Divide both sides by 2: n = 12.
 5. The number is 12.
 6. Check: double 12 is 24, and 24 + 7 = 31. ✓
+"""
+regular = """
+Let a letter stand for the unknown, write the other amounts with it, form an equation from the facts, solve it, and answer in words with units. Check against the story.
+
+"I think of a number, double it and add 7. The result is 31." 2n + 7 = 31, so 2n = 24 and n = 12. Check: 2 × 12 + 7 = 31.
 """
 
 [[concepts.examples]]

@@ -26,6 +26,9 @@ Do not add the bottom numbers. 2/7 + 3/7 is not 5/14. The pieces are still seven
 
 Taking away works the same way: 5/9 - 2/9 = 3/9 = 1/3.
 """
+regular = """
+With the same denominator, add or subtract the numerators and keep the denominator: 2/7 + 3/7 = 5/7, and 5/9 - 2/9 = 3/9 = 1/3. Never add the denominators.
+"""
 
 [[concepts.lessons]]
 title = "Different bottom numbers"
@@ -40,6 +43,15 @@ body = """
     3/6 + 2/6 = 5/6
 4. Simplify the answer if you can. If the top is bigger than the bottom, change it to a mixed number.
 """
+regular = """
+With different denominators:
+1. Use the LCM of the denominators as the common denominator.
+2. Rewrite each fraction over it.
+3. Add or subtract the numerators.
+4. Simplify, and change an improper answer to a mixed number.
+
+1/2 + 1/3 = 3/6 + 2/6 = 5/6.
+"""
 
 [[concepts.lessons]]
 title = "Mixed numbers"
@@ -53,6 +65,11 @@ Then add or take away as usual. At the end, change the answer back to a mixed nu
 Another method: add the whole numbers, then add the fractions, then put them together.
     2 1/3 + 1 1/3 = (2 + 1) + (1/3 + 1/3) = 3 + 2/3 = 3 2/3.
 This is quick for adding, but taking away can be harder this way, so use the first method when you are not sure.
+"""
+regular = """
+Change mixed numbers to improper fractions first, work as usual, then change back. 2 1/3 = 7/3.
+
+For adding, you can also add the whole numbers and the fractions separately: 2 1/3 + 1 1/3 = 3 2/3.
 """
 
 [[concepts.examples]]
@@ -423,6 +440,13 @@ A shortcut called cancelling: before you multiply, you may divide any top number
 
 If there is a mixed number, change it to an improper fraction first.
 """
+regular = """
+Multiply the numerators and multiply the denominators, then simplify: 2/3 × 4/5 = 8/15.
+
+You may cancel first, dividing a numerator and a denominator by a common factor: 3/4 × 8/9 = (1 × 2)/(1 × 3) = 2/3.
+
+Change mixed numbers to improper fractions first.
+"""
 
 [[concepts.lessons]]
 title = "A fraction of an amount"
@@ -437,6 +461,9 @@ Example: 3/4 of ₦2,000.
 1. Share ₦2,000 into 4 equal parts: ₦2,000 ÷ 4 = ₦500. That is 1/4.
 2. Take 3 parts: ₦500 × 3 = ₦1,500.
 So 3/4 of ₦2,000 is ₦1,500.
+"""
+regular = """
+"Of" means multiply. To find 3/4 of ₦2,000, divide by the denominator and multiply by the numerator: ₦2,000 ÷ 4 × 3 = ₦1,500.
 """
 
 [[concepts.lessons]]
@@ -453,6 +480,13 @@ Then multiply as usual.
 Why does this work? Dividing asks "how many of these fit?". How many halves fit into 3? Six halves, because each whole holds 2 halves. And 3 ÷ 1/2 = 3 × 2/1 = 6. ✓
 
 Change mixed numbers to improper fractions before you divide.
+"""
+regular = """
+To divide by a fraction, multiply by its reciprocal (keep, change, flip):
+
+    2/3 ÷ 4/5 = 2/3 × 5/4 = 10/12 = 5/6
+
+This works because division asks how many fit: 3 ÷ 1/2 = 3 × 2 = 6 halves.
 """
 
 [[concepts.examples]]

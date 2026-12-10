@@ -861,7 +861,8 @@ def angle_types(rng: random.Random, level: float) -> Problem:
                 both(
                     "Less than 90° is acute (sharp). Between 90° and 180° is "
                     "obtuse (blunt). Between 180° and 360° is reflex.",
-                    "Acute < 90° < obtuse < 180° < reflex < 360°.",
+                    "Acute is under 90°, obtuse is between 90° and 180°, and reflex is "
+                    "between 180° and 360°.",
                 ),
                 f"{angle}° is {_angle_band(angle)}, so it is {kind.lower()}.",
             ],
@@ -2005,7 +2006,7 @@ def pie_charts(rng: random.Random, level: float) -> Problem:
                     f"So the bus is {frac(Fraction(angle, 360))} of the {total} students. "
                     "To find it, divide by the bottom number, then multiply by the "
                     "top number.",
-                    f"Find {frac(Fraction(angle, 360))} of {total}:",
+                    f"Find {frac(Fraction(angle, 360))} of {total}.",
                 ),
                 (
                     f"{total} ÷ {Fraction(angle, 360).denominator} = "

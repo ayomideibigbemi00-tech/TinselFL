@@ -24,6 +24,11 @@ You cannot share 12 sweets into equal groups of 5. You would get 2 groups and 2 
 
 Every number has 1 and itself as factors.
 """
+regular = """
+A factor of a number divides it exactly, with no remainder. The factors of 12 are 1, 2, 3, 4, 6 and 12. 5 is not a factor of 12, because 12 ÷ 5 leaves 2.
+
+Every number has 1 and itself as factors.
+"""
 
 [[concepts.lessons]]
 title = "Finding all the factors in pairs"
@@ -41,6 +46,11 @@ To find every factor without missing any:
 3. Stop when the number you are trying is bigger than its partner. After that point the pairs only repeat.
 4. Write all the numbers from the pairs in order, smallest first.
 """
+regular = """
+Factors come in pairs that multiply to the number. For 12: 1 × 12, 2 × 6, 3 × 4.
+
+Try 1, 2, 3, ... in turn and stop when the number you try is bigger than its partner; after that the pairs repeat.
+"""
 
 [[concepts.lessons]]
 title = "What is a multiple?"
@@ -55,6 +65,13 @@ It is the same as counting in 4s. Multiples never stop. The list goes on forever
 To check if a number is a multiple of 4, divide it by 4. If nothing is left over, it is a multiple.
 
 Factors and multiples are two sides of the same coin. 3 is a factor of 12, and 12 is a multiple of 3. Both say the same thing: 12 = 3 × 4.
+"""
+regular = """
+The multiples of a number are the number times 1, 2, 3, ... The multiples of 4 are 4, 8, 12, 16, 20, ... and they never end.
+
+A number is a multiple of 4 if 4 divides it exactly.
+
+Factors and multiples describe the same fact: 3 is a factor of 12, and 12 is a multiple of 3.
 """
 
 [[concepts.examples]]
@@ -417,6 +434,11 @@ Two things to remember:
 
 A number that is bigger than 1 and is not prime is called a composite number.
 """
+regular = """
+A prime number has exactly two factors, 1 and itself. The first primes are 2, 3, 5, 7, 11, 13, 17, 19, 23 and 29.
+
+1 is not prime (it has only one factor), and 2 is the only even prime. A number bigger than 1 that is not prime is composite.
+"""
 
 [[concepts.lessons]]
 title = "Breaking a number into primes"
@@ -438,6 +460,14 @@ So 60 = 2 × 2 × 3 × 5.
 
 Check by multiplying back: 2 × 2 = 4, 4 × 3 = 12, 12 × 5 = 60. ✓
 """
+regular = """
+Every whole number bigger than 1 is a product of primes. Finding them is called prime factorisation.
+
+Divide by the smallest prime that goes in exactly, and repeat on the answer until you reach 1. The primes you divided by are the prime factors.
+
+    60 ÷ 2 = 30, 30 ÷ 2 = 15, 15 ÷ 3 = 5, 5 ÷ 5 = 1
+    60 = 2 × 2 × 3 × 5
+"""
 
 [[concepts.lessons]]
 title = "Index form: a short way to write it"
@@ -449,6 +479,11 @@ When the same prime appears many times, we can write it in a shorter way, called
 The small raised number is called the index or power. It counts how many times the number is multiplied by itself. It does not mean 2 × 3.
 
 So 60 = 2 × 2 × 3 × 5 becomes 60 = 2² × 3 × 5.
+"""
+regular = """
+In index form a repeated prime is written with a power: 2 × 2 × 2 = 2³ ("2 to the power 3"). The power counts how many times the number is multiplied by itself; it does not mean 2 × 3.
+
+60 = 2 × 2 × 3 × 5 = 2² × 3 × 5.
 """
 
 [[concepts.examples]]
@@ -818,6 +853,9 @@ Highest means biggest.
 
 So the HCF of two numbers is the biggest number that divides into both of them exactly.
 """
+regular = """
+The HCF (Highest Common Factor) of two numbers is the biggest number that divides both of them exactly. Common factors of 12 and 18 are 1, 2, 3 and 6, so the HCF is 6.
+"""
 
 [[concepts.lessons]]
 title = "Method 1: list the factors"
@@ -842,6 +880,13 @@ Always check: 12 ÷ 6 = 2 and 18 ÷ 6 = 3. Both divide exactly, so 6 is correct.
 
 Tip: to list factors without missing any, find them in pairs.
 For 12: 1 × 12, 2 × 6, 3 × 4. So the factors are 1, 2, 3, 4, 6 and 12.
+"""
+regular = """
+For small numbers, list the factors of each, find the ones in both lists, and take the biggest.
+
+Factors of 12: 1, 2, 3, 4, 6, 12. Factors of 18: 1, 2, 3, 6, 9, 18. HCF = 6.
+
+Check: 6 divides both exactly.
 """
 
 [[concepts.lessons]]
@@ -871,6 +916,13 @@ HCF = 2 × 2 × 3 = 12.
 
 You may also see this written with powers: 24 = 2³ × 3 and 36 = 2² × 3². Then you take the smaller power of each shared prime: 2² × 3 = 12. It is the same method.
 """
+regular = """
+For bigger numbers, write each as a product of primes and multiply the primes they share.
+
+24 = 2 × 2 × 2 × 3 and 36 = 2 × 2 × 3 × 3. They share 2, 2 and 3, so the HCF = 2 × 2 × 3 = 12.
+
+With powers: take the lower power of each shared prime. 2³ × 3 and 2² × 3² give 2² × 3 = 12.
+"""
 
 [[concepts.lessons]]
 title = "When do we use the HCF?"
@@ -884,6 +936,11 @@ For example: Mama Tolu has 12 oranges and 18 bananas. She wants to put them into
 The heap size must divide 12 exactly and divide 18 exactly. It must also be as big as possible. That is the HCF of 12 and 18, which is 6.
 
 So each heap has 6 fruits. She makes 12 ÷ 6 = 2 heaps of oranges and 18 ÷ 6 = 3 heaps of bananas.
+"""
+regular = """
+Use the HCF when sharing into equal groups that are as large as possible with nothing left over (look for "largest", "greatest", "as long as possible").
+
+Mama Tolu has 12 oranges and 18 bananas to put into equal heaps of one kind, as big as possible. The HCF of 12 and 18 is 6, so each heap has 6 fruits: 2 heaps of oranges and 3 of bananas.
 """
 
 [[concepts.examples]]
@@ -1267,6 +1324,11 @@ So the LCM of two numbers is the smallest number that both of them divide into e
 
 Do not mix up LCM and HCF. The HCF is a number that divides into both numbers, so it is small. The LCM is a number that both numbers divide into, so it is big.
 """
+regular = """
+The LCM (Lowest Common Multiple) of two numbers is the smallest number both of them divide exactly. Multiples of 4: 4, 8, 12, 16, ... Multiples of 6: 6, 12, 18, ... The LCM is 12.
+
+The HCF divides the numbers, so it is small; the LCM is divided by them, so it is big.
+"""
 
 [[concepts.lessons]]
 title = "Method 1: list the multiples"
@@ -1284,6 +1346,11 @@ The first number in both lists is 24.
 So the LCM of 6 and 8 is 24.
 
 Check: 24 ÷ 6 = 4 and 24 ÷ 8 = 3. Both divide exactly.
+"""
+regular = """
+For small numbers, list the multiples of each until a number appears in both lists.
+
+Multiples of 6: 6, 12, 18, 24, ... Multiples of 8: 8, 16, 24, ... LCM = 24.
 """
 
 [[concepts.lessons]]
@@ -1304,6 +1371,11 @@ LCM = 2 × 2 × 3 × 3 = 36.
 
 With powers this is: 12 = 2² × 3 and 18 = 2 × 3². Take the bigger power of each prime: 2² × 3² = 36.
 """
+regular = """
+For bigger numbers, write each as a product of primes and take every prime the most times it appears in either number.
+
+12 = 2² × 3 and 18 = 2 × 3², so the LCM = 2² × 3² = 36.
+"""
 
 [[concepts.lessons]]
 title = "When do we use the LCM?"
@@ -1317,6 +1389,13 @@ The first time in both lists is 30. That is the LCM of 10 and 15.
 So they leave together again at 7:30 a.m.
 
 We also use the LCM to add fractions, to find a common bottom number.
+"""
+regular = """
+Use the LCM when things repeat and you want to know when they next happen together.
+
+Buses leave every 10 and every 15 minutes, both at 7:00 a.m. The LCM of 10 and 15 is 30, so they next leave together at 7:30 a.m.
+
+The LCM also gives the common denominator when adding fractions.
 """
 
 [[concepts.examples]]

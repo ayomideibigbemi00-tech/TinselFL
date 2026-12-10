@@ -25,6 +25,9 @@ When we round, we always say what we are rounding to: the nearest ten, the neare
 The nearest ten means the closest number that ends in 0: 10, 20, 30, ...
 The nearest hundred means the closest number that ends in 00: 100, 200, 300, ...
 """
+regular = """
+Rounding replaces a number with a simpler one close to it, such as ₦48,750 ≈ ₦49,000. Always say what you round to: the nearest ten, hundred, thousand, and so on.
+"""
 
 [[concepts.lessons]]
 title = "How to round, step by step"
@@ -45,6 +48,13 @@ So 3,467 rounds to 3,500.
 Why does this work? 3,467 is between 3,400 and 3,500. It is nearer to 3,500. The digit 6 tells us it is more than halfway.
 
 Be careful with 9. Round 7,962 to the nearest hundred: the 9 must go up by 1, which makes 10. Write 0 and carry 1 into the thousands. The answer is 8,000.
+"""
+regular = """
+Look at the digit to the right of the place you round to. If it is 5 or more, round up; if it is less than 5, round down. Then replace the digits after the place with zeros.
+
+3,467 to the nearest hundred: the next digit is 6, so 3,500.
+
+If a 9 rounds up, it becomes 0 and you carry 1: 7,962 to the nearest hundred is 8,000.
 """
 
 [[concepts.examples]]
@@ -340,6 +350,11 @@ Example: round 3.14159 to 2 decimal places.
 3. 1 is less than 5, so leave 3.14 as it is.
 So 3.14159 = 3.14 to 2 d.p.
 """
+regular = """
+Decimal places (d.p.) are digits after the point. To round, keep that many decimal places and look at the next digit: 5 or more rounds up.
+
+3.14159 to 2 d.p. is 3.14.
+"""
 
 [[concepts.lessons]]
 title = "Significant figures"
@@ -357,6 +372,13 @@ To round to a number of significant figures:
 
 Example: 4,083 to 2 s.f. Keep 4 and 0. The next digit is 8, so round up: 4,100. (Not 41! The zeros keep it in the thousands.)
 Example: 0.006271 to 2 s.f. Keep 6 and 2. The next digit is 7, so round up: 0.0063.
+"""
+regular = """
+Significant figures (s.f.) are counted from the first non-zero digit. Leading zeros do not count.
+
+Round as for decimal places. For a whole number, replace dropped digits with zeros so the size stays the same.
+
+4,083 to 2 s.f. = 4,100. 0.006271 to 2 s.f. = 0.0063.
 """
 
 [[concepts.examples]]
@@ -715,6 +737,9 @@ Estimates are useful in two ways:
 
 The sign ≈ means "is about" or "is approximately".
 """
+regular = """
+An estimate is a quick, rough answer worked out with simple numbers. It tells you roughly how much to expect (for example, money to take to the market) and helps you spot a wrong exact answer. ≈ means "is about".
+"""
 
 [[concepts.lessons]]
 title = "How to estimate"
@@ -730,6 +755,13 @@ So 398 × 21 ≈ 8,000.
 The exact answer is 8,358. If your calculator showed 83,580 or 835.8, the estimate would warn you that something went wrong.
 
 Example: you buy 3 bags of sugar at ₦1,950 each. ₦1,950 ≈ ₦2,000, and 3 × ₦2,000 = ₦6,000. So take about ₦6,000.
+"""
+regular = """
+Round each number to 1 significant figure, then calculate.
+
+398 × 21 ≈ 400 × 20 = 8,000. (The exact answer is 8,358, so an answer like 83,580 would be clearly wrong.)
+
+3 bags of sugar at ₦1,950: 3 × ₦2,000 ≈ ₦6,000.
 """
 
 [[concepts.examples]]
@@ -1076,6 +1108,13 @@ Useful benchmarks:
 - Capacity (how much a container holds): a teaspoon holds about 5 ml. A bucket holds about 10 litres.
 - Time: you breathe about 15 times in one minute.
 """
+regular = """
+Estimate a measurement by comparing it with a benchmark you know:
+- Length: a fingernail is about 1 cm, a ruler 30 cm, a door about 2 m high.
+- Distance: walking 1 km takes about 12 to 15 minutes.
+- Mass: a bag of sugar is 1 kg, a bag of cement 50 kg.
+- Capacity: a teaspoon holds about 5 ml, a bucket about 10 litres.
+"""
 
 [[concepts.lessons]]
 title = "Choosing a sensible unit"
@@ -1087,6 +1126,12 @@ Small things need small units. Big things need big units.
 - Capacity: millilitres (ml) for a spoon of medicine. Litres for a bucket or a drum.
 
 A good unit gives a number that is not tiny and not huge. We say a pencil is 15 cm, not 0.00015 km.
+"""
+regular = """
+Choose a unit that gives a sensible number:
+- Length: mm (a coin's thickness), cm (a pencil), m (a room), km (between towns).
+- Mass: g (an egg), kg (a bag of rice, a person), tonnes (a lorry).
+- Capacity: ml (a spoon of medicine), litres (a bucket).
 """
 
 [[concepts.examples]]
