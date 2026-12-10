@@ -3,12 +3,14 @@ import { Link } from "react-router";
 
 import type { ConceptMastery, Subject, Topic } from "../api/types";
 import { BandPill } from "../components/BandPill";
+import { SubjectPicker } from "../components/SubjectPicker";
 import { unmetPrerequisites } from "../lib/bands";
 import { useLearner } from "../session/learner";
 
 /** Choose any subject, topic and concept. Tinsel warns; the learner decides. */
 export function LearnPage() {
-  const { api, learnerId, institutionId, classLevel } = useLearner();
+  const { api, learnerId, institutionId, classLevel, subjectId: chosenSubject } =
+    useLearner();
   const [subjects, setSubjects] = useState<Subject[] | null>(null);
   const [topics, setTopics] = useState<Topic[]>([]);
   const [concepts, setConcepts] = useState<ConceptMastery[]>([]);
@@ -18,18 +20,20 @@ export function LearnPage() {
   useEffect(() => {
     Promise.all([api.subjects(), api.masteryMap(learnerId)])
       .then(([subjectList, conceptList]) => {
-        setSubjects(subjectList);
         setConcepts(conceptList);
-        // Open on the learner's own class when it has a subject here.
-        const own = subjectList.find(
+        // Only the chosen subject's classes, opening on the learner's class.
+        const shown = chosenSubject
+          ? subjectList.filter((subject) => subject.field_id === chosenSubject)
+          : subjectList;
+        const list = shown.length > 0 ? shown : subjectList;
+        const own = list.find(
           (subject) => classLevel && subject.class_level === classLevel,
         );
-        setSubjectId(
-          (current) => current ?? (own ?? subjectList[0])?.subject_id ?? null,
-        );
+        setSubjects(list);
+        setSubjectId((own ?? list[0])?.subject_id ?? null);
       })
       .catch((exc: Error) => setError(exc.message));
-  }, [api, learnerId, institutionId, classLevel]);
+  }, [api, learnerId, institutionId, classLevel, chosenSubject]);
 
   useEffect(() => {
     if (subjectId) {
@@ -59,6 +63,7 @@ export function LearnPage() {
         <p className="muted">
           Pick any concept. We'll flag anything to learn first.
         </p>
+        <SubjectPicker />
       </div>
 
       {error && (

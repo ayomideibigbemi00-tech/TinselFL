@@ -243,6 +243,15 @@ a:hover {
   align-items: center;
 }
 
+.subject-picker {
+  gap: 12px;
+  margin: 4px 0 12px;
+}
+
+.subject-picker select {
+  min-width: 180px;
+}
+
 .class-summary {
   display: flex;
   flex-wrap: wrap;

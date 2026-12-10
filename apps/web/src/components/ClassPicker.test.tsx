@@ -49,8 +49,9 @@ describe("ClassPicker", () => {
       await screen.findByRole("heading", { name: "Which class are you in?" }),
     ).toBeInTheDocument();
 
+    // Picking a class saves it; there is no separate Save step to miss.
+    expect(screen.queryByRole("button", { name: /save/i })).not.toBeInTheDocument();
     await userEvent.selectOptions(screen.getByLabelText("Class"), "ss2");
-    await userEvent.click(screen.getByRole("button", { name: "Save class" }));
 
     expect(await screen.findByText("SS2")).toBeInTheDocument();
     expect(screen.queryByText("Which class are you in?")).not.toBeInTheDocument();
@@ -85,5 +86,20 @@ describe("ClassPicker", () => {
     expect(await screen.findByText(/waiting for your teacher to confirm/)).toBeInTheDocument();
     expect(screen.getByText("JSS2")).toBeInTheDocument();
     localStorage.clear();
+  });
+
+  it("says so when the class cannot be saved", async () => {
+    fakeFetch({
+      ...routes(() => named),
+      "POST /api/v1/me/memberships/m1/class": () =>
+        new Response(JSON.stringify({ detail: "Not found" }), { status: 404 }),
+    });
+    renderAs(<DashboardPage />);
+
+    await userEvent.selectOptions(await screen.findByLabelText("Class"), "ss1");
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "We couldn't save your class",
+    );
   });
 });

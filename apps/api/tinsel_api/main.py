@@ -67,6 +67,9 @@ Assessment = Annotated[
 ]
 Learning = Annotated[LearningService, Depends(get_request_learning_service)]
 LearnerId = Annotated[str, Path(min_length=1, max_length=128)]
+# The subject a learner chose to study (an academic field such as
+# "mathematics", which spans every class). Empty or absent means all subjects.
+SubjectChoice = Annotated[str, Query(max_length=128)]
 ResourceId = Annotated[str, Path(min_length=1, max_length=128)]
 
 
@@ -135,11 +138,12 @@ def _get_recommendation(
     learner_id: str,
     learning: LearningService,
     class_level: str,
+    field_id: str = "",
 ) -> RecommendationResponse:
     """Build a validated recommendation and translate expected domain errors."""
 
     try:
-        recommendation = learning.recommend(learner_id, class_level)
+        recommendation = learning.recommend(learner_id, class_level, field_id.strip())
 
     except NoEligibleConceptError as exc:
         raise HTTPException(
@@ -379,8 +383,12 @@ def create_app() -> FastAPI:
         learner_id: LearnerId,
         context: CurrentContext,
         learning: Learning,
+        field_id: SubjectChoice = "",
     ):
-        """Return the learner's next recommended concept, from their class."""
+        """Return the learner's next recommended concept, from their class.
+
+        ``field_id`` keeps it to the subject the learner chose to study.
+        """
 
         _require_self(learner_id, context)
 
@@ -388,6 +396,7 @@ def create_app() -> FastAPI:
             learner_id=learner_id,
             learning=learning,
             class_level=_class_level(context),
+            field_id=field_id,
         )
 
     @application.get(
@@ -399,6 +408,7 @@ def create_app() -> FastAPI:
         context: CurrentContext,
         assessment: Assessment,
         learning: Learning,
+        field_id: SubjectChoice = "",
     ):
         """Select the next question using the learner's recommendation."""
 
@@ -408,6 +418,7 @@ def create_app() -> FastAPI:
             learner_id=learner_id,
             learning=learning,
             class_level=_class_level(context),
+            field_id=field_id,
         )
 
         question = assessment.get_next_question(
@@ -455,6 +466,7 @@ def create_app() -> FastAPI:
             str | None,
             Query(min_length=1, max_length=128),
         ] = None,
+        field_id: SubjectChoice = "",
     ):
         """Return the next lesson, worked example or question.
 
@@ -474,6 +486,7 @@ def create_app() -> FastAPI:
                 path=path,
                 concept_id=concept_id,
                 class_level=_class_level(context),
+                field_id=field_id.strip(),
             )
 
         except KeyError as exc:

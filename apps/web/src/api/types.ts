@@ -35,6 +35,13 @@ export interface Institution {
   status: "pending" | "active" | "suspended";
 }
 
+/** A broad subject such as Mathematics, spanning every class. */
+export interface AcademicField {
+  field_id: string;
+  name: string;
+  description: string;
+}
+
 export interface Subject {
   subject_id: string;
   name: string;

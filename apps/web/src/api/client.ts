@@ -1,4 +1,5 @@
 import type {
+  AcademicField,
   Account,
   AnswerResult,
   ClassLevel,
@@ -110,9 +111,11 @@ export function createApi(
 
     masteryMap: (learnerId: string) =>
       request<ConceptMastery[]>(`/api/v1/learners/${enc(learnerId)}/mastery-map`),
-    recommendation: (learnerId: string) =>
+    fields: () => request<AcademicField[]>("/api/v1/fields"),
+    recommendation: (learnerId: string, subjectId = "") =>
       request<Recommendation>(
-        `/api/v1/learners/${enc(learnerId)}/recommendations`,
+        `/api/v1/learners/${enc(learnerId)}/recommendations` +
+          (subjectId ? `?field_id=${enc(subjectId)}` : ""),
       ),
     nextActivity: (learnerId: string, conceptId: string, path: LearningPath) =>
       request<NextActivity>(

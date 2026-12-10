@@ -288,3 +288,31 @@ def test_class_schema_matches_the_engine():
 
     assert get_args(ClassLevel) == CLASS_LEVELS
     assert get_args(ClassLevelOrNone) == ("", *CLASS_LEVELS)
+
+
+def test_recommendations_follow_the_chosen_subject(client, directory):
+    seed_institution(
+        directory.institution_database(INDEPENDENT_INSTITUTION_ID),
+        chain_curriculum(),
+    )
+    item = membership(client, "ada")
+    choose(client, "ada", item["membership_id"], "jss2")
+
+    for path in ("recommendations", "next-question"):
+        response = client.get(
+            f"/api/v1/learners/ada/{path}?field_id=mathematics",
+            headers=as_user("ada"),
+        )
+        assert response.status_code == 200
+
+    activity = client.get(
+        "/api/v1/learners/ada/next-activity?field_id=mathematics",
+        headers=as_user("ada"),
+    )
+    assert activity.json()["concept_id"] == "b1"
+
+    unknown = client.get(
+        "/api/v1/learners/ada/recommendations?field_id=history",
+        headers=as_user("ada"),
+    )
+    assert unknown.status_code == 404

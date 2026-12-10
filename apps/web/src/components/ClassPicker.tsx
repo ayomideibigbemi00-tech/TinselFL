@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
 
 import type { ClassLevel } from "../api/types";
 import { CLASS_LABEL, CLASS_LEVELS } from "../lib/classes";
@@ -6,7 +6,8 @@ import { INDEPENDENT, useLearner } from "../session/learner";
 
 /**
  * Choose or change the learner's class. Shown as a prompt until a class is
- * chosen, then as a one-line summary with a Change button.
+ * chosen, then as a one-line summary with a Change button. Picking a class
+ * saves it straight away: learners expected the choice itself to take effect.
  *
  * In Tinsel Independent the choice applies at once. In a school it waits for a
  * teacher to confirm, and the learner is taught at the requested class meanwhile.
@@ -28,10 +29,10 @@ export function ClassPicker() {
   const inSchool = institutionId !== INDEPENDENT;
   const hasClass = Boolean(confirmed || requested);
 
-  async function save(event: FormEvent) {
-    event.preventDefault();
+  async function save(level: ClassLevel | "") {
+    setChoice(level);
 
-    if (!choice || !studentMembership) {
+    if (!level || !studentMembership) {
       return;
     }
 
@@ -39,11 +40,14 @@ export function ClassPicker() {
     setError(null);
 
     try {
-      await api.chooseClass(studentMembership.membership_id, choice);
+      await api.chooseClass(studentMembership.membership_id, level);
       await refreshMe();
       setEditing(false);
     } catch (exc) {
-      setError(exc instanceof Error ? exc.message : "Could not save your class");
+      const detail = exc instanceof Error ? exc.message : "";
+      setError(
+        `We couldn't save your class${detail ? ` (${detail})` : ""}. Please try again.`,
+      );
     } finally {
       setBusy(false);
     }
@@ -87,12 +91,13 @@ export function ClassPicker() {
           ? "Your teacher will confirm it. Until then we'll teach at the class you choose."
           : "We'll start your recommendations at this class. You can change it any time."}
       </p>
-      <form className="inline-form" onSubmit={save}>
+      <div className="inline-form">
         <label className="field">
           <span>Class</span>
           <select
             value={choice}
-            onChange={(event) => setChoice(event.target.value as ClassLevel | "")}
+            disabled={busy}
+            onChange={(event) => void save(event.target.value as ClassLevel | "")}
           >
             <option value="" disabled>
               Choose your class
@@ -104,10 +109,12 @@ export function ClassPicker() {
             ))}
           </select>
         </label>
-        <button className="button" type="submit" disabled={busy || !choice}>
-          Save class
-        </button>
-        {hasClass && (
+        {busy && (
+          <span className="muted" role="status">
+            Saving…
+          </span>
+        )}
+        {hasClass && !busy && (
           <button
             className="button button-secondary"
             type="button"
@@ -116,7 +123,7 @@ export function ClassPicker() {
             Cancel
           </button>
         )}
-      </form>
+      </div>
       {error && (
         <p className="notice notice-error" role="alert">
           {error}
