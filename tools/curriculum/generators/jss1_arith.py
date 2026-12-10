@@ -34,38 +34,81 @@ def _mixed_number(rng: random.Random, whole: tuple[int, int]) -> Fraction:
     return rng.randint(*whole) + _proper(rng, 2, 9)
 
 
+def _tidy(n: int, d: int) -> list[str]:
+    """Steps that simplify n/d and turn it into a whole or mixed number."""
+
+    steps = []
+    g = math.gcd(n, d)
+
+    if g > 1:
+        steps.append(
+            f"Simplify {n}/{d}. The HCF of {n} and {d} is {g}. Divide the top and "
+            f"bottom by {g}: {n}/{d} = {n // g}/{d // g}."
+        )
+        n, d = n // g, d // g
+
+    if d == 1:
+        steps.append(f"A bottom number of 1 means a whole number: {n}/1 = {n}.")
+    elif n > d:
+        whole, left = divmod(n, d)
+        steps.append(
+            f"The top is bigger than the bottom, so change {n}/{d} to a mixed "
+            f"number: {n} ÷ {d} = {whole} remainder {left}, so {n}/{d} = "
+            f"{whole} {left}/{d}."
+        )
+
+    return steps
+
+
+def _to_improper(value: Fraction) -> str:
+    whole = value.numerator // value.denominator
+    part = value - whole
+    d = value.denominator
+    return (
+        f"{mixed(value)}: {whole} × {d} + {part.numerator} = {value.numerator}, "
+        f"so {mixed(value)} = {frac(value)}"
+    )
+
+
 def _add_steps(a: Fraction, b: Fraction, sign: int) -> list[str]:
     op = "+" if sign > 0 else "-"
-    verb = "add" if sign > 0 else "subtract"
+    verb = "add" if sign > 0 else "take away"
     d = math.lcm(a.denominator, b.denominator)
-    an, bn = a * d, b * d
-    result = a + sign * b
+    an, bn = int(a * d), int(b * d)
     steps = []
 
     if a.denominator == b.denominator:
         steps.append(
-            f"The denominators are both {d}, so {verb} the numerators: "
-            f"{an} {op} {bn} = {an + sign * bn}."
+            f"The bottom numbers are the same ({d}), so the pieces are the same "
+            f"size. Just {verb} the top numbers and keep the bottom number: "
+            f"{an} {op} {bn} = {an + sign * bn}, so the answer is "
+            f"{an + sign * bn}/{d}."
         )
     else:
         steps.append(
-            f"The LCM of {a.denominator} and {b.denominator} is {d}, so use "
-            f"{d} as the common denominator."
+            "The bottom numbers are different, so the pieces are different "
+            "sizes. First make the bottom numbers the same."
         )
-        changes = [f"{frac(f)} = {f * d}/{d}" for f in (a, b) if f.denominator != d]
         steps.append(
-            "Rewrite: " + " and ".join(changes) + ". Then the result is "
-            f"({an} {op} {bn})/{d} = {an + sign * bn}/{d}."
+            f"The LCM of {a.denominator} and {b.denominator} is {d}, so use "
+            f"{d} as the new bottom number."
         )
 
-    raw = Fraction(an + sign * bn, d)
+        for f in (a, b):
+            k = d // f.denominator
 
-    if raw.denominator != d:
-        steps.append(f"Simplify: {an + sign * bn}/{d} = {frac(raw)}.")
+            if k > 1:
+                steps.append(
+                    f"{frac(f)}: {f.denominator} × {k} = {d}, so multiply the top "
+                    f"and bottom by {k}. {frac(f)} = {f.numerator * k}/{d}."
+                )
 
-    if abs(result) > 1 and result.denominator != 1:
-        steps.append(f"As a mixed number, {frac(result)} = {mixed(result)}.")
+        steps.append(
+            f"Now {verb} the top numbers and keep the bottom: {an}/{d} {op} "
+            f"{bn}/{d} = {an + sign * bn}/{d}."
+        )
 
+    steps += _tidy(an + sign * bn, d)
     return steps
 
 
@@ -112,8 +155,9 @@ def add_subtract_fractions(rng: random.Random, level: float) -> Problem:
 
     if level >= 0.75:
         steps.append(
-            f"Change to improper fractions: {shown_a} = {frac(a)} and "
-            f"{shown_b} = {frac(b)}."
+            "Change each mixed number to an improper fraction. Multiply the "
+            "whole number by the bottom, then add the top. "
+            f"{_to_improper(a)}. {_to_improper(b)}."
         )
 
     steps += _add_steps(a, b, sign)
@@ -140,14 +184,20 @@ def multiply_divide_fractions(rng: random.Random, level: float) -> Problem:
             int(answer),
             [
                 (
-                    f"Find 1/{f.denominator} first: ₦{commas(amount)} ÷ "
-                    f"{f.denominator} = ₦{commas(amount // f.denominator)}."
+                    f"{frac(f)} means: share into {f.denominator} equal parts and "
+                    f"take {f.numerator} of them."
                 ),
                 (
-                    f"Then multiply by {f.numerator}: ₦{commas(amount // f.denominator)}"
-                    f" × {f.numerator} = ₦{commas(int(answer))}."
+                    f"Share into {f.denominator} equal parts: ₦{commas(amount)} ÷ "
+                    f"{f.denominator} = ₦{commas(amount // f.denominator)}. That "
+                    f"is 1/{f.denominator}."
                 ),
-            ][: 2 if f.numerator > 1 else 1],
+                (
+                    f"Take {f.numerator} of those parts: "
+                    f"₦{commas(amount // f.denominator)} × {f.numerator} = "
+                    f"₦{commas(int(answer))}."
+                ),
+            ][: 3 if f.numerator > 1 else 2],
             shown=f"₦{commas(int(answer))}",
             title="A fraction of a quantity",
         )
@@ -175,32 +225,39 @@ def multiply_divide_fractions(rng: random.Random, level: float) -> Problem:
     steps = []
 
     if level >= 0.75:
-        steps.append(f"Change to improper fractions: {frac(a)} and {frac(b)}.")
+        changes = [_to_improper(f) for f in (a, b) if f > 1]
+        steps.append(
+            "First change each mixed number to an improper fraction. Multiply "
+            "the whole number by the bottom, then add the top. "
+            + ". ".join(changes)
+            + "."
+        )
 
     if divide:
-        flipped = Fraction(b.denominator, b.numerator)
         steps.append(
-            f"Dividing by {frac(b)} is the same as multiplying by its "
-            f"reciprocal, {frac(flipped)}."
+            "To divide by a fraction: keep the first fraction, change ÷ to ×, "
+            f"and turn the second fraction upside down. {frac(b)} upside down is "
+            f"{b.denominator}/{b.numerator}."
         )
         steps.append(
-            f"{frac(a)} × {b.denominator}/{b.numerator} = "
-            f"{a.numerator * b.denominator}/{a.denominator * b.numerator}."
+            f"So {frac(a)} ÷ {frac(b)} = {frac(a)} × {b.denominator}/{b.numerator}."
+        )
+        top, bottom = a.numerator * b.denominator, a.denominator * b.numerator
+        steps.append(
+            "Multiply the tops together and the bottoms together: "
+            f"({a.numerator} × {b.denominator})/({a.denominator} × {b.numerator})"
+            f" = {top}/{bottom}."
         )
     else:
+        top, bottom = a.numerator * b.numerator, a.denominator * b.denominator
         steps.append(
-            f"Multiply the numerators and the denominators: {frac(a)} × {frac(b)}"
-            f" = {a.numerator * b.numerator}/{a.denominator * b.denominator}."
+            "To multiply fractions, multiply the tops together and the bottoms "
+            "together. The bottoms do not need to be the same: "
+            f"({a.numerator} × {b.numerator})/({a.denominator} × {b.denominator})"
+            f" = {top}/{bottom}."
         )
 
-    raw = (
-        f"{a.numerator * b.denominator}/{a.denominator * b.numerator}"
-        if divide
-        else f"{a.numerator * b.numerator}/{a.denominator * b.denominator}"
-    )
-
-    if raw != answer:
-        steps.append(f"Simplified, this is {answer}.")
+    steps += _tidy(top, bottom)
     op = "÷" if divide else "×"
     return Problem(
         f"Work out {sa} {op} {sb}. {instruction}",
@@ -221,6 +278,21 @@ def _decimal(rng: random.Random, whole: tuple[int, int], places: int) -> Fractio
         value += Fraction(rng.randint(1, 9), 10**places)
 
     return value
+
+
+def _column(a: Fraction, b: Fraction, op: str, result: Fraction, places: int) -> str:
+    """A sum set out in columns, decimal points in line, indented so it shows
+    on its own lines."""
+
+    rows = [dec(a, places), dec(b, places), dec(result, places)]
+    width = max(len(row) for row in rows) + 2
+    lines = [
+        rows[0].rjust(width),
+        op + rows[1].rjust(width - 1),
+        "-" * width,
+        rows[2].rjust(width),
+    ]
+    return "\n".join("    " + line for line in lines)
 
 
 def decimal_operations(rng: random.Random, level: float) -> Problem:
@@ -248,12 +320,17 @@ def decimal_operations(rng: random.Random, level: float) -> Problem:
             "are left?",
             dstr(left),
             [
-                f"Cloth used: {dstr(uses[0])} + {dstr(uses[1])} = {dstr(sum(uses))} m.",
                 (
-                    f"Cloth left: {total} - {dstr(sum(uses))} = {dstr(left)} m. Line "
-                    "up the decimal points, writing "
-                    f"{total} as {total}.00."
+                    "First find how much cloth she used. Add the two lengths, "
+                    "with the decimal points in line:\n"
+                    + _column(uses[0], uses[1], "+", sum(uses), 2)
                 ),
+                (
+                    "Then take that away from what she had. Write "
+                    f"{total} as {total}.00 so both numbers have 2 decimal "
+                    "places:\n" + _column(Fraction(total), sum(uses), "-", left, 2)
+                ),
+                f"So {dstr(left)} m of cloth is left.",
             ],
             shown=f"{dstr(left)} m",
             title="Decimals in a problem",
@@ -270,14 +347,27 @@ def decimal_operations(rng: random.Random, level: float) -> Problem:
         [
             (
                 "Write the numbers one above the other with the decimal points "
-                f"lined up. Fill empty places with zeros so both have {places} "
-                f"decimal place{'s' if places > 1 else ''}."
+                "exactly in line. Then "
+                + (
+                    "tenths are under tenths and hundredths under hundredths"
+                    if places > 1
+                    else "ones are under ones and tenths are under tenths"
+                )
+                + ". Fill empty places with zeros so both have "
+                f"{places} decimal place{'s' if places > 1 else ''}:\n"
+                + _column(a, b, op, result, places)
             ),
             (
-                f"{'Add' if op == '+' else 'Subtract'} column by column from the "
-                f"right, as with whole numbers: {dstr(a)} {op} {dstr(b)} = "
-                f"{dstr(result)}."
+                f"{'Add' if op == '+' else 'Take away'} column by column from the "
+                "right, just as with whole numbers"
+                + (
+                    ", carrying when a column adds up to 10 or more"
+                    if op == "+"
+                    else ", borrowing when the top digit is too small"
+                )
+                + ". Put the point in the answer straight below the other points."
             ),
+            f"So {dstr(a)} {op} {dstr(b)} = {dstr(result)}.",
         ],
         title="Adding and subtracting decimals",
     )
@@ -293,7 +383,11 @@ def bodmas(rng: random.Random, level: float) -> Problem:
         a, b, c = r(2, 20), r(2, 9), r(2, 9)
         text, value = f"{a} + {b} × {c}", a + b * c
         steps = [
-            f"Multiply first: {b} × {c} = {b * c}.",
+            (
+                "There is a + and a ×. In BODMAS, M (multiply) comes before A "
+                "(add), so do the × first, even though it is on the right."
+            ),
+            f"Multiply: {b} × {c} = {b * c}. Now we have {a} + {b * c}.",
             f"Then add: {a} + {b * c} = {a + b * c}.",
         ]
     elif level < 0.4:
@@ -302,19 +396,27 @@ def bodmas(rng: random.Random, level: float) -> Problem:
         d = r(2, 6)
         text, value = f"{a} - {b} × {c} + {d}", a - b * c + d
         steps = [
-            f"Multiply first: {b} × {c} = {b * c}.",
+            "Multiplication comes before adding and taking away, so do the × first.",
+            f"Multiply: {b} × {c} = {b * c}. Now we have {a} - {b * c} + {d}.",
             (
-                f"Then work left to right: {a} - {b * c} = {a - b * c}, and "
-                f"{a - b * c} + {d} = {value}."
+                "Only - and + are left. They are equal in rank, so work from "
+                f"left to right: {a} - {b * c} = {a - b * c}."
             ),
+            f"Then {a - b * c} + {d} = {value}.",
         ]
     elif level < 0.6:
         a, b, c, d = r(2, 9), r(2, 15), r(1, 9), r(1, 20)
         text, value = f"{a} × ({b} + {c}) - {d}", a * (b + c) - d
         steps = [
-            f"Brackets first: {b} + {c} = {b + c}.",
-            f"Multiply: {a} × {b + c} = {a * (b + c)}.",
-            f"Subtract: {a * (b + c)} - {d} = {value}.",
+            (
+                f"B in BODMAS is brackets. Always work out the brackets first: "
+                f"{b} + {c} = {b + c}. Now we have {a} × {b + c} - {d}."
+            ),
+            (
+                f"Multiplication comes before taking away: {a} × {b + c} = "
+                f"{a * (b + c)}. Now we have {a * (b + c)} - {d}."
+            ),
+            f"Take away: {a * (b + c)} - {d} = {value}.",
         ]
     elif level < 0.8:
         b, q = r(2, 9), r(2, 12)
@@ -324,10 +426,18 @@ def bodmas(rng: random.Random, level: float) -> Problem:
         text, value = f"{a} ÷ {b} + {c} × {d} - {e}", q + c * d - e
         steps = [
             (
-                f"Division and multiplication first: {a} ÷ {b} = {q} and "
-                f"{c} × {d} = {c * d}."
+                "There are no brackets or powers. Division and multiplication "
+                "(D and M) come next, before adding and taking away."
             ),
-            f"Then add and subtract from left to right: {q} + {c * d} - {e} = {value}.",
+            (
+                f"Divide: {a} ÷ {b} = {q}. Multiply: {c} × {d} = {c * d}. Now we "
+                f"have {q} + {c * d} - {e}."
+            ),
+            (
+                "Adding and taking away are equal in rank, so work from left to "
+                f"right: {q} + {c * d} = {q + c * d}, then {q + c * d} - {e} = "
+                f"{value}."
+            ),
         ]
     else:
         b = r(2, 6)
@@ -339,10 +449,19 @@ def bodmas(rng: random.Random, level: float) -> Problem:
         text = f"{a} × ({b} - {c}) + {d}²"
         value = total + d * d
         steps = [
-            f"Brackets first: {b} - {c} = {inner}.",
-            f"Order (powers) next: {d}² = {d * d}.",
-            f"Multiply: {a} × ({inner}) = {total}.",
-            f"Add: {total} + {d * d} = {value}.",
+            (
+                f"Brackets first: {b} - {c} = {inner}. (Taking a bigger number "
+                "from a smaller one gives a negative answer.)"
+            ),
+            (
+                f"O in BODMAS includes powers. {d}² means {d} × {d} = {d * d}. "
+                f"Now we have {a} × ({inner}) + {d * d}."
+            ),
+            (
+                f"Multiply next: {a} × ({inner}) = {total}. A positive times a "
+                "negative is negative."
+            ),
+            f"Add last: {total} + {d * d} = {value}.",
         ]
 
     return Problem(

@@ -63,8 +63,9 @@ title = "Using BODMAS"
 body = """
 Work out 10 + 4 × 5.
 
-1. Multiply first: 4 × 5 = 20.
-2. Then add: 10 + 20 = 30.
+1. There is a + and a ×. In BODMAS, M (multiply) comes before A (add), so do the × first, even though it is on the right.
+2. Multiply: 4 × 5 = 20. Now we have 10 + 20.
+3. Then add: 10 + 20 = 30.
 
 Answer: 30
 """
@@ -76,8 +77,9 @@ title = "Using BODMAS"
 body = """
 Work out 8 + 8 × 9.
 
-1. Multiply first: 8 × 9 = 72.
-2. Then add: 8 + 72 = 80.
+1. There is a + and a ×. In BODMAS, M (multiply) comes before A (add), so do the × first, even though it is on the right.
+2. Multiply: 8 × 9 = 72. Now we have 8 + 72.
+3. Then add: 8 + 72 = 80.
 
 Answer: 80
 """
@@ -89,8 +91,10 @@ title = "Using BODMAS"
 body = """
 Work out 35 - 4 × 8 + 3.
 
-1. Multiply first: 4 × 8 = 32.
-2. Then work left to right: 35 - 32 = 3, and 3 + 3 = 6.
+1. Multiplication comes before adding and taking away, so do the × first.
+2. Multiply: 4 × 8 = 32. Now we have 35 - 32 + 3.
+3. Only - and + are left. They are equal in rank, so work from left to right: 35 - 32 = 3.
+4. Then 3 + 3 = 6.
 
 Answer: 6
 """
@@ -102,9 +106,9 @@ title = "Using BODMAS"
 body = """
 Work out 9 × (4 + 1) - 11.
 
-1. Brackets first: 4 + 1 = 5.
-2. Multiply: 9 × 5 = 45.
-3. Subtract: 45 - 11 = 34.
+1. B in BODMAS is brackets. Always work out the brackets first: 4 + 1 = 5. Now we have 9 × 5 - 11.
+2. Multiplication comes before taking away: 9 × 5 = 45. Now we have 45 - 11.
+3. Take away: 45 - 11 = 34.
 
 Answer: 34
 """
@@ -116,9 +120,9 @@ title = "Using BODMAS"
 body = """
 Work out 8 × (12 + 3) - 11.
 
-1. Brackets first: 12 + 3 = 15.
-2. Multiply: 8 × 15 = 120.
-3. Subtract: 120 - 11 = 109.
+1. B in BODMAS is brackets. Always work out the brackets first: 12 + 3 = 15. Now we have 8 × 15 - 11.
+2. Multiplication comes before taking away: 8 × 15 = 120. Now we have 120 - 11.
+3. Take away: 120 - 11 = 109.
 
 Answer: 109
 """
@@ -130,8 +134,9 @@ title = "Using BODMAS"
 body = """
 Work out 25 ÷ 5 + 9 × 8 - 3.
 
-1. Division and multiplication first: 25 ÷ 5 = 5 and 9 × 8 = 72.
-2. Then add and subtract from left to right: 5 + 72 - 3 = 74.
+1. There are no brackets or powers. Division and multiplication (D and M) come next, before adding and taking away.
+2. Divide: 25 ÷ 5 = 5. Multiply: 9 × 8 = 72. Now we have 5 + 72 - 3.
+3. Adding and taking away are equal in rank, so work from left to right: 5 + 72 = 77, then 77 - 3 = 74.
 
 Answer: 74
 """
@@ -143,10 +148,10 @@ title = "Using BODMAS"
 body = """
 Work out 4 × (5 - 11) + 5².
 
-1. Brackets first: 5 - 11 = -6.
-2. Order (powers) next: 5² = 25.
-3. Multiply: 4 × (-6) = -24.
-4. Add: -24 + 25 = 1.
+1. Brackets first: 5 - 11 = -6. (Taking a bigger number from a smaller one gives a negative answer.)
+2. O in BODMAS includes powers. 5² means 5 × 5 = 25. Now we have 4 × (-6) + 25.
+3. Multiply next: 4 × (-6) = -24. A positive times a negative is negative.
+4. Add last: -24 + 25 = 1.
 
 Answer: 1
 """
@@ -158,10 +163,10 @@ title = "Using BODMAS"
 body = """
 Work out 4 × (6 - 11) + 5².
 
-1. Brackets first: 6 - 11 = -5.
-2. Order (powers) next: 5² = 25.
-3. Multiply: 4 × (-5) = -20.
-4. Add: -20 + 25 = 5.
+1. Brackets first: 6 - 11 = -5. (Taking a bigger number from a smaller one gives a negative answer.)
+2. O in BODMAS includes powers. 5² means 5 × 5 = 25. Now we have 4 × (-5) + 25.
+3. Multiply next: 4 × (-5) = -20. A positive times a negative is negative.
+4. Add last: -20 + 25 = 5.
 
 Answer: 5
 """

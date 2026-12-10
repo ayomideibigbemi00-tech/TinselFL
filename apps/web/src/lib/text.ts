@@ -54,3 +54,34 @@ export function contentParagraphs(body: string): string[] {
     .filter((paragraph) => paragraph.trim() !== "")
     .map(unwrapParagraph);
 }
+
+/** A run of lines inside one paragraph: ordinary text, or a figure (lines
+ * indented by four or more spaces, such as a sum set out in columns or a
+ * worked line of algebra) that must keep its spacing. */
+export interface ParagraphSegment {
+  kind: "text" | "figure";
+  text: string;
+}
+
+const FIGURE_LINE = /^ {4,}\S/;
+
+/** Split a display paragraph into text and figure segments. Figures lose the
+ * shared four-space indent and are shown in a fixed-width font, so digits in
+ * columns stay lined up. */
+export function paragraphSegments(paragraph: string): ParagraphSegment[] {
+  const segments: ParagraphSegment[] = [];
+
+  for (const line of paragraph.split("\n")) {
+    const kind = FIGURE_LINE.test(line) ? "figure" : "text";
+    const text = kind === "figure" ? line.slice(4) : line;
+    const last = segments[segments.length - 1];
+
+    if (last && last.kind === kind) {
+      last.text += `\n${text}`;
+    } else {
+      segments.push({ kind, text });
+    }
+  }
+
+  return segments;
+}

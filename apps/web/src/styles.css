@@ -657,6 +657,25 @@ a:hover {
   white-space: pre-wrap;
 }
 
+/* Indented lines in lessons and worked examples: sums set out in columns
+   and lines of working. A fixed-width font keeps the columns lined up. */
+.content-body .content-text,
+.content-body .content-figure {
+  display: block;
+}
+
+.content-body .content-figure {
+  margin: 6px 0;
+  padding: 8px 12px;
+  overflow-x: auto;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.95em;
+  line-height: 1.5;
+  white-space: pre;
+  background: var(--surface);
+  border-radius: 8px;
+}
+
 .question {
   display: flex;
   flex-direction: column;
