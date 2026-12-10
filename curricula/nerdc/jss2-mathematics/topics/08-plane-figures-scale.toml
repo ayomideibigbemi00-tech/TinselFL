@@ -14,29 +14,55 @@ description = "Use the sides, angles and diagonals of parallelograms, rhombuses,
 prerequisites = ["jss1_plane_shape_properties", "jss1_angles_parallel_lines"]
 
 [[concepts.lessons]]
-title = "Sides, angles and diagonals"
+title = "The words"
 body = """
-A quadrilateral has four sides, and its four angles add up to 360°. The special
-quadrilaterals are described by their sides, angles and diagonals (the lines
-joining opposite corners).
+A quadrilateral is any flat shape with four straight sides. "Quad" means four.
 
-- Parallelogram: opposite sides equal and parallel; opposite angles equal;
-  neighbouring angles add up to 180°; the diagonals cut each other in half
-  (bisect each other).
-- Rectangle: a parallelogram with four right angles; its diagonals are equal.
-- Rhombus: a parallelogram with four equal sides; its diagonals cross at right
-  angles and cut its angles in half.
-- Square: a rectangle and a rhombus at once, so it has all of these
-  properties.
-- Kite: two pairs of equal neighbouring sides; one pair of opposite angles is
-  equal; its diagonals cross at right angles, and one diagonal cuts the other
-  in half.
+The four angles inside any quadrilateral add up to 360°. (Draw a line from one corner to the opposite corner. You get two triangles, and 2 × 180° = 360°.)
+
+Words we use to describe them:
+- Parallel lines go in the same direction and never meet, like railway tracks.
+- A diagonal is a line joining two opposite corners.
+- Bisect means cut exactly in half.
+- A right angle is 90°, a square corner.
+"""
+regular = """
+A quadrilateral has four sides and its angles add up to 360°. Special quadrilaterals are described by their sides, angles and diagonals (lines joining opposite corners).
+"""
+
+[[concepts.lessons]]
+title = "The special quadrilaterals"
+body = """
+- Parallelogram: opposite sides are equal and parallel. Opposite angles are equal. Two angles next to each other add up to 180°. The diagonals bisect each other.
+- Rectangle: a parallelogram with four right angles. Its diagonals are equal in length.
+- Rhombus: a parallelogram with all four sides equal, like a pushed-over square. Its diagonals cross at right angles and cut its corner angles in half.
+- Square: four equal sides and four right angles. It is a rectangle and a rhombus at the same time, so it has every property of both.
+- Kite: two pairs of equal sides that are next to each other. One pair of opposite angles is equal. The diagonals cross at right angles, and one diagonal cuts the other in half.
+- Trapezium: exactly one pair of parallel sides.
+"""
+regular = """
+- Parallelogram: opposite sides equal and parallel; opposite angles equal; neighbouring angles add to 180°; diagonals bisect each other.
+- Rectangle: a parallelogram with four right angles; equal diagonals.
+- Rhombus: a parallelogram with four equal sides; diagonals cross at right angles and bisect its angles.
+- Square: both a rectangle and a rhombus.
+- Kite: two pairs of equal neighbouring sides; one pair of equal opposite angles; diagonals at right angles, one bisecting the other.
 - Trapezium: exactly one pair of parallel sides.
 """
 
 [[concepts.examples]]
 title = "Angles of a parallelogram"
 body = """
+One angle of a parallelogram is 65°. Find the other three.
+
+1. In a parallelogram, opposite angles are equal. So the angle opposite 65° is also 65°.
+2. Two angles next to each other add up to 180°. So the angle next to 65° is 180° - 65° = 115°.
+3. The angle opposite that one is also 115°.
+4. Going round the shape: 65°, 115°, 65°, 115°.
+5. Check: 65 + 115 + 65 + 115 = 360. A quadrilateral's angles add to 360°. ✓
+
+Answer: 65°, 115°, 65°, 115°.
+"""
+regular = """
 One angle of a parallelogram is 65°. Find the other three.
 
 1. The opposite angle is equal: 65°.
@@ -50,6 +76,16 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "The fourth angle"
 body = """
+Three angles of a quadrilateral are 80°, 95° and 110°. Find the fourth.
+
+1. The four angles of any quadrilateral add up to 360°.
+2. Add the three we know: 80 + 95 = 175, and 175 + 110 = 285.
+3. The fourth angle is what is left: 360 - 285 = 75.
+4. Check: 80 + 95 + 110 + 75 = 360. ✓
+
+Answer: 75°.
+"""
+regular = """
 Three angles of a quadrilateral are 80°, 95° and 110°. Find the fourth.
 
 1. The angles add up to 360°.
@@ -66,6 +102,14 @@ body = """
 One angle of a parallelogram is 105°. What is the size of a neighbouring angle, in degrees?
 
 1. In a parallelogram, neighbouring angles add to 180° and opposite angles are equal.
+2. We want the neighbouring angle, so take 105° from 180°: 180 - 105 = 75°.
+
+Answer: 75°
+"""
+regular = """
+One angle of a parallelogram is 105°. What is the size of a neighbouring angle, in degrees?
+
+1. In a parallelogram, neighbouring angles add to 180° and opposite angles are equal.
 2. So the answer is 75°.
 
 Answer: 75°
@@ -76,6 +120,14 @@ generated = true
 [[concepts.examples]]
 title = "Angles in a parallelogram"
 body = """
+One angle of a parallelogram is 127°. What is the size of a neighbouring angle, in degrees?
+
+1. In a parallelogram, neighbouring angles add to 180° and opposite angles are equal.
+2. We want the neighbouring angle, so take 127° from 180°: 180 - 127 = 53°.
+
+Answer: 53°
+"""
+regular = """
 One angle of a parallelogram is 127°. What is the size of a neighbouring angle, in degrees?
 
 1. In a parallelogram, neighbouring angles add to 180° and opposite angles are equal.
@@ -92,6 +144,14 @@ body = """
 Which quadrilateral has all sides equal and all angles 90°?
 
 1. Recall the properties of the special quadrilaterals.
+2. Think about the sides (equal? parallel?), the angles, and the diagonals (equal? crossing at right angles? cut in half?). Check each choice against the question.
+
+Answer: Square
+"""
+regular = """
+Which quadrilateral has all sides equal and all angles 90°?
+
+1. Recall the properties of the special quadrilaterals.
 
 Answer: Square
 """
@@ -101,6 +161,15 @@ generated = true
 [[concepts.examples]]
 title = "The fourth angle"
 body = """
+Three angles of a quadrilateral are 118°, 96° and 88°. What is the fourth angle, in degrees?
+
+1. The angles of a quadrilateral add up to 360°.
+2. Add the three angles we know: 118 + 96 + 88 = 302.
+3. The fourth angle is what is left of 360°: 360 - 302 = 58°.
+
+Answer: 58°
+"""
+regular = """
 Three angles of a quadrilateral are 118°, 96° and 88°. What is the fourth angle, in degrees?
 
 1. The angles of a quadrilateral add up to 360°.
@@ -117,6 +186,15 @@ body = """
 Three angles of a quadrilateral are 101°, 104° and 73°. What is the fourth angle, in degrees?
 
 1. The angles of a quadrilateral add up to 360°.
+2. Add the three angles we know: 101 + 104 + 73 = 278.
+3. The fourth angle is what is left of 360°: 360 - 278 = 82°.
+
+Answer: 82°
+"""
+regular = """
+Three angles of a quadrilateral are 101°, 104° and 73°. What is the fourth angle, in degrees?
+
+1. The angles of a quadrilateral add up to 360°.
 2. 360 - 278 = 82°.
 
 Answer: 82°
@@ -127,6 +205,14 @@ generated = true
 [[concepts.examples]]
 title = "Diagonals of a rhombus"
 body = """
+One angle of a rhombus is 46°. A diagonal cuts this angle in half. What is each half, in degrees?
+
+1. The diagonals of a rhombus bisect its angles. Bisect means cut into two equal halves.
+2. 46 ÷ 2 = 23°.
+
+Answer: 23°
+"""
+regular = """
 One angle of a rhombus is 46°. A diagonal cuts this angle in half. What is each half, in degrees?
 
 1. The diagonals of a rhombus bisect its angles.
@@ -142,6 +228,15 @@ title = "Angles with a letter"
 body = """
 The angles of a quadrilateral are 2x°, 3x°, 3x° and 4x°. What is x?
 
+1. The four angles of a quadrilateral add up to 360°, so 2x + 3x + 3x + 4x = 360. Collect the x terms: 12x = 360.
+2. Divide both sides by 12: x = 360 ÷ 12 = 30.
+3. Check: the angles are 60°, 90°, 90°, 120°, which add up to 360°. ✓
+
+Answer: 30
+"""
+regular = """
+The angles of a quadrilateral are 2x°, 3x°, 3x° and 4x°. What is x?
+
 1. 2x + 3x + 3x + 4x = 360, so 12x = 360.
 2. x = 30.
 
@@ -153,6 +248,15 @@ generated = true
 [[concepts.examples]]
 title = "Angles with a letter"
 body = """
+The angles of a quadrilateral are 2x°, 2x°, 3x° and 5x°. What is x?
+
+1. The four angles of a quadrilateral add up to 360°, so 2x + 2x + 3x + 5x = 360. Collect the x terms: 12x = 360.
+2. Divide both sides by 12: x = 360 ÷ 12 = 30.
+3. Check: the angles are 60°, 60°, 90°, 150°, which add up to 360°. ✓
+
+Answer: 30
+"""
+regular = """
 The angles of a quadrilateral are 2x°, 2x°, 3x° and 5x°. What is x?
 
 1. 2x + 2x + 3x + 5x = 360, so 12x = 360.
@@ -285,32 +389,56 @@ description = "Use a scale to change real lengths into drawing lengths and drawi
 prerequisites = ["jss2_ratio"]
 
 [[concepts.lessons]]
-title = "Big things on small paper"
+title = "What a scale is"
 body = """
-A scale drawing shows a real object with every length made smaller (or larger)
-by the same factor. Maps, house plans and the plan of a school compound are
-scale drawings.
+A scale drawing shows a real object with every length made smaller (or bigger) by the same amount. Maps, house plans and the plan of a school compound are scale drawings.
 
-A scale can be written in two ways:
+The scale tells you how the drawing compares with real life. It can be written in two ways:
+- In words: "1 cm represents 5 m". Each 1 cm on paper stands for 5 m on the ground.
+- As a ratio: 1 : 500. Each 1 unit on paper stands for 500 of the same units in real life.
 
-- In words or units: 1 cm represents 5 m.
-- As a ratio: 1 : 500, meaning 1 unit on the drawing stands for 500 of the same
-  units in real life.
+To change words into a ratio, make the units the same. 5 m = 500 cm, so "1 cm represents 5 m" is the same as 1 : 500.
 
-To change between them, make the units the same. 1 cm represents 5 m means
-1 cm represents 500 cm, which is 1 : 500.
+Angles do not change in a scale drawing. Only lengths change.
+"""
+regular = """
+A scale drawing shows every length changed by the same factor. A scale is written in units (1 cm represents 5 m) or as a ratio (1 : 500). Make the units the same to convert: 5 m = 500 cm. Angles are unchanged.
+"""
 
-- Real length = drawing length × scale factor.
-- Drawing length = real length ÷ scale factor.
+[[concepts.lessons]]
+title = "Using the scale"
+body = """
+With the scale 1 : n:
+- Drawing to real life: multiply. Real length = drawing length × n.
+- Real life to drawing: divide. Drawing length = real length ÷ n.
 
-Angles are not changed in a scale drawing, only lengths.
+Example: scale 1 : 500. A wall is 3 cm long on the plan. Real length = 3 × 500 = 1,500 cm = 15 m.
+
+Then change the units to something sensible, such as m or km.
+    100 cm = 1 m
+    1,000 m = 1 km
+"""
+regular = """
+real length = drawing length × scale factor
+    drawing length = real length ÷ scale factor
+
+Then convert to sensible units (100 cm = 1 m, 1,000 m = 1 km).
 """
 
 [[concepts.examples]]
 title = "Reading a map"
 body = """
-A map has a scale of 1 : 50,000. Two towns are 6 cm apart on the map. How far
-apart are they in real life, in km?
+A map has a scale of 1 : 50,000. Two towns are 6 cm apart on the map. How far apart are they in real life, in km?
+
+1. The scale means 1 cm on the map is 50,000 cm in real life.
+2. Map to real life, so multiply: 6 × 50,000 = 300,000 cm.
+3. Change cm to m: divide by 100. 300,000 ÷ 100 = 3,000 m.
+4. Change m to km: divide by 1,000. 3,000 ÷ 1,000 = 3 km.
+
+Answer: 3 km.
+"""
+regular = """
+A map has a scale of 1 : 50,000. Two towns are 6 cm apart on the map. How far apart are they in real life, in km?
 
 1. Real distance = 6 × 50,000 = 300,000 cm.
 2. 300,000 cm = 3,000 m = 3 km.
@@ -322,8 +450,17 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Making a plan"
 body = """
-A classroom is 9 m long. It is drawn using the scale 1 cm to 2 m. How long is
-it on the drawing?
+A classroom is 9 m long. It is drawn using the scale 1 cm to 2 m. How long is it on the drawing?
+
+1. Each 1 cm on the drawing stands for 2 m of real classroom.
+2. Real life to drawing, so divide: how many 2 m pieces fit in 9 m? 9 ÷ 2 = 4.5.
+3. So we need 4.5 cm on the drawing.
+4. Check: 4.5 cm × 2 m = 9 m. ✓
+
+Answer: 4.5 cm.
+"""
+regular = """
+A classroom is 9 m long. It is drawn using the scale 1 cm to 2 m. How long is it on the drawing?
 
 1. Each 1 cm stands for 2 m.
 2. 9 m ÷ 2 m = 4.5.
@@ -335,6 +472,14 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Using a scale"
 body = """
+A scale says 1 cm represents 15 m. A path is 12 cm long on the drawing. How long is the real path, in metres?
+
+1. Drawing to real life: the real thing is bigger, so multiply.
+2. Each cm stands for 15 m, so 12 cm stands for 12 × 15 = 180 m.
+
+Answer: 180 m
+"""
+regular = """
 A scale says 1 cm represents 15 m. A path is 12 cm long on the drawing. How long is the real path, in metres?
 
 1. Each cm stands for 15 m, so 12 cm stands for 12 × 15 = 180 m.
@@ -349,6 +494,14 @@ title = "Using a scale"
 body = """
 A scale says 1 cm represents 8 m. A path is 7 cm long on the drawing. How long is the real path, in metres?
 
+1. Drawing to real life: the real thing is bigger, so multiply.
+2. Each cm stands for 8 m, so 7 cm stands for 7 × 8 = 56 m.
+
+Answer: 56 m
+"""
+regular = """
+A scale says 1 cm represents 8 m. A path is 7 cm long on the drawing. How long is the real path, in metres?
+
 1. Each cm stands for 8 m, so 7 cm stands for 7 × 8 = 56 m.
 
 Answer: 56 m
@@ -359,6 +512,15 @@ generated = true
 [[concepts.examples]]
 title = "A scale as a ratio"
 body = """
+Write the scale '1 cm represents 25 m' as a ratio.
+
+1. A ratio scale has no units, so both sides must be in the same unit. Change everything to cm.
+2. 1 m = 100 cm, so 25 m = 25 × 100 = 2,500 cm.
+3. So the ratio is 1 : 2,500.
+
+Answer: 1 : 2,500
+"""
+regular = """
 Write the scale '1 cm represents 25 m' as a ratio.
 
 1. 25 m = 2,500 cm.
@@ -374,6 +536,14 @@ title = "Map distances"
 body = """
 On a map of scale 1 : 100,000, a road is 5 cm long. What is its real length, in km?
 
+1. 1 : 100,000 means 1 cm on the map is 100,000 cm in real life. Real length = 5 × 100,000 = 500,000 cm.
+2. Change cm to km. 1 km = 100,000 cm, so divide by 100,000: 500,000 ÷ 100,000 = 5 km.
+
+Answer: 5 km
+"""
+regular = """
+On a map of scale 1 : 100,000, a road is 5 cm long. What is its real length, in km?
+
 1. Real length = 5 × 100,000 = 500,000 cm.
 2. 500,000 cm ÷ 100,000 = 5 km.
 
@@ -385,6 +555,14 @@ generated = true
 [[concepts.examples]]
 title = "Map distances"
 body = """
+On a map of scale 1 : 20,000, a road is 3 cm long. What is its real length, in km?
+
+1. 1 : 20,000 means 1 cm on the map is 20,000 cm in real life. Real length = 3 × 20,000 = 60,000 cm.
+2. Change cm to km. 1 km = 100,000 cm, so divide by 100,000: 60,000 ÷ 100,000 = 0.6 km.
+
+Answer: 0.6 km
+"""
+regular = """
 On a map of scale 1 : 20,000, a road is 3 cm long. What is its real length, in km?
 
 1. Real length = 3 × 20,000 = 60,000 cm.
@@ -400,6 +578,14 @@ title = "From real size to drawing"
 body = """
 A field 32 m long is drawn with a scale of 1 : 1,000. How long is it on the drawing, in cm?
 
+1. Use the same unit as the drawing: 1 m = 100 cm, so 32 m = 3,200 cm.
+2. Real life to drawing: the drawing is smaller, so divide by 1,000. Drawing length = 3,200 ÷ 1,000 = 3.2 cm.
+
+Answer: 3.2 cm
+"""
+regular = """
+A field 32 m long is drawn with a scale of 1 : 1,000. How long is it on the drawing, in cm?
+
 1. 32 m = 3,200 cm.
 2. Drawing length = 3,200 ÷ 1,000 = 3.2 cm.
 
@@ -413,6 +599,15 @@ title = "Real area from a plan"
 body = """
 On a plan of scale 1 : 100, a room is 4 cm by 2 cm. What is the real floor area of the room, in m²?
 
+1. Change each length to real size first, then find the area. (Do not use the scale on the area itself.)
+2. Real lengths: 4 × 100 = 400 cm = 4 m, and 2 × 100 = 200 cm = 2 m.
+3. Area of a rectangle = length × width = 4 × 2 = 8 m².
+
+Answer: 8 m²
+"""
+regular = """
+On a plan of scale 1 : 100, a room is 4 cm by 2 cm. What is the real floor area of the room, in m²?
+
 1. Real lengths: 4 × 100 = 400 cm = 4 m, and 2 × 100 = 200 cm = 2 m.
 2. Area = 4 × 2 = 8 m².
 
@@ -424,6 +619,15 @@ generated = true
 [[concepts.examples]]
 title = "Real area from a plan"
 body = """
+On a plan of scale 1 : 50, a room is 6 cm by 3 cm. What is the real floor area of the room, in m²?
+
+1. Change each length to real size first, then find the area. (Do not use the scale on the area itself.)
+2. Real lengths: 6 × 50 = 300 cm = 3 m, and 3 × 50 = 150 cm = 1.5 m.
+3. Area of a rectangle = length × width = 3 × 1.5 = 4.5 m².
+
+Answer: 4.5 m²
+"""
+regular = """
 On a plan of scale 1 : 50, a room is 6 cm by 3 cm. What is the real floor area of the room, in m²?
 
 1. Real lengths: 6 × 50 = 300 cm = 3 m, and 3 × 50 = 150 cm = 1.5 m.

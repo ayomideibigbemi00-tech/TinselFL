@@ -6,7 +6,7 @@ import math
 import random
 from fractions import Fraction
 
-from ..qlib import Problem, build, commas, dec, dstr
+from ..qlib import Problem, both, build, commas, dec, dstr, simple
 
 
 def _wrap(maker, title):
@@ -68,9 +68,22 @@ def standard_form(rng: random.Random, level: float) -> Problem:
             [
                 "Standard form is A × 10^n with A from 1 up to (not including) 10.",
                 f"Put the point after the first non-zero digit: A = {dstr(mantissa)}.",
-                (
+                both(
+                    f"Count how many places the point moves to get from {shown} to "
+                    f"{dstr(mantissa)}: {move} place{'s' if move > 1 else ''} "
+                    f"{'left' if power > 0 else 'right'}. "
+                    + (
+                        f"The number is big, so n is positive: n = {power}."
+                        if power > 0
+                        else f"The number is less than 1, so n is negative: n = {power}."
+                    ),
                     f"The point moves {move} place{'s' if move > 1 else ''} "
-                    f"{'left' if power > 0 else 'right'}, so n = {power}."
+                    f"{'left' if power > 0 else 'right'}, so n = {power}.",
+                ),
+                simple(
+                    f"Check: {dstr(mantissa)} is between 1 and 10, and moving its point "
+                    f"{move} place{'s' if move > 1 else ''} "
+                    f"{'right' if power > 0 else 'left'} gives back {shown}. ✓"
                 ),
             ],
             distractors=wrong,
@@ -93,10 +106,18 @@ def standard_form(rng: random.Random, level: float) -> Problem:
             prompt,
             answer,
             [
-                (
+                both(
+                    f"10^{power} tells you to move the point {abs(power)} places "
+                    + (
+                        "right, because the power is positive (the number gets bigger)."
+                        if power > 0
+                        else "left, because the power is negative (the number gets "
+                        "smaller)."
+                    ),
                     f"10^{power} moves the point {abs(power)} places "
-                    f"{'right' if power > 0 else 'left'}."
+                    f"{'right' if power > 0 else 'left'}.",
                 ),
+                simple("Fill any empty places with zeros as the point moves."),
                 f"{dstr(mantissa)} becomes {commas(int(value)) if power > 0 else answer}.",
             ],
             title="From standard form to an ordinary number",
@@ -125,20 +146,34 @@ def standard_form(rng: random.Random, level: float) -> Problem:
         _sf(mantissa, power + extra - 1),
     ]
     steps = [
+        simple(
+            "Deal with the numbers and the powers of 10 separately, then put them "
+            "together."
+        ),
         (
             f"{'Divide' if divide else 'Multiply'} the numbers: {dstr(a)} {op} {dstr(b)} = "
             f"{dstr(raw)}."
         ),
-        (
+        both(
+            f"{'Subtract' if divide else 'Add'} the powers, because "
+            f"{'dividing' if divide else 'multiplying'} powers of 10 "
+            f"{'takes away' if divide else 'adds'} the number of zeros: "
+            f"10^{m} {op} 10^{n} = 10^{power}.",
             f"{'Subtract' if divide else 'Add'} the powers: 10^{m} {op} 10^{n} = "
-            f"10^{power}."
+            f"10^{power}.",
         ),
     ]
 
     if extra:
         steps.append(
-            f"{dstr(raw)} is not between 1 and 10: {dstr(raw)} = {dstr(mantissa)} × "
-            f"10^{extra}, so the power becomes {power + extra}."
+            both(
+                f"In standard form the first number must be from 1 up to 10, but "
+                f"{dstr(raw)} is not. Write {dstr(raw)} = {dstr(mantissa)} × 10^{extra}. "
+                f"So the power becomes {power} {'+' if extra > 0 else '-'} {abs(extra)} = "
+                f"{power + extra}.",
+                f"{dstr(raw)} is not between 1 and 10: {dstr(raw)} = {dstr(mantissa)} × "
+                f"10^{extra}, so the power becomes {power + extra}.",
+            )
         )
 
     return Problem(
@@ -162,14 +197,37 @@ def squares_square_roots(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"What is {n}²?",
             n * n,
-            [f"{n}² means {n} × {n} = {n * n}."],
+            [
+                simple(f"The small 2 means multiply {n} by itself."),
+                both(
+                    (
+                        f"{n} × {n}: split the second {n} into {n // 10 * 10} and "
+                        f"{n % 10}. {n} × {n // 10 * 10} = {n * (n // 10 * 10)} and "
+                        f"{n} × {n % 10} = {n * (n % 10)}. Add: "
+                        f"{n * (n // 10 * 10)} + {n * (n % 10)} = {n * n}."
+                    )
+                    if n % 10
+                    else f"{n} × {n} = {n * n}.",
+                    f"{n}² means {n} × {n} = {n * n}.",
+                ),
+            ],
             title="Squaring a number",
         )
 
     if level < 0.45:
         if rng.random() < 0.6:
             n = r(12, 45)
-            steps = [f"Look for the number that multiplies by itself to give {n * n}."]
+            steps = [
+                both(
+                    f"The square root (√) of {n * n} is the number that multiplies by "
+                    f"itself to give {n * n}.",
+                    f"Look for the number that multiplies by itself to give {n * n}.",
+                ),
+                simple(
+                    "One way to find it: break the number into prime factors (primes "
+                    "are 2, 3, 5, 7, 11, ...)."
+                ),
+            ]
             square = n * n
             factors = []
             rest = square
@@ -181,6 +239,7 @@ def squares_square_roots(rng: random.Random, level: float) -> Problem:
                 f"{n * n} = {' × '.join(map(str, factors))}. Pair the factors: one "
                 f"of each pair gives {' × '.join(map(str, factors[::2]))} = {n}."
             )
+            steps.append(simple(f"Check: {n} × {n} = {n * n}. ✓"))
             return Problem(f"What is √{n * n}?", n, steps, title="Square roots")
 
         a, b = r(1, 9), r(2, 12)
@@ -192,8 +251,13 @@ def squares_square_roots(rng: random.Random, level: float) -> Problem:
             f"What is √({a * a}/{b * b})? Give a fraction, for example 2/3.",
             f"{a}/{b}",
             [
-                "Take the square root of the top and of the bottom.",
+                both(
+                    "To find the square root of a fraction, take the square root of "
+                    "the top and the square root of the bottom separately.",
+                    "Take the square root of the top and of the bottom.",
+                ),
                 f"√{a * a} = {a} and √{b * b} = {b}, so the answer is {a}/{b}.",
+                simple(f"Check: {a}/{b} × {a}/{b} = {a * a}/{b * b}. ✓"),
             ],
             title="Square root of a fraction",
         )
@@ -209,8 +273,13 @@ def squares_square_roots(rng: random.Random, level: float) -> Problem:
             f"What is √{dstr(root * root)}?",
             dstr(root),
             [
-                f"{dstr(root * root)} = {n * n}/100.",
+                both(
+                    f"Write the decimal as a fraction: two decimal places means "
+                    f"hundredths, so {dstr(root * root)} = {n * n}/100.",
+                    f"{dstr(root * root)} = {n * n}/100.",
+                ),
                 f"√{n * n} = {n} and √100 = 10, so the root is {n}/10 = {dstr(root)}.",
+                simple(f"Check: {dstr(root)} × {dstr(root)} = {dstr(root * root)}. ✓"),
             ],
             title="Square root of a decimal",
         )
@@ -223,9 +292,21 @@ def squares_square_roots(rng: random.Random, level: float) -> Problem:
         "perfect square?",
         k,
         [
+            simple(
+                "A perfect square is a whole number times itself, such as 36 = 6 × 6. "
+                "Its factors come in matching pairs."
+            ),
             f"{n} = {k} × {m}² = {k} × {m * m}.",
-            f"{m}² is already a square; the factor {k} has no partner.",
-            f"Multiplying by {k} gives {n * k} = ({k * m})².",
+            both(
+                f"{m}² = {m} × {m} is already a pair. The factor {k} is on its own: it "
+                f"has no partner.",
+                f"{m}² is already a square; the factor {k} has no partner.",
+            ),
+            both(
+                f"Give {k} a partner by multiplying by {k}: {n} × {k} = {commas(n * k)}, "
+                f"and {commas(n * k)} = {k * m} × {k * m} = ({k * m})².",
+                f"Multiplying by {k} gives {n * k} = ({k * m})².",
+            ),
         ],
         title="Making a perfect square",
     )
@@ -255,8 +336,17 @@ def ratio(rng: random.Random, level: float) -> Problem:
             f"Simplify the ratio {a * k} : {b * k}.",
             _ratio(a, b),
             [
+                simple(
+                    "To simplify a ratio, divide both numbers by the same number, just "
+                    "like simplifying a fraction. Use the HCF (highest common factor) "
+                    "to do it in one step."
+                ),
                 f"The HCF of {a * k} and {b * k} is {k}.",
                 f"Divide both by {k}: {a * k} ÷ {k} = {a} and {b * k} ÷ {k} = {b}.",
+                simple(
+                    f"{a} and {b} have no common factor except 1, so {a} : {b} is "
+                    "as simple as it gets."
+                ),
             ],
             distractors=wrong,
             title="Simplifying a ratio",
@@ -280,8 +370,17 @@ def ratio(rng: random.Random, level: float) -> Problem:
             f"Simplify the ratio {x} {small} : {y} {big}.",
             answer,
             [
-                f"Use the same unit: {y} {big} = {y * factor} {small}.",
-                f"{a} : {b}. Divide both by their HCF, {g}: {answer}.",
+                both(
+                    f"A ratio only compares like with like, so first change both to the "
+                    f"same unit. {y} {big} = {y} × {factor} = {y * factor} {small}.",
+                    f"Use the same unit: {y} {big} = {y * factor} {small}.",
+                ),
+                both(
+                    f"Now the ratio is {a} : {b}. The HCF of {a} and {b} is {g}. Divide "
+                    f"both by {g}: {a} ÷ {g} = {a // g} and {b} ÷ {g} = {b // g}. So "
+                    f"{answer}.",
+                    f"{a} : {b}. Divide both by their HCF, {g}: {answer}.",
+                ),
             ],
             distractors=wrong,
             title="Ratios with units",
@@ -302,11 +401,25 @@ def ratio(rng: random.Random, level: float) -> Problem:
             f"How many naira does the {'larger' if larger else 'smaller'} share get?",
             share,
             [
-                f"Total parts: {a} + {b} = {a + b}.",
+                both(
+                    f"The ratio {a} : {b} means Ada gets {a} part{'s' if a > 1 else ''} "
+                    f"and Bola gets {b} part{'s' if b > 1 else ''}. Total parts: {a} + {b} = {a + b}.",
+                    f"Total parts: {a} + {b} = {a + b}.",
+                ),
                 f"One part: ₦{commas(total)} ÷ {a + b} = ₦{commas(unit)}.",
-                (
+                both(
                     f"The {'larger' if larger else 'smaller'} share is "
-                    f"{max(a, b) if larger else min(a, b)} parts: ₦{commas(share)}."
+                    f"{max(a, b) if larger else min(a, b)} part{'s' if (max(a, b) if larger else min(a, b)) > 1 else ''}: "
+                    f"{max(a, b) if larger else min(a, b)} × ₦{commas(unit)} = "
+                    f"₦{commas(share)}.",
+                    f"The {'larger' if larger else 'smaller'} share is "
+                    f"{max(a, b) if larger else min(a, b)} "
+                    f"part{'s' if (max(a, b) if larger else min(a, b)) > 1 else ''}: "
+                    f"₦{commas(share)}.",
+                ),
+                simple(
+                    f"Check: the two shares are ₦{commas(unit * a)} and "
+                    f"₦{commas(unit * b)}, which add up to ₦{commas(total)}. ✓"
                 ),
             ],
             shown=f"₦{commas(share)}",
@@ -326,11 +439,18 @@ def ratio(rng: random.Random, level: float) -> Problem:
             "pupils. How many boys are there?",
             unit * b,
             [
-                (
+                both(
+                    f"Girls : boys = {a} : {b} means {a} parts are girls and {b} "
+                    f"part{'s are' if b > 1 else ' is'} boys. Together that is {a} + {b} = {a + b} parts, and they "
+                    f"make {total} pupils. So one part is {total} ÷ {a + b} = {unit}.",
                     f"{a} + {b} = {a + b} parts make {total} pupils, so one part is "
-                    f"{total} ÷ {a + b} = {unit}."
+                    f"{total} ÷ {a + b} = {unit}.",
                 ),
                 f"Boys: {b} × {unit} = {unit * b}.",
+                simple(
+                    f"Check: girls are {a} × {unit} = {a * unit}, and {a * unit} + "
+                    f"{unit * b} = {total}. ✓"
+                ),
             ],
             title="Finding a part",
         )
@@ -345,9 +465,17 @@ def ratio(rng: random.Random, level: float) -> Problem:
         f"{parts[0]} : {parts[1]} : {parts[2]}. How many naira is the largest share?",
         largest,
         [
-            f"Total parts: {' + '.join(map(str, parts))} = {sum(parts)}.",
+            both(
+                f"Each number in the ratio is a number of parts. Total parts: "
+                f"{' + '.join(map(str, parts))} = {sum(parts)}.",
+                f"Total parts: {' + '.join(map(str, parts))} = {sum(parts)}.",
+            ),
             f"One part: ₦{commas(total)} ÷ {sum(parts)} = ₦{commas(unit)}.",
-            f"Largest share: {max(parts)} × ₦{commas(unit)} = ₦{commas(largest)}.",
+            both(
+                f"The largest share has the most parts, {max(parts)}. Largest share: "
+                f"{max(parts)} × ₦{commas(unit)} = ₦{commas(largest)}.",
+                f"Largest share: {max(parts)} × ₦{commas(unit)} = ₦{commas(largest)}.",
+            ),
         ],
         shown=f"₦{commas(largest)}",
         title="Sharing in a three-part ratio",
@@ -378,7 +506,18 @@ def percentages(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"What is {p}% of {n}?",
             int(value),
-            [f"{p}% = {p}/100.", f"{p}/100 × {n} = {int(value)}."],
+            [
+                both(
+                    f"Per cent means out of 100, so {p}% = {p}/100.",
+                    f"{p}% = {p}/100.",
+                ),
+                simple(f'"Of" means multiply, so work out {p}/100 × {n}.'),
+                both(
+                    f"{n} ÷ 100 = {dstr(Fraction(n, 100))}, and {dstr(Fraction(n, 100))} "
+                    f"× {p} = {int(value)}. (This is 1% of {n}, times {p}.)",
+                    f"{p}/100 × {n} = {int(value)}.",
+                ),
+            ],
             title="Percentage of a quantity",
         )
 
@@ -394,7 +533,18 @@ def percentages(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"Write {int(part)} as a percentage of {whole}. Give the number only.",
             p,
-            [f"{int(part)}/{whole} × 100 = {p}%."],
+            [
+                simple(
+                    f"Write a fraction with the part on top and the whole at the "
+                    f"bottom: {int(part)}/{whole}."
+                ),
+                both(
+                    f"Multiply by 100 to turn it into a percentage: {int(part)}/{whole} "
+                    f"× 100 = {commas(int(part) * 100)} ÷ {whole} = {p}%.",
+                    f"{int(part)}/{whole} × 100 = {p}%.",
+                ),
+                simple(f"Check: {p}% of {whole} = {int(part)}. ✓"),
+            ],
             shown=f"{p}%",
             title="One number as a percentage of another",
         )
@@ -423,10 +573,18 @@ def percentages(rng: random.Random, level: float) -> Problem:
             context,
             int(new),
             [
-                f"{_pct_text(p)}% of {commas(base)} = {commas(int(change))}.",
-                (
+                both(
+                    f"First find how much it changes by: {_pct_text(p)}% of "
+                    f"{commas(base)} = {_pct_text(p)}/100 × {commas(base)} = "
+                    f"{commas(int(change))}.",
+                    f"{_pct_text(p)}% of {commas(base)} = {commas(int(change))}.",
+                ),
+                both(
+                    f"It {'went up, so add' if increase else 'went down, so take away'}: "
                     f"{commas(base)} {'+' if increase else '-'} {commas(int(change))} = "
-                    f"{commas(int(new))}."
+                    f"{commas(int(new))}.",
+                    f"{commas(base)} {'+' if increase else '-'} {commas(int(change))} = "
+                    f"{commas(int(new))}.",
                 ),
             ],
             shown=f"{money}{commas(int(new))}",
@@ -441,9 +599,27 @@ def percentages(rng: random.Random, level: float) -> Problem:
         "What was the price before the increase, in naira?",
         original,
         [
-            f"The new price is {100 + p}% of the old price.",
-            f"1% is ₦{commas(int(new))} ÷ {100 + p} = ₦{dstr(Fraction(int(new), 100 + p))}.",
-            f"100% is ₦{commas(original)}.",
+            both(
+                f"The old price is 100%. After a {p}% increase, the new price is "
+                f"100% + {p}% = {100 + p}% of the old price.",
+                f"The new price is {100 + p}% of the old price.",
+            ),
+            both(
+                f"So {100 + p}% is ₦{commas(int(new))}. Find 1% by dividing by "
+                f"{100 + p}: ₦{commas(int(new))} ÷ {100 + p} = "
+                f"₦{dstr(Fraction(int(new), 100 + p))}.",
+                f"1% is ₦{commas(int(new))} ÷ {100 + p} = ₦{dstr(Fraction(int(new), 100 + p))}.",
+            ),
+            both(
+                f"The old price is 100%: 100 × ₦{dstr(Fraction(int(new), 100 + p))} = "
+                f"₦{commas(original)}.",
+                f"100% is ₦{commas(original)}.",
+            ),
+            simple(
+                f"Check: {p}% of ₦{commas(original)} is "
+                f"₦{commas(int(new) - original)}, and ₦{commas(original)} + "
+                f"₦{commas(int(new) - original)} = ₦{commas(int(new))}. ✓"
+            ),
         ],
         shown=f"₦{commas(original)}",
         title="Finding the original amount",
@@ -473,10 +649,17 @@ def profit_loss(rng: random.Random, level: float) -> Problem:
             f"What is the {'profit' if gain else 'loss'}, in naira?",
             abs(sell - cost),
             [
+                simple(
+                    f"The cost price is what was paid: ₦{commas(cost)}. The selling "
+                    f"price is what it was sold for: ₦{commas(sell)}."
+                ),
                 f"{'Selling price is more than cost price, so it is a profit' if gain else 'Selling price is less than cost price, so it is a loss'}.",
-                (
+                both(
+                    f"{'Profit = selling price - cost price' if gain else 'Loss = cost price - selling price'}"
+                    f": {commas(max(sell, cost))} - {commas(min(sell, cost))} = "
+                    f"{commas(abs(sell - cost))}.",
                     f"{commas(max(sell, cost))} - {commas(min(sell, cost))} = "
-                    f"{commas(abs(sell - cost))}."
+                    f"{commas(abs(sell - cost))}.",
                 ),
             ],
             shown=f"₦{commas(abs(sell - cost))}",
@@ -501,7 +684,17 @@ def profit_loss(rng: random.Random, level: float) -> Problem:
             f"is the {word} percentage? Give the number only.",
             p,
             [
-                f"{word.capitalize()}: ₦{commas(int(change))}.",
+                both(
+                    f"{word.capitalize()} = "
+                    f"{'selling price - cost price' if gain else 'cost price - selling price'}"
+                    f" = {commas(max(sell, cost))} - {commas(min(sell, cost))} = "
+                    f"₦{commas(int(change))}.",
+                    f"{word.capitalize()}: ₦{commas(int(change))}.",
+                ),
+                simple(
+                    f"A {word} percentage is always worked out on the cost price (what "
+                    "was paid)."
+                ),
                 (
                     f"{word.capitalize()} % = {commas(int(change))}/{commas(cost)} × 100 = "
                     f"{p}%."
@@ -517,10 +710,18 @@ def profit_loss(rng: random.Random, level: float) -> Problem:
             "is the selling price, in naira?",
             sell,
             [
-                f"{p}% of ₦{commas(cost)} = ₦{commas(int(change))}.",
-                (
+                both(
+                    f"The {word} is {p}% of the cost price: {p}/100 × {commas(cost)} = "
+                    f"₦{commas(int(change))}.",
+                    f"{p}% of ₦{commas(cost)} = ₦{commas(int(change))}.",
+                ),
+                both(
+                    f"A {word} means the item was sold for "
+                    f"{'more, so add' if gain else 'less, so take away'}. Selling price "
+                    f"= {commas(cost)} {'+' if gain else '-'} {commas(int(change))} = "
+                    f"₦{commas(sell)}.",
                     f"Selling price = {commas(cost)} {'+' if gain else '-'} "
-                    f"{commas(int(change))} = ₦{commas(sell)}."
+                    f"{commas(int(change))} = ₦{commas(sell)}.",
                 ),
             ],
             shown=f"₦{commas(sell)}",
@@ -533,13 +734,25 @@ def profit_loss(rng: random.Random, level: float) -> Problem:
             "What did she pay for it, in naira?",
             cost,
             [
-                (
+                both(
+                    f"The cost price is 100%. A {p}% {word} means the selling price is "
+                    f"100% {'+' if gain else '-'} {p}% = "
+                    f"{100 + p if gain else 100 - p}% of the cost price.",
                     f"The selling price is {100 + p if gain else 100 - p}% of the cost "
-                    "price."
+                    "price.",
                 ),
-                (
+                both(
+                    f"So {100 + p if gain else 100 - p}% is ₦{commas(sell)}. Divide by "
+                    f"{100 + p if gain else 100 - p} to get 1%, then multiply by 100: "
+                    f"₦{commas(sell)} × 100 ÷ {100 + p if gain else 100 - p} = "
+                    f"₦{commas(cost)}.",
                     f"Cost = ₦{commas(sell)} × 100 ÷ {100 + p if gain else 100 - p} = "
-                    f"₦{commas(cost)}."
+                    f"₦{commas(cost)}.",
+                ),
+                simple(
+                    f"Check: {p}% of ₦{commas(cost)} is ₦{commas(int(change))}, and "
+                    f"₦{commas(cost)} {'+' if gain else '-'} ₦{commas(int(change))} = "
+                    f"₦{commas(sell)}. ✓"
                 ),
             ],
             shown=f"₦{commas(cost)}",
@@ -562,11 +775,19 @@ def profit_loss(rng: random.Random, level: float) -> Problem:
         "percentage? Give the number only.",
         int(pct),
         [
-            (
+            both(
+                f"Total cost price: {count} × {commas(unit_cost)} = "
+                f"₦{commas(total_cost)}. Total selling price: {count} × "
+                f"{commas(unit_sell)} = ₦{commas(total_sell)}.",
                 f"Cost: {count} × {commas(unit_cost)} = ₦{commas(total_cost)}. Sales: "
-                f"{count} × {commas(unit_sell)} = ₦{commas(total_sell)}."
+                f"{count} × {commas(unit_sell)} = ₦{commas(total_sell)}.",
             ),
-            f"Profit: ₦{commas(total_sell - total_cost)}.",
+            both(
+                f"Profit = selling price - cost price = {commas(total_sell)} - "
+                f"{commas(total_cost)} = ₦{commas(total_sell - total_cost)}.",
+                f"Profit: ₦{commas(total_sell - total_cost)}.",
+            ),
+            simple("Profit percentage is worked out on the cost price."),
             (
                 f"Profit % = {commas(total_sell - total_cost)}/{commas(total_cost)} × 100 "
                 f"= {int(pct)}%."
@@ -603,8 +824,17 @@ def simple_interest(rng: random.Random, level: float) -> Problem:
             "naira.",
             i,
             [
-                "I = P × R × T ÷ 100.",
+                both(
+                    f"Write what we know: P (principal) = {commas(principal)}, R (rate) "
+                    f"= {rate}, T (time in years) = {years}. Use I = P × R × T ÷ 100.",
+                    "I = P × R × T ÷ 100.",
+                ),
                 f"I = {commas(principal)} × {rate} × {years} ÷ 100 = {commas(i)}.",
+                simple(
+                    f"Check: one year's interest is {rate}% of {commas(principal)} = "
+                    f"{commas(principal * rate // 100)}, and {years} × "
+                    f"{commas(principal * rate // 100)} = {commas(i)}. ✓"
+                ),
             ],
             shown=f"₦{commas(i)}",
             title="Simple interest",
@@ -617,8 +847,17 @@ def simple_interest(rng: random.Random, level: float) -> Problem:
             "repay, in naira?",
             principal + i,
             [
-                f"Interest = {commas(principal)} × {rate} × {years} ÷ 100 = ₦{commas(i)}.",
-                f"Amount = principal + interest = ₦{commas(principal + i)}.",
+                both(
+                    f"First find the interest with I = P × R × T ÷ 100: "
+                    f"{commas(principal)} × {rate} × {years} ÷ 100 = ₦{commas(i)}.",
+                    f"Interest = {commas(principal)} × {rate} × {years} ÷ 100 = ₦{commas(i)}.",
+                ),
+                both(
+                    f"The borrower pays back the money borrowed plus the interest. "
+                    f"Amount = principal + interest = {commas(principal)} + {commas(i)} = "
+                    f"₦{commas(principal + i)}.",
+                    f"Amount = principal + interest = ₦{commas(principal + i)}.",
+                ),
             ],
             shown=f"₦{commas(principal + i)}",
             title="Amount to repay",
@@ -631,7 +870,11 @@ def simple_interest(rng: random.Random, level: float) -> Problem:
             f"at {rate}% per annum. Give the number of naira.",
             mi,
             [
-                f"{months} months = {months}/12 of a year.",
+                both(
+                    f"In the formula, T must be in years. There are 12 months in a "
+                    f"year, so {months} months = {months}/12 of a year.",
+                    f"{months} months = {months}/12 of a year.",
+                ),
                 f"I = {commas(principal)} × {rate} × {months}/12 ÷ 100 = {commas(mi)}.",
             ],
             shown=f"₦{commas(mi)}",
@@ -644,11 +887,19 @@ def simple_interest(rng: random.Random, level: float) -> Problem:
             f"simple interest at {rate}% per annum?",
             years,
             [
-                (
+                both(
+                    f"Simple interest is the same every year. One year's interest is "
+                    f"{rate}% of {commas(principal)}: {commas(principal)} × {rate} ÷ 100 "
+                    f"= ₦{commas(principal * rate // 100)}.",
                     f"One year's interest: {commas(principal)} × {rate} ÷ 100 = "
-                    f"₦{dstr(Fraction(principal * rate, 100))}."
+                    f"₦{commas(principal * rate // 100)}.",
                 ),
-                f"T = {commas(i)} ÷ {dstr(Fraction(principal * rate, 100))} = {years}.",
+                both(
+                    f"How many years of ₦{commas(principal * rate // 100)} make "
+                    f"₦{commas(i)}? T = {commas(i)} ÷ "
+                    f"{commas(principal * rate // 100)} = {years}.",
+                    f"T = {commas(i)} ÷ {commas(principal * rate // 100)} = {years}.",
+                ),
             ],
             shown=f"{years} years",
             title="Finding the time",
@@ -661,8 +912,15 @@ def simple_interest(rng: random.Random, level: float) -> Problem:
             "only.",
             rate,
             [
-                "R = I × 100 ÷ (P × T).",
+                both(
+                    "We want the rate, so rearrange I = P × R × T ÷ 100 to get "
+                    "R = I × 100 ÷ (P × T).",
+                    "R = I × 100 ÷ (P × T).",
+                ),
                 f"R = {commas(i)} × 100 ÷ ({commas(principal)} × {years}) = {rate}.",
+                simple(
+                    f"Check: {commas(principal)} × {rate} × {years} ÷ 100 = {commas(i)}. ✓"
+                ),
             ],
             shown=f"{rate}%",
             title="Finding the rate",
@@ -673,8 +931,15 @@ def simple_interest(rng: random.Random, level: float) -> Problem:
         f"{'s' if years > 1 else ''} at {rate}% per annum, in naira?",
         principal,
         [
-            "P = I × 100 ÷ (R × T).",
+            both(
+                "We want the principal (the sum of money), so rearrange "
+                "I = P × R × T ÷ 100 to get P = I × 100 ÷ (R × T).",
+                "P = I × 100 ÷ (R × T).",
+            ),
             f"P = {commas(i)} × 100 ÷ ({rate} × {years}) = {commas(principal)}.",
+            simple(
+                f"Check: {commas(principal)} × {rate} × {years} ÷ 100 = {commas(i)}. ✓"
+            ),
         ],
         shown=f"₦{commas(principal)}",
         title="Finding the principal",
@@ -712,7 +977,11 @@ def discount_commission(rng: random.Random, level: float) -> Problem:
             "much is the discount, in naira?",
             off,
             [
-                f"{p}% of ₦{commas(marked)} = {p}/100 × {commas(marked)} = ₦{commas(off)}."
+                simple(
+                    "A discount is money taken off the marked price. It is a "
+                    "percentage of the marked price."
+                ),
+                f"{p}% of ₦{commas(marked)} = {p}/100 × {commas(marked)} = ₦{commas(off)}.",
             ],
             shown=f"₦{commas(off)}",
             title="Discount",
@@ -724,8 +993,20 @@ def discount_commission(rng: random.Random, level: float) -> Problem:
             "price paid, in naira?",
             marked - off,
             [
-                f"Discount: {p}% of ₦{commas(marked)} = ₦{commas(off)}.",
-                f"Price paid: {commas(marked)} - {commas(off)} = ₦{commas(marked - off)}.",
+                both(
+                    f"First find the discount: {p}% of ₦{commas(marked)} = {p}/100 × "
+                    f"{commas(marked)} = ₦{commas(off)}.",
+                    f"Discount: {p}% of ₦{commas(marked)} = ₦{commas(off)}.",
+                ),
+                both(
+                    f"The discount is taken off, so subtract. Price paid: "
+                    f"{commas(marked)} - {commas(off)} = ₦{commas(marked - off)}.",
+                    f"Price paid: {commas(marked)} - {commas(off)} = ₦{commas(marked - off)}.",
+                ),
+                simple(
+                    f"Check in one step: the buyer pays {100 - p}% of the price. "
+                    f"{100 - p}/100 × {commas(marked)} = {commas(marked - off)}. ✓"
+                ),
             ],
             shown=f"₦{commas(marked - off)}",
             title="Price after discount",
@@ -744,7 +1025,17 @@ def discount_commission(rng: random.Random, level: float) -> Problem:
             f"An agent earns {dstr(rate)}% commission. She sells a car for "
             f"₦{commas(sale)}. What is her commission, in naira?",
             int(commission),
-            [f"{dstr(rate)}% of ₦{commas(sale)} = ₦{commas(int(commission))}."],
+            [
+                simple(
+                    "Commission is a percentage of the value of what the agent sells."
+                ),
+                both(
+                    f"1% of ₦{commas(sale)} is ₦{commas(sale)} ÷ 100 = "
+                    f"₦{commas(sale // 100)}. So {dstr(rate)}% is {dstr(rate)} × "
+                    f"₦{commas(sale // 100)} = ₦{commas(int(commission))}.",
+                    f"{dstr(rate)}% of ₦{commas(sale)} = ₦{commas(int(commission))}.",
+                ),
+            ],
             shown=f"₦{commas(int(commission))}",
             title="Commission",
         )
@@ -754,10 +1045,21 @@ def discount_commission(rng: random.Random, level: float) -> Problem:
         "marked price, in naira?",
         marked,
         [
-            f"The price paid is {100 - p}% of the marked price.",
-            (
+            both(
+                f"The marked price is 100%. After {p}% is taken off, the price paid "
+                f"is 100% - {p}% = {100 - p}% of the marked price.",
+                f"The price paid is {100 - p}% of the marked price.",
+            ),
+            both(
+                f"So {100 - p}% is ₦{commas(marked - off)}. Divide by {100 - p} to "
+                f"get 1%, then multiply by 100: {commas(marked - off)} × 100 ÷ "
+                f"{100 - p} = ₦{commas(marked)}.",
                 f"Marked price = {commas(marked - off)} × 100 ÷ {100 - p} = "
-                f"₦{commas(marked)}."
+                f"₦{commas(marked)}.",
+            ),
+            simple(
+                f"Check: {p}% of ₦{commas(marked)} is ₦{commas(off)}, and "
+                f"₦{commas(marked)} - ₦{commas(off)} = ₦{commas(marked - off)}. ✓"
             ),
         ],
         shown=f"₦{commas(marked)}",
@@ -775,7 +1077,17 @@ def bills_and_tax(rng: random.Random, level: float) -> Problem:
             f"An electricity meter reading went from {commas(start)} to "
             f"{commas(start + used)} units. How many units were used?",
             used,
-            [f"Units used = new reading - old reading = {used}."],
+            [
+                simple(
+                    "The meter keeps counting up. The units used are the difference "
+                    "between the two readings."
+                ),
+                both(
+                    f"Units used = new reading - old reading = {commas(start + used)} - "
+                    f"{commas(start)} = {used}.",
+                    f"Units used = new reading - old reading = {used}.",
+                ),
+            ],
             title="Reading a meter",
         )
 
@@ -785,7 +1097,13 @@ def bills_and_tax(rng: random.Random, level: float) -> Problem:
             f"A family uses {units} units of electricity at ₦{price} per unit. What is "
             "the cost, in naira?",
             units * price,
-            [f"{units} × {price} = ₦{commas(units * price)}."],
+            [
+                simple(
+                    f"Each unit costs ₦{price}, so multiply the number of units by the "
+                    "price of one unit."
+                ),
+                f"{units} × {price} = ₦{commas(units * price)}.",
+            ],
             shown=f"₦{commas(units * price)}",
             title="Cost of electricity",
         )
@@ -800,8 +1118,17 @@ def bills_and_tax(rng: random.Random, level: float) -> Problem:
             "is his bill, in naira?",
             total,
             [
-                f"Calls: {minutes} × {rate} = ₦{commas(minutes * rate)}.",
-                f"Total: {commas(fixed)} + {commas(minutes * rate)} = ₦{commas(total)}.",
+                both(
+                    f"Cost of calls = minutes × price per minute: {minutes} × {rate} = "
+                    f"₦{commas(minutes * rate)}.",
+                    f"Calls: {minutes} × {rate} = ₦{commas(minutes * rate)}.",
+                ),
+                both(
+                    f"The ₦{commas(fixed)} is paid every month whatever he uses, so add "
+                    f"it on: {commas(fixed)} + {commas(minutes * rate)} = "
+                    f"₦{commas(total)}.",
+                    f"Total: {commas(fixed)} + {commas(minutes * rate)} = ₦{commas(total)}.",
+                ),
             ],
             shown=f"₦{commas(total)}",
             title="A monthly bill",
@@ -815,7 +1142,11 @@ def bills_and_tax(rng: random.Random, level: float) -> Problem:
             "the total bill, in naira?",
             int(bill + vat),
             [
-                f"VAT: 7.5% of ₦{commas(bill)} = ₦{commas(int(vat))}.",
+                both(
+                    f"VAT is a tax added on top of the bill. VAT: 7.5% of "
+                    f"₦{commas(bill)} = 7.5/100 × {commas(bill)} = ₦{commas(int(vat))}.",
+                    f"VAT: 7.5% of ₦{commas(bill)} = ₦{commas(int(vat))}.",
+                ),
                 f"Total: {commas(bill)} + {commas(int(vat))} = ₦{commas(int(bill + vat))}.",
             ],
             shown=f"₦{commas(int(bill + vat))}",
@@ -833,11 +1164,19 @@ def bills_and_tax(rng: random.Random, level: float) -> Problem:
         "he pay, in naira?",
         int(tax),
         [
+            simple(
+                "Allowances are not taxed. Tax is only charged on the rest, the "
+                "taxable income."
+            ),
             (
                 f"Taxable income = {commas(income)} - {commas(allowance)} = "
                 f"₦{commas(taxable)}."
             ),
-            f"Tax = {rate}% of ₦{commas(taxable)} = ₦{commas(int(tax))}.",
+            both(
+                f"Tax = {rate}% of ₦{commas(taxable)} = {rate}/100 × {commas(taxable)} "
+                f"= ₦{commas(int(tax))}.",
+                f"Tax = {rate}% of ₦{commas(taxable)} = ₦{commas(int(tax))}.",
+            ),
         ],
         shown=f"₦{commas(int(tax))}",
         title="Income tax",
@@ -856,11 +1195,20 @@ def multiply_divide_directed(rng: random.Random, level: float) -> Problem:
                 f"What is {_paren(a)} × {_paren(b)}?",
                 a * b,
                 [
+                    simple(
+                        f"First ignore the signs and multiply the sizes: {abs(a)} × "
+                        f"{abs(b)} = {abs(a * b)}."
+                    ),
                     (
                         "Same signs give a positive answer; different signs give a "
                         "negative answer."
                     ),
-                    f"{abs(a)} × {abs(b)} = {abs(a * b)}, so the answer is {a * b}.",
+                    both(
+                        f"Here the signs are "
+                        f"{'the same, so the answer is positive' if a * b > 0 else 'different, so the answer is negative'}"
+                        f": {a * b}.",
+                        f"{abs(a)} × {abs(b)} = {abs(a * b)}, so the answer is {a * b}.",
+                    ),
                 ],
                 title="Multiplying directed numbers",
             )
@@ -869,8 +1217,19 @@ def multiply_divide_directed(rng: random.Random, level: float) -> Problem:
             f"What is {_paren(a * b)} ÷ {_paren(b)}?",
             a,
             [
-                "Division follows the same sign rules as multiplication.",
-                f"{abs(a * b)} ÷ {abs(b)} = {abs(a)}, so the answer is {a}.",
+                both(
+                    "Division follows the same sign rules as multiplication: same "
+                    "signs give a positive answer, different signs give a negative "
+                    "answer.",
+                    "Division follows the same sign rules as multiplication.",
+                ),
+                both(
+                    f"Ignore the signs and divide: {abs(a * b)} ÷ {abs(b)} = {abs(a)}. "
+                    f"The signs are "
+                    f"{'the same, so the answer is positive' if a > 0 else 'different, so the answer is negative'}"
+                    f": {a}.",
+                    f"{abs(a * b)} ÷ {abs(b)} = {abs(a)}, so the answer is {a}.",
+                ),
             ],
             title="Dividing directed numbers",
         )
@@ -887,6 +1246,11 @@ def multiply_divide_directed(rng: random.Random, level: float) -> Problem:
             f"What is {' × '.join(_paren(v) for v in values)}?",
             product,
             [
+                simple(
+                    "With more than two numbers, count the minus signs. An even number "
+                    "of them gives a positive answer; an odd number gives a negative "
+                    "answer."
+                ),
                 (
                     f"There {'is' if negatives == 1 else 'are'} {negatives} negative "
                     f"sign{'s' if negatives > 1 else ''}: "
@@ -908,9 +1272,21 @@ def multiply_divide_directed(rng: random.Random, level: float) -> Problem:
             f"What is {_paren(a)}² - {b} × {_paren(c)}?",
             value,
             [
-                f"Powers first: ({a})² = {a * a}.",
-                f"Then multiply: {b} × ({c}) = {b * c}.",
-                f"{a * a} - ({b * c}) = {value}.",
+                both(
+                    f"Powers first: ({a})² = ({a}) × ({a}) = {a * a}. Two negatives "
+                    "make a positive.",
+                    f"Powers first: ({a})² = {a * a}.",
+                ),
+                both(
+                    f"Then multiply: {b} × ({c}) = {b * c}. Different signs make a "
+                    "negative.",
+                    f"Then multiply: {b} × ({c}) = {b * c}.",
+                ),
+                both(
+                    f"Last, subtract: {a * a} - ({b * c}). Taking away a negative is the "
+                    f"same as adding, so {a * a} + {-b * c} = {value}.",
+                    f"{a * a} - ({b * c}) = {value}.",
+                ),
             ],
             title="Order of operations with negatives",
         )
@@ -926,6 +1302,9 @@ def multiply_divide_directed(rng: random.Random, level: float) -> Problem:
         f"What is ({a} × {b}) ÷ ({c}) + {d} × ({c})?",
         int(value),
         [
+            simple(
+                "Follow the order: brackets first, then divide and multiply, then add."
+            ),
             f"Brackets: {a} × {b} = {top}.",
             f"Divide: {top} ÷ ({c}) = {Fraction(top, c)}. Multiply: {d} × ({c}) = {d * c}.",
             f"Add: {Fraction(top, c)} + ({d * c}) = {int(value)}.",
@@ -951,8 +1330,17 @@ def approximating_calculations(rng: random.Random, level: float) -> Problem:
             "place.",
             answer,
             [
-                f"{dstr(a)} × {dstr(b)} = {dstr(a * b)}.",
-                f"Look at the second decimal place to round: {answer}.",
+                both(
+                    f"Work out the full answer first, without rounding: {dstr(a)} × "
+                    f"{dstr(b)} = {dstr(a * b)}.",
+                    f"{dstr(a)} × {dstr(b)} = {dstr(a * b)}.",
+                ),
+                both(
+                    "To round to 1 decimal place, look at the second decimal place. If "
+                    "it is 5 or more, round up; if it is 4 or less, keep the first "
+                    f"decimal place as it is. So {dstr(a * b)} becomes {answer}.",
+                    f"Look at the second decimal place to round: {answer}.",
+                ),
             ],
             title="Rounding a product",
         )
@@ -975,7 +1363,15 @@ def approximating_calculations(rng: random.Random, level: float) -> Problem:
             answer,
             [
                 f"{a} ÷ {b} = {dec(q, 5)}... (keep going past the third figure).",
-                f"Keep 3 significant figures and round using the fourth: {answer}.",
+                simple(
+                    "Significant figures are counted from the first digit that is not "
+                    "zero."
+                ),
+                both(
+                    "Keep 3 significant figures. Look at the fourth: if it is 5 or "
+                    f"more, round the third figure up. So the answer is {answer}.",
+                    f"Keep 3 significant figures and round using the fourth: {answer}.",
+                ),
             ],
             title="Rounding a quotient",
         )
@@ -993,8 +1389,18 @@ def approximating_calculations(rng: random.Random, level: float) -> Problem:
             "need not be full.)",
             count,
             [
-                f"{drum} ÷ {size} = {dec(Fraction(drum, size), 2)}.",
-                f"{count - 1} containers are not enough, so round up to {count}.",
+                both(
+                    f"Divide the tank size by the container size: {drum} ÷ {size} = "
+                    f"{dec(Fraction(drum, size), 2)}.",
+                    f"{drum} ÷ {size} = {dec(Fraction(drum, size), 2)}.",
+                ),
+                both(
+                    f"{count - 1} container{'s hold' if count > 2 else ' holds'} only "
+                    f"{(count - 1) * size} litres, which "
+                    f"is not enough. We need one more, so round up to {count}.",
+                    f"{count - 1} container{'s are' if count > 2 else ' is'} not enough, so round "
+                    f"up to {count}.",
+                ),
             ],
             title="Rounding up in real life",
         )
@@ -1009,8 +1415,17 @@ def approximating_calculations(rng: random.Random, level: float) -> Problem:
         f"Pens cost ₦{price} each. How many pens can you buy with ₦{commas(money)}?",
         count,
         [
-            f"{commas(money)} ÷ {price} = {dec(Fraction(money, price), 2)}.",
-            f"You cannot buy part of a pen, so round down to {count}.",
+            both(
+                f"Divide the money by the price of one pen: {commas(money)} ÷ {price} = "
+                f"{dec(Fraction(money, price), 2)}.",
+                f"{commas(money)} ÷ {price} = {dec(Fraction(money, price), 2)}.",
+            ),
+            both(
+                f"You cannot buy part of a pen, and {count + 1} pens would cost "
+                f"₦{commas((count + 1) * price)}, which is too much. So round down to "
+                f"{count}.",
+                f"You cannot buy part of a pen, so round down to {count}.",
+            ),
         ],
         title="Rounding down in real life",
     )

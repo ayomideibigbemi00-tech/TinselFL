@@ -16,26 +16,52 @@ prerequisites = ["jss1_number_line"]
 [[concepts.lessons]]
 title = "Two number lines at right angles"
 body = """
-The Cartesian plane is made from two number lines that cross at right angles:
+The Cartesian plane is a flat grid made from two number lines that cross at right angles.
+- The x-axis goes across (horizontal), like the floor.
+- The y-axis goes up and down (vertical), like a wall.
+- They cross at the origin. The origin is the point (0, 0).
 
-- the x-axis runs across (horizontal),
-- the y-axis runs up and down (vertical),
-- they cross at the origin, the point (0, 0).
+On the x-axis, numbers to the right of 0 are positive and numbers to the left are negative.
+On the y-axis, numbers above 0 are positive and numbers below are negative.
+"""
+regular = """
+The Cartesian plane is made from two number lines at right angles: the horizontal x-axis and the vertical y-axis. They cross at the origin, (0, 0).
+"""
 
-Every point has a pair of coordinates (x, y). The first number tells you how
-far to go across: right if positive, left if negative. The second tells you
-how far to go up or down: up if positive, down if negative.
+[[concepts.lessons]]
+title = "Coordinates: across, then up or down"
+body = """
+Every point has a pair of coordinates written (x, y).
+- The first number, x, tells you how far to go across: right if positive, left if negative.
+- The second number, y, tells you how far to go up or down: up if positive, down if negative.
 
-A memory aid: "along the corridor, then up the stairs". Go across first, then
-up or down.
+Memory aid: "along the corridor, then up the stairs". Always go across first.
 
-The axes split the plane into four quadrants. Points on the x-axis have y = 0,
-and points on the y-axis have x = 0.
+Example: to plot (2, -3), start at the origin, go 2 right, then 3 down.
+
+The two axes cut the plane into four parts called quadrants.
+- A point on the x-axis has y = 0, for example (4, 0).
+- A point on the y-axis has x = 0, for example (0, -2).
+"""
+regular = """
+A point (x, y) is plotted by going x across (right if positive) and then y up or down (up if positive): "along the corridor, then up the stairs".
+
+The axes split the plane into four quadrants. Points on the x-axis have y = 0; points on the y-axis have x = 0.
 """
 
 [[concepts.examples]]
 title = "Plotting a point"
 body = """
+Describe how to plot the point (-3, 4).
+
+1. Start at the origin, (0, 0).
+2. The first number is x = -3. It is negative, so move 3 units to the left.
+3. The second number is y = 4. It is positive, so move 4 units up.
+4. Mark the point there.
+
+The point is in the top-left quadrant: left of the y-axis and above the x-axis.
+"""
+regular = """
 Describe how to plot the point (-3, 4).
 
 1. Start at the origin.
@@ -49,8 +75,19 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Finding a missing corner"
 body = """
-Three corners of a rectangle are A(1, 1), B(5, 1) and C(5, 3). Find the fourth
-corner D.
+Three corners of a rectangle are A(1, 1), B(5, 1) and C(5, 3). Find the fourth corner D.
+
+1. A and B both have y = 1, so AB is a flat (horizontal) side.
+2. B and C both have x = 5, so BC is an upright (vertical) side.
+3. A rectangle's opposite sides are parallel. So DC is horizontal like AB. It has the same y as C: y = 3.
+4. And AD is vertical like BC. It has the same x as A: x = 1.
+5. So D = (1, 3).
+6. Check: sketch the points. A(1,1), B(5,1), C(5,3), D(1,3) make a rectangle 4 wide and 2 tall. ✓
+
+Answer: D(1, 3).
+"""
+regular = """
+Three corners of a rectangle are A(1, 1), B(5, 1) and C(5, 3). Find the fourth corner D.
 
 1. AB is horizontal (both y = 1), so DC is horizontal too, with y = 3.
 2. BC is vertical (both x = 5), so AD is vertical too, with x = 1.
@@ -62,6 +99,14 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Reading coordinates"
 body = """
+What is the y-coordinate of the point (-6, -5)?
+
+1. A point is written (x, y): across first, then up or down.
+2. So in (-6, -5), the x-coordinate is -6 and the y-coordinate is -5.
+
+Answer: -5
+"""
+regular = """
 What is the y-coordinate of the point (-6, -5)?
 
 1. A point is written (x, y): across first, then up or down.
@@ -77,6 +122,14 @@ body = """
 What is the x-coordinate of the point (-5, -2)?
 
 1. A point is written (x, y): across first, then up or down.
+2. So in (-5, -2), the x-coordinate is -5 and the y-coordinate is -2.
+
+Answer: -5
+"""
+regular = """
+What is the x-coordinate of the point (-5, -2)?
+
+1. A point is written (x, y): across first, then up or down.
 
 Answer: -5
 """
@@ -86,6 +139,15 @@ generated = true
 [[concepts.examples]]
 title = "Quadrants"
 body = """
+In which quadrant is the point (-8, 4)?
+
+1. The axes cut the grid into four quadrants. Positive x is right, negative x is left; positive y is up, negative y is down.
+2. x = -8 is left of the y-axis and y = 4 is above the x-axis.
+3. So the point is in the top left quadrant.
+
+Answer: Top left
+"""
+regular = """
 In which quadrant is the point (-8, 4)?
 
 1. x = -8 is left of the y-axis and y = 4 is above the x-axis.
@@ -100,6 +162,15 @@ title = "Quadrants"
 body = """
 In which quadrant is the point (-9, 8)?
 
+1. The axes cut the grid into four quadrants. Positive x is right, negative x is left; positive y is up, negative y is down.
+2. x = -9 is left of the y-axis and y = 8 is above the x-axis.
+3. So the point is in the top left quadrant.
+
+Answer: Top left
+"""
+regular = """
+In which quadrant is the point (-9, 8)?
+
 1. x = -9 is left of the y-axis and y = 8 is above the x-axis.
 
 Answer: Top left
@@ -110,6 +181,14 @@ generated = true
 [[concepts.examples]]
 title = "Distance along a grid line"
 body = """
+How many units apart are the points (-3, 6) and (7, 6)?
+
+1. The points share a coordinate, so they lie on a straight line parallel to an axis. The distance is just the difference of the other coordinates.
+2. Distance = 7 - (-3) = 10.
+
+Answer: 10
+"""
+regular = """
 How many units apart are the points (-3, 6) and (7, 6)?
 
 1. The points share a coordinate, so they lie on a straight line parallel to an axis.
@@ -123,6 +202,14 @@ generated = true
 [[concepts.examples]]
 title = "Distance along a grid line"
 body = """
+How many units apart are the points (-1, -6) and (-1, -7)?
+
+1. The points share a coordinate, so they lie on a straight line parallel to an axis. The distance is just the difference of the other coordinates.
+2. Distance = -6 - (-7) = 1.
+
+Answer: 1
+"""
+regular = """
 How many units apart are the points (-1, -6) and (-1, -7)?
 
 1. The points share a coordinate, so they lie on a straight line parallel to an axis.
@@ -139,6 +226,15 @@ body = """
 Three corners of a rectangle are (-5, 3), (-3, 3), (-3, 10). What is the fourth corner?
 
 1. The sides of this rectangle run along grid lines, so each corner shares its x with one neighbour and its y with the other.
+2. Look at the x-coordinates: there are only two different ones, and each is used twice. The same is true of the y-coordinates. The missing corner uses the x and the y that appear only once.
+3. The missing corner is (-5, 10).
+
+Answer: (-5, 10)
+"""
+regular = """
+Three corners of a rectangle are (-5, 3), (-3, 3), (-3, 10). What is the fourth corner?
+
+1. The sides of this rectangle run along grid lines, so each corner shares its x with one neighbour and its y with the other.
 2. The missing corner is (-5, 10).
 
 Answer: (-5, 10)
@@ -149,6 +245,14 @@ generated = true
 [[concepts.examples]]
 title = "Area on a grid"
 body = """
+A rectangle has corners (-1, -4), (3, -4), (3, -2), (-1, -2). What is its area, in square units?
+
+1. Width: the x-coordinates go from -1 to 3, so the width is 4 units. Height: the y-coordinates go from -4 to -2, so the height is 2 units.
+2. Area of a rectangle = width × height = 4 × 2 = 8.
+
+Answer: 8
+"""
+regular = """
 A rectangle has corners (-1, -4), (3, -4), (3, -2), (-1, -2). What is its area, in square units?
 
 1. Width = 4 units and height = 2 units.
@@ -284,32 +388,62 @@ description = "Make a table of values for y = mx + c and recognise its straight-
 prerequisites = ["jss2_cartesian_plane", "jss1_substitution"]
 
 [[concepts.lessons]]
-title = "From an equation to a line"
+title = "From an equation to a table"
 body = """
-An equation in two variables, such as y = 2x + 1, links x and y. Each value of
-x gives one value of y, and each pair (x, y) is a point.
+An equation such as y = 2x + 1 links two letters, x and y. If you choose a value for x, the equation tells you y.
 
-To draw the graph:
+Each pair of values (x, y) is a point we can plot.
 
-1. Make a table of values. Choose some x values, such as -2, -1, 0, 1, 2, and
-   substitute to find each y.
-2. Plot the points.
-3. Join them with a ruler.
+Make a table of values:
+1. Choose some x values, such as -2, -1, 0, 1, 2.
+2. Substitute each one into the equation to find y.
+
+For y = 2x + 1:
+    x = -2: y = 2 × (-2) + 1 = -3
+    x = 0: y = 2 × 0 + 1 = 1
+    x = 2: y = 2 × 2 + 1 = 5
 
     x | -2  -1   0   1   2
     y | -3  -1   1   3   5
+"""
+regular = """
+An equation in x and y, such as y = 2x + 1, gives one y for each x. Make a table of values by substituting chosen x values:
 
-Equations like y = mx + c always give a straight line, so they are called
-linear equations. The number c is where the line crosses the y-axis (put
-x = 0). The number m tells you how steep the line is: y goes up by m each time
-x goes up by 1.
+    x | -2  -1   0   1   2
+    y | -3  -1   1   3   5
+"""
 
-A point lies on the line exactly when its coordinates make the equation true.
+[[concepts.lessons]]
+title = "Drawing the straight line"
+body = """
+3. Plot the points from your table on the grid.
+4. Join them with a ruler.
+
+An equation of the form y = mx + c always gives a straight line. That is why it is called a linear equation ("line").
+- c is where the line crosses the y-axis. (Put x = 0 and you get y = c.)
+- m tells you how steep the line is. Each time x goes up by 1, y goes up by m.
+In y = 2x + 1, the line crosses the y-axis at 1, and y goes up 2 for each step across.
+
+A point is on the line only if its coordinates make the equation true. If one of your plotted points is not in line with the others, check your working for it.
+"""
+regular = """
+Plot the points and join them with a ruler. y = mx + c always gives a straight line: c is where it crosses the y-axis, and y rises by m each time x rises by 1. A point lies on the line exactly when its coordinates satisfy the equation.
 """
 
 [[concepts.examples]]
 title = "Completing a table"
 body = """
+Complete the table for y = 3x - 2 at x = -1, 0, 2.
+
+Replace x with each value and work out y. Use brackets for negative numbers.
+1. x = -1: y = 3 × (-1) - 2 = -3 - 2 = -5.
+2. x = 0: y = 3 × 0 - 2 = 0 - 2 = -2.
+3. x = 2: y = 3 × 2 - 2 = 6 - 2 = 4.
+4. Check: x went up by 1 from -1 to 0, and y went up by 3 (from -5 to -2), as the 3 in 3x says. ✓
+
+Answer: the points are (-1, -5), (0, -2) and (2, 4).
+"""
+regular = """
 Complete the table for y = 3x - 2 at x = -1, 0, 2.
 
 1. x = -1: y = 3(-1) - 2 = -5.
@@ -325,6 +459,16 @@ title = "Is the point on the line?"
 body = """
 Does the point (4, 7) lie on the line y = 2x - 1?
 
+1. The point (4, 7) has x = 4 and y = 7.
+2. Put x = 4 into the equation: y = 2 × 4 - 1 = 8 - 1 = 7.
+3. The equation gives y = 7. The point also has y = 7. They match.
+4. So the coordinates make the equation true.
+
+Answer: yes.
+"""
+regular = """
+Does the point (4, 7) lie on the line y = 2x - 1?
+
 1. Substitute x = 4: y = 2(4) - 1 = 7.
 2. This matches the point's y-coordinate.
 
@@ -335,6 +479,14 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Finding y from x"
 body = """
+For y = 4x - 7, what is y when x = -1?
+
+1. Replace x with -1 in the equation.
+2. y = 4 × (-1) + (-7) = -11.
+
+Answer: -11
+"""
+regular = """
 For y = 4x - 7, what is y when x = -1?
 
 1. y = 4 × (-1) + (-7) = -11.
@@ -349,6 +501,14 @@ title = "Finding y from x"
 body = """
 For y = 6x + 6, what is y when x = -3?
 
+1. Replace x with -3 in the equation.
+2. y = 6 × (-3) + (6) = -12.
+
+Answer: -12
+"""
+regular = """
+For y = 6x + 6, what is y when x = -3?
+
 1. y = 6 × (-3) + (6) = -12.
 
 Answer: -12
@@ -359,6 +519,14 @@ generated = true
 [[concepts.examples]]
 title = "The y-intercept"
 body = """
+Where does the line y = 5x + 3 cross the y-axis?
+
+1. Every point on the y-axis has x = 0, so put x = 0.
+2. y = 5 × 0 + (3) = 3, so the point is (0, 3).
+
+Answer: (0, 3)
+"""
+regular = """
 Where does the line y = 5x + 3 cross the y-axis?
 
 1. On the y-axis, x = 0.
@@ -372,6 +540,14 @@ generated = true
 [[concepts.examples]]
 title = "The y-intercept"
 body = """
+Where does the line y = -2x + 6 cross the y-axis?
+
+1. Every point on the y-axis has x = 0, so put x = 0.
+2. y = -2 × 0 + (6) = 6, so the point is (0, 6).
+
+Answer: (0, 6)
+"""
+regular = """
 Where does the line y = -2x + 6 cross the y-axis?
 
 1. On the y-axis, x = 0.
@@ -388,6 +564,14 @@ body = """
 Which point lies on the line y = 5x + 7?
 
 1. Put each x into the equation and see if the y matches.
+2. For x = 0: y = 5 × 0 + (7) = 7, which matches the point (0, 7).
+
+Answer: (0, 7)
+"""
+regular = """
+Which point lies on the line y = 5x + 7?
+
+1. Put each x into the equation and see if the y matches.
 2. For x = 0: y = 7, which matches.
 
 Answer: (0, 7)
@@ -398,6 +582,14 @@ generated = true
 [[concepts.examples]]
 title = "Points on a line"
 body = """
+Which point lies on the line y = 4x + 2?
+
+1. Put each x into the equation and see if the y matches.
+2. For x = 4: y = 4 × 4 + (2) = 18, which matches the point (4, 18).
+
+Answer: (4, 18)
+"""
+regular = """
 Which point lies on the line y = 4x + 2?
 
 1. Put each x into the equation and see if the y matches.
@@ -413,6 +605,14 @@ title = "The x-intercept"
 body = """
 Where does the line y = 6x + 36 cross the x-axis?
 
+1. Every point on the x-axis has y = 0, so put y = 0.
+2. 0 = 6x + 36. Move the number over: 6x = -36. Divide by 6: x = -6.
+
+Answer: (-6, 0)
+"""
+regular = """
+Where does the line y = 6x + 36 cross the x-axis?
+
 1. On the x-axis, y = 0.
 2. 0 = 6x + 36, so x = -6.
 
@@ -424,6 +624,14 @@ generated = true
 [[concepts.examples]]
 title = "Gradient"
 body = """
+On the line y = -3x - 2, by how much does y change when x increases by 1?
+
+1. The number in front of x is the gradient: y changes by it for each step of 1 in x.
+2. In y = -3x - 2 the number in front of x is -3, so y changes by -3.
+
+Answer: -3
+"""
+regular = """
 On the line y = -3x - 2, by how much does y change when x increases by 1?
 
 1. The number in front of x is the gradient: y changes by it for each step of 1 in x.
@@ -561,29 +769,63 @@ description = "Read and use conversion graphs, cost graphs and distance–time g
 prerequisites = ["jss2_linear_graphs"]
 
 [[concepts.lessons]]
-title = "Graphs that tell a story"
+title = "Conversion and cost graphs"
 body = """
-Many real situations give straight-line graphs.
+Many real situations make straight-line graphs.
 
-- A conversion graph changes one unit into another, such as naira into
-  another currency, or kilograms into pounds.
-- A cost graph shows the cost of buying x items. A fixed charge plus a price per
-  item gives y = (price) × x + (fixed charge).
-- A distance–time graph shows how far something has travelled. Time goes on
-  the horizontal axis and distance on the vertical axis. A steeper line means a
-  faster speed. A flat (horizontal) part means it has stopped.
+A conversion graph changes one unit into another. Examples: kilograms into pounds, or naira into another money.
+
+A cost graph shows how much x items cost. If there is a fixed charge (paid once, however many you buy) plus a price for each item:
+    cost = price per item × x + fixed charge
+Example: a taxi charges ₦500 to start plus ₦200 per km. Fare = 200x + 500. The line starts at 500 on the cost axis.
+
+How to read a graph:
+1. Find the value you know on its axis.
+2. Go straight across (or up) to the line.
+3. Turn and go straight to the other axis. Read the value there.
+Always check the scale. One small square may stand for 2, 5 or 10, not 1.
+"""
+regular = """
+A conversion graph changes one unit into another. A cost graph with a fixed charge and a price per item is y = (price) × x + (fixed charge).
+
+To read a graph, go from the known value to the line, then across to the other axis. Check the scale on each axis.
+"""
+
+[[concepts.lessons]]
+title = "Distance–time graphs"
+body = """
+A distance–time graph shows a journey.
+- Time goes along the bottom (horizontal axis).
+- Distance from the start goes up the side (vertical axis).
+
+How to read the shape:
+- A sloping line means moving. The steeper the line, the faster the speed.
+- A flat (horizontal) part means stopped. Time passes, but the distance does not change.
+
+To find the speed for a straight part:
+    speed = distance ÷ time
+Example: 120 km in 2 hours gives 120 ÷ 2 = 60 km/h.
+"""
+regular = """
+On a distance–time graph, time is horizontal and distance vertical. A steeper line means a faster speed; a flat part means stopped.
 
     speed = distance ÷ time
-
-To read a graph, go across from the value you know to the line, then up or down
-(or across) to read the other value. Always check the scale on each axis.
 """
 
 [[concepts.examples]]
 title = "A taxi fare formula"
 body = """
-A taxi charges a fixed ₦500 plus ₦200 per kilometre. Write the fare equation
-and find the fare for 8 km.
+A taxi charges a fixed ₦500 plus ₦200 per kilometre. Write the fare equation and find the fare for 8 km.
+
+1. Let x be the number of km and y the fare in naira.
+2. Each km costs ₦200, so x km cost 200x. Add the fixed ₦500: y = 200x + 500.
+3. For 8 km, put x = 8: y = 200 × 8 + 500.
+4. 200 × 8 = 1,600, and 1,600 + 500 = 2,100.
+
+Answer: ₦2,100. The graph is a straight line that crosses the fare axis at 500 (the fare for 0 km).
+"""
+regular = """
+A taxi charges a fixed ₦500 plus ₦200 per kilometre. Write the fare equation and find the fare for 8 km.
 
 1. Fare y (naira) for x km: y = 200x + 500.
 2. For x = 8: y = 200 × 8 + 500 = 1,600 + 500 = 2,100.
@@ -595,8 +837,17 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Reading a journey"
 body = """
-A distance–time graph of a bus journey goes in a straight line from (0 h,
-0 km) to (2 h, 120 km), then stays flat until 3 h. Describe the journey.
+A distance–time graph of a bus journey goes in a straight line from (0 h, 0 km) to (2 h, 120 km), then stays flat until 3 h. Describe the journey.
+
+1. First part: from 0 h to 2 h the line slopes up, so the bus is moving.
+2. It covers 120 km in 2 hours. Speed = distance ÷ time = 120 ÷ 2 = 60 km/h.
+3. Second part: from 2 h to 3 h the line is flat. The distance stays at 120 km, so the bus is not moving.
+4. That flat part lasts 3 - 2 = 1 hour.
+
+Answer: the bus travels at 60 km/h for 2 hours, then stops for 1 hour.
+"""
+regular = """
+A distance–time graph of a bus journey goes in a straight line from (0 h, 0 km) to (2 h, 120 km), then stays flat until 3 h. Describe the journey.
 
 1. First 2 hours: 120 km in 2 h, so the speed is 120 ÷ 2 = 60 km/h.
 2. From 2 h to 3 h the line is flat: the bus is not moving.
@@ -634,6 +885,15 @@ title = "Speed from a distance–time graph"
 body = """
 A bus travels 212.5 km in 2.5 hours at a steady speed. What is its speed, in km/h?
 
+1. Speed is how far you go in one hour. Find it by dividing the distance by the time.
+2. Speed = distance ÷ time = 212.5 ÷ 2.5 = 85 km/h.
+3. Check: 85 km/h for 2.5 hours is 85 × 2.5 = 212.5 km. ✓
+
+Answer: 85 km/h
+"""
+regular = """
+A bus travels 212.5 km in 2.5 hours at a steady speed. What is its speed, in km/h?
+
 1. Speed = distance ÷ time = 212.5 ÷ 2.5 = 85 km/h.
 
 Answer: 85 km/h
@@ -646,6 +906,15 @@ title = "Speed from a distance–time graph"
 body = """
 A bus travels 135 km in 1.5 hours at a steady speed. What is its speed, in km/h?
 
+1. Speed is how far you go in one hour. Find it by dividing the distance by the time.
+2. Speed = distance ÷ time = 135 ÷ 1.5 = 90 km/h.
+3. Check: 90 km/h for 1.5 hours is 90 × 1.5 = 135 km. ✓
+
+Answer: 90 km/h
+"""
+regular = """
+A bus travels 135 km in 1.5 hours at a steady speed. What is its speed, in km/h?
+
 1. Speed = distance ÷ time = 135 ÷ 1.5 = 90 km/h.
 
 Answer: 90 km/h
@@ -656,6 +925,15 @@ generated = true
 [[concepts.examples]]
 title = "A cost graph"
 body = """
+A plumber charges a ₦2,500 call-out fee plus ₦3,500 per hour. Using y = 3500x + 2500, what does a 7-hour job cost, in naira?
+
+1. In y = 3500x + 2500, x is the number of hours and y is the cost. 2500 is the call-out fee and 3500 is the price per hour.
+2. Put x = 7: y = 3500 × 7 + 2500.
+3. y = 24,500 + 2,500 = 27,000. So the job costs ₦27,000.
+
+Answer: ₦27,000
+"""
+regular = """
 A plumber charges a ₦2,500 call-out fee plus ₦3,500 per hour. Using y = 3500x + 2500, what does a 7-hour job cost, in naira?
 
 1. Put x = 7: y = 3500 × 7 + 2500.
@@ -671,6 +949,15 @@ title = "A cost graph"
 body = """
 A plumber charges a ₦1,500 call-out fee plus ₦1,500 per hour. Using y = 1500x + 1500, what does a 7-hour job cost, in naira?
 
+1. In y = 1500x + 1500, x is the number of hours and y is the cost. 1500 is the call-out fee and 1500 is the price per hour.
+2. Put x = 7: y = 1500 × 7 + 1500.
+3. y = 10,500 + 1,500 = 12,000. So the job costs ₦12,000.
+
+Answer: ₦12,000
+"""
+regular = """
+A plumber charges a ₦1,500 call-out fee plus ₦1,500 per hour. Using y = 1500x + 1500, what does a 7-hour job cost, in naira?
+
 1. Put x = 7: y = 1500 × 7 + 1500.
 2. y = 10500 + 1500 = 12000.
 
@@ -684,6 +971,14 @@ title = "A conversion graph"
 body = """
 A conversion graph is a straight line through (0, 0) and (40, 64), changing miles to kilometres. How many kilometres is 115 miles?
 
+1. The point (40, 64) tells you 40 miles = 64 kilometres. So each mile is 64 ÷ 40 = 1.6 kilometres.
+2. For 115 miles, multiply: 115 × 1.6 = 184 kilometres.
+
+Answer: 184
+"""
+regular = """
+A conversion graph is a straight line through (0, 0) and (40, 64), changing miles to kilometres. How many kilometres is 115 miles?
+
 1. Each mile is 64 ÷ 40 = 1.6 kilometres.
 2. 115 × 1.6 = 184.
 
@@ -695,6 +990,14 @@ generated = true
 [[concepts.examples]]
 title = "A conversion graph"
 body = """
+A conversion graph is a straight line through (0, 0) and (25, 55), changing kilograms to pounds. How many pounds is 80 kilograms?
+
+1. The point (25, 55) tells you 25 kilograms = 55 pounds. So each kilogram is 55 ÷ 25 = 2.2 pounds.
+2. For 80 kilograms, multiply: 80 × 2.2 = 176 pounds.
+
+Answer: 176
+"""
+regular = """
 A conversion graph is a straight line through (0, 0) and (25, 55), changing kilograms to pounds. How many pounds is 80 kilograms?
 
 1. Each kilogram is 55 ÷ 25 = 2.2 pounds.

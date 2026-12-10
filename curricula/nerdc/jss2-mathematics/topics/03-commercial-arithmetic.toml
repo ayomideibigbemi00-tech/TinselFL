@@ -14,28 +14,67 @@ description = "Find profit or loss, and profit or loss as a percentage of the co
 prerequisites = ["jss2_percentages"]
 
 [[concepts.lessons]]
-title = "Did the trader gain or lose?"
+title = "Cost price, selling price, profit and loss"
 body = """
-The cost price (C.P.) is what a trader paid for an item. The selling price
-(S.P.) is what she sells it for.
+A trader buys goods and sells them again.
+- The cost price (C.P.) is what the trader paid.
+- The selling price (S.P.) is what the trader sells it for.
 
-- If S.P. is more than C.P., she makes a profit: profit = S.P. - C.P.
-- If S.P. is less than C.P., she makes a loss: loss = C.P. - S.P.
+If the selling price is more than the cost price, the trader gains money. This gain is the profit.
+    profit = S.P. - C.P.
 
-Profit and loss are usually given as a percentage of the cost price:
+If the selling price is less than the cost price, the trader loses money. This is a loss.
+    loss = C.P. - S.P.
+
+Example: Mama Ngozi buys a basket of tomatoes for ₦8,000 and sells it for ₦10,000. Profit = 10,000 - 8,000 = ₦2,000.
+"""
+regular = """
+The cost price (C.P.) is what the trader paid; the selling price (S.P.) is what the item sold for.
+
+    profit = S.P. - C.P.   (when S.P. > C.P.)
+    loss = C.P. - S.P.     (when S.P. < C.P.)
+"""
+
+[[concepts.lessons]]
+title = "Profit and loss as a percentage"
+body = """
+To compare deals, we write profit or loss as a percentage of the cost price (what was paid at the start).
 
     profit % = profit ÷ C.P. × 100
-    loss %   = loss ÷ C.P. × 100
+    loss % = loss ÷ C.P. × 100
 
-To find a selling price for a given profit, increase the cost price by that
-percentage: a 25% profit on ₦8,000 means S.P. = 8,000 × 1.25 = ₦10,000.
+Example: profit ₦2,000 on a cost price of ₦8,000.
+    2,000 ÷ 8,000 × 100 = 25%. So that is a 25% profit.
+
+Always divide by the cost price, not the selling price.
+
+Going the other way: to make a 25% profit on ₦8,000, the selling price must be 125% of the cost price.
+    S.P. = 8,000 × 1.25 = ₦10,000.
+"""
+regular = """
+Profit and loss percentages are worked out on the cost price:
+
+    profit % = profit ÷ C.P. × 100
+    loss % = loss ÷ C.P. × 100
+
+To sell at a given profit, increase the cost price by that percentage: a 25% profit on ₦8,000 means S.P. = 8,000 × 1.25 = ₦10,000.
 """
 
 [[concepts.examples]]
 title = "Profit percentage"
 body = """
-A trader buys a bag of garri for ₦24,000 and sells it for ₦30,000. Find her
-profit percentage.
+A trader buys a bag of garri for ₦24,000 and sells it for ₦30,000. Find her profit percentage.
+
+1. She sold it for more than she paid, so it is a profit.
+2. Profit = S.P. - C.P. = ₦30,000 - ₦24,000 = ₦6,000.
+3. Profit % = profit ÷ C.P. × 100 = 6,000 ÷ 24,000 × 100.
+4. 6,000 ÷ 24,000 = 1/4, and 1/4 × 100 = 25.
+5. Check: 25% of ₦24,000 is ₦6,000, the profit. ✓
+
+Answer: 25% profit.
+"""
+regular = """
+A trader buys a bag of garri for ₦24,000 and sells it for ₦30,000. Find her profit percentage.
 
 1. Profit = ₦30,000 - ₦24,000 = ₦6,000.
 2. Profit % = 6,000 ÷ 24,000 × 100 = 25%.
@@ -49,6 +88,17 @@ title = "Loss percentage"
 body = """
 A bicycle bought for ₦45,000 is sold for ₦36,000. Find the loss percentage.
 
+1. It was sold for less than it cost, so it is a loss.
+2. Loss = C.P. - S.P. = ₦45,000 - ₦36,000 = ₦9,000.
+3. Loss % = loss ÷ C.P. × 100 = 9,000 ÷ 45,000 × 100.
+4. 9,000 ÷ 45,000 = 1/5, and 1/5 × 100 = 20.
+5. Check: 20% of ₦45,000 is ₦9,000. ✓
+
+Answer: 20% loss.
+"""
+regular = """
+A bicycle bought for ₦45,000 is sold for ₦36,000. Find the loss percentage.
+
 1. Loss = ₦45,000 - ₦36,000 = ₦9,000.
 2. Loss % = 9,000 ÷ 45,000 × 100 = 20%.
 
@@ -59,6 +109,15 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Profit or loss"
 body = """
+A phone is bought for ₦22,500 and sold for ₦23,750. What is the profit, in naira?
+
+1. The cost price is what was paid: ₦22,500. The selling price is what it was sold for: ₦23,750.
+2. Selling price is more than cost price, so it is a profit.
+3. Profit = selling price - cost price: 23,750 - 22,500 = 1,250.
+
+Answer: ₦1,250
+"""
+regular = """
 A phone is bought for ₦22,500 and sold for ₦23,750. What is the profit, in naira?
 
 1. Selling price is more than cost price, so it is a profit.
@@ -74,6 +133,15 @@ title = "Profit or loss"
 body = """
 A bag of rice is bought for ₦38,500 and sold for ₦43,500. What is the profit, in naira?
 
+1. The cost price is what was paid: ₦38,500. The selling price is what it was sold for: ₦43,500.
+2. Selling price is more than cost price, so it is a profit.
+3. Profit = selling price - cost price: 43,500 - 38,500 = 5,000.
+
+Answer: ₦5,000
+"""
+regular = """
+A bag of rice is bought for ₦38,500 and sold for ₦43,500. What is the profit, in naira?
+
 1. Selling price is more than cost price, so it is a profit.
 2. 43,500 - 38,500 = 5,000.
 
@@ -85,6 +153,15 @@ generated = true
 [[concepts.examples]]
 title = "Profit and loss percentage"
 body = """
+A radio bought for ₦45,000 is sold for ₦51,750. What is the profit percentage? Give the number only.
+
+1. Profit = selling price - cost price = 51,750 - 45,000 = ₦6,750.
+2. A profit percentage is always worked out on the cost price (what was paid).
+3. Profit % = 6,750/45,000 × 100 = 15%.
+
+Answer: 15%
+"""
+regular = """
 A radio bought for ₦45,000 is sold for ₦51,750. What is the profit percentage? Give the number only.
 
 1. Profit: ₦6,750.
@@ -100,6 +177,15 @@ title = "Profit and loss percentage"
 body = """
 A bag of rice bought for ₦8,500 is sold for ₦7,225. What is the loss percentage? Give the number only.
 
+1. Loss = cost price - selling price = 8,500 - 7,225 = ₦1,275.
+2. A loss percentage is always worked out on the cost price (what was paid).
+3. Loss % = 1,275/8,500 × 100 = 15%.
+
+Answer: 15%
+"""
+regular = """
+A bag of rice bought for ₦8,500 is sold for ₦7,225. What is the loss percentage? Give the number only.
+
 1. Loss: ₦1,275.
 2. Loss % = 1,275/8,500 × 100 = 15%.
 
@@ -111,6 +197,14 @@ generated = true
 [[concepts.examples]]
 title = "Selling price from a percentage"
 body = """
+A bicycle bought for ₦41,500 is sold at a loss of 20%. What is the selling price, in naira?
+
+1. The loss is 20% of the cost price: 20/100 × 41,500 = ₦8,300.
+2. A loss means the item was sold for less, so take away. Selling price = 41,500 - 8,300 = ₦33,200.
+
+Answer: ₦33,200
+"""
+regular = """
 A bicycle bought for ₦41,500 is sold at a loss of 20%. What is the selling price, in naira?
 
 1. 20% of ₦41,500 = ₦8,300.
@@ -126,6 +220,15 @@ title = "Cost price from a percentage"
 body = """
 A trader sold a table for ₦26,250 and made a profit of 25%. What did she pay for it, in naira?
 
+1. The cost price is 100%. A 25% profit means the selling price is 100% + 25% = 125% of the cost price.
+2. So 125% is ₦26,250. Divide by 125 to get 1%, then multiply by 100: ₦26,250 × 100 ÷ 125 = ₦21,000.
+3. Check: 25% of ₦21,000 is ₦5,250, and ₦21,000 + ₦5,250 = ₦26,250. ✓
+
+Answer: ₦21,000
+"""
+regular = """
+A trader sold a table for ₦26,250 and made a profit of 25%. What did she pay for it, in naira?
+
 1. The selling price is 125% of the cost price.
 2. Cost = ₦26,250 × 100 ÷ 125 = ₦21,000.
 
@@ -137,6 +240,16 @@ generated = true
 [[concepts.examples]]
 title = "Profit on many items"
 body = """
+A trader buys 30 exercise books at ₦100 each and sells them all at ₦200 each. What is her profit percentage? Give the number only.
+
+1. Total cost price: 30 × 100 = ₦3,000. Total selling price: 30 × 200 = ₦6,000.
+2. Profit = selling price - cost price = 6,000 - 3,000 = ₦3,000.
+3. Profit percentage is worked out on the cost price.
+4. Profit % = 3,000/3,000 × 100 = 100%.
+
+Answer: 100%
+"""
+regular = """
 A trader buys 30 exercise books at ₦100 each and sells them all at ₦200 each. What is her profit percentage? Give the number only.
 
 1. Cost: 30 × 100 = ₦3,000. Sales: 30 × 200 = ₦6,000.
@@ -151,6 +264,16 @@ generated = true
 [[concepts.examples]]
 title = "Profit on many items"
 body = """
+A trader buys 49 exercise books at ₦100 each and sells them all at ₦350 each. What is her profit percentage? Give the number only.
+
+1. Total cost price: 49 × 100 = ₦4,900. Total selling price: 49 × 350 = ₦17,150.
+2. Profit = selling price - cost price = 17,150 - 4,900 = ₦12,250.
+3. Profit percentage is worked out on the cost price.
+4. Profit % = 12,250/4,900 × 100 = 250%.
+
+Answer: 250%
+"""
+regular = """
 A trader buys 49 exercise books at ₦100 each and sells them all at ₦350 each. What is her profit percentage? Give the number only.
 
 1. Cost: 49 × 100 = ₦4,900. Sales: 49 × 350 = ₦17,150.
@@ -282,30 +405,67 @@ description = "Use I = PRT/100 to find interest, amount, principal, rate or time
 prerequisites = ["jss2_percentages", "jss1_one_step_equations"]
 
 [[concepts.lessons]]
-title = "Paying for the use of money"
+title = "What interest is"
 body = """
-When you save money in a bank, the bank pays you interest. When you borrow, you
-pay interest. With simple interest, the interest is the same every year.
+When you keep money in a bank, the bank uses it and pays you extra money for it. When you borrow money, you pay extra back. This extra money is called interest.
 
-    I = P × R × T ÷ 100
+With simple interest, the interest is the same amount every year.
 
-- P is the principal: the amount saved or borrowed.
-- R is the rate: the percentage per year (per annum).
-- T is the time in years. Change months to years: 6 months = 1/2 year.
+Three words you need:
+- Principal (P): the money you save or borrow at the start.
+- Rate (R): the percentage of the principal paid as interest each year. "Per annum" means per year.
+- Time (T): how many years. Change months into years first: 6 months = 6/12 = 1/2 year.
+"""
+regular = """
+Interest is paid for the use of money: a bank pays it on savings, and a borrower pays it on a loan. Simple interest is the same each year.
 
-The amount is the principal plus the interest: A = P + I.
+P is the principal, R the rate per year (per annum) and T the time in years (6 months = 1/2 year).
+"""
 
-The formula can be rearranged to find any one of P, R or T when the other
-values are known. For example, R = 100 × I ÷ (P × T).
+[[concepts.lessons]]
+title = "The simple interest formula"
+body = """
+I = P × R × T ÷ 100
+
+Why? R% of P is the interest for one year. For T years it is T times that.
+
+Example: ₦20,000 saved for 2 years at 5% per annum.
+    I = 20,000 × 5 × 2 ÷ 100 = 200,000 ÷ 100 = ₦2,000.
+
+The amount is the total at the end: the principal plus the interest.
+    A = P + I = 20,000 + 2,000 = ₦22,000.
+
+You can also rearrange the formula to find R, P or T:
+    R = 100 × I ÷ (P × T)
+    P = 100 × I ÷ (R × T)
+    T = 100 × I ÷ (P × R)
+"""
+regular = """
+I = P × R × T ÷ 100
+    A = P + I
+
+Rearranged: R = 100I ÷ (PT), P = 100I ÷ (RT), T = 100I ÷ (PR).
+
+₦20,000 at 5% for 2 years: I = ₦2,000 and A = ₦22,000.
 """
 
 [[concepts.examples]]
 title = "Interest on savings"
 body = """
-Find the simple interest on ₦50,000 for 3 years at 8% per annum, and the
-amount at the end.
+Find the simple interest on ₦50,000 for 3 years at 8% per annum, and the amount at the end.
 
-1. I = 50,000 × 8 × 3 ÷ 100 = 1,200,000 ÷ 100 = ₦12,000.
+1. Write what we know: P = 50,000, R = 8, T = 3.
+2. Use the formula: I = P × R × T ÷ 100 = 50,000 × 8 × 3 ÷ 100.
+3. 50,000 × 8 = 400,000. 400,000 × 3 = 1,200,000. 1,200,000 ÷ 100 = 12,000. So I = ₦12,000.
+4. The amount is principal plus interest: A = ₦50,000 + ₦12,000 = ₦62,000.
+5. Check: one year's interest is 8% of 50,000 = ₦4,000, and 3 years give ₦12,000. ✓
+
+Answer: interest ₦12,000, amount ₦62,000.
+"""
+regular = """
+Find the simple interest on ₦50,000 for 3 years at 8% per annum, and the amount at the end.
+
+1. I = 50,000 × 8 × 3 ÷ 100 = ₦12,000.
 2. A = ₦50,000 + ₦12,000 = ₦62,000.
 """
 difficulty = 0.1
@@ -315,8 +475,18 @@ title = "Finding the rate"
 body = """
 ₦40,000 earns ₦6,000 simple interest in 2 years. Find the rate.
 
-1. R = 100 × I ÷ (P × T) = 100 × 6,000 ÷ (40,000 × 2).
-2. = 600,000 ÷ 80,000 = 7.5.
+1. Write what we know: P = 40,000, I = 6,000, T = 2. We want R.
+2. Use the rearranged formula: R = 100 × I ÷ (P × T).
+3. Top: 100 × 6,000 = 600,000. Bottom: 40,000 × 2 = 80,000.
+4. R = 600,000 ÷ 80,000 = 7.5.
+5. Check: I = 40,000 × 7.5 × 2 ÷ 100 = 600,000 ÷ 100 = 6,000. ✓
+
+Answer: 7.5% per annum.
+"""
+regular = """
+₦40,000 earns ₦6,000 simple interest in 2 years. Find the rate.
+
+1. R = 100 × 6,000 ÷ (40,000 × 2) = 600,000 ÷ 80,000 = 7.5.
 
 Answer: 7.5% per annum.
 """
@@ -325,6 +495,15 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Simple interest"
 body = """
+Find the simple interest on ₦60,000 for 5 years at 12% per annum. Give the number of naira.
+
+1. Write what we know: P (principal) = 60,000, R (rate) = 12, T (time in years) = 5. Use I = P × R × T ÷ 100.
+2. I = 60,000 × 12 × 5 ÷ 100 = 36,000.
+3. Check: one year's interest is 12% of 60,000 = 7,200, and 5 × 7,200 = 36,000. ✓
+
+Answer: ₦36,000
+"""
+regular = """
 Find the simple interest on ₦60,000 for 5 years at 12% per annum. Give the number of naira.
 
 1. I = P × R × T ÷ 100.
@@ -340,6 +519,15 @@ title = "Simple interest"
 body = """
 Find the simple interest on ₦13,000 for 2 years at 4% per annum. Give the number of naira.
 
+1. Write what we know: P (principal) = 13,000, R (rate) = 4, T (time in years) = 2. Use I = P × R × T ÷ 100.
+2. I = 13,000 × 4 × 2 ÷ 100 = 1,040.
+3. Check: one year's interest is 4% of 13,000 = 520, and 2 × 520 = 1,040. ✓
+
+Answer: ₦1,040
+"""
+regular = """
+Find the simple interest on ₦13,000 for 2 years at 4% per annum. Give the number of naira.
+
 1. I = P × R × T ÷ 100.
 2. I = 13,000 × 4 × 2 ÷ 100 = 1,040.
 
@@ -351,6 +539,14 @@ generated = true
 [[concepts.examples]]
 title = "Amount to repay"
 body = """
+₦90,000 is borrowed for 5 years at 15% simple interest per annum. What is the total amount to repay, in naira?
+
+1. First find the interest with I = P × R × T ÷ 100: 90,000 × 15 × 5 ÷ 100 = ₦67,500.
+2. The borrower pays back the money borrowed plus the interest. Amount = principal + interest = 90,000 + 67,500 = ₦157,500.
+
+Answer: ₦157,500
+"""
+regular = """
 ₦90,000 is borrowed for 5 years at 15% simple interest per annum. What is the total amount to repay, in naira?
 
 1. Interest = 90,000 × 15 × 5 ÷ 100 = ₦67,500.
@@ -366,6 +562,14 @@ title = "Amount to repay"
 body = """
 ₦27,000 is borrowed for 2 years at 2% simple interest per annum. What is the total amount to repay, in naira?
 
+1. First find the interest with I = P × R × T ÷ 100: 27,000 × 2 × 2 ÷ 100 = ₦1,080.
+2. The borrower pays back the money borrowed plus the interest. Amount = principal + interest = 27,000 + 1,080 = ₦28,080.
+
+Answer: ₦28,080
+"""
+regular = """
+₦27,000 is borrowed for 2 years at 2% simple interest per annum. What is the total amount to repay, in naira?
+
 1. Interest = 27,000 × 2 × 2 ÷ 100 = ₦1,080.
 2. Amount = principal + interest = ₦28,080.
 
@@ -377,6 +581,14 @@ generated = true
 [[concepts.examples]]
 title = "Interest for part of a year"
 body = """
+Find the simple interest on ₦39,000 for 3 months at 12% per annum. Give the number of naira.
+
+1. In the formula, T must be in years. There are 12 months in a year, so 3 months = 3/12 of a year.
+2. I = 39,000 × 12 × 3/12 ÷ 100 = 1,170.
+
+Answer: ₦1,170
+"""
+regular = """
 Find the simple interest on ₦39,000 for 3 months at 12% per annum. Give the number of naira.
 
 1. 3 months = 3/12 of a year.
@@ -392,6 +604,14 @@ title = "Finding the time"
 body = """
 How many years does it take ₦6,000 to earn ₦720 simple interest at 4% per annum?
 
+1. Simple interest is the same every year. One year's interest is 4% of 6,000: 6,000 × 4 ÷ 100 = ₦240.
+2. How many years of ₦240 make ₦720? T = 720 ÷ 240 = 3.
+
+Answer: 3 years
+"""
+regular = """
+How many years does it take ₦6,000 to earn ₦720 simple interest at 4% per annum?
+
 1. One year's interest: 6,000 × 4 ÷ 100 = ₦240.
 2. T = 720 ÷ 240 = 3.
 
@@ -405,6 +625,15 @@ title = "Finding the rate"
 body = """
 ₦69,000 earns ₦41,400 simple interest in 4 years. What is the rate per annum? Give the number only.
 
+1. We want the rate, so rearrange I = P × R × T ÷ 100 to get R = I × 100 ÷ (P × T).
+2. R = 41,400 × 100 ÷ (69,000 × 4) = 15.
+3. Check: 69,000 × 15 × 4 ÷ 100 = 41,400. ✓
+
+Answer: 15%
+"""
+regular = """
+₦69,000 earns ₦41,400 simple interest in 4 years. What is the rate per annum? Give the number only.
+
 1. R = I × 100 ÷ (P × T).
 2. R = 41,400 × 100 ÷ (69,000 × 4) = 15.
 
@@ -416,6 +645,15 @@ generated = true
 [[concepts.examples]]
 title = "Finding the principal"
 body = """
+What sum of money earns ₦1,800 simple interest in 6 years at 5% per annum, in naira?
+
+1. We want the principal (the sum of money), so rearrange I = P × R × T ÷ 100 to get P = I × 100 ÷ (R × T).
+2. P = 1,800 × 100 ÷ (5 × 6) = 6,000.
+3. Check: 6,000 × 5 × 6 ÷ 100 = 1,800. ✓
+
+Answer: ₦6,000
+"""
+regular = """
 What sum of money earns ₦1,800 simple interest in 6 years at 5% per annum, in naira?
 
 1. P = I × 100 ÷ (R × T).
@@ -547,33 +785,66 @@ description = "Calculate discounts on prices and commission on sales."
 prerequisites = ["jss2_percentages"]
 
 [[concepts.lessons]]
-title = "Money off, and money earned on sales"
+title = "Discount: money off the price"
 body = """
-A discount is an amount taken off a price, often to encourage buyers to pay
-cash or buy in bulk. It is usually a percentage of the marked price.
+The marked price is the price written on the item.
+
+A discount is money taken off the marked price. Shops give a discount to make people buy, for example for paying cash or buying many items.
+
+A discount is usually a percentage of the marked price.
+    discount = rate × marked price
+    price paid = marked price - discount
+
+Example: a 10% discount on a ₦15,000 shoe.
+    Discount = 10% of 15,000 = ₦1,500.
+    Price paid = 15,000 - 1,500 = ₦13,500.
+In one step: the buyer pays 100% - 10% = 90% of the price. 15,000 × 0.90 = ₦13,500.
+"""
+regular = """
+A discount is taken off the marked price, usually as a percentage of it:
 
     discount = rate × marked price
     price paid = marked price - discount
 
-A 10% discount on ₦15,000 is ₦1,500, so the buyer pays ₦13,500. In one step:
-15,000 × 0.90 = ₦13,500.
+10% off ₦15,000: discount ₦1,500, price ₦13,500 (or 15,000 × 0.9).
+"""
 
-Commission is money paid to an agent or salesperson for selling goods or
-property. It is a percentage of the value of the sales.
+[[concepts.lessons]]
+title = "Commission: money earned on sales"
+body = """
+Commission is money paid to someone for selling things for another person. Agents who sell land or houses, and sales staff in shops, are often paid commission.
+
+Commission is a percentage of the value of what was sold.
+    commission = rate × value of sales
+
+Example: an agent sells a plot of land for ₦2,000,000. Her commission is 5%.
+    5% of 2,000,000 = 5/100 × 2,000,000 = ₦100,000.
+
+Some workers get a fixed salary plus commission. Add the two to get their total pay.
+"""
+regular = """
+Commission is paid to an agent or salesperson as a percentage of the value of sales:
 
     commission = rate × value of sales
 
-An agent who sells a plot of land for ₦2,000,000 at 5% commission earns
-₦100,000.
+5% on a ₦2,000,000 plot is ₦100,000. Salary plus commission gives total pay.
 """
 
 [[concepts.examples]]
 title = "A cash discount"
 body = """
-A television is marked ₦180,000. A 7.5% discount is given for cash payment.
-How much does a cash buyer pay?
+A television is marked ₦180,000. A 7.5% discount is given for cash payment. How much does a cash buyer pay?
 
-1. Discount = 7.5% of 180,000 = 0.075 × 180,000 = ₦13,500.
+1. Find the discount: 7.5% of ₦180,000. 1% of 180,000 is ₦1,800, so 7.5% is 7.5 × ₦1,800 = ₦13,500.
+2. Take the discount off the marked price: ₦180,000 - ₦13,500 = ₦166,500.
+3. Check in one step: the buyer pays 100% - 7.5% = 92.5%. 180,000 × 0.925 = ₦166,500. ✓
+
+Answer: ₦166,500.
+"""
+regular = """
+A television is marked ₦180,000. A 7.5% discount is given for cash payment. How much does a cash buyer pay?
+
+1. Discount = 0.075 × 180,000 = ₦13,500.
 2. Price paid = ₦180,000 - ₦13,500 = ₦166,500.
 """
 difficulty = 0.1
@@ -581,8 +852,15 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Salary plus commission"
 body = """
-A sales girl earns ₦40,000 a month plus 2% commission on her sales. In March
-she sells goods worth ₦600,000. What does she earn in March?
+A sales girl earns ₦40,000 a month plus 2% commission on her sales. In March she sells goods worth ₦600,000. What does she earn in March?
+
+1. Find the commission: 2% of ₦600,000. 1% of 600,000 is ₦6,000, so 2% is ₦12,000.
+2. Add her fixed salary: ₦40,000 + ₦12,000 = ₦52,000.
+
+Answer: ₦52,000.
+"""
+regular = """
+A sales girl earns ₦40,000 a month plus 2% commission on her sales. In March she sells goods worth ₦600,000. What does she earn in March?
 
 1. Commission = 2% of 600,000 = ₦12,000.
 2. Total = ₦40,000 + ₦12,000 = ₦52,000.
@@ -592,6 +870,14 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Discount"
 body = """
+A school bag is marked ₦19,300. A discount of 10% is given. How much is the discount, in naira?
+
+1. A discount is money taken off the marked price. It is a percentage of the marked price.
+2. 10% of ₦19,300 = 10/100 × 19,300 = ₦1,930.
+
+Answer: ₦1,930
+"""
+regular = """
 A school bag is marked ₦19,300. A discount of 10% is given. How much is the discount, in naira?
 
 1. 10% of ₦19,300 = 10/100 × 19,300 = ₦1,930.
@@ -606,6 +892,14 @@ title = "Discount"
 body = """
 A cooker is marked ₦60,000. A discount of 25% is given. How much is the discount, in naira?
 
+1. A discount is money taken off the marked price. It is a percentage of the marked price.
+2. 25% of ₦60,000 = 25/100 × 60,000 = ₦15,000.
+
+Answer: ₦15,000
+"""
+regular = """
+A cooker is marked ₦60,000. A discount of 25% is given. How much is the discount, in naira?
+
 1. 25% of ₦60,000 = 25/100 × 60,000 = ₦15,000.
 
 Answer: ₦15,000
@@ -616,6 +910,15 @@ generated = true
 [[concepts.examples]]
 title = "Price after discount"
 body = """
+A fridge is marked ₦222,500. After a 30% discount, what is the price paid, in naira?
+
+1. First find the discount: 30% of ₦222,500 = 30/100 × 222,500 = ₦66,750.
+2. The discount is taken off, so subtract. Price paid: 222,500 - 66,750 = ₦155,750.
+3. Check in one step: the buyer pays 70% of the price. 70/100 × 222,500 = 155,750. ✓
+
+Answer: ₦155,750
+"""
+regular = """
 A fridge is marked ₦222,500. After a 30% discount, what is the price paid, in naira?
 
 1. Discount: 30% of ₦222,500 = ₦66,750.
@@ -631,6 +934,15 @@ title = "Price after discount"
 body = """
 A school bag is marked ₦9,500. After a 30% discount, what is the price paid, in naira?
 
+1. First find the discount: 30% of ₦9,500 = 30/100 × 9,500 = ₦2,850.
+2. The discount is taken off, so subtract. Price paid: 9,500 - 2,850 = ₦6,650.
+3. Check in one step: the buyer pays 70% of the price. 70/100 × 9,500 = 6,650. ✓
+
+Answer: ₦6,650
+"""
+regular = """
+A school bag is marked ₦9,500. After a 30% discount, what is the price paid, in naira?
+
 1. Discount: 30% of ₦9,500 = ₦2,850.
 2. Price paid: 9,500 - 2,850 = ₦6,650.
 
@@ -642,6 +954,14 @@ generated = true
 [[concepts.examples]]
 title = "Commission"
 body = """
+An agent earns 3% commission. She sells a car for ₦5,740,000. What is her commission, in naira?
+
+1. Commission is a percentage of the value of what the agent sells.
+2. 1% of ₦5,740,000 is ₦5,740,000 ÷ 100 = ₦57,400. So 3% is 3 × ₦57,400 = ₦172,200.
+
+Answer: ₦172,200
+"""
+regular = """
 An agent earns 3% commission. She sells a car for ₦5,740,000. What is her commission, in naira?
 
 1. 3% of ₦5,740,000 = ₦172,200.
@@ -656,6 +976,14 @@ title = "Commission"
 body = """
 An agent earns 1.5% commission. She sells a car for ₦1,780,000. What is her commission, in naira?
 
+1. Commission is a percentage of the value of what the agent sells.
+2. 1% of ₦1,780,000 is ₦1,780,000 ÷ 100 = ₦17,800. So 1.5% is 1.5 × ₦17,800 = ₦26,700.
+
+Answer: ₦26,700
+"""
+regular = """
+An agent earns 1.5% commission. She sells a car for ₦1,780,000. What is her commission, in naira?
+
 1. 1.5% of ₦1,780,000 = ₦26,700.
 
 Answer: ₦26,700
@@ -666,6 +994,15 @@ generated = true
 [[concepts.examples]]
 title = "Finding the marked price"
 body = """
+After a 5% discount, a fridge costs ₦199,975. What was its marked price, in naira?
+
+1. The marked price is 100%. After 5% is taken off, the price paid is 100% - 5% = 95% of the marked price.
+2. So 95% is ₦199,975. Divide by 95 to get 1%, then multiply by 100: 199,975 × 100 ÷ 95 = ₦210,500.
+3. Check: 5% of ₦210,500 is ₦10,525, and ₦210,500 - ₦10,525 = ₦199,975. ✓
+
+Answer: ₦210,500
+"""
+regular = """
 After a 5% discount, a fridge costs ₦199,975. What was its marked price, in naira?
 
 1. The price paid is 95% of the marked price.
@@ -679,6 +1016,15 @@ generated = true
 [[concepts.examples]]
 title = "Finding the marked price"
 body = """
+After a 5% discount, a school bag costs ₦11,590. What was its marked price, in naira?
+
+1. The marked price is 100%. After 5% is taken off, the price paid is 100% - 5% = 95% of the marked price.
+2. So 95% is ₦11,590. Divide by 95 to get 1%, then multiply by 100: 11,590 × 100 ÷ 95 = ₦12,200.
+3. Check: 5% of ₦12,200 is ₦610, and ₦12,200 - ₦610 = ₦11,590. ✓
+
+Answer: ₦12,200
+"""
+regular = """
 After a 5% discount, a school bag costs ₦11,590. What was its marked price, in naira?
 
 1. The price paid is 95% of the marked price.
@@ -810,32 +1156,61 @@ description = "Work out household bills from rates and readings, and simple inco
 prerequisites = ["jss2_percentages", "jss1_decimal_operations"]
 
 [[concepts.lessons]]
-title = "Reading bills and payslips"
+title = "Bills: rate × quantity"
 body = """
-Many bills are a rate times a quantity, plus fixed charges.
+Many bills are worked out the same way: a price for each unit, times the number of units, plus any fixed charges.
 
-- Electricity: units used (kWh) = present meter reading - previous reading.
-  Cost = units × price per unit, plus any fixed charge, plus VAT.
-- Water, phone data, school fees and transport work in the same way.
+Electricity is a good example. The meter counts units of electricity (kilowatt-hours, kWh).
+1. Units used = this month's meter reading - last month's reading.
+2. Energy cost = units used × price per unit.
+3. Add any fixed charge (paid every month, whatever you use).
 
-Value Added Tax (VAT) is added to the price of many goods and services. In
-Nigeria the VAT rate is 7.5%, so a ₦10,000 bill becomes ₦10,750 with VAT.
+VAT (Value Added Tax) is a tax added to many bills and prices. In Nigeria it is 7.5%. A ₦10,000 bill plus VAT is 10,000 × 1.075 = ₦10,750.
 
-Income tax is a percentage of taxable income. Taxable income is gross income
-minus any allowances (parts of income that are not taxed).
+Water, phone data, school fees and transport are worked out in the same way.
+"""
+regular = """
+Many bills are units × price per unit, plus fixed charges. For electricity, units used = present reading - previous reading.
 
-    taxable income = gross income - allowances
+VAT (7.5% in Nigeria) is added on: a ₦10,000 bill becomes ₦10,750.
+"""
+
+[[concepts.lessons]]
+title = "Income tax"
+body = """
+Workers pay income tax to the government. It is a percentage of their income, but not of all of it.
+
+- Gross income is the total money earned.
+- Allowances are parts of the income that are not taxed.
+- Taxable income = gross income - allowances.
+- Tax = tax rate × taxable income.
+
+Example: gross income ₦2,000,000, allowances ₦500,000, tax rate 10%.
+    Taxable income = 2,000,000 - 500,000 = ₦1,500,000.
+    Tax = 10% of 1,500,000 = ₦150,000.
+
+Real tax rules use several rates for different parts of income. Here we use one rate to learn the idea. Always use the rates given in the question.
+"""
+regular = """
+taxable income = gross income - allowances
     tax = rate × taxable income
 
-Real tax rules use several bands with different rates. In this lesson we use a
-single rate to learn the idea. Always use the rates given in the question.
+Real tax uses several bands; here one rate is used. Always use the rates in the question.
 """
 
 [[concepts.examples]]
 title = "An electricity bill"
 body = """
-A meter read 4,215 units last month and 4,395 units this month. Each unit costs
-₦68, and there is a fixed charge of ₦1,500. Find the bill before VAT.
+A meter read 4,215 units last month and 4,395 units this month. Each unit costs ₦68, and there is a fixed charge of ₦1,500. Find the bill before VAT.
+
+1. Units used = this month's reading - last month's reading = 4,395 - 4,215 = 180 units.
+2. Energy cost = units × price per unit = 180 × ₦68. 180 × 68 = 180 × 70 - 180 × 2 = 12,600 - 360 = ₦12,240.
+3. Add the fixed charge: ₦12,240 + ₦1,500 = ₦13,740.
+
+Answer: ₦13,740.
+"""
+regular = """
+A meter read 4,215 units last month and 4,395 units this month. Each unit costs ₦68, and there is a fixed charge of ₦1,500. Find the bill before VAT.
 
 1. Units used = 4,395 - 4,215 = 180.
 2. Energy cost = 180 × ₦68 = ₦12,240.
@@ -846,8 +1221,15 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Income tax at one rate"
 body = """
-Mr Okoro earns ₦3,600,000 a year. His allowances are ₦1,000,000. Tax is
-charged at 10% of taxable income. How much tax does he pay?
+Mr Okoro earns ₦3,600,000 a year. His allowances are ₦1,000,000. Tax is charged at 10% of taxable income. How much tax does he pay?
+
+1. Tax is only charged on taxable income, so first take away the allowances: ₦3,600,000 - ₦1,000,000 = ₦2,600,000.
+2. Tax = 10% of ₦2,600,000. 10% means divide by 10: ₦2,600,000 ÷ 10 = ₦260,000.
+
+Answer: ₦260,000.
+"""
+regular = """
+Mr Okoro earns ₦3,600,000 a year. His allowances are ₦1,000,000. Tax is charged at 10% of taxable income. How much tax does he pay?
 
 1. Taxable income = ₦3,600,000 - ₦1,000,000 = ₦2,600,000.
 2. Tax = 10% of ₦2,600,000 = ₦260,000.
@@ -857,6 +1239,14 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Reading a meter"
 body = """
+An electricity meter reading went from 5,830 to 5,992 units. How many units were used?
+
+1. The meter keeps counting up. The units used are the difference between the two readings.
+2. Units used = new reading - old reading = 5,992 - 5,830 = 162.
+
+Answer: 162
+"""
+regular = """
 An electricity meter reading went from 5,830 to 5,992 units. How many units were used?
 
 1. Units used = new reading - old reading = 162.
@@ -871,6 +1261,14 @@ title = "Reading a meter"
 body = """
 An electricity meter reading went from 5,962 to 6,233 units. How many units were used?
 
+1. The meter keeps counting up. The units used are the difference between the two readings.
+2. Units used = new reading - old reading = 6,233 - 5,962 = 271.
+
+Answer: 271
+"""
+regular = """
+An electricity meter reading went from 5,962 to 6,233 units. How many units were used?
+
 1. Units used = new reading - old reading = 271.
 
 Answer: 271
@@ -883,6 +1281,14 @@ title = "Cost of electricity"
 body = """
 A family uses 210 units of electricity at ₦122 per unit. What is the cost, in naira?
 
+1. Each unit costs ₦122, so multiply the number of units by the price of one unit.
+2. 210 × 122 = ₦25,620.
+
+Answer: ₦25,620
+"""
+regular = """
+A family uses 210 units of electricity at ₦122 per unit. What is the cost, in naira?
+
 1. 210 × 122 = ₦25,620.
 
 Answer: ₦25,620
@@ -893,6 +1299,14 @@ generated = true
 [[concepts.examples]]
 title = "A monthly bill"
 body = """
+A phone plan charges ₦1,500 a month plus ₦14 for each minute of calls. Femi makes 94 minutes of calls in a month. What is his bill, in naira?
+
+1. Cost of calls = minutes × price per minute: 94 × 14 = ₦1,316.
+2. The ₦1,500 is paid every month whatever he uses, so add it on: 1,500 + 1,316 = ₦2,816.
+
+Answer: ₦2,816
+"""
+regular = """
 A phone plan charges ₦1,500 a month plus ₦14 for each minute of calls. Femi makes 94 minutes of calls in a month. What is his bill, in naira?
 
 1. Calls: 94 × 14 = ₦1,316.
@@ -908,6 +1322,14 @@ title = "A monthly bill"
 body = """
 A phone plan charges ₦1,300 a month plus ₦32 for each minute of calls. Femi makes 198 minutes of calls in a month. What is his bill, in naira?
 
+1. Cost of calls = minutes × price per minute: 198 × 32 = ₦6,336.
+2. The ₦1,300 is paid every month whatever he uses, so add it on: 1,300 + 6,336 = ₦7,636.
+
+Answer: ₦7,636
+"""
+regular = """
+A phone plan charges ₦1,300 a month plus ₦32 for each minute of calls. Femi makes 198 minutes of calls in a month. What is his bill, in naira?
+
 1. Calls: 198 × 32 = ₦6,336.
 2. Total: 1,300 + 6,336 = ₦7,636.
 
@@ -919,6 +1341,14 @@ generated = true
 [[concepts.examples]]
 title = "Adding VAT"
 body = """
+A restaurant bill is ₦15,200 before VAT. VAT is 7.5%. What is the total bill, in naira?
+
+1. VAT is a tax added on top of the bill. VAT: 7.5% of ₦15,200 = 7.5/100 × 15,200 = ₦1,140.
+2. Total: 15,200 + 1,140 = ₦16,340.
+
+Answer: ₦16,340
+"""
+regular = """
 A restaurant bill is ₦15,200 before VAT. VAT is 7.5%. What is the total bill, in naira?
 
 1. VAT: 7.5% of ₦15,200 = ₦1,140.
@@ -934,6 +1364,15 @@ title = "Income tax"
 body = """
 A man earns ₦1,500,000 a year and has tax-free allowances of ₦200,000. Tax is 5% of taxable income. How much tax does he pay, in naira?
 
+1. Allowances are not taxed. Tax is only charged on the rest, the taxable income.
+2. Taxable income = 1,500,000 - 200,000 = ₦1,300,000.
+3. Tax = 5% of ₦1,300,000 = 5/100 × 1,300,000 = ₦65,000.
+
+Answer: ₦65,000
+"""
+regular = """
+A man earns ₦1,500,000 a year and has tax-free allowances of ₦200,000. Tax is 5% of taxable income. How much tax does he pay, in naira?
+
 1. Taxable income = 1,500,000 - 200,000 = ₦1,300,000.
 2. Tax = 5% of ₦1,300,000 = ₦65,000.
 
@@ -945,6 +1384,15 @@ generated = true
 [[concepts.examples]]
 title = "Income tax"
 body = """
+A man earns ₦1,400,000 a year and has tax-free allowances of ₦150,000. Tax is 5% of taxable income. How much tax does he pay, in naira?
+
+1. Allowances are not taxed. Tax is only charged on the rest, the taxable income.
+2. Taxable income = 1,400,000 - 150,000 = ₦1,250,000.
+3. Tax = 5% of ₦1,250,000 = 5/100 × 1,250,000 = ₦62,500.
+
+Answer: ₦62,500
+"""
+regular = """
 A man earns ₦1,400,000 a year and has tax-free allowances of ₦150,000. Tax is 5% of taxable income. How much tax does he pay, in naira?
 
 1. Taxable income = 1,400,000 - 150,000 = ₦1,250,000.

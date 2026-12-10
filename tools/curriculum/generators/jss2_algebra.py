@@ -6,7 +6,7 @@ import math
 import random
 from fractions import Fraction
 
-from ..qlib import Problem, build, commas, dstr, linear
+from ..qlib import Problem, both, build, commas, dstr, linear, simple
 
 
 def _num(value: Fraction) -> str:
@@ -37,6 +37,10 @@ def _nonzero(rng: random.Random, low: int, high: int) -> int:
         value = rng.randint(low, high)
 
     return value
+
+
+def _p(value: int) -> str:
+    return f"({value})" if value < 0 else str(value)
 
 
 def _bracket(p: int, a: int, letter: str) -> str:
@@ -76,15 +80,36 @@ def expanding_binomials(rng: random.Random, level: float) -> Problem:
     )
     steps = [
         (
-            f"Write it as {_bracket(p, a, v)}{_bracket(p, a, v)}."
+            both(
+                f"Squaring means multiplying the bracket by itself, so write it as "
+                f"{_bracket(p, a, v)}{_bracket(p, a, v)}.",
+                f"Write it as {_bracket(p, a, v)}{_bracket(p, a, v)}.",
+            )
             if square
             else "Multiply each term in the first bracket by each term in the second."
         ),
-        (
+        simple(
+            "Use FOIL: First, Outer, Inner, Last. Keep each sign with the number "
+            "after it."
+        ),
+        both(
+            f"First: {linear([(p, v)])} × {linear([(q, v)])} = "
+            f"{linear([(p * q, f'{v}²')])}.",
             f"{linear([(p, v)])} × {linear([(q, v)])} = {linear([(p * q, f'{v}²')])}; "
             f"outer and inner terms: {linear([(p * b, v)])} and {linear([(q * a, v)])}, "
-            f"which add to {linear([(middle, v)])}; last terms: {a} × {b} = {a * b}."
+            f"which add to {linear([(middle, v)])}; last terms: {a} × {b} = {a * b}.",
         ),
+        simple(
+            f"Outer: {linear([(p, v)])} × {_p(b)} = {linear([(p * b, v)])}. "
+            f"Inner: {_p(a)} × {linear([(q, v)])} = {linear([(q * a, v)])}."
+        ),
+        simple(
+            f"These are like terms, so collect them: {linear([(p * b, v)])} and "
+            f"{linear([(q * a, v)])} make "
+            + (linear([(middle, v)]) if middle else "0, so they cancel out")
+            + "."
+        ),
+        simple(f"Last: {_p(a)} × {_p(b)} = {a * b}."),
         f"So the answer is {answer}.",
     ]
 
@@ -120,8 +145,18 @@ def factorising_common_factor(rng: random.Random, level: float) -> Problem:
             f"{k * b}({linear([(a, v), (sign, '')])})",
         ]
         steps = [
+            simple(
+                "Factorising is expanding backwards. Find what every term shares and "
+                "put it outside a bracket."
+            ),
             f"The HCF of {k * a} and {k * b} is {k}.",
-            f"Divide each term by {k}: {answer}.",
+            both(
+                f"Divide each term by {k}: {linear([(k * a, v)])} ÷ {k} = "
+                f"{linear([(a, v)])} and {_p(k * sign * b)} ÷ {k} = {sign * b}. So {expr} = "
+                f"{answer}.",
+                f"Divide each term by {k}: {answer}.",
+            ),
+            simple(f"Check by expanding: {answer} = {expr}. ✓"),
         ]
         prompt = f"Factorise {expr}."
     elif level < 0.6:
@@ -138,8 +173,18 @@ def factorising_common_factor(rng: random.Random, level: float) -> Problem:
             f"{k}{v}({linear([(a, v), (-sign * b, '')])})",
         ]
         steps = [
-            f"Both terms share the number {k} and the letter {v}.",
-            f"Take out {k}{v}: {expr} = {answer}.",
+            both(
+                f"Numbers: the HCF of {k * a} and {k * b} is {k}. Letters: {v}² = {v} × "
+                f"{v}, so both terms contain {v}. The common factor is {k}{v}.",
+                f"Both terms share the number {k} and the letter {v}.",
+            ),
+            both(
+                f"Divide each term by {k}{v}: {linear([(k * a, f'{v}²')])} ÷ {k}{v} = "
+                f"{linear([(a, v)])} and {linear([(k * sign * b, v)])} ÷ {k}{v} = {sign * b}. So "
+                f"{expr} = {answer}.",
+                f"Take out {k}{v}: {expr} = {answer}.",
+            ),
+            simple(f"Check by expanding: {answer} = {expr}. ✓"),
         ]
         prompt = f"Factorise fully {expr}."
     elif level < 0.8:
@@ -154,8 +199,20 @@ def factorising_common_factor(rng: random.Random, level: float) -> Problem:
             f"{k}{w}({linear([(a, v), (b, '')])})",
         ]
         steps = [
-            f"Both terms contain {k} and {w}.",
-            f"Take out {k}{w}: {answer}.",
+            both(
+                f"Numbers: the HCF of {k * a} and {k * b} is {k}. Letters: {w} is in "
+                f"both terms, but {v} is only in the first. The common factor is "
+                f"{k}{w}.",
+                f"Both terms contain {k} and {w}.",
+            ),
+            both(
+                f"Divide each term by {k}{w}: "
+                f"{linear([(k * a, f'{v}{w}')])} ÷ {k}{w} = {linear([(a, v)])} and "
+                f"{linear([(k * b, f'{w}²')])} ÷ {k}{w} = {linear([(b, w)])}. So "
+                f"{answer}.",
+                f"Take out {k}{w}: {answer}.",
+            ),
+            simple(f"Check by expanding: {answer} = {expr}. ✓"),
         ]
         prompt = f"Factorise fully {expr}."
     else:
@@ -172,8 +229,19 @@ def factorising_common_factor(rng: random.Random, level: float) -> Problem:
             f"{k}{v}({linear([(a, f'{v}²'), (-b, v), (c, '')])})",
         ]
         steps = [
-            f"Every term has the number {k} and at least one {v}.",
-            f"Take out {k}{v}: {answer}.",
+            both(
+                f"Numbers: {k} divides every number, and what is left has no common "
+                f"factor. Letters: every term has at least one {v}. The lowest power "
+                f"is {v}, so the common factor is {k}{v}.",
+                f"Every term has the number {k} and at least one {v}.",
+            ),
+            both(
+                f"Divide each term by {k}{v}. Dividing by {v} lowers each power by 1: "
+                f"{v}³ becomes {v}², {v}² becomes {v}, and {v} becomes 1. So "
+                f"{answer}.",
+                f"Take out {k}{v}: {answer}.",
+            ),
+            simple("Check by expanding the bracket: you get back the question. ✓"),
         ]
         prompt = f"Factorise fully {expr}."
 
@@ -205,10 +273,18 @@ def factorising_quadratics(rng: random.Random, level: float) -> Problem:
             f"Factorise {v}² - {k * k}.",
             f"{_factor_pair(k, v)}{_factor_pair(-k, v)}",
             [
-                f"{v}² - {k * k} is a difference of two squares: {v}² - {k}².",
+                both(
+                    f"{k * k} = {k} × {k} = {k}². So {v}² - {k * k} is one square take "
+                    f"away another: a difference of two squares, {v}² - {k}².",
+                    f"{v}² - {k * k} is a difference of two squares: {v}² - {k}².",
+                ),
                 (
                     f"a² - b² = (a + b)(a - b), so {v}² - {k}² = "
                     f"{_factor_pair(k, v)}{_factor_pair(-k, v)}."
+                ),
+                simple(
+                    f"Check by expanding: {v}² - {k}{v} + {k}{v} - {k * k}. The middle "
+                    f"terms cancel, leaving {v}² - {k * k}. ✓"
                 ),
             ],
             distractors=[
@@ -227,8 +303,17 @@ def factorising_quadratics(rng: random.Random, level: float) -> Problem:
             f"{expr} = {_factor_pair(a, v)}({v} + k). What is k?",
             b,
             [
-                f"The two numbers multiply to {a * b} and add to {a + b}.",
-                f"{a} × k = {a * b}, so k = {b}. Check: {a} + ({b}) = {a + b}.",
+                both(
+                    f"In ({v} + p)({v} + q), the two numbers p and q multiply to give "
+                    f"the number on its own and add to give the number in front of "
+                    f"{v}. Here they multiply to {a * b} and add to {a + b}.",
+                    f"The two numbers multiply to {a * b} and add to {a + b}.",
+                ),
+                both(
+                    f"One number is {a}. So {a} × k = {a * b}, and k = {a * b} ÷ {a} = "
+                    f"{b}. Check: {a} + ({b}) = {a + b}. ✓",
+                    f"{a} × k = {a * b}, so k = {b}. Check: {a} + ({b}) = {a + b}.",
+                ),
             ],
             title="A missing number in a factorisation",
         )
@@ -244,8 +329,26 @@ def factorising_quadratics(rng: random.Random, level: float) -> Problem:
         f"Factorise {expr}.",
         answer,
         [
-            f"Find two numbers that multiply to {a * b} and add to {a + b}.",
-            f"They are {a} and {b}, so {expr} = {answer}.",
+            both(
+                f"Find two numbers that multiply to {a * b} (the number on its own) "
+                f"and add to {a + b} (the number in front of {v}).",
+                f"Find two numbers that multiply to {a * b} and add to {a + b}.",
+            ),
+            simple(
+                (
+                    "The product is positive, so both numbers have the same sign: "
+                    + ("both positive." if a > 0 else "both negative.")
+                )
+                if a * b > 0
+                else "The product is negative, so one number is positive and the "
+                "other negative."
+            ),
+            both(
+                f"They are {a} and {b}: {a} × {_p(b)} = {a * b} and {a} + {_p(b)} = "
+                f"{a + b}. So {expr} = {answer}.",
+                f"They are {a} and {b}, so {expr} = {answer}.",
+            ),
+            simple(f"Check by expanding {answer}: you get {expr}. ✓"),
         ],
         distractors=wrong,
         title="Factorising a quadratic",
@@ -289,9 +392,33 @@ def algebraic_fractions(rng: random.Random, level: float) -> Problem:
             f"Simplify {first} {op} {v}/{b}.",
             answer,
             [
-                f"The LCM of {a} and {b} is {L}.",
-                f"{first} = {m * L // a}{v}/{L} and {v}/{b} = {L // b}{v}/{L}.",
-                f"({m * L // a} {op} {L // b}){v}/{L} = {answer}.",
+                both(
+                    f"To {'add' if sign > 0 else 'subtract'} fractions, the bottoms "
+                    f"must be the same. Use the LCM of {a} and {b}, which is {L}.",
+                    f"The LCM of {a} and {b} is {L}.",
+                ),
+                both(
+                    f"Change each fraction so it has {L} at the bottom. "
+                    + (
+                        f"Multiply top and bottom of {first} by {L // a}: "
+                        f"{linear([(m * L // a, v)])}/{L}. "
+                        if L != a
+                        else f"{first} already has {L} at the bottom. "
+                    )
+                    + (
+                        f"Multiply top and bottom of {v}/{b} by {L // b}: "
+                        f"{linear([(L // b, v)])}/{L}."
+                        if L != b
+                        else f"{v}/{b} already has {L} at the bottom."
+                    ),
+                    f"{first} = {linear([(m * L // a, v)])}/{L} and {v}/{b} = "
+                    f"{linear([(L // b, v)])}/{L}.",
+                ),
+                both(
+                    f"Now {'add' if sign > 0 else 'subtract'} the tops and keep the "
+                    f"bottom: ({m * L // a} {op} {L // b}){v}/{L} = {answer}.",
+                    f"({m * L // a} {op} {L // b}){v}/{L} = {answer}.",
+                ),
             ],
             distractors=wrong,
             title="Adding algebraic fractions",
@@ -325,11 +452,24 @@ def algebraic_fractions(rng: random.Random, level: float) -> Problem:
         f"Simplify {first} {op} {second}.",
         answer,
         [
-            f"The common denominator is {L}.",
+            both(
+                f"The common denominator is the LCM of {a} and {b}, which is {L}.",
+                f"The common denominator is {L}.",
+            ),
             (
                 f"Multiply the first numerator by {L // a} and the second by {L // b}: "
                 f"{L // a}({linear([(k, v), (p, '')])}) {op} {L // b}"
                 f"({linear([(1, v), (q, '')])})."
+            ),
+            simple(
+                f"Expand the brackets: {linear([(L // a * k, v), (L // a * p, '')])} "
+                f"and {linear([(L // b, v), (L // b * q, '')])}."
+                + (
+                    " The minus sign in front changes the sign of every term in the "
+                    "second bracket."
+                    if sign < 0
+                    else ""
+                )
             ),
             (
                 f"Collect like terms (watch the sign in front of the second bracket): "
@@ -353,7 +493,14 @@ def equations_with_fractions(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"Solve {v}/{a} = {x // a}. Give the value of {v}.",
             x,
-            [f"Multiply both sides by {a}: {v} = {x // a} × {a} = {x}."],
+            [
+                simple(
+                    f"{v}/{a} means {v} divided by {a}. To undo dividing by {a}, "
+                    f"multiply by {a}."
+                ),
+                f"Multiply both sides by {a}: {v} = {x // a} × {a} = {x}.",
+                simple(f"Check: {x} ÷ {a} = {x // a}. ✓"),
+            ],
             shown=f"{v} = {x}",
             title="An equation with a fraction",
         )
@@ -368,9 +515,26 @@ def equations_with_fractions(rng: random.Random, level: float) -> Problem:
             f"Solve {a}({v} - {b}) = {linear([(c, v), (d, '')])}. Give the value of {v}.",
             x,
             [
-                f"Remove the bracket: {a}{v} - {a * b} = {linear([(c, v), (d, '')])}.",
-                f"Collect terms: {linear([(a - c, v)])} = {d + a * b}.",
-                f"{v} = {x}.",
+                both(
+                    f"Expand the bracket: multiply {v} and {b} by {a}. "
+                    f"{a}{v} - {a * b} = {linear([(c, v), (d, '')])}.",
+                    f"Remove the bracket: {a}{v} - {a * b} = {linear([(c, v), (d, '')])}.",
+                ),
+                both(
+                    f"Collect the {v} terms on the left and the numbers on the right. "
+                    f"Take {linear([(c, v)])} from both sides and add {a * b} to both "
+                    f"sides: {linear([(a - c, v)])} = {d + a * b}.",
+                    f"Collect terms: {linear([(a - c, v)])} = {d + a * b}.",
+                ),
+                simple(
+                    f"Check: {a} × ({x} - {b}) = {a * (x - b)}, and the right side "
+                    f"also gives {c * x + d}. ✓"
+                )
+                if a - c == 1
+                else both(
+                    f"Divide both sides by {a - c}: {v} = {d + a * b} ÷ {a - c} = {x}.",
+                    f"{v} = {x}.",
+                ),
             ],
             shown=f"{v} = {x}",
             title="An equation with brackets",
@@ -387,11 +551,28 @@ def equations_with_fractions(rng: random.Random, level: float) -> Problem:
             f"Solve {v}/{a} - {v}/{b} = {dstr(c)}. Give the value of {v}.",
             x,
             [
-                (
-                    f"Multiply every term by the LCM, {L}: {L // a}{v} - {L // b}{v} = "
-                    f"{dstr(c * L)}."
+                simple(
+                    f"Clear the fractions first. The LCM of {a} and {b} is {L}, so "
+                    f"multiply every term by {L}."
                 ),
-                f"{linear([(L // a - L // b, v)])} = {dstr(c * L)}, so {v} = {x}.",
+                (
+                    f"Multiply every term by the LCM, {L}: {linear([(L // a, v)])} - "
+                    f"{linear([(L // b, v)])} = {dstr(c * L)}."
+                ),
+                both(
+                    f"Collect: {linear([(L // a, v)])} - {linear([(L // b, v)])} = "
+                    f"{linear([(L // a - L // b, v)])}. So "
+                    + (
+                        f"{linear([(L // a - L // b, v)])} = {dstr(c * L)}, and "
+                        f"dividing by {L // a - L // b} gives {v} = {x}."
+                        if L // a - L // b != 1
+                        else f"{v} = {x}."
+                    ),
+                    f"{linear([(L // a - L // b, v)])} = {dstr(c * L)}, so {v} = {x}.",
+                ),
+                simple(
+                    f"Check: {x}/{a} - {x}/{b} = {x // a} - {x // b} = {dstr(c)}. ✓"
+                ),
             ],
             shown=f"{v} = {x}",
             title="Clearing fractions",
@@ -417,12 +598,28 @@ def equations_with_fractions(rng: random.Random, level: float) -> Problem:
         f"Give the value of {v}.",
         x,
         [
-            (
+            both(
+                f"Cross-multiply: multiply both sides by {a} and by {b}. The left top "
+                f"is multiplied by {b} and the right top by {a}: "
+                f"{b}({linear([(p, v), (q, '')])}) = "
+                f"{a}({linear([(t, v), (s, '')])}).",
                 f"Cross-multiply: {b}({linear([(p, v), (q, '')])}) = "
-                f"{a}({linear([(t, v), (s, '')])})."
+                f"{a}({linear([(t, v), (s, '')])}).",
             ),
-            f"{linear([(b * p, v), (b * q, '')])} = {linear([(a * t, v), (a * s, '')])}.",
-            f"{linear([(coeff, v)])} = {rhs}, so {v} = {x}.",
+            both(
+                f"Expand the brackets: {linear([(b * p, v), (b * q, '')])} = "
+                f"{linear([(a * t, v), (a * s, '')])}.",
+                f"{linear([(b * p, v), (b * q, '')])} = {linear([(a * t, v), (a * s, '')])}.",
+            ),
+            both(
+                f"Move the {v} terms to the left and the numbers to the right: "
+                f"{linear([(coeff, v)])} = {rhs}, so {v} = {x}.",
+                f"{linear([(coeff, v)])} = {rhs}, so {v} = {x}.",
+            ),
+            simple(
+                "Check by putting your answer back into both sides of the "
+                "original equation: they should be equal."
+            ),
         ],
         shown=f"{v} = {x}",
         title="Fractions on both sides",
@@ -445,7 +642,10 @@ def linear_inequalities(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"Solve {v} + {a} {op} {b}.",
             answer,
-            [f"Subtract {a} from both sides: {v} {op} {b} - {a} = {b - a}."],
+            [
+                simple("Solve it like an equation: do the same thing to both sides."),
+                f"Subtract {a} from both sides: {v} {op} {b} - {a} = {b - a}.",
+            ],
             distractors=[
                 f"{v} {op} {b + a}",
                 f"{v} {flip[op]} {b - a}",
@@ -462,8 +662,16 @@ def linear_inequalities(rng: random.Random, level: float) -> Problem:
             f"Solve {a}{v} - {b} {op} {c}.",
             answer,
             [
-                f"Add {b} to both sides: {a}{v} {op} {c + b}.",
-                f"Divide by {a} (positive, so the sign stays): {v} {op} {x}.",
+                both(
+                    f"Get the {v} term alone first. Add {b} to both sides: "
+                    f"{a}{v} {op} {c + b}.",
+                    f"Add {b} to both sides: {a}{v} {op} {c + b}.",
+                ),
+                both(
+                    f"Divide both sides by {a}. {a} is positive, so the sign stays "
+                    f"the same: {v} {op} {x}.",
+                    f"Divide by {a} (positive, so the sign stays): {v} {op} {x}.",
+                ),
             ],
             distractors=[
                 f"{v} {flip[op]} {x}",
@@ -481,8 +689,12 @@ def linear_inequalities(rng: random.Random, level: float) -> Problem:
             f"Solve -{a}{v} {op} {c}.",
             answer,
             [
-                f"Divide both sides by -{a}.",
+                both(
+                    f"To get {v} alone, divide both sides by -{a}: {c} ÷ (-{a}) = {x}.",
+                    f"Divide both sides by -{a}.",
+                ),
                 f"Dividing by a negative number reverses the sign: {v} {flip[op]} {x}.",
+                simple(f"So {op} turns round to become {flip[op]}."),
             ],
             distractors=[f"{v} {op} {x}", f"{v} {flip[op]} {-x}", f"{v} {op} {-x}"],
             title="Dividing by a negative",
@@ -495,8 +707,16 @@ def linear_inequalities(rng: random.Random, level: float) -> Problem:
         f"What is the largest whole number {v} for which {a}{v} + {b} ≤ {limit} is true?",
         largest,
         [
-            f"{a}{v} ≤ {limit - b}, so {v} ≤ {_num(Fraction(limit - b, a))}.",
+            both(
+                f"Solve the inequality first. Take {b} from both sides: {a}{v} ≤ "
+                f"{limit - b}. Divide by {a}: {v} ≤ {_num(Fraction(limit - b, a))}.",
+                f"{a}{v} ≤ {limit - b}, so {v} ≤ {_num(Fraction(limit - b, a))}.",
+            ),
             f"The largest whole number that fits is {largest}.",
+            simple(
+                f"Check: {a} × {largest} + {b} = {a * largest + b}, which is ≤ "
+                f"{limit}. ✓"
+            ),
         ],
         title="Whole-number solutions",
     )
@@ -525,6 +745,11 @@ def inequalities_number_line(rng: random.Random, level: float) -> Problem:
                     f"An arrow to the {'right' if right else 'left'} means "
                     f"{'greater' if right else 'less'} than."
                 ),
+                simple(
+                    f"Here the circle is {circle}, so {n} "
+                    f"{'is' if closed else 'is not'} included, and the arrow points "
+                    f"{'right' if right else 'left'}. Together: x {op} {n}."
+                ),
             ],
             distractors=[o for o in options if o != f"x {op} {n}"],
             title="Reading a number line",
@@ -546,11 +771,22 @@ def inequalities_number_line(rng: random.Random, level: float) -> Problem:
             f"How many integers satisfy {low} {left} x {right} {high}?",
             len(values),
             [
-                (
-                    f"{low} is {'not ' if left == '<' else ''}included and {high} is "
-                    f"{'not ' if right == '<' else ''}included."
+                simple(
+                    "Integers are whole numbers: they can be negative, zero or "
+                    "positive."
                 ),
-                f"The integers are {', '.join(map(str, values))}: {len(values)} of them.",
+                both(
+                    f"The sign < leaves its number out and ≤ lets it in. So {low} is "
+                    f"{'not ' if left == '<' else ''}included and {high} is "
+                    f"{'not ' if right == '<' else ''}included.",
+                    f"{low} is {'not ' if left == '<' else ''}included and {high} is "
+                    f"{'not ' if right == '<' else ''}included.",
+                ),
+                both(
+                    f"List them, counting up: {', '.join(map(str, values))}. That is "
+                    f"{len(values)} integers.",
+                    f"The integers are {', '.join(map(str, values))}: {len(values)} of them.",
+                ),
             ],
             title="Counting integers",
         )
@@ -563,8 +799,25 @@ def inequalities_number_line(rng: random.Random, level: float) -> Problem:
             f"What is the smallest integer that satisfies {a}x - {b} > {c}?",
             smallest,
             [
-                f"{a}x > {c + b}, so x > {_num(bound)}.",
-                f"x must be more than that, so the smallest integer is {smallest}.",
+                both(
+                    f"Solve it like an equation. Add {b} to both sides: {a}x > {c + b}. "
+                    f"Divide by {a}: x > {_num(bound)}.",
+                    f"{a}x > {c + b}, so x > {_num(bound)}.",
+                ),
+                both(
+                    f"x must be more than {_num(bound)}"
+                    + (
+                        f", and > does not include {_num(bound)} itself"
+                        if bound.denominator == 1
+                        else ""
+                    )
+                    + f". The first integer above it is {smallest}.",
+                    f"x must be more than that, so the smallest integer is {smallest}.",
+                ),
+                simple(
+                    f"Check: {a} × {smallest} - {b} = {a * smallest - b}, which is "
+                    f"more than {c}. ✓"
+                ),
             ],
             title="The smallest integer",
         )
@@ -576,12 +829,20 @@ def inequalities_number_line(rng: random.Random, level: float) -> Problem:
         f"How many integers x satisfy {low} < {linear([(a, 'x'), (b, '')])} ≤ {high}?",
         len(values),
         [
+            simple(
+                "A double inequality has three parts. Whatever you do, do it to all "
+                "three parts."
+            ),
             (
                 f"Take {b} from each part, then divide by {a}: "
                 f"{_num(Fraction(low - b, a))}"
                 f" < x ≤ {_num(Fraction(high - b, a))}."
             ),
-            f"The integers are {', '.join(map(str, values))}: {len(values)} of them.",
+            both(
+                f"List the whole numbers in that range: {', '.join(map(str, values))}. "
+                f"That is {len(values)} integers.",
+                f"The integers are {', '.join(map(str, values))}: {len(values)} of them.",
+            ),
         ],
         title="A double inequality",
     )
@@ -606,7 +867,13 @@ def cartesian_plane(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"What is the {which}-coordinate of the point ({x}, {y})?",
             x if which == "x" else y,
-            ["A point is written (x, y): across first, then up or down."],
+            [
+                "A point is written (x, y): across first, then up or down.",
+                simple(
+                    f"So in ({x}, {y}), the x-coordinate is {x} and the y-coordinate "
+                    f"is {y}."
+                ),
+            ],
             title="Reading coordinates",
         )
 
@@ -617,10 +884,15 @@ def cartesian_plane(rng: random.Random, level: float) -> Problem:
             f"In which quadrant is the point ({x}, {y})?",
             answer,
             [
+                simple(
+                    "The axes cut the grid into four quadrants. Positive x is right, "
+                    "negative x is left; positive y is up, negative y is down."
+                ),
                 (
                     f"x = {x} is {'right' if x > 0 else 'left'} of the y-axis and y = {y} "
                     f"is {'above' if y > 0 else 'below'} the x-axis."
                 ),
+                simple(f"So the point is in the {answer.lower()} quadrant."),
             ],
             distractors=[q for q in QUADRANTS.values() if q != answer],
             title="Quadrants",
@@ -639,9 +911,12 @@ def cartesian_plane(rng: random.Random, level: float) -> Problem:
             f"({p2[0]}, {p2[1]})?",
             abs(b - c),
             [
-                (
+                both(
                     "The points share a coordinate, so they lie on a straight line "
-                    "parallel to an axis."
+                    "parallel to an axis. The distance is just the difference of the "
+                    "other coordinates.",
+                    "The points share a coordinate, so they lie on a straight line "
+                    "parallel to an axis.",
                 ),
                 (
                     f"Distance = {max(b, c)} - {f'({min(b, c)})' if min(b, c) < 0 else min(b, c)} "
@@ -679,6 +954,11 @@ def cartesian_plane(rng: random.Random, level: float) -> Problem:
                     "The sides of this rectangle run along grid lines, so each corner "
                     "shares its x with one neighbour and its y with the other."
                 ),
+                simple(
+                    "Look at the x-coordinates: there are only two different ones, and "
+                    "each is used twice. The same is true of the y-coordinates. The "
+                    "missing corner uses the x and the y that appear only once."
+                ),
                 f"The missing corner is {answer}.",
             ],
             distractors=sorted(wrong),
@@ -690,7 +970,18 @@ def cartesian_plane(rng: random.Random, level: float) -> Problem:
         + ", ".join(f"({x}, {y})" for x, y in corners)
         + ". What is its area, in square units?",
         w * h,
-        [f"Width = {w} units and height = {h} units.", f"Area = {w} × {h} = {w * h}."],
+        [
+            both(
+                f"Width: the x-coordinates go from {x1} to {x1 + w}, so the width is "
+                f"{w} units. Height: the y-coordinates go from {y1} to {y1 + h}, so "
+                f"the height is {h} units.",
+                f"Width = {w} units and height = {h} units.",
+            ),
+            both(
+                f"Area of a rectangle = width × height = {w} × {h} = {w * h}.",
+                f"Area = {w} × {h} = {w * h}.",
+            ),
+        ],
         title="Area on a grid",
     )
 
@@ -705,7 +996,10 @@ def linear_graphs(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"For {line}, what is y when x = {x}?",
             m * x + c,
-            [f"y = {m} × {f'({x})' if x < 0 else x} + ({c}) = {m * x + c}."],
+            [
+                simple(f"Replace x with {x} in the equation."),
+                f"y = {m} × {f'({x})' if x < 0 else x} + ({c}) = {m * x + c}.",
+            ],
             title="Finding y from x",
         )
 
@@ -714,7 +1008,10 @@ def linear_graphs(rng: random.Random, level: float) -> Problem:
             f"Where does the line {line} cross the y-axis?",
             f"(0, {c})",
             [
-                "On the y-axis, x = 0.",
+                both(
+                    "Every point on the y-axis has x = 0, so put x = 0.",
+                    "On the y-axis, x = 0.",
+                ),
                 f"y = {m} × 0 + ({c}) = {c}, so the point is (0, {c}).",
             ],
             distractors=[
@@ -736,7 +1033,12 @@ def linear_graphs(rng: random.Random, level: float) -> Problem:
             f"({good[0]}, {good[1]})",
             [
                 "Put each x into the equation and see if the y matches.",
-                f"For x = {good[0]}: y = {m * good[0] + c}, which matches.",
+                both(
+                    f"For x = {good[0]}: y = {m} × {_p(good[0])} + ({c}) = "
+                    f"{m * good[0] + c}, which matches the point ({good[0]}, "
+                    f"{good[1]}).",
+                    f"For x = {good[0]}: y = {m * good[0] + c}, which matches.",
+                ),
             ],
             distractors=[f"({p}, {q})" for p, q in bad],
             title="Points on a line",
@@ -751,7 +1053,10 @@ def linear_graphs(rng: random.Random, level: float) -> Problem:
                     "The number in front of x is the gradient: y changes by it for each "
                     "step of 1 in x."
                 ),
-                f"So y changes by {m}.",
+                both(
+                    f"In {line} the number in front of x is {m}, so y changes by {m}.",
+                    f"So y changes by {m}.",
+                ),
             ],
             title="Gradient",
         )
@@ -763,8 +1068,15 @@ def linear_graphs(rng: random.Random, level: float) -> Problem:
         f"Where does the line {line} cross the x-axis?",
         f"({k}, 0)",
         [
-            "On the x-axis, y = 0.",
-            f"0 = {linear([(m, 'x'), (c, '')])}, so x = {k}.",
+            both(
+                "Every point on the x-axis has y = 0, so put y = 0.",
+                "On the x-axis, y = 0.",
+            ),
+            both(
+                f"0 = {linear([(m, 'x'), (c, '')])}. Move the number over: "
+                f"{linear([(m, 'x')])} = {-c}. Divide by {m}: x = {k}.",
+                f"0 = {linear([(m, 'x'), (c, '')])}, so x = {k}.",
+            ),
         ],
         distractors=[f"(0, {k})", f"(0, {c})", f"({c}, 0)"],
         title="The x-intercept",
@@ -853,7 +1165,15 @@ def real_life_graphs(rng: random.Random, level: float) -> Problem:
             "speed. What is its speed, in km/h?",
             speed,
             [
-                f"Speed = distance ÷ time = {dstr(speed * time)} ÷ {dstr(time)} = {speed} km/h."
+                simple(
+                    "Speed is how far you go in one hour. Find it by dividing the "
+                    "distance by the time."
+                ),
+                f"Speed = distance ÷ time = {dstr(speed * time)} ÷ {dstr(time)} = {speed} km/h.",
+                simple(
+                    f"Check: {speed} km/h for {dstr(time)} hours is {speed} × "
+                    f"{dstr(time)} = {dstr(speed * time)} km. ✓"
+                ),
             ],
             shown=f"{speed} km/h",
             title="Speed from a distance–time graph",
@@ -868,8 +1188,17 @@ def real_life_graphs(rng: random.Random, level: float) -> Problem:
             "cost, in naira?",
             total,
             [
+                simple(
+                    f"In y = {rate}x + {fixed}, x is the number of hours and y is the "
+                    f"cost. {fixed} is the call-out fee and {rate} is the price per "
+                    "hour."
+                ),
                 f"Put x = {hours}: y = {rate} × {hours} + {fixed}.",
-                f"y = {rate * hours} + {fixed} = {total}.",
+                both(
+                    f"y = {commas(rate * hours)} + {commas(fixed)} = {commas(total)}. So "
+                    f"the job costs ₦{commas(total)}.",
+                    f"y = {rate * hours} + {fixed} = {total}.",
+                ),
             ],
             shown=f"₦{commas(total)}",
             title="A cost graph",
@@ -892,11 +1221,17 @@ def real_life_graphs(rng: random.Random, level: float) -> Problem:
         f"changing {small} to {big}. How many {big} is {x} {small}?",
         dstr(x * unit),
         [
-            (
+            both(
+                f"The point ({a}, {dstr(b)}) tells you {a} {small} = {dstr(b)} {big}. "
+                f"So each {small.removesuffix('s')} is {dstr(b)} ÷ {a} = "
+                f"{dstr(unit)} {big}.",
                 f"Each {small.removesuffix('s')} is "
-                f"{dstr(b)} ÷ {a} = {dstr(unit)} {big}."
+                f"{dstr(b)} ÷ {a} = {dstr(unit)} {big}.",
             ),
-            f"{x} × {dstr(unit)} = {dstr(x * unit)}.",
+            both(
+                f"For {x} {small}, multiply: {x} × {dstr(unit)} = {dstr(x * unit)} {big}.",
+                f"{x} × {dstr(unit)} = {dstr(x * unit)}.",
+            ),
         ],
         title="A conversion graph",
     )
