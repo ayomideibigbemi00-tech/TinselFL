@@ -1,5 +1,8 @@
 import lockup from "../assets/tinsel-edu-lockup.svg";
+import lockupReversed from "../assets/tinsel-edu-lockup-reversed.svg";
 import { PlainLink } from "../components/PlainLink";
+import { ThemeToggle } from "../components/ThemeToggle";
+import { useTheme } from "../lib/theme";
 
 /**
  * Short privacy and cookie notice for the prototype. The full policy still
@@ -7,11 +10,16 @@ import { PlainLink } from "../components/PlainLink";
  * Tinsel serves minors.
  */
 export function PrivacyPage() {
+  const { theme } = useTheme();
+
   return (
     <main className="page page-narrow privacy">
-      <PlainLink href="/" className="privacy-logo" aria-label="Tinsel Edu home">
-        <img src={lockup} alt="Tinsel Edu" height={32} />
-      </PlainLink>
+      <div className="privacy-top">
+        <PlainLink href="/" className="privacy-logo" aria-label="Tinsel Edu home">
+          <img src={theme === "dark" ? lockupReversed : lockup} alt="Tinsel Edu" height={32} />
+        </PlainLink>
+        <ThemeToggle />
+      </div>
       <h1>Privacy and cookies</h1>
       <p className="muted">
         Prototype notice. A full privacy policy will follow after legal review.

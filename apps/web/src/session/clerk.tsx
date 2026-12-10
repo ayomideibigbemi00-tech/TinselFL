@@ -1,6 +1,7 @@
 import { ClerkProvider, useAuth, useUser } from "@clerk/react";
 import { useMemo, type ReactNode } from "react";
 
+import { useTheme, type Theme } from "../lib/theme";
 import { SIGN_IN_PATH, SIGN_UP_PATH } from "./paths";
 import { SessionContext, type Session } from "./session";
 
@@ -40,6 +41,8 @@ export function ClerkSessionProvider({
   publishableKey: string;
   children: ReactNode;
 }) {
+  const { theme } = useTheme();
+
   return (
     <ClerkProvider
       publishableKey={publishableKey}
@@ -48,16 +51,45 @@ export function ClerkSessionProvider({
       signUpUrl={SIGN_UP_PATH}
       signInFallbackRedirectUrl="/"
       signUpFallbackRedirectUrl="/"
-      appearance={{
-        variables: {
-          colorPrimary: "#1E4FD6",
-          colorForeground: "#0B1F4D",
-          borderRadius: "10px",
-          fontFamily: "Inter, system-ui, sans-serif",
-        },
-      }}
+      appearance={appearance(theme)}
     >
       <ClerkSessionBridge>{children}</ClerkSessionBridge>
     </ClerkProvider>
   );
+}
+
+/** Clerk's sign-in and sign-up cards in Tinsel's colours, light or dark. */
+function appearance(theme: Theme) {
+  const shared = {
+    colorPrimary: "#1E4FD6",
+    colorPrimaryForeground: "#FFFFFF",
+    borderRadius: "10px",
+    fontFamily: "Inter, system-ui, sans-serif",
+  };
+
+  if (theme === "light") {
+    return {
+      variables: { ...shared, colorForeground: "#0B1F4D" },
+      captcha: { theme: "light" as const },
+    };
+  }
+
+  // Matches the dark tokens in styles.css.
+  return {
+    variables: {
+      ...shared,
+      colorBackground: "#111B38",
+      colorForeground: "#E8EEFC",
+      colorMutedForeground: "#A9B6D6",
+      colorInput: "#0A1228",
+      colorInputForeground: "#E8EEFC",
+      colorBorder: "#3B4E7E",
+      colorNeutral: "#FFFFFF",
+      colorShadow: "#000000",
+      colorDanger: "#FF8A8A",
+      colorSuccess: "#93DFB0",
+      colorWarning: "#FFCB94",
+    },
+    captcha: { theme: "dark" as const },
+  };
 }
