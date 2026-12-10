@@ -211,3 +211,117 @@ def test_seeded_nerdc_maths_lists_topics_and_concepts_in_teaching_order(
     assert all_ids.index("jss1_large_numbers") < all_ids.index(
         next(i for i in all_ids if i.startswith("jss2_"))
     )
+
+
+def _with_content(curriculum, content):
+    return dataclasses.replace(curriculum, content=tuple(content))
+
+
+def test_refresh_content_updates_text_and_adds_new_items(database):
+    from tinsel_edu.content import LearningContent
+    from tinsel_edu.seed import refresh_content
+
+    curriculum = build_demo_curriculum()
+    seed_institution(database, curriculum)
+
+    first = curriculum.content[0]
+    changed = dataclasses.replace(first, body="A much clearer explanation.")
+    extra = LearningContent(
+        content_id=f"{first.concept_id}_lesson_extra",
+        concept_id=first.concept_id,
+        kind=LESSON,
+        title="One more lesson",
+        body="Another part.",
+        position=1,
+    )
+    new = _with_content(curriculum, (changed, *curriculum.content[1:], extra))
+
+    summary = refresh_content(database, new)
+
+    assert (summary.updated, summary.added) == (1, 1)
+    assert summary.unchanged == len(curriculum.content) - 1
+
+    assert first.kind == LESSON
+    lessons = [
+        item
+        for item in LearningContentRepository(database).get_by_concept(first.concept_id)
+        if item.kind == LESSON
+    ]
+    assert [item.body for item in lessons] == [
+        "A much clearer explanation.",
+        "Another part.",
+    ]
+
+
+def test_refresh_content_keeps_learner_records(database):
+    from tinsel_edu.seed import refresh_content
+
+    curriculum = build_demo_curriculum()
+    seed_institution(database, curriculum)
+    first = curriculum.content[0]
+
+    with database.connect() as connection:
+        connection.execute(
+            "INSERT INTO content_completions VALUES (?, ?, ?, ?)",
+            ("done_1", "learner_1", first.content_id, 1),
+        )
+
+    changed = dataclasses.replace(first, title="New title")
+    refresh_content(
+        database, _with_content(curriculum, (changed, *curriculum.content[1:]))
+    )
+
+    with database.connect() as connection:
+        rows = connection.execute("SELECT * FROM content_completions").fetchall()
+
+    assert len(rows) == 1
+    assert refresh_content(database, curriculum).updated == 1
+
+
+def test_refresh_content_needs_a_seeded_database(database):
+    from tinsel_edu.seed import refresh_content
+
+    with pytest.raises(ValueError, match="seed it first"):
+        refresh_content(database, build_demo_curriculum())
+
+
+def test_refresh_content_refuses_unknown_concepts(database):
+    from pathlib import Path
+
+    from tinsel_edu.curriculum_files import load_curriculum
+    from tinsel_edu.seed import refresh_content
+
+    seed_institution(database)
+    root = Path(__file__).resolve().parents[1]
+    loaded = load_curriculum(root / "curricula" / "nerdc" / "jss1-mathematics")
+
+    with pytest.raises(ValueError, match="does not have"):
+        refresh_content(database, loaded.curriculum)
+
+
+def test_refresh_content_rolls_back_on_a_clash(database):
+    from tinsel_edu.seed import refresh_content
+
+    curriculum = build_demo_curriculum()
+    seed_institution(database, curriculum)
+    first = curriculum.content[0]
+    clash = dataclasses.replace(first, content_id="clash", body="Clash")
+    changed = dataclasses.replace(curriculum.content[1], body="Changed first")
+
+    with pytest.raises(ValueError, match="nothing was changed"):
+        refresh_content(
+            database,
+            _with_content(curriculum, (changed, *curriculum.content[2:], first, clash)),
+        )
+
+    stored = LearningContentRepository(database).get(curriculum.content[1].content_id)
+    assert stored.body == curriculum.content[1].body
+
+
+def test_command_line_refreshes_content(tmp_path, capsys):
+    arguments = ["--institution", "cli_school", "--database-directory", str(tmp_path)]
+    assert main(arguments) == 0
+    capsys.readouterr()
+
+    assert main([*arguments, "--refresh-content"]) == 0
+    assert "0 updated, 0 added" in capsys.readouterr().out
