@@ -86,6 +86,14 @@ Arrange in order, smallest first: -8, 6, -15, 12, 1.
 
 Answer: -15, -8, 1, 6, 12.
 """
+regular = """
+Arrange in order, smallest first: -8, 6, -15, 12, 1.
+
+1. Negatives first; the further from 0, the smaller: -15, -8.
+2. Then come the numbers that are 0 or bigger, smallest first: 1, 6, 12.
+
+Answer: -15, -8, 1, 6, 12.
+"""
 difficulty = 0.15
 generated = true
 
@@ -110,6 +118,14 @@ Arrange in order, smallest first: -17, -6, 17, -11, 4.
 1. Picture a number line. Numbers get bigger as you go right and smaller as you go left.
 2. The negative numbers are smallest. The further a negative number is from 0, the smaller it is (owing ₦20 is worse than owing ₦5). So the negatives in order are -17, -11, -6.
 3. Then come the numbers that are 0 or bigger, smallest first: 4, 17.
+
+Answer: -17, -11, -6, 4, 17.
+"""
+regular = """
+Arrange in order, smallest first: -17, -6, 17, -11, 4.
+
+1. Negatives first; the further from 0, the smaller: -17, -11, -6.
+2. Then come the numbers that are 0 or bigger, smallest first: 4, 17.
 
 Answer: -17, -11, -6, 4, 17.
 """
@@ -140,6 +156,14 @@ Arrange in order, smallest first: -7, 13, 0, -16, -4.
 
 Answer: -16, -7, -4, 0, 13.
 """
+regular = """
+Arrange in order, smallest first: -7, 13, 0, -16, -4.
+
+1. Negatives first; the further from 0, the smaller: -16, -7, -4.
+2. Then come the numbers that are 0 or bigger, smallest first: 0, 13.
+
+Answer: -16, -7, -4, 0, 13.
+"""
 difficulty = 0.52
 generated = true
 
@@ -164,6 +188,14 @@ Arrange in order, smallest first: 8, 19, -14, -8, -13.
 1. Picture a number line. Numbers get bigger as you go right and smaller as you go left.
 2. The negative numbers are smallest. The further a negative number is from 0, the smaller it is (owing ₦20 is worse than owing ₦5). So the negatives in order are -14, -13, -8.
 3. Then come the numbers that are 0 or bigger, smallest first: 8, 19.
+
+Answer: -14, -13, -8, 8, 19.
+"""
+regular = """
+Arrange in order, smallest first: 8, 19, -14, -8, -13.
+
+1. Negatives first; the further from 0, the smaller: -14, -13, -8.
+2. Then come the numbers that are 0 or bigger, smallest first: 8, 19.
 
 Answer: -14, -13, -8, 8, 19.
 """
@@ -378,6 +410,15 @@ Work out -4 + (-16).
 
 Answer: -20.
 """
+regular = """
+Work out -4 + (-16).
+
+1. Start at -4 on the number line.
+2. Move 16 steps to the left.
+3. You land on -20.
+
+Answer: -20.
+"""
 difficulty = 0.2
 generated = true
 
@@ -392,6 +433,14 @@ Work out -5 - 15.
 
 Answer: -20.
 """
+regular = """
+Work out -5 - 15.
+
+1. Start at -5 and move 15 steps to the left.
+2. You land on -20.
+
+Answer: -20.
+"""
 difficulty = 0.29
 generated = true
 
@@ -402,6 +451,15 @@ Work out 6 + (-14).
 
 1. Start at 6 on the number line.
 2. Adding a positive number moves you right. Adding a negative number moves you left. So move 14 steps to the left.
+3. From 6 it takes 6 steps to reach 0. The other 8 steps take you to -8.
+
+Answer: -8.
+"""
+regular = """
+Work out 6 + (-14).
+
+1. Start at 6 on the number line.
+2. Move 14 steps to the left.
 3. From 6 it takes 6 steps to reach 0. The other 8 steps take you to -8.
 
 Answer: -8.
@@ -420,6 +478,14 @@ Work out 20 - 6.
 
 Answer: 14.
 """
+regular = """
+Work out 20 - 6.
+
+1. Start at 20 and move 6 steps to the left.
+2. You land on 14.
+
+Answer: 14.
+"""
 difficulty = 0.48
 generated = true
 
@@ -430,6 +496,15 @@ Work out -3 + 7.
 
 1. Start at -3 on the number line.
 2. Adding a positive number moves you right. Adding a negative number moves you left. So move 7 steps to the right.
+3. From -3 it takes 3 steps to reach 0. The other 4 steps take you to 4.
+
+Answer: 4.
+"""
+regular = """
+Work out -3 + 7.
+
+1. Start at -3 on the number line.
+2. Move 7 steps to the right.
 3. From -3 it takes 3 steps to reach 0. The other 4 steps take you to 4.
 
 Answer: 4.
@@ -448,6 +523,14 @@ Work out -20 - 7.
 
 Answer: -27.
 """
+regular = """
+Work out -20 - 7.
+
+1. Start at -20 and move 7 steps to the left.
+2. You land on -27.
+
+Answer: -27.
+"""
 difficulty = 0.66
 generated = true
 
@@ -458,6 +541,15 @@ Work out -18 + 18.
 
 1. Start at -18 on the number line.
 2. Adding a positive number moves you right. Adding a negative number moves you left. So move 18 steps to the right.
+3. You land on 0.
+
+Answer: 0.
+"""
+regular = """
+Work out -18 + 18.
+
+1. Start at -18 on the number line.
+2. Move 18 steps to the right.
 3. You land on 0.
 
 Answer: 0.
@@ -473,6 +565,14 @@ Work out -5 - 10.
 1. Taking away a positive number moves you to the left on the number line.
 2. Start at -5 and move 10 steps to the left.
 3. You land on -15.
+
+Answer: -15.
+"""
+regular = """
+Work out -5 - 10.
+
+1. Start at -5 and move 10 steps to the left.
+2. You land on -15.
 
 Answer: -15.
 """

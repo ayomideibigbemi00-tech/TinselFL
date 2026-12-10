@@ -97,6 +97,15 @@ Write 9 (base ten) in base two.
 
 Answer: 9 = 1001 (base two).
 """
+regular = """
+Write 9 (base ten) in base two.
+
+1. Divide by 2 again and again, keeping the remainders: 9 ÷ 2 = 4 remainder 1; 4 ÷ 2 = 2 remainder 0; 2 ÷ 2 = 1 remainder 0; 1 ÷ 2 = 0 remainder 1.
+2. Read the remainders from the bottom up: 1001.
+3. Check by adding the place values under each 1: 8 + 1 = 9.
+
+Answer: 9 = 1001 (base two).
+"""
 difficulty = 0.2
 generated = true
 
@@ -109,6 +118,15 @@ Write 43 (base ten) in base two.
 2. Keep dividing the answer by 2 until the answer is 0: 43 ÷ 2 = 21 remainder 1; 21 ÷ 2 = 10 remainder 1; 10 ÷ 2 = 5 remainder 0; 5 ÷ 2 = 2 remainder 1; 2 ÷ 2 = 1 remainder 0; 1 ÷ 2 = 0 remainder 1.
 3. Read the remainders from the bottom up, starting with the last one: 101011.
 4. Check by adding the place values under each 1: 32 + 8 + 2 + 1 = 43.
+
+Answer: 43 = 101011 (base two).
+"""
+regular = """
+Write 43 (base ten) in base two.
+
+1. Divide by 2 again and again, keeping the remainders: 43 ÷ 2 = 21 remainder 1; 21 ÷ 2 = 10 remainder 1; 10 ÷ 2 = 5 remainder 0; 5 ÷ 2 = 2 remainder 1; 2 ÷ 2 = 1 remainder 0; 1 ÷ 2 = 0 remainder 1.
+2. Read the remainders from the bottom up: 101011.
+3. Check by adding the place values under each 1: 32 + 8 + 2 + 1 = 43.
 
 Answer: 43 = 101011 (base two).
 """
@@ -127,6 +145,15 @@ Write 44 (base ten) in base two.
 
 Answer: 44 = 101100 (base two).
 """
+regular = """
+Write 44 (base ten) in base two.
+
+1. Divide by 2 again and again, keeping the remainders: 44 ÷ 2 = 22 remainder 0; 22 ÷ 2 = 11 remainder 0; 11 ÷ 2 = 5 remainder 1; 5 ÷ 2 = 2 remainder 1; 2 ÷ 2 = 1 remainder 0; 1 ÷ 2 = 0 remainder 1.
+2. Read the remainders from the bottom up: 101100.
+3. Check by adding the place values under each 1: 32 + 8 + 4 = 44.
+
+Answer: 44 = 101100 (base two).
+"""
 difficulty = 0.39
 generated = true
 
@@ -139,6 +166,15 @@ Write 63 (base ten) in base two.
 2. Keep dividing the answer by 2 until the answer is 0: 63 ÷ 2 = 31 remainder 1; 31 ÷ 2 = 15 remainder 1; 15 ÷ 2 = 7 remainder 1; 7 ÷ 2 = 3 remainder 1; 3 ÷ 2 = 1 remainder 1; 1 ÷ 2 = 0 remainder 1.
 3. Read the remainders from the bottom up, starting with the last one: 111111.
 4. Check by adding the place values under each 1: 32 + 16 + 8 + 4 + 2 + 1 = 63.
+
+Answer: 63 = 111111 (base two).
+"""
+regular = """
+Write 63 (base ten) in base two.
+
+1. Divide by 2 again and again, keeping the remainders: 63 ÷ 2 = 31 remainder 1; 31 ÷ 2 = 15 remainder 1; 15 ÷ 2 = 7 remainder 1; 7 ÷ 2 = 3 remainder 1; 3 ÷ 2 = 1 remainder 1; 1 ÷ 2 = 0 remainder 1.
+2. Read the remainders from the bottom up: 111111.
+3. Check by adding the place values under each 1: 32 + 16 + 8 + 4 + 2 + 1 = 63.
 
 Answer: 63 = 111111 (base two).
 """
@@ -157,6 +193,15 @@ Write 71 (base ten) in base two.
 
 Answer: 71 = 1000111 (base two).
 """
+regular = """
+Write 71 (base ten) in base two.
+
+1. Divide by 2 again and again, keeping the remainders: 71 ÷ 2 = 35 remainder 1; 35 ÷ 2 = 17 remainder 1; 17 ÷ 2 = 8 remainder 1; 8 ÷ 2 = 4 remainder 0; 4 ÷ 2 = 2 remainder 0; 2 ÷ 2 = 1 remainder 0; 1 ÷ 2 = 0 remainder 1.
+2. Read the remainders from the bottom up: 1000111.
+3. Check by adding the place values under each 1: 64 + 4 + 2 + 1 = 71.
+
+Answer: 71 = 1000111 (base two).
+"""
 difficulty = 0.57
 generated = true
 
@@ -169,6 +214,15 @@ Write 78 (base ten) in base two.
 2. Keep dividing the answer by 2 until the answer is 0: 78 ÷ 2 = 39 remainder 0; 39 ÷ 2 = 19 remainder 1; 19 ÷ 2 = 9 remainder 1; 9 ÷ 2 = 4 remainder 1; 4 ÷ 2 = 2 remainder 0; 2 ÷ 2 = 1 remainder 0; 1 ÷ 2 = 0 remainder 1.
 3. Read the remainders from the bottom up, starting with the last one: 1001110.
 4. Check by adding the place values under each 1: 64 + 8 + 4 + 2 = 78.
+
+Answer: 78 = 1001110 (base two).
+"""
+regular = """
+Write 78 (base ten) in base two.
+
+1. Divide by 2 again and again, keeping the remainders: 78 ÷ 2 = 39 remainder 0; 39 ÷ 2 = 19 remainder 1; 19 ÷ 2 = 9 remainder 1; 9 ÷ 2 = 4 remainder 1; 4 ÷ 2 = 2 remainder 0; 2 ÷ 2 = 1 remainder 0; 1 ÷ 2 = 0 remainder 1.
+2. Read the remainders from the bottom up: 1001110.
+3. Check by adding the place values under each 1: 64 + 8 + 4 + 2 = 78.
 
 Answer: 78 = 1001110 (base two).
 """
@@ -187,6 +241,15 @@ Write 102 (base ten) in base two.
 
 Answer: 102 = 1100110 (base two).
 """
+regular = """
+Write 102 (base ten) in base two.
+
+1. Divide by 2 again and again, keeping the remainders: 102 ÷ 2 = 51 remainder 0; 51 ÷ 2 = 25 remainder 1; 25 ÷ 2 = 12 remainder 1; 12 ÷ 2 = 6 remainder 0; 6 ÷ 2 = 3 remainder 0; 3 ÷ 2 = 1 remainder 1; 1 ÷ 2 = 0 remainder 1.
+2. Read the remainders from the bottom up: 1100110.
+3. Check by adding the place values under each 1: 64 + 32 + 4 + 2 = 102.
+
+Answer: 102 = 1100110 (base two).
+"""
 difficulty = 0.76
 generated = true
 
@@ -199,6 +262,15 @@ Write 105 (base ten) in base two.
 2. Keep dividing the answer by 2 until the answer is 0: 105 ÷ 2 = 52 remainder 1; 52 ÷ 2 = 26 remainder 0; 26 ÷ 2 = 13 remainder 0; 13 ÷ 2 = 6 remainder 1; 6 ÷ 2 = 3 remainder 0; 3 ÷ 2 = 1 remainder 1; 1 ÷ 2 = 0 remainder 1.
 3. Read the remainders from the bottom up, starting with the last one: 1101001.
 4. Check by adding the place values under each 1: 64 + 32 + 8 + 1 = 105.
+
+Answer: 105 = 1101001 (base two).
+"""
+regular = """
+Write 105 (base ten) in base two.
+
+1. Divide by 2 again and again, keeping the remainders: 105 ÷ 2 = 52 remainder 1; 52 ÷ 2 = 26 remainder 0; 26 ÷ 2 = 13 remainder 0; 13 ÷ 2 = 6 remainder 1; 6 ÷ 2 = 3 remainder 0; 3 ÷ 2 = 1 remainder 1; 1 ÷ 2 = 0 remainder 1.
+2. Read the remainders from the bottom up: 1101001.
+3. Check by adding the place values under each 1: 64 + 32 + 8 + 1 = 105.
 
 Answer: 105 = 1101001 (base two).
 """
@@ -380,6 +452,15 @@ Change 111 (base two) to base ten.
 
 Answer: 111 (base two) = 7 (base ten).
 """
+regular = """
+Change 111 (base two) to base ten.
+
+1. Place values: 4, 2, 1.
+2. Multiply each digit by its place value: 1 × 4 + 1 × 2 + 1 × 1.
+3. Add them: 4 + 2 + 1 = 7.
+
+Answer: 111 (base two) = 7 (base ten).
+"""
 difficulty = 0.2
 generated = true
 
@@ -391,6 +472,15 @@ Change 10110 (base two) to base ten.
 1. Write the place values over the digits. Start with 1 on the right and double each time as you go left: 16, 8, 4, 2, 1.
 2. Multiply each digit by its place value: 1 × 16 + 0 × 8 + 1 × 4 + 1 × 2 + 0 × 1.
 3. A 0 adds nothing, so only the places with a 1 count: 16 + 4 + 2 = 22.
+
+Answer: 10110 (base two) = 22 (base ten).
+"""
+regular = """
+Change 10110 (base two) to base ten.
+
+1. Place values: 16, 8, 4, 2, 1.
+2. Multiply each digit by its place value: 1 × 16 + 0 × 8 + 1 × 4 + 1 × 2 + 0 × 1.
+3. Add them: 16 + 4 + 2 = 22.
 
 Answer: 10110 (base two) = 22 (base ten).
 """
@@ -408,6 +498,15 @@ Change 110100 (base two) to base ten.
 
 Answer: 110100 (base two) = 52 (base ten).
 """
+regular = """
+Change 110100 (base two) to base ten.
+
+1. Place values: 32, 16, 8, 4, 2, 1.
+2. Multiply each digit by its place value: 1 × 32 + 1 × 16 + 0 × 8 + 1 × 4 + 0 × 2 + 0 × 1.
+3. Add them: 32 + 16 + 4 = 52.
+
+Answer: 110100 (base two) = 52 (base ten).
+"""
 difficulty = 0.39
 generated = true
 
@@ -419,6 +518,15 @@ Change 1010001 (base two) to base ten.
 1. Write the place values over the digits. Start with 1 on the right and double each time as you go left: 64, 32, 16, 8, 4, 2, 1.
 2. Multiply each digit by its place value: 1 × 64 + 0 × 32 + 1 × 16 + 0 × 8 + 0 × 4 + 0 × 2 + 1 × 1.
 3. A 0 adds nothing, so only the places with a 1 count: 64 + 16 + 1 = 81.
+
+Answer: 1010001 (base two) = 81 (base ten).
+"""
+regular = """
+Change 1010001 (base two) to base ten.
+
+1. Place values: 64, 32, 16, 8, 4, 2, 1.
+2. Multiply each digit by its place value: 1 × 64 + 0 × 32 + 1 × 16 + 0 × 8 + 0 × 4 + 0 × 2 + 1 × 1.
+3. Add them: 64 + 16 + 1 = 81.
 
 Answer: 1010001 (base two) = 81 (base ten).
 """
@@ -436,6 +544,15 @@ Change 1010101 (base two) to base ten.
 
 Answer: 1010101 (base two) = 85 (base ten).
 """
+regular = """
+Change 1010101 (base two) to base ten.
+
+1. Place values: 64, 32, 16, 8, 4, 2, 1.
+2. Multiply each digit by its place value: 1 × 64 + 0 × 32 + 1 × 16 + 0 × 8 + 1 × 4 + 0 × 2 + 1 × 1.
+3. Add them: 64 + 16 + 4 + 1 = 85.
+
+Answer: 1010101 (base two) = 85 (base ten).
+"""
 difficulty = 0.57
 generated = true
 
@@ -447,6 +564,15 @@ Change 10011111 (base two) to base ten.
 1. Write the place values over the digits. Start with 1 on the right and double each time as you go left: 128, 64, 32, 16, 8, 4, 2, 1.
 2. Multiply each digit by its place value: 1 × 128 + 0 × 64 + 0 × 32 + 1 × 16 + 1 × 8 + 1 × 4 + 1 × 2 + 1 × 1.
 3. A 0 adds nothing, so only the places with a 1 count: 128 + 16 + 8 + 4 + 2 + 1 = 159.
+
+Answer: 10011111 (base two) = 159 (base ten).
+"""
+regular = """
+Change 10011111 (base two) to base ten.
+
+1. Place values: 128, 64, 32, 16, 8, 4, 2, 1.
+2. Multiply each digit by its place value: 1 × 128 + 0 × 64 + 0 × 32 + 1 × 16 + 1 × 8 + 1 × 4 + 1 × 2 + 1 × 1.
+3. Add them: 128 + 16 + 8 + 4 + 2 + 1 = 159.
 
 Answer: 10011111 (base two) = 159 (base ten).
 """
@@ -464,6 +590,15 @@ Change 10111111 (base two) to base ten.
 
 Answer: 10111111 (base two) = 191 (base ten).
 """
+regular = """
+Change 10111111 (base two) to base ten.
+
+1. Place values: 128, 64, 32, 16, 8, 4, 2, 1.
+2. Multiply each digit by its place value: 1 × 128 + 0 × 64 + 1 × 32 + 1 × 16 + 1 × 8 + 1 × 4 + 1 × 2 + 1 × 1.
+3. Add them: 128 + 32 + 16 + 8 + 4 + 2 + 1 = 191.
+
+Answer: 10111111 (base two) = 191 (base ten).
+"""
 difficulty = 0.76
 generated = true
 
@@ -475,6 +610,15 @@ Change 11010101 (base two) to base ten.
 1. Write the place values over the digits. Start with 1 on the right and double each time as you go left: 128, 64, 32, 16, 8, 4, 2, 1.
 2. Multiply each digit by its place value: 1 × 128 + 1 × 64 + 0 × 32 + 1 × 16 + 0 × 8 + 1 × 4 + 0 × 2 + 1 × 1.
 3. A 0 adds nothing, so only the places with a 1 count: 128 + 64 + 16 + 4 + 1 = 213.
+
+Answer: 11010101 (base two) = 213 (base ten).
+"""
+regular = """
+Change 11010101 (base two) to base ten.
+
+1. Place values: 128, 64, 32, 16, 8, 4, 2, 1.
+2. Multiply each digit by its place value: 1 × 128 + 1 × 64 + 0 × 32 + 1 × 16 + 0 × 8 + 1 × 4 + 0 × 2 + 1 × 1.
+3. Add them: 128 + 64 + 16 + 4 + 1 = 213.
 
 Answer: 11010101 (base two) = 213 (base ten).
 """

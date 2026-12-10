@@ -117,6 +117,16 @@ Write 918,083 in words.
 
 Answer: nine hundred and eighteen thousand and eighty-three.
 """
+regular = """
+Write 918,083 in words.
+
+1. The commas split it into groups of three: 918 | 083.
+2. The thousands group is 918. Say it as: nine hundred and eighteen thousand.
+3. The units group is 083. Say it as: eighty-three.
+4. Put the parts together, from left to right.
+
+Answer: nine hundred and eighteen thousand and eighty-three.
+"""
 difficulty = 0.2
 generated = true
 
@@ -128,6 +138,14 @@ In 2,128,309, what is the value of the 8 that is digit number 4 from the left?
 1. Each place is worth ten times the place on its right. Name the places from the right: ones, tens, hundreds, thousands, and so on.
 2. Counting from the right, that 8 is in the thousands place.
 3. So it stands for 8 thousands. Its value is 8 × 1,000 = 8,000.
+
+Answer: 8,000 (eight thousand).
+"""
+regular = """
+In 2,128,309, what is the value of the 8 that is digit number 4 from the left?
+
+1. Counting from the right, that 8 is in the thousands place.
+2. So it stands for 8 thousands. Its value is 8 × 1,000 = 8,000.
 
 Answer: 8,000 (eight thousand).
 """
@@ -148,6 +166,17 @@ Write 41,194,509 in words.
 
 Answer: forty-one million, one hundred and ninety-four thousand, five hundred and nine.
 """
+regular = """
+Write 41,194,509 in words.
+
+1. The commas split it into groups of three: 41 | 194 | 509.
+2. The millions group is 41. Say it as: forty-one million.
+3. The thousands group is 194. Say it as: one hundred and ninety-four thousand.
+4. The units group is 509. Say it as: five hundred and nine.
+5. Put the parts together, from left to right.
+
+Answer: forty-one million, one hundred and ninety-four thousand, five hundred and nine.
+"""
 difficulty = 0.39
 generated = true
 
@@ -159,6 +188,14 @@ In 826,572,966, what is the value of the 6 that is digit number 8 from the left?
 1. Each place is worth ten times the place on its right. Name the places from the right: ones, tens, hundreds, thousands, and so on.
 2. Counting from the right, that 6 is in the tens place.
 3. So it stands for 6 tens. Its value is 6 × 10 = 60.
+
+Answer: 60 (sixty).
+"""
+regular = """
+In 826,572,966, what is the value of the 6 that is digit number 8 from the left?
+
+1. Counting from the right, that 6 is in the tens place.
+2. So it stands for 6 tens. Its value is 6 × 10 = 60.
 
 Answer: 60 (sixty).
 """
@@ -180,6 +217,18 @@ Write 5,291,398,647 in words.
 
 Answer: five billion, two hundred and ninety-one million, three hundred and ninety-eight thousand, six hundred and forty-seven.
 """
+regular = """
+Write 5,291,398,647 in words.
+
+1. The commas split it into groups of three: 5 | 291 | 398 | 647.
+2. The billions group is 5. Say it as: five billion.
+3. The millions group is 291. Say it as: two hundred and ninety-one million.
+4. The thousands group is 398. Say it as: three hundred and ninety-eight thousand.
+5. The units group is 647. Say it as: six hundred and forty-seven.
+6. Put the parts together, from left to right.
+
+Answer: five billion, two hundred and ninety-one million, three hundred and ninety-eight thousand, six hundred and forty-seven.
+"""
 difficulty = 0.57
 generated = true
 
@@ -191,6 +240,14 @@ In 5,386,144,742, what is the value of the 6 that is digit number 4 from the lef
 1. Each place is worth ten times the place on its right. Name the places from the right: ones, tens, hundreds, thousands, and so on.
 2. Counting from the right, that 6 is in the millions place.
 3. So it stands for 6 millions. Its value is 6 × 1,000,000 = 6,000,000.
+
+Answer: 6,000,000 (six million).
+"""
+regular = """
+In 5,386,144,742, what is the value of the 6 that is digit number 4 from the left?
+
+1. Counting from the right, that 6 is in the millions place.
+2. So it stands for 6 millions. Its value is 6 × 1,000,000 = 6,000,000.
 
 Answer: 6,000,000 (six million).
 """
@@ -212,6 +269,18 @@ Write 78,196,842,177 in words.
 
 Answer: seventy-eight billion, one hundred and ninety-six million, eight hundred and forty-two thousand, one hundred and seventy-seven.
 """
+regular = """
+Write 78,196,842,177 in words.
+
+1. The commas split it into groups of three: 78 | 196 | 842 | 177.
+2. The billions group is 78. Say it as: seventy-eight billion.
+3. The millions group is 196. Say it as: one hundred and ninety-six million.
+4. The thousands group is 842. Say it as: eight hundred and forty-two thousand.
+5. The units group is 177. Say it as: one hundred and seventy-seven.
+6. Put the parts together, from left to right.
+
+Answer: seventy-eight billion, one hundred and ninety-six million, eight hundred and forty-two thousand, one hundred and seventy-seven.
+"""
 difficulty = 0.76
 generated = true
 
@@ -223,6 +292,14 @@ In 656,442,568,141, what is the value of the 8 that is digit number 9 from the l
 1. Each place is worth ten times the place on its right. Name the places from the right: ones, tens, hundreds, thousands, and so on.
 2. Counting from the right, that 8 is in the thousands place.
 3. So it stands for 8 thousands. Its value is 8 × 1,000 = 8,000.
+
+Answer: 8,000 (eight thousand).
+"""
+regular = """
+In 656,442,568,141, what is the value of the 8 that is digit number 9 from the left?
+
+1. Counting from the right, that 8 is in the thousands place.
+2. So it stands for 8 thousands. Its value is 8 × 1,000 = 8,000.
 
 Answer: 8,000 (eight thousand).
 """
