@@ -16,18 +16,37 @@ prerequisites = ["jss1_hcf", "jss1_fraction_types"]
 [[concepts.lessons]]
 title = "Different names for the same amount"
 body = """
-A fraction such as 3/4 means 3 parts out of 4 equal parts. The top number is the
-numerator and the bottom number is the denominator.
+Cut an orange into 2 equal halves and take 1. You have 1/2 of the orange.
 
-Multiplying or dividing the numerator and the denominator by the same number
-(not zero) gives an equivalent fraction: a different name for the same amount.
+Now cut another orange into 4 equal pieces and take 2. You have 2/4. It is the same amount of orange as 1/2.
 
-    3/4 = 6/8 = 9/12 = 30/40
+Fractions that show the same amount are called equivalent fractions. 1/2 = 2/4 = 3/6 = 4/8.
 
-A fraction is in its lowest terms when the numerator and denominator have no
-common factor except 1. To reduce a fraction, divide the top and the bottom by
-their HCF in one step, or by any common factor again and again until none is
-left.
+The rule: if you multiply the top and the bottom by the same number, you get an equivalent fraction. The size does not change.
+    3/4 = (3 × 2)/(4 × 2) = 6/8
+    3/4 = (3 × 10)/(4 × 10) = 30/40
+
+Dividing the top and the bottom by the same number also gives an equivalent fraction.
+    6/8 = (6 ÷ 2)/(8 ÷ 2) = 3/4
+
+Never add or take away the same number from top and bottom. That changes the size.
+"""
+
+[[concepts.lessons]]
+title = "Lowest terms"
+body = """
+A fraction is in its lowest terms (or simplest form) when no number except 1 divides both the top and the bottom.
+
+3/4 is in its lowest terms. 6/8 is not, because 2 divides both 6 and 8.
+
+To reduce a fraction to its lowest terms:
+1. Find the HCF of the top and bottom numbers. That is the biggest number that divides both.
+2. Divide the top and the bottom by the HCF.
+
+Example: 12/18. The HCF of 12 and 18 is 6. 12 ÷ 6 = 2 and 18 ÷ 6 = 3. So 12/18 = 2/3.
+
+If you cannot find the HCF straight away, divide by any number that goes into both. Repeat until no number except 1 goes into both.
+12/18: divide by 2 to get 6/9. Divide by 3 to get 2/3. Same answer.
 """
 
 [[concepts.examples]]
@@ -35,8 +54,10 @@ title = "Reducing in one step with the HCF"
 body = """
 Write 36/48 in its lowest terms.
 
-1. The HCF of 36 and 48 is 12.
-2. 36 ÷ 12 = 3 and 48 ÷ 12 = 4.
+1. Find the biggest number that divides both 36 and 48. That is their HCF, which is 12.
+2. Divide the top by 12: 36 ÷ 12 = 3.
+3. Divide the bottom by 12: 48 ÷ 12 = 4.
+4. Check: no number except 1 divides both 3 and 4, so we are done.
 
 Answer: 36/48 = 3/4.
 """
@@ -45,12 +66,12 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Finding a missing number"
 body = """
-Find the missing numerator: 5/6 = ?/42.
+Find the missing top number: 5/6 = ?/42.
 
-1. The denominator went from 6 to 42, which is 6 × 7.
-2. Multiply the numerator by the same number: 5 × 7 = 35.
+1. Look at the bottom numbers first. What was 6 multiplied by to get 42? 42 ÷ 6 = 7, so it was multiplied by 7.
+2. To keep the fraction the same size, the top must be multiplied by 7 too: 5 × 7 = 35.
 
-Answer: 5/6 = 35/42.
+Answer: 5/6 = 35/42, so the missing number is 35.
 """
 difficulty = 0.15
 
@@ -59,10 +80,10 @@ title = "Making an equivalent fraction"
 body = """
 Fill the gap: 1/5 = ?/20.
 
-1. 5 × 4 = 20, so the denominator was multiplied by 4.
-2. Multiply the numerator by 4 too: 1 × 4 = 4.
+1. Look at the bottom numbers (denominators) first. What was 5 multiplied by to get 20? 20 ÷ 5 = 4, so it was multiplied by 4.
+2. To keep the fraction the same size, do the same to the top number (numerator): 1 × 4 = 4.
 
-Answer: 4/20.
+Answer: 1/5 = 4/20, so the missing number is 4.
 """
 difficulty = 0.15
 generated = true
@@ -72,10 +93,12 @@ title = "Lowest terms"
 body = """
 Reduce 6/36 to its lowest terms.
 
-1. The HCF of 6 and 36 is 6.
-2. Divide both by 6: 6 ÷ 6 = 1 and 36 ÷ 6 = 6.
+1. A fraction is in its lowest terms when no number except 1 divides both the top and the bottom.
+2. Find the biggest number that divides both 6 and 36. That is their HCF, which is 6.
+3. Divide the top and the bottom by 6: 6 ÷ 6 = 1 and 36 ÷ 6 = 6.
+4. Check: no number except 1 divides both 1 and 6, so we are done.
 
-Answer: 1/6.
+Answer: 6/36 = 1/6.
 """
 difficulty = 0.24
 generated = true
@@ -85,10 +108,10 @@ title = "Making an equivalent fraction"
 body = """
 Fill the gap: 9/10 = ?/70.
 
-1. 10 × 7 = 70, so the denominator was multiplied by 7.
-2. Multiply the numerator by 7 too: 9 × 7 = 63.
+1. Look at the bottom numbers (denominators) first. What was 10 multiplied by to get 70? 70 ÷ 10 = 7, so it was multiplied by 7.
+2. To keep the fraction the same size, do the same to the top number (numerator): 9 × 7 = 63.
 
-Answer: 63/70.
+Answer: 9/10 = 63/70, so the missing number is 63.
 """
 difficulty = 0.34
 generated = true
@@ -98,10 +121,12 @@ title = "Lowest terms"
 body = """
 Reduce 6/24 to its lowest terms.
 
-1. The HCF of 6 and 24 is 6.
-2. Divide both by 6: 6 ÷ 6 = 1 and 24 ÷ 6 = 4.
+1. A fraction is in its lowest terms when no number except 1 divides both the top and the bottom.
+2. Find the biggest number that divides both 6 and 24. That is their HCF, which is 6.
+3. Divide the top and the bottom by 6: 6 ÷ 6 = 1 and 24 ÷ 6 = 4.
+4. Check: no number except 1 divides both 1 and 4, so we are done.
 
-Answer: 1/4.
+Answer: 6/24 = 1/4.
 """
 difficulty = 0.43
 generated = true
@@ -111,10 +136,10 @@ title = "Making an equivalent fraction"
 body = """
 Fill the gap: 1/2 = ?/6.
 
-1. 2 × 3 = 6, so the denominator was multiplied by 3.
-2. Multiply the numerator by 3 too: 1 × 3 = 3.
+1. Look at the bottom numbers (denominators) first. What was 2 multiplied by to get 6? 6 ÷ 2 = 3, so it was multiplied by 3.
+2. To keep the fraction the same size, do the same to the top number (numerator): 1 × 3 = 3.
 
-Answer: 3/6.
+Answer: 1/2 = 3/6, so the missing number is 3.
 """
 difficulty = 0.52
 generated = true
@@ -124,10 +149,12 @@ title = "Lowest terms"
 body = """
 Reduce 18/27 to its lowest terms.
 
-1. The HCF of 18 and 27 is 9.
-2. Divide both by 9: 18 ÷ 9 = 2 and 27 ÷ 9 = 3.
+1. A fraction is in its lowest terms when no number except 1 divides both the top and the bottom.
+2. Find the biggest number that divides both 18 and 27. That is their HCF, which is 9.
+3. Divide the top and the bottom by 9: 18 ÷ 9 = 2 and 27 ÷ 9 = 3.
+4. Check: no number except 1 divides both 2 and 3, so we are done.
 
-Answer: 2/3.
+Answer: 18/27 = 2/3.
 """
 difficulty = 0.61
 generated = true
@@ -137,10 +164,10 @@ title = "Making an equivalent fraction"
 body = """
 Fill the gap: 1/6 = ?/30.
 
-1. 6 × 5 = 30, so the denominator was multiplied by 5.
-2. Multiply the numerator by 5 too: 1 × 5 = 5.
+1. Look at the bottom numbers (denominators) first. What was 6 multiplied by to get 30? 30 ÷ 6 = 5, so it was multiplied by 5.
+2. To keep the fraction the same size, do the same to the top number (numerator): 1 × 5 = 5.
 
-Answer: 5/30.
+Answer: 1/6 = 5/30, so the missing number is 5.
 """
 difficulty = 0.71
 generated = true
@@ -150,10 +177,12 @@ title = "Lowest terms"
 body = """
 Reduce 24/40 to its lowest terms.
 
-1. The HCF of 24 and 40 is 8.
-2. Divide both by 8: 24 ÷ 8 = 3 and 40 ÷ 8 = 5.
+1. A fraction is in its lowest terms when no number except 1 divides both the top and the bottom.
+2. Find the biggest number that divides both 24 and 40. That is their HCF, which is 8.
+3. Divide the top and the bottom by 8: 24 ÷ 8 = 3 and 40 ÷ 8 = 5.
+4. Check: no number except 1 divides both 3 and 5, so we are done.
 
-Answer: 3/5.
+Answer: 24/40 = 3/5.
 """
 difficulty = 0.8
 generated = true
@@ -279,17 +308,32 @@ description = "Decide which of two fractions is larger and put fractions in orde
 prerequisites = ["jss1_equivalent_fractions", "jss1_lcm"]
 
 [[concepts.lessons]]
-title = "Make the denominators the same"
+title = "Same bottom number: easy"
 body = """
-Fractions with the same denominator are easy to compare: the one with the larger
-numerator is larger. 5/9 is more than 4/9.
+When two fractions have the same bottom number, the pieces are the same size. So the fraction with more pieces is bigger.
 
-When the denominators differ, rewrite the fractions as equivalent fractions with
-a common denominator. The best choice is the LCM of the denominators, called the
-lowest common denominator. Then compare the numerators.
+5/9 is bigger than 4/9, because 5 ninths is more than 4 ninths.
 
-A quick check for two fractions: cross-multiply. For a/b and c/d, compare a × d
-with c × b. Whichever product is bigger belongs to the bigger fraction.
+Think of two people sharing the same kind of cake cut into 9 pieces. The one with 5 pieces has more than the one with 4 pieces.
+"""
+
+[[concepts.lessons]]
+title = "Different bottom numbers: make them the same"
+body = """
+1/2 or 2/5: which is bigger? The pieces are different sizes (halves and fifths), so we cannot just compare the tops.
+
+The method:
+1. Find the LCM of the bottom numbers. This is called the lowest common denominator.
+2. Change each fraction into an equivalent fraction with that bottom number.
+3. Now the pieces are the same size. Compare the top numbers.
+
+Example: 1/2 and 2/5.
+1. The LCM of 2 and 5 is 10.
+2. 1/2 = 5/10 (multiply top and bottom by 5). 2/5 = 4/10 (multiply top and bottom by 2).
+3. 5/10 is bigger than 4/10.
+So 1/2 is bigger than 2/5.
+
+To put several fractions in order, do the same with all of them. Then order them by their top numbers.
 """
 
 [[concepts.examples]]
@@ -297,35 +341,26 @@ title = "Which is bigger?"
 body = """
 Which is larger, 5/8 or 7/12?
 
-1. The LCM of 8 and 12 is 24.
-2. 5/8 = 15/24 and 7/12 = 14/24.
-3. 15/24 is more than 14/24.
+1. The bottom numbers are different, so the pieces are different sizes. First make the bottom numbers the same.
+2. The LCM of 8 and 12 is 24. Use 24 as the new bottom number.
+3. For 5/8: 8 × 3 = 24, so multiply the top and bottom by 3. 5/8 = 15/24.
+4. For 7/12: 12 × 2 = 24, so multiply the top and bottom by 2. 7/12 = 14/24.
+5. Now compare the tops: 15 is more than 14.
 
 Answer: 5/8 is larger.
 """
 difficulty = 0.1
 
 [[concepts.examples]]
-title = "Putting three fractions in order"
-body = """
-Arrange 2/3, 3/5 and 7/10 from smallest to largest.
-
-1. The LCM of 3, 5 and 10 is 30.
-2. 2/3 = 20/30, 3/5 = 18/30, 7/10 = 21/30.
-3. In order of numerators: 18, 20, 21.
-
-Answer: 3/5, 2/3, 7/10.
-"""
-difficulty = 0.15
-
-[[concepts.examples]]
 title = "Comparing 6/11 and 1/4"
 body = """
 Which is larger, 6/11 or 1/4?
 
-1. Use a common denominator, the LCM of 11 and 4: 44.
-2. 6/11 = 24/44 and 1/4 = 11/44.
-3. Compare the numerators.
+1. The bottom numbers are different, so the pieces are different sizes. We cannot compare them yet. First make the bottom numbers the same.
+2. Use the LCM of 11 and 4, which is 44, as the new bottom number.
+3. For 6/11: 11 × 4 = 44, so multiply the top and bottom by 4. 6/11 = 24/44.
+4. For 1/4: 4 × 11 = 44, so multiply the top and bottom by 11. 1/4 = 11/44.
+5. Now the pieces are the same size, so the fraction with more pieces is bigger. Compare the tops: 24 is more than 11.
 
 Answer: 6/11 is larger.
 """
@@ -337,9 +372,11 @@ title = "Comparing 1/2 and 2/3"
 body = """
 Which is larger, 1/2 or 2/3?
 
-1. Use a common denominator, the LCM of 2 and 3: 6.
-2. 1/2 = 3/6 and 2/3 = 4/6.
-3. Compare the numerators.
+1. The bottom numbers are different, so the pieces are different sizes. We cannot compare them yet. First make the bottom numbers the same.
+2. Use the LCM of 2 and 3, which is 6, as the new bottom number.
+3. For 1/2: 2 × 3 = 6, so multiply the top and bottom by 3. 1/2 = 3/6.
+4. For 2/3: 3 × 2 = 6, so multiply the top and bottom by 2. 2/3 = 4/6.
+5. Now the pieces are the same size, so the fraction with more pieces is bigger. Compare the tops: 4 is more than 3.
 
 Answer: 2/3 is larger.
 """
@@ -351,9 +388,11 @@ title = "Comparing 5/8 and 3/4"
 body = """
 Which is larger, 5/8 or 3/4?
 
-1. Use a common denominator, the LCM of 8 and 4: 8.
-2. 5/8 = 5/8 and 3/4 = 6/8.
-3. Compare the numerators.
+1. The bottom numbers are different, so the pieces are different sizes. We cannot compare them yet. First make the bottom numbers the same.
+2. Use the LCM of 8 and 4, which is 8, as the new bottom number.
+3. 5/8 already has 8 at the bottom, so it stays 5/8.
+4. For 3/4: 4 × 2 = 8, so multiply the top and bottom by 2. 3/4 = 6/8.
+5. Now the pieces are the same size, so the fraction with more pieces is bigger. Compare the tops: 6 is more than 5.
 
 Answer: 3/4 is larger.
 """
@@ -365,9 +404,11 @@ title = "Comparing 1/7 and 5/11"
 body = """
 Which is larger, 1/7 or 5/11?
 
-1. Use a common denominator, the LCM of 7 and 11: 77.
-2. 1/7 = 11/77 and 5/11 = 35/77.
-3. Compare the numerators.
+1. The bottom numbers are different, so the pieces are different sizes. We cannot compare them yet. First make the bottom numbers the same.
+2. Use the LCM of 7 and 11, which is 77, as the new bottom number.
+3. For 1/7: 7 × 11 = 77, so multiply the top and bottom by 11. 1/7 = 11/77.
+4. For 5/11: 11 × 7 = 77, so multiply the top and bottom by 7. 5/11 = 35/77.
+5. Now the pieces are the same size, so the fraction with more pieces is bigger. Compare the tops: 35 is more than 11.
 
 Answer: 5/11 is larger.
 """
@@ -379,9 +420,11 @@ title = "Comparing 2/5 and 5/9"
 body = """
 Which is larger, 2/5 or 5/9?
 
-1. Use a common denominator, the LCM of 5 and 9: 45.
-2. 2/5 = 18/45 and 5/9 = 25/45.
-3. Compare the numerators.
+1. The bottom numbers are different, so the pieces are different sizes. We cannot compare them yet. First make the bottom numbers the same.
+2. Use the LCM of 5 and 9, which is 45, as the new bottom number.
+3. For 2/5: 5 × 9 = 45, so multiply the top and bottom by 9. 2/5 = 18/45.
+4. For 5/9: 9 × 5 = 45, so multiply the top and bottom by 5. 5/9 = 25/45.
+5. Now the pieces are the same size, so the fraction with more pieces is bigger. Compare the tops: 25 is more than 18.
 
 Answer: 5/9 is larger.
 """
@@ -393,9 +436,11 @@ title = "Comparing 3/4 and 4/5"
 body = """
 Which is larger, 3/4 or 4/5?
 
-1. Use a common denominator, the LCM of 4 and 5: 20.
-2. 3/4 = 15/20 and 4/5 = 16/20.
-3. Compare the numerators.
+1. The bottom numbers are different, so the pieces are different sizes. We cannot compare them yet. First make the bottom numbers the same.
+2. Use the LCM of 4 and 5, which is 20, as the new bottom number.
+3. For 3/4: 4 × 5 = 20, so multiply the top and bottom by 5. 3/4 = 15/20.
+4. For 4/5: 5 × 4 = 20, so multiply the top and bottom by 4. 4/5 = 16/20.
+5. Now the pieces are the same size, so the fraction with more pieces is bigger. Compare the tops: 16 is more than 15.
 
 Answer: 4/5 is larger.
 """
@@ -407,9 +452,11 @@ title = "Comparing 3/10 and 1/7"
 body = """
 Which is larger, 3/10 or 1/7?
 
-1. Use a common denominator, the LCM of 10 and 7: 70.
-2. 3/10 = 21/70 and 1/7 = 10/70.
-3. Compare the numerators.
+1. The bottom numbers are different, so the pieces are different sizes. We cannot compare them yet. First make the bottom numbers the same.
+2. Use the LCM of 10 and 7, which is 70, as the new bottom number.
+3. For 3/10: 10 × 7 = 70, so multiply the top and bottom by 7. 3/10 = 21/70.
+4. For 1/7: 7 × 10 = 70, so multiply the top and bottom by 10. 1/7 = 10/70.
+5. Now the pieces are the same size, so the fraction with more pieces is bigger. Compare the tops: 21 is more than 10.
 
 Answer: 3/10 is larger.
 """
@@ -421,14 +468,32 @@ title = "Comparing 3/4 and 3/11"
 body = """
 Which is larger, 3/4 or 3/11?
 
-1. Use a common denominator, the LCM of 4 and 11: 44.
-2. 3/4 = 33/44 and 3/11 = 12/44.
-3. Compare the numerators.
+1. The bottom numbers are different, so the pieces are different sizes. We cannot compare them yet. First make the bottom numbers the same.
+2. Use the LCM of 4 and 11, which is 44, as the new bottom number.
+3. For 3/4: 4 × 11 = 44, so multiply the top and bottom by 11. 3/4 = 33/44.
+4. For 3/11: 11 × 4 = 44, so multiply the top and bottom by 4. 3/11 = 12/44.
+5. Now the pieces are the same size, so the fraction with more pieces is bigger. Compare the tops: 33 is more than 12.
 
 Answer: 3/4 is larger.
 """
 difficulty = 0.85
 generated = true
+
+[[concepts.examples]]
+title = "Putting three fractions in order"
+body = """
+Arrange 2/3, 3/5 and 7/10 from smallest to largest.
+
+1. Make all the bottom numbers the same. The LCM of 3, 5 and 10 is 30.
+2. 2/3: 3 × 10 = 30, so multiply the top and bottom by 10. 2/3 = 20/30.
+3. 3/5: 5 × 6 = 30, so multiply the top and bottom by 6. 3/5 = 18/30.
+4. 7/10: 10 × 3 = 30, so multiply the top and bottom by 3. 7/10 = 21/30.
+5. Now order the tops from smallest: 18, 20, 21.
+6. Go back to the original fractions: 18/30 is 3/5, 20/30 is 2/3, 21/30 is 7/10.
+
+Answer: 3/5, 2/3, 7/10.
+"""
+difficulty = 0.9
 
 [[concepts.questions]]
 prompt = "Which is larger: 1/5 or 4/5?"
@@ -561,19 +626,44 @@ description = "Change between fractions, decimals and percentages."
 prerequisites = ["jss1_equivalent_fractions"]
 
 [[concepts.lessons]]
-title = "Three ways to write a part of a whole"
+title = "Three ways to write the same amount"
 body = """
-Half of something can be written as the fraction 1/2, the decimal 0.5 or the
-percentage 50%. They all mean the same amount.
+Half of something can be written in three ways:
+- as a fraction: 1/2
+- as a decimal: 0.5
+- as a percentage: 50%
 
-"Per cent" means "out of 100", so 37% = 37/100 = 0.37.
+They all mean the same amount. If a bag of rice costs ₦1,000 and it is half price, you pay ₦500 whichever way it is written.
 
-- Fraction to decimal: divide the numerator by the denominator. 3/8 = 3 ÷ 8 =
-  0.375. Or make the denominator 10, 100 or 1000 first: 3/4 = 75/100 = 0.75.
-- Decimal to fraction: write the digits over 10, 100 or 1000, then reduce.
-  0.45 = 45/100 = 9/20.
-- Decimal to percentage: multiply by 100. 0.6 = 60%.
-- Percentage to fraction: write it over 100 and reduce. 35% = 35/100 = 7/20.
+Per cent means "out of 100". The sign % stands for per cent. So 37% means 37 out of 100, which is 37/100.
+
+In a decimal, the digits after the point are tenths, hundredths and thousandths.
+0.3 = 3 tenths = 3/10
+0.37 = 37 hundredths = 37/100
+"""
+
+[[concepts.lessons]]
+title = "How to change from one to another"
+body = """
+Fraction to decimal: a fraction is a division. 3/4 means 3 ÷ 4.
+An easy way is to make the bottom 10, 100 or 1000.
+3/4 = 75/100 (multiply top and bottom by 25). 75 hundredths is 0.75.
+
+Decimal to fraction: count the digits after the point.
+One digit means tenths, two digits means hundredths, three means thousandths.
+0.45 has two digits, so 0.45 = 45/100. Then simplify: 45/100 = 9/20.
+
+Decimal to percentage: multiply by 100.
+0.6 × 100 = 60, so 0.6 = 60%.
+
+Percentage to decimal: divide by 100.
+35% = 35 ÷ 100 = 0.35.
+
+Percentage to fraction: write it over 100, then simplify.
+35% = 35/100 = 7/20.
+
+Fraction to percentage: make the bottom 100 if you can. The top is then the percentage.
+7/20 = 35/100 = 35%.
 """
 
 [[concepts.examples]]
@@ -581,9 +671,9 @@ title = "Fraction to percentage"
 body = """
 Write 7/20 as a percentage.
 
-1. Make the denominator 100: 20 × 5 = 100, so multiply top and bottom by 5.
-2. 7/20 = 35/100.
-3. 35 out of 100 is 35%.
+1. Per cent means out of 100. So we try to make the bottom number 100.
+2. 20 × 5 = 100, so multiply the top and bottom by 5: 7/20 = 35/100.
+3. 35/100 means 35 out of 100, which is 35%.
 
 Answer: 35%.
 """
@@ -594,11 +684,12 @@ title = "Decimal to fraction"
 body = """
 Write 0.125 as a fraction in its lowest terms.
 
-1. Three decimal places, so put 125 over 1000: 125/1000.
-2. The HCF of 125 and 1000 is 125.
-3. 125 ÷ 125 = 1 and 1000 ÷ 125 = 8.
+1. Count the digits after the point in 0.125. There are 3, so the last digit is in the thousandths place.
+2. So 0.125 = 125 thousandths = 125/1000.
+3. Simplify. The HCF of 125 and 1000 is 125.
+4. 125 ÷ 125 = 1 and 1000 ÷ 125 = 8.
 
-Answer: 1/8.
+Answer: 0.125 = 1/8.
 """
 difficulty = 0.15
 
@@ -607,8 +698,9 @@ title = "Fraction to decimal and percentage"
 body = """
 Write 17/50 as a decimal and as a percentage.
 
-1. Divide: 17 ÷ 50 = 0.34.
-2. Multiply by 100 for the percentage: 0.34 × 100 = 34%.
+1. A fraction is a division: the top number divided by the bottom number. So 17/50 = 17 ÷ 50.
+2. An easy way: make the bottom 100. 50 × 2 = 100, so multiply the top and bottom by 2: 17/50 = 34/100. 34 hundredths is written 0.34.
+3. Per cent means out of 100, so to change a decimal to a percentage, multiply by 100: 0.34 × 100 = 34%.
 
 Answer: 0.34 and 34%.
 """
@@ -620,8 +712,8 @@ title = "Percentage to fraction"
 body = """
 Write 25% as a fraction in its lowest terms.
 
-1. 25% means 25 out of 100.
-2. Write it over 100 and simplify: 1/4.
+1. Per cent means out of 100. So 25% means 25 out of 100, which is 25/100.
+2. Simplify. The HCF of 25 and 100 is 25. Divide the top and bottom by 25: 25 ÷ 25 = 1 and 100 ÷ 25 = 4. So 25/100 = 1/4.
 
 Answer: 1/4.
 """
@@ -633,8 +725,9 @@ title = "Decimal to fraction"
 body = """
 Write 0.2 as a fraction in its lowest terms.
 
-1. Use the place value of the last digit to write it over 10, 100 or 1000.
-2. Simplify: 1/5.
+1. Count the digits after the decimal point in 0.2. There is 1, so the last digit is in the tenths place.
+2. So 0.2 = 2 tenths = 2/10.
+3. Simplify. The HCF of 2 and 10 is 2. Divide the top and bottom by 2: 2 ÷ 2 = 1 and 10 ÷ 2 = 5. So 2/10 = 1/5.
 
 Answer: 1/5.
 """
@@ -646,8 +739,9 @@ title = "Fraction to decimal and percentage"
 body = """
 Write 2/5 as a decimal and as a percentage.
 
-1. Divide: 2 ÷ 5 = 0.4.
-2. Multiply by 100 for the percentage: 0.4 × 100 = 40%.
+1. A fraction is a division: the top number divided by the bottom number. So 2/5 = 2 ÷ 5.
+2. An easy way: make the bottom 10. 5 × 2 = 10, so multiply the top and bottom by 2: 2/5 = 4/10. 4 tenths is written 0.4.
+3. Per cent means out of 100, so to change a decimal to a percentage, multiply by 100: 0.4 × 100 = 40%.
 
 Answer: 0.4 and 40%.
 """
@@ -659,8 +753,9 @@ title = "Percentage to fraction"
 body = """
 Write 12.5% as a fraction in its lowest terms.
 
-1. 12.5% means 12.5 out of 100.
-2. Write it over 100 and simplify: 1/8.
+1. Per cent means out of 100. So 12.5% means 12.5 out of 100, which is 12.5/100.
+2. The top has a decimal point. Multiply the top and bottom by 10 to remove it: 12.5/100 = 125/1000.
+3. Simplify. The HCF of 125 and 1000 is 125. Divide the top and bottom by 125: 125 ÷ 125 = 1 and 1000 ÷ 125 = 8. So 125/1000 = 1/8.
 
 Answer: 1/8.
 """
@@ -672,8 +767,9 @@ title = "Decimal to fraction"
 body = """
 Write 0.5 as a fraction in its lowest terms.
 
-1. Use the place value of the last digit to write it over 10, 100 or 1000.
-2. Simplify: 1/2.
+1. Count the digits after the decimal point in 0.5. There is 1, so the last digit is in the tenths place.
+2. So 0.5 = 5 tenths = 5/10.
+3. Simplify. The HCF of 5 and 10 is 5. Divide the top and bottom by 5: 5 ÷ 5 = 1 and 10 ÷ 5 = 2. So 5/10 = 1/2.
 
 Answer: 1/2.
 """
@@ -685,8 +781,9 @@ title = "Fraction to decimal and percentage"
 body = """
 Write 24/25 as a decimal and as a percentage.
 
-1. Divide: 24 ÷ 25 = 0.96.
-2. Multiply by 100 for the percentage: 0.96 × 100 = 96%.
+1. A fraction is a division: the top number divided by the bottom number. So 24/25 = 24 ÷ 25.
+2. An easy way: make the bottom 100. 25 × 4 = 100, so multiply the top and bottom by 4: 24/25 = 96/100. 96 hundredths is written 0.96.
+3. Per cent means out of 100, so to change a decimal to a percentage, multiply by 100: 0.96 × 100 = 96%.
 
 Answer: 0.96 and 96%.
 """
@@ -698,8 +795,8 @@ title = "Percentage to fraction"
 body = """
 Write 10% as a fraction in its lowest terms.
 
-1. 10% means 10 out of 100.
-2. Write it over 100 and simplify: 1/10.
+1. Per cent means out of 100. So 10% means 10 out of 100, which is 10/100.
+2. Simplify. The HCF of 10 and 100 is 10. Divide the top and bottom by 10: 10 ÷ 10 = 1 and 100 ÷ 10 = 10. So 10/100 = 1/10.
 
 Answer: 1/10.
 """
@@ -827,24 +924,48 @@ description = "Recognise kinds of fraction and change between improper fractions
 prerequisites = []
 
 [[concepts.lessons]]
-title = "Less than one, more than one"
+title = "What a fraction means"
 body = """
-A fraction names part of a whole that has been split into equal parts. In 3/5
-the denominator 5 says how many equal parts the whole has, and the numerator 3
-says how many of those parts we have.
+A fraction is a part of a whole. The whole is cut into equal pieces.
 
-- A proper fraction has a numerator smaller than its denominator, so it is less
-  than 1: 3/5, 7/12.
-- An improper fraction has a numerator equal to or bigger than its denominator,
-  so it is 1 or more: 9/4, 5/5.
-- A mixed number is a whole number and a proper fraction together: 2 1/4.
+Imagine a loaf of bread cut into 5 equal slices. You eat 3 slices. You have eaten 3/5 (three fifths) of the loaf.
 
-Improper fraction to mixed number: divide the numerator by the denominator. The
-quotient is the whole number and the remainder is the new numerator.
-9/4: 9 ÷ 4 = 2 remainder 1, so 9/4 = 2 1/4.
+A fraction has two numbers:
+- The bottom number is the denominator. It tells you how many equal pieces the whole is cut into. Here it is 5.
+- The top number is the numerator. It tells you how many of those pieces you have. Here it is 3.
 
-Mixed number to improper fraction: multiply the whole number by the denominator,
-add the numerator, and keep the denominator. 3 2/5 = (3 × 5 + 2)/5 = 17/5.
+A way to remember: the denominator is "down".
+"""
+
+[[concepts.lessons]]
+title = "Three kinds of fraction"
+body = """
+1. A proper fraction has a top number smaller than the bottom number. It is less than one whole. Examples: 3/5, 7/12, 1/2.
+
+2. An improper fraction has a top number that is equal to or bigger than the bottom number. It is one whole or more. Examples: 9/4, 5/5, 11/3.
+9/4 means 9 quarters. 4 quarters make one whole, so 9 quarters is more than 2 wholes.
+
+3. A mixed number is a whole number and a proper fraction written together. Example: 2 1/4, which we say as "two and a quarter".
+
+An improper fraction and a mixed number can show the same amount. 9/4 and 2 1/4 are the same.
+"""
+
+[[concepts.lessons]]
+title = "Changing between them"
+body = """
+Improper fraction to mixed number:
+1. Divide the top number by the bottom number.
+2. The answer (without the remainder) is the whole number.
+3. The remainder becomes the new top number. The bottom number stays the same.
+
+Example: 9/4. 9 ÷ 4 = 2 remainder 1. So 9/4 = 2 1/4.
+
+Mixed number to improper fraction:
+1. Multiply the whole number by the bottom number. This tells you how many pieces are in the wholes.
+2. Add the top number.
+3. Keep the same bottom number.
+
+Example: 3 2/5. 3 × 5 = 15 fifths in the 3 wholes. Add 2 fifths: 15 + 2 = 17. So 3 2/5 = 17/5.
 """
 
 [[concepts.examples]]
@@ -852,8 +973,9 @@ title = "Improper to mixed"
 body = """
 Write 23/6 as a mixed number.
 
-1. 23 ÷ 6 = 3 remainder 5.
-2. The whole number is 3, and 5 sixths are left over.
+1. 23/6 means 23 pieces, where 6 pieces make one whole.
+2. Find how many wholes: 23 ÷ 6 = 3 remainder 5, because 3 × 6 = 18 and 23 - 18 = 5.
+3. So we have 3 wholes and 5 pieces left over. The 5 left-over pieces make 5/6.
 
 Answer: 23/6 = 3 5/6.
 """
@@ -864,8 +986,9 @@ title = "Mixed to improper"
 body = """
 Write 4 3/8 as an improper fraction.
 
-1. 4 wholes = 4 × 8 = 32 eighths.
-2. Add the 3 eighths: 32 + 3 = 35 eighths.
+1. Each whole is 8 eighths. So 4 wholes = 4 × 8 = 32 eighths.
+2. Add the 3 extra eighths: 32 + 3 = 35 eighths.
+3. Keep the same bottom number, 8.
 
 Answer: 4 3/8 = 35/8.
 """
@@ -876,8 +999,9 @@ title = "Improper fraction to mixed number"
 body = """
 Write 33/8 as a mixed number.
 
-1. Divide 33 by 8: 4 remainder 1.
-2. The whole number is 4 and the remainder goes over 8.
+1. 33/8 means 33 pieces, where 8 pieces make one whole.
+2. Find how many wholes: divide 33 by 8. 33 ÷ 8 = 4 remainder 1, because 4 × 8 = 32 and 33 - 32 = 1.
+3. So we have 4 wholes and 1 piece left over. The left-over pieces make the fraction 1/8.
 
 Answer: 4 1/8.
 """
@@ -889,8 +1013,9 @@ title = "Mixed number to improper fraction"
 body = """
 Write 6 1/2 as an improper fraction.
 
-1. Multiply the whole number by the denominator: 6 × 2 = 12.
-2. Add the numerator: 12 + 1 = 13.
+1. Each whole is 2/2, so 6 wholes = 6 × 2 = 12 pieces (each piece is 1/2).
+2. Add the 1 extra piece: 12 + 1 = 13 pieces.
+3. Keep the same bottom number, 2.
 
 Answer: 13/2.
 """
@@ -902,8 +1027,9 @@ title = "Improper fraction to mixed number"
 body = """
 Write 9/2 as a mixed number.
 
-1. Divide 9 by 2: 4 remainder 1.
-2. The whole number is 4 and the remainder goes over 2.
+1. 9/2 means 9 pieces, where 2 pieces make one whole.
+2. Find how many wholes: divide 9 by 2. 9 ÷ 2 = 4 remainder 1, because 4 × 2 = 8 and 9 - 8 = 1.
+3. So we have 4 wholes and 1 piece left over. The left-over pieces make the fraction 1/2.
 
 Answer: 4 1/2.
 """
@@ -915,8 +1041,9 @@ title = "Mixed number to improper fraction"
 body = """
 Write 9 7/10 as an improper fraction.
 
-1. Multiply the whole number by the denominator: 9 × 10 = 90.
-2. Add the numerator: 90 + 7 = 97.
+1. Each whole is 10/10, so 9 wholes = 9 × 10 = 90 pieces (each piece is 1/10).
+2. Add the 7 extra pieces: 90 + 7 = 97 pieces.
+3. Keep the same bottom number, 10.
 
 Answer: 97/10.
 """
@@ -928,8 +1055,9 @@ title = "Improper fraction to mixed number"
 body = """
 Write 29/10 as a mixed number.
 
-1. Divide 29 by 10: 2 remainder 9.
-2. The whole number is 2 and the remainder goes over 10.
+1. 29/10 means 29 pieces, where 10 pieces make one whole.
+2. Find how many wholes: divide 29 by 10. 29 ÷ 10 = 2 remainder 9, because 2 × 10 = 20 and 29 - 20 = 9.
+3. So we have 2 wholes and 9 pieces left over. The left-over pieces make the fraction 9/10.
 
 Answer: 2 9/10.
 """
@@ -941,8 +1069,9 @@ title = "Mixed number to improper fraction"
 body = """
 Write 1 1/10 as an improper fraction.
 
-1. Multiply the whole number by the denominator: 1 × 10 = 10.
-2. Add the numerator: 10 + 1 = 11.
+1. Each whole is 10/10, so 1 whole = 1 × 10 = 10 pieces (each piece is 1/10).
+2. Add the 1 extra piece: 10 + 1 = 11 pieces.
+3. Keep the same bottom number, 10.
 
 Answer: 11/10.
 """
@@ -954,8 +1083,9 @@ title = "Improper fraction to mixed number"
 body = """
 Write 71/10 as a mixed number.
 
-1. Divide 71 by 10: 7 remainder 1.
-2. The whole number is 7 and the remainder goes over 10.
+1. 71/10 means 71 pieces, where 10 pieces make one whole.
+2. Find how many wholes: divide 71 by 10. 71 ÷ 10 = 7 remainder 1, because 7 × 10 = 70 and 71 - 70 = 1.
+3. So we have 7 wholes and 1 piece left over. The left-over pieces make the fraction 1/10.
 
 Answer: 7 1/10.
 """
@@ -967,8 +1097,9 @@ title = "Mixed number to improper fraction"
 body = """
 Write 6 7/11 as an improper fraction.
 
-1. Multiply the whole number by the denominator: 6 × 11 = 66.
-2. Add the numerator: 66 + 7 = 73.
+1. Each whole is 11/11, so 6 wholes = 6 × 11 = 66 pieces (each piece is 1/11).
+2. Add the 7 extra pieces: 66 + 7 = 73 pieces.
+3. Keep the same bottom number, 11.
 
 Answer: 73/11.
 """

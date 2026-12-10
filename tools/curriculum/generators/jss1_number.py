@@ -9,6 +9,7 @@ from fractions import Fraction
 from ..qlib import (
     Extra,
     commas,
+    dstr,
     frac,
     levels,
     pick_distinct,
@@ -753,15 +754,19 @@ def equivalent_fractions(rng: random.Random) -> Extra:
                     f"Fill the gap: {frac(f)} = ?/{f.denominator * k}.",
                     [
                         (
-                            f"{f.denominator} × {k} = {f.denominator * k}, so the "
-                            f"denominator was multiplied by {k}."
+                            "Look at the bottom numbers (denominators) first. What "
+                            f"was {f.denominator} multiplied by to get "
+                            f"{f.denominator * k}? {f.denominator * k} ÷ "
+                            f"{f.denominator} = {k}, so it was multiplied by {k}."
                         ),
                         (
-                            f"Multiply the numerator by {k} too: {f.numerator} × {k} = "
+                            "To keep the fraction the same size, do the same to the "
+                            f"top number (numerator): {f.numerator} × {k} = "
                             f"{f.numerator * k}."
                         ),
                     ],
-                    f"{f.numerator * k}/{f.denominator * k}.",
+                    f"{frac(f)} = {f.numerator * k}/{f.denominator * k}, so the "
+                    f"missing number is {f.numerator * k}.",
                 ),
                 ed[index],
             )
@@ -773,13 +778,24 @@ def equivalent_fractions(rng: random.Random) -> Extra:
                 worked(
                     f"Reduce {n}/{d} to its lowest terms.",
                     [
-                        f"The HCF of {n} and {d} is {g}.",
                         (
-                            f"Divide both by {g}: {n} ÷ {g} = {n // g} and "
-                            f"{d} ÷ {g} = {d // g}."
+                            "A fraction is in its lowest terms when no number "
+                            "except 1 divides both the top and the bottom."
+                        ),
+                        (
+                            f"Find the biggest number that divides both {n} and "
+                            f"{d}. That is their HCF, which is {g}."
+                        ),
+                        (
+                            f"Divide the top and the bottom by {g}: {n} ÷ {g} = "
+                            f"{n // g} and {d} ÷ {g} = {d // g}."
+                        ),
+                        (
+                            f"Check: no number except 1 divides both {n // g} and "
+                            f"{d // g}, so we are done."
                         ),
                     ],
-                    f"{frac(f)}.",
+                    f"{n}/{d} = {frac(f)}.",
                 ),
                 ed[index],
             )
@@ -817,6 +833,18 @@ def equivalent_fractions(rng: random.Random) -> Extra:
     return x
 
 
+def _rename(f: Fraction, common: int) -> str:
+    k = common // f.denominator
+
+    if k == 1:
+        return f"{frac(f)} already has {common} at the bottom, so it stays {frac(f)}."
+
+    return (
+        f"For {frac(f)}: {f.denominator} × {k} = {common}, so multiply the top "
+        f"and bottom by {k}. {frac(f)} = {f.numerator * k}/{common}."
+    )
+
+
 def comparing_fractions(rng: random.Random) -> Extra:
     x = Extra()
     ed = spread(8, 0.2, 0.85)
@@ -831,14 +859,23 @@ def comparing_fractions(rng: random.Random) -> Extra:
                 f"Which is larger, {frac(a)} or {frac(b)}?",
                 [
                     (
-                        f"Use a common denominator, the LCM of {a.denominator} and "
-                        f"{b.denominator}: {common}."
+                        "The bottom numbers are different, so the pieces are "
+                        "different sizes. We cannot compare them yet. First make "
+                        "the bottom numbers the same."
                     ),
                     (
-                        f"{frac(a)} = {a.numerator * common // a.denominator}/{common} "
-                        f"and {frac(b)} = {b.numerator * common // b.denominator}/{common}."
+                        f"Use the LCM of {a.denominator} and {b.denominator}, "
+                        f"which is {common}, as the new bottom number."
                     ),
-                    "Compare the numerators.",
+                    _rename(a, common),
+                    _rename(b, common),
+                    (
+                        "Now the pieces are the same size, so the fraction with "
+                        f"more pieces is bigger. Compare the tops: "
+                        f"{max(a, b).numerator * common // max(a, b).denominator} "
+                        f"is more than "
+                        f"{min(a, b).numerator * common // min(a, b).denominator}."
+                    ),
                 ],
                 f"{frac(bigger)} is larger.",
             ),
@@ -900,6 +937,82 @@ def comparing_fractions(rng: random.Random) -> Extra:
 NICE_DENOMINATORS = [2, 4, 5, 8, 10, 20, 25, 50]
 
 
+def _power_of_ten(d: int) -> int:
+    power = 10
+
+    while power % d:
+        power *= 10
+
+    return power
+
+
+def _decimal_steps(f: Fraction) -> str:
+    power = _power_of_ten(f.denominator)
+    k = power // f.denominator
+    value = f.numerator * k
+
+    if k == 1:
+        return (
+            f"The bottom is already {power}. {frac(f)} = {dstr(f)}, because "
+            f"{value} {PLACE_WORDS[power]} is {dstr(f)}."
+        )
+
+    return (
+        f"An easy way: make the bottom {power}. {f.denominator} × {k} = {power}, "
+        f"so multiply the top and bottom by {k}: {frac(f)} = {value}/{power}. "
+        f"{value} {PLACE_WORDS[power]} is written {dstr(f)}."
+    )
+
+
+PLACE_WORDS = {10: "tenths", 100: "hundredths", 1000: "thousandths"}
+
+
+def _simplify_step(raw: Fraction | tuple) -> str:
+    """Words for reducing n/d (given unreduced as a Fraction-like pair)."""
+
+    n, d = raw if isinstance(raw, tuple) else (raw.numerator, raw.denominator)
+    g = math.gcd(n, d)
+
+    if g == 1:
+        return f"No number except 1 divides both {n} and {d}, so {n}/{d} is already in its lowest terms."
+
+    return (
+        f"Simplify. The HCF of {n} and {d} is {g}. Divide the top and bottom by "
+        f"{g}: {n} ÷ {g} = {n // g} and {d} ÷ {g} = {d // g}. So {n}/{d} = "
+        f"{n // g}/{d // g}."
+    )
+
+
+def _percent_steps(percent: Fraction) -> list[str]:
+    if percent.denominator == 1:
+        return [_simplify_step((percent.numerator, 100))]
+
+    scaled = percent * 10
+    return [
+        (
+            f"The top has a decimal point. Multiply the top and bottom by 10 to "
+            f"remove it: {dstr(percent)}/100 = {scaled.numerator}/1000."
+        ),
+        _simplify_step((scaled.numerator, 1000)),
+    ]
+
+
+def _decimal_to_fraction_steps(decimal: float) -> list[str]:
+    text = f"{decimal:g}"
+    places = len(text.split(".")[1])
+    power = 10**places
+    n = round(decimal * power)
+    return [
+        (
+            f"Count the digits after the decimal point in {text}. There "
+            f"{'is' if places == 1 else 'are'} {places}, so the last digit is in "
+            f"the {PLACE_WORDS[power][:-1]}s place."
+        ),
+        f"So {text} = {n} {PLACE_WORDS[power]} = {n}/{power}.",
+        _simplify_step((n, power)),
+    ]
+
+
 def fractions_decimals_percentages(rng: random.Random) -> Extra:
     x = Extra()
     ed = spread(8, 0.15, 0.8)
@@ -922,10 +1035,16 @@ def fractions_decimals_percentages(rng: random.Random) -> Extra:
                 worked(
                     f"Write {frac(f)} as a decimal and as a percentage.",
                     [
-                        f"Divide: {f.numerator} ÷ {f.denominator} = {decimal:g}.",
                         (
-                            f"Multiply by 100 for the percentage: {decimal:g} × 100 = "
-                            f"{float(percent):g}%."
+                            "A fraction is a division: the top number divided by "
+                            f"the bottom number. So {frac(f)} = {f.numerator} ÷ "
+                            f"{f.denominator}."
+                        ),
+                        _decimal_steps(f),
+                        (
+                            "Per cent means out of 100, so to change a decimal "
+                            f"to a percentage, multiply by 100: {decimal:g} × 100"
+                            f" = {float(percent):g}%."
                         ),
                     ],
                     f"{decimal:g} and {float(percent):g}%.",
@@ -938,8 +1057,12 @@ def fractions_decimals_percentages(rng: random.Random) -> Extra:
                 worked(
                     f"Write {float(percent):g}% as a fraction in its lowest terms.",
                     [
-                        f"{float(percent):g}% means {float(percent):g} out of 100.",
-                        f"Write it over 100 and simplify: {frac(f)}.",
+                        (
+                            f"Per cent means out of 100. So {float(percent):g}% "
+                            f"means {float(percent):g} out of 100, which is "
+                            f"{float(percent):g}/100."
+                        ),
+                        *_percent_steps(percent),
                     ],
                     f"{frac(f)}.",
                 ),
@@ -950,13 +1073,7 @@ def fractions_decimals_percentages(rng: random.Random) -> Extra:
                 "Decimal to fraction",
                 worked(
                     f"Write {decimal:g} as a fraction in its lowest terms.",
-                    [
-                        (
-                            "Use the place value of the last digit to write it over "
-                            "10, 100 or 1000."
-                        ),
-                        f"Simplify: {frac(f)}.",
-                    ],
+                    _decimal_to_fraction_steps(decimal),
                     f"{frac(f)}.",
                 ),
                 ed[index],
@@ -1012,8 +1129,21 @@ def fraction_types(rng: random.Random) -> Extra:
                 worked(
                     f"Write {value.numerator}/{d} as a mixed number.",
                     [
-                        f"Divide {value.numerator} by {d}: {whole} remainder {n}.",
-                        f"The whole number is {whole} and the remainder goes over {d}.",
+                        (
+                            f"{value.numerator}/{d} means {value.numerator} pieces, "
+                            f"where {d} pieces make one whole."
+                        ),
+                        (
+                            f"Find how many wholes: divide {value.numerator} by "
+                            f"{d}. {value.numerator} ÷ {d} = {whole} remainder "
+                            f"{n}, because {whole} × {d} = {whole * d} and "
+                            f"{value.numerator} - {whole * d} = {n}."
+                        ),
+                        (
+                            f"So we have {whole} whole{'s' if whole > 1 else ''} "
+                            f"and {n} piece{'s' if n > 1 else ''} left over. The "
+                            f"left-over pieces make the fraction {n}/{d}."
+                        ),
                     ],
                     f"{whole} {n}/{d}.",
                 ),
@@ -1026,10 +1156,15 @@ def fraction_types(rng: random.Random) -> Extra:
                     f"Write {whole} {n}/{d} as an improper fraction.",
                     [
                         (
-                            f"Multiply the whole number by the denominator: {whole} × "
-                            f"{d} = {whole * d}."
+                            f"Each whole is {d}/{d}, so {whole} whole"
+                            f"{'s' if whole > 1 else ''} = {whole} × {d} = "
+                            f"{whole * d} pieces (each piece is 1/{d})."
                         ),
-                        f"Add the numerator: {whole * d} + {n} = {whole * d + n}.",
+                        (
+                            f"Add the {n} extra piece{'s' if n > 1 else ''}: "
+                            f"{whole * d} + {n} = {whole * d + n} pieces."
+                        ),
+                        f"Keep the same bottom number, {d}.",
                     ],
                     f"{whole * d + n}/{d}.",
                 ),
