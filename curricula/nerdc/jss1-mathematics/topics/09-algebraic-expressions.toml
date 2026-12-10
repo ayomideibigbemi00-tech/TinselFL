@@ -14,50 +14,65 @@ description = "Write expressions from word statements using letters for unknown 
 prerequisites = []
 
 [[concepts.lessons]]
-title = "Writing maths without knowing the number"
+title = "A letter can stand for a number"
 body = """
-In algebra, a letter stands for a number we do not know yet, or a number that
-can change. If a pen costs p naira, then 5 pens cost 5p naira.
+Sometimes we do not know a number yet. In algebra, we use a letter to stand for it.
 
-Some conventions:
+If one biro costs p naira, we do not need to know p to say that 5 biros cost 5 × p naira.
 
+Rules for writing:
 - 5p means 5 × p. We leave out the × sign between a number and a letter.
+- The number goes in front: write 3n, not n3.
 - ab means a × b.
 - p/4 means p ÷ 4.
-- The number goes in front: write 3n, not n3.
+- 1p is written just p.
 
-An expression is a collection of terms joined by + or -, such as 4n + 7. It has
-no equals sign.
+A term is a number, a letter, or numbers and letters multiplied together: 7, n, 4n, ab.
+An expression is one or more terms joined by + or -, like 4n + 7. It has no equals sign.
+"""
 
-Turning words into an expression:
-- "7 more than n" is n + 7.
-- "5 less than n" is n - 5.
-- "twice n" is 2n.
-- "n shared equally among 3" is n/3.
+[[concepts.lessons]]
+title = "Turning words into an expression"
+body = """
+Learn what the key words mean:
+- "more than", "add", "sum", "increase" mean +
+- "less than", "take away", "subtract", "decrease" mean -
+- "times", "multiply", "product", "twice" (× 2) mean ×
+- "share equally", "divide", "half of" (÷ 2) mean ÷
+
+Watch the order with "less than". "5 less than n" means start with n and take 5 away: n - 5. It is not 5 - n.
+
+Examples:
+- 7 more than n: n + 7
+- 5 less than n: n - 5
+- twice n: 2n
+- n shared equally among 3 people: n/3
+- 3 times n, then add 4: 3n + 4
+- 3 times the sum of n and 4: 3(n + 4). The brackets show the adding happens first.
 """
 
 [[concepts.examples]]
 title = "From words to an expression"
 body = """
-Tunde has t mangoes. Kemi has 4 more than three times as many as Tunde. Write an
-expression for Kemi's mangoes.
+Tunde has t mangoes. Kemi has 4 more than three times as many as Tunde. Write an expression for the number of Kemi's mangoes.
 
-1. Three times as many as Tunde: 3t.
-2. 4 more than that: 3t + 4.
+1. We do not know how many mangoes Tunde has, so we use t.
+2. "Three times as many as Tunde" means 3 × t, which we write 3t.
+3. "4 more than" that means add 4: 3t + 4.
 
-Answer: 3t + 4.
+Answer: Kemi has 3t + 4 mangoes.
 """
 difficulty = 0.1
 
 [[concepts.examples]]
 title = "Cost of a purchase"
 body = """
-Exercise books cost b naira each and biros cost c naira each. Write an
-expression for the cost of 6 exercise books and 2 biros.
+Exercise books cost b naira each and biros cost c naira each. Write an expression for the cost of 6 exercise books and 2 biros.
 
-1. 6 books cost 6 × b = 6b.
-2. 2 biros cost 2 × c = 2c.
-3. Add the two amounts.
+1. One exercise book costs b, so 6 of them cost 6 × b = 6b naira.
+2. One biro costs c, so 2 of them cost 2 × c = 2c naira.
+3. The total cost is the two amounts added together.
+4. b and c are different letters, so we cannot join 6b and 2c into one term.
 
 Answer: 6b + 2c naira.
 """
@@ -307,19 +322,25 @@ description = "Find the value of an expression when the letters are given number
 prerequisites = ["jss1_algebraic_symbols", "jss1_add_subtract_integers"]
 
 [[concepts.lessons]]
-title = "Putting numbers in for letters"
+title = "Putting numbers in place of letters"
 body = """
-To evaluate an expression, replace each letter with its value and then
-calculate. Put brackets around each value as you substitute, especially
-negative ones, so signs do not go astray.
+Substitute means "put in place of". To find the value of an expression, put each letter's number in its place, then work it out.
 
-Follow the order of operations: brackets first, then powers, then × and ÷ from
-left to right, then + and - from left to right.
+Remember that the × signs are hidden. Write them back in:
+- 4a means 4 × a
+- ab means a × b
+- a² means a × a
 
+Then follow BODMAS: powers first, then × and ÷, then + and -.
+
+Example: find 4a + b when a = 3 and b = 5.
+4a + b = 4 × 3 + 5 = 12 + 5 = 17.
+
+Tip: put brackets around a negative number when you put it in. This keeps the signs clear.
 If a = 3 and b = -2:
+4a + b = 4 × 3 + (-2) = 12 - 2 = 10.
 
-    4a + b = 4(3) + (-2) = 12 - 2 = 10
-    a² = 3 × 3 = 9
+A formula is a rule written with letters, like the taxi fare F = 200 + 50k. Substituting a number for k gives the fare.
 """
 
 [[concepts.examples]]
@@ -327,9 +348,10 @@ title = "A two-letter expression"
 body = """
 Find the value of 5x - 2y when x = 4 and y = 3.
 
-1. Substitute: 5(4) - 2(3).
-2. Multiply first: 20 - 6.
-3. Subtract: 14.
+1. Write the hidden × signs: 5x - 2y = 5 × x - 2 × y.
+2. Put 4 in place of x and 3 in place of y: 5 × 4 - 2 × 3.
+3. Multiply before taking away: 5 × 4 = 20 and 2 × 3 = 6.
+4. Take away: 20 - 6 = 14.
 
 Answer: 14.
 """
@@ -340,9 +362,9 @@ title = "Using a negative value"
 body = """
 Find the value of 3m + 10 when m = -5.
 
-1. Substitute with brackets: 3(-5) + 10.
-2. 3 × (-5) = -15.
-3. -15 + 10 = -5.
+1. 3m means 3 × m. Put -5 in place of m, inside brackets: 3 × (-5) + 10.
+2. Multiply first. A positive times a negative is negative: 3 × (-5) = -15.
+3. Add: -15 + 10. Start at -15 on the number line and move 10 to the right. You land on -5.
 
 Answer: -5.
 """
@@ -584,18 +606,34 @@ description = "Simplify expressions by adding and subtracting like terms."
 prerequisites = ["jss1_algebraic_symbols", "jss1_add_subtract_integers"]
 
 [[concepts.lessons]]
-title = "Only like terms combine"
+title = "What like terms are"
 body = """
-Like terms have exactly the same letters, raised to the same powers. 4x and 9x
-are like terms. 4x and 4y are not. Neither are 3x and 3x².
+Like terms have exactly the same letters, with the same powers. Only the number in front can be different.
 
-To simplify, add or subtract the numbers in front of like terms (their
-coefficients) and keep the letters. Unlike terms stay separate.
+- 4x and 9x are like terms. Both are x.
+- 4x and 4y are not like terms. The letters are different.
+- 3x and 3x² are not like terms. x² is x × x, which is different from x.
 
-    5a + 3b + 2a - b = (5a + 2a) + (3b - b) = 7a + 2b
+The number in front of a letter is called its coefficient. In 9x the coefficient is 9. In x it is 1.
 
-Each term takes the sign in front of it. It can help to underline like terms,
-together with their signs, before you collect them.
+Think of letters as kinds of fruit. 4 mangoes + 9 mangoes = 13 mangoes. But 4 mangoes + 4 oranges cannot be written as 8 of one thing. It stays as 4 mangoes + 4 oranges.
+"""
+
+[[concepts.lessons]]
+title = "Collecting like terms"
+body = """
+To simplify an expression, collect the like terms:
+1. Each term keeps the sign (+ or -) just in front of it.
+2. Group the like terms together. It can help to underline each kind with a different line.
+3. Add or take away the numbers in front, and keep the letter.
+4. Terms that are not alike stay separate.
+
+Example: 5a + 3b + 2a - b.
+The a terms: +5a and +2a. 5 + 2 = 7, so 7a.
+The b terms: +3b and -b (which is -1b). 3 - 1 = 2, so 2b.
+Answer: 7a + 2b.
+
+Watch the signs. In 3x - 7y - 8x + 2y, the x terms are +3x and -8x. 3 - 8 = -5, so -5x.
 """
 
 [[concepts.examples]]
@@ -603,8 +641,10 @@ title = "Two kinds of term"
 body = """
 Simplify 6m + 4n - 2m + 5n.
 
-1. The m terms: 6m - 2m = 4m.
-2. The n terms: 4n + 5n = 9n.
+1. Find the like terms. The m terms are +6m and -2m. The n terms are +4n and +5n.
+2. Collect the m terms: 6 - 2 = 4, so 4m.
+3. Collect the n terms: 4 + 5 = 9, so 9n.
+4. m and n are different letters, so 4m and 9n stay separate.
 
 Answer: 4m + 9n.
 """
@@ -615,8 +655,10 @@ title = "Watching the signs"
 body = """
 Simplify 3x - 7y - 8x + 2y.
 
-1. The x terms: 3x - 8x = -5x.
-2. The y terms: -7y + 2y = -5y.
+1. Each term takes the sign in front of it. The x terms are +3x and -8x. The y terms are -7y and +2y.
+2. Collect the x terms: 3 - 8 = -5, so -5x.
+3. Collect the y terms: -7 + 2 = -5, so -5y.
+4. Put them together.
 
 Answer: -5x - 5y.
 """
@@ -874,19 +916,30 @@ prerequisites = ["jss1_like_terms"]
 [[concepts.lessons]]
 title = "Multiply everything inside"
 body = """
-A number or term in front of a bracket multiplies every term inside it:
+A number in front of a bracket multiplies everything inside the bracket.
 
+3(x + 4) means 3 lots of (x + 4). Think of 3 bags, each with x sweets and 4 more sweets. Altogether there are 3x sweets and 12 more.
     3(x + 4) = 3 × x + 3 × 4 = 3x + 12
 
-A negative in front changes every sign inside:
+Removing the brackets like this is called expanding.
 
-    -2(y - 5) = -2 × y + (-2) × (-5) = -2y + 10
+A common mistake is to multiply only the first term. 3(x + 4) is not 3x + 4.
+"""
 
-A minus sign alone in front of a bracket means -1:
+[[concepts.lessons]]
+title = "Negative numbers in front"
+body = """
+When the number in front is negative, use the sign rules:
+- negative × positive = negative
+- negative × negative = positive
 
+    -2(y - 5) = (-2) × y + (-2) × (-5) = -2y + 10
+
+A minus sign alone in front of a bracket means -1. It changes the sign of every term inside:
     -(a - 6) = -a + 6
 
-After removing the brackets, collect like terms.
+After expanding, collect any like terms.
+    4(2x + 3) + 5x = 8x + 12 + 5x = 13x + 12
 """
 
 [[concepts.examples]]
@@ -894,26 +947,14 @@ title = "Expand and simplify"
 body = """
 Simplify 4(2x + 3) + 5x.
 
-1. Expand: 4 × 2x + 4 × 3 = 8x + 12.
-2. Add 5x: 8x + 12 + 5x.
-3. Collect: 13x + 12.
+1. The 4 multiplies everything inside the bracket.
+2. 4 × 2x = 8x and 4 × 3 = 12. So 4(2x + 3) = 8x + 12.
+3. Now the expression is 8x + 12 + 5x.
+4. Collect the like terms: 8x + 5x = 13x. The 12 has no like term.
 
 Answer: 13x + 12.
 """
 difficulty = 0.1
-
-[[concepts.examples]]
-title = "Subtracting a bracket"
-body = """
-Simplify 5(a + 2) - 3(a - 1).
-
-1. 5(a + 2) = 5a + 10.
-2. -3(a - 1) = -3a + 3. (A negative times a negative is positive.)
-3. 5a + 10 - 3a + 3 = 2a + 13.
-
-Answer: 2a + 13.
-"""
-difficulty = 0.15
 
 [[concepts.examples]]
 title = "Removing brackets"
@@ -1038,6 +1079,21 @@ Answer: 3x - 45
 """
 difficulty = 0.9
 generated = true
+
+[[concepts.examples]]
+title = "Subtracting a bracket"
+body = """
+Simplify 5(a + 2) - 3(a - 1).
+
+1. Expand the first bracket: 5 × a = 5a and 5 × 2 = 10. So 5(a + 2) = 5a + 10.
+2. In the second bracket, the number in front is -3. The minus sign belongs to it.
+3. -3 × a = -3a. And -3 × (-1) = +3, because a negative times a negative is positive. So -3(a - 1) = -3a + 3.
+4. Now the expression is 5a + 10 - 3a + 3.
+5. Collect the a terms: 5a - 3a = 2a. Collect the numbers: 10 + 3 = 13.
+
+Answer: 2a + 13.
+"""
+difficulty = 0.95
 
 [[concepts.questions]]
 prompt = "Expand 9(5a + 12)."
@@ -1172,34 +1228,37 @@ description = "Find the missing number in an open sentence such as □ + 8 = 15.
 prerequisites = []
 
 [[concepts.lessons]]
-title = "Sentences with a gap"
+title = "Number sentences with a gap"
 body = """
-An open sentence is a number sentence with a missing number, shown by a box, a
-blank or a letter:
+An open sentence is a number sentence with a missing number. The gap is shown by a box, a blank line or a letter:
 
-    □ + 8 = 15        7 × ___ = 42        n - 4 = 10
+    □ + 8 = 15
+    7 × ___ = 42
+    n - 4 = 10
 
-It is neither true nor false until the gap is filled. Filling it with the right
-number makes it a true sentence.
+Our job is to find the number that makes the sentence true.
 
-To find the missing number, ask what number fits, or use the opposite operation:
+Two ways to find it:
+1. Ask a question. □ + 8 = 15 asks "what number plus 8 makes 15?"
+2. Use the opposite operation. Taking away undoes adding, so the missing number is 15 - 8 = 7.
 
-- □ + 8 = 15: what plus 8 makes 15? 15 - 8 = 7.
-- 7 × ___ = 42: 42 ÷ 7 = 6.
+Opposites to remember:
+- adding and taking away undo each other
+- multiplying and dividing undo each other
 
-Open sentences are the first step towards solving equations, where a letter
-takes the place of the box.
+Always check: put your number in the gap. 7 + 8 = 15. ✓
+
+Open sentences are the first step to solving equations. Later, a letter like x takes the place of the box.
 """
 
 [[concepts.examples]]
-title = "A missing addend"
+title = "A missing number in an addition"
 body = """
 Find the missing number: 27 + □ = 63.
 
-1. What added to 27 makes 63? Use the opposite operation: 63 - 27.
-2. 63 - 27 = 36.
-
-Check: 27 + 36 = 63. ✓
+1. Ask: what number, added to 27, makes 63?
+2. Taking away undoes adding. So take 27 away from 63: 63 - 27 = 36.
+3. Check: 27 + 36 = 63. ✓
 
 Answer: 36.
 """
@@ -1208,11 +1267,12 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "A word statement"
 body = """
-"I think of a number, multiply it by 5 and get 45." Write this as an open
-sentence and find the number.
+"I think of a number, multiply it by 5 and get 45." Write this as an open sentence and find the number.
 
-1. Open sentence: □ × 5 = 45.
-2. 45 ÷ 5 = 9.
+1. Use a box for the number we do not know.
+2. "Multiply it by 5" gives □ × 5. "Get 45" gives = 45. So the open sentence is □ × 5 = 45.
+3. Dividing undoes multiplying. So the number is 45 ÷ 5 = 9.
+4. Check: 9 × 5 = 45. ✓
 
 Answer: □ × 5 = 45, and the number is 9.
 """

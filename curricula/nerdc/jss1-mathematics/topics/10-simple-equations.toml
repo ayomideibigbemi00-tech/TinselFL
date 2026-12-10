@@ -16,20 +16,35 @@ prerequisites = ["jss1_algebraic_symbols", "jss1_add_subtract_integers", "jss1_o
 [[concepts.lessons]]
 title = "Keeping the balance"
 body = """
-An equation says that two expressions are equal, such as x + 7 = 12. Solving it
-means finding the value of the letter that makes it true.
+An equation says that two things are equal, like x + 7 = 12. Solving it means finding the number that x stands for.
 
-Think of a balance. Whatever you do to one side, do the same to the other, and
-the two sides stay equal. To get the letter on its own, undo what has been done
-to it with the inverse operation:
+Think of a balance scale. Both sides weigh the same. If you take something off one side, you must take the same off the other side, or the scale tips. So:
 
-- + is undone by -, and - is undone by +.
-- × is undone by ÷, and ÷ is undone by ×.
+Whatever you do to one side, do the same to the other side.
 
-    x + 7 = 12   ->  subtract 7 from both sides  ->  x = 5
-    4y = 28      ->  divide both sides by 4       ->  y = 7
+To get the letter alone, undo what was done to it, using the opposite operation:
+- If a number was added, take it away from both sides.
+- If a number was taken away, add it to both sides.
+- If the letter was multiplied by a number, divide both sides by it.
+- If the letter was divided by a number, multiply both sides by it.
+"""
 
-Always check by putting your answer back into the equation: 5 + 7 = 12. ✓
+[[concepts.lessons]]
+title = "Four examples"
+body = """
+x + 7 = 12. 7 was added, so take 7 from both sides.
+    x = 12 - 7 = 5
+
+n - 9 = 4. 9 was taken away, so add 9 to both sides.
+    n = 4 + 9 = 13
+
+4y = 28. 4y means 4 × y. Divide both sides by 4.
+    y = 28 ÷ 4 = 7
+
+k/5 = 6. k/5 means k ÷ 5. Multiply both sides by 5.
+    k = 6 × 5 = 30
+
+Always check by putting your answer back in: 5 + 7 = 12. ✓
 """
 
 [[concepts.examples]]
@@ -37,10 +52,10 @@ title = "Undoing a subtraction"
 body = """
 Solve n - 9 = 4.
 
-1. 9 has been subtracted from n, so add 9 to both sides.
-2. n - 9 + 9 = 4 + 9, so n = 13.
-
-Check: 13 - 9 = 4. ✓
+1. 9 was taken away from n. To undo taking away, we add.
+2. Add 9 to both sides to keep the balance: n - 9 + 9 = 4 + 9.
+3. On the left, -9 and +9 cancel out, leaving n. On the right, 4 + 9 = 13. So n = 13.
+4. Check: 13 - 9 = 4. ✓
 
 Answer: n = 13.
 """
@@ -51,10 +66,9 @@ title = "Undoing a division"
 body = """
 Solve k/5 = 6.
 
-1. k has been divided by 5, so multiply both sides by 5.
-2. k = 6 × 5 = 30.
-
-Check: 30 ÷ 5 = 6. ✓
+1. k/5 means k ÷ 5. k was divided by 5. To undo dividing, we multiply.
+2. Multiply both sides by 5: k = 6 × 5 = 30.
+3. Check: 30 ÷ 5 = 6. ✓
 
 Answer: k = 30.
 """
@@ -637,47 +651,57 @@ description = "Turn a word problem into an equation, solve it and answer the que
 prerequisites = ["jss1_two_step_equations"]
 
 [[concepts.lessons]]
-title = "From story to equation"
+title = "From a story to an equation"
 body = """
-Many problems can be solved by writing an equation.
+Many problems can be solved by turning the story into an equation.
 
-1. Choose a letter for the unknown number, and say what it stands for.
-2. Write the other amounts in terms of that letter.
-3. Use the facts in the question to write an equation.
+1. Find what you do not know. Give it a letter, and write what the letter means. For example: "Let n be the number."
+2. Write the other amounts using that letter.
+3. Use the facts in the story to write an equation.
 4. Solve the equation.
-5. Answer the question in words, with units, and check it against the story.
+5. Answer the question in words, with units like naira or cm.
+6. Check your answer with the story, not just the equation.
 
-For example: "I think of a number, double it and add 7. The result is 31." Let
-the number be n. Then 2n + 7 = 31, so 2n = 24 and n = 12.
+Example: "I think of a number, double it and add 7. The result is 31."
+1. Let the number be n.
+2. "Double it" gives 2n. "Add 7" gives 2n + 7.
+3. "The result is 31" gives 2n + 7 = 31.
+4. Take 7 from both sides: 2n = 24. Divide both sides by 2: n = 12.
+5. The number is 12.
+6. Check: double 12 is 24, and 24 + 7 = 31. ✓
 """
 
 [[concepts.examples]]
 title = "Sharing money"
 body = """
-Chidi and Ngozi share ₦5,000. Ngozi gets ₦800 more than Chidi. How much does
-Chidi get?
+Chidi and Ngozi share ₦5,000. Ngozi gets ₦800 more than Chidi. How much does Chidi get?
 
-1. Let Chidi's share be c naira. Then Ngozi's share is c + 800.
-2. Together: c + (c + 800) = 5,000.
-3. 2c + 800 = 5,000, so 2c = 4,200 and c = 2,100.
-
-Check: 2,100 + 2,900 = 5,000. ✓
+1. We do not know Chidi's share. Let Chidi's share be c naira.
+2. Ngozi gets ₦800 more, so Ngozi's share is c + 800.
+3. Together they have ₦5,000: c + (c + 800) = 5,000.
+4. Collect like terms: c + c = 2c. So 2c + 800 = 5,000.
+5. Take 800 from both sides: 2c = 4,200.
+6. Divide both sides by 2: c = 2,100.
+7. Check with the story: Chidi gets ₦2,100 and Ngozi gets ₦2,900. ₦2,900 is ₦800 more than ₦2,100, and 2,100 + 2,900 = 5,000. ✓
 
 Answer: Chidi gets ₦2,100.
 """
 difficulty = 0.1
 
 [[concepts.examples]]
-title = "Perimeter of a field"
+title = "Perimeter of a farm plot"
 body = """
-A rectangular farm plot is 6 m longer than it is wide. Its perimeter is 52 m.
-Find its width.
+A rectangular farm plot is 6 m longer than it is wide. Its perimeter is 52 m. Find its width.
 
-1. Let the width be w m. The length is w + 6 m.
-2. Perimeter = 2 × length + 2 × width: 2(w + 6) + 2w = 52.
-3. 2w + 12 + 2w = 52, so 4w = 40 and w = 10.
+1. We do not know the width. Let the width be w metres.
+2. The length is 6 m more, so the length is w + 6.
+3. The perimeter is the distance all the way round: width + length + width + length.
+4. So w + (w + 6) + w + (w + 6) = 52.
+5. Collect like terms: 4w + 12 = 52.
+6. Take 12 from both sides: 4w = 40. Divide both sides by 4: w = 10.
+7. Check: the width is 10 m and the length is 16 m. 10 + 16 + 10 + 16 = 52. ✓
 
-Answer: the width is 10 m (and the length is 16 m).
+Answer: the plot is 10 m wide.
 """
 difficulty = 0.15
 
