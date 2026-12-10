@@ -125,19 +125,16 @@ class AssessmentService:
                 latest_completion[completion.content_id] = completion.timestamp
 
         closed: set[str] = set()
-        examples_by_concept: dict[str, list[str]] = {}
+        # Two queries for the whole curriculum instead of two per answered
+        # question: this runs on every recommendation and question request.
+        concept_of = self.questions.concept_ids_by_question()
+        examples_by_concept = self.content.content_ids_by_concept(WORKED_EXAMPLE)
 
         for question_id, answered_at in last_answered.items():
-            concept_id = self.questions.get(question_id).concept_id
+            if question_id not in concept_of:
+                raise KeyError(f"Unknown question: {question_id}")
 
-            if concept_id not in examples_by_concept:
-                examples_by_concept[concept_id] = [
-                    item.content_id
-                    for item in self.content.get_by_concept(concept_id)
-                    if item.kind == WORKED_EXAMPLE
-                ]
-
-            examples = examples_by_concept[concept_id]
+            examples = examples_by_concept.get(concept_of[question_id], [])
             reopened = bool(examples) and all(
                 latest_completion.get(content_id, -1) >= answered_at
                 for content_id in examples
@@ -258,13 +255,16 @@ class AssessmentService:
 
         answered_question_ids = self.closed_question_ids(learner_id)
 
-        available_concepts = {
+        # One query for every question's concept, not one query per concept.
+        open_concepts = {
             concept_id
-            for concept_id in concepts
-            if any(
-                question.question_id not in answered_question_ids
-                for question in self.questions.get_by_concept(concept_id)
+            for question_id, concept_id in (
+                self.questions.concept_ids_by_question().items()
             )
+            if question_id not in answered_question_ids
+        }
+        available_concepts = {
+            concept_id for concept_id in concepts if concept_id in open_concepts
         }
 
         concept_records = ConceptRepository(self.questions.database).get_all()

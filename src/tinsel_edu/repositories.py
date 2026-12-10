@@ -476,6 +476,16 @@ class ConceptRepository:
             (row["concept_id"],),
         ).fetchall()
 
+        return self._concept_from_row(
+            row,
+            tuple(
+                prerequisite_row["prerequisite_id"]
+                for prerequisite_row in prerequisite_rows
+            ),
+        )
+
+    @staticmethod
+    def _concept_from_row(row, prerequisites: tuple[str, ...]) -> Concept:
         return Concept(
             concept_id=row["concept_id"],
             name=row["name"],
@@ -483,11 +493,33 @@ class ConceptRepository:
             topic_id=row["topic_id"],
             description=row["description"],
             position=row["position"],
-            prerequisites=tuple(
-                prerequisite_row["prerequisite_id"]
-                for prerequisite_row in prerequisite_rows
-            ),
+            prerequisites=prerequisites,
         )
+
+    def _build_concepts(self, connection, rows) -> list[Concept]:
+        """Build many concepts with one prerequisite query, not one per concept.
+
+        A full curriculum has hundreds of concepts; a query per concept made
+        every list request hundreds of round trips to the database file.
+        """
+
+        prerequisites: dict[str, list[str]] = {}
+
+        for prerequisite_row in connection.execute(
+            """
+            SELECT concept_id, prerequisite_id
+            FROM concept_prerequisites
+            ORDER BY concept_id, prerequisite_id
+            """
+        ):
+            prerequisites.setdefault(prerequisite_row["concept_id"], []).append(
+                prerequisite_row["prerequisite_id"]
+            )
+
+        return [
+            self._concept_from_row(row, tuple(prerequisites.get(row["concept_id"], ())))
+            for row in rows
+        ]
 
     def get(self, concept_id: str) -> Concept:
         """Retrieve a concept by its ID."""
@@ -531,7 +563,7 @@ class ConceptRepository:
                 """
             ).fetchall()
 
-            return [self._build_concept(connection, row) for row in rows]
+            return self._build_concepts(connection, rows)
 
     def get_by_topic(self, topic_id: str) -> list[Concept]:
         """Retrieve all concepts belonging to a topic."""
@@ -553,7 +585,7 @@ class ConceptRepository:
                 (topic_id,),
             ).fetchall()
 
-            return [self._build_concept(connection, row) for row in rows]
+            return self._build_concepts(connection, rows)
 
     def get_by_subject(self, subject_id: str) -> list[Concept]:
         """Retrieve all concepts belonging to a subject."""
@@ -575,7 +607,7 @@ class ConceptRepository:
                 (subject_id,),
             ).fetchall()
 
-            return [self._build_concept(connection, row) for row in rows]
+            return self._build_concepts(connection, rows)
 
 
 class QuestionRepository:
@@ -710,6 +742,20 @@ class QuestionRepository:
             ).fetchall()
 
         return [self._build_question(row) for row in rows]
+
+    def concept_ids_by_question(self) -> dict[str, str]:
+        """Map every question ID to its concept ID, in one query.
+
+        Lets callers look up many questions' concepts without loading each
+        question (or its text) separately.
+        """
+
+        with closing(self.database.connect()) as connection:
+            rows = connection.execute(
+                "SELECT question_id, concept_id FROM questions"
+            ).fetchall()
+
+        return {row["question_id"]: row["concept_id"] for row in rows}
 
     def get_by_difficulty(
         self,
@@ -1143,6 +1189,30 @@ class LearningContentRepository:
             ).fetchall()
 
         return [self._build_content(row) for row in rows]
+
+    def content_ids_by_concept(self, kind: str) -> dict[str, list[str]]:
+        """Map each concept to the IDs of its content of one kind, in one query.
+
+        Concepts without such content are absent from the result.
+        """
+
+        with closing(self.database.connect()) as connection:
+            rows = connection.execute(
+                """
+                SELECT concept_id, content_id
+                FROM learning_content
+                WHERE kind = ?
+                ORDER BY concept_id, position, content_id
+                """,
+                (kind,),
+            ).fetchall()
+
+        result: dict[str, list[str]] = {}
+
+        for row in rows:
+            result.setdefault(row["concept_id"], []).append(row["content_id"])
+
+        return result
 
 
 class ContentCompletionRepository:

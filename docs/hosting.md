@@ -15,7 +15,8 @@ unreviewed AI draft.
 
 - **Monthly click.** A free PythonAnywhere web app stops after a month unless
   someone presses "Run until 1 month from today" on its Web tab.
-- **One worker.** Requests are served one at a time. Fine for a few testers.
+- **One worker.** Requests are served one at a time. Fine for a tester round; see
+  "How many people at once" below.
 - **Limited outbound internet.** Free accounts can only reach allow-listed
   sites, and Clerk's key endpoint isn't one. So the API checks sign-ins with the
   Clerk instance's PEM public key from `TINSEL_CLERK_JWT_KEY` and never calls
@@ -27,6 +28,26 @@ unreviewed AI draft.
   updates only after `git pull` and Reload on PythonAnywhere.
 - **Backups.** Download `data/directory.db` and `data/institutions/*.db` from
   the Files tab now and then.
+
+## How many people at once
+
+Checked 2026-12-10 against the providers' own pages; these are estimates, not
+load tests.
+
+- **Clerk development instance: 100 accounts in total.** This is the first
+  hard limit, and it counts everyone who has ever signed up, not who is online.
+  A production instance (Hobby plan: 50,000 monthly retained users, free) needs
+  a domain of our own.
+- **PythonAnywhere free: one web worker, so one API request at a time.** Web
+  apps don't use the 100 CPU-second console allowance. After the query fix a
+  dashboard needs about four API calls, each tens of milliseconds locally
+  (slower on the shared host). A learner answering a question every 20 seconds
+  keeps the worker busy a few percent of the time, so roughly 30 to 60 learners
+  actively answering at once before waits become noticeable, and a class of
+  30 all opening the dashboard in the same second waits a few seconds. Bandwidth
+  is "low" and unpublished; responses are gzip-compressed.
+- **Cloudflare Workers free:** static files (the whole web app) are free and
+  unlimited. Not a limit at this size.
 
 ## Options ruled out
 
