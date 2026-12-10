@@ -8,7 +8,7 @@ import random
 from dataclasses import replace
 from fractions import Fraction
 
-from ..qlib import Problem, article, build, dec, dstr, frac
+from ..qlib import Problem, article, build, dec, dstr, frac, simple
 
 LETTERS = "ABCDEFGHJKLMNPQRSTUVWXYZ"
 TRIPLES = [(3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25), (20, 21, 29), (9, 40, 41)]
@@ -137,6 +137,9 @@ def chord_properties(rng: random.Random, level: float) -> Problem:
             f"A chord is {d} cm from the centre of a circle of radius {radius} cm. How long is the chord, in cm?",
             2 * half,
             [
+                simple(
+                    "The radius, half the chord and the distance from the centre make a right-angled triangle. The radius is the longest side."
+                ),
                 "The perpendicular from the centre bisects the chord.",
                 f"Half the chord = √({radius}² - {d}²) = √{radius**2 - d**2} = {half} cm.",
                 f"The chord is 2 × {half} = {2 * half} cm.",
@@ -149,6 +152,9 @@ def chord_properties(rng: random.Random, level: float) -> Problem:
             f"A chord of length {2 * half} cm is drawn in a circle of radius {radius} cm. How far is the chord from the centre, in cm?",
             d,
             [
+                simple(
+                    "The radius, half the chord and the distance from the centre make a right-angled triangle. Use Pythagoras."
+                ),
                 f"The perpendicular from the centre bisects the chord, so each half is {half} cm.",
                 f"Distance = √({radius}² - {half}²) = √{radius**2 - half**2} = {d} cm.",
             ],
@@ -160,6 +166,9 @@ def chord_properties(rng: random.Random, level: float) -> Problem:
             f"A chord of length {2 * half} cm is {d} cm from the centre of a circle. What is the radius, in cm?",
             radius,
             [
+                simple(
+                    "The radius, half the chord and the distance from the centre make a right-angled triangle. The radius is the longest side."
+                ),
                 f"Half the chord is {half} cm, and it meets the perpendicular from the centre at a right angle.",
                 f"Radius = √({half}² + {d}²) = √{half**2 + d**2} = {radius} cm.",
             ],
@@ -178,6 +187,9 @@ def chord_properties(rng: random.Random, level: float) -> Problem:
         f"{radius} cm. How far apart are they, in cm?",
         gap,
         [
+            simple(
+                "Find how far each chord is from the centre using Pythagoras, then decide whether to add or take away the distances."
+            ),
             f"Distance of the {2 * h1} cm chord from the centre = √({radius}² - {h1}²) = {d1} cm.",
             f"Distance of the {2 * h2} cm chord from the centre = √({radius}² - {h2}²) = {d2} cm.",
             (
@@ -205,6 +217,9 @@ def angle_at_centre(rng: random.Random, level: float) -> Problem:
                 f"O is the centre of a circle. Angle {a}O{b} = {theta}°. {c} is on the major arc. What is angle {a}{c}{b}, in degrees?",
                 theta // 2,
                 [
+                    simple(
+                        "Both angles stand on the same arc. The one at the centre is twice the one at the edge."
+                    ),
                     "The angle at the centre is twice the angle at the circumference.",
                     f"Angle {a}{c}{b} = {theta} ÷ 2 = {theta // 2}°.",
                 ],
@@ -215,6 +230,9 @@ def angle_at_centre(rng: random.Random, level: float) -> Problem:
             f"{a}, {b} and {c} are on a circle with centre O, and {c} is on the major arc. Angle {a}{c}{b} = {x}°. What is angle {a}O{b}, in degrees?",
             2 * x,
             [
+                simple(
+                    "Both angles stand on the same arc. The one at the edge is half the one at the centre."
+                ),
                 "The angle at the centre is twice the angle at the circumference.",
                 f"Angle {a}O{b} = 2 × {x} = {2 * x}°.",
             ],
@@ -227,6 +245,9 @@ def angle_at_centre(rng: random.Random, level: float) -> Problem:
             f"{a}{b} is a diameter of a circle and {c} is on the circle. Angle {a}{b}{c} = {x}°. What is angle {b}{a}{c}, in degrees?",
             90 - x,
             [
+                simple(
+                    "A diameter goes through the centre. The angle it makes at the edge is always 90°."
+                ),
                 f"The angle in a semicircle is 90°, so angle {a}{c}{b} = 90°.",
                 f"Angle {b}{a}{c} = 180 - 90 - {x} = {90 - x}°.",
             ],
@@ -240,6 +261,9 @@ def angle_at_centre(rng: random.Random, level: float) -> Problem:
                 f"O is the centre of a circle. The reflex angle {a}O{b} is {reflex}°. {c} is on the minor arc {a}{b}. What is angle {a}{c}{b}, in degrees?",
                 reflex // 2,
                 [
+                    simple(
+                        "When C is on the small arc, its angle stands on the big (reflex) angle at the centre, so it is half of that."
+                    ),
                     f"{c} is on the minor arc, so angle {a}{c}{b} is half the reflex angle at the centre.",
                     f"Angle {a}{c}{b} = {reflex} ÷ 2 = {reflex // 2}°.",
                 ],
@@ -250,6 +274,9 @@ def angle_at_centre(rng: random.Random, level: float) -> Problem:
             f"O is the centre of a circle. Angle {a}O{b} = {theta}°. {c} is on the minor arc {a}{b}. What is angle {a}{c}{b}, in degrees?",
             180 - theta // 2,
             [
+                simple(
+                    "A reflex angle is more than 180°. The angles round the centre add up to 360°."
+                ),
                 f"The reflex angle {a}O{b} = 360 - {theta} = {360 - theta}°.",
                 f"Angle {a}{c}{b} = {360 - theta} ÷ 2 = {180 - theta // 2}°.",
             ],
@@ -264,6 +291,9 @@ def angle_at_centre(rng: random.Random, level: float) -> Problem:
         f"What is angle {a}{c}{b}, in degrees?",
         answer,
         [
+            simple(
+                "Two radii make an isosceles triangle with the centre, so its two base angles are equal."
+            ),
             f"O{a} = O{b} (radii), so angle O{b}{a} = {x}° and angle {a}O{b} = 180 - 2 × {x} = {180 - 2 * x}°.",
             (
                 f"{c} is on the minor arc, so angle {a}{c}{b} = (360 - {180 - 2 * x}) ÷ 2 = {answer}°."
@@ -296,6 +326,9 @@ def same_segment_cyclic(rng: random.Random, level: float) -> Problem:
                 f"{name} is a cyclic quadrilateral with angle {p} = {x}°. What is angle {s}, in degrees?",
                 180 - x,
                 [
+                    simple(
+                        "A cyclic quadrilateral has all four corners on the circle."
+                    ),
                     "Opposite angles of a cyclic quadrilateral add up to 180°.",
                     f"Angle {s} = 180 - {x} = {180 - x}°.",
                 ],
@@ -306,6 +339,7 @@ def same_segment_cyclic(rng: random.Random, level: float) -> Problem:
             f"{p}, {q}, {s} and {t} lie on a circle, with {s} and {t} on the same side of {p}{q}. Angle {p}{s}{q} = {y}°. What is angle {p}{t}{q}, in degrees?",
             y,
             [
+                simple("Points on the same side of a chord are in the same segment."),
                 "Angles in the same segment, standing on the same chord, are equal.",
                 f"Angle {p}{t}{q} = {y}°.",
             ],
@@ -319,6 +353,9 @@ def same_segment_cyclic(rng: random.Random, level: float) -> Problem:
             f"{name} is a cyclic quadrilateral. Side {q}{s} is extended to {e}. Angle {p} = {x}°. What is the exterior angle {t}{s}{e}, in degrees?",
             x,
             [
+                simple(
+                    "An exterior angle is made by extending one side of the quadrilateral."
+                ),
                 "The exterior angle of a cyclic quadrilateral equals the interior opposite angle.",
                 f"Angle {t}{s}{e} = angle {p} = {x}°.",
             ],
@@ -344,6 +381,7 @@ def same_segment_cyclic(rng: random.Random, level: float) -> Problem:
             f"In a cyclic quadrilateral, two opposite angles are ({expr(m, e1)})° and ({expr(n, e2)})°. What is x?",
             x,
             [
+                simple("Write the angle rule as an equation in x, then solve it."),
                 "Opposite angles add up to 180°.",
                 f"{expr(m + n, e1 + e2)} = 180, so {m + n}x = {180 - e1 - e2} and x = {x}.",
             ],
@@ -355,6 +393,9 @@ def same_segment_cyclic(rng: random.Random, level: float) -> Problem:
         f"{name} is a cyclic quadrilateral. Angle {q}{p}{s} = {a}° and angle {p}{s}{q} = {c}°. What is angle {p}{t}{s}, in degrees?",
         a + c,
         [
+            simple(
+                "Use one angle fact at a time, and say the reason for each angle you find."
+            ),
             f"In triangle {p}{q}{s}: angle {p}{q}{s} = 180 - {a} - {c} = {180 - a - c}°.",
             f"Angles {q} and {t} are opposite, so angle {p}{t}{s} = 180 - {180 - a - c} = {a + c}°.",
         ],
@@ -377,6 +418,9 @@ def tangent_properties(rng: random.Random, level: float) -> Problem:
                 f"A point {p} is {d} cm from the centre of a circle of radius {radius} cm. How long is the tangent from {p} to the circle, in cm?",
                 t,
                 [
+                    simple(
+                        "The radius meets the tangent at 90°, so use Pythagoras. The line to the centre is the longest side."
+                    ),
                     "The tangent is perpendicular to the radius at the point of contact.",
                     f"Tangent = √({d}² - {radius}²) = √{d**2 - radius**2} = {t} cm.",
                 ],
@@ -386,6 +430,9 @@ def tangent_properties(rng: random.Random, level: float) -> Problem:
             f"The tangent from a point {p} to a circle of radius {radius} cm is {t} cm long. How far is {p} from the centre, in cm?",
             d,
             [
+                simple(
+                    "The line from the point to the centre is the longest side of the right-angled triangle."
+                ),
                 "The radius, the tangent and the line to the centre make a right-angled triangle.",
                 f"Distance = √({radius}² + {t}²) = √{radius**2 + t**2} = {d} cm.",
             ],
@@ -399,6 +446,9 @@ def tangent_properties(rng: random.Random, level: float) -> Problem:
                 f"Two tangents from {p} touch a circle, centre O, at {a} and {b}. Angle {a}{p}{b} = {x}°. What is angle {a}O{b}, in degrees?",
                 180 - x,
                 [
+                    simple(
+                        "The shape made by the two tangents and two radii has four angles that add up to 360°."
+                    ),
                     f"Angles O{a}{p} and O{b}{p} are 90°.",
                     f"In quadrilateral O{a}{p}{b}: angle {a}O{b} = 360 - 90 - 90 - {x} = {180 - x}°.",
                 ],
@@ -408,6 +458,9 @@ def tangent_properties(rng: random.Random, level: float) -> Problem:
             f"Two tangents from {p} touch a circle, centre O, at {a} and {b}. Angle {a}O{b} = {x}°. What is angle {a}{p}{b}, in degrees?",
             180 - x,
             [
+                simple(
+                    "The shape made by the two tangents and two radii has four angles that add up to 360°."
+                ),
                 f"Angles O{a}{p} and O{b}{p} are 90°.",
                 f"Angle {a}{p}{b} = 360 - 90 - 90 - {x} = {180 - x}°.",
             ],
@@ -421,6 +474,9 @@ def tangent_properties(rng: random.Random, level: float) -> Problem:
                 f"Tangents {p}{a} and {p}{b} touch a circle at {a} and {b}. Angle {p}{a}{b} = {x}°. What is angle {a}{p}{b}, in degrees?",
                 180 - 2 * x,
                 [
+                    simple(
+                        "Two tangents from one point are the same length, so the triangle they make with the chord is isosceles."
+                    ),
                     f"Tangents from one point are equal, so {p}{a} = {p}{b} and angle {p}{b}{a} = {x}°.",
                     f"Angle {a}{p}{b} = 180 - 2 × {x} = {180 - 2 * x}°.",
                 ],
@@ -431,6 +487,9 @@ def tangent_properties(rng: random.Random, level: float) -> Problem:
             f"Tangents {p}{a} and {p}{b} touch a circle at {a} and {b}. Angle {a}{p}{b} = {y}°. What is angle {p}{a}{b}, in degrees?",
             90 - y // 2,
             [
+                simple(
+                    "Two tangents from one point are the same length, so the base angles of the triangle are equal."
+                ),
                 f"{p}{a} = {p}{b}, so triangle {p}{a}{b} is isosceles.",
                 f"Angle {p}{a}{b} = (180 - {y}) ÷ 2 = {90 - y // 2}°.",
             ],
@@ -443,6 +502,9 @@ def tangent_properties(rng: random.Random, level: float) -> Problem:
         f"What is the area of the kite O{a}{p}{b}, in cm²?",
         radius * t,
         [
+            simple(
+                "The two tangents, two radii and the line to the centre make two equal right-angled triangles."
+            ),
             f"{p}{a} = √({d}² - {radius}²) = {t} cm.",
             f"Triangle O{a}{p} has area ½ × {radius} × {t} = {dstr(Fraction(radius * t, 2))} cm².",
             f"The kite is two such triangles: {radius * t} cm².",
@@ -465,6 +527,9 @@ def alternate_segment(rng: random.Random, level: float) -> Problem:
             f"The tangent at {a} makes an angle of {x}° with the chord {a}{b}. {c} is on the circle in the alternate segment. What is angle {a}{c}{b}, in degrees?",
             x,
             [
+                simple(
+                    "The alternate segment is the part of the circle on the other side of the chord."
+                ),
                 "The angle between a tangent and a chord equals the angle in the alternate segment.",
                 f"Angle {a}{c}{b} = {x}°.",
             ],
@@ -477,6 +542,9 @@ def alternate_segment(rng: random.Random, level: float) -> Problem:
             f"The tangent at {a} makes an angle of {x}° with the chord {a}{b}. What angle does {a}{b} subtend at the centre O, in degrees?",
             2 * x,
             [
+                simple(
+                    "Use the alternate segment theorem first, then the other angle facts."
+                ),
                 f"The angle in the alternate segment is {x}°.",
                 f"The angle at the centre is twice that: 2 × {x} = {2 * x}°.",
             ],
@@ -490,6 +558,9 @@ def alternate_segment(rng: random.Random, level: float) -> Problem:
             f"Angle {a}{b}{c} = {y}°. What is angle {b}{a}{c}, in degrees?",
             180 - x - y,
             [
+                simple(
+                    "The tangent-chord angle equals the angle in the other segment. Then use angles in a triangle."
+                ),
                 f"By the alternate segment theorem, angle {a}{c}{b} = {x}°.",
                 f"Angle {b}{a}{c} = 180 - {x} - {y} = {180 - x - y}°.",
             ],
@@ -502,6 +573,9 @@ def alternate_segment(rng: random.Random, level: float) -> Problem:
         f"What is angle {a}{d}{b}, in degrees?",
         180 - x,
         [
+            simple(
+                "Use the alternate segment theorem, then opposite angles of a cyclic quadrilateral add up to 180°."
+            ),
             f"A point {c} in the alternate segment has angle {a}{c}{b} = {x}°.",
             f"{a}{d}{b}{c} is cyclic, so angle {a}{d}{b} = 180 - {x} = {180 - x}°.",
         ],
@@ -532,6 +606,9 @@ def sine_rule(rng: random.Random, level: float) -> Problem:
             f"In triangle ABC, A = {A}°, B = {B}° and a = {a} cm. Find b, in cm.{note} {_sin_note(A, B)}",
             answer,
             [
+                simple(
+                    "We know a side with its opposite angle, and the angle opposite the side we want, so use the sine rule."
+                ),
                 "Sine rule: b/sin B = a/sin A, so b = a sin B / sin A.",
                 f"b = {a} × {_tv(sb)} ÷ {_tv(sa)} = {work} cm.",
             ],
@@ -549,6 +626,9 @@ def sine_rule(rng: random.Random, level: float) -> Problem:
                 f"In triangle XYZ, x = {a} cm, y = {b} cm and X = 30°. What is sin Y? Give a fraction in lowest terms. (sin 30° = 0.5)",
                 frac(value),
                 [
+                    simple(
+                        "To find an angle, use the sine rule upside down: sin of each angle ÷ its opposite side."
+                    ),
                     "Sine rule: sin Y / y = sin X / x.",
                     f"sin Y = {b} × 0.5 ÷ {a} = {frac(value)}.",
                 ],
@@ -563,6 +643,9 @@ def sine_rule(rng: random.Random, level: float) -> Problem:
             f"In triangle PQR, angle P = 90°, p = {a} cm and q = {b} cm. What is sin Q? Give a fraction in lowest terms.",
             frac(value),
             [
+                simple(
+                    "To find an angle, use the sine rule upside down: sin of each angle ÷ its opposite side."
+                ),
                 "Sine rule: sin Q / q = sin P / p, and sin 90° = 1.",
                 f"sin Q = {b} × 1 ÷ {a} = {frac(value)}.",
             ],
@@ -583,6 +666,9 @@ def sine_rule(rng: random.Random, level: float) -> Problem:
             f"In triangle ABC, A = {A}°, C = {C}° and a = {a} cm. Find b, in cm.{note} {_sin_note(A, B)}",
             answer,
             [
+                simple(
+                    "The sine rule needs the angle opposite each side. The three angles add up to 180°, so find the missing one first."
+                ),
                 f"First find B: 180 - {A} - {C} = {B}°.",
                 f"b = a sin B / sin A = {a} × {_tv(sb)} ÷ {_tv(sa)} = {work} cm.",
             ],
@@ -598,6 +684,9 @@ def sine_rule(rng: random.Random, level: float) -> Problem:
         f"In triangle ABC, a = {a} cm and A = {A}°. Find the radius of the circle through A, B and C, in cm.{note} (sin {A}° = {_tv(sa)})",
         answer,
         [
+            simple(
+                "The circumradius R is the radius of the circle through all three corners of the triangle."
+            ),
             "The sine rule extends to a/sin A = 2R, where R is the circumradius.",
             f"R = {a} ÷ (2 × {_tv(sa)}) = {work} cm.",
         ],
@@ -642,6 +731,9 @@ def cosine_rule(rng: random.Random, level: float) -> Problem:
             f"In triangle ABC, b = {b} cm, c = {c} cm and A = {A}°. Find a, in cm.{note} (cos {A}° = {dstr(cos_a)})",
             answer,
             [
+                simple(
+                    "We know two sides and the angle between them, so use the cosine rule."
+                ),
                 "Cosine rule: a² = b² + c² - 2bc cos A.",
                 f"a² = {b * b} + {c * c} - 2 × {b} × {c} × {'(' + dstr(cos_a) + ')' if cos_a < 0 else dstr(cos_a)} = {square}.",
                 f"a = {work} cm.",
@@ -663,6 +755,9 @@ def cosine_rule(rng: random.Random, level: float) -> Problem:
             f"A triangle has sides {x} cm, {y} cm and {z} cm. What is the cosine of the angle opposite the {z} cm side? Give a fraction in lowest terms.",
             frac(value),
             [
+                simple(
+                    "We know all three sides, so use the cosine rule turned round to find the angle."
+                ),
                 f"cos C = (a² + b² - c²) / 2ab with c = {z}.",
                 f"cos C = ({x * x} + {y * y} - {z * z}) / (2 × {x} × {y}) = {x * x + y * y - z * z}/{2 * x * y}"
                 + ("." if value.denominator == 2 * x * y else f" = {frac(value)}."),
@@ -683,6 +778,9 @@ def cosine_rule(rng: random.Random, level: float) -> Problem:
             f"A triangle has sides {x} cm, {y} cm and {z} cm. What is the {ask}, in degrees?",
             angle,
             [
+                simple(
+                    "We know all three sides, so use the cosine rule turned round. A negative cosine means an obtuse angle."
+                ),
                 f"cos θ = ({x}² + {y}² - {side}²) / (2 × {x} × {y}) = {x * x + y * y - side * side}/{2 * x * y} = {frac(value)}.",
                 f"cos θ = {frac(value)}, so θ = {angle}°.",
             ],
@@ -698,6 +796,9 @@ def cosine_rule(rng: random.Random, level: float) -> Problem:
         f"In triangle ABC, b = {b} cm, c = {c} cm and A = {A}°. Find a, in cm.{note} (cos {A}° = {_tv(cos_a)})",
         answer,
         [
+            simple(
+                "We know two sides and the angle between them, so use the cosine rule."
+            ),
             "Cosine rule: a² = b² + c² - 2bc cos A.",
             f"a² = {b * b} + {c * c} - 2 × {b} × {c} × {'(' + _tv(cos_a) + ')' if cos_a < 0 else _tv(cos_a)} = {dstr(square)}.",
             f"a = {work} cm.",
@@ -722,6 +823,9 @@ def triangle_applications(rng: random.Random, level: float) -> Problem:
             f"Find the area of a triangle with sides {a} cm and {b} cm and an included angle of {C}°, in cm². (sin {C}° = {dstr(s)})",
             area,
             [
+                simple(
+                    "We know two sides and the angle between them, so use area = ½ab sin C."
+                ),
                 "Area = ½ab sin C.",
                 f"Area = ½ × {a} × {b} × {dstr(s)} = {dstr(area)} cm².",
             ],
@@ -738,7 +842,13 @@ def triangle_applications(rng: random.Random, level: float) -> Problem:
             return Problem(
                 f"Find the area of a triangle with sides {a} cm and {b} cm and an included angle of {C}°, in cm².{note} (sin {C}° = {_tv(s)})",
                 answer,
-                ["Area = ½ab sin C.", f"Area = ½ × {a} × {b} × {_tv(s)} = {work} cm²."],
+                [
+                    simple(
+                        "We know two sides and the angle between them, so use area = ½ab sin C."
+                    ),
+                    "Area = ½ab sin C.",
+                    f"Area = ½ × {a} × {b} × {_tv(s)} = {work} cm².",
+                ],
                 title="Area with the included angle",
             )
         area = a * b * s
@@ -747,6 +857,9 @@ def triangle_applications(rng: random.Random, level: float) -> Problem:
             f"A parallelogram has sides {a} cm and {b} cm with an angle of {C}° between them. What is its area, in cm²?{note} (sin {C}° = {_tv(s)})",
             answer,
             [
+                simple(
+                    "A parallelogram is two equal triangles, so its area is twice ½ab sin C."
+                ),
                 "A diagonal cuts it into two equal triangles, so area = ab sin C.",
                 f"Area = {a} × {b} × {_tv(s)} = {work} cm².",
             ],
@@ -763,6 +876,9 @@ def triangle_applications(rng: random.Random, level: float) -> Problem:
             f"How far apart are the towns, in km?{note} (cos {angle}° = {dstr(cos_v)})",
             answer,
             [
+                simple(
+                    "Draw the two paths from the start. We know two sides and the angle between them, so use the cosine rule."
+                ),
                 "Cosine rule: PQ² = p² + q² - 2pq cos θ.",
                 f"PQ² = {p * p} + {q * q} - 2 × {p} × {q} × {'(' + dstr(cos_v) + ')' if cos_v < 0 else dstr(cos_v)} = {square}.",
                 f"PQ = {work} km.",
@@ -781,6 +897,7 @@ def triangle_applications(rng: random.Random, level: float) -> Problem:
         f"What is angle C, in degrees? (sin 30° = sin 150° = 0.5)",
         150 if obtuse else 30,
         [
+            simple("Put the numbers into area = ½ab sin C, then solve for sin C."),
             f"½ × {a} × {b} × sin C = {area}, so sin C = {area} ÷ {dstr(Fraction(a * b, 2))} = 0.5.",
             f"sin C = 0.5 gives C = 30° or 150°; C is {'obtuse' if obtuse else 'acute'}, so C = {150 if obtuse else 30}°.",
         ],
@@ -805,6 +922,9 @@ def elevation_two_positions(rng: random.Random, level: float) -> Problem:
                 f"The angle of elevation of the top of {article(h)} {h} m {thing} from a point on level ground is 45°. How far is the point from the foot of the {thing}, in m?",
                 h,
                 [
+                    simple(
+                        "In the right-angled triangle, tan (angle) = height ÷ distance along the ground."
+                    ),
                     "tan 45° = height ÷ distance = 1.",
                     f"So the distance equals the height: {h} m.",
                 ],
@@ -818,6 +938,9 @@ def elevation_two_positions(rng: random.Random, level: float) -> Problem:
             f"From a point {d} m from the foot of a {thing}, the angle of elevation of its top is {angle}°. How tall is the {thing}, in m?{note} (tan {angle}° = {_tv(t)})",
             answer,
             [
+                simple(
+                    "In the right-angled triangle, tan (angle) = height ÷ distance along the ground."
+                ),
                 "tan θ = height ÷ distance, so height = distance × tan θ.",
                 f"Height = {d} × {_tv(t)} = {work} m.",
             ],
@@ -833,6 +956,9 @@ def elevation_two_positions(rng: random.Random, level: float) -> Problem:
                 f"How tall is the {thing}, in m?",
                 eye + d,
                 [
+                    simple(
+                        "The angle is measured from eye level, so find the height above the eyes, then add the eye height."
+                    ),
                     f"Above her eye level, the {thing} rises {d} × tan 45° = {d} m.",
                     f"Height = {d} + {dstr(eye)} = {dstr(eye + d)} m.",
                 ],
@@ -847,6 +973,9 @@ def elevation_two_positions(rng: random.Random, level: float) -> Problem:
             f"How tall is the {thing}, in m?{note} (tan {angle}° = {_tv(t)})",
             answer,
             [
+                simple(
+                    "The angle is measured from eye level, so find the height above the eyes, then add the eye height."
+                ),
                 f"Above eye level: {d} × {_tv(t)} = {dstr(d * t)} m.",
                 f"Height = {dstr(d * t)} + {dstr(eye)} = {work} m.",
             ],
@@ -862,6 +991,9 @@ def elevation_two_positions(rng: random.Random, level: float) -> Problem:
             f"What is the height of the {thing}, in m?{note} Use √3 = 1.732.",
             answer,
             [
+                simple(
+                    "Two right-angled triangles share the same height. Write each ground distance using h, then use the gap between them."
+                ),
                 "Let the height be h. From the far point the distance is h√3; from the near point it is h/√3.",
                 f"h√3 - h/√3 = {g}, so 2h/√3 = {g} and h = {g}√3/2.",
                 f"h = {g} × 1.732 ÷ 2 = {work} m.",
@@ -886,6 +1018,9 @@ def elevation_two_positions(rng: random.Random, level: float) -> Problem:
         f"{side} of the cliff, in line with its foot. How far apart are the boats, in m?{note} Use √3 = 1.732.",
         answer,
         [
+            simple(
+                "The angle of depression from the top equals the angle of elevation from the ground."
+            ),
             "Distance from the foot = height ÷ tan(angle of depression).",
             f"Distances: {near_d[pair[0]]} m (at {pair[0]}°) and {near_d[pair[1]]} m (at {pair[1]}°).",
             f"With √3 = 1.732, the gap = {working} m.",
@@ -965,6 +1100,9 @@ def compass_bearings(rng: random.Random, level: float) -> Problem:
             f"What is the three-figure bearing of {POINTS[i]}?",
             _three(angle),
             [
+                simple(
+                    "Bearings are measured clockwise from north. Each step round the 16 points is 22.5°."
+                ),
                 "The 16 compass points are 22.5° apart, measured clockwise from N.",
                 f"{POINTS[i]} is {i} × 22.5° = {dstr(angle)}°"
                 + (
@@ -986,6 +1124,9 @@ def compass_bearings(rng: random.Random, level: float) -> Problem:
                 f"Write {_compass(b)} as a three-figure bearing.",
                 _three(b),
                 [
+                    simple(
+                        "A compass bearing starts at N or S and turns towards E or W. Change it to an angle measured clockwise from N."
+                    ),
                     f"{_compass(b)} means start facing {_compass(b)[0]} and turn {_compass(b)[1:-2]}° towards {_compass(b)[-1]}.",
                     f"Measured clockwise from N, that is {_three(b)}.",
                 ],
@@ -1005,6 +1146,9 @@ def compass_bearings(rng: random.Random, level: float) -> Problem:
             f"Which compass bearing is the same as {_three(b)}?",
             _compass(b),
             [
+                simple(
+                    "A compass bearing starts from N or S, whichever is nearer, and turns towards E or W."
+                ),
                 "Find the quadrant, then measure the angle from N or S.",
                 f"{_three(b)} is {_compass(b)}.",
             ],
@@ -1020,6 +1164,9 @@ def compass_bearings(rng: random.Random, level: float) -> Problem:
             f"What is the smaller angle between the directions {POINTS[i]} and {POINTS[j]}, in degrees?",
             angle,
             [
+                simple(
+                    "Change both directions to three-figure bearings, then find the difference."
+                ),
                 f"{POINTS[i]} is {_three(i * Fraction(45, 2))} and {POINTS[j]} is {_three(j * Fraction(45, 2))}.",
                 f"The difference is {dstr(diff)}°; the smaller angle is {dstr(angle)}°.",
             ],
@@ -1035,6 +1182,9 @@ def compass_bearings(rng: random.Random, level: float) -> Problem:
         f"The bearing of {q} from {p} is {_compass(b)}. What is the bearing of {p} from {q}, as a compass bearing?",
         _compass(back),
         [
+            simple(
+                "A back bearing is the way back: the opposite direction, 180° round."
+            ),
             "The back bearing points the opposite way: swap N with S and E with W, keeping the angle.",
             f"So it is {_compass(back)}.",
         ],

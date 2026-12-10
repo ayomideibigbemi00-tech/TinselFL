@@ -14,30 +14,67 @@ description = "Use the sine rule to find sides and angles of any triangle."
 prerequisites = ["jss3_trig_sides_angles", "sss1_trig_0_to_360"]
 
 [[concepts.lessons]]
-title = "Sides and the sines of opposite angles"
+title = "Naming the parts of a triangle"
 body = """
-For triangles without a right angle, label the angles A, B, C and the sides
-opposite them a, b, c.
+SOH CAH TOA only works in right-angled triangles. The sine rule and cosine rule work in ANY triangle.
 
-The sine rule:
-    a/sin A = b/sin B = c/sin C,
-or, for finding an angle,
-    sin A/a = sin B/b = sin C/c.
+Labelling:
+- Call the angles A, B and C (capital letters).
+- Call each side by the small letter of the angle OPPOSITE it. Side a is opposite angle A, side b opposite B, side c opposite C.
 
-Proof idea: draw the height h from C to side c. Then h = b sin A and
-h = a sin B, so a sin B = b sin A, which rearranges to a/sin A = b/sin B.
+The sine rule: each side divided by the sine of its opposite angle gives the same number.
 
-Use the sine rule when you know:
-- two angles and any side (find the third angle first: they add up to 180°), or
+    a/sin A = b/sin B = c/sin C
+
+To find an angle, use it upside down:
+
+    sin A/a = sin B/b = sin C/c
+
+Why it works: draw the height h from C down to side c. Using SOH in the two right-angled triangles, h = b sin A and h = a sin B. So a sin B = b sin A, which rearranges to a/sin A = b/sin B.
+"""
+regular = """
+For any triangle, label the angles A, B, C and the opposite sides a, b, c.
+
+    a/sin A = b/sin B = c/sin C,   or   sin A/a = sin B/b = sin C/c.
+
+Proof idea: the height from C is h = b sin A = a sin B.
+"""
+
+[[concepts.lessons]]
+title = "When to use the sine rule"
+body = """
+Use the sine rule when you know a side AND the angle opposite it, plus one more fact:
+- two angles and any side. (Find the third angle first: the three add to 180°.)
 - two sides and an angle opposite one of them.
 
-Careful: when finding an angle from its sine, there may be two possible
-answers, θ and 180° - θ. Use the other facts in the triangle to decide.
+Method:
+1. Label the triangle.
+2. Write the two fractions you need, one with the unknown.
+3. Cross-multiply and solve.
+
+Careful when finding an angle: sin θ and sin (180° - θ) are equal. So there can be two answers, θ and 180° - θ. Check which one fits the triangle (the angles must add to less than 180°, and the biggest angle is opposite the longest side).
+"""
+regular = """
+Use it when you know two angles and any side (find the third angle first), or two sides and an angle opposite one of them.
+
+When finding an angle from its sine there may be two answers, θ and 180° - θ; use the other facts to decide.
 """
 
 [[concepts.examples]]
 title = "Finding a side"
 body = """
+In triangle ABC, A = 30°, B = 45° and a = 10 cm. Find b.
+(sin 30° = 0.5, sin 45° = 0.7071)
+
+1. We know side a and its opposite angle A, and we want side b, opposite angle B. Use the sine rule.
+2. b/sin B = a/sin A, so b/sin 45° = 10/sin 30°.
+3. Multiply both sides by sin 45°: b = 10 × sin 45° ÷ sin 30°.
+4. b = 10 × 0.7071 ÷ 0.5 = 7.071 ÷ 0.5 = 14.14 cm.
+5. Check: B is bigger than A, so b should be longer than a. 14.14 > 10. ✓
+
+Answer: b = 14.14 cm.
+"""
+regular = """
 In triangle ABC, A = 30°, B = 45° and a = 10 cm. Find b.
 (sin 30° = 0.5, sin 45° = 0.7071)
 
@@ -51,6 +88,17 @@ title = "Finding an angle"
 body = """
 In triangle PQR, p = 6 cm, q = 8 cm and P = 30°. Find sin Q.
 
+1. We know side p with its opposite angle P, and side q. We want angle Q, so use the sine rule upside down.
+2. sin Q/q = sin P/p, so sin Q/8 = sin 30°/6.
+3. Multiply both sides by 8: sin Q = 8 × sin 30° ÷ 6.
+4. sin Q = 8 × 0.5 ÷ 6 = 4 ÷ 6 = 2/3.
+5. Check: 2/3 is between 0 and 1, so it is a possible sine. ✓
+
+Answer: sin Q = 2/3.
+"""
+regular = """
+In triangle PQR, p = 6 cm, q = 8 cm and P = 30°. Find sin Q.
+
 sin Q/8 = sin 30°/6, so sin Q = 8 × 0.5/6 = 2/3.
 """
 difficulty = 0.15
@@ -58,6 +106,15 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Finding a side"
 body = """
+In triangle ABC, A = 45°, B = 48° and a = 11 cm. Find b, in cm. Give your answer correct to 1 decimal place. (sin 45° = 0.7071, sin 48° = 0.7431)
+
+1. We know a side with its opposite angle, and the angle opposite the side we want, so use the sine rule.
+2. Sine rule: b/sin B = a/sin A, so b = a sin B / sin A.
+3. b = 11 × 0.7431 ÷ 0.7071 = 11.5600… ≈ 11.6 cm.
+
+Answer: 11.6
+"""
+regular = """
 In triangle ABC, A = 45°, B = 48° and a = 11 cm. Find b, in cm. Give your answer correct to 1 decimal place. (sin 45° = 0.7071, sin 48° = 0.7431)
 
 1. Sine rule: b/sin B = a/sin A, so b = a sin B / sin A.
@@ -73,6 +130,15 @@ title = "Finding a side"
 body = """
 In triangle ABC, A = 60°, B = 25° and a = 17 cm. Find b, in cm. Give your answer correct to 1 decimal place. (sin 60° = 0.866, sin 25° = 0.4226)
 
+1. We know a side with its opposite angle, and the angle opposite the side we want, so use the sine rule.
+2. Sine rule: b/sin B = a/sin A, so b = a sin B / sin A.
+3. b = 17 × 0.4226 ÷ 0.866 = 8.2958… ≈ 8.3 cm.
+
+Answer: 8.3
+"""
+regular = """
+In triangle ABC, A = 60°, B = 25° and a = 17 cm. Find b, in cm. Give your answer correct to 1 decimal place. (sin 60° = 0.866, sin 25° = 0.4226)
+
 1. Sine rule: b/sin B = a/sin A, so b = a sin B / sin A.
 2. b = 17 × 0.4226 ÷ 0.866 = 8.2958… ≈ 8.3 cm.
 
@@ -84,6 +150,15 @@ generated = true
 [[concepts.examples]]
 title = "Finding the sine of an angle"
 body = """
+In triangle PQR, angle P = 90°, p = 19 cm and q = 5 cm. What is sin Q? Give a fraction in lowest terms.
+
+1. To find an angle, use the sine rule upside down: sin of each angle ÷ its opposite side.
+2. Sine rule: sin Q / q = sin P / p, and sin 90° = 1.
+3. sin Q = 5 × 1 ÷ 19 = 5/19.
+
+Answer: 5/19
+"""
+regular = """
 In triangle PQR, angle P = 90°, p = 19 cm and q = 5 cm. What is sin Q? Give a fraction in lowest terms.
 
 1. Sine rule: sin Q / q = sin P / p, and sin 90° = 1.
@@ -99,6 +174,15 @@ title = "Finding the sine of an angle"
 body = """
 In triangle PQR, angle P = 90°, p = 18 cm and q = 4 cm. What is sin Q? Give a fraction in lowest terms.
 
+1. To find an angle, use the sine rule upside down: sin of each angle ÷ its opposite side.
+2. Sine rule: sin Q / q = sin P / p, and sin 90° = 1.
+3. sin Q = 4 × 1 ÷ 18 = 2/9.
+
+Answer: 2/9
+"""
+regular = """
+In triangle PQR, angle P = 90°, p = 18 cm and q = 4 cm. What is sin Q? Give a fraction in lowest terms.
+
 1. Sine rule: sin Q / q = sin P / p, and sin 90° = 1.
 2. sin Q = 4 × 1 ÷ 18 = 2/9.
 
@@ -110,6 +194,15 @@ generated = true
 [[concepts.examples]]
 title = "Finding the third angle first"
 body = """
+In triangle ABC, A = 70°, C = 72° and a = 35 cm. Find b, in cm. Give your answer correct to 1 decimal place. (sin 70° = 0.9397, sin 38° = 0.6157)
+
+1. The sine rule needs the angle opposite each side. The three angles add up to 180°, so find the missing one first.
+2. First find B: 180 - 70 - 72 = 38°.
+3. b = a sin B / sin A = 35 × 0.6157 ÷ 0.9397 = 22.9323… ≈ 22.9 cm.
+
+Answer: 22.9
+"""
+regular = """
 In triangle ABC, A = 70°, C = 72° and a = 35 cm. Find b, in cm. Give your answer correct to 1 decimal place. (sin 70° = 0.9397, sin 38° = 0.6157)
 
 1. First find B: 180 - 70 - 72 = 38°.
@@ -125,6 +218,15 @@ title = "Finding the third angle first"
 body = """
 In triangle ABC, A = 35°, C = 58° and a = 16 cm. Find b, in cm. Give your answer correct to 1 decimal place. (sin 35° = 0.5736, sin 87° = 0.9986)
 
+1. The sine rule needs the angle opposite each side. The three angles add up to 180°, so find the missing one first.
+2. First find B: 180 - 35 - 58 = 87°.
+3. b = a sin B / sin A = 16 × 0.9986 ÷ 0.5736 = 27.8550… ≈ 27.9 cm.
+
+Answer: 27.9
+"""
+regular = """
+In triangle ABC, A = 35°, C = 58° and a = 16 cm. Find b, in cm. Give your answer correct to 1 decimal place. (sin 35° = 0.5736, sin 87° = 0.9986)
+
 1. First find B: 180 - 35 - 58 = 87°.
 2. b = a sin B / sin A = 16 × 0.9986 ÷ 0.5736 = 27.8550… ≈ 27.9 cm.
 
@@ -138,6 +240,15 @@ title = "The circumradius"
 body = """
 In triangle ABC, a = 12 cm and A = 30°. Find the radius of the circle through A, B and C, in cm. (sin 30° = 0.5)
 
+1. The circumradius R is the radius of the circle through all three corners of the triangle.
+2. The sine rule extends to a/sin A = 2R, where R is the circumradius.
+3. R = 12 ÷ (2 × 0.5) = 12 cm.
+
+Answer: 12
+"""
+regular = """
+In triangle ABC, a = 12 cm and A = 30°. Find the radius of the circle through A, B and C, in cm. (sin 30° = 0.5)
+
 1. The sine rule extends to a/sin A = 2R, where R is the circumradius.
 2. R = 12 ÷ (2 × 0.5) = 12 cm.
 
@@ -149,6 +260,15 @@ generated = true
 [[concepts.examples]]
 title = "The circumradius"
 body = """
+In triangle ABC, a = 15 cm and A = 20°. Find the radius of the circle through A, B and C, in cm. Give your answer correct to 1 decimal place. (sin 20° = 0.342)
+
+1. The circumradius R is the radius of the circle through all three corners of the triangle.
+2. The sine rule extends to a/sin A = 2R, where R is the circumradius.
+3. R = 15 ÷ (2 × 0.342) = 21.9298… ≈ 21.9 cm.
+
+Answer: 21.9
+"""
+regular = """
 In triangle ABC, a = 15 cm and A = 20°. Find the radius of the circle through A, B and C, in cm. Give your answer correct to 1 decimal place. (sin 20° = 0.342)
 
 1. The sine rule extends to a/sin A = 2R, where R is the circumradius.
@@ -282,28 +402,55 @@ prerequisites = ["sss2_sine_rule", "jss2_pythagoras"]
 title = "Pythagoras with a correction"
 body = """
 The cosine rule:
-    a² = b² + c² - 2bc cos A.
 
-To find an angle, rearrange:
-    cos A = (b² + c² - a²)/(2bc).
+    a² = b² + c² - 2bc cos A
 
-Use it when you know:
-- two sides and the angle between them (to find the third side), or
-- all three sides (to find an angle).
+Read it as: "the side you want, squared, equals the other two sides squared and added, minus 2 times those two sides times the cosine of the angle between them."
 
-If A = 90°, cos A = 0 and the rule becomes Pythagoras' theorem. The extra term
--2bc cos A corrects for the angle not being a right angle.
+Why it looks like Pythagoras: if A = 90°, then cos A = 0, the last part disappears, and you get a² = b² + c². The extra part, -2bc cos A, corrects for A not being a right angle.
 
-If cos A comes out negative, angle A is obtuse (between 90° and 180°). The
-largest angle is always opposite the longest side.
+To find an angle, rearrange it:
 
-Proof idea: drop a perpendicular from C to AB and use Pythagoras in both
-right-angled triangles.
+    cos A = (b² + c² - a²) ÷ (2bc)
+"""
+regular = """
+a² = b² + c² - 2bc cos A,   or   cos A = (b² + c² - a²)/(2bc).
+
+If A = 90°, cos A = 0 and the rule becomes Pythagoras' theorem; the term -2bc cos A corrects for the angle not being a right angle. Proof idea: drop a perpendicular from C to AB and use Pythagoras twice.
+"""
+
+[[concepts.lessons]]
+title = "When to use the cosine rule"
+body = """
+Use the cosine rule when you know:
+- two sides and the angle BETWEEN them, to find the third side, or
+- all three sides, to find an angle.
+
+(If you know a side and its opposite angle, the sine rule is usually easier.)
+
+Facts to help:
+- If cos A comes out negative, angle A is obtuse (between 90° and 180°).
+- The largest angle is always opposite the longest side.
+"""
+regular = """
+Use it with two sides and the included angle (to find the third side), or all three sides (to find an angle). A negative cos A means A is obtuse. The largest angle is opposite the longest side.
 """
 
 [[concepts.examples]]
 title = "Finding a side"
 body = """
+In triangle ABC, b = 5 cm, c = 8 cm and A = 60°. Find a. (cos 60° = 0.5)
+
+1. We know two sides and the angle between them, so use the cosine rule.
+2. a² = b² + c² - 2bc cos A = 5² + 8² - 2 × 5 × 8 × cos 60°.
+3. 5² + 8² = 25 + 64 = 89.
+4. 2 × 5 × 8 × 0.5 = 40.
+5. a² = 89 - 40 = 49, so a = √49 = 7 cm.
+6. Check: a is opposite the 60° angle, so it should be between the other sides in length. 5 < 7 < 8. ✓
+
+Answer: a = 7 cm.
+"""
+regular = """
 In triangle ABC, b = 5 cm, c = 8 cm and A = 60°. Find a. (cos 60° = 0.5)
 
 a² = 25 + 64 - 2 × 5 × 8 × 0.5 = 89 - 40 = 49, so a = 7 cm.
@@ -315,6 +462,18 @@ title = "Finding the largest angle"
 body = """
 A triangle has sides 3 cm, 5 cm and 7 cm. Find its largest angle.
 
+1. The largest angle is opposite the longest side, 7 cm. Call it θ.
+2. We know all three sides, so use cos θ = (b² + c² - a²) ÷ (2bc), with a = 7, b = 3, c = 5.
+3. Top: 3² + 5² - 7² = 9 + 25 - 49 = -15.
+4. Bottom: 2 × 3 × 5 = 30.
+5. cos θ = -15 ÷ 30 = -0.5. It is negative, so θ is obtuse.
+6. cos 60° = 0.5, so the obtuse angle with cos θ = -0.5 is 180° - 60° = 120°.
+
+Answer: 120°.
+"""
+regular = """
+A triangle has sides 3 cm, 5 cm and 7 cm. Find its largest angle.
+
 1. The largest angle is opposite 7 cm.
 2. cos θ = (9 + 25 - 49)/(2 × 3 × 5) = -15/30 = -0.5.
 3. θ = 120°.
@@ -324,6 +483,16 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Finding a side"
 body = """
+In triangle ABC, b = 7 cm, c = 11 cm and A = 60°. Find a, in cm. Give your answer correct to 1 decimal place. (cos 60° = 0.5)
+
+1. We know two sides and the angle between them, so use the cosine rule.
+2. Cosine rule: a² = b² + c² - 2bc cos A.
+3. a² = 49 + 121 - 2 × 7 × 11 × 0.5 = 93.
+4. a = √93 ≈ 9.6 cm.
+
+Answer: 9.6
+"""
+regular = """
 In triangle ABC, b = 7 cm, c = 11 cm and A = 60°. Find a, in cm. Give your answer correct to 1 decimal place. (cos 60° = 0.5)
 
 1. Cosine rule: a² = b² + c² - 2bc cos A.
@@ -340,6 +509,16 @@ title = "Finding a side"
 body = """
 In triangle ABC, b = 15 cm, c = 3 cm and A = 90°. Find a, in cm. Give your answer correct to 1 decimal place. (cos 90° = 0)
 
+1. We know two sides and the angle between them, so use the cosine rule.
+2. Cosine rule: a² = b² + c² - 2bc cos A.
+3. a² = 225 + 9 - 2 × 15 × 3 × 0 = 234.
+4. a = √234 ≈ 15.3 cm.
+
+Answer: 15.3
+"""
+regular = """
+In triangle ABC, b = 15 cm, c = 3 cm and A = 90°. Find a, in cm. Give your answer correct to 1 decimal place. (cos 90° = 0)
+
 1. Cosine rule: a² = b² + c² - 2bc cos A.
 2. a² = 225 + 9 - 2 × 15 × 3 × 0 = 234.
 3. a = √234 ≈ 15.3 cm.
@@ -352,6 +531,15 @@ generated = true
 [[concepts.examples]]
 title = "Finding the cosine of an angle"
 body = """
+A triangle has sides 9 cm, 10 cm and 12 cm. What is the cosine of the angle opposite the 12 cm side? Give a fraction in lowest terms.
+
+1. We know all three sides, so use the cosine rule turned round to find the angle.
+2. cos C = (a² + b² - c²) / 2ab with c = 12.
+3. cos C = (81 + 100 - 144) / (2 × 9 × 10) = 37/180.
+
+Answer: 37/180
+"""
+regular = """
 A triangle has sides 9 cm, 10 cm and 12 cm. What is the cosine of the angle opposite the 12 cm side? Give a fraction in lowest terms.
 
 1. cos C = (a² + b² - c²) / 2ab with c = 12.
@@ -367,6 +555,15 @@ title = "Finding the cosine of an angle"
 body = """
 A triangle has sides 5 cm, 10 cm and 12 cm. What is the cosine of the angle opposite the 12 cm side? Give a fraction in lowest terms.
 
+1. We know all three sides, so use the cosine rule turned round to find the angle.
+2. cos C = (a² + b² - c²) / 2ab with c = 12.
+3. cos C = (25 + 100 - 144) / (2 × 5 × 10) = -19/100.
+
+Answer: -19/100
+"""
+regular = """
+A triangle has sides 5 cm, 10 cm and 12 cm. What is the cosine of the angle opposite the 12 cm side? Give a fraction in lowest terms.
+
 1. cos C = (a² + b² - c²) / 2ab with c = 12.
 2. cos C = (25 + 100 - 144) / (2 × 5 × 10) = -19/100.
 
@@ -378,6 +575,15 @@ generated = true
 [[concepts.examples]]
 title = "Finding an angle"
 body = """
+A triangle has sides 13 cm, 35 cm and 43 cm. What is the largest angle, in degrees?
+
+1. We know all three sides, so use the cosine rule turned round. A negative cosine means an obtuse angle.
+2. cos θ = (13² + 35² - 43²) / (2 × 13 × 35) = -455/910 = -1/2.
+3. cos θ = -1/2, so θ = 120°.
+
+Answer: 120
+"""
+regular = """
 A triangle has sides 13 cm, 35 cm and 43 cm. What is the largest angle, in degrees?
 
 1. cos θ = (13² + 35² - 43²) / (2 × 13 × 35) = -455/910 = -1/2.
@@ -393,6 +599,15 @@ title = "Finding an angle"
 body = """
 A triangle has sides 6 cm, 16 cm and 14 cm. What is the angle opposite the 14 cm side, in degrees?
 
+1. We know all three sides, so use the cosine rule turned round. A negative cosine means an obtuse angle.
+2. cos θ = (6² + 16² - 14²) / (2 × 6 × 16) = 96/192 = 1/2.
+3. cos θ = 1/2, so θ = 60°.
+
+Answer: 60
+"""
+regular = """
+A triangle has sides 6 cm, 16 cm and 14 cm. What is the angle opposite the 14 cm side, in degrees?
+
 1. cos θ = (6² + 16² - 14²) / (2 × 6 × 16) = 96/192 = 1/2.
 2. cos θ = 1/2, so θ = 60°.
 
@@ -404,6 +619,16 @@ generated = true
 [[concepts.examples]]
 title = "Finding a side with any angle"
 body = """
+In triangle ABC, b = 5 cm, c = 20 cm and A = 35°. Find a, in cm. Give your answer correct to 1 decimal place. (cos 35° = 0.8192)
+
+1. We know two sides and the angle between them, so use the cosine rule.
+2. Cosine rule: a² = b² + c² - 2bc cos A.
+3. a² = 25 + 400 - 2 × 5 × 20 × 0.8192 = 261.16.
+4. a = √261.16 ≈ 16.2 cm.
+
+Answer: 16.2
+"""
+regular = """
 In triangle ABC, b = 5 cm, c = 20 cm and A = 35°. Find a, in cm. Give your answer correct to 1 decimal place. (cos 35° = 0.8192)
 
 1. Cosine rule: a² = b² + c² - 2bc cos A.
@@ -418,6 +643,16 @@ generated = true
 [[concepts.examples]]
 title = "Finding a side with any angle"
 body = """
+In triangle ABC, b = 7 cm, c = 23 cm and A = 50°. Find a, in cm. Give your answer correct to 1 decimal place. (cos 50° = 0.6428)
+
+1. We know two sides and the angle between them, so use the cosine rule.
+2. Cosine rule: a² = b² + c² - 2bc cos A.
+3. a² = 49 + 529 - 2 × 7 × 23 × 0.6428 = 371.0184.
+4. a = √371.0184 ≈ 19.3 cm.
+
+Answer: 19.3
+"""
+regular = """
 In triangle ABC, b = 7 cm, c = 23 cm and A = 50°. Find a, in cm. Give your answer correct to 1 decimal place. (cos 50° = 0.6428)
 
 1. Cosine rule: a² = b² + c² - 2bc cos A.
@@ -548,29 +783,56 @@ description = "Use area = (1/2)ab sin C and apply the sine and cosine rules to d
 prerequisites = ["sss2_cosine_rule", "sss1_bearings_trigonometry"]
 
 [[concepts.lessons]]
-title = "Real triangles"
+title = "Area of any triangle"
 body = """
-Area of any triangle, from two sides and the included angle:
-    area = (1/2) ab sin C.
-This follows from area = (1/2) × base × height with height = b sin C.
+You already know: area = ½ × base × height. But often you do not know the height.
 
-Solving a problem:
-1. Draw a clear sketch and mark the known sides and angles. For bearings, draw
-   a north line at each point and use parallel lines to find the angle inside
-   the triangle.
-2. Decide which rule fits:
-   - right angle: ordinary trigonometry or Pythagoras,
-   - two sides and the included angle, or three sides: cosine rule,
-   - otherwise: sine rule.
-3. Work with full accuracy and round only the final answer.
+If you know two sides and the angle between them (the included angle):
 
-Common uses: the distance between two ships, the length of a fence across a
-triangular field, the area of a plot of land.
+    area = ½ ab sin C
+
+Why: take side a as the base. The height is b sin C (SOH in the right-angled triangle made by the height). So area = ½ × a × b sin C.
+
+Example: sides 6 cm and 4 cm with 30° between them. Area = ½ × 6 × 4 × 0.5 = 6 cm².
+"""
+regular = """
+The area of any triangle from two sides and the included angle is (1/2) ab sin C, since the height on base a is b sin C.
+"""
+
+[[concepts.lessons]]
+title = "Solving real problems"
+body = """
+Method:
+1. Draw a clear sketch. Mark the sides and angles you know.
+   For bearings, draw a north line at each point. Use parallel lines to find the angle inside the triangle.
+2. Choose the rule:
+   - There is a right angle: SOH CAH TOA or Pythagoras.
+   - Two sides and the angle between them, or three sides: cosine rule.
+   - Otherwise (a side with its opposite angle): sine rule.
+3. Keep full accuracy while working. Round only the final answer.
+
+Common uses: the distance between two ships, a fence across a triangular field, the area of a plot of land.
+"""
+regular = """
+1. Sketch and mark the known sides and angles (for bearings, draw north lines and use parallels).
+2. Right angle: ordinary trigonometry; two sides and included angle, or three sides: cosine rule; otherwise: sine rule.
+3. Keep full accuracy and round only the final answer.
 """
 
 [[concepts.examples]]
 title = "Two ships"
 body = """
+Two ships leave a port. One sails 5 km due north (000°). The other sails 8 km on a bearing of 060°. How far apart are they? (cos 60° = 0.5)
+
+1. Sketch: the port, a line 5 km straight up (north), and a line 8 km at 60° clockwise from north.
+2. The angle between the two paths at the port is 60° - 0° = 60°.
+3. We know two sides and the angle between them, so use the cosine rule.
+4. d² = 5² + 8² - 2 × 5 × 8 × cos 60° = 25 + 64 - 40 = 49.
+5. d = √49 = 7 km.
+
+Answer: 7 km apart.
+"""
+regular = """
 Two ships leave a port. One sails 5 km due north (000°). The other sails 8 km
 on a bearing of 060°. How far apart are they? (cos 60° = 0.5)
 
@@ -582,6 +844,17 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Area of a plot"
 body = """
+A triangular plot has sides 8 m and 10 m with an angle of 30° between them. Find its area. (sin 30° = 0.5)
+
+1. We know two sides and the angle between them, so use area = ½ ab sin C.
+2. Area = ½ × 8 × 10 × sin 30°.
+3. ½ × 8 × 10 = 40.
+4. 40 × 0.5 = 20 m².
+5. Check the units: metres × metres = m². ✓
+
+Answer: 20 m².
+"""
+regular = """
 A triangular plot has sides 8 m and 10 m with an angle of 30° between them.
 Find its area. (sin 30° = 0.5)
 
@@ -592,6 +865,15 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Area with the included angle"
 body = """
+Find the area of a triangle with sides 14 cm and 19 cm and an included angle of 90°, in cm². (sin 90° = 1)
+
+1. We know two sides and the angle between them, so use area = ½ab sin C.
+2. Area = ½ab sin C.
+3. Area = ½ × 14 × 19 × 1 = 133 cm².
+
+Answer: 133
+"""
+regular = """
 Find the area of a triangle with sides 14 cm and 19 cm and an included angle of 90°, in cm². (sin 90° = 1)
 
 1. Area = ½ab sin C.
@@ -607,6 +889,15 @@ title = "Area with the included angle"
 body = """
 Find the area of a triangle with sides 17 cm and 19 cm and an included angle of 90°, in cm². (sin 90° = 1)
 
+1. We know two sides and the angle between them, so use area = ½ab sin C.
+2. Area = ½ab sin C.
+3. Area = ½ × 17 × 19 × 1 = 161.5 cm².
+
+Answer: 161.5
+"""
+regular = """
+Find the area of a triangle with sides 17 cm and 19 cm and an included angle of 90°, in cm². (sin 90° = 1)
+
 1. Area = ½ab sin C.
 2. Area = ½ × 17 × 19 × 1 = 161.5 cm².
 
@@ -618,6 +909,15 @@ generated = true
 [[concepts.examples]]
 title = "Area of a parallelogram"
 body = """
+A parallelogram has sides 15 cm and 13 cm with an angle of 70° between them. What is its area, in cm²? Give your answer correct to 1 decimal place. (sin 70° = 0.9397)
+
+1. A parallelogram is two equal triangles, so its area is twice ½ab sin C.
+2. A diagonal cuts it into two equal triangles, so area = ab sin C.
+3. Area = 15 × 13 × 0.9397 = 183.2415 ≈ 183.2 cm².
+
+Answer: 183.2
+"""
+regular = """
 A parallelogram has sides 15 cm and 13 cm with an angle of 70° between them. What is its area, in cm²? Give your answer correct to 1 decimal place. (sin 70° = 0.9397)
 
 1. A diagonal cuts it into two equal triangles, so area = ab sin C.
@@ -633,6 +933,15 @@ title = "Area with the included angle"
 body = """
 Find the area of a triangle with sides 11 cm and 19 cm and an included angle of 40°, in cm². Give your answer correct to 1 decimal place. (sin 40° = 0.6428)
 
+1. We know two sides and the angle between them, so use area = ½ab sin C.
+2. Area = ½ab sin C.
+3. Area = ½ × 11 × 19 × 0.6428 = 67.1726 ≈ 67.2 cm².
+
+Answer: 67.2
+"""
+regular = """
+Find the area of a triangle with sides 11 cm and 19 cm and an included angle of 40°, in cm². Give your answer correct to 1 decimal place. (sin 40° = 0.6428)
+
 1. Area = ½ab sin C.
 2. Area = ½ × 11 × 19 × 0.6428 = 67.1726 ≈ 67.2 cm².
 
@@ -644,6 +953,16 @@ generated = true
 [[concepts.examples]]
 title = "Distance between towns"
 body = """
+Two straight roads leave a junction at 120° to each other. Town P is 5 km along one road and town Q is 13 km along the other. How far apart are the towns, in km? Give your answer correct to 1 decimal place. (cos 120° = -0.5)
+
+1. Draw the two paths from the start. We know two sides and the angle between them, so use the cosine rule.
+2. Cosine rule: PQ² = p² + q² - 2pq cos θ.
+3. PQ² = 25 + 169 - 2 × 5 × 13 × (-0.5) = 259.
+4. PQ = √259 ≈ 16.1 km.
+
+Answer: 16.1
+"""
+regular = """
 Two straight roads leave a junction at 120° to each other. Town P is 5 km along one road and town Q is 13 km along the other. How far apart are the towns, in km? Give your answer correct to 1 decimal place. (cos 120° = -0.5)
 
 1. Cosine rule: PQ² = p² + q² - 2pq cos θ.
@@ -660,6 +979,16 @@ title = "Distance between towns"
 body = """
 Two straight roads leave a junction at 60° to each other. Town P is 8 km along one road and town Q is 6 km along the other. How far apart are the towns, in km? Give your answer correct to 1 decimal place. (cos 60° = 0.5)
 
+1. Draw the two paths from the start. We know two sides and the angle between them, so use the cosine rule.
+2. Cosine rule: PQ² = p² + q² - 2pq cos θ.
+3. PQ² = 64 + 36 - 2 × 8 × 6 × 0.5 = 52.
+4. PQ = √52 ≈ 7.2 km.
+
+Answer: 7.2
+"""
+regular = """
+Two straight roads leave a junction at 60° to each other. Town P is 8 km along one road and town Q is 6 km along the other. How far apart are the towns, in km? Give your answer correct to 1 decimal place. (cos 60° = 0.5)
+
 1. Cosine rule: PQ² = p² + q² - 2pq cos θ.
 2. PQ² = 64 + 36 - 2 × 8 × 6 × 0.5 = 52.
 3. PQ = √52 ≈ 7.2 km.
@@ -674,6 +1003,15 @@ title = "Finding an angle from the area"
 body = """
 A triangle has area 15 cm², with sides 5 cm and 12 cm around an obtuse angle C. What is angle C, in degrees? (sin 30° = sin 150° = 0.5)
 
+1. Put the numbers into area = ½ab sin C, then solve for sin C.
+2. ½ × 5 × 12 × sin C = 15, so sin C = 15 ÷ 30 = 0.5.
+3. sin C = 0.5 gives C = 30° or 150°; C is obtuse, so C = 150°.
+
+Answer: 150
+"""
+regular = """
+A triangle has area 15 cm², with sides 5 cm and 12 cm around an obtuse angle C. What is angle C, in degrees? (sin 30° = sin 150° = 0.5)
+
 1. ½ × 5 × 12 × sin C = 15, so sin C = 15 ÷ 30 = 0.5.
 2. sin C = 0.5 gives C = 30° or 150°; C is obtuse, so C = 150°.
 
@@ -685,6 +1023,15 @@ generated = true
 [[concepts.examples]]
 title = "Finding an angle from the area"
 body = """
+A triangle has area 13 cm², with sides 13 cm and 4 cm around an acute angle C. What is angle C, in degrees? (sin 30° = sin 150° = 0.5)
+
+1. Put the numbers into area = ½ab sin C, then solve for sin C.
+2. ½ × 13 × 4 × sin C = 13, so sin C = 13 ÷ 26 = 0.5.
+3. sin C = 0.5 gives C = 30° or 150°; C is acute, so C = 30°.
+
+Answer: 30
+"""
+regular = """
 A triangle has area 13 cm², with sides 13 cm and 4 cm around an acute angle C. What is angle C, in degrees? (sin 30° = sin 150° = 0.5)
 
 1. ½ × 13 × 4 × sin C = 13, so sin C = 13 ÷ 26 = 0.5.
@@ -814,29 +1161,57 @@ description = "Solve problems where an object is viewed from two points, or two 
 prerequisites = ["jss3_trig_elevation_depression", "sss1_special_angles"]
 
 [[concepts.lessons]]
-title = "Two right-angled triangles sharing a side"
+title = "Angles of elevation and depression"
 body = """
-Many problems have two angles of elevation or depression. The two right-angled
-triangles share a side (usually the height), so:
+The words:
+- The angle of elevation is how far you look UP from the flat (horizontal) to see something.
+- The angle of depression is how far you look DOWN from the flat to see something.
 
-1. Draw the sketch with the ground horizontal and the height vertical.
-2. Write the height using each triangle, for example h = x tan 60° and
-   h = (x + 20) tan 30°.
-3. Set the expressions equal and solve for x, then find h.
+Fact: the angle of depression from the top of a tower to a car equals the angle of elevation from the car to the top. (They are alternate angles between two flat lines.)
 
-Remember:
-- The angle of depression from the top equals the angle of elevation from the
-  ground (alternate angles).
-- Add the observer's eye height if the angle is measured from the eye, not the
-  ground.
+If the angle is measured from someone's eye, not the ground, add their eye height at the end.
 
-Using exact values (tan 30° = 1/√3, tan 45° = 1, tan 60° = √3) often makes the
-algebra simpler.
+Exact values that make the working easier:
+    tan 30° = 1/√3     tan 45° = 1     tan 60° = √3
+"""
+regular = """
+The angle of depression from the top equals the angle of elevation from the ground (alternate angles). Add the observer's eye height if the angle is measured from the eye. Exact values help: tan 30° = 1/√3, tan 45° = 1, tan 60° = √3.
+"""
+
+[[concepts.lessons]]
+title = "Two triangles sharing the height"
+body = """
+Many problems give TWO angles, from two places. Then there are two right-angled triangles, and they share a side, usually the height h.
+
+Method:
+1. Sketch: ground flat, height straight up, both observers marked.
+2. Call the unknown distance x.
+3. Write h using each triangle. For example h = x tan 60° and h = (x + 20) tan 30°.
+4. Both equal h, so set them equal to each other and solve for x.
+5. Put x back in to find h.
+"""
+regular = """
+With two angles of elevation or depression, the two right-angled triangles share a side (usually the height):
+1. Sketch with the ground horizontal and the height vertical.
+2. Write the height from each triangle, e.g. h = x tan 60° and h = (x + 20) tan 30°.
+3. Set them equal, solve for x, then find h.
 """
 
 [[concepts.examples]]
 title = "Walking towards a tower"
 body = """
+From point A, the angle of elevation of the top of a tower is 30°. After walking 40 m towards it, to B, the angle is 60°. Find the height of the tower. (√3 = 1.732)
+
+1. Call the top of the tower T. Look at triangle ABT.
+2. The angle at B outside the triangle is 60°. An outside angle equals the two inside opposite angles added, so angle ATB = 60° - 30° = 30°.
+3. Angle A and angle T are both 30°, so triangle ABT is isosceles: BT = AB = 40 m.
+4. Now use the right-angled triangle at B: h = BT × sin 60° = 40 × √3/2 = 20√3.
+5. 20 × 1.732 = 34.64 m.
+6. Check: from A, the distance to the foot is 40 + 40 cos 60° = 60 m, and 60 × tan 30° = 60 ÷ 1.732 ≈ 34.64 m. ✓
+
+Answer: 34.64 m.
+"""
+regular = """
 From point A, the angle of elevation of the top of a tower is 30°. After
 walking 40 m towards it, to B, the angle is 60°. Find the height of the tower.
 (√3 = 1.732)
@@ -850,6 +1225,16 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Two cars from a tower top"
 body = """
+From the top of a 50 m tower, the angles of depression of two cars in line with its foot are 45° and 30°. How far apart are the cars? (√3 = 1.732)
+
+1. Angle of depression = angle of elevation from the car. In each right-angled triangle, tan (angle) = 50 ÷ distance, so distance = 50 ÷ tan (angle).
+2. Nearer car (bigger angle, 45°): 50 ÷ tan 45° = 50 ÷ 1 = 50 m.
+3. Farther car (30°): 50 ÷ tan 30° = 50 ÷ (1/√3) = 50√3 = 50 × 1.732 = 86.6 m.
+4. Distance apart: 86.6 - 50 = 36.6 m.
+
+Answer: 36.6 m.
+"""
+regular = """
 From the top of a 50 m tower, the angles of depression of two cars in line
 with its foot are 45° and 30°. How far apart are the cars? (√3 = 1.732)
 
@@ -862,6 +1247,15 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Height from one position"
 body = """
+From a point 29 m from the foot of a tree, the angle of elevation of its top is 25°. How tall is the tree, in m? Give your answer correct to 1 decimal place. (tan 25° = 0.4663)
+
+1. In the right-angled triangle, tan (angle) = height ÷ distance along the ground.
+2. tan θ = height ÷ distance, so height = distance × tan θ.
+3. Height = 29 × 0.4663 = 13.5227 ≈ 13.5 m.
+
+Answer: 13.5
+"""
+regular = """
 From a point 29 m from the foot of a tree, the angle of elevation of its top is 25°. How tall is the tree, in m? Give your answer correct to 1 decimal place. (tan 25° = 0.4663)
 
 1. tan θ = height ÷ distance, so height = distance × tan θ.
@@ -877,6 +1271,15 @@ title = "Elevation of 45°"
 body = """
 The angle of elevation of the top of a 43 m mast from a point on level ground is 45°. How far is the point from the foot of the mast, in m?
 
+1. In the right-angled triangle, tan (angle) = height ÷ distance along the ground.
+2. tan 45° = height ÷ distance = 1.
+3. So the distance equals the height: 43 m.
+
+Answer: 43
+"""
+regular = """
+The angle of elevation of the top of a 43 m mast from a point on level ground is 45°. How far is the point from the foot of the mast, in m?
+
 1. tan 45° = height ÷ distance = 1.
 2. So the distance equals the height: 43 m.
 
@@ -888,6 +1291,15 @@ generated = true
 [[concepts.examples]]
 title = "Allowing for eye level"
 body = """
+A boy's eyes are 1.2 m above level ground. He stands 44 m from a tower and sees its top at an angle of elevation of 28°. How tall is the tower, in m? Give your answer correct to 1 decimal place. (tan 28° = 0.5317)
+
+1. The angle is measured from eye level, so find the height above the eyes, then add the eye height.
+2. Above eye level: 44 × 0.5317 = 23.3948 m.
+3. Height = 23.3948 + 1.2 = 24.5948 ≈ 24.6 m.
+
+Answer: 24.6
+"""
+regular = """
 A boy's eyes are 1.2 m above level ground. He stands 44 m from a tower and sees its top at an angle of elevation of 28°. How tall is the tower, in m? Give your answer correct to 1 decimal place. (tan 28° = 0.5317)
 
 1. Above eye level: 44 × 0.5317 = 23.3948 m.
@@ -903,6 +1315,15 @@ title = "Allowing for eye level"
 body = """
 A boy's eyes are 1.7 m above level ground. He stands 25 m from a pole and sees its top at an angle of elevation of 42°. How tall is the pole, in m? Give your answer correct to 1 decimal place. (tan 42° = 0.9004)
 
+1. The angle is measured from eye level, so find the height above the eyes, then add the eye height.
+2. Above eye level: 25 × 0.9004 = 22.51 m.
+3. Height = 22.51 + 1.7 = 24.21 ≈ 24.2 m.
+
+Answer: 24.2
+"""
+regular = """
+A boy's eyes are 1.7 m above level ground. He stands 25 m from a pole and sees its top at an angle of elevation of 42°. How tall is the pole, in m? Give your answer correct to 1 decimal place. (tan 42° = 0.9004)
+
 1. Above eye level: 25 × 0.9004 = 22.51 m.
 2. Height = 22.51 + 1.7 = 24.21 ≈ 24.2 m.
 
@@ -914,6 +1335,16 @@ generated = true
 [[concepts.examples]]
 title = "Two positions on level ground"
 body = """
+From a point on level ground, the angle of elevation of the top of a pole is 30°. After walking 14 m towards it, the angle becomes 60°. What is the height of the pole, in m? Give your answer correct to 2 decimal places. Use √3 = 1.732.
+
+1. Two right-angled triangles share the same height. Write each ground distance using h, then use the gap between them.
+2. Let the height be h. From the far point the distance is h√3; from the near point it is h/√3.
+3. h√3 - h/√3 = 14, so 2h/√3 = 14 and h = 14√3/2.
+4. h = 14 × 1.732 ÷ 2 = 12.124 ≈ 12.12 m.
+
+Answer: 12.12
+"""
+regular = """
 From a point on level ground, the angle of elevation of the top of a pole is 30°. After walking 14 m towards it, the angle becomes 60°. What is the height of the pole, in m? Give your answer correct to 2 decimal places. Use √3 = 1.732.
 
 1. Let the height be h. From the far point the distance is h√3; from the near point it is h/√3.
@@ -930,6 +1361,16 @@ title = "Two positions on level ground"
 body = """
 From a point on level ground, the angle of elevation of the top of a pole is 30°. After walking 108 m towards it, the angle becomes 60°. What is the height of the pole, in m? Give your answer correct to 2 decimal places. Use √3 = 1.732.
 
+1. Two right-angled triangles share the same height. Write each ground distance using h, then use the gap between them.
+2. Let the height be h. From the far point the distance is h√3; from the near point it is h/√3.
+3. h√3 - h/√3 = 108, so 2h/√3 = 108 and h = 108√3/2.
+4. h = 108 × 1.732 ÷ 2 = 93.528 ≈ 93.53 m.
+
+Answer: 93.53
+"""
+regular = """
+From a point on level ground, the angle of elevation of the top of a pole is 30°. After walking 108 m towards it, the angle becomes 60°. What is the height of the pole, in m? Give your answer correct to 2 decimal places. Use √3 = 1.732.
+
 1. Let the height be h. From the far point the distance is h√3; from the near point it is h/√3.
 2. h√3 - h/√3 = 108, so 2h/√3 = 108 and h = 108√3/2.
 3. h = 108 × 1.732 ÷ 2 = 93.528 ≈ 93.53 m.
@@ -944,6 +1385,16 @@ title = "Depression from a height"
 body = """
 From the top of a 96 m cliff, the angles of depression of two boats are 60° and 30°. The boats are on the same side of the cliff, in line with its foot. How far apart are the boats, in m? Give your answer correct to 1 decimal place. Use √3 = 1.732.
 
+1. The angle of depression from the top equals the angle of elevation from the ground.
+2. Distance from the foot = height ÷ tan(angle of depression).
+3. Distances: 96/√3 = 96√3/3 m (at 60°) and 96√3 m (at 30°).
+4. With √3 = 1.732, the gap = 166.272 - 55.424 = 110.848 ≈ 110.8 m.
+
+Answer: 110.8
+"""
+regular = """
+From the top of a 96 m cliff, the angles of depression of two boats are 60° and 30°. The boats are on the same side of the cliff, in line with its foot. How far apart are the boats, in m? Give your answer correct to 1 decimal place. Use √3 = 1.732.
+
 1. Distance from the foot = height ÷ tan(angle of depression).
 2. Distances: 96/√3 = 96√3/3 m (at 60°) and 96√3 m (at 30°).
 3. With √3 = 1.732, the gap = 166.272 - 55.424 = 110.848 ≈ 110.8 m.
@@ -956,6 +1407,16 @@ generated = true
 [[concepts.examples]]
 title = "Depression from a height"
 body = """
+From the top of a 49 m cliff, the angles of depression of two boats are 60° and 45°. The boats are on opposite sides of the cliff, in line with its foot. How far apart are the boats, in m? Give your answer correct to 1 decimal place. Use √3 = 1.732.
+
+1. The angle of depression from the top equals the angle of elevation from the ground.
+2. Distance from the foot = height ÷ tan(angle of depression).
+3. Distances: 49/√3 = 49√3/3 m (at 60°) and 49 m (at 45°).
+4. With √3 = 1.732, the gap = 49 + 28.289… = 77.2893… ≈ 77.3 m.
+
+Answer: 77.3
+"""
+regular = """
 From the top of a 49 m cliff, the angles of depression of two boats are 60° and 45°. The boats are on opposite sides of the cliff, in line with its foot. How far apart are the boats, in m? Give your answer correct to 1 decimal place. Use √3 = 1.732.
 
 1. Distance from the foot = height ÷ tan(angle of depression).
@@ -1087,27 +1548,56 @@ description = "Use the 4, 8 and 16 points of the compass and change between comp
 prerequisites = ["jss2_bearings"]
 
 [[concepts.lessons]]
-title = "Two ways to give a direction"
+title = "Compass points"
 body = """
-The compass has 4 cardinal points: N, E, S, W. Halfway between them are NE,
-SE, SW and NW (8 points), and halfway again are NNE, ENE, ESE, SSE, SSW, WSW,
-WNW and NNW (16 points). Neighbouring points of the 16 are 22.5° apart.
+The compass has 4 main (cardinal) points: N (north), E (east), S (south), W (west).
+
+Halfway between them: NE, SE, SW, NW. That makes 8 points, 45° apart.
+Halfway again: NNE, ENE, ESE, SSE, SSW, WSW, WNW, NNW. That makes 16 points, 22.5° apart.
+
+Measured clockwise from north:
+    N = 000°   NE = 045°   E = 090°   SE = 135°
+    S = 180°   SW = 225°   W = 270°   NW = 315°
+    NNE = 022.5° (halfway between N and NE)
+"""
+regular = """
+The compass has 4 cardinal points (N, E, S, W), 8 points with NE, SE, SW, NW, and 16 points with NNE, ENE, ... (22.5° apart).
 
     NE = 045°   SE = 135°   SW = 225°   NW = 315°   NNE = 022.5°
+"""
 
-There are two ways to write a bearing:
-- Three-figure bearing: measured clockwise from north, from 000° to 360°.
-- Compass bearing: start at N or S, turn a stated angle towards E or W, for
-  example N40°E or S30°W. The angle is always less than or equal to 90°.
+[[concepts.lessons]]
+title = "Two ways to write a bearing"
+body = """
+1. Three-figure bearing: the angle measured clockwise from north, always written with 3 figures. 000° to 360°. East is 090°.
+2. Compass bearing: start facing N or S, then turn a stated angle towards E or W. For example N40°E or S30°W. The angle is never more than 90°.
 
-Converting:
-    N θ E = θ           S θ E = 180° - θ
-    S θ W = 180° + θ    N θ W = 360° - θ
+Converting compass bearings to three-figure bearings:
+    N θ E = θ
+    S θ E = 180° - θ
+    S θ W = 180° + θ
+    N θ W = 360° - θ
+
+Tip: draw a quick sketch of the compass to see which way you are turning.
+"""
+regular = """
+A three-figure bearing is measured clockwise from north (000° to 360°). A compass bearing starts at N or S and turns an angle of at most 90° towards E or W, e.g. N40°E, S30°W.
+
+    N θ E = θ    S θ E = 180° - θ    S θ W = 180° + θ    N θ W = 360° - θ
 """
 
 [[concepts.examples]]
 title = "Compass to three-figure"
 body = """
+Write S30°W as a three-figure bearing.
+
+1. Start facing south. South is 180° clockwise from north.
+2. Turn 30° towards west. From south, west is clockwise, so add: 180° + 30° = 210°.
+3. Check: 210° is between S (180°) and W (270°), which is the south-west quarter. ✓
+
+Answer: 210°.
+"""
+regular = """
 Write S30°W as a three-figure bearing.
 
 Start at south (180°) and turn 30° towards west (clockwise): 180° + 30° = 210°.
@@ -1119,6 +1609,16 @@ title = "Three-figure to compass"
 body = """
 Write 290° as a compass bearing.
 
+1. Find the quarter: 290° is between W (270°) and N (360°). So it is in the north-west quarter: N ... W.
+2. Measure from north: 360° - 290° = 70°.
+3. So it is 70° from north, towards west: N70°W.
+4. Check with the rule N θ W = 360° - θ: 360° - 70° = 290°. ✓
+
+Answer: N70°W.
+"""
+regular = """
+Write 290° as a compass bearing.
+
 290° is between west (270°) and north (360°). From north, it is 360° - 290° =
 70° towards west: N70°W.
 """
@@ -1127,6 +1627,15 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Compass points as bearings"
 body = """
+What is the three-figure bearing of SW?
+
+1. Bearings are measured clockwise from north. Each step round the 16 points is 22.5°.
+2. The 16 compass points are 22.5° apart, measured clockwise from N.
+3. SW is 10 × 22.5° = 225°.
+
+Answer: 225°
+"""
+regular = """
 What is the three-figure bearing of SW?
 
 1. The 16 compass points are 22.5° apart, measured clockwise from N.
@@ -1142,6 +1651,15 @@ title = "Compass points as bearings"
 body = """
 What is the three-figure bearing of SSW?
 
+1. Bearings are measured clockwise from north. Each step round the 16 points is 22.5°.
+2. The 16 compass points are 22.5° apart, measured clockwise from N.
+3. SSW is 9 × 22.5° = 202.5°.
+
+Answer: 202.5°
+"""
+regular = """
+What is the three-figure bearing of SSW?
+
 1. The 16 compass points are 22.5° apart, measured clockwise from N.
 2. SSW is 9 × 22.5° = 202.5°.
 
@@ -1153,6 +1671,15 @@ generated = true
 [[concepts.examples]]
 title = "Compass bearings to three-figure bearings"
 body = """
+Write S51°E as a three-figure bearing.
+
+1. A compass bearing starts at N or S and turns towards E or W. Change it to an angle measured clockwise from N.
+2. S51°E means start facing S and turn 51° towards E.
+3. Measured clockwise from N, that is 129°.
+
+Answer: 129°
+"""
+regular = """
 Write S51°E as a three-figure bearing.
 
 1. S51°E means start facing S and turn 51° towards E.
@@ -1168,6 +1695,15 @@ title = "Three-figure bearings to compass bearings"
 body = """
 Which compass bearing is the same as 141°?
 
+1. A compass bearing starts from N or S, whichever is nearer, and turns towards E or W.
+2. Find the quadrant, then measure the angle from N or S.
+3. 141° is S39°E.
+
+Answer: S39°E
+"""
+regular = """
+Which compass bearing is the same as 141°?
+
 1. Find the quadrant, then measure the angle from N or S.
 2. 141° is S39°E.
 
@@ -1179,6 +1715,15 @@ generated = true
 [[concepts.examples]]
 title = "Angles between directions"
 body = """
+What is the smaller angle between the directions NE and E, in degrees?
+
+1. Change both directions to three-figure bearings, then find the difference.
+2. NE is 045° and E is 090°.
+3. The difference is 45°; the smaller angle is 45°.
+
+Answer: 45
+"""
+regular = """
 What is the smaller angle between the directions NE and E, in degrees?
 
 1. NE is 045° and E is 090°.
@@ -1194,6 +1739,15 @@ title = "Angles between directions"
 body = """
 What is the smaller angle between the directions NNW and NW, in degrees?
 
+1. Change both directions to three-figure bearings, then find the difference.
+2. NNW is 337.5° and NW is 315°.
+3. The difference is 22.5°; the smaller angle is 22.5°.
+
+Answer: 22.5
+"""
+regular = """
+What is the smaller angle between the directions NNW and NW, in degrees?
+
 1. NNW is 337.5° and NW is 315°.
 2. The difference is 22.5°; the smaller angle is 22.5°.
 
@@ -1207,6 +1761,15 @@ title = "Back bearings"
 body = """
 The bearing of D from A is S44°W. What is the bearing of A from D, as a compass bearing?
 
+1. A back bearing is the way back: the opposite direction, 180° round.
+2. The back bearing points the opposite way: swap N with S and E with W, keeping the angle.
+3. So it is N44°E.
+
+Answer: N44°E
+"""
+regular = """
+The bearing of D from A is S44°W. What is the bearing of A from D, as a compass bearing?
+
 1. The back bearing points the opposite way: swap N with S and E with W, keeping the angle.
 2. So it is N44°E.
 
@@ -1218,6 +1781,15 @@ generated = true
 [[concepts.examples]]
 title = "Back bearings"
 body = """
+The bearing of B from Q is N46°W. What is the bearing of Q from B, as a compass bearing?
+
+1. A back bearing is the way back: the opposite direction, 180° round.
+2. The back bearing points the opposite way: swap N with S and E with W, keeping the angle.
+3. So it is S46°E.
+
+Answer: S46°E
+"""
+regular = """
 The bearing of B from Q is N46°W. What is the bearing of Q from B, as a compass bearing?
 
 1. The back bearing points the opposite way: swap N with S and E with W, keeping the angle.

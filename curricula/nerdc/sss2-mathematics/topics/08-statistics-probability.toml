@@ -14,27 +14,65 @@ description = "Find the mean of grouped data using class marks, directly and wit
 prerequisites = ["sss1_frequency_distributions", "jss2_averages_frequency_tables"]
 
 [[concepts.lessons]]
-title = "Use the class marks"
+title = "Mean of grouped data"
 body = """
-With grouped data we do not know the exact values, so we use each class mark
-(mid-point) x to stand for every value in its class.
+The words:
+- Grouped data is put into classes, like 1-5, 6-10, 11-15. We know how many values are in each class, but not the exact values.
+- The frequency f is how many values are in a class.
+- The class mark x is the middle of a class: (lowest + highest) ÷ 2. For 6-10 it is (6 + 10) ÷ 2 = 8.
+- Σ (sigma) means "add them all up".
 
-    mean = Σfx / Σf
-(multiply each class mark by its frequency, add, and divide by the total
-frequency).
+We pretend every value in a class equals its class mark. Then:
 
-Assumed mean method. Pick a class mark A near the middle. Find each deviation
-d = x - A. Then
-    mean = A + Σfd / Σf.
-The numbers are smaller, so there are fewer mistakes. The result is the same.
+    mean = Σfx ÷ Σf
 
-The mean of grouped data is an estimate, because the class marks are not the
-real values.
+Method:
+1. Find the class mark x of each class.
+2. Multiply each x by its frequency: fx.
+3. Add the fx column: Σfx. Add the f column: Σf.
+4. Divide: Σfx ÷ Σf.
+
+The answer is an estimate, because the class marks are not the real values.
+"""
+regular = """
+With grouped data use each class mark (mid-point) x to stand for every value in its class:
+
+    mean = Σfx / Σf.
+
+The result is an estimate, because the class marks are not the real values.
+"""
+
+[[concepts.lessons]]
+title = "The assumed mean shortcut"
+body = """
+The numbers in Σfx can get big. The assumed mean method keeps them small.
+
+1. Pick a class mark near the middle. Call it A (the assumed mean).
+2. For each class, find the deviation d = x - A. (How far the class mark is from A.)
+3. Multiply each d by its frequency: fd. Add them: Σfd.
+4. mean = A + Σfd ÷ Σf.
+
+You get the same answer as the direct method, with smaller numbers and fewer mistakes.
+"""
+regular = """
+Assumed mean method: pick a class mark A near the middle, find d = x - A, then mean = A + Σfd/Σf. The numbers are smaller and the result is the same.
 """
 
 [[concepts.examples]]
 title = "Direct method"
 body = """
+Classes 1-5, 6-10, 11-15, 16-20 have frequencies 2, 5, 8, 5. Find the mean.
+
+1. Class marks: (1 + 5) ÷ 2 = 3, then 8, 13, 18.
+2. fx for each class: 2 × 3 = 6, 5 × 8 = 40, 8 × 13 = 104, 5 × 18 = 90.
+3. Σfx = 6 + 40 + 104 + 90 = 240.
+4. Σf = 2 + 5 + 8 + 5 = 20.
+5. Mean = 240 ÷ 20 = 12.
+6. Check: 12 is in the 11-15 class, where most of the data is. That makes sense. ✓
+
+Answer: 12.
+"""
+regular = """
 Classes 1-5, 6-10, 11-15, 16-20 have frequencies 2, 5, 8, 5. Find the mean.
 
 1. Class marks: 3, 8, 13, 18.
@@ -46,6 +84,18 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Assumed mean"
 body = """
+Same data (classes 1-5, 6-10, 11-15, 16-20 with frequencies 2, 5, 8, 5). Use the assumed mean A = 13.
+
+1. Class marks: 3, 8, 13, 18.
+2. Deviations d = x - 13: -10, -5, 0, 5.
+3. fd: 2 × (-10) = -20, 5 × (-5) = -25, 8 × 0 = 0, 5 × 5 = 25.
+4. Σfd = -20 - 25 + 0 + 25 = -20. Σf = 20.
+5. Mean = 13 + (-20) ÷ 20 = 13 - 1 = 12.
+6. Check: the direct method gave 12 too. ✓
+
+Answer: 12.
+"""
+regular = """
 Same data with A = 13.
 
 1. d = -10, -5, 0, 5; fd = -20, -25, 0, 25. Σfd = -20.
@@ -56,6 +106,15 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Mean from the totals"
 body = """
+For a grouped distribution, Σfx = 1388 and Σf = 43. What is the mean? Give your answer correct to 1 decimal place.
+
+1. Σfx is the total of all the values, and Σf is how many values there are. The mean is the total shared equally.
+2. Mean = Σfx ÷ Σf.
+3. Mean = 1388 ÷ 43 = 32.2791… ≈ 32.3.
+
+Answer: 32.3
+"""
+regular = """
 For a grouped distribution, Σfx = 1388 and Σf = 43. What is the mean? Give your answer correct to 1 decimal place.
 
 1. Mean = Σfx ÷ Σf.
@@ -71,6 +130,15 @@ title = "Mean from the totals"
 body = """
 For a grouped distribution, Σfx = 667 and Σf = 23. What is the mean?
 
+1. Σfx is the total of all the values, and Σf is how many values there are. The mean is the total shared equally.
+2. Mean = Σfx ÷ Σf.
+3. Mean = 667 ÷ 23 = 29.
+
+Answer: 29
+"""
+regular = """
+For a grouped distribution, Σfx = 667 and Σf = 23. What is the mean?
+
 1. Mean = Σfx ÷ Σf.
 2. Mean = 667 ÷ 23 = 29.
 
@@ -82,6 +150,15 @@ generated = true
 [[concepts.examples]]
 title = "Mean from class marks"
 body = """
+Class marks 100, 120, 140 have frequencies 5, 5, 1. What is the mean? Give your answer correct to 1 decimal place.
+
+1. Use each class mark (the middle of the class) to stand for every value in that class.
+2. Σfx = 100 × 5 + 120 × 5 + 140 × 1 = 1240; Σf = 11.
+3. Mean = 1240 ÷ 11 = 112.7273… ≈ 112.7.
+
+Answer: 112.7
+"""
+regular = """
 Class marks 100, 120, 140 have frequencies 5, 5, 1. What is the mean? Give your answer correct to 1 decimal place.
 
 1. Σfx = 100 × 5 + 120 × 5 + 140 × 1 = 1240; Σf = 11.
@@ -97,6 +174,15 @@ title = "Mean from class marks"
 body = """
 Class marks 5, 10, 15 have frequencies 2, 12, 7. What is the mean? Give your answer correct to 1 decimal place.
 
+1. Use each class mark (the middle of the class) to stand for every value in that class.
+2. Σfx = 5 × 2 + 10 × 12 + 15 × 7 = 235; Σf = 21.
+3. Mean = 235 ÷ 21 = 11.1905… ≈ 11.2.
+
+Answer: 11.2
+"""
+regular = """
+Class marks 5, 10, 15 have frequencies 2, 12, 7. What is the mean? Give your answer correct to 1 decimal place.
+
 1. Σfx = 5 × 2 + 10 × 12 + 15 × 7 = 235; Σf = 21.
 2. Mean = 235 ÷ 21 = 11.1905… ≈ 11.2.
 
@@ -108,6 +194,15 @@ generated = true
 [[concepts.examples]]
 title = "Using an assumed mean"
 body = """
+Using an assumed mean A = 55, a grouped distribution has Σfd = -46 and Σf = 25, where d = x - A. What is the mean?
+
+1. The assumed mean A is a guess near the middle. Σfd ÷ Σf corrects the guess.
+2. Mean = A + Σfd ÷ Σf.
+3. Mean = 55 + (-46) ÷ 25 = 55 + (-1.84) = 53.16.
+
+Answer: 53.16
+"""
+regular = """
 Using an assumed mean A = 55, a grouped distribution has Σfd = -46 and Σf = 25, where d = x - A. What is the mean?
 
 1. Mean = A + Σfd ÷ Σf.
@@ -123,6 +218,15 @@ title = "Using an assumed mean"
 body = """
 Using an assumed mean A = 25, a grouped distribution has Σfd = -1 and Σf = 50, where d = x - A. What is the mean?
 
+1. The assumed mean A is a guess near the middle. Σfd ÷ Σf corrects the guess.
+2. Mean = A + Σfd ÷ Σf.
+3. Mean = 25 + (-1) ÷ 50 = 25 + (-0.02) = 24.98.
+
+Answer: 24.98
+"""
+regular = """
+Using an assumed mean A = 25, a grouped distribution has Σfd = -1 and Σf = 50, where d = x - A. What is the mean?
+
 1. Mean = A + Σfd ÷ Σf.
 2. Mean = 25 + (-1) ÷ 50 = 25 + (-0.02) = 24.98.
 
@@ -134,6 +238,16 @@ generated = true
 [[concepts.examples]]
 title = "Mean of grouped data"
 body = """
+Classes 20-29, 30-39, 40-49, 50-59, 60-69 have frequencies 14, 8, 2, 4, 14. What is the mean? Give your answer correct to 1 decimal place.
+
+1. The class mark is the middle of the class. Multiply each one by its frequency, add, and divide by the total frequency.
+2. Class marks: 24.5, 34.5, 44.5, 54.5, 64.5.
+3. Σfx = 1829 and Σf = 42.
+4. Mean = 1829 ÷ 42 = 43.5476… ≈ 43.5.
+
+Answer: 43.5
+"""
+regular = """
 Classes 20-29, 30-39, 40-49, 50-59, 60-69 have frequencies 14, 8, 2, 4, 14. What is the mean? Give your answer correct to 1 decimal place.
 
 1. Class marks: 24.5, 34.5, 44.5, 54.5, 64.5.
@@ -148,6 +262,16 @@ generated = true
 [[concepts.examples]]
 title = "Mean of grouped data"
 body = """
+Classes 0-4, 5-9, 10-14, 15-19, 20-24 have frequencies 14, 13, 15, 3, 11. What is the mean? Give your answer correct to 1 decimal place.
+
+1. The class mark is the middle of the class. Multiply each one by its frequency, add, and divide by the total frequency.
+2. Class marks: 2, 7, 12, 17, 22.
+3. Σfx = 592 and Σf = 56.
+4. Mean = 592 ÷ 56 = 10.5714… ≈ 10.6.
+
+Answer: 10.6
+"""
+regular = """
 Classes 0-4, 5-9, 10-14, 15-19, 20-24 have frequencies 14, 13, 15, 3, 11. What is the mean? Give your answer correct to 1 decimal place.
 
 1. Class marks: 2, 7, 12, 17, 22.
@@ -280,26 +404,72 @@ description = "Find the median and mode of grouped data by formula."
 prerequisites = ["sss2_grouped_mean"]
 
 [[concepts.lessons]]
-title = "Locate the class, then interpolate"
+title = "Median of grouped data"
 body = """
-Median. With total frequency N, the median is the (N/2)th value.
-1. Add up frequencies to find the class containing the (N/2)th value (the
-   median class).
-2. Use
-       median = L + ((N/2 - F)/f) × c
-   where L = lower class boundary of the median class, F = total frequency of
-   the classes before it, f = frequency of the median class, c = class width.
+The median is the middle value. With total frequency N, it is the (N/2)th value.
 
-Mode. The modal class has the highest frequency. Then
-       mode = L + (d₁/(d₁ + d₂)) × c
-where L = lower class boundary of the modal class, d₁ = modal frequency minus
-the frequency of the class before, d₂ = modal frequency minus the frequency of
-the class after, c = class width.
+The words:
+- The median class is the class that holds the (N/2)th value.
+- A class boundary is halfway between two classes. Between 10-19 and 20-29, the boundary is 19.5.
+- The class width c is upper boundary minus lower boundary. For 20-29 it is 29.5 - 19.5 = 10.
+
+Method:
+1. Find N/2.
+2. Keep a running total of the frequencies. The class where the total first reaches N/2 is the median class.
+3. Use
+       median = L + ((N/2 - F) ÷ f) × c
+   L = lower class boundary of the median class
+   F = total frequency of all the classes BEFORE it
+   f = frequency of the median class
+   c = class width
+"""
+regular = """
+The median is the (N/2)th value. Find the median class with running totals, then
+
+    median = L + ((N/2 - F)/f) × c
+
+where L = lower class boundary of the median class, F = total frequency before it, f = its frequency, c = class width.
+"""
+
+[[concepts.lessons]]
+title = "Mode of grouped data"
+body = """
+The modal class is the class with the highest frequency.
+
+To estimate the mode inside it:
+
+    mode = L + (d₁ ÷ (d₁ + d₂)) × c
+
+L = lower class boundary of the modal class
+d₁ = modal frequency minus the frequency of the class BEFORE
+d₂ = modal frequency minus the frequency of the class AFTER
+c = class width
+
+Idea: the mode leans towards the neighbouring class that is bigger.
+"""
+regular = """
+The modal class has the highest frequency. Then
+
+    mode = L + (d₁/(d₁ + d₂)) × c
+
+where L = lower class boundary of the modal class, d₁ = modal frequency minus the one before, d₂ = modal frequency minus the one after, c = class width.
 """
 
 [[concepts.examples]]
 title = "Median by formula"
 body = """
+Classes 10-19, 20-29, 30-39, 40-49 have frequencies 4, 8, 6, 2. Find the median.
+
+1. N = 4 + 8 + 6 + 2 = 20, so N/2 = 10.
+2. Running totals: 4, then 4 + 8 = 12. The total first reaches 10 in the 20-29 class. That is the median class.
+3. L = 19.5 (the boundary between 10-19 and 20-29).
+4. F = 4 (the class before it). f = 8. c = 29.5 - 19.5 = 10.
+5. Median = 19.5 + ((10 - 4) ÷ 8) × 10 = 19.5 + 0.75 × 10 = 19.5 + 7.5 = 27.
+6. Check: 27 is inside the 20-29 class. ✓
+
+Answer: 27.
+"""
+regular = """
 Classes 10-19, 20-29, 30-39, 40-49 have frequencies 4, 8, 6, 2. Find the
 median.
 
@@ -312,6 +482,17 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Mode by formula"
 body = """
+Same data (10-19, 20-29, 30-39, 40-49 with frequencies 4, 8, 6, 2). Find the mode.
+
+1. The highest frequency is 8, so the modal class is 20-29. L = 19.5, c = 10.
+2. d₁ = 8 - 4 = 4 (the class before has 4).
+3. d₂ = 8 - 6 = 2 (the class after has 6).
+4. Mode = 19.5 + (4 ÷ (4 + 2)) × 10 = 19.5 + (4/6) × 10 = 19.5 + 6.67 = 26.17.
+5. Check: the class after (6) is bigger than the class before (4), so the mode should lean to the upper half of 20-29. 26.17 > 24.5. ✓
+
+Answer: 26.17 (2 d.p.).
+"""
+regular = """
 Same data. Find the mode.
 
 1. Modal class 20-29. L = 19.5, d₁ = 8 - 4 = 4, d₂ = 8 - 6 = 2, c = 10.
@@ -322,6 +503,15 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "The median class"
 body = """
+Classes 30-39, 40-49, 50-59, 60-69, 70-79, 80-89 have frequencies 11, 11, 2, 6, 8, 8. Which class contains the median?
+
+1. The median is the middle value. Keep a running total of the frequencies until you pass the middle.
+2. N = 46, so the median is about the 23rd value.
+3. Cumulative frequencies: 11, 22, 24, 30, 38, 46. The 23rd value is in 50-59.
+
+Answer: 50-59
+"""
+regular = """
 Classes 30-39, 40-49, 50-59, 60-69, 70-79, 80-89 have frequencies 11, 11, 2, 6, 8, 8. Which class contains the median?
 
 1. N = 46, so the median is about the 23rd value.
@@ -337,6 +527,15 @@ title = "The median class"
 body = """
 Classes 0-19, 20-39, 40-59, 60-79, 80-99 have frequencies 7, 6, 3, 17, 11. Which class contains the median?
 
+1. The median is the middle value. Keep a running total of the frequencies until you pass the middle.
+2. N = 44, so the median is about the 22nd value.
+3. Cumulative frequencies: 7, 13, 16, 33, 44. The 22nd value is in 60-79.
+
+Answer: 60-79
+"""
+regular = """
+Classes 0-19, 20-39, 40-59, 60-79, 80-99 have frequencies 7, 6, 3, 17, 11. Which class contains the median?
+
 1. N = 44, so the median is about the 22nd value.
 2. Cumulative frequencies: 7, 13, 16, 33, 44. The 22nd value is in 60-79.
 
@@ -348,6 +547,15 @@ generated = true
 [[concepts.examples]]
 title = "The modal class"
 body = """
+Classes 30-39, 40-49, 50-59, 60-69, 70-79 have frequencies 9, 6, 3, 4, 17. Which is the modal class?
+
+1. The modal class is the class with the most values in it.
+2. The modal class has the highest frequency.
+3. The highest frequency is 17, for 70-79.
+
+Answer: 70-79
+"""
+regular = """
 Classes 30-39, 40-49, 50-59, 60-69, 70-79 have frequencies 9, 6, 3, 4, 17. Which is the modal class?
 
 1. The modal class has the highest frequency.
@@ -363,6 +571,15 @@ title = "The modal class"
 body = """
 Classes 0-9, 10-19, 20-29, 30-39, 40-49 have frequencies 20, 2, 5, 16, 8. Which is the modal class?
 
+1. The modal class is the class with the most values in it.
+2. The modal class has the highest frequency.
+3. The highest frequency is 20, for 0-9.
+
+Answer: 0-9
+"""
+regular = """
+Classes 0-9, 10-19, 20-29, 30-39, 40-49 have frequencies 20, 2, 5, 16, 8. Which is the modal class?
+
 1. The modal class has the highest frequency.
 2. The highest frequency is 20, for 0-9.
 
@@ -374,6 +591,16 @@ generated = true
 [[concepts.examples]]
 title = "Mode by formula"
 body = """
+The modal class is 80-89 with frequency 27. The classes before and after it have frequencies 6 and 18. Find the mode.
+
+1. L is the lower class boundary of the modal class. d₁ and d₂ compare its frequency with the classes either side.
+2. Mode = L + (d₁ ÷ (d₁ + d₂)) × c, with L = 79.5, c = 10.
+3. d₁ = 27 - 6 = 21, d₂ = 27 - 18 = 9.
+4. Mode = 79.5 + (21 ÷ 30) × 10 = 86.5.
+
+Answer: 86.5
+"""
+regular = """
 The modal class is 80-89 with frequency 27. The classes before and after it have frequencies 6 and 18. Find the mode.
 
 1. Mode = L + (d₁ ÷ (d₁ + d₂)) × c, with L = 79.5, c = 10.
@@ -390,6 +617,16 @@ title = "Mode by formula"
 body = """
 The modal class is 10-19 with frequency 28. The classes before and after it have frequencies 27 and 24. Find the mode.
 
+1. L is the lower class boundary of the modal class. d₁ and d₂ compare its frequency with the classes either side.
+2. Mode = L + (d₁ ÷ (d₁ + d₂)) × c, with L = 9.5, c = 10.
+3. d₁ = 28 - 27 = 1, d₂ = 28 - 24 = 4.
+4. Mode = 9.5 + (1 ÷ 5) × 10 = 11.5.
+
+Answer: 11.5
+"""
+regular = """
+The modal class is 10-19 with frequency 28. The classes before and after it have frequencies 27 and 24. Find the mode.
+
 1. Mode = L + (d₁ ÷ (d₁ + d₂)) × c, with L = 9.5, c = 10.
 2. d₁ = 28 - 27 = 1, d₂ = 28 - 24 = 4.
 3. Mode = 9.5 + (1 ÷ 5) × 10 = 11.5.
@@ -404,6 +641,15 @@ title = "Median by formula"
 body = """
 For grouped data, N = 108, the median class is 180-199, the frequencies before it total 50, and the median class has frequency 13. Find the median. Give your answer correct to 2 decimal places.
 
+1. L is the lower class boundary of the median class, F is the total before it, f is its frequency and c is the class width.
+2. Median = L + ((N/2 - F) ÷ f) × c, with L = 179.5, c = 20.
+3. Median = 179.5 + ((54 - 50) ÷ 13) × 20 = 185.65385… ≈ 185.65.
+
+Answer: 185.65
+"""
+regular = """
+For grouped data, N = 108, the median class is 180-199, the frequencies before it total 50, and the median class has frequency 13. Find the median. Give your answer correct to 2 decimal places.
+
 1. Median = L + ((N/2 - F) ÷ f) × c, with L = 179.5, c = 20.
 2. Median = 179.5 + ((54 - 50) ÷ 13) × 20 = 185.65385… ≈ 185.65.
 
@@ -415,6 +661,15 @@ generated = true
 [[concepts.examples]]
 title = "Median by formula"
 body = """
+For grouped data, N = 84, the median class is 140-159, the frequencies before it total 39, and the median class has frequency 5. Find the median.
+
+1. L is the lower class boundary of the median class, F is the total before it, f is its frequency and c is the class width.
+2. Median = L + ((N/2 - F) ÷ f) × c, with L = 139.5, c = 20.
+3. Median = 139.5 + ((42 - 39) ÷ 5) × 20 = 151.5.
+
+Answer: 151.5
+"""
+regular = """
 For grouped data, N = 84, the median class is 140-159, the frequencies before it total 39, and the median class has frequency 5. Find the median.
 
 1. Median = L + ((N/2 - F) ÷ f) × c, with L = 139.5, c = 20.
@@ -553,29 +808,63 @@ prerequisites = ["sss1_frequency_distributions"]
 [[concepts.lessons]]
 title = "Running totals"
 body = """
-The cumulative frequency of a class is the total frequency up to and including
-that class: a running total.
+The cumulative frequency of a class is the total frequency up to and including that class. It is a running total.
+
+Method: start with the first frequency, then keep adding the next one.
+
+    Score     1-10  11-20  21-30  31-40
+    f           3      7     10      5
+    cum. f      3     10     20     25
+
+(3, then 3 + 7 = 10, then 10 + 10 = 20, then 20 + 5 = 25.)
+
+Check: the last cumulative frequency always equals the total frequency.
+
+Reading the table: "How many scored 20 or less?" Look at the cumulative frequency for the class ending at 20: 10.
+"""
+regular = """
+Cumulative frequency is a running total of the frequencies:
 
     Score     1-10  11-20  21-30  31-40
     f           3      7     10      5
     cum. f      3     10     20     25
 
 The last cumulative frequency equals the total frequency.
+"""
 
-An ogive (cumulative frequency curve) is drawn by plotting each cumulative
-frequency against the upper class boundary (10.5, 20.5, 30.5, 40.5), starting
-from the lower boundary of the first class at 0, and joining the points with a
-smooth curve. It is S-shaped.
+[[concepts.lessons]]
+title = "Drawing and reading an ogive"
+body = """
+An ogive (say "oh-jive") is a cumulative frequency curve.
 
-Reading an ogive:
-- median: go across from N/2 on the vertical axis and down to the horizontal
-  axis,
-- the number of values below a given value: go up from that value and across.
+Drawing it:
+1. Find the upper class boundary of each class: 10.5, 20.5, 30.5, 40.5.
+2. Start at the lower boundary of the first class (0.5) with cumulative frequency 0.
+3. Plot each cumulative frequency above its upper class boundary.
+4. Join the points with a smooth curve. It looks like a stretched S.
+
+Reading it:
+- Median: find N/2 on the cumulative frequency (up) axis. Go across to the curve, then down. Read the value.
+- How many are below a value: find the value on the bottom axis. Go up to the curve, then across. Read the number.
+"""
+regular = """
+An ogive plots each cumulative frequency against the upper class boundary (10.5, 20.5, ...), starting at 0 at the lower boundary of the first class, joined with a smooth S-shaped curve.
+
+Median: read across from N/2 and down. Number below a value: read up from it and across.
 """
 
 [[concepts.examples]]
 title = "Reading a table"
 body = """
+Using the table (scores 1-10, 11-20, 21-30, 31-40 with frequencies 3, 7, 10, 5), how many pupils scored 20 or less?
+
+1. "20 or less" means the classes 1-10 and 11-20.
+2. The cumulative frequency is the running total, so read it at the 11-20 class.
+3. 3 + 7 = 10.
+
+Answer: 10 pupils.
+"""
+regular = """
 Using the table above, how many pupils scored 20 or less?
 
 The cumulative frequency up to the 11-20 class is 10.
@@ -587,6 +876,16 @@ title = "Median from an ogive"
 body = """
 An ogive is drawn for 80 pupils. Where do you read the median?
 
+1. The median is the middle pupil: N/2 = 80 ÷ 2 = 40th pupil.
+2. Find 40 on the cumulative frequency (up) axis.
+3. Go straight across to the curve.
+4. Go straight down to the score axis. That score is the median.
+
+Answer: go across from 40 to the curve, then down to read the score.
+"""
+regular = """
+An ogive is drawn for 80 pupils. Where do you read the median?
+
 N/2 = 40. Go across from 40 on the cumulative frequency axis to the curve, then
 down to read the score.
 """
@@ -595,6 +894,15 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Running totals"
 body = """
+Frequencies are 19, 17, 6, 9. What is the cumulative frequency of class number 3?
+
+1. Start with the first frequency, then keep adding the next one.
+2. Cumulative frequency is the running total.
+3. 19 + 17 + 6 = 42.
+
+Answer: 42
+"""
+regular = """
 Frequencies are 19, 17, 6, 9. What is the cumulative frequency of class number 3?
 
 1. Cumulative frequency is the running total.
@@ -610,6 +918,15 @@ title = "Running totals"
 body = """
 Frequencies are 17, 14, 8, 15, 11. What is the cumulative frequency of class number 5?
 
+1. Start with the first frequency, then keep adding the next one.
+2. Cumulative frequency is the running total.
+3. 17 + 14 + 8 + 15 + 11 = 65.
+
+Answer: 65
+"""
+regular = """
+Frequencies are 17, 14, 8, 15, 11. What is the cumulative frequency of class number 5?
+
 1. Cumulative frequency is the running total.
 2. 17 + 14 + 8 + 15 + 11 = 65.
 
@@ -621,6 +938,15 @@ generated = true
 [[concepts.examples]]
 title = "Frequencies from cumulative frequencies"
 body = """
+Cumulative frequencies are 2, 8, 31, 42, 61, 81 for classes 25-29, 30-34, 35-39, 40-44, 45-49, 50-54. How many values are in the class 30-34?
+
+1. Cumulative frequency is a running total, so taking away the one before gives back each frequency.
+2. Each frequency is a cumulative frequency minus the one before it.
+3. 8 - 2 = 6.
+
+Answer: 6
+"""
+regular = """
 Cumulative frequencies are 2, 8, 31, 42, 61, 81 for classes 25-29, 30-34, 35-39, 40-44, 45-49, 50-54. How many values are in the class 30-34?
 
 1. Each frequency is a cumulative frequency minus the one before it.
@@ -636,6 +962,15 @@ title = "Frequencies from cumulative frequencies"
 body = """
 Cumulative frequencies are 23, 25, 27, 39 for classes 30-39, 40-49, 50-59, 60-69. How many values are in the class 40-49?
 
+1. Cumulative frequency is a running total, so taking away the one before gives back each frequency.
+2. Each frequency is a cumulative frequency minus the one before it.
+3. 25 - 23 = 2.
+
+Answer: 2
+"""
+regular = """
+Cumulative frequencies are 23, 25, 27, 39 for classes 30-39, 40-49, 50-59, 60-69. How many values are in the class 40-49?
+
 1. Each frequency is a cumulative frequency minus the one before it.
 2. 25 - 23 = 2.
 
@@ -647,6 +982,15 @@ generated = true
 [[concepts.examples]]
 title = "Reading a cumulative frequency"
 body = """
+Cumulative frequencies are 14, 37, 46, 68, 89 for classes 12-15, 16-19, 20-23, 24-27, 28-31. How many values are less than 19.5?
+
+1. The cumulative frequency up to a class tells you how many values are below its upper boundary.
+2. 19.5 is the upper class boundary of 16-19.
+3. The cumulative frequency there is 37.
+
+Answer: 37
+"""
+regular = """
 Cumulative frequencies are 14, 37, 46, 68, 89 for classes 12-15, 16-19, 20-23, 24-27, 28-31. How many values are less than 19.5?
 
 1. 19.5 is the upper class boundary of 16-19.
@@ -662,6 +1006,15 @@ title = "Reading a cumulative frequency"
 body = """
 Cumulative frequencies are 9, 29, 41, 58, 61 for classes 60-79, 80-99, 100-119, 120-139, 140-159. How many values are less than 139.5?
 
+1. The cumulative frequency up to a class tells you how many values are below its upper boundary.
+2. 139.5 is the upper class boundary of 120-139.
+3. The cumulative frequency there is 58.
+
+Answer: 58
+"""
+regular = """
+Cumulative frequencies are 9, 29, 41, 58, 61 for classes 60-79, 80-99, 100-119, 120-139, 140-159. How many values are less than 139.5?
+
 1. 139.5 is the upper class boundary of 120-139.
 2. The cumulative frequency there is 58.
 
@@ -675,6 +1028,15 @@ title = "Values above a boundary"
 body = """
 Cumulative frequencies are 4, 17, 37, 40 for classes 60-79, 80-99, 100-119, 120-139. How many values are greater than 99.5?
 
+1. Values above = total - values below.
+2. Values below 99.5: the cumulative frequency of 80-99, which is 17.
+3. Values above: 40 - 17 = 23.
+
+Answer: 23
+"""
+regular = """
+Cumulative frequencies are 4, 17, 37, 40 for classes 60-79, 80-99, 100-119, 120-139. How many values are greater than 99.5?
+
 1. Values below 99.5: the cumulative frequency of 80-99, which is 17.
 2. Values above: 40 - 17 = 23.
 
@@ -686,6 +1048,15 @@ generated = true
 [[concepts.examples]]
 title = "Values above a boundary"
 body = """
+Cumulative frequencies are 25, 40, 62, 85, 91 for classes 50-59, 60-69, 70-79, 80-89, 90-99. How many values are greater than 69.5?
+
+1. Values above = total - values below.
+2. Values below 69.5: the cumulative frequency of 60-69, which is 40.
+3. Values above: 91 - 40 = 51.
+
+Answer: 51
+"""
+regular = """
 Cumulative frequencies are 25, 40, 62, 85, 91 for classes 50-59, 60-69, 70-79, 80-89, 90-99. How many values are greater than 69.5?
 
 1. Values below 69.5: the cumulative frequency of 60-69, which is 40.
@@ -818,28 +1189,59 @@ prerequisites = ["sss2_cumulative_frequency"]
 [[concepts.lessons]]
 title = "Cutting the data into equal parts"
 body = """
-Quartiles cut ordered data into four equal parts:
+First put the data in order, smallest to largest.
+
+Quartiles cut it into 4 equal parts:
 - lower quartile Q₁: a quarter of the way through,
 - median Q₂: halfway,
 - upper quartile Q₃: three quarters of the way through.
 
-Deciles cut it into ten parts and percentiles into a hundred. The 80th
-percentile is the value below which 80% of the data lie.
+Deciles cut it into 10 equal parts. Percentiles cut it into 100. The 80th percentile is the value that 80% of the data are below.
 
 From an ogive with total N, read across from:
-    Q₁ at N/4,  Q₃ at 3N/4,  kth percentile at (k/100) × N.
+    Q₁ at N/4    Q₃ at 3N/4    kth percentile at (k ÷ 100) × N
 
-For a small list of n ordered values, use positions (n + 1)/4 for Q₁ and
-3(n + 1)/4 for Q₃.
+For a short list of n values in order:
+    Q₁ is the ((n + 1) ÷ 4)th value
+    Q₃ is the (3(n + 1) ÷ 4)th value
+"""
+regular = """
+Quartiles cut ordered data into four equal parts (Q₁, median Q₂, Q₃); deciles into ten; percentiles into a hundred.
 
-Interquartile range = Q₃ - Q₁ (the spread of the middle half).
-Semi-interquartile range = (Q₃ - Q₁)/2.
-These are not affected by a few extreme values, unlike the range.
+From an ogive with total N, read across from N/4 (Q₁), 3N/4 (Q₃) and (k/100) × N (kth percentile). For a small list of n values use positions (n + 1)/4 and 3(n + 1)/4.
+"""
+
+[[concepts.lessons]]
+title = "Interquartile range"
+body = """
+The interquartile range (IQR) is the spread of the middle half of the data:
+
+    IQR = Q₃ - Q₁
+
+The semi-interquartile range is half of it:
+
+    semi-IQR = (Q₃ - Q₁) ÷ 2
+
+Why use it? The range (biggest - smallest) can be spoiled by one very big or very small value. The IQR ignores the top quarter and bottom quarter, so a few extreme values do not change it.
+"""
+regular = """
+Interquartile range = Q₃ - Q₁ (the spread of the middle half); semi-interquartile range = (Q₃ - Q₁)/2. Unlike the range, these are not affected by a few extreme values.
 """
 
 [[concepts.examples]]
 title = "A small list"
 body = """
+Find the interquartile range of 2, 4, 5, 7, 8, 10, 12.
+
+1. The list is already in order. n = 7.
+2. Q₁ is the ((7 + 1) ÷ 4)th = 2nd value: 4.
+3. Q₃ is the (3 × 8 ÷ 4)th = 6th value: 10.
+4. IQR = Q₃ - Q₁ = 10 - 4 = 6.
+5. Check: the median is the 4th value, 7, which is between Q₁ and Q₃. ✓
+
+Answer: 6.
+"""
+regular = """
 Find the interquartile range of 2, 4, 5, 7, 8, 10, 12.
 
 1. n = 7, so Q₁ is the 2nd value (4) and Q₃ is the 6th value (10).
@@ -850,6 +1252,15 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "From an ogive"
 body = """
+For 200 pupils, the ogive gives Q₁ = 32 and Q₃ = 58. Find the IQR and the semi-IQR. Where do you read the 80th percentile?
+
+1. IQR = Q₃ - Q₁ = 58 - 32 = 26.
+2. Semi-IQR = 26 ÷ 2 = 13.
+3. 80th percentile: (80 ÷ 100) × 200 = 160. Go across from 160 on the cumulative frequency axis to the curve, then down.
+
+Answer: IQR = 26, semi-IQR = 13; read the 80th percentile across from 160.
+"""
+regular = """
 For 200 pupils, the ogive gives Q₁ = 32 and Q₃ = 58. Find the IQR and the
 semi-IQR. Which pupil's mark is the 80th percentile?
 
@@ -861,6 +1272,15 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Reading an ogive"
 body = """
+An ogive is drawn for 220 values. At what cumulative frequency do you read the lower quartile?
+
+1. Find the right fraction of the total frequency, go across to the curve, then down to read the value.
+2. The lower quartile is 1/4 of the way through the data.
+3. 1/4 × 220 = 55.
+
+Answer: 55
+"""
+regular = """
 An ogive is drawn for 220 values. At what cumulative frequency do you read the lower quartile?
 
 1. The lower quartile is 1/4 of the way through the data.
@@ -876,6 +1296,15 @@ title = "Reading an ogive"
 body = """
 An ogive is drawn for 200 values. At what cumulative frequency do you read the 70th percentile?
 
+1. Find the right fraction of the total frequency, go across to the curve, then down to read the value.
+2. The 70th percentile is 7/10 of the way through the data.
+3. 7/10 × 200 = 140.
+
+Answer: 140
+"""
+regular = """
+An ogive is drawn for 200 values. At what cumulative frequency do you read the 70th percentile?
+
 1. The 70th percentile is 7/10 of the way through the data.
 2. 7/10 × 200 = 140.
 
@@ -887,6 +1316,15 @@ generated = true
 [[concepts.examples]]
 title = "Interquartile range"
 body = """
+From an ogive, Q₁ = 38 and Q₃ = 53. What is the interquartile range?
+
+1. The interquartile range is the spread of the middle half of the data.
+2. Interquartile range = Q₃ - Q₁.
+3. 53 - 38 = 15.
+
+Answer: 15
+"""
+regular = """
 From an ogive, Q₁ = 38 and Q₃ = 53. What is the interquartile range?
 
 1. Interquartile range = Q₃ - Q₁.
@@ -902,6 +1340,15 @@ title = "Semi-interquartile range"
 body = """
 From an ogive, Q₁ = 28 and Q₃ = 48. What is the semi-interquartile range?
 
+1. The semi-interquartile range is half of the interquartile range.
+2. Semi-interquartile range = (Q₃ - Q₁) ÷ 2.
+3. (48 - 28) ÷ 2 = 10.
+
+Answer: 10
+"""
+regular = """
+From an ogive, Q₁ = 28 and Q₃ = 48. What is the semi-interquartile range?
+
 1. Semi-interquartile range = (Q₃ - Q₁) ÷ 2.
 2. (48 - 28) ÷ 2 = 10.
 
@@ -913,6 +1360,16 @@ generated = true
 [[concepts.examples]]
 title = "Quartiles of a list"
 body = """
+Find the interquartile range of 15, 37, 7, 24, 19, 28, 36, 5, 56, 33, 45.
+
+1. Put the data in order first. Q₁ is a quarter of the way through and Q₃ is three quarters of the way through.
+2. In order: 5, 7, 15, 19, 24, 28, 33, 36, 37, 45, 56.
+3. With n = 11, Q₁ is the 3rd value (15) and Q₃ is the 9th value (37).
+4. IQR = 37 - 15 = 22.
+
+Answer: 22
+"""
+regular = """
 Find the interquartile range of 15, 37, 7, 24, 19, 28, 36, 5, 56, 33, 45.
 
 1. In order: 5, 7, 15, 19, 24, 28, 33, 36, 37, 45, 56.
@@ -929,6 +1386,16 @@ title = "Quartiles of a list"
 body = """
 Find the lower quartile of 12, 23, 55, 59, 6, 31, 33, 7, 13, 5, 37.
 
+1. Put the data in order first. Q₁ is a quarter of the way through and Q₃ is three quarters of the way through.
+2. In order: 5, 6, 7, 12, 13, 23, 31, 33, 37, 55, 59.
+3. With n = 11, Q₁ is the 3rd value (7) and Q₃ is the 9th value (37).
+4. The lower quartile is 7.
+
+Answer: 7
+"""
+regular = """
+Find the lower quartile of 12, 23, 55, 59, 6, 31, 33, 7, 13, 5, 37.
+
 1. In order: 5, 6, 7, 12, 13, 23, 31, 33, 37, 55, 59.
 2. With n = 11, Q₁ is the 3rd value (7) and Q₃ is the 9th value (37).
 3. The lower quartile is 7.
@@ -943,6 +1410,15 @@ title = "Quartiles of grouped data"
 body = """
 Classes 20-29, 30-39, 40-49, 50-59, 60-69 have frequencies 22, 21, 9, 16, 20. Use the formula to find Q₁.
 
+1. Use the same formula as the median, with the quartile's position instead of N/2.
+2. N = 88, so Q₁ is the 22nd value, in class 20-29 (F = 0 before it, f = 22).
+3. Q₁ = L + ((position - F) ÷ f) × c = 19.5 + ((22 - 0) ÷ 22) × 10 = 29.5.
+
+Answer: 29.5
+"""
+regular = """
+Classes 20-29, 30-39, 40-49, 50-59, 60-69 have frequencies 22, 21, 9, 16, 20. Use the formula to find Q₁.
+
 1. N = 88, so Q₁ is the 22nd value, in class 20-29 (F = 0 before it, f = 22).
 2. Q₁ = L + ((position - F) ÷ f) × c = 19.5 + ((22 - 0) ÷ 22) × 10 = 29.5.
 
@@ -954,6 +1430,15 @@ generated = true
 [[concepts.examples]]
 title = "Quartiles of grouped data"
 body = """
+Classes 80-99, 100-119, 120-139, 140-159, 160-179 have frequencies 11, 14, 14, 23, 18. Use the formula to find Q₃. Give your answer correct to 2 decimal places.
+
+1. Use the same formula as the median, with the quartile's position instead of N/2.
+2. N = 80, so Q₃ is the 60th value, in class 140-159 (F = 39 before it, f = 23).
+3. Q₃ = L + ((position - F) ÷ f) × c = 139.5 + ((60 - 39) ÷ 23) × 20 = 157.76087… ≈ 157.76.
+
+Answer: 157.76
+"""
+regular = """
 Classes 80-99, 100-119, 120-139, 140-159, 160-179 have frequencies 11, 14, 14, 23, 18. Use the formula to find Q₃. Give your answer correct to 2 decimal places.
 
 1. N = 80, so Q₃ is the 60th value, in class 140-159 (F = 39 before it, f = 23).
@@ -1084,26 +1569,62 @@ description = "Measure the spread of data with the range, mean deviation, varian
 prerequisites = ["sss2_grouped_mean", "jss3_comparing_data_sets"]
 
 [[concepts.lessons]]
-title = "How spread out is it?"
+title = "How spread out is the data?"
 body = """
-Two sets can have the same mean but very different spreads. Measures of
-dispersion describe the spread.
+Two classes can have the same mean mark, but in one class everyone scored close to the mean and in the other the marks were all over the place. Measures of dispersion tell you how spread out the data is.
 
-- Range = largest value - smallest value.
-- Mean deviation = Σ|x - x̄| / n: the average distance from the mean, ignoring
-  signs.
-- Variance = Σ(x - x̄)² / n: the average squared distance from the mean.
+The words:
+- x̄ (say "x bar") is the mean.
+- |x - x̄| is the distance from the mean, with the minus sign ignored.
+
+The measures:
+- Range = biggest value - smallest value.
+- Mean deviation = Σ|x - x̄| ÷ n. The average distance from the mean.
+- Variance = Σ(x - x̄)² ÷ n. The average of the SQUARED distances.
 - Standard deviation = √variance. It is in the same units as the data.
+"""
+regular = """
+Measures of dispersion describe spread:
+- Range = largest - smallest.
+- Mean deviation = Σ|x - x̄|/n.
+- Variance = Σ(x - x̄)²/n.
+- Standard deviation = √variance (same units as the data).
+"""
 
-For a frequency table, multiply by f: variance = Σf(x - x̄)² / Σf.
+[[concepts.lessons]]
+title = "Working out the standard deviation"
+body = """
+Method:
+1. Find the mean x̄.
+2. Take the mean from each value: x - x̄.
+3. Square each answer: (x - x̄)². (Squaring makes them all positive.)
+4. Add the squares and divide by how many values there are: that is the variance.
+5. Take the square root: that is the standard deviation.
 
-A smaller standard deviation means the values are closer to the mean (more
-consistent).
+For a frequency table, multiply each square by its frequency first:
+    variance = Σf(x - x̄)² ÷ Σf
+
+A smaller standard deviation means the values are closer to the mean: more consistent.
+"""
+regular = """
+For a frequency table, variance = Σf(x - x̄)²/Σf. A smaller standard deviation means the values are closer to the mean (more consistent).
 """
 
 [[concepts.examples]]
 title = "Standard deviation"
 body = """
+Find the standard deviation of 2, 4, 4, 4, 5, 5, 7, 9.
+
+1. Mean: 2 + 4 + 4 + 4 + 5 + 5 + 7 + 9 = 40, and 40 ÷ 8 = 5.
+2. Take 5 from each value: -3, -1, -1, -1, 0, 0, 2, 4.
+3. Square each: 9, 1, 1, 1, 0, 0, 4, 16.
+4. Add: 9 + 1 + 1 + 1 + 0 + 0 + 4 + 16 = 32. Divide by 8: variance = 4.
+5. Standard deviation = √4 = 2.
+6. Check: the deviations before squaring add to 0 (-3 - 1 - 1 - 1 + 0 + 0 + 2 + 4 = 0), as they always should. ✓
+
+Answer: 2.
+"""
+regular = """
 Find the standard deviation of 2, 4, 4, 4, 5, 5, 7, 9.
 
 1. Mean = 40/8 = 5.
@@ -1115,6 +1636,16 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Mean deviation"
 body = """
+Find the mean deviation of 2, 4, 4, 4, 5, 5, 7, 9.
+
+1. The mean is 5 (40 ÷ 8).
+2. Distances from 5, ignoring signs: 3, 1, 1, 1, 0, 0, 2, 4.
+3. Add them: 3 + 1 + 1 + 1 + 0 + 0 + 2 + 4 = 12.
+4. Divide by 8: 12 ÷ 8 = 1.5.
+
+Answer: 1.5.
+"""
+regular = """
 Find the mean deviation of the same data.
 
 Σ|x - x̄| = 3 + 1 + 1 + 1 + 0 + 0 + 2 + 4 = 12, so the mean deviation is
@@ -1125,6 +1656,15 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Range"
 body = """
+What is the range of 38, 43, 15, 48, 73?
+
+1. The range shows how spread out the data is: from the smallest to the largest.
+2. Range = largest - smallest.
+3. 73 - 15 = 58.
+
+Answer: 58
+"""
+regular = """
 What is the range of 38, 43, 15, 48, 73?
 
 1. Range = largest - smallest.
@@ -1140,6 +1680,15 @@ title = "Range"
 body = """
 What is the range of 20, 68, 33, 31, 28, 88?
 
+1. The range shows how spread out the data is: from the smallest to the largest.
+2. Range = largest - smallest.
+3. 88 - 20 = 68.
+
+Answer: 68
+"""
+regular = """
+What is the range of 20, 68, 33, 31, 28, 88?
+
 1. Range = largest - smallest.
 2. 88 - 20 = 68.
 
@@ -1151,6 +1700,16 @@ generated = true
 [[concepts.examples]]
 title = "Mean deviation"
 body = """
+What is the mean deviation of 19, 8, 8, 4, 11?
+
+1. Mean deviation is the average distance from the mean, ignoring minus signs.
+2. Mean = 50 ÷ 5 = 10.
+3. |x - mean|: 9, 2, 2, 6, 1; their total is 20.
+4. Mean deviation = 20 ÷ 5 = 4.
+
+Answer: 4
+"""
+regular = """
 What is the mean deviation of 19, 8, 8, 4, 11?
 
 1. Mean = 50 ÷ 5 = 10.
@@ -1167,6 +1726,16 @@ title = "Mean deviation"
 body = """
 What is the mean deviation of 19, 15, 7, 2, 5, 6? Give your answer correct to 2 decimal places.
 
+1. Mean deviation is the average distance from the mean, ignoring minus signs.
+2. Mean = 54 ÷ 6 = 9.
+3. |x - mean|: 10, 6, 2, 7, 4, 3; their total is 32.
+4. Mean deviation = 32 ÷ 6 = 5.33333… ≈ 5.33.
+
+Answer: 5.33
+"""
+regular = """
+What is the mean deviation of 19, 15, 7, 2, 5, 6? Give your answer correct to 2 decimal places.
+
 1. Mean = 54 ÷ 6 = 9.
 2. |x - mean|: 10, 6, 2, 7, 4, 3; their total is 32.
 3. Mean deviation = 32 ÷ 6 = 5.33333… ≈ 5.33.
@@ -1179,6 +1748,16 @@ generated = true
 [[concepts.examples]]
 title = "Variance"
 body = """
+What is the variance of 13, 20, 7, 4, 5, 11?
+
+1. Variance is the average of the squared distances from the mean.
+2. Mean = 60 ÷ 6 = 10.
+3. (x - mean)²: 9, 100, 9, 36, 25, 1; total 180.
+4. Variance = 180 ÷ 6 = 30.
+
+Answer: 30
+"""
+regular = """
 What is the variance of 13, 20, 7, 4, 5, 11?
 
 1. Mean = 60 ÷ 6 = 10.
@@ -1195,6 +1774,16 @@ title = "Variance"
 body = """
 What is the variance of 12, 4, 18, 11, 5?
 
+1. Variance is the average of the squared distances from the mean.
+2. Mean = 50 ÷ 5 = 10.
+3. (x - mean)²: 4, 36, 64, 1, 25; total 130.
+4. Variance = 130 ÷ 5 = 26.
+
+Answer: 26
+"""
+regular = """
+What is the variance of 12, 4, 18, 11, 5?
+
 1. Mean = 50 ÷ 5 = 10.
 2. (x - mean)²: 4, 36, 64, 1, 25; total 130.
 3. Variance = 130 ÷ 5 = 26.
@@ -1209,6 +1798,16 @@ title = "Standard deviation"
 body = """
 What is the standard deviation of 12, 18, 17, 4, 4? Give your answer correct to 2 decimal places.
 
+1. Standard deviation is the square root of the variance.
+2. Mean = 55 ÷ 5 = 11.
+3. (x - mean)²: 1, 49, 36, 49, 49; variance = 184 ÷ 5 = 36.8.
+4. Standard deviation = √36.8 ≈ 6.07.
+
+Answer: 6.07
+"""
+regular = """
+What is the standard deviation of 12, 18, 17, 4, 4? Give your answer correct to 2 decimal places.
+
 1. Mean = 55 ÷ 5 = 11.
 2. (x - mean)²: 1, 49, 36, 49, 49; variance = 184 ÷ 5 = 36.8.
 3. Standard deviation = √36.8 ≈ 6.07.
@@ -1221,6 +1820,16 @@ generated = true
 [[concepts.examples]]
 title = "Standard deviation"
 body = """
+What is the standard deviation of 2, 17, 3, 2? Give your answer correct to 2 decimal places.
+
+1. Standard deviation is the square root of the variance.
+2. Mean = 24 ÷ 4 = 6.
+3. (x - mean)²: 16, 121, 9, 16; variance = 162 ÷ 4 = 40.5.
+4. Standard deviation = √40.5 ≈ 6.36.
+
+Answer: 6.36
+"""
+regular = """
 What is the standard deviation of 2, 17, 3, 2? Give your answer correct to 2 decimal places.
 
 1. Mean = 24 ÷ 4 = 6.
@@ -1352,27 +1961,62 @@ description = "List sample spaces and find probabilities for coins, dice and pla
 prerequisites = ["jss1_simple_probability", "jss2_experimental_probability"]
 
 [[concepts.lessons]]
-title = "Count the equally likely outcomes"
+title = "Counting outcomes"
 body = """
-A sample space is the list of all possible outcomes of an experiment. When all
-outcomes are equally likely,
+The words:
+- An outcome is one possible result. Throwing a die can give the outcome 4.
+- The sample space is the list of ALL possible outcomes.
+- An event is the outcomes you are interested in, for example "an even number".
+- Favourable outcomes are the ones that make the event happen.
+- Equally likely means every outcome has the same chance.
 
-    P(event) = (number of favourable outcomes) / (total number of outcomes).
+When all outcomes are equally likely:
 
-Probabilities lie between 0 (impossible) and 1 (certain).
+    P(event) = number of favourable outcomes ÷ total number of outcomes
 
-Common sample spaces:
+A probability is always from 0 (impossible) to 1 (certain).
+
+Example: P(even number on a die) = 3 ÷ 6 = 1/2, because 2, 4, 6 are favourable out of 6.
+"""
+regular = """
+A sample space lists all possible outcomes. When they are equally likely,
+
+    P(event) = (number of favourable outcomes)/(total number of outcomes),
+
+which lies between 0 (impossible) and 1 (certain).
+"""
+
+[[concepts.lessons]]
+title = "Common sample spaces"
+body = """
+- One coin: {H, T}. 2 outcomes.
+- Two coins: {HH, HT, TH, TT}. 4 outcomes. (HT and TH are different.)
+- One die: {1, 2, 3, 4, 5, 6}. 6 outcomes.
+- Two dice: 6 × 6 = 36 outcomes. Draw a 6 by 6 table (outcome table). Write the total (or product) of the two dice in each box.
+- A pack of 52 playing cards: 4 suits of 13 cards.
+  - Hearts and diamonds are red. Clubs and spades are black.
+  - Each suit has A, 2, 3, 4, 5, 6, 7, 8, 9, 10, J, Q, K.
+  - So there are 4 kings, 4 aces, 26 red cards, and so on.
+"""
+regular = """
 - one coin: {H, T}; two coins: {HH, HT, TH, TT}.
-- one die: {1, 2, 3, 4, 5, 6}.
-- two dice: 36 outcomes. Show them in a 6 by 6 table (an outcome table), with
-  the sum or product in each cell.
-- a pack of 52 playing cards: 4 suits (hearts and diamonds are red, clubs and
-  spades are black) of 13 cards each: A, 2 to 10, J, Q, K.
+- one die: 6 outcomes; two dice: 36 outcomes, shown in a 6 by 6 outcome table.
+- 52 playing cards: 4 suits (hearts and diamonds red, clubs and spades black) of 13 cards: A, 2 to 10, J, Q, K.
 """
 
 [[concepts.examples]]
 title = "Two dice"
 body = """
+Two fair dice are thrown. Find the probability that the total is 7.
+
+1. Each die has 6 outcomes, so there are 6 × 6 = 36 outcomes in total.
+2. List the pairs that make 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1). That is 6 favourable outcomes.
+3. P = 6 ÷ 36 = 1/6.
+4. Check: 1/6 is between 0 and 1. ✓
+
+Answer: 1/6.
+"""
+regular = """
 Two fair dice are thrown. Find the probability that the total is 7.
 
 1. There are 36 outcomes.
@@ -1386,6 +2030,15 @@ title = "Cards"
 body = """
 A card is drawn from a pack of 52. Find the probability that it is a king.
 
+1. Total outcomes: 52 cards.
+2. Favourable outcomes: there is one king in each of the 4 suits, so 4 kings.
+3. P = 4 ÷ 52. Divide top and bottom by 4: 1/13.
+
+Answer: 1/13.
+"""
+regular = """
+A card is drawn from a pack of 52. Find the probability that it is a king.
+
 There are 4 kings, so P = 4/52 = 1/13.
 """
 difficulty = 0.15
@@ -1393,6 +2046,15 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Picking from a bag"
 body = """
+A bag holds 2 blue and 7 green balls. One is picked at random. What is the probability that it is green? Give a fraction in lowest terms.
+
+1. Probability = favourable outcomes ÷ total outcomes, when each ball is equally likely.
+2. There are 9 balls and 7 are green.
+3. P(green) = 7/9.
+
+Answer: 7/9
+"""
+regular = """
 A bag holds 2 blue and 7 green balls. One is picked at random. What is the probability that it is green? Give a fraction in lowest terms.
 
 1. There are 9 balls and 7 are green.
@@ -1408,6 +2070,15 @@ title = "Picking from a bag"
 body = """
 A bag holds 6 white and 5 yellow balls. One is picked at random. What is the probability that it is white? Give a fraction in lowest terms.
 
+1. Probability = favourable outcomes ÷ total outcomes, when each ball is equally likely.
+2. There are 11 balls and 6 are white.
+3. P(white) = 6/11.
+
+Answer: 6/11
+"""
+regular = """
+A bag holds 6 white and 5 yellow balls. One is picked at random. What is the probability that it is white? Give a fraction in lowest terms.
+
 1. There are 11 balls and 6 are white.
 2. P(white) = 6/11.
 
@@ -1419,6 +2090,15 @@ generated = true
 [[concepts.examples]]
 title = "Numbered cards"
 body = """
+Cards numbered 1 to 25 are shuffled and one is drawn. What is the probability that it shows a multiple of 5? Give a fraction in lowest terms.
+
+1. Each card is equally likely. Count the numbers that fit, then divide by how many cards there are.
+2. Favourable numbers: 5, 10, 15, 20, 25 (5 of 25).
+3. P = 5/25 = 1/5.
+
+Answer: 1/5
+"""
+regular = """
 Cards numbered 1 to 25 are shuffled and one is drawn. What is the probability that it shows a multiple of 5? Give a fraction in lowest terms.
 
 1. Favourable numbers: 5, 10, 15, 20, 25 (5 of 25).
@@ -1434,6 +2114,15 @@ title = "Numbered cards"
 body = """
 Cards numbered 1 to 15 are shuffled and one is drawn. What is the probability that it shows a perfect square? Give a fraction in lowest terms.
 
+1. Each card is equally likely. Count the numbers that fit, then divide by how many cards there are.
+2. Favourable numbers: 1, 4, 9 (3 of 15).
+3. P = 3/15 = 1/5.
+
+Answer: 1/5
+"""
+regular = """
+Cards numbered 1 to 15 are shuffled and one is drawn. What is the probability that it shows a perfect square? Give a fraction in lowest terms.
+
 1. Favourable numbers: 1, 4, 9 (3 of 15).
 2. P = 3/15 = 1/5.
 
@@ -1445,6 +2134,16 @@ generated = true
 [[concepts.examples]]
 title = "Throwing two dice"
 body = """
+Two fair dice are thrown. What is the probability that the difference between the scores is 3? Give a fraction in lowest terms.
+
+1. List or draw a 6 by 6 table of the two dice, then count the boxes that fit.
+2. There are 6 × 6 = 36 equally likely outcomes.
+3. Favourable: (1, 4), (2, 5), (3, 6), (4, 1), (5, 2), (6, 3): 6 outcomes.
+4. P = 6/36 = 1/6.
+
+Answer: 1/6
+"""
+regular = """
 Two fair dice are thrown. What is the probability that the difference between the scores is 3? Give a fraction in lowest terms.
 
 1. There are 6 × 6 = 36 equally likely outcomes.
@@ -1461,6 +2160,16 @@ title = "Throwing two dice"
 body = """
 Two fair dice are thrown. What is the probability that both dice show the same number? Give a fraction in lowest terms.
 
+1. List or draw a 6 by 6 table of the two dice, then count the boxes that fit.
+2. There are 6 × 6 = 36 equally likely outcomes.
+3. Favourable: (1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 6): 6 outcomes.
+4. P = 6/36 = 1/6.
+
+Answer: 1/6
+"""
+regular = """
+Two fair dice are thrown. What is the probability that both dice show the same number? Give a fraction in lowest terms.
+
 1. There are 6 × 6 = 36 equally likely outcomes.
 2. Favourable: (1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 6): 6 outcomes.
 3. P = 6/36 = 1/6.
@@ -1475,6 +2184,15 @@ title = "Playing cards"
 body = """
 A card is drawn from a well-shuffled pack of 52 playing cards. What is the probability that it is a red card? Give a fraction in lowest terms.
 
+1. Count the cards that fit, then divide by 52.
+2. A pack has 4 suits of 13 cards: 26 red, 26 black, and 12 picture cards.
+3. Favourable cards: 26. P = 26/52 = 1/2.
+
+Answer: 1/2
+"""
+regular = """
+A card is drawn from a well-shuffled pack of 52 playing cards. What is the probability that it is a red card? Give a fraction in lowest terms.
+
 1. A pack has 4 suits of 13 cards: 26 red, 26 black, and 12 picture cards.
 2. Favourable cards: 26. P = 26/52 = 1/2.
 
@@ -1486,6 +2204,15 @@ generated = true
 [[concepts.examples]]
 title = "Playing cards"
 body = """
+A card is drawn from a well-shuffled pack of 52 playing cards. What is the probability that it is not a heart? Give a fraction in lowest terms.
+
+1. Count the cards that fit, then divide by 52.
+2. A pack has 4 suits of 13 cards: 26 red, 26 black, and 12 picture cards.
+3. Favourable cards: 39. P = 39/52 = 3/4.
+
+Answer: 3/4
+"""
+regular = """
 A card is drawn from a well-shuffled pack of 52 playing cards. What is the probability that it is not a heart? Give a fraction in lowest terms.
 
 1. A pack has 4 suits of 13 cards: 26 red, 26 black, and 12 picture cards.
@@ -1616,25 +2343,55 @@ prerequisites = ["sss2_theoretical_probability", "sss1_venn_two_sets"]
 [[concepts.lessons]]
 title = "A or B"
 body = """
-Two events are mutually exclusive if they cannot happen together, such as
-throwing a 2 and throwing a 5 with one die.
+The words:
+- Mutually exclusive events cannot happen at the same time. With one die, "throw a 2" and "throw a 5" are mutually exclusive.
 
-Addition rule for mutually exclusive events:
-    P(A or B) = P(A) + P(B).
+The addition rule, for mutually exclusive events:
 
-Complementary events. "A" and "not A" are mutually exclusive and one of them
-must happen, so
-    P(not A) = 1 - P(A).
-This is often the quickest route: P(at least one) = 1 - P(none).
+    P(A or B) = P(A) + P(B)
 
-When A and B can happen together, the overlap is counted twice, so subtract it
-once (compare the Venn diagram rule for n(A ∪ B)):
-    P(A or B) = P(A) + P(B) - P(A and B).
+If the events CAN happen together, adding counts the overlap twice. So take it away once:
+
+    P(A or B) = P(A) + P(B) - P(A and B)
+
+This is the same idea as n(A ∪ B) = n(A) + n(B) - n(A ∩ B) for Venn diagrams.
+"""
+regular = """
+Two events are mutually exclusive if they cannot happen together. Then P(A or B) = P(A) + P(B).
+
+When they can happen together, subtract the overlap once: P(A or B) = P(A) + P(B) - P(A and B) (compare n(A ∪ B)).
+"""
+
+[[concepts.lessons]]
+title = "Not A"
+body = """
+Complementary events: "A" and "not A". One of them must happen, and they cannot both happen. So their probabilities add to 1:
+
+    P(not A) = 1 - P(A)
+
+Example: P(rain) = 0.3, so P(no rain) = 1 - 0.3 = 0.7.
+
+This is often the quickest way:
+
+    P(at least one) = 1 - P(none)
+"""
+regular = """
+"A" and "not A" are complementary: P(not A) = 1 - P(A). Often quickest: P(at least one) = 1 - P(none).
 """
 
 [[concepts.examples]]
 title = "Mutually exclusive"
 body = """
+A die is thrown. Find P(2 or 5).
+
+1. One throw cannot give a 2 and a 5 at the same time, so the events are mutually exclusive.
+2. P(2) = 1/6 and P(5) = 1/6.
+3. Add: P(2 or 5) = 1/6 + 1/6 = 2/6 = 1/3.
+4. Check by counting: 2 favourable outcomes out of 6 = 2/6 = 1/3. ✓
+
+Answer: 1/3.
+"""
+regular = """
 A die is thrown. Find P(2 or 5).
 
 P = 1/6 + 1/6 = 1/3.
@@ -1646,6 +2403,17 @@ title = "Overlapping events"
 body = """
 A card is drawn from a pack of 52. Find P(king or heart).
 
+1. A card can be a king AND a heart (the king of hearts), so these events overlap.
+2. P(king) = 4/52. P(heart) = 13/52. P(king and heart) = 1/52.
+3. P(king or heart) = 4/52 + 13/52 - 1/52 = 16/52.
+4. Divide top and bottom by 4: 4/13.
+5. Check by counting: 13 hearts + 3 other kings = 16 cards. 16/52 = 4/13. ✓
+
+Answer: 4/13.
+"""
+regular = """
+A card is drawn from a pack of 52. Find P(king or heart).
+
 1. P(king) = 4/52, P(heart) = 13/52, P(king of hearts) = 1/52.
 2. P = 4/52 + 13/52 - 1/52 = 16/52 = 4/13.
 """
@@ -1654,6 +2422,15 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Complementary events"
 body = """
+The probability that Kemi is chosen is 5/6. What is the probability that she is not chosen? Give a fraction in lowest terms.
+
+1. An event either happens or it does not, so the two probabilities add up to 1.
+2. P(not A) = 1 - P(A).
+3. 1 - 5/6 = 1/6.
+
+Answer: 1/6
+"""
+regular = """
 The probability that Kemi is chosen is 5/6. What is the probability that she is not chosen? Give a fraction in lowest terms.
 
 1. P(not A) = 1 - P(A).
@@ -1669,6 +2446,15 @@ title = "Complementary events"
 body = """
 The probability that a light bulb fails is 0.91. What is the probability that it does not happen?
 
+1. An event either happens or it does not, so the two probabilities add up to 1.
+2. P(not A) = 1 - P(A).
+3. 1 - 0.91 = 0.09.
+
+Answer: 0.09
+"""
+regular = """
+The probability that a light bulb fails is 0.91. What is the probability that it does not happen?
+
 1. P(not A) = 1 - P(A).
 2. 1 - 0.91 = 0.09.
 
@@ -1680,6 +2466,15 @@ generated = true
 [[concepts.examples]]
 title = "Mutually exclusive events"
 body = """
+A bag holds 10 green, 12 white and 5 red beads. One is picked at random. What is the probability that it is white or red? Give a fraction in lowest terms.
+
+1. Mutually exclusive events cannot happen together, so P(A or B) = P(A) + P(B).
+2. A bead cannot be both colours, so the events are mutually exclusive: add.
+3. P = 12/27 + 5/27 = 17/27.
+
+Answer: 17/27
+"""
+regular = """
 A bag holds 10 green, 12 white and 5 red beads. One is picked at random. What is the probability that it is white or red? Give a fraction in lowest terms.
 
 1. A bead cannot be both colours, so the events are mutually exclusive: add.
@@ -1695,6 +2490,15 @@ title = "Mutually exclusive events"
 body = """
 A bag holds 2 black, 12 white and 12 blue beads. One is picked at random. What is the probability that it is blue or black? Give a fraction in lowest terms.
 
+1. Mutually exclusive events cannot happen together, so P(A or B) = P(A) + P(B).
+2. A bead cannot be both colours, so the events are mutually exclusive: add.
+3. P = 12/26 + 2/26 = 14/26 = 7/13.
+
+Answer: 7/13
+"""
+regular = """
+A bag holds 2 black, 12 white and 12 blue beads. One is picked at random. What is the probability that it is blue or black? Give a fraction in lowest terms.
+
 1. A bead cannot be both colours, so the events are mutually exclusive: add.
 2. P = 12/26 + 2/26 = 14/26 = 7/13.
 
@@ -1706,6 +2510,15 @@ generated = true
 [[concepts.examples]]
 title = "Events that overlap"
 body = """
+A number is chosen at random from 1 to 24. What is the probability that it is a perfect square or an even number? Give a fraction in lowest terms.
+
+1. When events can happen together, take away the overlap once so it is not counted twice.
+2. Perfect squares: 4. Even numbers: 12. Both: 2 (4, 16).
+3. P(A or B) = P(A) + P(B) - P(A and B) = (4 + 12 - 2)/24 = 14/24 = 7/12.
+
+Answer: 7/12
+"""
+regular = """
 A number is chosen at random from 1 to 24. What is the probability that it is a perfect square or an even number? Give a fraction in lowest terms.
 
 1. Perfect squares: 4. Even numbers: 12. Both: 2 (4, 16).
@@ -1721,6 +2534,15 @@ title = "Events that overlap"
 body = """
 A number is chosen at random from 1 to 50. What is the probability that it is an even number or a perfect square? Give a fraction in lowest terms.
 
+1. When events can happen together, take away the overlap once so it is not counted twice.
+2. Even numbers: 25. Perfect squares: 7. Both: 3 (4, 16, 36).
+3. P(A or B) = P(A) + P(B) - P(A and B) = (25 + 7 - 3)/50 = 29/50.
+
+Answer: 29/50
+"""
+regular = """
+A number is chosen at random from 1 to 50. What is the probability that it is an even number or a perfect square? Give a fraction in lowest terms.
+
 1. Even numbers: 25. Perfect squares: 7. Both: 3 (4, 16, 36).
 2. P(A or B) = P(A) + P(B) - P(A and B) = (25 + 7 - 3)/50 = 29/50.
 
@@ -1734,6 +2556,15 @@ title = "The addition rule"
 body = """
 P(A) = 0.7, P(B) = 0.5 and P(A and B) = 0.4. What is P(A or B)?
 
+1. Adding P(A) and P(B) counts the overlap twice, so take it away once.
+2. P(A or B) = P(A) + P(B) - P(A and B).
+3. 0.7 + 0.5 - 0.4 = 0.8.
+
+Answer: 0.8
+"""
+regular = """
+P(A) = 0.7, P(B) = 0.5 and P(A and B) = 0.4. What is P(A or B)?
+
 1. P(A or B) = P(A) + P(B) - P(A and B).
 2. 0.7 + 0.5 - 0.4 = 0.8.
 
@@ -1745,6 +2576,15 @@ generated = true
 [[concepts.examples]]
 title = "The addition rule"
 body = """
+P(A) = 0.8, P(B) = 0.6 and P(A and B) = 0.5. What is P(A or B)?
+
+1. Adding P(A) and P(B) counts the overlap twice, so take it away once.
+2. P(A or B) = P(A) + P(B) - P(A and B).
+3. 0.8 + 0.6 - 0.5 = 0.9.
+
+Answer: 0.9
+"""
+regular = """
 P(A) = 0.8, P(B) = 0.6 and P(A and B) = 0.5. What is P(A or B)?
 
 1. P(A or B) = P(A) + P(B) - P(A and B).
@@ -1876,28 +2716,57 @@ description = "Multiply probabilities of independent events, draw tree diagrams,
 prerequisites = ["sss2_addition_rule", "jss1_multiply_divide_fractions"]
 
 [[concepts.lessons]]
-title = "A and then B"
+title = "A and B"
 body = """
-Two events are independent if one does not change the probability of the
-other: tossing a coin and throwing a die, for example.
+The words:
+- Independent events do not affect each other. Tossing a coin does not change what a die shows.
 
-Multiplication rule for independent events:
-    P(A and B) = P(A) × P(B).
+The multiplication rule, for independent events:
 
-A tree diagram shows the stages one after another. Multiply along the
-branches to get the probability of each path; add the paths you want.
+    P(A and B) = P(A) × P(B)
 
-Without replacement. If an object is taken out and not put back, the second
-probabilities change: the total is one less, and so (perhaps) is the count of
-that kind. The events are then not independent.
+Example: P(head and 6) = 1/2 × 1/6 = 1/12.
 
-    Bag: 3 red, 2 blue. Two taken without replacement.
-    P(both red) = 3/5 × 2/4 = 3/10.
+A tree diagram shows the stages one after another, with a branch for each outcome.
+1. Write the probability on each branch.
+2. Multiply ALONG a path to get the probability of that path.
+3. ADD the paths you want.
+"""
+regular = """
+Independent events do not affect each other: P(A and B) = P(A) × P(B). On a tree diagram, multiply along the branches for each path, then add the paths you want.
+"""
+
+[[concepts.lessons]]
+title = "Without replacement"
+body = """
+If you take something out and do NOT put it back, the second pick is different:
+- the total is one less,
+- and the count of that kind may be one less too.
+
+So the events are not independent. Change the second fraction.
+
+Example: a bag has 3 red and 2 blue balls. Take two, without putting the first back.
+1. First red: 3/5.
+2. Now there are 2 red left, out of 4 balls. Second red: 2/4.
+3. P(both red) = 3/5 × 2/4 = 6/20 = 3/10.
+"""
+regular = """
+Without replacement the second probabilities change (one fewer in total, and perhaps of that kind), so the events are not independent. 3 red, 2 blue, two taken: P(both red) = 3/5 × 2/4 = 3/10.
 """
 
 [[concepts.examples]]
 title = "Coin and die"
 body = """
+A coin is tossed and a die is thrown. Find P(head and 6).
+
+1. The coin does not affect the die, so the events are independent.
+2. P(head) = 1/2. P(6) = 1/6.
+3. Multiply: P(head and 6) = 1/2 × 1/6 = 1/12.
+4. Check by counting: there are 2 × 6 = 12 equally likely pairs, and only (H, 6) works. 1/12. ✓
+
+Answer: 1/12.
+"""
+regular = """
 A coin is tossed and a die is thrown. Find P(head and 6).
 
 P = 1/2 × 1/6 = 1/12.
@@ -1907,6 +2776,18 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Exactly one"
 body = """
+The probabilities that Tunde passes Mathematics and English are 0.8 and 0.6, independently. Find the probability that Tunde passes exactly one.
+
+1. Fail probabilities: Maths 1 - 0.8 = 0.2. English 1 - 0.6 = 0.4.
+2. "Exactly one" has two paths:
+   Pass Maths, fail English: 0.8 × 0.4 = 0.32.
+   Fail Maths, pass English: 0.2 × 0.6 = 0.12.
+3. The paths cannot both happen, so add them: 0.32 + 0.12 = 0.44.
+4. Check: P(both) = 0.48 and P(neither) = 0.08. 0.48 + 0.08 + 0.44 = 1. ✓
+
+Answer: 0.44.
+"""
+regular = """
 The probabilities that Tunde passes Mathematics and English are 0.8 and 0.6,
 independently. Find the probability that Tunde passes exactly one.
 
@@ -1918,6 +2799,15 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Independent events"
 body = """
+A coin is tossed and a die is thrown. What is the probability of a tail and a perfect square? Give a fraction in lowest terms.
+
+1. Independent events do not affect each other, so P(A and B) = P(A) × P(B).
+2. The events are independent, so multiply.
+3. P = 1/2 × 2/6 = 1/6.
+
+Answer: 1/6
+"""
+regular = """
 A coin is tossed and a die is thrown. What is the probability of a tail and a perfect square? Give a fraction in lowest terms.
 
 1. The events are independent, so multiply.
@@ -1933,6 +2823,15 @@ title = "Independent events"
 body = """
 A coin is tossed and a die is thrown. What is the probability of a head and a number greater than 1? Give a fraction in lowest terms.
 
+1. Independent events do not affect each other, so P(A and B) = P(A) × P(B).
+2. The events are independent, so multiply.
+3. P = 1/2 × 5/6 = 5/12.
+
+Answer: 5/12
+"""
+regular = """
+A coin is tossed and a die is thrown. What is the probability of a head and a number greater than 1? Give a fraction in lowest terms.
+
 1. The events are independent, so multiply.
 2. P = 1/2 × 5/6 = 5/12.
 
@@ -1944,6 +2843,15 @@ generated = true
 [[concepts.examples]]
 title = "With replacement"
 body = """
+A bag has 6 white and 3 black balls. One is taken, replaced, and another taken. What is the probability that both are white? Give a fraction in lowest terms.
+
+1. With replacement, the ball goes back, so the second draw has the same chances as the first.
+2. With replacement, the draws are independent.
+3. P = 6/9 × 6/9 = 4/9.
+
+Answer: 4/9
+"""
+regular = """
 A bag has 6 white and 3 black balls. One is taken, replaced, and another taken. What is the probability that both are white? Give a fraction in lowest terms.
 
 1. With replacement, the draws are independent.
@@ -1959,6 +2867,15 @@ title = "With replacement"
 body = """
 A bag has 6 blue and 10 yellow balls. One is taken, replaced, and another taken. What is the probability that both are blue? Give a fraction in lowest terms.
 
+1. With replacement, the ball goes back, so the second draw has the same chances as the first.
+2. With replacement, the draws are independent.
+3. P = 6/16 × 6/16 = 9/64.
+
+Answer: 9/64
+"""
+regular = """
+A bag has 6 blue and 10 yellow balls. One is taken, replaced, and another taken. What is the probability that both are blue? Give a fraction in lowest terms.
+
 1. With replacement, the draws are independent.
 2. P = 6/16 × 6/16 = 9/64.
 
@@ -1970,6 +2887,15 @@ generated = true
 [[concepts.examples]]
 title = "One of each"
 body = """
+A bag has 11 green and 4 blue sweets. Two are taken without replacement. What is the probability of one of each colour? Give a fraction in lowest terms.
+
+1. There are two orders, this colour then that one, or that then this. Find each and add them.
+2. Green then blue: 11/15 × 4/14. Blue then green: 4/15 × 11/14.
+3. Add: 2 × 44/210 = 44/105.
+
+Answer: 44/105
+"""
+regular = """
 A bag has 11 green and 4 blue sweets. Two are taken without replacement. What is the probability of one of each colour? Give a fraction in lowest terms.
 
 1. Green then blue: 11/15 × 4/14. Blue then green: 4/15 × 11/14.
@@ -1985,6 +2911,15 @@ title = "Without replacement"
 body = """
 A bag has 6 blue and 10 black sweets. Two are taken without replacement. What is the probability that both are blue? Give a fraction in lowest terms.
 
+1. Without replacement, the first sweet is not put back, so there is one fewer for the second draw.
+2. Without replacement, the second draw has one fewer sweet.
+3. P = 6/16 × 5/15 = 1/8.
+
+Answer: 1/8
+"""
+regular = """
+A bag has 6 blue and 10 black sweets. Two are taken without replacement. What is the probability that both are blue? Give a fraction in lowest terms.
+
 1. Without replacement, the second draw has one fewer sweet.
 2. P = 6/16 × 5/15 = 1/8.
 
@@ -1998,6 +2933,15 @@ title = "Independent events with decimals"
 body = """
 The probabilities that Ada and Bayo hit a target are 0.6 and 0.5, independently. What is the probability that at least one hits it?
 
+1. Independent events do not affect each other, so multiply the probabilities.
+2. The two shots are independent, so multiply probabilities.
+3. P(neither) = 0.4 × 0.5 = 0.2, so P(at least one) = 1 - 0.2 = 0.8.
+
+Answer: 0.8
+"""
+regular = """
+The probabilities that Ada and Bayo hit a target are 0.6 and 0.5, independently. What is the probability that at least one hits it?
+
 1. The two shots are independent, so multiply probabilities.
 2. P(neither) = 0.4 × 0.5 = 0.2, so P(at least one) = 1 - 0.2 = 0.8.
 
@@ -2009,6 +2953,15 @@ generated = true
 [[concepts.examples]]
 title = "Independent events with decimals"
 body = """
+The probabilities that Ada and Bayo hit a target are 0.6 and 0.9, independently. What is the probability that both hit it?
+
+1. Independent events do not affect each other, so multiply the probabilities.
+2. The two shots are independent, so multiply probabilities.
+3. P(both) = 0.6 × 0.9 = 0.54.
+
+Answer: 0.54
+"""
+regular = """
 The probabilities that Ada and Bayo hit a target are 0.6 and 0.9, independently. What is the probability that both hit it?
 
 1. The two shots are independent, so multiply probabilities.

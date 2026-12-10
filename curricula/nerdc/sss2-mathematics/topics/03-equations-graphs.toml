@@ -14,25 +14,54 @@ description = "Solve a pair of equations, one linear and one quadratic, by subst
 prerequisites = ["jss3_simultaneous_substitution", "sss1_quadratic_factorisation"]
 
 [[concepts.lessons]]
-title = "Substitute the linear one into the quadratic"
+title = "One straight, one curved"
 body = """
-When one equation is linear and the other has a squared term (or a product
-like xy), elimination does not work well. Use substitution.
+The words:
+- Simultaneous equations are two equations that must both be true for the same x and y.
+- A linear equation has no squares, like y = x + 1. Its graph is a straight line.
+- A quadratic equation has a squared term, like y = x² - 1 (or a product like xy).
 
+When one equation is linear and the other is quadratic, adding or subtracting the equations does not get rid of a letter. So we use substitution instead: we put one equation inside the other.
+"""
+regular = """
+When one equation is linear and the other has a squared term (or a product like xy), elimination does not work well, so use substitution.
+"""
+
+[[concepts.lessons]]
+title = "The substitution method"
+body = """
+Method:
+1. Make one letter the subject of the linear equation. For example, x - y = 1 becomes x = y + 1.
+2. Substitute (put) this into the quadratic equation. Now it has only one letter.
+3. Rearrange to get 0 on one side, then solve the quadratic (factorise or use the formula).
+4. Put each answer back into the LINEAR equation to find the other letter.
+5. Write the answers in pairs, like (2, 3). There are usually two pairs.
+
+Why step 4 uses the linear equation: the quadratic can give extra, wrong partners. The linear equation gives exactly one partner for each answer.
+"""
+regular = """
 1. Make one letter the subject of the linear equation.
-2. Substitute into the other equation. You get a quadratic in one letter.
-3. Solve the quadratic (factorise or use the formula).
-4. Substitute each answer back into the linear equation to find the other
-   letter.
-5. Give the answers in pairs. There are usually two pairs.
-
-Always substitute back into the linear equation, not the quadratic: the
-quadratic can give extra, wrong partners.
+2. Substitute into the other equation to get a quadratic in one letter.
+3. Solve the quadratic.
+4. Substitute each answer back into the linear equation (not the quadratic, which can give wrong partners).
+5. Give the answers in pairs; there are usually two.
 """
 
 [[concepts.examples]]
 title = "A line and a curve"
 body = """
+Solve y = x + 1 and y = x² - 1.
+
+1. Both equations say what y is, so the two right-hand sides are equal: x² - 1 = x + 1.
+2. Get 0 on one side: take x and 1 from both sides. x² - x - 2 = 0.
+3. Factorise: find two numbers that multiply to -2 and add to -1. They are -2 and 1. So (x - 2)(x + 1) = 0.
+4. So x = 2 or x = -1.
+5. Use the linear equation y = x + 1. x = 2 gives y = 3. x = -1 gives y = 0.
+6. Check (2, 3) in the curve: 2² - 1 = 3. ✓  Check (-1, 0): (-1)² - 1 = 0. ✓
+
+Answer: (2, 3) and (-1, 0).
+"""
+regular = """
 Solve y = x + 1 and y = x² - 1.
 
 1. x² - 1 = x + 1, so x² - x - 2 = 0.
@@ -48,6 +77,20 @@ title = "Sum and product"
 body = """
 Solve x - y = 1 and x² + y² = 13.
 
+1. Make x the subject of the linear equation: x = y + 1.
+2. Put it into the quadratic: (y + 1)² + y² = 13.
+3. Expand: (y + 1)² = y² + 2y + 1. So y² + 2y + 1 + y² = 13, which is 2y² + 2y + 1 = 13.
+4. Take 13 from both sides: 2y² + 2y - 12 = 0. Divide every term by 2: y² + y - 6 = 0.
+5. Factorise: two numbers that multiply to -6 and add to 1 are 3 and -2. So (y + 3)(y - 2) = 0.
+6. y = 2 or y = -3.
+7. Use x = y + 1. y = 2 gives x = 3. y = -3 gives x = -2.
+8. Check (3, 2): 3² + 2² = 9 + 4 = 13. ✓  Check (-2, -3): 4 + 9 = 13. ✓
+
+Answer: (3, 2) and (-2, -3).
+"""
+regular = """
+Solve x - y = 1 and x² + y² = 13.
+
 1. x = y + 1, so (y + 1)² + y² = 13.
 2. 2y² + 2y + 1 = 13, so y² + y - 6 = 0, and (y + 3)(y - 2) = 0.
 3. y = 2 gives x = 3; y = -3 gives x = -2.
@@ -59,6 +102,15 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Sum and product"
 body = """
+Solve x + y = 1 and xy = -20.
+
+1. Use the linear equation to write y in terms of x, then substitute into the other equation.
+2. y = 1 - x, so x(1 - x) = -20.
+3. x² - x - 20 = 0 gives x = -4 or 5, and y = 1 - x.
+
+Answer: (-4, 5) and (5, -4)
+"""
+regular = """
 Solve x + y = 1 and xy = -20.
 
 1. y = 1 - x, so x(1 - x) = -20.
@@ -74,6 +126,15 @@ title = "Sum and product"
 body = """
 Solve x + y = -6 and xy = 8.
 
+1. Use the linear equation to write y in terms of x, then substitute into the other equation.
+2. y = -6 - x, so x(-6 - x) = 8.
+3. x² + 6x + 8 = 0 gives x = -4 or -2, and y = -6 - x.
+
+Answer: (-4, -2) and (-2, -4)
+"""
+regular = """
+Solve x + y = -6 and xy = 8.
+
 1. y = -6 - x, so x(-6 - x) = 8.
 2. x² + 6x + 8 = 0 gives x = -4 or -2, and y = -6 - x.
 
@@ -85,6 +146,16 @@ generated = true
 [[concepts.examples]]
 title = "Line and curve"
 body = """
+Solve y = -2x and y = x² + 7x + 20.
+
+1. Both equations say what y is, so set them equal and solve the quadratic.
+2. Set the right-hand sides equal: x² + 9x + 20 = 0.
+3. (x + 5)(x + 4) = 0, so x = -5 or -4.
+4. Substitute into the line: (-5, 10) and (-4, 8).
+
+Answer: (-5, 10) and (-4, 8)
+"""
+regular = """
 Solve y = -2x and y = x² + 7x + 20.
 
 1. Set the right-hand sides equal: x² + 9x + 20 = 0.
@@ -101,6 +172,16 @@ title = "Line and curve"
 body = """
 Solve y = 2x - 1 and y = x² + 3x - 7.
 
+1. Both equations say what y is, so set them equal and solve the quadratic.
+2. Set the right-hand sides equal: x² + x - 6 = 0.
+3. (x + 3)(x - 2) = 0, so x = -3 or 2.
+4. Substitute into the line: (-3, -7) and (2, 3).
+
+Answer: (-3, -7) and (2, 3)
+"""
+regular = """
+Solve y = 2x - 1 and y = x² + 3x - 7.
+
 1. Set the right-hand sides equal: x² + x - 6 = 0.
 2. (x + 3)(x - 2) = 0, so x = -3 or 2.
 3. Substitute into the line: (-3, -7) and (2, 3).
@@ -113,6 +194,15 @@ generated = true
 [[concepts.examples]]
 title = "Line and curve"
 body = """
+Solve y = 3x - 1 and y = x² - 5. What is the larger value of x?
+
+1. Where the line meets the curve, both y-values are equal. Set them equal and solve.
+2. x² - 3x - 4 = 0.
+3. x = -1 or x = 4; the larger is 4.
+
+Answer: 4
+"""
+regular = """
 Solve y = 3x - 1 and y = x² - 5. What is the larger value of x?
 
 1. x² - 3x - 4 = 0.
@@ -128,6 +218,15 @@ title = "Line and curve"
 body = """
 Solve y = 2x - 1 and y = x² - 2x - 1. What is the smaller value of x?
 
+1. Where the line meets the curve, both y-values are equal. Set them equal and solve.
+2. x² - 4x = 0.
+3. x = 0 or x = 4; the smaller is 0.
+
+Answer: 0
+"""
+regular = """
+Solve y = 2x - 1 and y = x² - 2x - 1. What is the smaller value of x?
+
 1. x² - 4x = 0.
 2. x = 0 or x = 4; the smaller is 0.
 
@@ -141,6 +240,15 @@ title = "Line and curve"
 body = """
 Solve -3x + y = -2 and y = x² + 2x - 2. What is the sum of the two x-values?
 
+1. Make y the subject of the line, then substitute it into the curve.
+2. y = 3x - 2; substitute: x² - x = 0.
+3. The roots are 0 and 1, so the sum is 1.
+
+Answer: 1
+"""
+regular = """
+Solve -3x + y = -2 and y = x² + 2x - 2. What is the sum of the two x-values?
+
 1. y = 3x - 2; substitute: x² - x = 0.
 2. The roots are 0 and 1, so the sum is 1.
 
@@ -152,6 +260,15 @@ generated = true
 [[concepts.examples]]
 title = "Line and curve"
 body = """
+Solve -2x + y = 2 and y = x² + 6x + 5. What is the sum of the two x-values?
+
+1. Make y the subject of the line, then substitute it into the curve.
+2. y = 2x + 2; substitute: x² + 4x + 3 = 0.
+3. The roots are -3 and -1, so the sum is -4.
+
+Answer: -4
+"""
+regular = """
 Solve -2x + y = 2 and y = x² + 6x + 5. What is the sum of the two x-values?
 
 1. y = 2x + 2; substitute: x² + 4x + 3 = 0.
@@ -290,18 +407,41 @@ prerequisites = ["sss2_simultaneous_linear_quadratic", "sss1_quadratic_graphs"]
 [[concepts.lessons]]
 title = "Where the graphs cross"
 body = """
-The solutions of two simultaneous equations are the coordinates of the points
-where their graphs cross.
+Every point on a graph makes its equation true. So a point where two graphs cross makes BOTH equations true. That means:
 
-- A line and a parabola can meet at 2 points, touch at 1 point, or not meet.
-- The x-values where y = ax² + bx + c crosses the x-axis solve
-  ax² + bx + c = 0.
-- The x-values where it meets the line y = k solve ax² + bx + c = k.
+The solutions of two simultaneous equations are the coordinates of the points where their graphs cross.
 
-Using one graph for another equation. Suppose you have drawn
-y = x² - 2x - 3 and want to solve x² - 3x - 1 = 0.
-1. Rearrange the new equation so its left side is the drawn curve:
+A line and a curve (parabola) can:
+- cross at 2 points: 2 solutions,
+- touch at 1 point: 1 solution,
+- not meet at all: no solutions.
+
+Special lines:
+- The x-axis is the line y = 0. So where y = ax² + bx + c crosses the x-axis, the x-values solve ax² + bx + c = 0.
+- Where the curve meets the flat line y = k, the x-values solve ax² + bx + c = k.
+"""
+regular = """
+The solutions of two simultaneous equations are the coordinates of the points where their graphs cross. A line and a parabola can meet at 2 points, touch at 1 point, or not meet.
+
+The x-values where y = ax² + bx + c crosses the x-axis solve ax² + bx + c = 0; where it meets y = k, they solve ax² + bx + c = k.
+"""
+
+[[concepts.lessons]]
+title = "Using a drawn curve for a new equation"
+body = """
+Suppose you have already drawn y = x² - 2x - 3 and you want to solve a different equation, x² - 3x - 1 = 0. You do not need to draw a new curve.
+
+Method:
+1. Rearrange the new equation so that one side is exactly the drawn curve. Add x and take 2 from both sides:
    x² - 2x - 3 = x - 2.
+2. The other side is a straight line: y = x - 2. Draw it on the same axes.
+3. Read the x-values where the line crosses the curve. Those x-values solve x² - 3x - 1 = 0.
+
+Check your rearranging: bring everything to one side. x² - 2x - 3 - x + 2 = x² - 3x - 1. ✓
+"""
+regular = """
+To solve x² - 3x - 1 = 0 using a drawn graph of y = x² - 2x - 3:
+1. Rearrange so the left side is the drawn curve: x² - 2x - 3 = x - 2.
 2. Draw the line y = x - 2 on the same axes.
 3. Read the x-values of the crossing points.
 """
@@ -309,6 +449,18 @@ y = x² - 2x - 3 and want to solve x² - 3x - 1 = 0.
 [[concepts.examples]]
 title = "Reading the solution"
 body = """
+The graphs of y = x² - 3x and y = x are drawn. Where do they cross?
+
+1. Where they cross, both y-values are equal: x² - 3x = x.
+2. Take x from both sides: x² - 4x = 0.
+3. Factorise: x is in both terms, so x(x - 4) = 0.
+4. x = 0 or x = 4.
+5. Find y from the line y = x: the points are (0, 0) and (4, 4).
+6. Check (4, 4) on the curve: 4² - 3 × 4 = 16 - 12 = 4. ✓
+
+Answer: (0, 0) and (4, 4).
+"""
+regular = """
 The graphs of y = x² - 3x and y = x are drawn. Where do they cross?
 
 1. Solve x² - 3x = x: x² - 4x = 0, so x(x - 4) = 0.
@@ -321,6 +473,17 @@ title = "Choosing the line"
 body = """
 The graph of y = x² is drawn. Which line solves x² - x - 6 = 0?
 
+1. We want one side to be exactly x², the drawn curve.
+2. Add x and 6 to both sides: x² = x + 6.
+3. The other side is the line y = x + 6. Draw it on the same axes.
+4. It crosses y = x² at x = -2 and x = 3.
+5. Check: (-2)² - (-2) - 6 = 4 + 2 - 6 = 0 ✓, and 3² - 3 - 6 = 0 ✓.
+
+Answer: the line y = x + 6; the solutions are x = -2 and x = 3.
+"""
+regular = """
+The graph of y = x² is drawn. Which line solves x² - x - 6 = 0?
+
 1. x² = x + 6.
 2. Draw y = x + 6. It crosses y = x² at x = -2 and x = 3.
 """
@@ -329,6 +492,15 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Counting intersections"
 body = """
+How many times does the line y = -8 meet the curve y = x²?
+
+1. The graphs cross where both equations are true. The number of solutions is the number of crossing points.
+2. Solve x² = -8.
+3. A positive number has two square roots, 0 has one, and a negative number has none. So 0.
+
+Answer: 0
+"""
+regular = """
 How many times does the line y = -8 meet the curve y = x²?
 
 1. Solve x² = -8.
@@ -344,6 +516,15 @@ title = "Counting intersections"
 body = """
 How many times does the line y = 36 meet the curve y = x²?
 
+1. The graphs cross where both equations are true. The number of solutions is the number of crossing points.
+2. Solve x² = 36.
+3. A positive number has two square roots, 0 has one, and a negative number has none. So 2.
+
+Answer: 2
+"""
+regular = """
+How many times does the line y = 36 meet the curve y = x²?
+
 1. Solve x² = 36.
 2. A positive number has two square roots, 0 has one, and a negative number has none. So 2.
 
@@ -355,6 +536,15 @@ generated = true
 [[concepts.examples]]
 title = "Choosing the line"
 body = """
+The graph of y = x² - 5x + 8 is drawn. Which line must be drawn to solve x² - 5x + 10 = 0?
+
+1. Rearrange the equation so one side is exactly the drawn curve. The other side is the line to draw.
+2. x² - 5x + 10 = 0 means x² - 5x + 8 = -2.
+3. So draw y = -2 and read the x-values where it meets the curve.
+
+Answer: y = -2
+"""
+regular = """
 The graph of y = x² - 5x + 8 is drawn. Which line must be drawn to solve x² - 5x + 10 = 0?
 
 1. x² - 5x + 10 = 0 means x² - 5x + 8 = -2.
@@ -370,6 +560,15 @@ title = "Choosing the line"
 body = """
 The graph of y = x² - x + 6 is drawn. Which line must be drawn to solve x² - x - 4 = 0?
 
+1. Rearrange the equation so one side is exactly the drawn curve. The other side is the line to draw.
+2. x² - x - 4 = 0 means x² - x + 6 = 10.
+3. So draw y = 10 and read the x-values where it meets the curve.
+
+Answer: y = 10
+"""
+regular = """
+The graph of y = x² - x + 6 is drawn. Which line must be drawn to solve x² - x - 4 = 0?
+
 1. x² - x - 4 = 0 means x² - x + 6 = 10.
 2. So draw y = 10 and read the x-values where it meets the curve.
 
@@ -381,6 +580,15 @@ generated = true
 [[concepts.examples]]
 title = "Choosing the line"
 body = """
+The graph of y = x² + 5x - 1 is drawn. Which line must be drawn to solve x² - 6x + 6 = 0?
+
+1. Make one side exactly the drawn curve. Whatever is left on the other side is the line to draw.
+2. Subtract: (x² + 5x - 1) - (x² - 6x + 6) = 11x - 7.
+3. So x² - 6x + 6 = 0 is the same as x² + 5x - 1 = 11x - 7: draw y = 11x - 7.
+
+Answer: y = 11x - 7
+"""
+regular = """
 The graph of y = x² + 5x - 1 is drawn. Which line must be drawn to solve x² - 6x + 6 = 0?
 
 1. Subtract: (x² + 5x - 1) - (x² - 6x + 6) = 11x - 7.
@@ -396,6 +604,15 @@ title = "Choosing the line"
 body = """
 The graph of y = x² - 2x - 1 is drawn. Which line must be drawn to solve x² - x - 6 = 0?
 
+1. Make one side exactly the drawn curve. Whatever is left on the other side is the line to draw.
+2. Subtract: (x² - 2x - 1) - (x² - x - 6) = -x + 5.
+3. So x² - x - 6 = 0 is the same as x² - 2x - 1 = -x + 5: draw y = -x + 5.
+
+Answer: y = -x + 5
+"""
+regular = """
+The graph of y = x² - 2x - 1 is drawn. Which line must be drawn to solve x² - x - 6 = 0?
+
 1. Subtract: (x² - 2x - 1) - (x² - x - 6) = -x + 5.
 2. So x² - x - 6 = 0 is the same as x² - 2x - 1 = -x + 5: draw y = -x + 5.
 
@@ -409,6 +626,15 @@ title = "Choosing the line"
 body = """
 The graph of y = x² - 4x + 3 is drawn. Which line must be drawn to solve x² + 2x - 3 = 0?
 
+1. Make one side exactly the drawn curve. Whatever is left on the other side is the line to draw.
+2. Subtract: (x² - 4x + 3) - (x² + 2x - 3) = -6x + 6.
+3. So x² + 2x - 3 = 0 is the same as x² - 4x + 3 = -6x + 6: draw y = -6x + 6.
+
+Answer: y = -6x + 6
+"""
+regular = """
+The graph of y = x² - 4x + 3 is drawn. Which line must be drawn to solve x² + 2x - 3 = 0?
+
 1. Subtract: (x² - 4x + 3) - (x² + 2x - 3) = -6x + 6.
 2. So x² + 2x - 3 = 0 is the same as x² - 4x + 3 = -6x + 6: draw y = -6x + 6.
 
@@ -420,6 +646,15 @@ generated = true
 [[concepts.examples]]
 title = "Choosing the line"
 body = """
+The graph of y = x² - 4x + 1 is drawn. Which line must be drawn to solve x² - 5x - 8 = 0?
+
+1. Make one side exactly the drawn curve. Whatever is left on the other side is the line to draw.
+2. Subtract: (x² - 4x + 1) - (x² - 5x - 8) = x + 9.
+3. So x² - 5x - 8 = 0 is the same as x² - 4x + 1 = x + 9: draw y = x + 9.
+
+Answer: y = x + 9
+"""
+regular = """
 The graph of y = x² - 4x + 1 is drawn. Which line must be drawn to solve x² - 5x - 8 = 0?
 
 1. Subtract: (x² - 4x + 1) - (x² - 5x - 8) = x + 9.
@@ -561,28 +796,61 @@ prerequisites = ["jss2_linear_graphs", "jss1_substitution"]
 [[concepts.lessons]]
 title = "Rise over run"
 body = """
-The gradient (slope) of a line measures its steepness:
+The gradient (or slope) of a line tells you how steep it is.
 
-    gradient m = (change in y) / (change in x) = (y₂ - y₁)/(x₂ - x₁).
+    gradient m = change in y ÷ change in x = (y₂ - y₁) ÷ (x₂ - x₁)
 
-- A line going up from left to right has a positive gradient.
-- A line going down has a negative gradient.
-- A horizontal line has gradient 0. A vertical line has no gradient (it is
-  undefined).
+"Change in y" is how far up you go (the rise). "Change in x" is how far across you go (the run).
 
-In y = mx + c, m is the gradient and c is the y-intercept. Rearrange other forms
-first: 2y = 6x - 4 becomes y = 3x - 2, so m = 3.
+Example: from (1, 2) to (3, 8) you go up 6 and across 2, so m = 6 ÷ 2 = 3.
 
-Equation of a line through (x₁, y₁) with gradient m:
-    y - y₁ = m(x - x₁).
+Signs:
+- Line going up from left to right: positive gradient.
+- Line going down from left to right: negative gradient.
+- Flat (horizontal) line: gradient 0.
+- Straight up (vertical) line: no gradient (undefined), because you would divide by 0.
+"""
+regular = """
+The gradient (slope) measures steepness: m = (change in y)/(change in x) = (y₂ - y₁)/(x₂ - x₁). Lines going up from left to right have a positive gradient; going down, negative; horizontal, 0; vertical lines have no (undefined) gradient.
+"""
 
-Parallel lines have equal gradients. Two lines are perpendicular when the
-product of their gradients is -1.
+[[concepts.lessons]]
+title = "The equation of a line"
+body = """
+In y = mx + c:
+- m is the gradient,
+- c is the y-intercept: where the line crosses the y-axis.
+
+If the equation is in another form, first make y the subject. 2y = 6x - 4: divide everything by 2 to get y = 3x - 2. So m = 3 and c = -2.
+
+To find the equation of a line through a point (x₁, y₁) with gradient m:
+
+    y - y₁ = m(x - x₁)
+
+then tidy it into y = mx + c.
+
+Parallel lines (never meet) have the same gradient.
+Perpendicular lines (meet at a right angle): multiply their gradients and you get -1. So a line perpendicular to gradient 2 has gradient -1/2.
+"""
+regular = """
+In y = mx + c, m is the gradient and c the y-intercept; rearrange other forms first (2y = 6x - 4 gives y = 3x - 2).
+
+The line through (x₁, y₁) with gradient m is y - y₁ = m(x - x₁). Parallel lines have equal gradients; perpendicular lines have gradients whose product is -1.
 """
 
 [[concepts.examples]]
 title = "Gradient from two points"
 body = """
+Find the gradient of the line through (1, 2) and (3, 8).
+
+1. Change in y: 8 - 2 = 6.
+2. Change in x: 3 - 1 = 2. (Take the points in the same order both times.)
+3. m = 6 ÷ 2 = 3.
+4. The gradient is positive, so the line goes up from left to right. That fits: y gets bigger as x gets bigger. ✓
+
+Answer: 3.
+"""
+regular = """
 Find the gradient of the line through (1, 2) and (3, 8).
 
 m = (8 - 2)/(3 - 1) = 6/2 = 3.
@@ -594,6 +862,17 @@ title = "Equation from two points"
 body = """
 Find the equation of the line through (2, 3) and (4, 7).
 
+1. Gradient: m = (7 - 3) ÷ (4 - 2) = 4 ÷ 2 = 2.
+2. Use y - y₁ = m(x - x₁) with the point (2, 3): y - 3 = 2(x - 2).
+3. Expand the bracket: y - 3 = 2x - 4.
+4. Add 3 to both sides: y = 2x - 1.
+5. Check with the other point (4, 7): 2 × 4 - 1 = 7. ✓
+
+Answer: y = 2x - 1.
+"""
+regular = """
+Find the equation of the line through (2, 3) and (4, 7).
+
 1. m = (7 - 3)/(4 - 2) = 2.
 2. y - 3 = 2(x - 2), so y = 2x - 1.
 """
@@ -602,6 +881,15 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Gradient from two points"
 body = """
+What is the gradient of the line through (6, -7) and (8, -4)? Give a fraction or whole number.
+
+1. Gradient = change in y ÷ change in x. Take the points in the same order both times.
+2. Gradient = (y₂ - y₁)/(x₂ - x₁).
+3. (-4 - (-7)) ÷ (8 - 6) = 3 ÷ 2 = 3/2.
+
+Answer: 3/2
+"""
+regular = """
 What is the gradient of the line through (6, -7) and (8, -4)? Give a fraction or whole number.
 
 1. Gradient = (y₂ - y₁)/(x₂ - x₁).
@@ -617,6 +905,15 @@ title = "Gradient from two points"
 body = """
 What is the gradient of the line through (4, 6) and (-2, 6)? Give a fraction or whole number.
 
+1. Gradient = change in y ÷ change in x. Take the points in the same order both times.
+2. Gradient = (y₂ - y₁)/(x₂ - x₁).
+3. (6 - 6) ÷ (-2 - 4) = 0 ÷ (-6) = 0.
+
+Answer: 0
+"""
+regular = """
+What is the gradient of the line through (4, 6) and (-2, 6)? Give a fraction or whole number.
+
 1. Gradient = (y₂ - y₁)/(x₂ - x₁).
 2. (6 - 6) ÷ (-2 - 4) = 0 ÷ (-6) = 0.
 
@@ -628,6 +925,15 @@ generated = true
 [[concepts.examples]]
 title = "Gradient from an equation"
 body = """
+What is the gradient of the line 3y = -4x + 8? Give a fraction or whole number.
+
+1. Make y the subject first. Then the number in front of x is the gradient.
+2. Divide by 3: y = (-4x + 8)/3.
+3. The gradient is the coefficient of x: -4/3.
+
+Answer: -4/3
+"""
+regular = """
 What is the gradient of the line 3y = -4x + 8? Give a fraction or whole number.
 
 1. Divide by 3: y = (-4x + 8)/3.
@@ -643,6 +949,15 @@ title = "Gradient from an equation"
 body = """
 What is the gradient of the line 3y = -6x - 7? Give a fraction or whole number.
 
+1. Make y the subject first. Then the number in front of x is the gradient.
+2. Divide by 3: y = (-6x - 7)/3.
+3. The gradient is the coefficient of x: -2.
+
+Answer: -2
+"""
+regular = """
+What is the gradient of the line 3y = -6x - 7? Give a fraction or whole number.
+
 1. Divide by 3: y = (-6x - 7)/3.
 2. The gradient is the coefficient of x: -2.
 
@@ -654,6 +969,15 @@ generated = true
 [[concepts.examples]]
 title = "Equation of a line"
 body = """
+Which is the equation of the line through (0, -9) with gradient 4?
+
+1. In y = mx + c, m is the gradient and c is where the line crosses the y-axis.
+2. y = mx + c with m = 4 and c = -9 (the y-intercept).
+3. y = 4x - 9.
+
+Answer: y = 4x - 9
+"""
+regular = """
 Which is the equation of the line through (0, -9) with gradient 4?
 
 1. y = mx + c with m = 4 and c = -9 (the y-intercept).
@@ -669,6 +993,15 @@ title = "Equation of a line"
 body = """
 Which is the equation of the line through (0, -3) with gradient 2?
 
+1. In y = mx + c, m is the gradient and c is where the line crosses the y-axis.
+2. y = mx + c with m = 2 and c = -3 (the y-intercept).
+3. y = 2x - 3.
+
+Answer: y = 2x - 3
+"""
+regular = """
+Which is the equation of the line through (0, -3) with gradient 2?
+
 1. y = mx + c with m = 2 and c = -3 (the y-intercept).
 2. y = 2x - 3.
 
@@ -682,6 +1015,15 @@ title = "Line through two points"
 body = """
 Which is the equation of the line through (2, 3) and (4, 5)?
 
+1. First find the gradient from the two points, then use one point to find c.
+2. m = (5 - 3) ÷ (4 - 2) = 1.
+3. c = 3 - 1 × 2 = 1, so y = x + 1.
+
+Answer: y = x + 1
+"""
+regular = """
+Which is the equation of the line through (2, 3) and (4, 5)?
+
 1. m = (5 - 3) ÷ (4 - 2) = 1.
 2. c = 3 - 1 × 2 = 1, so y = x + 1.
 
@@ -693,6 +1035,15 @@ generated = true
 [[concepts.examples]]
 title = "Line through two points"
 body = """
+Which is the equation of the line through (-1, 0) and (2, 3)?
+
+1. First find the gradient from the two points, then use one point to find c.
+2. m = (3 - 0) ÷ (2 - (-1)) = 1.
+3. c = 0 - 1 × (-1) = 1, so y = x + 1.
+
+Answer: y = x + 1
+"""
+regular = """
 Which is the equation of the line through (-1, 0) and (2, 3)?
 
 1. m = (3 - 0) ÷ (2 - (-1)) = 1.
@@ -835,29 +1186,54 @@ description = "Estimate the gradient of a curve at a point by drawing a tangent,
 prerequisites = ["sss2_gradient_straight_line", "sss1_quadratic_graphs"]
 
 [[concepts.lessons]]
-title = "The tangent shows the gradient at a point"
+title = "A curve's steepness keeps changing"
 body = """
-A curve's steepness changes from point to point. The gradient of a curve at a
-point is the gradient of the tangent there: the straight line that just
-touches the curve at that point without cutting across it.
+A straight line has the same steepness everywhere. A curve does not: it can be steep in one place and flat in another.
 
-To estimate it from a graph:
-1. Draw the tangent at the point carefully with a ruler.
-2. Pick two points far apart on the tangent.
-3. Gradient = (change in y)/(change in x) for those two points.
+So we talk about the gradient of a curve AT A POINT.
+
+The words:
+- A tangent is a straight line that just touches the curve at one point, without cutting across it there.
+- The gradient of a curve at a point = the gradient of the tangent at that point.
+"""
+regular = """
+A curve's steepness changes from point to point. The gradient of a curve at a point is the gradient of the tangent there: the straight line that just touches the curve at that point.
+"""
+
+[[concepts.lessons]]
+title = "Estimating it from a graph"
+body = """
+Method:
+1. Put your ruler on the point so that it just touches the curve. Draw the tangent.
+2. Pick two points on the tangent that are far apart. (Far apart makes the answer more accurate.)
+3. Gradient = change in y ÷ change in x for those two points.
 
 Facts to know:
-- Where the curve is going up (left to right), the gradient is positive; where
-  it is going down, it is negative.
-- At a turning point (maximum or minimum), the tangent is horizontal and the
-  gradient is 0.
-- On a distance-time graph, the gradient is the speed; on a speed-time graph,
-  it is the acceleration.
+- Where the curve goes up (left to right), the gradient is positive. Where it goes down, the gradient is negative.
+- At a turning point (the top or bottom of a curve), the tangent is flat, so the gradient is 0.
+- On a distance-time graph, the gradient is the speed.
+- On a speed-time graph, the gradient is the acceleration.
+"""
+regular = """
+To estimate it: draw the tangent with a ruler, pick two points far apart on it, and work out (change in y)/(change in x).
+
+Rising curve: positive gradient; falling: negative; at a turning point the tangent is horizontal and the gradient is 0. On a distance-time graph the gradient is the speed; on a speed-time graph, the acceleration.
 """
 
 [[concepts.examples]]
 title = "From two points on the tangent"
 body = """
+The tangent to y = x² at (2, 4) also passes through (0, -4). Find the gradient of the curve at (2, 4).
+
+1. The gradient of the curve at (2, 4) is the gradient of the tangent, so use the two points on the tangent: (0, -4) and (2, 4).
+2. Change in y: 4 - (-4) = 4 + 4 = 8.
+3. Change in x: 2 - 0 = 2.
+4. Gradient = 8 ÷ 2 = 4.
+5. Check: the curve is going up at x = 2, so the gradient should be positive. ✓
+
+Answer: 4.
+"""
+regular = """
 The tangent to y = x² at (2, 4) also passes through (0, -4). Find the gradient
 of the curve at (2, 4).
 
@@ -868,6 +1244,17 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Speed from a curve"
 body = """
+On a distance-time graph, the tangent at t = 3 s passes through (1, 2) and (5, 22), with distance in metres. What is the speed at t = 3 s?
+
+1. On a distance-time graph, the gradient is the speed.
+2. Change in distance: 22 - 2 = 20 m.
+3. Change in time: 5 - 1 = 4 s.
+4. Speed = 20 ÷ 4 = 5 m/s.
+5. Check the units: metres ÷ seconds = m/s. ✓
+
+Answer: 5 m/s.
+"""
+regular = """
 On a distance-time graph, the tangent at t = 3 s passes through (1, 2) and
 (5, 22), with distance in metres. What is the speed at t = 3 s?
 
@@ -878,6 +1265,15 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Gradient from a tangent"
 body = """
+A tangent to a curve passes through (-2, -6) and (0, -12). What is the gradient of the curve at the point of contact? Give a fraction or whole number.
+
+1. A tangent just touches the curve at one point. Its gradient is the curve's gradient there.
+2. The gradient of a curve at a point is the gradient of the tangent there.
+3. (-12 - (-6)) ÷ (0 - (-2)) = -3.
+
+Answer: -3
+"""
+regular = """
 A tangent to a curve passes through (-2, -6) and (0, -12). What is the gradient of the curve at the point of contact? Give a fraction or whole number.
 
 1. The gradient of a curve at a point is the gradient of the tangent there.
@@ -893,6 +1289,15 @@ title = "Gradient from a tangent"
 body = """
 A tangent to a curve passes through (4, -6) and (6, -10). What is the gradient of the curve at the point of contact? Give a fraction or whole number.
 
+1. A tangent just touches the curve at one point. Its gradient is the curve's gradient there.
+2. The gradient of a curve at a point is the gradient of the tangent there.
+3. (-10 - (-6)) ÷ (6 - 4) = -2.
+
+Answer: -2
+"""
+regular = """
+A tangent to a curve passes through (4, -6) and (6, -10). What is the gradient of the curve at the point of contact? Give a fraction or whole number.
+
 1. The gradient of a curve at a point is the gradient of the tangent there.
 2. (-10 - (-6)) ÷ (6 - 4) = -2.
 
@@ -904,6 +1309,15 @@ generated = true
 [[concepts.examples]]
 title = "Sign of the gradient"
 body = """
+The curve y = 2 + x² is drawn. Is its gradient at x = -3 positive, negative or zero?
+
+1. Going up from left to right means a positive gradient; going down means negative; at the turning point it is 0.
+2. The curve is a valley with its turning point at x = 0.
+3. At x = -3 the curve is falling from left to right, so the gradient is negative.
+
+Answer: Negative
+"""
+regular = """
 The curve y = 2 + x² is drawn. Is its gradient at x = -3 positive, negative or zero?
 
 1. The curve is a valley with its turning point at x = 0.
@@ -919,6 +1333,15 @@ title = "Sign of the gradient"
 body = """
 The curve y = 8 - x² is drawn. Is its gradient at x = -4 positive, negative or zero?
 
+1. Going up from left to right means a positive gradient; going down means negative; at the turning point it is 0.
+2. The curve is a hill with its turning point at x = 0.
+3. At x = -4 the curve is rising from left to right, so the gradient is positive.
+
+Answer: Positive
+"""
+regular = """
+The curve y = 8 - x² is drawn. Is its gradient at x = -4 positive, negative or zero?
+
 1. The curve is a hill with its turning point at x = 0.
 2. At x = -4 the curve is rising from left to right, so the gradient is positive.
 
@@ -930,6 +1353,15 @@ generated = true
 [[concepts.examples]]
 title = "Speed from a tangent"
 body = """
+On a distance-time graph (metres and seconds), the tangent at t = 8 passes through (5, 19) and (7, 36). What is the speed at t = 8, in m/s?
+
+1. On a distance-time graph, the gradient tells you the speed.
+2. Speed is the gradient of a distance-time graph.
+3. (36 - 19) ÷ (7 - 5) = 8.5 m/s.
+
+Answer: 8.5
+"""
+regular = """
 On a distance-time graph (metres and seconds), the tangent at t = 8 passes through (5, 19) and (7, 36). What is the speed at t = 8, in m/s?
 
 1. Speed is the gradient of a distance-time graph.
@@ -945,6 +1377,15 @@ title = "Speed from a tangent"
 body = """
 On a distance-time graph (metres and seconds), the tangent at t = 7 passes through (4, 10) and (10, 82). What is the speed at t = 7, in m/s?
 
+1. On a distance-time graph, the gradient tells you the speed.
+2. Speed is the gradient of a distance-time graph.
+3. (82 - 10) ÷ (10 - 4) = 12 m/s.
+
+Answer: 12
+"""
+regular = """
+On a distance-time graph (metres and seconds), the tangent at t = 7 passes through (4, 10) and (10, 82). What is the speed at t = 7, in m/s?
+
 1. Speed is the gradient of a distance-time graph.
 2. (82 - 10) ÷ (10 - 4) = 12 m/s.
 
@@ -958,6 +1399,15 @@ title = "Acceleration from a tangent"
 body = """
 On a velocity-time graph (m/s and seconds), the tangent at t = 8 passes through (7, 13) and (9, 29). What is the acceleration at t = 8, in m/s²?
 
+1. On a velocity-time graph, the gradient tells you the acceleration.
+2. Acceleration is the gradient of a velocity-time graph.
+3. (29 - 13) ÷ (9 - 7) = 8 m/s².
+
+Answer: 8
+"""
+regular = """
+On a velocity-time graph (m/s and seconds), the tangent at t = 8 passes through (7, 13) and (9, 29). What is the acceleration at t = 8, in m/s²?
+
 1. Acceleration is the gradient of a velocity-time graph.
 2. (29 - 13) ÷ (9 - 7) = 8 m/s².
 
@@ -969,6 +1419,15 @@ generated = true
 [[concepts.examples]]
 title = "Acceleration from a tangent"
 body = """
+On a velocity-time graph (m/s and seconds), the tangent at t = 2 passes through (1, 0) and (4, 9). What is the acceleration at t = 2, in m/s²?
+
+1. On a velocity-time graph, the gradient tells you the acceleration.
+2. Acceleration is the gradient of a velocity-time graph.
+3. (9 - 0) ÷ (4 - 1) = 3 m/s².
+
+Answer: 3
+"""
+regular = """
 On a velocity-time graph (m/s and seconds), the tangent at t = 2 passes through (1, 0) and (4, 9). What is the acceleration at t = 2, in m/s²?
 
 1. Acceleration is the gradient of a velocity-time graph.

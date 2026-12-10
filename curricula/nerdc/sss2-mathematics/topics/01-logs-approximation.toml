@@ -14,36 +14,100 @@ description = "Use bar notation for logarithms of numbers between 0 and 1, and c
 prerequisites = ["sss1_log_calculations"]
 
 [[concepts.lessons]]
-title = "Negative characteristics and the bar"
+title = "Logs of small numbers"
 body = """
-For a number between 0 and 1, the logarithm is negative. In standard form,
-0.02 = 2 × 10⁻², so
+The words:
+- The logarithm (log) of a number tells you the power of 10 that makes it. log 100 = 2, because 10² = 100.
+- The characteristic is the whole-number part of a log.
+- The mantissa is the decimal part of a log. Log tables give the mantissa.
 
-    log 0.02 = -2 + log 2 = -2 + 0.3010.
+For a number between 0 and 1, the log is negative, because the power of 10 is negative. 0.02 = 2 × 10⁻².
 
-We keep the decimal part (the mantissa) positive, because that is the part the
-tables give, and write the negative whole number with a bar over it:
+So log 0.02 = -2 + log 2 = -2 + 0.3010.
 
-    log 0.02 = 2̄.3010   (read "bar two point three zero one zero").
+We keep the mantissa (0.3010) positive, because that is the part the tables give. We write the -2 as a 2 with a bar over it:
 
+    log 0.02 = 2̄.3010   (say "bar two point three zero one zero")
+
+The bar means "this whole number is negative". The decimal part is still positive.
+"""
+regular = """
+For a number between 0 and 1 the logarithm is negative. In standard form 0.02 = 2 × 10⁻², so log 0.02 = -2 + 0.3010.
+
+We keep the mantissa (decimal part) positive, as the tables give it, and write the negative characteristic with a bar: log 0.02 = 2̄.3010.
+"""
+
+[[concepts.lessons]]
+title = "Finding the characteristic"
+body = """
+Method:
+1. Write the number in standard form: a number from 1 to 10, times a power of 10.
+2. The power of 10 is the characteristic.
+3. Look up the mantissa of the first part in the tables.
+
+    0.5   = 5 × 10⁻¹  ->  log 0.5   = 1̄.6990
+    0.05  = 5 × 10⁻²  ->  log 0.05  = 2̄.6990
+    0.005 = 5 × 10⁻³  ->  log 0.005 = 3̄.6990
+
+The mantissa stays the same (0.6990). Only the bar number changes.
+
+Quick rule: count the zeros straight after the point, then add 1. 0.005 has 2 zeros, so the characteristic is bar 3.
+
+Going back (antilog): the mantissa gives the digits, and the bar number tells you where the point goes. 2̄.3010 -> digits 2, times 10⁻², so 0.02.
+"""
+regular = """
 The characteristic is the power of 10 in standard form:
+
     log 0.5 = 1̄.6990,  log 0.05 = 2̄.6990,  log 0.005 = 3̄.6990.
 
-Calculating with bars. Treat the bar part as negative and the decimal part as
-positive.
-- Adding: 1̄.6990 + 2̄.4771. Decimals: 1.1761 (carry 1). Whole numbers:
-  -1 + -2 + 1 = -2. Answer 2̄.1761.
-- Multiplying: 2̄.3010 × 3 = -6 + 0.9030 = 6̄.9030.
-- Dividing: make the bar part exactly divisible first.
-  3̄.5000 ÷ 2 = (4̄ + 1.5000) ÷ 2 = 2̄.7500.
+To find a number from its log, the mantissa gives the digits and the bar tells you where the point goes: antilog 2̄.3010 = 2 × 10⁻² = 0.02.
+"""
 
-To find the number from its logarithm, the bar tells you where the decimal
-point goes: antilog of 2̄.3010 is 2 × 10⁻² = 0.02.
+[[concepts.lessons]]
+title = "Adding, multiplying and dividing with bars"
+body = """
+Rule: the bar part is negative, the decimal part is positive. Work on them separately.
+
+Adding: 1̄.6990 + 2̄.4771
+1. Add the decimals: 0.6990 + 0.4771 = 1.1761. Keep .1761 and carry 1.
+2. Add the whole numbers: -1 + -2 + 1 (the carry) = -2.
+3. Answer: 2̄.1761.
+
+Multiplying: 2̄.3010 × 3
+1. Multiply the bar part: -2 × 3 = -6.
+2. Multiply the decimal: 0.3010 × 3 = 0.9030.
+3. Answer: 6̄.9030.
+
+Dividing: 3̄.5000 ÷ 2
+1. -3 does not divide by 2 exactly. So borrow: write -3 + 0.5 as -4 + 1.5.
+2. Divide each part: -4 ÷ 2 = -2, and 1.5 ÷ 2 = 0.75.
+3. Answer: 2̄.7500.
+"""
+regular = """
+Treat the bar part as negative and the decimal part as positive.
+
+- Adding: 1̄.6990 + 2̄.4771. Decimals 1.1761 (carry 1); whole numbers -1 + -2 + 1 = -2. Answer 2̄.1761.
+- Multiplying: 2̄.3010 × 3 = -6 + 0.9030 = 6̄.9030.
+- Dividing: make the bar part divisible first. 3̄.5000 ÷ 2 = (4̄ + 1.5000) ÷ 2 = 2̄.7500.
 """
 
 [[concepts.examples]]
 title = "A product of small numbers"
 body = """
+Use logarithms to find 0.02 × 0.3. (log 2 = 0.3010, log 3 = 0.4771, log 6 = 0.7782)
+
+1. To multiply numbers, add their logs.
+2. 0.02 = 2 × 10⁻², so log 0.02 = 2̄.3010.
+3. 0.3 = 3 × 10⁻¹, so log 0.3 = 1̄.4771.
+4. Add the decimals: 0.3010 + 0.4771 = 0.7781. Nothing to carry.
+5. Add the bar numbers: -2 + -1 = -3. The sum is 3̄.7781.
+6. Antilog: 0.7781 is very close to log 6 (0.7782), so the digits are 6. The bar 3 means × 10⁻³.
+7. 6 × 10⁻³ = 0.006.
+8. Check: 0.02 × 0.3 = 0.006. ✓
+
+Answer: 0.006.
+"""
+regular = """
 Use logarithms to find 0.02 × 0.3. (log 2 = 0.3010, log 3 = 0.4771, log 6 = 0.7782)
 
 1. log 0.02 = 2̄.3010 and log 0.3 = 1̄.4771.
@@ -58,6 +122,20 @@ title = "A square root"
 body = """
 Use logarithms to find √0.0004. (log 4 = 0.6021, log 2 = 0.3010)
 
+1. To find a square root, divide the log by 2.
+2. 0.0004 = 4 × 10⁻⁴, so log 0.0004 = 4̄.6021.
+3. Divide the bar part: -4 ÷ 2 = -2. It divides exactly, so no borrowing is needed.
+4. Divide the decimal: 0.6021 ÷ 2 = 0.3010 (to 4 d.p.).
+5. So the result is 2̄.3010.
+6. Antilog: 0.3010 is log 2, so the digits are 2. The bar 2 means × 10⁻².
+7. 2 × 10⁻² = 0.02.
+8. Check: 0.02 × 0.02 = 0.0004. ✓
+
+Answer: 0.02.
+"""
+regular = """
+Use logarithms to find √0.0004. (log 4 = 0.6021, log 2 = 0.3010)
+
 1. log 0.0004 = 4̄.6021.
 2. Divide by 2: 4̄ ÷ 2 = 2̄ exactly, and 0.6021 ÷ 2 = 0.3010 (to 4 d.p.).
    So the result is 2̄.3010.
@@ -68,6 +146,15 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Characteristic of a small number"
 body = """
+What is the characteristic of log 0.33? Write it as a negative whole number, for example -2.
+
+1. The characteristic is the power of 10 when the number is written as (a number from 1 to 10) × 10 to a power.
+2. 0.33 = 3.3 ÷ 10, which is between 10^-1 and 10^0.
+3. The characteristic is the power of ten: -1.
+
+Answer: -1
+"""
+regular = """
 What is the characteristic of log 0.33? Write it as a negative whole number, for example -2.
 
 1. 0.33 = 3.3 ÷ 10, which is between 10^-1 and 10^0.
@@ -83,6 +170,15 @@ title = "Characteristic of a small number"
 body = """
 What is the characteristic of log 0.00011? Write it as a negative whole number, for example -2.
 
+1. The characteristic is the power of 10 when the number is written as (a number from 1 to 10) × 10 to a power.
+2. 0.00011 = 1.1 ÷ 10,000, which is between 10^-4 and 10^-3.
+3. The characteristic is the power of ten: -4.
+
+Answer: -4
+"""
+regular = """
+What is the characteristic of log 0.00011? Write it as a negative whole number, for example -2.
+
 1. 0.00011 = 1.1 ÷ 10,000, which is between 10^-4 and 10^-3.
 2. The characteristic is the power of ten: -4.
 
@@ -94,6 +190,15 @@ generated = true
 [[concepts.examples]]
 title = "Bar notation"
 body = """
+log 4 = 0.6021. Which is log 0.4?
+
+1. The log of a small number = a negative whole number (the bar part) + the log of its digits (the decimal part).
+2. 0.4 = 4 ÷ 10.
+3. log 0.4 = -1 + 0.6021 = 1̄.6021.
+
+Answer: 1̄.6021
+"""
+regular = """
 log 4 = 0.6021. Which is log 0.4?
 
 1. 0.4 = 4 ÷ 10.
@@ -109,6 +214,15 @@ title = "Bar notation"
 body = """
 log 5 = 0.6990. Which is log 0.005?
 
+1. The log of a small number = a negative whole number (the bar part) + the log of its digits (the decimal part).
+2. 0.005 = 5 ÷ 1,000.
+3. log 0.005 = -3 + 0.6990 = 3̄.6990.
+
+Answer: 3̄.6990
+"""
+regular = """
+log 5 = 0.6990. Which is log 0.005?
+
 1. 0.005 = 5 ÷ 1,000.
 2. log 0.005 = -3 + 0.6990 = 3̄.6990.
 
@@ -120,6 +234,15 @@ generated = true
 [[concepts.examples]]
 title = "Adding in bar notation"
 body = """
+Work out 1̄.2733 + 1̄.2532 in bar notation.
+
+1. The bar part is negative and the decimal part is positive. Add the decimal parts first, then the bar parts, with any carry.
+2. Add the decimal parts: 0.2733 + 0.2532 = 0.5265.
+3. Add the characteristics, including any carry: the total is 2̄.5265.
+
+Answer: 2̄.5265
+"""
+regular = """
 Work out 1̄.2733 + 1̄.2532 in bar notation.
 
 1. Add the decimal parts: 0.2733 + 0.2532 = 0.5265.
@@ -135,6 +258,15 @@ title = "Adding in bar notation"
 body = """
 Work out 3̄.4833 + 3̄.9457 in bar notation.
 
+1. The bar part is negative and the decimal part is positive. Add the decimal parts first, then the bar parts, with any carry.
+2. Add the decimal parts: 0.4833 + 0.9457 = 1.429.
+3. Add the characteristics, including any carry: the total is 5̄.4290.
+
+Answer: 5̄.4290
+"""
+regular = """
+Work out 3̄.4833 + 3̄.9457 in bar notation.
+
 1. Add the decimal parts: 0.4833 + 0.9457 = 1.429.
 2. Add the characteristics, including any carry: the total is 5̄.4290.
 
@@ -148,6 +280,15 @@ title = "Antilogarithms"
 body = """
 log 7 = 0.8451. Which number has logarithm 2̄.8451?
 
+1. An antilog goes backwards: from the log to the number. The decimal part gives the digits; the bar part says where the point goes.
+2. The decimal part 0.8451 gives the digits 7.
+3. The characteristic -2 means × 10^-2: 0.07.
+
+Answer: 0.07
+"""
+regular = """
+log 7 = 0.8451. Which number has logarithm 2̄.8451?
+
 1. The decimal part 0.8451 gives the digits 7.
 2. The characteristic -2 means × 10^-2: 0.07.
 
@@ -159,6 +300,15 @@ generated = true
 [[concepts.examples]]
 title = "Antilogarithms"
 body = """
+log 9 = 0.9542. Which number has logarithm 2̄.9542?
+
+1. An antilog goes backwards: from the log to the number. The decimal part gives the digits; the bar part says where the point goes.
+2. The decimal part 0.9542 gives the digits 9.
+3. The characteristic -2 means × 10^-2: 0.09.
+
+Answer: 0.09
+"""
+regular = """
 log 9 = 0.9542. Which number has logarithm 2̄.9542?
 
 1. The decimal part 0.9542 gives the digits 9.
@@ -304,29 +454,70 @@ description = "Find the greatest possible error and limits of a rounded measurem
 prerequisites = ["jss1_decimal_places_significant_figures", "jss2_percentages"]
 
 [[concepts.lessons]]
-title = "How wrong could it be?"
+title = "Every measurement is rounded"
 body = """
-Every measurement is rounded. A length given as 6.4 cm to the nearest
-millimetre (0.1 cm) could really be anything from 6.35 cm up to (but not
-including) 6.45 cm.
+The words:
+- The unit of rounding is the size of the steps you rounded to, for example "to the nearest 0.1 cm".
+- The greatest possible error is half the unit of rounding.
+- The lower limit and upper limit (bounds) are the smallest and largest the true value could be.
 
-- The greatest possible error is half the unit of rounding: here 0.05 cm.
+Example: a length is 6.4 cm to the nearest 0.1 cm.
+1. Unit of rounding = 0.1 cm.
+2. Greatest possible error = 0.1 ÷ 2 = 0.05 cm.
+3. Lower limit = 6.4 - 0.05 = 6.35 cm.
+4. Upper limit = 6.4 + 0.05 = 6.45 cm.
+
+So the true length is from 6.35 cm up to (but not including) 6.45 cm. Anything in that range rounds to 6.4.
+"""
+regular = """
+A length of 6.4 cm to the nearest 0.1 cm could really be anything from 6.35 cm up to (but not including) 6.45 cm.
+
+- The greatest possible error is half the unit of rounding: 0.05 cm.
 - The lower and upper limits (bounds) are 6.35 cm and 6.45 cm.
+"""
 
-Error is the difference between the measured (or estimated) value and the true
-value. Percentage error compares the error with the true value:
+[[concepts.lessons]]
+title = "Percentage error"
+body = """
+The error is how far the measured (or guessed) value is from the true value:
 
-    percentage error = (error ÷ true value) × 100%.
+    error = true value - measured value   (ignore the minus sign)
 
-When only a rounded measurement is known, use the greatest possible error and
-the measured value:
+Percentage error compares the error with the true value:
 
-    percentage error = (greatest possible error ÷ measured value) × 100%.
+    percentage error = (error ÷ true value) × 100%
+
+Example: you guess 45 kg, the true mass is 50 kg.
+1. Error = 50 - 45 = 5 kg.
+2. Percentage error = 5 ÷ 50 × 100% = 10%.
+
+When you only have a rounded measurement, you do not know the true value. Then use the greatest possible error and the measured value:
+
+    percentage error = (greatest possible error ÷ measured value) × 100%
+"""
+regular = """
+Error is the difference between the measured (or estimated) value and the true value.
+
+    percentage error = (error ÷ true value) × 100%
+
+When only a rounded measurement is known, use the greatest possible error and the measured value:
+
+    percentage error = (greatest possible error ÷ measured value) × 100%
 """
 
 [[concepts.examples]]
 title = "An estimate"
 body = """
+A trader estimates a bag of rice at 45 kg. Its true mass is 50 kg. Find the percentage error.
+
+1. The error is how far the estimate is from the truth: 50 - 45 = 5 kg.
+2. Compare it with the true value: 5 ÷ 50 = 0.1.
+3. Change to a percentage: 0.1 × 100% = 10%.
+4. Check: 10% of 50 kg is 5 kg, which is the error. ✓
+
+Answer: 10%.
+"""
+regular = """
 A trader estimates a bag of rice at 45 kg. Its true mass is 50 kg. Find the
 percentage error.
 
@@ -340,6 +531,17 @@ title = "A rounded measurement"
 body = """
 A rod is measured as 2.5 m to the nearest 0.1 m. Find the percentage error.
 
+1. The unit of rounding is 0.1 m.
+2. Greatest possible error = half of it = 0.1 ÷ 2 = 0.05 m.
+3. We do not know the true length, so divide by the measured value: 0.05 ÷ 2.5 = 0.02.
+4. Change to a percentage: 0.02 × 100% = 2%.
+5. Check: 2% of 2.5 m is 0.05 m. ✓
+
+Answer: 2%.
+"""
+regular = """
+A rod is measured as 2.5 m to the nearest 0.1 m. Find the percentage error.
+
 1. Greatest possible error = 0.1 ÷ 2 = 0.05 m.
 2. Percentage error = 0.05/2.5 × 100% = 2%.
 """
@@ -348,6 +550,15 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Greatest possible error"
 body = """
+A quantity is measured as 41.5 s to the nearest 0.5 s. What is the greatest possible error, in s?
+
+1. A measurement rounded to a unit could be wrong by up to half of that unit, either way.
+2. The greatest possible error is half the unit of measurement.
+3. 0.5 ÷ 2 = 0.25 s.
+
+Answer: 0.25
+"""
+regular = """
 A quantity is measured as 41.5 s to the nearest 0.5 s. What is the greatest possible error, in s?
 
 1. The greatest possible error is half the unit of measurement.
@@ -363,6 +574,15 @@ title = "Greatest possible error"
 body = """
 A quantity is measured as 41.7 kg to the nearest 0.1 kg. What is the greatest possible error, in kg?
 
+1. A measurement rounded to a unit could be wrong by up to half of that unit, either way.
+2. The greatest possible error is half the unit of measurement.
+3. 0.1 ÷ 2 = 0.05 kg.
+
+Answer: 0.05
+"""
+regular = """
+A quantity is measured as 41.7 kg to the nearest 0.1 kg. What is the greatest possible error, in kg?
+
 1. The greatest possible error is half the unit of measurement.
 2. 0.1 ÷ 2 = 0.05 kg.
 
@@ -374,6 +594,15 @@ generated = true
 [[concepts.examples]]
 title = "Limits of accuracy"
 body = """
+A quantity is given as 37 kg to the nearest 1 kg. Which are its lower and upper limits?
+
+1. The true value could be up to half a unit below or above the measurement. Those are the lower and upper limits.
+2. Half of 1 is 0.5.
+3. Limits: 37 - 0.5 = 36.5 and 37 + 0.5 = 37.5.
+
+Answer: 36.5 kg and 37.5 kg
+"""
+regular = """
 A quantity is given as 37 kg to the nearest 1 kg. Which are its lower and upper limits?
 
 1. Half of 1 is 0.5.
@@ -389,6 +618,15 @@ title = "Limits of accuracy"
 body = """
 A quantity is given as 590 cm to the nearest 10 cm. Which are its lower and upper limits?
 
+1. The true value could be up to half a unit below or above the measurement. Those are the lower and upper limits.
+2. Half of 10 is 5.
+3. Limits: 590 - 5 = 585 and 590 + 5 = 595.
+
+Answer: 585 cm and 595 cm
+"""
+regular = """
+A quantity is given as 590 cm to the nearest 10 cm. Which are its lower and upper limits?
+
 1. Half of 10 is 5.
 2. Limits: 590 - 5 = 585 and 590 + 5 = 595.
 
@@ -400,6 +638,15 @@ generated = true
 [[concepts.examples]]
 title = "Percentage error"
 body = """
+Someone estimates the volume of water in a tank as 44 litres. The true value is 45 litres. What is the percentage error correct to 2 decimal places? Give the number only.
+
+1. Error = how far the measured value is from the true value. Percentage error = error ÷ true value × 100%.
+2. Error = |44 - 45| = 1 litre.
+3. Percentage error = 1 ÷ 45 × 100 = 20/9 ≈ 2.22%.
+
+Answer: 2.22
+"""
+regular = """
 Someone estimates the volume of water in a tank as 44 litres. The true value is 45 litres. What is the percentage error correct to 2 decimal places? Give the number only.
 
 1. Error = |44 - 45| = 1 litre.
@@ -415,6 +662,15 @@ title = "Percentage error"
 body = """
 Someone estimates the length of a table as 33 cm. The true value is 31 cm. What is the percentage error correct to 2 decimal places? Give the number only.
 
+1. Error = how far the measured value is from the true value. Percentage error = error ÷ true value × 100%.
+2. Error = |33 - 31| = 2 cm.
+3. Percentage error = 2 ÷ 31 × 100 = 200/31 ≈ 6.45%.
+
+Answer: 6.45
+"""
+regular = """
+Someone estimates the length of a table as 33 cm. The true value is 31 cm. What is the percentage error correct to 2 decimal places? Give the number only.
+
 1. Error = |33 - 31| = 2 cm.
 2. Percentage error = 2 ÷ 31 × 100 = 200/31 ≈ 6.45%.
 
@@ -428,6 +684,15 @@ title = "Percentage error of a measurement"
 body = """
 A quantity is measured as 120 litres to the nearest 1 litre. What is the percentage error correct to 2 decimal places? Give the number only.
 
+1. We do not know the true value, so use the greatest possible error and divide by the measured value.
+2. Greatest possible error = 1 ÷ 2 = 0.5 litres.
+3. Percentage error = 0.5 ÷ 120 × 100 = 5/12 ≈ 0.42%.
+
+Answer: 0.42
+"""
+regular = """
+A quantity is measured as 120 litres to the nearest 1 litre. What is the percentage error correct to 2 decimal places? Give the number only.
+
 1. Greatest possible error = 1 ÷ 2 = 0.5 litres.
 2. Percentage error = 0.5 ÷ 120 × 100 = 5/12 ≈ 0.42%.
 
@@ -439,6 +704,15 @@ generated = true
 [[concepts.examples]]
 title = "Percentage error of a measurement"
 body = """
+A quantity is measured as 19.5 litres to the nearest 0.1 litres. What is the percentage error correct to 2 decimal places? Give the number only.
+
+1. We do not know the true value, so use the greatest possible error and divide by the measured value.
+2. Greatest possible error = 0.1 ÷ 2 = 0.05 litres.
+3. Percentage error = 0.05 ÷ 19.5 × 100 = 10/39 ≈ 0.26%.
+
+Answer: 0.26
+"""
+regular = """
 A quantity is measured as 19.5 litres to the nearest 0.1 litres. What is the percentage error correct to 2 decimal places? Give the number only.
 
 1. Greatest possible error = 0.1 ÷ 2 = 0.05 litres.
