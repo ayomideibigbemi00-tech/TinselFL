@@ -1430,8 +1430,19 @@ def data_collection(rng: random.Random, level: float) -> Problem:
             "How many items is that?",
             5 * bundles + singles,
             [
-                "Each bundle (four strokes crossed by a fifth) stands for 5.",
-                f"{bundles} × 5 + {singles} = {5 * bundles + singles}.",
+                (
+                    "A tally counts things with short strokes. We draw four strokes, "
+                    "then the fifth stroke goes across them. That makes a bundle of 5."
+                ),
+                (
+                    f"Count the bundles: there are {bundles}. "
+                    f"Each bundle is 5, so {bundles} × 5 = {5 * bundles}."
+                ),
+                (
+                    f"Add the single strokes: {5 * bundles} + {singles} = "
+                    f"{5 * bundles + singles}."
+                ),
+                f"Check: counting in fives and then ones gives {5 * bundles + singles}.",
             ],
             title="Reading a tally",
         )
@@ -1448,8 +1459,13 @@ def data_collection(rng: random.Random, level: float) -> Problem:
             "asked?",
             sum(counts),
             [
-                "Add all the frequencies.",
+                (
+                    "The frequency is how many times something happens. Here it is "
+                    "the number of pupils for each shoe size."
+                ),
+                "Every pupil asked is in exactly one row, so add all the frequencies.",
                 f"{' + '.join(map(str, counts))} = {sum(counts)}.",
+                f"So {sum(counts)} pupils were asked.",
             ],
             title="Reading a frequency table",
         )
@@ -1465,12 +1481,23 @@ def data_collection(rng: random.Random, level: float) -> Problem:
             f"shows {shown} symbols. How many bags is that?",
             value,
             [
-                f"Each whole symbol is {key} bags"
-                + (f" and half a symbol is {key // 2}." if half else "."),
-                f"{symbols} × {key}"
-                + (f" + {key // 2}" if half else "")
-                + f" = {value}.",
-            ],
+                (
+                    "A pictogram uses small pictures (symbols) to show numbers. "
+                    "The key tells you what one symbol stands for."
+                ),
+                (
+                    f"One whole symbol = {key} bags, so {symbols} symbols = "
+                    f"{symbols} × {key} = {symbols * key} bags."
+                ),
+            ]
+            + (
+                [
+                    f"Half a symbol is half of {key}, which is {key // 2} bags.",
+                    f"Add them: {symbols * key} + {key // 2} = {value} bags.",
+                ]
+                if half
+                else [f"So the row shows {value} bags."]
+            ),
             title="Reading a pictogram",
         )
 
@@ -1488,7 +1515,19 @@ def data_collection(rng: random.Random, level: float) -> Problem:
             f"A bar chart of favourite fruits has bars of height {chart}. How many "
             f"more pupils chose {fruits[i]} than {fruits[j]}?",
             counts[i] - counts[j],
-            [f"{counts[i]} - {counts[j]} = {counts[i] - counts[j]}."],
+            [
+                (
+                    "In a bar chart, the height of each bar tells you how many pupils "
+                    "chose that thing."
+                ),
+                (
+                    f"{fruits[i].capitalize()}: {counts[i]} pupils. "
+                    f"{fruits[j].capitalize()}: {counts[j]} pupils."
+                ),
+                '"How many more" means take away the smaller from the bigger.',
+                f"{counts[i]} - {counts[j]} = {counts[i] - counts[j]}.",
+                f"Check: {counts[j]} + {counts[i] - counts[j]} = {counts[i]}.",
+            ],
             title="Reading a bar chart",
         )
 
@@ -1499,8 +1538,17 @@ def data_collection(rng: random.Random, level: float) -> Problem:
         f"fraction of the pupils chose {top}? Give a fraction in lowest terms.",
         frac(share),
         [
+            (
+                "First find how many pupils there are in all. Add the heights of "
+                "all the bars."
+            ),
             f"Total pupils: {' + '.join(map(str, counts))} = {sum(counts)}.",
-            f"{top.capitalize()}: {max(counts)} out of {sum(counts)} = {frac(share)}.",
+            f"{top.capitalize()} has the tallest bar: {max(counts)} pupils.",
+            (
+                f"So the fraction is {max(counts)} out of {sum(counts)}, "
+                f"written {max(counts)}/{sum(counts)}."
+            ),
+            f"Write it in lowest terms: {max(counts)}/{sum(counts)} = {frac(share)}.",
         ],
         title="Fractions from a bar chart",
     )
@@ -1530,7 +1578,12 @@ def mode_median(rng: random.Random, level: float) -> Problem:
             modes[0],
             [
                 "The mode is the value that appears most often.",
-                f"{modes[0]} appears {top} times, more than any other value.",
+                "Count how many times each value appears.",
+                (
+                    f"{modes[0]} appears {top} times. Every other value appears "
+                    "fewer times."
+                ),
+                f"So the mode is {modes[0]}.",
             ],
             title="Finding the mode",
         )
@@ -1542,19 +1595,32 @@ def mode_median(rng: random.Random, level: float) -> Problem:
 
     if count % 2:
         median = Fraction(ordered[middle])
-        how = f"There are {count} values, so the median is value number {middle + 1}: {ordered[middle]}."
+        how = (
+            f"There are {count} values. That is an odd number, so there is one "
+            f"middle value: value number {middle + 1}, with {middle} values on "
+            f"each side. It is {ordered[middle]}."
+        )
     else:
         median = Fraction(ordered[middle - 1] + ordered[middle], 2)
         how = (
-            f"There are {count} values, so the median is halfway between values "
-            f"{middle} and {middle + 1}: ({ordered[middle - 1]} + {ordered[middle]}) "
-            f"÷ 2 = {dstr(median)}."
+            f"There are {count} values. That is an even number, so there are two "
+            f"middle values: value number {middle} ({ordered[middle - 1]}) and "
+            f"value number {middle + 1} ({ordered[middle]}). The median is halfway "
+            f"between them: ({ordered[middle - 1]} + {ordered[middle]}) ÷ 2 = "
+            f"{dstr(median)}."
         )
 
     return Problem(
         f"What is the median of {_list_text(values)}?",
         dstr(median),
-        [f"Put the values in order: {_list_text(ordered)}.", how],
+        [
+            (
+                "The median is the middle value when the values are put in order "
+                "from smallest to biggest."
+            ),
+            f"Put the values in order: {_list_text(ordered)}.",
+            how,
+        ],
         title="Finding the median",
     )
 
@@ -1576,8 +1642,14 @@ def mean(rng: random.Random, level: float) -> Problem:
             f"What is the mean of {_list_text(values)}?",
             m,
             [
+                (
+                    "The mean shares the total out equally. Add all the values, then "
+                    "divide by how many values there are."
+                ),
                 f"Add them: {' + '.join(map(str, values))} = {sum(values)}.",
-                f"Divide by how many there are: {sum(values)} ÷ {count} = {m}.",
+                f"Count them: there are {count} values.",
+                f"Divide: {sum(values)} ÷ {count} = {m}.",
+                f"Check: {m} × {count} = {sum(values)}, the total.",
             ],
             title="Finding the mean",
         )
@@ -1588,7 +1660,15 @@ def mean(rng: random.Random, level: float) -> Problem:
             f"The mean age of {count} children is {m} years. What is the total of "
             "their ages, in years?",
             count * m,
-            ["Total = mean × number of values.", f"{m} × {count} = {count * m} years."],
+            [
+                (
+                    "The mean is the total shared equally. So if each child had the "
+                    f"mean age, {m} years, the total would be the same."
+                ),
+                "So total = mean × number of children.",
+                f"{m} × {count} = {count * m} years.",
+                f"Check: {count * m} ÷ {count} = {m}, the mean.",
+            ],
             title="From the mean to the total",
         )
 
@@ -1607,9 +1687,18 @@ def mean(rng: random.Random, level: float) -> Problem:
             f"{_list_text(known)}. What is the last number?",
             missing,
             [
-                f"The total must be {count} × {m} = {count * m}.",
-                f"The known numbers add to {sum(known)}.",
-                f"The last number is {count * m} - {sum(known)} = {missing}.",
+                "Total = mean × how many numbers there are.",
+                f"So all {count} numbers must add up to {count} × {m} = {count * m}.",
+                (
+                    f"Add the {count - 1} numbers we know: "
+                    f"{' + '.join(map(str, known))} = {sum(known)}."
+                ),
+                "The last number is whatever is left over to reach the total.",
+                f"{count * m} - {sum(known)} = {missing}.",
+                (
+                    f"Check: {sum(known)} + {missing} = {count * m}, and "
+                    f"{count * m} ÷ {count} = {m}."
+                ),
             ],
             title="A missing value",
         )
@@ -1627,8 +1716,14 @@ def mean(rng: random.Random, level: float) -> Problem:
         f"What is the mean of {_list_text(values)}?",
         dstr(m),
         [
+            (
+                "Add all the values, then divide by how many there are. Line up the "
+                "decimal points when you add."
+            ),
             f"Add them: {' + '.join(dstr(v) for v in values)} = {dstr(sum(values))}.",
-            f"Divide by {count}: {dstr(sum(values))} ÷ {count} = {dstr(m)}.",
+            f"There are {count} values, so divide by {count}.",
+            f"{dstr(sum(values))} ÷ {count} = {dstr(m)}.",
+            f"Check: {dstr(m)} × {count} = {dstr(m * count)}, the total.",
         ],
         title="Mean of decimals",
     )
@@ -1657,11 +1752,17 @@ def simple_probability(rng: random.Random, level: float) -> Problem:
             f"A fair die is rolled. What is the probability of getting {words}? {tail}",
             frac(p),
             [
-                "There are 6 equally likely outcomes.",
+                "Probability = number of ways we want ÷ number of ways in all.",
                 (
-                    f"The favourable ones are {', '.join(map(str, target))}: "
-                    f"{len(target)} of them, so P = {len(target)}/6 = {frac(p)}."
+                    "A die can land on 1, 2, 3, 4, 5 or 6. That is 6 ways in all, and "
+                    "each is equally likely because the die is fair."
                 ),
+                (
+                    f"The ways we want are {', '.join(map(str, target))}. "
+                    f"That is {len(target)} way{'s' if len(target) > 1 else ''}."
+                ),
+                f"P = {len(target)}/6"
+                + (f" = {frac(p)} in lowest terms." if len(target) > 1 else "."),
             ],
             title="Rolling a die",
         )
@@ -1684,10 +1785,17 @@ def simple_probability(rng: random.Random, level: float) -> Problem:
             f"is the probability it is {colours[pick]}? {tail}",
             frac(p),
             [
-                f"Total beads: {sum(counts)}.",
+                "Probability = number of ways we want ÷ number of ways in all.",
                 (
-                    f"{colours[pick].capitalize()} beads: {counts[pick]}, so P = "
-                    f"{counts[pick]}/{sum(counts)} = {frac(p)}."
+                    f"Every bead is one way. Total beads: "
+                    f"{' + '.join(map(str, counts))} = {sum(counts)}."
+                ),
+                f"The ways we want are the {colours[pick]} beads: {counts[pick]}.",
+                f"P = {counts[pick]}/{sum(counts)}"
+                + (
+                    f" = {frac(p)} in lowest terms."
+                    if frac(p) != f"{counts[pick]}/{sum(counts)}"
+                    else ", already in lowest terms."
                 ),
             ],
             title="Beads in a bag",
@@ -1704,8 +1812,17 @@ def simple_probability(rng: random.Random, level: float) -> Problem:
             f"probability that it does not rain? {tail}",
             frac(1 - p),
             [
-                "It either rains or it does not, so the two probabilities add to 1.",
-                f"1 - {frac(p)} = {frac(1 - p)}.",
+                (
+                    "Something certain has probability 1. It is certain that tomorrow "
+                    "it either rains or does not rain."
+                ),
+                "So P(rain) + P(no rain) = 1, which means P(no rain) = 1 - P(rain).",
+                (
+                    f"Write 1 as 20/20 so both have the same bottom number: "
+                    f"20/20 - {p.numerator * (20 // p.denominator)}/20 = "
+                    f"{20 - p.numerator * (20 // p.denominator)}/20."
+                ),
+                f"In lowest terms that is {frac(1 - p)}.",
             ],
             title="The event not happening",
         )
@@ -1727,10 +1844,20 @@ def simple_probability(rng: random.Random, level: float) -> Problem:
         f"probability that it shows {kind_of}? {tail}",
         frac(p),
         [
-            f"There are {top} equally likely cards.",
+            "Probability = number of ways we want ÷ number of ways in all.",
             (
-                f"The favourable ones are {', '.join(map(str, good))}: {len(good)} of "
-                f"them, so P = {len(good)}/{top} = {frac(p)}."
+                f"There are {top} cards and each is equally likely, so there are "
+                f"{top} ways in all."
+            ),
+            (
+                f"List the cards that show {kind_of}: {', '.join(map(str, good))}. "
+                f"That is {len(good)} cards."
+            ),
+            f"P = {len(good)}/{top}"
+            + (
+                f" = {frac(p)} in lowest terms."
+                if frac(p) != f"{len(good)}/{top}"
+                else ", already in lowest terms."
             ),
         ],
         title="Numbered cards",
@@ -1757,8 +1884,19 @@ def pie_charts(rng: random.Random, level: float) -> Problem:
             "angle of the rice sector, in degrees?",
             angle,
             [
-                f"Each pupil gets 360 ÷ {total} = {dstr(Fraction(360, total))}°.",
-                f"{part} × {dstr(Fraction(360, total))} = {angle}°.",
+                (
+                    "A pie chart is a circle cut into slices called sectors. The whole "
+                    f"circle is 360° and it stands for all {total} pupils."
+                ),
+                (
+                    f"Share the 360° between the pupils: 360 ÷ {total} = "
+                    f"{dstr(Fraction(360, total))}° for each pupil."
+                ),
+                (
+                    f"Rice has {part} pupils: {part} × {dstr(Fraction(360, total))} = "
+                    f"{angle}°."
+                ),
+                f"Check: {part}/{total} of 360 is {angle}.",
             ],
             shown=f"{angle}°",
             title="Angle of a sector",
@@ -1771,8 +1909,15 @@ def pie_charts(rng: random.Random, level: float) -> Problem:
             "the whole is it? Give a fraction in lowest terms.",
             frac(Fraction(angle, 360)),
             [
-                "The whole circle is 360°.",
-                f"{angle}/360 = {frac(Fraction(angle, 360))}.",
+                (
+                    "The whole circle is 360°, so the sector is "
+                    f"{angle} out of 360, written {angle}/360."
+                ),
+                (
+                    f"Simplify: divide the top and bottom by "
+                    f"{math.gcd(angle, 360)}. {angle}/360 = "
+                    f"{frac(Fraction(angle, 360))}."
+                ),
             ],
             title="Sector as a fraction",
         )
@@ -1785,8 +1930,22 @@ def pie_charts(rng: random.Random, level: float) -> Problem:
             f"sector is {angle}°. How many students take the bus?",
             part,
             [
-                f"{angle}° out of 360° is {frac(Fraction(angle, 360))} of the whole.",
-                f"{frac(Fraction(angle, 360))} × {total} = {part} students.",
+                f"The whole circle (360°) stands for all {total} students.",
+                (
+                    f"The bus sector is {angle}° out of 360°: {angle}/360 = "
+                    f"{frac(Fraction(angle, 360))} of the circle."
+                ),
+                (
+                    f"So the bus is {frac(Fraction(angle, 360))} of the {total} students. "
+                    "To find it, divide by the bottom number, then multiply by the "
+                    "top number."
+                ),
+                (
+                    f"{total} ÷ {Fraction(angle, 360).denominator} = "
+                    f"{total // Fraction(angle, 360).denominator}, then × "
+                    f"{Fraction(angle, 360).numerator} = {part} students."
+                ),
+                f"Check: {part} × 360 ÷ {total} = {angle}°.",
             ],
             title="From angle to number",
         )
@@ -1806,8 +1965,16 @@ def pie_charts(rng: random.Random, level: float) -> Problem:
             f"{angles[1]}° and {angles[2]}°. What is the fourth angle, in degrees?",
             rest,
             [
-                "The angles of a pie chart add up to 360°.",
-                f"360 - {sum(angles)} = {rest}°.",
+                (
+                    "All the sectors together make the whole circle, so their angles "
+                    "add up to 360°."
+                ),
+                (
+                    f"Add the three we know: {angles[0]} + {angles[1]} + {angles[2]} "
+                    f"= {sum(angles)}°."
+                ),
+                f"The fourth is what is left: 360 - {sum(angles)} = {rest}°.",
+                f"Check: {sum(angles)} + {rest} = 360.",
             ],
             shown=f"{rest}°",
             title="The missing sector",
@@ -1826,8 +1993,20 @@ def pie_charts(rng: random.Random, level: float) -> Problem:
         f"The food sector is {angle}°. How much is spent on food, in naira?",
         amount,
         [
-            f"Food is {angle}/360 = {frac(Fraction(angle, 360))} of the budget.",
-            f"{frac(Fraction(angle, 360))} × ₦{commas(budget)} = ₦{commas(amount)}.",
+            f"The whole circle (360°) stands for the whole ₦{commas(budget)}.",
+            (
+                f"Food is {angle}° out of 360°: {angle}/360 = "
+                f"{frac(Fraction(angle, 360))} of the budget."
+            ),
+            (
+                f"To find {frac(Fraction(angle, 360))} of an amount, divide by the "
+                "bottom number, then multiply by the top number."
+            ),
+            (
+                f"₦{commas(budget)} ÷ {Fraction(angle, 360).denominator} = "
+                f"₦{commas(budget // Fraction(angle, 360).denominator)}, then × "
+                f"{Fraction(angle, 360).numerator} = ₦{commas(amount)}."
+            ),
         ],
         shown=f"₦{commas(amount)}",
         title="A budget pie chart",

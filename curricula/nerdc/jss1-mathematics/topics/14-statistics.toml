@@ -14,22 +14,51 @@ description = "Record data with tally marks and frequency tables, and read simpl
 prerequisites = []
 
 [[concepts.lessons]]
-title = "From a list to a table"
+title = "What data is, and how to count it"
 body = """
-Statistics is about collecting information (data), organising it and using it
-to make decisions. A school might count how pupils travel to school to plan a
-new bus route.
+Data means facts or numbers that we collect. For example, we can ask every pupil in a class how they come to school. Their answers are data.
 
-Raw data is often a long list. A tally makes it easy to count: draw one stroke
-per item, and cross every fourth stroke with a fifth to make a bundle of five.
+Statistics is the part of maths about collecting data, putting it in order and using it to answer questions. A school might count how pupils travel so it can plan a bus route.
 
-The number of times each value appears is its frequency. A frequency table lists
-each value with its frequency. The frequencies always add up to the total
-number of items.
+When you first collect data, it is a long, untidy list. It is hard to count. A tally helps.
 
-The same data can be drawn as a pictogram (pictures, each standing for a number
-of items) or a bar chart (bars whose heights show the frequencies). Always read
-the key or the scale before reading a chart.
+How to tally:
+1. Draw one short stroke for each answer.
+2. Draw four strokes side by side. For the fifth, draw a stroke across the four. This is a bundle of 5.
+3. To count, go in fives for the bundles, then add the single strokes.
+
+Example: 2 bundles and 3 single strokes = 5 + 5 + 3 = 13.
+"""
+
+[[concepts.lessons]]
+title = "Frequency tables"
+body = """
+Frequency means how many times something happens. If 6 pupils walk to school, the frequency of "walk" is 6.
+
+A frequency table has two columns. The first lists each answer. The second gives its frequency.
+
+    Way to school   Frequency
+    Walk            6
+    Bus             3
+
+Check: the frequencies always add up to the total number of answers. If 9 pupils were asked, 6 + 3 must be 9.
+"""
+
+[[concepts.lessons]]
+title = "Pictograms and bar charts"
+body = """
+We can also draw data as a picture.
+
+A pictogram uses small pictures, called symbols. The key tells you what one symbol stands for. For example, the key might say one bag symbol = 10 bags of rice. Then 3 symbols = 3 × 10 = 30 bags. Half a symbol is half of 10 = 5 bags.
+
+A bar chart uses bars. The taller the bar, the bigger the number. Read the number at the top of each bar from the scale on the side.
+
+Always read the key or the scale first. Without it, you cannot tell what the picture means.
+
+Questions often ask:
+- "How many in all?" Add.
+- "How many more?" Take the smaller from the bigger.
+- "What fraction?" Write the part over the total, then simplify.
 """
 
 [[concepts.examples]]
@@ -39,9 +68,12 @@ Twelve pupils were asked how they come to school:
 
 walk, bus, walk, okada, bus, walk, car, walk, bus, walk, okada, walk
 
-1. Tally each choice: walk has one bundle of five and 1 stroke (6), bus 3
-   strokes, okada 2 strokes, car 1 stroke.
-2. Check the total: 6 + 3 + 2 + 1 = 12, the number of pupils.
+Make a frequency table.
+
+1. Go through the list one answer at a time. Draw a stroke next to the answer each time it appears.
+2. Walk: 6 strokes (one bundle of 5 and 1 more). Bus: 3 strokes. Okada: 2 strokes. Car: 1 stroke.
+3. Write each count in the frequency column.
+4. Check: 6 + 3 + 2 + 1 = 12. That is the number of pupils, so no answer was missed.
 
 Answer:
 
@@ -56,12 +88,12 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Reading a pictogram"
 body = """
-In a pictogram of oranges sold, one orange symbol stands for 4 oranges. Monday
-shows 5 symbols and a half symbol. How many oranges were sold on Monday?
+In a pictogram of oranges sold, one orange symbol stands for 4 oranges. Monday shows 5 symbols and a half symbol. How many oranges were sold on Monday?
 
-1. 5 whole symbols: 5 × 4 = 20.
-2. Half a symbol: 4 ÷ 2 = 2.
-3. 20 + 2 = 22.
+1. The key says one symbol = 4 oranges.
+2. 5 whole symbols: 5 × 4 = 20 oranges.
+3. Half a symbol is half of 4: 4 ÷ 2 = 2 oranges.
+4. Add them: 20 + 2 = 22.
 
 Answer: 22 oranges.
 """
@@ -72,8 +104,10 @@ title = "Reading a tally"
 body = """
 A tally shows 2 complete bundles of five and then 1 single stroke. How many items is that?
 
-1. Each bundle (four strokes crossed by a fifth) stands for 5.
-2. 2 × 5 + 1 = 11.
+1. A tally counts things with short strokes. We draw four strokes, then the fifth stroke goes across them. That makes a bundle of 5.
+2. Count the bundles: there are 2. Each bundle is 5, so 2 × 5 = 10.
+3. Add the single strokes: 10 + 1 = 11.
+4. Check: counting in fives and then ones gives 11.
 
 Answer: 11
 """
@@ -85,8 +119,10 @@ title = "Reading a tally"
 body = """
 A tally shows 6 complete bundles of five and then 4 single strokes. How many items is that?
 
-1. Each bundle (four strokes crossed by a fifth) stands for 5.
-2. 6 × 5 + 4 = 34.
+1. A tally counts things with short strokes. We draw four strokes, then the fifth stroke goes across them. That makes a bundle of 5.
+2. Count the bundles: there are 6. Each bundle is 5, so 6 × 5 = 30.
+3. Add the single strokes: 30 + 4 = 34.
+4. Check: counting in fives and then ones gives 34.
 
 Answer: 34
 """
@@ -98,8 +134,10 @@ title = "Reading a frequency table"
 body = """
 A frequency table of shoe sizes shows size 37: 15 pupils, size 38: 6 pupils, size 39: 4 pupils, size 40: 9 pupils. How many pupils were asked?
 
-1. Add all the frequencies.
-2. 15 + 6 + 4 + 9 = 34.
+1. The frequency is how many times something happens. Here it is the number of pupils for each shoe size.
+2. Every pupil asked is in exactly one row, so add all the frequencies.
+3. 15 + 6 + 4 + 9 = 34.
+4. So 34 pupils were asked.
 
 Answer: 34
 """
@@ -111,8 +149,9 @@ title = "Reading a pictogram"
 body = """
 In a pictogram, one symbol stands for 20 bags of rice. A row shows 2 symbols. How many bags is that?
 
-1. Each whole symbol is 20 bags.
-2. 2 × 20 = 40.
+1. A pictogram uses small pictures (symbols) to show numbers. The key tells you what one symbol stands for.
+2. One whole symbol = 20 bags, so 2 symbols = 2 × 20 = 40 bags.
+3. So the row shows 40 bags.
 
 Answer: 40
 """
@@ -124,8 +163,10 @@ title = "Reading a pictogram"
 body = """
 In a pictogram, one symbol stands for 4 bags of rice. A row shows 7 and a half symbols. How many bags is that?
 
-1. Each whole symbol is 4 bags and half a symbol is 2.
-2. 7 × 4 + 2 = 30.
+1. A pictogram uses small pictures (symbols) to show numbers. The key tells you what one symbol stands for.
+2. One whole symbol = 4 bags, so 7 symbols = 7 × 4 = 28 bags.
+3. Half a symbol is half of 4, which is 2 bags.
+4. Add them: 28 + 2 = 30 bags.
 
 Answer: 30
 """
@@ -137,7 +178,11 @@ title = "Reading a bar chart"
 body = """
 A bar chart of favourite fruits has bars of height 25 for mango, 10 for banana, 12 for pawpaw, 27 for pineapple. How many more pupils chose pawpaw than banana?
 
-1. 12 - 10 = 2.
+1. In a bar chart, the height of each bar tells you how many pupils chose that thing.
+2. Pawpaw: 12 pupils. Banana: 10 pupils.
+3. "How many more" means take away the smaller from the bigger.
+4. 12 - 10 = 2.
+5. Check: 10 + 2 = 12.
 
 Answer: 2
 """
@@ -149,8 +194,11 @@ title = "Fractions from a bar chart"
 body = """
 A bar chart of favourite fruits has bars of height 12 for pineapple, 16 for banana, 9 for orange, 5 for pawpaw. What fraction of the pupils chose banana? Give a fraction in lowest terms.
 
-1. Total pupils: 12 + 16 + 9 + 5 = 42.
-2. Banana: 16 out of 42 = 8/21.
+1. First find how many pupils there are in all. Add the heights of all the bars.
+2. Total pupils: 12 + 16 + 9 + 5 = 42.
+3. Banana has the tallest bar: 16 pupils.
+4. So the fraction is 16 out of 42, written 16/42.
+5. Write it in lowest terms: 16/42 = 8/21.
 
 Answer: 8/21
 """
@@ -162,8 +210,11 @@ title = "Fractions from a bar chart"
 body = """
 A bar chart of favourite fruits has bars of height 23 for guava, 25 for pawpaw, 19 for orange, 26 for pineapple. What fraction of the pupils chose pineapple? Give a fraction in lowest terms.
 
-1. Total pupils: 23 + 25 + 19 + 26 = 93.
-2. Pineapple: 26 out of 93 = 26/93.
+1. First find how many pupils there are in all. Add the heights of all the bars.
+2. Total pupils: 23 + 25 + 19 + 26 = 93.
+3. Pineapple has the tallest bar: 26 pupils.
+4. So the fraction is 26 out of 93, written 26/93.
+5. Write it in lowest terms: 26/93 = 26/93.
 
 Answer: 26/93
 """
@@ -290,20 +341,36 @@ description = "Find the mode and the median of a set of data."
 prerequisites = ["jss1_data_collection"]
 
 [[concepts.lessons]]
-title = "The most common and the middle"
+title = "Averages: the mode"
 body = """
-An average is a single value that represents a whole set of data. There are
-several kinds of average. Two of them are:
+An average is one number that tells us about a whole set of numbers. There are different kinds of average. Here are two of them: the mode and the median.
 
-- The mode: the value that appears most often. A set can have more than one
-  mode, or none at all.
-- The median: the middle value once the data is arranged in order.
+The mode is the value that appears most often. ("Mode" is like "most".)
 
-To find the median of n values, put them in order. If n is odd, the median is
-the middle value. If n is even, there are two middle values, and the median is
-halfway between them: add them and divide by 2.
+How to find the mode:
+1. Count how many times each value appears.
+2. The value that appears the most times is the mode.
 
-Remember to put the values in order first. This is the step most often missed.
+Example: 3, 5, 5, 2, 5, 3. The 5 appears three times, more than any other value. The mode is 5.
+
+A set can have two modes, if two values tie for most. If every value appears just once, there is no mode.
+"""
+
+[[concepts.lessons]]
+title = "Averages: the median"
+body = """
+The median is the middle value, once the values are in order. ("Median" is like "medium": in the middle.)
+
+How to find the median:
+1. Put the values in order from smallest to biggest. Never skip this step.
+2. If there is an odd number of values (like 5 or 7), there is one middle value. That is the median.
+3. If there is an even number of values (like 4 or 6), there are two middle values. Add them and divide by 2. That is the median.
+
+Example with 5 values: 2, 4, 7, 8, 9. The middle one is 7, with two values on each side. The median is 7.
+
+Example with 4 values: 2, 4, 8, 9. The middle two are 4 and 8. (4 + 8) ÷ 2 = 6. The median is 6.
+
+Tip: cross off one value from each end, again and again, until you reach the middle.
 """
 
 [[concepts.examples]]
@@ -311,9 +378,11 @@ title = "An odd number of values"
 body = """
 The marks of seven pupils are 6, 9, 4, 7, 9, 5, 8. Find the mode and the median.
 
-1. Mode: 9 appears twice; every other mark appears once. The mode is 9.
-2. In order: 4, 5, 6, 7, 8, 9, 9. There are 7 values, so the middle one is the
-   4th: 7.
+1. Mode: count each mark. 9 appears twice. Every other mark appears once. So the mode is 9.
+2. Median: first put the marks in order: 4, 5, 6, 7, 8, 9, 9.
+3. There are 7 marks. 7 is odd, so there is one middle mark.
+4. Cross off one from each end, three times: 4 and 9, then 5 and 9, then 6 and 8. The one left is 7.
+5. Check: there are 3 marks before 7 and 3 marks after it.
 
 Answer: mode 9, median 7.
 """
@@ -324,9 +393,10 @@ title = "An even number of values"
 body = """
 Find the median of 12, 3, 8, 15, 6, 10.
 
-1. In order: 3, 6, 8, 10, 12, 15.
-2. There are 6 values, so the middle two are the 3rd and 4th: 8 and 10.
-3. Median = (8 + 10) ÷ 2 = 9.
+1. Put them in order: 3, 6, 8, 10, 12, 15.
+2. There are 6 values. 6 is even, so there are two middle values.
+3. Cross off one from each end, twice: 3 and 15, then 6 and 12. The two left are 8 and 10.
+4. The median is halfway between them. Add and divide by 2: (8 + 10) ÷ 2 = 18 ÷ 2 = 9.
 
 Answer: 9.
 """
@@ -338,7 +408,9 @@ body = """
 What is the mode of 6, 7, 9, 4, 9, 3, 3, 9?
 
 1. The mode is the value that appears most often.
-2. 9 appears 3 times, more than any other value.
+2. Count how many times each value appears.
+3. 9 appears 3 times. Every other value appears fewer times.
+4. So the mode is 9.
 
 Answer: 9
 """
@@ -351,7 +423,9 @@ body = """
 What is the mode of 10, 5, 4, 2, 9, 10?
 
 1. The mode is the value that appears most often.
-2. 10 appears 2 times, more than any other value.
+2. Count how many times each value appears.
+3. 10 appears 2 times. Every other value appears fewer times.
+4. So the mode is 10.
 
 Answer: 10
 """
@@ -364,7 +438,9 @@ body = """
 What is the mode of 2, 6, 4, 9, 9, 3, 11?
 
 1. The mode is the value that appears most often.
-2. 9 appears 2 times, more than any other value.
+2. Count how many times each value appears.
+3. 9 appears 2 times. Every other value appears fewer times.
+4. So the mode is 9.
 
 Answer: 9
 """
@@ -376,8 +452,9 @@ title = "Finding the median"
 body = """
 What is the median of 25, 14, 44, 24, 43, 38, 23?
 
-1. Put the values in order: 14, 23, 24, 25, 38, 43, 44.
-2. There are 7 values, so the median is value number 4: 25.
+1. The median is the middle value when the values are put in order from smallest to biggest.
+2. Put the values in order: 14, 23, 24, 25, 38, 43, 44.
+3. There are 7 values. That is an odd number, so there is one middle value: value number 4, with 3 values on each side. It is 25.
 
 Answer: 25
 """
@@ -389,8 +466,9 @@ title = "Finding the median"
 body = """
 What is the median of 52, 43, 24, 48, 14?
 
-1. Put the values in order: 14, 24, 43, 48, 52.
-2. There are 5 values, so the median is value number 3: 43.
+1. The median is the middle value when the values are put in order from smallest to biggest.
+2. Put the values in order: 14, 24, 43, 48, 52.
+3. There are 5 values. That is an odd number, so there is one middle value: value number 3, with 2 values on each side. It is 43.
 
 Answer: 43
 """
@@ -402,8 +480,9 @@ title = "Finding the median"
 body = """
 What is the median of 45, 9, 45, 53, 18, 49?
 
-1. Put the values in order: 9, 18, 45, 45, 49, 53.
-2. There are 6 values, so the median is halfway between values 3 and 4: (45 + 45) ÷ 2 = 45.
+1. The median is the middle value when the values are put in order from smallest to biggest.
+2. Put the values in order: 9, 18, 45, 45, 49, 53.
+3. There are 6 values. That is an even number, so there are two middle values: value number 3 (45) and value number 4 (45). The median is halfway between them: (45 + 45) ÷ 2 = 45.
 
 Answer: 45
 """
@@ -415,8 +494,9 @@ title = "Finding the median"
 body = """
 What is the median of 39, 8, 5, 30, 17, 44, 29, 59?
 
-1. Put the values in order: 5, 8, 17, 29, 30, 39, 44, 59.
-2. There are 8 values, so the median is halfway between values 4 and 5: (29 + 30) ÷ 2 = 29.5.
+1. The median is the middle value when the values are put in order from smallest to biggest.
+2. Put the values in order: 5, 8, 17, 29, 30, 39, 44, 59.
+3. There are 8 values. That is an even number, so there are two middle values: value number 4 (29) and value number 5 (30). The median is halfway between them: (29 + 30) ÷ 2 = 29.5.
 
 Answer: 29.5
 """
@@ -428,8 +508,9 @@ title = "Finding the median"
 body = """
 What is the median of 44, 19, 52, 20, 19, 61, 53, 18?
 
-1. Put the values in order: 18, 19, 19, 20, 44, 52, 53, 61.
-2. There are 8 values, so the median is halfway between values 4 and 5: (20 + 44) ÷ 2 = 32.
+1. The median is the middle value when the values are put in order from smallest to biggest.
+2. Put the values in order: 18, 19, 19, 20, 44, 52, 53, 61.
+3. There are 8 values. That is an even number, so there are two middle values: value number 4 (20) and value number 5 (44). The median is halfway between them: (20 + 44) ÷ 2 = 32.
 
 Answer: 32
 """
@@ -554,26 +635,50 @@ description = "Calculate the mean of a set of data and use it to find a missing 
 prerequisites = ["jss1_data_collection", "jss1_one_step_equations"]
 
 [[concepts.lessons]]
-title = "Sharing out equally"
+title = "The mean: sharing out equally"
 body = """
-The mean is the average most people mean when they say "average". It is the
-value each item would have if the total were shared out equally.
+The mean is the kind of average most people mean when they say "average".
 
-    mean = (sum of all the values) ÷ (number of values)
+Imagine four friends have ₦100, ₦300, ₦200 and ₦400. They put all the money together and share it out equally. Each one gets the same amount. That amount is the mean.
 
-The mean of 4, 7 and 10 is (4 + 7 + 10) ÷ 3 = 21 ÷ 3 = 7.
+How to find the mean:
+1. Add all the values to get the total.
+2. Count how many values there are.
+3. Divide the total by how many there are.
 
-Turning the formula round gives: sum = mean × number of values. This lets you
-find a missing value when you know the mean.
+For the friends: total = 100 + 300 + 200 + 400 = ₦1,000. There are 4 friends. ₦1,000 ÷ 4 = ₦250. The mean is ₦250.
+
+As a rule:
+
+    mean = total ÷ how many values
+
+Check: the mean is always between the smallest and the biggest value.
+"""
+
+[[concepts.lessons]]
+title = "Using the mean to find the total or a missing value"
+body = """
+We can turn the rule round:
+
+    total = mean × how many values
+
+Example: the mean age of 3 children is 10 years. Then their ages add up to 10 × 3 = 30 years.
+
+This helps when one value is missing:
+1. Find what the total must be: mean × how many values.
+2. Add the values you know.
+3. The missing value is what is left: total minus the values you know.
 """
 
 [[concepts.examples]]
 title = "Mean of a set"
 body = """
-A shop's daily sales of loaves were 42, 38, 51, 45 and 39. Find the mean.
+A shop sold these loaves of bread on five days: 42, 38, 51, 45 and 39. Find the mean number of loaves sold each day.
 
-1. Sum: 42 + 38 + 51 + 45 + 39 = 215.
-2. There are 5 days: 215 ÷ 5 = 43.
+1. Add them all: 42 + 38 + 51 + 45 + 39 = 215.
+2. Count the days: there are 5.
+3. Divide: 215 ÷ 5 = 43.
+4. Check: 43 is between the smallest (38) and the biggest (51). And 43 × 5 = 215. ✓
 
 Answer: a mean of 43 loaves a day.
 """
@@ -582,12 +687,12 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Finding a missing mark"
 body = """
-Ada's mean mark in four tests is 15. Her first three marks are 12, 18 and 14.
-What did she score in the fourth test?
+Ada's mean mark in four tests is 15. Her first three marks are 12, 18 and 14. What did she score in the fourth test?
 
-1. Total of all four marks = mean × number = 15 × 4 = 60.
-2. First three add up to 12 + 18 + 14 = 44.
-3. Fourth mark = 60 - 44 = 16.
+1. The total of all four marks must be mean × number of tests = 15 × 4 = 60.
+2. Add the three marks we know: 12 + 18 + 14 = 44.
+3. The fourth mark is what is left to reach 60: 60 - 44 = 16.
+4. Check: 12 + 18 + 14 + 16 = 60, and 60 ÷ 4 = 15. ✓
 
 Answer: 16.
 """
@@ -598,8 +703,11 @@ title = "Finding the mean"
 body = """
 What is the mean of 18, 14, 19, 17?
 
-1. Add them: 18 + 14 + 19 + 17 = 68.
-2. Divide by how many there are: 68 ÷ 4 = 17.
+1. The mean shares the total out equally. Add all the values, then divide by how many values there are.
+2. Add them: 18 + 14 + 19 + 17 = 68.
+3. Count them: there are 4 values.
+4. Divide: 68 ÷ 4 = 17.
+5. Check: 17 × 4 = 68, the total.
 
 Answer: 17
 """
@@ -611,8 +719,11 @@ title = "Finding the mean"
 body = """
 What is the mean of 4, 2, 9, 17?
 
-1. Add them: 4 + 2 + 9 + 17 = 32.
-2. Divide by how many there are: 32 ÷ 4 = 8.
+1. The mean shares the total out equally. Add all the values, then divide by how many values there are.
+2. Add them: 4 + 2 + 9 + 17 = 32.
+3. Count them: there are 4 values.
+4. Divide: 32 ÷ 4 = 8.
+5. Check: 8 × 4 = 32, the total.
 
 Answer: 8
 """
@@ -624,8 +735,11 @@ title = "Finding the mean"
 body = """
 What is the mean of 47, 14, 22, 48, 33, 31, 50?
 
-1. Add them: 47 + 14 + 22 + 48 + 33 + 31 + 50 = 245.
-2. Divide by how many there are: 245 ÷ 7 = 35.
+1. The mean shares the total out equally. Add all the values, then divide by how many values there are.
+2. Add them: 47 + 14 + 22 + 48 + 33 + 31 + 50 = 245.
+3. Count them: there are 7 values.
+4. Divide: 245 ÷ 7 = 35.
+5. Check: 35 × 7 = 245, the total.
 
 Answer: 35
 """
@@ -637,8 +751,10 @@ title = "From the mean to the total"
 body = """
 The mean age of 4 children is 8 years. What is the total of their ages, in years?
 
-1. Total = mean × number of values.
-2. 8 × 4 = 32 years.
+1. The mean is the total shared equally. So if each child had the mean age, 8 years, the total would be the same.
+2. So total = mean × number of children.
+3. 8 × 4 = 32 years.
+4. Check: 32 ÷ 4 = 8, the mean.
 
 Answer: 32
 """
@@ -650,8 +766,10 @@ title = "From the mean to the total"
 body = """
 The mean age of 7 children is 31 years. What is the total of their ages, in years?
 
-1. Total = mean × number of values.
-2. 31 × 7 = 217 years.
+1. The mean is the total shared equally. So if each child had the mean age, 31 years, the total would be the same.
+2. So total = mean × number of children.
+3. 31 × 7 = 217 years.
+4. Check: 217 ÷ 7 = 31, the mean.
 
 Answer: 217
 """
@@ -663,9 +781,12 @@ title = "A missing value"
 body = """
 The mean of 4 numbers is 23. 3 of them are 25, 19, 14. What is the last number?
 
-1. The total must be 4 × 23 = 92.
-2. The known numbers add to 58.
-3. The last number is 92 - 58 = 34.
+1. Total = mean × how many numbers there are.
+2. So all 4 numbers must add up to 4 × 23 = 92.
+3. Add the 3 numbers we know: 25 + 19 + 14 = 58.
+4. The last number is whatever is left over to reach the total.
+5. 92 - 58 = 34.
+6. Check: 58 + 34 = 92, and 92 ÷ 4 = 23.
 
 Answer: 34
 """
@@ -677,8 +798,11 @@ title = "Mean of decimals"
 body = """
 What is the mean of 4.8, 1.6, 9.5, 8.7?
 
-1. Add them: 4.8 + 1.6 + 9.5 + 8.7 = 24.6.
-2. Divide by 4: 24.6 ÷ 4 = 6.15.
+1. Add all the values, then divide by how many there are. Line up the decimal points when you add.
+2. Add them: 4.8 + 1.6 + 9.5 + 8.7 = 24.6.
+3. There are 4 values, so divide by 4.
+4. 24.6 ÷ 4 = 6.15.
+5. Check: 6.15 × 4 = 24.6, the total.
 
 Answer: 6.15
 """
@@ -690,8 +814,11 @@ title = "Mean of decimals"
 body = """
 What is the mean of 6.2, 4.6, 3?
 
-1. Add them: 6.2 + 4.6 + 3 = 13.8.
-2. Divide by 3: 13.8 ÷ 3 = 4.6.
+1. Add all the values, then divide by how many there are. Line up the decimal points when you add.
+2. Add them: 6.2 + 4.6 + 3 = 13.8.
+3. There are 3 values, so divide by 3.
+4. 13.8 ÷ 3 = 4.6.
+5. Check: 4.6 × 3 = 13.8, the total.
 
 Answer: 4.6
 """
@@ -821,33 +948,49 @@ prerequisites = ["jss1_equivalent_fractions"]
 [[concepts.lessons]]
 title = "How likely is it?"
 body = """
-Probability measures how likely something is to happen, on a scale from 0 to 1.
+Probability tells us how likely something is to happen. We give it as a number from 0 to 1.
 
-- 0 means impossible (a normal die showing 7).
-- 1 means certain (the sun rising tomorrow).
-- 1/2 means an even chance (a fair coin landing heads).
+- 0 means impossible. It can never happen. Example: rolling a 7 on a normal die.
+- 1 means certain. It will surely happen. Example: the sun rising tomorrow.
+- 1/2 means an even chance, like tossing a coin and getting heads.
 
-When all the outcomes are equally likely:
+The closer to 1, the more likely. The closer to 0, the less likely.
 
-    probability of an event = (number of ways it can happen) ÷ (total number of
-    outcomes)
+A few useful words:
+- An outcome is one thing that can happen. Rolling a die has 6 outcomes: 1, 2, 3, 4, 5, 6.
+- Fair means every outcome has the same chance. A fair coin is not bent; a fair die is not loaded.
+"""
 
-A bag holds 3 red and 5 blue beads. One bead is picked without looking. There
-are 8 equally likely outcomes, 3 of them red, so the probability of red is 3/8.
+[[concepts.lessons]]
+title = "Working out a probability"
+body = """
+When every outcome has the same chance:
 
-The probability that an event does not happen is 1 minus the probability that
-it does: here, the probability of not red is 1 - 3/8 = 5/8.
+    probability = number of ways we want ÷ number of ways in all
+
+We write the answer as a fraction, then simplify it.
+
+Example: a bag has 3 red beads and 5 blue beads. You pick one without looking.
+1. Ways in all: 3 + 5 = 8 beads.
+2. Ways we want (red): 3.
+3. Probability of red = 3/8.
+
+The chance that something does NOT happen:
+
+    probability it does not happen = 1 - probability it happens
+
+For the bag: probability of not red = 1 - 3/8 = 8/8 - 3/8 = 5/8. That makes sense, because 5 of the 8 beads are blue.
 """
 
 [[concepts.examples]]
 title = "Rolling a die"
 body = """
-A fair die is rolled once. What is the probability of getting a number greater
-than 4?
+A fair die is rolled once. What is the probability of getting a number greater than 4?
 
-1. Possible outcomes: 1, 2, 3, 4, 5, 6. That is 6 outcomes.
-2. Greater than 4: 5 and 6. That is 2 outcomes.
-3. Probability = 2/6 = 1/3.
+1. List all the outcomes: 1, 2, 3, 4, 5, 6. That is 6 ways in all.
+2. Which are greater than 4? Only 5 and 6. That is 2 ways we want.
+3. Probability = 2/6.
+4. Simplify: divide the top and bottom by 2. 2/6 = 1/3.
 
 Answer: 1/3.
 """
@@ -856,11 +999,12 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Picking a card"
 body = """
-Cards numbered 1 to 20 are shuffled and one is picked. What is the probability
-that it is a multiple of 3?
+Cards numbered 1 to 20 are shuffled and one is picked. What is the probability that it is a multiple of 3?
 
-1. Multiples of 3 up to 20: 3, 6, 9, 12, 15, 18. That is 6 cards.
-2. Probability = 6/20 = 3/10.
+1. There are 20 cards, so there are 20 ways in all.
+2. List the multiples of 3 up to 20 (count in threes): 3, 6, 9, 12, 15, 18. That is 6 cards.
+3. Probability = 6/20.
+4. Simplify: divide the top and bottom by 2. 6/20 = 3/10.
 
 Answer: 3/10.
 """
@@ -871,8 +1015,10 @@ title = "Rolling a die"
 body = """
 A fair die is rolled. What is the probability of getting an odd number? Give a fraction in lowest terms, for example 2/5.
 
-1. There are 6 equally likely outcomes.
-2. The favourable ones are 1, 3, 5: 3 of them, so P = 3/6 = 1/2.
+1. Probability = number of ways we want ÷ number of ways in all.
+2. A die can land on 1, 2, 3, 4, 5 or 6. That is 6 ways in all, and each is equally likely because the die is fair.
+3. The ways we want are 1, 3, 5. That is 3 ways.
+4. P = 3/6 = 1/2 in lowest terms.
 
 Answer: 1/2
 """
@@ -884,8 +1030,10 @@ title = "Rolling a die"
 body = """
 A fair die is rolled. What is the probability of getting an even number? Give a fraction in lowest terms, for example 2/5.
 
-1. There are 6 equally likely outcomes.
-2. The favourable ones are 2, 4, 6: 3 of them, so P = 3/6 = 1/2.
+1. Probability = number of ways we want ÷ number of ways in all.
+2. A die can land on 1, 2, 3, 4, 5 or 6. That is 6 ways in all, and each is equally likely because the die is fair.
+3. The ways we want are 2, 4, 6. That is 3 ways.
+4. P = 3/6 = 1/2 in lowest terms.
 
 Answer: 1/2
 """
@@ -897,8 +1045,10 @@ title = "Beads in a bag"
 body = """
 A bag has 1 green, 1 blue, 3 red beads. One bead is taken without looking. What is the probability it is red? Give a fraction in lowest terms, for example 2/5.
 
-1. Total beads: 5.
-2. Red beads: 3, so P = 3/5 = 3/5.
+1. Probability = number of ways we want ÷ number of ways in all.
+2. Every bead is one way. Total beads: 1 + 1 + 3 = 5.
+3. The ways we want are the red beads: 3.
+4. P = 3/5, already in lowest terms.
 
 Answer: 3/5
 """
@@ -910,8 +1060,10 @@ title = "Beads in a bag"
 body = """
 A bag has 2 white, 9 blue, 7 green, 5 yellow beads. One bead is taken without looking. What is the probability it is white? Give a fraction in lowest terms, for example 2/5.
 
-1. Total beads: 23.
-2. White beads: 2, so P = 2/23 = 2/23.
+1. Probability = number of ways we want ÷ number of ways in all.
+2. Every bead is one way. Total beads: 2 + 9 + 7 + 5 = 23.
+3. The ways we want are the white beads: 2.
+4. P = 2/23, already in lowest terms.
 
 Answer: 2/23
 """
@@ -923,8 +1075,10 @@ title = "Beads in a bag"
 body = """
 A bag has 5 yellow, 7 green, 7 blue, 9 red beads. One bead is taken without looking. What is the probability it is blue? Give a fraction in lowest terms, for example 2/5.
 
-1. Total beads: 28.
-2. Blue beads: 7, so P = 7/28 = 1/4.
+1. Probability = number of ways we want ÷ number of ways in all.
+2. Every bead is one way. Total beads: 5 + 7 + 7 + 9 = 28.
+3. The ways we want are the blue beads: 7.
+4. P = 7/28 = 1/4 in lowest terms.
 
 Answer: 1/4
 """
@@ -936,8 +1090,10 @@ title = "The event not happening"
 body = """
 The probability that it rains tomorrow is 19/20. What is the probability that it does not rain? Give a fraction in lowest terms, for example 2/5.
 
-1. It either rains or it does not, so the two probabilities add to 1.
-2. 1 - 19/20 = 1/20.
+1. Something certain has probability 1. It is certain that tomorrow it either rains or does not rain.
+2. So P(rain) + P(no rain) = 1, which means P(no rain) = 1 - P(rain).
+3. Write 1 as 20/20 so both have the same bottom number: 20/20 - 19/20 = 1/20.
+4. In lowest terms that is 1/20.
 
 Answer: 1/20
 """
@@ -949,8 +1105,10 @@ title = "Numbered cards"
 body = """
 Cards numbered 1 to 20 are shuffled and one is picked. What is the probability that it shows a multiple of 5? Give a fraction in lowest terms, for example 2/5.
 
-1. There are 20 equally likely cards.
-2. The favourable ones are 5, 10, 15, 20: 4 of them, so P = 4/20 = 1/5.
+1. Probability = number of ways we want ÷ number of ways in all.
+2. There are 20 cards and each is equally likely, so there are 20 ways in all.
+3. List the cards that show a multiple of 5: 5, 10, 15, 20. That is 4 cards.
+4. P = 4/20 = 1/5 in lowest terms.
 
 Answer: 1/5
 """
@@ -962,8 +1120,10 @@ title = "Numbered cards"
 body = """
 Cards numbered 1 to 20 are shuffled and one is picked. What is the probability that it shows a multiple of 3? Give a fraction in lowest terms, for example 2/5.
 
-1. There are 20 equally likely cards.
-2. The favourable ones are 3, 6, 9, 12, 15, 18: 6 of them, so P = 6/20 = 3/10.
+1. Probability = number of ways we want ÷ number of ways in all.
+2. There are 20 cards and each is equally likely, so there are 20 ways in all.
+3. List the cards that show a multiple of 3: 3, 6, 9, 12, 15, 18. That is 6 cards.
+4. P = 6/20 = 3/10 in lowest terms.
 
 Answer: 3/10
 """
@@ -1090,47 +1250,73 @@ description = "Work out the angles of a pie chart and read amounts from one."
 prerequisites = ["jss1_data_collection", "jss1_angle_types", "jss1_multiply_divide_fractions"]
 
 [[concepts.lessons]]
-title = "Sharing out 360 degrees"
+title = "What a pie chart is"
 body = """
-A pie chart is a circle split into sectors, like slices of a pie. Each sector
-shows what fraction of the whole one category is. A full circle is 360°, so:
+A pie chart is a circle cut into slices, like a pie or a round cake. Each slice is called a sector.
 
-    angle for a category = (its frequency ÷ total frequency) × 360°
+The whole circle stands for everything (for example, all the pupils in a class). Each sector shows one part. A bigger sector means a bigger part.
 
-To read a pie chart the other way:
+The angles at the centre of the circle add up to 360°, because a full turn is 360°.
 
-    amount for a category = (its angle ÷ 360°) × total
+Bar charts are best for comparing groups. Pie charts are best for showing how one whole is shared out.
 
-Check that all the angles add up to 360°.
+(A histogram looks like a bar chart but its bars touch. It is used for groups like heights or ages, where one group runs straight into the next.)
+"""
 
-Bar charts are best for comparing the sizes of categories. Pie charts are best
-for showing how a whole is shared out. A histogram looks like a bar chart, but
-its bars touch, because it shows data in continuous groups such as heights or
-ages.
+[[concepts.lessons]]
+title = "Finding the angles"
+body = """
+To draw a pie chart you need the angle of each sector.
+
+How to find the angles:
+1. Find the total: add all the frequencies.
+2. Share 360° between everyone: 360 ÷ total. This is the angle for one person or item.
+3. Multiply that by each group's frequency.
+4. Check: all the angles must add up to 360°.
+
+Example: 36 pupils. 360 ÷ 36 = 10°, so each pupil gets 10°. A group of 9 pupils gets 9 × 10 = 90°.
+"""
+
+[[concepts.lessons]]
+title = "Reading a pie chart"
+body = """
+To go the other way, from an angle to an amount:
+1. Write the sector's angle over 360. This is the fraction of the whole.
+2. Simplify the fraction.
+3. Find that fraction of the total: divide the total by the bottom number, then multiply by the top number.
+
+Example: a sector of 90° in a pie chart of 40 pupils.
+1. 90/360 = 1/4.
+2. 1/4 of 40: 40 ÷ 4 = 10, then × 1 = 10 pupils.
 """
 
 [[concepts.examples]]
 title = "Drawing a pie chart"
 body = """
-A class of 36 pupils chose their favourite sport: football 18, athletics 9,
-basketball 6, table tennis 3. Find the angle for each sector.
+A class of 36 pupils chose their favourite sport: football 18, athletics 9, basketball 6, table tennis 3. Find the angle for each sector.
 
-1. Each pupil is worth 360° ÷ 36 = 10°.
-2. Football: 18 × 10° = 180°. Athletics: 9 × 10° = 90°.
-3. Basketball: 6 × 10° = 60°. Table tennis: 3 × 10° = 30°.
-4. Check: 180 + 90 + 60 + 30 = 360. ✓
+1. Total pupils: 18 + 9 + 6 + 3 = 36.
+2. Share the 360° between them: 360 ÷ 36 = 10°. Each pupil gets 10°.
+3. Football: 18 × 10° = 180°.
+4. Athletics: 9 × 10° = 90°.
+5. Basketball: 6 × 10° = 60°.
+6. Table tennis: 3 × 10° = 30°.
+7. Check: 180 + 90 + 60 + 30 = 360. ✓
+
+Answer: football 180°, athletics 90°, basketball 60°, table tennis 30°.
 """
 difficulty = 0.1
 
 [[concepts.examples]]
 title = "Reading a pie chart"
 body = """
-A family's monthly income is ₦240,000. In a pie chart of their spending, food
-has an angle of 135°. How much do they spend on food?
+A family's monthly income is ₦240,000. In a pie chart of their spending, food has an angle of 135°. How much do they spend on food?
 
-1. Food is 135/360 of the income.
-2. 135/360 = 3/8.
-3. 3/8 × ₦240,000 = ₦90,000.
+1. The whole circle (360°) stands for all ₦240,000.
+2. Food is 135° out of 360°, so it is 135/360 of the income.
+3. Simplify: divide the top and bottom by 45. 135/360 = 3/8.
+4. Find 3/8 of ₦240,000: ₦240,000 ÷ 8 = ₦30,000. Then 3 × ₦30,000 = ₦90,000.
+5. Check: 90,000 is a bit less than half of 240,000, and 135° is a bit less than half of 360°. ✓
 
 Answer: ₦90,000.
 """
@@ -1141,8 +1327,10 @@ title = "Angle of a sector"
 body = """
 In a pie chart of 180 pupils, 108 chose rice. What is the angle of the rice sector, in degrees?
 
-1. Each pupil gets 360 ÷ 180 = 2°.
-2. 108 × 2 = 216°.
+1. A pie chart is a circle cut into slices called sectors. The whole circle is 360° and it stands for all 180 pupils.
+2. Share the 360° between the pupils: 360 ÷ 180 = 2° for each pupil.
+3. Rice has 108 pupils: 108 × 2 = 216°.
+4. Check: 108/180 of 360 is 216.
 
 Answer: 216°
 """
@@ -1154,8 +1342,10 @@ title = "Angle of a sector"
 body = """
 In a pie chart of 36 pupils, 18 chose rice. What is the angle of the rice sector, in degrees?
 
-1. Each pupil gets 360 ÷ 36 = 10°.
-2. 18 × 10 = 180°.
+1. A pie chart is a circle cut into slices called sectors. The whole circle is 360° and it stands for all 36 pupils.
+2. Share the 360° between the pupils: 360 ÷ 36 = 10° for each pupil.
+3. Rice has 18 pupils: 18 × 10 = 180°.
+4. Check: 18/36 of 360 is 180.
 
 Answer: 180°
 """
@@ -1167,8 +1357,8 @@ title = "Sector as a fraction"
 body = """
 A sector of a pie chart has an angle of 240°. What fraction of the whole is it? Give a fraction in lowest terms.
 
-1. The whole circle is 360°.
-2. 240/360 = 2/3.
+1. The whole circle is 360°, so the sector is 240 out of 360, written 240/360.
+2. Simplify: divide the top and bottom by 120. 240/360 = 2/3.
 
 Answer: 2/3
 """
@@ -1180,8 +1370,11 @@ title = "From angle to number"
 body = """
 A pie chart shows how 30 students travel to school. The bus sector is 144°. How many students take the bus?
 
-1. 144° out of 360° is 2/5 of the whole.
-2. 2/5 × 30 = 12 students.
+1. The whole circle (360°) stands for all 30 students.
+2. The bus sector is 144° out of 360°: 144/360 = 2/5 of the circle.
+3. So the bus is 2/5 of the 30 students. To find it, divide by the bottom number, then multiply by the top number.
+4. 30 ÷ 5 = 6, then × 2 = 12 students.
+5. Check: 12 × 360 ÷ 30 = 144°.
 
 Answer: 12
 """
@@ -1193,8 +1386,11 @@ title = "From angle to number"
 body = """
 A pie chart shows how 45 students travel to school. The bus sector is 120°. How many students take the bus?
 
-1. 120° out of 360° is 1/3 of the whole.
-2. 1/3 × 45 = 15 students.
+1. The whole circle (360°) stands for all 45 students.
+2. The bus sector is 120° out of 360°: 120/360 = 1/3 of the circle.
+3. So the bus is 1/3 of the 45 students. To find it, divide by the bottom number, then multiply by the top number.
+4. 45 ÷ 3 = 15, then × 1 = 15 students.
+5. Check: 15 × 360 ÷ 45 = 120°.
 
 Answer: 15
 """
@@ -1206,8 +1402,10 @@ title = "The missing sector"
 body = """
 A pie chart has four sectors. Three of them are 100°, 50° and 120°. What is the fourth angle, in degrees?
 
-1. The angles of a pie chart add up to 360°.
-2. 360 - 270 = 90°.
+1. All the sectors together make the whole circle, so their angles add up to 360°.
+2. Add the three we know: 100 + 50 + 120 = 270°.
+3. The fourth is what is left: 360 - 270 = 90°.
+4. Check: 270 + 90 = 360.
 
 Answer: 90°
 """
@@ -1219,8 +1417,10 @@ title = "A budget pie chart"
 body = """
 A family's monthly budget of ₦90,000 is shown in a pie chart. The food sector is 60°. How much is spent on food, in naira?
 
-1. Food is 60/360 = 1/6 of the budget.
-2. 1/6 × ₦90,000 = ₦15,000.
+1. The whole circle (360°) stands for the whole ₦90,000.
+2. Food is 60° out of 360°: 60/360 = 1/6 of the budget.
+3. To find 1/6 of an amount, divide by the bottom number, then multiply by the top number.
+4. ₦90,000 ÷ 6 = ₦15,000, then × 1 = ₦15,000.
 
 Answer: ₦15,000
 """
@@ -1232,8 +1432,10 @@ title = "A budget pie chart"
 body = """
 A family's monthly budget of ₦180,000 is shown in a pie chart. The food sector is 80°. How much is spent on food, in naira?
 
-1. Food is 80/360 = 2/9 of the budget.
-2. 2/9 × ₦180,000 = ₦40,000.
+1. The whole circle (360°) stands for the whole ₦180,000.
+2. Food is 80° out of 360°: 80/360 = 2/9 of the budget.
+3. To find 2/9 of an amount, divide by the bottom number, then multiply by the top number.
+4. ₦180,000 ÷ 9 = ₦20,000, then × 2 = ₦40,000.
 
 Answer: ₦40,000
 """
