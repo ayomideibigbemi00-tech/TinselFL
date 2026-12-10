@@ -41,6 +41,29 @@ def _number_with_digit(rng: random.Random, digits: int) -> int:
     return int(str(first) + "".join(map(str, rest)))
 
 
+GROUP_NAMES = ["", "thousand", "million", "billion", "trillion"]
+
+
+def _group_readings(groups: list[str]) -> list[str]:
+    """One step per non-zero group: '918 thousand: nine hundred and eighteen
+    thousand.'"""
+
+    lines = []
+
+    for index, group in enumerate(groups):
+        name = GROUP_NAMES[len(groups) - 1 - index]
+        value = int(group)
+
+        if value == 0:
+            continue
+
+        said = words(value) + (f" {name}" if name else "")
+        label = f"The {name}s group" if name else "The units group"
+        lines.append(f"{label} is {group}. Say it as: {said}.")
+
+    return lines
+
+
 def large_numbers(rng: random.Random) -> Extra:
     x = Extra()
     ed = spread(8, 0.2, 0.85)
@@ -55,12 +78,20 @@ def large_numbers(rng: random.Random) -> Extra:
                 worked(
                     f"Write {commas(n)} in words.",
                     [
-                        "Group the digits in threes from the right: "
-                        + " | ".join(groups)
-                        + ".",
                         (
-                            "Read each group as a number up to 999, then say its "
-                            "group name (thousand, million, billion)."
+                            "Split the digits into groups of three, starting from "
+                            "the right. The commas already do this: "
+                            + " | ".join(groups)
+                            + "."
+                        ),
+                        (
+                            "Name each group. From the right, the groups are "
+                            "units, thousands, millions, billions, trillions."
+                        ),
+                        *_group_readings(groups),
+                        (
+                            "Put the parts together, from left to right. Do not "
+                            "say anything for a group that is all zeros."
                         ),
                     ],
                     words(n) + ".",
@@ -85,10 +116,19 @@ def large_numbers(rng: random.Random) -> Extra:
                     f"digit number {position + 1} from the left?",
                     [
                         (
+                            "Each place is worth ten times the place on its right. "
+                            "Name the places from the right: ones, tens, hundreds, "
+                            "thousands, and so on."
+                        ),
+                        (
                             f"Counting from the right, that {digit} is in the "
                             f"{PLACE_NAMES[place]} place."
                         ),
-                        f"Its value is {digit} × {commas(10**place)}.",
+                        (
+                            f"So it stands for {digit} {PLACE_NAMES[place]}. "
+                            f"Its value is {digit} × {commas(10**place)} = "
+                            f"{commas(value)}."
+                        ),
                     ],
                     f"{commas(value)} ({words(value)}).",
                 ),
@@ -181,9 +221,17 @@ def factors_multiples(rng: random.Random) -> Extra:
                 worked(
                     f"List all the factors of {n}.",
                     [
-                        f"Find the factor pairs that multiply to {n}: {pair_text}.",
-                        "Stop when the pairs start to repeat.",
-                        "List every number in the pairs in order.",
+                        (
+                            "Factors come in pairs that multiply to give the "
+                            f"number. Try 1, 2, 3, and so on, and see which "
+                            f"divide {n} exactly."
+                        ),
+                        f"The pairs that work are: {pair_text}.",
+                        (
+                            "Stop when the number you are trying is bigger than "
+                            "its partner. After that, the pairs only repeat."
+                        ),
+                        "Write every number from the pairs in order, smallest first.",
                     ],
                     ", ".join(map(str, _factors(n))) + ".",
                 ),
@@ -191,22 +239,31 @@ def factors_multiples(rng: random.Random) -> Extra:
             )
         else:
             k = rng.randint(3, 9)
+            multiple = k * rng.randint(7, 15)
             x.example(
                 f"Multiples of {k}",
                 worked(
                     f"Write the first five multiples of {k}, and say whether "
-                    f"{k * rng.randint(7, 15)} is a multiple of {k}.",
+                    f"{multiple} is a multiple of {k}.",
                     [
-                        f"The multiples of {k} are {k} × 1, {k} × 2, and so on: "
-                        + ", ".join(str(k * i) for i in range(1, 6))
-                        + ".",
                         (
-                            f"A number is a multiple of {k} if {k} divides it with no "
-                            "remainder."
+                            f"A multiple of {k} is what you get when you multiply "
+                            f"{k} by 1, 2, 3, and so on. It is like counting in "
+                            f"{k}s."
                         ),
+                        (
+                            "The first five are "
+                            + ", ".join(f"{k} × {i} = {k * i}" for i in range(1, 6))
+                            + "."
+                        ),
+                        (
+                            f"To test {multiple}, divide it by {k}: {multiple} ÷ {k}"
+                            f" = {multiple // k}, with nothing left over."
+                        ),
+                        f"So {multiple} = {k} × {multiple // k}. It is a multiple of {k}.",
                     ],
                     ", ".join(str(k * i) for i in range(1, 6))
-                    + f"; yes, because it is {k} times a whole number.",
+                    + f"; yes, {multiple} is a multiple of {k}.",
                 ),
                 ed[index],
             )
@@ -271,6 +328,22 @@ def _index_form(factors: list[int]) -> str:
     return " × ".join(parts)
 
 
+def _power_story(factors: list[int]) -> str:
+    """'2 appears 3 times, so write 2³; 5 appears once, so write 5'."""
+
+    parts = []
+
+    for p in sorted(set(factors)):
+        count = factors.count(p)
+
+        if count == 1:
+            parts.append(f"{p} appears once, so write {p}")
+        else:
+            parts.append(f"{p} appears {count} times, so write {p}{sup(count)}")
+
+    return "; ".join(parts)
+
+
 def _is_prime(n: int) -> bool:
     return n > 1 and all(n % d for d in range(2, math.isqrt(n) + 1))
 
@@ -300,15 +373,22 @@ def prime_factorisation(rng: random.Random) -> Extra:
             worked(
                 f"Write {n} as a product of prime factors, in index form.",
                 [
-                    "Divide by the smallest prime that goes in, again and again: "
-                    + "; ".join(steps)
-                    + ".",
+                    (
+                        "Divide by the smallest prime that goes in exactly. "
+                        "Try 2 first, then 3, then 5, then 7, and so on."
+                    ),
+                    "Keep dividing until you reach 1: " + "; ".join(steps) + ".",
                     "The primes you divided by are the prime factors: "
+                    + f"{n} = "
                     + " × ".join(map(str, factors))
                     + ".",
-                    "Group repeated factors with powers."
+                    (
+                        "Index form is a short way to write a prime that repeats. "
+                        "Count how many times each prime appears and write that "
+                        "count as a small power: " + _power_story(factors) + "."
+                    )
                     if len(set(factors)) < len(factors)
-                    else "No factor repeats, so no powers are needed.",
+                    else "No prime repeats, so no powers are needed.",
                 ],
                 _index_form(factors) + ".",
             ),
@@ -511,6 +591,35 @@ def hcf(rng: random.Random) -> Extra:
     return x
 
 
+def _times(count: int) -> str:
+    return {1: "once", 2: "twice"}.get(count, f"{count} times")
+
+
+def _lcm_story(pa: list[int], pb: list[int], a: int, b: int) -> str:
+    parts = []
+
+    for p in sorted(set(pa) | set(pb)):
+        ca, cb = pa.count(p), pb.count(p)
+
+        if ca and cb:
+            parts.append(
+                f"{p} is in {a} {_times(ca)} and in {b} {_times(cb)}, so take it "
+                f"{_times(max(ca, cb))}"
+            )
+        else:
+            where, count = (a, ca) if ca else (b, cb)
+            parts.append(f"{p} is only in {where}, so take it {_times(count)}")
+
+    return "; ".join(parts)
+
+
+def _primes_text(n: int, factors: list[int]) -> str:
+    if len(factors) == 1:
+        return f"{n} is already a prime"
+
+    return f"{n} = " + " × ".join(map(str, factors))
+
+
 def lcm(rng: random.Random) -> Extra:
     x = Extra()
     ed = spread(8, 0.2, 0.85)
@@ -531,35 +640,61 @@ def lcm(rng: random.Random) -> Extra:
                 worked(
                     f"Find the LCM of {a} and {b}.",
                     [
-                        f"Multiples of {a}: " + ", ".join(map(str, ma)) + ", ...",
-                        f"Multiples of {b}: " + ", ".join(map(str, mb)) + ", ...",
-                        f"The first number in both lists is {value}.",
+                        (
+                            f"List the multiples of {a}. Count in {a}s: "
+                            + ", ".join(map(str, ma))
+                            + ", ..."
+                        ),
+                        (
+                            f"List the multiples of {b}. Count in {b}s: "
+                            + ", ".join(map(str, mb))
+                            + ", ..."
+                        ),
+                        (
+                            f"Find the first (smallest) number that is in both "
+                            f"lists. It is {value}."
+                        ),
+                        (
+                            f"Check: {value} ÷ {a} = {value // a} and {value} ÷ {b} "
+                            f"= {value // b}. Both divide exactly."
+                        ),
                     ],
-                    f"{value}.",
+                    f"the LCM of {a} and {b} is {value}.",
                 ),
                 ed[index],
             )
         else:
             pa, pb = _prime_factors(a), _prime_factors(b)
             primes = sorted(set(pa) | set(pb))
-            powers = [
-                f"{p}{sup(max(pa.count(p), pb.count(p)))}"
-                if max(pa.count(p), pb.count(p)) > 1
-                else str(p)
-                for p in primes
-            ]
             x.example(
                 f"LCM of {a} and {b} by prime factors",
                 worked(
                     f"Use prime factors to find the LCM of {a} and {b}.",
                     [
-                        f"{a} = {_index_form(pa)} and {b} = {_index_form(pb)}.",
-                        "Take every prime that appears, with its highest power: "
-                        + " × ".join(powers)
-                        + ".",
-                        f"Multiply: {value}.",
+                        (
+                            f"Break each number into primes: {_primes_text(a, pa)}"
+                            f", and {_primes_text(b, pb)}."
+                        ),
+                        (
+                            "The LCM must contain all the primes of each number. "
+                            "For each prime, count the most times it appears in "
+                            "one number: " + _lcm_story(pa, pb, a, b) + "."
+                        ),
+                        (
+                            "Multiply them together: "
+                            + " × ".join(
+                                str(p)
+                                for p in primes
+                                for _ in range(max(pa.count(p), pb.count(p)))
+                            )
+                            + f" = {value}."
+                        ),
+                        (
+                            f"Check: {value} ÷ {a} = {value // a} and {value} ÷ {b} "
+                            f"= {value // b}. Both divide exactly."
+                        ),
                     ],
-                    f"{value}.",
+                    f"the LCM of {a} and {b} is {value}.",
                 ),
                 ed[index],
             )

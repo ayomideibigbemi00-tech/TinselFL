@@ -14,30 +14,64 @@ description = "Read, write and compare whole numbers up to trillions using place
 prerequisites = []
 
 [[concepts.lessons]]
+title = "Place value: every digit has a job"
+body = """
+A digit is one of the ten symbols we use to write numbers: 0, 1, 2, 3, 4, 5, 6, 7, 8 and 9.
+
+In a number, where a digit stands tells you what it is worth. This is called place value.
+
+Look at 352.
+The 2 is in the ones place. It is worth 2.
+The 5 is in the tens place. It is worth 5 tens, which is 50.
+The 3 is in the hundreds place. It is worth 3 hundreds, which is 300.
+So 352 = 300 + 50 + 2.
+
+Each place is worth ten times the place on its right. After hundreds come thousands, ten thousands, hundred thousands, millions, and so on.
+"""
+
+[[concepts.lessons]]
 title = "Reading big numbers in groups of three"
 body = """
-Every place in a whole number is worth ten times the place on its right: ones,
-tens, hundreds, thousands, and so on.
+Big numbers are hard to read in one go. So we split the digits into groups of three, starting from the right. We put a comma between the groups.
 
-Large numbers are easier to read when the digits are grouped in threes from the
-right. Each group has a name:
+Each group has a name. From the right:
+- the first group is the units,
+- the second group is thousands,
+- the third group is millions,
+- the fourth group is billions,
+- the fifth group is trillions.
 
-- the first group is units (ones, tens, hundreds),
-- then thousands,
-- then millions,
-- then billions,
-- then trillions.
+1 thousand = 1,000 (three zeros).
+1 million = 1,000,000 (six zeros). That is a thousand thousands.
+1 billion = 1,000,000,000 (nine zeros). That is a thousand millions.
+1 trillion = 1,000,000,000,000 (twelve zeros).
 
-So 1,000,000 is one million (six zeros), 1,000,000,000 is one billion (nine
-zeros) and 1,000,000,000,000 is one trillion (twelve zeros).
+To read a big number:
+1. Read the first group on the left as an ordinary number up to 999.
+2. Say the name of that group.
+3. Do the same for each group, moving right.
 
-To read a number, read each group as a number up to 999, then say the group's
-name. 45,207,013 is "forty-five million, two hundred and seven thousand and
-thirteen".
+Example: 45,207,013.
+The groups are 45 | 207 | 013.
+45 million, 207 thousand, 13.
+We say: forty-five million, two hundred and seven thousand and thirteen.
+"""
 
-To compare two whole numbers, first count their digits: more digits means a
-bigger number. If they have the same number of digits, compare from the left
-until two digits differ.
+[[concepts.lessons]]
+title = "Writing in figures and comparing"
+body = """
+To write a number from words into figures, fill in each group of three. If a group is missing in the words, write 000 for it. Every group after the first must have exactly three digits.
+
+Example: two million and fifty.
+Millions group: 2. Thousands group: nothing is said, so 000. Units group: fifty, so 050.
+In figures: 2,000,050.
+
+To compare two numbers (to find which is bigger):
+1. Count the digits. The number with more digits is bigger.
+2. If both have the same number of digits, compare them digit by digit from the left. The first place where they are different decides it.
+
+Example: which is bigger, 4,385,120 or 4,391,000?
+Both have 7 digits. The first two digits, 4 and 3, are the same. Next, 8 and 9 are different. 9 is bigger than 8, so 4,391,000 is bigger.
 """
 
 [[concepts.examples]]
@@ -45,9 +79,12 @@ title = "Writing a number in figures"
 body = """
 Write "three billion, forty million, five hundred thousand and six" in figures.
 
-1. Fill each group of three, from billions down:
-   billions = 3, millions = 040, thousands = 500, units = 006.
-2. Put them together with commas: 3,040,500,006.
+1. The biggest group named is billions, so the number has four groups: billions, millions, thousands, units.
+2. Billions group: three, so write 3.
+3. Millions group: forty, so write 040. Every group after the first needs three digits.
+4. Thousands group: five hundred, so write 500.
+5. Units group: six, so write 006.
+6. Put the groups together, with commas between them.
 
 Answer: 3,040,500,006.
 """
@@ -58,10 +95,10 @@ title = "The value of a digit"
 body = """
 In 7,382,615,940, what is the value of the 8?
 
-1. Group from the right: 7 | 382 | 615 | 940.
-2. The 8 is in the middle of the millions group, so it is in the ten-millions
-   place.
-3. Its value is 8 × 10,000,000.
+1. Split the number into groups of three from the right: 7 | 382 | 615 | 940.
+2. Name the groups from the right: units (940), thousands (615), millions (382), billions (7).
+3. The 8 is in the millions group, 382. Inside a group, the places are hundreds, tens, ones. The 8 is the middle digit, so it is in the tens of millions place.
+4. So the 8 stands for 8 ten-millions. Its value is 8 × 10,000,000 = 80,000,000.
 
 Answer: 80,000,000 (eighty million).
 """
@@ -72,8 +109,11 @@ title = "Writing a number in words"
 body = """
 Write 918,083 in words.
 
-1. Group the digits in threes from the right: 918 | 083.
-2. Read each group as a number up to 999, then say its group name (thousand, million, billion).
+1. Split the digits into groups of three, starting from the right. The commas already do this: 918 | 083.
+2. Name each group. From the right, the groups are units, thousands, millions, billions, trillions.
+3. The thousands group is 918. Say it as: nine hundred and eighteen thousand.
+4. The units group is 083. Say it as: eighty-three.
+5. Put the parts together, from left to right. Do not say anything for a group that is all zeros.
 
 Answer: nine hundred and eighteen thousand and eighty-three.
 """
@@ -85,8 +125,9 @@ title = "The value of a digit"
 body = """
 In 2,128,309, what is the value of the 8 that is digit number 4 from the left?
 
-1. Counting from the right, that 8 is in the thousands place.
-2. Its value is 8 × 1,000.
+1. Each place is worth ten times the place on its right. Name the places from the right: ones, tens, hundreds, thousands, and so on.
+2. Counting from the right, that 8 is in the thousands place.
+3. So it stands for 8 thousands. Its value is 8 × 1,000 = 8,000.
 
 Answer: 8,000 (eight thousand).
 """
@@ -98,8 +139,12 @@ title = "Writing a number in words"
 body = """
 Write 41,194,509 in words.
 
-1. Group the digits in threes from the right: 41 | 194 | 509.
-2. Read each group as a number up to 999, then say its group name (thousand, million, billion).
+1. Split the digits into groups of three, starting from the right. The commas already do this: 41 | 194 | 509.
+2. Name each group. From the right, the groups are units, thousands, millions, billions, trillions.
+3. The millions group is 41. Say it as: forty-one million.
+4. The thousands group is 194. Say it as: one hundred and ninety-four thousand.
+5. The units group is 509. Say it as: five hundred and nine.
+6. Put the parts together, from left to right. Do not say anything for a group that is all zeros.
 
 Answer: forty-one million, one hundred and ninety-four thousand, five hundred and nine.
 """
@@ -111,8 +156,9 @@ title = "The value of a digit"
 body = """
 In 826,572,966, what is the value of the 6 that is digit number 8 from the left?
 
-1. Counting from the right, that 6 is in the tens place.
-2. Its value is 6 × 10.
+1. Each place is worth ten times the place on its right. Name the places from the right: ones, tens, hundreds, thousands, and so on.
+2. Counting from the right, that 6 is in the tens place.
+3. So it stands for 6 tens. Its value is 6 × 10 = 60.
 
 Answer: 60 (sixty).
 """
@@ -124,8 +170,13 @@ title = "Writing a number in words"
 body = """
 Write 5,291,398,647 in words.
 
-1. Group the digits in threes from the right: 5 | 291 | 398 | 647.
-2. Read each group as a number up to 999, then say its group name (thousand, million, billion).
+1. Split the digits into groups of three, starting from the right. The commas already do this: 5 | 291 | 398 | 647.
+2. Name each group. From the right, the groups are units, thousands, millions, billions, trillions.
+3. The billions group is 5. Say it as: five billion.
+4. The millions group is 291. Say it as: two hundred and ninety-one million.
+5. The thousands group is 398. Say it as: three hundred and ninety-eight thousand.
+6. The units group is 647. Say it as: six hundred and forty-seven.
+7. Put the parts together, from left to right. Do not say anything for a group that is all zeros.
 
 Answer: five billion, two hundred and ninety-one million, three hundred and ninety-eight thousand, six hundred and forty-seven.
 """
@@ -137,8 +188,9 @@ title = "The value of a digit"
 body = """
 In 5,386,144,742, what is the value of the 6 that is digit number 4 from the left?
 
-1. Counting from the right, that 6 is in the millions place.
-2. Its value is 6 × 1,000,000.
+1. Each place is worth ten times the place on its right. Name the places from the right: ones, tens, hundreds, thousands, and so on.
+2. Counting from the right, that 6 is in the millions place.
+3. So it stands for 6 millions. Its value is 6 × 1,000,000 = 6,000,000.
 
 Answer: 6,000,000 (six million).
 """
@@ -150,8 +202,13 @@ title = "Writing a number in words"
 body = """
 Write 78,196,842,177 in words.
 
-1. Group the digits in threes from the right: 78 | 196 | 842 | 177.
-2. Read each group as a number up to 999, then say its group name (thousand, million, billion).
+1. Split the digits into groups of three, starting from the right. The commas already do this: 78 | 196 | 842 | 177.
+2. Name each group. From the right, the groups are units, thousands, millions, billions, trillions.
+3. The billions group is 78. Say it as: seventy-eight billion.
+4. The millions group is 196. Say it as: one hundred and ninety-six million.
+5. The thousands group is 842. Say it as: eight hundred and forty-two thousand.
+6. The units group is 177. Say it as: one hundred and seventy-seven.
+7. Put the parts together, from left to right. Do not say anything for a group that is all zeros.
 
 Answer: seventy-eight billion, one hundred and ninety-six million, eight hundred and forty-two thousand, one hundred and seventy-seven.
 """
@@ -163,8 +220,9 @@ title = "The value of a digit"
 body = """
 In 656,442,568,141, what is the value of the 8 that is digit number 9 from the left?
 
-1. Counting from the right, that 8 is in the thousands place.
-2. Its value is 8 × 1,000.
+1. Each place is worth ten times the place on its right. Name the places from the right: ones, tens, hundreds, thousands, and so on.
+2. Counting from the right, that 8 is in the thousands place.
+3. So it stands for 8 thousands. Its value is 8 × 1,000 = 8,000.
 
 Answer: 8,000 (eight thousand).
 """
