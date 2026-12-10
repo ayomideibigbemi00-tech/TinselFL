@@ -7,7 +7,7 @@ import math
 import random
 from fractions import Fraction
 
-from ..qlib import Problem, build, commas, dstr, frac
+from ..qlib import Problem, both, build, commas, dstr, frac, simple
 
 BASE_NAMES = {
     2: "two",
@@ -77,7 +77,20 @@ def other_bases(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"Change {digits} (base {name}) to base ten.",
             value,
-            [f"{digits} (base {name}) = {_expand(digits, base)}.", f"= {value}."],
+            [
+                simple(
+                    f"In base {name}, each place is worth {base} times the place on "
+                    f"its right. From the right the place values are "
+                    + ", ".join(str(base**i) for i in range(len(digits)))
+                    + "."
+                ),
+                both(
+                    f"Multiply each digit by its place value and add: {digits} (base "
+                    f"{name}) = {_expand(digits, base)}.",
+                    f"{digits} (base {name}) = {_expand(digits, base)}.",
+                ),
+                f"= {value}.",
+            ],
             title="To base ten",
         )
 
@@ -88,8 +101,13 @@ def other_bases(rng: random.Random, level: float) -> Problem:
             f"Change {value} (base ten) to base {name}. Type the digits only.",
             digits,
             [
-                f"Divide by {base} again and again: {_divisions(value, base)}.",
+                both(
+                    f"Divide by {base} again and again, writing down each remainder "
+                    f"(r), until the answer is 0: {_divisions(value, base)}.",
+                    f"Divide by {base} again and again: {_divisions(value, base)}.",
+                ),
                 f"Read the remainders from the last to the first: {digits}.",
+                simple(f"Check: {_expand(digits, base)} = {value}. ✓"),
             ],
             title="From base ten",
         )
@@ -108,7 +126,12 @@ def other_bases(rng: random.Random, level: float) -> Problem:
             f"True or false: {number} could be a number written in base {name}.",
             None,
             [
-                f"Base {name} uses only the digits 0 to {base - 1}.",
+                both(
+                    f"A base has as many digits as its number, starting at 0. So base "
+                    f"{name} uses only the digits 0 to {base - 1}. A digit of {base} or "
+                    "more is not allowed.",
+                    f"Base {name} uses only the digits 0 to {base - 1}.",
+                ),
                 f"The largest digit in {number} is {largest}, so it "
                 + (f"can be a base {name} number." if valid else "cannot."),
             ],
@@ -126,7 +149,11 @@ def other_bases(rng: random.Random, level: float) -> Problem:
             f"{BASE_NAMES[second]}. Type the digits only.",
             answer,
             [
-                "Go through base ten.",
+                both(
+                    "There is no direct way, so go through base ten: first change to "
+                    "base ten, then change from base ten to the new base.",
+                    "Go through base ten.",
+                ),
                 f"{digits} (base {BASE_NAMES[first]}) = {_expand(digits, first)} = {value}.",
                 f"Now {_divisions(value, second)}.",
                 f"Reading the remainders upwards: {answer} (base {BASE_NAMES[second]}).",
@@ -141,8 +168,17 @@ def other_bases(rng: random.Random, level: float) -> Problem:
         "What is b?",
         base,
         [
-            f"{tens}{units} (base b) = {tens} × b + {units}.",
-            f"{tens}b + {units} = {value}, so {tens}b = {value - units} and b = {base}.",
+            both(
+                f"In base b, the left digit is in the b's place and the right digit is "
+                f"in the units place. So {tens}{units} (base b) = {tens} × b + {units}.",
+                f"{tens}{units} (base b) = {tens} × b + {units}.",
+            ),
+            both(
+                f"Make an equation: {tens}b + {units} = {value}. Take {units} from both "
+                f"sides: {tens}b = {value - units}. Divide by {tens}: b = {base}.",
+                f"{tens}b + {units} = {value}, so {tens}b = {value - units} and b = {base}.",
+            ),
+            simple(f"Check: {tens} × {base} + {units} = {value}. ✓"),
         ],
         title="Finding the base",
     )
@@ -166,8 +202,18 @@ def arithmetic_other_bases(rng: random.Random, level: float) -> Problem:
             f"Work out {x} + {y} in base {name}. Type the digits only.",
             z,
             [
-                f"In base ten: {x} (base {name}) = {a} and {y} (base {name}) = {b}.",
-                f"{a} + {b} = {a + b}, which is {z} in base {name}.",
+                both(
+                    f"One safe way: change both numbers to base ten. {x} (base {name}) "
+                    f"= {_expand(x, base)} = {a}, and {y} (base {name}) = "
+                    f"{_expand(y, base)} = {b}.",
+                    f"In base ten: {x} (base {name}) = {a} and {y} (base {name}) = {b}.",
+                ),
+                both(
+                    f"Add in base ten: {a} + {b} = {a + b}. Change back to base {name}: "
+                    f"{_divisions(a + b, base)}. Reading the remainders upwards gives "
+                    f"{z}.",
+                    f"{a} + {b} = {a + b}, which is {z} in base {name}.",
+                ),
                 f"(Adding column by column, carry 1 each time a column reaches {base}.)",
             ],
             title="Adding in another base",
@@ -181,8 +227,18 @@ def arithmetic_other_bases(rng: random.Random, level: float) -> Problem:
             f"Work out {x} - {y} in base {name}. Type the digits only.",
             z,
             [
-                f"In base ten: {x} (base {name}) = {a} and {y} (base {name}) = {b}.",
-                f"{a} - {b} = {a - b}, which is {z} in base {name}.",
+                both(
+                    f"Change both numbers to base ten. {x} (base {name}) = "
+                    f"{_expand(x, base)} = {a}, and {y} (base {name}) = "
+                    f"{_expand(y, base)} = {b}.",
+                    f"In base ten: {x} (base {name}) = {a} and {y} (base {name}) = {b}.",
+                ),
+                both(
+                    f"Subtract in base ten: {a} - {b} = {a - b}. Change back to base "
+                    f"{name}: {_divisions(a - b, base)}. Reading the remainders upwards "
+                    f"gives {z}.",
+                    f"{a} - {b} = {a - b}, which is {z} in base {name}.",
+                ),
                 f"(When you borrow, you borrow {base}, not 10.)",
             ],
             title="Subtracting in another base",
@@ -196,8 +252,17 @@ def arithmetic_other_bases(rng: random.Random, level: float) -> Problem:
             f"Work out {x} × {y} in base {name}. Type the digits only.",
             z,
             [
-                f"In base ten: {x} (base {name}) = {a} and {y} (base {name}) = {b}.",
-                f"{a} × {b} = {a * b}, which is {z} in base {name}.",
+                both(
+                    f"Change both numbers to base ten. {x} (base {name}) = "
+                    f"{_expand(x, base)} = {a}, and {y} (base {name}) = {b}.",
+                    f"In base ten: {x} (base {name}) = {a} and {y} (base {name}) = {b}.",
+                ),
+                both(
+                    f"Multiply in base ten: {a} × {b} = {a * b}. Change back to base "
+                    f"{name}: {_divisions(a * b, base)}. Reading the remainders upwards "
+                    f"gives {z}.",
+                    f"{a} × {b} = {a * b}, which is {z} in base {name}.",
+                ),
             ],
             title="Multiplying in another base",
         )
@@ -209,9 +274,19 @@ def arithmetic_other_bases(rng: random.Random, level: float) -> Problem:
         f"Work out {x} × {y} in base {name}. Type the digits only.",
         z,
         [
-            f"In base ten: {x} (base {name}) = {a} and {y} (base {name}) = {b}.",
-            f"{a} × {b} = {a * b}.",
-            f"Change back: {_divisions(a * b, base)}, so the answer is {z}.",
+            both(
+                f"Change both numbers to base ten. {x} (base {name}) = "
+                f"{_expand(x, base)} = {a}, and {y} (base {name}) = {_expand(y, base)} "
+                f"= {b}.",
+                f"In base ten: {x} (base {name}) = {a} and {y} (base {name}) = {b}.",
+            ),
+            f"{a} × {b} = {commas(a * b)}.",
+            both(
+                f"Change back to base {name} by dividing by {base} again and again: "
+                f"{_divisions(a * b, base)}. Reading the remainders upwards, the "
+                f"answer is {z}.",
+                f"Change back: {_divisions(a * b, base)}, so the answer is {z}.",
+            ),
         ],
         title="Multiplying two-digit numbers",
     )
@@ -224,9 +299,17 @@ def binary_division(rng: random.Random, level: float) -> Problem:
     dividend = divisor * quotient
     a, b, q = to_base(dividend, 2), to_base(divisor, 2), to_base(quotient, 2)
     steps = [
-        f"In base ten: {a} = {dividend} and {b} = {divisor}.",
+        both(
+            f"Change both numbers to base ten (place values 1, 2, 4, 8, 16, ... from "
+            f"the right): {a} = {dividend} and {b} = {divisor}.",
+            f"In base ten: {a} = {dividend} and {b} = {divisor}.",
+        ),
         f"{dividend} ÷ {divisor} = {quotient}.",
-        f"{quotient} in base two is {q}.",
+        both(
+            f"Change {quotient} back to base two: {_divisions(quotient, 2)}. Reading "
+            f"the remainders upwards gives {q}.",
+            f"{quotient} in base two is {q}.",
+        ),
     ]
 
     if divisor & (divisor - 1) == 0:
@@ -265,6 +348,10 @@ def binary_codes(rng: random.Random, level: float) -> Problem:
             f"{rule}, what is the code for {letter}? Type the 5 digits only.",
             _code(letter),
             [
+                simple(
+                    "Each letter's code is its place in the alphabet, written in base "
+                    "two with exactly 5 bits. The 5 place values are 16, 8, 4, 2, 1."
+                ),
                 f"{letter} is letter number {ord(letter) - 64} of the alphabet.",
                 (
                     f"{ord(letter) - 64} in base two is {bin(ord(letter) - 64)[2:]}; "
@@ -280,7 +367,17 @@ def binary_codes(rng: random.Random, level: float) -> Problem:
             f"{rule}, which letter has the code {_code(letter)}?",
             letter,
             [
-                f"{_code(letter)} in base ten is {ord(letter) - 64}.",
+                both(
+                    f"The 5 place values are 16, 8, 4, 2, 1. Add the place values "
+                    f"where there is a 1: {_code(letter)} = "
+                    + " + ".join(
+                        str(16 >> i)
+                        for i, bit in enumerate(_code(letter))
+                        if bit == "1"
+                    )
+                    + f" = {ord(letter) - 64}.",
+                    f"{_code(letter)} in base ten is {ord(letter) - 64}.",
+                ),
                 f"Letter number {ord(letter) - 64} is {letter}.",
             ],
             title="Decoding a letter",
@@ -293,6 +390,9 @@ def binary_codes(rng: random.Random, level: float) -> Problem:
             2**bits,
             [
                 "Each bit can be 0 or 1, so each extra bit doubles the number of codes.",
+                simple(
+                    f"So {bits} bits give 2 × 2 × ... × 2 ({bits} twos) = 2^{bits} codes."
+                ),
                 f"2^{bits} = {commas(2**bits)}.",
             ],
             title="How many codes?",
@@ -310,11 +410,15 @@ def binary_codes(rng: random.Random, level: float) -> Problem:
             "What is the smallest number of bits each code needs?",
             bits,
             [
+                simple(
+                    f"With n bits there are 2^n codes. We need at least {items} codes. "
+                    "Find the smallest power of 2 that is that big."
+                ),
                 (
                     f"{bits - 1} bits give 2^{bits - 1} = {2 ** (bits - 1)} codes, which is "
                     "not enough."
                 ),
-                f"{bits} bits give 2^{bits} = {2**bits} codes, which is enough.",
+                f"{bits} bits give 2^{bits} = {commas(2**bits)} codes, which is enough.",
             ],
             title="Bits needed",
         )
@@ -325,9 +429,19 @@ def binary_codes(rng: random.Random, level: float) -> Problem:
         f"{rule}, decode the word {codes}. Type the word in capital letters.",
         word,
         [
-            "Change each 5-bit group to base ten: "
-            + ", ".join(str(ord(letter) - 64) for letter in word)
-            + ".",
+            both(
+                "Change each 5-bit group to base ten, using the place values 16, 8, "
+                "4, 2, 1: " + ", ".join(str(ord(letter) - 64) for letter in word) + ".",
+                "Change each 5-bit group to base ten: "
+                + ", ".join(str(ord(letter) - 64) for letter in word)
+                + ".",
+            ),
+            simple(
+                "Now find each letter by its place in the alphabet (A = 1, B = 2, "
+                "...): "
+                + ", ".join(f"{ord(letter) - 64} = {letter}" for letter in word)
+                + "."
+            ),
             f"Those letters spell {word}.",
         ],
         title="Decoding a word",
@@ -350,8 +464,16 @@ def word_problems_expressions(rng: random.Random, level: float) -> Problem:
             f"Which expression means 'subtract {c} from the product of {a} and {b}'?",
             expression,
             [
-                f"'The product of {a} and {b}' is {a} × {b}.",
-                f"Subtracting {c} from it gives {expression} = {answer}.",
+                both(
+                    f"'Product' means multiply, so 'the product of {a} and {b}' is "
+                    f"{a} × {b}.",
+                    f"'The product of {a} and {b}' is {a} × {b}.",
+                ),
+                both(
+                    f"'Subtract {c} from' something means that something - {c}. So we "
+                    f"get {expression} = {a * b} - {c} = {answer}.",
+                    f"Subtracting {c} from it gives {expression} = {answer}.",
+                ),
             ],
             distractors=wrong,
             title="Words to an expression",
@@ -371,8 +493,16 @@ def word_problems_expressions(rng: random.Random, level: float) -> Problem:
             f"Find {frac(Fraction(n, d))} of the sum of {a} and {total - a}.",
             int(part),
             [
-                f"The sum is {a} + {total - a} = {total}.",
-                f"{frac(Fraction(n, d))} of {total} = {total} ÷ {d} × {n} = {int(part)}.",
+                both(
+                    f"'Sum' means add. Work it out first: {a} + {total - a} = {total}.",
+                    f"The sum is {a} + {total - a} = {total}.",
+                ),
+                both(
+                    f"'Of' means multiply. To find {frac(Fraction(n, d))} of {total}, "
+                    f"divide by {d} and multiply by {n}: {total} ÷ {d} = {total // d}, "
+                    f"and {total // d} × {n} = {int(part)}.",
+                    f"{frac(Fraction(n, d))} of {total} = {total} ÷ {d} × {n} = {int(part)}.",
+                ),
             ],
             title="A fraction of a sum",
         )
@@ -391,6 +521,10 @@ def word_problems_expressions(rng: random.Random, level: float) -> Problem:
             f"Divide the difference between {big} and {small} by the sum of {p} and {q}.",
             answer,
             [
+                simple(
+                    f"As one expression: ({big} - {small}) ÷ ({p} + {q}). The brackets "
+                    "are worked out first."
+                ),
                 f"Difference: {big} - {small} = {big - small}.",
                 f"Sum: {p} + {q} = {p + q}.",
                 f"{big - small} ÷ {p + q} = {answer}.",
@@ -409,8 +543,17 @@ def word_problems_expressions(rng: random.Random, level: float) -> Problem:
             f"and pays with ₦{commas(paid)}. How much change is given, in naira?",
             paid - cost,
             [
-                f"Cost = {a} × {pa} + {b} × {commas(pb)} = {commas(a * pa)} + {commas(b * pb)} = {commas(cost)}.",
-                f"Change = {commas(paid)} - {commas(cost)} = {commas(paid - cost)}.",
+                both(
+                    f"Find the total cost. Pens: {a} × {pa} = {commas(a * pa)}. Books: "
+                    f"{b} × {commas(pb)} = {commas(b * pb)}. Total: {commas(a * pa)} + "
+                    f"{commas(b * pb)} = {commas(cost)}.",
+                    f"Cost = {a} × {pa} + {b} × {commas(pb)} = {commas(a * pa)} + {commas(b * pb)} = {commas(cost)}.",
+                ),
+                both(
+                    f"Change is what is left of the money paid: {commas(paid)} - "
+                    f"{commas(cost)} = {commas(paid - cost)}.",
+                    f"Change = {commas(paid)} - {commas(cost)} = {commas(paid - cost)}.",
+                ),
             ],
             shown=f"₦{commas(paid - cost)}",
             title="Shopping",
@@ -423,8 +566,15 @@ def word_problems_expressions(rng: random.Random, level: float) -> Problem:
         "What is the result?",
         answer,
         [
+            simple(
+                f"Write it as one expression: ({a} + {b}) × {c} - {d}². The sum must "
+                "come first, so it goes in brackets."
+            ),
             f"({a} + {b}) × {c} = {a + b} × {c} = {(a + b) * c}.",
-            f"The square of {d} is {d * d}.",
+            both(
+                f"The square of {d} is {d} × {d} = {d * d}.",
+                f"The square of {d} is {d * d}.",
+            ),
             f"{(a + b) * c} - {d * d} = {answer}.",
         ],
         title="Several steps",
@@ -449,6 +599,10 @@ def direct_inverse_proportion(rng: random.Random, level: float) -> Problem:
             f"{n} {item} cost ₦{commas(n * unit)}. How much do {m} cost, in naira?",
             m * unit,
             [
+                simple(
+                    "More items cost more money: direct proportion. Find the cost of "
+                    "one first."
+                ),
                 f"One costs {commas(n * unit)} ÷ {n} = {commas(unit)}.",
                 f"{m} cost {m} × {commas(unit)} = {commas(m * unit)}.",
             ],
@@ -466,8 +620,15 @@ def direct_inverse_proportion(rng: random.Random, level: float) -> Problem:
             work // b,
             [
                 "More men means fewer days: inverse proportion.",
-                f"Total work = {a} × {work // a} = {work} man-days.",
-                f"{work} ÷ {b} = {work // b} days.",
+                both(
+                    f"Find the total work: {a} men × {work // a} days = {work} "
+                    f"man-days. (1 man would need {work} days.)",
+                    f"Total work = {a} × {work // a} = {work} man-days.",
+                ),
+                both(
+                    f"Share the work among {b} men: {work} ÷ {b} = {work // b} days.",
+                    f"{work} ÷ {b} = {work // b} days.",
+                ),
             ],
             shown=f"{work // b} days",
             title="Inverse proportion",
@@ -482,8 +643,18 @@ def direct_inverse_proportion(rng: random.Random, level: float) -> Problem:
             f"it take at {s2} km/h?",
             distance // s2,
             [
-                f"Distance = {s1} × {distance // s1} = {distance} km.",
-                f"Time = {distance} ÷ {s2} = {distance // s2} hours.",
+                simple(
+                    "Faster speed means less time: inverse proportion. The distance "
+                    "stays the same."
+                ),
+                both(
+                    f"Distance = speed × time = {s1} × {distance // s1} = {distance} km.",
+                    f"Distance = {s1} × {distance // s1} = {distance} km.",
+                ),
+                both(
+                    f"Time = distance ÷ speed = {distance} ÷ {s2} = {distance // s2} hours.",
+                    f"Time = {distance} ÷ {s2} = {distance // s2} hours.",
+                ),
             ],
             shown=f"{distance // s2} hours",
             title="Speed and time",
@@ -500,8 +671,19 @@ def direct_inverse_proportion(rng: random.Random, level: float) -> Problem:
             "more students join, how many days will it last?",
             food // more,
             [
-                f"Total = {people} × {days} = {food} student-days.",
-                f"Now there are {more} students: {food} ÷ {more} = {food // more} days.",
+                simple(
+                    "More students means the food runs out sooner: inverse proportion."
+                ),
+                both(
+                    f"Total food = {people} × {days} = {food} student-days (enough for "
+                    f"1 student for {food} days).",
+                    f"Total = {people} × {days} = {food} student-days.",
+                ),
+                both(
+                    f"Now there are {people} + {more - people} = {more} students: {food} "
+                    f"÷ {more} = {food // more} days.",
+                    f"Now there are {more} students: {food} ÷ {more} = {food // more} days.",
+                ),
             ],
             shown=f"{food // more} days",
             title="Inverse proportion",
@@ -520,8 +702,13 @@ def direct_inverse_proportion(rng: random.Random, level: float) -> Problem:
         f"are needed to finish it in {days_b} days?",
         workers_b,
         [
+            simple("Fewer days needs more painters: inverse proportion."),
             f"Total work = {workers_a} × {days_a} = {workers_a * days_a} painter-days.",
-            f"{workers_a * days_a} ÷ {days_b} = {workers_b} painters.",
+            both(
+                f"To do {workers_a * days_a} painter-days of work in {days_b} days: "
+                f"{workers_a * days_a} ÷ {days_b} = {workers_b} painters.",
+                f"{workers_a * days_a} ÷ {days_b} = {workers_b} painters.",
+            ),
         ],
         title="How many workers?",
     )
@@ -545,8 +732,15 @@ def direct_inverse_variation(rng: random.Random, level: float) -> Problem:
             f"x = {x2}.",
             k * x2,
             [
-                f"y = kx, so {k * x1} = k × {x1} and k = {k}.",
-                f"y = {k} × {x2} = {k * x2}.",
+                both(
+                    f"'Varies directly' means y = kx. Put in y = {k * x1} and x = {x1}: "
+                    f"{k * x1} = k × {x1}. Divide by {x1}: k = {k}.",
+                    f"y = kx, so {k * x1} = k × {x1} and k = {k}.",
+                ),
+                both(
+                    f"So y = {k}x. When x = {x2}: y = {k} × {x2} = {k * x2}.",
+                    f"y = {k} × {x2} = {k * x2}.",
+                ),
             ],
             title="Direct variation",
         )
@@ -560,8 +754,15 @@ def direct_inverse_variation(rng: random.Random, level: float) -> Problem:
             f"x = {x2}.",
             k // x2,
             [
-                f"y = k/x, so k = xy = {x1} × {k // x1} = {k}.",
-                f"y = {k} ÷ {x2} = {k // x2}.",
+                both(
+                    f"'Varies inversely' means y = k/x. Multiply both sides by x: k = "
+                    f"xy = {x1} × {k // x1} = {k}.",
+                    f"y = k/x, so k = xy = {x1} × {k // x1} = {k}.",
+                ),
+                both(
+                    f"So y = {k}/x. When x = {x2}: y = {k} ÷ {x2} = {k // x2}.",
+                    f"y = {k} ÷ {x2} = {k // x2}.",
+                ),
             ],
             title="Inverse variation",
         )
@@ -577,8 +778,15 @@ def direct_inverse_variation(rng: random.Random, level: float) -> Problem:
             f"Find A when r = {x2}.",
             k * x2 * x2,
             [
-                f"A = kr², so {k * x1 * x1} = k × {x1 * x1} and k = {k}.",
-                f"A = {k} × {x2}² = {k * x2 * x2}.",
+                both(
+                    f"'Directly as the square of r' means A = kr². Put in r = {x1}: "
+                    f"r² = {x1 * x1}, so {k * x1 * x1} = k × {x1 * x1}. Divide: k = {k}.",
+                    f"A = kr², so {k * x1 * x1} = k × {x1 * x1} and k = {k}.",
+                ),
+                both(
+                    f"So A = {k}r². When r = {x2}: A = {k} × {x2} × {x2} = {k * x2 * x2}.",
+                    f"A = {k} × {x2}² = {k * x2 * x2}.",
+                ),
             ],
             title="Varying as a square",
         )
@@ -592,8 +800,16 @@ def direct_inverse_variation(rng: random.Random, level: float) -> Problem:
             f"d = {x1}. Find F when d = {x2}.",
             k // (x2 * x2),
             [
-                f"F = k/d², so k = F × d² = {k // (x1 * x1)} × {x1 * x1} = {k}.",
-                f"F = {k} ÷ {x2 * x2} = {k // (x2 * x2)}.",
+                both(
+                    f"'Inversely as the square of d' means F = k/d². Multiply both sides "
+                    f"by d²: k = F × d² = {k // (x1 * x1)} × {x1 * x1} = {k}.",
+                    f"F = k/d², so k = F × d² = {k // (x1 * x1)} × {x1 * x1} = {k}.",
+                ),
+                both(
+                    f"So F = {k}/d². When d = {x2}: d² = {x2 * x2}, so F = {k} ÷ "
+                    f"{x2 * x2} = {k // (x2 * x2)}.",
+                    f"F = {k} ÷ {x2 * x2} = {k // (x2 * x2)}.",
+                ),
             ],
             title="Inverse square variation",
         )
@@ -614,8 +830,16 @@ def direct_inverse_variation(rng: random.Random, level: float) -> Problem:
         f"y varies directly as x, and y = {k * x1} when x = {x1}. Find x when y = {y}.",
         dstr(x),
         [
-            f"y = kx, so k = {k * x1} ÷ {x1} = {k}.",
-            f"{y} = {k}x, so x = {y} ÷ {k} = {dstr(x)}.",
+            both(
+                f"'Varies directly' means y = kx. Use y = {k * x1} when x = {x1}: k = "
+                f"{k * x1} ÷ {x1} = {k}.",
+                f"y = kx, so k = {k * x1} ÷ {x1} = {k}.",
+            ),
+            both(
+                f"So y = {k}x. This time we know y = {y} and want x: {y} = {k}x. Divide "
+                f"both sides by {k}: x = {dstr(x)}.",
+                f"{y} = {k}x, so x = {y} ÷ {k} = {dstr(x)}.",
+            ),
         ],
         title="Working backwards",
     )
@@ -632,8 +856,16 @@ def joint_partial_variation(rng: random.Random, level: float) -> Problem:
             f"r = {r1}. Find P when q = {q2} and r = {r2}.",
             k * q2 * r2,
             [
-                f"P = kqr, so {k * q1 * r1} = k × {q1} × {r1} and k = {k}.",
-                f"P = {k} × {q2} × {r2} = {k * q2 * r2}.",
+                both(
+                    f"'Jointly as q and r' means P = kqr. Put in the first values: "
+                    f"{k * q1 * r1} = k × {q1} × {r1} = {q1 * r1}k. Divide by {q1 * r1}: "
+                    f"k = {k}.",
+                    f"P = kqr, so {k * q1 * r1} = k × {q1} × {r1} and k = {k}.",
+                ),
+                both(
+                    f"So P = {k}qr. Now P = {k} × {q2} × {r2} = {k * q2 * r2}.",
+                    f"P = {k} × {q2} × {r2} = {k * q2 * r2}.",
+                ),
             ],
             title="Joint variation",
         )
@@ -654,8 +886,16 @@ def joint_partial_variation(rng: random.Random, level: float) -> Problem:
             f"z = {z1}. Find y when x = {x2} and z = {z2}.",
             k * x2 // z2,
             [
-                f"y = kx/z, so k = yz/x = {y1} × {z1} ÷ {x1} = {k}.",
-                f"y = {k} × {x2} ÷ {z2} = {k * x2 // z2}.",
+                both(
+                    f"Directly as x (on top), inversely as z (underneath): y = kx/z. "
+                    f"Rearranged, k = yz/x = {y1} × {z1} ÷ {x1} = {k}.",
+                    f"y = kx/z, so k = yz/x = {y1} × {z1} ÷ {x1} = {k}.",
+                ),
+                both(
+                    f"So y = {k}x/z. Now y = {k} × {x2} ÷ {z2} = {k * x2} ÷ {z2} = "
+                    f"{k * x2 // z2}.",
+                    f"y = {k} × {x2} ÷ {z2} = {k * x2 // z2}.",
+                ),
             ],
             title="Direct and inverse together",
         )
@@ -671,8 +911,17 @@ def joint_partial_variation(rng: random.Random, level: float) -> Problem:
             f"C = {c2} when n = {n2}. Find C when n = {n3}.",
             c3,
             [
-                "C = a + bn.",
-                f"Subtract: {c2} - {c1} = b × ({n2} - {n1}), so b = {b}.",
+                both(
+                    "Partly constant and partly varying: C = a + bn. a is the constant "
+                    "part and b is the amount for each n.",
+                    "C = a + bn.",
+                ),
+                both(
+                    f"Write both facts: a + {n1}b = {c1} and a + {n2}b = {c2}. Subtract "
+                    f"to remove a: {c2} - {c1} = {n2 - n1}b, so {c2 - c1} = "
+                    f"{n2 - n1}b and b = {b}.",
+                    f"Subtract: {c2} - {c1} = b × ({n2} - {n1}), so b = {b}.",
+                ),
                 f"Then a = {c1} - {b} × {n1} = {a}.",
                 f"C = {a} + {b} × {n3} = {c3}.",
             ],
@@ -699,9 +948,17 @@ def joint_partial_variation(rng: random.Random, level: float) -> Problem:
         f"{count(n2)}. What is it for {count(n3)}, in naira?",
         a + b * n3,
         [
-            (
+            simple(
+                f"Charge = a + bn, where a is the fixed part and b is the amount for "
+                f"each {one}."
+            ),
+            both(
+                f"The two charges differ by {commas(a + b * n2)} - {commas(a + b * n1)} "
+                f"= {commas(b * (n2 - n1))}. The fixed part is the same in both, so this "
+                f"difference comes from {count(n2 - n1)} more. So b = "
+                f"{commas(b * (n2 - n1))} ÷ {n2 - n1} = {commas(b)}.",
                 f"Charge = a + bn. The difference {commas(a + b * n2)} - {commas(a + b * n1)} "
-                f"comes from {count(n2 - n1)}, so b = {commas(b)}."
+                f"comes from {count(n2 - n1)}, so b = {commas(b)}.",
             ),
             f"a = {commas(a + b * n1)} - {commas(b)} × {n1} = {commas(a)}.",
             f"For {count(n3)}: {commas(a)} + {commas(b)} × {n3} = {commas(a + b * n3)}.",
@@ -725,7 +982,21 @@ def rational_irrational(rng: random.Random, level: float) -> Problem:
             f"True or false: √{n} is a rational number.",
             None,
             [
-                f"{n} is {'' if rational else 'not '}a perfect square.",
+                simple(
+                    "The square root of a whole number is rational only if the number "
+                    "is a perfect square (1, 4, 9, 16, 25, ...)."
+                ),
+                both(
+                    f"{n} is {'' if rational else 'not '}a perfect square"
+                    + (
+                        f": {math.isqrt(n)} × {math.isqrt(n)} = {n}."
+                        if rational
+                        else f": {math.isqrt(n)}² = {math.isqrt(n) ** 2} and "
+                        f"{math.isqrt(n) + 1}² = {(math.isqrt(n) + 1) ** 2}, and {n} is "
+                        "neither."
+                    ),
+                    f"{n} is {'' if rational else 'not '}a perfect square.",
+                ),
                 f"So √{n} is {'rational' if rational else 'irrational'}."
                 + (f" (√{n} = {math.isqrt(n)})" if rational else ""),
             ],
@@ -741,7 +1012,16 @@ def rational_irrational(rng: random.Random, level: float) -> Problem:
             "terms (for example 2/9).",
             frac(value),
             [
-                f"Let x = 0.{str(digit) * 4}... Then 10x = {digit}.{str(digit) * 3}...",
+                both(
+                    f"Let x = 0.{str(digit) * 4}... One digit repeats, so multiply by "
+                    f"10. This moves the point one place right: 10x = "
+                    f"{digit}.{str(digit) * 3}...",
+                    f"Let x = 0.{str(digit) * 4}... Then 10x = {digit}.{str(digit) * 3}...",
+                ),
+                simple(
+                    "Subtract x from 10x. The repeating parts after the point are the "
+                    "same, so they cancel."
+                ),
                 f"10x - x = {digit}, so 9x = {digit} and x = {digit}/9"
                 + (f" = {frac(value)}." if value.denominator != 9 else "."),
             ],
@@ -761,7 +1041,14 @@ def rational_irrational(rng: random.Random, level: float) -> Problem:
             "(for example 2/9).",
             frac(value),
             [
-                f"Let x = 0.{text}... Two digits repeat, so multiply by 100.",
+                both(
+                    f"Let x = 0.{text}... Two digits repeat, so multiply by 100. This "
+                    f"moves the point two places right: 100x = {pair}.{text[2:]}...",
+                    f"Let x = 0.{text}... Two digits repeat, so multiply by 100.",
+                ),
+                simple(
+                    "Subtract x from 100x. The repeating parts after the point cancel."
+                ),
                 f"100x - x = {pair}, so 99x = {pair} and x = {pair}/99"
                 + (f" = {frac(value)}." if value.denominator != 99 else "."),
             ],
@@ -779,6 +1066,7 @@ def rational_irrational(rng: random.Random, level: float) -> Problem:
             f"√{n} lies between which two whole numbers?",
             f"{low} and {low + 1}",
             [
+                simple(f"Find the perfect squares just below and just above {n}."),
                 f"{low}² = {low * low} and {low + 1}² = {(low + 1) ** 2}.",
                 f"{n} is between them, so √{n} is between {low} and {low + 1}.",
             ],
@@ -799,7 +1087,19 @@ def rational_irrational(rng: random.Random, level: float) -> Problem:
         "(for example 14/9).",
         frac(value),
         [
-            f"0.{str(digit) * 4}... = {frac(Fraction(digit, 9))}.",
+            simple(
+                f"Split it into the whole number {whole} and the recurring part "
+                f"0.{str(digit) * 4}..."
+            ),
+            both(
+                f"One repeating digit over 9: 0.{str(digit) * 4}... = {digit}/9"
+                + (
+                    f" = {frac(Fraction(digit, 9))}."
+                    if Fraction(digit, 9).denominator != 9
+                    else "."
+                ),
+                f"0.{str(digit) * 4}... = {frac(Fraction(digit, 9))}.",
+            ),
             f"{whole} + {frac(Fraction(digit, 9))} = {frac(value)}.",
         ],
         title="A recurring decimal above 1",
@@ -850,7 +1150,16 @@ def compound_interest(rng: random.Random, level: float) -> Problem:
             f"is the amount after {years} years, in naira?",
             dstr(final),
             [
-                f"Each year multiply by 1 + {rate}/100 = {dstr(Fraction(100 + rate, 100))}.",
+                simple(
+                    "With compound interest, each year's interest is added on, and "
+                    "next year's interest is worked out on the new amount."
+                ),
+                both(
+                    f"Adding {rate}% is the same as multiplying by 100% + {rate}% = "
+                    f"{100 + rate}%, which is {dstr(Fraction(100 + rate, 100))}. So "
+                    f"each year multiply by {dstr(Fraction(100 + rate, 100))}.",
+                    f"Each year multiply by 1 + {rate}/100 = {dstr(Fraction(100 + rate, 100))}.",
+                ),
                 *lines,
             ],
             shown=f"₦{_naira(final)}",
@@ -864,8 +1173,16 @@ def compound_interest(rng: random.Random, level: float) -> Problem:
             f"{rate}% per year, in naira.",
             dstr(interest),
             [
+                simple(
+                    f"Find the amount first. Each year the money is multiplied by "
+                    f"100% + {rate}% = {100 + rate}% = {dstr(Fraction(100 + rate, 100))}."
+                ),
                 *lines,
-                f"Interest = {_naira(final)} - {commas(principal)} = {_naira(interest)}.",
+                both(
+                    f"The compound interest is the extra money: amount - principal = "
+                    f"{_naira(final)} - {commas(principal)} = {_naira(interest)}.",
+                    f"Interest = {_naira(final)} - {commas(principal)} = {_naira(interest)}.",
+                ),
             ],
             shown=f"₦{_naira(interest)}",
             title="Compound interest",
@@ -888,7 +1205,11 @@ def compound_interest(rng: random.Random, level: float) -> Problem:
         f"What is it worth after {years} years, in naira?",
         dstr(worth[-1]),
         [
-            f"Each year multiply by 1 - {rate}/100 = {dstr(Fraction(100 - rate, 100))}.",
+            both(
+                f"Losing {rate}% each year leaves 100% - {rate}% = {100 - rate}% of the "
+                f"value. So each year multiply by {dstr(Fraction(100 - rate, 100))}.",
+                f"Each year multiply by 1 - {rate}/100 = {dstr(Fraction(100 - rate, 100))}.",
+            ),
             *[
                 f"Year {i}: {_naira(worth[i - 1])} × {dstr(Fraction(100 - rate, 100))} = "
                 f"{_naira(worth[i])}."

@@ -14,32 +14,60 @@ description = "Solve two linear equations in two unknowns by adding or subtracti
 prerequisites = ["jss1_two_step_equations", "jss2_multiply_divide_directed"]
 
 [[concepts.lessons]]
-title = "Get rid of one letter"
+title = "What simultaneous equations are"
 body = """
-Two equations with the same two unknowns, such as
+Simultaneous means "at the same time".
 
+Simultaneous equations are two equations with the same two unknown letters, such as:
     x + y = 10
-    x - y = 4,
+    x - y = 4
+We want values of x and y that make both equations true at the same time.
 
-are simultaneous equations: we want values of x and y that make both true at
-the same time.
+One equation on its own has many answers (x + y = 10 could be 1 and 9, or 2 and 8, ...). With two equations there is usually only one pair that works for both. Here it is x = 7, y = 3: 7 + 3 = 10 and 7 - 3 = 4.
+"""
+regular = """
+Simultaneous equations are two equations in the same two unknowns, such as x + y = 10 and x - y = 4. We want the values that make both true at the same time.
+"""
 
-Elimination method:
+[[concepts.lessons]]
+title = "The elimination method"
+body = """
+Eliminate means "get rid of". We add or subtract the equations so that one letter disappears.
 
-1. Make the coefficients of one letter the same size in both equations,
-   multiplying an equation through if needed.
-2. If the signs are different, add the equations. If the signs are the same,
-   subtract them. That letter disappears (is eliminated).
+1. Look at one letter. Make its number (coefficient) the same size in both equations. If needed, multiply a whole equation by a number. (Multiply every term.)
+2. Look at the signs of that letter:
+   - different signs (one + and one -): add the equations;
+   - same signs: subtract one equation from the other.
+   The letter disappears.
+3. Solve the equation that is left (it has only one letter).
+4. Put that value into either first equation to find the other letter.
+5. Check both values in the other equation.
+
+Example: x + y = 10 and x - y = 4. The y's have different signs, so add: 2x = 14, x = 7. Then 7 + y = 10, so y = 3.
+"""
+regular = """
+1. Make the coefficients of one letter the same size, multiplying an equation through if needed.
+2. Different signs: add the equations. Same signs: subtract. That letter is eliminated.
 3. Solve for the letter that is left.
-4. Substitute back into either equation to find the other letter.
-5. Check in the other equation.
+4. Substitute back to find the other letter, and check in the other equation.
 
-Above: adding gives 2x = 14, so x = 7; then 7 + y = 10, so y = 3.
+x + y = 10 and x - y = 4: adding gives 2x = 14, so x = 7 and y = 3.
 """
 
 [[concepts.examples]]
 title = "Subtracting to eliminate"
 body = """
+Solve 3x + 2y = 16 and x + 2y = 8.
+
+1. Look at y: both equations have +2y. Same number, same sign. So subtract to get rid of y.
+2. First minus second: (3x - x) + (2y - 2y) = 16 - 8. That gives 2x + 0 = 8, so 2x = 8.
+3. Divide by 2: x = 4.
+4. Put x = 4 into x + 2y = 8: 4 + 2y = 8. Take 4 from both sides: 2y = 4, so y = 2.
+5. Check in the other equation: 3 × 4 + 2 × 2 = 12 + 4 = 16. ✓
+
+Answer: x = 4, y = 2.
+"""
+regular = """
 Solve 3x + 2y = 16 and x + 2y = 8.
 
 1. Both have +2y: subtract the second from the first.
@@ -57,6 +85,17 @@ title = "Multiplying first"
 body = """
 Solve 2x + 3y = 12 and 5x - y = 13.
 
+1. Neither letter has the same number in both equations yet. The y's are 3y and -y. Multiply every term of the second equation by 3 to make -3y: 15x - 3y = 39.
+2. Now we have +3y and -3y. Different signs, so add the equations: (2x + 15x) + (3y - 3y) = 12 + 39. That gives 17x = 51.
+3. Divide by 17: x = 3.
+4. Put x = 3 into 5x - y = 13: 15 - y = 13. So y = 15 - 13 = 2.
+5. Check in the first equation: 2 × 3 + 3 × 2 = 6 + 6 = 12. ✓
+
+Answer: x = 3, y = 2.
+"""
+regular = """
+Solve 2x + 3y = 12 and 5x - y = 13.
+
 1. Multiply the second equation by 3: 15x - 3y = 39.
 2. Now +3y and -3y: add to the first equation: 17x = 51, so x = 3.
 3. Substitute into 5x - y = 13: 15 - y = 13, so y = 2.
@@ -70,6 +109,17 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Solving by elimination"
 body = """
+Solve x + y = 13 and x - y = -7. What is x?
+
+1. Elimination means adding or taking away the two equations so that one letter disappears. Then you can solve for the other letter.
+2. Step 1: One equation has y and the other has -y. Adding the equations makes the y terms cancel.
+3. Step 2: Add the equations: 2x = 6, so x = 3.
+4. Step 3: Put x = 3 into x + y = 13: 3 + y = 13. So y = 10.
+5. Check in the second: 3 - 10 = -7. ✓
+
+Answer: 3
+"""
+regular = """
 Solve x + y = 13 and x - y = -7. What is x?
 
 1. Add the equations: 2x = 6, so x = 3.
@@ -86,6 +136,17 @@ title = "Solving by elimination"
 body = """
 Solve x + y = 4 and x - y = 6. What is y?
 
+1. Elimination means adding or taking away the two equations so that one letter disappears. Then you can solve for the other letter.
+2. Step 1: One equation has y and the other has -y. Adding the equations makes the y terms cancel.
+3. Step 2: Add the equations: 2x = 10, so x = 5.
+4. Step 3: Put x = 5 into x + y = 4: 5 + y = 4. So y = -1.
+5. Check in the second: 5 - (-1) = 6. ✓
+
+Answer: -1
+"""
+regular = """
+Solve x + y = 4 and x - y = 6. What is y?
+
 1. Add the equations: 2x = 10, so x = 5.
 2. Put x = 5 into x + y = 4: y = -1.
 3. Check in the second: 5 - (-1) = 6. ✓
@@ -98,6 +159,17 @@ generated = true
 [[concepts.examples]]
 title = "Solving by elimination"
 body = """
+Solve 2x + 4y = -8 and 4x + 4y = -12. What is x?
+
+1. Elimination means adding or taking away the two equations so that one letter disappears. Then you can solve for the other letter.
+2. Step 1: Both equations have 4y. Taking one equation away from the other makes the y terms cancel.
+3. Step 2: Subtract the equations: -2x = 4, so x = -2.
+4. Step 3: Put x = -2 into 2x + 4y = -8: 2 × (-2) + 4y = -8. So 4y = -4. Divide by 4: y = -1.
+5. Check in the second: 4 × (-2) + 4 × (-1) = -12. ✓
+
+Answer: -2
+"""
+regular = """
 Solve 2x + 4y = -8 and 4x + 4y = -12. What is x?
 
 1. Subtract the equations: -2x = 4, so x = -2.
@@ -114,6 +186,17 @@ title = "Solving by elimination"
 body = """
 Solve 4x + 4y = 32 and 7x + 3y = 24. What is x?
 
+1. Elimination means adding or taking away the two equations so that one letter disappears. Then you can solve for the other letter.
+2. Step 1: The y terms are 4y and 3y. First multiply so they become the same size, then they can cancel.
+3. Step 2: Multiply the first equation by 3 and the second by 4: 12x + 12y = 96 and 28x + 12y = 96. Subtract them: -16x = 0, so x = 0.
+4. Step 3: Put x = 0 into 4x + 4y = 32: 4 × 0 + 4y = 32. So 4y = 32. Divide by 4: y = 8.
+5. Check in the second: 7 × 0 + 3 × 8 = 24. ✓
+
+Answer: 0
+"""
+regular = """
+Solve 4x + 4y = 32 and 7x + 3y = 24. What is x?
+
 1. Multiply the first equation by 3 and the second by 4: 12x + 12y = 96 and 28x + 12y = 96. Subtract them: -16x = 0, so x = 0.
 2. Put x = 0 into 4x + 4y = 32: 4y = 32, so y = 8.
 3. Check in the second: 7 × 0 + 3 × 8 = 24. ✓
@@ -126,6 +209,17 @@ generated = true
 [[concepts.examples]]
 title = "Solving by elimination"
 body = """
+Solve 4x + 2y = 22 and 8x - 2y = 26. What is y?
+
+1. Elimination means adding or taking away the two equations so that one letter disappears. Then you can solve for the other letter.
+2. Step 1: One equation has 2y and the other has -2y. Adding the equations makes the y terms cancel.
+3. Step 2: Add the equations: 12x = 48, so x = 4.
+4. Step 3: Put x = 4 into 4x + 2y = 22: 4 × 4 + 2y = 22. So 2y = 6. Divide by 2: y = 3.
+5. Check in the second: 8 × 4 - 2 × 3 = 26. ✓
+
+Answer: 3
+"""
+regular = """
 Solve 4x + 2y = 22 and 8x - 2y = 26. What is y?
 
 1. Add the equations: 12x = 48, so x = 4.
@@ -142,6 +236,17 @@ title = "Solving by elimination"
 body = """
 Solve 3x + 3y = 15 and 4x + 2y = 20. What is x?
 
+1. Elimination means adding or taking away the two equations so that one letter disappears. Then you can solve for the other letter.
+2. Step 1: The y terms are 3y and 2y. First multiply so they become the same size, then they can cancel.
+3. Step 2: Multiply the first equation by 2 and the second by 3: 6x + 6y = 30 and 12x + 6y = 60. Subtract them: -6x = -30, so x = 5.
+4. Step 3: Put x = 5 into 3x + 3y = 15: 3 × 5 + 3y = 15. So 3y = 0. Divide by 3: y = 0.
+5. Check in the second: 4 × 5 + 2 × 0 = 20. ✓
+
+Answer: 5
+"""
+regular = """
+Solve 3x + 3y = 15 and 4x + 2y = 20. What is x?
+
 1. Multiply the first equation by 2 and the second by 3: 6x + 6y = 30 and 12x + 6y = 60. Subtract them: -6x = -30, so x = 5.
 2. Put x = 5 into 3x + 3y = 15: 3y = 0, so y = 0.
 3. Check in the second: 4 × 5 + 2 × 0 = 20. ✓
@@ -156,6 +261,17 @@ title = "Solving by elimination"
 body = """
 Solve 5x + 4y = 62 and 2x - 3y = 11. What is x?
 
+1. Elimination means adding or taking away the two equations so that one letter disappears. Then you can solve for the other letter.
+2. Step 1: The y terms are 4y and -3y. First multiply so they become the same size, then they can cancel.
+3. Step 2: Multiply the first equation by 3 and the second by 4: 15x + 12y = 186 and 8x - 12y = 44. Add them: 23x = 230, so x = 10.
+4. Step 3: Put x = 10 into 5x + 4y = 62: 5 × 10 + 4y = 62. So 4y = 12. Divide by 4: y = 3.
+5. Check in the second: 2 × 10 - 3 × 3 = 11. ✓
+
+Answer: 10
+"""
+regular = """
+Solve 5x + 4y = 62 and 2x - 3y = 11. What is x?
+
 1. Multiply the first equation by 3 and the second by 4: 15x + 12y = 186 and 8x - 12y = 44. Add them: 23x = 230, so x = 10.
 2. Put x = 10 into 5x + 4y = 62: 4y = 12, so y = 3.
 3. Check in the second: 2 × 10 - 3 × 3 = 11. ✓
@@ -168,6 +284,17 @@ generated = true
 [[concepts.examples]]
 title = "Solving by elimination"
 body = """
+Solve 2x - 2y = 2 and 5x + 3y = -11. What is y?
+
+1. Elimination means adding or taking away the two equations so that one letter disappears. Then you can solve for the other letter.
+2. Step 1: The y terms are -2y and 3y. First multiply so they become the same size, then they can cancel.
+3. Step 2: Multiply the first equation by 3 and the second by 2: 6x - 6y = 6 and 10x + 6y = -22. Add them: 16x = -16, so x = -1.
+4. Step 3: Put x = -1 into 2x - 2y = 2: 2 × (-1) - 2y = 2. So -2y = 4. Divide by -2: y = -2.
+5. Check in the second: 5 × (-1) + 3 × (-2) = -11. ✓
+
+Answer: -2
+"""
+regular = """
 Solve 2x - 2y = 2 and 5x + 3y = -11. What is y?
 
 1. Multiply the first equation by 3 and the second by 2: 6x - 6y = 6 and 10x + 6y = -22. Add them: 16x = -16, so x = -1.
@@ -300,28 +427,60 @@ description = "Solve two linear equations by making one letter the subject and s
 prerequisites = ["jss3_simultaneous_elimination", "jss1_expanding_brackets"]
 
 [[concepts.lessons]]
-title = "Replace one letter with an expression"
+title = "Replace one letter"
 body = """
-Substitution is easiest when one equation already has a letter on its own, or
-with coefficient 1.
+Substitute means "put in place of".
 
-1. Make one letter the subject of one equation.
-2. Substitute that expression into the other equation. It now has only one
-   unknown.
-3. Solve it.
-4. Substitute back to find the other letter.
+In the substitution method, you use one equation to say what one letter is equal to. Then you put that into the other equation. The other equation then has only one letter, so you can solve it.
+
+It is easiest when one equation already has a letter on its own (y = 2x - 1), or a letter with no number in front (x - 2y = 1).
+"""
+regular = """
+Substitution is easiest when one equation already has a letter on its own, or with coefficient 1.
+"""
+
+[[concepts.lessons]]
+title = "The substitution method"
+body = """
+1. Make one letter the subject of one equation (get it on its own).
+2. Put that expression into the other equation, in brackets.
+3. Solve the new equation. It has only one letter.
+4. Put the answer back to find the other letter.
+5. Check in both equations.
 
     y = 2x - 1
     3x + y = 14
-    Substitute: 3x + (2x - 1) = 14, so 5x = 15 and x = 3.
-    Then y = 2(3) - 1 = 5.
+    Put (2x - 1) in place of y: 3x + (2x - 1) = 14
+    5x - 1 = 14, so 5x = 15 and x = 3.
+    y = 2 × 3 - 1 = 5.
 
-Both methods give the same answer. Choose whichever makes the working simpler.
+Both elimination and substitution give the same answer. Choose the one that makes the working simpler.
+"""
+regular = """
+1. Make one letter the subject of one equation.
+2. Substitute that expression into the other equation.
+3. Solve it, then substitute back to find the other letter.
+
+    y = 2x - 1 and 3x + y = 14: 3x + (2x - 1) = 14, so x = 3 and y = 5.
+
+Both methods give the same answer; choose the simpler working.
 """
 
 [[concepts.examples]]
 title = "Making a letter the subject"
 body = """
+Solve x - 2y = 1 and 3x + y = 17.
+
+1. In the first equation, x has no number in front, so get x on its own. Add 2y to both sides: x = 1 + 2y.
+2. Put (1 + 2y) in place of x in the second equation: 3(1 + 2y) + y = 17.
+3. Expand: 3 + 6y + y = 17, so 3 + 7y = 17.
+4. Take 3 from both sides: 7y = 14. Divide by 7: y = 2.
+5. Put y = 2 into x = 1 + 2y: x = 1 + 4 = 5.
+6. Check in the second equation: 3 × 5 + 2 = 17. ✓
+
+Answer: x = 5, y = 2.
+"""
+regular = """
 Solve x - 2y = 1 and 3x + y = 17.
 
 1. From the first: x = 1 + 2y.
@@ -338,6 +497,18 @@ title = "A ready-made subject"
 body = """
 Solve a = 3b and 2a + b = 21.
 
+1. The first equation already says what a is: a = 3b.
+2. Put 3b in place of a in the second equation: 2(3b) + b = 21.
+3. 2 × 3b = 6b, so 6b + b = 21, which is 7b = 21.
+4. Divide by 7: b = 3.
+5. Then a = 3b = 3 × 3 = 9.
+6. Check: 2 × 9 + 3 = 18 + 3 = 21. ✓
+
+Answer: a = 9, b = 3.
+"""
+regular = """
+Solve a = 3b and 2a + b = 21.
+
 1. Substitute a = 3b: 2(3b) + b = 21, so 7b = 21 and b = 3.
 2. a = 3 × 3 = 9.
 
@@ -348,6 +519,17 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Substituting for y"
 body = """
+Solve y = x - 7 and 4x + 3y = 35. What is x?
+
+1. Substitution means putting what a letter equals in its place. Then you have one equation with only one letter.
+2. Step 1: The first equation says what y is. Put (x - 7) in place of y in the second: 4x + 3(x - 7) = 35.
+3. Step 2: Expand and collect the x terms: 7x - 21 = 35.
+4. Step 3: Add 21 on both sides: 7x = 56. Divide by 7: x = 8.
+5. Check: y = 8 - 7 = 1, and 4 × 8 + 3 × 1 = 35.
+
+Answer: 8
+"""
+regular = """
 Solve y = x - 7 and 4x + 3y = 35. What is x?
 
 1. Substitute: 4x + 3(x - 7) = 35.
@@ -363,6 +545,17 @@ title = "Substituting for y"
 body = """
 Solve y = x + 4 and 4x + y = 9. What is x?
 
+1. Substitution means putting what a letter equals in its place. Then you have one equation with only one letter.
+2. Step 1: The first equation says what y is. Put (x + 4) in place of y in the second: 4x + (x + 4) = 9.
+3. Step 2: Expand and collect the x terms: 5x + 4 = 9.
+4. Step 3: Take away 4 on both sides: 5x = 5. Divide by 5: x = 1.
+5. Check: y = 1 + 4 = 5, and 4 × 1 + 5 = 9.
+
+Answer: 1
+"""
+regular = """
+Solve y = x + 4 and 4x + y = 9. What is x?
+
 1. Substitute: 4x + (x + 4) = 9.
 2. 5x + 4 = 9, so 5x = 5 and x = 1.
 
@@ -374,6 +567,17 @@ generated = true
 [[concepts.examples]]
 title = "Substituting a multiple"
 body = """
+Solve m = 4n and 4m - n = 15. What is m?
+
+1. Substitution means putting what a letter equals in its place. Then you have one equation with only one letter.
+2. Step 1: Put 4n in place of m: 4(4n) - n = 15.
+3. Step 2: 4 × 4n = 16n. Collect the n terms: 15n = 15.
+4. Step 3: Divide by 15: n = 15 ÷ 15 = 1. Then m = 4 × 1 = 4.
+5. Check: 4 × 4 - 1 = 15.
+
+Answer: 4
+"""
+regular = """
 Solve m = 4n and 4m - n = 15. What is m?
 
 1. Substitute m = 4n: 4(4n) - n = 15.
@@ -389,6 +593,17 @@ title = "Substituting a multiple"
 body = """
 Solve m = 4n and 2m - n = 21. What is m?
 
+1. Substitution means putting what a letter equals in its place. Then you have one equation with only one letter.
+2. Step 1: Put 4n in place of m: 2(4n) - n = 21.
+3. Step 2: 2 × 4n = 8n. Collect the n terms: 7n = 21.
+4. Step 3: Divide by 7: n = 21 ÷ 7 = 3. Then m = 4 × 3 = 12.
+5. Check: 2 × 12 - 3 = 21.
+
+Answer: 12
+"""
+regular = """
+Solve m = 4n and 2m - n = 21. What is m?
+
 1. Substitute m = 4n: 2(4n) - n = 21.
 2. 7n = 21, so n = 3 and m = 4 × 3 = 12.
 
@@ -400,6 +615,18 @@ generated = true
 [[concepts.examples]]
 title = "Making x the subject first"
 body = """
+Solve x + 4y = 20 and 3x - 3y = 0. What is x?
+
+1. Make one letter the subject of one equation, then put that into the other equation.
+2. Step 1: Make x the subject of the first equation. Take away 4y from both sides: x = 20 - 4y.
+3. Step 2: Put (20 - 4y) in place of x in the second: 3(20 - 4y) - 3y = 0.
+4. Step 3: Expand: 60 - 12y - 3y = 0. Collect the y terms: 60 - 15y = 0.
+5. Step 4: Move 60 to the other side: -15y = -60. Divide by -15: y = 4. Then x = 20 - 4 × 4 = 4.
+6. Check in the second: 3 × 4 - 3 × 4 = 0.
+
+Answer: 4
+"""
+regular = """
 Solve x + 4y = 20 and 3x - 3y = 0. What is x?
 
 1. From the first: x = 20 - 4y.
@@ -416,6 +643,18 @@ title = "Making x the subject first"
 body = """
 Solve x + 3y = 12 and 3x - 2y = -19. What is y?
 
+1. Make one letter the subject of one equation, then put that into the other equation.
+2. Step 1: Make x the subject of the first equation. Take away 3y from both sides: x = 12 - 3y.
+3. Step 2: Put (12 - 3y) in place of x in the second: 3(12 - 3y) - 2y = -19.
+4. Step 3: Expand: 36 - 9y - 2y = -19. Collect the y terms: 36 - 11y = -19.
+5. Step 4: Move 36 to the other side: -11y = -55. Divide by -11: y = 5. Then x = 12 - 3 × 5 = -3.
+6. Check in the second: 3 × (-3) - 2 × 5 = -19.
+
+Answer: 5
+"""
+regular = """
+Solve x + 3y = 12 and 3x - 2y = -19. What is y?
+
 1. From the first: x = 12 - 3y.
 2. Substitute into the second: 3(12 - 3y) - 2y = -19.
 3. 36 - 11y = -19, so y = 5; then x = -3.
@@ -430,6 +669,17 @@ title = "Two expressions for y"
 body = """
 Solve y = -3x + 1 and y = 2x - 9. What is y?
 
+1. Both equations say what y equals, so the two right-hand sides must be equal to each other.
+2. Step 1: Set them equal: -3x + 1 = 2x - 9.
+3. Step 2: Move the x terms to one side and the numbers to the other: -5x = -10. Divide by -5: x = 2.
+4. Step 3: Put x = 2 into the first: y = -3 × 2 + 1 = -5.
+5. Check in the second: 2 × 2 - 9 = -5.
+
+Answer: -5
+"""
+regular = """
+Solve y = -3x + 1 and y = 2x - 9. What is y?
+
 1. Set them equal: -3x + 1 = 2x - 9.
 2. -5x = -10, so x = 2.
 3. y = -3 × 2 + 1 = -5.
@@ -442,6 +692,17 @@ generated = true
 [[concepts.examples]]
 title = "Two expressions for y"
 body = """
+Solve y = -2x - 2 and y = 2x + 2. What is y?
+
+1. Both equations say what y equals, so the two right-hand sides must be equal to each other.
+2. Step 1: Set them equal: -2x - 2 = 2x + 2.
+3. Step 2: Move the x terms to one side and the numbers to the other: -4x = 4. Divide by -4: x = -1.
+4. Step 3: Put x = -1 into the first: y = -2 × (-1) - 2 = 0.
+5. Check in the second: 2 × (-1) + 2 = 0.
+
+Answer: 0
+"""
+regular = """
 Solve y = -2x - 2 and y = 2x + 2. What is y?
 
 1. Set them equal: -2x - 2 = 2x + 2.
@@ -574,26 +835,50 @@ description = "Solve two linear equations by finding where their straight-line g
 prerequisites = ["jss3_simultaneous_elimination", "jss2_linear_graphs"]
 
 [[concepts.lessons]]
-title = "Where the lines cross"
+title = "The crossing point is the answer"
 body = """
-Every point on the graph of a linear equation makes that equation true. The
-point where two lines cross is on both lines, so its coordinates make both
-equations true. That point is the solution of the simultaneous equations.
+The graph of an equation such as y = x + 1 is a straight line. Every point on that line makes the equation true.
 
-1. Make a table of values for each equation (three points each is enough).
+If you draw two lines on the same grid, the point where they cross is on both lines. So its x and y make both equations true. That point is the solution of the simultaneous equations.
+
+If the two lines are parallel (equally steep), they never cross. Then there is no solution.
+"""
+regular = """
+Every point on a line satisfies its equation, so the point where two lines cross satisfies both: it is the solution of the simultaneous equations. Parallel lines never cross, so they give no solution.
+"""
+
+[[concepts.lessons]]
+title = "How to solve by drawing"
+body = """
+1. For each equation, make a small table of values. Choose three x values, such as 0, 2 and 4, and work out y.
+2. Plot the points and draw both lines on the same axes with a ruler.
+3. Find where the lines cross. Read the x-coordinate and the y-coordinate.
+4. Check by putting them into both equations.
+
+Graphs show the answer as a picture, but reading a graph can be a little inaccurate. That is why the check in step 4 matters.
+"""
+regular = """
+1. Make a table of values for each equation (three points each).
 2. Draw both lines on the same axes.
-3. Read the coordinates of the point where they cross: (x, y).
+3. Read the coordinates of the crossing point.
 
-Graphs give a picture of the solution, but reading them can be inexact. Check
-the answer by substituting into both equations.
-
-If the lines are parallel (same steepness), they never cross, and there is no
-solution.
+Readings can be inexact, so check by substituting into both equations.
 """
 
 [[concepts.examples]]
 title = "Reading the crossing point"
 body = """
+Solve y = x + 1 and y = 7 - x by drawing graphs.
+
+1. Table for y = x + 1. When x = 0, y = 1. When x = 2, y = 3. When x = 4, y = 5. Points: (0, 1), (2, 3), (4, 5).
+2. Table for y = 7 - x. When x = 0, y = 7. When x = 2, y = 5. When x = 4, y = 3. Points: (0, 7), (2, 5), (4, 3).
+3. Plot both sets of points and join each set with a ruler.
+4. The lines cross at (3, 4). So x = 3 and y = 4.
+5. Check in both equations: 3 + 1 = 4 ✓ and 7 - 3 = 4 ✓.
+
+Answer: x = 3, y = 4.
+"""
+regular = """
 Solve y = x + 1 and y = 7 - x by drawing graphs.
 
 1. y = x + 1: points (0, 1), (2, 3), (4, 5).
@@ -611,6 +896,16 @@ title = "Parallel lines"
 body = """
 Do y = 2x + 1 and y = 2x - 3 have a solution?
 
+1. In both equations the number in front of x is 2. This means both lines go up 2 for every 1 across. They are equally steep.
+2. They cross the y-axis at different places (1 and -3), so they are not the same line.
+3. Two equally steep, different lines are parallel. Parallel lines never meet.
+4. No crossing point means no pair (x, y) fits both equations.
+
+Answer: no solution.
+"""
+regular = """
+Do y = 2x + 1 and y = 2x - 3 have a solution?
+
 1. Both lines go up 2 for every 1 across, so they are parallel.
 2. Parallel lines never meet.
 
@@ -621,6 +916,15 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Reading the crossing point"
 body = """
+Two straight lines cross at (5, 7). What is the value of x in the solution of their two equations?
+
+1. The solution of two equations is the pair of values that makes both true. On a graph, that is where the two lines cross.
+2. The crossing point lies on both lines, so it solves both equations.
+3. A point is written (x, y), so x is the first number: x = 5.
+
+Answer: 5
+"""
+regular = """
 Two straight lines cross at (5, 7). What is the value of x in the solution of their two equations?
 
 1. The crossing point lies on both lines, so it solves both equations.
@@ -636,6 +940,15 @@ title = "Reading the crossing point"
 body = """
 Two straight lines cross at (1, 0). What is the value of x in the solution of their two equations?
 
+1. The solution of two equations is the pair of values that makes both true. On a graph, that is where the two lines cross.
+2. The crossing point lies on both lines, so it solves both equations.
+3. A point is written (x, y), so x is the first number: x = 1.
+
+Answer: 1
+"""
+regular = """
+Two straight lines cross at (1, 0). What is the value of x in the solution of their two equations?
+
 1. The crossing point lies on both lines, so it solves both equations.
 2. x = 1.
 
@@ -647,6 +960,16 @@ generated = true
 [[concepts.examples]]
 title = "Where two lines cross"
 body = """
+The lines y = x + 2 and y = 2x + 4 cross at which point?
+
+1. Two lines cross where they have the same y for the same x. So set the two expressions for y equal.
+2. Step 1: Where they cross, x + 2 = 2x + 4.
+3. Step 2: Move the x terms to one side and the numbers to the other: -x = 2, so x = -2.
+4. Step 3: Put x = -2 into y = x + 2: y = 0. The lines cross at (-2, 0).
+
+Answer: (-2, 0)
+"""
+regular = """
 The lines y = x + 2 and y = 2x + 4 cross at which point?
 
 1. Where they cross, x + 2 = 2x + 4.
@@ -662,6 +985,16 @@ title = "Where two lines cross"
 body = """
 The lines y = 3x - 15 and y = -x + 5 cross at which point?
 
+1. Two lines cross where they have the same y for the same x. So set the two expressions for y equal.
+2. Step 1: Where they cross, 3x - 15 = -x + 5.
+3. Step 2: Move the x terms to one side and the numbers to the other: 4x = 20, so x = 5.
+4. Step 3: Put x = 5 into y = 3x - 15: y = 0. The lines cross at (5, 0).
+
+Answer: (5, 0)
+"""
+regular = """
+The lines y = 3x - 15 and y = -x + 5 cross at which point?
+
 1. Where they cross, 3x - 15 = -x + 5.
 2. 4x = 20, so x = 5 and y = 0.
 
@@ -673,6 +1006,16 @@ generated = true
 [[concepts.examples]]
 title = "Where two lines cross"
 body = """
+The lines y = 3x - 17 and y = -2x + 3 cross at which point?
+
+1. Two lines cross where they have the same y for the same x. So set the two expressions for y equal.
+2. Step 1: Where they cross, 3x - 17 = -2x + 3.
+3. Step 2: Move the x terms to one side and the numbers to the other: 5x = 20, so x = 4.
+4. Step 3: Put x = 4 into y = 3x - 17: y = -5. The lines cross at (4, -5).
+
+Answer: (4, -5)
+"""
+regular = """
 The lines y = 3x - 17 and y = -2x + 3 cross at which point?
 
 1. Where they cross, 3x - 17 = -2x + 3.
@@ -688,6 +1031,16 @@ title = "Where two lines cross"
 body = """
 The lines y = -x + 5 and y = -3x + 11 cross at which point?
 
+1. Two lines cross where they have the same y for the same x. So set the two expressions for y equal.
+2. Step 1: Where they cross, -x + 5 = -3x + 11.
+3. Step 2: Move the x terms to one side and the numbers to the other: 2x = 6, so x = 3.
+4. Step 3: Put x = 3 into y = -x + 5: y = 2. The lines cross at (3, 2).
+
+Answer: (3, 2)
+"""
+regular = """
+The lines y = -x + 5 and y = -3x + 11 cross at which point?
+
 1. Where they cross, -x + 5 = -3x + 11.
 2. 2x = 6, so x = 3 and y = 2.
 
@@ -701,6 +1054,15 @@ title = "Parallel lines"
 body = """
 True or false: the equations y = 2x - 17 and y = 2x - 22 have no solution.
 
+1. The gradient is the number in front of x. It tells you how steep the line is. In y = 2x - 17 it is 2; in y = 2x - 22 it is 2.
+2. Lines with the same gradient and different intercepts are parallel and never meet.
+3. So there is no solution.
+
+Answer: True
+"""
+regular = """
+True or false: the equations y = 2x - 17 and y = 2x - 22 have no solution.
+
 1. Lines with the same gradient and different intercepts are parallel and never meet.
 2. So there is no solution.
 
@@ -712,6 +1074,15 @@ generated = true
 [[concepts.examples]]
 title = "Parallel lines"
 body = """
+True or false: the equations y = -x + 7 and y = -x + 6 have no solution.
+
+1. The gradient is the number in front of x. It tells you how steep the line is. In y = -x + 7 it is -1; in y = -x + 6 it is -1.
+2. Lines with the same gradient and different intercepts are parallel and never meet.
+3. So there is no solution.
+
+Answer: True
+"""
+regular = """
 True or false: the equations y = -x + 7 and y = -x + 6 have no solution.
 
 1. Lines with the same gradient and different intercepts are parallel and never meet.
@@ -847,25 +1218,52 @@ description = "Form and solve simultaneous equations from real-life problems."
 prerequisites = ["jss3_simultaneous_elimination"]
 
 [[concepts.lessons]]
-title = "Two unknowns, two facts"
+title = "Two unknowns need two facts"
 body = """
-When a problem has two unknown quantities and gives two separate facts about
-them, form two equations.
+Some problems have two unknown amounts, such as the price of a pen and the price of a ruler. If the problem gives two separate facts about them, you can write two equations and solve them together.
 
-1. Choose a letter for each unknown, and say what it means.
+Common types:
+- the cost of two kinds of items,
+- two numbers with a given sum and difference,
+- ages now and in some years' time,
+- tickets sold at two different prices.
+"""
+regular = """
+When a problem has two unknown quantities and gives two separate facts about them, form two equations. Typical problems: costs of two items, sum and difference, ages, tickets at two prices.
+"""
+
+[[concepts.lessons]]
+title = "The steps"
+body = """
+1. Choose a letter for each unknown. Write down what it means, with units. ("Let p be the cost of one pen, in naira.")
 2. Turn each fact into an equation.
 3. Solve the pair by elimination or substitution.
-4. Answer the question in words, with units, and check against both facts.
-
-Typical problems: the cost of two kinds of items; two numbers with a given sum
-and difference; ages now and in the future; tickets at two prices.
+4. Answer the question in words, with units.
+5. Check your answer against both facts in the question.
+"""
+regular = """
+1. Choose a letter for each unknown and say what it means.
+2. Turn each fact into an equation.
+3. Solve the pair by elimination or substitution.
+4. Answer in words, with units, and check against both facts.
 """
 
 [[concepts.examples]]
 title = "Buying two items"
 body = """
-3 pens and 2 rulers cost ₦1,300. 1 pen and 2 rulers cost ₦700. Find the cost of
-a pen.
+3 pens and 2 rulers cost ₦1,300. 1 pen and 2 rulers cost ₦700. Find the cost of a pen.
+
+1. Let p be the cost of one pen and r the cost of one ruler, in naira.
+2. First fact: 3p + 2r = 1,300. Second fact: p + 2r = 700.
+3. Both have +2r, so subtract the second from the first. The r's cancel: 2p = 600.
+4. Divide by 2: p = 300.
+5. Put p = 300 into p + 2r = 700: 300 + 2r = 700, so 2r = 400 and r = 200.
+6. Check the first fact: 3 × 300 + 2 × 200 = 900 + 400 = 1,300. ✓
+
+Answer: a pen costs ₦300 (and a ruler ₦200).
+"""
+regular = """
+3 pens and 2 rulers cost ₦1,300. 1 pen and 2 rulers cost ₦700. Find the cost of a pen.
 
 1. Let a pen cost p and a ruler cost r (naira).
 2. 3p + 2r = 1,300 and p + 2r = 700.
@@ -881,6 +1279,17 @@ title = "Sum and difference"
 body = """
 The sum of two numbers is 45 and their difference is 9. Find the numbers.
 
+1. Let the bigger number be x and the smaller be y.
+2. "Sum is 45": x + y = 45. "Difference is 9": x - y = 9.
+3. The y's have different signs, so add the equations: 2x = 54. So x = 27.
+4. Put x = 27 into x + y = 45: 27 + y = 45, so y = 18.
+5. Check: 27 + 18 = 45 ✓ and 27 - 18 = 9 ✓.
+
+Answer: 27 and 18.
+"""
+regular = """
+The sum of two numbers is 45 and their difference is 9. Find the numbers.
+
 1. x + y = 45 and x - y = 9.
 2. Add: 2x = 54, so x = 27. Then y = 18.
 
@@ -891,6 +1300,17 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Sum and difference"
 body = """
+The sum of two numbers is 53 and their difference is 43. What is the smaller number?
+
+1. Call the larger number x and the smaller number y. Write one equation for the sum and one for the difference.
+2. Step 1: x + y = 53 and x - y = 43.
+3. Step 2: Add the two equations. The y terms cancel: 2x = 96. Divide by 2: x = 48.
+4. Step 3: Put x = 48 into x + y = 53: y = 53 - 48 = 5.
+5. Check: 48 - 5 = 43.
+
+Answer: 5
+"""
+regular = """
 The sum of two numbers is 53 and their difference is 43. What is the smaller number?
 
 1. x + y = 53 and x - y = 43.
@@ -906,6 +1326,17 @@ title = "Sum and difference"
 body = """
 The sum of two numbers is 29 and their difference is 1. What is the smaller number?
 
+1. Call the larger number x and the smaller number y. Write one equation for the sum and one for the difference.
+2. Step 1: x + y = 29 and x - y = 1.
+3. Step 2: Add the two equations. The y terms cancel: 2x = 30. Divide by 2: x = 15.
+4. Step 3: Put x = 15 into x + y = 29: y = 29 - 15 = 14.
+5. Check: 15 - 14 = 1.
+
+Answer: 14
+"""
+regular = """
+The sum of two numbers is 29 and their difference is 1. What is the smaller number?
+
 1. x + y = 29 and x - y = 1.
 2. Add: 2x = 30, so x = 15; then y = 14.
 
@@ -919,6 +1350,16 @@ title = "Two prices"
 body = """
 4 bags of rice and 1 bag of beans cost ₦165,000. 1 bag of rice and 1 bag of beans cost ₦60,000. How much is a bag of rice, in naira?
 
+1. Both shopping lists have 1 bag of beans. Taking one total away from the other removes the beans and leaves only rice.
+2. Step 1: Take away: 3 bags of rice cost ₦165,000 - ₦60,000 = ₦105,000.
+3. Step 2: Divide by 3: one bag of rice costs ₦35,000.
+4. Check: beans cost ₦60,000 - ₦35,000 = ₦25,000, and 4 × ₦35,000 + ₦25,000 = ₦165,000.
+
+Answer: ₦35,000
+"""
+regular = """
+4 bags of rice and 1 bag of beans cost ₦165,000. 1 bag of rice and 1 bag of beans cost ₦60,000. How much is a bag of rice, in naira?
+
 1. Subtract: 3 bags of rice cost 165,000 - 60,000 = 105,000.
 2. One bag costs 35,000.
 
@@ -930,6 +1371,18 @@ generated = true
 [[concepts.examples]]
 title = "Tickets"
 body = """
+Adult tickets cost ₦500 and child tickets cost ₦400. 58 tickets were sold for ₦26,700. How many adult tickets were sold?
+
+1. Let a be the number of adult tickets and c the number of child tickets. Write one equation for the number of tickets and one for the money.
+2. Step 1: a + c = 58 and 500a + 400c = 26,700.
+3. Step 2: Multiply the first equation by 400 so the c terms match: 400a + 400c = 23,200.
+4. Step 3: Take this away from the money equation. The c terms cancel: 100a = 3,500. Divide by 100: a = 35.
+5. Step 4: c = 58 - 35 = 23.
+6. Check: 35 × ₦500 + 23 × ₦400 = ₦17,500 + ₦9,200 = ₦26,700.
+
+Answer: 35
+"""
+regular = """
 Adult tickets cost ₦500 and child tickets cost ₦400. 58 tickets were sold for ₦26,700. How many adult tickets were sold?
 
 1. a + c = 58 and 500a + 400c = 26,700.
@@ -946,6 +1399,18 @@ title = "Tickets"
 body = """
 Adult tickets cost ₦1,000 and child tickets cost ₦300. 65 tickets were sold for ₦55,200. How many adult tickets were sold?
 
+1. Let a be the number of adult tickets and c the number of child tickets. Write one equation for the number of tickets and one for the money.
+2. Step 1: a + c = 65 and 1,000a + 300c = 55,200.
+3. Step 2: Multiply the first equation by 300 so the c terms match: 300a + 300c = 19,500.
+4. Step 3: Take this away from the money equation. The c terms cancel: 700a = 35,700. Divide by 700: a = 51.
+5. Step 4: c = 65 - 51 = 14.
+6. Check: 51 × ₦1,000 + 14 × ₦300 = ₦51,000 + ₦4,200 = ₦55,200.
+
+Answer: 51
+"""
+regular = """
+Adult tickets cost ₦1,000 and child tickets cost ₦300. 65 tickets were sold for ₦55,200. How many adult tickets were sold?
+
 1. a + c = 65 and 1,000a + 300c = 55,200.
 2. Multiply the first by 300: 300a + 300c = 19,500.
 3. Subtract: 700a = 35,700, so a = 51 and c = 14.
@@ -958,6 +1423,17 @@ generated = true
 [[concepts.examples]]
 title = "Ages"
 body = """
+A father is 5 times as old as his son. In 3 years' time, he will be 4 times as old. How old is the son now?
+
+1. Let the son's age now be s. Write the father's age using s, then add 3 to both ages for the future.
+2. Step 1: Son now = s, so father now = 5s.
+3. Step 2: In 3 years the son will be s + 3 and the father 5s + 3. Then the father is 4 times as old: 5s + 3 = 4(s + 3).
+4. Step 3: Expand: 5s + 3 = 4s + 12. Take 4s and 3 from both sides: s = 9.
+5. Check: the father is 45 now. In 3 years the son is 12 and the father is 48, and 4 × 12 = 48.
+
+Answer: 9
+"""
+regular = """
 A father is 5 times as old as his son. In 3 years' time, he will be 4 times as old. How old is the son now?
 
 1. Let the son be s, so the father is 5s.
@@ -974,6 +1450,17 @@ title = "Digits"
 body = """
 The digits of a two-digit number add up to 15. When the digits are reversed, the number decreases by 9. What is the number?
 
+1. A two-digit number with tens digit t and units digit u is worth 10t + u. For example, 52 = 10 × 5 + 2.
+2. Step 1: Let the tens digit be t and the units digit be u: t + u = 15.
+3. Step 2: Reversed, the number is 10u + t. So (10t + u) - (10u + t) = 9. That is 9t - 9u = 9(t - u) = 9, so t - u = 9 ÷ 9 = 1.
+4. Step 3: Add t + u = 15 and t - u = 1: 2t = 16, so t = 8. Then u = 15 - 8 = 7. The number is 87.
+5. Check: 87 reversed is 78, and 87 - 78 = 9.
+
+Answer: 87
+"""
+regular = """
+The digits of a two-digit number add up to 15. When the digits are reversed, the number decreases by 9. What is the number?
+
 1. Let the digits be t and u: t + u = 15.
 2. (10t + u) - (10u + t) = 9, so 9(t - u) = 9 and t - u = 1.
 3. So t = 8, u = 7, and the number is 87.
@@ -986,6 +1473,17 @@ generated = true
 [[concepts.examples]]
 title = "Digits"
 body = """
+The digits of a two-digit number add up to 8. When the digits are reversed, the number decreases by 54. What is the number?
+
+1. A two-digit number with tens digit t and units digit u is worth 10t + u. For example, 52 = 10 × 5 + 2.
+2. Step 1: Let the tens digit be t and the units digit be u: t + u = 8.
+3. Step 2: Reversed, the number is 10u + t. So (10t + u) - (10u + t) = 54. That is 9t - 9u = 9(t - u) = 54, so t - u = 54 ÷ 9 = 6.
+4. Step 3: Add t + u = 8 and t - u = 6: 2t = 14, so t = 7. Then u = 8 - 7 = 1. The number is 71.
+5. Check: 71 reversed is 17, and 71 - 17 = 54.
+
+Answer: 71
+"""
+regular = """
 The digits of a two-digit number add up to 8. When the digits are reversed, the number decreases by 54. What is the number?
 
 1. Let the digits be t and u: t + u = 8.

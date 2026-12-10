@@ -14,28 +14,67 @@ description = "Convert whole numbers between base ten and bases three to nine."
 prerequisites = ["jss1_base_two_to_base_ten"]
 
 [[concepts.lessons]]
-title = "Base two was only the beginning"
+title = "What a base is"
 body = """
-In base b, there are b digits (0 up to b - 1), and each place is worth b times
-the place on its right. In base five the digits are 0 to 4, and the place
-values are 1, 5, 25, 125, ...
+We normally count in base ten. We use ten digits, 0 to 9, and each place is worth 10 times the place on its right: units, tens, hundreds, thousands.
 
-To change a base ten number to base b, divide by b again and again, writing
-down each remainder, until the answer is 0. Read the remainders from the bottom
-up. This is the same method you used for base two.
+Other bases work the same way with a different number.
 
-To change a number in base b to base ten, multiply each digit by its place
-value and add:
+In base b:
+- there are b digits, from 0 up to b - 1,
+- each place is worth b times the place on its right.
+
+Base five uses the digits 0, 1, 2, 3, 4. Its place values are 1, 5, 25, 125, ... (each one is 5 times the last).
+Base eight uses 0 to 7. Its place values are 1, 8, 64, 512, ...
+
+A digit can never be equal to or bigger than its base. So 352 cannot be a base five number, because 5 is not a base five digit.
+"""
+regular = """
+In base b there are b digits (0 up to b - 1), and each place is worth b times the place on its right. In base five the digits are 0 to 4 and the place values are 1, 5, 25, 125, ...
+
+A digit can never be equal to or bigger than its base, so 352 cannot be a base five number.
+"""
+
+[[concepts.lessons]]
+title = "Changing between bases"
+body = """
+From base ten to base b: keep dividing by b.
+1. Divide the number by b. Write down the answer and the remainder.
+2. Divide the answer by b again. Write down the new remainder.
+3. Keep going until the answer is 0.
+4. Read the remainders from the bottom up.
+This is the same method you used for base two.
+
+From base b to base ten: use the place values.
+1. Write the place value under each digit, starting with 1 on the right.
+2. Multiply each digit by its place value.
+3. Add them up.
+
+    243 (base 5): place values 25, 5, 1.
+    2 × 25 + 4 × 5 + 3 × 1 = 50 + 20 + 3 = 73.
+"""
+regular = """
+To change base ten to base b, divide by b again and again, writing down each remainder, until the answer is 0. Read the remainders from the bottom up.
+
+To change base b to base ten, multiply each digit by its place value and add:
 
     243 (base 5) = 2 × 25 + 4 × 5 + 3 × 1 = 50 + 20 + 3 = 73.
-
-A digit can never be equal to or bigger than its base. So 352 cannot be a
-base five number, because 5 is not a base five digit.
 """
 
 [[concepts.examples]]
 title = "Base ten to base eight"
 body = """
+Change 200 (base ten) to base eight.
+
+1. Divide by 8 and write the remainder: 200 ÷ 8 = 25 remainder 0. (8 × 25 = 200 exactly.)
+2. Divide the answer, 25, by 8: 25 ÷ 8 = 3 remainder 1. (8 × 3 = 24, and 25 - 24 = 1.)
+3. Divide the answer, 3, by 8: 3 ÷ 8 = 0 remainder 3. The answer is 0, so stop.
+4. Read the remainders from the bottom up: 3, 1, 0.
+5. Check: in base eight the place values are 64, 8, 1. 3 × 64 + 1 × 8 + 0 × 1 = 192 + 8 + 0 = 200. ✓
+
+Answer: 200 = 310 (base 8).
+"""
+regular = """
 Change 200 (base ten) to base eight.
 
     200 ÷ 8 = 25 remainder 0
@@ -53,6 +92,15 @@ title = "Base three to base ten"
 body = """
 Change 2101 (base 3) to base ten.
 
+1. In base three each place is worth 3 times the one on its right. From the right: 1, 3, 9, 27.
+2. Put each digit with its place value: 2 is in the 27s place, 1 in the 9s, 0 in the 3s, 1 in the 1s.
+3. Multiply and add: 2 × 27 + 1 × 9 + 0 × 3 + 1 × 1 = 54 + 9 + 0 + 1 = 64.
+
+Answer: 2101 (base 3) = 64.
+"""
+regular = """
+Change 2101 (base 3) to base ten.
+
 1. Place values from the right: 1, 3, 9, 27.
 2. 2 × 27 + 1 × 9 + 0 × 3 + 1 × 1 = 54 + 9 + 0 + 1 = 64.
 
@@ -63,6 +111,15 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "To base ten"
 body = """
+Change 166 (base eight) to base ten.
+
+1. In base eight, each place is worth 8 times the place on its right. From the right the place values are 1, 8, 64.
+2. Multiply each digit by its place value and add: 166 (base eight) = 1 × 64 + 6 × 8 + 6 × 1.
+3. = 118.
+
+Answer: 118
+"""
+regular = """
 Change 166 (base eight) to base ten.
 
 1. 166 (base eight) = 1 × 64 + 6 × 8 + 6 × 1.
@@ -78,6 +135,15 @@ title = "To base ten"
 body = """
 Change 151 (base seven) to base ten.
 
+1. In base seven, each place is worth 7 times the place on its right. From the right the place values are 1, 7, 49.
+2. Multiply each digit by its place value and add: 151 (base seven) = 1 × 49 + 5 × 7 + 1 × 1.
+3. = 85.
+
+Answer: 85
+"""
+regular = """
+Change 151 (base seven) to base ten.
+
 1. 151 (base seven) = 1 × 49 + 5 × 7 + 1 × 1.
 2. = 85.
 
@@ -89,6 +155,15 @@ generated = true
 [[concepts.examples]]
 title = "From base ten"
 body = """
+Change 40 (base ten) to base four. Type the digits only.
+
+1. Divide by 4 again and again, writing down each remainder (r), until the answer is 0: 40 ÷ 4 = 10 r 0; 10 ÷ 4 = 2 r 2; 2 ÷ 4 = 0 r 2.
+2. Read the remainders from the last to the first: 220.
+3. Check: 2 × 16 + 2 × 4 + 0 × 1 = 40. ✓
+
+Answer: 220
+"""
+regular = """
 Change 40 (base ten) to base four. Type the digits only.
 
 1. Divide by 4 again and again: 40 ÷ 4 = 10 r 0; 10 ÷ 4 = 2 r 2; 2 ÷ 4 = 0 r 2.
@@ -104,6 +179,14 @@ title = "Which digits are allowed?"
 body = """
 True or false: 205 could be a number written in base three.
 
+1. A base has as many digits as its number, starting at 0. So base three uses only the digits 0 to 2. A digit of 3 or more is not allowed.
+2. The largest digit in 205 is 5, so it cannot.
+
+Answer: False
+"""
+regular = """
+True or false: 205 could be a number written in base three.
+
 1. Base three uses only the digits 0 to 2.
 2. The largest digit in 205 is 5, so it cannot.
 
@@ -117,6 +200,14 @@ title = "Which digits are allowed?"
 body = """
 True or false: 520 could be a number written in base five.
 
+1. A base has as many digits as its number, starting at 0. So base five uses only the digits 0 to 4. A digit of 5 or more is not allowed.
+2. The largest digit in 520 is 5, so it cannot.
+
+Answer: False
+"""
+regular = """
+True or false: 520 could be a number written in base five.
+
 1. Base five uses only the digits 0 to 4.
 2. The largest digit in 520 is 5, so it cannot.
 
@@ -128,6 +219,16 @@ generated = true
 [[concepts.examples]]
 title = "Between two other bases"
 body = """
+Change 32 (base eight) to base nine. Type the digits only.
+
+1. There is no direct way, so go through base ten: first change to base ten, then change from base ten to the new base.
+2. 32 (base eight) = 3 × 8 + 2 × 1 = 26.
+3. Now 26 ÷ 9 = 2 r 8; 2 ÷ 9 = 0 r 2.
+4. Reading the remainders upwards: 28 (base nine).
+
+Answer: 28
+"""
+regular = """
 Change 32 (base eight) to base nine. Type the digits only.
 
 1. Go through base ten.
@@ -145,6 +246,15 @@ title = "Finding the base"
 body = """
 The number 45 in an unknown base b equals 29 in base ten. What is b?
 
+1. In base b, the left digit is in the b's place and the right digit is in the units place. So 45 (base b) = 4 × b + 5.
+2. Make an equation: 4b + 5 = 29. Take 5 from both sides: 4b = 24. Divide by 4: b = 6.
+3. Check: 4 × 6 + 5 = 29. ✓
+
+Answer: 6
+"""
+regular = """
+The number 45 in an unknown base b equals 29 in base ten. What is b?
+
 1. 45 (base b) = 4 × b + 5.
 2. 4b + 5 = 29, so 4b = 24 and b = 6.
 
@@ -156,6 +266,15 @@ generated = true
 [[concepts.examples]]
 title = "Finding the base"
 body = """
+The number 22 in an unknown base b equals 18 in base ten. What is b?
+
+1. In base b, the left digit is in the b's place and the right digit is in the units place. So 22 (base b) = 2 × b + 2.
+2. Make an equation: 2b + 2 = 18. Take 2 from both sides: 2b = 16. Divide by 2: b = 8.
+3. Check: 2 × 8 + 2 = 18. ✓
+
+Answer: 8
+"""
+regular = """
 The number 22 in an unknown base b equals 18 in base ten. What is b?
 
 1. 22 (base b) = 2 × b + 2.
@@ -286,26 +405,54 @@ description = "Do column arithmetic in bases other than ten, carrying and borrow
 prerequisites = ["jss3_other_bases", "jss1_base_two_multiply"]
 
 [[concepts.lessons]]
-title = "Carry in fives, borrow in fives"
+title = "Adding and subtracting in other bases"
 body = """
-Column arithmetic works in any base. The only change is what you carry and
-borrow.
+Column sums work in any base. Line up the digits, start from the right, and work one column at a time. The only change is what you carry and borrow.
 
-- Adding in base b: when a column adds up to b or more, write the remainder
-  after taking away b, and carry 1. In base five, 3 + 4 = 7 = 1 five and 2, so
-  write 2 and carry 1.
-- Subtracting in base b: when you borrow 1 from the next column, it is worth b
-  in this column, not ten.
-- Multiplying: multiply in base ten in your head, then change each product into
-  the base before writing and carrying.
+Adding in base b: if a column adds up to b or more, take b away. Write what is left, and carry 1 to the next column.
+    In base five: 3 + 4 = 7. 7 is one five and 2 more. Write 2, carry 1.
 
-You can always check by changing everything to base ten, doing the sum, and
-changing back.
+Subtracting in base b: if the top digit is too small, borrow 1 from the next column. That 1 is worth b in this column, not ten.
+    In base eight: 2 - 7 is too small. Borrow 1 eight: 2 + 8 = 10 (in base ten). 10 - 7 = 3.
+"""
+regular = """
+Column arithmetic works in any base; only the carrying and borrowing change.
+
+- Adding in base b: when a column reaches b or more, write the amount over b and carry 1. In base five, 3 + 4 = 7 = 1 five and 2: write 2, carry 1.
+- Subtracting in base b: a borrowed 1 is worth b in this column, not ten.
+"""
+
+[[concepts.lessons]]
+title = "Multiplying, and checking"
+body = """
+Multiplying in base b:
+1. Multiply the digits in base ten in your head.
+2. Change the answer into base b before you write it down. Write the last digit and carry the rest.
+    In base five: 4 × 3 = 12. 12 is two fives and 2 more, so write 2 and carry 2.
+
+Checking: you can always check by changing every number to base ten, doing the sum in base ten, and changing the answer back. The two answers must match.
+"""
+regular = """
+Multiplying: multiply in base ten in your head, then change each product into the base before writing and carrying.
+
+Check by changing everything to base ten, doing the sum, and changing back.
 """
 
 [[concepts.examples]]
 title = "Adding in base five"
 body = """
+Work out 243 + 134 in base five.
+
+Line up the columns and start on the right. In base five, every 5 in a column makes 1 to carry.
+1. Units: 3 + 4 = 7. 7 = 5 + 2, so write 2 and carry 1.
+2. Fives: 4 + 3 + 1 (carried) = 8. 8 = 5 + 3, so write 3 and carry 1.
+3. Twenty-fives: 2 + 1 + 1 (carried) = 4. 4 is less than 5, so write 4.
+4. The answer reads 432 (base 5).
+5. Check in base ten: 243 (base 5) = 50 + 20 + 3 = 73 and 134 (base 5) = 25 + 15 + 4 = 44. 73 + 44 = 117. And 432 (base 5) = 100 + 15 + 2 = 117. ✓
+
+Answer: 432 (base 5).
+"""
+regular = """
 Work out 243 + 134 in base five.
 
 1. Units: 3 + 4 = 7 = 1 five + 2. Write 2, carry 1.
@@ -321,8 +468,19 @@ title = "Subtracting in base eight"
 body = """
 Work out 52 - 37 in base eight.
 
-1. Units: 2 - 7 needs a borrow. Borrow 1 eight from the 5: the units become
-   2 + 8 = 10 (in base ten), and 10 - 7 = 3.
+1. Units: 2 - 7. 2 is smaller than 7, so we must borrow.
+2. Borrow 1 from the 5 in the eights column. The 5 becomes 4.
+3. The borrowed 1 is worth 8 in the units column (not ten). So the units become 2 + 8 = 10 (counting in base ten). 10 - 7 = 3. Write 3.
+4. Eights: 4 - 3 = 1. Write 1.
+5. The answer reads 13 (base 8).
+6. Check in base ten: 52 (base 8) = 40 + 2 = 42, 37 (base 8) = 24 + 7 = 31, and 42 - 31 = 11. 13 (base 8) = 8 + 3 = 11. ✓
+
+Answer: 13 (base 8).
+"""
+regular = """
+Work out 52 - 37 in base eight.
+
+1. Units: 2 - 7 needs a borrow. Borrow 1 eight from the 5: the units become 2 + 8 = 10 (in base ten), and 10 - 7 = 3.
 2. Eights: 4 - 3 = 1.
 
 Answer: 13 (base 8). Check: 42 - 31 = 11, and 13 (base 8) = 8 + 3 = 11. ✓
@@ -332,6 +490,15 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Adding in another base"
 body = """
+Work out 11 + 23 in base five. Type the digits only.
+
+1. One safe way: change both numbers to base ten. 11 (base five) = 1 × 5 + 1 × 1 = 6, and 23 (base five) = 2 × 5 + 3 × 1 = 13.
+2. Add in base ten: 6 + 13 = 19. Change back to base five: 19 ÷ 5 = 3 r 4; 3 ÷ 5 = 0 r 3. Reading the remainders upwards gives 34.
+3. (Adding column by column, carry 1 each time a column reaches 5.)
+
+Answer: 34
+"""
+regular = """
 Work out 11 + 23 in base five. Type the digits only.
 
 1. In base ten: 11 (base five) = 6 and 23 (base five) = 13.
@@ -348,6 +515,15 @@ title = "Adding in another base"
 body = """
 Work out 67 + 17 in base nine. Type the digits only.
 
+1. One safe way: change both numbers to base ten. 67 (base nine) = 6 × 9 + 7 × 1 = 61, and 17 (base nine) = 1 × 9 + 7 × 1 = 16.
+2. Add in base ten: 61 + 16 = 77. Change back to base nine: 77 ÷ 9 = 8 r 5; 8 ÷ 9 = 0 r 8. Reading the remainders upwards gives 85.
+3. (Adding column by column, carry 1 each time a column reaches 9.)
+
+Answer: 85
+"""
+regular = """
+Work out 67 + 17 in base nine. Type the digits only.
+
 1. In base ten: 67 (base nine) = 61 and 17 (base nine) = 16.
 2. 61 + 16 = 77, which is 85 in base nine.
 3. (Adding column by column, carry 1 each time a column reaches 9.)
@@ -360,6 +536,15 @@ generated = true
 [[concepts.examples]]
 title = "Adding in another base"
 body = """
+Work out 17 + 14 in base eight. Type the digits only.
+
+1. One safe way: change both numbers to base ten. 17 (base eight) = 1 × 8 + 7 × 1 = 15, and 14 (base eight) = 1 × 8 + 4 × 1 = 12.
+2. Add in base ten: 15 + 12 = 27. Change back to base eight: 27 ÷ 8 = 3 r 3; 3 ÷ 8 = 0 r 3. Reading the remainders upwards gives 33.
+3. (Adding column by column, carry 1 each time a column reaches 8.)
+
+Answer: 33
+"""
+regular = """
 Work out 17 + 14 in base eight. Type the digits only.
 
 1. In base ten: 17 (base eight) = 15 and 14 (base eight) = 12.
@@ -376,6 +561,15 @@ title = "Subtracting in another base"
 body = """
 Work out 375 - 244 in base nine. Type the digits only.
 
+1. Change both numbers to base ten. 375 (base nine) = 3 × 81 + 7 × 9 + 5 × 1 = 311, and 244 (base nine) = 2 × 81 + 4 × 9 + 4 × 1 = 202.
+2. Subtract in base ten: 311 - 202 = 109. Change back to base nine: 109 ÷ 9 = 12 r 1; 12 ÷ 9 = 1 r 3; 1 ÷ 9 = 0 r 1. Reading the remainders upwards gives 131.
+3. (When you borrow, you borrow 9, not 10.)
+
+Answer: 131
+"""
+regular = """
+Work out 375 - 244 in base nine. Type the digits only.
+
 1. In base ten: 375 (base nine) = 311 and 244 (base nine) = 202.
 2. 311 - 202 = 109, which is 131 in base nine.
 3. (When you borrow, you borrow 9, not 10.)
@@ -388,6 +582,15 @@ generated = true
 [[concepts.examples]]
 title = "Subtracting in another base"
 body = """
+Work out 436 - 324 in base seven. Type the digits only.
+
+1. Change both numbers to base ten. 436 (base seven) = 4 × 49 + 3 × 7 + 6 × 1 = 223, and 324 (base seven) = 3 × 49 + 2 × 7 + 4 × 1 = 165.
+2. Subtract in base ten: 223 - 165 = 58. Change back to base seven: 58 ÷ 7 = 8 r 2; 8 ÷ 7 = 1 r 1; 1 ÷ 7 = 0 r 1. Reading the remainders upwards gives 112.
+3. (When you borrow, you borrow 7, not 10.)
+
+Answer: 112
+"""
+regular = """
 Work out 436 - 324 in base seven. Type the digits only.
 
 1. In base ten: 436 (base seven) = 223 and 324 (base seven) = 165.
@@ -404,6 +607,14 @@ title = "Multiplying in another base"
 body = """
 Work out 86 × 4 in base nine. Type the digits only.
 
+1. Change both numbers to base ten. 86 (base nine) = 8 × 9 + 6 × 1 = 78, and 4 (base nine) = 4.
+2. Multiply in base ten: 78 × 4 = 312. Change back to base nine: 312 ÷ 9 = 34 r 6; 34 ÷ 9 = 3 r 7; 3 ÷ 9 = 0 r 3. Reading the remainders upwards gives 376.
+
+Answer: 376
+"""
+regular = """
+Work out 86 × 4 in base nine. Type the digits only.
+
 1. In base ten: 86 (base nine) = 78 and 4 (base nine) = 4.
 2. 78 × 4 = 312, which is 376 in base nine.
 
@@ -417,8 +628,17 @@ title = "Multiplying two-digit numbers"
 body = """
 Work out 64 × 63 in base seven. Type the digits only.
 
+1. Change both numbers to base ten. 64 (base seven) = 6 × 7 + 4 × 1 = 46, and 63 (base seven) = 6 × 7 + 3 × 1 = 45.
+2. 46 × 45 = 2,070.
+3. Change back to base seven by dividing by 7 again and again: 2070 ÷ 7 = 295 r 5; 295 ÷ 7 = 42 r 1; 42 ÷ 7 = 6 r 0; 6 ÷ 7 = 0 r 6. Reading the remainders upwards, the answer is 6015.
+
+Answer: 6015
+"""
+regular = """
+Work out 64 × 63 in base seven. Type the digits only.
+
 1. In base ten: 64 (base seven) = 46 and 63 (base seven) = 45.
-2. 46 × 45 = 2070.
+2. 46 × 45 = 2,070.
 3. Change back: 2070 ÷ 7 = 295 r 5; 295 ÷ 7 = 42 r 1; 42 ÷ 7 = 6 r 0; 6 ÷ 7 = 0 r 6, so the answer is 6015.
 
 Answer: 6015
@@ -429,6 +649,15 @@ generated = true
 [[concepts.examples]]
 title = "Multiplying two-digit numbers"
 body = """
+Work out 24 × 30 in base seven. Type the digits only.
+
+1. Change both numbers to base ten. 24 (base seven) = 2 × 7 + 4 × 1 = 18, and 30 (base seven) = 3 × 7 + 0 × 1 = 21.
+2. 18 × 21 = 378.
+3. Change back to base seven by dividing by 7 again and again: 378 ÷ 7 = 54 r 0; 54 ÷ 7 = 7 r 5; 7 ÷ 7 = 1 r 0; 1 ÷ 7 = 0 r 1. Reading the remainders upwards, the answer is 1050.
+
+Answer: 1050
+"""
+regular = """
 Work out 24 × 30 in base seven. Type the digits only.
 
 1. In base ten: 24 (base seven) = 18 and 30 (base seven) = 21.
@@ -557,26 +786,52 @@ description = "Divide binary numbers using long division."
 prerequisites = ["jss1_base_two_multiply"]
 
 [[concepts.lessons]]
-title = "Long division with only 0 and 1"
+title = "Why binary division is easy"
 body = """
-Binary long division follows the same steps as base ten long division, but each
-step is simple: the divisor either goes into the part you are looking at once
-(write 1) or not at all (write 0).
+Binary (base two) uses only the digits 0 and 1.
 
-1. Working from the left, take enough digits to make a number at least as big as
-   the divisor.
-2. Write 1 in the answer and subtract the divisor (in base two).
-3. Bring down the next digit. If the divisor does not go, write 0 and bring down
-   another digit.
-4. Repeat until all digits have been used.
+Long division in base two follows the same steps as long division in base ten. But each step is easier. The divisor (the number you divide by) either goes into the part you are looking at once, or not at all. So each digit of the answer is 1 (it goes) or 0 (it does not go). There are no times tables to remember.
 
-Check by multiplying the answer by the divisor in base two, or by changing to
-base ten.
+Remember the binary subtractions you need: 1 - 1 = 0, 1 - 0 = 1, and 10 - 1 = 1 (because 10 in base two is 2).
+"""
+regular = """
+Binary long division follows the same steps as base ten long division, but each step is simple: the divisor either goes into the part you are looking at once (write 1) or not at all (write 0).
+"""
+
+[[concepts.lessons]]
+title = "The steps"
+body = """
+1. Start from the left. Take just enough digits to make a number at least as big as the divisor.
+2. The divisor goes once: write 1 in the answer. Subtract the divisor (in base two).
+3. Bring down the next digit.
+4. If the divisor does not go into what you have now, write 0 in the answer and bring down another digit.
+5. Repeat until you have used every digit.
+
+Check: multiply your answer by the divisor in base two, or change everything to base ten.
+"""
+regular = """
+1. From the left, take enough digits to make a number at least as big as the divisor.
+2. Write 1 in the answer and subtract the divisor.
+3. Bring down the next digit; if the divisor does not go, write 0 and bring down another.
+4. Repeat until all digits are used.
+
+Check by multiplying back, or by changing to base ten.
 """
 
 [[concepts.examples]]
 title = "Exact division"
 body = """
+Work out 1111 ÷ 11 in base two.
+
+1. Start on the left. The first two digits are 11, which is as big as the divisor 11. It goes once. Write 1. Subtract: 11 - 11 = 0.
+2. Bring down the next digit, 1. We have 1. 11 is bigger than 1, so it does not go. Write 0.
+3. Bring down the last digit, 1. We have 11. It goes once. Write 1. 11 - 11 = 0, nothing left over.
+4. The answer reads 101.
+5. Check in base ten: 1111 (base 2) = 8 + 4 + 2 + 1 = 15, 11 (base 2) = 3, and 15 ÷ 3 = 5. 101 (base 2) = 4 + 0 + 1 = 5. ✓
+
+Answer: 101 (base 2).
+"""
+regular = """
 Work out 1111 ÷ 11 in base two.
 
 1. 11 goes into 11 (the first two digits) once. Write 1. 11 - 11 = 0.
@@ -592,8 +847,18 @@ title = "Dividing by 10 in base two"
 body = """
 Work out 10110 ÷ 10 in base two.
 
-1. 10 (base 2) is 2, and dividing by 2 in base two removes the last 0, just as
-   dividing by 10 in base ten does.
+1. 10 in base two is 2 in base ten.
+2. In base ten, dividing by 10 removes the last 0: 450 ÷ 10 = 45.
+3. In base two, dividing by 10 (which is 2) works the same way. It removes the last 0.
+4. So 10110 ÷ 10 = 1011.
+5. Check in base ten: 10110 (base 2) = 16 + 4 + 2 = 22, and 22 ÷ 2 = 11. 1011 (base 2) = 8 + 2 + 1 = 11. ✓
+
+Answer: 1011 (base 2).
+"""
+regular = """
+Work out 10110 ÷ 10 in base two.
+
+1. 10 (base 2) is 2, and dividing by 2 in base two removes the last 0, just as dividing by 10 in base ten does.
 
 Answer: 1011 (base 2). Check: 22 ÷ 2 = 11 = 1011 (base 2). ✓
 """
@@ -602,6 +867,16 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Dividing in base two"
 body = """
+Work out 1000 ÷ 10 in base two. Type the digits only.
+
+1. Change both numbers to base ten (place values 1, 2, 4, 8, 16, ... from the right): 1000 = 8 and 10 = 2.
+2. 8 ÷ 2 = 4.
+3. Change 4 back to base two: 4 ÷ 2 = 2 r 0; 2 ÷ 2 = 1 r 0; 1 ÷ 2 = 0 r 1. Reading the remainders upwards gives 100.
+4. (Dividing by 10 just removes 1 zero from the end.)
+
+Answer: 100
+"""
+regular = """
 Work out 1000 ÷ 10 in base two. Type the digits only.
 
 1. In base ten: 1000 = 8 and 10 = 2.
@@ -619,6 +894,16 @@ title = "Dividing in base two"
 body = """
 Work out 10000 ÷ 10 in base two. Type the digits only.
 
+1. Change both numbers to base ten (place values 1, 2, 4, 8, 16, ... from the right): 10000 = 16 and 10 = 2.
+2. 16 ÷ 2 = 8.
+3. Change 8 back to base two: 8 ÷ 2 = 4 r 0; 4 ÷ 2 = 2 r 0; 2 ÷ 2 = 1 r 0; 1 ÷ 2 = 0 r 1. Reading the remainders upwards gives 1000.
+4. (Dividing by 10 just removes 1 zero from the end.)
+
+Answer: 1000
+"""
+regular = """
+Work out 10000 ÷ 10 in base two. Type the digits only.
+
 1. In base ten: 10000 = 16 and 10 = 2.
 2. 16 ÷ 2 = 8.
 3. 8 in base two is 1000.
@@ -632,6 +917,15 @@ generated = true
 [[concepts.examples]]
 title = "Dividing in base two"
 body = """
+Work out 1010 ÷ 101 in base two. Type the digits only.
+
+1. Change both numbers to base ten (place values 1, 2, 4, 8, 16, ... from the right): 1010 = 10 and 101 = 5.
+2. 10 ÷ 5 = 2.
+3. Change 2 back to base two: 2 ÷ 2 = 1 r 0; 1 ÷ 2 = 0 r 1. Reading the remainders upwards gives 10.
+
+Answer: 10
+"""
+regular = """
 Work out 1010 ÷ 101 in base two. Type the digits only.
 
 1. In base ten: 1010 = 10 and 101 = 5.
@@ -648,6 +942,15 @@ title = "Dividing in base two"
 body = """
 Work out 100100 ÷ 110 in base two. Type the digits only.
 
+1. Change both numbers to base ten (place values 1, 2, 4, 8, 16, ... from the right): 100100 = 36 and 110 = 6.
+2. 36 ÷ 6 = 6.
+3. Change 6 back to base two: 6 ÷ 2 = 3 r 0; 3 ÷ 2 = 1 r 1; 1 ÷ 2 = 0 r 1. Reading the remainders upwards gives 110.
+
+Answer: 110
+"""
+regular = """
+Work out 100100 ÷ 110 in base two. Type the digits only.
+
 1. In base ten: 100100 = 36 and 110 = 6.
 2. 36 ÷ 6 = 6.
 3. 6 in base two is 110.
@@ -660,6 +963,15 @@ generated = true
 [[concepts.examples]]
 title = "Dividing in base two"
 body = """
+Work out 1111110 ÷ 1001 in base two. Type the digits only.
+
+1. Change both numbers to base ten (place values 1, 2, 4, 8, 16, ... from the right): 1111110 = 126 and 1001 = 9.
+2. 126 ÷ 9 = 14.
+3. Change 14 back to base two: 14 ÷ 2 = 7 r 0; 7 ÷ 2 = 3 r 1; 3 ÷ 2 = 1 r 1; 1 ÷ 2 = 0 r 1. Reading the remainders upwards gives 1110.
+
+Answer: 1110
+"""
+regular = """
 Work out 1111110 ÷ 1001 in base two. Type the digits only.
 
 1. In base ten: 1111110 = 126 and 1001 = 9.
@@ -676,6 +988,15 @@ title = "Dividing in base two"
 body = """
 Work out 1100011 ÷ 1001 in base two. Type the digits only.
 
+1. Change both numbers to base ten (place values 1, 2, 4, 8, 16, ... from the right): 1100011 = 99 and 1001 = 9.
+2. 99 ÷ 9 = 11.
+3. Change 11 back to base two: 11 ÷ 2 = 5 r 1; 5 ÷ 2 = 2 r 1; 2 ÷ 2 = 1 r 0; 1 ÷ 2 = 0 r 1. Reading the remainders upwards gives 1011.
+
+Answer: 1011
+"""
+regular = """
+Work out 1100011 ÷ 1001 in base two. Type the digits only.
+
 1. In base ten: 1100011 = 99 and 1001 = 9.
 2. 99 ÷ 9 = 11.
 3. 11 in base two is 1011.
@@ -690,6 +1011,15 @@ title = "Dividing in base two"
 body = """
 Work out 11111100 ÷ 1001 in base two. Type the digits only.
 
+1. Change both numbers to base ten (place values 1, 2, 4, 8, 16, ... from the right): 11111100 = 252 and 1001 = 9.
+2. 252 ÷ 9 = 28.
+3. Change 28 back to base two: 28 ÷ 2 = 14 r 0; 14 ÷ 2 = 7 r 0; 7 ÷ 2 = 3 r 1; 3 ÷ 2 = 1 r 1; 1 ÷ 2 = 0 r 1. Reading the remainders upwards gives 11100.
+
+Answer: 11100
+"""
+regular = """
+Work out 11111100 ÷ 1001 in base two. Type the digits only.
+
 1. In base ten: 11111100 = 252 and 1001 = 9.
 2. 252 ÷ 9 = 28.
 3. 28 in base two is 11100.
@@ -702,6 +1032,16 @@ generated = true
 [[concepts.examples]]
 title = "Dividing in base two"
 body = """
+Work out 1101100 ÷ 100 in base two. Type the digits only.
+
+1. Change both numbers to base ten (place values 1, 2, 4, 8, 16, ... from the right): 1101100 = 108 and 100 = 4.
+2. 108 ÷ 4 = 27.
+3. Change 27 back to base two: 27 ÷ 2 = 13 r 1; 13 ÷ 2 = 6 r 1; 6 ÷ 2 = 3 r 0; 3 ÷ 2 = 1 r 1; 1 ÷ 2 = 0 r 1. Reading the remainders upwards gives 11011.
+4. (Dividing by 100 just removes 2 zeros from the end.)
+
+Answer: 11011
+"""
+regular = """
 Work out 1101100 ÷ 100 in base two. Type the digits only.
 
 1. In base ten: 1101100 = 108 and 100 = 4.
@@ -831,30 +1171,63 @@ description = "Store letters and numbers as fixed-length binary codes, and decod
 prerequisites = ["jss1_base_ten_to_base_two", "jss1_base_two_to_base_ten"]
 
 [[concepts.lessons]]
-title = "How a computer stores words"
+title = "Bits"
 body = """
-A computer stores everything as patterns of 0s and 1s. Each 0 or 1 is called a
-bit. Older machines used punched cards, where a hole meant 1 and no hole meant
-0. The idea is the same.
+A computer stores everything as patterns of 0s and 1s: numbers, words, pictures and music.
 
-To store letters, we give each letter a number and write the number in binary
-with a fixed number of bits. With 5 bits there are 2^5 = 32 possible codes,
-enough for the 26 letters of the alphabet.
+Each single 0 or 1 is called a bit (short for "binary digit").
 
-A simple code: A = 1, B = 2, C = 3, ..., Z = 26, each written with 5 bits.
+Old computers used punched cards. A hole meant 1 and no hole meant 0. Modern computers use tiny switches that are on (1) or off (0). The idea is the same.
 
-    A = 00001    E = 00101    Z = 11010
+How many patterns can a few bits make?
+- 1 bit: 0 or 1. That is 2 patterns.
+- 2 bits: 00, 01, 10, 11. That is 4 patterns.
+- 3 bits: 8 patterns.
+Each extra bit doubles the number. With n bits there are 2^n different patterns. 8 bits (called one byte) give 2^8 = 256 patterns.
+"""
+regular = """
+A computer stores everything as patterns of 0s and 1s; each 0 or 1 is a bit. Punched cards used a hole for 1 and no hole for 0.
 
-To decode, split the message into groups of 5 bits, change each group to base
-ten, and look up the letter.
+With n bits you can make 2^n different codes, so 8 bits (one byte) give 256.
+"""
 
-With n bits you can make 2^n different codes. So 8 bits (one byte) give 256
-codes.
+[[concepts.lessons]]
+title = "A code for letters"
+body = """
+To store letters, give each letter a number, then write the number in binary with a fixed number of bits.
+
+There are 26 letters. 4 bits make only 2^4 = 16 patterns, which is too few. 5 bits make 2^5 = 32, which is enough.
+
+A simple code: A = 1, B = 2, C = 3, ..., Z = 26, each written with exactly 5 bits. Put 0s at the front to fill 5 places.
+    A = 1 = 00001
+    E = 5 = 00101
+    Z = 26 = 11010
+
+To decode a message:
+1. Split it into groups of 5 bits.
+2. Change each group to base ten.
+3. Look up the letter with that number.
+"""
+regular = """
+Give each letter a number and write it in binary with a fixed number of bits. 5 bits give 32 codes, enough for 26 letters: A = 00001, E = 00101, Z = 11010.
+
+To decode, split into groups of 5 bits, change each to base ten, and look up the letter.
 """
 
 [[concepts.examples]]
 title = "Coding a word"
 body = """
+Using A = 1, ..., Z = 26 with 5-bit codes, write CAB.
+
+The 5 place values are 16, 8, 4, 2, 1.
+1. C is the 3rd letter, so C = 3. 3 = 2 + 1, so the bits are 00011.
+2. A is the 1st letter, so A = 1 = 00001.
+3. B is the 2nd letter, so B = 2 = 00010.
+4. Write them in order, each with exactly 5 bits.
+
+Answer: 00011 00001 00010.
+"""
+regular = """
 Using A = 1, ..., Z = 26 with 5-bit codes, write CAB.
 
 1. C = 3 = 00011.
@@ -870,6 +1243,15 @@ title = "Decoding a message"
 body = """
 Decode 01000 01001 using the same code.
 
+The 5 place values are 16, 8, 4, 2, 1.
+1. First group, 01000: only the 8s place has a 1. So it is 8. The 8th letter is H.
+2. Second group, 01001: the 8s and 1s places have 1s. 8 + 1 = 9. The 9th letter is I.
+
+Answer: HI.
+"""
+regular = """
+Decode 01000 01001 using the same code.
+
 1. 01000 = 8, which is H.
 2. 01001 = 9, which is I.
 
@@ -880,6 +1262,15 @@ difficulty = 0.15
 [[concepts.examples]]
 title = "Coding a letter"
 body = """
+With the 5-bit code A = 00001, B = 00010, ..., Z = 11010 (A = 1 to Z = 26), what is the code for P? Type the 5 digits only.
+
+1. Each letter's code is its place in the alphabet, written in base two with exactly 5 bits. The 5 place values are 16, 8, 4, 2, 1.
+2. P is letter number 16 of the alphabet.
+3. 16 in base two is 10000; pad it to 5 bits: 10000.
+
+Answer: 10000
+"""
+regular = """
 With the 5-bit code A = 00001, B = 00010, ..., Z = 11010 (A = 1 to Z = 26), what is the code for P? Type the 5 digits only.
 
 1. P is letter number 16 of the alphabet.
@@ -895,6 +1286,15 @@ title = "Coding a letter"
 body = """
 With the 5-bit code A = 00001, B = 00010, ..., Z = 11010 (A = 1 to Z = 26), what is the code for D? Type the 5 digits only.
 
+1. Each letter's code is its place in the alphabet, written in base two with exactly 5 bits. The 5 place values are 16, 8, 4, 2, 1.
+2. D is letter number 4 of the alphabet.
+3. 4 in base two is 100; pad it to 5 bits: 00100.
+
+Answer: 00100
+"""
+regular = """
+With the 5-bit code A = 00001, B = 00010, ..., Z = 11010 (A = 1 to Z = 26), what is the code for D? Type the 5 digits only.
+
 1. D is letter number 4 of the alphabet.
 2. 4 in base two is 100; pad it to 5 bits: 00100.
 
@@ -906,6 +1306,14 @@ generated = true
 [[concepts.examples]]
 title = "Decoding a letter"
 body = """
+With the 5-bit code A = 00001, B = 00010, ..., Z = 11010 (A = 1 to Z = 26), which letter has the code 01011?
+
+1. The 5 place values are 16, 8, 4, 2, 1. Add the place values where there is a 1: 01011 = 8 + 2 + 1 = 11.
+2. Letter number 11 is K.
+
+Answer: K
+"""
+regular = """
 With the 5-bit code A = 00001, B = 00010, ..., Z = 11010 (A = 1 to Z = 26), which letter has the code 01011?
 
 1. 01011 in base ten is 11.
@@ -922,6 +1330,15 @@ body = """
 How many different codes can be made with 7 bits?
 
 1. Each bit can be 0 or 1, so each extra bit doubles the number of codes.
+2. So 7 bits give 2 × 2 × ... × 2 (7 twos) = 2^7 codes.
+3. 2^7 = 128.
+
+Answer: 128
+"""
+regular = """
+How many different codes can be made with 7 bits?
+
+1. Each bit can be 0 or 1, so each extra bit doubles the number of codes.
 2. 2^7 = 128.
 
 Answer: 128
@@ -932,6 +1349,15 @@ generated = true
 [[concepts.examples]]
 title = "How many codes?"
 body = """
+How many different codes can be made with 4 bits?
+
+1. Each bit can be 0 or 1, so each extra bit doubles the number of codes.
+2. So 4 bits give 2 × 2 × ... × 2 (4 twos) = 2^4 codes.
+3. 2^4 = 16.
+
+Answer: 16
+"""
+regular = """
 How many different codes can be made with 4 bits?
 
 1. Each bit can be 0 or 1, so each extra bit doubles the number of codes.
@@ -947,8 +1373,17 @@ title = "Bits needed"
 body = """
 A school wants a different binary code for each of its 943 pupils. What is the smallest number of bits each code needs?
 
+1. With n bits there are 2^n codes. We need at least 943 codes. Find the smallest power of 2 that is that big.
+2. 9 bits give 2^9 = 512 codes, which is not enough.
+3. 10 bits give 2^10 = 1,024 codes, which is enough.
+
+Answer: 10
+"""
+regular = """
+A school wants a different binary code for each of its 943 pupils. What is the smallest number of bits each code needs?
+
 1. 9 bits give 2^9 = 512 codes, which is not enough.
-2. 10 bits give 2^10 = 1024 codes, which is enough.
+2. 10 bits give 2^10 = 1,024 codes, which is enough.
 
 Answer: 10
 """
@@ -958,6 +1393,15 @@ generated = true
 [[concepts.examples]]
 title = "Decoding a word"
 body = """
+With the 5-bit code A = 00001, B = 00010, ..., Z = 11010 (A = 1 to Z = 26), decode the word 10110 00001 01110. Type the word in capital letters.
+
+1. Change each 5-bit group to base ten, using the place values 16, 8, 4, 2, 1: 22, 1, 14.
+2. Now find each letter by its place in the alphabet (A = 1, B = 2, ...): 22 = V, 1 = A, 14 = N.
+3. Those letters spell VAN.
+
+Answer: VAN
+"""
+regular = """
 With the 5-bit code A = 00001, B = 00010, ..., Z = 11010 (A = 1 to Z = 26), decode the word 10110 00001 01110. Type the word in capital letters.
 
 1. Change each 5-bit group to base ten: 22, 1, 14.
@@ -971,6 +1415,15 @@ generated = true
 [[concepts.examples]]
 title = "Decoding a word"
 body = """
+With the 5-bit code A = 00001, B = 00010, ..., Z = 11010 (A = 1 to Z = 26), decode the word 00100 00101 01110. Type the word in capital letters.
+
+1. Change each 5-bit group to base ten, using the place values 16, 8, 4, 2, 1: 4, 5, 14.
+2. Now find each letter by its place in the alphabet (A = 1, B = 2, ...): 4 = D, 5 = E, 14 = N.
+3. Those letters spell DEN.
+
+Answer: DEN
+"""
+regular = """
 With the 5-bit code A = 00001, B = 00010, ..., Z = 11010 (A = 1 to Z = 26), decode the word 00100 00101 01110. Type the word in capital letters.
 
 1. Change each 5-bit group to base ten: 4, 5, 14.

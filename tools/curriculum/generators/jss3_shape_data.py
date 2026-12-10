@@ -6,8 +6,9 @@ from __future__ import annotations
 import math
 import random
 from fractions import Fraction
+from itertools import accumulate
 
-from ..qlib import Problem, article, build, commas, dec, dstr, frac
+from ..qlib import Problem, article, both, build, commas, dec, dstr, frac, simple
 
 PI_7 = Fraction(22, 7)
 PI_D = Fraction(314, 100)
@@ -27,6 +28,16 @@ TRIG = {
     70: (Fraction(940, 1000), Fraction(342, 1000), Fraction(2747, 1000)),
 }
 RATIO_INDEX = {"sin": 0, "cos": 1, "tan": 2}
+SOH = (
+    "SOH CAH TOA: Sin = Opposite ÷ Hypotenuse, Cos = Adjacent ÷ Hypotenuse, "
+    "Tan = Opposite ÷ Adjacent. The hypotenuse is the longest side, across from the "
+    "right angle."
+)
+SIDES = {
+    "sin": "opposite ÷ hypotenuse",
+    "cos": "adjacent ÷ hypotenuse",
+    "tan": "opposite ÷ adjacent",
+}
 
 
 def _wrap(maker, title):
@@ -80,7 +91,17 @@ def similar_shapes(rng: random.Random, level: float) -> Problem:
             "scale factor?",
             dstr(k),
             [
-                f"Scale factor = new length ÷ old length = {dstr(big)} ÷ {small} = {dstr(k)}."
+                simple(
+                    "Enlarging means making every length bigger by the same multiplier. "
+                    "That multiplier is the scale factor."
+                ),
+                both(
+                    f"Step 1: Scale factor = new length ÷ old length = {dstr(big)} ÷ "
+                    f"{small} = {dstr(k)}.",
+                    f"Scale factor = new length ÷ old length = {dstr(big)} ÷ {small} = "
+                    f"{dstr(k)}.",
+                ),
+                simple(f"Check: {small} × {dstr(k)} = {dstr(big)}."),
             ],
             title="Scale factor",
         )
@@ -100,8 +121,20 @@ def similar_shapes(rng: random.Random, level: float) -> Problem:
             f"of the first is {c} cm. How long is the matching side of the second, in cm?",
             dstr(other),
             [
-                f"Scale factor = {b}/{a}.",
-                f"{c} × {b}/{a} = {dstr(other)} cm.",
+                simple(
+                    "Similar shapes have the same shape but different sizes. Each side "
+                    "of the second shape is the matching side of the first times the "
+                    "same scale factor."
+                ),
+                both(
+                    f"Step 1: Scale factor = second side ÷ first side = {b}/{a}.",
+                    f"Scale factor = {b}/{a}.",
+                ),
+                both(
+                    f"Step 2: Multiply the other side by the scale factor: "
+                    f"{c} × {b}/{a} = {c * b}/{a} = {dstr(other)} cm.",
+                    f"{c} × {b}/{a} = {dstr(other)} cm.",
+                ),
             ],
             shown=f"{dstr(other)} cm",
             title="Matching sides",
@@ -123,11 +156,24 @@ def similar_shapes(rng: random.Random, level: float) -> Problem:
             f"time, a tree casts a {big_shadow} m shadow. How tall is the tree, in metres?",
             dstr(building),
             [
+                simple(
+                    "At the same moment, the sun shines at the same angle on everything. "
+                    "So the girl and the tree make similar triangles with their shadows."
+                ),
                 (
                     "The sun's rays make similar triangles, so heights and shadows are in "
                     "the same ratio."
                 ),
-                f"Tree = {dstr(height)} × {big_shadow} ÷ {dstr(shadow)} = {dstr(building)} m.",
+                simple(
+                    f"Step 1: Height ÷ shadow is the same for both, so tree ÷ {big_shadow} "
+                    f"= {dstr(height)} ÷ {dstr(shadow)}."
+                ),
+                both(
+                    f"Step 2: Multiply both sides by {big_shadow}: tree = {dstr(height)} × {big_shadow} ÷ {dstr(shadow)} = "
+                    f"{dstr(building)} m.",
+                    f"Tree = {dstr(height)} × {big_shadow} ÷ {dstr(shadow)} = "
+                    f"{dstr(building)} m.",
+                ),
             ],
             shown=f"{dstr(building)} m",
             title="Shadows",
@@ -145,8 +191,19 @@ def similar_shapes(rng: random.Random, level: float) -> Problem:
         "How long is the real bus, in metres?",
         dstr(real),
         [
-            f"Real length = {model} × {scale} = {commas(model * scale)} cm.",
-            f"{commas(model * scale)} cm = {dstr(real)} m.",
+            simple(
+                f"A scale of 1 : {scale} means 1 cm on the model stands for {scale} cm "
+                "on the real bus."
+            ),
+            both(
+                f"Step 1: Real length = {model} × {scale} = {commas(model * scale)} cm.",
+                f"Real length = {model} × {scale} = {commas(model * scale)} cm.",
+            ),
+            both(
+                f"Step 2: There are 100 cm in 1 m, so divide by 100: "
+                f"{commas(model * scale)} cm = {dstr(real)} m.",
+                f"{commas(model * scale)} cm = {dstr(real)} m.",
+            ),
         ],
         shown=f"{dstr(real)} m",
         title="Models",
@@ -164,7 +221,17 @@ def similar_areas_volumes(rng: random.Random, level: float) -> Problem:
             f"Two similar {what} have a length scale factor of {k}. How many times bigger "
             "is the area of the larger one?",
             k * k,
-            ["Areas scale by the square of the length factor.", f"{k}² = {k * k}."],
+            [
+                simple(
+                    "Area uses two lengths multiplied together. If every length is "
+                    f"{k} times as long, the area is {k} × {k} times as big."
+                ),
+                "Areas scale by the square of the length factor.",
+                both(
+                    f"{k}² = {k} × {k} = {k * k}. The area is {k * k} times bigger.",
+                    f"{k}² = {k * k}.",
+                ),
+            ],
             title="Area factor",
         )
 
@@ -174,7 +241,17 @@ def similar_areas_volumes(rng: random.Random, level: float) -> Problem:
             f"A {what} is enlarged so that every length is {k} times as long. How many "
             "times bigger is its volume?",
             k**3,
-            ["Volumes scale by the cube of the length factor.", f"{k}³ = {k**3}."],
+            [
+                simple(
+                    "Volume uses three lengths multiplied together. If every length is "
+                    f"{k} times as long, the volume is {k} × {k} × {k} times as big."
+                ),
+                "Volumes scale by the cube of the length factor.",
+                both(
+                    f"{k}³ = {k} × {k} × {k} = {k**3}. The volume is {k**3} times bigger.",
+                    f"{k}³ = {k**3}.",
+                ),
+            ],
             title="Volume factor",
         )
 
@@ -190,8 +267,16 @@ def similar_areas_volumes(rng: random.Random, level: float) -> Problem:
             "ratio of their lengths?",
             f"{a} : {b}",
             [
+                simple(
+                    "Area ratio = (length ratio)². So to go back from areas to lengths, "
+                    "take the square root of each number."
+                ),
                 "The length ratio is the square root of the area ratio.",
-                f"√{a * a} : √{b * b} = {a} : {b}.",
+                both(
+                    f"√{a * a} = {a} and √{b * b} = {b}, so the length ratio is "
+                    f"{a} : {b}.",
+                    f"√{a * a} : √{b * b} = {a} : {b}.",
+                ),
             ],
             distractors=[
                 f"{a * a} : {b * b}",
@@ -217,9 +302,24 @@ def similar_areas_volumes(rng: random.Random, level: float) -> Problem:
             f"{area} m². What is the area of the model's floor, in cm²?",
             int(model),
             [
-                f"{area} m² = {commas(cm2)} cm².",
-                f"Areas scale by (1/{factor})² = 1/{factor * factor}.",
-                f"{commas(cm2)} ÷ {factor * factor} = {commas(int(model))} cm².",
+                simple(
+                    "1 m = 100 cm, so 1 m² = 100 × 100 = 10,000 cm². Areas scale by "
+                    "the square of the scale factor."
+                ),
+                both(
+                    f"Step 1: Change to cm²: {area} m² = {area} × 10,000 = "
+                    f"{commas(cm2)} cm².",
+                    f"{area} m² = {commas(cm2)} cm².",
+                ),
+                both(
+                    f"Step 2: The area factor is (1/{factor})² = 1/{factor} × 1/{factor} "
+                    f"= 1/{factor * factor}.",
+                    f"Areas scale by (1/{factor})² = 1/{factor * factor}.",
+                ),
+                both(
+                    f"Step 3: {commas(cm2)} ÷ {factor * factor} = {commas(int(model))} cm².",
+                    f"{commas(cm2)} ÷ {factor * factor} = {commas(int(model))} cm².",
+                ),
             ],
             shown=f"{commas(int(model))} cm²",
             title="Area of a model",
@@ -231,9 +331,21 @@ def similar_areas_volumes(rng: random.Random, level: float) -> Problem:
         f"{small} ml. How many ml does the larger hold?",
         small * 8,
         [
-            f"Length factor = {k * 10} ÷ {k * 5} = 2.",
-            "Volume factor = 2³ = 8.",
-            f"{small} × 8 = {commas(small * 8)} ml.",
+            simple(
+                "Volume uses three lengths multiplied together, so volumes scale by the "
+                "cube of the length factor."
+            ),
+            both(
+                f"Step 1: Length factor = {k * 10} ÷ {k * 5} = 2.",
+                f"Length factor = {k * 10} ÷ {k * 5} = 2.",
+            ),
+            both(
+                "Step 2: Volume factor = 2³ = 2 × 2 × 2 = 8.", "Volume factor = 2³ = 8."
+            ),
+            both(
+                f"Step 3: The larger jug holds {small} × 8 = {commas(small * 8)} ml.",
+                f"{small} × 8 = {commas(small * 8)} ml.",
+            ),
         ],
         shown=f"{commas(small * 8)} ml",
         title="Similar containers",
@@ -260,9 +372,24 @@ def composite_areas(rng: random.Random, level: float) -> Problem:
             f"{side} cm and height {h} cm. What is its total area, in cm²?",
             int(area),
             [
-                f"Square: {side} × {side} = {side * side} cm².",
-                f"Triangle: ½ × {side} × {h} = {dstr(Fraction(side * h, 2))} cm².",
-                f"Total = {int(area)} cm².",
+                simple(
+                    "A composite shape is made of simple shapes joined together. Find "
+                    "the area of each part, then add them."
+                ),
+                both(
+                    f"Step 1: Square: side × side = {side} × {side} = {side * side} cm².",
+                    f"Square: {side} × {side} = {side * side} cm².",
+                ),
+                both(
+                    f"Step 2: Triangle: ½ × base × height = ½ × {side} × {h} = "
+                    f"{dstr(Fraction(side * h, 2))} cm².",
+                    f"Triangle: ½ × {side} × {h} = {dstr(Fraction(side * h, 2))} cm².",
+                ),
+                both(
+                    f"Step 3: Total = {side * side} + {dstr(Fraction(side * h, 2))} = "
+                    f"{int(area)} cm².",
+                    f"Total = {int(area)} cm².",
+                ),
             ],
             shown=f"{int(area)} cm²",
             title="Square and triangle",
@@ -278,9 +405,22 @@ def composite_areas(rng: random.Random, level: float) -> Problem:
             "rectangle cut from one corner. What is its area, in m²?",
             area,
             [
-                f"Big rectangle: {a} × {b} = {a * b} m².",
-                f"Cut-out: {c} × {d} = {c * d} m².",
-                f"Area = {a * b} - {c * d} = {area} m².",
+                simple(
+                    "Think of the L-shape as a big rectangle with a small rectangle cut "
+                    "off. Area = big rectangle - cut-out."
+                ),
+                both(
+                    f"Step 1: Big rectangle: {a} × {b} = {a * b} m².",
+                    f"Big rectangle: {a} × {b} = {a * b} m².",
+                ),
+                both(
+                    f"Step 2: Cut-out: {c} × {d} = {c * d} m².",
+                    f"Cut-out: {c} × {d} = {c * d} m².",
+                ),
+                both(
+                    f"Step 3: Area = {a * b} - {c * d} = {area} m².",
+                    f"Area = {a * b} - {c * d} = {area} m².",
+                ),
             ],
             shown=f"{area} m²",
             title="An L-shape",
@@ -294,8 +434,19 @@ def composite_areas(rng: random.Random, level: float) -> Problem:
             "Take π = 22/7.",
             int(area),
             [
-                f"Radius = {radius} cm.",
-                f"Area = ½ × 22/7 × {radius}² = {commas(int(area))} cm².",
+                simple(
+                    "A semicircle is half a circle. A circle's area is πr², so a "
+                    "semicircle's area is ½ × πr². The radius r is half the diameter."
+                ),
+                both(
+                    f"Step 1: Radius = {2 * radius} ÷ 2 = {radius} cm.",
+                    f"Radius = {radius} cm.",
+                ),
+                both(
+                    f"Step 2: Area = ½ × 22/7 × {radius} × {radius} = "
+                    f"{commas(int(area))} cm².",
+                    f"Area = ½ × 22/7 × {radius}² = {commas(int(area))} cm².",
+                ),
             ],
             shown=f"{commas(int(area))} cm²",
             title="A semicircle",
@@ -310,9 +461,21 @@ def composite_areas(rng: random.Random, level: float) -> Problem:
             "of it. What area is left, in cm²? Take π = 22/7.",
             int(left),
             [
-                f"Square: {side}² = {side * side} cm².",
-                f"Circle: 22/7 × {radius}² = {int(PI_7 * radius * radius)} cm².",
-                f"Left: {side * side} - {int(PI_7 * radius * radius)} = {int(left)} cm².",
+                simple("Area left = area of the square - area of the circle cut out."),
+                both(
+                    f"Step 1: Square: {side} × {side} = {commas(side * side)} cm².",
+                    f"Square: {side}² = {side * side} cm².",
+                ),
+                both(
+                    f"Step 2: Circle: πr² = 22/7 × {radius} × {radius} = "
+                    f"{commas(int(PI_7 * radius * radius))} cm².",
+                    f"Circle: 22/7 × {radius}² = {int(PI_7 * radius * radius)} cm².",
+                ),
+                both(
+                    f"Step 3: Left = {commas(side * side)} - "
+                    f"{commas(int(PI_7 * radius * radius))} = {commas(int(left))} cm².",
+                    f"Left: {side * side} - {int(PI_7 * radius * radius)} = {int(left)} cm².",
+                ),
             ],
             shown=f"{int(left)} cm²",
             title="A shape with a hole",
@@ -328,9 +491,30 @@ def composite_areas(rng: random.Random, level: float) -> Problem:
             "Take π = 22/7.",
             int(area),
             [
-                f"Rectangle: {2 * radius} × {length} = {2 * radius * length} cm².",
-                f"Semicircle: ½ × 22/7 × {radius}² = {int(PI_7 * radius * radius / 2)} cm².",
-                f"Total = {commas(int(area))} cm².",
+                simple(
+                    "Split the window into a rectangle and a semicircle, find each area, "
+                    "then add."
+                ),
+                both(
+                    f"Step 1: Rectangle: {2 * radius} × {length} = "
+                    f"{commas(2 * radius * length)} cm².",
+                    f"Rectangle: {2 * radius} × {length} = {2 * radius * length} cm².",
+                ),
+                simple(
+                    f"Step 2: The semicircle's diameter is the width, {2 * radius} cm, so "
+                    f"its radius is {2 * radius} ÷ 2 = {radius} cm."
+                ),
+                both(
+                    f"Step 3: Semicircle: ½ × 22/7 × {radius} × {radius} = "
+                    f"{int(PI_7 * radius * radius / 2)} cm².",
+                    f"Semicircle: ½ × 22/7 × {radius}² = "
+                    f"{int(PI_7 * radius * radius / 2)} cm².",
+                ),
+                both(
+                    f"Step 4: Total = {commas(2 * radius * length)} + "
+                    f"{int(PI_7 * radius * radius / 2)} = {commas(int(area))} cm².",
+                    f"Total = {commas(int(area))} cm².",
+                ),
             ],
             shown=f"{commas(int(area))} cm²",
             title="Rectangle and semicircle",
@@ -349,9 +533,23 @@ def composite_areas(rng: random.Random, level: float) -> Problem:
         "covered, in m²?",
         area,
         [
-            f"Trapezium: ½ × ({a} + {b}) × {h} = {(a + b) * h // 2} m².",
-            f"Shed: {shed}² = {shed * shed} m².",
-            f"Uncovered: {(a + b) * h // 2} - {shed * shed} = {area} m².",
+            simple(
+                "Area of a trapezium = ½ × (the two parallel sides added) × the distance "
+                "between them. Then take away the part the shed covers."
+            ),
+            both(
+                f"Step 1: Trapezium: ½ × ({a} + {b}) × {h} = ½ × {a + b} × {h} = "
+                f"{(a + b) * h // 2} m².",
+                f"Trapezium: ½ × ({a} + {b}) × {h} = {(a + b) * h // 2} m².",
+            ),
+            both(
+                f"Step 2: Shed: {shed} × {shed} = {shed * shed} m².",
+                f"Shed: {shed}² = {shed * shed} m².",
+            ),
+            both(
+                f"Step 3: Not covered = {(a + b) * h // 2} - {shed * shed} = {area} m².",
+                f"Uncovered: {(a + b) * h // 2} - {shed * shed} = {area} m².",
+            ),
         ],
         shown=f"{area} m²",
         title="Trapezium with a shed",
@@ -372,7 +570,20 @@ def sector_area_arc(rng: random.Random, level: float) -> Problem:
             f"What fraction of a circle is a sector with angle {angle}°? Give a "
             "fraction in lowest terms.",
             frac(part),
-            [f"{angle}/360 = {frac(part)}."],
+            [
+                simple(
+                    "A full turn is 360°. A sector with angle θ is θ/360 of the whole "
+                    "circle."
+                ),
+                both(
+                    f"Step 1: Put the angle over 360: {angle}/360.",
+                    f"{angle}/360 = {frac(part)}.",
+                ),
+                simple(
+                    f"Step 2: Divide top and bottom by {math.gcd(angle, 360)}: "
+                    f"{angle}/360 = {frac(part)}."
+                ),
+            ],
             title="Sector as a fraction",
         )
 
@@ -390,8 +601,23 @@ def sector_area_arc(rng: random.Random, level: float) -> Problem:
             "Take π = 22/7. Give the number of cm.",
             dstr(length),
             [
-                f"Arc = {angle}/360 × 2πr = {frac(part)} × 2 × 22/7 × {radius}.",
-                f"= {dstr(length)} cm.",
+                simple(
+                    "The arc is part of the circle's edge. The whole edge (the "
+                    "circumference) is 2πr, and the arc is angle/360 of it."
+                ),
+                both(
+                    f"Step 1: Fraction of the circle = {angle}/360 = {frac(part)}.",
+                    f"Arc = {angle}/360 × 2πr = {frac(part)} × 2 × 22/7 × {radius}.",
+                ),
+                simple(
+                    f"Step 2: Whole circumference = 2 × 22/7 × {radius} = "
+                    f"{_n(2 * PI_7 * radius)} cm."
+                ),
+                both(
+                    f"Step 3: Arc = {frac(part)} × {_n(2 * PI_7 * radius)} = "
+                    f"{dstr(length)} cm.",
+                    f"= {dstr(length)} cm.",
+                ),
             ],
             shown=f"{dstr(length)} cm",
             title="Arc length",
@@ -411,8 +637,23 @@ def sector_area_arc(rng: random.Random, level: float) -> Problem:
             "π = 22/7. Give the number of cm².",
             dstr(area),
             [
-                f"Area = {angle}/360 × πr² = {frac(part)} × 22/7 × {radius}².",
-                f"= {dstr(area)} cm².",
+                simple(
+                    "A sector is a slice of the circle. The whole circle's area is πr², "
+                    "and the sector is angle/360 of it."
+                ),
+                both(
+                    f"Step 1: Fraction of the circle = {angle}/360 = {frac(part)}.",
+                    f"Area = {angle}/360 × πr² = {frac(part)} × 22/7 × {radius}².",
+                ),
+                simple(
+                    f"Step 2: Whole area = 22/7 × {radius} × {radius} = "
+                    f"{_n(PI_7 * radius * radius)} cm²."
+                ),
+                both(
+                    f"Step 3: Sector = {frac(part)} × {_n(PI_7 * radius * radius)} = "
+                    f"{dstr(area)} cm².",
+                    f"= {dstr(area)} cm².",
+                ),
             ],
             shown=f"{dstr(area)} cm²",
             title="Sector area",
@@ -432,8 +673,21 @@ def sector_area_arc(rng: random.Random, level: float) -> Problem:
             "(arc plus two radii), in cm? Take π = 22/7.",
             int(arc) + 2 * radius,
             [
-                f"Arc = {frac(part)} × 2 × 22/7 × {radius} = {int(arc)} cm.",
-                f"Perimeter = {int(arc)} + {radius} + {radius} = {int(arc) + 2 * radius} cm.",
+                simple(
+                    "The perimeter of a sector is the curved arc plus the two straight "
+                    "radii."
+                ),
+                simple(f"Step 1: Fraction of the circle = {angle}/360 = {frac(part)}."),
+                both(
+                    f"Step 2: Arc = {frac(part)} × 2 × 22/7 × {radius} = {int(arc)} cm.",
+                    f"Arc = {frac(part)} × 2 × 22/7 × {radius} = {int(arc)} cm.",
+                ),
+                both(
+                    f"Step 3: Perimeter = arc + radius + radius = {int(arc)} + {radius} + "
+                    f"{radius} = {int(arc) + 2 * radius} cm.",
+                    f"Perimeter = {int(arc)} + {radius} + {radius} = "
+                    f"{int(arc) + 2 * radius} cm.",
+                ),
             ],
             shown=f"{int(arc) + 2 * radius} cm",
             title="Perimeter of a sector",
@@ -452,8 +706,24 @@ def sector_area_arc(rng: random.Random, level: float) -> Problem:
         "degrees?",
         angle,
         [
-            f"Area = θ/360 × π × {radius}² = {radius * radius}πθ/360.",
-            f"{radius * radius}θ/360 = {area}, so θ = {area} × 360 ÷ {radius * radius} = {angle}°.",
+            simple(
+                "Sector area = θ/360 × πr², where θ is the angle. The area is given as a "
+                "number times π, so the π on both sides cancels."
+            ),
+            both(
+                f"Step 1: θ/360 × π × {radius}² = {area}π.",
+                f"Area = θ/360 × π × {radius}² = {radius * radius}πθ/360.",
+            ),
+            simple(
+                f"Step 2: Cancel π on both sides: θ/360 × {radius * radius} = {area}."
+            ),
+            both(
+                f"Step 3: Multiply by 360 and divide by {radius * radius}: "
+                f"θ = {area} × 360 ÷ {radius * radius} = {commas(int(area) * 360)} ÷ "
+                f"{radius * radius} = {angle}°.",
+                f"{radius * radius}θ/360 = {area}, so θ = {area} × 360 ÷ "
+                f"{radius * radius} = {angle}°.",
+            ),
         ],
         shown=f"{angle}°",
         title="Angle from area",
@@ -472,8 +742,19 @@ def segment_area(rng: random.Random, level: float) -> Problem:
             f"and chord has area {triangle} cm². What is the area of the segment, in cm²?",
             sector - triangle,
             [
-                "Segment = sector - triangle.",
-                f"{sector} - {triangle} = {sector - triangle} cm².",
+                simple(
+                    "A segment is the part of a circle between a chord (a straight line "
+                    "across the circle) and the arc. Segment = sector - triangle."
+                ),
+                both(
+                    "Step 1: The segment is what is left of the sector after the triangle "
+                    "is taken away.",
+                    "Segment = sector - triangle.",
+                ),
+                both(
+                    f"Step 2: {sector} - {triangle} = {sector - triangle} cm².",
+                    f"{sector} - {triangle} = {sector - triangle} cm².",
+                ),
             ],
             shown=f"{sector - triangle} cm²",
             title="Segment from sector and triangle",
@@ -495,8 +776,20 @@ def segment_area(rng: random.Random, level: float) -> Problem:
             "of the segment, in cm²? Take π = 22/7.",
             dstr(sector - triangle),
             [
-                f"Sector = {angle}/360 × 22/7 × {radius}² = {_n(sector)} cm².",
-                f"Segment = {_n(sector)} - {_n(triangle)} = {_n(sector - triangle)} cm².",
+                simple(
+                    "A segment is the part of a circle between a chord (a straight line "
+                    "across the circle) and the arc. Segment = sector - triangle."
+                ),
+                both(
+                    f"Step 1: Sector = {angle}/360 × 22/7 × {radius} × {radius} = "
+                    f"{_n(sector)} cm².",
+                    f"Sector = {angle}/360 × 22/7 × {radius}² = {_n(sector)} cm².",
+                ),
+                both(
+                    f"Step 2: Segment = {_n(sector)} - {_n(triangle)} = "
+                    f"{_n(sector - triangle)} cm².",
+                    f"Segment = {_n(sector)} - {_n(triangle)} = {_n(sector - triangle)} cm².",
+                ),
             ],
             shown=f"{_n(sector - triangle)} cm²",
             title="Segment from a sector",
@@ -511,9 +804,25 @@ def segment_area(rng: random.Random, level: float) -> Problem:
             "the minor segment cut off by its chord, in cm²? Take π = 22/7.",
             dstr(sector - triangle),
             [
-                f"Sector = ¼ × 22/7 × {radius}² = {_n(sector)} cm².",
-                f"Triangle = ½ × {radius} × {radius} = {_n(triangle)} cm².",
-                f"Segment = {_n(sector)} - {_n(triangle)} = {_n(sector - triangle)} cm².",
+                simple(
+                    "A segment is the part of a circle between a chord (a straight line "
+                    "across the circle) and the arc. Segment = sector - triangle. A 90° "
+                    "sector is ¼ of the circle."
+                ),
+                both(
+                    f"Step 1: Sector = ¼ × 22/7 × {radius} × {radius} = {_n(sector)} cm².",
+                    f"Sector = ¼ × 22/7 × {radius}² = {_n(sector)} cm².",
+                ),
+                both(
+                    f"Step 2: The two radii meet at a right angle, so the triangle's area "
+                    f"is ½ × base × height = ½ × {radius} × {radius} = {_n(triangle)} cm².",
+                    f"Triangle = ½ × {radius} × {radius} = {_n(triangle)} cm².",
+                ),
+                both(
+                    f"Step 3: Segment = {_n(sector)} - {_n(triangle)} = "
+                    f"{_n(sector - triangle)} cm².",
+                    f"Segment = {_n(sector)} - {_n(triangle)} = {_n(sector - triangle)} cm².",
+                ),
             ],
             shown=f"{_n(sector - triangle)} cm²",
             title="Segment of a quarter circle",
@@ -528,9 +837,25 @@ def segment_area(rng: random.Random, level: float) -> Problem:
             "the minor segment, in cm²? Take π = 3.14.",
             dstr(sector - triangle),
             [
-                f"Sector = ¼ × 3.14 × {radius}² = {_n(sector)} cm².",
-                f"Triangle = ½ × {radius}² = {_n(triangle)} cm².",
-                f"Segment = {_n(sector - triangle)} cm².",
+                simple(
+                    "A segment is the part of a circle between a chord (a straight line "
+                    "across the circle) and the arc. Segment = sector - triangle. A 90° "
+                    "sector is ¼ of the circle."
+                ),
+                both(
+                    f"Step 1: Sector = ¼ × 3.14 × {radius} × {radius} = {_n(sector)} cm².",
+                    f"Sector = ¼ × 3.14 × {radius}² = {_n(sector)} cm².",
+                ),
+                both(
+                    f"Step 2: The two radii meet at a right angle, so the triangle's area "
+                    f"is ½ × {radius} × {radius} = {_n(triangle)} cm².",
+                    f"Triangle = ½ × {radius}² = {_n(triangle)} cm².",
+                ),
+                both(
+                    f"Step 3: Segment = {_n(sector)} - {_n(triangle)} = "
+                    f"{_n(sector - triangle)} cm².",
+                    f"Segment = {_n(sector - triangle)} cm².",
+                ),
             ],
             shown=f"{_n(sector - triangle)} cm²",
             title="Segment of a quarter circle",
@@ -544,9 +869,26 @@ def segment_area(rng: random.Random, level: float) -> Problem:
         f"{radius} cm. What is the area of the major segment, in cm²? Take π = 22/7.",
         dstr(circle - minor),
         [
-            f"Minor segment = ¼ × 22/7 × {radius}² - ½ × {radius}² = {_n(minor)} cm².",
-            f"Circle = 22/7 × {radius}² = {_n(circle)} cm².",
-            f"Major segment = {_n(circle)} - {_n(minor)} = {_n(circle - minor)} cm².",
+            simple(
+                "The chord cuts the circle into a small piece (the minor segment) and a "
+                "big piece (the major segment). Major segment = whole circle - minor "
+                "segment."
+            ),
+            both(
+                f"Step 1: Minor segment = quarter circle - triangle = "
+                f"¼ × 22/7 × {radius}² - ½ × {radius}² = {_n(circle / 4)} - "
+                f"{_n(Fraction(radius * radius, 2))} = {_n(minor)} cm².",
+                f"Minor segment = ¼ × 22/7 × {radius}² - ½ × {radius}² = {_n(minor)} cm².",
+            ),
+            both(
+                f"Step 2: Whole circle = 22/7 × {radius} × {radius} = {_n(circle)} cm².",
+                f"Circle = 22/7 × {radius}² = {_n(circle)} cm².",
+            ),
+            both(
+                f"Step 3: Major segment = {_n(circle)} - {_n(minor)} = "
+                f"{_n(circle - minor)} cm².",
+                f"Major segment = {_n(circle)} - {_n(minor)} = {_n(circle - minor)} cm².",
+            ),
         ],
         shown=f"{_n(circle - minor)} cm²",
         title="Major segment",
@@ -577,7 +919,20 @@ def trig_ratios(rng: random.Random, level: float) -> Problem:
             f"In a right-angled triangle, the side opposite θ is {a}, the side adjacent "
             f"to θ is {b} and the hypotenuse is {c}. Which ratio equals {value}?",
             f"{ratio} θ",
-            [f"{value} is {sides[ratio]}.", f"SOH CAH TOA: that is {ratio} θ."],
+            [
+                simple(
+                    "The opposite side is across from θ. The adjacent side is next to θ "
+                    "but is not the hypotenuse."
+                ),
+                simple(SOH),
+                both(
+                    f"Step 1: {value} is {sides[ratio]}.", f"{value} is {sides[ratio]}."
+                ),
+                both(
+                    f"Step 2: {sides[ratio].capitalize()} is {ratio} θ.",
+                    f"SOH CAH TOA: that is {ratio} θ.",
+                ),
+            ],
             distractors=[*wrong, "None of these"],
             title="Naming the ratios",
         )
@@ -592,8 +947,18 @@ def trig_ratios(rng: random.Random, level: float) -> Problem:
             f"the side {a}. What is {ratio} θ? {tail}",
             frac(value),
             [
-                f"Opposite = {a}, adjacent = {b}, hypotenuse = {c}.",
-                f"{ratio} θ = {frac(value)}.",
+                simple(SOH),
+                both(
+                    f"Step 1: The hypotenuse is the longest side, {c}. The side opposite "
+                    f"θ is {a}, so the other side, {b}, is adjacent.",
+                    f"Opposite = {a}, adjacent = {b}, hypotenuse = {c}.",
+                ),
+                both(
+                    f"Step 2: {ratio} θ = {SIDES[ratio]} = "
+                    + {"sin": f"{a}/{c}", "cos": f"{b}/{c}", "tan": f"{a}/{b}"}[ratio]
+                    + (f". In lowest terms that is {frac(value)}." if k > 1 else "."),
+                    f"{ratio} θ = {frac(value)}.",
+                ),
             ],
             title="Ratios from the sides",
         )
@@ -606,9 +971,29 @@ def trig_ratios(rng: random.Random, level: float) -> Problem:
             f"θ is acute and {given} θ = {frac(values[given])}. What is {want} θ? {tail}",
             frac(values[want]),
             [
-                f"Draw a right-angled triangle matching {given} θ = {frac(values[given])}.",
-                f"Pythagoras gives the sides {a}, {b} and {c} (hypotenuse {c}).",
-                f"{want} θ = {frac(values[want])}.",
+                simple(SOH),
+                both(
+                    f"Step 1: {given} θ = {SIDES[given]} = {frac(values[given])}. Draw a "
+                    "right-angled triangle with those two sides.",
+                    f"Draw a right-angled triangle matching {given} θ = "
+                    f"{frac(values[given])}.",
+                ),
+                both(
+                    "Step 2: Find the third side with Pythagoras: "
+                    + {
+                        "sin": f"adjacent = √({c}² - {a}²) = √({c * c} - {a * a}) = "
+                        f"√{b * b} = {b}.",
+                        "cos": f"opposite = √({c}² - {b}²) = √({c * c} - {b * b}) = "
+                        f"√{a * a} = {a}.",
+                        "tan": f"hypotenuse = √({a}² + {b}²) = √({a * a} + {b * b}) = "
+                        f"√{c * c} = {c}.",
+                    }[given],
+                    f"Pythagoras gives the sides {a}, {b} and {c} (hypotenuse {c}).",
+                ),
+                both(
+                    f"Step 3: {want} θ = {SIDES[want]} = {frac(values[want])}.",
+                    f"{want} θ = {frac(values[want])}.",
+                ),
             ],
             title="One ratio from another",
         )
@@ -629,8 +1014,18 @@ def trig_ratios(rng: random.Random, level: float) -> Problem:
         f"Without tables, work out {first} + {second}. Give a fraction or whole number.",
         frac(total),
         [
-            f"{first} = {special[first]} and {second} = {special[second]}.",
-            f"Sum = {frac(total)}.",
+            simple(
+                "Learn these special values: sin 30° = cos 60° = 1/2, tan 45° = 1, "
+                "sin 90° = cos 0° = 1, and sin 0° = cos 90° = tan 0° = 0."
+            ),
+            both(
+                f"Step 1: {first} = {special[first]} and {second} = {special[second]}.",
+                f"{first} = {special[first]} and {second} = {special[second]}.",
+            ),
+            both(
+                f"Step 2: Add: {special[first]} + {special[second]} = {frac(total)}.",
+                f"Sum = {frac(total)}.",
+            ),
         ],
         title="Special angles",
     )
@@ -647,7 +1042,18 @@ def trig_sides_angles(rng: random.Random, level: float) -> Problem:
             f"A right-angled triangle has hypotenuse {hyp} cm and an angle of 30°. How "
             "long is the side opposite the 30° angle, in cm? (sin 30° = 0.5.)",
             hyp // 2,
-            [f"Opposite = hyp × sin 30° = {hyp} × 0.5 = {hyp // 2} cm."],
+            [
+                simple("sin = opposite ÷ hypotenuse. So opposite = hypotenuse × sin."),
+                both(
+                    f"Step 1: Opposite = hypotenuse × sin 30° = {hyp} × 0.5 = "
+                    f"{hyp // 2} cm.",
+                    f"Opposite = hyp × sin 30° = {hyp} × 0.5 = {hyp // 2} cm.",
+                ),
+                simple(
+                    f"Check: multiplying by 0.5 is halving, and half of {hyp} is "
+                    f"{hyp // 2}."
+                ),
+            ],
             shown=f"{hyp // 2} cm",
             title="Using sin 30°",
         )
@@ -663,11 +1069,20 @@ def trig_sides_angles(rng: random.Random, level: float) -> Problem:
             f"{_table(angle, ratio)}.",
             dec(side, 1),
             [
-                (
-                    f"{which.capitalize()} = hypotenuse × {ratio} {angle}° = {hyp} × "
-                    f"{dstr(TRIG[angle][RATIO_INDEX[ratio]])} = {dstr(side)}."
+                simple(
+                    f"{ratio} = {which} ÷ hypotenuse. So {which} = hypotenuse × {ratio}."
                 ),
-                f"Correct to 1 decimal place: {dec(side, 1)} cm.",
+                both(
+                    f"Step 1: {which.capitalize()} = hypotenuse × {ratio} {angle}° = "
+                    f"{hyp} × {dstr(TRIG[angle][RATIO_INDEX[ratio]])} = {dstr(side)}.",
+                    f"{which.capitalize()} = hypotenuse × {ratio} {angle}° = {hyp} × "
+                    f"{dstr(TRIG[angle][RATIO_INDEX[ratio]])} = {dstr(side)}.",
+                ),
+                both(
+                    "Step 2: Round to 1 decimal place. Look at the second decimal digit: "
+                    f"5 or more rounds up. The answer is {dec(side, 1)} cm.",
+                    f"Correct to 1 decimal place: {dec(side, 1)} cm.",
+                ),
             ],
             shown=f"{dec(side, 1)} cm",
             title="Finding a side",
@@ -682,11 +1097,18 @@ def trig_sides_angles(rng: random.Random, level: float) -> Problem:
             f"{_table(angle, 'tan')}.",
             dec(opp, 1),
             [
-                (
-                    f"Opposite = adjacent × tan {angle}° = {adj} × {dstr(TRIG[angle][2])} = "
-                    f"{dstr(opp)}."
+                simple("tan = opposite ÷ adjacent. So opposite = adjacent × tan."),
+                both(
+                    f"Step 1: Opposite = adjacent × tan {angle}° = {adj} × "
+                    f"{dstr(TRIG[angle][2])} = {dstr(opp)}.",
+                    f"Opposite = adjacent × tan {angle}° = {adj} × "
+                    f"{dstr(TRIG[angle][2])} = {dstr(opp)}.",
                 ),
-                f"Correct to 1 decimal place: {dec(opp, 1)} cm.",
+                both(
+                    "Step 2: Round to 1 decimal place. Look at the second decimal digit: "
+                    f"5 or more rounds up. The answer is {dec(opp, 1)} cm.",
+                    f"Correct to 1 decimal place: {dec(opp, 1)} cm.",
+                ),
             ],
             shown=f"{dec(opp, 1)} cm",
             title="Using tan",
@@ -697,25 +1119,52 @@ def trig_sides_angles(rng: random.Random, level: float) -> Problem:
 
     if case == "equal":
         prompt = f"A right-angled triangle has opposite {n} cm and adjacent {n} cm."
-        steps = [f"tan θ = {n} ÷ {n} = 1.", "tan 45° = 1, so θ = 45°."]
+        steps = [
+            both(
+                f"Step 1: tan θ = opposite ÷ adjacent = {n} ÷ {n} = 1.",
+                f"tan θ = {n} ÷ {n} = 1.",
+            ),
+            both(
+                "Step 2: From the special angles, tan 45° = 1, so θ = 45°.",
+                "tan 45° = 1, so θ = 45°.",
+            ),
+        ]
         answer = 45
     elif case == "half-sin":
         prompt = (
             f"A right-angled triangle has opposite {n} cm and hypotenuse {2 * n} cm."
         )
-        steps = [f"sin θ = {n} ÷ {2 * n} = 0.5.", "sin 30° = 0.5, so θ = 30°."]
+        steps = [
+            both(
+                f"Step 1: sin θ = opposite ÷ hypotenuse = {n} ÷ {2 * n} = 0.5.",
+                f"sin θ = {n} ÷ {2 * n} = 0.5.",
+            ),
+            both(
+                "Step 2: From the special angles, sin 30° = 0.5, so θ = 30°.",
+                "sin 30° = 0.5, so θ = 30°.",
+            ),
+        ]
         answer = 30
     else:
         prompt = (
             f"A right-angled triangle has adjacent {n} cm and hypotenuse {2 * n} cm."
         )
-        steps = [f"cos θ = {n} ÷ {2 * n} = 0.5.", "cos 60° = 0.5, so θ = 60°."]
+        steps = [
+            both(
+                f"Step 1: cos θ = adjacent ÷ hypotenuse = {n} ÷ {2 * n} = 0.5.",
+                f"cos θ = {n} ÷ {2 * n} = 0.5.",
+            ),
+            both(
+                "Step 2: From the special angles, cos 60° = 0.5, so θ = 60°.",
+                "cos 60° = 0.5, so θ = 60°.",
+            ),
+        ]
         answer = 60
 
     return Problem(
         f"{prompt} What is the angle θ, in degrees?",
         answer,
-        steps,
+        [simple(SOH), *steps],
         shown=f"{answer}°",
         title="Finding an angle",
     )
@@ -733,7 +1182,16 @@ def trig_elevation_depression(rng: random.Random, level: float) -> Problem:
             f"From {d} m away, the angle of elevation of the top of a mast is 45°. How "
             "tall is the mast, in metres? (tan 45° = 1.)",
             d,
-            [f"Height = {d} × tan 45° = {d} × 1 = {d} m."],
+            [
+                simple(
+                    "The angle of elevation is the angle you look up from flat ground to "
+                    "the top. tan = opposite ÷ adjacent, so height = distance × tan."
+                ),
+                both(
+                    f"Step 1: Height = {d} × tan 45° = {d} × 1 = {d} m.",
+                    f"Height = {d} × tan 45° = {d} × 1 = {d} m.",
+                ),
+            ],
             shown=f"{d} m",
             title="The 45° case",
         )
@@ -747,8 +1205,20 @@ def trig_elevation_depression(rng: random.Random, level: float) -> Problem:
             "decimal place?",
             dec(height, 1),
             [
-                f"tan {angle}° = height ÷ {d}.",
-                f"Height = {d} × {dstr(tan)} = {dstr(height)} ≈ {dec(height, 1)} m.",
+                simple(
+                    "The angle of elevation is the angle you look up from flat ground to "
+                    "the top. The height is opposite the angle; the distance on the "
+                    "ground is adjacent."
+                ),
+                both(
+                    f"Step 1: tan = opposite ÷ adjacent, so tan {angle}° = height ÷ {d}.",
+                    f"tan {angle}° = height ÷ {d}.",
+                ),
+                both(
+                    f"Step 2: Multiply both sides by {d}: height = {d} × {dstr(tan)} = "
+                    f"{dstr(height)} ≈ {dec(height, 1)} m.",
+                    f"Height = {d} × {dstr(tan)} = {dstr(height)} ≈ {dec(height, 1)} m.",
+                ),
             ],
             shown=f"{dec(height, 1)} m",
             title="Height from elevation",
@@ -764,8 +1234,20 @@ def trig_elevation_depression(rng: random.Random, level: float) -> Problem:
             "metres, correct to 1 decimal place?",
             dec(reach, 1),
             [
-                f"sin {angle}° = height ÷ {length}.",
-                f"Height = {length} × {dstr(sin)} = {dstr(reach)} ≈ {dec(reach, 1)} m.",
+                simple(
+                    "The ladder is the hypotenuse (the longest side). The height up the "
+                    "wall is opposite the angle at the ground."
+                ),
+                both(
+                    f"Step 1: sin = opposite ÷ hypotenuse, so sin {angle}° = height ÷ "
+                    f"{length}.",
+                    f"sin {angle}° = height ÷ {length}.",
+                ),
+                both(
+                    f"Step 2: Multiply both sides by {length}: height = {length} × "
+                    f"{dstr(sin)} = {dstr(reach)} ≈ {dec(reach, 1)} m.",
+                    f"Height = {length} × {dstr(sin)} = {dstr(reach)} ≈ {dec(reach, 1)} m.",
+                ),
             ],
             shown=f"{dec(reach, 1)} m",
             title="A ladder",
@@ -781,10 +1263,20 @@ def trig_elevation_depression(rng: random.Random, level: float) -> Problem:
         "decimal place?",
         dec(height, 1),
         [
-            f"Height above eye level = {d} × {dstr(tan)} = {dstr(d * tan)} m.",
-            (
+            simple(
+                "The angle is measured from the boy's eyes, not from the ground. Find the "
+                "height above his eyes with tan, then add his eye height."
+            ),
+            both(
+                f"Step 1: Height above eye level = {d} × tan {angle}° = {d} × "
+                f"{dstr(tan)} = {dstr(d * tan)} m.",
+                f"Height above eye level = {d} × {dstr(tan)} = {dstr(d * tan)} m.",
+            ),
+            both(
+                f"Step 2: Add the eye height: {dstr(d * tan)} + {dstr(eye)} = "
+                f"{dstr(height)} ≈ {dec(height, 1)} m.",
                 f"Add the eye height: {dstr(d * tan)} + {dstr(eye)} = {dstr(height)} ≈ "
-                f"{dec(height, 1)} m."
+                f"{dec(height, 1)} m.",
             ),
         ],
         shown=f"{dec(height, 1)} m",
@@ -809,8 +1301,22 @@ def comparing_data_sets(rng: random.Random, level: float) -> Problem:
             "typical rent?",
             "Median",
             [
-                f"{outlier} is far bigger than the rest and would pull the mean up.",
-                "The median is not affected by one extreme value, so it is the best choice.",
+                simple(
+                    "The mean adds everything and shares it equally, so one very big "
+                    "value pulls it up. The median is the middle value when the data is "
+                    "in order."
+                ),
+                both(
+                    f"Step 1: {outlier} is far bigger than the rest and would pull the "
+                    "mean up.",
+                    f"{outlier} is far bigger than the rest and would pull the mean up.",
+                ),
+                both(
+                    "Step 2: The median is not affected by one extreme value, so it is "
+                    "the best choice.",
+                    "The median is not affected by one extreme value, so it is the best "
+                    "choice.",
+                ),
             ],
             distractors=["Mean", "Range", "Mode"],
             title="Choosing an average",
@@ -824,8 +1330,18 @@ def comparing_data_sets(rng: random.Random, level: float) -> Problem:
             "means are the same. Whose marks are more consistent?",
             first,
             [
-                "A smaller range means the marks are closer together.",
-                f"{first} has the smaller range.",
+                simple(
+                    "Consistent means the marks stay close together. The range (highest "
+                    "minus lowest) shows how spread out they are."
+                ),
+                both(
+                    "Step 1: A smaller range means the marks are closer together.",
+                    "A smaller range means the marks are closer together.",
+                ),
+                both(
+                    f"Step 2: {a} is smaller than {b}, so {first} is more consistent.",
+                    f"{first} has the smaller range.",
+                ),
             ],
             distractors=[second, "Both the same", "You cannot tell"],
             title="Comparing spread",
@@ -846,9 +1362,21 @@ def comparing_data_sets(rng: random.Random, level: float) -> Problem:
             f"is the mean of the other {n - 1}?",
             dstr(new),
             [
-                f"Total = {n} × {mean} = {n * mean}.",
-                f"New total = {n * mean} - {removed} = {n * mean - removed}.",
-                f"New mean = {n * mean - removed} ÷ {n - 1} = {dstr(new)}.",
+                simple("Mean = total ÷ how many. So total = mean × how many."),
+                both(
+                    f"Step 1: Total of all {n} = {n} × {mean} = {n * mean}.",
+                    f"Total = {n} × {mean} = {n * mean}.",
+                ),
+                both(
+                    f"Step 2: Take away the removed number: {n * mean} - {removed} = "
+                    f"{n * mean - removed}.",
+                    f"New total = {n * mean} - {removed} = {n * mean - removed}.",
+                ),
+                both(
+                    f"Step 3: Share among the {n - 1} left: {n * mean - removed} ÷ "
+                    f"{n - 1} = {dstr(new)}.",
+                    f"New mean = {n * mean - removed} ÷ {n - 1} = {dstr(new)}.",
+                ),
             ],
             title="Removing a value",
         )
@@ -869,11 +1397,25 @@ def comparing_data_sets(rng: random.Random, level: float) -> Problem:
             f"mean mark {m2}. What is the mean mark of all {n1 + n2} pupils?",
             dstr(mean),
             [
-                (
-                    f"Totals: {n1} × {m1} = {commas(n1 * m1)} and {n2} × {m2} = "
-                    f"{commas(n2 * m2)}."
+                simple(
+                    "You cannot just average the two means, because the classes are "
+                    "different sizes. Find each class's total, add them, then divide by "
+                    "all the pupils."
                 ),
-                f"Combined: {commas(total)} ÷ {n1 + n2} = {dstr(mean)}.",
+                both(
+                    f"Step 1: Totals: {n1} × {m1} = {commas(n1 * m1)} and {n2} × {m2} = "
+                    f"{commas(n2 * m2)}.",
+                    f"Totals: {n1} × {m1} = {commas(n1 * m1)} and {n2} × {m2} = "
+                    f"{commas(n2 * m2)}.",
+                ),
+                simple(
+                    f"Step 2: Together: {commas(n1 * m1)} + {commas(n2 * m2)} = "
+                    f"{commas(total)} marks, from {n1} + {n2} = {n1 + n2} pupils."
+                ),
+                both(
+                    f"Step 3: Mean = {commas(total)} ÷ {n1 + n2} = {dstr(mean)}.",
+                    f"Combined: {commas(total)} ÷ {n1 + n2} = {dstr(mean)}.",
+                ),
             ],
             title="Combining two groups",
         )
@@ -892,9 +1434,29 @@ def comparing_data_sets(rng: random.Random, level: float) -> Problem:
         f"value {extra} is added. By how much does the median increase?",
         dstr(change),
         [
-            f"In order the new data is {', '.join(map(str, new))}.",
-            f"New median = {dstr(median(new))}.",
-            f"Increase = {dstr(median(new))} - {dstr(median(data))} = {dstr(change)}.",
+            simple(
+                "The median is the middle value when the data is in order. With an even "
+                "number of values, it is halfway between the two middle ones."
+            ),
+            both(
+                f"Step 1: In order, the new data is {', '.join(map(str, new))}.",
+                f"In order the new data is {', '.join(map(str, new))}.",
+            ),
+            both(
+                f"Step 2: There are {len(new)} values now, so the new median is "
+                + (
+                    f"the middle one, {dstr(median(new))}."
+                    if len(new) % 2
+                    else f"halfway between {new[len(new) // 2 - 1]} and "
+                    f"{new[len(new) // 2]}, which is {dstr(median(new))}."
+                ),
+                f"New median = {dstr(median(new))}.",
+            ),
+            both(
+                f"Step 3: Increase = {dstr(median(new))} - {dstr(median(data))} = "
+                f"{dstr(change)}.",
+                f"Increase = {dstr(median(new))} - {dstr(median(data))} = {dstr(change)}.",
+            ),
         ],
         title="How the median moves",
     )
@@ -916,7 +1478,17 @@ def grouped_data(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"What is the class mark (mid-point) of the class {lo}–{hi}?",
             dstr(Fraction(lo + hi, 2)),
-            [f"Class mark = ({lo} + {hi}) ÷ 2 = {dstr(Fraction(lo + hi, 2))}."],
+            [
+                simple(
+                    "The class mark is the middle of the class: add the two ends and "
+                    "divide by 2."
+                ),
+                both(
+                    f"Step 1: Class mark = ({lo} + {hi}) ÷ 2 = {lo + hi} ÷ 2 = "
+                    f"{dstr(Fraction(lo + hi, 2))}.",
+                    f"Class mark = ({lo} + {hi}) ÷ 2 = {dstr(Fraction(lo + hi, 2))}.",
+                ),
+            ],
             title="Class marks",
         )
 
@@ -933,8 +1505,18 @@ def grouped_data(rng: random.Random, level: float) -> Problem:
             f"Marks (class: number of pupils) {label}. What is the modal class?",
             f"{lo}–{hi}",
             [
-                "The modal class has the highest frequency.",
-                f"{lo}–{hi} has {max(freqs)} pupils.",
+                simple(
+                    "Frequency means how many. The modal class is the class with the "
+                    "most."
+                ),
+                both(
+                    "Step 1: Look for the biggest frequency in the list.",
+                    "The modal class has the highest frequency.",
+                ),
+                both(
+                    f"Step 2: The biggest is {max(freqs)}, for {lo}–{hi}.",
+                    f"{lo}–{hi} has {max(freqs)} pupils.",
+                ),
             ],
             distractors=[o for o in options if o != f"{lo}–{hi}"][:3],
             title="Modal class",
@@ -958,11 +1540,26 @@ def grouped_data(rng: random.Random, level: float) -> Problem:
             "lie?",
             f"{lo}–{hi}",
             [
-                (
-                    f"There are {n} pupils, so the median position is ({n} + 1) ÷ 2 = "
-                    f"{dstr(Fraction(n + 1, 2))}."
+                simple(
+                    "The median is the middle pupil when all pupils are in order. Find "
+                    "that pupil's position, then count through the classes."
                 ),
-                f"Add frequencies until the running total reaches it: the class is {lo}–{hi}.",
+                both(
+                    f"Step 1: There are {n} pupils, so the median position is "
+                    f"({n} + 1) ÷ 2 = {dstr(Fraction(n + 1, 2))}.",
+                    f"There are {n} pupils, so the median position is ({n} + 1) ÷ 2 = "
+                    f"{dstr(Fraction(n + 1, 2))}.",
+                ),
+                both(
+                    "Step 2: Running totals: "
+                    + ", ".join(
+                        f"up to {b}: {t}"
+                        for (_a, b), t in zip(classes, accumulate(freqs), strict=True)
+                    )
+                    + f". The first to reach {dstr(Fraction(n + 1, 2))} is {lo}–{hi}.",
+                    "Add frequencies until the running total reaches it: the class is "
+                    f"{lo}–{hi}.",
+                ),
             ],
             distractors=[o for o in options if o != f"{lo}–{hi}"][:3],
             title="Median class",
@@ -986,9 +1583,31 @@ def grouped_data(rng: random.Random, level: float) -> Problem:
             f"Using class marks, estimate the mean of: {label} (class: frequency).",
             dstr(mean),
             [
-                "Class marks: " + ", ".join(dstr(m) for m in marks) + ".",
-                f"Σfx = {dstr(fx)} and Σf = {total}.",
-                f"Mean ≈ {dstr(fx)} ÷ {total} = {dstr(mean)}.",
+                simple(
+                    "We do not know each exact value, so use the class mark (the "
+                    "middle) for everyone in that class. Mean ≈ Σfx ÷ Σf. Σ means 'add "
+                    "them all up', f is the frequency and x is the class mark."
+                ),
+                both(
+                    "Step 1: Class marks: " + ", ".join(dstr(m) for m in marks) + ".",
+                    "Class marks: " + ", ".join(dstr(m) for m in marks) + ".",
+                ),
+                simple(
+                    "Step 2: Multiply each class mark by its frequency: "
+                    + ", ".join(
+                        f"{dstr(m)} × {f} = {dstr(m * f)}"
+                        for m, f in zip(marks, freqs, strict=True)
+                    )
+                    + "."
+                ),
+                both(
+                    f"Step 3: Add them: Σfx = {_n(fx)}. Add the frequencies: Σf = {total}.",
+                    f"Σfx = {dstr(fx)} and Σf = {total}.",
+                ),
+                both(
+                    f"Step 4: Mean ≈ {_n(fx)} ÷ {total} = {dstr(mean)}.",
+                    f"Mean ≈ {dstr(fx)} ÷ {total} = {dstr(mean)}.",
+                ),
             ],
             title="Estimated mean",
         )
@@ -1027,7 +1646,11 @@ def grouped_data(rng: random.Random, level: float) -> Problem:
     ]
     prompt, truth, reason = rng.choice(facts)
     return Problem(
-        prompt, None, [reason], truth=truth, title="Facts about grouped data"
+        prompt,
+        None,
+        [reason, simple(f"So the statement is {'true' if truth else 'false'}.")],
+        truth=truth,
+        title="Facts about grouped data",
     )
 
 
