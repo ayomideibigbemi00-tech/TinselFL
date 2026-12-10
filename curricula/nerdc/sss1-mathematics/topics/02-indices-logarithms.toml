@@ -14,32 +14,71 @@ description = "Use the laws of indices, including zero, negative and fractional 
 prerequisites = ["jss2_standard_form", "jss2_squares_square_roots"]
 
 [[concepts.lessons]]
-title = "Rules for powers"
+title = "The words"
 body = """
-In aⁿ, a is the base and n is the index (power). The laws of indices, for the
-same base a:
+In aⁿ, a is the base and n is the index (also called the power). The index tells you how many times the base is multiplied by itself.
 
-1. aᵐ × aⁿ = aᵐ⁺ⁿ          (multiply: add the indices)
-2. aᵐ ÷ aⁿ = aᵐ⁻ⁿ          (divide: subtract the indices)
-3. (aᵐ)ⁿ = aᵐⁿ             (power of a power: multiply)
-4. a⁰ = 1                  (any non-zero base)
-5. a⁻ⁿ = 1/aⁿ              (negative index: take the reciprocal)
-6. a^(1/n) = ⁿ√a           (fractional index: a root)
-7. a^(m/n) = (ⁿ√a)ᵐ        (root first, then power)
+    2⁴ = 2 × 2 × 2 × 2 = 16. The base is 2 and the index is 4.
 
-Examples:
-    2³ × 2⁴ = 2⁷ = 128
-    5⁻² = 1/25
-    27^(1/3) = 3
-    8^(2/3) = (∛8)² = 2² = 4
-    (1/4)^(-1/2) = 4^(1/2) = 2
+The laws of indices only work when the base is the same.
+"""
+regular = """
+In aⁿ, a is the base and n is the index (power): 2⁴ = 2 × 2 × 2 × 2 = 16. The laws below need the same base.
+"""
 
-With a fractional index, take the root first: the numbers stay small.
+[[concepts.lessons]]
+title = "The laws"
+body = """
+1. Multiplying: add the indices. aᵐ × aⁿ = aᵐ⁺ⁿ.
+   2³ × 2⁴ = (2 × 2 × 2) × (2 × 2 × 2 × 2) = 2⁷.
+2. Dividing: take away the indices. aᵐ ÷ aⁿ = aᵐ⁻ⁿ.
+   5⁶ ÷ 5² = 5⁴.
+3. Power of a power: multiply the indices. (aᵐ)ⁿ = aᵐⁿ.
+   (3²)³ = 3² × 3² × 3² = 3⁶.
+4. Index 0: a⁰ = 1 (when a is not 0). Why? 5² ÷ 5² = 1, and by law 2 it is also 5⁰.
+5. Negative index: flip it over. a⁻ⁿ = 1/aⁿ. So 5⁻² = 1/5² = 1/25.
+"""
+regular = """
+1. aᵐ × aⁿ = aᵐ⁺ⁿ (multiply: add the indices)
+2. aᵐ ÷ aⁿ = aᵐ⁻ⁿ (divide: subtract the indices)
+3. (aᵐ)ⁿ = aᵐⁿ (power of a power: multiply)
+4. a⁰ = 1 (any non-zero base)
+5. a⁻ⁿ = 1/aⁿ, so 5⁻² = 1/25.
+"""
+
+[[concepts.lessons]]
+title = "Fractional indices"
+body = """
+A fraction index means a root.
+- a^(1/2) = √a, the square root. 25^(1/2) = 5.
+- a^(1/3) = ∛a, the cube root. 27^(1/3) = 3, because 3 × 3 × 3 = 27.
+- a^(m/n): take the n-th root first, then raise to the power m.
+
+    8^(2/3): the cube root of 8 is 2. Then 2² = 4. So 8^(2/3) = 4.
+
+Taking the root first keeps the numbers small.
+
+A negative fraction index uses both rules: flip it, then take the root.
+    (1/4)^(-1/2) = 4^(1/2) = 2.
+"""
+regular = """
+a^(1/n) = ⁿ√a and a^(m/n) = (ⁿ√a)ᵐ. Take the root first so the numbers stay small: 27^(1/3) = 3, 8^(2/3) = (∛8)² = 4, (1/4)^(-1/2) = 4^(1/2) = 2.
 """
 
 [[concepts.examples]]
 title = "Simplifying with letters"
 body = """
+Simplify (2a³)² × 3a⁻⁴.
+
+1. Square the bracket. Everything inside is squared: 2² = 4, and (a³)² = a³ˣ² = a⁶. So (2a³)² = 4a⁶.
+2. Now multiply 4a⁶ × 3a⁻⁴. Multiply the numbers: 4 × 3 = 12.
+3. Multiply the a parts by adding the indices: a⁶ × a⁻⁴ = a⁶⁺⁽⁻⁴⁾ = a².
+4. Put them together: 12a².
+5. Check with a = 1: (2)² × 3 = 12, and 12 × 1² = 12. ✓
+
+Answer: 12a².
+"""
+regular = """
 Simplify (2a³)² × 3a⁻⁴.
 
 1. (2a³)² = 4a⁶.
@@ -52,6 +91,16 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "A fractional and negative index"
 body = """
+Evaluate 16^(-3/4).
+
+1. The minus sign means flip it over: 16^(-3/4) = 1 / 16^(3/4).
+2. The 4 at the bottom of 3/4 means the fourth root. ⁴√16 = 2, because 2 × 2 × 2 × 2 = 16.
+3. The 3 at the top means cube it: 2³ = 8. So 16^(3/4) = 8.
+4. So 16^(-3/4) = 1/8.
+
+Answer: 1/8.
+"""
+regular = """
 Evaluate 16^(-3/4).
 
 1. Negative index: 16^(-3/4) = 1 / 16^(3/4).
@@ -292,22 +341,58 @@ prerequisites = ["sss1_laws_of_indices", "jss1_two_step_equations"]
 [[concepts.lessons]]
 title = "Same base, equal indices"
 body = """
-An indicial equation has the unknown in an index, such as 2ˣ = 32.
+An indicial equation has the unknown in the index, like 2ˣ = 32.
 
-Method: write both sides as powers of the same base. If aᵐ = aⁿ (with a not 0,
-1 or -1), then m = n.
+The key idea: if two powers of the same base are equal, their indices are equal. If aᵐ = aⁿ, then m = n (for a base that is not 0, 1 or -1).
 
-    2ˣ = 32 = 2⁵, so x = 5.
-    9ˣ⁺¹ = 27: write both as powers of 3: 3²⁽ˣ⁺¹⁾ = 3³, so 2x + 2 = 3, x = 1/2.
-    (1/8)ˣ = 4: 2⁻³ˣ = 2², so -3x = 2, x = -2/3.
+Method:
+1. Write both sides as powers of the same base (usually a small prime like 2, 3 or 5).
+2. Set the indices equal.
+3. Solve the ordinary equation you get.
 
-Some equations turn into quadratics. For 2²ˣ - 6 × 2ˣ + 8 = 0, let y = 2ˣ:
-y² - 6y + 8 = 0, so y = 2 or y = 4, giving x = 1 or x = 2.
+    2ˣ = 32. Since 32 = 2⁵, we have 2ˣ = 2⁵, so x = 5.
+"""
+regular = """
+Write both sides as powers of the same base; if aᵐ = aⁿ (a not 0, 1 or -1) then m = n. For example, 2ˣ = 32 = 2⁵, so x = 5.
+"""
+
+[[concepts.lessons]]
+title = "Harder cases"
+body = """
+Different bases: find a base they share.
+    9ˣ⁺¹ = 27. 9 = 3² and 27 = 3³.
+    So (3²)ˣ⁺¹ = 3³, which is 3²⁽ˣ⁺¹⁾ = 3³.
+    2(x + 1) = 3, so 2x + 2 = 3, 2x = 1 and x = 1/2.
+
+Fractions: use a negative index.
+    (1/8)ˣ = 4. 1/8 = 2⁻³ and 4 = 2². So 2⁻³ˣ = 2², -3x = 2 and x = -2/3.
+
+Hidden quadratics: 2²ˣ is (2ˣ)². Let y = 2ˣ.
+    2²ˣ - 6 × 2ˣ + 8 = 0 becomes y² - 6y + 8 = 0.
+    (y - 2)(y - 4) = 0, so y = 2 or y = 4.
+    2ˣ = 2 gives x = 1; 2ˣ = 4 gives x = 2.
+"""
+regular = """
+9ˣ⁺¹ = 27: write both as powers of 3: 3²⁽ˣ⁺¹⁾ = 3³, so 2x + 2 = 3 and x = 1/2.
+(1/8)ˣ = 4: 2⁻³ˣ = 2², so x = -2/3.
+For 2²ˣ - 6 × 2ˣ + 8 = 0, let y = 2ˣ: y² - 6y + 8 = 0, so y = 2 or 4, giving x = 1 or x = 2.
 """
 
 [[concepts.examples]]
 title = "Different bases, same prime"
 body = """
+Solve 4ˣ = 8.
+
+1. 4 and 8 are both powers of 2: 4 = 2² and 8 = 2³.
+2. Replace them: (2²)ˣ = 2³.
+3. Power of a power: multiply the indices. (2²)ˣ = 2²ˣ. So 2²ˣ = 2³.
+4. The bases are the same, so the indices are equal: 2x = 3.
+5. Divide by 2: x = 3/2.
+6. Check: 4^(3/2) = (√4)³ = 2³ = 8. ✓
+
+Answer: x = 3/2.
+"""
+regular = """
 Solve 4ˣ = 8.
 
 1. 4 = 2² and 8 = 2³, so (2²)ˣ = 2³.
@@ -320,6 +405,17 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "A negative index"
 body = """
+Solve 5^(x - 1) = 1/125.
+
+1. 125 = 5 × 5 × 5 = 5³. So 1/125 = 1/5³ = 5⁻³.
+2. The equation is now 5^(x - 1) = 5⁻³.
+3. Same base, so the indices are equal: x - 1 = -3.
+4. Add 1 to both sides: x = -2.
+5. Check: 5^(-2 - 1) = 5⁻³ = 1/125. ✓
+
+Answer: x = -2.
+"""
+regular = """
 Solve 5^(x - 1) = 1/125.
 
 1. 1/125 = 5⁻³.
@@ -552,28 +648,56 @@ prerequisites = ["sss1_laws_of_indices"]
 [[concepts.lessons]]
 title = "A logarithm is an index"
 body = """
-A logarithm answers the question "what power?". Since 10³ = 1,000, the
-logarithm of 1,000 to base 10 is 3:
+A logarithm answers the question "what power?".
 
-    if aˣ = N, then logₐ N = x.
+    10³ = 1,000. So "10 to what power gives 1,000?" The answer is 3.
+    We write: log₁₀ 1,000 = 3. Say "log base 10 of 1,000 is 3".
 
-The two forms say the same thing:
+In general: if aˣ = N, then logₐ N = x.
+- a is the base (the number being raised to a power).
+- N is the number you want.
+- x, the logarithm, is the power.
+"""
+regular = """
+A logarithm is a power: if aˣ = N, then logₐ N = x. Since 10³ = 1,000, log₁₀ 1,000 = 3.
+"""
 
-    2⁵ = 32        <->   log₂ 32 = 5
-    10⁻² = 0.01    <->   log₁₀ 0.01 = -2
-    9^(1/2) = 3    <->   log₉ 3 = 1/2
+[[concepts.lessons]]
+title = "Changing between the two forms"
+body = """
+Index form and log form say the same thing:
 
-Useful facts, for any base a: logₐ a = 1, and logₐ 1 = 0.
+    2⁵ = 32       <->  log₂ 32 = 5
+    10⁻² = 0.01   <->  log₁₀ 0.01 = -2
+    9^(1/2) = 3   <->  log₉ 3 = 1/2
 
-Logarithms to base 10 are called common logarithms, often written just log.
-log 100 = 2 and log 0.1 = -1. For numbers that are not exact powers of 10, the
-common logarithm is found from tables or a calculator, for example
-log 2 ≈ 0.3010.
+To find a logarithm, ask the "what power?" question. log₃ 81: 3 to what power is 81? 3⁴ = 81, so log₃ 81 = 4.
+
+Two facts for any base a:
+- logₐ a = 1, because a¹ = a.
+- logₐ 1 = 0, because a⁰ = 1.
+
+Logs to base 10 are called common logarithms and are often written just "log". log 100 = 2 and log 0.1 = -1. Other values come from tables, for example log 2 ≈ 0.3010.
+"""
+regular = """
+2⁵ = 32 <-> log₂ 32 = 5;  10⁻² = 0.01 <-> log₁₀ 0.01 = -2;  9^(1/2) = 3 <-> log₉ 3 = 1/2
+
+For any base, logₐ a = 1 and logₐ 1 = 0. Common logarithms (base 10) are written log: log 100 = 2, and from tables log 2 ≈ 0.3010.
 """
 
 [[concepts.examples]]
 title = "Evaluating a logarithm"
 body = """
+Find log₃ 81.
+
+1. A logarithm is a power. Ask: 3 to what power gives 81?
+2. Try powers of 3: 3¹ = 3, 3² = 9, 3³ = 27, 3⁴ = 81.
+3. 3⁴ = 81, so the power is 4.
+4. Check in index form: log₃ 81 = 4 means 3⁴ = 81. ✓
+
+Answer: 4.
+"""
+regular = """
 Find log₃ 81.
 
 1. Ask: 3 to what power gives 81?
@@ -586,6 +710,16 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Solving with a logarithm"
 body = """
+Find x if log₂ x = 6.
+
+1. Change to index form. logₐ N = x means aˣ = N. Here the base is 2, the power is 6 and the number is x.
+2. So x = 2⁶.
+3. 2⁶ = 2 × 2 × 2 × 2 × 2 × 2 = 64.
+4. Check: 2 to the power 6 gives 64, so log₂ 64 = 6. ✓
+
+Answer: x = 64.
+"""
+regular = """
 Find x if log₂ x = 6.
 
 1. Change to index form: x = 2⁶.
@@ -819,29 +953,51 @@ description = "Use the product, quotient and power laws to simplify and evaluate
 prerequisites = ["sss1_logarithms"]
 
 [[concepts.lessons]]
-title = "Indices laws in disguise"
+title = "The three laws"
 body = """
-Because logarithms are indices, the laws of indices give laws of logarithms
-(for the same base):
+Logarithms are powers, so the laws of indices give laws of logarithms. They need the same base.
 
-1. log(MN) = log M + log N        (product)
-2. log(M/N) = log M - log N       (quotient)
-3. log(Mᵏ) = k log M              (power)
+1. Product law: log(MN) = log M + log N. Multiplying inside becomes adding outside.
+2. Quotient law: log(M/N) = log M - log N. Dividing inside becomes taking away outside.
+3. Power law: log(Mᵏ) = k log M. A power inside comes out to the front.
 
-Watch out: log(M + N) is NOT log M + log N.
+Be careful: log(M + N) is NOT log M + log N. There is no law for adding inside.
+"""
+regular = """
+For the same base: log(MN) = log M + log N, log(M/N) = log M - log N, and log(Mᵏ) = k log M. Watch out: log(M + N) is not log M + log N.
+"""
 
-Examples:
-    log₂ 8 + log₂ 4 = log₂ 32 = 5
-    log 500 - log 5 = log 100 = 2
-    2 log 5 + log 4 = log 25 + log 4 = log 100 = 2
+[[concepts.lessons]]
+title = "Using the laws"
+body = """
+To combine logs into one, use the laws backwards, then evaluate.
 
-The laws also let you work out logarithms from a few known values. If
-log 2 = 0.3010 and log 3 = 0.4771, then log 6 = 0.3010 + 0.4771 = 0.7781.
+    log₂ 8 + log₂ 4 = log₂ (8 × 4) = log₂ 32 = 5
+    log 500 - log 5 = log (500 ÷ 5) = log 100 = 2
+    2 log 5 + log 4 = log 5² + log 4 = log 25 + log 4 = log 100 = 2
+
+You can also find new logs from ones you know. If log 2 = 0.3010 and log 3 = 0.4771:
+    log 6 = log (2 × 3) = 0.3010 + 0.4771 = 0.7781.
+"""
+regular = """
+log₂ 8 + log₂ 4 = log₂ 32 = 5;  log 500 - log 5 = log 100 = 2;  2 log 5 + log 4 = log 100 = 2
+
+With log 2 = 0.3010 and log 3 = 0.4771, log 6 = 0.7781.
 """
 
 [[concepts.examples]]
 title = "Combining logarithms"
 body = """
+Simplify log₃ 54 - log₃ 2.
+
+1. Both logs have base 3, so the laws work.
+2. Taking away logs means dividing inside (quotient law): log₃ 54 - log₃ 2 = log₃ (54 ÷ 2).
+3. 54 ÷ 2 = 27, so this is log₃ 27.
+4. Ask: 3 to what power gives 27? 3³ = 27, so log₃ 27 = 3.
+
+Answer: 3.
+"""
+regular = """
 Simplify log₃ 54 - log₃ 2.
 
 1. Quotient law: log₃ (54 ÷ 2) = log₃ 27.
@@ -854,6 +1010,18 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Using known values"
 body = """
+Given log 2 = 0.3010, find log 8 and log 5.
+
+1. 8 = 2³, so log 8 = log 2³.
+2. Power law: the 3 comes to the front. log 2³ = 3 × log 2 = 3 × 0.3010 = 0.9030.
+3. 5 is not a power of 2, but 5 = 10 ÷ 2. So log 5 = log (10 ÷ 2).
+4. Quotient law: log (10 ÷ 2) = log 10 - log 2.
+5. log 10 = 1 (because 10¹ = 10). So log 5 = 1 - 0.3010 = 0.6990.
+6. Check: log 2 + log 5 = 0.3010 + 0.6990 = 1 = log 10, and 2 × 5 = 10. ✓
+
+Answer: log 8 = 0.9030 and log 5 = 0.6990.
+"""
+regular = """
 Given log 2 = 0.3010, find log 8 and log 5.
 
 1. log 8 = log 2³ = 3 × 0.3010 = 0.9030.
@@ -1085,36 +1253,59 @@ description = "Use logarithms (characteristic and mantissa) and antilogarithms t
 prerequisites = ["sss1_laws_of_logarithms", "jss2_standard_form"]
 
 [[concepts.lessons]]
-title = "Turning multiplication into addition"
+title = "Why logarithm tables?"
 body = """
-Before calculators, long calculations were done with logarithm tables. The idea
-is to change hard operations into easy ones:
+Before calculators, people used logarithm tables to do long calculations. The idea is to swap hard operations for easy ones:
 
-- multiplying becomes adding logarithms,
-- dividing becomes subtracting them,
-- a power becomes multiplying the logarithm,
-- a root becomes dividing the logarithm.
+- multiplying becomes adding logs,
+- dividing becomes taking away logs,
+- a power becomes multiplying the log,
+- a root becomes dividing the log.
 
-The logarithm of a number has two parts. Write the number in standard form,
-A × 10ⁿ:
+At the end, the antilogarithm (antilog) changes the log back into an ordinary number.
+"""
+regular = """
+Logarithm tables turn multiplying into adding logs, dividing into subtracting, a power into multiplying the log and a root into dividing it. The antilogarithm changes the answer back.
+"""
 
-- the characteristic is n (the whole-number part of the log),
-- the mantissa is log A, from the tables (the decimal part).
+[[concepts.lessons]]
+title = "Characteristic and mantissa"
+body = """
+A common log has two parts.
+1. Write the number in standard form, A × 10ⁿ, with A between 1 and 10.
+2. The characteristic is n. It is the whole-number part of the log.
+3. The mantissa is log A, which you read from the tables. It is the decimal part.
 
-    log 345 = log (3.45 × 10²) = 2 + 0.5378 = 2.5378
+    345 = 3.45 × 10². The characteristic is 2.
+    From the tables, log 3.45 = 0.5378. This is the mantissa.
+    So log 345 = 2 + 0.5378 = 2.5378.
 
-At the end, the antilogarithm turns the answer back into an ordinary number: the
-characteristic tells you where the decimal point goes.
+For a number less than 1, the characteristic is negative. It is written with a bar over it:
+    0.0345 = 3.45 × 10⁻², so log 0.0345 = 2̄.5378. This means -2 + 0.5378.
 
-Numbers less than 1 have a negative characteristic, written with a bar:
-log 0.0345 = log (3.45 × 10⁻²) = 2̄.5378, meaning -2 + 0.5378.
+When you take the antilog, the characteristic tells you where the decimal point goes.
 
 In these questions, the table values you need are given.
+"""
+regular = """
+Write the number as A × 10ⁿ: the characteristic is n and the mantissa is log A from the tables. log 345 = log (3.45 × 10²) = 2.5378. Numbers less than 1 have a negative characteristic written with a bar: log 0.0345 = 2̄.5378, meaning -2 + 0.5378. The characteristic places the decimal point in the antilog.
 """
 
 [[concepts.examples]]
 title = "Multiplying with logarithms"
 body = """
+Use logarithms to find 34.5 × 2.4. (log 3.45 = 0.5378, log 2.4 = 0.3802, antilog of 0.9180 = 8.28.)
+
+1. Find log 34.5. 34.5 = 3.45 × 10¹, so the characteristic is 1 and the mantissa is 0.5378. log 34.5 = 1.5378.
+2. Find log 2.4. 2.4 = 2.4 × 10⁰, so the characteristic is 0. log 2.4 = 0.3802.
+3. Multiplying numbers means adding logs: 1.5378 + 0.3802 = 1.9180.
+4. Take the antilog. The mantissa 0.9180 gives 8.28. The characteristic 1 means × 10¹.
+5. 8.28 × 10 = 82.8.
+6. Check roughly: 35 × 2.4 = 84, which is close. ✓
+
+Answer: 82.8.
+"""
+regular = """
 Use logarithms to find 34.5 × 2.4. (log 3.45 = 0.5378, log 2.4 = 0.3802,
 antilog of 0.9180 = 8.28.)
 
@@ -1129,6 +1320,17 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "A square root"
 body = """
+Use logarithms to find √625. (log 6.25 = 0.7959; antilog of 0.3979 = 2.5.)
+
+1. 625 = 6.25 × 10², so log 625 = 2 + 0.7959 = 2.7959.
+2. A square root means divide the log by 2: 2.7959 ÷ 2 = 1.39795, which rounds to 1.3979.
+3. The characteristic is 1 and the mantissa is 0.3979.
+4. Antilog of 0.3979 is 2.5. The characteristic 1 means × 10¹: 2.5 × 10 = 25.
+5. Check: 25 × 25 = 625. ✓
+
+Answer: 25.
+"""
+regular = """
 Use logarithms to find √625. (log 6.25 = 0.7959; antilog of 0.3979 = 2.5.)
 
 1. log 625 = 2.7959.

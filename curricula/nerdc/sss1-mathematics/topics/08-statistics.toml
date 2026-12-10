@@ -14,33 +14,51 @@ description = "Use class intervals, class boundaries, class widths and class mar
 prerequisites = ["jss3_grouped_data", "jss1_data_collection"]
 
 [[concepts.lessons]]
-title = "Grouping data and drawing it"
+title = "Grouping data"
 body = """
-When there are many different values, group them into classes such as 10-19,
-20-29, 30-39. A grouped frequency table lists each class and its frequency.
+When there are many different values, we put them into groups called classes, such as 10-19, 20-29 and 30-39. A grouped frequency table lists each class and its frequency (how many values are in it).
 
-For a class written 10-19 (data recorded to the nearest whole number):
-- class boundaries: 9.5 and 19.5 (halfway to the next class),
-- class width (class size): upper boundary - lower boundary = 10,
-- class mark (mid-point): (10 + 19)/2 = 14.5.
+For the class 10-19 (data recorded to the nearest whole number):
+- Class boundaries: 9.5 and 19.5. They are halfway to the next class, so there are no gaps between classes.
+- Class width: upper boundary - lower boundary = 19.5 - 9.5 = 10.
+- Class mark (mid-point): (10 + 19) ÷ 2 = 14.5.
 
-Histogram: a bar chart for grouped data with no gaps between bars. Bars start
-and end at the class boundaries. When all class widths are equal, the height of
-each bar is its frequency. When widths differ, the height is the frequency
-density = frequency ÷ class width, so that the area of each bar shows the
-frequency.
+The modal class is the class with the highest frequency.
+"""
+regular = """
+For a class 10-19 (data to the nearest whole number), the class boundaries are 9.5 and 19.5, the class width is 10 and the class mark is 14.5. The modal class has the highest frequency.
+"""
 
-Frequency polygon: plot each frequency against its class mark and join the
-points with straight lines. It can be drawn by joining the mid-points of the
-tops of the histogram bars.
+[[concepts.lessons]]
+title = "Histograms and frequency polygons"
+body = """
+A histogram is a bar chart for grouped data with no gaps between the bars. Each bar starts and ends at the class boundaries.
 
-The modal class is the class with the highest frequency (or highest frequency
-density when widths differ).
+- If all classes are the same width, the height of each bar is its frequency.
+- If the widths are different, the height is the frequency density = frequency ÷ class width. Then the area of each bar shows the frequency. (Otherwise a wide class would look too big.)
+
+When widths differ, the modal class is the one with the highest frequency density.
+
+A frequency polygon: plot each frequency above its class mark and join the points with straight lines. You can draw it by joining the middles of the tops of the histogram bars.
+"""
+regular = """
+A histogram has no gaps; bars run between class boundaries. With equal widths the height is the frequency; with unequal widths it is the frequency density (frequency ÷ width), so area shows frequency. A frequency polygon joins the points (class mark, frequency) with straight lines.
 """
 
 [[concepts.examples]]
 title = "Boundaries and class marks"
 body = """
+Scores in a test: 1-10 (4 pupils), 11-20 (9), 21-30 (12), 31-40 (5). Find the class boundaries and width of 11-20, the class marks, the modal class and the number of pupils.
+
+1. Boundaries of 11-20: halfway to the classes next to it, so 10.5 and 20.5.
+2. Width: 20.5 - 10.5 = 10.
+3. Class marks (add the ends, divide by 2): (1 + 10) ÷ 2 = 5.5, (11 + 20) ÷ 2 = 15.5, (21 + 30) ÷ 2 = 25.5, (31 + 40) ÷ 2 = 35.5.
+4. Modal class: the biggest frequency is 12, for 21-30.
+5. Number of pupils: 4 + 9 + 12 + 5 = 30.
+
+Answer: boundaries 10.5 and 20.5, width 10; class marks 5.5, 15.5, 25.5, 35.5; modal class 21-30; 30 pupils.
+"""
+regular = """
 Scores in a test: 1-10 (4 pupils), 11-20 (9), 21-30 (12), 31-40 (5).
 
 1. Class boundaries of 11-20: 10.5 and 20.5. Width: 10.
@@ -53,6 +71,16 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Unequal class widths"
 body = """
+Ages of customers: 0-9 (20), 10-14 (15), 15-24 (30). Find the heights of the histogram bars.
+
+1. The class widths are different, so the bar heights must be frequency densities.
+2. Widths: 0-9 has boundaries -0.5 and 9.5, width 10. 10-14 has width 5. 15-24 has width 10.
+3. Frequency density = frequency ÷ width: 20 ÷ 10 = 2, 15 ÷ 5 = 3, 30 ÷ 10 = 3.
+4. Check: area = height × width gives back the frequencies: 2 × 10 = 20, 3 × 5 = 15, 3 × 10 = 30. ✓
+
+Answer: the bar heights are 2, 3 and 3.
+"""
+regular = """
 Ages of customers: 0-9 (20), 10-14 (15), 15-24 (30). Find the heights of the
 histogram bars.
 

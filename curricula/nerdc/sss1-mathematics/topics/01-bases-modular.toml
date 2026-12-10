@@ -14,33 +14,79 @@ description = "Convert numbers with a fractional part between base ten and other
 prerequisites = ["jss3_other_bases"]
 
 [[concepts.lessons]]
-title = "Places to the right of the point"
+title = "Places after the point"
 body = """
-In base ten, the places after the point are worth 1/10, 1/100, 1/1000, ... In
-base b they are worth 1/b, 1/b², 1/b³, ...
+In base ten, the places after the point are tenths, hundredths, thousandths: 1/10, 1/100, 1/1000, and so on. Each place is worth one tenth of the place on its left.
 
-So in base two: 0.1 = 1/2, 0.01 = 1/4, 0.001 = 1/8.
+Other bases work the same way. In base b, the places after the point are worth 1/b, 1/b², 1/b³, and so on.
 
-To change to base ten, multiply each digit by its place value and add, on both
-sides of the point:
+Base two: 0.1 = 1/2, 0.01 = 1/4, 0.001 = 1/8.
+Base five: 0.1 = 1/5, 0.01 = 1/25.
+
+So the place values in base two, around the point, are:
+... 4, 2, 1 . 1/2, 1/4, 1/8 ...
+"""
+regular = """
+In base b the places after the point are worth 1/b, 1/b², 1/b³, ... just as base ten has 1/10, 1/100, 1/1000. In base two: 0.1 = 1/2, 0.01 = 1/4, 0.001 = 1/8.
+"""
+
+[[concepts.lessons]]
+title = "From another base to base ten"
+body = """
+Method:
+1. Write the place value under each digit, on both sides of the point.
+2. Multiply each digit by its place value.
+3. Add everything up.
+
+    10.11 (base 2): place values 2, 1 . 1/2, 1/4
+    1 × 2 + 0 × 1 + 1 × 1/2 + 1 × 1/4 = 2 + 0 + 0.5 + 0.25 = 2.75
+"""
+regular = """
+Multiply each digit by its place value, on both sides of the point, and add:
 
     10.11 (base 2) = 2 + 0 + 1/2 + 1/4 = 2.75
+"""
 
-To change a base ten fraction to base b, multiply the fractional part by b again
-and again. Each time, the whole-number part of the answer is the next digit, and
-you carry on with the fractional part. Stop when the fractional part is 0 (or
-after enough digits). Read the digits from the top down.
+[[concepts.lessons]]
+title = "From base ten to another base"
+body = """
+Do the whole part and the fraction part separately.
+
+Whole part: divide by b again and again, as you already know. Read the remainders from the bottom up.
+
+Fraction part: multiply by b again and again.
+1. Multiply the fraction part by b.
+2. The whole number in front of the point is the next digit.
+3. Keep only the fraction part and multiply it by b again.
+4. Stop when the fraction part is 0. Read the digits from the top down.
 
     0.375 to base two:
-    0.375 × 2 = 0.75   -> digit 0
-    0.75  × 2 = 1.5    -> digit 1
-    0.5   × 2 = 1.0    -> digit 1
+    0.375 × 2 = 0.75  -> digit 0
+    0.75 × 2 = 1.5    -> digit 1, keep 0.5
+    0.5 × 2 = 1.0     -> digit 1, fraction part is 0, stop
+    So 0.375 = 0.011 (base 2).
+"""
+regular = """
+Change the whole part by repeated division as usual. For the fraction part, multiply by b again and again: each whole-number part is the next digit, and you carry on with what is after the point. Read these digits from the top down.
+
+    0.375 × 2 = 0.75 -> 0;  0.75 × 2 = 1.5 -> 1;  0.5 × 2 = 1.0 -> 1
     So 0.375 = 0.011 (base 2).
 """
 
 [[concepts.examples]]
 title = "Base five to base ten"
 body = """
+Change 23.4 (base 5) to base ten.
+
+1. Place values in base five: 5, 1 . 1/5.
+2. Whole part: 2 × 5 + 3 × 1 = 10 + 3 = 13.
+3. Fraction part: 4 × 1/5 = 4/5 = 0.8.
+4. Add: 13 + 0.8 = 13.8.
+5. Check: 13 = 2 fives and 3 ones, and 0.8 = 4 fifths. ✓
+
+Answer: 13.8.
+"""
+regular = """
 Change 23.4 (base 5) to base ten.
 
 1. Whole part: 2 × 5 + 3 = 13.
@@ -53,6 +99,19 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Base ten to base two"
 body = """
+Change 5.625 to base two.
+
+1. Whole part, 5: 5 ÷ 2 = 2 remainder 1; 2 ÷ 2 = 1 remainder 0; 1 ÷ 2 = 0 remainder 1. Read from the bottom up: 101.
+2. Fraction part, 0.625: 0.625 × 2 = 1.25, so the first digit is 1. Keep 0.25.
+3. 0.25 × 2 = 0.5, so the next digit is 0. Keep 0.5.
+4. 0.5 × 2 = 1.0, so the next digit is 1. The fraction part is now 0, so stop.
+5. Read from the top down: 0.101.
+6. Put the parts together: 101.101.
+7. Check: 101.101 (base 2) = 4 + 0 + 1 + 1/2 + 0 + 1/8 = 5 + 0.5 + 0.125 = 5.625. ✓
+
+Answer: 101.101 (base 2).
+"""
+regular = """
 Change 5.625 to base two.
 
 1. Whole part: 5 = 101 (base 2).
@@ -296,25 +355,59 @@ prerequisites = ["sss1_bases_fractions", "jss3_factorising_general_quadratics"]
 [[concepts.lessons]]
 title = "Let the base be b"
 body = """
-A common question asks: in which base is a statement true? For example, find b
-if 23 (base b) = 17 (base ten).
+Some questions ask: in which base is this statement true? We do not know the base, so we call it b.
 
-1. Write the number in base b using place values with b:
-   23 (base b) = 2b + 3.
-2. Set it equal to the base ten value and solve: 2b + 3 = 17, so b = 7.
-3. Check that every digit is less than b. Here 2 and 3 are less than 7. ✓
+Method:
+1. Write each number using place values with b. In base b the places are ..., b², b, 1.
+   So 23 (base b) means 2 × b + 3 × 1 = 2b + 3.
+2. Set it equal to the value you are given. This makes an equation in b.
+3. Solve the equation.
+4. Check that every digit is smaller than b. A base must be bigger than all its digits.
 
-With a three-digit number the equation is quadratic:
-   121 (base b) = 49  ->  b² + 2b + 1 = 49  ->  b² + 2b - 48 = 0
-   ->  (b + 8)(b - 6) = 0  ->  b = 6 (a base cannot be negative).
+    Find b if 23 (base b) = 17 (base ten).
+    2b + 3 = 17, so 2b = 14 and b = 7.
+    The digits 2 and 3 are both less than 7. ✓
+"""
+regular = """
+Write the number with place values in b, set it equal to the given value, and solve. For example, 23 (base b) = 17 gives 2b + 3 = 17, so b = 7. Check every digit is less than b.
+"""
 
-The same idea works for sums: 13 (base b) + 24 (base b) = 41 (base b) gives
-(b + 3) + (2b + 4) = 4b + 1, so b = 6.
+[[concepts.lessons]]
+title = "When the equation is quadratic"
+body = """
+A three-digit number has a b² place, so the equation is a quadratic (it has b²).
+
+    121 (base b) = 49
+    1 × b² + 2 × b + 1 = 49
+    b² + 2b - 48 = 0
+    (b + 8)(b - 6) = 0, so b = -8 or b = 6.
+
+A base cannot be negative, so b = 6.
+
+Sums work the same way. Write every number in terms of b, then solve:
+    13 (base b) + 24 (base b) = 41 (base b)
+    (b + 3) + (2b + 4) = 4b + 1
+    3b + 7 = 4b + 1, so b = 6.
+"""
+regular = """
+A three-digit number gives a quadratic: 121 (base b) = 49 means b² + 2b + 1 = 49, so (b + 8)(b - 6) = 0 and b = 6 (a base cannot be negative). Sums work the same way: 13 + 24 = 41 in base b gives (b + 3) + (2b + 4) = 4b + 1, so b = 6.
 """
 
 [[concepts.examples]]
 title = "A linear equation in b"
 body = """
+Find b if 34 (base b) = 25 (base ten).
+
+1. Use place values: 34 (base b) = 3 × b + 4 × 1 = 3b + 4.
+2. Set it equal to 25: 3b + 4 = 25.
+3. Take away 4 from both sides: 3b = 21.
+4. Divide both sides by 3: b = 7.
+5. Check the digits: 3 and 4 are both less than 7. ✓
+6. Check the value: 3 × 7 + 4 = 21 + 4 = 25. ✓
+
+Answer: b = 7.
+"""
+regular = """
 Find b if 34 (base b) = 25 (base ten).
 
 1. 3b + 4 = 25.
@@ -328,6 +421,19 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "A quadratic equation in b"
 body = """
+Find b if 132 (base b) = 42 (base ten).
+
+1. Use place values b², b, 1: 132 (base b) = 1 × b² + 3 × b + 2 = b² + 3b + 2.
+2. Set it equal to 42: b² + 3b + 2 = 42.
+3. Take away 42 from both sides: b² + 3b - 40 = 0.
+4. Factorise. Find two numbers that multiply to -40 and add to 3: 8 and -5. So (b + 8)(b - 5) = 0.
+5. So b = -8 or b = 5. A base cannot be negative, so b = 5.
+6. Check the digits: 1, 3 and 2 are all less than 5. ✓
+7. Check the value: 25 + 15 + 2 = 42. ✓
+
+Answer: b = 5.
+"""
+regular = """
 Find b if 132 (base b) = 42 (base ten).
 
 1. b² + 3b + 2 = 42, so b² + 3b - 40 = 0.
@@ -571,30 +677,69 @@ prerequisites = ["jss2_multiply_divide_directed"]
 [[concepts.lessons]]
 title = "Numbers that wrap around"
 body = """
-A clock shows how modular arithmetic works. Five hours after 10 o'clock is 3
-o'clock, not 15 o'clock: the numbers wrap around after 12.
+Think of a clock. 5 hours after 10 o'clock is 3 o'clock, not 15 o'clock. After 12, the numbers start again. They wrap around.
 
-In modulo n (written mod n), every whole number is replaced by its remainder
-after dividing by n. So the only values are 0, 1, 2, ..., n - 1.
+Modular arithmetic works like that.
+- "Modulo n" is written "mod n". The number n is called the modulus.
+- In mod n, we replace every whole number by its remainder after dividing by n.
+- So the only values are 0, 1, 2, ..., up to n - 1.
 
-    17 mod 5 = 2, because 17 = 3 × 5 + 2.
+    17 mod 5: 17 ÷ 5 = 3 remainder 2, so 17 mod 5 = 2.
 
-To add, subtract or multiply in mod n, do the calculation as usual, then take
-the remainder:
+The sign ≡ means "has the same remainder as". So 17 ≡ 2 (mod 5).
+"""
+regular = """
+In modulo n (mod n), every whole number is replaced by its remainder after dividing by n, so the only values are 0 to n - 1, just as a clock wraps around after 12. For example, 17 mod 5 = 2 because 17 = 3 × 5 + 2. We write 17 ≡ 2 (mod 5).
+"""
 
-    (4 + 6) mod 7 = 10 mod 7 = 3
-    (3 × 5) mod 4 = 15 mod 4 = 3
+[[concepts.lessons]]
+title = "Adding, subtracting and multiplying"
+body = """
+Method:
+1. Do the calculation as usual.
+2. Divide the answer by n and keep only the remainder.
 
-For a negative result, add n until it is between 0 and n - 1:
-(2 - 5) mod 6 = -3 mod 6 = 3.
+    (4 + 6) mod 7: 4 + 6 = 10, and 10 ÷ 7 = 1 remainder 3. So the answer is 3.
+    (3 × 5) mod 4: 3 × 5 = 15, and 15 ÷ 4 = 3 remainder 3. So the answer is 3.
 
-To solve an equation such as 3x ≡ 2 (mod 5), try each value 0, 1, 2, 3, 4.
-3 × 4 = 12 ≡ 2 (mod 5), so x = 4.
+If the answer is negative, add n until it is between 0 and n - 1:
+    (2 - 5) mod 6: 2 - 5 = -3. Add 6: -3 + 6 = 3. So the answer is 3.
+"""
+regular = """
+Calculate as usual, then take the remainder: (4 + 6) mod 7 = 10 mod 7 = 3 and (3 × 5) mod 4 = 15 mod 4 = 3. For a negative result, add n until it is between 0 and n - 1: (2 - 5) mod 6 = -3 mod 6 = 3.
+"""
+
+[[concepts.lessons]]
+title = "Solving equations in mod n"
+body = """
+To solve an equation such as 3x ≡ 2 (mod 5), there are only 5 possible values of x: 0, 1, 2, 3, 4. Try each one.
+
+    x = 0: 3 × 0 = 0
+    x = 1: 3 × 1 = 3
+    x = 2: 3 × 2 = 6, and 6 mod 5 = 1
+    x = 3: 3 × 3 = 9, and 9 mod 5 = 4
+    x = 4: 3 × 4 = 12, and 12 mod 5 = 2  ✓
+
+So x = 4.
+"""
+regular = """
+To solve 3x ≡ 2 (mod 5), try each value 0 to 4. 3 × 4 = 12 ≡ 2 (mod 5), so x = 4.
 """
 
 [[concepts.examples]]
 title = "Working in mod 9"
 body = """
+Find (7 × 8 + 5) mod 9.
+
+1. Work out the calculation as usual. Multiply first: 7 × 8 = 56.
+2. Then add: 56 + 5 = 61.
+3. Divide by 9: 61 ÷ 9 = 6 remainder 7, because 6 × 9 = 54 and 61 - 54 = 7.
+4. Keep the remainder: 7.
+5. Check: 7 is between 0 and 8, so it is a mod 9 value. ✓
+
+Answer: 7.
+"""
+regular = """
 Find (7 × 8 + 5) mod 9.
 
 1. 7 × 8 + 5 = 56 + 5 = 61.
@@ -607,6 +752,18 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Solving a congruence"
 body = """
+Solve 4x ≡ 3 (mod 7).
+
+1. In mod 7, x can only be 0, 1, 2, 3, 4, 5 or 6. Try each one and find 4x mod 7.
+2. x = 0: 0.  x = 1: 4.  x = 2: 8, and 8 mod 7 = 1.
+3. x = 3: 12, and 12 mod 7 = 5.  x = 4: 16, and 16 mod 7 = 2.
+4. x = 5: 20, and 20 mod 7 = 6.  x = 6: 24, and 24 mod 7 = 3. ✓
+5. Only x = 6 gives 3.
+6. Check: 4 × 6 = 24 = 3 × 7 + 3. The remainder is 3. ✓
+
+Answer: x = 6.
+"""
+regular = """
 Solve 4x ≡ 3 (mod 7).
 
 1. Try x = 0 to 6: 4 × 0 = 0, 4 × 1 = 4, 4 × 2 = 8 ≡ 1, 4 × 3 = 12 ≡ 5,
@@ -841,26 +998,50 @@ prerequisites = ["sss1_modular_arithmetic"]
 [[concepts.lessons]]
 title = "Cycles in everyday life"
 body = """
-Anything that repeats in a cycle can be handled with modular arithmetic.
+A cycle is something that repeats again and again in the same order. Modular arithmetic is the tool for cycles.
 
 - Days of the week repeat every 7 days, so use mod 7.
-- A 24-hour clock repeats every 24 hours, so use mod 24. A 12-hour clock uses
-  mod 12.
+- A 24-hour clock repeats every 24 hours, so use mod 24. A 12-hour clock uses mod 12.
 - A duty rota for 4 people repeats every 4 days, so use mod 4.
 
-Method:
-1. Number the items in the cycle from 0, starting from the known one.
-2. Add the number of steps.
-3. Take the remainder mod the length of the cycle.
-4. Count that many places from the start.
+The length of the cycle is the modulus.
+"""
+regular = """
+Anything that repeats in a cycle can be handled with modular arithmetic: days of the week use mod 7, a 24-hour clock mod 24, a 4-person rota mod 4.
+"""
 
-For example, if today is Monday, what day is it in 100 days? 100 mod 7 = 2, so
-it is 2 days after Monday: Wednesday.
+[[concepts.lessons]]
+title = "The method"
+body = """
+1. Start from the thing you know (for example, today is Monday).
+2. Work out how many steps forward you go.
+3. Divide the number of steps by the length of the cycle. Keep the remainder.
+4. Count that many places forward from the start.
+
+Why does this work? Every full cycle brings you back to where you started, so only the remainder matters.
+
+    Today is Monday. What day is it in 100 days?
+    100 ÷ 7 = 14 remainder 2. The 14 full weeks bring you back to Monday.
+    2 days after Monday is Wednesday.
+"""
+regular = """
+Add the number of steps, take the remainder mod the cycle length, then count that many places on from the start. Today is Monday: in 100 days, 100 mod 7 = 2, so it is Wednesday.
 """
 
 [[concepts.examples]]
 title = "A 24-hour clock"
 body = """
+It is 20:00. What time will it be in 50 hours?
+
+1. A day has 24 hours, so the clock works in mod 24.
+2. Add the hours: 20 + 50 = 70.
+3. Divide by 24: 70 ÷ 24 = 2 remainder 22, because 2 × 24 = 48 and 70 - 48 = 22.
+4. The 2 full days bring you back to the same time, so only the 22 matters.
+5. Check: 20:00 + 48 hours is 20:00 two days later; 2 more hours is 22:00. ✓
+
+Answer: 22:00.
+"""
+regular = """
 It is 20:00. What time will it be in 50 hours?
 
 1. 20 + 50 = 70.
@@ -873,8 +1054,18 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "A market day cycle"
 body = """
-A village market holds every 4 days. One is held on a Tuesday. On what day of
-the week is the 10th market after that one?
+A village market holds every 4 days. One is held on a Tuesday. On what day of the week is the 10th market after that one?
+
+1. The 10th market after this one is 10 × 4 = 40 days later.
+2. Days of the week repeat every 7 days, so use mod 7.
+3. 40 ÷ 7 = 5 remainder 5, because 5 × 7 = 35 and 40 - 35 = 5.
+4. The 5 full weeks bring you back to Tuesday. Then count 5 more days.
+5. Wednesday (1), Thursday (2), Friday (3), Saturday (4), Sunday (5).
+
+Answer: Sunday.
+"""
+regular = """
+A village market holds every 4 days. One is held on a Tuesday. On what day of the week is the 10th market after that one?
 
 1. 10 markets later is 10 × 4 = 40 days later.
 2. 40 mod 7 = 5.

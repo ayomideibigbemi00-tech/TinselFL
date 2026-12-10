@@ -14,28 +14,49 @@ description = "Describe the four standard loci and combine them to locate points
 prerequisites = ["jss1_parallel_perpendicular", "jss2_scale_drawing"]
 
 [[concepts.lessons]]
-title = "Paths that follow a rule"
+title = "What a locus is"
 body = """
-A locus (plural loci) is the set of all points that obey a rule. Four standard
-loci in a plane:
+A locus is the set of all points that obey a rule. The plural is loci. Think of it as the path a point can follow while keeping to the rule.
 
-1. Points a fixed distance r from a fixed point O: a circle, centre O, radius r.
-2. Points equidistant from two fixed points A and B: the perpendicular bisector
-   of AB.
-3. Points a fixed distance d from a straight line: a pair of parallel lines, one
-   on each side, d away from it.
-4. Points equidistant from two intersecting lines: the pair of lines bisecting
-   the angles between them.
+The four standard loci in a flat plane:
+1. Points a fixed distance r from a point O: a circle with centre O and radius r.
+2. Points the same distance from two points A and B: the perpendicular bisector of AB. This is the line that cuts AB in half at a right angle.
+3. Points a fixed distance d from a straight line: two parallel lines, one on each side, each d away.
+4. Points the same distance from two lines that cross: the two lines that cut the angles between them in half (the angle bisectors).
 
-To find points obeying two rules, draw both loci; the answer is where they
-meet. "Less than r from O" means the region inside the circle.
+In three dimensions, points a fixed distance from a point make a sphere.
+"""
+regular = """
+A locus is the set of points obeying a rule. Fixed distance from a point: a circle. Equidistant from two points: the perpendicular bisector. Fixed distance from a line: two parallel lines. Equidistant from two intersecting lines: the angle bisectors. In 3D, a fixed distance from a point gives a sphere.
+"""
 
-In three dimensions, points a fixed distance from a point form a sphere.
+[[concepts.lessons]]
+title = "Two rules at once"
+body = """
+To find the points that obey two rules:
+1. Draw the locus for the first rule.
+2. Draw the locus for the second rule.
+3. The answer is where they meet.
+
+"Less than r from O" means inside the circle, not on it. "At most r from O" means inside or on the circle.
+"""
+regular = """
+For two rules, draw both loci; the answer is where they meet. "Less than r from O" means the region inside the circle.
 """
 
 [[concepts.examples]]
 title = "Where to put a well"
 body = """
+A well must be the same distance from two houses, P and Q, 60 m apart, and 40 m from P. How many places are possible?
+
+1. Rule 1, same distance from P and Q: the well is on the perpendicular bisector of PQ.
+2. Rule 2, 40 m from P: the well is on a circle with centre P and radius 40 m.
+3. The bisector passes through the mid-point of PQ, which is 60 ÷ 2 = 30 m from P. That is the nearest the bisector gets to P.
+4. 30 m is less than 40 m, so the circle reaches past the bisector and cuts it in two places (one on each side of PQ).
+
+Answer: two possible places.
+"""
+regular = """
 A well must be the same distance from two houses, P and Q, 60 m apart, and
 40 m from P. How many places are possible?
 
@@ -51,6 +72,15 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "A goat on a rope"
 body = """
+A goat is tied by a 5 m rope to a post in an open field. Describe where it can graze.
+
+1. The goat can move anywhere as long as it is no more than 5 m from the post.
+2. Points exactly 5 m from the post make a circle of radius 5 m, centred at the post.
+3. Points less than 5 m away are inside that circle.
+
+Answer: the region inside and on a circle of radius 5 m, centred at the post.
+"""
+regular = """
 A goat is tied by a 5 m rope to a post in an open field. Describe where it can
 graze.
 
@@ -292,32 +322,53 @@ description = "Use and prove the angle sum of a triangle, the exterior angle the
 prerequisites = ["jss1_angles_parallel_lines", "jss1_angles_in_triangle", "jss2_polygon_angles"]
 
 [[concepts.lessons]]
-title = "From facts to proofs"
+title = "Giving reasons"
 body = """
-In SS1 we prove angle facts step by step, giving a reason for each step.
+In SS1 we prove angle facts step by step. Every step needs a reason, which is a fact you already know. Write the reason in brackets after the step.
+
+Common reasons:
+- angles on a straight line add up to 180°,
+- vertically opposite angles are equal,
+- alternate angles are equal (Z shape between parallel lines),
+- corresponding angles are equal (F shape between parallel lines),
+- base angles of an isosceles triangle are equal.
+"""
+regular = """
+Each step of a proof needs a reason: angles on a straight line, vertically opposite angles, alternate or corresponding angles, base angles of an isosceles triangle, and so on.
+"""
+
+[[concepts.lessons]]
+title = "Three theorems"
+body = """
+A theorem is a fact that has been proved.
 
 Theorem 1. The angles of a triangle add up to 180°.
-Proof idea: draw a line through one vertex parallel to the opposite side.
-Alternate angles are equal, and the three angles at that vertex lie on a
-straight line, so they add up to 180°.
+Why: draw a line through one corner, parallel to the opposite side. The two alternate angles equal the other two angles of the triangle. The three angles at that corner now sit on a straight line, so they add up to 180°.
 
-Theorem 2. An exterior angle of a triangle equals the sum of the two interior
-opposite angles.
-Reason: the exterior angle and the adjacent interior angle make 180°, and so do
-the three interior angles.
+Theorem 2. An exterior angle of a triangle equals the sum of the two interior opposite angles.
+(An exterior angle is made by extending one side.) Why: the exterior angle and the angle next to it make 180°, and so do the three angles of the triangle. Take away the shared angle from both.
 
-Theorem 3. In an isosceles triangle, the angles opposite the equal sides are
-equal (base angles). Conversely, if two angles are equal, the sides opposite
-them are equal.
-
-Writing a geometric reason: state the fact used, such as "alternate angles",
-"angles on a straight line", "base angles of isosceles triangle" or
-"exterior angle of triangle".
+Theorem 3. In an isosceles triangle, the angles opposite the equal sides are equal. These are the base angles. It also works the other way: if two angles are equal, the sides opposite them are equal.
+"""
+regular = """
+1. The angles of a triangle add up to 180° (draw a parallel line through one vertex and use alternate angles).
+2. An exterior angle equals the sum of the two interior opposite angles.
+3. Base angles of an isosceles triangle are equal, and conversely.
 """
 
 [[concepts.examples]]
 title = "Exterior angle"
 body = """
+In triangle ABC, angle A = 48° and angle B = 67°. Side BC is extended past C to D. Find angle ACD.
+
+1. Angle ACD is outside the triangle, made by extending BC. It is an exterior angle.
+2. The two interior opposite angles are A and B (the ones not next to it).
+3. Angle ACD = angle A + angle B (exterior angle of triangle) = 48° + 67° = 115°.
+4. Check: angle C = 180° - 48° - 67° = 65°, and 65° + 115° = 180° (angles on a straight line). ✓
+
+Answer: angle ACD = 115°.
+"""
+regular = """
 In triangle ABC, angle A = 48° and angle B = 67°. Side BC is extended past C to
 D. Find angle ACD.
 
@@ -328,6 +379,16 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Isosceles triangle"
 body = """
+In triangle PQR, PQ = PR and angle P = 40°. Find angle Q.
+
+1. PQ = PR, so the triangle is isosceles. The angles opposite the equal sides are Q and R, so Q = R (base angles of isosceles triangle).
+2. The angles add up to 180° (angles in a triangle): Q + R = 180° - 40° = 140°.
+3. Q and R are equal, so Q = 140° ÷ 2 = 70°.
+4. Check: 40° + 70° + 70° = 180°. ✓
+
+Answer: angle Q = 70°.
+"""
+regular = """
 In triangle PQR, PQ = PR and angle P = 40°. Find angle Q.
 
 1. Angles Q and R are equal (base angles of isosceles triangle).
@@ -565,28 +626,45 @@ prerequisites = ["sss1_triangle_theorems"]
 [[concepts.lessons]]
 title = "Same shape and same size"
 body = """
-Two triangles are congruent if they are identical in shape and size: one would
-fit exactly on top of the other (possibly after turning it over). Corresponding
-sides and angles are equal.
+Two triangles are congruent if they are exactly the same shape and the same size. One would fit exactly on top of the other, even if you have to turn it over. All matching sides and matching angles are equal.
 
+The symbol ≡ means "is congruent to".
+
+Name them in matching order. If triangle ABC ≡ triangle PQR, then A matches P, B matches Q and C matches R. So AB = PQ, angle B = angle Q, and so on.
+"""
+regular = """
+Congruent triangles (≡) are identical in shape and size; corresponding sides and angles are equal. Name them in matching order: if ABC ≡ PQR then AB = PQ, angle B = angle Q, and so on.
+"""
+
+[[concepts.lessons]]
+title = "The four tests"
+body = """
 You do not need to check all six measurements. Any one of these is enough:
+- SSS: all three sides are equal.
+- SAS: two sides and the angle between them (the included angle) are equal.
+- ASA (or AAS): two angles and a matching side are equal.
+- RHS: both have a right angle, equal hypotenuses, and one other equal side.
 
-- SSS: all three sides equal.
-- SAS: two sides and the angle between them (the included angle) equal.
-- ASA (or AAS): two angles and a corresponding side equal.
-- RHS: both right-angled, with equal hypotenuses and one other equal side.
-
-AAA is not enough: it gives similar triangles, which can differ in size.
-SSA (two sides and an angle that is not between them) is not enough either.
-
-Name congruent triangles in matching order: if triangle ABC ≡ triangle PQR,
-then A matches P, B matches Q and C matches R, so AB = PQ, angle B = angle Q,
-and so on.
+These do NOT prove congruence:
+- AAA: equal angles only make the triangles similar. One could be a bigger copy.
+- SSA: two sides and an angle that is not between them.
+"""
+regular = """
+Any one of SSS, SAS (included angle), ASA/AAS or RHS proves congruence. AAA gives only similar triangles, and SSA is not enough.
 """
 
 [[concepts.examples]]
 title = "Choosing the condition"
 body = """
+In triangles ABC and DEF, AB = DE = 5 cm, angle B = angle E = 60°, and BC = EF = 7 cm. Are they congruent?
+
+1. List what is equal: side AB = DE, side BC = EF, and angle B = angle E.
+2. Angle B is between sides AB and BC. So it is the included angle.
+3. Two sides and the included angle are equal. That is the SAS test.
+
+Answer: yes, they are congruent (SAS).
+"""
+regular = """
 In triangles ABC and DEF, AB = DE = 5 cm, angle B = angle E = 60°, and
 BC = EF = 7 cm. Are they congruent?
 
@@ -597,6 +675,16 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Using congruence"
 body = """
+A kite ABCD has AB = AD and CB = CD. Show that angle ABC = angle ADC.
+
+1. Draw the diagonal AC. It splits the kite into triangles ABC and ADC.
+2. AB = AD (given).
+3. CB = CD (given).
+4. AC = AC (it is in both triangles: common side).
+5. All three sides match, so triangle ABC ≡ triangle ADC (SSS).
+6. In congruent triangles, matching angles are equal. B matches D, so angle ABC = angle ADC.
+"""
+regular = """
 A kite ABCD has AB = AD and CB = CD. Show that angle ABC = angle ADC.
 
 1. In triangles ABC and ADC: AB = AD (given), CB = CD (given), and AC is common.
@@ -838,30 +926,45 @@ description = "Use the properties of parallelograms, the mid-point theorem and t
 prerequisites = ["sss1_congruent_triangles", "jss2_quadrilateral_properties", "jss3_similar_shapes"]
 
 [[concepts.lessons]]
-title = "What parallel lines do to lengths"
+title = "Parallelogram theorems"
 body = """
-Parallelogram theorems (each can be proved with congruent triangles, using a
-diagonal):
+A parallelogram is a four-sided shape with both pairs of opposite sides parallel. Drawing a diagonal splits it into two congruent triangles, which proves these facts:
 - opposite sides are equal,
 - opposite angles are equal,
-- the diagonals bisect each other (cut each other in half).
-If a quadrilateral has one pair of opposite sides both equal and parallel, it
-is a parallelogram.
+- the diagonals bisect each other (cut each other exactly in half).
 
-Mid-point theorem. The line joining the mid-points of two sides of a triangle
-is parallel to the third side and half its length.
+To show a four-sided shape is a parallelogram, it is enough that one pair of opposite sides is both equal and parallel.
+"""
+regular = """
+In a parallelogram, opposite sides are equal, opposite angles are equal, and the diagonals bisect each other (proved with congruent triangles using a diagonal). A quadrilateral with one pair of opposite sides equal and parallel is a parallelogram.
+"""
 
-Intercept theorem. If three or more parallel lines cut off equal lengths on one
-transversal, they cut off equal lengths on every transversal.
+[[concepts.lessons]]
+title = "Mid-points and parallel lines"
+body = """
+Mid-point theorem. Join the mid-points of two sides of a triangle. That line is parallel to the third side and exactly half as long.
 
-A related fact: a line drawn parallel to one side of a triangle divides the
-other two sides in the same ratio. If DE is parallel to BC, with D on AB and E
-on AC, then AD/DB = AE/EC.
+Intercept theorem. Parallel lines crossing two other lines: if they cut off equal lengths on one line, they cut off equal lengths on every line.
+
+Same ratio. A line parallel to one side of a triangle cuts the other two sides in the same ratio. If DE is parallel to BC, with D on AB and E on AC, then
+    AD/DB = AE/EC.
+"""
+regular = """
+Mid-point theorem: the line joining the mid-points of two sides is parallel to the third side and half its length. Intercept theorem: parallel lines that cut equal lengths on one transversal cut equal lengths on every transversal. A line DE parallel to BC gives AD/DB = AE/EC.
 """
 
 [[concepts.examples]]
 title = "Mid-point theorem"
 body = """
+In triangle ABC, M and N are the mid-points of AB and AC, and BC = 14 cm. Find MN.
+
+1. MN joins the mid-points of two sides, AB and AC.
+2. By the mid-point theorem, MN is parallel to the third side, BC, and half its length.
+3. MN = 14 ÷ 2 = 7 cm.
+
+Answer: MN = 7 cm.
+"""
+regular = """
 In triangle ABC, M and N are the mid-points of AB and AC, and BC = 14 cm. Find
 MN.
 
@@ -872,6 +975,17 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Dividing sides in the same ratio"
 body = """
+In triangle PQR, ST is parallel to QR, with S on PQ and T on PR. PS = 4 cm, SQ = 6 cm and PT = 5 cm. Find TR.
+
+1. ST is parallel to QR, so it cuts PQ and PR in the same ratio: PS/SQ = PT/TR.
+2. Put in the numbers: 4/6 = 5/TR.
+3. Cross-multiply: 4 × TR = 5 × 6 = 30.
+4. Divide by 4: TR = 30 ÷ 4 = 7.5 cm.
+5. Check: 4/6 = 2/3, and 5/7.5 = 2/3. ✓
+
+Answer: TR = 7.5 cm.
+"""
+regular = """
 In triangle PQR, ST is parallel to QR, with S on PQ and T on PR. PS = 4 cm,
 SQ = 6 cm and PT = 5 cm. Find TR.
 
