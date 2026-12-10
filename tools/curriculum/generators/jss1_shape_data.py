@@ -803,6 +803,14 @@ def _angle_kind(angle: int) -> str:
     return "Reflex"
 
 
+def _angle_band(angle: int) -> str:
+    if angle < 90:
+        return "less than 90°"
+    if angle < 180:
+        return "between 90° and 180°"
+    return "between 180° and 360°"
+
+
 def angle_types(rng: random.Random, level: float) -> Problem:
     if level < 0.45:
         angle = rng.choice(
@@ -814,10 +822,14 @@ def angle_types(rng: random.Random, level: float) -> Problem:
             kind,
             [
                 (
-                    "Acute is less than 90°, obtuse is between 90° and 180°, reflex is "
-                    "between 180° and 360°."
+                    "Compare the angle with a right angle (90°, a square corner) "
+                    "and a straight line (180°)."
                 ),
-                f"{angle}° is {kind.lower()}.",
+                (
+                    "Less than 90° is acute (sharp). Between 90° and 180° is "
+                    "obtuse (blunt). Between 180° and 360° is reflex."
+                ),
+                f"{angle}° is {_angle_band(angle)}, so it is {kind.lower()}.",
             ],
             distractors=[
                 k for k in ["Acute", "Obtuse", "Reflex", "Straight"] if k != kind
@@ -831,7 +843,21 @@ def angle_types(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"How many degrees are there in {frac(f)} of a full turn?",
             int(360 * f),
-            ["A full turn is 360°.", f"{frac(f)} × 360 = {int(360 * f)}°."],
+            [
+                "A full turn (all the way round) is 360°.",
+                (
+                    f"{frac(f)} of 360 means: divide 360 into {f.denominator} "
+                    f"equal parts, then take {f.numerator}. 360 ÷ {f.denominator}"
+                    f" = {360 // f.denominator}"
+                    + (
+                        f", and {360 // f.denominator} × {f.numerator} = "
+                        f"{int(360 * f)}."
+                        if f.numerator > 1
+                        else "."
+                    )
+                ),
+                f"So {frac(f)} of a full turn is {int(360 * f)}°.",
+            ],
             shown=f"{int(360 * f)}°",
             title="Turns and degrees",
         )
@@ -841,17 +867,40 @@ def angle_types(rng: random.Random, level: float) -> Problem:
     angle = abs(30 * hour - Fraction(11, 2) * minute)
     angle = min(angle, 360 - angle)
     time = f"{hour} o'clock" if minute == 0 else f"half past {hour}"
-    steps = ["The hour hand moves 30° for each hour (360 ÷ 12)."]
+    steps = [
+        (
+            "A clock face is a full turn, 360°, split into 12 equal hour spaces. "
+            "So each hour space is 360 ÷ 12 = 30°."
+        )
+    ]
 
     if minute:
         steps.append(
-            "At half past, the minute hand points at 6 (180°) and the hour hand "
-            f"is halfway between {hour} and {hour % 12 + 1}: {30 * hour + 15}°."
+            "At half past, the minute hand points at 6. That is 6 × 30 = 180° from 12."
+        )
+        steps.append(
+            f"The hour hand has gone half way from {hour} to {hour % 12 + 1}. "
+            f"That is {hour} × 30 + 15 = {30 * hour + 15}° from 12."
+        )
+        steps.append(
+            f"The gap between the hands is the difference: {dstr(angle)}°. "
+            "(If the gap is more than 180°, go the shorter way round: 360° "
+            "minus the gap.)"
         )
     else:
-        steps.append(f"At {hour} o'clock the hands are {hour} hour spaces apart.")
+        steps.append(
+            f"At {hour} o'clock the minute hand points at 12 and the hour hand "
+            f"points at {hour}. They are {hour} hour spaces apart: {hour} × 30 = "
+            f"{30 * hour}°."
+        )
 
-    steps.append(f"The smaller angle between them is {dstr(angle)}°.")
+        if 30 * hour > 180:
+            steps.append(
+                f"{30 * hour}° is more than half way round, so go the other way: "
+                f"360 - {30 * hour} = {dstr(angle)}°."
+            )
+
+    steps.append(f"So the smaller angle between the hands is {dstr(angle)}°.")
     return Problem(
         f"What is the smaller angle between the hands of a clock at {time}, in "
         "degrees?",
@@ -872,8 +921,13 @@ def angle_facts(rng: random.Random, level: float) -> Problem:
             f"Two angles on a straight line are {a}° and x°. What is x?",
             180 - a,
             [
-                "Angles on a straight line add up to 180°.",
-                f"x = 180 - {a} = {180 - a}.",
+                (
+                    "A straight line is a half turn, which is 180°. So angles "
+                    "that sit together on a straight line add up to 180°."
+                ),
+                f"So {a} + x = 180.",
+                f"Take {a} from both sides: x = 180 - {a} = {180 - a}.",
+                f"Check: {a} + {180 - a} = 180. ✓",
             ],
             title="Angles on a straight line",
         )
@@ -885,8 +939,14 @@ def angle_facts(rng: random.Random, level: float) -> Problem:
             "next to it (not opposite it), in degrees?",
             180 - a,
             [
-                "Neighbouring angles where two lines cross lie on a straight line.",
-                f"180 - {a} = {180 - a}°.",
+                (
+                    "Where two lines cross, an angle and the angle next to it "
+                    "sit together on one straight line."
+                ),
+                (
+                    "Angles on a straight line add up to 180°. So the angle next "
+                    f"to it is 180 - {a} = {180 - a}°."
+                ),
             ],
             shown=f"{180 - a}°",
             title="Where two lines cross",
@@ -904,11 +964,15 @@ def angle_facts(rng: random.Random, level: float) -> Problem:
             f"Four angles meet at a point: {shown} and y°. What is y?",
             rest,
             [
-                "Angles at a point add up to 360°.",
                 (
-                    f"y = 360 - ({' + '.join(map(str, angles))}) = 360 - {sum(angles)} "
-                    f"= {rest}."
+                    "Angles all the way round a point make a full turn, so they "
+                    "add up to 360°."
                 ),
+                (
+                    "Add the angles you know: "
+                    f"{' + '.join(map(str, angles))} = {sum(angles)}."
+                ),
+                f"The missing angle is what is left: y = 360 - {sum(angles)} = {rest}.",
             ],
             title="Angles at a point",
         )
@@ -926,8 +990,16 @@ def angle_facts(rng: random.Random, level: float) -> Problem:
             f"Angles of ({a}x + {b})° and {other}° lie on a straight line. What is x?",
             x,
             [
-                f"({a}x + {b}) + {other} = 180.",
-                f"{a}x = 180 - {other} - {b} = {a * x}, so x = {x}.",
+                f"Angles on a straight line add up to 180°: ({a}x + {b}) + {other} = 180.",
+                (
+                    f"Collect the plain numbers: {a}x + {b + other} = 180. Take "
+                    f"{b + other} from both sides: {a}x = {a * x}."
+                ),
+                f"Divide both sides by {a}: x = {x}.",
+                (
+                    f"Check: {a} × {x} + {b} = {a * x + b}, and {a * x + b} + "
+                    f"{other} = 180. ✓"
+                ),
             ],
             title="Angles with a letter",
         )
@@ -945,11 +1017,21 @@ def angle_facts(rng: random.Random, level: float) -> Problem:
         f"and ({linear([(d, 'x'), (c, '')])})°. What is x?",
         x,
         [
-            "Vertically opposite angles are equal.",
             (
-                f"{a}x + {b} = {linear([(d, 'x'), (c, '')])}, so "
-                f"{linear([(a - d, 'x')])} = {c - b} and x = {x}."
+                "When two straight lines cross, the angles opposite each other "
+                "(vertically opposite angles) are equal."
             ),
+            f"So the two expressions are equal: {a}x + {b} = {linear([(d, 'x'), (c, '')])}.",
+            (
+                f"Take {linear([(d, 'x')])} from both sides: "
+                f"{linear([(a - d, 'x'), (b, '')])} = {c}. Take {b} from both "
+                f"sides: {linear([(a - d, 'x')])} = {c - b}."
+            ),
+            (
+                f"x = {x}"
+                + (f", because {c - b} ÷ {a - d} = {x}." if a - d != 1 else ".")
+            ),
+            f"Check: {a} × {x} + {b} = {a * x + b} and {d} × {x} + {c} = {d * x + c}. ✓",
         ],
         title="Vertically opposite angles",
     )
@@ -974,7 +1056,12 @@ def parallel_perpendicular(rng: random.Random, level: float) -> Problem:
             f"In {shape} {names}, which side is parallel to {side}?",
             opposite,
             [
-                f"The corners go round in order {', '.join(names)}.",
+                (
+                    f"The letters name the corners in order going round: "
+                    f"{', '.join(names)}. So the sides are {names[0]}{names[1]}, "
+                    f"{names[1]}{names[2]}, {names[2]}{names[3]} and "
+                    f"{names[3]}{names[0]}."
+                ),
                 (
                     f"In a {shape}, opposite sides are parallel. The side opposite "
                     f"{side} is {opposite}."
@@ -991,8 +1078,15 @@ def parallel_perpendicular(rng: random.Random, level: float) -> Problem:
             f"AOC = {a}°. What is angle COB, in degrees?",
             90 - a,
             [
-                "Perpendicular lines meet at 90°.",
-                f"Angle COB = 90 - {a} = {90 - a}°.",
+                (
+                    "Perpendicular lines meet at a right angle, 90°. So the "
+                    "whole angle AOB is 90°."
+                ),
+                (
+                    "OC splits that right angle into two parts: AOC and COB. "
+                    "The two parts add up to 90°."
+                ),
+                f"So angle COB = 90 - {a} = {90 - a}°.",
             ],
             shown=f"{90 - a}°",
             title="Perpendicular lines",
@@ -1035,7 +1129,17 @@ def parallel_perpendicular(rng: random.Random, level: float) -> Problem:
     ]
     prompt, truth, reason = rng.choice(facts)
     return Problem(
-        prompt, None, [reason], truth=truth, title="Parallel and perpendicular"
+        prompt,
+        None,
+        [
+            (
+                "Parallel lines never meet and stay the same distance apart. "
+                "Perpendicular lines meet at a right angle (90°)."
+            ),
+            reason,
+        ],
+        truth=truth,
+        title="Parallel and perpendicular",
     )
 
 
@@ -1050,7 +1154,24 @@ def angles_parallel_lines(rng: random.Random, level: float) -> Problem:
             f"A transversal crosses two parallel lines. One of a pair of {pair} "
             f"angles is {a}°. What is the other, in degrees?",
             a,
-            [f"{pair.capitalize()} angles between parallel lines are equal."],
+            [
+                (
+                    "A transversal is a line that crosses the parallel lines. "
+                    "Because the lines are parallel, it crosses each one at the "
+                    "same slant."
+                ),
+                (
+                    f"{pair.capitalize()} angles "
+                    + (
+                        "are in the same position at each crossing (an F shape)."
+                        if pair == "corresponding"
+                        else "are between the parallel lines, on opposite sides "
+                        "of the transversal (a Z shape)."
+                    )
+                    + " They are equal."
+                ),
+                f"So the other angle is also {a}°.",
+            ],
             shown=f"{a}°",
             title="Corresponding and alternate angles",
         )
@@ -1062,8 +1183,12 @@ def angles_parallel_lines(rng: random.Random, level: float) -> Problem:
             "other co-interior angle, in degrees?",
             180 - a,
             [
-                "Co-interior (allied) angles add up to 180°.",
-                f"180 - {a} = {180 - a}°.",
+                (
+                    "Co-interior angles are between the parallel lines, on the "
+                    "same side of the transversal (a C or U shape). They add up "
+                    "to 180°."
+                ),
+                f"So the other angle is 180 - {a} = {180 - a}°.",
             ],
             shown=f"{180 - a}°",
             title="Co-interior angles",
@@ -1077,8 +1202,15 @@ def angles_parallel_lines(rng: random.Random, level: float) -> Problem:
             "corresponding angle at the bottom line, in degrees?",
             a,
             [
-                f"The corresponding angle at the bottom line is {a}°.",
-                f"Its vertically opposite angle is also {a}°.",
+                (
+                    "Corresponding angles are in the same position at each "
+                    "crossing, and they are equal. So the corresponding angle at "
+                    f"the bottom line is {a}°."
+                ),
+                (
+                    "Vertically opposite angles (across the crossing point) are "
+                    f"also equal. So that angle is {a}° too."
+                ),
             ],
             shown=f"{a}°",
             title="Two steps",
@@ -1100,8 +1232,15 @@ def angles_parallel_lines(rng: random.Random, level: float) -> Problem:
             f"and {angle}°. What is y?",
             y,
             [
-                f"{pair.capitalize()} angles are equal: {inside} = {angle}.",
-                f"{k}y = {angle - b}, so y = {y}.",
+                (
+                    f"{pair.capitalize()} angles between parallel lines are "
+                    f"equal. So {inside} = {angle}."
+                ),
+                (
+                    (f"Take {b} from both sides: {k}y = {angle - b}. " if b else "")
+                    + f"Divide both sides by {k}: y = {y}."
+                ),
+                f"Check: {k} × {y}{f' + {b}' if b else ''} = {angle}. ✓",
             ],
             title="Angles with a letter",
         )
@@ -1120,8 +1259,12 @@ def angles_parallel_lines(rng: random.Random, level: float) -> Problem:
         f"{other}°. What is y?",
         y,
         [
-            f"Co-interior angles add up to 180°: {k}y + {b} + {other} = 180.",
-            f"{k}y = 180 - {b} - {other} = {k * y}, so y = {y}.",
+            (f"Co-interior angles add up to 180°. So {k}y + {b} + {other} = 180."),
+            (
+                f"Collect the plain numbers: {k}y + {b + other} = 180. Take "
+                f"{b + other} from both sides: {k}y = {k * y}."
+            ),
+            f"Divide both sides by {k}: y = {y}.",
         ],
         title="Angles with a letter",
     )
@@ -1138,8 +1281,10 @@ def angles_in_triangle(rng: random.Random, level: float) -> Problem:
             "in degrees?",
             180 - a - b,
             [
-                "The angles of a triangle add up to 180°.",
-                f"180 - {a} - {b} = {180 - a - b}°.",
+                "The three angles inside any triangle always add up to 180°.",
+                f"Add the two angles you know: {a} + {b} = {a + b}°.",
+                f"The third angle is what is left: 180 - {a + b} = {180 - a - b}°.",
+                f"Check: {a} + {b} + {180 - a - b} = 180. ✓",
             ],
             shown=f"{180 - a - b}°",
             title="The third angle",
@@ -1152,8 +1297,15 @@ def angles_in_triangle(rng: random.Random, level: float) -> Problem:
             "the third angle, in degrees?",
             180 - 2 * base,
             [
-                "The two base angles are equal.",
-                f"180 - 2 × {base} = {180 - 2 * base}°.",
+                (
+                    "An isosceles triangle has two equal sides, and the two "
+                    f"base angles are equal. So both base angles are {base}°."
+                ),
+                f"Together they make 2 × {base} = {2 * base}°.",
+                (
+                    "The three angles add up to 180°, so the third angle is "
+                    f"180 - {2 * base} = {180 - 2 * base}°."
+                ),
             ],
             shown=f"{180 - 2 * base}°",
             title="An isosceles triangle",
@@ -1167,8 +1319,15 @@ def angles_in_triangle(rng: random.Random, level: float) -> Problem:
             f"{top}°. What is each base angle, in degrees?",
             base,
             [
-                f"The two base angles share 180 - {top} = {180 - top}°.",
-                f"Each is {180 - top} ÷ 2 = {base}°.",
+                "The three angles of a triangle add up to 180°.",
+                (
+                    f"Take away the top angle: 180 - {top} = {180 - top}°. That "
+                    "is what the two base angles share."
+                ),
+                (
+                    "In an isosceles triangle the two base angles are equal, so "
+                    f"share equally: {180 - top} ÷ 2 = {base}°."
+                ),
             ],
             shown=f"{base}°",
             title="An isosceles triangle",
@@ -1181,8 +1340,19 @@ def angles_in_triangle(rng: random.Random, level: float) -> Problem:
             "exterior angle at the third corner, in degrees?",
             a + b,
             [
-                "An exterior angle equals the sum of the two interior opposite angles.",
-                f"{a} + {b} = {a + b}°.",
+                (
+                    "An exterior angle is outside the triangle. You make it by "
+                    "extending one side past a corner."
+                ),
+                (
+                    f"The third interior angle is 180 - {a} - {b} = "
+                    f"{180 - a - b}°. The exterior angle sits next to it on a "
+                    f"straight line, so it is 180 - {180 - a - b} = {a + b}°."
+                ),
+                (
+                    "Shortcut: the exterior angle always equals the two "
+                    f"opposite interior angles added: {a} + {b} = {a + b}°."
+                ),
             ],
             shown=f"{a + b}°",
             title="Exterior angle",
@@ -1204,8 +1374,13 @@ def angles_in_triangle(rng: random.Random, level: float) -> Problem:
             f"The angles of a triangle are {names}. What is x?",
             int(unit),
             [
-                f"{' + '.join(str(p) + 'x' if p > 1 else 'x' for p in parts)} = 180.",
-                f"{total}x = 180, so x = {unit}.",
+                (
+                    "The three angles add up to 180°: "
+                    f"{' + '.join(str(p) + 'x' if p > 1 else 'x' for p in parts)}"
+                    " = 180."
+                ),
+                f"Collect like terms: {total}x = 180.",
+                f"Divide both sides by {total}: x = 180 ÷ {total} = {unit}.",
             ],
             title="Angles with a letter",
         )
@@ -1223,8 +1398,16 @@ def angles_in_triangle(rng: random.Random, level: float) -> Problem:
         f"The angles of a triangle are {a}°, (2x + 10)° and {b}°. What is x?",
         x,
         [
-            f"{a} + 2x + 10 + {b} = 180.",
-            f"2x = 180 - {a + 10 + b} = {2 * x}, so x = {x}.",
+            f"The three angles add up to 180°: {a} + (2x + 10) + {b} = 180.",
+            (
+                f"Collect the plain numbers: {a} + 10 + {b} = {a + 10 + b}. So "
+                f"2x + {a + 10 + b} = 180."
+            ),
+            (f"Take {a + 10 + b} from both sides: 2x = {2 * x}. Divide by 2: x = {x}."),
+            (
+                f"Check: 2 × {x} + 10 = {2 * x + 10}, and {a} + {2 * x + 10} + "
+                f"{b} = 180. ✓"
+            ),
         ],
         title="Angles with a letter",
     )

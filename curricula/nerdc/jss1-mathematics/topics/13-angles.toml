@@ -62,8 +62,9 @@ title = "Kinds of angle"
 body = """
 What kind of angle measures 169°?
 
-1. Acute is less than 90°, obtuse is between 90° and 180°, reflex is between 180° and 360°.
-2. 169° is obtuse.
+1. Compare the angle with a right angle (90°, a square corner) and a straight line (180°).
+2. Less than 90° is acute (sharp). Between 90° and 180° is obtuse (blunt). Between 180° and 360° is reflex.
+3. 169° is between 90° and 180°, so it is obtuse.
 
 Answer: Obtuse
 """
@@ -75,8 +76,9 @@ title = "Kinds of angle"
 body = """
 What kind of angle measures 109°?
 
-1. Acute is less than 90°, obtuse is between 90° and 180°, reflex is between 180° and 360°.
-2. 109° is obtuse.
+1. Compare the angle with a right angle (90°, a square corner) and a straight line (180°).
+2. Less than 90° is acute (sharp). Between 90° and 180° is obtuse (blunt). Between 180° and 360° is reflex.
+3. 109° is between 90° and 180°, so it is obtuse.
 
 Answer: Obtuse
 """
@@ -88,8 +90,9 @@ title = "Kinds of angle"
 body = """
 What kind of angle measures 51°?
 
-1. Acute is less than 90°, obtuse is between 90° and 180°, reflex is between 180° and 360°.
-2. 51° is acute.
+1. Compare the angle with a right angle (90°, a square corner) and a straight line (180°).
+2. Less than 90° is acute (sharp). Between 90° and 180° is obtuse (blunt). Between 180° and 360° is reflex.
+3. 51° is less than 90°, so it is acute.
 
 Answer: Acute
 """
@@ -101,8 +104,9 @@ title = "Kinds of angle"
 body = """
 What kind of angle measures 159°?
 
-1. Acute is less than 90°, obtuse is between 90° and 180°, reflex is between 180° and 360°.
-2. 159° is obtuse.
+1. Compare the angle with a right angle (90°, a square corner) and a straight line (180°).
+2. Less than 90° is acute (sharp). Between 90° and 180° is obtuse (blunt). Between 180° and 360° is reflex.
+3. 159° is between 90° and 180°, so it is obtuse.
 
 Answer: Obtuse
 """
@@ -114,8 +118,9 @@ title = "Turns and degrees"
 body = """
 How many degrees are there in 1/6 of a full turn?
 
-1. A full turn is 360°.
-2. 1/6 × 360 = 60°.
+1. A full turn (all the way round) is 360°.
+2. 1/6 of 360 means: divide 360 into 6 equal parts, then take 1. 360 ÷ 6 = 60.
+3. So 1/6 of a full turn is 60°.
 
 Answer: 60°
 """
@@ -127,9 +132,9 @@ title = "Angles on a clock"
 body = """
 What is the smaller angle between the hands of a clock at 6 o'clock, in degrees?
 
-1. The hour hand moves 30° for each hour (360 ÷ 12).
-2. At 6 o'clock the hands are 6 hour spaces apart.
-3. The smaller angle between them is 180°.
+1. A clock face is a full turn, 360°, split into 12 equal hour spaces. So each hour space is 360 ÷ 12 = 30°.
+2. At 6 o'clock the minute hand points at 12 and the hour hand points at 6. They are 6 hour spaces apart: 6 × 30 = 180°.
+3. So the smaller angle between the hands is 180°.
 
 Answer: 180°
 """
@@ -141,9 +146,11 @@ title = "Angles on a clock"
 body = """
 What is the smaller angle between the hands of a clock at half past 9, in degrees?
 
-1. The hour hand moves 30° for each hour (360 ÷ 12).
-2. At half past, the minute hand points at 6 (180°) and the hour hand is halfway between 9 and 10: 285°.
-3. The smaller angle between them is 105°.
+1. A clock face is a full turn, 360°, split into 12 equal hour spaces. So each hour space is 360 ÷ 12 = 30°.
+2. At half past, the minute hand points at 6. That is 6 × 30 = 180° from 12.
+3. The hour hand has gone half way from 9 to 10. That is 9 × 30 + 15 = 285° from 12.
+4. The gap between the hands is the difference: 105°. (If the gap is more than 180°, go the shorter way round: 360° minus the gap.)
+5. So the smaller angle between the hands is 105°.
 
 Answer: 105°
 """
@@ -155,9 +162,11 @@ title = "Angles on a clock"
 body = """
 What is the smaller angle between the hands of a clock at half past 3, in degrees?
 
-1. The hour hand moves 30° for each hour (360 ÷ 12).
-2. At half past, the minute hand points at 6 (180°) and the hour hand is halfway between 3 and 4: 105°.
-3. The smaller angle between them is 75°.
+1. A clock face is a full turn, 360°, split into 12 equal hour spaces. So each hour space is 360 ÷ 12 = 30°.
+2. At half past, the minute hand points at 6. That is 6 × 30 = 180° from 12.
+3. The hour hand has gone half way from 3 to 4. That is 3 × 30 + 15 = 105° from 12.
+4. The gap between the hands is the difference: 75°. (If the gap is more than 180°, go the shorter way round: 360° minus the gap.)
+5. So the smaller angle between the hands is 75°.
 
 Answer: 75°
 """
@@ -335,8 +344,10 @@ title = "Angles on a straight line"
 body = """
 Two angles on a straight line are 116° and x°. What is x?
 
-1. Angles on a straight line add up to 180°.
-2. x = 180 - 116 = 64.
+1. A straight line is a half turn, which is 180°. So angles that sit together on a straight line add up to 180°.
+2. So 116 + x = 180.
+3. Take 116 from both sides: x = 180 - 116 = 64.
+4. Check: 116 + 64 = 180. ✓
 
 Answer: 64
 """
@@ -348,8 +359,10 @@ title = "Angles on a straight line"
 body = """
 Two angles on a straight line are 39° and x°. What is x?
 
-1. Angles on a straight line add up to 180°.
-2. x = 180 - 39 = 141.
+1. A straight line is a half turn, which is 180°. So angles that sit together on a straight line add up to 180°.
+2. So 39 + x = 180.
+3. Take 39 from both sides: x = 180 - 39 = 141.
+4. Check: 39 + 141 = 180. ✓
 
 Answer: 141
 """
@@ -361,8 +374,8 @@ title = "Where two lines cross"
 body = """
 Two straight lines cross. One angle is 101°. What is the angle next to it (not opposite it), in degrees?
 
-1. Neighbouring angles where two lines cross lie on a straight line.
-2. 180 - 101 = 79°.
+1. Where two lines cross, an angle and the angle next to it sit together on one straight line.
+2. Angles on a straight line add up to 180°. So the angle next to it is 180 - 101 = 79°.
 
 Answer: 79°
 """
@@ -374,8 +387,9 @@ title = "Angles at a point"
 body = """
 Four angles meet at a point: 60°, 84°, 62° and y°. What is y?
 
-1. Angles at a point add up to 360°.
-2. y = 360 - (60 + 84 + 62) = 360 - 206 = 154.
+1. Angles all the way round a point make a full turn, so they add up to 360°.
+2. Add the angles you know: 60 + 84 + 62 = 206.
+3. The missing angle is what is left: y = 360 - 206 = 154.
 
 Answer: 154
 """
@@ -387,8 +401,9 @@ title = "Angles at a point"
 body = """
 Four angles meet at a point: 92°, 96°, 49° and y°. What is y?
 
-1. Angles at a point add up to 360°.
-2. y = 360 - (92 + 96 + 49) = 360 - 237 = 123.
+1. Angles all the way round a point make a full turn, so they add up to 360°.
+2. Add the angles you know: 92 + 96 + 49 = 237.
+3. The missing angle is what is left: y = 360 - 237 = 123.
 
 Answer: 123
 """
@@ -400,8 +415,10 @@ title = "Angles with a letter"
 body = """
 Angles of (4x + 24)° and 60° lie on a straight line. What is x?
 
-1. (4x + 24) + 60 = 180.
-2. 4x = 180 - 60 - 24 = 96, so x = 24.
+1. Angles on a straight line add up to 180°: (4x + 24) + 60 = 180.
+2. Collect the plain numbers: 4x + 84 = 180. Take 84 from both sides: 4x = 96.
+3. Divide both sides by 4: x = 24.
+4. Check: 4 × 24 + 24 = 120, and 120 + 60 = 180. ✓
 
 Answer: 24
 """
@@ -413,8 +430,11 @@ title = "Vertically opposite angles"
 body = """
 Two straight lines cross. Vertically opposite angles are (3x + 26)° and (x + 96)°. What is x?
 
-1. Vertically opposite angles are equal.
-2. 3x + 26 = x + 96, so 2x = 70 and x = 35.
+1. When two straight lines cross, the angles opposite each other (vertically opposite angles) are equal.
+2. So the two expressions are equal: 3x + 26 = x + 96.
+3. Take x from both sides: 2x + 26 = 96. Take 26 from both sides: 2x = 70.
+4. x = 35, because 70 ÷ 2 = 35.
+5. Check: 3 × 35 + 26 = 131 and 1 × 35 + 96 = 131. ✓
 
 Answer: 35
 """
@@ -426,8 +446,11 @@ title = "Vertically opposite angles"
 body = """
 Two straight lines cross. Vertically opposite angles are (2x + 1)° and (x + 40)°. What is x?
 
-1. Vertically opposite angles are equal.
-2. 2x + 1 = x + 40, so x = 39 and x = 39.
+1. When two straight lines cross, the angles opposite each other (vertically opposite angles) are equal.
+2. So the two expressions are equal: 2x + 1 = x + 40.
+3. Take x from both sides: x + 1 = 40. Take 1 from both sides: x = 39.
+4. x = 39.
+5. Check: 2 × 39 + 1 = 79 and 1 × 39 + 40 = 79. ✓
 
 Answer: 39
 """
@@ -601,7 +624,8 @@ title = "Parallel and perpendicular"
 body = """
 True or false: parallel lines are always the same distance apart.
 
-1. That is what parallel means: they never get closer or further apart.
+1. Parallel lines never meet and stay the same distance apart. Perpendicular lines meet at a right angle (90°).
+2. That is what parallel means: they never get closer or further apart.
 
 Answer: True
 """
@@ -613,7 +637,7 @@ title = "Parallel sides"
 body = """
 In parallelogram WXYZ, which side is parallel to XY?
 
-1. The corners go round in order W, X, Y, Z.
+1. The letters name the corners in order going round: W, X, Y, Z. So the sides are WX, XY, YZ and ZW.
 2. In a parallelogram, opposite sides are parallel. The side opposite XY is ZW.
 
 Answer: ZW
@@ -626,8 +650,9 @@ title = "Perpendicular lines"
 body = """
 OA and OB are perpendicular. A line OC lies between them, with angle AOC = 84°. What is angle COB, in degrees?
 
-1. Perpendicular lines meet at 90°.
-2. Angle COB = 90 - 84 = 6°.
+1. Perpendicular lines meet at a right angle, 90°. So the whole angle AOB is 90°.
+2. OC splits that right angle into two parts: AOC and COB. The two parts add up to 90°.
+3. So angle COB = 90 - 84 = 6°.
 
 Answer: 6°
 """
@@ -639,7 +664,7 @@ title = "Parallel sides"
 body = """
 In parallelogram EFGH, which side is parallel to HE?
 
-1. The corners go round in order E, F, G, H.
+1. The letters name the corners in order going round: E, F, G, H. So the sides are EF, FG, GH and HE.
 2. In a parallelogram, opposite sides are parallel. The side opposite HE is FG.
 
 Answer: FG
@@ -652,8 +677,9 @@ title = "Perpendicular lines"
 body = """
 OA and OB are perpendicular. A line OC lies between them, with angle AOC = 25°. What is angle COB, in degrees?
 
-1. Perpendicular lines meet at 90°.
-2. Angle COB = 90 - 25 = 65°.
+1. Perpendicular lines meet at a right angle, 90°. So the whole angle AOB is 90°.
+2. OC splits that right angle into two parts: AOC and COB. The two parts add up to 90°.
+3. So angle COB = 90 - 25 = 65°.
 
 Answer: 65°
 """
@@ -665,7 +691,7 @@ title = "Parallel sides"
 body = """
 In parallelogram KLMN, which side is parallel to KL?
 
-1. The corners go round in order K, L, M, N.
+1. The letters name the corners in order going round: K, L, M, N. So the sides are KL, LM, MN and NK.
 2. In a parallelogram, opposite sides are parallel. The side opposite KL is MN.
 
 Answer: MN
@@ -678,8 +704,9 @@ title = "Perpendicular lines"
 body = """
 OA and OB are perpendicular. A line OC lies between them, with angle AOC = 12°. What is angle COB, in degrees?
 
-1. Perpendicular lines meet at 90°.
-2. Angle COB = 90 - 12 = 78°.
+1. Perpendicular lines meet at a right angle, 90°. So the whole angle AOB is 90°.
+2. OC splits that right angle into two parts: AOC and COB. The two parts add up to 90°.
+3. So angle COB = 90 - 12 = 78°.
 
 Answer: 78°
 """
@@ -691,7 +718,8 @@ title = "Parallel and perpendicular"
 body = """
 True or false: two lines that are both perpendicular to the same line are parallel to each other (all in a flat plane).
 
-1. Both make 90° with the same line, so they run in the same direction.
+1. Parallel lines never meet and stay the same distance apart. Perpendicular lines meet at a right angle (90°).
+2. Both make 90° with the same line, so they run in the same direction.
 
 Answer: True
 """
@@ -868,7 +896,9 @@ title = "Corresponding and alternate angles"
 body = """
 A transversal crosses two parallel lines. One of a pair of alternate angles is 93°. What is the other, in degrees?
 
-1. Alternate angles between parallel lines are equal.
+1. A transversal is a line that crosses the parallel lines. Because the lines are parallel, it crosses each one at the same slant.
+2. Alternate angles are between the parallel lines, on opposite sides of the transversal (a Z shape). They are equal.
+3. So the other angle is also 93°.
 
 Answer: 93°
 """
@@ -880,7 +910,9 @@ title = "Corresponding and alternate angles"
 body = """
 A transversal crosses two parallel lines. One of a pair of corresponding angles is 138°. What is the other, in degrees?
 
-1. Corresponding angles between parallel lines are equal.
+1. A transversal is a line that crosses the parallel lines. Because the lines are parallel, it crosses each one at the same slant.
+2. Corresponding angles are in the same position at each crossing (an F shape). They are equal.
+3. So the other angle is also 138°.
 
 Answer: 138°
 """
@@ -892,8 +924,8 @@ title = "Co-interior angles"
 body = """
 A co-interior angle between two parallel lines is 132°. What is the other co-interior angle, in degrees?
 
-1. Co-interior (allied) angles add up to 180°.
-2. 180 - 132 = 48°.
+1. Co-interior angles are between the parallel lines, on the same side of the transversal (a C or U shape). They add up to 180°.
+2. So the other angle is 180 - 132 = 48°.
 
 Answer: 48°
 """
@@ -905,8 +937,8 @@ title = "Two steps"
 body = """
 A transversal crosses two parallel lines, making an angle of 89° at the top line. What is the angle vertically opposite its corresponding angle at the bottom line, in degrees?
 
-1. The corresponding angle at the bottom line is 89°.
-2. Its vertically opposite angle is also 89°.
+1. Corresponding angles are in the same position at each crossing, and they are equal. So the corresponding angle at the bottom line is 89°.
+2. Vertically opposite angles (across the crossing point) are also equal. So that angle is 89° too.
 
 Answer: 89°
 """
@@ -918,8 +950,8 @@ title = "Two steps"
 body = """
 A transversal crosses two parallel lines, making an angle of 142° at the top line. What is the angle vertically opposite its corresponding angle at the bottom line, in degrees?
 
-1. The corresponding angle at the bottom line is 142°.
-2. Its vertically opposite angle is also 142°.
+1. Corresponding angles are in the same position at each crossing, and they are equal. So the corresponding angle at the bottom line is 142°.
+2. Vertically opposite angles (across the crossing point) are also equal. So that angle is 142° too.
 
 Answer: 142°
 """
@@ -931,8 +963,9 @@ title = "Angles with a letter"
 body = """
 Corresponding angles between parallel lines are (3y + 15)° and 51°. What is y?
 
-1. Corresponding angles are equal: 3y + 15 = 51.
-2. 3y = 36, so y = 12.
+1. Corresponding angles between parallel lines are equal. So 3y + 15 = 51.
+2. Take 15 from both sides: 3y = 36. Divide both sides by 3: y = 12.
+3. Check: 3 × 12 + 15 = 51. ✓
 
 Answer: 12
 """
@@ -944,8 +977,9 @@ title = "Angles with a letter"
 body = """
 Co-interior angles between parallel lines are (3y + 7)° and 113°. What is y?
 
-1. Co-interior angles add up to 180°: 3y + 7 + 113 = 180.
-2. 3y = 180 - 7 - 113 = 60, so y = 20.
+1. Co-interior angles add up to 180°. So 3y + 7 + 113 = 180.
+2. Collect the plain numbers: 3y + 120 = 180. Take 120 from both sides: 3y = 60.
+3. Divide both sides by 3: y = 20.
 
 Answer: 20
 """
@@ -957,8 +991,9 @@ title = "Angles with a letter"
 body = """
 Co-interior angles between parallel lines are (2y + 17)° and 105°. What is y?
 
-1. Co-interior angles add up to 180°: 2y + 17 + 105 = 180.
-2. 2y = 180 - 17 - 105 = 58, so y = 29.
+1. Co-interior angles add up to 180°. So 2y + 17 + 105 = 180.
+2. Collect the plain numbers: 2y + 122 = 180. Take 122 from both sides: 2y = 58.
+3. Divide both sides by 2: y = 29.
 
 Answer: 29
 """
@@ -1131,8 +1166,10 @@ title = "The third angle"
 body = """
 Two angles of a triangle are 72° and 36°. What is the third angle, in degrees?
 
-1. The angles of a triangle add up to 180°.
-2. 180 - 72 - 36 = 72°.
+1. The three angles inside any triangle always add up to 180°.
+2. Add the two angles you know: 72 + 36 = 108°.
+3. The third angle is what is left: 180 - 108 = 72°.
+4. Check: 72 + 36 + 72 = 180. ✓
 
 Answer: 72°
 """
@@ -1144,8 +1181,10 @@ title = "The third angle"
 body = """
 Two angles of a triangle are 79° and 28°. What is the third angle, in degrees?
 
-1. The angles of a triangle add up to 180°.
-2. 180 - 79 - 28 = 73°.
+1. The three angles inside any triangle always add up to 180°.
+2. Add the two angles you know: 79 + 28 = 107°.
+3. The third angle is what is left: 180 - 107 = 73°.
+4. Check: 79 + 28 + 73 = 180. ✓
 
 Answer: 73°
 """
@@ -1157,8 +1196,9 @@ title = "An isosceles triangle"
 body = """
 The base angles of an isosceles triangle are each 39°. What is the third angle, in degrees?
 
-1. The two base angles are equal.
-2. 180 - 2 × 39 = 102°.
+1. An isosceles triangle has two equal sides, and the two base angles are equal. So both base angles are 39°.
+2. Together they make 2 × 39 = 78°.
+3. The three angles add up to 180°, so the third angle is 180 - 78 = 102°.
 
 Answer: 102°
 """
@@ -1170,8 +1210,9 @@ title = "An isosceles triangle"
 body = """
 The angle between the two equal sides of an isosceles triangle is 42°. What is each base angle, in degrees?
 
-1. The two base angles share 180 - 42 = 138°.
-2. Each is 138 ÷ 2 = 69°.
+1. The three angles of a triangle add up to 180°.
+2. Take away the top angle: 180 - 42 = 138°. That is what the two base angles share.
+3. In an isosceles triangle the two base angles are equal, so share equally: 138 ÷ 2 = 69°.
 
 Answer: 69°
 """
@@ -1183,8 +1224,9 @@ title = "Exterior angle"
 body = """
 Two interior angles of a triangle are 58° and 48°. What is the exterior angle at the third corner, in degrees?
 
-1. An exterior angle equals the sum of the two interior opposite angles.
-2. 58 + 48 = 106°.
+1. An exterior angle is outside the triangle. You make it by extending one side past a corner.
+2. The third interior angle is 180 - 58 - 48 = 74°. The exterior angle sits next to it on a straight line, so it is 180 - 74 = 106°.
+3. Shortcut: the exterior angle always equals the two opposite interior angles added: 58 + 48 = 106°.
 
 Answer: 106°
 """
@@ -1196,8 +1238,9 @@ title = "Angles with a letter"
 body = """
 The angles of a triangle are x°, 3x° and 5x°. What is x?
 
-1. x + 3x + 5x = 180.
-2. 9x = 180, so x = 20.
+1. The three angles add up to 180°: x + 3x + 5x = 180.
+2. Collect like terms: 9x = 180.
+3. Divide both sides by 9: x = 180 ÷ 9 = 20.
 
 Answer: 20
 """
@@ -1209,8 +1252,10 @@ title = "Angles with a letter"
 body = """
 The angles of a triangle are 43°, (2x + 10)° and 87°. What is x?
 
-1. 43 + 2x + 10 + 87 = 180.
-2. 2x = 180 - 140 = 40, so x = 20.
+1. The three angles add up to 180°: 43 + (2x + 10) + 87 = 180.
+2. Collect the plain numbers: 43 + 10 + 87 = 140. So 2x + 140 = 180.
+3. Take 140 from both sides: 2x = 40. Divide by 2: x = 20.
+4. Check: 2 × 20 + 10 = 50, and 43 + 50 + 87 = 180. ✓
 
 Answer: 20
 """
@@ -1222,8 +1267,10 @@ title = "Angles with a letter"
 body = """
 The angles of a triangle are 58°, (2x + 10)° and 70°. What is x?
 
-1. 58 + 2x + 10 + 70 = 180.
-2. 2x = 180 - 138 = 42, so x = 21.
+1. The three angles add up to 180°: 58 + (2x + 10) + 70 = 180.
+2. Collect the plain numbers: 58 + 10 + 70 = 138. So 2x + 138 = 180.
+3. Take 138 from both sides: 2x = 42. Divide by 2: x = 21.
+4. Check: 2 × 21 + 10 = 52, and 58 + 52 + 70 = 180. ✓
 
 Answer: 21
 """
