@@ -9,6 +9,7 @@ from fractions import Fraction
 from ..qlib import (
     Extra,
     commas,
+    dstr,
     frac,
     levels,
     pick_distinct,
@@ -41,6 +42,29 @@ def _number_with_digit(rng: random.Random, digits: int) -> int:
     return int(str(first) + "".join(map(str, rest)))
 
 
+GROUP_NAMES = ["", "thousand", "million", "billion", "trillion"]
+
+
+def _group_readings(groups: list[str]) -> list[str]:
+    """One step per non-zero group: '918 thousand: nine hundred and eighteen
+    thousand.'"""
+
+    lines = []
+
+    for index, group in enumerate(groups):
+        name = GROUP_NAMES[len(groups) - 1 - index]
+        value = int(group)
+
+        if value == 0:
+            continue
+
+        said = words(value) + (f" {name}" if name else "")
+        label = f"The {name}s group" if name else "The units group"
+        lines.append(f"{label} is {group}. Say it as: {said}.")
+
+    return lines
+
+
 def large_numbers(rng: random.Random) -> Extra:
     x = Extra()
     ed = spread(8, 0.2, 0.85)
@@ -55,12 +79,20 @@ def large_numbers(rng: random.Random) -> Extra:
                 worked(
                     f"Write {commas(n)} in words.",
                     [
-                        "Group the digits in threes from the right: "
-                        + " | ".join(groups)
-                        + ".",
                         (
-                            "Read each group as a number up to 999, then say its "
-                            "group name (thousand, million, billion)."
+                            "Split the digits into groups of three, starting from "
+                            "the right. The commas already do this: "
+                            + " | ".join(groups)
+                            + "."
+                        ),
+                        (
+                            "Name each group. From the right, the groups are "
+                            "units, thousands, millions, billions, trillions."
+                        ),
+                        *_group_readings(groups),
+                        (
+                            "Put the parts together, from left to right. Do not "
+                            "say anything for a group that is all zeros."
                         ),
                     ],
                     words(n) + ".",
@@ -85,10 +117,19 @@ def large_numbers(rng: random.Random) -> Extra:
                     f"digit number {position + 1} from the left?",
                     [
                         (
+                            "Each place is worth ten times the place on its right. "
+                            "Name the places from the right: ones, tens, hundreds, "
+                            "thousands, and so on."
+                        ),
+                        (
                             f"Counting from the right, that {digit} is in the "
                             f"{PLACE_NAMES[place]} place."
                         ),
-                        f"Its value is {digit} × {commas(10**place)}.",
+                        (
+                            f"So it stands for {digit} {PLACE_NAMES[place]}. "
+                            f"Its value is {digit} × {commas(10**place)} = "
+                            f"{commas(value)}."
+                        ),
                     ],
                     f"{commas(value)} ({words(value)}).",
                 ),
@@ -181,9 +222,17 @@ def factors_multiples(rng: random.Random) -> Extra:
                 worked(
                     f"List all the factors of {n}.",
                     [
-                        f"Find the factor pairs that multiply to {n}: {pair_text}.",
-                        "Stop when the pairs start to repeat.",
-                        "List every number in the pairs in order.",
+                        (
+                            "Factors come in pairs that multiply to give the "
+                            f"number. Try 1, 2, 3, and so on, and see which "
+                            f"divide {n} exactly."
+                        ),
+                        f"The pairs that work are: {pair_text}.",
+                        (
+                            "Stop when the number you are trying is bigger than "
+                            "its partner. After that, the pairs only repeat."
+                        ),
+                        "Write every number from the pairs in order, smallest first.",
                     ],
                     ", ".join(map(str, _factors(n))) + ".",
                 ),
@@ -191,22 +240,31 @@ def factors_multiples(rng: random.Random) -> Extra:
             )
         else:
             k = rng.randint(3, 9)
+            multiple = k * rng.randint(7, 15)
             x.example(
                 f"Multiples of {k}",
                 worked(
                     f"Write the first five multiples of {k}, and say whether "
-                    f"{k * rng.randint(7, 15)} is a multiple of {k}.",
+                    f"{multiple} is a multiple of {k}.",
                     [
-                        f"The multiples of {k} are {k} × 1, {k} × 2, and so on: "
-                        + ", ".join(str(k * i) for i in range(1, 6))
-                        + ".",
                         (
-                            f"A number is a multiple of {k} if {k} divides it with no "
-                            "remainder."
+                            f"A multiple of {k} is what you get when you multiply "
+                            f"{k} by 1, 2, 3, and so on. It is like counting in "
+                            f"{k}s."
                         ),
+                        (
+                            "The first five are "
+                            + ", ".join(f"{k} × {i} = {k * i}" for i in range(1, 6))
+                            + "."
+                        ),
+                        (
+                            f"To test {multiple}, divide it by {k}: {multiple} ÷ {k}"
+                            f" = {multiple // k}, with nothing left over."
+                        ),
+                        f"So {multiple} = {k} × {multiple // k}. It is a multiple of {k}.",
                     ],
                     ", ".join(str(k * i) for i in range(1, 6))
-                    + f"; yes, because it is {k} times a whole number.",
+                    + f"; yes, {multiple} is a multiple of {k}.",
                 ),
                 ed[index],
             )
@@ -249,6 +307,18 @@ def _prime_factors(n: int) -> list[int]:
     return result
 
 
+def _division_chain(n: int) -> str:
+    """'98 ÷ 2 = 49, 49 ÷ 7 = 7, 7 ÷ 7 = 1': how n breaks into primes."""
+
+    parts = []
+
+    for p in _prime_factors(n):
+        parts.append(f"{n} ÷ {p} = {n // p}")
+        n //= p
+
+    return ", ".join(parts)
+
+
 def _index_form(factors: list[int]) -> str:
     parts = []
 
@@ -257,6 +327,22 @@ def _index_form(factors: list[int]) -> str:
         parts.append(f"{p}{sup(count)}" if count > 1 else str(p))
 
     return " × ".join(parts)
+
+
+def _power_story(factors: list[int]) -> str:
+    """'2 appears 3 times, so write 2³; 5 appears once, so write 5'."""
+
+    parts = []
+
+    for p in sorted(set(factors)):
+        count = factors.count(p)
+
+        if count == 1:
+            parts.append(f"{p} appears once, so write {p}")
+        else:
+            parts.append(f"{p} appears {count} times, so write {p}{sup(count)}")
+
+    return "; ".join(parts)
 
 
 def _is_prime(n: int) -> bool:
@@ -288,15 +374,22 @@ def prime_factorisation(rng: random.Random) -> Extra:
             worked(
                 f"Write {n} as a product of prime factors, in index form.",
                 [
-                    "Divide by the smallest prime that goes in, again and again: "
-                    + "; ".join(steps)
-                    + ".",
+                    (
+                        "Divide by the smallest prime that goes in exactly. "
+                        "Try 2 first, then 3, then 5, then 7, and so on."
+                    ),
+                    "Keep dividing until you reach 1: " + "; ".join(steps) + ".",
                     "The primes you divided by are the prime factors: "
+                    + f"{n} = "
                     + " × ".join(map(str, factors))
                     + ".",
-                    "Group repeated factors with powers."
+                    (
+                        "Index form is a short way to write a prime that repeats. "
+                        "Count how many times each prime appears and write that "
+                        "count as a small power: " + _power_story(factors) + "."
+                    )
                     if len(set(factors)) < len(factors)
-                    else "No factor repeats, so no powers are needed.",
+                    else "No prime repeats, so no powers are needed.",
                 ],
                 _index_form(factors) + ".",
             ),
@@ -375,19 +468,35 @@ def hcf(rng: random.Random) -> Extra:
         h = math.gcd(a, b)
 
         if index < 4:
-            fa = [d for d in _factors(a)]
-            fb = [d for d in _factors(b)]
+            fa = _factors(a)
+            fb = _factors(b)
             common = [d for d in fa if d in fb]
             x.example(
                 f"HCF of {a} and {b} by listing factors",
                 worked(
                     f"Find the HCF of {a} and {b}.",
                     [
-                        f"Factors of {a}: " + ", ".join(map(str, fa)) + ".",
-                        f"Factors of {b}: " + ", ".join(map(str, fb)) + ".",
-                        "Common factors: " + ", ".join(map(str, common)) + ".",
+                        (
+                            f"List the factors of {a}. These are the numbers that "
+                            f"divide {a} exactly: " + ", ".join(map(str, fa)) + "."
+                        ),
+                        (
+                            f"List the factors of {b} the same way: "
+                            + ", ".join(map(str, fb))
+                            + "."
+                        ),
+                        (
+                            "Find the numbers that are in both lists: "
+                            + ", ".join(map(str, common))
+                            + ". These are the common factors."
+                        ),
+                        f"Pick the biggest common factor. It is {h}.",
+                        (
+                            f"Check: {a} ÷ {h} = {a // h} and {b} ÷ {h} = {b // h}. "
+                            f"Both divide exactly, so {h} is a factor of both."
+                        ),
                     ],
-                    f"the highest common factor is {h}.",
+                    f"the HCF of {a} and {b} is {h}.",
                 ),
                 ed[index],
             )
@@ -401,18 +510,44 @@ def hcf(rng: random.Random) -> Extra:
                     shared.append(p)
                     rest.remove(p)
 
+            if len(shared) == 1:
+                match = f"Only one prime is in both lists: {shared[0]}."
+                multiply = f"There is nothing else to multiply, so the HCF is {h}."
+            else:
+                match = (
+                    "Match the primes that are in both lists, one pair at a time: "
+                    + ", ".join(map(str, shared))
+                    + "."
+                )
+                multiply = (
+                    "Multiply the matched primes together: "
+                    + " × ".join(map(str, shared))
+                    + f" = {h}."
+                )
+
             x.example(
                 f"HCF of {a} and {b} by prime factors",
                 worked(
                     f"Use prime factors to find the HCF of {a} and {b}.",
                     [
-                        f"{a} = " + " × ".join(map(str, pa)) + ".",
-                        f"{b} = " + " × ".join(map(str, pb)) + ".",
-                        "Multiply the prime factors they share: "
-                        + " × ".join(map(str, shared))
-                        + f" = {h}.",
+                        (
+                            f"Break {a} into primes. Keep dividing by the smallest "
+                            f"prime that goes in: {_division_chain(a)}. "
+                            f"So {a} = " + " × ".join(map(str, pa)) + "."
+                        ),
+                        (
+                            f"Break {b} into primes the same way: "
+                            f"{_division_chain(b)}. "
+                            f"So {b} = " + " × ".join(map(str, pb)) + "."
+                        ),
+                        match,
+                        multiply,
+                        (
+                            f"Check: {a} ÷ {h} = {a // h} and {b} ÷ {h} = {b // h}. "
+                            "Both divide exactly."
+                        ),
                     ],
-                    f"{h}.",
+                    f"the HCF of {a} and {b} is {h}.",
                 ),
                 ed[index],
             )
@@ -457,6 +592,35 @@ def hcf(rng: random.Random) -> Extra:
     return x
 
 
+def _times(count: int) -> str:
+    return {1: "once", 2: "twice"}.get(count, f"{count} times")
+
+
+def _lcm_story(pa: list[int], pb: list[int], a: int, b: int) -> str:
+    parts = []
+
+    for p in sorted(set(pa) | set(pb)):
+        ca, cb = pa.count(p), pb.count(p)
+
+        if ca and cb:
+            parts.append(
+                f"{p} is in {a} {_times(ca)} and in {b} {_times(cb)}, so take it "
+                f"{_times(max(ca, cb))}"
+            )
+        else:
+            where, count = (a, ca) if ca else (b, cb)
+            parts.append(f"{p} is only in {where}, so take it {_times(count)}")
+
+    return "; ".join(parts)
+
+
+def _primes_text(n: int, factors: list[int]) -> str:
+    if len(factors) == 1:
+        return f"{n} is already a prime"
+
+    return f"{n} = " + " × ".join(map(str, factors))
+
+
 def lcm(rng: random.Random) -> Extra:
     x = Extra()
     ed = spread(8, 0.2, 0.85)
@@ -477,35 +641,61 @@ def lcm(rng: random.Random) -> Extra:
                 worked(
                     f"Find the LCM of {a} and {b}.",
                     [
-                        f"Multiples of {a}: " + ", ".join(map(str, ma)) + ", ...",
-                        f"Multiples of {b}: " + ", ".join(map(str, mb)) + ", ...",
-                        f"The first number in both lists is {value}.",
+                        (
+                            f"List the multiples of {a}. Count in {a}s: "
+                            + ", ".join(map(str, ma))
+                            + ", ..."
+                        ),
+                        (
+                            f"List the multiples of {b}. Count in {b}s: "
+                            + ", ".join(map(str, mb))
+                            + ", ..."
+                        ),
+                        (
+                            f"Find the first (smallest) number that is in both "
+                            f"lists. It is {value}."
+                        ),
+                        (
+                            f"Check: {value} ÷ {a} = {value // a} and {value} ÷ {b} "
+                            f"= {value // b}. Both divide exactly."
+                        ),
                     ],
-                    f"{value}.",
+                    f"the LCM of {a} and {b} is {value}.",
                 ),
                 ed[index],
             )
         else:
             pa, pb = _prime_factors(a), _prime_factors(b)
             primes = sorted(set(pa) | set(pb))
-            powers = [
-                f"{p}{sup(max(pa.count(p), pb.count(p)))}"
-                if max(pa.count(p), pb.count(p)) > 1
-                else str(p)
-                for p in primes
-            ]
             x.example(
                 f"LCM of {a} and {b} by prime factors",
                 worked(
                     f"Use prime factors to find the LCM of {a} and {b}.",
                     [
-                        f"{a} = {_index_form(pa)} and {b} = {_index_form(pb)}.",
-                        "Take every prime that appears, with its highest power: "
-                        + " × ".join(powers)
-                        + ".",
-                        f"Multiply: {value}.",
+                        (
+                            f"Break each number into primes: {_primes_text(a, pa)}"
+                            f", and {_primes_text(b, pb)}."
+                        ),
+                        (
+                            "The LCM must contain all the primes of each number. "
+                            "For each prime, count the most times it appears in "
+                            "one number: " + _lcm_story(pa, pb, a, b) + "."
+                        ),
+                        (
+                            "Multiply them together: "
+                            + " × ".join(
+                                str(p)
+                                for p in primes
+                                for _ in range(max(pa.count(p), pb.count(p)))
+                            )
+                            + f" = {value}."
+                        ),
+                        (
+                            f"Check: {value} ÷ {a} = {value // a} and {value} ÷ {b} "
+                            f"= {value // b}. Both divide exactly."
+                        ),
                     ],
-                    f"{value}.",
+                    f"the LCM of {a} and {b} is {value}.",
                 ),
                 ed[index],
             )
@@ -564,15 +754,19 @@ def equivalent_fractions(rng: random.Random) -> Extra:
                     f"Fill the gap: {frac(f)} = ?/{f.denominator * k}.",
                     [
                         (
-                            f"{f.denominator} × {k} = {f.denominator * k}, so the "
-                            f"denominator was multiplied by {k}."
+                            "Look at the bottom numbers (denominators) first. What "
+                            f"was {f.denominator} multiplied by to get "
+                            f"{f.denominator * k}? {f.denominator * k} ÷ "
+                            f"{f.denominator} = {k}, so it was multiplied by {k}."
                         ),
                         (
-                            f"Multiply the numerator by {k} too: {f.numerator} × {k} = "
+                            "To keep the fraction the same size, do the same to the "
+                            f"top number (numerator): {f.numerator} × {k} = "
                             f"{f.numerator * k}."
                         ),
                     ],
-                    f"{f.numerator * k}/{f.denominator * k}.",
+                    f"{frac(f)} = {f.numerator * k}/{f.denominator * k}, so the "
+                    f"missing number is {f.numerator * k}.",
                 ),
                 ed[index],
             )
@@ -584,13 +778,24 @@ def equivalent_fractions(rng: random.Random) -> Extra:
                 worked(
                     f"Reduce {n}/{d} to its lowest terms.",
                     [
-                        f"The HCF of {n} and {d} is {g}.",
                         (
-                            f"Divide both by {g}: {n} ÷ {g} = {n // g} and "
-                            f"{d} ÷ {g} = {d // g}."
+                            "A fraction is in its lowest terms when no number "
+                            "except 1 divides both the top and the bottom."
+                        ),
+                        (
+                            f"Find the biggest number that divides both {n} and "
+                            f"{d}. That is their HCF, which is {g}."
+                        ),
+                        (
+                            f"Divide the top and the bottom by {g}: {n} ÷ {g} = "
+                            f"{n // g} and {d} ÷ {g} = {d // g}."
+                        ),
+                        (
+                            f"Check: no number except 1 divides both {n // g} and "
+                            f"{d // g}, so we are done."
                         ),
                     ],
-                    f"{frac(f)}.",
+                    f"{n}/{d} = {frac(f)}.",
                 ),
                 ed[index],
             )
@@ -628,6 +833,18 @@ def equivalent_fractions(rng: random.Random) -> Extra:
     return x
 
 
+def _rename(f: Fraction, common: int) -> str:
+    k = common // f.denominator
+
+    if k == 1:
+        return f"{frac(f)} already has {common} at the bottom, so it stays {frac(f)}."
+
+    return (
+        f"For {frac(f)}: {f.denominator} × {k} = {common}, so multiply the top "
+        f"and bottom by {k}. {frac(f)} = {f.numerator * k}/{common}."
+    )
+
+
 def comparing_fractions(rng: random.Random) -> Extra:
     x = Extra()
     ed = spread(8, 0.2, 0.85)
@@ -642,14 +859,23 @@ def comparing_fractions(rng: random.Random) -> Extra:
                 f"Which is larger, {frac(a)} or {frac(b)}?",
                 [
                     (
-                        f"Use a common denominator, the LCM of {a.denominator} and "
-                        f"{b.denominator}: {common}."
+                        "The bottom numbers are different, so the pieces are "
+                        "different sizes. We cannot compare them yet. First make "
+                        "the bottom numbers the same."
                     ),
                     (
-                        f"{frac(a)} = {a.numerator * common // a.denominator}/{common} "
-                        f"and {frac(b)} = {b.numerator * common // b.denominator}/{common}."
+                        f"Use the LCM of {a.denominator} and {b.denominator}, "
+                        f"which is {common}, as the new bottom number."
                     ),
-                    "Compare the numerators.",
+                    _rename(a, common),
+                    _rename(b, common),
+                    (
+                        "Now the pieces are the same size, so the fraction with "
+                        f"more pieces is bigger. Compare the tops: "
+                        f"{max(a, b).numerator * common // max(a, b).denominator} "
+                        f"is more than "
+                        f"{min(a, b).numerator * common // min(a, b).denominator}."
+                    ),
                 ],
                 f"{frac(bigger)} is larger.",
             ),
@@ -711,6 +937,82 @@ def comparing_fractions(rng: random.Random) -> Extra:
 NICE_DENOMINATORS = [2, 4, 5, 8, 10, 20, 25, 50]
 
 
+def _power_of_ten(d: int) -> int:
+    power = 10
+
+    while power % d:
+        power *= 10
+
+    return power
+
+
+def _decimal_steps(f: Fraction) -> str:
+    power = _power_of_ten(f.denominator)
+    k = power // f.denominator
+    value = f.numerator * k
+
+    if k == 1:
+        return (
+            f"The bottom is already {power}. {frac(f)} = {dstr(f)}, because "
+            f"{value} {PLACE_WORDS[power]} is {dstr(f)}."
+        )
+
+    return (
+        f"An easy way: make the bottom {power}. {f.denominator} × {k} = {power}, "
+        f"so multiply the top and bottom by {k}: {frac(f)} = {value}/{power}. "
+        f"{value} {PLACE_WORDS[power]} is written {dstr(f)}."
+    )
+
+
+PLACE_WORDS = {10: "tenths", 100: "hundredths", 1000: "thousandths"}
+
+
+def _simplify_step(raw: Fraction | tuple) -> str:
+    """Words for reducing n/d (given unreduced as a Fraction-like pair)."""
+
+    n, d = raw if isinstance(raw, tuple) else (raw.numerator, raw.denominator)
+    g = math.gcd(n, d)
+
+    if g == 1:
+        return f"No number except 1 divides both {n} and {d}, so {n}/{d} is already in its lowest terms."
+
+    return (
+        f"Simplify. The HCF of {n} and {d} is {g}. Divide the top and bottom by "
+        f"{g}: {n} ÷ {g} = {n // g} and {d} ÷ {g} = {d // g}. So {n}/{d} = "
+        f"{n // g}/{d // g}."
+    )
+
+
+def _percent_steps(percent: Fraction) -> list[str]:
+    if percent.denominator == 1:
+        return [_simplify_step((percent.numerator, 100))]
+
+    scaled = percent * 10
+    return [
+        (
+            f"The top has a decimal point. Multiply the top and bottom by 10 to "
+            f"remove it: {dstr(percent)}/100 = {scaled.numerator}/1000."
+        ),
+        _simplify_step((scaled.numerator, 1000)),
+    ]
+
+
+def _decimal_to_fraction_steps(decimal: float) -> list[str]:
+    text = f"{decimal:g}"
+    places = len(text.split(".")[1])
+    power = 10**places
+    n = round(decimal * power)
+    return [
+        (
+            f"Count the digits after the decimal point in {text}. There "
+            f"{'is' if places == 1 else 'are'} {places}, so the last digit is in "
+            f"the {PLACE_WORDS[power][:-1]}s place."
+        ),
+        f"So {text} = {n} {PLACE_WORDS[power]} = {n}/{power}.",
+        _simplify_step((n, power)),
+    ]
+
+
 def fractions_decimals_percentages(rng: random.Random) -> Extra:
     x = Extra()
     ed = spread(8, 0.15, 0.8)
@@ -733,10 +1035,16 @@ def fractions_decimals_percentages(rng: random.Random) -> Extra:
                 worked(
                     f"Write {frac(f)} as a decimal and as a percentage.",
                     [
-                        f"Divide: {f.numerator} ÷ {f.denominator} = {decimal:g}.",
                         (
-                            f"Multiply by 100 for the percentage: {decimal:g} × 100 = "
-                            f"{float(percent):g}%."
+                            "A fraction is a division: the top number divided by "
+                            f"the bottom number. So {frac(f)} = {f.numerator} ÷ "
+                            f"{f.denominator}."
+                        ),
+                        _decimal_steps(f),
+                        (
+                            "Per cent means out of 100, so to change a decimal "
+                            f"to a percentage, multiply by 100: {decimal:g} × 100"
+                            f" = {float(percent):g}%."
                         ),
                     ],
                     f"{decimal:g} and {float(percent):g}%.",
@@ -749,8 +1057,12 @@ def fractions_decimals_percentages(rng: random.Random) -> Extra:
                 worked(
                     f"Write {float(percent):g}% as a fraction in its lowest terms.",
                     [
-                        f"{float(percent):g}% means {float(percent):g} out of 100.",
-                        f"Write it over 100 and simplify: {frac(f)}.",
+                        (
+                            f"Per cent means out of 100. So {float(percent):g}% "
+                            f"means {float(percent):g} out of 100, which is "
+                            f"{float(percent):g}/100."
+                        ),
+                        *_percent_steps(percent),
                     ],
                     f"{frac(f)}.",
                 ),
@@ -761,13 +1073,7 @@ def fractions_decimals_percentages(rng: random.Random) -> Extra:
                 "Decimal to fraction",
                 worked(
                     f"Write {decimal:g} as a fraction in its lowest terms.",
-                    [
-                        (
-                            "Use the place value of the last digit to write it over "
-                            "10, 100 or 1000."
-                        ),
-                        f"Simplify: {frac(f)}.",
-                    ],
+                    _decimal_to_fraction_steps(decimal),
                     f"{frac(f)}.",
                 ),
                 ed[index],
@@ -823,8 +1129,21 @@ def fraction_types(rng: random.Random) -> Extra:
                 worked(
                     f"Write {value.numerator}/{d} as a mixed number.",
                     [
-                        f"Divide {value.numerator} by {d}: {whole} remainder {n}.",
-                        f"The whole number is {whole} and the remainder goes over {d}.",
+                        (
+                            f"{value.numerator}/{d} means {value.numerator} pieces, "
+                            f"where {d} pieces make one whole."
+                        ),
+                        (
+                            f"Find how many wholes: divide {value.numerator} by "
+                            f"{d}. {value.numerator} ÷ {d} = {whole} remainder "
+                            f"{n}, because {whole} × {d} = {whole * d} and "
+                            f"{value.numerator} - {whole * d} = {n}."
+                        ),
+                        (
+                            f"So we have {whole} whole{'s' if whole > 1 else ''} "
+                            f"and {n} piece{'s' if n > 1 else ''} left over. The "
+                            f"left-over pieces make the fraction {n}/{d}."
+                        ),
                     ],
                     f"{whole} {n}/{d}.",
                 ),
@@ -837,10 +1156,15 @@ def fraction_types(rng: random.Random) -> Extra:
                     f"Write {whole} {n}/{d} as an improper fraction.",
                     [
                         (
-                            f"Multiply the whole number by the denominator: {whole} × "
-                            f"{d} = {whole * d}."
+                            f"Each whole is {d}/{d}, so {whole} whole"
+                            f"{'s' if whole > 1 else ''} = {whole} × {d} = "
+                            f"{whole * d} pieces (each piece is 1/{d})."
                         ),
-                        f"Add the numerator: {whole * d} + {n} = {whole * d + n}.",
+                        (
+                            f"Add the {n} extra piece{'s' if n > 1 else ''}: "
+                            f"{whole * d} + {n} = {whole * d + n} pieces."
+                        ),
+                        f"Keep the same bottom number, {d}.",
                     ],
                     f"{whole * d + n}/{d}.",
                 ),
@@ -908,6 +1232,16 @@ def _binary_steps(n: int) -> list[str]:
     return steps
 
 
+def _binary_sum(n: int) -> str:
+    digits = bin(n)[2:]
+    parts = [
+        str(2 ** (len(digits) - 1 - i))
+        for i, digit in enumerate(digits)
+        if digit == "1"
+    ]
+    return " + ".join(parts) + f" = {n}"
+
+
 def base_ten_to_base_two(rng: random.Random) -> Extra:
     x = Extra()
     ed = spread(8, 0.2, 0.85)
@@ -919,10 +1253,24 @@ def base_ten_to_base_two(rng: random.Random) -> Extra:
             worked(
                 f"Write {n} (base ten) in base two.",
                 [
-                    "Divide by 2 repeatedly and write down each remainder: "
-                    + "; ".join(_binary_steps(n))
-                    + ".",
-                    "Read the remainders from the last to the first.",
+                    (
+                        "Divide by 2. Write down the answer and the remainder. "
+                        "The remainder is always 0 (even) or 1 (odd)."
+                    ),
+                    (
+                        "Keep dividing the answer by 2 until the answer is 0: "
+                        + "; ".join(_binary_steps(n))
+                        + "."
+                    ),
+                    (
+                        "Read the remainders from the bottom up, starting with "
+                        f"the last one: {bin(n)[2:]}."
+                    ),
+                    (
+                        "Check by adding the place values under each 1: "
+                        + _binary_sum(n)
+                        + "."
+                    ),
                 ],
                 f"{n} = {bin(n)[2:]} (base two).",
             ),
@@ -957,11 +1305,26 @@ def base_two_to_base_ten(rng: random.Random) -> Extra:
             worked(
                 f"Change {digits} (base two) to base ten.",
                 [
-                    "Write each digit times its place value (1, 2, 4, 8, ... from "
-                    "the right): " + " + ".join(terms) + ".",
-                    "Add the values.",
+                    (
+                        "Write the place values over the digits. Start with 1 on "
+                        "the right and double each time as you go left: "
+                        + ", ".join(
+                            str(2 ** (len(digits) - 1 - i)) for i in range(len(digits))
+                        )
+                        + "."
+                    ),
+                    (
+                        "Multiply each digit by its place value: "
+                        + " + ".join(terms)
+                        + "."
+                    ),
+                    (
+                        "A 0 adds nothing, so only the places with a 1 count: "
+                        + _binary_sum(n)
+                        + "."
+                    ),
                 ],
-                f"{n}.",
+                f"{digits} (base two) = {n} (base ten).",
             ),
             ed[index],
         )
@@ -977,6 +1340,48 @@ def base_two_to_base_ten(rng: random.Random) -> Extra:
         )
 
     return x
+
+
+def _order_negatives(ordered: list[int]) -> str:
+    negatives = [n for n in ordered if n < 0]
+
+    if not negatives:
+        return "There are no negative numbers here."
+
+    if len(negatives) == 1:
+        return f"The only negative number is {negatives[0]}. It is the smallest."
+
+    return (
+        "The negative numbers are smallest. The further a negative number is "
+        "from 0, the smaller it is (owing ₦20 is worse than owing ₦5). So the "
+        "negatives in order are " + ", ".join(map(str, negatives)) + "."
+    )
+
+
+def _order_rest(ordered: list[int]) -> str:
+    rest = [n for n in ordered if n >= 0]
+
+    if not rest:
+        return "There are no other numbers."
+
+    return "Then come the numbers that are 0 or bigger, smallest first: " + (
+        ", ".join(map(str, rest)) + "."
+    )
+
+
+def _steps_between(a: int, b: int, shown_low: str) -> list[str]:
+    low, high = min(a, b), max(a, b)
+    steps = [f"Count from the smaller number, {low}, up to the larger, {high}."]
+
+    if low < 0 < high:
+        steps.append(
+            f"From {low} up to 0 is {-low} steps. From 0 up to {high} is {high} "
+            f"steps. Together: {-low} + {high} = {high - low}."
+        )
+    else:
+        steps.append(f"{high} - {shown_low} = {high - low}.")
+
+    return steps
 
 
 def number_line(rng: random.Random) -> Extra:
@@ -995,11 +1400,12 @@ def number_line(rng: random.Random) -> Extra:
                     + ", ".join(map(str, values))
                     + ".",
                     [
-                        "On a number line, numbers to the left are smaller.",
                         (
-                            "Negative numbers are left of 0; the further from 0, the "
-                            "smaller they are."
+                            "Picture a number line. Numbers get bigger as you go "
+                            "right and smaller as you go left."
                         ),
+                        _order_negatives(ordered),
+                        _order_rest(ordered),
                     ],
                     ", ".join(map(str, ordered)) + ".",
                 ),
@@ -1017,13 +1423,7 @@ def number_line(rng: random.Random) -> Extra:
                 "Steps on a number line",
                 worked(
                     f"How many steps are there from {a} to {b} on a number line?",
-                    [
-                        (
-                            f"Count from the smaller number, {min(a, b)}, up to the "
-                            f"larger, {max(a, b)}."
-                        ),
-                        f"{max(a, b)} - {shown_low} = {abs(a - b)}.",
-                    ],
+                    _steps_between(a, b, shown_low),
                     f"{abs(a - b)} steps.",
                 ),
                 ed[index],
@@ -1064,6 +1464,18 @@ def number_line(rng: random.Random) -> Extra:
     return x
 
 
+def _land(a: int, b: int) -> str:
+    end = a + b
+
+    if a != 0 and end != 0 and (a < 0 < end or end < 0 < a):
+        return (
+            f"From {a} it takes {abs(a)} steps to reach 0. The other "
+            f"{abs(b) - abs(a)} steps take you to {end}."
+        )
+
+    return f"You land on {end}."
+
+
 def add_subtract_integers(rng: random.Random) -> Extra:
     x = Extra()
     ed = spread(8, 0.2, 0.85)
@@ -1085,8 +1497,12 @@ def add_subtract_integers(rng: random.Random) -> Extra:
                     f"Work out {a} + {show(b)}.",
                     [
                         f"Start at {a} on the number line.",
-                        f"Adding {show(b)} moves {abs(b)} steps to the "
-                        + ("right." if b > 0 else "left."),
+                        (
+                            "Adding a positive number moves you right. Adding a "
+                            "negative number moves you left. So move "
+                            f"{abs(b)} steps to the {'right' if b > 0 else 'left'}."
+                        ),
+                        _land(a, b),
                     ],
                     f"{a + b}.",
                 ),
@@ -1098,8 +1514,22 @@ def add_subtract_integers(rng: random.Random) -> Extra:
                 worked(
                     f"Work out {a} - {show(b)}.",
                     [
-                        "Subtracting a number is the same as adding its opposite.",
-                        f"{a} - {show(b)} = {a} + {show(-b)}.",
+                        (
+                            "Subtracting a negative number is the same as adding "
+                            "the positive number. The two minus signs make a plus."
+                        ),
+                        f"So {a} - {show(b)} = {a} + {-b}.",
+                        f"Start at {a}. Adding {-b} moves you {-b} steps to the right.",
+                        _land(a, -b),
+                    ]
+                    if b < 0
+                    else [
+                        (
+                            "Taking away a positive number moves you to the left "
+                            "on the number line."
+                        ),
+                        f"Start at {a} and move {b} steps to the left.",
+                        _land(a, -b),
                     ],
                     f"{a - b}.",
                 ),

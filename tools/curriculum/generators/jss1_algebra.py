@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import random
 
-from ..qlib import Problem, build, commas, linear
+from ..qlib import Problem, build, commas, linear, signed
 
 LETTERS = "abcdkmnpqrtxy"
 
@@ -155,7 +155,11 @@ def algebraic_symbols(rng: random.Random, level: float) -> Problem:
     return Problem(
         prompt,
         answer,
-        [reason, f"So the expression is {answer}."],
+        [
+            "Read the words slowly and turn each part into maths.",
+            reason,
+            f"So the expression is {answer}.",
+        ],
         distractors=wrong,
         title="Writing an expression",
     )
@@ -173,22 +177,37 @@ def substitution(rng: random.Random, level: float) -> Problem:
         a, b, n = r(2, 9), r(1, 20), r(2, 12)
         text, value = f"{a}{v} + {b}", a * n + b
         given = f"{v} = {n}"
-        steps = [f"Replace {v} by {n}: {a} × {n} + {b}.", f"= {a * n} + {b} = {value}."]
+        steps = [
+            f"{a}{v} means {a} × {v}. Replace {v} with {n}: {a} × {n} + {b}.",
+            f"Multiply before adding: {a} × {n} = {a * n}.",
+            f"Then add: {a * n} + {b} = {value}.",
+        ]
     elif level < 0.4:
         a, b, n, m = r(2, 9), r(2, 9), r(2, 12), r(1, 9)
         text, value = f"{a}{v} - {b}{w}", a * n - b * m
         given = f"{v} = {n} and {w} = {m}"
         steps = [
-            f"Replace the letters: {a} × {n} - {b} × {m}.",
-            f"= {a * n} - {b * m} = {value}.",
+            (
+                f"{a}{v} means {a} × {v}, and {b}{w} means {b} × {w}. Replace "
+                f"each letter with its number: {a} × {n} - {b} × {m}."
+            ),
+            f"Do both multiplications first: {a} × {n} = {a * n} and {b} × {m} = {b * m}.",
+            f"Then take away: {a * n} - {b * m} = {value}.",
         ]
     elif level < 0.6:
         a, b, n = r(2, 9), r(1, 20), -r(1, 9)
         text, value = f"{a}{v} + {b}", a * n + b
         given = f"{v} = {n}"
         steps = [
-            f"Replace {v} by ({n}): {a} × ({n}) + {b}.",
-            f"{a} × ({n}) = {a * n}, and {a * n} + {b} = {value}.",
+            (
+                f"Replace {v} with {n}. Put the negative number in brackets so "
+                f"the signs do not get mixed up: {a} × ({n}) + {b}."
+            ),
+            (
+                f"Multiply first. A positive times a negative is negative: "
+                f"{a} × ({n}) = {a * n}."
+            ),
+            f"Then add: {a * n} + {b} = {value}.",
         ]
     elif level < 0.8:
         a, n, b = r(2, 5), r(-6, 6), r(1, 9)
@@ -199,8 +218,14 @@ def substitution(rng: random.Random, level: float) -> Problem:
         text, value = f"{a}{v}² - {b}", a * n * n - b
         given = f"{v} = {n}"
         steps = [
-            f"Square first: {v}² = {_paren(n)}² = {n * n}.",
-            f"Then {a} × {n * n} - {b} = {a * n * n} - {b} = {value}.",
+            (f"{a}{v}² means {a} × {v} × {v}. Only {v} is squared, not the {a}."),
+            (
+                f"Square first (powers come before ×): {v}² = {_paren(n)} × "
+                f"{_paren(n)} = {n * n}."
+                + (" A negative times a negative is positive." if n < 0 else "")
+            ),
+            f"Then multiply: {a} × {n * n} = {a * n * n}.",
+            f"Then take away: {a * n * n} - {b} = {value}.",
         ]
     else:
         fixed = r(2, 8) * 100
@@ -213,8 +238,13 @@ def substitution(rng: random.Random, level: float) -> Problem:
             f"for {k} km?",
             value,
             [
-                f"Put {v} = {k}: {fixed} + {rate} × {k}.",
-                f"= {fixed} + {rate * k} = {value}.",
+                f"The letter {v} stands for the number of kilometres. Here {v} = {k}.",
+                f"Replace {v} with {k}: {fixed} + {rate} × {k}.",
+                f"Multiply first: {rate} × {k} = {commas(rate * k)}.",
+                (
+                    f"Then add the fixed charge: {fixed} + {commas(rate * k)} = "
+                    f"{commas(value)}."
+                ),
             ],
             shown=f"₦{commas(value)}",
             title="Using a formula",
@@ -256,8 +286,16 @@ def like_terms(rng: random.Random, level: float) -> Problem:
         answer = linear([(total, v)])
         wrong = [linear([(a + b + c, v)]), str(total), f"{total}{v}²"]
         steps = [
-            f"All the terms are like terms in {v}.",
-            f"{a} + {b} - {c} = {total}, so the answer is {answer}.",
+            (
+                f"All the terms have the same letter, {v}, so they are like terms. "
+                f"Think of {v} as one mango: {a} mangoes + {b} mangoes - {c} "
+                "mangoes."
+            ),
+            (
+                f"Work with the numbers in front and keep the letter: {a} + {b} - "
+                f"{c} = {total}."
+            ),
+            f"So the answer is {answer}.",
         ]
     elif level < 0.75:
         hard = level >= 0.5
@@ -282,6 +320,11 @@ def like_terms(rng: random.Random, level: float) -> Problem:
         ]
         steps = [
             (
+                "Like terms have the same letter. Each term takes the sign in "
+                f"front of it. Group the {v} terms together and the {w} terms "
+                "together."
+            ),
+            (
                 f"Collect the {v} terms: {a} + {_paren(c)} = {a + c}, giving "
                 f"{linear([(a + c, v)])}."
             ),
@@ -289,7 +332,10 @@ def like_terms(rng: random.Random, level: float) -> Problem:
                 f"Collect the {w} terms: {b} + {_paren(d)} = {b + d}, giving "
                 f"{linear([(b + d, w)])}."
             ),
-            f"{v} and {w} are unlike terms, so the answer is {answer}.",
+            (
+                f"{v} and {w} are different letters (like mangoes and oranges), "
+                f"so they cannot be joined. The answer is {answer}."
+            ),
         ]
     else:
         while True:
@@ -310,9 +356,17 @@ def like_terms(rng: random.Random, level: float) -> Problem:
             linear([(a + c + b + d + e, v)]),
         ]
         steps = [
-            f"{v}² terms and {v} terms are unlike, so collect them separately.",
-            f"{v}² terms: {a} + {_paren(c)} = {a + c}. {v} terms: {b} + {_paren(d)} = {b + d}.",
-            f"The number {e} has no like term. The answer is {answer}.",
+            (
+                f"{v}² and {v} are not like terms. {v}² means {v} × {v}, which "
+                f"is a different thing from {v}. So collect them separately."
+            ),
+            f"The {v}² terms: {a} + {_paren(c)} = {a + c}.",
+            f"The {v} terms: {b} + {_paren(d)} = {b + d}.",
+            (
+                f"The plain number {e} has no like term, so it stays as it is. "
+                f"Write the {v}² term first, then the {v} term, then the number: "
+                f"{answer}."
+            ),
         ]
 
     return Problem(
@@ -340,9 +394,18 @@ def expanding_brackets(rng: random.Random, level: float) -> Problem:
         ]
         steps = [
             (
-                f"Multiply each term inside by {k}: {k} × {linear([(a, v)])} = "
-                f"{linear([(k * a, v)])} and {k} × {sign * b} = {k * sign * b}."
+                f"{k}({inside}) means {k} times everything inside the bracket. "
+                f"Think of {k} bags, each holding {inside}."
             ),
+            (
+                f"Multiply the first term by {k}: {k} × {linear([(a, v)])} = "
+                f"{linear([(k * a, v)])}."
+            ),
+            (
+                f"Multiply the second term by {k}, keeping its sign: {k} × "
+                f"{_paren(sign * b)} = {k * sign * b}."
+            ),
+            f"Put them together: {answer}.",
         ]
     elif level < 0.55:
         k, a, b = r(2, 9), r(1, 6), r(1, 12)
@@ -356,11 +419,21 @@ def expanding_brackets(rng: random.Random, level: float) -> Problem:
             linear([(-k * a, v), (sign * b, "")]),
         ]
         steps = [
-            f"Multiply each term by -{k}. A negative times a negative is positive.",
             (
-                f"-{k} × {linear([(a, v)])} = {linear([(-k * a, v)])} and -{k} × "
-                f"{_paren(sign * b)} = {-k * sign * b}."
+                f"Multiply every term inside by -{k}. Remember the sign rules: "
+                "negative × positive = negative, and negative × negative = "
+                "positive."
             ),
+            f"First term: -{k} × {linear([(a, v)])} = {linear([(-k * a, v)])}.",
+            (
+                f"Second term: -{k} × {_paren(sign * b)} = {-k * sign * b}."
+                + (
+                    " Two negatives make a positive."
+                    if sign < 0
+                    else " A negative times a positive is negative."
+                )
+            ),
+            f"Put them together: {answer}.",
         ]
     else:
         k1, a1, b1 = r(2, 6), r(1, 5), r(-9, 9)
@@ -392,15 +465,28 @@ def expanding_brackets(rng: random.Random, level: float) -> Problem:
             linear([(a1 + a2, v), (b1 + b2, "")]),
         ]
         steps = [
-            f"First bracket: {linear([(k1 * a1, v), (k1 * b1, '')])}.",
             (
-                f"Second bracket (multiply by {k2}): "
+                "Remove each bracket by multiplying everything inside by the "
+                "number in front of it."
+            ),
+            (
+                f"First bracket: {k1} × {linear([(a1, v)])} = "
+                f"{linear([(k1 * a1, v)])} and {k1} × {_paren(b1)} = {k1 * b1}, "
+                f"giving {linear([(k1 * a1, v), (k1 * b1, '')])}."
+            ),
+            (
+                f"Second bracket: the number in front is {k2}"
+                + (" (the minus sign belongs to it)" if k2 < 0 else "")
+                + f". {k2} × {linear([(a2, v)])} = {linear([(k2 * a2, v)])} and "
+                f"{k2} × {_paren(b2)} = {k2 * b2}, giving "
                 f"{linear([(k2 * a2, v), (k2 * b2, '')])}."
             ),
             (
-                f"Collect like terms: {v} terms {k1 * a1} + {_paren(k2 * a2)} = {x_total}, "
-                f"numbers {k1 * b1} + {_paren(k2 * b2)} = {n_total}."
+                f"Collect like terms. The {v} terms: {k1 * a1} + {_paren(k2 * a2)}"
+                f" = {x_total}. The numbers: {k1 * b1} + {_paren(k2 * b2)} = "
+                f"{n_total}."
             ),
+            f"So the answer is {answer}.",
         ]
 
     return Problem(prompt, answer, steps, distractors=wrong, title="Removing brackets")
@@ -418,7 +504,14 @@ def open_sentences(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"Find the missing number: □ + {a} = {x + a}.",
             x,
-            [f"Undo adding {a} by subtracting: {x + a} - {a} = {x}."],
+            [
+                f"Ask: what number, added to {a}, makes {x + a}?",
+                (
+                    f"Taking away undoes adding. So take {a} away from "
+                    f"{x + a}: {x + a} - {a} = {x}."
+                ),
+                f"Check: {x} + {a} = {x + a}. ✓",
+            ],
             title="Finding the missing number",
         )
 
@@ -428,13 +521,24 @@ def open_sentences(rng: random.Random, level: float) -> Problem:
             return Problem(
                 f"Find the missing number: {a} × □ = {a * x}.",
                 x,
-                [f"Undo multiplying by {a}: {a * x} ÷ {a} = {x}."],
+                [
+                    f"Ask: {a} times what number makes {a * x}?",
+                    (f"Dividing undoes multiplying. So divide: {a * x} ÷ {a} = {x}."),
+                    f"Check: {a} × {x} = {a * x}. ✓",
+                ],
                 title="Finding the missing number",
             )
         return Problem(
             f"Find the missing number: {a * x} ÷ □ = {a}.",
             x,
-            [f"{a * x} ÷ {x} = {a}, so the box is {a * x} ÷ {a} = {x}."],
+            [
+                f"Ask: {a * x} divided by what number gives {a}?",
+                (
+                    f"If {a * x} shared into some groups gives {a} in each, the "
+                    f"number of groups is {a * x} ÷ {a} = {x}."
+                ),
+                f"Check: {a * x} ÷ {x} = {a}. ✓",
+            ],
             title="Finding the missing number",
         )
 
@@ -444,8 +548,16 @@ def open_sentences(rng: random.Random, level: float) -> Problem:
             f"Find the missing number: {a} × □ + {b} = {a * x + b}.",
             x,
             [
-                f"Undo the + {b}: {a * x + b} - {b} = {a * x}, so {a} × □ = {a * x}.",
-                f"Undo the × {a}: {a * x} ÷ {a} = {x}.",
+                (
+                    f"Two things happened to the box: it was multiplied by {a}, "
+                    f"then {b} was added. Undo them in reverse order."
+                ),
+                (
+                    f"Undo the + {b} by taking away {b}: {a * x + b} - {b} = "
+                    f"{a * x}. So {a} × □ = {a * x}."
+                ),
+                f"Undo the × {a} by dividing: {a * x} ÷ {a} = {x}.",
+                f"Check: {a} × {x} + {b} = {a * x} + {b} = {a * x + b}. ✓",
             ],
             title="An open sentence with two steps",
         )
@@ -456,8 +568,13 @@ def open_sentences(rng: random.Random, level: float) -> Problem:
         f"Find the missing number: □ ÷ {a} - {b} = {x - b}.",
         big,
         [
-            f"Undo the - {b}: {x - b} + {b} = {x}, so □ ÷ {a} = {x}.",
-            f"Undo the ÷ {a}: {x} × {a} = {big}.",
+            (
+                f"Two things happened to the box: it was divided by {a}, then {b} "
+                "was taken away. Undo them in reverse order."
+            ),
+            (f"Undo the - {b} by adding {b}: {x - b} + {b} = {x}. So □ ÷ {a} = {x}."),
+            f"Undo the ÷ {a} by multiplying: {x} × {a} = {big}.",
+            f"Check: {big} ÷ {a} = {x}, and {x} - {b} = {x - b}. ✓",
         ],
         title="An open sentence with two steps",
     )
@@ -479,29 +596,55 @@ def one_step_equations(rng: random.Random, level: float) -> Problem:
         a = r(3, 40)
         prompt, steps = (
             f"Solve {v} + {a} = {x + a}.",
-            [f"Subtract {a} from both sides: {v} = {x + a} - {a} = {x}."],
+            [
+                (
+                    f"{a} was added to {v}. To undo adding, take away. Take {a} "
+                    f"from both sides to keep the balance: {v} = {x + a} - {a} = "
+                    f"{x}."
+                ),
+                f"Check: {_paren(x)} + {a} = {x + a}. ✓",
+            ],
         )
     elif kind == 1:
         a = r(3, 25)
         prompt, steps = (
             f"Solve {v} - {a} = {x - a}.",
-            [f"Add {a} to both sides: {v} = {x - a} + {a} = {x}."],
+            [
+                (
+                    f"{a} was taken away from {v}. To undo taking away, add. Add "
+                    f"{a} to both sides to keep the balance: {v} = {_paren(x - a)} "
+                    f"+ {a} = {x}."
+                ),
+                f"Check: {_paren(x)} - {a} = {x - a}. ✓",
+            ],
         )
     elif kind == 2:
         a = r(2, 12) * rng.choice([1, 1, -1])
         prompt, steps = (
             f"Solve {a}{v} = {a * x}.",
-            [f"Divide both sides by {a}: {v} = {a * x} ÷ {_paren(a)} = {x}."],
+            [
+                (
+                    f"{a}{v} means {a} × {v}. To undo multiplying, divide. Divide "
+                    f"both sides by {a}: {v} = {a * x} ÷ {_paren(a)} = {x}."
+                ),
+                f"Check: {a} × {_paren(x)} = {a * x}. ✓",
+            ],
         )
     else:
         a = r(2, 9)
         prompt, steps = (
             f"Solve {v}/{a} = {x}.",
-            [f"Multiply both sides by {a}: {v} = {x} × {a} = {x * a}."],
+            [
+                (
+                    f"{v}/{a} means {v} ÷ {a}. To undo dividing, multiply. "
+                    f"Multiply both sides by {a}: {v} = {_paren(x)} × {a} = "
+                    f"{x * a}."
+                ),
+                f"Check: {x * a} ÷ {a} = {x}. ✓",
+            ],
         )
         x = x * a
 
-    steps.append(f"Check: put {v} = {x} back into the equation.")
     return Problem(
         f"{prompt} Give the value of {v}.",
         x,
@@ -521,16 +664,40 @@ def two_step_equations(rng: random.Random, level: float) -> Problem:
         c = a * x + b
         prompt = f"Solve {a}{v} + {b} = {c}."
         steps = [
-            f"Subtract {b} from both sides: {a}{v} = {c - b}.",
-            f"Divide by {a}: {v} = {x}.",
+            (
+                f"Look at what was done to {v}: it was multiplied by {a}, then {b} "
+                "was added. We undo these in reverse order, so we deal "
+                f"with the + {b} first."
+            ),
+            (
+                f"The opposite of adding {b} is taking away {b}. Take {b} from "
+                f"both sides: {a}{v} = {c} - {b} = {c - b}."
+            ),
+            (
+                f"The opposite of multiplying by {a} is dividing by {a}. Divide "
+                f"both sides by {a}: {v} = {c - b} ÷ {a} = {x}."
+            ),
+            f"Check: {a} × {_paren(x)} + {b} = {a * x} + {b} = {c}. ✓",
         ]
     elif level < 0.5:
         a, b = r(2, 9), r(1, 20)
         c = a * x - b
         prompt = f"Solve {a}{v} - {b} = {c}."
         steps = [
-            f"Add {b} to both sides: {a}{v} = {c + b}.",
-            f"Divide by {a}: {v} = {x}.",
+            (
+                f"Look at what was done to {v}: it was multiplied by {a}, then {b} "
+                "was taken away. We undo these in reverse order, so we "
+                f"deal with the - {b} first."
+            ),
+            (
+                f"The opposite of taking away {b} is adding {b}. Add {b} to both "
+                f"sides: {a}{v} = {c} + {b} = {c + b}."
+            ),
+            (
+                f"The opposite of multiplying by {a} is dividing by {a}. Divide "
+                f"both sides by {a}: {v} = {c + b} ÷ {a} = {x}."
+            ),
+            f"Check: {a} × {_paren(x)} - {b} = {a * x} - {b} = {c}. ✓",
         ]
     elif level < 0.7:
         a, b = r(2, 6), r(-9, 9)
@@ -539,10 +706,29 @@ def two_step_equations(rng: random.Random, level: float) -> Problem:
             b = 4
 
         c = a * (x + b)
-        prompt = f"Solve {a}({linear([(1, v), (b, '')])}) = {c}."
+        inside = linear([(1, v), (b, "")])
+        undo = (
+            f"The opposite of adding {b} is taking away {b}. Take {b} from both "
+            f"sides: {v} = {c // a} - {b} = {x}."
+            if b > 0
+            else f"The opposite of taking away {-b} is adding {-b}. Add {-b} to "
+            f"both sides: {v} = {_paren(c // a)} + {-b} = {x}."
+        )
+        prompt = f"Solve {a}({inside}) = {c}."
         steps = [
-            f"Divide both sides by {a}: {linear([(1, v), (b, '')])} = {c // a}.",
-            f"{'Subtract' if b > 0 else 'Add'} {abs(b)}: {v} = {x}.",
+            (
+                f"{a}({inside}) means {a} times the whole of ({inside}). The last "
+                f"thing done was multiplying by {a}, so undo that first."
+            ),
+            (
+                f"Divide both sides by {a}: {inside} = {c} ÷ {a} = {c // a}. "
+                "Now it is a one-step equation."
+            ),
+            undo,
+            (
+                f"Check: {_paren(x)} {'+' if b > 0 else '-'} {abs(b)} = "
+                f"{x + b}, and {a} × {_paren(x + b)} = {c}. ✓"
+            ),
         ]
     else:
         a, c = r(3, 9), r(1, 8)
@@ -555,17 +741,43 @@ def two_step_equations(rng: random.Random, level: float) -> Problem:
 
         b = r(-15, 15)
         d = (a - c) * x + b
-        prompt = f"Solve {linear([(a, v), (b, '')])} = {linear([(c, v), (d, '')])}."
+        left = linear([(a, v), (b, "")])
+        right = linear([(c, v), (d, "")])
+        small = linear([(c, v)])
+        rest = linear([(a - c, v)])
+        prompt = f"Solve {left} = {right}."
         steps = [
             (
-                f"Take {linear([(c, v)])} from both sides: "
+                f"{v} is on both sides. We want it on one side only. {small} is "
+                f"the smaller {v} term, so take {small} away from both sides. "
+                f"{left} - {small} = {right} - {small}, which leaves "
                 f"{linear([(a - c, v), (b, '')])} = {d}."
             ),
-            f"Move the number: {linear([(a - c, v)])} = {d - b}.",
-            f"Divide by {a - c}: {v} = {x}.",
         ]
 
-    steps.append(f"Check: put {v} = {x} into both sides.")
+        if b > 0:
+            steps.append(
+                f"Now take {b} from both sides, to leave the {v} term alone: "
+                f"{rest} = {d} - {b} = {d - b}."
+            )
+        elif b < 0:
+            steps.append(
+                f"Now add {-b} to both sides, to leave the {v} term alone: "
+                f"{rest} = {_paren(d)} + {-b} = {d - b}."
+            )
+
+        if a - c > 1:
+            steps.append(
+                f"Divide both sides by {a - c}: {v} = {d - b} ÷ {a - c} = {x}."
+            )
+
+        steps.append(
+            f"Check both sides with {v} = {x}. Left: {a} × {_paren(x)}"
+            f"{signed(b) if b else ''} = {a * x + b}. Right: "
+            f"{_coefficient(c)}{_paren(x)}{signed(d) if d else ''} = {c * x + d}. "
+            "They are equal. ✓"
+        )
+
     return Problem(
         f"{prompt} Give the value of {v}.",
         x,
@@ -573,6 +785,12 @@ def two_step_equations(rng: random.Random, level: float) -> Problem:
         shown=f"{v} = {x}",
         title="Solving a two-step equation",
     )
+
+
+def _coefficient(value: int) -> str:
+    """'3 × ' before a bracketed value, or nothing when the coefficient is 1."""
+
+    return "" if value == 1 else f"{value} × "
 
 
 def equation_word_problems(rng: random.Random, level: float) -> Problem:
@@ -587,8 +805,15 @@ def equation_word_problems(rng: random.Random, level: float) -> Problem:
             f"{result}. What is the number?",
             n,
             [
-                f"Let the number be n. Then {a}n + {b} = {result}.",
-                f"{a}n = {result - b}, so n = {result - b} ÷ {a} = {n}.",
+                "We do not know the number, so call it n.",
+                (
+                    f"Turn the words into an equation. 'Multiply it by {a}' gives "
+                    f"{a}n. 'Add {b}' gives {a}n + {b}. 'The answer is {result}' "
+                    f"gives {a}n + {b} = {result}."
+                ),
+                f"Undo the + {b}: take {b} from both sides. {a}n = {result - b}.",
+                f"Undo the × {a}: divide both sides by {a}. n = {result - b} ÷ {a} = {n}.",
+                f"Check with the story: {n} × {a} = {a * n}, and {a * n} + {b} = {result}. ✓",
             ],
             title="Think of a number",
         )
@@ -602,12 +827,27 @@ def equation_word_problems(rng: random.Random, level: float) -> Problem:
             n,
             [
                 (
-                    "Call them n, n + 1, n + 2 and so on. Their sum is "
-                    f"{k}n + {k * (k - 1) // 2}."
+                    "Consecutive means one after the other, like 7, 8, 9. Each "
+                    "number is 1 more than the one before."
                 ),
                 (
-                    f"{k}n + {k * (k - 1) // 2} = {total}, so {k}n = "
-                    f"{total - k * (k - 1) // 2} and n = {n}."
+                    "Call the smallest number n. Then the numbers are "
+                    + ", ".join(["n"] + [f"n + {i}" for i in range(1, k)])
+                    + "."
+                ),
+                (
+                    f"Add them: there are {k} n's and the plain numbers add to "
+                    f"{k * (k - 1) // 2}. So the sum is {k}n + {k * (k - 1) // 2}."
+                ),
+                (
+                    f"The sum is {total}, so {k}n + {k * (k - 1) // 2} = {total}. "
+                    f"Take {k * (k - 1) // 2} from both sides: {k}n = "
+                    f"{total - k * (k - 1) // 2}. Divide by {k}: n = {n}."
+                ),
+                (
+                    "Check: "
+                    + " + ".join(str(n + i) for i in range(k))
+                    + f" = {total}. ✓"
                 ),
             ],
             title="Consecutive numbers",
@@ -621,8 +861,20 @@ def equation_word_problems(rng: random.Random, level: float) -> Problem:
             f"to {total} years. How old is Chidi, in years?",
             age,
             [
-                f"Let Chidi be c years old. His father is {times}c.",
-                f"c + {times}c = {total}, so {times + 1}c = {total} and c = {age}.",
+                (
+                    f"We do not know Chidi's age, so call it c. His father is "
+                    f"{times} times as old, so the father's age is {times}c."
+                ),
+                f"Their ages add up to {total}: c + {times}c = {total}.",
+                (
+                    f"c is the same as 1c. So c + {times}c = {times + 1}c, and "
+                    f"{times + 1}c = {total}."
+                ),
+                f"Divide both sides by {times + 1}: c = {total} ÷ {times + 1} = {age}.",
+                (
+                    f"Check: the father is {times} × {age} = {times * age}, and "
+                    f"{age} + {times * age} = {total}. ✓"
+                ),
             ],
             title="Ages",
         )
@@ -635,12 +887,24 @@ def equation_word_problems(rng: random.Random, level: float) -> Problem:
             f"{perimeter} cm. What is its width, in cm?",
             width,
             [
-                f"Let the width be w cm. The length is w + {extra}.",
                 (
-                    f"Perimeter: 2(w + w + {extra}) = {perimeter}, so 4w + {2 * extra}"
-                    f" = {perimeter}."
+                    f"Call the width w cm. The length is {extra} cm more, so the "
+                    f"length is w + {extra}."
                 ),
-                f"4w = {perimeter - 2 * extra}, so w = {width}.",
+                (
+                    "The perimeter is the distance all the way round: width + "
+                    "length + width + length. So "
+                    f"w + (w + {extra}) + w + (w + {extra}) = {perimeter}."
+                ),
+                f"Collect like terms: 4w + {2 * extra} = {perimeter}.",
+                (
+                    f"Take {2 * extra} from both sides: 4w = "
+                    f"{perimeter - 2 * extra}. Divide by 4: w = {width}."
+                ),
+                (
+                    f"Check: the length is {width + extra} cm, and {width} + "
+                    f"{width + extra} + {width} + {width + extra} = {perimeter}. ✓"
+                ),
             ],
             title="Perimeter",
         )
@@ -655,12 +919,27 @@ def equation_word_problems(rng: random.Random, level: float) -> Problem:
         "naira?",
         pencil,
         [
-            f"Let a pencil cost p naira. A pen costs p + {more}.",
             (
-                f"{pens}(p + {more}) + {pencils}p = {total}, so {pens + pencils}p + "
-                f"{pens * more} = {total}."
+                f"Call the cost of one pencil p naira. A pen costs ₦{more} more, "
+                f"so one pen costs p + {more}."
             ),
-            f"{pens + pencils}p = {total - pens * more}, so p = {pencil}.",
+            (
+                f"{pens} pens cost {pens}(p + {more}) = {pens}p + {pens * more}. "
+                f"{pencils} pencils cost {pencils}p."
+            ),
+            (
+                f"Altogether: {pens}p + {pens * more} + {pencils}p = {total}. "
+                f"Collect the p terms: {pens + pencils}p + {pens * more} = {total}."
+            ),
+            (
+                f"Take {pens * more} from both sides: {pens + pencils}p = "
+                f"{total - pens * more}. Divide by {pens + pencils}: p = {pencil}."
+            ),
+            (
+                f"Check: a pen costs {pencil} + {more} = {pencil + more}. "
+                f"{pens} × {pencil + more} + {pencils} × {pencil} = "
+                f"{pens * (pencil + more)} + {pencils * pencil} = {commas(total)}. ✓"
+            ),
         ],
         shown=f"₦{pencil}",
         title="Shopping",

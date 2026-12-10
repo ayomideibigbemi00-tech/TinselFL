@@ -14,9 +14,16 @@ Run from the repository root::
 
 ``--curriculum`` loads a curriculum from TOML data files instead of the built-in
 demo; see ``curricula/README.md``.
+
+``--refresh-content`` updates the lesson and worked-example text of a database
+that is already seeded, keeping every learner record::
+
+    python -m tinsel_edu.seed --institution tinsel_independent \
+        --curriculum curricula/nerdc/sss3-mathematics --refresh-content
 """
 
 import argparse
+import sqlite3
 from contextlib import closing
 from dataclasses import dataclass, field, replace
 from pathlib import Path
@@ -531,6 +538,106 @@ def seed_institution(
     )
 
 
+@dataclass(frozen=True)
+class RefreshSummary:
+    """What a content refresh changed."""
+
+    institution_id: str
+    updated: int
+    added: int
+    unchanged: int
+
+
+def refresh_content(database: Database, curriculum: Curriculum) -> RefreshSummary:
+    """Bring the lessons and worked examples of a seeded database up to date.
+
+    Content is matched by ``content_id``. Changed text is updated in place and
+    new items (for example an extra lesson) are added, all in one transaction.
+    Nothing is deleted, and learners' completions, answers and mastery are left
+    alone. Questions, concepts and topics are not touched.
+
+    Raises ``ValueError`` if the database has no curriculum yet, or if the
+    curriculum has content for a concept the database does not have (that
+    needs a full seed, not a refresh).
+    """
+
+    validate_curriculum(curriculum)
+    database.initialize()
+
+    with closing(database.connect()) as connection:
+        known = {
+            row[0] for row in connection.execute("SELECT concept_id FROM concepts")
+        }
+
+        if not known:
+            raise ValueError(
+                f"Institution {database.institution_id!r} has no curriculum yet; "
+                "seed it first"
+            )
+
+        missing = sorted({item.concept_id for item in curriculum.content} - known)
+
+        if missing:
+            raise ValueError(
+                "the curriculum has concepts this database does not have "
+                f"({', '.join(missing[:5])}"
+                + (", ..." if len(missing) > 5 else "")
+                + "); a refresh only updates existing concepts"
+            )
+
+        current = {
+            row[0]: tuple(row[1:])
+            for row in connection.execute(
+                "SELECT content_id, concept_id, kind, title, body, position "
+                "FROM learning_content"
+            )
+        }
+        updated = added = unchanged = 0
+
+        try:
+            with connection:
+                for item in curriculum.content:
+                    values = (
+                        item.concept_id,
+                        item.kind,
+                        item.title,
+                        item.body,
+                        item.position,
+                    )
+                    old = current.get(item.content_id)
+
+                    if old == values:
+                        unchanged += 1
+                        continue
+
+                    if old is None:
+                        added += 1
+                    else:
+                        updated += 1
+
+                    connection.execute(
+                        "INSERT INTO learning_content "
+                        "(content_id, concept_id, kind, title, body, position) "
+                        "VALUES (?, ?, ?, ?, ?, ?) "
+                        "ON CONFLICT (content_id) DO UPDATE SET "
+                        "concept_id = excluded.concept_id, kind = excluded.kind, "
+                        "title = excluded.title, body = excluded.body, "
+                        "position = excluded.position",
+                        (item.content_id, *values),
+                    )
+        except sqlite3.IntegrityError as exc:
+            raise ValueError(
+                f"content refresh failed and nothing was changed: {exc}"
+            ) from exc
+
+    return RefreshSummary(
+        institution_id=database.institution_id,
+        updated=updated,
+        added=added,
+        unchanged=unchanged,
+    )
+
+
 def _prerequisite_order(concepts: tuple[Concept, ...]) -> list[Concept]:
     """Order concepts so every prerequisite comes before its dependants."""
 
@@ -573,6 +680,14 @@ def main(argv: list[str] | None = None) -> int:
             "repeat to load several, and required bundles load automatically"
         ),
     )
+    parser.add_argument(
+        "--refresh-content",
+        action="store_true",
+        help=(
+            "update the lesson and worked-example text of an already seeded "
+            "database, keeping all learner records"
+        ),
+    )
     parser.add_argument("--institution", default="tinsel_demo")
     parser.add_argument(
         "--database-directory",
@@ -590,6 +705,18 @@ def main(argv: list[str] | None = None) -> int:
             from .curriculum_files import load_curricula
 
             curriculum = load_curricula(args.curriculum).curriculum
+
+        if args.refresh_content:
+            refreshed = refresh_content(
+                database,
+                curriculum if curriculum is not None else build_demo_curriculum(),
+            )
+            print(
+                f"Refreshed {refreshed.institution_id} at {database.database_path}: "
+                f"{refreshed.updated} updated, {refreshed.added} added, "
+                f"{refreshed.unchanged} unchanged"
+            )
+            return 0
 
         summary = seed_institution(database, curriculum)
     except ValueError as exc:

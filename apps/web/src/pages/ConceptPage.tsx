@@ -10,7 +10,7 @@ import type {
 } from "../api/types";
 import { BandPill } from "../components/BandPill";
 import { unmetPrerequisites } from "../lib/bands";
-import { contentParagraphs } from "../lib/text";
+import { contentParagraphs, paragraphSegments } from "../lib/text";
 import { useLearner } from "../session/learner";
 
 const PATHS: {
@@ -244,7 +244,19 @@ function StudySession({
           <h2>{activity.content.title}</h2>
           <div className="content-body">
             {contentParagraphs(activity.content.body).map((paragraph, index) => (
-              <p key={index}>{paragraph}</p>
+              <p key={index}>
+                {paragraphSegments(paragraph).map((segment, part) =>
+                  segment.kind === "figure" ? (
+                    <span key={part} className="content-figure">
+                      {segment.text}
+                    </span>
+                  ) : (
+                    <span key={part} className="content-text">
+                      {segment.text}
+                    </span>
+                  ),
+                )}
+              </p>
             ))}
           </div>
           <div className="actions">

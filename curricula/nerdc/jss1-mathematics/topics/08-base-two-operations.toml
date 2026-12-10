@@ -14,21 +14,49 @@ description = "Add and subtract binary numbers in columns, carrying and borrowin
 prerequisites = ["jss1_base_two_to_base_ten"]
 
 [[concepts.lessons]]
-title = "Carrying and borrowing in twos"
+title = "Adding in base two"
 body = """
-Add binary numbers in columns from the right, just as in base ten, but remember
-that 2 is written 10 in base two.
+Add base two numbers in columns, from the right, just like ordinary numbers. Line the numbers up on the right.
 
+The big difference: base two has no digit 2. As soon as a column adds up to 2, we write 0 and carry 1 to the next column. (In base ten, we carry when a column reaches 10.)
+
+These are all the facts you need:
     0 + 0 = 0
     0 + 1 = 1
-    1 + 1 = 10   (write 0, carry 1)
-    1 + 1 + 1 = 11   (write 1, carry 1)
+    1 + 1 = 2, which is 10 in base two: write 0, carry 1
+    1 + 1 + 1 = 3, which is 11 in base two: write 1, carry 1
 
-To subtract, work from the right. When you need to take 1 from 0, borrow from
-the next column to the left. The borrowed 1 is worth 2 in this column, so 10 - 1
-= 1.
+Example: 101 + 11.
+1. 1s column: 1 + 1 = 2. Write 0, carry 1.
+2. 2s column: 0 + 1 + 1 (carried) = 2. Write 0, carry 1.
+3. 4s column: 1 + 1 (carried) = 2. Write 0, carry 1.
+4. 8s column: only the carried 1. Write 1.
+Answer: 1000.
+Check in base ten: 101 = 5 and 11 = 3. 5 + 3 = 8, and 1000 in base two is 8. ✓
+"""
 
-Check any answer by changing everything to base ten.
+[[concepts.lessons]]
+title = "Taking away in base two"
+body = """
+Take away in columns, from the right, just like ordinary numbers.
+
+    1 - 0 = 1
+    1 - 1 = 0
+    0 - 0 = 0
+    0 - 1: cannot be done. Borrow 1 from the next column on the left.
+
+The important part: in base two, a borrowed 1 is worth 2 in the column it moves to (not 10). So 0 - 1 becomes 2 - 1 = 1.
+
+After lending, the column on the left has 1 less.
+
+Example: 110 - 11.
+1. 1s column: 0 - 1 cannot be done. Borrow from the 2s column. Now it is 2 - 1 = 1.
+2. 2s column: it had 1, but lent 1, so it now has 0. 0 - 1 cannot be done. Borrow from the 4s column: 2 - 1 = 1.
+3. 4s column: it had 1, but lent 1, so it now has 0. Write 0 (or leave it out at the front).
+Answer: 11.
+Check in base ten: 110 = 6 and 11 = 3. 6 - 3 = 3, and 11 in base two is 3. ✓
+
+Always check by changing to base ten. It catches most mistakes.
 """
 
 [[concepts.examples]]
@@ -36,17 +64,19 @@ title = "Adding with carries"
 body = """
 Work out 1011 + 111 in base two.
 
-        1 0 1 1
-      +   1 1 1
-      ---------
-      1 0 0 1 0
+1. Line the numbers up on the right:
+       1011
+    +   111
+    -------
+      10010
+2. 1s column: 1 + 1 = 2. In base two that is 10: write 0, carry 1.
+3. 2s column: 1 + 1 + 1 (carried) = 3. In base two that is 11: write 1, carry 1.
+4. 4s column: 0 + 1 + 1 (carried) = 2: write 0, carry 1.
+5. 8s column: 1 + 1 (carried) = 2: write 0, carry 1 into a new column on the left.
+6. 16s column: just the carried 1. Write 1.
+7. Check in base ten: 1011 = 11 and 111 = 7. 11 + 7 = 18, and 10010 = 16 + 2 = 18. ✓
 
-1. Ones column: 1 + 1 = 10. Write 0, carry 1.
-2. Twos column: 1 + 1 + 1 (carry) = 11. Write 1, carry 1.
-3. Fours column: 0 + 1 + 1 (carry) = 10. Write 0, carry 1.
-4. Eights column: 1 + 1 (carry) = 10. Write 0, carry 1 into a new column.
-
-Answer: 10010 (base 2). Check: 11 + 7 = 18, and 10010 (base 2) = 16 + 2 = 18.
+Answer: 10010 (base two).
 """
 difficulty = 0.1
 
@@ -55,20 +85,19 @@ title = "Subtracting with a borrow"
 body = """
 Work out 1100 - 101 in base two.
 
-        1 1 0 0
-      -   1 0 1
-      ---------
-          1 1 1
+1. Line the numbers up on the right:
+      1100
+    -  101
+    ------
+       111
+2. 1s column: 0 - 1 cannot be done. The 2s column has 0, so it cannot lend yet. Borrow from the 4s column: the 4s becomes 0, the 2s gets 2, then the 2s lends 1 to the 1s, keeping 1.
+3. Now the 1s column has 2: 2 - 1 = 1. Write 1.
+4. 2s column: it has 1 left. 1 - 0 = 1. Write 1.
+5. 4s column: it lent 1, so it has 0. 0 - 1 cannot be done. Borrow from the 8s column: 2 - 1 = 1. Write 1.
+6. 8s column: it lent 1, so it has 0. Leave it out at the front.
+7. Check in base ten: 1100 = 12 and 101 = 5. 12 - 5 = 7, and 111 = 4 + 2 + 1 = 7. ✓
 
-1. Ones column: 0 - 1 needs a borrow. The twos column is 0, so borrow from the
-   fours column: the fours become 0, the twos become 1, and the ones become 10.
-   10 - 1 = 1.
-2. Twos column: 1 - 0 = 1.
-3. Fours column: 0 - 1 needs a borrow from the eights: the eights become 0, and
-   10 - 1 = 1.
-4. Eights column: 0.
-
-Answer: 111 (base 2). Check: 12 - 5 = 7.
+Answer: 111 (base two).
 """
 difficulty = 0.15
 
@@ -77,11 +106,16 @@ title = "Adding in base two"
 body = """
 Work out 10 + 11 in base two. Type the digits only.
 
-1. Add column by column from the right. In base two, 1 + 1 = 10₂.
-2. 1s column: 0 + 1 = 1 = 1₂, write 1.
-3. 2s column: 1 + 1 = 2 = 10₂, write 0, carry 1.
-4. 4s column: 0 + 0 + 1 (carried) = 1 = 1₂, write 1.
-5. Check in base ten: 2 + 3 = 5, and 5 = 101₂.
+1. Set the numbers out in columns, lined up on the right:
+       10
+    +  11
+    -----
+      101
+2. Add column by column from the right. Remember: in base two there is no digit 2. 1 + 1 = 2, which is written 10₂ (write 0, carry 1). 1 + 1 + 1 = 3, which is 11₂ (write 1, carry 1).
+3. 1s column: 0 + 1 = 1 = 1₂, write 1.
+4. 2s column: 1 + 1 = 2 = 10₂, write 0, carry 1.
+5. 4s column: 0 + 0 + 1 (carried) = 1 = 1₂, write 1.
+6. Check in base ten: 2 + 3 = 5, and 5 = 101₂.
 
 Answer: 101
 """
@@ -93,12 +127,17 @@ title = "Adding in base two"
 body = """
 Work out 111 + 100 in base two. Type the digits only.
 
-1. Add column by column from the right. In base two, 1 + 1 = 10₂.
-2. 1s column: 1 + 0 = 1 = 1₂, write 1.
-3. 2s column: 1 + 0 = 1 = 1₂, write 1.
-4. 4s column: 1 + 1 = 2 = 10₂, write 0, carry 1.
-5. 8s column: 0 + 0 + 1 (carried) = 1 = 1₂, write 1.
-6. Check in base ten: 7 + 4 = 11, and 11 = 1011₂.
+1. Set the numbers out in columns, lined up on the right:
+       111
+    +  100
+    ------
+      1011
+2. Add column by column from the right. Remember: in base two there is no digit 2. 1 + 1 = 2, which is written 10₂ (write 0, carry 1). 1 + 1 + 1 = 3, which is 11₂ (write 1, carry 1).
+3. 1s column: 1 + 0 = 1 = 1₂, write 1.
+4. 2s column: 1 + 0 = 1 = 1₂, write 1.
+5. 4s column: 1 + 1 = 2 = 10₂, write 0, carry 1.
+6. 8s column: 0 + 0 + 1 (carried) = 1 = 1₂, write 1.
+7. Check in base ten: 7 + 4 = 11, and 11 = 1011₂.
 
 Answer: 1011
 """
@@ -110,11 +149,16 @@ title = "Adding in base two"
 body = """
 Work out 100 + 11 in base two. Type the digits only.
 
-1. Add column by column from the right. In base two, 1 + 1 = 10₂.
-2. 1s column: 0 + 1 = 1 = 1₂, write 1.
-3. 2s column: 0 + 1 = 1 = 1₂, write 1.
-4. 4s column: 1 + 0 = 1 = 1₂, write 1.
-5. Check in base ten: 4 + 3 = 7, and 7 = 111₂.
+1. Set the numbers out in columns, lined up on the right:
+      100
+    +  11
+    -----
+      111
+2. Add column by column from the right. Remember: in base two there is no digit 2. 1 + 1 = 2, which is written 10₂ (write 0, carry 1). 1 + 1 + 1 = 3, which is 11₂ (write 1, carry 1).
+3. 1s column: 0 + 1 = 1 = 1₂, write 1.
+4. 2s column: 0 + 1 = 1 = 1₂, write 1.
+5. 4s column: 1 + 0 = 1 = 1₂, write 1.
+6. Check in base ten: 4 + 3 = 7, and 7 = 111₂.
 
 Answer: 111
 """
@@ -126,13 +170,18 @@ title = "Adding in base two"
 body = """
 Work out 1111 + 1110 in base two. Type the digits only.
 
-1. Add column by column from the right. In base two, 1 + 1 = 10₂.
-2. 1s column: 1 + 0 = 1 = 1₂, write 1.
-3. 2s column: 1 + 1 = 2 = 10₂, write 0, carry 1.
-4. 4s column: 1 + 1 + 1 (carried) = 3 = 11₂, write 1, carry 1.
-5. 8s column: 1 + 1 + 1 (carried) = 3 = 11₂, write 1, carry 1.
-6. 16s column: 0 + 0 + 1 (carried) = 1 = 1₂, write 1.
-7. Check in base ten: 15 + 14 = 29, and 29 = 11101₂.
+1. Set the numbers out in columns, lined up on the right:
+       1111
+    +  1110
+    -------
+      11101
+2. Add column by column from the right. Remember: in base two there is no digit 2. 1 + 1 = 2, which is written 10₂ (write 0, carry 1). 1 + 1 + 1 = 3, which is 11₂ (write 1, carry 1).
+3. 1s column: 1 + 0 = 1 = 1₂, write 1.
+4. 2s column: 1 + 1 = 2 = 10₂, write 0, carry 1.
+5. 4s column: 1 + 1 + 1 (carried) = 3 = 11₂, write 1, carry 1.
+6. 8s column: 1 + 1 + 1 (carried) = 3 = 11₂, write 1, carry 1.
+7. 16s column: 0 + 0 + 1 (carried) = 1 = 1₂, write 1.
+8. Check in base ten: 15 + 14 = 29, and 29 = 11101₂.
 
 Answer: 11101
 """
@@ -144,9 +193,18 @@ title = "Subtracting in base two"
 body = """
 Work out 1100 - 1011 in base two. Type the digits only.
 
-1. Subtract column by column from the right: 1 - 0 = 1, 1 - 1 = 0, 0 - 0 = 0.
-2. For 0 - 1, borrow from the next column: the borrowed 1 is worth 2, so 2 - 1 = 1.
-3. Check by adding back: 1 + 1011 = 1100₂. In base ten, 12 - 11 = 1.
+1. Set the numbers out in columns, lined up on the right:
+      1100
+    - 1011
+    ------
+         1
+2. Take away column by column from the right. When the top digit is too small, borrow 1 from the next column on the left. In base two, a borrowed 1 is worth 2 (not 10).
+3. 1s column: 0 - 1 cannot be done, so borrow 1 from the next column on the left. In this column it is worth 2: 0 + 2 = 2, and 2 - 1 = 1. Write 1.
+4. 2s column: the top digit is 0, but this column lent 1 to its right. To do that it borrowed from the column on its left too: 0 + 2 = 2, and after lending 1 it has 1 left. 1 - 1 = 0. Write 0.
+5. 4s column: The top digit was 1, but it lent 1 to the column on its right, so it is now 0. 0 - 0 = 0. Write 0.
+6. 8s column: 1 - 1 = 0. Write 0.
+7. Drop any 0s at the front of the answer: 1.
+8. Check in base ten: 1100₂ = 12 and 1011₂ = 11. 12 - 11 = 1, and 1₂ = 1. ✓
 
 Answer: 1
 """
@@ -158,9 +216,19 @@ title = "Subtracting in base two"
 body = """
 Work out 11011 - 10100 in base two. Type the digits only.
 
-1. Subtract column by column from the right: 1 - 0 = 1, 1 - 1 = 0, 0 - 0 = 0.
-2. For 0 - 1, borrow from the next column: the borrowed 1 is worth 2, so 2 - 1 = 1.
-3. Check by adding back: 111 + 10100 = 11011₂. In base ten, 27 - 20 = 7.
+1. Set the numbers out in columns, lined up on the right:
+      11011
+    - 10100
+    -------
+        111
+2. Take away column by column from the right. When the top digit is too small, borrow 1 from the next column on the left. In base two, a borrowed 1 is worth 2 (not 10).
+3. 1s column: 1 - 0 = 1. Write 1.
+4. 2s column: 1 - 0 = 1. Write 1.
+5. 4s column: 0 - 1 cannot be done, so borrow 1 from the next column on the left. In this column it is worth 2: 0 + 2 = 2, and 2 - 1 = 1. Write 1.
+6. 8s column: The top digit was 1, but it lent 1 to the column on its right, so it is now 0. 0 - 0 = 0. Write 0.
+7. 16s column: 1 - 1 = 0. Write 0.
+8. Drop any 0s at the front of the answer: 111.
+9. Check in base ten: 11011₂ = 27 and 10100₂ = 20. 27 - 20 = 7, and 111₂ = 7. ✓
 
 Answer: 111
 """
@@ -172,9 +240,18 @@ title = "Subtracting in base two"
 body = """
 Work out 11111 - 1001 in base two. Type the digits only.
 
-1. Subtract column by column from the right: 1 - 0 = 1, 1 - 1 = 0, 0 - 0 = 0.
-2. For 0 - 1, borrow from the next column: the borrowed 1 is worth 2, so 2 - 1 = 1.
-3. Check by adding back: 10110 + 1001 = 11111₂. In base ten, 31 - 9 = 22.
+1. Set the numbers out in columns, lined up on the right:
+      11111
+    -  1001
+    -------
+      10110
+2. Take away column by column from the right. When the top digit is too small, borrow 1 from the next column on the left. In base two, a borrowed 1 is worth 2 (not 10).
+3. 1s column: 1 - 1 = 0. Write 0.
+4. 2s column: 1 - 0 = 1. Write 1.
+5. 4s column: 1 - 0 = 1. Write 1.
+6. 8s column: 1 - 1 = 0. Write 0.
+7. 16s column: 1 - 0 = 1. Write 1.
+8. Check in base ten: 11111₂ = 31 and 1001₂ = 9. 31 - 9 = 22, and 10110₂ = 22. ✓
 
 Answer: 10110
 """
@@ -186,9 +263,19 @@ title = "Subtracting in base two"
 body = """
 Work out 111010 - 11000 in base two. Type the digits only.
 
-1. Subtract column by column from the right: 1 - 0 = 1, 1 - 1 = 0, 0 - 0 = 0.
-2. For 0 - 1, borrow from the next column: the borrowed 1 is worth 2, so 2 - 1 = 1.
-3. Check by adding back: 100010 + 11000 = 111010₂. In base ten, 58 - 24 = 34.
+1. Set the numbers out in columns, lined up on the right:
+      111010
+    -  11000
+    --------
+      100010
+2. Take away column by column from the right. When the top digit is too small, borrow 1 from the next column on the left. In base two, a borrowed 1 is worth 2 (not 10).
+3. 1s column: 0 - 0 = 0. Write 0.
+4. 2s column: 1 - 0 = 1. Write 1.
+5. 4s column: 0 - 0 = 0. Write 0.
+6. 8s column: 1 - 1 = 0. Write 0.
+7. 16s column: 1 - 1 = 0. Write 0.
+8. 32s column: 1 - 0 = 1. Write 1.
+9. Check in base ten: 111010₂ = 58 and 11000₂ = 24. 58 - 24 = 34, and 100010₂ = 34. ✓
 
 Answer: 100010
 """
@@ -313,18 +400,23 @@ description = "Multiply binary numbers using long multiplication."
 prerequisites = ["jss1_base_two_add_subtract"]
 
 [[concepts.lessons]]
-title = "Long multiplication with only 0 and 1"
+title = "Multiplying in base two"
 body = """
-Binary multiplication is long multiplication where every step is easy:
+Multiplying in base two uses long multiplication, but every step is easy. There are only three facts:
+    0 × 0 = 0
+    0 × 1 = 0
+    1 × 1 = 1
 
-    0 × 0 = 0,  0 × 1 = 0,  1 × 1 = 1.
+A shortcut first. In base ten, × 10 puts a 0 on the end: 35 × 10 = 350.
+In base two it is the same: × 10 (base two) puts a 0 on the end, × 100 puts two 0s, and × 1000 puts three 0s.
+101 × 10 = 1010. (In base ten: 5 × 2 = 10.)
 
-Multiply the top number by each digit of the bottom number, starting from the
-right. A 1 copies the top number. A 0 gives a row of zeros. Shift each new row
-one place to the left, then add all the rows in base two.
-
-Multiplying by 10 (base 2) shifts a number one place left and puts a 0 on the
-end, just as multiplying by 10 does in base ten. It doubles the number.
+Long multiplication:
+1. Take the digits of the bottom number one at a time, starting from the right.
+2. A digit 1 means: copy the top number. A digit 0 means: nothing (a row of zeros).
+3. Each new row moves one place to the left. Put a 0 on the end for each place it moves.
+4. Add all the rows in base two.
+5. Check in base ten.
 """
 
 [[concepts.examples]]
@@ -332,15 +424,17 @@ title = "A two-digit multiplier"
 body = """
 Work out 101 × 11 in base two.
 
-          1 0 1
-        ×   1 1
-        -------
-          1 0 1     (101 × 1)
-        1 0 1 0     (101 × 1, shifted one place left)
-        -------
-        1 1 1 1
+1. Take the digits of 11 from the right.
+2. The 1s digit is 1: copy 101. First row: 101.
+3. The 2s digit is 1: copy 101 and move it one place left by putting a 0 on the end. Second row: 1010.
+4. Add the rows in base two:
+       101
+    + 1010
+    ------
+      1111
+5. Check in base ten: 101 = 5 and 11 = 3. 5 × 3 = 15, and 1111 = 8 + 4 + 2 + 1 = 15. ✓
 
-Answer: 1111 (base 2). Check: 5 × 3 = 15, and 1111 (base 2) = 8 + 4 + 2 + 1 = 15.
+Answer: 1111 (base two).
 """
 difficulty = 0.1
 
@@ -349,16 +443,18 @@ title = "A multiplier with a zero"
 body = """
 Work out 111 × 101 in base two.
 
-            1 1 1
-          × 1 0 1
-          -------
-            1 1 1     (111 × 1)
-          0 0 0 0     (111 × 0, shifted)
-        1 1 1 0 0     (111 × 1, shifted twice)
-        ---------
-        1 0 0 0 1 1
+1. Take the digits of 101 from the right.
+2. The 1s digit is 1: copy 111. First row: 111.
+3. The 2s digit is 0: no row.
+4. The 4s digit is 1: copy 111 and move it two places left by putting two 0s on the end. Row: 11100.
+5. Add the rows in base two:
+        111
+    + 11100
+    -------
+     100011
+6. Check in base ten: 111 = 7 and 101 = 5. 7 × 5 = 35, and 100011 = 32 + 2 + 1 = 35. ✓
 
-Answer: 100011 (base 2). Check: 7 × 5 = 35 = 32 + 2 + 1.
+Answer: 100011 (base two).
 """
 difficulty = 0.15
 
@@ -367,8 +463,9 @@ title = "Multiplying by 10₂, 100₂ and 1000₂"
 body = """
 Work out 1000 × 1000 in base two. Type the digits only.
 
-1. 1000₂ is 8. Multiplying by it adds 3 zeros on the right, just as × 10 does in base ten.
-2. Check: 8 × 8 = 64 = 1000000₂.
+1. In base ten, × 10 puts one 0 on the end, and × 100 puts two. Base two works the same way with 10₂, 100₂ and 1000₂.
+2. 1000 has 3 zeros, so write 3 zeros on the end of 1000: 1000000.
+3. Check in base ten: 1000₂ = 8 and 1000₂ = 8. 8 × 8 = 64, and 1000000₂ = 64. ✓
 
 Answer: 1000000
 """
@@ -380,8 +477,9 @@ title = "Multiplying by 10₂, 100₂ and 1000₂"
 body = """
 Work out 11100 × 100 in base two. Type the digits only.
 
-1. 100₂ is 4. Multiplying by it adds 2 zeros on the right, just as × 10 does in base ten.
-2. Check: 28 × 4 = 112 = 1110000₂.
+1. In base ten, × 10 puts one 0 on the end, and × 100 puts two. Base two works the same way with 10₂, 100₂ and 1000₂.
+2. 100 has 2 zeros, so write 2 zeros on the end of 11100: 1110000.
+3. Check in base ten: 11100₂ = 28 and 100₂ = 4. 28 × 4 = 112, and 1110000₂ = 112. ✓
 
 Answer: 1110000
 """
@@ -393,10 +491,15 @@ title = "Multiplying in base two"
 body = """
 Work out 1101 × 101 in base two. Type the digits only.
 
-1. Multiply 1101 by each digit of 101, from the right, shifting one place left each time. A 0 digit gives a row of zeros.
-2. The rows to add are 1101, 110100.
-3. Add the rows in base two: 1000001.
-4. Check in base ten: 13 × 5 = 65 = 1000001₂.
+1. Use long multiplication. Take the digits of 101 one at a time, from the right.
+2. A digit 1 copies 1101. A digit 0 gives nothing. Each new row moves one more place to the left, so add a 0 on the end for each place it moves.
+3. The 1s digit is 1, so the row is 1101; the 2s digit is 0, so there is no row; the 4s digit is 1, so the row is 110100.
+4. Add the rows in base two, carrying as usual:
+         1101
+    +  110100
+    ---------
+      1000001
+5. Check in base ten: 1101₂ = 13 and 101₂ = 5. 13 × 5 = 65, and 1000001₂ = 65. ✓
 
 Answer: 1000001
 """
@@ -408,10 +511,16 @@ title = "Multiplying in base two"
 body = """
 Work out 1000 × 111 in base two. Type the digits only.
 
-1. Multiply 1000 by each digit of 111, from the right, shifting one place left each time. A 0 digit gives a row of zeros.
-2. The rows to add are 1000, 10000, 100000.
-3. Add the rows in base two: 111000.
-4. Check in base ten: 8 × 7 = 56 = 111000₂.
+1. Use long multiplication. Take the digits of 111 one at a time, from the right.
+2. A digit 1 copies 1000. A digit 0 gives nothing. Each new row moves one more place to the left, so add a 0 on the end for each place it moves.
+3. The 1s digit is 1, so the row is 1000; the 2s digit is 1, so the row is 10000; the 4s digit is 1, so the row is 100000.
+4. Add the rows in base two, carrying as usual:
+        1000
+       10000
+    + 100000
+    --------
+      111000
+5. Check in base ten: 1000₂ = 8 and 111₂ = 7. 8 × 7 = 56, and 111000₂ = 56. ✓
 
 Answer: 111000
 """
@@ -423,10 +532,16 @@ title = "Multiplying in base two"
 body = """
 Work out 1011 × 111 in base two. Type the digits only.
 
-1. Multiply 1011 by each digit of 111, from the right, shifting one place left each time. A 0 digit gives a row of zeros.
-2. The rows to add are 1011, 10110, 101100.
-3. Add the rows in base two: 1001101.
-4. Check in base ten: 11 × 7 = 77 = 1001101₂.
+1. Use long multiplication. Take the digits of 111 one at a time, from the right.
+2. A digit 1 copies 1011. A digit 0 gives nothing. Each new row moves one more place to the left, so add a 0 on the end for each place it moves.
+3. The 1s digit is 1, so the row is 1011; the 2s digit is 1, so the row is 10110; the 4s digit is 1, so the row is 101100.
+4. Add the rows in base two, carrying as usual:
+         1011
+        10110
+    +  101100
+    ---------
+      1001101
+5. Check in base ten: 1011₂ = 11 and 111₂ = 7. 11 × 7 = 77, and 1001101₂ = 77. ✓
 
 Answer: 1001101
 """
@@ -438,10 +553,15 @@ title = "Multiplying in base two"
 body = """
 Work out 11010 × 11 in base two. Type the digits only.
 
-1. Multiply 11010 by each digit of 11, from the right, shifting one place left each time. A 0 digit gives a row of zeros.
-2. The rows to add are 11010, 110100.
-3. Add the rows in base two: 1001110.
-4. Check in base ten: 26 × 3 = 78 = 1001110₂.
+1. Use long multiplication. Take the digits of 11 one at a time, from the right.
+2. A digit 1 copies 11010. A digit 0 gives nothing. Each new row moves one more place to the left, so add a 0 on the end for each place it moves.
+3. The 1s digit is 1, so the row is 11010; the 2s digit is 1, so the row is 110100.
+4. Add the rows in base two, carrying as usual:
+        11010
+    +  110100
+    ---------
+      1001110
+5. Check in base ten: 11010₂ = 26 and 11₂ = 3. 26 × 3 = 78, and 1001110₂ = 78. ✓
 
 Answer: 1001110
 """
@@ -453,10 +573,15 @@ title = "Multiplying in base two"
 body = """
 Work out 10100 × 11 in base two. Type the digits only.
 
-1. Multiply 10100 by each digit of 11, from the right, shifting one place left each time. A 0 digit gives a row of zeros.
-2. The rows to add are 10100, 101000.
-3. Add the rows in base two: 111100.
-4. Check in base ten: 20 × 3 = 60 = 111100₂.
+1. Use long multiplication. Take the digits of 11 one at a time, from the right.
+2. A digit 1 copies 10100. A digit 0 gives nothing. Each new row moves one more place to the left, so add a 0 on the end for each place it moves.
+3. The 1s digit is 1, so the row is 10100; the 2s digit is 1, so the row is 101000.
+4. Add the rows in base two, carrying as usual:
+       10100
+    + 101000
+    --------
+      111100
+5. Check in base ten: 10100₂ = 20 and 11₂ = 3. 20 × 3 = 60, and 111100₂ = 60. ✓
 
 Answer: 111100
 """
@@ -468,10 +593,16 @@ title = "Multiplying in base two"
 body = """
 Work out 11100 × 1110 in base two. Type the digits only.
 
-1. Multiply 11100 by each digit of 1110, from the right, shifting one place left each time. A 0 digit gives a row of zeros.
-2. The rows to add are 111000, 1110000, 11100000.
-3. Add the rows in base two: 110001000.
-4. Check in base ten: 28 × 14 = 392 = 110001000₂.
+1. Use long multiplication. Take the digits of 1110 one at a time, from the right.
+2. A digit 1 copies 11100. A digit 0 gives nothing. Each new row moves one more place to the left, so add a 0 on the end for each place it moves.
+3. The 1s digit is 0, so there is no row; the 2s digit is 1, so the row is 111000; the 4s digit is 1, so the row is 1110000; the 8s digit is 1, so the row is 11100000.
+4. Add the rows in base two, carrying as usual:
+         111000
+        1110000
+    +  11100000
+    -----------
+      110001000
+5. Check in base ten: 11100₂ = 28 and 1110₂ = 14. 28 × 14 = 392, and 110001000₂ = 392. ✓
 
 Answer: 110001000
 """

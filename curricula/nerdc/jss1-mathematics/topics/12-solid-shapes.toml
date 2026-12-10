@@ -14,23 +14,36 @@ description = "Describe cubes, cuboids and other solids by their faces, edges an
 prerequisites = []
 
 [[concepts.lessons]]
-title = "Describing a solid"
+title = "Solid shapes"
 body = """
-A solid (three-dimensional) shape has length, width and height. We describe it
-by counting three things:
+A solid shape is not flat. It has length, width and height, so you can hold it. We call it a three-dimensional (3D) shape.
 
-- Faces: the flat surfaces.
-- Edges: the lines where two faces meet.
-- Vertices: the corners, where edges meet. One is a vertex.
+We describe a solid by counting three things:
+- Faces: the flat surfaces. A face is like a side of a box.
+- Edges: the straight lines where two faces meet.
+- Vertices: the corners, where edges meet. One corner is a vertex.
 
-A cuboid is shaped like a box or a brick. It has 6 rectangular faces, 12 edges
-and 8 vertices. Opposite faces are the same size.
+A cuboid is shaped like a carton, a brick or a matchbox. It has 6 rectangular faces, 12 edges and 8 vertices.
+A cube is a cuboid where every face is a square, like a die (dice) or a cube of Maggi. It also has 6 faces, 12 edges and 8 vertices.
+"""
 
-A cube is a special cuboid whose faces are all equal squares. It also has 6
-faces, 12 edges and 8 vertices.
+[[concepts.lessons]]
+title = "Prisms and pyramids"
+body = """
+A prism has two matching ends joined by flat sides. It has the same shape all the way through, like a loaf of bread. A cuboid is a prism with rectangle ends.
 
-Other common solids include the cylinder (like a tin of tomatoes), the cone, the
-sphere (like a ball), the triangular prism and the pyramid.
+If each end has n sides, a prism has:
+- n + 2 faces (the 2 ends and n sides)
+- 3 × n edges (n round each end, and n joining the ends)
+- 2 × n vertices (n at each end)
+
+A pyramid has a flat base and triangle sides that meet at a point at the top, called the apex.
+If the base has n sides, a pyramid has n + 1 faces, 2 × n edges and n + 1 vertices.
+
+Other solids: a cylinder (like a tin of tomatoes), a cone (like a funnel) and a sphere (like a ball).
+
+Euler's rule works for solids with flat faces: faces + vertices - edges = 2.
+For a cube: 6 + 8 - 12 = 2. ✓
 """
 
 [[concepts.examples]]
@@ -38,22 +51,25 @@ title = "A square-based pyramid"
 body = """
 How many faces, edges and vertices does a square-based pyramid have?
 
-1. Faces: 1 square base + 4 triangles = 5.
-2. Edges: 4 round the base + 4 rising to the top = 8.
-3. Vertices: 4 at the base + 1 at the top = 5.
+1. Faces: there is 1 square base. Each of its 4 sides has a triangle rising from it. So 1 + 4 = 5 faces.
+2. Edges: there are 4 edges round the base, and 4 edges going up to the top. So 4 + 4 = 8 edges.
+3. Vertices: there are 4 corners on the base and 1 at the top (the apex). So 4 + 1 = 5 vertices.
+4. Check with Euler's rule: 5 + 5 - 8 = 2. ✓
 
-Answer: 5 faces, 8 edges, 5 vertices.
+Answer: 5 faces, 8 edges and 5 vertices.
 """
 difficulty = 0.1
 
 [[concepts.examples]]
 title = "Total edge length of a box"
 body = """
-A cuboid measures 5 cm by 3 cm by 2 cm. A wire frame is made along all of its
-edges. How much wire is needed?
+A cuboid measures 5 cm by 3 cm by 2 cm. A wire frame is made along all of its edges. How much wire is needed?
 
-1. A cuboid has 12 edges: 4 of each length.
-2. Total = 4 × 5 + 4 × 3 + 4 × 2 = 20 + 12 + 8 = 40.
+1. A cuboid has 12 edges. They come in three groups of 4: 4 lengths, 4 widths and 4 heights.
+2. The 4 lengths: 4 × 5 = 20 cm.
+3. The 4 widths: 4 × 3 = 12 cm.
+4. The 4 heights: 4 × 2 = 8 cm.
+5. Add them: 20 + 12 + 8 = 40 cm.
 
 Answer: 40 cm of wire.
 """
@@ -64,8 +80,9 @@ title = "Faces, edges and vertices"
 body = """
 How many edges does a cuboid have?
 
-1. A cuboid has 6 faces, 12 edges and 8 vertices.
-2. So it has 12 edges.
+1. Faces are the flat surfaces. Edges are the lines where two faces meet. Vertices are the corners.
+2. Think of a carton or brick. It has 6 faces (top, bottom, front, back, left, right), 12 edges (4 round the top, 4 round the bottom, 4 going up) and 8 vertices (4 at the top, 4 at the bottom).
+3. So a cuboid has 12 edges.
 
 Answer: 12
 """
@@ -77,8 +94,9 @@ title = "Faces, edges and vertices"
 body = """
 How many edges does a triangular prism have?
 
-1. The end faces have 3 sides. A prism has 2 ends and 3 side faces (5 faces), 3 edges on each end plus 3 joining them (9 edges), and 3 corners at each end (6 vertices).
-2. So it has 9 edges.
+1. Faces are flat surfaces, edges are where two faces meet, and vertices are corners.
+2. The end faces have 3 sides. A prism has 2 ends and 3 side faces (5 faces), 3 edges on each end plus 3 joining them (9 edges), and 3 corners at each end (6 vertices).
+3. So it has 9 edges.
 
 Answer: 9
 """
@@ -90,8 +108,9 @@ title = "Faces, edges and vertices"
 body = """
 How many vertices does a triangular prism have?
 
-1. The end faces have 3 sides. A prism has 2 ends and 3 side faces (5 faces), 3 edges on each end plus 3 joining them (9 edges), and 3 corners at each end (6 vertices).
-2. So it has 6 vertices.
+1. Faces are flat surfaces, edges are where two faces meet, and vertices are corners.
+2. The end faces have 3 sides. A prism has 2 ends and 3 side faces (5 faces), 3 edges on each end plus 3 joining them (9 edges), and 3 corners at each end (6 vertices).
+3. So it has 6 vertices.
 
 Answer: 6
 """
@@ -103,8 +122,9 @@ title = "Faces, edges and vertices"
 body = """
 How many edges does an octagonal prism have?
 
-1. The end faces have 8 sides. A prism has 2 ends and 8 side faces (10 faces), 8 edges on each end plus 8 joining them (24 edges), and 8 corners at each end (16 vertices).
-2. So it has 24 edges.
+1. Faces are flat surfaces, edges are where two faces meet, and vertices are corners.
+2. The end faces have 8 sides. A prism has 2 ends and 8 side faces (10 faces), 8 edges on each end plus 8 joining them (24 edges), and 8 corners at each end (16 vertices).
+3. So it has 24 edges.
 
 Answer: 24
 """
@@ -116,8 +136,9 @@ title = "Faces, edges and vertices"
 body = """
 How many edges does an octagonal-based pyramid have?
 
-1. The base has 8 sides. A pyramid has the base plus 8 triangular faces (9 faces), 8 base edges and 8 slant edges (16 edges), and 8 base corners plus the apex (9 vertices).
-2. So it has 16 edges.
+1. Faces are flat surfaces, edges are where two faces meet, and vertices are corners.
+2. The base has 8 sides. A pyramid has the base plus 8 triangular faces (9 faces), 8 base edges and 8 slant edges (16 edges), and 8 base corners plus the apex (9 vertices).
+3. So it has 16 edges.
 
 Answer: 16
 """
@@ -129,8 +150,9 @@ title = "Faces, edges and vertices"
 body = """
 How many faces does a hexagonal prism have?
 
-1. The end faces have 6 sides. A prism has 2 ends and 6 side faces (8 faces), 6 edges on each end plus 6 joining them (18 edges), and 6 corners at each end (12 vertices).
-2. So it has 8 faces.
+1. Faces are flat surfaces, edges are where two faces meet, and vertices are corners.
+2. The end faces have 6 sides. A prism has 2 ends and 6 side faces (8 faces), 6 edges on each end plus 6 joining them (18 edges), and 6 corners at each end (12 vertices).
+3. So it has 8 faces.
 
 Answer: 8
 """
@@ -142,8 +164,10 @@ title = "Euler's rule"
 body = """
 A solid has 5 faces and 9 edges. Using Euler's rule F + V - E = 2, how many vertices does it have?
 
-1. F + V - E = 2, so 5 + V - 9 = 2.
-2. V = 2 - 5 + 9 = 6.
+1. Euler's rule links faces (F), vertices (V) and edges (E) for solids with flat faces: F + V - E = 2.
+2. Put in what we know: 5 + V - 9 = 2.
+3. 5 - 9 = -4, so V + (-4) = 2.
+4. Add 4 to both sides: V = 2 + 4 = 6.
 
 Answer: 6
 """
@@ -155,8 +179,10 @@ title = "Euler's rule"
 body = """
 A solid has 7 faces and 15 edges. Using Euler's rule F + V - E = 2, how many vertices does it have?
 
-1. F + V - E = 2, so 7 + V - 15 = 2.
-2. V = 2 - 7 + 15 = 10.
+1. Euler's rule links faces (F), vertices (V) and edges (E) for solids with flat faces: F + V - E = 2.
+2. Put in what we know: 7 + V - 15 = 2.
+3. 7 - 15 = -8, so V + (-8) = 2.
+4. Add 8 to both sides: V = 2 + 8 = 10.
 
 Answer: 10
 """
@@ -281,52 +307,57 @@ description = "Find the volume of cubes and cuboids, and use litres for capacity
 prerequisites = ["jss1_cubes_cuboids", "jss1_area_rectangles"]
 
 [[concepts.lessons]]
-title = "Layers of cubes"
+title = "What volume means"
 body = """
-Volume is the amount of space a solid takes up. It is measured in cubic units:
-cm³, m³ and so on. 1 cm³ is the space taken by a cube 1 cm on each side.
+Volume is the amount of space a solid takes up, or the space inside a box.
 
-A cuboid 4 cm long, 3 cm wide and 2 cm high holds 2 layers, each of 4 × 3 = 12
-unit cubes, so 24 cm³ in all.
+We measure volume by counting cubes.
+- 1 cm³ (one cubic centimetre) is a cube 1 cm long, 1 cm wide and 1 cm high. It is about the size of a sugar cube.
+- 1 m³ is a cube 1 m on every side.
 
-- Volume of a cuboid = length × width × height.
-- Volume of a cube = side × side × side = s³.
+The small 3 in cm³ reminds us that volume has three directions: length, width and height.
+"""
 
-Capacity is how much a container holds. 1 litre = 1,000 cm³, so a tank of
-volume 60,000 cm³ holds 60 litres. 1 m³ = 1,000 litres.
+[[concepts.lessons]]
+title = "Volume of a cuboid and a cube"
+body = """
+Look at a box 4 cm long, 3 cm wide and 2 cm high. Fill it with 1 cm cubes.
+The bottom layer has 4 × 3 = 12 cubes.
+There are 2 layers, so there are 12 × 2 = 24 cubes.
+The volume is 24 cm³.
+
+So we just multiply:
+    Volume of a cuboid = length × width × height
+    Volume of a cube = side × side × side
+
+Capacity means how much a container can hold, like water in a tank.
+    1 litre = 1,000 cm³
+    1 m³ = 1,000 litres
+A tank of volume 60,000 cm³ holds 60,000 ÷ 1,000 = 60 litres.
 """
 
 [[concepts.examples]]
 title = "Volume of a box"
 body = """
-Find the volume of a box 12 cm long, 8 cm wide and 5 cm high.
+Find the volume of a carton 12 cm long, 8 cm wide and 5 cm high.
 
-1. Volume = l × w × h = 12 × 8 × 5.
-2. 12 × 8 = 96, and 96 × 5 = 480.
+1. Volume of a cuboid = length × width × height.
+2. Start with the bottom layer: 12 × 8 = 96 cubes.
+3. There are 5 layers: 96 × 5 = 480.
+4. The lengths are in cm, so the volume is in cm³.
 
 Answer: 480 cm³.
 """
 difficulty = 0.1
 
 [[concepts.examples]]
-title = "How much water?"
-body = """
-A water tank is a cuboid 2 m long, 1.5 m wide and 1 m high. How many litres does
-it hold when full?
-
-1. Volume = 2 × 1.5 × 1 = 3 m³.
-2. 1 m³ = 1,000 litres, so 3 m³ = 3,000 litres.
-
-Answer: 3,000 litres.
-"""
-difficulty = 0.15
-
-[[concepts.examples]]
 title = "Volume of a cube"
 body = """
 What is the volume of a cube of side 3 cm, in cm³?
 
-1. Volume = side × side × side = 3 × 3 × 3 = 27 cm³.
+1. Volume is the amount of space inside a solid. We measure it in cubes. 1 cm³ is a cube 1 cm on every side.
+2. All the sides of a cube are equal. Volume = side × side × side = 3 × 3 × 3.
+3. 3 × 3 = 9, and 9 × 3 = 27 cm³.
 
 Answer: 27 cm³
 """
@@ -338,7 +369,9 @@ title = "Volume of a cube"
 body = """
 What is the volume of a cube of side 5 cm, in cm³?
 
-1. Volume = side × side × side = 5 × 5 × 5 = 125 cm³.
+1. Volume is the amount of space inside a solid. We measure it in cubes. 1 cm³ is a cube 1 cm on every side.
+2. All the sides of a cube are equal. Volume = side × side × side = 5 × 5 × 5.
+3. 5 × 5 = 25, and 25 × 5 = 125 cm³.
 
 Answer: 125 cm³
 """
@@ -350,7 +383,8 @@ title = "Volume of a cuboid"
 body = """
 A cuboid is 6 cm by 4 cm by 4 cm. What is its volume, in cm³?
 
-1. Volume = length × width × height = 6 × 4 × 4 = 96 cm³.
+1. Volume = length × width × height. Think of layers: the bottom layer holds 6 × 4 = 24 small cubes.
+2. There are 4 layers, so multiply by the height: 24 × 4 = 96 cm³.
 
 Answer: 96 cm³
 """
@@ -362,8 +396,9 @@ title = "A missing length"
 body = """
 A cuboid has volume 200 cm³. Its length is 10 cm and its width is 4 cm. What is its height, in cm?
 
-1. Base area = 10 × 4 = 40 cm².
-2. Height = volume ÷ base area = 200 ÷ 40 = 5 cm.
+1. Volume = length × width × height. First multiply the two lengths we know: 10 × 4 = 40. This is the area of the base.
+2. So 40 × height = 200.
+3. Divide to undo the ×: height = 200 ÷ 40 = 5 cm.
 
 Answer: 5 cm
 """
@@ -375,8 +410,9 @@ title = "Volume and capacity"
 body = """
 A water tank measures 70 cm by 20 cm by 50 cm. How many litres does it hold when full?
 
-1. Volume = 70 × 20 × 50 = 70,000 cm³.
-2. 1 litre = 1,000 cm³, so 70,000 ÷ 1,000 = 70 litres.
+1. Find the volume: length × width × height = 70 × 20 × 50 = 70,000 cm³.
+2. 1 litre is the same as 1,000 cm³ (a cube 10 cm on each side). So divide by 1,000 to change cm³ to litres.
+3. 70,000 ÷ 1,000 = 70 litres.
 
 Answer: 70 litres
 """
@@ -388,8 +424,9 @@ title = "Packing cubes"
 body = """
 How many cubes of side 5 cm fit exactly into a box 25 cm by 10 cm by 15 cm?
 
-1. Along each edge: 25 ÷ 5 = 5, 10 ÷ 5 = 2, 15 ÷ 5 = 3.
-2. Number of cubes: 5 × 2 × 3 = 30.
+1. Find how many cubes fit along each edge of the box. Along the length: 25 ÷ 5 = 5. Along the width: 10 ÷ 5 = 2. Up the height: 15 ÷ 5 = 3.
+2. One layer holds 5 × 2 = 10 cubes, and there are 3 layers.
+3. Number of cubes: 10 × 3 = 30.
 
 Answer: 30
 """
@@ -401,7 +438,9 @@ title = "Volume in metres"
 body = """
 A swimming pool is 8 m long and 3 m wide, and the water is 2 m deep. What volume of water is in it, in m³?
 
-1. Volume = 8 × 3 × 2 = 48 m³.
+1. The water is a cuboid shape: the pool's length and width, and the water's depth as the height.
+2. Volume = length × width × depth = 8 × 3 × 2.
+3. 8 × 3 = 24, and 24 × 2 = 48 m³.
 
 Answer: 48 m³
 """
@@ -413,12 +452,27 @@ title = "Volume in metres"
 body = """
 A swimming pool is 9 m long and 8 m wide, and the water is 1.5 m deep. What volume of water is in it, in m³?
 
-1. Volume = 9 × 8 × 1.5 = 108 m³.
+1. The water is a cuboid shape: the pool's length and width, and the water's depth as the height.
+2. Volume = length × width × depth = 9 × 8 × 1.5.
+3. 9 × 8 = 72, and 72 × 1.5 = 108 m³.
 
 Answer: 108 m³
 """
 difficulty = 0.9
 generated = true
+
+[[concepts.examples]]
+title = "How much water?"
+body = """
+A water tank is a cuboid 2 m long, 1.5 m wide and 1 m high. How many litres does it hold when full?
+
+1. Find the volume first: length × width × height = 2 × 1.5 × 1.
+2. 2 × 1.5 = 3, and 3 × 1 = 3. So the volume is 3 m³.
+3. 1 m³ holds 1,000 litres. So 3 m³ holds 3 × 1,000 = 3,000 litres.
+
+Answer: 3,000 litres.
+"""
+difficulty = 0.95
 
 [[concepts.questions]]
 prompt = "What is the volume of a cube of side 10 cm, in cm³? Give the number without commas."

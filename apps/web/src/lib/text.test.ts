@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { contentParagraphs, unwrapParagraph } from "./text";
+import { contentParagraphs, paragraphSegments, unwrapParagraph } from "./text";
 
 describe("unwrapParagraph", () => {
   it("joins lines that were only wrapped to fit the source file", () => {
@@ -47,6 +47,31 @@ describe("contentParagraphs", () => {
     expect(contentParagraphs("First line\r\nwraps here.\r\n\r\n\r\nSecond.\n\n")).toEqual([
       "First line wraps here.",
       "Second.",
+    ]);
+  });
+});
+
+describe("paragraphSegments", () => {
+  it("keeps plain text as one segment", () => {
+    expect(paragraphSegments("1. Add the tops.")).toEqual([
+      { kind: "text", text: "1. Add the tops." },
+    ]);
+  });
+
+  it("separates a column sum from the step around it and drops the shared indent", () => {
+    const paragraph = contentParagraphs(
+      "1. Line up the points:\n      14.7\n    +  3.9\n    ------\n      18.6\n2. Add.",
+    )[0];
+    expect(paragraphSegments(paragraph)).toEqual([
+      { kind: "text", text: "1. Line up the points:" },
+      { kind: "figure", text: "  14.7\n+  3.9\n------\n  18.6" },
+      { kind: "text", text: "2. Add." },
+    ]);
+  });
+
+  it("leaves a list item's short continuation indent as text", () => {
+    expect(paragraphSegments("- Equal widths\n  are easiest.")).toEqual([
+      { kind: "text", text: "- Equal widths\n  are easiest." },
     ]);
   });
 });

@@ -14,20 +14,45 @@ description = "Add and subtract fractions and mixed numbers with different denom
 prerequisites = ["jss1_comparing_fractions", "jss1_fraction_types"]
 
 [[concepts.lessons]]
-title = "Same-sized pieces first"
+title = "Same bottom number: add the tops"
 body = """
-You can only add or subtract fractions when the pieces are the same size, which
-means the denominators must match.
+You can only add fractions when the pieces are the same size. That means the bottom numbers (denominators) must be the same.
 
-1. Find the lowest common denominator (the LCM of the denominators).
-2. Rewrite each fraction as an equivalent fraction with that denominator.
-3. Add or subtract the numerators. Keep the denominator.
-4. Reduce to lowest terms, and change an improper fraction to a mixed number if
-   needed.
+When they are the same, add the top numbers and keep the bottom number.
+    2/7 + 3/7 = 5/7
+Think of it like this: 2 sevenths + 3 sevenths = 5 sevenths. Just as 2 oranges + 3 oranges = 5 oranges.
 
-A mixed number such as 2 1/3 means 2 + 1/3. To add or subtract mixed numbers,
-you can add the whole numbers and the fractions separately. Or you can change
-each mixed number to an improper fraction first: 2 1/3 = 7/3.
+Do not add the bottom numbers. 2/7 + 3/7 is not 5/14. The pieces are still sevenths.
+
+Taking away works the same way: 5/9 - 2/9 = 3/9 = 1/3.
+"""
+
+[[concepts.lessons]]
+title = "Different bottom numbers"
+body = """
+1/2 + 1/3: the pieces are halves and thirds. They are different sizes, so we must change them first.
+
+1. Find the LCM of the bottom numbers. The LCM of 2 and 3 is 6.
+2. Change each fraction to an equivalent fraction with 6 at the bottom.
+    1/2 = 3/6 (multiply top and bottom by 3)
+    1/3 = 2/6 (multiply top and bottom by 2)
+3. Now the pieces are the same size. Add the tops and keep the bottom.
+    3/6 + 2/6 = 5/6
+4. Simplify the answer if you can. If the top is bigger than the bottom, change it to a mixed number.
+"""
+
+[[concepts.lessons]]
+title = "Mixed numbers"
+body = """
+A mixed number like 2 1/3 means 2 + 1/3.
+
+The safest method is to change every mixed number into an improper fraction first.
+    2 1/3: 2 × 3 + 1 = 7, so 2 1/3 = 7/3.
+Then add or take away as usual. At the end, change the answer back to a mixed number.
+
+Another method: add the whole numbers, then add the fractions, then put them together.
+    2 1/3 + 1 1/3 = (2 + 1) + (1/3 + 1/3) = 3 + 2/3 = 3 2/3.
+This is quick for adding, but taking away can be harder this way, so use the first method when you are not sure.
 """
 
 [[concepts.examples]]
@@ -35,35 +60,23 @@ title = "Different denominators"
 body = """
 Work out 2/3 + 3/4.
 
-1. The LCM of 3 and 4 is 12.
-2. 2/3 = 8/12 and 3/4 = 9/12.
-3. 8/12 + 9/12 = 17/12.
-4. 17/12 = 1 5/12.
+1. The bottom numbers are different (3 and 4), so the pieces are different sizes. First make the bottom numbers the same.
+2. The LCM of 3 and 4 is 12. Use 12 as the new bottom number.
+3. 2/3: 3 × 4 = 12, so multiply the top and bottom by 4. 2/3 = 8/12.
+4. 3/4: 4 × 3 = 12, so multiply the top and bottom by 3. 3/4 = 9/12.
+5. Add the tops and keep the bottom: 8/12 + 9/12 = 17/12.
+6. The top is bigger than the bottom, so change it to a mixed number: 17 ÷ 12 = 1 remainder 5. So 17/12 = 1 5/12.
 
 Answer: 1 5/12.
 """
 difficulty = 0.1
 
 [[concepts.examples]]
-title = "Subtracting mixed numbers"
-body = """
-Work out 3 1/4 - 1 2/3.
-
-1. Change to improper fractions: 3 1/4 = 13/4 and 1 2/3 = 5/3.
-2. The LCM of 4 and 3 is 12: 13/4 = 39/12 and 5/3 = 20/12.
-3. 39/12 - 20/12 = 19/12.
-4. 19/12 = 1 7/12.
-
-Answer: 1 7/12.
-"""
-difficulty = 0.15
-
-[[concepts.examples]]
 title = "Adding and subtracting fractions"
 body = """
 Work out 1/7 + 3/7. Give a fraction in lowest terms, for example 3/7.
 
-1. The denominators are both 7, so add the numerators: 1 + 3 = 4.
+1. The bottom numbers are the same (7), so the pieces are the same size. Just add the top numbers and keep the bottom number: 1 + 3 = 4, so the answer is 4/7.
 
 Answer: 4/7
 """
@@ -75,7 +88,7 @@ title = "Adding and subtracting fractions"
 body = """
 Work out 5/7 - 1/7. Give a fraction in lowest terms, for example 3/7.
 
-1. The denominators are both 7, so subtract the numerators: 5 - 1 = 4.
+1. The bottom numbers are the same (7), so the pieces are the same size. Just take away the top numbers and keep the bottom number: 5 - 1 = 4, so the answer is 4/7.
 
 Answer: 4/7
 """
@@ -87,8 +100,11 @@ title = "Adding and subtracting fractions"
 body = """
 Work out 3/7 + 1/3. Give a fraction in lowest terms, for example 3/7.
 
-1. The LCM of 7 and 3 is 21, so use 21 as the common denominator.
-2. Rewrite: 3/7 = 9/21 and 1/3 = 7/21. Then the result is (9 + 7)/21 = 16/21.
+1. The bottom numbers are different, so the pieces are different sizes. First make the bottom numbers the same.
+2. The LCM of 7 and 3 is 21, so use 21 as the new bottom number.
+3. 3/7: 7 × 3 = 21, so multiply the top and bottom by 3. 3/7 = 9/21.
+4. 1/3: 3 × 7 = 21, so multiply the top and bottom by 7. 1/3 = 7/21.
+5. Now add the top numbers and keep the bottom: 9/21 + 7/21 = 16/21.
 
 Answer: 16/21
 """
@@ -100,8 +116,11 @@ title = "Adding and subtracting fractions"
 body = """
 Work out 1/6 + 1/9. Give a fraction in lowest terms, for example 3/7.
 
-1. The LCM of 6 and 9 is 18, so use 18 as the common denominator.
-2. Rewrite: 1/6 = 3/18 and 1/9 = 2/18. Then the result is (3 + 2)/18 = 5/18.
+1. The bottom numbers are different, so the pieces are different sizes. First make the bottom numbers the same.
+2. The LCM of 6 and 9 is 18, so use 18 as the new bottom number.
+3. 1/6: 6 × 3 = 18, so multiply the top and bottom by 3. 1/6 = 3/18.
+4. 1/9: 9 × 2 = 18, so multiply the top and bottom by 2. 1/9 = 2/18.
+5. Now add the top numbers and keep the bottom: 3/18 + 2/18 = 5/18.
 
 Answer: 5/18
 """
@@ -113,8 +132,11 @@ title = "Adding and subtracting fractions"
 body = """
 Work out 5/11 - 1/3. Give a fraction in lowest terms, for example 3/7.
 
-1. The LCM of 11 and 3 is 33, so use 33 as the common denominator.
-2. Rewrite: 5/11 = 15/33 and 1/3 = 11/33. Then the result is (15 - 11)/33 = 4/33.
+1. The bottom numbers are different, so the pieces are different sizes. First make the bottom numbers the same.
+2. The LCM of 11 and 3 is 33, so use 33 as the new bottom number.
+3. 5/11: 11 × 3 = 33, so multiply the top and bottom by 3. 5/11 = 15/33.
+4. 1/3: 3 × 11 = 33, so multiply the top and bottom by 11. 1/3 = 11/33.
+5. Now take away the top numbers and keep the bottom: 15/33 - 11/33 = 4/33.
 
 Answer: 4/33
 """
@@ -126,8 +148,11 @@ title = "Adding and subtracting fractions"
 body = """
 Ada had 4/5 of a cake and gave away 2/9 of the cake. What fraction of the cake does she have left? Give a fraction in lowest terms, for example 3/7.
 
-1. The LCM of 5 and 9 is 45, so use 45 as the common denominator.
-2. Rewrite: 4/5 = 36/45 and 2/9 = 10/45. Then the result is (36 - 10)/45 = 26/45.
+1. The bottom numbers are different, so the pieces are different sizes. First make the bottom numbers the same.
+2. The LCM of 5 and 9 is 45, so use 45 as the new bottom number.
+3. 4/5: 5 × 9 = 45, so multiply the top and bottom by 9. 4/5 = 36/45.
+4. 2/9: 9 × 5 = 45, so multiply the top and bottom by 5. 2/9 = 10/45.
+5. Now take away the top numbers and keep the bottom: 36/45 - 10/45 = 26/45.
 
 Answer: 26/45
 """
@@ -139,10 +164,13 @@ title = "Adding and subtracting fractions"
 body = """
 Work out 1 6/7 + 1 1/3. Give a mixed number in lowest terms, for example 2 3/4.
 
-1. Change to improper fractions: 1 6/7 = 13/7 and 1 1/3 = 4/3.
-2. The LCM of 7 and 3 is 21, so use 21 as the common denominator.
-3. Rewrite: 13/7 = 39/21 and 4/3 = 28/21. Then the result is (39 + 28)/21 = 67/21.
-4. As a mixed number, 67/21 = 3 4/21.
+1. Change each mixed number to an improper fraction. Multiply the whole number by the bottom, then add the top. 1 6/7: 1 × 7 + 6 = 13, so 1 6/7 = 13/7. 1 1/3: 1 × 3 + 1 = 4, so 1 1/3 = 4/3.
+2. The bottom numbers are different, so the pieces are different sizes. First make the bottom numbers the same.
+3. The LCM of 7 and 3 is 21, so use 21 as the new bottom number.
+4. 13/7: 7 × 3 = 21, so multiply the top and bottom by 3. 13/7 = 39/21.
+5. 4/3: 3 × 7 = 21, so multiply the top and bottom by 7. 4/3 = 28/21.
+6. Now add the top numbers and keep the bottom: 39/21 + 28/21 = 67/21.
+7. The top is bigger than the bottom, so change 67/21 to a mixed number: 67 ÷ 21 = 3 remainder 4, so 67/21 = 3 4/21.
 
 Answer: 3 4/21
 """
@@ -154,15 +182,33 @@ title = "Adding and subtracting fractions"
 body = """
 Work out 1 1/2 + 3 5/8. Give a mixed number in lowest terms, for example 2 3/4.
 
-1. Change to improper fractions: 1 1/2 = 3/2 and 3 5/8 = 29/8.
-2. The LCM of 2 and 8 is 8, so use 8 as the common denominator.
-3. Rewrite: 3/2 = 12/8. Then the result is (12 + 29)/8 = 41/8.
-4. As a mixed number, 41/8 = 5 1/8.
+1. Change each mixed number to an improper fraction. Multiply the whole number by the bottom, then add the top. 1 1/2: 1 × 2 + 1 = 3, so 1 1/2 = 3/2. 3 5/8: 3 × 8 + 5 = 29, so 3 5/8 = 29/8.
+2. The bottom numbers are different, so the pieces are different sizes. First make the bottom numbers the same.
+3. The LCM of 2 and 8 is 8, so use 8 as the new bottom number.
+4. 3/2: 2 × 4 = 8, so multiply the top and bottom by 4. 3/2 = 12/8.
+5. Now add the top numbers and keep the bottom: 12/8 + 29/8 = 41/8.
+6. The top is bigger than the bottom, so change 41/8 to a mixed number: 41 ÷ 8 = 5 remainder 1, so 41/8 = 5 1/8.
 
 Answer: 5 1/8
 """
 difficulty = 0.9
 generated = true
+
+[[concepts.examples]]
+title = "Subtracting mixed numbers"
+body = """
+Mama Bisi had 3 1/4 kg of garri. She sold 1 2/3 kg. How much garri is left?
+
+1. "How much is left" means take away: 3 1/4 - 1 2/3.
+2. Change each mixed number to an improper fraction. 3 1/4: 3 × 4 + 1 = 13, so 13/4. 1 2/3: 1 × 3 + 2 = 5, so 5/3.
+3. The bottom numbers are different. The LCM of 4 and 3 is 12.
+4. 13/4 = 39/12 (multiply top and bottom by 3). 5/3 = 20/12 (multiply top and bottom by 4).
+5. Take away the tops and keep the bottom: 39/12 - 20/12 = 19/12.
+6. Change to a mixed number: 19 ÷ 12 = 1 remainder 7. So 19/12 = 1 7/12.
+
+Answer: 1 7/12 kg of garri is left.
+"""
+difficulty = 0.95
 
 [[concepts.questions]]
 prompt = "Work out 4/7 + 2/7. Give a fraction in lowest terms, for example 3/7."
@@ -285,24 +331,51 @@ description = "Multiply and divide fractions and mixed numbers, and find a fract
 prerequisites = ["jss1_equivalent_fractions"]
 
 [[concepts.lessons]]
-title = "Multiply across, divide by flipping"
+title = "Multiplying fractions"
 body = """
-To multiply fractions, multiply the numerators together and the denominators
-together:
+Multiplying fractions is easier than adding them. The bottom numbers do not need to be the same.
 
-    2/3 × 4/5 = (2 × 4)/(3 × 5) = 8/15.
+Multiply the tops together. Multiply the bottoms together.
+    2/3 × 4/5 = (2 × 4)/(3 × 5) = 8/15
 
-You can cancel a common factor between any numerator and any denominator before
-multiplying. This keeps the numbers small.
+Then simplify the answer if you can.
 
-"Of" means multiply. 3/4 of 20 = 3/4 × 20/1 = 60/4 = 15.
+A shortcut called cancelling: before you multiply, you may divide any top number and any bottom number by the same number. This keeps the numbers small.
+    3/4 × 8/9: 3 and 9 can both be divided by 3, giving 1 and 3. 8 and 4 can both be divided by 4, giving 2 and 1.
+    So 3/4 × 8/9 = (1 × 2)/(1 × 3) = 2/3.
 
-To divide by a fraction, multiply by its reciprocal (the fraction turned upside
-down):
+If there is a mixed number, change it to an improper fraction first.
+"""
 
-    2/3 ÷ 4/5 = 2/3 × 5/4 = 10/12 = 5/6.
+[[concepts.lessons]]
+title = "A fraction of an amount"
+body = """
+In maths, "of" means multiply. 3/4 of 20 means 3/4 × 20.
 
-Change mixed numbers to improper fractions before multiplying or dividing.
+An easy way to think about it:
+1. The bottom number tells you how many equal parts to share into. Divide by it.
+2. The top number tells you how many parts to take. Multiply by it.
+
+Example: 3/4 of ₦2,000.
+1. Share ₦2,000 into 4 equal parts: ₦2,000 ÷ 4 = ₦500. That is 1/4.
+2. Take 3 parts: ₦500 × 3 = ₦1,500.
+So 3/4 of ₦2,000 is ₦1,500.
+"""
+
+[[concepts.lessons]]
+title = "Dividing fractions"
+body = """
+To divide by a fraction, use three words: keep, change, flip.
+1. Keep the first fraction as it is.
+2. Change ÷ to ×.
+3. Flip the second fraction upside down. (The flipped fraction is called the reciprocal.)
+Then multiply as usual.
+
+    2/3 ÷ 4/5 = 2/3 × 5/4 = 10/12 = 5/6
+
+Why does this work? Dividing asks "how many of these fit?". How many halves fit into 3? Six halves, because each whole holds 2 halves. And 3 ÷ 1/2 = 3 × 2/1 = 6. ✓
+
+Change mixed numbers to improper fractions before you divide.
 """
 
 [[concepts.examples]]
@@ -310,33 +383,22 @@ title = "Cancelling first"
 body = """
 Work out 6/7 × 14/9.
 
-1. 6 and 9 share the factor 3: 6 -> 2 and 9 -> 3.
-2. 14 and 7 share the factor 7: 14 -> 2 and 7 -> 1.
-3. Multiply what is left: (2 × 2)/(1 × 3) = 4/3.
+1. To multiply fractions, multiply the tops together and the bottoms together. But first, cancel to keep the numbers small.
+2. 6 (a top) and 9 (a bottom) can both be divided by 3. 6 ÷ 3 = 2 and 9 ÷ 3 = 3.
+3. 14 (a top) and 7 (a bottom) can both be divided by 7. 14 ÷ 7 = 2 and 7 ÷ 7 = 1.
+4. Now multiply what is left: (2 × 2)/(1 × 3) = 4/3.
+5. The top is bigger than the bottom: 4 ÷ 3 = 1 remainder 1, so 4/3 = 1 1/3.
 
-Answer: 4/3 = 1 1/3.
+Answer: 1 1/3.
 """
 difficulty = 0.1
-
-[[concepts.examples]]
-title = "Dividing a mixed number"
-body = """
-How many pieces of cloth, each 3/4 m long, can be cut from 4 1/2 m?
-
-1. This is 4 1/2 ÷ 3/4.
-2. 4 1/2 = 9/2.
-3. 9/2 ÷ 3/4 = 9/2 × 4/3 = 36/6 = 6.
-
-Answer: 6 pieces.
-"""
-difficulty = 0.15
 
 [[concepts.examples]]
 title = "Multiplying and dividing fractions"
 body = """
 Work out 2/7 × 1/7. Give a fraction in lowest terms, for example 3/7.
 
-1. Multiply the numerators and the denominators: 2/7 × 1/7 = 2/49.
+1. To multiply fractions, multiply the tops together and the bottoms together. The bottoms do not need to be the same: (2 × 1)/(7 × 7) = 2/49.
 
 Answer: 2/49
 """
@@ -348,7 +410,7 @@ title = "Multiplying and dividing fractions"
 body = """
 Work out 3/5 × 1/5. Give a fraction in lowest terms, for example 3/7.
 
-1. Multiply the numerators and the denominators: 3/5 × 1/5 = 3/25.
+1. To multiply fractions, multiply the tops together and the bottoms together. The bottoms do not need to be the same: (3 × 1)/(5 × 5) = 3/25.
 
 Answer: 3/25
 """
@@ -360,7 +422,8 @@ title = "A fraction of a quantity"
 body = """
 What is 1/8 of ₦4,800? Give the number of naira.
 
-1. Find 1/8 first: ₦4,800 ÷ 8 = ₦600.
+1. 1/8 means: share into 8 equal parts and take 1 of them.
+2. Share into 8 equal parts: ₦4,800 ÷ 8 = ₦600. That is 1/8.
 
 Answer: ₦600
 """
@@ -372,8 +435,9 @@ title = "A fraction of a quantity"
 body = """
 What is 4/9 of ₦13,500? Give the number of naira.
 
-1. Find 1/9 first: ₦13,500 ÷ 9 = ₦1,500.
-2. Then multiply by 4: ₦1,500 × 4 = ₦6,000.
+1. 4/9 means: share into 9 equal parts and take 4 of them.
+2. Share into 9 equal parts: ₦13,500 ÷ 9 = ₦1,500. That is 1/9.
+3. Take 4 of those parts: ₦1,500 × 4 = ₦6,000.
 
 Answer: ₦6,000
 """
@@ -385,9 +449,10 @@ title = "Multiplying and dividing fractions"
 body = """
 Work out 5/7 ÷ 1/3. Give a mixed number in lowest terms, for example 2 3/4.
 
-1. Dividing by 1/3 is the same as multiplying by its reciprocal, 3.
-2. 5/7 × 3/1 = 15/7.
-3. Simplified, this is 2 1/7.
+1. To divide by a fraction: keep the first fraction, change ÷ to ×, and turn the second fraction upside down. 1/3 upside down is 3/1.
+2. So 5/7 ÷ 1/3 = 5/7 × 3/1.
+3. Multiply the tops together and the bottoms together: (5 × 3)/(7 × 1) = 15/7.
+4. The top is bigger than the bottom, so change 15/7 to a mixed number: 15 ÷ 7 = 2 remainder 1, so 15/7 = 2 1/7.
 
 Answer: 2 1/7
 """
@@ -399,9 +464,11 @@ title = "Multiplying and dividing fractions"
 body = """
 Work out 5/6 ÷ 1/6. Give a whole number.
 
-1. Dividing by 1/6 is the same as multiplying by its reciprocal, 6.
-2. 5/6 × 6/1 = 30/6.
-3. Simplified, this is 5.
+1. To divide by a fraction: keep the first fraction, change ÷ to ×, and turn the second fraction upside down. 1/6 upside down is 6/1.
+2. So 5/6 ÷ 1/6 = 5/6 × 6/1.
+3. Multiply the tops together and the bottoms together: (5 × 6)/(6 × 1) = 30/6.
+4. Simplify 30/6. The HCF of 30 and 6 is 6. Divide the top and bottom by 6: 30/6 = 5/1.
+5. A bottom number of 1 means a whole number: 5/1 = 5.
 
 Answer: 5
 """
@@ -413,10 +480,12 @@ title = "Multiplying and dividing fractions"
 body = """
 Work out 2 1/2 ÷ 2 1/8. Give a mixed number in lowest terms, for example 2 3/4.
 
-1. Change to improper fractions: 5/2 and 17/8.
-2. Dividing by 17/8 is the same as multiplying by its reciprocal, 8/17.
-3. 5/2 × 8/17 = 40/34.
-4. Simplified, this is 1 3/17.
+1. First change each mixed number to an improper fraction. Multiply the whole number by the bottom, then add the top. 2 1/2: 2 × 2 + 1 = 5, so 2 1/2 = 5/2. 2 1/8: 2 × 8 + 1 = 17, so 2 1/8 = 17/8.
+2. To divide by a fraction: keep the first fraction, change ÷ to ×, and turn the second fraction upside down. 17/8 upside down is 8/17.
+3. So 5/2 ÷ 17/8 = 5/2 × 8/17.
+4. Multiply the tops together and the bottoms together: (5 × 8)/(2 × 17) = 40/34.
+5. Simplify 40/34. The HCF of 40 and 34 is 2. Divide the top and bottom by 2: 40/34 = 20/17.
+6. The top is bigger than the bottom, so change 20/17 to a mixed number: 20 ÷ 17 = 1 remainder 3, so 20/17 = 1 3/17.
 
 Answer: 1 3/17
 """
@@ -428,14 +497,31 @@ title = "Multiplying and dividing fractions"
 body = """
 Work out 1 1/2 ÷ 2 2/3. Give a fraction in lowest terms, for example 3/7.
 
-1. Change to improper fractions: 3/2 and 8/3.
-2. Dividing by 8/3 is the same as multiplying by its reciprocal, 3/8.
-3. 3/2 × 3/8 = 9/16.
+1. First change each mixed number to an improper fraction. Multiply the whole number by the bottom, then add the top. 1 1/2: 1 × 2 + 1 = 3, so 1 1/2 = 3/2. 2 2/3: 2 × 3 + 2 = 8, so 2 2/3 = 8/3.
+2. To divide by a fraction: keep the first fraction, change ÷ to ×, and turn the second fraction upside down. 8/3 upside down is 3/8.
+3. So 3/2 ÷ 8/3 = 3/2 × 3/8.
+4. Multiply the tops together and the bottoms together: (3 × 3)/(2 × 8) = 9/16.
 
 Answer: 9/16
 """
 difficulty = 0.9
 generated = true
+
+[[concepts.examples]]
+title = "Cutting cloth"
+body = """
+A tailor has 4 1/2 m of Ankara cloth. How many pieces, each 3/4 m long, can she cut from it?
+
+1. "How many pieces of 3/4 m fit into 4 1/2 m?" is a division: 4 1/2 ÷ 3/4.
+2. Change the mixed number to an improper fraction: 4 × 2 + 1 = 9, so 4 1/2 = 9/2.
+3. Keep, change, flip: 9/2 ÷ 3/4 = 9/2 × 4/3.
+4. Multiply the tops and the bottoms: (9 × 4)/(2 × 3) = 36/6.
+5. Simplify: 36 ÷ 6 = 6.
+6. Check: 6 pieces × 3/4 m = 18/4 m = 4 1/2 m. ✓
+
+Answer: 6 pieces.
+"""
+difficulty = 0.95
 
 [[concepts.questions]]
 prompt = "Work out 2/3 × 2/5. Give a fraction in lowest terms, for example 3/7."

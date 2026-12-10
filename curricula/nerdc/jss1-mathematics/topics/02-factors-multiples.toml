@@ -14,20 +14,47 @@ description = "Find the factors and the first multiples of a whole number."
 prerequisites = []
 
 [[concepts.lessons]]
-title = "Numbers that divide, numbers that are made"
+title = "What is a factor?"
 body = """
-A factor of a number divides it exactly, with nothing left over. The factors of
-12 are 1, 2, 3, 4, 6 and 12, because 12 can be split into equal groups of each
-of those sizes.
+A factor of a number is a number that divides into it exactly, with nothing left over.
 
-A multiple of a number is what you get when you multiply it by 1, 2, 3 and so
-on. The multiples of 4 are 4, 8, 12, 16, 20, and they never stop.
+Think of 12 sweets. You can share them equally into groups of 1, 2, 3, 4, 6 or 12, with none left over. So 1, 2, 3, 4, 6 and 12 are the factors of 12.
 
-The two ideas are linked: 3 is a factor of 12 exactly when 12 is a multiple of 3.
+You cannot share 12 sweets into equal groups of 5. You would get 2 groups and 2 sweets left over. So 5 is not a factor of 12.
 
-To list all the factors of a number, test 1, 2, 3, ... in turn and write each
-factor next to its partner. Once the numbers you are testing pass the partners
-you have already found, you can stop.
+Every number has 1 and itself as factors.
+"""
+
+[[concepts.lessons]]
+title = "Finding all the factors in pairs"
+body = """
+Factors come in pairs. Each pair multiplies to give the number.
+
+For 12 the pairs are:
+1 × 12 = 12
+2 × 6 = 12
+3 × 4 = 12
+
+To find every factor without missing any:
+1. Start with 1 and the number itself.
+2. Try 2, then 3, then 4, and so on. Each time, check if it divides the number exactly. If it does, write it with its partner.
+3. Stop when the number you are trying is bigger than its partner. After that point the pairs only repeat.
+4. Write all the numbers from the pairs in order, smallest first.
+"""
+
+[[concepts.lessons]]
+title = "What is a multiple?"
+body = """
+A multiple of a number is the answer you get when you multiply it by 1, 2, 3, 4, and so on.
+
+The multiples of 4 are:
+4 × 1 = 4, 4 × 2 = 8, 4 × 3 = 12, 4 × 4 = 16, 4 × 5 = 20, ...
+
+It is the same as counting in 4s. Multiples never stop. The list goes on forever.
+
+To check if a number is a multiple of 4, divide it by 4. If nothing is left over, it is a multiple.
+
+Factors and multiples are two sides of the same coin. 3 is a factor of 12, and 12 is a multiple of 3. Both say the same thing: 12 = 3 × 4.
 """
 
 [[concepts.examples]]
@@ -35,14 +62,15 @@ title = "Listing factors in pairs"
 body = """
 List all the factors of 36.
 
-1. 1 × 36 = 36, so 1 and 36 are factors.
-2. 2 × 18 = 36, so 2 and 18 are factors.
-3. 3 × 12 = 36, so 3 and 12 are factors.
-4. 4 × 9 = 36, so 4 and 9 are factors.
-5. 5 does not divide 36 exactly.
-6. 6 × 6 = 36, so 6 is a factor. The next test, 7, is already past 6, so stop.
+1. Start with 1 and 36: 1 × 36 = 36. So 1 and 36 are factors.
+2. Try 2: 36 ÷ 2 = 18 exactly. So 2 and 18 are factors.
+3. Try 3: 36 ÷ 3 = 12 exactly. So 3 and 12 are factors.
+4. Try 4: 36 ÷ 4 = 9 exactly. So 4 and 9 are factors.
+5. Try 5: 36 ÷ 5 = 7 remainder 1. Something is left over, so 5 is not a factor.
+6. Try 6: 36 ÷ 6 = 6. So 6 is a factor. Its partner is itself.
+7. The next number, 7, is bigger than 6, so stop. Any more pairs would repeat.
 
-Answer: 1, 2, 3, 4, 6, 9, 12, 18, 36.
+Answer: the factors of 36 are 1, 2, 3, 4, 6, 9, 12, 18, 36.
 """
 difficulty = 0.1
 
@@ -51,10 +79,11 @@ title = "Is it a multiple?"
 body = """
 Is 91 a multiple of 7?
 
-1. Divide: 91 ÷ 7 = 13, with no remainder.
-2. So 91 = 7 × 13.
+1. A number is a multiple of 7 if 7 divides into it exactly.
+2. Divide: 91 ÷ 7 = 13, with nothing left over.
+3. So 91 = 7 × 13. It is in the list of multiples of 7: 7, 14, 21, ..., 84, 91.
 
-Answer: yes, 91 is the 13th multiple of 7.
+Answer: yes, 91 is a multiple of 7. It is 7 × 13.
 """
 difficulty = 0.15
 
@@ -63,9 +92,10 @@ title = "Factors of 39"
 body = """
 List all the factors of 39.
 
-1. Find the factor pairs that multiply to 39: 1 × 39, 3 × 13.
-2. Stop when the pairs start to repeat.
-3. List every number in the pairs in order.
+1. Factors come in pairs that multiply to give the number. Try 1, 2, 3, and so on, and see which divide 39 exactly.
+2. The pairs that work are: 1 × 39, 3 × 13.
+3. Stop when the number you are trying is bigger than its partner. After that, the pairs only repeat.
+4. Write every number from the pairs in order, smallest first.
 
 Answer: 1, 3, 13, 39.
 """
@@ -77,10 +107,12 @@ title = "Multiples of 9"
 body = """
 Write the first five multiples of 9, and say whether 90 is a multiple of 9.
 
-1. The multiples of 9 are 9 × 1, 9 × 2, and so on: 9, 18, 27, 36, 45.
-2. A number is a multiple of 9 if 9 divides it with no remainder.
+1. A multiple of 9 is what you get when you multiply 9 by 1, 2, 3, and so on. It is like counting in 9s.
+2. The first five are 9 × 1 = 9, 9 × 2 = 18, 9 × 3 = 27, 9 × 4 = 36, 9 × 5 = 45.
+3. To test 90, divide it by 9: 90 ÷ 9 = 10, with nothing left over.
+4. So 90 = 9 × 10. It is a multiple of 9.
 
-Answer: 9, 18, 27, 36, 45; yes, because it is 9 times a whole number.
+Answer: 9, 18, 27, 36, 45; yes, 90 is a multiple of 9.
 """
 difficulty = 0.24
 generated = true
@@ -90,9 +122,10 @@ title = "Factors of 25"
 body = """
 List all the factors of 25.
 
-1. Find the factor pairs that multiply to 25: 1 × 25, 5 × 5.
-2. Stop when the pairs start to repeat.
-3. List every number in the pairs in order.
+1. Factors come in pairs that multiply to give the number. Try 1, 2, 3, and so on, and see which divide 25 exactly.
+2. The pairs that work are: 1 × 25, 5 × 5.
+3. Stop when the number you are trying is bigger than its partner. After that, the pairs only repeat.
+4. Write every number from the pairs in order, smallest first.
 
 Answer: 1, 5, 25.
 """
@@ -104,10 +137,12 @@ title = "Multiples of 5"
 body = """
 Write the first five multiples of 5, and say whether 45 is a multiple of 5.
 
-1. The multiples of 5 are 5 × 1, 5 × 2, and so on: 5, 10, 15, 20, 25.
-2. A number is a multiple of 5 if 5 divides it with no remainder.
+1. A multiple of 5 is what you get when you multiply 5 by 1, 2, 3, and so on. It is like counting in 5s.
+2. The first five are 5 × 1 = 5, 5 × 2 = 10, 5 × 3 = 15, 5 × 4 = 20, 5 × 5 = 25.
+3. To test 45, divide it by 5: 45 ÷ 5 = 9, with nothing left over.
+4. So 45 = 5 × 9. It is a multiple of 5.
 
-Answer: 5, 10, 15, 20, 25; yes, because it is 5 times a whole number.
+Answer: 5, 10, 15, 20, 25; yes, 45 is a multiple of 5.
 """
 difficulty = 0.43
 generated = true
@@ -117,9 +152,10 @@ title = "Factors of 87"
 body = """
 List all the factors of 87.
 
-1. Find the factor pairs that multiply to 87: 1 × 87, 3 × 29.
-2. Stop when the pairs start to repeat.
-3. List every number in the pairs in order.
+1. Factors come in pairs that multiply to give the number. Try 1, 2, 3, and so on, and see which divide 87 exactly.
+2. The pairs that work are: 1 × 87, 3 × 29.
+3. Stop when the number you are trying is bigger than its partner. After that, the pairs only repeat.
+4. Write every number from the pairs in order, smallest first.
 
 Answer: 1, 3, 29, 87.
 """
@@ -131,10 +167,12 @@ title = "Multiples of 5"
 body = """
 Write the first five multiples of 5, and say whether 55 is a multiple of 5.
 
-1. The multiples of 5 are 5 × 1, 5 × 2, and so on: 5, 10, 15, 20, 25.
-2. A number is a multiple of 5 if 5 divides it with no remainder.
+1. A multiple of 5 is what you get when you multiply 5 by 1, 2, 3, and so on. It is like counting in 5s.
+2. The first five are 5 × 1 = 5, 5 × 2 = 10, 5 × 3 = 15, 5 × 4 = 20, 5 × 5 = 25.
+3. To test 55, divide it by 5: 55 ÷ 5 = 11, with nothing left over.
+4. So 55 = 5 × 11. It is a multiple of 5.
 
-Answer: 5, 10, 15, 20, 25; yes, because it is 5 times a whole number.
+Answer: 5, 10, 15, 20, 25; yes, 55 is a multiple of 5.
 """
 difficulty = 0.61
 generated = true
@@ -144,9 +182,10 @@ title = "Factors of 82"
 body = """
 List all the factors of 82.
 
-1. Find the factor pairs that multiply to 82: 1 × 82, 2 × 41.
-2. Stop when the pairs start to repeat.
-3. List every number in the pairs in order.
+1. Factors come in pairs that multiply to give the number. Try 1, 2, 3, and so on, and see which divide 82 exactly.
+2. The pairs that work are: 1 × 82, 2 × 41.
+3. Stop when the number you are trying is bigger than its partner. After that, the pairs only repeat.
+4. Write every number from the pairs in order, smallest first.
 
 Answer: 1, 2, 41, 82.
 """
@@ -158,10 +197,12 @@ title = "Multiples of 8"
 body = """
 Write the first five multiples of 8, and say whether 112 is a multiple of 8.
 
-1. The multiples of 8 are 8 × 1, 8 × 2, and so on: 8, 16, 24, 32, 40.
-2. A number is a multiple of 8 if 8 divides it with no remainder.
+1. A multiple of 8 is what you get when you multiply 8 by 1, 2, 3, and so on. It is like counting in 8s.
+2. The first five are 8 × 1 = 8, 8 × 2 = 16, 8 × 3 = 24, 8 × 4 = 32, 8 × 5 = 40.
+3. To test 112, divide it by 8: 112 ÷ 8 = 14, with nothing left over.
+4. So 112 = 8 × 14. It is a multiple of 8.
 
-Answer: 8, 16, 24, 32, 40; yes, because it is 8 times a whole number.
+Answer: 8, 16, 24, 32, 40; yes, 112 is a multiple of 8.
 """
 difficulty = 0.8
 generated = true
@@ -289,35 +330,70 @@ description = "Recognise primes and write a number as a product of primes."
 prerequisites = ["jss1_factors_multiples"]
 
 [[concepts.lessons]]
-title = "Building numbers from primes"
+title = "What is a prime number?"
 body = """
-A prime number has exactly two factors: 1 and itself. The first primes are 2, 3,
-5, 7, 11, 13, 17, 19, 23 and 29. The number 1 is not prime, because it has only
-one factor.
+A prime number has exactly two factors: 1 and itself.
 
-Every whole number bigger than 1 can be written as a product of primes, and
-there is only one way to do it apart from the order. This is its prime
-factorisation.
+7 is prime. Its only factors are 1 and 7.
+6 is not prime. Its factors are 1, 2, 3 and 6. That is more than two.
 
-To find it, keep dividing by the smallest prime that goes in exactly, until you
-reach 1. Index notation keeps the answer short: 2 × 2 × 2 is written 2^3.
+The first prime numbers are 2, 3, 5, 7, 11, 13, 17, 19, 23 and 29.
+
+Two things to remember:
+- 1 is not prime, because it has only one factor.
+- 2 is the only even prime. Every other even number can be divided by 2.
+
+A number that is bigger than 1 and is not prime is called a composite number.
+"""
+
+[[concepts.lessons]]
+title = "Breaking a number into primes"
+body = """
+Every whole number bigger than 1 can be built by multiplying primes together. Writing it this way is called its prime factorisation, or writing it as a product of primes. (A product is the answer to a multiplication.)
+
+Here is the method, called repeated division:
+1. Divide the number by the smallest prime that goes in exactly. Try 2 first, then 3, then 5, then 7, and so on.
+2. Divide the answer again in the same way.
+3. Keep going until you reach 1.
+4. The primes you divided by are the prime factors.
+
+Example: 60.
+60 ÷ 2 = 30
+30 ÷ 2 = 15
+15 ÷ 3 = 5
+5 ÷ 5 = 1
+So 60 = 2 × 2 × 3 × 5.
+
+Check by multiplying back: 2 × 2 = 4, 4 × 3 = 12, 12 × 5 = 60. ✓
+"""
+
+[[concepts.lessons]]
+title = "Index form: a short way to write it"
+body = """
+When the same prime appears many times, we can write it in a shorter way, called index form.
+
+2 × 2 × 2 is three 2s multiplied. We write it 2³ and say "2 to the power 3".
+
+The small raised number is called the index or power. It counts how many times the number is multiplied by itself. It does not mean 2 × 3.
+
+So 60 = 2 × 2 × 3 × 5 becomes 60 = 2² × 3 × 5.
 """
 
 [[concepts.examples]]
 title = "Repeated division"
 body = """
-Write 360 as a product of prime factors.
+Write 360 as a product of prime factors, in index form.
 
-1. 360 ÷ 2 = 180
-2. 180 ÷ 2 = 90
-3. 90 ÷ 2 = 45
-4. 45 ÷ 3 = 15
-5. 15 ÷ 3 = 5
-6. 5 ÷ 5 = 1
+1. 360 is even, so divide by 2: 360 ÷ 2 = 180.
+2. 180 is even, so divide by 2 again: 180 ÷ 2 = 90.
+3. 90 is even, so divide by 2 again: 90 ÷ 2 = 45.
+4. 45 is odd, so 2 does not go in. Try 3: 45 ÷ 3 = 15.
+5. 15 ÷ 3 = 5.
+6. 3 does not go into 5. Try 5: 5 ÷ 5 = 1. We have reached 1, so stop.
+7. The primes we divided by are 2, 2, 2, 3, 3 and 5. So 360 = 2 × 2 × 2 × 3 × 3 × 5.
+8. In index form: 2 appears 3 times, so write 2³. 3 appears 2 times, so write 3². 5 appears once.
 
-The primes used are 2, 2, 2, 3, 3 and 5.
-
-Answer: 360 = 2^3 × 3^2 × 5.
+Answer: 360 = 2³ × 3² × 5.
 """
 difficulty = 0.1
 
@@ -326,11 +402,13 @@ title = "Testing for a prime"
 body = """
 Is 91 prime?
 
-1. Try the small primes in turn: 2 does not divide 91, 3 does not (9 + 1 = 10 is
-   not a multiple of 3), and 5 does not.
-2. 7 does: 91 = 7 × 13.
+1. A prime has only two factors, 1 and itself. So we look for any other number that divides 91 exactly.
+2. Try 2: 91 is odd, so 2 does not go in.
+3. Try 3: 9 + 1 = 10, and 10 is not a multiple of 3, so 3 does not go in.
+4. Try 5: 91 does not end in 0 or 5, so 5 does not go in.
+5. Try 7: 91 ÷ 7 = 13 exactly. So 7 is a factor of 91.
 
-Answer: no. 91 has factors other than 1 and itself.
+Answer: no, 91 is not prime. 91 = 7 × 13, so it has factors other than 1 and 91.
 """
 difficulty = 0.15
 
@@ -339,9 +417,10 @@ title = "Prime factors of 27"
 body = """
 Write 27 as a product of prime factors, in index form.
 
-1. Divide by the smallest prime that goes in, again and again: 27 ÷ 3 = 9; 9 ÷ 3 = 3; 3 ÷ 3 = 1.
-2. The primes you divided by are the prime factors: 3 × 3 × 3.
-3. Group repeated factors with powers.
+1. Divide by the smallest prime that goes in exactly. Try 2 first, then 3, then 5, then 7, and so on.
+2. Keep dividing until you reach 1: 27 ÷ 3 = 9; 9 ÷ 3 = 3; 3 ÷ 3 = 1.
+3. The primes you divided by are the prime factors: 27 = 3 × 3 × 3.
+4. Index form is a short way to write a prime that repeats. Count how many times each prime appears and write that count as a small power: 3 appears 3 times, so write 3³.
 
 Answer: 3³.
 """
@@ -353,9 +432,10 @@ title = "Prime factors of 72"
 body = """
 Write 72 as a product of prime factors, in index form.
 
-1. Divide by the smallest prime that goes in, again and again: 72 ÷ 2 = 36; 36 ÷ 2 = 18; 18 ÷ 2 = 9; 9 ÷ 3 = 3; 3 ÷ 3 = 1.
-2. The primes you divided by are the prime factors: 2 × 2 × 2 × 3 × 3.
-3. Group repeated factors with powers.
+1. Divide by the smallest prime that goes in exactly. Try 2 first, then 3, then 5, then 7, and so on.
+2. Keep dividing until you reach 1: 72 ÷ 2 = 36; 36 ÷ 2 = 18; 18 ÷ 2 = 9; 9 ÷ 3 = 3; 3 ÷ 3 = 1.
+3. The primes you divided by are the prime factors: 72 = 2 × 2 × 2 × 3 × 3.
+4. Index form is a short way to write a prime that repeats. Count how many times each prime appears and write that count as a small power: 2 appears 3 times, so write 2³; 3 appears 2 times, so write 3².
 
 Answer: 2³ × 3².
 """
@@ -367,9 +447,10 @@ title = "Prime factors of 105"
 body = """
 Write 105 as a product of prime factors, in index form.
 
-1. Divide by the smallest prime that goes in, again and again: 105 ÷ 3 = 35; 35 ÷ 5 = 7; 7 ÷ 7 = 1.
-2. The primes you divided by are the prime factors: 3 × 5 × 7.
-3. No factor repeats, so no powers are needed.
+1. Divide by the smallest prime that goes in exactly. Try 2 first, then 3, then 5, then 7, and so on.
+2. Keep dividing until you reach 1: 105 ÷ 3 = 35; 35 ÷ 5 = 7; 7 ÷ 7 = 1.
+3. The primes you divided by are the prime factors: 105 = 3 × 5 × 7.
+4. No prime repeats, so no powers are needed.
 
 Answer: 3 × 5 × 7.
 """
@@ -381,9 +462,10 @@ title = "Prime factors of 128"
 body = """
 Write 128 as a product of prime factors, in index form.
 
-1. Divide by the smallest prime that goes in, again and again: 128 ÷ 2 = 64; 64 ÷ 2 = 32; 32 ÷ 2 = 16; 16 ÷ 2 = 8; 8 ÷ 2 = 4; 4 ÷ 2 = 2; 2 ÷ 2 = 1.
-2. The primes you divided by are the prime factors: 2 × 2 × 2 × 2 × 2 × 2 × 2.
-3. Group repeated factors with powers.
+1. Divide by the smallest prime that goes in exactly. Try 2 first, then 3, then 5, then 7, and so on.
+2. Keep dividing until you reach 1: 128 ÷ 2 = 64; 64 ÷ 2 = 32; 32 ÷ 2 = 16; 16 ÷ 2 = 8; 8 ÷ 2 = 4; 4 ÷ 2 = 2; 2 ÷ 2 = 1.
+3. The primes you divided by are the prime factors: 128 = 2 × 2 × 2 × 2 × 2 × 2 × 2.
+4. Index form is a short way to write a prime that repeats. Count how many times each prime appears and write that count as a small power: 2 appears 7 times, so write 2⁷.
 
 Answer: 2⁷.
 """
@@ -395,9 +477,10 @@ title = "Prime factors of 182"
 body = """
 Write 182 as a product of prime factors, in index form.
 
-1. Divide by the smallest prime that goes in, again and again: 182 ÷ 2 = 91; 91 ÷ 7 = 13; 13 ÷ 13 = 1.
-2. The primes you divided by are the prime factors: 2 × 7 × 13.
-3. No factor repeats, so no powers are needed.
+1. Divide by the smallest prime that goes in exactly. Try 2 first, then 3, then 5, then 7, and so on.
+2. Keep dividing until you reach 1: 182 ÷ 2 = 91; 91 ÷ 7 = 13; 13 ÷ 13 = 1.
+3. The primes you divided by are the prime factors: 182 = 2 × 7 × 13.
+4. No prime repeats, so no powers are needed.
 
 Answer: 2 × 7 × 13.
 """
@@ -409,9 +492,10 @@ title = "Prime factors of 195"
 body = """
 Write 195 as a product of prime factors, in index form.
 
-1. Divide by the smallest prime that goes in, again and again: 195 ÷ 3 = 65; 65 ÷ 5 = 13; 13 ÷ 13 = 1.
-2. The primes you divided by are the prime factors: 3 × 5 × 13.
-3. No factor repeats, so no powers are needed.
+1. Divide by the smallest prime that goes in exactly. Try 2 first, then 3, then 5, then 7, and so on.
+2. Keep dividing until you reach 1: 195 ÷ 3 = 65; 65 ÷ 5 = 13; 13 ÷ 13 = 1.
+3. The primes you divided by are the prime factors: 195 = 3 × 5 × 13.
+4. No prime repeats, so no powers are needed.
 
 Answer: 3 × 5 × 13.
 """
@@ -423,9 +507,10 @@ title = "Prime factors of 216"
 body = """
 Write 216 as a product of prime factors, in index form.
 
-1. Divide by the smallest prime that goes in, again and again: 216 ÷ 2 = 108; 108 ÷ 2 = 54; 54 ÷ 2 = 27; 27 ÷ 3 = 9; 9 ÷ 3 = 3; 3 ÷ 3 = 1.
-2. The primes you divided by are the prime factors: 2 × 2 × 2 × 3 × 3 × 3.
-3. Group repeated factors with powers.
+1. Divide by the smallest prime that goes in exactly. Try 2 first, then 3, then 5, then 7, and so on.
+2. Keep dividing until you reach 1: 216 ÷ 2 = 108; 108 ÷ 2 = 54; 54 ÷ 2 = 27; 27 ÷ 3 = 9; 9 ÷ 3 = 3; 3 ÷ 3 = 1.
+3. The primes you divided by are the prime factors: 216 = 2 × 2 × 2 × 3 × 3 × 3.
+4. Index form is a short way to write a prime that repeats. Count how many times each prime appears and write that count as a small power: 2 appears 3 times, so write 2³; 3 appears 3 times, so write 3³.
 
 Answer: 2³ × 3³.
 """
@@ -437,9 +522,10 @@ title = "Prime factors of 350"
 body = """
 Write 350 as a product of prime factors, in index form.
 
-1. Divide by the smallest prime that goes in, again and again: 350 ÷ 2 = 175; 175 ÷ 5 = 35; 35 ÷ 5 = 7; 7 ÷ 7 = 1.
-2. The primes you divided by are the prime factors: 2 × 5 × 5 × 7.
-3. Group repeated factors with powers.
+1. Divide by the smallest prime that goes in exactly. Try 2 first, then 3, then 5, then 7, and so on.
+2. Keep dividing until you reach 1: 350 ÷ 2 = 175; 175 ÷ 5 = 35; 35 ÷ 5 = 7; 7 ÷ 7 = 1.
+3. The primes you divided by are the prime factors: 350 = 2 × 5 × 5 × 7.
+4. Index form is a short way to write a prime that repeats. Count how many times each prime appears and write that count as a small power: 2 appears once, so write 2; 5 appears 2 times, so write 5²; 7 appears once, so write 7.
 
 Answer: 2 × 5² × 7.
 """
@@ -573,61 +659,116 @@ description = "Find the largest number that divides two or more numbers."
 prerequisites = ["jss1_prime_factorisation"]
 
 [[concepts.lessons]]
-title = "The biggest shared factor"
+title = "First, the words"
 body = """
-A common factor of two numbers divides both of them. The highest common factor
-(HCF) is the largest one.
+HCF stands for Highest Common Factor. Let us understand each word.
 
-For small numbers, list the factors of each and pick the largest that appears in
-both lists.
+A factor of a number divides into it exactly, with nothing left over.
+3 is a factor of 12, because 12 ÷ 3 = 4 exactly.
+5 is not a factor of 12, because 12 ÷ 5 = 2 remainder 2.
 
-For larger numbers, use prime factorisation. Write each number as a product of
-primes, take only the primes that appear in every number, and use the smaller
-power of each. Multiply them together to get the HCF.
+Common means shared. A common factor of two numbers is a factor that both numbers have.
+2 is a common factor of 12 and 18, because 2 divides 12 exactly and 2 divides 18 exactly.
 
-The HCF answers sharing questions: the largest equal group you can split two
-amounts into, with nothing left over.
+Highest means biggest.
+
+So the HCF of two numbers is the biggest number that divides into both of them exactly.
+"""
+
+[[concepts.lessons]]
+title = "Method 1: list the factors"
+body = """
+This method is best when the numbers are small.
+
+1. Write all the factors of the first number.
+2. Write all the factors of the second number.
+3. Look for the numbers that are in both lists. These are the common factors.
+4. The biggest common factor is the HCF.
+
+Let us find the HCF of 12 and 18.
+
+Factors of 12: 1, 2, 3, 4, 6, 12.
+Factors of 18: 1, 2, 3, 6, 9, 18.
+Numbers in both lists: 1, 2, 3, 6.
+The biggest of these is 6.
+
+So the HCF of 12 and 18 is 6.
+
+Always check: 12 ÷ 6 = 2 and 18 ÷ 6 = 3. Both divide exactly, so 6 is correct.
+
+Tip: to list factors without missing any, find them in pairs.
+For 12: 1 × 12, 2 × 6, 3 × 4. So the factors are 1, 2, 3, 4, 6 and 12.
+"""
+
+[[concepts.lessons]]
+title = "Method 2: use prime factors"
+body = """
+When the numbers are big, listing all their factors takes too long. Then we use prime factors.
+
+A prime number has only two factors: 1 and itself. The first primes are 2, 3, 5, 7, 11 and 13.
+
+1. Break each number into primes. Keep dividing by the smallest prime that goes in, until you reach 1.
+2. Match the primes that both numbers have, one pair at a time.
+3. Multiply the matched primes together. The answer is the HCF.
+
+Let us find the HCF of 24 and 36.
+
+24 ÷ 2 = 12, 12 ÷ 2 = 6, 6 ÷ 2 = 3, 3 ÷ 3 = 1.
+So 24 = 2 × 2 × 2 × 3.
+
+36 ÷ 2 = 18, 18 ÷ 2 = 9, 9 ÷ 3 = 3, 3 ÷ 3 = 1.
+So 36 = 2 × 2 × 3 × 3.
+
+Both numbers have two 2s and one 3. Match those: 2, 2, 3.
+24 has a third 2 that 36 does not have, so we leave it out.
+36 has a second 3 that 24 does not have, so we leave it out.
+
+HCF = 2 × 2 × 3 = 12.
+
+You may also see this written with powers: 24 = 2³ × 3 and 36 = 2² × 3². Then you take the smaller power of each shared prime: 2² × 3 = 12. It is the same method.
+"""
+
+[[concepts.lessons]]
+title = "When do we use the HCF?"
+body = """
+We use the HCF when we share things into equal groups, and we want each group to be as big as possible, with nothing left over.
+
+Look for words like "largest", "greatest", "as big as possible" or "as long as possible", together with "equal" and "nothing left over".
+
+For example: Mama Tolu has 12 oranges and 18 bananas. She wants to put them into heaps for sale. Every heap must have the same number of fruits, of one kind only, and the heaps must be as big as possible.
+
+The heap size must divide 12 exactly and divide 18 exactly. It must also be as big as possible. That is the HCF of 12 and 18, which is 6.
+
+So each heap has 6 fruits. She makes 12 ÷ 6 = 2 heaps of oranges and 18 ÷ 6 = 3 heaps of bananas.
 """
 
 [[concepts.examples]]
-title = "HCF by prime factors"
+title = "HCF of 8 and 12 by listing factors"
 body = """
-Find the HCF of 84 and 120.
+Find the HCF of 8 and 12.
 
-1. 84 = 2^2 × 3 × 7
-2. 120 = 2^3 × 3 × 5
-3. Shared primes: 2 and 3. Smaller power of 2 is 2^2; smaller power of 3 is 3.
-4. HCF = 2^2 × 3 = 12.
+1. List the factors of 8. These are the numbers that divide 8 exactly: 1, 2, 4, 8.
+2. List the factors of 12 the same way: 1, 2, 3, 4, 6, 12.
+3. Find the numbers that are in both lists: 1, 2, 4. These are the common factors.
+4. Pick the biggest common factor. It is 4.
+5. Check: 8 ÷ 4 = 2 and 12 ÷ 4 = 3. Both divide exactly, so 4 is a factor of both.
 
-Answer: 12.
+Answer: the HCF of 8 and 12 is 4.
 """
 difficulty = 0.1
-
-[[concepts.examples]]
-title = "A sharing problem"
-body = """
-A trader has 48 oranges and 60 mangoes. She packs them into bags so that every
-bag holds the same number of fruit of one kind only, and every bag is as large
-as possible. How many fruit go in each bag?
-
-1. The bag size must divide both 48 and 60, as large as possible: the HCF.
-2. 48 = 2^4 × 3 and 60 = 2^2 × 3 × 5.
-3. HCF = 2^2 × 3 = 12.
-
-Answer: 12 fruit in each bag (4 bags of oranges and 5 bags of mangoes).
-"""
-difficulty = 0.15
 
 [[concepts.examples]]
 title = "HCF of 16 and 12 by listing factors"
 body = """
 Find the HCF of 16 and 12.
 
-1. Factors of 16: 1, 2, 4, 8, 16.
-2. Factors of 12: 1, 2, 3, 4, 6, 12.
-3. Common factors: 1, 2, 4.
+1. List the factors of 16. These are the numbers that divide 16 exactly: 1, 2, 4, 8, 16.
+2. List the factors of 12 the same way: 1, 2, 3, 4, 6, 12.
+3. Find the numbers that are in both lists: 1, 2, 4. These are the common factors.
+4. Pick the biggest common factor. It is 4.
+5. Check: 16 ÷ 4 = 4 and 12 ÷ 4 = 3. Both divide exactly, so 4 is a factor of both.
 
-Answer: the highest common factor is 4.
+Answer: the HCF of 16 and 12 is 4.
 """
 difficulty = 0.2
 generated = true
@@ -637,11 +778,13 @@ title = "HCF of 10 and 15 by listing factors"
 body = """
 Find the HCF of 10 and 15.
 
-1. Factors of 10: 1, 2, 5, 10.
-2. Factors of 15: 1, 3, 5, 15.
-3. Common factors: 1, 5.
+1. List the factors of 10. These are the numbers that divide 10 exactly: 1, 2, 5, 10.
+2. List the factors of 15 the same way: 1, 3, 5, 15.
+3. Find the numbers that are in both lists: 1, 5. These are the common factors.
+4. Pick the biggest common factor. It is 5.
+5. Check: 10 ÷ 5 = 2 and 15 ÷ 5 = 3. Both divide exactly, so 5 is a factor of both.
 
-Answer: the highest common factor is 5.
+Answer: the HCF of 10 and 15 is 5.
 """
 difficulty = 0.29
 generated = true
@@ -651,11 +794,13 @@ title = "HCF of 45 and 27 by listing factors"
 body = """
 Find the HCF of 45 and 27.
 
-1. Factors of 45: 1, 3, 5, 9, 15, 45.
-2. Factors of 27: 1, 3, 9, 27.
-3. Common factors: 1, 3, 9.
+1. List the factors of 45. These are the numbers that divide 45 exactly: 1, 3, 5, 9, 15, 45.
+2. List the factors of 27 the same way: 1, 3, 9, 27.
+3. Find the numbers that are in both lists: 1, 3, 9. These are the common factors.
+4. Pick the biggest common factor. It is 9.
+5. Check: 45 ÷ 9 = 5 and 27 ÷ 9 = 3. Both divide exactly, so 9 is a factor of both.
 
-Answer: the highest common factor is 9.
+Answer: the HCF of 45 and 27 is 9.
 """
 difficulty = 0.39
 generated = true
@@ -665,11 +810,13 @@ title = "HCF of 40 and 32 by listing factors"
 body = """
 Find the HCF of 40 and 32.
 
-1. Factors of 40: 1, 2, 4, 5, 8, 10, 20, 40.
-2. Factors of 32: 1, 2, 4, 8, 16, 32.
-3. Common factors: 1, 2, 4, 8.
+1. List the factors of 40. These are the numbers that divide 40 exactly: 1, 2, 4, 5, 8, 10, 20, 40.
+2. List the factors of 32 the same way: 1, 2, 4, 8, 16, 32.
+3. Find the numbers that are in both lists: 1, 2, 4, 8. These are the common factors.
+4. Pick the biggest common factor. It is 8.
+5. Check: 40 ÷ 8 = 5 and 32 ÷ 8 = 4. Both divide exactly, so 8 is a factor of both.
 
-Answer: the highest common factor is 8.
+Answer: the HCF of 40 and 32 is 8.
 """
 difficulty = 0.48
 generated = true
@@ -679,11 +826,13 @@ title = "HCF of 55 and 44 by prime factors"
 body = """
 Use prime factors to find the HCF of 55 and 44.
 
-1. 55 = 5 × 11.
-2. 44 = 2 × 2 × 11.
-3. Multiply the prime factors they share: 11 = 11.
+1. Break 55 into primes. Keep dividing by the smallest prime that goes in: 55 ÷ 5 = 11, 11 ÷ 11 = 1. So 55 = 5 × 11.
+2. Break 44 into primes the same way: 44 ÷ 2 = 22, 22 ÷ 2 = 11, 11 ÷ 11 = 1. So 44 = 2 × 2 × 11.
+3. Only one prime is in both lists: 11.
+4. There is nothing else to multiply, so the HCF is 11.
+5. Check: 55 ÷ 11 = 5 and 44 ÷ 11 = 4. Both divide exactly.
 
-Answer: 11.
+Answer: the HCF of 55 and 44 is 11.
 """
 difficulty = 0.57
 generated = true
@@ -693,11 +842,13 @@ title = "HCF of 66 and 55 by prime factors"
 body = """
 Use prime factors to find the HCF of 66 and 55.
 
-1. 66 = 2 × 3 × 11.
-2. 55 = 5 × 11.
-3. Multiply the prime factors they share: 11 = 11.
+1. Break 66 into primes. Keep dividing by the smallest prime that goes in: 66 ÷ 2 = 33, 33 ÷ 3 = 11, 11 ÷ 11 = 1. So 66 = 2 × 3 × 11.
+2. Break 55 into primes the same way: 55 ÷ 5 = 11, 11 ÷ 11 = 1. So 55 = 5 × 11.
+3. Only one prime is in both lists: 11.
+4. There is nothing else to multiply, so the HCF is 11.
+5. Check: 66 ÷ 11 = 6 and 55 ÷ 11 = 5. Both divide exactly.
 
-Answer: 11.
+Answer: the HCF of 66 and 55 is 11.
 """
 difficulty = 0.66
 generated = true
@@ -707,11 +858,13 @@ title = "HCF of 98 and 70 by prime factors"
 body = """
 Use prime factors to find the HCF of 98 and 70.
 
-1. 98 = 2 × 7 × 7.
-2. 70 = 2 × 5 × 7.
-3. Multiply the prime factors they share: 2 × 7 = 14.
+1. Break 98 into primes. Keep dividing by the smallest prime that goes in: 98 ÷ 2 = 49, 49 ÷ 7 = 7, 7 ÷ 7 = 1. So 98 = 2 × 7 × 7.
+2. Break 70 into primes the same way: 70 ÷ 2 = 35, 35 ÷ 5 = 7, 7 ÷ 7 = 1. So 70 = 2 × 5 × 7.
+3. Match the primes that are in both lists, one pair at a time: 2, 7.
+4. Multiply the matched primes together: 2 × 7 = 14.
+5. Check: 98 ÷ 14 = 7 and 70 ÷ 14 = 5. Both divide exactly.
 
-Answer: 14.
+Answer: the HCF of 98 and 70 is 14.
 """
 difficulty = 0.76
 generated = true
@@ -721,14 +874,32 @@ title = "HCF of 45 and 54 by prime factors"
 body = """
 Use prime factors to find the HCF of 45 and 54.
 
-1. 45 = 3 × 3 × 5.
-2. 54 = 2 × 3 × 3 × 3.
-3. Multiply the prime factors they share: 3 × 3 = 9.
+1. Break 45 into primes. Keep dividing by the smallest prime that goes in: 45 ÷ 3 = 15, 15 ÷ 3 = 5, 5 ÷ 5 = 1. So 45 = 3 × 3 × 5.
+2. Break 54 into primes the same way: 54 ÷ 2 = 27, 27 ÷ 3 = 9, 9 ÷ 3 = 3, 3 ÷ 3 = 1. So 54 = 2 × 3 × 3 × 3.
+3. Match the primes that are in both lists, one pair at a time: 3, 3.
+4. Multiply the matched primes together: 3 × 3 = 9.
+5. Check: 45 ÷ 9 = 5 and 54 ÷ 9 = 6. Both divide exactly.
 
-Answer: 9.
+Answer: the HCF of 45 and 54 is 9.
 """
 difficulty = 0.85
 generated = true
+
+[[concepts.examples]]
+title = "Sharing fruit into bags"
+body = """
+A trader has 48 oranges and 60 mangoes. She packs them into bags. Every bag must hold the same number of fruits, of one kind only, and every bag must be as big as possible. How many fruits go in each bag?
+
+1. Think about what the question wants. The bag size must divide 48 exactly and 60 exactly, so nothing is left over. It must also be as big as possible. That is the HCF of 48 and 60.
+2. Break 48 into primes: 48 ÷ 2 = 24, 24 ÷ 2 = 12, 12 ÷ 2 = 6, 6 ÷ 2 = 3, 3 ÷ 3 = 1. So 48 = 2 × 2 × 2 × 2 × 3.
+3. Break 60 into primes: 60 ÷ 2 = 30, 30 ÷ 2 = 15, 15 ÷ 3 = 5, 5 ÷ 5 = 1. So 60 = 2 × 2 × 3 × 5.
+4. Match the primes that are in both lists: 2, 2 and 3. (48 has two extra 2s and 60 has a 5, but they are not shared, so we leave them out.)
+5. Multiply the matched primes: 2 × 2 × 3 = 12.
+6. Check: 48 ÷ 12 = 4 bags of oranges, and 60 ÷ 12 = 5 bags of mangoes. Nothing is left over.
+
+Answer: 12 fruits go in each bag (4 bags of oranges and 5 bags of mangoes).
+"""
+difficulty = 0.9
 
 [[concepts.questions]]
 prompt = "What is the HCF of 6 and 8?"
@@ -847,46 +1018,85 @@ description = "Find the smallest number that two or more numbers divide into."
 prerequisites = ["jss1_prime_factorisation"]
 
 [[concepts.lessons]]
-title = "The first shared multiple"
+title = "First, the words"
 body = """
-A common multiple of two numbers is a multiple of both. The lowest common
-multiple (LCM) is the smallest one.
+LCM stands for Lowest Common Multiple. Let us understand each word.
 
-For small numbers, list multiples of the larger number until you reach one that
-the smaller number also divides.
+A multiple of a number is what you get when you multiply it by 1, 2, 3, and so on. The multiples of 4 are 4, 8, 12, 16, 20, 24, ...
 
-For larger numbers, use prime factorisation. Take every prime that appears in
-any of the numbers, use the larger power of each, and multiply.
+Common means shared. A common multiple of two numbers is in both lists of multiples.
+Multiples of 4: 4, 8, 12, 16, 20, 24, ...
+Multiples of 6: 6, 12, 18, 24, 30, ...
+12 and 24 are in both lists. They are common multiples of 4 and 6.
 
-The LCM answers "when do these line up again?" questions, and it gives the
-lowest common denominator when adding fractions.
+Lowest means smallest.
+
+So the LCM of two numbers is the smallest number that both of them divide into exactly. The LCM of 4 and 6 is 12.
+
+Do not mix up LCM and HCF. The HCF is a number that divides into both numbers, so it is small. The LCM is a number that both numbers divide into, so it is big.
 """
 
-[[concepts.examples]]
-title = "LCM by prime factors"
+[[concepts.lessons]]
+title = "Method 1: list the multiples"
 body = """
-Find the LCM of 12 and 18.
+This method is best when the numbers are small.
 
-1. 12 = 2^2 × 3
-2. 18 = 2 × 3^2
-3. Every prime that appears: 2 and 3. Larger power of 2 is 2^2; larger power of
-   3 is 3^2.
-4. LCM = 2^2 × 3^2 = 36.
+1. List the multiples of the first number.
+2. List the multiples of the second number.
+3. The first number that appears in both lists is the LCM.
 
-Answer: 36.
+Example: the LCM of 6 and 8.
+Multiples of 6: 6, 12, 18, 24, 30, ...
+Multiples of 8: 8, 16, 24, 32, ...
+The first number in both lists is 24.
+So the LCM of 6 and 8 is 24.
+
+Check: 24 ÷ 6 = 4 and 24 ÷ 8 = 3. Both divide exactly.
 """
-difficulty = 0.1
+
+[[concepts.lessons]]
+title = "Method 2: use prime factors"
+body = """
+For big numbers, listing takes too long. Use prime factors instead.
+
+1. Break each number into primes.
+2. The LCM must contain every prime from each number. For each prime, count the most times it appears in any one number. Take it that many times.
+3. Multiply them together.
+
+Example: the LCM of 12 and 18.
+12 = 2 × 2 × 3
+18 = 2 × 3 × 3
+The prime 2 appears twice in 12 and once in 18. Take it twice: 2 × 2.
+The prime 3 appears once in 12 and twice in 18. Take it twice: 3 × 3.
+LCM = 2 × 2 × 3 × 3 = 36.
+
+With powers this is: 12 = 2² × 3 and 18 = 2 × 3². Take the bigger power of each prime: 2² × 3² = 36.
+"""
+
+[[concepts.lessons]]
+title = "When do we use the LCM?"
+body = """
+We use the LCM when things repeat, and we want to know when they will next happen together.
+
+Example: one bus leaves the park every 10 minutes. Another bus leaves every 15 minutes. They both leave at 7:00 a.m. When do they next leave together?
+The first bus leaves at 10, 20, 30, 40, ... minutes after 7:00.
+The second bus leaves at 15, 30, 45, ... minutes after 7:00.
+The first time in both lists is 30. That is the LCM of 10 and 15.
+So they leave together again at 7:30 a.m.
+
+We also use the LCM to add fractions, to find a common bottom number.
+"""
 
 [[concepts.examples]]
 title = "When do the bells ring together?"
 body = """
-One bell rings every 6 minutes and another every 8 minutes. They ring together
-at 8:00 a.m. When do they next ring together?
+One school bell rings every 6 minutes and another rings every 8 minutes. They ring together at 8:00 a.m. When do they next ring together?
 
-1. They ring together after a number of minutes that is a multiple of both 6 and
-   8: the LCM.
-2. Multiples of 8: 8, 16, 24. 24 is also a multiple of 6.
-3. LCM = 24 minutes.
+1. Think about what the question wants. The first bell rings at 6, 12, 18, ... minutes. These are multiples of 6. The second rings at multiples of 8. We want the first time in both lists. That is the LCM of 6 and 8.
+2. Multiples of 6: 6, 12, 18, 24, 30, ...
+3. Multiples of 8: 8, 16, 24, 32, ...
+4. The first number in both lists is 24. So the bells ring together again after 24 minutes.
+5. 8:00 a.m. + 24 minutes = 8:24 a.m.
 
 Answer: 8:24 a.m.
 """
@@ -897,11 +1107,12 @@ title = "LCM of 2 and 5 by listing multiples"
 body = """
 Find the LCM of 2 and 5.
 
-1. Multiples of 2: 2, 4, 6, 8, 10, 12, ...
-2. Multiples of 5: 5, 10, ...
-3. The first number in both lists is 10.
+1. List the multiples of 2. Count in 2s: 2, 4, 6, 8, 10, 12, ...
+2. List the multiples of 5. Count in 5s: 5, 10, ...
+3. Find the first (smallest) number that is in both lists. It is 10.
+4. Check: 10 ÷ 2 = 5 and 10 ÷ 5 = 2. Both divide exactly.
 
-Answer: 10.
+Answer: the LCM of 2 and 5 is 10.
 """
 difficulty = 0.2
 generated = true
@@ -911,11 +1122,12 @@ title = "LCM of 5 and 4 by listing multiples"
 body = """
 Find the LCM of 5 and 4.
 
-1. Multiples of 5: 5, 10, 15, 20, 25, ...
-2. Multiples of 4: 4, 8, 12, 16, 20, ...
-3. The first number in both lists is 20.
+1. List the multiples of 5. Count in 5s: 5, 10, 15, 20, 25, ...
+2. List the multiples of 4. Count in 4s: 4, 8, 12, 16, 20, ...
+3. Find the first (smallest) number that is in both lists. It is 20.
+4. Check: 20 ÷ 5 = 4 and 20 ÷ 4 = 5. Both divide exactly.
 
-Answer: 20.
+Answer: the LCM of 5 and 4 is 20.
 """
 difficulty = 0.29
 generated = true
@@ -925,11 +1137,12 @@ title = "LCM of 5 and 9 by listing multiples"
 body = """
 Find the LCM of 5 and 9.
 
-1. Multiples of 5: 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, ...
-2. Multiples of 9: 9, 18, 27, 36, 45, ...
-3. The first number in both lists is 45.
+1. List the multiples of 5. Count in 5s: 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, ...
+2. List the multiples of 9. Count in 9s: 9, 18, 27, 36, 45, ...
+3. Find the first (smallest) number that is in both lists. It is 45.
+4. Check: 45 ÷ 5 = 9 and 45 ÷ 9 = 5. Both divide exactly.
 
-Answer: 45.
+Answer: the LCM of 5 and 9 is 45.
 """
 difficulty = 0.39
 generated = true
@@ -939,11 +1152,12 @@ title = "LCM of 5 and 10 by listing multiples"
 body = """
 Find the LCM of 5 and 10.
 
-1. Multiples of 5: 5, 10, 15, ...
-2. Multiples of 10: 10, ...
-3. The first number in both lists is 10.
+1. List the multiples of 5. Count in 5s: 5, 10, 15, ...
+2. List the multiples of 10. Count in 10s: 10, ...
+3. Find the first (smallest) number that is in both lists. It is 10.
+4. Check: 10 ÷ 5 = 2 and 10 ÷ 10 = 1. Both divide exactly.
 
-Answer: 10.
+Answer: the LCM of 5 and 10 is 10.
 """
 difficulty = 0.48
 generated = true
@@ -953,11 +1167,12 @@ title = "LCM of 10 and 9 by prime factors"
 body = """
 Use prime factors to find the LCM of 10 and 9.
 
-1. 10 = 2 × 5 and 9 = 3².
-2. Take every prime that appears, with its highest power: 2 × 3² × 5.
-3. Multiply: 90.
+1. Break each number into primes: 10 = 2 × 5, and 9 = 3 × 3.
+2. The LCM must contain all the primes of each number. For each prime, count the most times it appears in one number: 2 is only in 10, so take it once; 3 is only in 9, so take it twice; 5 is only in 10, so take it once.
+3. Multiply them together: 2 × 3 × 3 × 5 = 90.
+4. Check: 90 ÷ 10 = 9 and 90 ÷ 9 = 10. Both divide exactly.
 
-Answer: 90.
+Answer: the LCM of 10 and 9 is 90.
 """
 difficulty = 0.57
 generated = true
@@ -967,11 +1182,12 @@ title = "LCM of 14 and 15 by prime factors"
 body = """
 Use prime factors to find the LCM of 14 and 15.
 
-1. 14 = 2 × 7 and 15 = 3 × 5.
-2. Take every prime that appears, with its highest power: 2 × 3 × 5 × 7.
-3. Multiply: 210.
+1. Break each number into primes: 14 = 2 × 7, and 15 = 3 × 5.
+2. The LCM must contain all the primes of each number. For each prime, count the most times it appears in one number: 2 is only in 14, so take it once; 3 is only in 15, so take it once; 5 is only in 15, so take it once; 7 is only in 14, so take it once.
+3. Multiply them together: 2 × 3 × 5 × 7 = 210.
+4. Check: 210 ÷ 14 = 15 and 210 ÷ 15 = 14. Both divide exactly.
 
-Answer: 210.
+Answer: the LCM of 14 and 15 is 210.
 """
 difficulty = 0.66
 generated = true
@@ -981,11 +1197,12 @@ title = "LCM of 13 and 10 by prime factors"
 body = """
 Use prime factors to find the LCM of 13 and 10.
 
-1. 13 = 13 and 10 = 2 × 5.
-2. Take every prime that appears, with its highest power: 2 × 5 × 13.
-3. Multiply: 130.
+1. Break each number into primes: 13 is already a prime, and 10 = 2 × 5.
+2. The LCM must contain all the primes of each number. For each prime, count the most times it appears in one number: 2 is only in 10, so take it once; 5 is only in 10, so take it once; 13 is only in 13, so take it once.
+3. Multiply them together: 2 × 5 × 13 = 130.
+4. Check: 130 ÷ 13 = 10 and 130 ÷ 10 = 13. Both divide exactly.
 
-Answer: 130.
+Answer: the LCM of 13 and 10 is 130.
 """
 difficulty = 0.76
 generated = true
@@ -995,14 +1212,31 @@ title = "LCM of 10 and 11 by prime factors"
 body = """
 Use prime factors to find the LCM of 10 and 11.
 
-1. 10 = 2 × 5 and 11 = 11.
-2. Take every prime that appears, with its highest power: 2 × 5 × 11.
-3. Multiply: 110.
+1. Break each number into primes: 10 = 2 × 5, and 11 is already a prime.
+2. The LCM must contain all the primes of each number. For each prime, count the most times it appears in one number: 2 is only in 10, so take it once; 5 is only in 10, so take it once; 11 is only in 11, so take it once.
+3. Multiply them together: 2 × 5 × 11 = 110.
+4. Check: 110 ÷ 10 = 11 and 110 ÷ 11 = 10. Both divide exactly.
 
-Answer: 110.
+Answer: the LCM of 10 and 11 is 110.
 """
 difficulty = 0.85
 generated = true
+
+[[concepts.examples]]
+title = "LCM by prime factors"
+body = """
+Find the LCM of 12 and 18 using prime factors.
+
+1. Break 12 into primes: 12 ÷ 2 = 6, 6 ÷ 2 = 3, 3 ÷ 3 = 1. So 12 = 2 × 2 × 3.
+2. Break 18 into primes: 18 ÷ 2 = 9, 9 ÷ 3 = 3, 3 ÷ 3 = 1. So 18 = 2 × 3 × 3.
+3. The prime 2: it appears twice in 12 and once in 18. The most is twice, so take 2 × 2.
+4. The prime 3: it appears once in 12 and twice in 18. The most is twice, so take 3 × 3.
+5. Multiply them together: 2 × 2 × 3 × 3 = 36.
+6. Check: 36 ÷ 12 = 3 and 36 ÷ 18 = 2. Both divide exactly.
+
+Answer: the LCM of 12 and 18 is 36.
+"""
+difficulty = 0.9
 
 [[concepts.questions]]
 prompt = "What is the LCM of 3 and 6?"

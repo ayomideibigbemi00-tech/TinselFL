@@ -69,5 +69,18 @@ The step-by-step guide for E is in the project thread. In short:
    Cloudflare Pages would also work, but its "create" option no longer shows
    in new dashboards, so the repository uses a Worker with static assets.
 
+### Updating the API
+
+In a PythonAnywhere Bash console, run `cd ~/TinselFL && git pull`, then press
+Reload on the Web tab. When lesson or worked-example text has changed, also run
+this before Reload. It updates the text in place and keeps every learner's
+progress:
+
+```
+workon <virtualenv> && python -m tinsel_edu.seed --institution tinsel_independent --curriculum curricula/nerdc/sss3-mathematics --refresh-content
+```
+
+A new concept or question still needs a full seed into an empty database.
+
 Never set `TINSEL_AUTH_MODE=development` or `VITE_AUTH_MODE=development` on a
 hosted build. `deploy/wsgi.py` refuses to start in development mode.

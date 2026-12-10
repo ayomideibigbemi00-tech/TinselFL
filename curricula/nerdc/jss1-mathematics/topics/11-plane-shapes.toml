@@ -14,29 +14,45 @@ description = "Find the distance around squares, rectangles, triangles and other
 prerequisites = []
 
 [[concepts.lessons]]
-title = "The distance around"
+title = "What perimeter means"
 body = """
-The perimeter of a shape is the total length of its boundary. For any shape with
-straight sides, add the lengths of all the sides. Make sure every length is in
-the same unit first.
+The perimeter of a shape is the distance all the way round its edge.
 
-For common shapes there are short cuts:
+Imagine an ant walking along the edge of a shape, starting at one corner and going all the way round back to the start. The distance it walks is the perimeter.
 
-- Square with side s: perimeter = 4s.
-- Rectangle with length l and width w: perimeter = 2l + 2w = 2(l + w).
-- Triangle with sides a, b and c: perimeter = a + b + c.
+For a shape with straight sides: add up the lengths of all the sides.
 
-Perimeter is a length, so it is measured in mm, cm, m or km.
+A triangle with sides 5 cm, 7 cm and 8 cm has perimeter 5 + 7 + 8 = 20 cm.
+
+Perimeter is a length, so we measure it in mm, cm, m or km.
+
+Before adding, make sure every side is in the same unit. You cannot add 45 cm and 1 m straight away. Change 1 m to 100 cm first.
+"""
+
+[[concepts.lessons]]
+title = "Quick ways for squares and rectangles"
+body = """
+Square: all 4 sides are equal. If each side is s, the perimeter is s + s + s + s = 4 × s.
+    A square with side 6 cm has perimeter 4 × 6 = 24 cm.
+
+Rectangle: it has 2 long sides (the length) and 2 short sides (the width).
+Perimeter = length + width + length + width = 2 × (length + width).
+    A rectangle 14 m long and 9 m wide: 14 + 9 = 23, and 2 × 23 = 46 m.
+
+Regular shape: all sides are equal. Perimeter = number of sides × length of one side.
+    A regular hexagon (6 sides) with sides of 5 cm has perimeter 6 × 5 = 30 cm.
+
+Working backwards: if a square has perimeter 36 cm, each side is 36 ÷ 4 = 9 cm.
 """
 
 [[concepts.examples]]
 title = "Fencing a garden"
 body = """
-A rectangular garden is 14 m long and 9 m wide. How much fencing goes all the
-way round it?
+A rectangular garden is 14 m long and 9 m wide. How much fencing goes all the way round it?
 
-1. Perimeter = 2(l + w) = 2(14 + 9).
-2. = 2 × 23 = 46.
+1. "All the way round" means we need the perimeter.
+2. A rectangle has two lengths and two widths: 14 + 9 + 14 + 9.
+3. Quick way: one length and one width make 14 + 9 = 23 m. All the way round is twice that: 2 × 23 = 46 m.
 
 Answer: 46 m of fencing.
 """
@@ -47,8 +63,10 @@ title = "Mixed units"
 body = """
 A triangle has sides 45 cm, 60 cm and 0.8 m. Find its perimeter in cm.
 
-1. Change 0.8 m to cm: 0.8 × 100 = 80 cm.
-2. Add: 45 + 60 + 80 = 185.
+1. The perimeter is all three sides added together.
+2. But the sides are not all in the same unit. Change 0.8 m into cm first.
+3. 1 m = 100 cm, so 0.8 m = 0.8 × 100 = 80 cm.
+4. Now add: 45 + 60 + 80 = 185 cm.
 
 Answer: 185 cm.
 """
@@ -59,7 +77,9 @@ title = "Perimeter of a square"
 body = """
 What is the perimeter of a square of side 9 cm, in cm?
 
-1. A square has 4 equal sides: 4 × 9 = 36 cm.
+1. Perimeter means the distance all the way round the edge of the shape. Add up the lengths of all the sides.
+2. A square has 4 sides, all the same length. So add 9 four times: 9 + 9 + 9 + 9.
+3. That is the same as 4 × 9 = 36 cm.
 
 Answer: 36 cm
 """
@@ -71,7 +91,9 @@ title = "Perimeter of a square"
 body = """
 What is the perimeter of a square of side 20 cm, in cm?
 
-1. A square has 4 equal sides: 4 × 20 = 80 cm.
+1. Perimeter means the distance all the way round the edge of the shape. Add up the lengths of all the sides.
+2. A square has 4 sides, all the same length. So add 20 four times: 20 + 20 + 20 + 20.
+3. That is the same as 4 × 20 = 80 cm.
 
 Answer: 80 cm
 """
@@ -83,8 +105,9 @@ title = "Perimeter of a rectangle"
 body = """
 A rectangle is 31 m long and 12 m wide. What is its perimeter, in metres?
 
-1. Perimeter = 2 × (length + width).
-2. 2 × (31 + 12) = 2 × 43 = 86 m.
+1. Perimeter means the distance all the way round. A rectangle has two long sides and two short sides.
+2. Add all four sides: 31 + 12 + 31 + 12.
+3. A quick way: one length and one width make 31 + 12 = 43. Going all the way round is twice that: 2 × 43 = 86 m.
 
 Answer: 86 m
 """
@@ -96,8 +119,8 @@ title = "Perimeter of a regular polygon"
 body = """
 A regular heptagon has sides of 3 cm. What is its perimeter, in cm?
 
-1. A heptagon has 7 sides, all equal in a regular one.
-2. 7 × 3 = 21 cm.
+1. A heptagon has 7 sides. Regular means all the sides are the same length.
+2. So the perimeter is 7 sides of 3 cm each: 7 × 3 = 21 cm.
 
 Answer: 21 cm
 """
@@ -109,7 +132,9 @@ title = "Working back from the perimeter"
 body = """
 A square plot has a perimeter of 80 m. How long is each side, in metres?
 
-1. The 4 sides are equal: 80 ÷ 4 = 20 m.
+1. The perimeter is all 4 sides added together, and the sides of a square are equal. So 4 sides make 80 m.
+2. Share the perimeter into 4 equal parts: 80 ÷ 4 = 20 m.
+3. Check: 4 × 20 = 80. ✓
 
 Answer: 20 m
 """
@@ -121,8 +146,9 @@ title = "Perimeter of an L-shape"
 body = """
 An L-shaped room is a 13 m by 11 m rectangle with a 5 m by 2 m rectangle cut from one corner. What is the perimeter of the room, in metres?
 
-1. Cutting a rectangle from a corner moves two edges inwards but does not change their total length.
-2. So the perimeter equals that of the full rectangle: 2 × (13 + 11) = 48 m.
+1. Imagine the full rectangle with the corner still in. Cutting out the corner pushes two edges inwards, like a step.
+2. The step's two edges are exactly as long as the two edges they replace. So the distance round does not change.
+3. So the perimeter is the same as the full rectangle's: 2 × (13 + 11) = 2 × 24 = 48 m.
 
 Answer: 48 m
 """
@@ -134,9 +160,9 @@ title = "Cost of fencing"
 body = """
 A farm is a rectangle 57 m by 14 m. It is fenced all round except for a gate 2 m wide. Fencing costs ₦800 per metre. What is the cost of the fencing, in naira?
 
-1. Perimeter = 2 × (57 + 14) = 142 m.
-2. Leave out the gate: 142 - 2 = 140 m.
-3. Cost = 140 × ₦800 = ₦112,000.
+1. First find the distance all the way round (the perimeter): 2 × (57 + 14) = 2 × 71 = 142 m.
+2. The gate needs no fence, so take it away: 142 - 2 = 140 m of fencing.
+3. Each metre costs ₦800, so multiply: 140 × ₦800 = ₦112,000.
 
 Answer: ₦112,000
 """
@@ -148,9 +174,9 @@ title = "Cost of fencing"
 body = """
 A farm is a rectangle 46 m by 39 m. It is fenced all round except for a gate 2 m wide. Fencing costs ₦1,900 per metre. What is the cost of the fencing, in naira?
 
-1. Perimeter = 2 × (46 + 39) = 170 m.
-2. Leave out the gate: 170 - 2 = 168 m.
-3. Cost = 168 × ₦1,900 = ₦319,200.
+1. First find the distance all the way round (the perimeter): 2 × (46 + 39) = 2 × 85 = 170 m.
+2. The gate needs no fence, so take it away: 170 - 2 = 168 m of fencing.
+3. Each metre costs ₦1,900, so multiply: 168 × ₦1,900 = ₦319,200.
 
 Answer: ₦319,200
 """
@@ -278,55 +304,57 @@ description = "Find the area of squares and rectangles, and of shapes made from 
 prerequisites = []
 
 [[concepts.lessons]]
-title = "Counting squares quickly"
+title = "What area means"
 body = """
-Area is the amount of flat surface a shape covers. It is measured in square
-units: cm², m², km² and so on. 1 cm² is the area of a square 1 cm by 1 cm.
+Area is the amount of flat surface a shape covers. Think of the floor space of a room, or how much cloth covers a table.
 
-A rectangle that is 5 cm long and 3 cm wide holds 3 rows of 5 one-centimetre
-squares, which is 15 cm². So:
+We measure area by counting squares.
+- 1 cm² (one square centimetre) is a square 1 cm long and 1 cm wide.
+- 1 m² (one square metre) is a square 1 m long and 1 m wide.
 
-- Area of a rectangle = length × width.
-- Area of a square = side × side = s².
+The small 2 in cm² reminds us that area has two directions: length and width.
 
-For an L-shape or another shape built from rectangles, split it into
-rectangles, find each area, and add them. Or find the area of a big rectangle
-and subtract the part that is missing.
+Do not mix up area and perimeter. Perimeter is the distance round the edge (a length, in cm). Area is the space inside (in cm²).
+"""
+
+[[concepts.lessons]]
+title = "Area of a rectangle and a square"
+body = """
+Look at a rectangle 5 cm long and 3 cm wide. Draw 1 cm squares inside it.
+There are 3 rows, and each row has 5 squares. That is 3 × 5 = 15 squares.
+So the area is 15 cm².
+
+We do not need to draw the squares every time. Just multiply:
+    Area of a rectangle = length × width
+    Area of a square = side × side
+
+Working backwards: if a rectangle has area 40 cm² and length 8 cm, then 8 × width = 40, so width = 40 ÷ 8 = 5 cm.
+
+Shapes made of rectangles, like an L-shape: split them into rectangles. Find each area, then add them up.
+Or find the area of the big rectangle and take away the part that is missing.
 """
 
 [[concepts.examples]]
 title = "Tiling a floor"
 body = """
-A classroom floor is 8 m long and 6 m wide. How many square metres of tiles are
-needed to cover it?
+A classroom floor is 8 m long and 6 m wide. How many square metres of tiles are needed to cover it?
 
-1. Area = length × width = 8 × 6.
-2. = 48.
+1. Covering a floor is about the space inside, so we need the area.
+2. The floor is a rectangle. Area = length × width.
+3. 8 × 6 = 48.
+4. The lengths are in metres, so the area is in square metres (m²).
 
-Answer: 48 m².
+Answer: 48 m² of tiles.
 """
 difficulty = 0.1
-
-[[concepts.examples]]
-title = "A path around a lawn"
-body = """
-A rectangular compound is 20 m by 15 m. A lawn 16 m by 11 m sits inside it, and
-the rest is a paved path. What is the area of the path?
-
-1. Area of the compound: 20 × 15 = 300 m².
-2. Area of the lawn: 16 × 11 = 176 m².
-3. Path = 300 - 176 = 124 m².
-
-Answer: 124 m².
-"""
-difficulty = 0.15
 
 [[concepts.examples]]
 title = "Area of a rectangle"
 body = """
 What is the area of a rectangle 6 cm long and 12 cm wide, in cm²?
 
-1. Area = length × width = 6 × 12 = 72 cm².
+1. Area is the amount of flat space inside the shape. We measure it in squares. 1 cm² is a square 1 cm long and 1 cm wide.
+2. The rectangle holds 12 rows of 6 small squares. So multiply: area = length × width = 6 × 12 = 72 cm².
 
 Answer: 72 cm²
 """
@@ -338,7 +366,8 @@ title = "Area of a rectangle"
 body = """
 What is the area of a rectangle 15 cm long and 6 cm wide, in cm²?
 
-1. Area = length × width = 15 × 6 = 90 cm².
+1. Area is the amount of flat space inside the shape. We measure it in squares. 1 cm² is a square 1 cm long and 1 cm wide.
+2. The rectangle holds 6 rows of 15 small squares. So multiply: area = length × width = 15 × 6 = 90 cm².
 
 Answer: 90 cm²
 """
@@ -350,8 +379,9 @@ title = "Side from area"
 body = """
 A square has an area of 324 m². How long is each side, in metres?
 
-1. Area of a square = side × side, so side × side = 324.
-2. 18 × 18 = 324, so each side is 18 m.
+1. The area of a square is side × side. So we need a number that, multiplied by itself, makes 324.
+2. Try numbers: 18 × 18 = 324. That is the one. (This is called the square root of 324.)
+3. So each side is 18 m.
 
 Answer: 18 m
 """
@@ -363,7 +393,9 @@ title = "A missing side"
 body = """
 A rectangle has area 468 cm² and length 26 cm. What is its width, in cm?
 
-1. Width = area ÷ length = 468 ÷ 26 = 18 cm.
+1. Area = length × width. We know the area and the length, so 26 × width = 468.
+2. Dividing undoes multiplying. Width = area ÷ length = 468 ÷ 26 = 18 cm.
+3. Check: 26 × 18 = 468. ✓
 
 Answer: 18 cm
 """
@@ -375,9 +407,10 @@ title = "Area of an L-shape"
 body = """
 An L-shaped floor is made of two rectangles: 10 m by 5 m and 4 m by 2 m. What is its total area, in m²?
 
-1. First rectangle: 10 × 5 = 50 m².
-2. Second rectangle: 4 × 2 = 8 m².
-3. Total: 50 + 8 = 58 m².
+1. Split the L-shape into its two rectangles. Find each area, then add.
+2. First rectangle: 10 × 5 = 50 m².
+3. Second rectangle: 4 × 2 = 8 m².
+4. Add the two areas: 50 + 8 = 58 m².
 
 Answer: 58 m²
 """
@@ -389,9 +422,9 @@ title = "Tins of paint"
 body = """
 A wall is 12 m long and 5 m high. One tin of paint covers 8 m². How many whole tins must be bought?
 
-1. Area of the wall: 12 × 5 = 60 m².
-2. 60 ÷ 8 = 7 1/2 tins.
-3. Part of a tin is not enough, so round up: 8 tins.
+1. Find the area of the wall: 12 × 5 = 60 m².
+2. Each tin covers 8 m². How many lots of 8 are in 60? 60 ÷ 8 = 7 1/2.
+3. You cannot buy part of a tin, and fewer tins would leave some wall unpainted. So round up to 8 tins.
 
 Answer: 8
 """
@@ -403,9 +436,9 @@ title = "Tiling a floor"
 body = """
 A floor 8 m by 5 m is covered with square tiles of side 50 cm. How many tiles are needed?
 
-1. Change to cm: 8 m = 800 cm and 5 m = 500 cm.
-2. Tiles along the length: 800 ÷ 50 = 16. Along the width: 500 ÷ 50 = 10.
-3. Total: 16 × 10 = 160 tiles.
+1. The floor is in metres but the tiles are in centimetres. Change to the same unit: 1 m = 100 cm, so 8 m = 800 cm and 5 m = 500 cm.
+2. How many tiles fit along the length? 800 ÷ 50 = 16. Along the width? 500 ÷ 50 = 10.
+3. So there are 10 rows with 16 tiles in each row: 16 × 10 = 160 tiles.
 
 Answer: 160
 """
@@ -417,14 +450,28 @@ title = "Tiling a floor"
 body = """
 A floor 3 m by 2 m is covered with square tiles of side 50 cm. How many tiles are needed?
 
-1. Change to cm: 3 m = 300 cm and 2 m = 200 cm.
-2. Tiles along the length: 300 ÷ 50 = 6. Along the width: 200 ÷ 50 = 4.
-3. Total: 6 × 4 = 24 tiles.
+1. The floor is in metres but the tiles are in centimetres. Change to the same unit: 1 m = 100 cm, so 3 m = 300 cm and 2 m = 200 cm.
+2. How many tiles fit along the length? 300 ÷ 50 = 6. Along the width? 200 ÷ 50 = 4.
+3. So there are 4 rows with 6 tiles in each row: 6 × 4 = 24 tiles.
 
 Answer: 24
 """
 difficulty = 0.9
 generated = true
+
+[[concepts.examples]]
+title = "A path around a lawn"
+body = """
+A rectangular compound is 20 m by 15 m. A lawn 16 m by 11 m sits inside it. The rest of the compound is a paved path. What is the area of the path?
+
+1. The path is the compound with the lawn taken out. So find the area of the whole compound, then take away the area of the lawn.
+2. Area of the compound: 20 × 15 = 300 m².
+3. Area of the lawn: 16 × 11 = 176 m².
+4. Area of the path: 300 - 176 = 124 m².
+
+Answer: 124 m².
+"""
+difficulty = 0.95
 
 [[concepts.questions]]
 prompt = "What is the area of a rectangle 10 cm long and 5 cm wide, in cm²?"
@@ -546,16 +593,31 @@ description = "Use base and perpendicular height to find these areas."
 prerequisites = ["jss1_area_rectangles", "jss1_plane_shape_properties"]
 
 [[concepts.lessons]]
-title = "Half a rectangle, and a slanted rectangle"
+title = "The height must be straight up"
 body = """
-Every one of these formulas uses a perpendicular height: the height measured at
-right angles to the base, not along a slanted side.
+For triangles, parallelograms and trapeziums, we use the base and the perpendicular height.
 
-- Parallelogram: cut a triangle off one end and move it to the other, and you
-  get a rectangle. Area = base × height.
-- Triangle: two copies of the same triangle make a parallelogram. Area = 1/2 ×
-  base × height.
-- Trapezium (two parallel sides a and b, height h): area = 1/2 × (a + b) × h.
+The base is the side the shape sits on.
+The perpendicular height is the distance straight up from the base to the top, at a right angle (90°) to the base. It is often shown as a dotted line.
+
+The height is not the slanting side. A slanting side is always longer than the height.
+"""
+
+[[concepts.lessons]]
+title = "Three area rules"
+body = """
+Parallelogram: cut a triangle off one end and move it to the other end. You get a rectangle with the same base and height.
+    Area = base × height
+
+Triangle: two copies of the same triangle fit together to make a parallelogram. So a triangle is half of that.
+    Area = 1/2 × base × height
+    A triangle with base 12 cm and height 7 cm: 12 × 7 = 84, and half of 84 is 42 cm².
+
+Trapezium: it has two parallel sides, a and b. Add them, multiply by the height, then halve.
+    Area = 1/2 × (a + b) × height
+    Parallel sides 9 m and 5 m, height 4 m: 9 + 5 = 14, 14 × 4 = 56, half of 56 is 28 m².
+
+In a right-angled triangle, the two shorter sides meet at the right angle. So one is the base and the other is the height.
 """
 
 [[concepts.examples]]
@@ -563,8 +625,9 @@ title = "Area of a triangle"
 body = """
 A triangle has base 12 cm and perpendicular height 7 cm. Find its area.
 
-1. Area = 1/2 × base × height = 1/2 × 12 × 7.
-2. = 6 × 7 = 42.
+1. A triangle is half of a parallelogram with the same base and height. So area = 1/2 × base × height.
+2. Multiply the base and height: 12 × 7 = 84.
+3. Take half: 84 ÷ 2 = 42.
 
 Answer: 42 cm².
 """
@@ -573,10 +636,13 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Area of a trapezium"
 body = """
-A trapezium has parallel sides 9 m and 5 m, which are 4 m apart. Find its area.
+A farm plot is a trapezium. Its parallel sides are 9 m and 5 m, and they are 4 m apart. Find its area.
 
-1. Area = 1/2 × (a + b) × h = 1/2 × (9 + 5) × 4.
-2. = 1/2 × 14 × 4 = 28.
+1. The distance between the parallel sides is the height: 4 m.
+2. Area of a trapezium = 1/2 × (a + b) × height.
+3. Add the parallel sides: 9 + 5 = 14.
+4. Multiply by the height: 14 × 4 = 56.
+5. Take half: 56 ÷ 2 = 28.
 
 Answer: 28 m².
 """
@@ -587,7 +653,9 @@ title = "Area of a triangle"
 body = """
 A triangle has base 40 cm and height 4 cm. What is its area, in cm²?
 
-1. Area = 1/2 × base × height = 1/2 × 40 × 4 = 80 cm².
+1. A triangle is half of a rectangle with the same base and height. So area = 1/2 × base × height.
+2. Multiply base and height: 40 × 4 = 160.
+3. Take half: 160 ÷ 2 = 80 cm².
 
 Answer: 80 cm²
 """
@@ -599,7 +667,9 @@ title = "Area of a triangle"
 body = """
 A triangle has base 18 cm and height 8 cm. What is its area, in cm²?
 
-1. Area = 1/2 × base × height = 1/2 × 18 × 8 = 72 cm².
+1. A triangle is half of a rectangle with the same base and height. So area = 1/2 × base × height.
+2. Multiply base and height: 18 × 8 = 144.
+3. Take half: 144 ÷ 2 = 72 cm².
 
 Answer: 72 cm²
 """
@@ -611,8 +681,9 @@ title = "Area of a parallelogram"
 body = """
 A parallelogram has base 9 m and perpendicular height 8 m. Its slanting sides are 13 m long. What is its area, in m²?
 
-1. Area of a parallelogram = base × perpendicular height. The slanting side is not used.
-2. 9 × 8 = 72 m².
+1. Cut a triangle off one end of a parallelogram and move it to the other end. You get a rectangle. So area = base × height.
+2. The height must be perpendicular: measured straight up, at a right angle to the base. The slanting side (13 m) is not the height, so we do not use it.
+3. Area = 9 × 8 = 72 m².
 
 Answer: 72 m²
 """
@@ -624,8 +695,10 @@ title = "Area of a trapezium"
 body = """
 A trapezium has parallel sides 5 cm and 7 cm, and height 14 cm. What is its area, in cm²?
 
-1. Area = 1/2 × (sum of parallel sides) × height.
-2. 1/2 × (5 + 7) × 14 = 1/2 × 12 × 14 = 84 cm².
+1. A trapezium has two parallel sides. Area = 1/2 × (add the parallel sides) × height.
+2. Add the parallel sides: 5 + 7 = 12.
+3. Multiply by the height: 12 × 14 = 168.
+4. Take half: 168 ÷ 2 = 84 cm².
 
 Answer: 84 cm²
 """
@@ -637,8 +710,10 @@ title = "Height from area"
 body = """
 A triangle has area 162 cm² and base 18 cm. What is its height, in cm?
 
-1. Area = 1/2 × base × height, so 162 = 1/2 × 18 × height = 9 × height.
-2. Height = 162 ÷ 9 = 18 cm.
+1. Area = 1/2 × base × height. Put in what we know: 162 = 1/2 × 18 × height.
+2. Half of 18 is 9, so 162 = 9 × height.
+3. Divide to undo the ×: height = 162 ÷ 9 = 18 cm.
+4. Check: 1/2 × 18 × 18 = 162. ✓
 
 Answer: 18 cm
 """
@@ -650,8 +725,9 @@ title = "A right-angled triangle"
 body = """
 A right-angled triangle has the two shorter sides 14 cm and 4 cm. What is its area, in cm²?
 
-1. The two shorter sides of a right-angled triangle are at right angles, so one is the base and the other the height.
-2. Area = 1/2 × 14 × 4 = 28 cm².
+1. In a right-angled triangle, the two shorter sides meet at the right angle. So one can be the base and the other is the perpendicular height.
+2. Area = 1/2 × base × height = 1/2 × 14 × 4.
+3. 14 × 4 = 56, and half of that is 28 cm².
 
 Answer: 28 cm²
 """
@@ -663,9 +739,10 @@ title = "A compound shape"
 body = """
 The front of a house is a rectangle 12 m wide and 12 m high with a triangle on top of the same width and 8 m high. What is the total area of the front, in m²?
 
-1. Rectangle: 12 × 12 = 144 m².
-2. Triangle: 1/2 × 12 × 8 = 48 m².
-3. Total: 144 + 48 = 192 m².
+1. Split the shape into a rectangle and a triangle. Find each area, then add.
+2. Rectangle: length × width = 12 × 12 = 144 m².
+3. Triangle: 1/2 × base × height = 1/2 × 12 × 8 = 48 m².
+4. Total: 144 + 48 = 192 m².
 
 Answer: 192 m²
 """
@@ -677,9 +754,10 @@ title = "A compound shape"
 body = """
 The front of a house is a rectangle 9 m wide and 10 m high with a triangle on top of the same width and 10 m high. What is the total area of the front, in m²?
 
-1. Rectangle: 9 × 10 = 90 m².
-2. Triangle: 1/2 × 9 × 10 = 45 m².
-3. Total: 90 + 45 = 135 m².
+1. Split the shape into a rectangle and a triangle. Find each area, then add.
+2. Rectangle: length × width = 9 × 10 = 90 m².
+3. Triangle: 1/2 × base × height = 1/2 × 9 × 10 = 45 m².
+4. Total: 90 + 45 = 135 m².
 
 Answer: 135 m²
 """
@@ -807,36 +885,66 @@ description = "Name and describe squares, rectangles, triangles, parallelograms,
 prerequisites = []
 
 [[concepts.lessons]]
-title = "What makes each shape what it is"
+title = "Flat shapes and their names"
 body = """
-A plane shape is flat: it has length and width but no thickness. Each common
-shape has properties that identify it.
+A plane shape is flat, like a drawing on paper. It has length and width but no thickness.
 
-- Square: 4 equal sides and 4 right angles. Opposite sides are parallel.
-- Rectangle: 4 right angles, and opposite sides are equal and parallel.
-- Parallelogram: opposite sides are equal and parallel, and opposite angles are
-  equal. It need not have right angles.
-- Rhombus: a parallelogram with all 4 sides equal.
+A polygon is a flat shape with straight sides. Its name tells you how many sides it has:
+- triangle: 3 sides
+- quadrilateral: 4 sides
+- pentagon: 5 sides
+- hexagon: 6 sides
+- heptagon: 7 sides
+- octagon: 8 sides
+- nonagon: 9 sides
+- decagon: 10 sides
+
+A regular polygon has all its sides equal and all its angles equal.
+
+Two words you need:
+- Parallel lines always stay the same distance apart, like railway lines. They never meet.
+- A right angle is a square corner, 90°, like the corner of a book.
+"""
+
+[[concepts.lessons]]
+title = "Four-sided shapes"
+body = """
+- Square: 4 equal sides and 4 right angles.
+- Rectangle: 4 right angles. Opposite sides are equal.
+- Parallelogram: opposite sides are equal and parallel. It looks like a rectangle pushed over. It does not need right angles.
+- Rhombus: a parallelogram with all 4 sides equal. It looks like a square pushed over.
 - Trapezium: exactly one pair of parallel sides.
-- Triangle: 3 sides. An equilateral triangle has 3 equal sides, an isosceles
-  triangle has 2 equal sides, and a scalene triangle has no equal sides. A
-  right-angled triangle has one 90° angle.
-- Circle: every point on it is the same distance from the centre. That
-  distance is the radius. The diameter goes straight across through the centre
-  and is twice the radius. The distance around a circle is its circumference.
+- Kite: two pairs of equal sides, with the equal sides next to each other. It looks like the kites children fly.
 
-A square is a special rectangle, and a rectangle is a special parallelogram.
+A square is a special rectangle (it has 4 right angles). A rectangle is a special parallelogram.
+"""
+
+[[concepts.lessons]]
+title = "Triangles, circles and symmetry"
+body = """
+Triangles:
+- Equilateral: all 3 sides equal.
+- Isosceles: 2 sides equal.
+- Scalene: no sides equal.
+- Right-angled: one angle is 90°.
+
+Circles:
+- The centre is the middle point.
+- The radius goes from the centre to the edge.
+- The diameter goes right across, through the centre. It is twice the radius.
+- The circumference is the distance all the way round.
+
+A line of symmetry folds a shape into two halves that match exactly, like a mirror. A square has 4 lines of symmetry. A rectangle has 2.
 """
 
 [[concepts.examples]]
 title = "Identifying a shape"
 body = """
-A four-sided shape has opposite sides parallel, all sides 5 cm, and no right
-angles. What is it?
+A four-sided shape has both pairs of opposite sides parallel, all four sides 5 cm long, and no right angles. What is it?
 
-1. Opposite sides parallel: it is a parallelogram.
-2. All four sides equal: it is a rhombus or a square.
-3. No right angles, so it is not a square.
+1. Both pairs of opposite sides are parallel, so it is a kind of parallelogram.
+2. All four sides are equal. The parallelograms with 4 equal sides are the square and the rhombus.
+3. It has no right angles, so it cannot be a square.
 
 Answer: a rhombus.
 """
@@ -847,10 +955,11 @@ title = "Radius and diameter"
 body = """
 A round table top has a diameter of 1.2 m. What is its radius?
 
-1. The diameter is twice the radius, so the radius is half the diameter.
-2. 1.2 ÷ 2 = 0.6.
+1. The diameter goes right across the circle, through the centre.
+2. The radius goes from the centre to the edge, which is half of the way across. So the radius is half the diameter.
+3. 1.2 ÷ 2 = 0.6.
 
-Answer: 0.6 m.
+Answer: the radius is 0.6 m.
 """
 difficulty = 0.15
 
@@ -859,7 +968,8 @@ title = "Properties of plane shapes"
 body = """
 How many sides does a pentagon have?
 
-1. Penta- means five.
+1. Shape names tell you the number of sides. Penta- means five (like the five-sided Pentagon building).
+2. So the answer is 5.
 
 Answer: 5
 """
@@ -871,7 +981,8 @@ title = "Properties of plane shapes"
 body = """
 How many sides does a hexagon have?
 
-1. Hexa- means six.
+1. Shape names tell you the number of sides. Hexa- means six, like the cells of a honeycomb.
+2. So the answer is 6.
 
 Answer: 6
 """
@@ -883,7 +994,8 @@ title = "Properties of plane shapes"
 body = """
 A triangle has all three sides equal. What kind of triangle is it?
 
-1. All sides equal means equilateral.
+1. Equi- means equal and -lateral means sides. All three sides equal means equilateral.
+2. So the answer is Equilateral.
 
 Answer: Equilateral
 """
@@ -895,8 +1007,8 @@ title = "Radius and diameter"
 body = """
 A circle has diameter 12 cm. What is its radius, in cm?
 
-1. The radius is half the diameter.
-2. 12 ÷ 2 = 6 cm.
+1. The diameter goes right across the circle through the centre. The radius goes only from the centre to the edge, so it is half the diameter.
+2. So the radius is 12 ÷ 2 = 6 cm.
 
 Answer: 6 cm
 """
@@ -908,7 +1020,8 @@ title = "Properties of plane shapes"
 body = """
 Which shape has two pairs of equal adjacent sides and one line of symmetry?
 
-1. In a kite the equal sides are next to each other.
+1. A kite (like the ones children fly) has two short equal sides next to each other and two long equal sides next to each other.
+2. So the answer is Kite.
 
 Answer: Kite
 """
@@ -920,8 +1033,8 @@ title = "Radius and diameter"
 body = """
 A circle has diameter 30 cm. What is its radius, in cm?
 
-1. The radius is half the diameter.
-2. 30 ÷ 2 = 15 cm.
+1. The diameter goes right across the circle through the centre. The radius goes only from the centre to the edge, so it is half the diameter.
+2. So the radius is 30 ÷ 2 = 15 cm.
 
 Answer: 15 cm
 """
@@ -933,8 +1046,8 @@ title = "Radius and diameter"
 body = """
 A circle has radius 48 cm. What is its diameter, in cm?
 
-1. The diameter is twice the radius.
-2. 2 × 48 = 96 cm.
+1. The radius goes from the centre to the edge. The diameter goes right across, through the centre. It is two radii long.
+2. So the diameter is 2 × 48 = 96 cm.
 
 Answer: 96 cm
 """
@@ -946,7 +1059,8 @@ title = "Properties of plane shapes"
 body = """
 What is the name of a polygon with 8 sides?
 
-1. Octa- means eight.
+1. Octa- means eight, like an octopus with eight arms.
+2. So the answer is Octagon.
 
 Answer: Octagon
 """
