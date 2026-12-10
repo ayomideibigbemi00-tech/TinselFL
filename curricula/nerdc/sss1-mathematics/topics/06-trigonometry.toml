@@ -90,6 +90,15 @@ title = "Exact values"
 body = """
 What is the exact value of cos 60°?
 
+1. Exact values use fractions and square roots, not rounded decimals.
+2. Use the half-equilateral triangle (sides 1, √3, 2) for 30° and 60°, and the right isosceles triangle (sides 1, 1, √2) for 45°.
+3. cos 60° = 1/2.
+
+Answer: 1/2
+"""
+regular = """
+What is the exact value of cos 60°?
+
 1. Use the half-equilateral triangle (sides 1, √3, 2) for 30° and 60°, and the right isosceles triangle (sides 1, 1, √2) for 45°.
 2. cos 60° = 1/2.
 
@@ -101,6 +110,15 @@ generated = true
 [[concepts.examples]]
 title = "Angles from exact values"
 body = """
+For which acute angle θ is sin θ = 1/2?
+
+1. Use the table of exact values backwards: which angle gives this value?
+2. sin 30° = 1/2.
+3. So θ = 30°.
+
+Answer: 30°
+"""
+regular = """
 For which acute angle θ is sin θ = 1/2?
 
 1. sin 30° = 1/2.
@@ -116,6 +134,15 @@ title = "Products of exact values"
 body = """
 Find the exact value of 4 sin 30° × cos 60°. Give a fraction or whole number.
 
+1. Replace each ratio by its exact value, then multiply. √3 × √3 = 3.
+2. sin 30° = 1/2 and cos 60° = 1/2.
+3. 4 × 1/2 × 1/2 = 1.
+
+Answer: 1
+"""
+regular = """
+Find the exact value of 4 sin 30° × cos 60°. Give a fraction or whole number.
+
 1. sin 30° = 1/2 and cos 60° = 1/2.
 2. 4 × 1/2 × 1/2 = 1.
 
@@ -127,6 +154,15 @@ generated = true
 [[concepts.examples]]
 title = "Products of exact values"
 body = """
+Find the exact value of 2 cos 30° × tan 60°. Give a fraction or whole number.
+
+1. Replace each ratio by its exact value, then multiply. √3 × √3 = 3.
+2. cos 30° = √3/2 and tan 60° = √3.
+3. 2 × √3/2 × √3 = 3.
+
+Answer: 3
+"""
+regular = """
 Find the exact value of 2 cos 30° × tan 60°. Give a fraction or whole number.
 
 1. cos 30° = √3/2 and tan 60° = √3.
@@ -142,6 +178,15 @@ title = "Squares of exact values"
 body = """
 Find the exact value of 4 tan² 45° + 3 sin² 45°. Give a fraction or whole number.
 
+1. sin² θ means (sin θ)². Square the exact value: (√3/2)² = 3/4, for example.
+2. tan² 45° = (1)² = 1; sin² 45° = (√2/2)² = 1/2.
+3. 4 × 1 + 3 × 1/2 = 11/2.
+
+Answer: 11/2
+"""
+regular = """
+Find the exact value of 4 tan² 45° + 3 sin² 45°. Give a fraction or whole number.
+
 1. tan² 45° = (1)² = 1; sin² 45° = (√2/2)² = 1/2.
 2. 4 × 1 + 3 × 1/2 = 11/2.
 
@@ -153,6 +198,15 @@ generated = true
 [[concepts.examples]]
 title = "Squares of exact values"
 body = """
+Find the exact value of 4 cos² 60° + 5 sin² 60°. Give a fraction or whole number.
+
+1. sin² θ means (sin θ)². Square the exact value: (√3/2)² = 3/4, for example.
+2. cos² 60° = (1/2)² = 1/4; sin² 60° = (√3/2)² = 3/4.
+3. 4 × 1/4 + 5 × 3/4 = 19/4.
+
+Answer: 19/4
+"""
+regular = """
 Find the exact value of 4 cos² 60° + 5 sin² 60°. Give a fraction or whole number.
 
 1. cos² 60° = (1/2)² = 1/4; sin² 60° = (√3/2)² = 3/4.
@@ -168,6 +222,15 @@ title = "Using exact values"
 body = """
 A ladder reaches 30 m up a wall and makes 45° with the ground. How far is its foot from the wall, in m?
 
+1. tan = opposite ÷ adjacent. tan 45° = 1, so the height equals the distance.
+2. tan 45° = height ÷ distance = 1.
+3. So the distance equals the height: 30 m.
+
+Answer: 30
+"""
+regular = """
+A ladder reaches 30 m up a wall and makes 45° with the ground. How far is its foot from the wall, in m?
+
 1. tan 45° = height ÷ distance = 1.
 2. So the distance equals the height: 30 m.
 
@@ -179,6 +242,15 @@ generated = true
 [[concepts.examples]]
 title = "Using exact values"
 body = """
+A kite string 8 m long makes an angle of 30° with the level ground. How high does its top end reach, in m?
+
+1. The length is the hypotenuse and the height is opposite the angle, so height = hypotenuse × sin.
+2. Height = length × sin 30°.
+3. 8 × 1/2 = 4 m.
+
+Answer: 4
+"""
+regular = """
 A kite string 8 m long makes an angle of 30° with the level ground. How high does its top end reach, in m?
 
 1. Height = length × sin 30°.
@@ -402,6 +474,15 @@ title = "Signs in the four quadrants"
 body = """
 Is sin 196° positive or negative?
 
+1. Going anticlockwise from 0°, the ratios that are positive in each quadrant are: All, Sine, Tan, Cos.
+2. 196° is in the third quadrant.
+3. There, sin is negative (All, Sine, Tan, Cos).
+
+Answer: Negative
+"""
+regular = """
+Is sin 196° positive or negative?
+
 1. 196° is in the third quadrant.
 2. There, sin is negative (All, Sine, Tan, Cos).
 
@@ -413,6 +494,15 @@ generated = true
 [[concepts.examples]]
 title = "Signs in the four quadrants"
 body = """
+Is cos 278° positive or negative?
+
+1. Going anticlockwise from 0°, the ratios that are positive in each quadrant are: All, Sine, Tan, Cos.
+2. 278° is in the fourth quadrant.
+3. There, cos is positive (All, Sine, Tan, Cos).
+
+Answer: Positive
+"""
+regular = """
 Is cos 278° positive or negative?
 
 1. 278° is in the fourth quadrant.
@@ -428,6 +518,15 @@ title = "Related acute angles"
 body = """
 Which is equal to tan 303°?
 
+1. The related acute angle is the angle to the nearest part of the x-axis: 180° - θ, θ - 180° or 360° - θ.
+2. 303° is in the fourth quadrant; its acute angle with the x-axis is 57°.
+3. tan is negative there, so tan 303° = -tan 57°.
+
+Answer: -tan 57°
+"""
+regular = """
+Which is equal to tan 303°?
+
 1. 303° is in the fourth quadrant; its acute angle with the x-axis is 57°.
 2. tan is negative there, so tan 303° = -tan 57°.
 
@@ -439,6 +538,15 @@ generated = true
 [[concepts.examples]]
 title = "Related acute angles"
 body = """
+Which is equal to tan 177°?
+
+1. The related acute angle is the angle to the nearest part of the x-axis: 180° - θ, θ - 180° or 360° - θ.
+2. 177° is in the second quadrant; its acute angle with the x-axis is 3°.
+3. tan is negative there, so tan 177° = -tan 3°.
+
+Answer: -tan 3°
+"""
+regular = """
 Which is equal to tan 177°?
 
 1. 177° is in the second quadrant; its acute angle with the x-axis is 3°.
@@ -454,6 +562,15 @@ title = "Exact values of larger angles"
 body = """
 What is the exact value of cos 240°?
 
+1. Find the quadrant, find the acute angle to the x-axis, use its exact value, then give it the sign for that quadrant (All, Sine, Tan, Cos).
+2. cos 240° = -cos 60° (third quadrant).
+3. cos 60° = 1/2, so cos 240° = -1/2.
+
+Answer: -1/2
+"""
+regular = """
+What is the exact value of cos 240°?
+
 1. cos 240° = -cos 60° (third quadrant).
 2. cos 60° = 1/2, so cos 240° = -1/2.
 
@@ -465,6 +582,15 @@ generated = true
 [[concepts.examples]]
 title = "Exact values of larger angles"
 body = """
+What is the exact value of tan 240°?
+
+1. Find the quadrant, find the acute angle to the x-axis, use its exact value, then give it the sign for that quadrant (All, Sine, Tan, Cos).
+2. tan 240° = tan 60° (third quadrant).
+3. tan 60° = √3, so tan 240° = √3.
+
+Answer: √3
+"""
+regular = """
 What is the exact value of tan 240°?
 
 1. tan 240° = tan 60° (third quadrant).
@@ -480,6 +606,16 @@ title = "Solving trigonometric equations"
 body = """
 Solve sin x = 0.940 for 0° ≤ x ≤ 360°.
 
+1. Find the acute angle first, ignoring any minus sign. Then use All, Sine, Tan, Cos to find the two quadrants where the ratio has the right sign.
+2. The acute angle with sin = 0.940 is 70°.
+3. sin is positive in the first and second quadrants.
+4. So x = 70° or 110°.
+
+Answer: x = 70° or 110°
+"""
+regular = """
+Solve sin x = 0.940 for 0° ≤ x ≤ 360°.
+
 1. The acute angle with sin = 0.940 is 70°.
 2. sin is positive in the first and second quadrants.
 3. So x = 70° or 110°.
@@ -492,6 +628,16 @@ generated = true
 [[concepts.examples]]
 title = "Solving trigonometric equations"
 body = """
+Solve cos x = √3/2 for 0° ≤ x ≤ 360°.
+
+1. Find the acute angle first, ignoring any minus sign. Then use All, Sine, Tan, Cos to find the two quadrants where the ratio has the right sign.
+2. The acute angle with cos = √3/2 is 30°.
+3. cos is positive in the first and fourth quadrants.
+4. So x = 30° or 330°.
+
+Answer: x = 30° or 330°
+"""
+regular = """
 Solve cos x = √3/2 for 0° ≤ x ≤ 360°.
 
 1. The acute angle with cos = √3/2 is 30°.
@@ -706,6 +852,16 @@ title = "Maximum and minimum"
 body = """
 What is the minimum value of y = 2 sin x?
 
+1. sin x and cos x always stay between -1 and 1. Multiply and add to see how far the expression can go.
+2. sin x goes from -1 to 1.
+3. So 2 sin x goes from -2 to 2.
+4. The minimum is -2.
+
+Answer: -2
+"""
+regular = """
+What is the minimum value of y = 2 sin x?
+
 1. sin x goes from -1 to 1.
 2. So 2 sin x goes from -2 to 2.
 3. The minimum is -2.
@@ -718,6 +874,16 @@ generated = true
 [[concepts.examples]]
 title = "Maximum and minimum"
 body = """
+What is the minimum value of y = 3 sin x?
+
+1. sin x and cos x always stay between -1 and 1. Multiply and add to see how far the expression can go.
+2. sin x goes from -1 to 1.
+3. So 3 sin x goes from -3 to 3.
+4. The minimum is -3.
+
+Answer: -3
+"""
+regular = """
 What is the minimum value of y = 3 sin x?
 
 1. sin x goes from -1 to 1.
@@ -734,6 +900,15 @@ title = "Where the maximum and minimum occur"
 body = """
 For 0° ≤ x ≤ 360°, where does y = -cos x reach its minimum?
 
+1. sin x is 1 at 90° and -1 at 270°. cos x is 1 at 0° (and 360°) and -1 at 180°.
+2. cos x is largest (1) at x = 0° and 360° and smallest (-1) at x = 180°.
+3. The coefficient is -1, so the minimum of y comes at the opposite place: x = 0° and x = 360°.
+
+Answer: x = 0° and x = 360°
+"""
+regular = """
+For 0° ≤ x ≤ 360°, where does y = -cos x reach its minimum?
+
 1. cos x is largest (1) at x = 0° and 360° and smallest (-1) at x = 180°.
 2. The coefficient is -1, so the minimum of y comes at the opposite place: x = 0° and x = 360°.
 
@@ -745,6 +920,15 @@ generated = true
 [[concepts.examples]]
 title = "Where the maximum and minimum occur"
 body = """
+For 0° ≤ x ≤ 360°, where does y = 3 cos x reach its minimum?
+
+1. sin x is 1 at 90° and -1 at 270°. cos x is 1 at 0° (and 360°) and -1 at 180°.
+2. cos x is largest (1) at x = 0° and 360° and smallest (-1) at x = 180°.
+3. The coefficient is 3, so the minimum of y comes at the same place: x = 180°.
+
+Answer: x = 180°
+"""
+regular = """
 For 0° ≤ x ≤ 360°, where does y = 3 cos x reach its minimum?
 
 1. cos x is largest (1) at x = 0° and 360° and smallest (-1) at x = 180°.
@@ -760,6 +944,15 @@ title = "Reading values"
 body = """
 For y = 18 cos x, what is y when x = 0°?
 
+1. Read the value from the table, then put it into the expression.
+2. cos 0° = 1.
+3. y = 18 × 1 = 18.
+
+Answer: 18
+"""
+regular = """
+For y = 18 cos x, what is y when x = 0°?
+
 1. cos 0° = 1.
 2. y = 18 × 1 = 18.
 
@@ -771,6 +964,15 @@ generated = true
 [[concepts.examples]]
 title = "Reading values"
 body = """
+For y = -14 cos x, what is y when x = 240°?
+
+1. Read the value from the table, then put it into the expression.
+2. cos 240° = -0.5.
+3. y = -14 × (-0.5) = 7.
+
+Answer: 7
+"""
+regular = """
 For y = -14 cos x, what is y when x = 240°?
 
 1. cos 240° = -0.5.
@@ -1008,6 +1210,15 @@ title = "Back bearings"
 body = """
 The bearing of W from D is 258°. What is the bearing of D from W?
 
+1. A back bearing is the bearing for the journey back. Turning round means turning through 180°.
+2. The back bearing differs by 180°.
+3. 258 - 180 = 78, so the bearing is 078°.
+
+Answer: 078°
+"""
+regular = """
+The bearing of W from D is 258°. What is the bearing of D from W?
+
 1. The back bearing differs by 180°.
 2. 258 - 180 = 78, so the bearing is 078°.
 
@@ -1019,6 +1230,15 @@ generated = true
 [[concepts.examples]]
 title = "Back bearings"
 body = """
+The bearing of V from K is 337°. What is the bearing of K from V?
+
+1. A back bearing is the bearing for the journey back. Turning round means turning through 180°.
+2. The back bearing differs by 180°.
+3. 337 - 180 = 157, so the bearing is 157°.
+
+Answer: 157°
+"""
+regular = """
 The bearing of V from K is 337°. What is the bearing of K from V?
 
 1. The back bearing differs by 180°.
@@ -1034,6 +1254,15 @@ title = "Distance from two legs"
 body = """
 A car drives 60 km due south, then 63 km due east. How far is it from the start, in km?
 
+1. Draw the two legs. They meet at a right angle, so the distance from the start is the hypotenuse.
+2. The two legs are at right angles.
+3. Distance = √(60² + 63²) = √7569 = 87 km.
+
+Answer: 87
+"""
+regular = """
+A car drives 60 km due south, then 63 km due east. How far is it from the start, in km?
+
 1. The two legs are at right angles.
 2. Distance = √(60² + 63²) = √7569 = 87 km.
 
@@ -1045,6 +1274,15 @@ generated = true
 [[concepts.examples]]
 title = "Distance from two legs"
 body = """
+A boat sails 24 km due south, then 45 km due east. How far is it from the start, in km?
+
+1. Draw the two legs. They meet at a right angle, so the distance from the start is the hypotenuse.
+2. The two legs are at right angles.
+3. Distance = √(24² + 45²) = √2601 = 51 km.
+
+Answer: 51
+"""
+regular = """
 A boat sails 24 km due south, then 45 km due east. How far is it from the start, in km?
 
 1. The two legs are at right angles.
@@ -1060,6 +1298,15 @@ title = "Distance north or east"
 body = """
 A plane flies 95 km on a bearing of 040°. How far east of its start is it, in km, correct to 1 decimal place? (sin 40° = 0.643)
 
+1. Draw a north line at the start. The journey is the hypotenuse; the angle with north is the bearing.
+2. The bearing is measured from north, so the eastward part uses sin 40°.
+3. 95 × 0.643 = 61.085 ≈ 61.1 km.
+
+Answer: 61.1
+"""
+regular = """
+A plane flies 95 km on a bearing of 040°. How far east of its start is it, in km, correct to 1 decimal place? (sin 40° = 0.643)
+
 1. The bearing is measured from north, so the eastward part uses sin 40°.
 2. 95 × 0.643 = 61.085 ≈ 61.1 km.
 
@@ -1071,6 +1318,15 @@ generated = true
 [[concepts.examples]]
 title = "Distance north or east"
 body = """
+A plane flies 55 km on a bearing of 070°. How far north of its start is it, in km, correct to 1 decimal place? (cos 70° = 0.342)
+
+1. Draw a north line at the start. The journey is the hypotenuse; the angle with north is the bearing.
+2. The bearing is measured from north, so the northward part uses cos 70°.
+3. 55 × 0.342 = 18.81 ≈ 18.8 km.
+
+Answer: 18.8
+"""
+regular = """
 A plane flies 55 km on a bearing of 070°. How far north of its start is it, in km, correct to 1 decimal place? (cos 70° = 0.342)
 
 1. The bearing is measured from north, so the northward part uses cos 70°.
@@ -1086,6 +1342,15 @@ title = "Bearings in any direction"
 body = """
 A ship sails 400 km on a bearing of 220°. How far west of its start is it, in km, correct to 1 decimal place? (sin 40° = 0.643, cos 40° = 0.766)
 
+1. Draw the north-south line. Find the angle between the journey and that line, then split into north-south and east-west parts.
+2. A bearing of 220° is 40° from due south, towards the west.
+3. Westward distance = 400 × sin 40° = 400 × 0.643 = 257.2 km.
+
+Answer: 257.2
+"""
+regular = """
+A ship sails 400 km on a bearing of 220°. How far west of its start is it, in km, correct to 1 decimal place? (sin 40° = 0.643, cos 40° = 0.766)
+
 1. A bearing of 220° is 40° from due south, towards the west.
 2. Westward distance = 400 × sin 40° = 400 × 0.643 = 257.2 km.
 
@@ -1097,6 +1362,15 @@ generated = true
 [[concepts.examples]]
 title = "Bearings in any direction"
 body = """
+A ship sails 40 km on a bearing of 120°. How far east of its start is it, in km, correct to 1 decimal place? (sin 60° = 0.866, cos 60° = 0.5)
+
+1. Draw the north-south line. Find the angle between the journey and that line, then split into north-south and east-west parts.
+2. A bearing of 120° is 60° from due south, towards the east.
+3. Eastward distance = 40 × sin 60° = 40 × 0.866 = 34.64 ≈ 34.6 km.
+
+Answer: 34.6
+"""
+regular = """
 A ship sails 40 km on a bearing of 120°. How far east of its start is it, in km, correct to 1 decimal place? (sin 60° = 0.866, cos 60° = 0.5)
 
 1. A bearing of 120° is 60° from due south, towards the east.

@@ -7,7 +7,7 @@ import math
 import random
 from fractions import Fraction
 
-from ..qlib import Problem, build, commas, dec, dstr, frac
+from ..qlib import Problem, build, commas, dec, dstr, frac, simple
 
 LETTERS = "ABCDEFGHJKLMNPQRSTUVWXYZ"
 
@@ -77,6 +77,9 @@ def loci(rng: random.Random, level: float) -> Problem:
                 f"What is the locus of points {_cm(d)} cm from a fixed point O (in a plane)?",
                 f"A circle, centre O, radius {_cm(d)} cm",
                 [
+                    simple(
+                        "A locus is the set of all points that obey a rule. Picture every place the point could be."
+                    ),
                     "Every point at a fixed distance from O lies on a circle round O.",
                     f"The radius is the distance: {_cm(d)} cm.",
                 ],
@@ -91,6 +94,9 @@ def loci(rng: random.Random, level: float) -> Problem:
             f"A goat is tied to a post by a rope {_cm(d)} m long. What shape is the region it can graze?",
             f"A circular region, centre the post, radius {_cm(d)} m",
             [
+                simple(
+                    "The rope stops the goat going further than its length, but it can go anywhere closer."
+                ),
                 "The goat can reach every point not more than the rope's length from the post.",
                 f"That is a circle of radius {_cm(d)} m and its inside.",
             ],
@@ -110,6 +116,9 @@ def loci(rng: random.Random, level: float) -> Problem:
                 f"What is the locus of points {_cm(d)} cm from a straight line {a}{b} (in a plane, with {a}{b} extended both ways)?",
                 f"A pair of lines parallel to {a}{b}, each {_cm(d)} cm from it",
                 [
+                    simple(
+                        "A locus is the set of all points that obey a rule. Picture every place the point could be, on both sides."
+                    ),
                     "Points at a fixed distance from a line lie on both sides of it.",
                     "So the locus is two lines parallel to it, one on each side.",
                 ],
@@ -124,6 +133,9 @@ def loci(rng: random.Random, level: float) -> Problem:
             f"Points {a} and {b} are {_cm(2 * d)} cm apart. What is the locus of points equidistant from {a} and {b}?",
             f"The perpendicular bisector of {a}{b}",
             [
+                simple(
+                    "Being the same distance from two points means being exactly halfway across, all along a line."
+                ),
                 f"A point equally far from {a} and {b} lies on the line through the mid-point of {a}{b}, at right angles to it.",
                 f"That line is the perpendicular bisector of {a}{b}.",
             ],
@@ -143,6 +155,9 @@ def loci(rng: random.Random, level: float) -> Problem:
             f"What is the locus of points inside angle {q}{p}{s} that are equidistant from the two lines?",
             f"The bisector of angle {q}{p}{s}",
             [
+                simple(
+                    "Being the same distance from two lines that meet means being in the middle of the angle between them."
+                ),
                 "Points equally far from two meeting lines lie on the line that halves the angle between them.",
                 f"So the locus is the bisector of angle {q}{p}{s}, making {_cm(Fraction(angle, 2))}° with each line.",
             ],
@@ -177,6 +192,9 @@ def loci(rng: random.Random, level: float) -> Problem:
             f"and equidistant from {x} and {y}?",
             count,
             [
+                simple(
+                    "For two rules, draw both loci. The points that obey both are where the loci meet."
+                ),
                 f"Locus 1: a circle, centre {x}, radius {_cm(radius)} cm.",
                 f"Locus 2: the perpendicular bisector of {x}{y}, which is {_cm(half)} cm from {x}.",
                 f"{reason}, so they meet at {count} point{'s' if count != 1 else ''}.",
@@ -205,6 +223,9 @@ def loci(rng: random.Random, level: float) -> Problem:
         f"Points {x} and {y} are {gap} cm apart. How many points are {r1} cm from {x} and {r2} cm from {y}?",
         count,
         [
+            simple(
+                "For two rules, draw both loci. The points that obey both are where the loci meet."
+            ),
             f"Locus 1: circle, centre {x}, radius {r1} cm. Locus 2: circle, centre {y}, radius {r2} cm.",
             f"{why}: {count} point{'s' if count != 1 else ''}.",
         ],
@@ -237,6 +258,9 @@ def triangle_theorems(rng: random.Random, level: float) -> Problem:
                 "What is the other interior opposite angle, in degrees?",
                 b,
                 [
+                    simple(
+                        "An exterior angle is made by extending one side of the triangle. The interior opposite angles are the two inside angles not next to it."
+                    ),
                     "An exterior angle equals the sum of the two interior opposite angles.",
                     f"{a + b} - {a} = {b}°.",
                 ],
@@ -248,6 +272,9 @@ def triangle_theorems(rng: random.Random, level: float) -> Problem:
                 f"In an isosceles triangle, each base angle is {base}°. What is the third angle, in degrees?",
                 180 - 2 * base,
                 [
+                    simple(
+                        "An isosceles triangle has two equal sides, and the two angles at the base of those sides (the base angles) are equal."
+                    ),
                     "The angles of a triangle add up to 180°.",
                     f"180 - 2 × {base} = {180 - 2 * base}°.",
                 ],
@@ -259,6 +286,9 @@ def triangle_theorems(rng: random.Random, level: float) -> Problem:
             "What is each base angle, in degrees?",
             base,
             [
+                simple(
+                    "An isosceles triangle has two equal sides, and the two angles at the base of those sides (the base angles) are equal."
+                ),
                 "The base angles are equal and the three angles add up to 180°.",
                 f"(180 - {apex}) ÷ 2 = {base}°.",
             ],
@@ -278,6 +308,9 @@ def triangle_theorems(rng: random.Random, level: float) -> Problem:
             f"What is the {ask} angle, in degrees?",
             part * unit,
             [
+                simple(
+                    "When angles are in a ratio, think of them as parts. Add the parts, then share 180° equally among them."
+                ),
                 f"{' + '.join(map(str, parts))} = {sum(parts)} parts = 180°, so one part is {unit}°.",
                 f"The {ask} angle is {part} × {unit} = {part * unit}°.",
             ],
@@ -293,6 +326,9 @@ def triangle_theorems(rng: random.Random, level: float) -> Problem:
                 f"What is the sum of the interior angles of {'an' if name[0] in 'aeiou' or name.startswith(('11', '18')) else 'a'} {name}, in degrees?",
                 (n - 2) * 180,
                 [
+                    simple(
+                        "A polygon with n sides can be split into n - 2 triangles from one corner, and each triangle has 180°."
+                    ),
                     "Sum = (n - 2) × 180°.",
                     f"({n} - 2) × 180 = {commas((n - 2) * 180)}°.",
                 ],
@@ -303,6 +339,9 @@ def triangle_theorems(rng: random.Random, level: float) -> Problem:
                 f"What is each interior angle of a regular {name}, in degrees?",
                 180 - 360 // n,
                 [
+                    simple(
+                        "At each corner, the interior and exterior angles make a straight line, 180°. The exterior angles of any polygon add up to 360°."
+                    ),
                     f"Each exterior angle is 360 ÷ {n} = {360 // n}°.",
                     f"Interior = 180 - {360 // n} = {180 - 360 // n}°.",
                 ],
@@ -313,6 +352,9 @@ def triangle_theorems(rng: random.Random, level: float) -> Problem:
                 f"What is each exterior angle of a regular {name}, in degrees?",
                 360 // n,
                 [
+                    simple(
+                        "Walk all the way round a polygon and you turn through one full turn, 360°. Each turn is an exterior angle."
+                    ),
                     "The exterior angles of any polygon add up to 360°.",
                     f"360 ÷ {n} = {360 // n}°.",
                 ],
@@ -322,6 +364,9 @@ def triangle_theorems(rng: random.Random, level: float) -> Problem:
             f"Each interior angle of a regular polygon is {180 - 360 // n}°. How many sides does it have?",
             n,
             [
+                simple(
+                    "At each corner, the interior and exterior angles make a straight line, 180°. The exterior angles of any polygon add up to 360°."
+                ),
                 f"Each exterior angle is 180 - {180 - 360 // n} = {360 // n}°.",
                 f"Number of sides = 360 ÷ {360 // n} = {n}.",
             ],
@@ -351,6 +396,9 @@ def triangle_theorems(rng: random.Random, level: float) -> Problem:
             f"The angles of a triangle are ({term(k1, c1)})°, ({term(k2, c2)})° and ({term(k3, c3)})°. What is x?",
             x,
             [
+                simple(
+                    "Write an equation using the fact below, then solve it like any equation."
+                ),
                 "The angles add up to 180°.",
                 f"{k1 + k2 + k3}x {'+' if c1 + c2 + c3 >= 0 else '-'} {abs(c1 + c2 + c3)} = 180.",
                 f"{k1 + k2 + k3}x = {180 - c1 - c2 - c3}, so x = {x}.",
@@ -380,6 +428,9 @@ def triangle_theorems(rng: random.Random, level: float) -> Problem:
         f"({term(k1, c1)})° and ({term(k2, c2)})°. What is the size of the exterior angle, in degrees?",
         a + b,
         [
+            simple(
+                "Write an equation using the fact below, then solve it like any equation."
+            ),
             "Exterior angle = sum of the interior opposite angles.",
             f"{term(k3, c3)} = {term(k1 + k2, c1 + c2)}, so {k3 - k1 - k2 if k3 - k1 - k2 > 1 else ''}x = {c1 + c2 - c3} and x = {x}.",
             f"Exterior angle = {k3} × {x}"
@@ -453,7 +504,13 @@ def congruent_triangles(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"In triangles {one} and {two}, {info}. Which condition proves them congruent?",
             answer,
-            [why, f"So the answer is: {answer}."],
+            [
+                simple(
+                    "Check what is given: sides (S), angles (A), a right angle and hypotenuse (RHS). The angle in SAS must be between the two sides."
+                ),
+                why,
+                f"So the answer is: {answer}.",
+            ],
             distractors=[item for item in options if item != answer],
             title="Conditions for congruence",
         )
@@ -495,6 +552,9 @@ def congruent_triangles(rng: random.Random, level: float) -> Problem:
                 f"Triangle {one} ≡ triangle {two}. Angle {a} = {g1}° and angle {b} = {g2}°. What is angle {f}, in degrees?",
                 180 - g1 - g2,
                 [
+                    simple(
+                        "In congruent triangles, matching angles and sides are equal. The order of the letters tells you which match."
+                    ),
                     f"Angle {f} matches angle {c}.",
                     f"Angle {c} = 180 - {g1} - {g2} = {180 - g1 - g2}°, so angle {f} = {180 - g1 - g2}°.",
                 ],
@@ -506,6 +566,9 @@ def congruent_triangles(rng: random.Random, level: float) -> Problem:
             f"{one} is {s1 + s2 + s3} cm. What is {d}{f}, in cm?",
             s3,
             [
+                simple(
+                    "Congruent triangles have the same perimeter, because all three sides match. Find the missing side from the perimeter."
+                ),
                 f"{a}{c} = {s1 + s2 + s3} - {s1} - {s2} = {s3} cm.",
                 f"{d}{f} matches {a}{c}, so {d}{f} = {s3} cm.",
             ],
@@ -529,6 +592,9 @@ def congruent_triangles(rng: random.Random, level: float) -> Problem:
         f"Triangle {one} ≡ triangle {two}. {a}{b} = ({left}) cm and {d}{e} = ({right}) cm. How long is {a}{b}, in cm?",
         side,
         [
+            simple(
+                "In congruent triangles, matching sides are equal. Write an equation and solve it."
+            ),
             f"{a}{b} and {d}{e} are corresponding sides, so {left} = {right}.",
             _solve_step(k1 - k2, c2 - c1, x, "x"),
             f"{a}{b} = {k1} × {x} {'+' if c1 >= 0 else '-'} {abs(c1)} = {side} cm.",
@@ -557,6 +623,9 @@ def parallelograms_intercept(rng: random.Random, level: float) -> Problem:
                 f"In parallelogram {shape}, angle {w} = {angle}°. What is angle {y}, in degrees?",
                 angle,
                 [
+                    simple(
+                        "A parallelogram has two pairs of parallel sides. Its opposite angles are equal."
+                    ),
                     "Opposite angles of a parallelogram are equal.",
                     f"Angle {y} = angle {w} = {angle}°.",
                 ],
@@ -567,6 +636,9 @@ def parallelograms_intercept(rng: random.Random, level: float) -> Problem:
                 f"In parallelogram {shape}, angle {w} = {angle}°. What is angle {x}, in degrees?",
                 180 - angle,
                 [
+                    simple(
+                        "Next to each other (adjacent) angles in a parallelogram sit between parallel lines, so they add up to 180°."
+                    ),
                     "Adjacent angles of a parallelogram add up to 180°.",
                     f"Angle {x} = 180 - {angle} = {180 - angle}°.",
                 ],
@@ -578,6 +650,9 @@ def parallelograms_intercept(rng: random.Random, level: float) -> Problem:
             f"In parallelogram {shape}, the diagonals meet at {o} and {w}{y} = {_cm(diag)} cm. What is {w}{o}, in cm?",
             _cm(diag / 2),
             [
+                simple(
+                    "Bisect means cut exactly in half. Each diagonal cuts the other into two equal parts."
+                ),
                 "The diagonals of a parallelogram bisect each other.",
                 f"{w}{o} = {_cm(diag)} ÷ 2 = {_cm(diag / 2)} cm.",
             ],
@@ -595,6 +670,9 @@ def parallelograms_intercept(rng: random.Random, level: float) -> Problem:
                 f"If {q}{s} = {_cm(base)} cm, what is {m}{n}, in cm?",
                 _cm(base / 2),
                 [
+                    simple(
+                        "The mid-point of a side is the point exactly halfway along it."
+                    ),
                     "The line joining the mid-points of two sides is parallel to the third side and half as long.",
                     f"{m}{n} = {_cm(base)} ÷ 2 = {_cm(base / 2)} cm.",
                 ],
@@ -605,6 +683,9 @@ def parallelograms_intercept(rng: random.Random, level: float) -> Problem:
             f"If {m}{n} = {_cm(base)} cm, what is {q}{s}, in cm?",
             _cm(base * 2),
             [
+                simple(
+                    "The mid-point of a side is the point exactly halfway along it."
+                ),
                 "The line joining the mid-points of two sides is half as long as the third side.",
                 f"{q}{s} = 2 × {_cm(base)} = {_cm(base * 2)} cm.",
             ],
@@ -622,6 +703,9 @@ def parallelograms_intercept(rng: random.Random, level: float) -> Problem:
             f"{p}{m} = {ad} cm, {m}{q} = {db} cm and {p}{n} = {ae} cm. What is {n}{s}, in cm?",
             ec,
             [
+                simple(
+                    "A line parallel to one side of a triangle cuts the other two sides in the same ratio. Write the ratio, then solve."
+                ),
                 f"The parallel line cuts the sides in the same ratio: {p}{m} : {m}{q} = {p}{n} : {n}{s}.",
                 f"{ad} : {db} = {ae} : {n}{s}, so {n}{s} = {ae} × {db} ÷ {ad} = {ec} cm.",
             ],
@@ -644,6 +728,9 @@ def parallelograms_intercept(rng: random.Random, level: float) -> Problem:
             f"In parallelogram {shape}, angle {w} = ({term(k1, c1)})° and angle {y} = ({term(k2, c2)})°. What is t?",
             t,
             [
+                simple(
+                    "Opposite angles of a parallelogram are equal, so you can make an equation."
+                ),
                 f"Angles {w} and {y} are opposite, so {term(k1, c1)} = {term(k2, c2)}.",
                 _solve_step(k1 - k2, c2 - c1, t, "t"),
             ],
@@ -655,6 +742,9 @@ def parallelograms_intercept(rng: random.Random, level: float) -> Problem:
         f"In parallelogram {shape}, angle {w} = ({term(k1, c1)})° and angle {x} = ({term(k2, c2)})°. What is t?",
         t,
         [
+            simple(
+                "Next to each other (adjacent) angles of a parallelogram add up to 180°, so you can make an equation."
+            ),
             f"Angles {w} and {x} are adjacent, so they add up to 180°.",
             f"{term(k1 + k2, c1 + c2)} = 180, so {term(k1 + k2, 0)} = {180 - c1 - c2} and t = {t}.",
         ],
@@ -710,6 +800,9 @@ def special_angles(rng: random.Random, level: float) -> Problem:
                 f"What is the exact value of {name} {angle}°?",
                 value,
                 [
+                    simple(
+                        "Exact values use fractions and square roots, not rounded decimals."
+                    ),
                     "Use the half-equilateral triangle (sides 1, √3, 2) for 30° and 60°, and the right isosceles triangle (sides 1, 1, √2) for 45°.",
                     f"{name} {angle}° = {value}.",
                 ],
@@ -720,7 +813,13 @@ def special_angles(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"For which acute angle θ is {name} θ = {value}?",
             f"{angle}°",
-            [f"{name} {angle}° = {value}.", f"So θ = {angle}°."],
+            [
+                simple(
+                    "Use the table of exact values backwards: which angle gives this value?"
+                ),
+                f"{name} {angle}° = {value}.",
+                f"So θ = {angle}°.",
+            ],
             distractors=[item for item in options if item != f"{angle}°"],
             title="Angles from exact values",
         )
@@ -741,6 +840,9 @@ def special_angles(rng: random.Random, level: float) -> Problem:
             f"Find the exact value of {k} {name} {angle}° × {other[0]} {other[1]}°. Give a fraction or whole number.",
             frac(value),
             [
+                simple(
+                    "Replace each ratio by its exact value, then multiply. √3 × √3 = 3."
+                ),
                 f"{name} {angle}° = {_exact(name, angle)} and {other[0]} {other[1]}° = {_exact(*other)}.",
                 f"{k} × {_exact(name, angle)} × {_exact(*other)} = {frac(value)}.",
             ],
@@ -760,6 +862,9 @@ def special_angles(rng: random.Random, level: float) -> Problem:
             f"Find the exact value of {t1} + {t2}. Give a fraction or whole number.",
             frac(value),
             [
+                simple(
+                    "sin² θ means (sin θ)². Square the exact value: (√3/2)² = 3/4, for example."
+                ),
                 f"{name}² {angle}° = ({_exact(name, angle)})² = {frac(sq1)}; {other[0]}² {other[1]}° = ({_exact(*other)})² = {frac(sq2)}.",
                 f"{k1} × {frac(sq1)} + {k2} × {frac(sq2)} = {frac(value)}.",
             ],
@@ -780,7 +885,13 @@ def special_angles(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"A {thing} {length} m long makes an angle of 30° with the level ground. How high does its top end reach, in m?",
             length // 2,
-            ["Height = length × sin 30°.", f"{length} × 1/2 = {length // 2} m."],
+            [
+                simple(
+                    "The length is the hypotenuse and the height is opposite the angle, so height = hypotenuse × sin."
+                ),
+                "Height = length × sin 30°.",
+                f"{length} × 1/2 = {length // 2} m.",
+            ],
             title="Using exact values",
         )
     if angle == 60:
@@ -788,7 +899,13 @@ def special_angles(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"A {thing} {length} m long leans against a wall at 60° to the ground. How high up the wall does it reach? Give the exact value in m.",
             f"{half}√3",
-            ["Height = length × sin 60°.", f"{length} × √3/2 = {half}√3 m."],
+            [
+                simple(
+                    "The length is the hypotenuse and the height is opposite the angle, so height = hypotenuse × sin."
+                ),
+                "Height = length × sin 60°.",
+                f"{length} × √3/2 = {half}√3 m.",
+            ],
             distractors=[f"{half}", f"{length}√3", f"{half}√2"],
             title="Using exact values",
         )
@@ -796,6 +913,9 @@ def special_angles(rng: random.Random, level: float) -> Problem:
         f"A {thing} reaches {length} m up a wall and makes 45° with the ground. How far is its foot from the wall, in m?",
         length,
         [
+            simple(
+                "tan = opposite ÷ adjacent. tan 45° = 1, so the height equals the distance."
+            ),
             "tan 45° = height ÷ distance = 1.",
             f"So the distance equals the height: {length} m.",
         ],
@@ -836,6 +956,9 @@ def trig_0_to_360(rng: random.Random, level: float) -> Problem:
             f"Is {name} {angle}° positive or negative?",
             "Positive" if sign == "+" else "Negative",
             [
+                simple(
+                    "Going anticlockwise from 0°, the ratios that are positive in each quadrant are: All, Sine, Tan, Cos."
+                ),
                 f"{angle}° is in the {QUADRANTS[quadrant][0].split()[0].lower()} quadrant.",
                 f"There, {name} is {'positive' if sign == '+' else 'negative'} (All, Sine, Tan, Cos).",
             ],
@@ -855,6 +978,9 @@ def trig_0_to_360(rng: random.Random, level: float) -> Problem:
             f"Which is equal to {name} {angle}°?",
             answer,
             [
+                simple(
+                    "The related acute angle is the angle to the nearest part of the x-axis: 180° - θ, θ - 180° or 360° - θ."
+                ),
                 f"{angle}° is in the {QUADRANTS[quadrant][0].split()[0].lower()} quadrant; its acute angle with the x-axis is {acute}°.",
                 f"{name} is {'positive' if sign == '+' else 'negative'} there, so {name} {angle}° = {answer}.",
             ],
@@ -880,6 +1006,9 @@ def trig_0_to_360(rng: random.Random, level: float) -> Problem:
             f"What is the exact value of {name} {angle}°?",
             value,
             [
+                simple(
+                    "Find the quadrant, find the acute angle to the x-axis, use its exact value, then give it the sign for that quadrant (All, Sine, Tan, Cos)."
+                ),
                 f"{name} {angle}° = {'' if sign == '+' else '-'}{name} {acute}° ({QUADRANTS[quadrant][0].split()[0].lower()} quadrant).",
                 f"{name} {acute}° = {_exact(name, acute)}, so {name} {angle}° = {value}.",
             ],
@@ -918,6 +1047,9 @@ def trig_0_to_360(rng: random.Random, level: float) -> Problem:
         f"Solve {name} x = {shown} for 0° ≤ x ≤ 360°.",
         answer,
         [
+            simple(
+                "Find the acute angle first, ignoring any minus sign. Then use All, Sine, Tan, Cos to find the two quadrants where the ratio has the right sign."
+            ),
             f"The acute angle with {name} = {shown.lstrip('-')} is {acute}°.",
             f"{name} is {'negative' if negative else 'positive'} in the "
             + {
@@ -983,6 +1115,9 @@ def trig_graphs(rng: random.Random, level: float) -> Problem:
             f"What is the {ask} value of {_wave(a, name, c)}?",
             value,
             [
+                simple(
+                    "sin x and cos x always stay between -1 and 1. Multiply and add to see how far the expression can go."
+                ),
                 f"{name} x goes from -1 to 1.",
                 f"So {a} {name} x goes from -{a} to {a}"
                 + (f", and adding {c} gives {c - a} to {a + c}." if c else "."),
@@ -1004,6 +1139,9 @@ def trig_graphs(rng: random.Random, level: float) -> Problem:
             f"For 0° ≤ x ≤ 360°, where does {_wave(a, name)} reach its {ask}?",
             answer,
             [
+                simple(
+                    "sin x is 1 at 90° and -1 at 270°. cos x is 1 at 0° (and 360°) and -1 at 180°."
+                ),
                 f"{name} x is largest (1) at x = {top}°"
                 + (" and 360°" if top == 0 else "")
                 + f" and smallest (-1) at x = {bottom}°.",
@@ -1022,6 +1160,9 @@ def trig_graphs(rng: random.Random, level: float) -> Problem:
             f"For {_wave(a, name)}, what is y when x = {x}°?",
             dstr(Fraction(value)),
             [
+                simple(
+                    "Read the value from the table, then put it into the expression."
+                ),
                 f"{name} {x}° = {dstr(Fraction(table[x]))}.",
                 f"y = {a} × {_paren(dstr(Fraction(table[x])))} = {dstr(Fraction(value))}.",
             ],
@@ -1104,6 +1245,9 @@ def bearings_trigonometry(rng: random.Random, level: float) -> Problem:
             f"The bearing of {b} from {a} is {_bearing(angle)}. What is the bearing of {a} from {b}?",
             _bearing(back),
             [
+                simple(
+                    "A back bearing is the bearing for the journey back. Turning round means turning through 180°."
+                ),
                 "The back bearing differs by 180°.",
                 f"{angle} {'+' if angle < 180 else '-'} 180 = {back}, so the bearing is {_bearing(back)}.",
             ],
@@ -1128,6 +1272,9 @@ def bearings_trigonometry(rng: random.Random, level: float) -> Problem:
             f"{mover} {p * k} km due {d1}, then {q * k} km due {d2}. How far is it from the start, in km?",
             h * k,
             [
+                simple(
+                    "Draw the two legs. They meet at a right angle, so the distance from the start is the hypotenuse."
+                ),
                 "The two legs are at right angles.",
                 f"Distance = √({p * k}² + {q * k}²) = √{(p * k) ** 2 + (q * k) ** 2} = {h * k} km.",
             ],
@@ -1147,6 +1294,9 @@ def bearings_trigonometry(rng: random.Random, level: float) -> Problem:
             f"correct to 1 decimal place? ({ratio} {angle}° = {value})",
             dec(exact, 1),
             [
+                simple(
+                    "Draw a north line at the start. The journey is the hypotenuse; the angle with north is the bearing."
+                ),
                 f"The bearing is measured from north, so the {ask}ward part uses {ratio} {angle}°.",
                 f"{d} × {value} = {_approx(exact)} km.",
             ],
@@ -1165,6 +1315,9 @@ def bearings_trigonometry(rng: random.Random, level: float) -> Problem:
         f"correct to 1 decimal place? (sin {angle}° = {s}, cos {angle}° = {c})",
         dec(exact, 1),
         [
+            simple(
+                "Draw the north-south line. Find the angle between the journey and that line, then split into north-south and east-west parts."
+            ),
             f"A bearing of {_bearing(bearing)} is {angle}° from due {ns}, towards the {ew}.",
             f"{ask.capitalize()}ward distance = {d} × {ratio} {angle}° = {d} × {value} = {_approx(exact)} km.",
         ],
