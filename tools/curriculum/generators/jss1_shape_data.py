@@ -1492,7 +1492,8 @@ def data_collection(rng: random.Random, level: float) -> Problem:
             ]
             + (
                 [
-                    f"Half a symbol is half of {key}, which is {key // 2} bags.",
+                    f"Half a symbol is half of {key}, which is {key // 2} "
+                    + ("bag." if key == 2 else "bags."),
                     f"Add them: {symbols * key} + {key // 2} = {value} bags.",
                 ]
                 if half
@@ -1548,7 +1549,11 @@ def data_collection(rng: random.Random, level: float) -> Problem:
                 f"So the fraction is {max(counts)} out of {sum(counts)}, "
                 f"written {max(counts)}/{sum(counts)}."
             ),
-            f"Write it in lowest terms: {max(counts)}/{sum(counts)} = {frac(share)}.",
+            (
+                f"Write it in lowest terms: {max(counts)}/{sum(counts)} = {frac(share)}."
+                if frac(share) != f"{max(counts)}/{sum(counts)}"
+                else f"{max(counts)}/{sum(counts)} is already in lowest terms."
+            ),
         ],
         title="Fractions from a bar chart",
     )
