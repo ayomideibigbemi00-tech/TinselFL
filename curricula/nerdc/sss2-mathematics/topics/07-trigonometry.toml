@@ -14,30 +14,67 @@ description = "Use the sine rule to find sides and angles of any triangle."
 prerequisites = ["jss3_trig_sides_angles", "sss1_trig_0_to_360"]
 
 [[concepts.lessons]]
-title = "Sides and the sines of opposite angles"
+title = "Naming the parts of a triangle"
 body = """
-For triangles without a right angle, label the angles A, B, C and the sides
-opposite them a, b, c.
+SOH CAH TOA only works in right-angled triangles. The sine rule and cosine rule work in ANY triangle.
 
-The sine rule:
-    a/sin A = b/sin B = c/sin C,
-or, for finding an angle,
-    sin A/a = sin B/b = sin C/c.
+Labelling:
+- Call the angles A, B and C (capital letters).
+- Call each side by the small letter of the angle OPPOSITE it. Side a is opposite angle A, side b opposite B, side c opposite C.
 
-Proof idea: draw the height h from C to side c. Then h = b sin A and
-h = a sin B, so a sin B = b sin A, which rearranges to a/sin A = b/sin B.
+The sine rule: each side divided by the sine of its opposite angle gives the same number.
 
-Use the sine rule when you know:
-- two angles and any side (find the third angle first: they add up to 180°), or
+    a/sin A = b/sin B = c/sin C
+
+To find an angle, use it upside down:
+
+    sin A/a = sin B/b = sin C/c
+
+Why it works: draw the height h from C down to side c. Using SOH in the two right-angled triangles, h = b sin A and h = a sin B. So a sin B = b sin A, which rearranges to a/sin A = b/sin B.
+"""
+regular = """
+For any triangle, label the angles A, B, C and the opposite sides a, b, c.
+
+    a/sin A = b/sin B = c/sin C,   or   sin A/a = sin B/b = sin C/c.
+
+Proof idea: the height from C is h = b sin A = a sin B.
+"""
+
+[[concepts.lessons]]
+title = "When to use the sine rule"
+body = """
+Use the sine rule when you know a side AND the angle opposite it, plus one more fact:
+- two angles and any side. (Find the third angle first: the three add to 180°.)
 - two sides and an angle opposite one of them.
 
-Careful: when finding an angle from its sine, there may be two possible
-answers, θ and 180° - θ. Use the other facts in the triangle to decide.
+Method:
+1. Label the triangle.
+2. Write the two fractions you need, one with the unknown.
+3. Cross-multiply and solve.
+
+Careful when finding an angle: sin θ and sin (180° - θ) are equal. So there can be two answers, θ and 180° - θ. Check which one fits the triangle (the angles must add to less than 180°, and the biggest angle is opposite the longest side).
+"""
+regular = """
+Use it when you know two angles and any side (find the third angle first), or two sides and an angle opposite one of them.
+
+When finding an angle from its sine there may be two answers, θ and 180° - θ; use the other facts to decide.
 """
 
 [[concepts.examples]]
 title = "Finding a side"
 body = """
+In triangle ABC, A = 30°, B = 45° and a = 10 cm. Find b.
+(sin 30° = 0.5, sin 45° = 0.7071)
+
+1. We know side a and its opposite angle A, and we want side b, opposite angle B. Use the sine rule.
+2. b/sin B = a/sin A, so b/sin 45° = 10/sin 30°.
+3. Multiply both sides by sin 45°: b = 10 × sin 45° ÷ sin 30°.
+4. b = 10 × 0.7071 ÷ 0.5 = 7.071 ÷ 0.5 = 14.14 cm.
+5. Check: B is bigger than A, so b should be longer than a. 14.14 > 10. ✓
+
+Answer: b = 14.14 cm.
+"""
+regular = """
 In triangle ABC, A = 30°, B = 45° and a = 10 cm. Find b.
 (sin 30° = 0.5, sin 45° = 0.7071)
 
@@ -49,6 +86,17 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Finding an angle"
 body = """
+In triangle PQR, p = 6 cm, q = 8 cm and P = 30°. Find sin Q.
+
+1. We know side p with its opposite angle P, and side q. We want angle Q, so use the sine rule upside down.
+2. sin Q/q = sin P/p, so sin Q/8 = sin 30°/6.
+3. Multiply both sides by 8: sin Q = 8 × sin 30° ÷ 6.
+4. sin Q = 8 × 0.5 ÷ 6 = 4 ÷ 6 = 2/3.
+5. Check: 2/3 is between 0 and 1, so it is a possible sine. ✓
+
+Answer: sin Q = 2/3.
+"""
+regular = """
 In triangle PQR, p = 6 cm, q = 8 cm and P = 30°. Find sin Q.
 
 sin Q/8 = sin 30°/6, so sin Q = 8 × 0.5/6 = 2/3.
@@ -282,28 +330,55 @@ prerequisites = ["sss2_sine_rule", "jss2_pythagoras"]
 title = "Pythagoras with a correction"
 body = """
 The cosine rule:
-    a² = b² + c² - 2bc cos A.
 
-To find an angle, rearrange:
-    cos A = (b² + c² - a²)/(2bc).
+    a² = b² + c² - 2bc cos A
 
-Use it when you know:
-- two sides and the angle between them (to find the third side), or
-- all three sides (to find an angle).
+Read it as: "the side you want, squared, equals the other two sides squared and added, minus 2 times those two sides times the cosine of the angle between them."
 
-If A = 90°, cos A = 0 and the rule becomes Pythagoras' theorem. The extra term
--2bc cos A corrects for the angle not being a right angle.
+Why it looks like Pythagoras: if A = 90°, then cos A = 0, the last part disappears, and you get a² = b² + c². The extra part, -2bc cos A, corrects for A not being a right angle.
 
-If cos A comes out negative, angle A is obtuse (between 90° and 180°). The
-largest angle is always opposite the longest side.
+To find an angle, rearrange it:
 
-Proof idea: drop a perpendicular from C to AB and use Pythagoras in both
-right-angled triangles.
+    cos A = (b² + c² - a²) ÷ (2bc)
+"""
+regular = """
+a² = b² + c² - 2bc cos A,   or   cos A = (b² + c² - a²)/(2bc).
+
+If A = 90°, cos A = 0 and the rule becomes Pythagoras' theorem; the term -2bc cos A corrects for the angle not being a right angle. Proof idea: drop a perpendicular from C to AB and use Pythagoras twice.
+"""
+
+[[concepts.lessons]]
+title = "When to use the cosine rule"
+body = """
+Use the cosine rule when you know:
+- two sides and the angle BETWEEN them, to find the third side, or
+- all three sides, to find an angle.
+
+(If you know a side and its opposite angle, the sine rule is usually easier.)
+
+Facts to help:
+- If cos A comes out negative, angle A is obtuse (between 90° and 180°).
+- The largest angle is always opposite the longest side.
+"""
+regular = """
+Use it with two sides and the included angle (to find the third side), or all three sides (to find an angle). A negative cos A means A is obtuse. The largest angle is opposite the longest side.
 """
 
 [[concepts.examples]]
 title = "Finding a side"
 body = """
+In triangle ABC, b = 5 cm, c = 8 cm and A = 60°. Find a. (cos 60° = 0.5)
+
+1. We know two sides and the angle between them, so use the cosine rule.
+2. a² = b² + c² - 2bc cos A = 5² + 8² - 2 × 5 × 8 × cos 60°.
+3. 5² + 8² = 25 + 64 = 89.
+4. 2 × 5 × 8 × 0.5 = 40.
+5. a² = 89 - 40 = 49, so a = √49 = 7 cm.
+6. Check: a is opposite the 60° angle, so it should be between the other sides in length. 5 < 7 < 8. ✓
+
+Answer: a = 7 cm.
+"""
+regular = """
 In triangle ABC, b = 5 cm, c = 8 cm and A = 60°. Find a. (cos 60° = 0.5)
 
 a² = 25 + 64 - 2 × 5 × 8 × 0.5 = 89 - 40 = 49, so a = 7 cm.
@@ -313,6 +388,18 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Finding the largest angle"
 body = """
+A triangle has sides 3 cm, 5 cm and 7 cm. Find its largest angle.
+
+1. The largest angle is opposite the longest side, 7 cm. Call it θ.
+2. We know all three sides, so use cos θ = (b² + c² - a²) ÷ (2bc), with a = 7, b = 3, c = 5.
+3. Top: 3² + 5² - 7² = 9 + 25 - 49 = -15.
+4. Bottom: 2 × 3 × 5 = 30.
+5. cos θ = -15 ÷ 30 = -0.5. It is negative, so θ is obtuse.
+6. cos 60° = 0.5, so the obtuse angle with cos θ = -0.5 is 180° - 60° = 120°.
+
+Answer: 120°.
+"""
+regular = """
 A triangle has sides 3 cm, 5 cm and 7 cm. Find its largest angle.
 
 1. The largest angle is opposite 7 cm.
@@ -548,29 +635,56 @@ description = "Use area = (1/2)ab sin C and apply the sine and cosine rules to d
 prerequisites = ["sss2_cosine_rule", "sss1_bearings_trigonometry"]
 
 [[concepts.lessons]]
-title = "Real triangles"
+title = "Area of any triangle"
 body = """
-Area of any triangle, from two sides and the included angle:
-    area = (1/2) ab sin C.
-This follows from area = (1/2) × base × height with height = b sin C.
+You already know: area = ½ × base × height. But often you do not know the height.
 
-Solving a problem:
-1. Draw a clear sketch and mark the known sides and angles. For bearings, draw
-   a north line at each point and use parallel lines to find the angle inside
-   the triangle.
-2. Decide which rule fits:
-   - right angle: ordinary trigonometry or Pythagoras,
-   - two sides and the included angle, or three sides: cosine rule,
-   - otherwise: sine rule.
-3. Work with full accuracy and round only the final answer.
+If you know two sides and the angle between them (the included angle):
 
-Common uses: the distance between two ships, the length of a fence across a
-triangular field, the area of a plot of land.
+    area = ½ ab sin C
+
+Why: take side a as the base. The height is b sin C (SOH in the right-angled triangle made by the height). So area = ½ × a × b sin C.
+
+Example: sides 6 cm and 4 cm with 30° between them. Area = ½ × 6 × 4 × 0.5 = 6 cm².
+"""
+regular = """
+The area of any triangle from two sides and the included angle is (1/2) ab sin C, since the height on base a is b sin C.
+"""
+
+[[concepts.lessons]]
+title = "Solving real problems"
+body = """
+Method:
+1. Draw a clear sketch. Mark the sides and angles you know.
+   For bearings, draw a north line at each point. Use parallel lines to find the angle inside the triangle.
+2. Choose the rule:
+   - There is a right angle: SOH CAH TOA or Pythagoras.
+   - Two sides and the angle between them, or three sides: cosine rule.
+   - Otherwise (a side with its opposite angle): sine rule.
+3. Keep full accuracy while working. Round only the final answer.
+
+Common uses: the distance between two ships, a fence across a triangular field, the area of a plot of land.
+"""
+regular = """
+1. Sketch and mark the known sides and angles (for bearings, draw north lines and use parallels).
+2. Right angle: ordinary trigonometry; two sides and included angle, or three sides: cosine rule; otherwise: sine rule.
+3. Keep full accuracy and round only the final answer.
 """
 
 [[concepts.examples]]
 title = "Two ships"
 body = """
+Two ships leave a port. One sails 5 km due north (000°). The other sails 8 km on a bearing of 060°. How far apart are they? (cos 60° = 0.5)
+
+1. Sketch: the port, a line 5 km straight up (north), and a line 8 km at 60° clockwise from north.
+2. The angle between the two paths at the port is 60° - 0° = 60°.
+3. We know two sides and the angle between them, so use the cosine rule.
+4. d² = 5² + 8² - 2 × 5 × 8 × cos 60° = 25 + 64 - 40 = 49.
+5. d = √49 = 7 km.
+
+Answer: 7 km apart.
+"""
+regular = """
 Two ships leave a port. One sails 5 km due north (000°). The other sails 8 km
 on a bearing of 060°. How far apart are they? (cos 60° = 0.5)
 
@@ -582,6 +696,17 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Area of a plot"
 body = """
+A triangular plot has sides 8 m and 10 m with an angle of 30° between them. Find its area. (sin 30° = 0.5)
+
+1. We know two sides and the angle between them, so use area = ½ ab sin C.
+2. Area = ½ × 8 × 10 × sin 30°.
+3. ½ × 8 × 10 = 40.
+4. 40 × 0.5 = 20 m².
+5. Check the units: metres × metres = m². ✓
+
+Answer: 20 m².
+"""
+regular = """
 A triangular plot has sides 8 m and 10 m with an angle of 30° between them.
 Find its area. (sin 30° = 0.5)
 
@@ -814,29 +939,57 @@ description = "Solve problems where an object is viewed from two points, or two 
 prerequisites = ["jss3_trig_elevation_depression", "sss1_special_angles"]
 
 [[concepts.lessons]]
-title = "Two right-angled triangles sharing a side"
+title = "Angles of elevation and depression"
 body = """
-Many problems have two angles of elevation or depression. The two right-angled
-triangles share a side (usually the height), so:
+The words:
+- The angle of elevation is how far you look UP from the flat (horizontal) to see something.
+- The angle of depression is how far you look DOWN from the flat to see something.
 
-1. Draw the sketch with the ground horizontal and the height vertical.
-2. Write the height using each triangle, for example h = x tan 60° and
-   h = (x + 20) tan 30°.
-3. Set the expressions equal and solve for x, then find h.
+Fact: the angle of depression from the top of a tower to a car equals the angle of elevation from the car to the top. (They are alternate angles between two flat lines.)
 
-Remember:
-- The angle of depression from the top equals the angle of elevation from the
-  ground (alternate angles).
-- Add the observer's eye height if the angle is measured from the eye, not the
-  ground.
+If the angle is measured from someone's eye, not the ground, add their eye height at the end.
 
-Using exact values (tan 30° = 1/√3, tan 45° = 1, tan 60° = √3) often makes the
-algebra simpler.
+Exact values that make the working easier:
+    tan 30° = 1/√3     tan 45° = 1     tan 60° = √3
+"""
+regular = """
+The angle of depression from the top equals the angle of elevation from the ground (alternate angles). Add the observer's eye height if the angle is measured from the eye. Exact values help: tan 30° = 1/√3, tan 45° = 1, tan 60° = √3.
+"""
+
+[[concepts.lessons]]
+title = "Two triangles sharing the height"
+body = """
+Many problems give TWO angles, from two places. Then there are two right-angled triangles, and they share a side, usually the height h.
+
+Method:
+1. Sketch: ground flat, height straight up, both observers marked.
+2. Call the unknown distance x.
+3. Write h using each triangle. For example h = x tan 60° and h = (x + 20) tan 30°.
+4. Both equal h, so set them equal to each other and solve for x.
+5. Put x back in to find h.
+"""
+regular = """
+With two angles of elevation or depression, the two right-angled triangles share a side (usually the height):
+1. Sketch with the ground horizontal and the height vertical.
+2. Write the height from each triangle, e.g. h = x tan 60° and h = (x + 20) tan 30°.
+3. Set them equal, solve for x, then find h.
 """
 
 [[concepts.examples]]
 title = "Walking towards a tower"
 body = """
+From point A, the angle of elevation of the top of a tower is 30°. After walking 40 m towards it, to B, the angle is 60°. Find the height of the tower. (√3 = 1.732)
+
+1. Call the top of the tower T. Look at triangle ABT.
+2. The angle at B outside the triangle is 60°. An outside angle equals the two inside opposite angles added, so angle ATB = 60° - 30° = 30°.
+3. Angle A and angle T are both 30°, so triangle ABT is isosceles: BT = AB = 40 m.
+4. Now use the right-angled triangle at B: h = BT × sin 60° = 40 × √3/2 = 20√3.
+5. 20 × 1.732 = 34.64 m.
+6. Check: from A, the distance to the foot is 40 + 40 cos 60° = 60 m, and 60 × tan 30° = 60 ÷ 1.732 ≈ 34.64 m. ✓
+
+Answer: 34.64 m.
+"""
+regular = """
 From point A, the angle of elevation of the top of a tower is 30°. After
 walking 40 m towards it, to B, the angle is 60°. Find the height of the tower.
 (√3 = 1.732)
@@ -850,6 +1003,16 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Two cars from a tower top"
 body = """
+From the top of a 50 m tower, the angles of depression of two cars in line with its foot are 45° and 30°. How far apart are the cars? (√3 = 1.732)
+
+1. Angle of depression = angle of elevation from the car. In each right-angled triangle, tan (angle) = 50 ÷ distance, so distance = 50 ÷ tan (angle).
+2. Nearer car (bigger angle, 45°): 50 ÷ tan 45° = 50 ÷ 1 = 50 m.
+3. Farther car (30°): 50 ÷ tan 30° = 50 ÷ (1/√3) = 50√3 = 50 × 1.732 = 86.6 m.
+4. Distance apart: 86.6 - 50 = 36.6 m.
+
+Answer: 36.6 m.
+"""
+regular = """
 From the top of a 50 m tower, the angles of depression of two cars in line
 with its foot are 45° and 30°. How far apart are the cars? (√3 = 1.732)
 
@@ -1087,27 +1250,56 @@ description = "Use the 4, 8 and 16 points of the compass and change between comp
 prerequisites = ["jss2_bearings"]
 
 [[concepts.lessons]]
-title = "Two ways to give a direction"
+title = "Compass points"
 body = """
-The compass has 4 cardinal points: N, E, S, W. Halfway between them are NE,
-SE, SW and NW (8 points), and halfway again are NNE, ENE, ESE, SSE, SSW, WSW,
-WNW and NNW (16 points). Neighbouring points of the 16 are 22.5° apart.
+The compass has 4 main (cardinal) points: N (north), E (east), S (south), W (west).
+
+Halfway between them: NE, SE, SW, NW. That makes 8 points, 45° apart.
+Halfway again: NNE, ENE, ESE, SSE, SSW, WSW, WNW, NNW. That makes 16 points, 22.5° apart.
+
+Measured clockwise from north:
+    N = 000°   NE = 045°   E = 090°   SE = 135°
+    S = 180°   SW = 225°   W = 270°   NW = 315°
+    NNE = 022.5° (halfway between N and NE)
+"""
+regular = """
+The compass has 4 cardinal points (N, E, S, W), 8 points with NE, SE, SW, NW, and 16 points with NNE, ENE, ... (22.5° apart).
 
     NE = 045°   SE = 135°   SW = 225°   NW = 315°   NNE = 022.5°
+"""
 
-There are two ways to write a bearing:
-- Three-figure bearing: measured clockwise from north, from 000° to 360°.
-- Compass bearing: start at N or S, turn a stated angle towards E or W, for
-  example N40°E or S30°W. The angle is always less than or equal to 90°.
+[[concepts.lessons]]
+title = "Two ways to write a bearing"
+body = """
+1. Three-figure bearing: the angle measured clockwise from north, always written with 3 figures. 000° to 360°. East is 090°.
+2. Compass bearing: start facing N or S, then turn a stated angle towards E or W. For example N40°E or S30°W. The angle is never more than 90°.
 
-Converting:
-    N θ E = θ           S θ E = 180° - θ
-    S θ W = 180° + θ    N θ W = 360° - θ
+Converting compass bearings to three-figure bearings:
+    N θ E = θ
+    S θ E = 180° - θ
+    S θ W = 180° + θ
+    N θ W = 360° - θ
+
+Tip: draw a quick sketch of the compass to see which way you are turning.
+"""
+regular = """
+A three-figure bearing is measured clockwise from north (000° to 360°). A compass bearing starts at N or S and turns an angle of at most 90° towards E or W, e.g. N40°E, S30°W.
+
+    N θ E = θ    S θ E = 180° - θ    S θ W = 180° + θ    N θ W = 360° - θ
 """
 
 [[concepts.examples]]
 title = "Compass to three-figure"
 body = """
+Write S30°W as a three-figure bearing.
+
+1. Start facing south. South is 180° clockwise from north.
+2. Turn 30° towards west. From south, west is clockwise, so add: 180° + 30° = 210°.
+3. Check: 210° is between S (180°) and W (270°), which is the south-west quarter. ✓
+
+Answer: 210°.
+"""
+regular = """
 Write S30°W as a three-figure bearing.
 
 Start at south (180°) and turn 30° towards west (clockwise): 180° + 30° = 210°.
@@ -1117,6 +1309,16 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Three-figure to compass"
 body = """
+Write 290° as a compass bearing.
+
+1. Find the quarter: 290° is between W (270°) and N (360°). So it is in the north-west quarter: N ... W.
+2. Measure from north: 360° - 290° = 70°.
+3. So it is 70° from north, towards west: N70°W.
+4. Check with the rule N θ W = 360° - θ: 360° - 70° = 290°. ✓
+
+Answer: N70°W.
+"""
+regular = """
 Write 290° as a compass bearing.
 
 290° is between west (270°) and north (360°). From north, it is 360° - 290° =

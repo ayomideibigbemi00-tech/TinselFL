@@ -14,31 +14,72 @@ description = "Form the converse, inverse and contrapositive of an implication, 
 prerequisites = ["sss1_compound_statements"]
 
 [[concepts.lessons]]
-title = "Which conclusions really follow?"
+title = "Turning an if-then statement around"
 body = """
-From an implication p ⇒ q ("if p then q") we can form three related
-statements:
+The words:
+- An implication is an "if ... then ..." statement. "If p then q" is written p ⇒ q.
+- ~p means "not p".
+
+From p ⇒ q you can make three new statements:
+- converse: swap the two parts. q ⇒ p.
+- inverse: put "not" in front of both parts. ~p ⇒ ~q.
+- contrapositive: swap AND put "not" in front of both. ~q ⇒ ~p.
+
+Example: "If it is raining, the ground is wet."
+- Converse: "If the ground is wet, it is raining." (Not always: someone may have poured water.)
+- Inverse: "If it is not raining, the ground is not wet." (Not always, for the same reason.)
+- Contrapositive: "If the ground is not wet, it is not raining." (Always true, like the original.)
+
+Rule: the contrapositive is always true exactly when the original is true. They are equivalent. The converse and the inverse can be false even when the original is true.
+"""
+regular = """
+From an implication p ⇒ q ("if p then q"):
 - converse: q ⇒ p
 - inverse: ~p ⇒ ~q
 - contrapositive: ~q ⇒ ~p
 
-The contrapositive always has the same truth value as the original: they are
-equivalent. The converse and the inverse are equivalent to each other, but not
-necessarily to the original.
+The contrapositive always has the same truth value as the original. The converse and inverse are equivalent to each other, but not necessarily to the original.
+"""
 
-An argument is valid if the conclusion must be true whenever the premises are
-true. Two valid patterns:
-- p ⇒ q, and p is true; so q is true.
-- p ⇒ q and q ⇒ r; so p ⇒ r (a chain).
+[[concepts.lessons]]
+title = "Valid and invalid arguments"
+body = """
+The words:
+- Premises are the facts you are given.
+- The conclusion is what you claim follows from them.
+- An argument is valid if the conclusion MUST be true whenever the premises are true.
 
-Two common invalid patterns:
-- p ⇒ q, and q is true; so p is true. (Wrong: q may have another cause.)
-- p ⇒ q, and p is false; so q is false. (Wrong for the same reason.)
+Two valid patterns:
+1. p ⇒ q, and p is true. So q is true.
+   "If it rains, the ground is wet. It is raining. So the ground is wet."
+2. p ⇒ q and q ⇒ r. So p ⇒ r. (A chain.)
+
+Two invalid patterns (common mistakes):
+1. p ⇒ q, and q is true. So p is true. WRONG.
+   The ground is wet, but maybe someone poured water. q can have another cause.
+2. p ⇒ q, and p is false. So q is false. WRONG, for the same reason.
+"""
+regular = """
+An argument is valid if the conclusion must be true whenever the premises are true.
+
+Valid: p ⇒ q and p, so q. p ⇒ q and q ⇒ r, so p ⇒ r (a chain).
+Invalid: p ⇒ q and q, so p (q may have another cause). p ⇒ q and ~p, so ~q.
 """
 
 [[concepts.examples]]
 title = "The three related statements"
 body = """
+Statement: "If a number ends in 0, it is divisible by 5."
+Here p = "a number ends in 0" and q = "it is divisible by 5". The statement is true.
+
+1. Converse (swap): "If a number is divisible by 5, it ends in 0." False: 15 is divisible by 5 but ends in 5.
+2. Inverse (not, not): "If a number does not end in 0, it is not divisible by 5." False: 15 again.
+3. Contrapositive (swap and not): "If a number is not divisible by 5, it does not end in 0." True, like the original.
+4. Check: the original and the contrapositive agree (both true), as the rule says. ✓
+
+Answer: only the contrapositive is true.
+"""
+regular = """
 Statement: "If a number ends in 0, it is divisible by 5."
 
 1. Converse: "If a number is divisible by 5, it ends in 0." False (15).
@@ -51,6 +92,18 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "A chain argument"
 body = """
+Premises: "If Ada studies, Ada passes." "If Ada passes, Ada gets a prize." Ada studies.
+Is the conclusion "Ada gets a prize" valid?
+
+1. Name the parts: p = studies, q = passes, r = gets a prize.
+2. The premises say p ⇒ q and q ⇒ r. Join them into a chain: p ⇒ r.
+3. We are told p is true (Ada studies).
+4. p ⇒ r and p is true, so r is true: Ada gets a prize.
+5. Both steps follow valid patterns, so the argument is valid.
+
+Answer: valid.
+"""
+regular = """
 Premises: "If Ada studies, she passes." "If she passes, she gets a prize."
 Ada studies.
 
@@ -291,31 +344,63 @@ description = "Solve inequalities, including double inequalities, and find the w
 prerequisites = ["jss2_linear_inequalities", "jss2_inequalities_number_line"]
 
 [[concepts.lessons]]
-title = "Two conditions at once"
+title = "Solving an inequality"
 body = """
-Solve a linear inequality like an equation, with one extra rule: when you
-multiply or divide both sides by a negative number, reverse the inequality
-sign.
+The words:
+- An inequality uses < (less than), > (greater than), ≤ (less than or equal to) or ≥ (greater than or equal to).
+
+Solve it like an equation: do the same thing to both sides. There is one extra rule:
+
+When you multiply or divide both sides by a NEGATIVE number, turn the sign round.
+
+Why? 2 < 3 is true. Multiply both sides by -1: -2 and -3. Now -2 is BIGGER than -3, so the sign must turn round: -2 > -3.
+
+Example: 3 - 2x < 7
+1. Take 3 from both sides: -2x < 4.
+2. Divide both sides by -2 and turn the sign round: x > -2.
+"""
+regular = """
+Solve a linear inequality like an equation, but reverse the sign when multiplying or dividing both sides by a negative number:
 
     3 - 2x < 7  ->  -2x < 4  ->  x > -2.
+"""
 
-A combined (double) inequality such as -3 < 2x + 1 ≤ 7 is two inequalities at
-once. Do the same operation to all three parts:
+[[concepts.lessons]]
+title = "Two conditions at once"
+body = """
+A combined (double) inequality has three parts, like -3 < 2x + 1 ≤ 7. It means two things at once: -3 < 2x + 1 AND 2x + 1 ≤ 7.
 
+Method: do the same thing to all three parts.
     -3 < 2x + 1 ≤ 7
-    -4 < 2x ≤ 6
-    -2 < x ≤ 3
+    -4 < 2x ≤ 6        (take 1 from all three parts)
+    -2 < x ≤ 3         (divide all three parts by 2)
 
-On a number line, show < or > with an open circle (the end is not included)
-and ≤ or ≥ with a filled circle (the end is included).
+On a number line:
+- < or > : open (empty) circle. The end number is NOT included.
+- ≤ or ≥ : filled circle. The end number IS included.
 
-When two separate conditions must both hold, the answer is where their
-solution sets overlap.
+When two separate conditions must both be true, solve each one, then keep only the numbers that fit both (where they overlap).
+"""
+regular = """
+A combined inequality such as -3 < 2x + 1 ≤ 7 is two at once; do the same to all three parts: -4 < 2x ≤ 6, so -2 < x ≤ 3.
+
+On a number line use an open circle for < or > and a filled circle for ≤ or ≥. When two separate conditions must both hold, the answer is where their solution sets overlap.
 """
 
 [[concepts.examples]]
 title = "Whole-number solutions"
 body = """
+List the integers that satisfy -3 < 2x + 1 ≤ 7.
+
+1. Take 1 from all three parts: -4 < 2x ≤ 6.
+2. Divide all three parts by 2 (positive, so no sign change): -2 < x ≤ 3.
+3. x is bigger than -2, so -2 itself is not allowed. x can equal 3.
+4. Integers (whole numbers): -1, 0, 1, 2, 3.
+5. Check x = 3: 2 × 3 + 1 = 7, and 7 ≤ 7 ✓. Check x = -2: 2 × (-2) + 1 = -3, and -3 < -3 is false, so -2 is correctly left out. ✓
+
+Answer: -1, 0, 1, 2, 3.
+"""
+regular = """
 List the integers that satisfy -3 < 2x + 1 ≤ 7.
 
 1. -2 < x ≤ 3.
@@ -326,6 +411,17 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Both conditions"
 body = """
+Find the values of x for which 2x - 1 > 3 and x + 4 ≤ 9.
+
+1. First condition: 2x - 1 > 3. Add 1: 2x > 4. Divide by 2: x > 2.
+2. Second condition: x + 4 ≤ 9. Take 4: x ≤ 5.
+3. Both must be true: x is bigger than 2 AND at most 5.
+4. Put them together: 2 < x ≤ 5.
+5. Check x = 4: 2 × 4 - 1 = 7 > 3 ✓, and 4 + 4 = 8 ≤ 9 ✓.
+
+Answer: 2 < x ≤ 5.
+"""
+regular = """
 Find the values of x for which 2x - 1 > 3 and x + 4 ≤ 9.
 
 1. 2x > 4, so x > 2.
@@ -564,26 +660,54 @@ description = "Show the region for an inequality in x and y, and decide which po
 prerequisites = ["sss2_combined_inequalities", "sss2_gradient_straight_line"]
 
 [[concepts.lessons]]
-title = "A line splits the plane"
+title = "A line splits the graph in two"
 body = """
-The line y = 2x - 1 divides the plane into two regions: points above it, where
-y > 2x - 1, and points below it, where y < 2x - 1.
+The line y = 2x - 1 cuts the graph paper into two parts (regions):
+- above the line, every point has y > 2x - 1,
+- below the line, every point has y < 2x - 1,
+- on the line, y = 2x - 1.
 
-To show the region for an inequality:
-1. Draw the boundary line. Use a solid line for ≤ or ≥ (points on the line are
-   included) and a broken (dashed) line for < or > (they are not).
-2. Test a point not on the line, usually (0, 0). If it satisfies the
-   inequality, its side is the wanted region; if not, the other side is.
-3. Shade. Many Nigerian textbooks and WAEC shade the unwanted region, so the
-   wanted region stays clear. Always state which convention you used.
+So an inequality with x and y is shown as a whole region, not just a line.
+"""
+regular = """
+The line y = 2x - 1 divides the plane into two regions: above it y > 2x - 1, and below it y < 2x - 1.
+"""
 
-For several inequalities together, the solution is the region satisfying all
-of them at once.
+[[concepts.lessons]]
+title = "Showing the region"
+body = """
+Method:
+1. Draw the boundary line (change the sign to = for now).
+   - ≤ or ≥ : solid line, because points on the line are included.
+   - < or > : broken (dashed) line, because they are not.
+2. Test a point that is not on the line. (0, 0) is easiest.
+   - If it makes the inequality true, its side is the wanted region.
+   - If not, the other side is.
+3. Shade. Many Nigerian textbooks and WAEC shade the side you do NOT want, so the wanted region stays clear. Always say which way you shaded.
+
+For several inequalities together, the answer is the region that fits all of them at once.
+"""
+regular = """
+1. Draw the boundary line: solid for ≤ or ≥, broken for < or >.
+2. Test a point not on the line, usually (0, 0), to see which side is wanted.
+3. Shade. Many Nigerian textbooks and WAEC shade the unwanted region; state which convention you used.
+
+For several inequalities, the solution is the region satisfying all of them.
 """
 
 [[concepts.examples]]
 title = "Testing the origin"
 body = """
+Which side of 2x + 3y = 6 shows 2x + 3y < 6?
+
+1. The sign is <, so the line is broken (dashed): points on it are not included.
+2. Test the point (0, 0): 2 × 0 + 3 × 0 = 0.
+3. Is 0 < 6? Yes, it is true.
+4. So the wanted region is the side of the line that has the origin (0, 0) in it.
+
+Answer: the side containing the origin, with a broken line.
+"""
+regular = """
 Which side of 2x + 3y = 6 shows 2x + 3y < 6?
 
 1. Test (0, 0): 0 < 6 is true.
@@ -595,6 +719,16 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Writing the inequality"
 body = """
+The region lies on and to the left of the vertical line x = 4. Write the inequality.
+
+1. A vertical line x = 4 is made of all points with x exactly 4.
+2. To the left of it, x is smaller than 4.
+3. "On" the line is included too, so use ≤ (and draw a solid line).
+4. Check: the point (1, 5) is to the left, and 1 ≤ 4 ✓. The point (6, 0) is to the right, and 6 ≤ 4 is false ✓.
+
+Answer: x ≤ 4.
+"""
+regular = """
 The region lies on and to the left of the vertical line x = 4. Write the
 inequality.
 
@@ -835,26 +969,63 @@ description = "Form inequalities from a situation and find the maximum or minimu
 prerequisites = ["sss2_inequalities_two_variables"]
 
 [[concepts.lessons]]
+title = "What linear programming does"
+body = """
+Linear programming finds the best value of something: the biggest profit or the smallest cost.
+
+The words:
+- The objective is what you want to make biggest or smallest, for example profit P = 3x + 2y.
+- Constraints are the rules (limits) x and y must obey, written as inequalities.
+- The feasible region is the region on the graph where ALL the constraints are true.
+- A vertex is a corner of the region.
+
+Turning words into inequalities:
+- "at most 20" means ≤ 20.
+- "at least 5" means ≥ 5.
+- You cannot buy a negative number of things, so x ≥ 0 and y ≥ 0.
+"""
+regular = """
+Linear programming finds the largest or smallest value of an expression such as P = 3x + 2y when x and y obey several linear inequalities (constraints). "At most" means ≤; "at least" means ≥; quantities that cannot be negative give x ≥ 0 and y ≥ 0.
+"""
+
+[[concepts.lessons]]
 title = "Check the corners"
 body = """
-Linear programming finds the best value (largest profit, smallest cost) of an
-expression such as P = 3x + 2y, when x and y must obey several linear
-inequalities (constraints).
+Method:
+1. Choose letters for the unknown amounts.
+2. Write each condition as an inequality.
+3. Draw the feasible region (where all the inequalities are true).
+4. Find the coordinates of each corner (vertex) of the region.
+5. Work out the objective at each corner.
+6. The biggest result is the maximum; the smallest is the minimum.
 
-1. Choose letters for the unknown quantities.
-2. Turn each condition into an inequality. "At most" means ≤; "at least" means
-   ≥. Quantities that cannot be negative give x ≥ 0 and y ≥ 0.
-3. Draw the region that satisfies all the constraints (the feasible region).
-4. The maximum or minimum of the expression always happens at a corner
-   (vertex) of the region. Work out the expression at each vertex and compare.
+Why only corners? The best value of a straight-line expression is always at a corner of the region, never in the middle.
 
-If the answer must be whole numbers (people, bags, buses), check that the best
-point has whole-number coordinates.
+If the answer must be whole numbers (people, bags, buses), check that the best corner has whole-number coordinates.
+"""
+regular = """
+1. Choose letters and write each condition as an inequality.
+2. Draw the feasible region.
+3. The maximum or minimum always happens at a vertex of the region: evaluate the expression at each vertex and compare.
+
+If the answer must be whole numbers, check the best point has whole-number coordinates.
 """
 
 [[concepts.examples]]
 title = "Best corner"
 body = """
+The feasible region has vertices (0, 0), (4, 0), (4, 2) and (0, 6). Find the maximum of P = 3x + 2y.
+
+1. The best value is at a corner, so work out P at each corner.
+2. (0, 0): P = 0 + 0 = 0.
+3. (4, 0): P = 3 × 4 + 0 = 12.
+4. (4, 2): P = 12 + 2 × 2 = 16.
+5. (0, 6): P = 0 + 2 × 6 = 12.
+6. The biggest is 16.
+
+Answer: the maximum is 16, at (4, 2).
+"""
+regular = """
 The feasible region has vertices (0, 0), (4, 0), (4, 2) and (0, 6). Find the
 maximum of P = 3x + 2y.
 
@@ -866,6 +1037,16 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Forming the constraints"
 body = """
+A trader buys x bags of rice and y bags of beans. The trader can carry at most 20 bags, and must buy at least 5 bags of rice. Write the constraints.
+
+1. Total bags = x + y. "At most 20" means ≤ 20: x + y ≤ 20.
+2. Rice bags = x. "At least 5" means ≥ 5: x ≥ 5.
+3. The trader cannot buy a negative number of bags of beans: y ≥ 0.
+4. (x ≥ 0 is already covered by x ≥ 5.)
+
+Answer: x + y ≤ 20, x ≥ 5, y ≥ 0.
+"""
+regular = """
 A trader buys x bags of rice and y bags of beans. The trader can carry at most 20
 bags, and must buy at least 5 bags of rice. Write the constraints.
 

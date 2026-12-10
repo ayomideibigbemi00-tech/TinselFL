@@ -14,28 +14,58 @@ description = "Use the perpendicular bisector of a chord and the facts about equ
 prerequisites = ["sss1_chords_segments", "sss1_congruent_triangles"]
 
 [[concepts.lessons]]
-title = "Chords and the centre"
+title = "Circle words"
 body = """
-These facts can all be proved with congruent triangles (two radii and a common
-side):
+The words:
+- The centre O is the middle of the circle.
+- A radius is a line from the centre to the circle. All radii of one circle are equal.
+- A chord is a straight line joining two points on the circle.
+- Perpendicular means at a right angle (90°).
+- Bisect means cut into two equal halves.
+- The perpendicular bisector of a chord is the line that cuts it in half at 90°.
+"""
+regular = """
+A chord is a straight line joining two points on a circle. The facts below can all be proved with congruent triangles (two radii and a common side).
+"""
 
+[[concepts.lessons]]
+title = "Facts about chords"
+body = """
+1. A line from the centre that meets a chord at 90° cuts the chord in half.
+2. A line from the centre to the middle of a chord meets it at 90°.
+3. The perpendicular bisector of ANY chord passes through the centre. So if you draw the perpendicular bisectors of two chords, they cross at the centre.
+4. Equal chords are the same distance from the centre. Chords the same distance from the centre are equal.
+5. Equal chords make equal angles at the centre.
+
+For calculations: the radius r, half the chord, and the distance d from the centre make a right-angled triangle. The radius is the longest side, so by Pythagoras:
+
+    r² = (half-chord)² + d²
+"""
+regular = """
 1. The perpendicular from the centre to a chord bisects the chord.
-2. The line joining the centre to the mid-point of a chord is perpendicular to
-   the chord.
-3. The perpendicular bisector of any chord passes through the centre. So the
-   perpendicular bisectors of two chords meet at the centre. This is how you
-   find the centre of a circle, or the circle through three points.
-4. Equal chords are the same distance from the centre, and chords the same
-   distance from the centre are equal.
+2. The line from the centre to the mid-point of a chord is perpendicular to it.
+3. The perpendicular bisector of any chord passes through the centre, so two of them meet at the centre.
+4. Equal chords are equidistant from the centre, and conversely.
 5. Equal chords subtend equal angles at the centre.
 
-For calculations, the right-angled triangle radius, half-chord and distance
-from the centre gives r² = (half-chord)² + d².
+Radius, half-chord and distance d from the centre give r² = (half-chord)² + d².
 """
 
 [[concepts.examples]]
 title = "Equal chords"
 body = """
+Two chords, AB and CD, are both 8 cm long in a circle of radius 5 cm. How far is each from the centre?
+
+1. The line from the centre at 90° cuts the chord in half, so half-chord = 8 ÷ 2 = 4 cm.
+2. Radius, half-chord and distance d make a right-angled triangle with the radius as the longest side.
+3. r² = (half-chord)² + d², so 5² = 4² + d².
+4. 25 = 16 + d², so d² = 9 and d = 3 cm.
+5. The chords are equal, so they are the same distance from the centre: both 3 cm.
+6. Check: 3² + 4² = 9 + 16 = 25 = 5². ✓
+
+Answer: 3 cm each.
+"""
+regular = """
 Two chords, AB and CD, are both 8 cm long in a circle of radius 5 cm. How far
 is each from the centre?
 
@@ -47,6 +77,17 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Finding the centre"
 body = """
+How can you find the centre of a round table top?
+
+1. Draw any chord on the table top (a straight line from edge to edge).
+2. Draw a second chord that is not parallel to the first.
+3. Construct the perpendicular bisector of each chord.
+4. Why it works: the perpendicular bisector of every chord passes through the centre. So the centre is on both lines.
+5. The point where the two lines cross is the centre.
+
+Answer: the crossing point of the perpendicular bisectors of two non-parallel chords.
+"""
+regular = """
 How can you find the centre of a round table top?
 
 Draw two chords that are not parallel. Construct the perpendicular bisector of
@@ -281,28 +322,57 @@ description = "Use the theorem that the angle at the centre is twice the angle a
 prerequisites = ["sss2_chord_properties", "sss1_triangle_theorems"]
 
 [[concepts.lessons]]
-title = "Twice as big at the centre"
+title = "Angles made by an arc"
 body = """
-Words first. An arc (or chord) AB subtends an angle at the centre, AOB, and an
-angle at any point C on the remaining part of the circle, ACB.
+The words:
+- An arc is a part of the circle's edge.
+- The circumference is the edge of the circle.
+- An arc AB subtends (makes) an angle when you join A and B to a point.
+  - Join them to the centre O: you get the angle at the centre, AOB.
+  - Join them to a point C on the circumference: you get the angle at the circumference, ACB.
 
-Theorem 1. The angle subtended at the centre is twice the angle subtended at
-the circumference by the same arc:  angle AOB = 2 × angle ACB.
+Theorem 1: the angle at the centre is TWICE the angle at the circumference, when both stand on the same arc.
 
-Proof idea: join C to O and extend. Each of the two triangles formed is
-isosceles (two radii), and the exterior angle at O in each is twice the base
-angle. Add the two parts.
+    angle AOB = 2 × angle ACB
 
-The theorem also works with a reflex angle at the centre: if the reflex angle
-AOB is 240°, an angle at the circumference on the minor arc is 120°.
+Why: join C to O. This makes two isosceles triangles (their sides OA, OB, OC are radii). In each one, the outside angle at O is twice the base angle. Add the two parts.
 
-Theorem 2 (special case). The angle in a semicircle is a right angle. If AB is
-a diameter, then AOB = 180°, so ACB = 90° for every C on the circle.
+It also works when the angle at the centre is reflex (more than 180°). If reflex angle AOB = 240°, the angle at the circumference on the other side is 120°.
+"""
+regular = """
+An arc AB subtends angle AOB at the centre and angle ACB at any point C on the remaining part of the circle.
+
+Theorem 1: angle AOB = 2 × angle ACB. Proof idea: join C to O and extend; each triangle is isosceles (two radii), and the exterior angle at O is twice the base angle. It also works with a reflex angle at the centre (240° gives 120°).
+"""
+
+[[concepts.lessons]]
+title = "The angle in a semicircle"
+body = """
+A semicircle is half a circle. Its straight edge is a diameter (a chord through the centre).
+
+Theorem 2: the angle in a semicircle is a right angle (90°).
+
+Why: if AB is a diameter, the angle at the centre AOB is a straight line, 180°. By Theorem 1, the angle at the circumference is half of that: 90°.
+
+So if AB is a diameter and C is any point on the circle, angle ACB = 90°.
+"""
+regular = """
+Theorem 2: the angle in a semicircle is a right angle. If AB is a diameter, AOB = 180°, so ACB = 90° for every C on the circle.
 """
 
 [[concepts.examples]]
 title = "Angle at the centre"
 body = """
+O is the centre. Angle ACB = 35° at the circumference. Find angle AOB.
+
+1. Both angles stand on the same arc AB.
+2. The angle at the centre is twice the angle at the circumference.
+3. Angle AOB = 2 × 35° = 70°.
+4. Check: half of 70° is 35°. ✓
+
+Answer: 70°.
+"""
+regular = """
 O is the centre. Angle ACB = 35° at the circumference. Find angle AOB.
 
 Angle AOB = 2 × 35° = 70° (angle at centre is twice angle at circumference).
@@ -312,6 +382,16 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Angle in a semicircle"
 body = """
+AB is a diameter and C is on the circle. Angle CAB = 32°. Find angle ABC.
+
+1. AB is a diameter, so angle ACB = 90° (angle in a semicircle).
+2. The angles in triangle ABC add up to 180°.
+3. Angle ABC = 180° - 90° - 32° = 58°.
+4. Check: 90° + 32° + 58° = 180°. ✓
+
+Answer: 58°.
+"""
+regular = """
 AB is a diameter and C is on the circle. Angle CAB = 32°. Find angle ABC.
 
 1. Angle ACB = 90° (angle in a semicircle).
@@ -544,27 +624,54 @@ description = "Use equal angles in the same segment, opposite angles of a cyclic
 prerequisites = ["sss2_angle_at_centre"]
 
 [[concepts.lessons]]
-title = "Angles that must be equal or add to 180°"
+title = "Angles in the same segment"
 body = """
-Theorem 3. Angles in the same segment are equal. If C and D are both on the
-same side of chord AB, then angle ACB = angle ADB. (Each is half of angle AOB.)
+The words:
+- A chord cuts a circle into two parts. Each part is a segment.
+- Two points are in the same segment if they are on the same side of the chord.
 
+Theorem 3: angles in the same segment are equal.
+If C and D are on the same side of chord AB, then angle ACB = angle ADB.
+
+Why: each one is half of the angle at the centre, AOB. Half of the same angle is the same angle.
+"""
+regular = """
+Theorem 3: angles in the same segment are equal. If C and D are on the same side of chord AB, angle ACB = angle ADB (each is half of angle AOB).
+"""
+
+[[concepts.lessons]]
+title = "Cyclic quadrilaterals"
+body = """
+A cyclic quadrilateral is a four-sided shape with all four corners on a circle.
+
+Theorem 4: opposite angles of a cyclic quadrilateral add up to 180°. (They are supplementary.)
+So angle A + angle C = 180°, and angle B + angle D = 180°.
+
+Theorem 5: an exterior angle of a cyclic quadrilateral equals the interior opposite angle. (The exterior angle is made by extending one side.)
+
+The reverse is true too: if a quadrilateral has a pair of opposite angles adding to 180°, it is cyclic (its corners lie on a circle).
+"""
+regular = """
 A cyclic quadrilateral has all four vertices on a circle.
 
-Theorem 4. The opposite angles of a cyclic quadrilateral add up to 180°
-(they are supplementary). Proof idea: the two angles at the centre on the same
-chord add to 360°, and each angle at the circumference is half of one of them.
-
-Theorem 5. An exterior angle of a cyclic quadrilateral equals the interior
-opposite angle.
-
-Converse: if a pair of opposite angles of a quadrilateral add up to 180°, the
-quadrilateral is cyclic.
+Theorem 4: opposite angles add up to 180° (the two angles at the centre on the same chord add to 360°, and each is twice an angle at the circumference).
+Theorem 5: an exterior angle equals the interior opposite angle.
+Converse: if a pair of opposite angles add to 180°, the quadrilateral is cyclic.
 """
 
 [[concepts.examples]]
 title = "Opposite angles"
 body = """
+ABCD is a cyclic quadrilateral with angle A = 75° and angle B = 98°. Find angles C and D.
+
+1. Opposite angles of a cyclic quadrilateral add to 180°.
+2. C is opposite A: C = 180° - 75° = 105°.
+3. D is opposite B: D = 180° - 98° = 82°.
+4. Check: all four angles of a quadrilateral add to 360°. 75 + 98 + 105 + 82 = 360. ✓
+
+Answer: C = 105°, D = 82°.
+"""
+regular = """
 ABCD is a cyclic quadrilateral with angle A = 75° and angle B = 98°. Find
 angles C and D.
 
@@ -575,6 +682,16 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Same segment"
 body = """
+A, B, C and D lie on a circle, with C and D on the same side of AB. Angle ADB = 40°. Find angle ACB.
+
+1. Both angles stand on chord AB.
+2. C and D are on the same side of AB, so they are in the same segment.
+3. Angles in the same segment are equal.
+4. So angle ACB = angle ADB = 40°.
+
+Answer: 40°.
+"""
+regular = """
 A, B, C and D lie on a circle, with C and D on the same side of AB. Angle
 ADB = 40°. Find angle ACB.
 
@@ -806,27 +923,54 @@ description = "Use the facts that a tangent is perpendicular to the radius and t
 prerequisites = ["sss2_chord_properties", "jss2_pythagoras"]
 
 [[concepts.lessons]]
-title = "Touching the circle once"
+title = "A tangent meets the radius at 90°"
 body = """
-A tangent is a straight line that touches a circle at exactly one point, the
-point of contact.
+The words:
+- A tangent is a straight line that touches a circle at exactly one point.
+- That point is the point of contact.
 
-Theorem 6. A tangent is perpendicular to the radius drawn to the point of
-contact. So the radius, the tangent and the line to the centre make a
-right-angled triangle, and Pythagoras applies.
+Theorem 6: a tangent is perpendicular (at 90°) to the radius at the point of contact.
 
-Theorem 7. From a point P outside a circle, two tangents can be drawn, touching
-at A and B. Then:
-- PA = PB (the tangents are equal in length),
-- PO bisects angle APB and angle AOB,
-- angle APB + angle AOB = 180° (since the angles at A and B are 90°).
+So the radius, the tangent and the line from the outside point to the centre make a right-angled triangle. You can use Pythagoras: the line to the centre is the longest side.
 
-Triangle PAB is isosceles, which often gives the other angles.
+    (line to centre)² = (radius)² + (tangent)²
+"""
+regular = """
+A tangent touches a circle at exactly one point, the point of contact.
+
+Theorem 6: a tangent is perpendicular to the radius at the point of contact, so radius, tangent and the line to the centre form a right-angled triangle and Pythagoras applies.
+"""
+
+[[concepts.lessons]]
+title = "Two tangents from one point"
+body = """
+From a point P outside a circle, you can draw two tangents. They touch the circle at A and B.
+
+Theorem 7:
+1. PA = PB. The two tangents are the same length.
+2. The line PO (to the centre) cuts angle APB in half, and cuts angle AOB in half.
+3. Angle APB + angle AOB = 180°. (In the shape PAOB, the angles at A and B are both 90°, and all four angles add to 360°.)
+
+Because PA = PB, triangle PAB is isosceles: its two base angles are equal.
+"""
+regular = """
+Theorem 7: from an outside point P, the two tangents PA and PB are equal; PO bisects angles APB and AOB; and angle APB + angle AOB = 180° (the angles at A and B are 90°). Triangle PAB is isosceles.
 """
 
 [[concepts.examples]]
 title = "Length of a tangent"
 body = """
+P is 13 cm from the centre O of a circle of radius 5 cm. Find the length of the tangent from P.
+
+1. The tangent meets the radius at 90°, so we have a right-angled triangle.
+2. The longest side is OP = 13 cm. The other sides are the radius (5 cm) and the tangent.
+3. Pythagoras: tangent² = 13² - 5² = 169 - 25 = 144.
+4. Tangent = √144 = 12 cm.
+5. Check: 5² + 12² = 25 + 144 = 169 = 13². ✓
+
+Answer: 12 cm.
+"""
+regular = """
 P is 13 cm from the centre O of a circle of radius 5 cm. Find the length of
 the tangent from P.
 
@@ -838,6 +982,17 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Two tangents"
 body = """
+PA and PB are tangents from P, and angle APB = 40°. Find angle PAB.
+
+1. Tangents from the same point are equal, so PA = PB.
+2. So triangle PAB is isosceles, and angle PAB = angle PBA.
+3. The angles of the triangle add to 180°, so the two base angles share 180° - 40° = 140°.
+4. Each base angle = 140° ÷ 2 = 70°.
+5. Check: 40° + 70° + 70° = 180°. ✓
+
+Answer: 70°.
+"""
+regular = """
 PA and PB are tangents from P, and angle APB = 40°. Find angle PAB.
 
 1. PA = PB, so triangle PAB is isosceles.
@@ -1070,25 +1225,58 @@ description = "Use the angle between a tangent and a chord, and combine circle t
 prerequisites = ["sss2_tangent_properties", "sss2_same_segment_cyclic"]
 
 [[concepts.lessons]]
-title = "Tangent and chord"
+title = "The alternate segment theorem"
 body = """
-Theorem 8 (alternate segment). The angle between a tangent and a chord drawn
-from the point of contact equals the angle in the alternate segment: the
-angle subtended by that chord at the circumference on the other side.
+Picture: a tangent touches the circle at A. A chord AB goes from A across the circle. The chord cuts the circle into two segments.
 
-Picture: tangent at A, chord AB, and a point C on the circle on the far side
-of AB from the angle. Then
-    angle between tangent and AB = angle ACB.
+- The angle between the tangent and the chord is on one side of the chord.
+- The alternate segment is the segment on the OTHER side of the chord.
 
-Multi-step problems. Mark every angle you find on the diagram, and give the
-reason each time: angle at centre, same segment, cyclic quadrilateral,
-semicircle, tangent and radius, equal tangents, alternate segment, angles in a
-triangle, isosceles triangle (radii are equal).
+Theorem 8 (alternate segment): the angle between a tangent and a chord equals the angle made by that chord at any point C in the alternate segment.
+
+    angle between tangent and AB = angle ACB
+"""
+regular = """
+Theorem 8 (alternate segment): the angle between a tangent and a chord from the point of contact equals the angle subtended by that chord at the circumference in the alternate segment. With tangent at A, chord AB and C on the far side of AB: angle between tangent and AB = angle ACB.
+"""
+
+[[concepts.lessons]]
+title = "Problems with many steps"
+body = """
+Method:
+1. Copy the diagram and mark the angles you are given.
+2. Find one new angle at a time. Write it on the diagram.
+3. Next to each angle, write the reason.
+4. Keep going until you reach the angle you want.
+
+Reasons you can use:
+- angle at the centre is twice the angle at the circumference
+- angles in the same segment
+- opposite angles of a cyclic quadrilateral
+- angle in a semicircle = 90°
+- tangent and radius meet at 90°
+- tangents from one point are equal
+- alternate segment theorem
+- angles in a triangle add to 180°
+- isosceles triangle (two radii are equal)
+"""
+regular = """
+In multi-step problems, mark every angle found on the diagram and give the reason each time: angle at centre, same segment, cyclic quadrilateral, semicircle, tangent and radius, equal tangents, alternate segment, angles in a triangle, isosceles triangle (equal radii).
 """
 
 [[concepts.examples]]
 title = "Direct use"
 body = """
+A tangent at A makes an angle of 58° with chord AB. C is on the circle in the alternate segment. Find angle ACB.
+
+1. The angle between the tangent and chord AB is 58°.
+2. C is in the alternate segment (the other side of AB).
+3. By the alternate segment theorem, angle ACB equals the tangent-chord angle.
+4. So angle ACB = 58°.
+
+Answer: 58°.
+"""
+regular = """
 A tangent at A makes an angle of 58° with chord AB. C is on the circle in the
 alternate segment. Find angle ACB.
 
@@ -1099,6 +1287,16 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Two steps"
 body = """
+TA is a tangent at A. Chord AB makes angle TAB = 70° with it. AC is a diameter. Find angle BAC.
+
+1. C is in the alternate segment for the tangent-chord angle TAB, so angle ACB = 70° (alternate segment theorem).
+2. AC is a diameter, so angle ABC = 90° (angle in a semicircle).
+3. The angles of triangle ABC add to 180°: angle BAC = 180° - 90° - 70° = 20°.
+4. Check another way: the tangent meets the diameter AC at 90°, so angle TAC = 90°. Then BAC = 90° - 70° = 20°. ✓
+
+Answer: 20°.
+"""
+regular = """
 TA is a tangent at A. Chord AB makes angle TAB = 70° with it. AC is a diameter.
 Find angle BAC.
 

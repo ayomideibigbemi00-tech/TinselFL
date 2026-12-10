@@ -16,28 +16,67 @@ prerequisites = ["jss2_algebraic_fractions", "jss3_factorising_general_quadratic
 [[concepts.lessons]]
 title = "Factorise first, always"
 body = """
-Algebraic fractions follow the same rules as number fractions. The key habit:
-factorise every numerator and denominator before doing anything else.
+The words:
+- An algebraic fraction has letters in it, like (x + 1)/(x - 2).
+- A factor is something that is MULTIPLIED. In 3(x + 2), both 3 and (x + 2) are factors.
+- A term is something that is ADDED or taken away. In x² + 1, x² and 1 are terms.
 
-Simplifying. Cancel only common factors, never single terms.
+Algebraic fractions follow the same rules as number fractions. The habit that makes them easy: factorise every top and bottom before doing anything else.
+
+Simplifying: cancel only common FACTORS, never single terms.
+    (x² - 9)/(x² + x - 6) = (x - 3)(x + 3) / ((x + 3)(x - 2)) = (x - 3)/(x - 2)
+(x + 3) is a factor of the top and the bottom, so it cancels.
+
+You CANNOT cancel x² in (x² + 1)/x². On top, x² is a term (it is added to 1), not a factor.
+"""
+regular = """
+Algebraic fractions follow the same rules as number fractions. Factorise every numerator and denominator first, and cancel only common factors, never single terms:
+
     (x² - 9)/(x² + x - 6) = (x - 3)(x + 3)/((x + 3)(x - 2)) = (x - 3)/(x - 2)
-You cannot cancel the x² in (x² + 1)/x², because x² is not a factor of the
-numerator.
 
-Adding and subtracting. Use the LCM of the denominators.
-    1/(x + 1) + 2/(x - 1) = [(x - 1) + 2(x + 1)]/((x + 1)(x - 1))
-                         = (3x + 1)/(x² - 1)
+You cannot cancel the x² in (x² + 1)/x², because x² is not a factor of the numerator.
+"""
 
-Multiplying. Factorise, cancel, then multiply.
-Dividing. Multiply by the reciprocal of the second fraction.
+[[concepts.lessons]]
+title = "Adding, subtracting, multiplying, dividing"
+body = """
+Adding and subtracting:
+1. Find the LCM of the bottoms (the smallest thing they all divide into).
+2. Change each fraction to have that bottom.
+3. Add or take away the tops. Put each top in brackets when subtracting, so the minus applies to all of it.
 
-Use brackets when subtracting, so the minus sign applies to the whole
-numerator.
+    1/(x + 1) + 2/(x - 1) = [(x - 1) + 2(x + 1)] / ((x + 1)(x - 1)) = (3x + 1)/(x² - 1)
+
+Multiplying:
+1. Factorise everything.
+2. Cancel factors that are on a top and a bottom.
+3. Multiply what is left.
+
+Dividing: turn the second fraction upside down (its reciprocal) and multiply.
+"""
+regular = """
+Adding and subtracting: use the LCM of the denominators, and bracket numerators when subtracting.
+
+    1/(x + 1) + 2/(x - 1) = [(x - 1) + 2(x + 1)]/((x + 1)(x - 1)) = (3x + 1)/(x² - 1)
+
+Multiplying: factorise, cancel, then multiply. Dividing: multiply by the reciprocal of the second fraction.
 """
 
 [[concepts.examples]]
 title = "Multiplying"
 body = """
+Simplify (x² - 4)/(3x) × 6/(x + 2).
+
+1. Factorise first. x² - 4 is a difference of two squares: (x - 2)(x + 2).
+2. So the product is (x - 2)(x + 2)/(3x) × 6/(x + 2).
+3. (x + 2) is on a top and a bottom, so cancel it.
+4. 6 on top and 3 on the bottom: 6 ÷ 3 = 2, so cancel to leave 2 on top.
+5. What is left: (x - 2) × 2 / x.
+6. Check with x = 1: before, (1 - 4)/3 × 6/3 = -1 × 2 = -2. After, 2(1 - 2)/1 = -2. ✓
+
+Answer: 2(x - 2)/x.
+"""
+regular = """
 Simplify (x² - 4)/(3x) × 6/(x + 2).
 
 1. (x - 2)(x + 2)/(3x) × 6/(x + 2).
@@ -49,6 +88,19 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Subtracting"
 body = """
+Simplify 3/(x - 2) - 2/(x + 1).
+
+1. The bottoms have no common factor, so the LCM is (x - 2)(x + 1).
+2. First fraction: multiply top and bottom by (x + 1). Top becomes 3(x + 1).
+3. Second fraction: multiply top and bottom by (x - 2). Top becomes 2(x - 2).
+4. Take away the tops, keeping the brackets: 3(x + 1) - 2(x - 2).
+5. Expand: 3x + 3 - 2x + 4. (Minus times minus gives +4.)
+6. Collect: x + 7.
+7. Check with x = 3: before, 3/1 - 2/4 = 2.5. After, 10/(1 × 4) = 2.5. ✓
+
+Answer: (x + 7)/((x - 2)(x + 1)).
+"""
+regular = """
 Simplify 3/(x - 2) - 2/(x + 1).
 
 1. LCM: (x - 2)(x + 1).
@@ -294,32 +346,73 @@ description = "Find where a fraction is undefined, substitute values, and solve 
 prerequisites = ["sss2_algebraic_fraction_operations", "jss3_equations_unknown_denominator", "jss3_simultaneous_elimination"]
 
 [[concepts.lessons]]
-title = "Clear the fractions"
+title = "When a fraction has no value"
 body = """
-Undefined fractions. A fraction is undefined (has no value) when its
-denominator is zero. (x + 2)/(x² - 9) is undefined when x² - 9 = 0, that is
-when x = 3 or x = -3.
+You can never divide by zero. So a fraction is undefined (has no value) when its bottom (denominator) is 0.
 
-Substitution. Replace each letter by its value, using brackets, then simplify.
+To find when a fraction is undefined:
+1. Set the bottom equal to 0.
+2. Solve.
 
-Equations. Multiply every term by the LCM of the denominators to clear the
-fractions, then solve. Check that no answer makes a denominator zero; if one
-does, reject it.
+Example: (x + 2)/(x² - 9)
+1. x² - 9 = 0.
+2. x² = 9, so x = 3 or x = -3.
+So the fraction is undefined when x = 3 or x = -3.
+
+Substitution: put the value in place of each letter, using brackets, then work it out.
+"""
+regular = """
+A fraction is undefined when its denominator is zero: (x + 2)/(x² - 9) is undefined when x = 3 or x = -3.
+
+To substitute, replace each letter by its value, using brackets, then simplify.
+"""
+
+[[concepts.lessons]]
+title = "Solving equations with fractions"
+body = """
+Method:
+1. Find the LCM of all the bottoms.
+2. Multiply EVERY term on both sides by it. The fractions disappear.
+3. Solve the equation that is left.
+4. Check: if an answer makes any bottom 0, reject it.
 
     3/(x + 2) = 1/(x - 2)
-    3(x - 2) = x + 2
-    2x = 8, x = 4
+    Multiply both sides by (x + 2)(x - 2): 3(x - 2) = x + 2
+    3x - 6 = x + 2, so 2x = 8 and x = 4.
 
-Simultaneous equations with fractions. Clear the fractions in each equation
-first, or eliminate directly when the fractions match:
+Simultaneous equations with fractions: clear the fractions in each equation first. Or, if the fractions match, add or subtract straight away:
+    x/2 + y/3 = 4  and  x/4 - y/3 = -1
+    Add: the y/3 parts cancel. x/2 + x/4 = 3x/4 = 3, so x = 4.
+    Then 4/2 + y/3 = 4, so y/3 = 2 and y = 6.
+"""
+regular = """
+Multiply every term by the LCM of the denominators to clear the fractions, then solve. Reject any answer that makes a denominator zero.
 
-    x/2 + y/3 = 4  and  x/4 - y/3 = -1.
-    Add: 3x/4 = 3, so x = 4; then y/3 = 2, y = 6.
+    3/(x + 2) = 1/(x - 2)  ->  3(x - 2) = x + 2  ->  x = 4
+
+For simultaneous equations, clear the fractions first, or eliminate directly when they match: x/2 + y/3 = 4 and x/4 - y/3 = -1 add to 3x/4 = 3, so x = 4 and y = 6.
 """
 
 [[concepts.examples]]
 title = "An equation leading to a quadratic"
 body = """
+Solve 1/x + 1/(x + 2) = 4/3.
+
+1. The bottoms are x, x + 2 and 3. The LCM is 3x(x + 2).
+2. Multiply every term by 3x(x + 2):
+   1/x × 3x(x + 2) = 3(x + 2)
+   1/(x + 2) × 3x(x + 2) = 3x
+   4/3 × 3x(x + 2) = 4x(x + 2)
+3. So 3(x + 2) + 3x = 4x(x + 2).
+4. Expand: 6x + 6 = 4x² + 8x.
+5. Get 0 on one side: 4x² + 2x - 6 = 0. Divide by 2: 2x² + x - 3 = 0.
+6. Factorise: (2x + 3)(x - 1) = 0. So x = 1 or x = -3/2.
+7. Neither answer makes x or x + 2 equal to 0, so keep both.
+8. Check x = 1: 1/1 + 1/3 = 4/3. ✓
+
+Answer: x = 1 or x = -3/2.
+"""
+regular = """
 Solve 1/x + 1/(x + 2) = 4/3.
 
 1. Multiply by 3x(x + 2): 3(x + 2) + 3x = 4x(x + 2).
@@ -331,6 +424,16 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Substitution"
 body = """
+Find the value of (2x + 1)/(x - 3) when x = 5.
+
+1. Put 5 in place of x, using brackets: (2 × (5) + 1)/((5) - 3).
+2. Top: 2 × 5 + 1 = 11.
+3. Bottom: 5 - 3 = 2. It is not 0, so the fraction has a value.
+4. The value is 11/2.
+
+Answer: 11/2 (or 5.5).
+"""
+regular = """
 Find the value of (2x + 1)/(x - 3) when x = 5.
 
 (2 × 5 + 1)/(5 - 3) = 11/2.
@@ -567,28 +670,65 @@ description = "Write surds in simplest form and add or subtract like surds."
 prerequisites = ["jss3_rational_irrational", "jss2_squares_square_roots"]
 
 [[concepts.lessons]]
-title = "Take out the square factors"
+title = "What a surd is"
 body = """
-A surd is a root that cannot be written exactly as a fraction, such as √2, √5
-or √12. √9 = 3 is not a surd.
+The words:
+- A perfect square is a whole number times itself: 1, 4, 9, 16, 25, 36, 49, ...
+- A surd is a square root that does not come out exactly, like √2, √5 or √12.
+- √9 = 3 is NOT a surd, because 9 is a perfect square.
 
-Rules:
-    √(ab) = √a × √b      √(a/b) = √a / √b
+Two rules:
+    √(a × b) = √a × √b
+    √(a ÷ b) = √a ÷ √b
 
-Simplest form. Find the largest perfect-square factor and take its root out:
-    √50 = √(25 × 2) = 5√2
+Simplest form: take the square numbers out of the root.
+1. Find the biggest perfect square that divides the number.
+2. Split the root: √50 = √(25 × 2) = √25 × √2.
+3. Work out the square root of the square: √25 = 5. So √50 = 5√2.
+
     √48 = √(16 × 3) = 4√3
+"""
+regular = """
+A surd is a root that cannot be written exactly as a fraction, such as √2 or √12 (√9 = 3 is not a surd).
 
-Adding and subtracting. Only like surds (the same number under the root) can be
-combined, just like collecting like terms:
+√(ab) = √a × √b and √(a/b) = √a/√b. For simplest form, take out the largest perfect-square factor: √50 = 5√2, √48 = 4√3.
+"""
+
+[[concepts.lessons]]
+title = "Adding and subtracting surds"
+body = """
+Like surds have the same number under the root: 3√2 and 5√2 are like surds.
+
+You can only add or take away like surds. Treat √2 like a letter: 3x + 5x = 8x, so 3√2 + 5√2 = 8√2.
+
+If the numbers under the roots are different, simplify each surd first. They may become like surds:
+    √12 + √27 = 2√3 + 3√3 = 5√3
+
+Careful: √2 + √3 cannot be simplified. It is NOT √5. (√2 + √3 is about 1.41 + 1.73 = 3.14, but √5 is about 2.24.)
+"""
+regular = """
+Only like surds (the same number under the root) can be combined, like collecting like terms:
+
     3√2 + 5√2 = 8√2
     √12 + √27 = 2√3 + 3√3 = 5√3
-    √2 + √3 cannot be simplified. (It is not √5.)
+
+√2 + √3 cannot be simplified (it is not √5).
 """
 
 [[concepts.examples]]
 title = "Simplest form"
 body = """
+Simplify √72.
+
+1. List perfect squares that divide 72: 4 (72 = 4 × 18), 9 (72 = 9 × 8), 36 (72 = 36 × 2).
+2. The biggest is 36, so use 72 = 36 × 2.
+3. √72 = √36 × √2 = 6√2.
+4. 2 has no square factor, so we are finished.
+5. Check: (6√2)² = 36 × 2 = 72. ✓
+
+Answer: 6√2.
+"""
+regular = """
 Simplify √72.
 
 72 = 36 × 2, so √72 = 6√2.
@@ -598,6 +738,17 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Subtracting"
 body = """
+Simplify 3√8 - √18.
+
+1. √8 and √18 are not like surds yet, so simplify each one.
+2. 8 = 4 × 2, so √8 = 2√2. Then 3√8 = 3 × 2√2 = 6√2.
+3. 18 = 9 × 2, so √18 = 3√2.
+4. Now both are like surds (√2): 6√2 - 3√2 = 3√2.
+5. Check with decimals: 3√8 ≈ 8.49 and √18 ≈ 4.24. 8.49 - 4.24 = 4.25, and 3√2 ≈ 4.24. ✓
+
+Answer: 3√2.
+"""
+regular = """
 Simplify 3√8 - √18.
 
 1. 3√8 = 3 × 2√2 = 6√2.
@@ -843,29 +994,61 @@ description = "Multiply and divide surds, expand brackets with surds, and ration
 prerequisites = ["sss2_surds_simplify", "jss2_expanding_binomials"]
 
 [[concepts.lessons]]
-title = "Get the root out of the bottom"
+title = "Multiplying surds"
 body = """
-Multiplying. √a × √b = √(ab), and √a × √a = a.
+Rules:
+    √a × √b = √(a × b)
+    √a × √a = a     (a square root times itself gives the number back)
+
     √2 × √8 = √16 = 4
-    3√5 × 2√5 = 6 × 5 = 30
+    3√5 × 2√5 = (3 × 2) × (√5 × √5) = 6 × 5 = 30
 
-Expanding brackets works as in algebra:
-    (2 + √5)² = 4 + 4√5 + 5 = 9 + 4√5.
+Brackets work as in algebra:
+    (2 + √5)² = (2 + √5)(2 + √5) = 4 + 2√5 + 2√5 + 5 = 9 + 4√5
 
-Conjugates. a + √b and a - √b are conjugates. Their product has no surd:
-    (a + √b)(a - √b) = a² - b.
+Conjugates: a + √b and a - √b are conjugates (same numbers, opposite sign in the middle). Multiplied together, the surds cancel:
+    (a + √b)(a - √b) = a² - b
+    (3 + √2)(3 - √2) = 9 - 2 = 7
+"""
+regular = """
+√a × √b = √(ab) and √a × √a = a: √2 × √8 = 4, 3√5 × 2√5 = 30. Expand brackets as in algebra: (2 + √5)² = 9 + 4√5.
 
-Rationalising the denominator means rewriting a fraction so the denominator
-has no surd.
-- Single surd: multiply top and bottom by that surd.
-    6/√3 = 6√3/3 = 2√3
-- Binomial: multiply top and bottom by the conjugate of the denominator.
+a + √b and a - √b are conjugates; their product has no surd: (a + √b)(a - √b) = a² - b.
+"""
+
+[[concepts.lessons]]
+title = "Getting the root out of the bottom"
+body = """
+Rationalising the denominator means rewriting a fraction so there is no surd on the bottom.
+
+The trick: multiply the top AND the bottom by the same thing. That is the same as multiplying by 1, so the value does not change.
+
+Bottom is a single surd, like √3: multiply top and bottom by √3.
+    6/√3 = (6 × √3)/(√3 × √3) = 6√3/3 = 2√3
+
+Bottom has two parts, like 2 - √3: multiply top and bottom by its conjugate, 2 + √3.
     1/(2 - √3) = (2 + √3)/((2 - √3)(2 + √3)) = (2 + √3)/(4 - 3) = 2 + √3
+"""
+regular = """
+Rationalising means rewriting a fraction so the denominator has no surd.
+- Single surd: multiply top and bottom by it. 6/√3 = 6√3/3 = 2√3.
+- Binomial: multiply top and bottom by the conjugate. 1/(2 - √3) = (2 + √3)/(4 - 3) = 2 + √3.
 """
 
 [[concepts.examples]]
 title = "A single surd"
 body = """
+Rationalise 10/√5.
+
+1. The bottom is a single surd, √5. Multiply top and bottom by √5.
+2. Top: 10 × √5 = 10√5.
+3. Bottom: √5 × √5 = 5. The root has gone.
+4. 10√5/5: divide 10 by 5 to get 2√5.
+5. Check with decimals: 10 ÷ 2.236 ≈ 4.47, and 2 × 2.236 ≈ 4.47. ✓
+
+Answer: 2√5.
+"""
+regular = """
 Rationalise 10/√5.
 
 10/√5 × √5/√5 = 10√5/5 = 2√5.
@@ -875,6 +1058,17 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Using a conjugate"
 body = """
+Rationalise 4/(√5 + 1).
+
+1. The bottom has two parts, so multiply top and bottom by its conjugate, √5 - 1.
+2. Bottom: (√5 + 1)(√5 - 1) = 5 - 1 = 4. (Square of √5 is 5; square of 1 is 1.)
+3. Top: 4(√5 - 1).
+4. So the fraction is 4(√5 - 1)/4. The 4s cancel: √5 - 1.
+5. Check with decimals: 4 ÷ 3.236 ≈ 1.236, and 2.236 - 1 = 1.236. ✓
+
+Answer: √5 - 1.
+"""
+regular = """
 Rationalise 4/(√5 + 1).
 
 1. Multiply top and bottom by √5 - 1.

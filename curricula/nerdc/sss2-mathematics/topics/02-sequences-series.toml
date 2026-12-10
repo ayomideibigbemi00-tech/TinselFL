@@ -16,30 +16,59 @@ prerequisites = ["jss1_two_step_equations", "jss3_simultaneous_elimination"]
 [[concepts.lessons]]
 title = "Add the same amount each time"
 body = """
-A sequence is a list of numbers that follows a rule. Each number is a term.
+The words:
+- A sequence is a list of numbers that follows a rule. Each number in it is a term.
+- An arithmetic progression (AP) is a sequence where you add the same number each time to get the next term.
+- That number is the common difference, d. Find it by taking any term away from the next one.
+- The first term is called a.
 
-In an arithmetic progression (AP), each term is found by adding the same
-number, the common difference d, to the term before.
+    3, 7, 11, 15, ...   a = 3, d = 4   (add 4 each time)
+    20, 17, 14, ...     a = 20, d = -3 (add -3, so the terms go down)
+"""
+regular = """
+A sequence is a list of numbers that follows a rule; each number is a term. In an arithmetic progression (AP) each term is the one before plus the same number, the common difference d.
 
-    3, 7, 11, 15, ...   first term a = 3, common difference d = 4
+    3, 7, 11, 15, ...   a = 3, d = 4
     20, 17, 14, ...     a = 20, d = -3
+"""
 
-The nth term (general term) of an AP is
+[[concepts.lessons]]
+title = "The nth term"
+body = """
+To reach the 2nd term you add d once. To reach the 3rd term you add d twice. To reach the nth term you add d (n - 1) times. So:
 
-    Tₙ = a + (n - 1)d.
+    Tₙ = a + (n - 1)d
 
-So the 10th term of 3, 7, 11, ... is 3 + 9 × 4 = 39.
+Example: the 10th term of 3, 7, 11, ...
+1. a = 3, d = 4, n = 10.
+2. T₁₀ = 3 + (10 - 1) × 4 = 3 + 36 = 39.
 
-Uses of the formula:
-- find any term,
-- find which term a given number is (solve for n; n must be a positive whole
-  number),
-- find a and d from two given terms (two simultaneous equations).
+You can use the formula three ways:
+1. Find any term: put in n.
+2. Find which term a number is: set Tₙ equal to the number and solve for n. n must be a positive whole number, or the number is not in the sequence.
+3. Find a and d from two terms: write two equations and subtract one from the other.
+"""
+regular = """
+The nth term (general term) of an AP is Tₙ = a + (n - 1)d. The 10th term of 3, 7, 11, ... is 3 + 9 × 4 = 39.
+
+Use it to find any term, to find which term a given number is (solve for n, which must be a positive whole number), or to find a and d from two given terms (simultaneous equations).
 """
 
 [[concepts.examples]]
 title = "Which term?"
 body = """
+Which term of the AP 5, 8, 11, ... is 62?
+
+1. First term a = 5. Common difference d = 8 - 5 = 3.
+2. We want Tₙ = 62, so 5 + (n - 1) × 3 = 62.
+3. Take 5 from both sides: (n - 1) × 3 = 57.
+4. Divide both sides by 3: n - 1 = 19.
+5. Add 1: n = 20. It is a whole number, so 62 is in the sequence.
+6. Check: T₂₀ = 5 + 19 × 3 = 5 + 57 = 62. ✓
+
+Answer: the 20th term.
+"""
+regular = """
 Which term of the AP 5, 8, 11, ... is 62?
 
 1. a = 5, d = 3.
@@ -52,6 +81,18 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "From two terms"
 body = """
+The 3rd term of an AP is 11 and the 7th term is 27. Find a and d.
+
+1. Use Tₙ = a + (n - 1)d for each term.
+2. 3rd term: a + 2d = 11.
+3. 7th term: a + 6d = 27.
+4. Take the first equation from the second. The a's cancel: 4d = 16, so d = 4.
+5. Put d = 4 into a + 2d = 11: a + 8 = 11, so a = 3.
+6. Check: the AP is 3, 7, 11, 15, 19, 23, 27. The 3rd term is 11 and the 7th is 27. ✓
+
+Answer: a = 3, d = 4.
+"""
+regular = """
 The 3rd term of an AP is 11 and the 7th term is 27. Find a and d.
 
 1. a + 2d = 11 and a + 6d = 27.
@@ -293,26 +334,63 @@ description = "Find the sum of an arithmetic progression and insert arithmetic m
 prerequisites = ["sss2_arithmetic_sequences"]
 
 [[concepts.lessons]]
-title = "Pair the first and last"
+title = "Adding the terms of an AP"
 body = """
-An arithmetic series is the sum of the terms of an AP. The sum of the first n
-terms is
+The words:
+- A series is what you get when you add the terms of a sequence.
+- Sₙ means the sum of the first n terms.
+- l is the last term you are adding.
+
+Trick: pair the first term with the last, the 2nd with the 2nd-last, and so on. Every pair has the same total, a + l. There are n/2 pairs. So:
+
+    Sₙ = (n/2)(a + l)
+
+If you do not know the last term, put l = a + (n - 1)d:
+
+    Sₙ = (n/2)(2a + (n - 1)d)
+
+Example: 1 + 2 + 3 + ... + 100
+1. a = 1, l = 100, n = 100.
+2. S = (100/2)(1 + 100) = 50 × 101 = 5050.
+"""
+regular = """
+An arithmetic series is the sum of the terms of an AP. The sum of the first n terms is
 
     Sₙ = (n/2)(2a + (n - 1)d),   or   Sₙ = (n/2)(a + l),
 
-where l is the last term. The second form comes from pairing the first and last
-terms, the second and second-last, and so on: each pair has the same sum.
+where l is the last term (pair the first and last terms: each pair has the same sum). So 1 + 2 + ... + 100 = 50 × 101 = 5050.
+"""
 
-Example: 1 + 2 + 3 + ... + 100 = (100/2)(1 + 100) = 5050.
+[[concepts.lessons]]
+title = "Arithmetic means"
+body = """
+An arithmetic mean between two numbers is a number that makes them into an AP.
 
-Arithmetic mean. The number halfway between a and b is (a + b)/2, so a, (a + b)/2,
-b is an AP. To insert k arithmetic means between two numbers, you need k + 2
-terms in total: find d, then write the terms in between.
+One mean: the number halfway between a and b is (a + b) ÷ 2. The mean of 4 and 10 is 7, and 4, 7, 10 is an AP.
+
+To insert k means between two numbers:
+1. Count the terms: the two given numbers plus k means = k + 2 terms.
+2. The last number is the (k + 2)th term. Use Tₙ = a + (n - 1)d to find d.
+3. Add d again and again to write the means.
+"""
+regular = """
+The arithmetic mean of a and b is (a + b)/2, so a, (a + b)/2, b is an AP. To insert k arithmetic means between two numbers there are k + 2 terms in total: find d, then write the terms in between.
 """
 
 [[concepts.examples]]
 title = "Sum of terms"
 body = """
+Find the sum of the first 20 terms of 2, 5, 8, ...
+
+1. a = 2, d = 5 - 2 = 3, n = 20.
+2. We do not know the last term, so use Sₙ = (n/2)(2a + (n - 1)d).
+3. 2a = 4 and (n - 1)d = 19 × 3 = 57. So 2a + (n - 1)d = 61.
+4. S₂₀ = (20/2) × 61 = 10 × 61 = 610.
+5. Check with the other formula: the last term is 2 + 57 = 59, and (20/2)(2 + 59) = 10 × 61 = 610. ✓
+
+Answer: 610.
+"""
+regular = """
 Find the sum of the first 20 terms of 2, 5, 8, ...
 
 S₂₀ = (20/2)(2 × 2 + 19 × 3) = 10 × 61 = 610.
@@ -322,6 +400,17 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Inserting means"
 body = """
+Insert three arithmetic means between 2 and 18.
+
+1. 2 numbers plus 3 means = 5 terms: 2, _, _, _, 18.
+2. 18 is the 5th term, so 2 + 4d = 18.
+3. Take 2 from both sides: 4d = 16, so d = 4.
+4. Keep adding 4: 2, 6, 10, 14, 18.
+5. Check: the last term is 18, and the gaps are all 4. ✓
+
+Answer: 6, 10 and 14.
+"""
+regular = """
 Insert three arithmetic means between 2 and 18.
 
 1. There are 5 terms: 2, _, _, _, 18. So 2 + 4d = 18 and d = 4.
@@ -564,29 +653,65 @@ prerequisites = ["sss1_laws_of_indices", "sss2_arithmetic_sequences"]
 [[concepts.lessons]]
 title = "Multiply by the same amount each time"
 body = """
-In a geometric progression (GP), each term is found by multiplying the term
-before by the same number, the common ratio r.
+The words:
+- A geometric progression (GP) is a sequence where you multiply by the same number each time to get the next term.
+- That number is the common ratio, r. Find it by dividing any term by the one before it.
 
-    2, 6, 18, 54, ...     a = 2, r = 3
-    81, 27, 9, 3, ...     a = 81, r = 1/3
-    5, -10, 20, ...       a = 5, r = -2
+    2, 6, 18, 54, ...   a = 2, r = 3     (6 ÷ 2 = 3)
+    81, 27, 9, 3, ...   a = 81, r = 1/3  (27 ÷ 81 = 1/3)
+    5, -10, 20, ...     a = 5, r = -2    (the signs swap each time)
 
-To find r, divide any term by the one before it.
+To reach the 2nd term you multiply by r once. To reach the nth term you multiply by r (n - 1) times. So:
 
-The nth term of a GP is
+    Tₙ = arⁿ⁻¹
 
-    Tₙ = arⁿ⁻¹.
+Example: the 5th term of 2, 6, 18, ... is 2 × 3⁴ = 2 × 81 = 162.
+"""
+regular = """
+In a geometric progression (GP) each term is the term before multiplied by the same number, the common ratio r (any term ÷ the one before).
 
-Geometric mean. If a, m, b is a GP, then m/a = b/m, so m² = ab and
-m = √(ab). The geometric mean of 4 and 25 is √100 = 10.
+    2, 6, 18, 54, ...  a = 2, r = 3
+    81, 27, 9, 3, ...  a = 81, r = 1/3
 
-To find which term a number is, write it as a × (a power of r) and compare
-indices.
+The nth term is Tₙ = arⁿ⁻¹.
+"""
+
+[[concepts.lessons]]
+title = "Geometric mean and which term"
+body = """
+Geometric mean: if a, m, b is a GP, then m is the geometric mean of a and b.
+1. The ratio is the same both times: m ÷ a = b ÷ m.
+2. So m² = ab, and m = √(ab).
+
+Example: the geometric mean of 4 and 25 is √(4 × 25) = √100 = 10. Check: 4, 10, 25 has ratio 2.5 each time.
+
+Which term is a number?
+1. Divide the number by a.
+2. Write the answer as a power of r.
+3. That power is n - 1.
+
+Example: which term of 3, 6, 12, ... is 96? 96 ÷ 3 = 32 = 2⁵, so n - 1 = 5 and n = 6.
+"""
+regular = """
+If a, m, b is a GP then m/a = b/m, so m² = ab and the geometric mean is m = √(ab). The geometric mean of 4 and 25 is √100 = 10.
+
+To find which term a number is, write it as a × (a power of r) and compare indices.
 """
 
 [[concepts.examples]]
 title = "Finding a term"
 body = """
+Find the 6th term of 2, 6, 18, ...
+
+1. a = 2. r = 6 ÷ 2 = 3.
+2. Use Tₙ = arⁿ⁻¹ with n = 6: T₆ = 2 × 3⁵.
+3. 3⁵ = 3 × 3 × 3 × 3 × 3 = 243.
+4. T₆ = 2 × 243 = 486.
+5. Check by listing: 2, 6, 18, 54, 162, 486. The 6th term is 486. ✓
+
+Answer: 486.
+"""
+regular = """
 Find the 6th term of 2, 6, 18, ...
 
 T₆ = 2 × 3⁵ = 2 × 243 = 486.
@@ -596,6 +721,19 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "From two terms"
 body = """
+The 2nd term of a GP is 6 and the 5th term is 162. Find a and r.
+
+1. Use Tₙ = arⁿ⁻¹ for each term.
+2. 2nd term: ar = 6.
+3. 5th term: ar⁴ = 162.
+4. Divide the second equation by the first. The a's cancel: r³ = 162 ÷ 6 = 27.
+5. 3 × 3 × 3 = 27, so r = 3.
+6. Put r = 3 into ar = 6: 3a = 6, so a = 2.
+7. Check: the GP is 2, 6, 18, 54, 162. The 2nd term is 6 and the 5th is 162. ✓
+
+Answer: a = 2, r = 3.
+"""
+regular = """
 The 2nd term of a GP is 6 and the 5th term is 162. Find a and r.
 
 1. ar = 6 and ar⁴ = 162.
@@ -831,29 +969,63 @@ description = "Find the sum of a geometric progression and the sum to infinity w
 prerequisites = ["sss2_geometric_sequences"]
 
 [[concepts.lessons]]
-title = "Adding terms of a GP"
+title = "Adding the terms of a GP"
 body = """
+The sum of the first n terms of a GP is:
+
+    Sₙ = a(rⁿ - 1) ÷ (r - 1)   (easier when r is bigger than 1)
+    Sₙ = a(1 - rⁿ) ÷ (1 - r)   (easier when r is smaller than 1)
+
+The two formulas always give the same answer. Pick the one that keeps the numbers positive.
+
+Example: 3 + 6 + 12 + 24 (a = 3, r = 2, n = 4)
+1. rⁿ = 2⁴ = 16.
+2. S₄ = 3 × (16 - 1) ÷ (2 - 1) = 3 × 15 ÷ 1 = 45.
+3. Check by adding: 3 + 6 + 12 + 24 = 45. ✓
+"""
+regular = """
 The sum of the first n terms of a GP is
 
     Sₙ = a(rⁿ - 1)/(r - 1)   (convenient when r > 1),
     Sₙ = a(1 - rⁿ)/(1 - r)   (convenient when r < 1).
 
 Both give the same answer.
+"""
 
-Sum to infinity. When r is between -1 and 1, the terms get smaller and smaller
-and the sum gets closer and closer to a fixed number:
+[[concepts.lessons]]
+title = "Sum to infinity"
+body = """
+When r is between -1 and 1, each term is smaller than the one before. If you keep adding forever, the total gets closer and closer to one fixed number. That number is the sum to infinity, S∞.
+
+    S∞ = a ÷ (1 - r)   only when -1 < r < 1
+
+Example: 12 + 6 + 3 + 1.5 + ...
+1. a = 12, r = 6 ÷ 12 = 1/2. This is between -1 and 1, so S∞ exists.
+2. S∞ = 12 ÷ (1 - 1/2) = 12 ÷ 1/2 = 24.
+
+If r is 1 or more, or -1 or less, the terms do not shrink, so there is no sum to infinity.
+"""
+regular = """
+When -1 < r < 1 the terms shrink and the sum approaches a fixed number:
 
     S∞ = a/(1 - r),   only when -1 < r < 1.
 
-For example, 12 + 6 + 3 + 1.5 + ... has a = 12 and r = 1/2, so the sum to
-infinity is 12/(1 - 1/2) = 24.
-
-If r ≥ 1 or r ≤ -1, the sum to infinity does not exist.
+For 12 + 6 + 3 + 1.5 + ..., S∞ = 12/(1 - 1/2) = 24. If r ≥ 1 or r ≤ -1, the sum to infinity does not exist.
 """
 
 [[concepts.examples]]
 title = "Sum of terms"
 body = """
+Find the sum of the first 6 terms of 1, 2, 4, ...
+
+1. a = 1. r = 2 ÷ 1 = 2, which is bigger than 1, so use Sₙ = a(rⁿ - 1) ÷ (r - 1).
+2. rⁿ = 2⁶ = 64.
+3. S₆ = 1 × (64 - 1) ÷ (2 - 1) = 63 ÷ 1 = 63.
+4. Check by adding: 1 + 2 + 4 + 8 + 16 + 32 = 63. ✓
+
+Answer: 63.
+"""
+regular = """
 Find the sum of the first 6 terms of 1, 2, 4, ...
 
 S₆ = 1 × (2⁶ - 1)/(2 - 1) = 63.
@@ -863,6 +1035,18 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "A recurring decimal"
 body = """
+Write 0.333... as a fraction using a sum to infinity.
+
+1. Split the decimal into parts: 0.333... = 0.3 + 0.03 + 0.003 + ...
+2. This is a GP. a = 0.3. Each term is a tenth of the one before, so r = 0.1.
+3. r is between -1 and 1, so the sum to infinity exists.
+4. S∞ = a ÷ (1 - r) = 0.3 ÷ (1 - 0.1) = 0.3 ÷ 0.9.
+5. 0.3 ÷ 0.9 = 3 ÷ 9 = 1/3.
+6. Check: 1 ÷ 3 = 0.333... ✓
+
+Answer: 1/3.
+"""
+regular = """
 Write 0.333... as a fraction using a sum to infinity.
 
 1. 0.333... = 0.3 + 0.03 + 0.003 + ..., with a = 0.3 and r = 0.1.
@@ -1097,26 +1281,51 @@ prerequisites = ["sss2_arithmetic_series", "sss2_geometric_series"]
 [[concepts.lessons]]
 title = "Add or multiply?"
 body = """
-First decide which kind of progression fits the situation.
+Step 1: decide which kind of progression fits the story.
 
-- A fixed amount is added or taken away each time: arithmetic.
-  Examples: a salary that rises by ₦5000 every year; rows of seats with 2 more
-  seats in each row.
-- A fixed percentage or fraction is applied each time: geometric.
-  Examples: a population growing by 10% a year (multiply by 1.1); a ball
-  bouncing to 3/4 of its previous height (multiply by 3/4); a car losing 20% of
-  its value a year (multiply by 0.8).
+- A fixed amount is added or taken away each time: it is an AP.
+  A salary that rises by ₦5000 every year. Rows of seats with 2 more seats in each row.
+- The amount is multiplied by the same number each time: it is a GP. This happens with a fixed percentage or fraction.
+  A population that grows by 10% a year: multiply by 1.1.
+  A ball that bounces to 3/4 of its last height: multiply by 3/4.
+  A car that loses 20% of its value a year: multiply by 0.8.
+"""
+regular = """
+A fixed amount added or taken away each time gives an arithmetic progression (a salary rising by ₦5000 a year; rows with 2 more seats each). A fixed percentage or fraction applied each time gives a geometric one (10% growth: × 1.1; bouncing to 3/4 height: × 3/4; losing 20% a year: × 0.8).
+"""
 
-Then decide whether the question asks for one term (Tₙ) or a total (Sₙ).
-"In the 6th year" asks for a term. "Altogether in 6 years" asks for a sum.
+[[concepts.lessons]]
+title = "One term or a total?"
+body = """
+Step 2: decide what the question wants.
 
-Be careful with counting: after 3 years of growth, the value is the 4th term
-if the starting value is the 1st term.
+- "In the 6th year", "the 6th row": one term. Use Tₙ.
+- "Altogether", "in total", "in the first 6 years": a sum. Use Sₙ.
+
+Step 3: be careful with counting.
+If the starting value is the 1st term, then after 1 year it is the 2nd term, and after 3 years it is the 4th term.
+
+Example: ₦1000 grows by 10% a year. After 3 years it is the 4th term: 1000 × 1.1³ = ₦1331.
+"""
+regular = """
+"In the 6th year" asks for a term (Tₙ); "altogether in 6 years" asks for a sum (Sₙ). Count carefully: after 3 years of growth the value is the 4th term when the starting value is the 1st term.
 """
 
 [[concepts.examples]]
 title = "A rising salary"
 body = """
+A worker starts on ₦50000 a year and gets a ₦5000 rise every year. Find the salary in the 6th year and the total earned in the first 5 years.
+
+1. The same amount is added each year, so this is an AP: a = 50000, d = 5000.
+2. "In the 6th year" is one term: T₆ = 50000 + 5 × 5000 = 50000 + 25000 = ₦75000.
+3. "Total in the first 5 years" is a sum: S₅ = (5/2)(2 × 50000 + 4 × 5000).
+4. Inside the bracket: 100000 + 20000 = 120000.
+5. S₅ = (5/2) × 120000 = 5 × 60000 = ₦300000.
+6. Check by listing: 50000 + 55000 + 60000 + 65000 + 70000 = 300000. ✓
+
+Answer: ₦75000 in the 6th year; ₦300000 in the first 5 years.
+"""
+regular = """
 A worker starts on ₦50000 a year and gets a ₦5000 rise every year. Find the
 salary in the 6th year and the total earned in the first 5 years.
 
@@ -1129,6 +1338,17 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "A growing population"
 body = """
+A town of 2000 people grows by 10% each year. Find its population after 3 years.
+
+1. Growing by 10% means the new number is 110% of the old one. So multiply by 1.1 each year. This is a GP.
+2. After 3 years, multiply by 1.1 three times: 2000 × 1.1³.
+3. 1.1³ = 1.1 × 1.1 × 1.1 = 1.21 × 1.1 = 1.331.
+4. 2000 × 1.331 = 2662.
+5. Check year by year: 2000 -> 2200 -> 2420 -> 2662. ✓
+
+Answer: 2662 people.
+"""
+regular = """
 A town of 2000 people grows by 10% each year. Find its population after 3
 years.
 
