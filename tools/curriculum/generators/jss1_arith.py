@@ -930,6 +930,72 @@ def _bin(n: int) -> str:
     return format(n, "b")
 
 
+PLACE_COLUMNS = ["1s", "2s", "4s", "8s", "16s", "32s", "64s", "128s", "256s", "512s"]
+
+
+def _column_name(column: int) -> str:
+    return (
+        PLACE_COLUMNS[column] if column < len(PLACE_COLUMNS) else f"column {column + 1}"
+    )
+
+
+def _binary_layout(top: int, bottom: int, op: str, result: int) -> str:
+    """The sum set out in columns, as a figure (indented lines)."""
+
+    rows = [_bin(top), _bin(bottom), _bin(result)]
+    width = max(len(row) for row in rows) + 2
+    lines = [
+        rows[0].rjust(width),
+        op + rows[1].rjust(width - 1),
+        "-" * width,
+        rows[2].rjust(width),
+    ]
+    return "\n".join("    " + line for line in lines)
+
+
+def _binary_sub_steps(a: int, b: int) -> list[str]:
+    steps = []
+    borrow = 0
+
+    for column in range(len(_bin(a))):
+        da, db = (a >> column) & 1, (b >> column) & 1
+        name = _column_name(column)
+        top = da - borrow
+        lent = (
+            f"The top digit was {da}, but it lent 1 to the column on its right, "
+            f"so it is now {top}. "
+            if borrow
+            else ""
+        )
+
+        if borrow and da == 0:
+            steps.append(
+                f"{name} column: the top digit is 0, but this column lent 1 to "
+                "its right. To do that it borrowed from the column on its left "
+                "too: 0 + 2 = 2, and after lending 1 it has 1 left. "
+                f"1 - {db} = {1 - db}. Write {1 - db}."
+            )
+            borrow = 1
+        elif top < db:
+            steps.append(
+                f"{name} column: {lent}{top} - {db} cannot be done, so borrow 1 "
+                f"from the next column on the left. In this column it is worth 2: "
+                f"{top} + 2 = {top + 2}, and {top + 2} - {db} = {top + 2 - db}. "
+                f"Write {top + 2 - db}."
+            )
+            borrow = 1
+        else:
+            steps.append(
+                f"{name} column: {lent}{top} - {db} = {top - db}. Write {top - db}."
+            )
+            borrow = 0
+
+    if len(_bin(a - b)) < len(_bin(a)):
+        steps.append(f"Drop any 0s at the front of the answer: {_bin(a - b)}.")
+
+    return steps
+
+
 def _binary_add_steps(a: int, b: int) -> list[str]:
     steps = []
     carry = 0
@@ -941,8 +1007,7 @@ def _binary_add_steps(a: int, b: int) -> list[str]:
         s = da + db + carry
         parts = f"{da} + {db}" + (f" + {carry} (carried)" if carry else "")
         written, carry = s % 2, s // 2
-        place = ["1s", "2s", "4s", "8s", "16s", "32s", "64s", "128s", "256s", "512s"]
-        name = place[column] if column < len(place) else f"column {column + 1}"
+        name = _column_name(column)
         steps.append(
             f"{name} column: {parts} = {s} = {_bin(s)}₂, write {written}"
             + (", carry 1." if carry else ".")
@@ -964,7 +1029,18 @@ def base_two_add_subtract(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"Work out {_bin(a)} + {_bin(b)} in base two. Type the digits only.",
             _bin(a + b),
-            ["Add column by column from the right. In base two, 1 + 1 = 10₂."]
+            [
+                (
+                    "Set the numbers out in columns, lined up on the right:\n"
+                    + _binary_layout(a, b, "+", a + b)
+                ),
+                (
+                    "Add column by column from the right. Remember: in base "
+                    "two there is no digit 2. 1 + 1 = 2, which is written 10₂ "
+                    "(write 0, carry 1). 1 + 1 + 1 = 3, which is 11₂ (write 1, "
+                    "carry 1)."
+                ),
+            ]
             + _binary_add_steps(a, b),
             title="Adding in base two",
         )
@@ -983,12 +1059,21 @@ def base_two_add_subtract(rng: random.Random, level: float) -> Problem:
             "Type the digits only.",
             _bin(result),
             [
-                f"Add first: {_bin(a)} + {_bin(b)} = {_bin(a + b)}₂.",
                 (
-                    f"Then subtract, borrowing 2 from the next column when a 0 must "
-                    f"lose 1: {_bin(a + b)} - {_bin(c)} = {_bin(result)}₂."
+                    "Work from left to right: add first, then take away. Add "
+                    "the first two numbers in columns:\n"
+                    + _binary_layout(a, b, "+", a + b)
                 ),
-                f"Check in base ten: {a} + {b} - {c} = {result} = {_bin(result)}₂.",
+                (
+                    f"Now take away {_bin(c)} from {_bin(a + b)}, borrowing when "
+                    "a top digit is too small:\n"
+                    + _binary_layout(a + b, c, "-", result)
+                ),
+                (
+                    f"Check in base ten: {_bin(a)}₂ = {a}, {_bin(b)}₂ = {b} and "
+                    f"{_bin(c)}₂ = {c}. {a} + {b} - {c} = {result}, and "
+                    f"{_bin(result)}₂ = {result}. ✓"
+                ),
             ],
             title="Adding and subtracting in base two",
         )
@@ -998,20 +1083,46 @@ def base_two_add_subtract(rng: random.Random, level: float) -> Problem:
         _bin(a - b),
         [
             (
-                "Subtract column by column from the right: 1 - 0 = 1, 1 - 1 = 0, "
-                "0 - 0 = 0."
+                "Set the numbers out in columns, lined up on the right:\n"
+                + _binary_layout(a, b, "-", a - b)
             ),
             (
-                "For 0 - 1, borrow from the next column: the borrowed 1 is worth 2, "
-                "so 2 - 1 = 1."
+                "Take away column by column from the right. When the top digit "
+                "is too small, borrow 1 from the next column on the left. In "
+                "base two, a borrowed 1 is worth 2 (not 10)."
             ),
+            *_binary_sub_steps(a, b),
             (
-                f"Check by adding back: {_bin(a - b)} + {_bin(b)} = {_bin(a)}₂. In "
-                f"base ten, {a} - {b} = {a - b}."
+                f"Check in base ten: {_bin(a)}₂ = {a} and {_bin(b)}₂ = {b}. "
+                f"{a} - {b} = {a - b}, and {_bin(a - b)}₂ = {a - b}. ✓"
             ),
         ],
         title="Subtracting in base two",
     )
+
+
+def _multiply_rows(a: int, b: int) -> str:
+    parts = []
+
+    for position, bit in enumerate(reversed(_bin(b))):
+        name = _column_name(position)
+
+        if bit == "1":
+            row = _bin(a) + "0" * position
+            parts.append(f"the {name} digit is 1, so the row is {row}")
+        else:
+            parts.append(f"the {name} digit is 0, so there is no row")
+
+    text = "; ".join(parts)
+    return text[0].upper() + text[1:] + "."
+
+
+def _rows_layout(rows: list[str], result: int) -> str:
+    width = max(len(row) for row in [*rows, _bin(result)]) + 2
+    lines = [row.rjust(width) for row in rows[:-1]]
+    lines.append("+" + rows[-1].rjust(width - 1))
+    lines += ["-" * width, _bin(result).rjust(width)]
+    return "\n".join("    " + line for line in lines)
 
 
 def base_two_multiply(rng: random.Random, level: float) -> Problem:
@@ -1024,11 +1135,18 @@ def base_two_multiply(rng: random.Random, level: float) -> Problem:
             _bin(a * b),
             [
                 (
-                    f"{_bin(b)}₂ is {b}. Multiplying by it adds {shift} zero"
-                    f"{'s' if shift > 1 else ''} on the right, just as × 10 does in "
-                    "base ten."
+                    "In base ten, × 10 puts one 0 on the end, and × 100 puts "
+                    "two. Base two works the same way with 10₂, 100₂ and 1000₂."
                 ),
-                f"Check: {a} × {b} = {a * b} = {_bin(a * b)}₂.",
+                (
+                    f"{_bin(b)} has {shift} zero{'s' if shift > 1 else ''}, so "
+                    f"write {shift} zero{'s' if shift > 1 else ''} on the end of "
+                    f"{_bin(a)}: {_bin(a * b)}."
+                ),
+                (
+                    f"Check in base ten: {_bin(a)}₂ = {a} and {_bin(b)}₂ = {b}. "
+                    f"{a} × {b} = {a * b}, and {_bin(a * b)}₂ = {a * b}. ✓"
+                ),
             ],
             title="Multiplying by 10₂, 100₂ and 1000₂",
         )
@@ -1049,12 +1167,23 @@ def base_two_multiply(rng: random.Random, level: float) -> Problem:
         _bin(a * b),
         [
             (
-                f"Multiply {_bin(a)} by each digit of {_bin(b)}, from the right, "
-                "shifting one place left each time. A 0 digit gives a row of zeros."
+                "Use long multiplication. Take the digits of "
+                f"{_bin(b)} one at a time, from the right."
             ),
-            "The rows to add are " + ", ".join(rows) + ".",
-            f"Add the rows in base two: {_bin(a * b)}.",
-            f"Check in base ten: {a} × {b} = {a * b} = {_bin(a * b)}₂.",
+            (
+                f"A digit 1 copies {_bin(a)}. A digit 0 gives nothing. Each new "
+                "row moves one more place to the left, so add a 0 on the end "
+                "for each place it moves."
+            ),
+            _multiply_rows(a, b),
+            (
+                "Add the rows in base two, carrying as usual:\n"
+                + _rows_layout(rows, a * b)
+            ),
+            (
+                f"Check in base ten: {_bin(a)}₂ = {a} and {_bin(b)}₂ = {b}. "
+                f"{a} × {b} = {a * b}, and {_bin(a * b)}₂ = {a * b}. ✓"
+            ),
         ],
         title="Multiplying in base two",
     )
