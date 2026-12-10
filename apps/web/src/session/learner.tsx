@@ -15,6 +15,14 @@ import { useSession } from "./session";
 
 export const INDEPENDENT = "tinsel_independent";
 
+/** Teachers and school admins of a school (not Tinsel Independent). */
+export function isSchoolStaff(
+  role: Membership["role"] | null,
+  institutionId: string,
+): boolean {
+  return institutionId !== INDEPENDENT && (role === "teacher" || role === "school_admin");
+}
+
 interface LoadError {
   message: string;
   status: number | null;

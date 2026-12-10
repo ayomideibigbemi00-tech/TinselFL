@@ -364,3 +364,147 @@ class StudentResponse(APIModel):
     status: Literal["pending", "active"]
     class_level: ClassLevelOrNone
     requested_class_level: ClassLevelOrNone
+
+
+# Teacher, school admin and Tinsel admin portals. Mastery appears only as
+# bands; learners appear by name and membership ID, never account ID.
+
+Band = Literal["not_started", "needs_work", "developing", "mastered"]
+
+
+class BandCounts(APIModel):
+    mastered: int
+    developing: int
+    needs_work: int
+    not_started: int
+
+
+class ClassSummaryResponse(APIModel):
+    """One class on the teacher's home screen."""
+
+    class_level: ClassLevel
+    students: int
+    awaiting_confirmation: int
+    needs_attention: int
+    active_this_week: int
+    band_totals: BandCounts
+
+
+class ClassConceptResponse(APIModel):
+    concept_id: str
+    name: str
+    topic_id: str
+    topic_name: str
+    class_level: ClassLevelOrNone
+    prerequisites: list[str]
+
+
+class ClassStudentResponse(APIModel):
+    membership_id: str
+    display_name: str
+    class_level: ClassLevel
+    awaiting_confirmation: bool
+    needs_attention: bool
+    # Concept IDs in "needs work" after several answers (any class).
+    struggling_with: list[str]
+    band_counts: BandCounts
+    bands: dict[str, Band]
+    last_answer_at: int | None
+    answers: int
+
+
+class ConceptGapResponse(APIModel):
+    concept_id: str
+    name: str
+    students: list[str]
+
+
+class ClassReportResponse(APIModel):
+    class_level: ClassLevel
+    concepts: list[ClassConceptResponse]
+    students: list[ClassStudentResponse]
+    band_totals: BandCounts
+    weak_concepts: list[ConceptGapResponse]
+    missing_prerequisites: list[ConceptGapResponse]
+    active_this_week: int
+
+
+class StudentConceptResponse(APIModel):
+    concept_id: str
+    name: str
+    topic_name: str
+    class_level: ClassLevelOrNone
+    band: Band
+
+
+class RecentAnswerResponse(APIModel):
+    concept_id: str
+    concept_name: str
+    correct: bool
+    timestamp: int
+
+
+class NextStepResponse(APIModel):
+    concept_id: str
+    concept_name: str
+    reason: str
+
+
+class StudentDetailResponse(APIModel):
+    membership_id: str
+    display_name: str
+    class_level: ClassLevel
+    awaiting_confirmation: bool
+    band_counts: BandCounts
+    concepts: list[StudentConceptResponse]
+    earlier_concepts: list[StudentConceptResponse]
+    struggling_with: list[str]
+    next_step: NextStepResponse | None
+    recent_answers: list[RecentAnswerResponse]
+    last_answer_at: int | None
+
+
+class TeachingScopeResponse(APIModel):
+    """What the caller may see in the current school."""
+
+    role: Literal["teacher", "school_admin"]
+    classes: list[ClassLevel]
+
+
+class StaffResponse(APIModel):
+    membership_id: str
+    display_name: str
+    email: str
+    role: Literal["teacher", "school_admin"]
+    classes: list[ClassLevel]
+
+
+class TeacherClasses(APIModel):
+    class_levels: list[ClassLevel] = Field(max_length=6)
+
+
+class SchoolOverviewResponse(APIModel):
+    institution_id: str
+    name: str
+    students: int
+    teachers: int
+    school_admins: int
+    pending_requests: int
+    class_changes: int
+    students_by_class: dict[str, int]
+    unassigned_students: int
+
+
+class InstitutionSummaryResponse(APIModel):
+    institution_id: str
+    name: str
+    kind: Literal["school", "independent"]
+    status: Literal["pending", "active", "suspended"]
+    students: int
+    teachers: int
+    school_admins: int
+    pending_requests: int
+
+
+class InstitutionStatusChange(APIModel):
+    status: Literal["active", "suspended"]

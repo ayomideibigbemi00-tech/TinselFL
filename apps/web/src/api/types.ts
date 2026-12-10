@@ -137,3 +137,126 @@ export interface AnswerResult {
   submitted_answer: string;
   is_correct: boolean;
 }
+
+// Teacher, school admin and Tinsel admin portals (apps/api schemas).
+
+export type BandCounts = Record<Band, number>;
+
+export interface TeachingScope {
+  role: "teacher" | "school_admin";
+  classes: ClassLevel[];
+}
+
+export interface ClassSummary {
+  class_level: ClassLevel;
+  students: number;
+  awaiting_confirmation: number;
+  needs_attention: number;
+  active_this_week: number;
+  band_totals: BandCounts;
+}
+
+export interface ClassConcept {
+  concept_id: string;
+  name: string;
+  topic_id: string;
+  topic_name: string;
+  class_level: ClassLevel | "";
+  prerequisites: string[];
+}
+
+export interface ClassStudent {
+  membership_id: string;
+  display_name: string;
+  class_level: ClassLevel;
+  awaiting_confirmation: boolean;
+  needs_attention: boolean;
+  struggling_with: string[];
+  band_counts: BandCounts;
+  bands: Record<string, Band>;
+  last_answer_at: number | null;
+  answers: number;
+}
+
+export interface ConceptGap {
+  concept_id: string;
+  name: string;
+  students: string[];
+}
+
+export interface ClassReport {
+  class_level: ClassLevel;
+  concepts: ClassConcept[];
+  students: ClassStudent[];
+  band_totals: BandCounts;
+  weak_concepts: ConceptGap[];
+  missing_prerequisites: ConceptGap[];
+  active_this_week: number;
+}
+
+export interface StudentConcept {
+  concept_id: string;
+  name: string;
+  topic_name: string;
+  class_level: ClassLevel | "";
+  band: Band;
+}
+
+export interface StudentDetail {
+  membership_id: string;
+  display_name: string;
+  class_level: ClassLevel;
+  awaiting_confirmation: boolean;
+  band_counts: BandCounts;
+  concepts: StudentConcept[];
+  earlier_concepts: StudentConcept[];
+  struggling_with: string[];
+  next_step: { concept_id: string; concept_name: string; reason: string } | null;
+  recent_answers: {
+    concept_id: string;
+    concept_name: string;
+    correct: boolean;
+    timestamp: number;
+  }[];
+  last_answer_at: number | null;
+}
+
+export interface SchoolOverview {
+  institution_id: string;
+  name: string;
+  students: number;
+  teachers: number;
+  school_admins: number;
+  pending_requests: number;
+  class_changes: number;
+  students_by_class: Record<ClassLevel, number>;
+  unassigned_students: number;
+}
+
+export interface StaffMember {
+  membership_id: string;
+  display_name: string;
+  email: string;
+  role: "teacher" | "school_admin";
+  classes: ClassLevel[];
+}
+
+export interface InviteCode {
+  code: string;
+  institution_id: string;
+  role: "student" | "teacher";
+  expires_at: number;
+  max_uses: number | null;
+  uses: number;
+}
+
+export interface InstitutionSummary {
+  institution_id: string;
+  name: string;
+  kind: "school" | "independent";
+  status: "pending" | "active" | "suspended";
+  students: number;
+  teachers: number;
+  school_admins: number;
+  pending_requests: number;
+}
