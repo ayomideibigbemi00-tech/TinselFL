@@ -1232,6 +1232,16 @@ def _binary_steps(n: int) -> list[str]:
     return steps
 
 
+def _binary_sum(n: int) -> str:
+    digits = bin(n)[2:]
+    parts = [
+        str(2 ** (len(digits) - 1 - i))
+        for i, digit in enumerate(digits)
+        if digit == "1"
+    ]
+    return " + ".join(parts) + f" = {n}"
+
+
 def base_ten_to_base_two(rng: random.Random) -> Extra:
     x = Extra()
     ed = spread(8, 0.2, 0.85)
@@ -1243,10 +1253,24 @@ def base_ten_to_base_two(rng: random.Random) -> Extra:
             worked(
                 f"Write {n} (base ten) in base two.",
                 [
-                    "Divide by 2 repeatedly and write down each remainder: "
-                    + "; ".join(_binary_steps(n))
-                    + ".",
-                    "Read the remainders from the last to the first.",
+                    (
+                        "Divide by 2. Write down the answer and the remainder. "
+                        "The remainder is always 0 (even) or 1 (odd)."
+                    ),
+                    (
+                        "Keep dividing the answer by 2 until the answer is 0: "
+                        + "; ".join(_binary_steps(n))
+                        + "."
+                    ),
+                    (
+                        "Read the remainders from the bottom up, starting with "
+                        f"the last one: {bin(n)[2:]}."
+                    ),
+                    (
+                        "Check by adding the place values under each 1: "
+                        + _binary_sum(n)
+                        + "."
+                    ),
                 ],
                 f"{n} = {bin(n)[2:]} (base two).",
             ),
@@ -1281,11 +1305,26 @@ def base_two_to_base_ten(rng: random.Random) -> Extra:
             worked(
                 f"Change {digits} (base two) to base ten.",
                 [
-                    "Write each digit times its place value (1, 2, 4, 8, ... from "
-                    "the right): " + " + ".join(terms) + ".",
-                    "Add the values.",
+                    (
+                        "Write the place values over the digits. Start with 1 on "
+                        "the right and double each time as you go left: "
+                        + ", ".join(
+                            str(2 ** (len(digits) - 1 - i)) for i in range(len(digits))
+                        )
+                        + "."
+                    ),
+                    (
+                        "Multiply each digit by its place value: "
+                        + " + ".join(terms)
+                        + "."
+                    ),
+                    (
+                        "A 0 adds nothing, so only the places with a 1 count: "
+                        + _binary_sum(n)
+                        + "."
+                    ),
                 ],
-                f"{n}.",
+                f"{digits} (base two) = {n} (base ten).",
             ),
             ed[index],
         )
@@ -1301,6 +1340,48 @@ def base_two_to_base_ten(rng: random.Random) -> Extra:
         )
 
     return x
+
+
+def _order_negatives(ordered: list[int]) -> str:
+    negatives = [n for n in ordered if n < 0]
+
+    if not negatives:
+        return "There are no negative numbers here."
+
+    if len(negatives) == 1:
+        return f"The only negative number is {negatives[0]}. It is the smallest."
+
+    return (
+        "The negative numbers are smallest. The further a negative number is "
+        "from 0, the smaller it is (owing ₦20 is worse than owing ₦5). So the "
+        "negatives in order are " + ", ".join(map(str, negatives)) + "."
+    )
+
+
+def _order_rest(ordered: list[int]) -> str:
+    rest = [n for n in ordered if n >= 0]
+
+    if not rest:
+        return "There are no other numbers."
+
+    return "Then come the numbers that are 0 or bigger, smallest first: " + (
+        ", ".join(map(str, rest)) + "."
+    )
+
+
+def _steps_between(a: int, b: int, shown_low: str) -> list[str]:
+    low, high = min(a, b), max(a, b)
+    steps = [f"Count from the smaller number, {low}, up to the larger, {high}."]
+
+    if low < 0 < high:
+        steps.append(
+            f"From {low} up to 0 is {-low} steps. From 0 up to {high} is {high} "
+            f"steps. Together: {-low} + {high} = {high - low}."
+        )
+    else:
+        steps.append(f"{high} - {shown_low} = {high - low}.")
+
+    return steps
 
 
 def number_line(rng: random.Random) -> Extra:
@@ -1319,11 +1400,12 @@ def number_line(rng: random.Random) -> Extra:
                     + ", ".join(map(str, values))
                     + ".",
                     [
-                        "On a number line, numbers to the left are smaller.",
                         (
-                            "Negative numbers are left of 0; the further from 0, the "
-                            "smaller they are."
+                            "Picture a number line. Numbers get bigger as you go "
+                            "right and smaller as you go left."
                         ),
+                        _order_negatives(ordered),
+                        _order_rest(ordered),
                     ],
                     ", ".join(map(str, ordered)) + ".",
                 ),
@@ -1341,13 +1423,7 @@ def number_line(rng: random.Random) -> Extra:
                 "Steps on a number line",
                 worked(
                     f"How many steps are there from {a} to {b} on a number line?",
-                    [
-                        (
-                            f"Count from the smaller number, {min(a, b)}, up to the "
-                            f"larger, {max(a, b)}."
-                        ),
-                        f"{max(a, b)} - {shown_low} = {abs(a - b)}.",
-                    ],
+                    _steps_between(a, b, shown_low),
                     f"{abs(a - b)} steps.",
                 ),
                 ed[index],
@@ -1388,6 +1464,18 @@ def number_line(rng: random.Random) -> Extra:
     return x
 
 
+def _land(a: int, b: int) -> str:
+    end = a + b
+
+    if a != 0 and end != 0 and (a < 0 < end or end < 0 < a):
+        return (
+            f"From {a} it takes {abs(a)} steps to reach 0. The other "
+            f"{abs(b) - abs(a)} steps take you to {end}."
+        )
+
+    return f"You land on {end}."
+
+
 def add_subtract_integers(rng: random.Random) -> Extra:
     x = Extra()
     ed = spread(8, 0.2, 0.85)
@@ -1409,8 +1497,12 @@ def add_subtract_integers(rng: random.Random) -> Extra:
                     f"Work out {a} + {show(b)}.",
                     [
                         f"Start at {a} on the number line.",
-                        f"Adding {show(b)} moves {abs(b)} steps to the "
-                        + ("right." if b > 0 else "left."),
+                        (
+                            "Adding a positive number moves you right. Adding a "
+                            "negative number moves you left. So move "
+                            f"{abs(b)} steps to the {'right' if b > 0 else 'left'}."
+                        ),
+                        _land(a, b),
                     ],
                     f"{a + b}.",
                 ),
@@ -1422,8 +1514,22 @@ def add_subtract_integers(rng: random.Random) -> Extra:
                 worked(
                     f"Work out {a} - {show(b)}.",
                     [
-                        "Subtracting a number is the same as adding its opposite.",
-                        f"{a} - {show(b)} = {a} + {show(-b)}.",
+                        (
+                            "Subtracting a negative number is the same as adding "
+                            "the positive number. The two minus signs make a plus."
+                        ),
+                        f"So {a} - {show(b)} = {a} + {-b}.",
+                        f"Start at {a}. Adding {-b} moves you {-b} steps to the right.",
+                        _land(a, -b),
+                    ]
+                    if b < 0
+                    else [
+                        (
+                            "Taking away a positive number moves you to the left "
+                            "on the number line."
+                        ),
+                        f"Start at {a} and move {b} steps to the left.",
+                        _land(a, -b),
                     ],
                     f"{a - b}.",
                 ),

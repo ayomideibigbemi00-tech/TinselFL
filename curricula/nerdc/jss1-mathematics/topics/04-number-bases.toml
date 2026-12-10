@@ -14,23 +14,40 @@ description = "Write a base ten whole number in binary (base two)."
 prerequisites = ["jss1_large_numbers"]
 
 [[concepts.lessons]]
-title = "Counting with only 0 and 1"
+title = "What a number base is"
 body = """
-Our everyday numbers are in base ten: ten digits (0 to 9), and each place is
-worth ten times the place on its right.
+The numbers we use every day are in base ten. We have ten digits, 0 to 9. When we pass 9, we start a new place: 10.
 
-Base two, also called binary, uses only the digits 0 and 1. Each place is worth
-two times the place on its right:
+In base ten, each place is worth ten times the place on its right:
+    ... thousands   hundreds   tens   ones
+    ... 1000        100        10     1
 
+Base two, also called binary, has only two digits: 0 and 1. When we pass 1, we must start a new place. Each place is worth two times the place on its right:
     ... 32   16   8   4   2   1
 
-Computers store every number this way, because a switch is either off (0) or
-on (1).
+Computers and phones store every number in base two. Inside them are tiny switches that are either off (0) or on (1).
 
-To change a base ten number to base two, divide by 2 again and again, writing
-down each remainder. Stop when the answer is 0. Then read the remainders from
-the bottom up. A small 2 after the number shows its base: 1101 in base two is
-written 1101₂, or 1101 (base 2).
+We show the base with a small 2 after the number, like 1101₂, or we write "1101 (base two)".
+"""
+
+[[concepts.lessons]]
+title = "Changing base ten to base two"
+body = """
+Method: divide by 2 again and again.
+
+1. Divide the number by 2. Write the answer and the remainder. The remainder will be 0 or 1.
+2. Divide the answer by 2 again. Write the new answer and remainder.
+3. Keep going until the answer is 0.
+4. Read the remainders from the bottom up. That is the base two number.
+
+Example: change 6 to base two.
+    6 ÷ 2 = 3 remainder 0
+    3 ÷ 2 = 1 remainder 1
+    1 ÷ 2 = 0 remainder 1
+Reading the remainders from the bottom up: 1, 1, 0.
+So 6 = 110 (base two).
+
+Check: in 110, the place values are 4, 2, 1. There is a 1 under 4 and a 1 under 2. 4 + 2 = 6. ✓
 """
 
 [[concepts.examples]]
@@ -38,15 +55,17 @@ title = "Repeated division by 2"
 body = """
 Change 25 (base ten) to base two.
 
+1. Divide by 2 and write each remainder:
     25 ÷ 2 = 12 remainder 1
     12 ÷ 2 =  6 remainder 0
      6 ÷ 2 =  3 remainder 0
      3 ÷ 2 =  1 remainder 1
      1 ÷ 2 =  0 remainder 1
+2. The answer is now 0, so stop.
+3. Read the remainders from the bottom up: 1, 1, 0, 0, 1.
+4. Check by adding the place values under each 1: in 11001 the places are 16, 8, 4, 2, 1. 16 + 8 + 1 = 25. ✓
 
-Read the remainders from the bottom up: 1 1 0 0 1.
-
-Answer: 25 = 11001 (base 2).
+Answer: 25 = 11001 (base two).
 """
 difficulty = 0.1
 
@@ -55,12 +74,14 @@ title = "Using place values"
 body = """
 Change 13 (base ten) to base two using place values.
 
-1. The binary place values are 8, 4, 2, 1. The largest that fits in 13 is 8.
-2. 13 - 8 = 5, so an 8 is used. 4 fits in 5: 5 - 4 = 1.
-3. 2 does not fit in 1, so no 2. 1 fits in 1.
-4. Used: 8 yes, 4 yes, 2 no, 1 yes.
+1. Write the base two place values: 8, 4, 2, 1. (The next one, 16, is bigger than 13, so we do not need it.)
+2. Does 8 fit into 13? Yes. Put a 1 under 8. What is left: 13 - 8 = 5.
+3. Does 4 fit into 5? Yes. Put a 1 under 4. What is left: 5 - 4 = 1.
+4. Does 2 fit into 1? No. Put a 0 under 2.
+5. Does 1 fit into 1? Yes. Put a 1 under 1. Nothing is left.
+6. Read the digits: 1, 1, 0, 1.
 
-Answer: 13 = 1101 (base 2).
+Answer: 13 = 1101 (base two).
 """
 difficulty = 0.15
 
@@ -69,8 +90,10 @@ title = "9 in base two"
 body = """
 Write 9 (base ten) in base two.
 
-1. Divide by 2 repeatedly and write down each remainder: 9 ÷ 2 = 4 remainder 1; 4 ÷ 2 = 2 remainder 0; 2 ÷ 2 = 1 remainder 0; 1 ÷ 2 = 0 remainder 1.
-2. Read the remainders from the last to the first.
+1. Divide by 2. Write down the answer and the remainder. The remainder is always 0 (even) or 1 (odd).
+2. Keep dividing the answer by 2 until the answer is 0: 9 ÷ 2 = 4 remainder 1; 4 ÷ 2 = 2 remainder 0; 2 ÷ 2 = 1 remainder 0; 1 ÷ 2 = 0 remainder 1.
+3. Read the remainders from the bottom up, starting with the last one: 1001.
+4. Check by adding the place values under each 1: 8 + 1 = 9.
 
 Answer: 9 = 1001 (base two).
 """
@@ -82,8 +105,10 @@ title = "43 in base two"
 body = """
 Write 43 (base ten) in base two.
 
-1. Divide by 2 repeatedly and write down each remainder: 43 ÷ 2 = 21 remainder 1; 21 ÷ 2 = 10 remainder 1; 10 ÷ 2 = 5 remainder 0; 5 ÷ 2 = 2 remainder 1; 2 ÷ 2 = 1 remainder 0; 1 ÷ 2 = 0 remainder 1.
-2. Read the remainders from the last to the first.
+1. Divide by 2. Write down the answer and the remainder. The remainder is always 0 (even) or 1 (odd).
+2. Keep dividing the answer by 2 until the answer is 0: 43 ÷ 2 = 21 remainder 1; 21 ÷ 2 = 10 remainder 1; 10 ÷ 2 = 5 remainder 0; 5 ÷ 2 = 2 remainder 1; 2 ÷ 2 = 1 remainder 0; 1 ÷ 2 = 0 remainder 1.
+3. Read the remainders from the bottom up, starting with the last one: 101011.
+4. Check by adding the place values under each 1: 32 + 8 + 2 + 1 = 43.
 
 Answer: 43 = 101011 (base two).
 """
@@ -95,8 +120,10 @@ title = "44 in base two"
 body = """
 Write 44 (base ten) in base two.
 
-1. Divide by 2 repeatedly and write down each remainder: 44 ÷ 2 = 22 remainder 0; 22 ÷ 2 = 11 remainder 0; 11 ÷ 2 = 5 remainder 1; 5 ÷ 2 = 2 remainder 1; 2 ÷ 2 = 1 remainder 0; 1 ÷ 2 = 0 remainder 1.
-2. Read the remainders from the last to the first.
+1. Divide by 2. Write down the answer and the remainder. The remainder is always 0 (even) or 1 (odd).
+2. Keep dividing the answer by 2 until the answer is 0: 44 ÷ 2 = 22 remainder 0; 22 ÷ 2 = 11 remainder 0; 11 ÷ 2 = 5 remainder 1; 5 ÷ 2 = 2 remainder 1; 2 ÷ 2 = 1 remainder 0; 1 ÷ 2 = 0 remainder 1.
+3. Read the remainders from the bottom up, starting with the last one: 101100.
+4. Check by adding the place values under each 1: 32 + 8 + 4 = 44.
 
 Answer: 44 = 101100 (base two).
 """
@@ -108,8 +135,10 @@ title = "63 in base two"
 body = """
 Write 63 (base ten) in base two.
 
-1. Divide by 2 repeatedly and write down each remainder: 63 ÷ 2 = 31 remainder 1; 31 ÷ 2 = 15 remainder 1; 15 ÷ 2 = 7 remainder 1; 7 ÷ 2 = 3 remainder 1; 3 ÷ 2 = 1 remainder 1; 1 ÷ 2 = 0 remainder 1.
-2. Read the remainders from the last to the first.
+1. Divide by 2. Write down the answer and the remainder. The remainder is always 0 (even) or 1 (odd).
+2. Keep dividing the answer by 2 until the answer is 0: 63 ÷ 2 = 31 remainder 1; 31 ÷ 2 = 15 remainder 1; 15 ÷ 2 = 7 remainder 1; 7 ÷ 2 = 3 remainder 1; 3 ÷ 2 = 1 remainder 1; 1 ÷ 2 = 0 remainder 1.
+3. Read the remainders from the bottom up, starting with the last one: 111111.
+4. Check by adding the place values under each 1: 32 + 16 + 8 + 4 + 2 + 1 = 63.
 
 Answer: 63 = 111111 (base two).
 """
@@ -121,8 +150,10 @@ title = "71 in base two"
 body = """
 Write 71 (base ten) in base two.
 
-1. Divide by 2 repeatedly and write down each remainder: 71 ÷ 2 = 35 remainder 1; 35 ÷ 2 = 17 remainder 1; 17 ÷ 2 = 8 remainder 1; 8 ÷ 2 = 4 remainder 0; 4 ÷ 2 = 2 remainder 0; 2 ÷ 2 = 1 remainder 0; 1 ÷ 2 = 0 remainder 1.
-2. Read the remainders from the last to the first.
+1. Divide by 2. Write down the answer and the remainder. The remainder is always 0 (even) or 1 (odd).
+2. Keep dividing the answer by 2 until the answer is 0: 71 ÷ 2 = 35 remainder 1; 35 ÷ 2 = 17 remainder 1; 17 ÷ 2 = 8 remainder 1; 8 ÷ 2 = 4 remainder 0; 4 ÷ 2 = 2 remainder 0; 2 ÷ 2 = 1 remainder 0; 1 ÷ 2 = 0 remainder 1.
+3. Read the remainders from the bottom up, starting with the last one: 1000111.
+4. Check by adding the place values under each 1: 64 + 4 + 2 + 1 = 71.
 
 Answer: 71 = 1000111 (base two).
 """
@@ -134,8 +165,10 @@ title = "78 in base two"
 body = """
 Write 78 (base ten) in base two.
 
-1. Divide by 2 repeatedly and write down each remainder: 78 ÷ 2 = 39 remainder 0; 39 ÷ 2 = 19 remainder 1; 19 ÷ 2 = 9 remainder 1; 9 ÷ 2 = 4 remainder 1; 4 ÷ 2 = 2 remainder 0; 2 ÷ 2 = 1 remainder 0; 1 ÷ 2 = 0 remainder 1.
-2. Read the remainders from the last to the first.
+1. Divide by 2. Write down the answer and the remainder. The remainder is always 0 (even) or 1 (odd).
+2. Keep dividing the answer by 2 until the answer is 0: 78 ÷ 2 = 39 remainder 0; 39 ÷ 2 = 19 remainder 1; 19 ÷ 2 = 9 remainder 1; 9 ÷ 2 = 4 remainder 1; 4 ÷ 2 = 2 remainder 0; 2 ÷ 2 = 1 remainder 0; 1 ÷ 2 = 0 remainder 1.
+3. Read the remainders from the bottom up, starting with the last one: 1001110.
+4. Check by adding the place values under each 1: 64 + 8 + 4 + 2 = 78.
 
 Answer: 78 = 1001110 (base two).
 """
@@ -147,8 +180,10 @@ title = "102 in base two"
 body = """
 Write 102 (base ten) in base two.
 
-1. Divide by 2 repeatedly and write down each remainder: 102 ÷ 2 = 51 remainder 0; 51 ÷ 2 = 25 remainder 1; 25 ÷ 2 = 12 remainder 1; 12 ÷ 2 = 6 remainder 0; 6 ÷ 2 = 3 remainder 0; 3 ÷ 2 = 1 remainder 1; 1 ÷ 2 = 0 remainder 1.
-2. Read the remainders from the last to the first.
+1. Divide by 2. Write down the answer and the remainder. The remainder is always 0 (even) or 1 (odd).
+2. Keep dividing the answer by 2 until the answer is 0: 102 ÷ 2 = 51 remainder 0; 51 ÷ 2 = 25 remainder 1; 25 ÷ 2 = 12 remainder 1; 12 ÷ 2 = 6 remainder 0; 6 ÷ 2 = 3 remainder 0; 3 ÷ 2 = 1 remainder 1; 1 ÷ 2 = 0 remainder 1.
+3. Read the remainders from the bottom up, starting with the last one: 1100110.
+4. Check by adding the place values under each 1: 64 + 32 + 4 + 2 = 102.
 
 Answer: 102 = 1100110 (base two).
 """
@@ -160,8 +195,10 @@ title = "105 in base two"
 body = """
 Write 105 (base ten) in base two.
 
-1. Divide by 2 repeatedly and write down each remainder: 105 ÷ 2 = 52 remainder 1; 52 ÷ 2 = 26 remainder 0; 26 ÷ 2 = 13 remainder 0; 13 ÷ 2 = 6 remainder 1; 6 ÷ 2 = 3 remainder 0; 3 ÷ 2 = 1 remainder 1; 1 ÷ 2 = 0 remainder 1.
-2. Read the remainders from the last to the first.
+1. Divide by 2. Write down the answer and the remainder. The remainder is always 0 (even) or 1 (odd).
+2. Keep dividing the answer by 2 until the answer is 0: 105 ÷ 2 = 52 remainder 1; 52 ÷ 2 = 26 remainder 0; 26 ÷ 2 = 13 remainder 0; 13 ÷ 2 = 6 remainder 1; 6 ÷ 2 = 3 remainder 0; 3 ÷ 2 = 1 remainder 1; 1 ÷ 2 = 0 remainder 1.
+3. Read the remainders from the bottom up, starting with the last one: 1101001.
+4. Check by adding the place values under each 1: 64 + 32 + 8 + 1 = 105.
 
 Answer: 105 = 1101001 (base two).
 """
@@ -286,41 +323,49 @@ description = "Find the base ten value of a binary number."
 prerequisites = ["jss1_base_ten_to_base_two"]
 
 [[concepts.lessons]]
-title = "Add up the place values"
+title = "Changing base two to base ten"
 body = """
-To change a base two number to base ten, write the place value above each digit,
-starting with 1 on the right and doubling each time to the left. Then add the
-place values that sit above a 1. Places that hold a 0 add nothing.
+To change a base two number to base ten, use the place values.
 
-You can also use powers of 2. The places from the right are 2^0 = 1, 2^1 = 2,
-2^2 = 4, 2^3 = 8, and so on. So
+1. Write the place values above the digits. Start with 1 on the right. Double it each time as you move left: 1, 2, 4, 8, 16, 32, 64, 128, ...
+2. Every digit 1 means "use this place value". Every digit 0 means "do not use it".
+3. Add up the place values that have a 1 under them.
 
-    1011 (base 2) = 1 × 2^3 + 0 × 2^2 + 1 × 2^1 + 1 × 2^0 = 8 + 0 + 2 + 1 = 11.
+Example: 1011 (base two).
+    Place values:  8   4   2   1
+    Digits:        1   0   1   1
+Add the places with a 1: 8 + 2 + 1 = 11.
+So 1011 (base two) = 11 (base ten).
+
+You may also see the place values written as powers of 2: 2⁰ = 1, 2¹ = 2, 2² = 4, 2³ = 8. It is the same thing.
 """
 
 [[concepts.examples]]
 title = "A five-digit binary number"
 body = """
-Change 10110 (base 2) to base ten.
+Change 10110 (base two) to base ten.
 
-1. Place values from the right: 1, 2, 4, 8, 16.
-2. Line them up with the digits: 16 -> 1, 8 -> 0, 4 -> 1, 2 -> 1, 1 -> 0.
-3. Add the places that hold a 1: 16 + 4 + 2 = 22.
+1. Write the place values from the right, doubling each time: 1, 2, 4, 8, 16.
+2. Line them up with the digits, from the left:
+    16 → 1, 8 → 0, 4 → 1, 2 → 1, 1 → 0.
+3. Use only the places that have a 1: 16, 4 and 2.
+4. Add them: 16 + 4 + 2 = 22.
 
-Answer: 10110 (base 2) = 22.
+Answer: 10110 (base two) = 22 (base ten).
 """
 difficulty = 0.1
 
 [[concepts.examples]]
 title = "Checking a conversion"
 body = """
-Amaka says 25 = 11001 (base 2). Check her answer.
+Amaka says 25 = 11001 (base two). Check her answer.
 
-1. 11001 (base 2) = 16 + 8 + 0 + 0 + 1.
-2. 16 + 8 + 1 = 25.
+1. Change 11001 (base two) back to base ten.
+2. The place values from the right are 1, 2, 4, 8, 16.
+3. The digits, from the left, are 1, 1, 0, 0, 1. So the 16, the 8 and the 1 have a 1 under them.
+4. Add them: 16 + 8 + 1 = 25.
 
-Answer: she is right. Changing back to base ten is a good way to check any
-conversion.
+Answer: she is right. Changing back is a good way to check any conversion.
 """
 difficulty = 0.15
 
@@ -329,10 +374,11 @@ title = "111 (base two) in base ten"
 body = """
 Change 111 (base two) to base ten.
 
-1. Write each digit times its place value (1, 2, 4, 8, ... from the right): 1 × 4 + 1 × 2 + 1 × 1.
-2. Add the values.
+1. Write the place values over the digits. Start with 1 on the right and double each time as you go left: 4, 2, 1.
+2. Multiply each digit by its place value: 1 × 4 + 1 × 2 + 1 × 1.
+3. A 0 adds nothing, so only the places with a 1 count: 4 + 2 + 1 = 7.
 
-Answer: 7.
+Answer: 111 (base two) = 7 (base ten).
 """
 difficulty = 0.2
 generated = true
@@ -342,10 +388,11 @@ title = "10110 (base two) in base ten"
 body = """
 Change 10110 (base two) to base ten.
 
-1. Write each digit times its place value (1, 2, 4, 8, ... from the right): 1 × 16 + 0 × 8 + 1 × 4 + 1 × 2 + 0 × 1.
-2. Add the values.
+1. Write the place values over the digits. Start with 1 on the right and double each time as you go left: 16, 8, 4, 2, 1.
+2. Multiply each digit by its place value: 1 × 16 + 0 × 8 + 1 × 4 + 1 × 2 + 0 × 1.
+3. A 0 adds nothing, so only the places with a 1 count: 16 + 4 + 2 = 22.
 
-Answer: 22.
+Answer: 10110 (base two) = 22 (base ten).
 """
 difficulty = 0.29
 generated = true
@@ -355,10 +402,11 @@ title = "110100 (base two) in base ten"
 body = """
 Change 110100 (base two) to base ten.
 
-1. Write each digit times its place value (1, 2, 4, 8, ... from the right): 1 × 32 + 1 × 16 + 0 × 8 + 1 × 4 + 0 × 2 + 0 × 1.
-2. Add the values.
+1. Write the place values over the digits. Start with 1 on the right and double each time as you go left: 32, 16, 8, 4, 2, 1.
+2. Multiply each digit by its place value: 1 × 32 + 1 × 16 + 0 × 8 + 1 × 4 + 0 × 2 + 0 × 1.
+3. A 0 adds nothing, so only the places with a 1 count: 32 + 16 + 4 = 52.
 
-Answer: 52.
+Answer: 110100 (base two) = 52 (base ten).
 """
 difficulty = 0.39
 generated = true
@@ -368,10 +416,11 @@ title = "1010001 (base two) in base ten"
 body = """
 Change 1010001 (base two) to base ten.
 
-1. Write each digit times its place value (1, 2, 4, 8, ... from the right): 1 × 64 + 0 × 32 + 1 × 16 + 0 × 8 + 0 × 4 + 0 × 2 + 1 × 1.
-2. Add the values.
+1. Write the place values over the digits. Start with 1 on the right and double each time as you go left: 64, 32, 16, 8, 4, 2, 1.
+2. Multiply each digit by its place value: 1 × 64 + 0 × 32 + 1 × 16 + 0 × 8 + 0 × 4 + 0 × 2 + 1 × 1.
+3. A 0 adds nothing, so only the places with a 1 count: 64 + 16 + 1 = 81.
 
-Answer: 81.
+Answer: 1010001 (base two) = 81 (base ten).
 """
 difficulty = 0.48
 generated = true
@@ -381,10 +430,11 @@ title = "1010101 (base two) in base ten"
 body = """
 Change 1010101 (base two) to base ten.
 
-1. Write each digit times its place value (1, 2, 4, 8, ... from the right): 1 × 64 + 0 × 32 + 1 × 16 + 0 × 8 + 1 × 4 + 0 × 2 + 1 × 1.
-2. Add the values.
+1. Write the place values over the digits. Start with 1 on the right and double each time as you go left: 64, 32, 16, 8, 4, 2, 1.
+2. Multiply each digit by its place value: 1 × 64 + 0 × 32 + 1 × 16 + 0 × 8 + 1 × 4 + 0 × 2 + 1 × 1.
+3. A 0 adds nothing, so only the places with a 1 count: 64 + 16 + 4 + 1 = 85.
 
-Answer: 85.
+Answer: 1010101 (base two) = 85 (base ten).
 """
 difficulty = 0.57
 generated = true
@@ -394,10 +444,11 @@ title = "10011111 (base two) in base ten"
 body = """
 Change 10011111 (base two) to base ten.
 
-1. Write each digit times its place value (1, 2, 4, 8, ... from the right): 1 × 128 + 0 × 64 + 0 × 32 + 1 × 16 + 1 × 8 + 1 × 4 + 1 × 2 + 1 × 1.
-2. Add the values.
+1. Write the place values over the digits. Start with 1 on the right and double each time as you go left: 128, 64, 32, 16, 8, 4, 2, 1.
+2. Multiply each digit by its place value: 1 × 128 + 0 × 64 + 0 × 32 + 1 × 16 + 1 × 8 + 1 × 4 + 1 × 2 + 1 × 1.
+3. A 0 adds nothing, so only the places with a 1 count: 128 + 16 + 8 + 4 + 2 + 1 = 159.
 
-Answer: 159.
+Answer: 10011111 (base two) = 159 (base ten).
 """
 difficulty = 0.66
 generated = true
@@ -407,10 +458,11 @@ title = "10111111 (base two) in base ten"
 body = """
 Change 10111111 (base two) to base ten.
 
-1. Write each digit times its place value (1, 2, 4, 8, ... from the right): 1 × 128 + 0 × 64 + 1 × 32 + 1 × 16 + 1 × 8 + 1 × 4 + 1 × 2 + 1 × 1.
-2. Add the values.
+1. Write the place values over the digits. Start with 1 on the right and double each time as you go left: 128, 64, 32, 16, 8, 4, 2, 1.
+2. Multiply each digit by its place value: 1 × 128 + 0 × 64 + 1 × 32 + 1 × 16 + 1 × 8 + 1 × 4 + 1 × 2 + 1 × 1.
+3. A 0 adds nothing, so only the places with a 1 count: 128 + 32 + 16 + 8 + 4 + 2 + 1 = 191.
 
-Answer: 191.
+Answer: 10111111 (base two) = 191 (base ten).
 """
 difficulty = 0.76
 generated = true
@@ -420,10 +472,11 @@ title = "11010101 (base two) in base ten"
 body = """
 Change 11010101 (base two) to base ten.
 
-1. Write each digit times its place value (1, 2, 4, 8, ... from the right): 1 × 128 + 1 × 64 + 0 × 32 + 1 × 16 + 0 × 8 + 1 × 4 + 0 × 2 + 1 × 1.
-2. Add the values.
+1. Write the place values over the digits. Start with 1 on the right and double each time as you go left: 128, 64, 32, 16, 8, 4, 2, 1.
+2. Multiply each digit by its place value: 1 × 128 + 1 × 64 + 0 × 32 + 1 × 16 + 0 × 8 + 1 × 4 + 0 × 2 + 1 × 1.
+3. A 0 adds nothing, so only the places with a 1 count: 128 + 64 + 16 + 4 + 1 = 213.
 
-Answer: 213.
+Answer: 11010101 (base two) = 213 (base ten).
 """
 difficulty = 0.85
 generated = true

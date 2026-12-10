@@ -16,16 +16,35 @@ prerequisites = []
 [[concepts.lessons]]
 title = "Numbers below zero"
 body = """
-Integers are the whole numbers together with their negatives:
+Some amounts go below zero.
+- Inside a freezer, the temperature can be 18 degrees below zero. We write -18 °C.
+- If you owe your friend ₦500, you can think of your money as -₦500.
+- A diver 30 m below the sea is at -30 m.
+
+Numbers with a minus sign in front, like -3, are negative numbers. We say "negative three".
+Numbers bigger than zero, like 3, are positive numbers.
+Zero is neither positive nor negative.
+
+The integers are all the whole numbers, together with their negatives:
 ..., -3, -2, -1, 0, 1, 2, 3, ...
+"""
 
-On a number line, zero sits in the middle. Positive numbers go to the right and
-negative numbers go to the left. A number is always greater than every number
-to its left. So -2 is greater than -5, even though 5 is greater than 2.
+[[concepts.lessons]]
+title = "The number line"
+body = """
+A number line puts the integers in order along a straight line, with equal gaps.
 
-Negative numbers describe amounts below a starting level: the temperature inside a freezer,
--18 °C, a debt of ₦500 written as -500, or a depth of
-30 m below sea level written as -30 m.
+    -5  -4  -3  -2  -1   0   1   2   3   4   5
+
+Zero is in the middle. Positive numbers are on the right. Negative numbers are on the left.
+
+The key rule: a number is bigger than every number to its left.
+
+So -2 is bigger than -5, because -2 is to the right of -5.
+This can feel strange, because 5 is bigger than 2. But owing ₦5 is worse than owing ₦2. So -5 is smaller than -2.
+
+The sign > means "is greater than", and < means "is less than". The open side faces the bigger number.
+-2 > -5 means "-2 is greater than -5".
 """
 
 [[concepts.examples]]
@@ -33,8 +52,10 @@ title = "Comparing negatives"
 body = """
 Which is greater, -7 or -3?
 
-1. On the number line, -3 is to the right of -7.
-2. The number further right is the greater one.
+1. Picture the number line. -3 is 3 steps left of 0. -7 is 7 steps left of 0.
+2. So -3 is to the right of -7.
+3. The number further to the right is the greater one.
+4. Think of money: owing ₦3 is better than owing ₦7.
 
 Answer: -3 is greater. We write -3 > -7.
 """
@@ -45,8 +66,10 @@ title = "Putting integers in order"
 body = """
 Arrange 4, -6, 0, -1 and 2 from smallest to largest.
 
-1. The negatives come first, with the one furthest from zero first: -6, then -1.
-2. Then zero, then the positives in order: 2, 4.
+1. The negative numbers are the smallest. There are two: -6 and -1.
+2. -6 is further from 0 than -1, so -6 is smaller. Put -6 first, then -1.
+3. Next comes 0.
+4. Then the positive numbers, smallest first: 2, then 4.
 
 Answer: -6, -1, 0, 2, 4.
 """
@@ -57,8 +80,9 @@ title = "Ordering integers"
 body = """
 Arrange in order, smallest first: -8, 6, -15, 12, 1.
 
-1. On a number line, numbers to the left are smaller.
-2. Negative numbers are left of 0; the further from 0, the smaller they are.
+1. Picture a number line. Numbers get bigger as you go right and smaller as you go left.
+2. The negative numbers are smallest. The further a negative number is from 0, the smaller it is (owing ₦20 is worse than owing ₦5). So the negatives in order are -15, -8.
+3. Then come the numbers that are 0 or bigger, smallest first: 1, 6, 12.
 
 Answer: -15, -8, 1, 6, 12.
 """
@@ -71,7 +95,7 @@ body = """
 How many steps are there from 17 to -3 on a number line?
 
 1. Count from the smaller number, -3, up to the larger, 17.
-2. 17 - (-3) = 20.
+2. From -3 up to 0 is 3 steps. From 0 up to 17 is 17 steps. Together: 3 + 17 = 20.
 
 Answer: 20 steps.
 """
@@ -83,8 +107,9 @@ title = "Ordering integers"
 body = """
 Arrange in order, smallest first: -17, -6, 17, -11, 4.
 
-1. On a number line, numbers to the left are smaller.
-2. Negative numbers are left of 0; the further from 0, the smaller they are.
+1. Picture a number line. Numbers get bigger as you go right and smaller as you go left.
+2. The negative numbers are smallest. The further a negative number is from 0, the smaller it is (owing ₦20 is worse than owing ₦5). So the negatives in order are -17, -11, -6.
+3. Then come the numbers that are 0 or bigger, smallest first: 4, 17.
 
 Answer: -17, -11, -6, 4, 17.
 """
@@ -97,7 +122,7 @@ body = """
 How many steps are there from 14 to -16 on a number line?
 
 1. Count from the smaller number, -16, up to the larger, 14.
-2. 14 - (-16) = 30.
+2. From -16 up to 0 is 16 steps. From 0 up to 14 is 14 steps. Together: 16 + 14 = 30.
 
 Answer: 30 steps.
 """
@@ -109,8 +134,9 @@ title = "Ordering integers"
 body = """
 Arrange in order, smallest first: -7, 13, 0, -16, -4.
 
-1. On a number line, numbers to the left are smaller.
-2. Negative numbers are left of 0; the further from 0, the smaller they are.
+1. Picture a number line. Numbers get bigger as you go right and smaller as you go left.
+2. The negative numbers are smallest. The further a negative number is from 0, the smaller it is (owing ₦20 is worse than owing ₦5). So the negatives in order are -16, -7, -4.
+3. Then come the numbers that are 0 or bigger, smallest first: 0, 13.
 
 Answer: -16, -7, -4, 0, 13.
 """
@@ -123,7 +149,7 @@ body = """
 How many steps are there from -15 to 17 on a number line?
 
 1. Count from the smaller number, -15, up to the larger, 17.
-2. 17 - (-15) = 32.
+2. From -15 up to 0 is 15 steps. From 0 up to 17 is 17 steps. Together: 15 + 17 = 32.
 
 Answer: 32 steps.
 """
@@ -135,8 +161,9 @@ title = "Ordering integers"
 body = """
 Arrange in order, smallest first: 8, 19, -14, -8, -13.
 
-1. On a number line, numbers to the left are smaller.
-2. Negative numbers are left of 0; the further from 0, the smaller they are.
+1. Picture a number line. Numbers get bigger as you go right and smaller as you go left.
+2. The negative numbers are smallest. The further a negative number is from 0, the smaller it is (owing ₦20 is worse than owing ₦5). So the negatives in order are -14, -13, -8.
+3. Then come the numbers that are 0 or bigger, smallest first: 8, 19.
 
 Answer: -14, -13, -8, 8, 19.
 """
@@ -149,7 +176,7 @@ body = """
 How many steps are there from -2 to 10 on a number line?
 
 1. Count from the smaller number, -2, up to the larger, 10.
-2. 10 - (-2) = 12.
+2. From -2 up to 0 is 2 steps. From 0 up to 10 is 10 steps. Together: 2 + 10 = 12.
 
 Answer: 12 steps.
 """
@@ -279,21 +306,38 @@ description = "Add and subtract positive and negative numbers."
 prerequisites = ["jss1_number_line"]
 
 [[concepts.lessons]]
-title = "Moving along the number line"
+title = "Adding and taking away on the number line"
 body = """
-Think of a number line. Start at the first number.
+Use the number line. Always start at the first number.
 
-- Adding a positive number moves you right. Adding a negative number moves you
-  left: 5 + (-3) = 5 - 3 = 2.
-- Subtracting a positive number moves you left. Subtracting a negative number
-  moves you right: 5 - (-3) = 5 + 3 = 8.
+Adding a positive number: move right.
+    -2 + 5: start at -2, move 5 steps right. You land on 3.
 
-Two rules to remember:
-- Adding a negative is the same as subtracting: a + (-b) = a - b.
-- Subtracting a negative is the same as adding: a - (-b) = a + b.
+Taking away a positive number: move left.
+    4 - 6: start at 4, move 6 steps left. You land on -2.
 
-When both numbers are negative and you add them, the answer is further below
-zero: -4 + (-6) = -10.
+Adding a negative number: move left. It is the same as taking away.
+    5 + (-3) = 5 - 3 = 2.
+
+Taking away a negative number: move right. It is the same as adding.
+    5 - (-3) = 5 + 3 = 8.
+The two minus signs next to each other become a plus.
+
+We put brackets around a negative number, like (-3), so the signs do not get mixed up.
+"""
+
+[[concepts.lessons]]
+title = "Thinking with money"
+body = """
+Money can help you see the answer.
+
+A positive number is money you have. A negative number is money you owe.
+
+-4 + (-6): you owe ₦4, then you borrow ₦6 more. Now you owe ₦10. So -4 + (-6) = -10.
+
+-7 + 10: you owe ₦7, then you get ₦10. You pay back the ₦7 and have ₦3 left. So -7 + 10 = 3.
+
+3 - 8: you have ₦3, but you spend ₦8. You pay ₦3 and still owe ₦5. So 3 - 8 = -5.
 """
 
 [[concepts.examples]]
@@ -301,8 +345,10 @@ title = "Subtracting a negative"
 body = """
 Work out -2 - (-9).
 
-1. Subtracting a negative is the same as adding: -2 - (-9) = -2 + 9.
-2. Start at -2 and move 9 to the right: -1, 0, 1, ..., 7.
+1. Taking away a negative number is the same as adding. The two minus signs become a plus.
+2. So -2 - (-9) = -2 + 9.
+3. Start at -2. Adding 9 moves you 9 steps to the right.
+4. From -2 it takes 2 steps to reach 0. The other 7 steps take you to 7.
 
 Answer: 7.
 """
@@ -311,11 +357,11 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "A temperature change"
 body = """
-At 6 a.m. the temperature was -3 °C. By noon it had risen by 11 °C. What was the
-temperature at noon?
+At 6 a.m. on a cold harmattan morning in Jos, the temperature was -3 °C. By noon it had risen by 11 °C. What was the temperature at noon?
 
-1. A rise means adding: -3 + 11.
-2. From -3, move 3 to reach 0, then 8 more to reach 8.
+1. "Risen" means it went up, so we add: -3 + 11.
+2. Start at -3 on the number line and move 11 steps to the right.
+3. From -3 it takes 3 steps to reach 0. The other 8 steps take you to 8.
 
 Answer: 8 °C.
 """
@@ -327,7 +373,8 @@ body = """
 Work out -4 + (-16).
 
 1. Start at -4 on the number line.
-2. Adding (-16) moves 16 steps to the left.
+2. Adding a positive number moves you right. Adding a negative number moves you left. So move 16 steps to the left.
+3. You land on -20.
 
 Answer: -20.
 """
@@ -339,8 +386,9 @@ title = "Subtracting integers"
 body = """
 Work out -5 - 15.
 
-1. Subtracting a number is the same as adding its opposite.
-2. -5 - 15 = -5 + (-15).
+1. Taking away a positive number moves you to the left on the number line.
+2. Start at -5 and move 15 steps to the left.
+3. You land on -20.
 
 Answer: -20.
 """
@@ -353,7 +401,8 @@ body = """
 Work out 6 + (-14).
 
 1. Start at 6 on the number line.
-2. Adding (-14) moves 14 steps to the left.
+2. Adding a positive number moves you right. Adding a negative number moves you left. So move 14 steps to the left.
+3. From 6 it takes 6 steps to reach 0. The other 8 steps take you to -8.
 
 Answer: -8.
 """
@@ -365,8 +414,9 @@ title = "Subtracting integers"
 body = """
 Work out 20 - 6.
 
-1. Subtracting a number is the same as adding its opposite.
-2. 20 - 6 = 20 + (-6).
+1. Taking away a positive number moves you to the left on the number line.
+2. Start at 20 and move 6 steps to the left.
+3. You land on 14.
 
 Answer: 14.
 """
@@ -379,7 +429,8 @@ body = """
 Work out -3 + 7.
 
 1. Start at -3 on the number line.
-2. Adding 7 moves 7 steps to the right.
+2. Adding a positive number moves you right. Adding a negative number moves you left. So move 7 steps to the right.
+3. From -3 it takes 3 steps to reach 0. The other 4 steps take you to 4.
 
 Answer: 4.
 """
@@ -391,8 +442,9 @@ title = "Subtracting integers"
 body = """
 Work out -20 - 7.
 
-1. Subtracting a number is the same as adding its opposite.
-2. -20 - 7 = -20 + (-7).
+1. Taking away a positive number moves you to the left on the number line.
+2. Start at -20 and move 7 steps to the left.
+3. You land on -27.
 
 Answer: -27.
 """
@@ -405,7 +457,8 @@ body = """
 Work out -18 + 18.
 
 1. Start at -18 on the number line.
-2. Adding 18 moves 18 steps to the right.
+2. Adding a positive number moves you right. Adding a negative number moves you left. So move 18 steps to the right.
+3. You land on 0.
 
 Answer: 0.
 """
@@ -417,8 +470,9 @@ title = "Subtracting integers"
 body = """
 Work out -5 - 10.
 
-1. Subtracting a number is the same as adding its opposite.
-2. -5 - 10 = -5 + (-10).
+1. Taking away a positive number moves you to the left on the number line.
+2. Start at -5 and move 10 steps to the left.
+3. You land on -15.
 
 Answer: -15.
 """
