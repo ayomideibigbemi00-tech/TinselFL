@@ -14,27 +14,71 @@ description = "Find the mean, median, mode and range of data given in a frequenc
 prerequisites = ["jss1_mean", "jss1_mode_median"]
 
 [[concepts.lessons]]
-title = "When data comes in a table"
+title = "Reading a frequency table"
 body = """
-Large sets of data are often given as a frequency table: each value with the
-number of times it occurs.
+Frequency means how many times something happens.
 
+A frequency table lists each value (x) with its frequency (f).
+
+    Children in a family (x)   1   2   3
+    Number of families (f)     4   7   2
+
+This says 4 families have 1 child, 7 families have 2 children, and 2 families have 3 children.
+
+The total frequency (written Σf, "sum of f") is how many data values there are: 4 + 7 + 2 = 13 families.
+
+The Greek letter Σ (sigma) means "add them all up".
+"""
+regular = """
+A frequency table lists each value x with its frequency f (how many times it occurs). Σ means "the sum of", so Σf is the total number of values.
+"""
+
+[[concepts.lessons]]
+title = "Mode, mean, median and range from a table"
+body = """
+Mode: the value with the highest frequency (the most common one).
+
+Mean:
+1. Multiply each value by its frequency. Call this fx.
+2. Add all the fx results. This is Σfx, the total of all the data.
+3. Divide by the total frequency Σf.
+    mean = Σfx ÷ Σf
+
+Median: the middle value when the data is in order.
+1. With n values, the middle is at position (n + 1) ÷ 2.
+2. Keep a running total of the frequencies from the top of the table.
+3. The median is the value where the running total first reaches that position.
+If (n + 1) ÷ 2 is a half, such as 10.5, the median is halfway between the 10th and 11th values.
+
+Range: largest value - smallest value. It tells you how spread out the data is.
+"""
+regular = """
 - Mode: the value with the highest frequency.
-- Mean: multiply each value by its frequency (fx), add these products (Σfx),
-  then divide by the total frequency (Σf).
-
-      mean = Σfx ÷ Σf
-
-- Median: the total frequency tells you where the middle is. With n values,
-  the median is the ((n + 1) ÷ 2)th value. Add up the frequencies from the top
-  of the table (a running total) until you reach that position.
-- Range: largest value - smallest value. It measures how spread out the data
-  is.
+- Mean = Σfx ÷ Σf.
+- Median: the ((n + 1) ÷ 2)th value; use running totals of the frequencies to find it.
+- Range = largest value - smallest value.
 """
 
 [[concepts.examples]]
 title = "Mean from a table"
 body = """
+The number of children in 20 families:
+
+    Children (x)   1   2   3   4   5
+    Families (f)   3   6   5   4   2
+
+Find the mean.
+
+1. Multiply each value by its frequency (fx). For example, 6 families with 2 children have 2 × 6 = 12 children.
+   1 × 3 = 3, 2 × 6 = 12, 3 × 5 = 15, 4 × 4 = 16, 5 × 2 = 10.
+2. Add them to get the total number of children: Σfx = 3 + 12 + 15 + 16 + 10 = 56.
+3. The total number of families: Σf = 3 + 6 + 5 + 4 + 2 = 20.
+4. Mean = total ÷ number = 56 ÷ 20 = 2.8.
+5. Check: 2.8 is between the smallest value (1) and the largest (5). ✓
+
+Answer: 2.8 children per family.
+"""
+regular = """
 The number of children in 20 families:
 
     Children (x)   1   2   3   4   5
@@ -53,7 +97,26 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Median and mode from the same table"
 body = """
-Use the table above to find the mode and the median.
+Use the same table to find the mode and the median.
+
+    Children (x)   1   2   3   4   5
+    Families (f)   3   6   5   4   2
+
+1. Mode: look for the biggest frequency. It is 6, for 2 children. So the mode is 2.
+2. Median: there are n = 20 families. (n + 1) ÷ 2 = 21 ÷ 2 = 10.5. So the median is halfway between the 10th and 11th values.
+3. Running totals down the table:
+   - 1 child: 3 families (values 1st to 3rd)
+   - 2 children: 3 + 6 = 9 (values 4th to 9th)
+   - 3 children: 9 + 5 = 14 (values 10th to 14th)
+4. The 10th and 11th values are both in the "3 children" group. So the median is 3.
+
+Answer: mode 2, median 3.
+"""
+regular = """
+Use the same table to find the mode and the median.
+
+    Children (x)   1   2   3   4   5
+    Families (f)   3   6   5   4   2
 
 1. Mode: the highest frequency is 6, for 2 children. The mode is 2.
 2. Median: n = 20, so the median is between the 10th and 11th values.
@@ -288,45 +351,81 @@ description = "Estimate probabilities from experiments and records, and compare 
 prerequisites = ["jss1_simple_probability"]
 
 [[concepts.lessons]]
-title = "Probability from what actually happened"
+title = "Two kinds of probability"
 body = """
-Theoretical probability comes from reasoning about equally likely outcomes: a
-fair coin lands heads with probability 1/2.
+Probability is a number from 0 to 1 that says how likely something is. 0 means impossible. 1 means certain.
 
-Experimental probability (also called relative frequency) comes from doing an
-experiment or looking at records:
+Theoretical probability comes from thinking, before doing anything. A fair coin has 2 equally likely sides, so the probability of heads is 1/2.
 
-    experimental probability = number of times the event happened
-                               ÷ number of trials
+Experimental probability comes from doing an experiment, or from records of what happened. It is also called relative frequency.
 
-If a drawing pin is dropped 50 times and lands point-up 18 times, the
-experimental probability of point-up is 18/50 = 9/25.
+    experimental probability = number of times the event happened ÷ number of trials
 
-The more trials you do, the closer the experimental probability usually comes
-to the true probability. A few trials can give a misleading result.
+A trial is one go: one throw, one roll, one day.
 
-You can use an experimental probability to predict: expected number = probability
-× number of trials.
+Example: a drawing pin is dropped 50 times and lands point-up 18 times. Experimental probability of point-up = 18/50 = 9/25.
+"""
+regular = """
+Theoretical probability comes from reasoning about equally likely outcomes. Experimental probability (relative frequency) comes from trials:
+
+    experimental probability = times the event happened ÷ number of trials
+
+A pin dropped 50 times landing point-up 18 times gives 18/50 = 9/25.
+"""
+
+[[concepts.lessons]]
+title = "More trials and making predictions"
+body = """
+A few trials can give a misleading answer. Toss a coin 4 times and you might get 3 heads, which is 3/4, not 1/2.
+
+The more trials you do, the closer the experimental probability usually gets to the true probability. So trust results from many trials more than from a few.
+
+You can use a probability to predict what will happen:
+    expected number = probability × number of trials
+
+Example: the probability of rain on a day is 1/5. In 30 days, expect about 1/5 × 30 = 6 rainy days. "About", because real results vary.
+"""
+regular = """
+More trials usually bring the experimental probability closer to the true probability.
+
+    expected number = probability × number of trials
 """
 
 [[concepts.examples]]
 title = "A die experiment"
 body = """
-A die is rolled 60 times and shows 6 on 13 of them. Find the experimental
-probability of a 6, and compare it with the theoretical probability.
+A die is rolled 60 times and shows 6 on 13 of them. Find the experimental probability of a 6, and compare it with the theoretical probability.
+
+1. Experimental probability = times a 6 came up ÷ number of rolls = 13/60.
+2. Theoretical probability: a fair die has 6 equally likely faces, so P(6) = 1/6.
+3. To compare, write 1/6 with 60 at the bottom: 1/6 = 10/60.
+4. 13/60 is a little more than 10/60, but close.
+5. 60 rolls is not very many. You would need many more rolls to decide whether the die is unfair (biased).
+"""
+regular = """
+A die is rolled 60 times and shows 6 on 13 of them. Find the experimental probability of a 6, and compare it with the theoretical probability.
 
 1. Experimental: 13/60.
 2. Theoretical for a fair die: 1/6 = 10/60.
-3. 13/60 is close to 10/60. More rolls would be needed to judge whether the die
-   is biased.
+3. 13/60 is close to 10/60. More rolls would be needed to judge whether the die is biased.
 """
 difficulty = 0.1
 
 [[concepts.examples]]
 title = "Making a prediction"
 body = """
-Records show that a bus is late on 12 of the last 40 school days. On how many
-of the next 30 days would you expect it to be late?
+Records show that a bus is late on 12 of the last 40 school days. On how many of the next 30 days would you expect it to be late?
+
+1. Find the experimental probability: late days ÷ days recorded = 12/40.
+2. Simplify: divide top and bottom by 4. 12/40 = 3/10.
+3. Expected number = probability × number of days = 3/10 × 30.
+4. 30 ÷ 10 = 3, and 3 × 3 = 9.
+5. This is an estimate. The real number may be a little more or less.
+
+Answer: about 9 days.
+"""
+regular = """
+Records show that a bus is late on 12 of the last 40 school days. On how many of the next 30 days would you expect it to be late?
 
 1. Experimental probability = 12/40 = 3/10.
 2. Expected number = 3/10 × 30 = 9.

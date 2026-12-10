@@ -14,31 +14,88 @@ description = "Multiply out (a + b)(c + d), including squares of binomials."
 prerequisites = ["jss1_expanding_brackets", "jss2_multiply_divide_directed"]
 
 [[concepts.lessons]]
+title = "The words: binomial and expand"
+body = """
+A term is one part of an expression, such as 3x or 5. Terms are joined by + or - signs.
+
+A binomial is an expression with exactly two terms. "Bi" means two. Examples: x + 3, 2y - 5, a + b.
+
+To expand means to multiply out the brackets, so that the answer has no brackets.
+
+You already know how to expand one bracket: 3(x + 4) = 3x + 12. Each term inside is multiplied by 3.
+
+In this lesson we multiply two brackets, such as (x + 3)(x + 5). Two brackets side by side means multiply them.
+"""
+regular = """
+A binomial is an expression with two terms, such as x + 3. To expand means to multiply out the brackets so no brackets are left: 3(x + 4) = 3x + 12.
+"""
+
+[[concepts.lessons]]
 title = "Every term times every term"
 body = """
-A binomial is an expression with two terms, such as x + 3. To multiply two
-binomials, multiply each term in the first bracket by each term in the second,
-then collect like terms.
+To expand two brackets, multiply each term in the first bracket by each term in the second. That gives four small products. Then collect like terms.
 
-    (x + 3)(x + 5) = x × x + x × 5 + 3 × x + 3 × 5
-                   = x² + 5x + 3x + 15
-                   = x² + 8x + 15
+A memory aid is FOIL:
+- First: the first terms of each bracket.
+- Outer: the two terms on the outside.
+- Inner: the two terms in the middle.
+- Last: the last terms of each bracket.
 
-A memory aid for the four products is FOIL: First, Outer, Inner, Last.
+Example: (x + 3)(x + 5)
+    First: x × x = x²
+    Outer: x × 5 = 5x
+    Inner: 3 × x = 3x
+    Last: 3 × 5 = 15
+    Collect: x² + 5x + 3x + 15 = x² + 8x + 15
 
-Watch the signs: (x - 4)(x + 2) = x² + 2x - 4x - 8 = x² - 2x - 8.
+Watch the signs. Keep each sign with the term after it.
+    (x - 4)(x + 2) = x² + 2x - 4x - 8 = x² - 2x - 8
+"""
+regular = """
+Multiply each term in the first bracket by each term in the second, then collect like terms (FOIL: First, Outer, Inner, Last):
 
+    (x + 3)(x + 5) = x² + 5x + 3x + 15 = x² + 8x + 15
+    (x - 4)(x + 2) = x² + 2x - 4x - 8 = x² - 2x - 8
+"""
+
+[[concepts.lessons]]
+title = "Squaring a bracket"
+body = """
+Squaring a bracket means multiplying it by itself. Write it out as two brackets first.
+
+    (a + b)² = (a + b)(a + b)
+             = a² + ab + ab + b²
+             = a² + 2ab + b²
+
+A very common mistake is to write (a + b)² = a² + b². This is wrong. The middle term, 2ab, is always there.
+
+Check with numbers: (3 + 2)² = 5² = 25. But 3² + 2² = 9 + 4 = 13, which is not 25. With the middle term: 9 + 2 × 3 × 2 + 4 = 9 + 12 + 4 = 25. ✓
+"""
+regular = """
 Squaring a binomial means multiplying it by itself:
 
     (a + b)² = (a + b)(a + b) = a² + 2ab + b²
 
-A common mistake is to write (a + b)² = a² + b². The middle term 2ab is always
-there.
+The middle term 2ab is always there: (a + b)² is not a² + b².
 """
 
 [[concepts.examples]]
 title = "Two brackets with negatives"
 body = """
+Expand (2y - 3)(y - 4).
+
+Use FOIL. Keep each sign with the term after it: the terms are 2y, -3, y and -4.
+1. First: 2y × y = 2y².
+2. Outer: 2y × (-4) = -8y. (Positive times negative is negative.)
+3. Inner: (-3) × y = -3y.
+4. Last: (-3) × (-4) = +12. (Negative times negative is positive.)
+5. Collect the like terms -8y and -3y: -8y - 3y = -11y.
+6. Answer so far: 2y² - 11y + 12.
+7. Check with y = 1: (2 - 3)(1 - 4) = (-1)(-3) = 3, and 2 - 11 + 12 = 3. ✓
+
+Answer: 2y² - 11y + 12.
+"""
+regular = """
 Expand (2y - 3)(y - 4).
 
 1. First: 2y × y = 2y².
@@ -54,6 +111,17 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Squaring a binomial"
 body = """
+Expand (m + 6)².
+
+1. Squaring means multiplying by itself, so write it as two brackets: (m + 6)(m + 6).
+2. First: m × m = m². Outer: m × 6 = 6m. Inner: 6 × m = 6m. Last: 6 × 6 = 36.
+3. Collect the like terms: 6m + 6m = 12m.
+4. So (m + 6)² = m² + 12m + 36.
+5. Check with m = 1: (1 + 6)² = 49, and 1 + 12 + 36 = 49. ✓
+
+Answer: m² + 12m + 36.
+"""
+regular = """
 Expand (m + 6)².
 
 1. (m + 6)² = (m + 6)(m + 6).
@@ -309,30 +377,64 @@ description = "Take out the highest common factor of the terms in an expression.
 prerequisites = ["jss1_expanding_brackets", "jss1_hcf"]
 
 [[concepts.lessons]]
-title = "Putting the brackets back"
+title = "Factorising is expanding backwards"
 body = """
-Factorising is the reverse of expanding. Expanding turns 3(x + 4) into
-3x + 12. Factorising turns 3x + 12 back into 3(x + 4).
+A factor is something that divides exactly into another thing. 3 is a factor of 12, and x is a factor of 5x.
 
-To factorise by a common factor:
+Factorising means writing an expression as a product: something times a bracket. It is the reverse of expanding.
+- Expanding: 3(x + 4) becomes 3x + 12.
+- Factorising: 3x + 12 becomes 3(x + 4).
 
+A common factor is a factor that is in every term. In 3x + 12, the number 3 divides both 3x and 12, so 3 is a common factor.
+"""
+regular = """
+Factorising is the reverse of expanding: 3(x + 4) expands to 3x + 12, and 3x + 12 factorises to 3(x + 4). A common factor divides every term.
+"""
+
+[[concepts.lessons]]
+title = "How to take out the common factor"
+body = """
+1. Find the HCF (highest common factor) of the numbers in every term.
+2. Find any letter that is in every term. Take its lowest power. (If one term has a² and another has a, take a.)
+3. Write this common factor outside a bracket.
+4. Inside the bracket, write what is left when you divide each term by the common factor.
+5. Check by expanding. You should get back what you started with.
+
+Example: 6a²b + 9ab²
+1. HCF of 6 and 9 is 3.
+2. a is in both terms (lowest power a). b is in both terms (lowest power b).
+3. Common factor: 3ab.
+4. 6a²b ÷ 3ab = 2a, and 9ab² ÷ 3ab = 3b.
+   So 6a²b + 9ab² = 3ab(2a + 3b).
+5. Check: 3ab × 2a = 6a²b and 3ab × 3b = 9ab². ✓
+
+The answer is only "fully" factorised when the terms inside the bracket have no common factor left. 4x + 8 = 2(2x + 4) is not finished, because 2x and 4 still share 2. The full answer is 4(x + 2).
+"""
+regular = """
 1. Find the HCF of the numbers in every term.
-2. Find any letter that appears in every term, and take its lowest power.
-3. Write that common factor outside a bracket, and what is left of each term
-   inside.
+2. Find any letter in every term, at its lowest power.
+3. Write the common factor outside a bracket and what is left of each term inside.
 
-    6a²b + 9ab² : the HCF of 6 and 9 is 3; a and b are in both terms.
-    = 3ab(2a + 3b)
+    6a²b + 9ab² = 3ab(2a + 3b)
 
-Check by expanding: 3ab × 2a = 6a²b and 3ab × 3b = 9ab². ✓
-
-An expression is fully factorised only when the terms inside the bracket have
-no common factor left.
+Check by expanding. It is fully factorised only when the bracket has no common factor left.
 """
 
 [[concepts.examples]]
 title = "Numbers and a letter"
 body = """
+Factorise 8x - 20xy.
+
+1. Numbers first. The HCF of 8 and 20 is 4. (4 divides both; 8 does not divide 20.)
+2. Letters. x is in both terms. y is only in the second term, so y is not common.
+3. The common factor is 4x.
+4. Divide each term by 4x: 8x ÷ 4x = 2, and 20xy ÷ 4x = 5y.
+5. Write it: 4x(2 - 5y). Keep the minus sign between the terms.
+6. Check by expanding: 4x × 2 = 8x and 4x × 5y = 20xy, so 8x - 20xy. ✓
+
+Answer: 4x(2 - 5y).
+"""
+regular = """
 Factorise 8x - 20xy.
 
 1. The HCF of 8 and 20 is 4.
@@ -346,6 +448,18 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Three terms"
 body = """
+Factorise 5p² + 10p - 15pq.
+
+1. Numbers: the HCF of 5, 10 and 15 is 5.
+2. Letters: p is in every term. Its lowest power is p (not p²). q is only in the last term.
+3. The common factor is 5p.
+4. Divide each term by 5p: 5p² ÷ 5p = p, 10p ÷ 5p = 2, 15pq ÷ 5p = 3q.
+5. Write it, keeping the signs: 5p(p + 2 - 3q).
+6. Check: 5p × p = 5p², 5p × 2 = 10p, 5p × 3q = 15pq. ✓
+
+Answer: 5p(p + 2 - 3q).
+"""
+regular = """
 Factorise 5p² + 10p - 15pq.
 
 1. The HCF of 5, 10 and 15 is 5. p is in every term.
@@ -591,29 +705,68 @@ description = "Factorise x² + bx + c into two brackets."
 prerequisites = ["jss2_expanding_binomials"]
 
 [[concepts.lessons]]
+title = "What a quadratic is"
+body = """
+A quadratic expression has a squared letter as its highest power, such as x² + 7x + 10. "Quad" is to do with squares.
+
+We write it as x² + bx + c, where:
+- b is the number in front of x (here 7),
+- c is the number on its own (here 10).
+
+Look at what happens when we expand:
+    (x + 2)(x + 5) = x² + 5x + 2x + 10 = x² + 7x + 10
+The 7 comes from 2 + 5 (add). The 10 comes from 2 × 5 (multiply).
+
+To factorise, we go backwards: from x² + 7x + 10 back to (x + 2)(x + 5).
+"""
+regular = """
+A quadratic expression has the form x² + bx + c. Expanding (x + 2)(x + 5) gives x² + 7x + 10, where 2 + 5 = 7 and 2 × 5 = 10.
+"""
+
+[[concepts.lessons]]
 title = "Find two numbers"
 body = """
-Expanding (x + 2)(x + 5) gives x² + 7x + 10. Notice that 2 + 5 = 7 and
-2 × 5 = 10.
-
-So to factorise x² + bx + c, find two numbers that
-
+To factorise x² + bx + c, find two numbers that:
 - multiply to give c, and
 - add to give b.
-
 Then x² + bx + c = (x + first number)(x + second number).
 
-Signs help you search:
-- If c is positive, both numbers have the same sign as b.
-- If c is negative, the numbers have different signs, and the bigger one has
-  the sign of b.
+How to search:
+1. List pairs of numbers that multiply to c.
+2. Pick the pair that adds to b.
+
+The signs help:
+- If c is positive, both numbers have the same sign. They are both + if b is +, and both - if b is -.
+- If c is negative, one number is + and the other is -. The bigger one has the same sign as b.
+
+Example: x² - 7x + 12. c = 12 (positive) and b = -7, so both numbers are negative. Pairs for 12: 1 and 12, 2 and 6, 3 and 4. Negative 3 and negative 4 add to -7. So x² - 7x + 12 = (x - 3)(x - 4).
 
 Always check by expanding your answer.
+"""
+regular = """
+To factorise x² + bx + c, find two numbers that multiply to c and add to b; then x² + bx + c = (x + p)(x + q).
+
+- If c > 0, both numbers have the sign of b.
+- If c < 0, the signs differ and the larger number has the sign of b.
+
+x² - 7x + 12 = (x - 3)(x - 4). Always check by expanding.
 """
 
 [[concepts.examples]]
 title = "Both numbers positive"
 body = """
+Factorise x² + 9x + 20.
+
+Here b = 9 and c = 20. We need two numbers that multiply to 20 and add to 9.
+1. c = 20 is positive and b = 9 is positive, so both numbers are positive.
+2. List pairs that multiply to 20: 1 and 20, 2 and 10, 4 and 5.
+3. Which pair adds to 9? 1 + 20 = 21, 2 + 10 = 12, 4 + 5 = 9. It is 4 and 5.
+4. So x² + 9x + 20 = (x + 4)(x + 5).
+5. Check by expanding: x² + 5x + 4x + 20 = x² + 9x + 20. ✓
+
+Answer: (x + 4)(x + 5).
+"""
+regular = """
 Factorise x² + 9x + 20.
 
 1. Pairs that multiply to 20: 1 and 20, 2 and 10, 4 and 5.
@@ -626,6 +779,19 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "A negative constant"
 body = """
+Factorise x² - 3x - 18.
+
+Here b = -3 and c = -18. We need two numbers that multiply to -18 and add to -3.
+1. c is negative, so one number is positive and the other is negative.
+2. b is negative, so the bigger number (ignoring signs) is the negative one.
+3. Pairs that multiply to 18: 1 and 18, 2 and 9, 3 and 6.
+4. Make the bigger one negative and add: 1 + (-18) = -17, 2 + (-9) = -7, 3 + (-6) = -3. ✓ It is 3 and -6.
+5. So x² - 3x - 18 = (x + 3)(x - 6).
+6. Check: x² - 6x + 3x - 18 = x² - 3x - 18. ✓
+
+Answer: (x + 3)(x - 6).
+"""
+regular = """
 Factorise x² - 3x - 18.
 
 1. The numbers multiply to -18, so they have different signs.
@@ -872,21 +1038,46 @@ prerequisites = ["jss1_add_subtract_fractions", "jss1_expanding_brackets"]
 [[concepts.lessons]]
 title = "Same method as number fractions"
 body = """
-An algebraic fraction has letters in it, such as x/3 or (a + 2)/5. When the
-denominators are whole numbers, you add and subtract them exactly as you do
-number fractions:
+An algebraic fraction is a fraction with a letter in it, such as x/3 or (a + 2)/5.
 
-1. Find the LCM of the denominators.
-2. Rewrite each fraction over that denominator, multiplying the whole
-   numerator.
-3. Combine the numerators, expanding brackets with care, and simplify.
+The numerator is the top. The denominator is the bottom.
+
+You add and subtract them exactly as you add number fractions:
+1. Find the LCM (lowest common multiple) of the denominators. This is the new denominator.
+2. Rewrite each fraction over the new denominator. Multiply the top by the same number as the bottom.
+3. Add or subtract the tops. Keep the bottom.
+4. Simplify.
+
+Example: x/2 + x/3
+1. LCM of 2 and 3 is 6.
+2. x/2 = 3x/6 (top and bottom × 3). x/3 = 2x/6 (top and bottom × 2).
+3. 3x/6 + 2x/6 = 5x/6.
+"""
+regular = """
+An algebraic fraction such as x/3 is added and subtracted like a number fraction: write each over the LCM of the denominators, then combine the numerators.
 
     x/2 + x/3 = 3x/6 + 2x/6 = 5x/6
+"""
 
-When a numerator has two terms, keep it in brackets while you work. The minus
-sign in front of a fraction applies to the whole numerator:
+[[concepts.lessons]]
+title = "Tops with two terms"
+body = """
+When a top has two terms, such as (x + 1), put it in brackets while you work. Multiply the whole bracket.
 
-    (x + 1)/2 - (x - 3)/4 = 2(x + 1)/4 - (x - 3)/4
+The minus sign in front of a fraction applies to the whole top. So subtracting (x - 3) means -x + 3. The two minus signs make a plus.
+
+Example: (x + 1)/2 - (x - 3)/4
+1. LCM of 2 and 4 is 4.
+2. (x + 1)/2 = 2(x + 1)/4. (Top and bottom × 2.)
+3. Now subtract the tops: (2(x + 1) - (x - 3))/4.
+4. Expand: 2x + 2 - x + 3. (Notice -(-3) = +3.)
+5. Collect: x + 5.
+So the answer is (x + 5)/4.
+"""
+regular = """
+Keep a two-term numerator in brackets. A minus sign in front of a fraction applies to the whole numerator:
+
+    (x + 1)/2 - (x - 3)/4 = (2(x + 1) - (x - 3))/4
                           = (2x + 2 - x + 3)/4
                           = (x + 5)/4
 """
@@ -894,6 +1085,18 @@ sign in front of a fraction applies to the whole numerator:
 [[concepts.examples]]
 title = "Adding with different denominators"
 body = """
+Simplify 2a/5 + a/4.
+
+1. The denominators are 5 and 4. Their LCM is 20 (the smallest number both divide into).
+2. Change 2a/5 to twentieths: 20 ÷ 5 = 4, so multiply top and bottom by 4. 2a/5 = 8a/20.
+3. Change a/4 to twentieths: 20 ÷ 4 = 5, so multiply top and bottom by 5. a/4 = 5a/20.
+4. Add the tops: 8a + 5a = 13a. Keep the bottom: 13a/20.
+5. 13 and 20 share no factor, so it cannot be simplified.
+6. Check with a = 20: 40/5 + 20/4 = 8 + 5 = 13, and 13 × 20/20 = 13. ✓
+
+Answer: 13a/20.
+"""
+regular = """
 Simplify 2a/5 + a/4.
 
 1. The LCM of 5 and 4 is 20.
@@ -907,6 +1110,19 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Subtracting a two-term numerator"
 body = """
+Simplify (3y + 2)/6 - (y - 1)/3.
+
+1. The denominators are 6 and 3. The LCM is 6.
+2. The first fraction already has 6 at the bottom.
+3. Change (y - 1)/3: 6 ÷ 3 = 2, so multiply the whole top by 2. It becomes 2(y - 1)/6.
+4. Subtract the tops, keeping brackets: (3y + 2 - 2(y - 1))/6.
+5. Expand: -2(y - 1) = -2y + 2. (Negative times negative gives +2.)
+6. So the top is 3y + 2 - 2y + 2 = y + 4.
+7. Check with y = 1: 5/6 - 0 = 5/6, and (1 + 4)/6 = 5/6. ✓
+
+Answer: (y + 4)/6.
+"""
+regular = """
 Simplify (3y + 2)/6 - (y - 1)/3.
 
 1. The LCM of 6 and 3 is 6. (y - 1)/3 = 2(y - 1)/6.

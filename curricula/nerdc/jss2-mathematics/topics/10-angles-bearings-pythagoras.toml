@@ -14,24 +14,47 @@ description = "Find the sum of interior angles, and the interior and exterior an
 prerequisites = ["jss1_angles_in_triangle"]
 
 [[concepts.lessons]]
-title = "Split it into triangles"
+title = "Interior angles: split into triangles"
 body = """
-A polygon is a flat shape with straight sides. A polygon with n sides can be
-split into (n - 2) triangles by drawing diagonals from one corner. Each
-triangle's angles add up to 180°, so
+A polygon is a flat shape with straight sides. A triangle has 3 sides, a quadrilateral 4, a pentagon 5, a hexagon 6.
 
-    sum of interior angles = (n - 2) × 180°.
+Interior angles are the angles inside the shape, at each corner.
 
-A quadrilateral (n = 4) has 2 × 180° = 360°. A pentagon (n = 5) has 540°. A
-hexagon (n = 6) has 720°.
+To find their total, stand at one corner and draw lines to every other corner you can. The shape splits into triangles. A shape with n sides always makes (n - 2) triangles. Each triangle's angles add to 180°.
 
-A regular polygon has all sides equal and all angles equal, so each interior
-angle is the sum divided by n.
+    sum of interior angles = (n - 2) × 180°
 
-An exterior angle is the angle between one side and the next side extended
-outwards. Interior + exterior = 180° at each corner. The exterior angles of any
-convex polygon add up to 360°, so each exterior angle of a regular n-sided
-polygon is 360° ÷ n.
+    quadrilateral (n = 4): 2 × 180° = 360°
+    pentagon (n = 5): 3 × 180° = 540°
+    hexagon (n = 6): 4 × 180° = 720°
+
+A regular polygon has all sides equal and all angles equal. Each interior angle = the sum ÷ n.
+"""
+regular = """
+A polygon with n sides splits into (n - 2) triangles, so
+
+    sum of interior angles = (n - 2) × 180°
+
+A regular polygon has equal sides and angles, so each interior angle is the sum ÷ n.
+"""
+
+[[concepts.lessons]]
+title = "Exterior angles"
+body = """
+An exterior angle is outside the shape. Make one side longer past the corner. The angle between that extended line and the next side is the exterior angle.
+
+At each corner, the interior angle and the exterior angle sit on a straight line, so:
+    interior + exterior = 180°
+
+Walk all the way round any polygon (with no dents) and you turn exactly once, a full turn. So:
+    the exterior angles always add up to 360°
+
+For a regular polygon with n sides, the exterior angles are all equal:
+    each exterior angle = 360° ÷ n
+    n = 360° ÷ each exterior angle
+"""
+regular = """
+An exterior angle lies between one side and the next side extended; interior + exterior = 180°. The exterior angles of a convex polygon add up to 360°, so a regular n-sided polygon has each exterior angle = 360° ÷ n.
 """
 
 [[concepts.examples]]
@@ -39,17 +62,36 @@ title = "A regular hexagon"
 body = """
 Find each interior angle of a regular hexagon.
 
+1. A hexagon has 6 sides, so n = 6.
+2. Sum of interior angles = (n - 2) × 180° = 4 × 180° = 720°.
+3. It is regular, so all 6 angles are equal. Each angle = 720° ÷ 6 = 120°.
+4. Check another way: each exterior angle = 360° ÷ 6 = 60°, so each interior angle = 180° - 60° = 120°. ✓
+
+Answer: 120°.
+"""
+regular = """
+Find each interior angle of a regular hexagon.
+
 1. Sum = (6 - 2) × 180° = 720°.
 2. Each angle = 720° ÷ 6 = 120°.
 
-Or: each exterior angle = 360° ÷ 6 = 60°, so each interior angle = 180° - 60°
-= 120°.
+Or: each exterior angle = 360° ÷ 6 = 60°, so each interior angle = 180° - 60° = 120°.
 """
 difficulty = 0.1
 
 [[concepts.examples]]
 title = "How many sides?"
 body = """
+Each exterior angle of a regular polygon is 24°. How many sides does it have?
+
+1. The exterior angles of any polygon add up to 360°.
+2. All the exterior angles are 24°, so the number of angles (and sides) is 360 ÷ 24.
+3. 360 ÷ 24 = 15.
+4. Check: 15 × 24° = 360°. ✓
+
+Answer: 15 sides.
+"""
+regular = """
 Each exterior angle of a regular polygon is 24°. How many sides does it have?
 
 1. The exterior angles add up to 360°.
@@ -284,30 +326,50 @@ prerequisites = ["jss1_angle_facts", "jss1_angles_parallel_lines", "jss2_scale_d
 [[concepts.lessons]]
 title = "Looking up and looking down"
 body = """
-Imagine a horizontal line at the height of your eyes.
+Imagine a flat line going straight out from your eyes, level with the ground. This is the horizontal.
 
-- When you look up at something, such as the top of a mast, the angle between
-  the horizontal and your line of sight is the angle of elevation.
-- When you look down at something, such as a canoe from a bridge, the angle
-  between the horizontal and your line of sight is the angle of depression.
+Angle of elevation: when you look UP at something, such as the top of a mast, the angle between the horizontal and the line you look along is the angle of elevation. ("Elevate" means lift up.)
 
-Both angles are always measured from the horizontal, never from the vertical.
+Angle of depression: when you look DOWN at something, such as a canoe below a bridge, the angle between the horizontal and the line you look along is the angle of depression. ("Depress" means push down.)
 
-If A looks up at B with angle of elevation 30°, then B looks down at A with
-angle of depression 30°. The two horizontals are parallel, so these are
-alternate angles.
+Both angles are always measured from the horizontal, never from the vertical (straight up and down).
+"""
+regular = """
+The angle of elevation is from the horizontal up to the line of sight; the angle of depression is from the horizontal down to it. Both are measured from the horizontal, never the vertical.
+"""
 
-To find an unknown height or distance, make a scale drawing of the right-angled
-triangle formed by the horizontal, the vertical and the line of sight. Measure
-the unknown side on the drawing and convert it using the scale. (In SSS you
-will calculate these with trigonometry instead.)
+[[concepts.lessons]]
+title = "Equal angles and scale drawings"
+body = """
+If A looks up at B with an angle of elevation of 30°, then B looks down at A with an angle of depression of 30°. They are equal, because the horizontal lines at A and at B are parallel (alternate angles).
+
+To find an unknown height or distance:
+1. Sketch the right-angled triangle. The horizontal is the ground, the vertical is the height, and the slanting side is the line of sight.
+2. Choose a scale, such as 1 cm to 10 m.
+3. Draw it accurately with a ruler and protractor.
+4. Measure the side you want, and change it back to real size using the scale.
+
+In SSS you will calculate these with trigonometry instead.
+"""
+regular = """
+The angle of elevation of B from A equals the angle of depression of A from B (alternate angles between parallel horizontals).
+
+To find a height or distance, make a scale drawing of the right-angled triangle, measure the unknown side and convert using the scale. (In SSS, trigonometry replaces the drawing.)
 """
 
 [[concepts.examples]]
 title = "Naming the angle"
 body = """
-A boy stands 30 m from the foot of a tree and looks up at the top of the tree.
-His line of sight makes 40° with the ground. Which angle is this?
+A boy stands 30 m from the foot of a tree and looks up at the top of the tree. His line of sight makes 40° with the ground. Which angle is this?
+
+1. The ground is level, so it is the horizontal.
+2. The boy is looking up.
+3. An angle measured up from the horizontal to the line of sight is an angle of elevation.
+
+Answer: the angle of elevation of the top of the tree from the boy is 40°.
+"""
+regular = """
+A boy stands 30 m from the foot of a tree and looks up at the top of the tree. His line of sight makes 40° with the ground. Which angle is this?
 
 1. He is looking up, from the horizontal.
 
@@ -318,8 +380,19 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "A scale drawing"
 body = """
-From a point 50 m from the foot of a building, the angle of elevation of its
-top is 45°. Use a scale drawing to find its height.
+From a point 50 m from the foot of a building, the angle of elevation of its top is 45°. Use a scale drawing to find its height.
+
+1. Choose a scale: 1 cm to 10 m. Then 50 m becomes 50 ÷ 10 = 5 cm.
+2. Draw a horizontal line 5 cm long for the ground.
+3. At one end (where the person stands), use a protractor to draw a line at 45° upwards.
+4. At the other end (the foot of the building), draw a line straight up (90°).
+5. The two lines meet. Measure the upright line: it is 5 cm.
+6. Change back to real size: 5 cm × 10 = 50 m.
+
+Answer: about 50 m. (With 45°, the height always equals the distance, because the triangle has two equal angles.)
+"""
+regular = """
+From a point 50 m from the foot of a building, the angle of elevation of its top is 45°. Use a scale drawing to find its height.
 
 1. Scale 1 cm to 10 m: draw a horizontal line 5 cm long.
 2. At one end draw a 45° angle; at the other end draw a vertical line.
@@ -555,28 +628,56 @@ prerequisites = ["jss1_angle_facts", "jss2_scale_drawing"]
 [[concepts.lessons]]
 title = "Directions as angles"
 body = """
-A bearing gives a direction as an angle:
+A bearing gives a direction as an angle. There are three rules:
+1. Always start from north.
+2. Always turn clockwise (the way a clock's hands move).
+3. Always write three figures. 45° is written 045°.
 
-- measured from north,
-- turning clockwise,
-- written with three figures.
+So:
+- north is 000°,
+- east is 090°,
+- south is 180°,
+- west is 270°.
+North-east, halfway between north and east, is 045°.
 
-So east is 090°, south is 180° and west is 270°. A direction halfway between
-north and east (north-east) is 045°.
+"The bearing of B from A" means: stand at A and face B. Draw a north line at A, then measure clockwise from north to the line AB.
 
-The bearing of B from A tells you which way to face at A to look at B. Draw a
-north line at A, then measure clockwise to the line AB.
+Compass directions such as N 30° E mean: face north, then turn 30° towards east. That is the bearing 030°.
+"""
+regular = """
+A bearing is measured from north, clockwise, in three figures: east 090°, south 180°, west 270°, north-east 045°.
 
-Back bearings: if the bearing of B from A is less than 180°, the bearing of A
-from B is that bearing plus 180°. If it is more than 180°, subtract 180°.
+The bearing of B from A is measured at A from the north line to AB. N 30° E is the bearing 030°.
+"""
 
-Compass directions are also written like N 30° E (30° from north towards
-east), which is the bearing 030°.
+[[concepts.lessons]]
+title = "Back bearings"
+body = """
+The back bearing is the way back. If you know the bearing of B from A, the bearing of A from B points the opposite way: exactly 180° round.
+
+- If the bearing is less than 180°, add 180°.
+- If the bearing is more than 180°, take away 180°.
+
+Example: the bearing of B from A is 070°. 070° is less than 180°, so the bearing of A from B is 070° + 180° = 250°.
+Example: the bearing of D from C is 300°. 300° is more than 180°, so the bearing of C from D is 300° - 180° = 120°.
+"""
+regular = """
+The back bearing differs by 180°: add 180° if the bearing is under 180°, otherwise subtract 180°. 070° gives 250°; 300° gives 120°.
 """
 
 [[concepts.examples]]
 title = "A back bearing"
 body = """
+The bearing of a market M from a school S is 065°. Find the bearing of S from M.
+
+1. We want the way back, from M to S. That is the opposite direction, 180° round.
+2. 065° is less than 180°, so add 180°.
+3. 065° + 180° = 245°.
+4. Check: 245° is between 180° (south) and 270° (west), so it points south-west. The market is to the north-east of the school, so the school is south-west of the market. ✓
+
+Answer: 245°.
+"""
+regular = """
 The bearing of a market M from a school S is 065°. Find the bearing of S from M.
 
 1. 065° is less than 180°, so add 180°.
@@ -589,6 +690,16 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Compass points as bearings"
 body = """
+Write the direction south-west as a three-figure bearing.
+
+1. Start at north (000°) and turn clockwise.
+2. Turning clockwise you pass east (090°) and reach south (180°).
+3. South-west is halfway between south and west. South to west is 90°, so halfway is 45° more.
+4. 180° + 45° = 225°.
+
+Answer: 225°.
+"""
+regular = """
 Write the direction south-west as a three-figure bearing.
 
 1. South is 180°.
@@ -829,33 +940,69 @@ description = "Use a² + b² = c² to find a missing side of a right-angled tria
 prerequisites = ["jss2_squares_square_roots", "jss1_plane_shape_properties"]
 
 [[concepts.lessons]]
-title = "Squares on the sides of a right-angled triangle"
+title = "The hypotenuse and the rule"
 body = """
-In a right-angled triangle, the longest side is opposite the right angle. It is
-called the hypotenuse.
+A right-angled triangle has one angle of 90° (a square corner).
 
-Pythagoras' theorem says that the square on the hypotenuse equals the sum of
-the squares on the other two sides:
+The longest side is opposite the right angle. It is called the hypotenuse. We call it c. The other two sides are a and b.
 
-    c² = a² + b²     (c is the hypotenuse)
+Pythagoras' theorem:
+    c² = a² + b²
+In words: the hypotenuse squared equals the other two sides squared and added.
 
-- To find the hypotenuse: square the two shorter sides, add, then take the
-  square root.
-- To find a shorter side: square the hypotenuse, subtract the square of the
-  known shorter side, then take the square root.
+Check with a 3, 4, 5 triangle: 5² = 25, and 3² + 4² = 9 + 16 = 25. ✓
 
-Some whole-number sets fit exactly. They are called Pythagorean triples:
-3, 4, 5; 5, 12, 13; 8, 15, 17; and multiples such as 6, 8, 10.
+Some whole numbers fit exactly. They are called Pythagorean triples:
+    3, 4, 5    5, 12, 13    8, 15, 17
+and multiples such as 6, 8, 10 (double 3, 4, 5).
+"""
+regular = """
+In a right-angled triangle the side opposite the right angle is the hypotenuse c, and
 
-The theorem also works backwards: if a² + b² = c², the triangle has a right
-angle opposite c.
+    c² = a² + b²
+
+Pythagorean triples fit exactly: 3, 4, 5; 5, 12, 13; 8, 15, 17; and multiples such as 6, 8, 10.
+"""
+
+[[concepts.lessons]]
+title = "Finding a missing side"
+body = """
+To find the hypotenuse (the longest side):
+1. Square the two shorter sides.
+2. Add them.
+3. Take the square root.
+
+To find a shorter side:
+1. Square the hypotenuse.
+2. Square the known shorter side and take it away.
+3. Take the square root.
+
+Check: the hypotenuse must be the longest side. If your "shorter side" comes out longer than the hypotenuse, you added when you should have subtracted.
+
+The rule also works backwards. If a² + b² = c², the triangle has a right angle opposite c.
+"""
+regular = """
+- Hypotenuse: square the other two sides, add, take the square root.
+- Shorter side: square the hypotenuse, subtract the square of the known side, take the square root.
+
+Conversely, if a² + b² = c², the angle opposite c is a right angle.
 """
 
 [[concepts.examples]]
 title = "Finding the hypotenuse"
 body = """
-A ladder reaches 12 m up a wall. Its foot is 5 m from the wall. How long is the
-ladder?
+A ladder reaches 12 m up a wall. Its foot is 5 m from the wall. How long is the ladder?
+
+1. The wall and the ground meet at a right angle. The ladder is opposite that right angle, so the ladder is the hypotenuse.
+2. Square the two shorter sides: 12² = 144 and 5² = 25.
+3. Add: 144 + 25 = 169. So c² = 169.
+4. Square root: c = √169 = 13, because 13 × 13 = 169.
+5. Check: 13 m is longer than 12 m and 5 m, as the hypotenuse should be. ✓
+
+Answer: 13 m.
+"""
+regular = """
+A ladder reaches 12 m up a wall. Its foot is 5 m from the wall. How long is the ladder?
 
 1. The ladder is the hypotenuse: c² = 12² + 5² = 144 + 25 = 169.
 2. c = √169 = 13.
@@ -867,8 +1014,19 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Finding a shorter side"
 body = """
-A right-angled triangle has hypotenuse 17 cm and one side 8 cm. Find the third
-side.
+A right-angled triangle has hypotenuse 17 cm and one side 8 cm. Find the third side.
+
+1. We want a shorter side, so subtract.
+2. Square the hypotenuse: 17² = 289.
+3. Square the known side: 8² = 64.
+4. Subtract: 289 - 64 = 225. So b² = 225.
+5. Square root: b = √225 = 15, because 15 × 15 = 225.
+6. Check: 8² + 15² = 64 + 225 = 289 = 17². ✓
+
+Answer: 15 cm.
+"""
+regular = """
+A right-angled triangle has hypotenuse 17 cm and one side 8 cm. Find the third side.
 
 1. b² = 17² - 8² = 289 - 64 = 225.
 2. b = √225 = 15.

@@ -14,22 +14,43 @@ description = "Solve linear equations that contain brackets or fractions, includ
 prerequisites = ["jss1_two_step_equations", "jss2_algebraic_fractions"]
 
 [[concepts.lessons]]
-title = "Clear the fractions first"
+title = "Expression or equation?"
 body = """
-An expression, such as 3x + 2, has no equals sign and cannot be solved. An
-equation, such as 3x + 2 = 17, says two things are equal, and can be solved.
+An expression is a group of terms with no equals sign, such as 3x + 2. You cannot solve it, because it does not say what it is equal to.
 
-When an equation contains fractions, multiply every term on both sides by the
-LCM of the denominators. This clears the fractions in one step.
+An equation has an equals sign, such as 3x + 2 = 17. It says two things are equal. Solving means finding the value of the letter that makes it true. Here x = 5, because 3 × 5 + 2 = 17.
 
-    x/3 + x/4 = 7
-    Multiply every term by 12:  4x + 3x = 84
-    7x = 84, so x = 12
+The golden rule: whatever you do to one side, do the same to the other side. Then the two sides stay equal, like a balanced scale.
+"""
+regular = """
+An expression such as 3x + 2 has no equals sign and cannot be solved. An equation such as 3x + 2 = 17 can: do the same to both sides until the letter is alone.
+"""
 
-When the equation contains brackets, expand them first. Then collect the letter
-terms on one side and the numbers on the other.
+[[concepts.lessons]]
+title = "Clear fractions, then brackets"
+body = """
+Fractions make equations hard. Get rid of them first.
 
-Always check the answer in the original equation.
+1. Find the LCM of all the denominators.
+2. Multiply every term on both sides by it. Every fraction cancels to a whole number.
+3. If there are brackets, expand them.
+4. Collect the letter terms on one side and the numbers on the other.
+5. Divide to get the letter alone.
+6. Check in the original equation.
+
+Example: x/3 + x/4 = 7
+1. LCM of 3 and 4 is 12.
+2. 12 × x/3 = 4x, 12 × x/4 = 3x, 12 × 7 = 84. So 4x + 3x = 84.
+4. 7x = 84.
+5. x = 84 ÷ 7 = 12.
+6. Check: 12/3 + 12/4 = 4 + 3 = 7. ✓
+
+Remember to multiply every term, including the numbers with no fraction.
+"""
+regular = """
+Multiply every term on both sides by the LCM of the denominators to clear the fractions. Expand any brackets, collect letters on one side and numbers on the other, then check in the original equation.
+
+    x/3 + x/4 = 7  →  4x + 3x = 84  →  x = 12
 """
 
 [[concepts.examples]]
@@ -37,8 +58,20 @@ title = "Fractions on both sides"
 body = """
 Solve (x + 2)/3 = (x - 1)/2.
 
-1. The LCM of 3 and 2 is 6. Multiply both sides by 6:
-   2(x + 2) = 3(x - 1).
+1. The denominators are 3 and 2. The LCM is 6.
+2. Multiply both sides by 6. Left: 6 × (x + 2)/3 = 2(x + 2). Right: 6 × (x - 1)/2 = 3(x - 1).
+   So 2(x + 2) = 3(x - 1).
+3. Expand the brackets: 2x + 4 = 3x - 3.
+4. Get the x terms together. Take 2x from both sides: 4 = x - 3.
+5. Add 3 to both sides: 7 = x.
+6. Check: (7 + 2)/3 = 9/3 = 3 and (7 - 1)/2 = 6/2 = 3. Both sides are 3. ✓
+
+Answer: x = 7.
+"""
+regular = """
+Solve (x + 2)/3 = (x - 1)/2.
+
+1. The LCM of 3 and 2 is 6. Multiply both sides by 6: 2(x + 2) = 3(x - 1).
 2. Expand: 2x + 4 = 3x - 3.
 3. Rearrange: 4 + 3 = 3x - 2x, so x = 7.
 
@@ -51,6 +84,18 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "A word problem with a fraction"
 body = """
+Half of a number added to a third of the same number gives 20. Find the number.
+
+1. We don't know the number, so call it n.
+2. Turn the words into an equation. Half of n is n/2. A third of n is n/3. Added together they give 20: n/2 + n/3 = 20.
+3. Clear the fractions. The LCM of 2 and 3 is 6. Multiply every term by 6: 3n + 2n = 120.
+4. Collect: 5n = 120.
+5. Divide both sides by 5: n = 24.
+6. Check with the words: half of 24 is 12, a third of 24 is 8, and 12 + 8 = 20. ✓
+
+Answer: 24.
+"""
+regular = """
 Half of a number added to a third of the same number gives 20. Find the number.
 
 1. Let the number be n: n/2 + n/3 = 20.
@@ -290,31 +335,61 @@ description = "Write and solve linear inequalities in one variable."
 prerequisites = ["jss1_two_step_equations", "jss1_number_line", "jss2_multiply_divide_directed"]
 
 [[concepts.lessons]]
-title = "Equations that allow many answers"
+title = "The inequality signs"
 body = """
-An inequality compares two amounts that need not be equal:
-
+An inequality compares two amounts that may not be equal. There are four signs:
 - x > 3 means x is greater than 3.
 - x < 3 means x is less than 3.
-- x ≥ 3 means x is greater than or equal to 3.
+- x ≥ 3 means x is greater than or equal to 3. (3 itself is allowed.)
 - x ≤ 3 means x is less than or equal to 3.
 
-"Pupils must be at least 10 years old" is a ≥ 10. "The lift holds at most 8
-people" is p ≤ 8.
+Tip: the sign opens towards the bigger amount, like a mouth eating the bigger number. In 5 > 2, the open side faces 5.
 
-Solve an inequality like an equation: do the same thing to both sides. There
-is one important difference. When you multiply or divide both sides by a
-negative number, reverse the inequality sign.
+Real-life words:
+- "at least 10" means ≥ 10. Example: pupils must be at least 10 years old: a ≥ 10.
+- "at most 8" means ≤ 8. Example: the lift holds at most 8 people: p ≤ 8.
+"""
+regular = """
+x > 3: greater than 3. x < 3: less than 3. x ≥ 3: greater than or equal to 3. x ≤ 3: less than or equal to 3.
 
-    -2x < 6
-    Divide by -2 and reverse the sign:  x > -3
+"At least 10" is ≥ 10; "at most 8" is ≤ 8.
+"""
 
-The answer is usually a range of values, not a single number.
+[[concepts.lessons]]
+title = "Solving an inequality"
+body = """
+Solve an inequality just like an equation: do the same thing to both sides.
+
+There is one important difference. When you multiply or divide both sides by a negative number, you must turn the sign round (reverse it). > becomes <, and ≤ becomes ≥.
+
+Why? Look at 2 < 5, which is true. Multiply both sides by -1: -2 and -5. Now -2 is bigger than -5, so -2 > -5. The sign had to turn round.
+
+Example: -2x < 6
+    Divide both sides by -2 and reverse the sign: x > -3.
+
+The answer is usually a range of numbers, not one number. x > -3 means every number bigger than -3 works.
+"""
+regular = """
+Solve an inequality like an equation. When you multiply or divide both sides by a negative number, reverse the sign:
+
+    -2x < 6  →  x > -3
+
+The answer is usually a range of values.
 """
 
 [[concepts.examples]]
 title = "A two-step inequality"
 body = """
+Solve 3x + 5 ≤ 20.
+
+1. Get the x term alone. Take 5 from both sides: 3x ≤ 15.
+2. Divide both sides by 3. 3 is positive, so the sign stays the same: x ≤ 5.
+3. Check with a number that should work, x = 5: 3 × 5 + 5 = 20, and 20 ≤ 20 is true. ✓
+4. Check with one that should not, x = 6: 18 + 5 = 23, and 23 ≤ 20 is false. ✓
+
+Answer: x ≤ 5.
+"""
+regular = """
 Solve 3x + 5 ≤ 20.
 
 1. Subtract 5 from both sides: 3x ≤ 15.
@@ -327,6 +402,17 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Dividing by a negative"
 body = """
+Solve 7 - 2y > 1.
+
+1. Take 7 from both sides: -2y > -6.
+2. Divide both sides by -2. We are dividing by a negative number, so reverse the sign: y < 3.
+   (-6 ÷ -2 = 3.)
+3. Check with y = 0, which is less than 3: 7 - 0 = 7, and 7 > 1 is true. ✓
+4. Check with y = 4, which is not less than 3: 7 - 8 = -1, and -1 > 1 is false. ✓
+
+Answer: y < 3.
+"""
+regular = """
 Solve 7 - 2y > 1.
 
 1. Subtract 7 from both sides: -2y > -6.
@@ -571,28 +657,54 @@ prerequisites = ["jss2_linear_inequalities"]
 [[concepts.lessons]]
 title = "Circles and arrows"
 body = """
-The solution of an inequality can be shown on a number line.
+We can draw the answer to an inequality on a number line.
 
-- Draw a circle at the boundary number.
-- Use an open (empty) circle for < or >, because the boundary is not included.
-- Use a closed (filled) circle for ≤ or ≥, because the boundary is included.
-- Draw an arrow from the circle in the direction of the solutions: right for
-  "greater than", left for "less than".
+1. Draw a circle at the boundary number (the number in the inequality).
+2. Choose the kind of circle:
+   - Open (empty) circle for < or >. The boundary number is NOT included.
+   - Closed (filled in) circle for ≤ or ≥. The boundary number IS included.
+3. Draw an arrow from the circle to show where the answers are:
+   - Right for "greater than" (> or ≥).
+   - Left for "less than" (< or ≤).
 
-So x ≥ 2 is a filled circle at 2 with an arrow pointing right.
+Example: x ≥ 2 is a filled circle at 2 with an arrow pointing right.
+Example: x < -1 is an open circle at -1 with an arrow pointing left.
+"""
+regular = """
+Mark the boundary with an open circle for < or > (not included) or a filled circle for ≤ or ≥ (included), and draw the arrow right for greater than, left for less than. x ≥ 2 is a filled circle at 2 with an arrow to the right.
+"""
 
-A double inequality such as -1 < x ≤ 4 means x is more than -1 and at most 4.
-It is a line segment from an open circle at -1 to a filled circle at 4.
+[[concepts.lessons]]
+title = "Double inequalities and whole numbers"
+body = """
+A double inequality has two signs, such as -1 < x ≤ 4. It means x is more than -1 AND at most 4. So x is between -1 and 4.
 
-When the letter stands for a whole number (an integer), you can list the
-solutions instead: for -1 < x ≤ 4, the integers are 0, 1, 2, 3 and 4.
+On a number line it is a line segment (no arrow):
+- an open circle at -1 (because of <),
+- a filled circle at 4 (because of ≤),
+- a line joining them.
+
+Sometimes the letter must be an integer (a whole number, which can be negative or zero). Then you can list the answers instead.
+For -1 < x ≤ 4: -1 is not included, 4 is included. The integers are 0, 1, 2, 3, 4.
+"""
+regular = """
+A double inequality such as -1 < x ≤ 4 is a segment from an open circle at -1 to a filled circle at 4. If x is an integer, list the values: 0, 1, 2, 3, 4.
 """
 
 [[concepts.examples]]
 title = "Reading a number line"
 body = """
-A number line shows an open circle at 3 and an arrow pointing left. Write the
-inequality.
+A number line shows an open circle at 3 and an arrow pointing left. Write the inequality.
+
+1. The circle is at 3, so 3 is the boundary.
+2. The circle is open (empty). That means 3 is not included, so the sign is < or >, not ≤ or ≥.
+3. The arrow points left, towards smaller numbers. So x is less than 3.
+4. Put it together: x < 3.
+
+Answer: x < 3.
+"""
+regular = """
+A number line shows an open circle at 3 and an arrow pointing left. Write the inequality.
 
 1. Open circle: 3 is not included, so the sign is < or >.
 2. Arrow left: the values are less than 3.
@@ -604,6 +716,16 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Integers in a range"
 body = """
+List the integers that satisfy -2 ≤ x < 3.
+
+1. Read the left sign: -2 ≤ x. The sign ≤ includes -2, so -2 is in the list.
+2. Read the right sign: x < 3. The sign < does not include 3, so 3 is not in the list.
+3. Count up in whole numbers from -2, stopping before 3: -2, -1, 0, 1, 2.
+4. Don't forget 0. It is an integer too.
+
+Answer: -2, -1, 0, 1, 2.
+"""
+regular = """
 List the integers that satisfy -2 ≤ x < 3.
 
 1. -2 is included (≤), 3 is not (<).

@@ -14,25 +14,59 @@ description = "Use C = 2πr and A = πr² with π = 22/7 or 3.14."
 prerequisites = ["jss1_plane_shape_properties", "jss1_multiply_divide_fractions", "jss2_squares_square_roots"]
 
 [[concepts.lessons]]
-title = "The number π"
+title = "Parts of a circle and the number π"
 body = """
-For every circle, the circumference divided by the diameter gives the same
-number, a little more than 3. This number is called π (pi). Its value is
-3.14159..., and we usually use π = 22/7 or π = 3.14.
+Parts of a circle:
+- The centre is the middle point.
+- The radius (r) is the distance from the centre to the edge.
+- The diameter (d) goes right across through the centre. It is two radii: d = 2r.
+- The circumference (C) is the distance all the way round the edge.
 
-- Circumference (distance around): C = πd = 2πr.
-- Area (space inside): A = πr².
+For every circle, big or small, the circumference divided by the diameter gives the same number, a little more than 3. This number is called π (say "pie").
 
-Here r is the radius and d = 2r is the diameter. Use the radius in the area
-formula, not the diameter.
+π = 3.14159... It never ends, so we use an easy value:
+- π = 22/7 is easiest when the radius is a multiple of 7 (7, 14, 21, ...).
+- π = 3.14 when the question says so.
+"""
+regular = """
+The radius r goes from the centre to the edge; the diameter d = 2r. For every circle, circumference ÷ diameter = π = 3.14159..., usually taken as 22/7 (handy when r is a multiple of 7) or 3.14.
+"""
 
-π = 22/7 is easiest when the radius is a multiple of 7. Use π = 3.14 when the
-question says so.
+[[concepts.lessons]]
+title = "The two formulas"
+body = """
+Circumference (distance round the edge):
+    C = πd   or   C = 2πr
+Both are the same, because d = 2r.
+
+Area (the space inside):
+    A = πr²   (π × r × r)
+
+Be careful: the area formula uses the radius, not the diameter. If you are given the diameter, halve it first.
+
+Units: circumference is a length (cm, m). Area is in square units (cm², m²).
+"""
+regular = """
+C = πd = 2πr
+    A = πr²
+
+Use the radius in the area formula, not the diameter. Area is in square units.
 """
 
 [[concepts.examples]]
 title = "Circumference"
 body = """
+A round table has radius 21 cm. Find its circumference. (Take π = 22/7.)
+
+1. We know the radius, r = 21. Use C = 2πr.
+2. C = 2 × 22/7 × 21.
+3. 21 is a multiple of 7, so divide first: 21 ÷ 7 = 3. Now C = 2 × 22 × 3.
+4. 2 × 22 = 44, and 44 × 3 = 132.
+5. Check: π is a bit more than 3, and the diameter is 42, so C should be a bit more than 3 × 42 = 126. 132 is. ✓
+
+Answer: 132 cm.
+"""
+regular = """
 A round table has radius 21 cm. Find its circumference. (Take π = 22/7.)
 
 1. C = 2πr = 2 × 22/7 × 21.
@@ -45,6 +79,16 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Area from a diameter"
 body = """
+A circular garden has diameter 10 m. Find its area. (Take π = 3.14.)
+
+1. The area formula needs the radius. Radius = diameter ÷ 2 = 10 ÷ 2 = 5 m.
+2. A = πr² = 3.14 × 5 × 5.
+3. 5 × 5 = 25, and 3.14 × 25 = 78.5.
+4. Area is in square units: m².
+
+Answer: 78.5 m².
+"""
+regular = """
 A circular garden has diameter 10 m. Find its area. (Take π = 3.14.)
 
 1. Radius = 10 ÷ 2 = 5 m.
@@ -276,32 +320,69 @@ description = "Find the curved surface area, total surface area and volume of a 
 prerequisites = ["jss2_circle_measure", "jss1_volume_cuboid"]
 
 [[concepts.lessons]]
-title = "A circle stretched upwards"
+title = "Volume of a cylinder"
 body = """
-A cylinder has two equal circular ends and a curved side, like a tin of milk
-or a water tank.
+A cylinder has two equal circles at the ends and a curved side, like a tin of milk or a water tank.
 
-Volume. A cylinder is a stack of circles, so
+Volume is the space inside. Think of a cylinder as a pile of equal circles, one on top of another.
+    volume = area of the circle at the bottom × height
+    V = πr²h
 
-    V = area of base × height = πr²h.
+Here r is the radius of the circle and h is the height.
 
-Surface area. Unroll the curved side and it becomes a rectangle. Its length is
-the circumference 2πr and its width is the height h. So
+Changing units of capacity:
+- 1,000 cm³ = 1 litre
+- 1 dm³ = 1 litre
+- 1 m³ = 1,000 litres
+"""
+regular = """
+A cylinder has two equal circular ends and a curved side.
 
-    curved surface area = 2πrh,
-    total surface area  = 2πrh + 2πr²   (curved side plus the two ends).
+    V = area of base × height = πr²h
 
-An open cylinder, such as a cup or a bucket, has only one end:
-2πrh + πr².
+1,000 cm³ = 1 litre = 1 dm³, and 1 m³ = 1,000 litres.
+"""
 
-1,000 cm³ = 1 litre, and 1 m³ = 1,000 litres.
+[[concepts.lessons]]
+title = "Surface area of a cylinder"
+body = """
+Surface area is the area of the outside: how much paper would cover it.
+
+Curved side: imagine cutting the label off a tin and laying it flat. It is a rectangle.
+- Its length is the distance round the circle: the circumference, 2πr.
+- Its width is the height of the tin, h.
+So curved surface area = 2πr × h = 2πrh.
+
+Each end is a circle with area πr². There are two ends.
+
+    total surface area = 2πrh + 2πr²   (curved side + two ends)
+
+An open cylinder, such as a cup or bucket, has only one end:
+    2πrh + πr²
+"""
+regular = """
+The curved side unrolls into a rectangle 2πr by h:
+
+    curved surface area = 2πrh
+    total surface area = 2πrh + 2πr²
+    open cylinder (one end) = 2πrh + πr²
 """
 
 [[concepts.examples]]
 title = "Volume of a tank"
 body = """
-A cylindrical water tank has radius 7 dm and height 10 dm. How many litres does
-it hold? (Take π = 22/7. 1 dm³ = 1 litre.)
+A cylindrical water tank has radius 7 dm and height 10 dm. How many litres does it hold? (Take π = 22/7. 1 dm³ = 1 litre.)
+
+1. Use V = πr²h, with r = 7 and h = 10.
+2. V = 22/7 × 7 × 7 × 10.
+3. Cancel one 7 with the 7 under 22: 22/7 × 7 = 22. Now V = 22 × 7 × 10.
+4. 22 × 7 = 154, and 154 × 10 = 1,540 dm³.
+5. 1 dm³ = 1 litre, so 1,540 dm³ = 1,540 litres.
+
+Answer: 1,540 litres.
+"""
+regular = """
+A cylindrical water tank has radius 7 dm and height 10 dm. How many litres does it hold? (Take π = 22/7. 1 dm³ = 1 litre.)
 
 1. V = πr²h = 22/7 × 7 × 7 × 10.
 2. = 22 × 7 × 10 = 1,540 dm³.
@@ -313,8 +394,18 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Label for a tin"
 body = """
-A tin has radius 3.5 cm and height 10 cm. What area of paper covers its curved
-side? (Take π = 22/7.)
+A tin has radius 3.5 cm and height 10 cm. What area of paper covers its curved side? (Take π = 22/7.)
+
+1. The label covers only the curved side, not the ends. Use curved surface area = 2πrh.
+2. 2πrh = 2 × 22/7 × 3.5 × 10.
+3. 3.5 ÷ 7 = 0.5, so 22/7 × 3.5 = 22 × 0.5 = 11.
+4. Now 2 × 11 × 10 = 220.
+5. It is an area, so the unit is cm².
+
+Answer: 220 cm².
+"""
+regular = """
+A tin has radius 3.5 cm and height 10 cm. What area of paper covers its curved side? (Take π = 22/7.)
 
 1. Curved surface area = 2πrh = 2 × 22/7 × 3.5 × 10.
 2. 22/7 × 3.5 = 11, so 2 × 11 × 10 = 220.
@@ -547,23 +638,50 @@ description = "Use V = (1/3)πr²h to find the volume of a cone."
 prerequisites = ["jss2_cylinder"]
 
 [[concepts.lessons]]
+title = "What a cone is"
+body = """
+A cone has a circle at the bottom (the base) and narrows to a point at the top. The point is called the vertex. A funnel and an ice-cream cone are cones.
+
+Two measurements matter:
+- r, the radius of the base circle.
+- h, the perpendicular height. This is the straight-up distance from the middle of the base to the vertex. It is NOT the sloping side, which is longer.
+"""
+regular = """
+A cone has a circular base and narrows to a point (the vertex). r is the base radius and h is the perpendicular height, not the sloping side.
+"""
+
+[[concepts.lessons]]
 title = "A third of a cylinder"
 body = """
-A cone has a circular base and narrows to a point (the vertex), like a funnel
-or an ice-cream cone.
+Take a cone and a cylinder with the same base and the same height. Fill the cone with water and pour it into the cylinder. It takes exactly three cones to fill the cylinder.
 
-If you fill a cone with water and pour it into a cylinder with the same base
-and the same height, it takes exactly three cones to fill the cylinder. So
+So a cone holds one third of the matching cylinder:
+    volume of cylinder = πr²h
+    volume of cone = 1/3 × πr²h
 
-    volume of a cone = 1/3 × πr²h.
+Tip: when h is a multiple of 3, divide it by 3 first. The sum is then easier.
+"""
+regular = """
+A cone holds one third of a cylinder with the same base and height:
 
-Here r is the radius of the base and h is the perpendicular height: the
-straight-up distance from the base to the vertex, not the sloping side.
+    V = 1/3 × πr²h
 """
 
 [[concepts.examples]]
 title = "Volume of a funnel"
 body = """
+A cone has base radius 7 cm and height 9 cm. Find its volume. (Take π = 22/7.)
+
+1. Use V = 1/3 × πr²h, with r = 7 and h = 9.
+2. V = 1/3 × 22/7 × 7 × 7 × 9.
+3. Make it easier. 22/7 × 7 = 22. And 1/3 × 9 = 3.
+4. Now V = 22 × 7 × 3.
+5. 22 × 7 = 154, and 154 × 3 = 462.
+6. Volume is in cubic units: cm³.
+
+Answer: 462 cm³.
+"""
+regular = """
 A cone has base radius 7 cm and height 9 cm. Find its volume. (Take π = 22/7.)
 
 1. V = 1/3 × 22/7 × 7 × 7 × 9.
@@ -576,8 +694,16 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Cone and cylinder"
 body = """
-A cylinder and a cone have the same radius and the same height. The cylinder
-holds 900 cm³. How much does the cone hold?
+A cylinder and a cone have the same radius and the same height. The cylinder holds 900 cm³. How much does the cone hold?
+
+1. A cone with the same base and height holds one third of the cylinder.
+2. One third of 900: 900 ÷ 3 = 300.
+3. Check: three cones would be 3 × 300 = 900, which fills the cylinder. ✓
+
+Answer: 300 cm³.
+"""
+regular = """
+A cylinder and a cone have the same radius and the same height. The cylinder holds 900 cm³. How much does the cone hold?
 
 1. A cone holds one third of the matching cylinder.
 2. 900 ÷ 3 = 300.

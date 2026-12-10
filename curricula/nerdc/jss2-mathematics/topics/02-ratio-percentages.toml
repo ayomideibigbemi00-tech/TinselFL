@@ -14,30 +14,69 @@ description = "Write and simplify ratios, and share an amount in a given ratio."
 prerequisites = ["jss1_equivalent_fractions"]
 
 [[concepts.lessons]]
-title = "Comparing parts"
+title = "What a ratio is"
 body = """
-A ratio compares two or more quantities of the same kind. If a class has 12
-boys and 18 girls, the ratio of boys to girls is 12 : 18. Order matters: girls
-to boys is 18 : 12.
+A ratio compares two (or more) amounts of the same kind. We write it with a colon (:).
 
-Ratios simplify like fractions. Divide every part by the HCF:
-12 : 18 = 2 : 3. Before simplifying, make sure the quantities are in the same
-unit: 50 cm : 2 m = 50 cm : 200 cm = 1 : 4.
+A class has 12 boys and 18 girls. The ratio of boys to girls is 12 : 18. We say "12 to 18".
 
-A ratio a : b can be written as the fraction a/b. Boys : girls = 2 : 3 means
-there are 2/3 as many boys as girls. Boys make up 2/5 of the class, because
-there are 2 + 3 = 5 parts in all.
+Order matters. Boys to girls is 12 : 18, but girls to boys is 18 : 12.
 
+Ratios can be simplified, just like fractions. Divide every part by the same number (best: the HCF).
+    12 : 18. The HCF of 12 and 18 is 6. 12 ÷ 6 = 2 and 18 ÷ 6 = 3. So 12 : 18 = 2 : 3.
+This means: for every 2 boys there are 3 girls.
+
+Before simplifying, both amounts must be in the same unit.
+    50 cm : 2 m. Change 2 m to 200 cm. 50 : 200 = 1 : 4.
+
+A ratio also gives fractions. Boys : girls = 2 : 3 means there are 2 + 3 = 5 parts in all. So boys are 2/5 of the class and girls are 3/5.
+"""
+regular = """
+A ratio compares quantities of the same kind; order matters. 12 boys and 18 girls give boys : girls = 12 : 18.
+
+Simplify by dividing every part by the HCF: 12 : 18 = 2 : 3. Use the same units first: 50 cm : 2 m = 50 : 200 = 1 : 4.
+
+In 2 : 3 there are 5 parts, so boys make up 2/5 of the class.
+"""
+
+[[concepts.lessons]]
+title = "Sharing in a ratio"
+body = """
 To share an amount in a ratio:
+1. Add the numbers in the ratio. This tells you how many equal parts there are in all.
+2. Divide the amount by the number of parts. This gives the size of one part.
+3. Multiply one part by each number in the ratio.
+4. Check: the shares must add up to the amount you started with.
 
-1. Add the parts to find the total number of parts.
+Example: share 20 mangoes between Ada and Bayo in the ratio 3 : 2.
+1. Parts: 3 + 2 = 5.
+2. One part: 20 ÷ 5 = 4 mangoes.
+3. Ada gets 3 parts: 3 × 4 = 12. Bayo gets 2 parts: 2 × 4 = 8.
+4. Check: 12 + 8 = 20. ✓
+"""
+regular = """
+To share an amount in a ratio:
+1. Add the parts.
 2. Divide the amount by the total to find one part.
 3. Multiply one part by each number in the ratio.
+
+20 mangoes in the ratio 3 : 2: one part = 20 ÷ 5 = 4, so the shares are 12 and 8.
 """
 
 [[concepts.examples]]
 title = "Sharing money"
 body = """
+Share ₦45,000 between Ada and Bayo in the ratio 4 : 5.
+
+1. Add the numbers in the ratio to find the number of equal parts: 4 + 5 = 9 parts.
+2. Find one part: ₦45,000 ÷ 9 = ₦5,000.
+3. Ada gets 4 parts: 4 × ₦5,000 = ₦20,000.
+4. Bayo gets 5 parts: 5 × ₦5,000 = ₦25,000.
+5. Check: ₦20,000 + ₦25,000 = ₦45,000. ✓ And Bayo, with the bigger number in the ratio, gets more. ✓
+
+Answer: Ada ₦20,000, Bayo ₦25,000.
+"""
+regular = """
 Share ₦45,000 between Ada and Bayo in the ratio 4 : 5.
 
 1. Total parts: 4 + 5 = 9.
@@ -51,6 +90,17 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Simplifying with different units"
 body = """
+Simplify the ratio 1.5 kg : 600 g.
+
+1. The units are different (kg and g), so we cannot compare yet. Change kg to g. 1 kg = 1,000 g, so 1.5 kg = 1.5 × 1,000 = 1,500 g.
+2. Now the ratio is 1,500 : 600. Both are in grams, so we can drop the units.
+3. Find a number that divides both. The HCF of 1,500 and 600 is 300.
+4. Divide: 1,500 ÷ 300 = 5 and 600 ÷ 300 = 2.
+5. Check: 5 and 2 have no common factor except 1, so we are done.
+
+Answer: 5 : 2.
+"""
+regular = """
 Simplify the ratio 1.5 kg : 600 g.
 
 1. Same units: 1.5 kg = 1,500 g, so the ratio is 1,500 : 600.
@@ -293,29 +343,88 @@ description = "Find a percentage of an amount, write one amount as a percentage 
 prerequisites = ["jss1_fractions_decimals_percentages"]
 
 [[concepts.lessons]]
-title = "Percent means out of a hundred"
+title = "A percentage of an amount"
 body = """
-Three common jobs with percentages:
+Per cent means "out of 100". So 15% means 15 out of every 100, which is the fraction 15/100 or the decimal 0.15.
 
-1. A percentage of an amount. Change the percentage to a fraction or decimal
-   and multiply. 15% of ₦8,000 = 15/100 × 8,000 = ₦1,200.
+To find a percentage of an amount:
+1. Write the percentage as a fraction over 100.
+2. Multiply it by the amount. ("Of" means multiply.)
 
-2. One amount as a percentage of another. Make a fraction (part over whole)
-   and multiply by 100. 18 out of 24 = 18/24 × 100 = 75%.
+Example: 15% of ₦8,000.
+    15/100 × 8,000 = 15 × 80 = ₦1,200.
+A quick way: 1% of ₦8,000 is ₦8,000 ÷ 100 = ₦80. So 15% is 15 × ₦80 = ₦1,200.
+"""
+regular = """
+Per cent means out of 100, so 15% = 15/100 = 0.15.
 
-3. Increase or decrease by a percentage. Find the percentage of the amount,
-   then add it or subtract it. Or multiply in one step: an increase of 20%
-   multiplies by 1.20, and a decrease of 20% multiplies by 0.80.
+To find a percentage of an amount, multiply: 15% of ₦8,000 = 15/100 × 8,000 = ₦1,200.
+"""
 
-    ₦5,000 increased by 20% = 5,000 × 1.2 = ₦6,000.
+[[concepts.lessons]]
+title = "One amount as a percentage of another"
+body = """
+Sometimes we want to say how big one amount is compared with another, as a percentage. For example, a test score.
 
-Always check whether a percentage is "of" the original amount. It almost
-always is.
+How to do it:
+1. Write a fraction: the part on top, the whole at the bottom.
+2. Multiply by 100.
+
+Example: 18 out of 24.
+1. Fraction: 18/24.
+2. 18/24 × 100 = 1,800 ÷ 24 = 75.
+So 18 out of 24 is 75%.
+
+Tip: simplify the fraction first if you can. 18/24 = 3/4, and 3/4 × 100 = 75.
+"""
+regular = """
+To write one amount as a percentage of another, put the part over the whole and multiply by 100:
+
+18 out of 24 = 18/24 × 100 = 75%.
+"""
+
+[[concepts.lessons]]
+title = "Increasing and decreasing by a percentage"
+body = """
+Prices go up and down by percentages.
+
+To increase an amount by a percentage:
+1. Find that percentage of the amount.
+2. Add it on.
+Example: ₦5,000 increased by 20%. 20% of 5,000 = ₦1,000. New amount = 5,000 + 1,000 = ₦6,000.
+
+To decrease, find the percentage and take it away instead.
+Example: ₦5,000 decreased by 20%. 5,000 - 1,000 = ₦4,000.
+
+A one-step shortcut: the old amount is 100%.
+- After a 20% increase you have 100% + 20% = 120% of it, so multiply by 1.20.
+- After a 20% decrease you have 100% - 20% = 80% of it, so multiply by 0.80.
+    5,000 × 1.2 = ₦6,000.
+
+The percentage is almost always "of" the original (starting) amount.
+"""
+regular = """
+To increase or decrease by a percentage, find that percentage of the amount and add or subtract it. In one step, multiply by (100 + r)% or (100 - r)%:
+
+    ₦5,000 increased by 20% = 5,000 × 1.2 = ₦6,000
+    ₦5,000 decreased by 20% = 5,000 × 0.8 = ₦4,000
+
+The percentage is almost always of the original amount.
 """
 
 [[concepts.examples]]
 title = "A test score as a percentage"
 body = """
+Chinedu scored 42 out of 60 in a test. What is his score as a percentage?
+
+1. Write the score as a fraction: the part he got on top, the total marks at the bottom: 42/60.
+2. Simplify if you can. Both divide by 6: 42 ÷ 6 = 7 and 60 ÷ 6 = 10. So 42/60 = 7/10.
+3. Multiply by 100 to get a percentage: 7/10 × 100 = 700 ÷ 10 = 70.
+4. Check: 70% of 60 = 0.7 × 60 = 42. ✓
+
+Answer: 70%.
+"""
+regular = """
 Chinedu scored 42 out of 60 in a test. What is his score as a percentage?
 
 1. Fraction: 42/60.
@@ -328,6 +437,16 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "A price rise"
 body = """
+A bag of rice cost ₦60,000. The price went up by 15%. What is the new price?
+
+1. First find 15% of the old price. 1% of ₦60,000 is ₦60,000 ÷ 100 = ₦600.
+2. So 15% is 15 × ₦600 = ₦9,000. This is how much the price went up.
+3. The price went up, so add: ₦60,000 + ₦9,000 = ₦69,000.
+4. Another way, in one step: the new price is 115% of the old one. 60,000 × 1.15 = ₦69,000. ✓
+
+Answer: ₦69,000.
+"""
+regular = """
 A bag of rice cost ₦60,000. The price went up by 15%. What is the new price?
 
 1. 15% of ₦60,000 = 0.15 × 60,000 = ₦9,000.
