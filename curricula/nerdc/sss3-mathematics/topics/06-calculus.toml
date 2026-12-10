@@ -14,27 +14,57 @@ description = "Find simple limits and the derivative of a polynomial from first 
 prerequisites = ["sss2_gradient_of_curve", "jss2_expanding_binomials", "jss3_difference_of_two_squares"]
 
 [[concepts.lessons]]
-title = "The gradient of a chord that shrinks"
+title = "Limits"
 body = """
-Limits. lim(x → a) f(x) is the value f(x) gets closer and closer to as x gets
-closer to a. Often you can substitute directly: lim(x → 3) (2x + 1) = 7.
-If substituting gives 0/0, simplify first:
-    lim(x → 2) (x² - 4)/(x - 2) = lim(x → 2) (x + 2) = 4.
+The words:
+- lim(x → a) f(x) means "the value f(x) gets closer and closer to as x gets closer and closer to a". Say "the limit as x tends to a".
 
-First principles. The gradient of the chord from (x, f(x)) to (x + h, f(x + h))
-is
-    [f(x + h) - f(x)] / h.
-As h → 0, the chord becomes the tangent. The limit is the derivative, written
-f'(x) or dy/dx.
+Method:
+1. Try putting x = a straight in. If you get a normal number, that is the limit.
+   lim(x → 3) (2x + 1) = 2(3) + 1 = 7.
+2. If you get 0/0, the answer is hidden. Factorise, cancel, then put x = a in.
+   lim(x → 2) (x² - 4)/(x - 2): putting in 2 gives 0/0.
+   Factorise: (x - 2)(x + 2)/(x - 2) = x + 2.
+   Now put in 2: 2 + 2 = 4.
+"""
+regular = """
+lim(x → a) f(x) is the value f(x) approaches as x approaches a. Often substitute directly: lim(x → 3) (2x + 1) = 7. If that gives 0/0, simplify first: lim(x → 2) (x² - 4)/(x - 2) = lim(x → 2) (x + 2) = 4.
+"""
 
-For f(x) = x²:
-    [(x + h)² - x²]/h = (2xh + h²)/h = 2x + h  ->  2x as h → 0.
+[[concepts.lessons]]
+title = "Differentiation from first principles"
+body = """
+The gradient of a curve keeps changing. Here is how to find it at any point.
+
+1. Take two points on the curve: (x, f(x)) and a point a tiny bit further along, (x + h, f(x + h)).
+2. The straight line joining them is a chord. Its gradient is
+       [f(x + h) - f(x)] ÷ h
+3. Now let h shrink towards 0. The second point slides towards the first, and the chord turns into the tangent.
+4. The limit of the chord's gradient is the derivative, written f'(x) or dy/dx.
+
+Example: f(x) = x²
+    [(x + h)² - x²] ÷ h = (x² + 2xh + h² - x²) ÷ h = (2xh + h²) ÷ h = 2x + h
+    As h → 0, this becomes 2x.
 So the gradient of y = x² at any point is 2x.
+"""
+regular = """
+The gradient of the chord from (x, f(x)) to (x + h, f(x + h)) is [f(x + h) - f(x)]/h. As h → 0 the chord becomes the tangent; the limit is the derivative f'(x) or dy/dx. For x²: (2xh + h²)/h = 2x + h → 2x.
 """
 
 [[concepts.examples]]
 title = "First principles for 3x²"
 body = """
+Differentiate y = 3x² from first principles.
+
+1. f(x + h) = 3(x + h)² = 3(x² + 2xh + h²) = 3x² + 6xh + 3h².
+2. f(x + h) - f(x) = 3x² + 6xh + 3h² - 3x² = 6xh + 3h².
+3. Divide by h: (6xh + 3h²) ÷ h = 6x + 3h.
+4. Let h → 0. The 3h disappears: dy/dx = 6x.
+5. Check with the power rule: 2 × 3x¹ = 6x. ✓
+
+Answer: dy/dx = 6x.
+"""
+regular = """
 Differentiate y = 3x² from first principles.
 
 1. f(x + h) - f(x) = 3(x² + 2xh + h²) - 3x² = 6xh + 3h².
@@ -46,6 +76,16 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "A limit"
 body = """
+Find lim(x → 1) (x² + x - 2)/(x - 1).
+
+1. Try x = 1: top 1 + 1 - 2 = 0, bottom 1 - 1 = 0. That is 0/0, so simplify first.
+2. Factorise the top: two numbers that multiply to -2 and add to 1 are 2 and -1. So x² + x - 2 = (x + 2)(x - 1).
+3. Cancel (x - 1): the expression becomes x + 2.
+4. Now put x = 1: 1 + 2 = 3.
+
+Answer: 3.
+"""
+regular = """
 Find lim(x → 1) (x² + x - 2)/(x - 1).
 
 (x² + x - 2) = (x + 2)(x - 1), so the expression is x + 2 → 3.
@@ -280,30 +320,61 @@ description = "Differentiate powers of x, constants, sums and differences, inclu
 prerequisites = ["sss3_limits_first_principles", "sss1_laws_of_indices"]
 
 [[concepts.lessons]]
-title = "Bring the power down, reduce it by one"
+title = "The power rule"
 body = """
+Differentiating finds the gradient formula dy/dx.
+
 The power rule:
-    if y = axⁿ, then dy/dx = naxⁿ⁻¹.
 
-    y = x³      ->  dy/dx = 3x²
-    y = 4x³     ->  dy/dx = 12x²
-    y = 7x      ->  dy/dx = 7
-    y = 5       ->  dy/dx = 0     (a constant does not change)
+    if y = axⁿ, then dy/dx = n × a × xⁿ⁻¹
 
-Sums and differences: differentiate term by term.
+"Bring the power down to multiply, then take 1 off the power."
+
+    y = x³    ->  dy/dx = 3x²
+    y = 4x³   ->  dy/dx = 3 × 4x² = 12x²
+    y = 7x    ->  dy/dx = 7       (x¹ becomes x⁰ = 1)
+    y = 5     ->  dy/dx = 0       (a number on its own never changes, so its gradient is 0)
+
+For sums and differences, do each term on its own:
     y = 5x² - 3x + 7  ->  dy/dx = 10x - 3
+"""
+regular = """
+If y = axⁿ, then dy/dx = naxⁿ⁻¹: x³ gives 3x², 4x³ gives 12x², 7x gives 7, and a constant gives 0. Differentiate sums term by term: 5x² - 3x + 7 gives 10x - 3.
+"""
 
-Rewrite first using indices:
-    y = 1/x² = x⁻²     ->  dy/dx = -2x⁻³ = -2/x³
-    y = √x = x^(1/2)   ->  dy/dx = (1/2)x^(-1/2)
+[[concepts.lessons]]
+title = "Rewrite first"
+body = """
+The power rule only works on terms written as axⁿ. So rewrite first.
 
-Expand brackets before differentiating:
+Fractions: 1/xⁿ = x⁻ⁿ.
+    y = 1/x² = x⁻²  ->  dy/dx = -2x⁻³ = -2/x³
+
+Roots: √x = x^(1/2).
+    y = √x = x^(1/2)  ->  dy/dx = (1/2)x^(-1/2)
+
+Brackets: multiply them out first.
     y = (x + 1)(x - 2) = x² - x - 2  ->  dy/dx = 2x - 1
+"""
+regular = """
+Rewrite with indices first: 1/x² = x⁻² gives -2/x³; √x = x^(1/2) gives (1/2)x^(-1/2). Expand brackets first: (x + 1)(x - 2) = x² - x - 2 gives 2x - 1.
 """
 
 [[concepts.examples]]
 title = "A polynomial"
 body = """
+Differentiate y = 2x⁴ - x³ + 6x - 1.
+
+1. Do each term on its own.
+2. 2x⁴: bring down 4, take 1 off the power: 4 × 2x³ = 8x³.
+3. -x³: 3 × (-x²) = -3x².
+4. 6x: the power is 1, so it becomes 6.
+5. -1: a number on its own gives 0.
+6. Put together: 8x³ - 3x² + 6.
+
+Answer: dy/dx = 8x³ - 3x² + 6.
+"""
+regular = """
 Differentiate y = 2x⁴ - x³ + 6x - 1.
 
 dy/dx = 8x³ - 3x² + 6.
@@ -313,6 +384,16 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Negative powers"
 body = """
+Differentiate y = 3/x.
+
+1. Rewrite with a power: 3/x = 3x⁻¹.
+2. Bring down the power -1: -1 × 3 = -3.
+3. Take 1 off the power: -1 - 1 = -2. So dy/dx = -3x⁻².
+4. Write it as a fraction again: -3x⁻² = -3/x².
+
+Answer: dy/dx = -3/x².
+"""
+regular = """
 Differentiate y = 3/x.
 
 1. y = 3x⁻¹.
@@ -557,29 +638,58 @@ description = "Use derivatives for gradients and tangents, maximum and minimum p
 prerequisites = ["sss3_differentiation_rules", "sss3_line_equations"]
 
 [[concepts.lessons]]
-title = "What the derivative tells you"
+title = "Gradients and tangents"
 body = """
-Gradient at a point: substitute the x-value into dy/dx.
+dy/dx is a formula for the gradient at any point on the curve.
 
-Equation of the tangent at (x₁, y₁): find m = dy/dx at x₁, then
-y - y₁ = m(x - x₁).
+Gradient at a point: put that point's x into dy/dx.
 
-Stationary (turning) points: where dy/dx = 0.
-1. Solve dy/dx = 0 for x.
-2. Find y.
-3. Decide maximum or minimum: find d²y/dx² (differentiate again). If it is
-   positive the point is a minimum; if negative, a maximum.
+Equation of the tangent at (x₁, y₁):
+1. Find m: put x₁ into dy/dx.
+2. If you only know x₁, find y₁ by putting x₁ into the curve's equation.
+3. Use y - y₁ = m(x - x₁), then tidy.
 
-Rates of change. If s is distance and t is time:
-- velocity v = ds/dt,
-- acceleration a = dv/dt.
+Rates of change: if s is distance and t is time,
+- velocity v = ds/dt (how fast the distance changes),
+- acceleration a = dv/dt (how fast the velocity changes).
+"""
+regular = """
+Substitute the x-value into dy/dx for the gradient at a point. The tangent at (x₁, y₁) is y - y₁ = m(x - x₁) with m = dy/dx at x₁. If s is distance and t time, v = ds/dt and a = dv/dt.
+"""
 
-Business uses: profit P(x) is greatest where dP/dx = 0 and d²P/dx² < 0.
+[[concepts.lessons]]
+title = "Turning points"
+body = """
+A stationary (turning) point is the top of a hill (maximum) or the bottom of a valley (minimum) on a curve. There, the curve is flat for a moment, so the gradient is 0.
+
+Method:
+1. Find dy/dx and set it equal to 0. Solve for x.
+2. Put x into the curve's equation to find y.
+3. Decide if it is a maximum or a minimum. Differentiate again to get d²y/dx².
+   - d²y/dx² positive: minimum (valley).
+   - d²y/dx² negative: maximum (hill).
+
+Business use: profit P(x) is biggest where dP/dx = 0 and d²P/dx² is negative.
+"""
+regular = """
+Stationary points are where dy/dx = 0. Solve for x, find y, then use d²y/dx²: positive means a minimum, negative a maximum. Profit P(x) is greatest where dP/dx = 0 and d²P/dx² < 0.
 """
 
 [[concepts.examples]]
 title = "Gradient and tangent"
 body = """
+Find the gradient of y = x² - 4x + 1 at x = 3, and the equation of the tangent there.
+
+1. Differentiate: dy/dx = 2x - 4.
+2. Gradient at x = 3: 2(3) - 4 = 2.
+3. Find y at x = 3: 3² - 4(3) + 1 = 9 - 12 + 1 = -2. The point is (3, -2).
+4. Tangent: y - (-2) = 2(x - 3), so y + 2 = 2x - 6.
+5. Take 2 from both sides: y = 2x - 8.
+6. Check: at x = 3 the tangent gives 6 - 8 = -2, the same point. ✓
+
+Answer: gradient 2; tangent y = 2x - 8.
+"""
+regular = """
 Find the gradient of y = x² - 4x + 1 at x = 3, and the equation of the tangent
 there.
 
@@ -592,6 +702,17 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Maximum"
 body = """
+Find the maximum value of y = 12x - 3x².
+
+1. Differentiate: dy/dx = 12 - 6x.
+2. At a turning point dy/dx = 0: 12 - 6x = 0, so x = 2.
+3. Differentiate again: d²y/dx² = -6. It is negative, so this is a maximum.
+4. Find y at x = 2: 12(2) - 3(2²) = 24 - 12 = 12.
+5. Check nearby: at x = 1, y = 9; at x = 3, y = 9. Both are less than 12. ✓
+
+Answer: the maximum value is 12 (at x = 2).
+"""
+regular = """
 Find the maximum value of y = 12x - 3x².
 
 1. dy/dx = 12 - 6x = 0, so x = 2.
@@ -832,30 +953,59 @@ description = "Integrate powers of x as the reverse of differentiation, and use 
 prerequisites = ["sss3_differentiation_rules"]
 
 [[concepts.lessons]]
-title = "Differentiation in reverse"
+title = "Differentiation backwards"
 body = """
-Integration reverses differentiation. If dy/dx = 2x, then y = x² + c, where c
-is a constant (because the derivative of any constant is 0).
+Integration is the reverse of differentiation. It goes from the gradient formula back to the curve.
 
-The power rule for integration (n ≠ -1):
-    ∫ axⁿ dx = a xⁿ⁺¹/(n + 1) + c.
-Raise the power by one, then divide by the new power.
+If dy/dx = 2x, then y = x² + c.
+
+Why "+ c"? x², x² + 5 and x² - 3 all give 2x when you differentiate, because a number on its own gives 0. So we add c (a constant) to cover every possibility.
+
+The power rule for integration (n is not -1):
+
+    ∫ axⁿ dx = a × xⁿ⁺¹ ÷ (n + 1) + c
+
+"Add 1 to the power, then divide by the new power."
 
     ∫ 6x² dx = 6x³/3 + c = 2x³ + c
     ∫ 5 dx = 5x + c
     ∫ (4x + 3) dx = 2x² + 3x + c
+"""
+regular = """
+Integration reverses differentiation: if dy/dx = 2x then y = x² + c. For n ≠ -1, ∫ axⁿ dx = axⁿ⁺¹/(n + 1) + c: ∫ 6x² dx = 2x³ + c, ∫ 5 dx = 5x + c, ∫ (4x + 3) dx = 2x² + 3x + c.
+"""
 
-Integrate term by term, and expand brackets first.
+[[concepts.lessons]]
+title = "Finding c and checking"
+body = """
+Integrate each term on its own. Multiply out brackets and rewrite fractions as powers first (2/x³ = 2x⁻³).
 
-Finding c. If you know a point on the curve, substitute it to find c.
-dy/dx = 2x and the curve passes through (1, 5): y = x² + c, 5 = 1 + c, c = 4.
+Finding c: if you know one point on the curve, put it in.
+    dy/dx = 2x, and the curve goes through (1, 5).
+    y = x² + c. Put in x = 1, y = 5: 5 = 1 + c, so c = 4.
+    The curve is y = x² + 4.
 
-Check any integral by differentiating your answer.
+Always check: differentiate your answer. You should get back what you started with.
+"""
+regular = """
+Integrate term by term and expand brackets first. A known point gives c: dy/dx = 2x through (1, 5) gives y = x² + 4. Check any integral by differentiating.
 """
 
 [[concepts.examples]]
 title = "Term by term"
 body = """
+Find ∫ (3x² - 4x + 1) dx.
+
+1. Integrate each term: add 1 to the power, divide by the new power.
+2. 3x²: 3x³ ÷ 3 = x³.
+3. -4x: -4x² ÷ 2 = -2x².
+4. 1 (which is 1x⁰): x¹ ÷ 1 = x.
+5. Add the constant: x³ - 2x² + x + c.
+6. Check by differentiating: 3x² - 4x + 1. ✓
+
+Answer: x³ - 2x² + x + c.
+"""
+regular = """
 Find ∫ (3x² - 4x + 1) dx.
 
 x³ - 2x² + x + c.
@@ -865,6 +1015,17 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "A negative power"
 body = """
+Find ∫ 2/x³ dx.
+
+1. Rewrite as a power: 2/x³ = 2x⁻³.
+2. Add 1 to the power: -3 + 1 = -2.
+3. Divide by the new power: 2x⁻² ÷ (-2) = -x⁻².
+4. Add c, and write as a fraction: -1/x² + c.
+5. Check by differentiating -x⁻²: -(-2)x⁻³ = 2x⁻³ = 2/x³. ✓
+
+Answer: -1/x² + c.
+"""
+regular = """
 Find ∫ 2/x³ dx.
 
 1. 2x⁻³.
@@ -1104,25 +1265,59 @@ description = "Evaluate definite integrals and use them to find areas under curv
 prerequisites = ["sss3_integration"]
 
 [[concepts.lessons]]
-title = "Integrate, then subtract"
+title = "Integrals with limits"
 body = """
-A definite integral has limits:
-    ∫ from a to b of f(x) dx = F(b) - F(a),
-where F is any integral of f. The constant c cancels, so leave it out.
+A definite integral has two numbers, called limits, at the bottom and top of the ∫ sign.
 
-    ∫ from 0 to 2 of 3x² dx = [x³] from 0 to 2 = 8 - 0 = 8.
+Method:
+1. Integrate as usual, but leave out the + c (it cancels out anyway).
+2. Put in the TOP limit.
+3. Put in the BOTTOM limit.
+4. Take the second answer from the first.
 
-Area under a curve. The area between the curve y = f(x), the x-axis and the
-lines x = a and x = b (with the curve above the x-axis) is
-    ∫ from a to b of f(x) dx.
+    ∫ from a to b of f(x) dx = F(b) - F(a)
 
-If the curve is below the x-axis, the integral is negative; the area is its
-size. If the curve crosses the axis, find each part separately.
+Example: ∫ from 0 to 2 of 3x² dx
+1. Integrate: x³.
+2. Top: 2³ = 8. Bottom: 0³ = 0.
+3. 8 - 0 = 8.
+"""
+regular = """
+∫ from a to b of f(x) dx = F(b) - F(a), where F is any integral of f (the constant cancels).
+
+    ∫ from 0 to 2 of 3x² dx = [x³] from 0 to 2 = 8.
+"""
+
+[[concepts.lessons]]
+title = "Area under a curve"
+body = """
+The area between a curve y = f(x), the x-axis, and the upright lines x = a and x = b is:
+
+    ∫ from a to b of f(x) dx
+
+(when the curve is above the x-axis).
+
+Careful:
+- If the curve is BELOW the x-axis, the integral comes out negative. The area is the same number without the minus sign.
+- If the curve crosses the x-axis between a and b, find the part above and the part below separately, then add their sizes.
+"""
+regular = """
+The area between y = f(x), the x-axis and x = a, x = b (curve above the axis) is ∫ from a to b of f(x) dx. Below the axis the integral is negative and the area is its size; if the curve crosses the axis, find each part separately.
 """
 
 [[concepts.examples]]
 title = "Evaluating"
 body = """
+Evaluate ∫ from 1 to 3 of 2x dx.
+
+1. Integrate 2x: 2x² ÷ 2 = x². (Leave out c.)
+2. Top limit, x = 3: 3² = 9.
+3. Bottom limit, x = 1: 1² = 1.
+4. Take away: 9 - 1 = 8.
+
+Answer: 8.
+"""
+regular = """
 Evaluate ∫ from 1 to 3 of 2x dx.
 
 [x²] from 1 to 3 = 9 - 1 = 8.
@@ -1132,6 +1327,17 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Area"
 body = """
+Find the area under y = x² from x = 0 to x = 3.
+
+1. y = x² is never below the x-axis, so the area is the definite integral.
+2. Integrate x²: x³ ÷ 3.
+3. Top limit, x = 3: 27 ÷ 3 = 9.
+4. Bottom limit, x = 0: 0.
+5. Area = 9 - 0 = 9.
+
+Answer: 9 square units.
+"""
+regular = """
 Find the area under y = x² from x = 0 to x = 3.
 
 [x³/3] from 0 to 3 = 27/3 - 0 = 9 square units.

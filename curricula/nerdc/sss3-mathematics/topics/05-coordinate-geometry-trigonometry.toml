@@ -14,27 +14,63 @@ description = "Find the distance between two points and the mid-point of the lin
 prerequisites = ["jss2_cartesian_plane", "jss2_pythagoras"]
 
 [[concepts.lessons]]
-title = "Pythagoras on a grid"
+title = "Distance between two points"
 body = """
-For points A(x₁, y₁) and B(x₂, y₂):
+For two points A(x₁, y₁) and B(x₂, y₂):
 
-Distance. The horizontal and vertical changes form a right-angled triangle
-with AB as hypotenuse, so
+Draw a right-angled triangle with AB as the longest side (hypotenuse):
+- the flat side is the change in x: x₂ - x₁,
+- the upright side is the change in y: y₂ - y₁.
+
+By Pythagoras:
+
+    AB = √((x₂ - x₁)² + (y₂ - y₁)²)
+
+Method:
+1. Take away the x's. Take away the y's.
+2. Square both answers. (Squaring makes negatives positive, so it does not matter which point you call A.)
+3. Add them.
+4. Take the square root.
+"""
+regular = """
+For A(x₁, y₁) and B(x₂, y₂), the horizontal and vertical changes form a right-angled triangle with AB as hypotenuse:
+
     AB = √((x₂ - x₁)² + (y₂ - y₁)²).
 
-Mid-point. The point halfway between A and B averages the coordinates:
-    M = ((x₁ + x₂)/2, (y₁ + y₂)/2).
+Squaring removes signs, so it does not matter which point is A.
+"""
 
-If you know one end A and the mid-point M, the other end is
-    B = (2 × Mₓ - x₁, 2 × Mᵧ - y₁).
+[[concepts.lessons]]
+title = "The mid-point"
+body = """
+The mid-point M is exactly halfway between A and B. Its coordinates are the averages:
 
-Squaring makes negative differences positive, so it does not matter which
-point you call A.
+    M = ((x₁ + x₂) ÷ 2, (y₁ + y₂) ÷ 2)
+
+"Add the x's and halve. Add the y's and halve."
+
+Going backwards: if you know one end A and the mid-point M, the other end B is as far past M as A is before it:
+
+    B = (2 × Mₓ - x₁, 2 × Mᵧ - y₁)
+"""
+regular = """
+The mid-point averages the coordinates: M = ((x₁ + x₂)/2, (y₁ + y₂)/2). Given one end A and the mid-point M, the other end is B = (2Mₓ - x₁, 2Mᵧ - y₁).
 """
 
 [[concepts.examples]]
 title = "Distance"
 body = """
+Find the distance between (1, 2) and (4, 6).
+
+1. Change in x: 4 - 1 = 3. Change in y: 6 - 2 = 4.
+2. Square them: 3² = 9 and 4² = 16.
+3. Add: 9 + 16 = 25.
+4. Square root: √25 = 5.
+5. Check: 3, 4, 5 is a well-known right-angled triangle. ✓
+
+Answer: 5.
+"""
+regular = """
 Find the distance between (1, 2) and (4, 6).
 
 √((4 - 1)² + (6 - 2)²) = √(9 + 16) = √25 = 5.
@@ -44,6 +80,16 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "The other end"
 body = """
+M(3, 4) is the mid-point of AB, and A is (1, 1). Find B.
+
+1. From A to M, x goes from 1 to 3 (up 2). Going the same again from M: 3 + 2 = 5. (Same as 2 × 3 - 1 = 5.)
+2. From A to M, y goes from 1 to 4 (up 3). Going the same again: 4 + 3 = 7. (Same as 2 × 4 - 1 = 7.)
+3. So B = (5, 7).
+4. Check: the mid-point of (1, 1) and (5, 7) is ((1 + 5) ÷ 2, (1 + 7) ÷ 2) = (3, 4). ✓
+
+Answer: B = (5, 7).
+"""
+regular = """
 M(3, 4) is the mid-point of AB, and A is (1, 1). Find B.
 
 B = (2 × 3 - 1, 2 × 4 - 1) = (5, 7).
@@ -279,28 +325,59 @@ description = "Find intercepts and gradients from any form of a line's equation,
 prerequisites = ["sss2_gradient_straight_line", "sss3_distance_midpoint"]
 
 [[concepts.lessons]]
-title = "Reading and writing line equations"
+title = "Reading a line's equation"
 body = """
-A straight line can be written as y = mx + c or in the general form
-ax + by + c = 0.
+A straight line can be written as:
+- y = mx + c (m is the gradient, c is the y-intercept), or
+- the general form ax + by + c = 0.
 
-Intercepts:
-- y-intercept: put x = 0.
-- x-intercept: put y = 0.
-For 2x + 3y = 12, the x-intercept is 6 and the y-intercept is 4.
+Intercepts are where the line crosses the axes:
+- y-intercept: put x = 0 and find y.
+- x-intercept: put y = 0 and find x.
 
-Gradient from the general form: rearrange to y = ... . For ax + by + c = 0,
-m = -a/b.
+    2x + 3y = 12
+    x = 0: 3y = 12, so the y-intercept is 4.
+    y = 0: 2x = 12, so the x-intercept is 6.
 
-Through a point (x₁, y₁) with gradient m:  y - y₁ = m(x - x₁).
+Gradient from the general form: make y the subject. For ax + by + c = 0 this always gives m = -a/b.
+"""
+regular = """
+A line can be written as y = mx + c or ax + by + c = 0. Put x = 0 for the y-intercept and y = 0 for the x-intercept (2x + 3y = 12 has intercepts 6 and 4). For ax + by + c = 0, m = -a/b.
+"""
 
-Parallel lines have equal gradients. Perpendicular lines have gradients whose
-product is -1, so if one gradient is m, the other is -1/m.
+[[concepts.lessons]]
+title = "Writing a line's equation"
+body = """
+Through a point (x₁, y₁) with gradient m:
+
+    y - y₁ = m(x - x₁)
+
+Then expand and tidy.
+
+Parallel lines never meet: they have the SAME gradient.
+
+Perpendicular lines meet at a right angle: their gradients multiply to -1. So if one gradient is m, the other is -1/m. ("Flip it and change the sign.")
+- Gradient 2 -> perpendicular gradient -1/2.
+- Gradient -3/4 -> perpendicular gradient 4/3.
+"""
+regular = """
+Through (x₁, y₁) with gradient m: y - y₁ = m(x - x₁). Parallel lines have equal gradients; perpendicular gradients multiply to -1, so the other gradient is -1/m.
 """
 
 [[concepts.examples]]
 title = "A parallel line"
 body = """
+Find the equation of the line through (2, 1) parallel to y = 3x - 1.
+
+1. Parallel lines have the same gradient. y = 3x - 1 has m = 3, so our line has m = 3.
+2. Use y - y₁ = m(x - x₁) with (2, 1): y - 1 = 3(x - 2).
+3. Expand: y - 1 = 3x - 6.
+4. Add 1: y = 3x - 5.
+5. Check: put x = 2: 3(2) - 5 = 1. ✓ The line goes through (2, 1).
+
+Answer: y = 3x - 5.
+"""
+regular = """
 Find the equation of the line through (2, 1) parallel to y = 3x - 1.
 
 1. m = 3.
@@ -311,6 +388,18 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "A perpendicular line"
 body = """
+Find the equation of the line through (0, 4) perpendicular to y = 2x + 1.
+
+1. The given line has m = 2.
+2. Perpendicular gradient: flip and change the sign, -1/2.
+3. The point (0, 4) is on the y-axis, so the y-intercept c = 4.
+4. So y = -x/2 + 4.
+5. Without fractions: multiply by 2, 2y = -x + 8, so x + 2y - 8 = 0.
+6. Check: 2 × (-1/2) = -1. ✓
+
+Answer: y = -x/2 + 4 (or x + 2y - 8 = 0).
+"""
+regular = """
 Find the equation of the line through (0, 4) perpendicular to y = 2x + 1.
 
 1. Perpendicular gradient: -1/2.
@@ -547,28 +636,51 @@ description = "Use the theorems on parallelograms and triangles on the same base
 prerequisites = ["sss1_parallelograms_intercept", "jss1_area_triangles_parallelograms"]
 
 [[concepts.lessons]]
-title = "Same base, same height, same area"
+title = "Between the same parallels"
 body = """
-The area of a parallelogram is base × perpendicular height, and the area of a
-triangle is (1/2) × base × height. Two shapes "between the same parallels" have
-the same perpendicular height.
+Remember:
+- Area of a parallelogram = base × perpendicular height.
+- Area of a triangle = ½ × base × perpendicular height.
+- The perpendicular height is measured straight up, at 90° to the base, not along a sloping side.
 
-Theorem 1. Parallelograms on the same base (or equal bases) and between the
-same parallels are equal in area.
+Two shapes are "between the same parallels" when their bases are on one line and their top corners are on another line parallel to it. Then they have the SAME perpendicular height (the gap between the lines).
 
-Theorem 2. A triangle and a parallelogram on the same base and between the
-same parallels: the triangle has half the area of the parallelogram.
+So if they also have the same base, they have the same area, however slanted they are.
+"""
+regular = """
+A parallelogram's area is base × perpendicular height; a triangle's is (1/2) × base × height. Shapes "between the same parallels" have the same perpendicular height.
+"""
 
-Theorem 3. Triangles on the same base (or equal bases) and between the same
-parallels are equal in area.
+[[concepts.lessons]]
+title = "The three theorems"
+body = """
+Theorem 1: parallelograms on the same base (or equal bases) and between the same parallels have equal areas.
 
-So if ABCD is a parallelogram and E is any point on DC, triangle ABE has half
-the area of ABCD.
+Theorem 2: a triangle and a parallelogram on the same base and between the same parallels: the triangle has HALF the area of the parallelogram.
+
+Theorem 3: triangles on the same base (or equal bases) and between the same parallels have equal areas.
+
+Example: ABCD is a parallelogram. E is any point on the side DC. Triangle ABE has base AB and its top corner E on DC. So it is between the same parallels as ABCD, and its area is half of ABCD.
+"""
+regular = """
+Theorem 1: parallelograms on the same (or equal) bases and between the same parallels are equal in area.
+Theorem 2: a triangle on the same base and between the same parallels as a parallelogram has half its area.
+Theorem 3: triangles on the same (or equal) bases and between the same parallels are equal in area.
 """
 
 [[concepts.examples]]
 title = "A triangle in a parallelogram"
 body = """
+ABCD is a parallelogram of area 48 cm². E is any point on DC. Find the area of triangle ABE.
+
+1. Triangle ABE has base AB, the same base as the parallelogram.
+2. E is on DC, and DC is parallel to AB. So the triangle is between the same parallels.
+3. A triangle on the same base and between the same parallels has half the parallelogram's area.
+4. 48 ÷ 2 = 24 cm².
+
+Answer: 24 cm².
+"""
+regular = """
 ABCD is a parallelogram of area 48 cm². E is any point on DC. Find the area of
 triangle ABE.
 
@@ -579,6 +691,16 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Finding a height"
 body = """
+Parallelograms ABCD and ABEF share base AB = 8 cm and lie between the same parallels. ABCD has area 40 cm². Find the area of ABEF and the distance between the parallels.
+
+1. Same base, same parallels, so the areas are equal: ABEF = 40 cm².
+2. Area = base × height, so height = area ÷ base = 40 ÷ 8 = 5 cm.
+3. The height is the distance between the parallels.
+4. Check: 8 × 5 = 40. ✓
+
+Answer: 40 cm²; the parallels are 5 cm apart.
+"""
+regular = """
 Parallelograms ABCD and ABEF share base AB = 8 cm and lie between the same
 parallels. ABCD has area 40 cm². Find the area of ABEF and the distance
 between the parallels.
@@ -810,30 +932,69 @@ description = "Simplify expressions with exact trigonometric values, and solve t
 prerequisites = ["sss1_trig_graphs", "sss2_surds_rationalise"]
 
 [[concepts.lessons]]
-title = "Exact values and every solution"
+title = "Exact values with surds"
 body = """
-Exact values with surds. Use the special values and the rules for surds:
-    sin 60° × cos 30° = (√3/2)(√3/2) = 3/4
-    tan 30° = 1/√3 = √3/3 (rationalised)
-    sin²45° + cos²45° = 1/2 + 1/2 = 1
-In fact sin²θ + cos²θ = 1 for every angle θ.
+Some angles have exact sine, cosine and tangent values. Learn them:
 
-Solving a trigonometric equation for 0° ≤ x ≤ 360°:
-1. Rearrange to sin x = k, cos x = k or tan x = k.
-2. Find the reference (acute) angle from the size of k.
-3. Use the signs in the four quadrants to find every solution.
+    sin 30° = 1/2      cos 30° = √3/2     tan 30° = 1/√3 = √3/3
+    sin 45° = 1/√2     cos 45° = 1/√2     tan 45° = 1
+    sin 60° = √3/2     cos 60° = 1/2      tan 60° = √3
 
-    2 cos x + 1 = 0  ->  cos x = -1/2  ->  reference 60°
-    cosine negative in quadrants 2 and 3: x = 120° or 240°.
+Use the surd rules with them:
+    sin 60° × cos 30° = (√3/2) × (√3/2) = 3/4   (because √3 × √3 = 3)
 
-Graphical method. To solve sin x = 0.5, draw y = sin x and the line y = 0.5 and
-read the x-values where they meet. To solve an equation such as
-sin x = x/180 - 0.5, draw both sides as graphs on the same axes.
+A rule that works for every angle θ:
+
+    sin²θ + cos²θ = 1
+
+(sin²θ means (sin θ)².) Check with 45°: 1/2 + 1/2 = 1. ✓
+"""
+regular = """
+Use the special values and the surd rules: sin 60° × cos 30° = 3/4; tan 30° = 1/√3 = √3/3; sin²45° + cos²45° = 1. In fact sin²θ + cos²θ = 1 for every θ.
+"""
+
+[[concepts.lessons]]
+title = "Solving trigonometric equations"
+body = """
+An equation like 2 cos x + 1 = 0 has more than one answer between 0° and 360°.
+
+Method:
+1. Rearrange to get sin x = k, cos x = k or tan x = k.
+2. Find the reference angle: the acute angle that has that value, ignoring any minus sign.
+3. Decide which quarters (quadrants) the answers are in, using the signs:
+   - 1st (0° to 90°): all positive
+   - 2nd (90° to 180°): only sin positive
+   - 3rd (180° to 270°): only tan positive
+   - 4th (270° to 360°): only cos positive
+4. Turn the reference angle α into answers: 2nd quarter 180° - α; 3rd 180° + α; 4th 360° - α.
+
+    2 cos x + 1 = 0  ->  cos x = -1/2  ->  reference angle 60°
+    cos is negative in the 2nd and 3rd quarters: x = 180° - 60° = 120° or 180° + 60° = 240°.
+
+Graph method: to solve sin x = 0.5, draw y = sin x and the line y = 0.5, and read the x-values where they cross.
+"""
+regular = """
+For 0° ≤ x ≤ 360°: rearrange to sin x, cos x or tan x = k, find the reference angle, then use the quadrant signs.
+
+    2 cos x + 1 = 0  ->  cos x = -1/2  ->  x = 120° or 240°.
+
+Graphically, solve sin x = 0.5 by reading where y = sin x meets y = 0.5; for sin x = x/180 - 0.5, draw both sides.
 """
 
 [[concepts.examples]]
 title = "Tangent equation"
 body = """
+Solve tan x = 1 for 0° ≤ x ≤ 360°.
+
+1. tan 45° = 1, so the reference angle is 45°.
+2. tan is positive (+1), so the answers are in the 1st and 3rd quarters.
+3. 1st quarter: x = 45°.
+4. 3rd quarter: x = 180° + 45° = 225°.
+5. Check: tan 225° = tan 45° = 1. ✓
+
+Answer: x = 45° or 225°.
+"""
+regular = """
 Solve tan x = 1 for 0° ≤ x ≤ 360°.
 
 1. Reference angle 45°.
@@ -844,6 +1005,19 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Exact expression"
 body = """
+Find the exact value of (1 + tan 45°)/(1 - tan 30°), with a rational denominator.
+
+1. Put in the exact values: tan 45° = 1 and tan 30° = 1/√3.
+2. Top: 1 + 1 = 2. Bottom: 1 - 1/√3 = (√3 - 1)/√3.
+3. Dividing by a fraction is multiplying by it upside down: 2 × √3/(√3 - 1) = 2√3/(√3 - 1).
+4. There is a surd on the bottom. Multiply top and bottom by the conjugate, √3 + 1.
+5. Bottom: (√3 - 1)(√3 + 1) = 3 - 1 = 2.
+6. Top: 2√3(√3 + 1). Divide by the bottom 2: √3(√3 + 1) = 3 + √3.
+7. Check with decimals: 2 ÷ (1 - 0.577) ≈ 4.73, and 3 + 1.732 = 4.732. ✓
+
+Answer: 3 + √3.
+"""
+regular = """
 Find the exact value of (1 + tan 45°)/(1 - tan 30°), with a rational
 denominator.
 

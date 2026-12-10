@@ -14,38 +14,68 @@ description = "Describe a matrix by its order and type, and add, subtract, trans
 prerequisites = ["jss2_multiply_divide_directed", "jss1_like_terms"]
 
 [[concepts.lessons]]
-title = "Numbers in rows and columns"
+title = "What a matrix is"
 body = """
-A matrix is a rectangular array of numbers in rows and columns, written inside
-brackets. In this app a matrix is written row by row, with rows separated by a
-semicolon:
+The words:
+- A matrix is a box of numbers set out in rows (across) and columns (down).
+- Each number in it is an entry.
+- In this app a matrix is written row by row, with a semicolon (;) between the rows.
 
-    A = (2  5; 1  3)   means   row 1: 2, 5   and   row 2: 1, 3.
+    A = (2  5; 1  3)   means   row 1 is 2, 5   and   row 2 is 1, 3.
 
-Order. A matrix with m rows and n columns has order m × n. A has order 2 × 2.
-The entry in row i, column j is called aᵢⱼ. Here a₁₂ = 5.
+- The order of a matrix is (number of rows) × (number of columns). A has 2 rows and 2 columns, so its order is 2 × 2.
+- aᵢⱼ means the entry in row i, column j. In A, a₁₂ = 5 (row 1, column 2).
 
-Types:
-- row matrix (one row), column matrix (one column),
-- square matrix (same number of rows and columns),
-- zero (null) matrix: every entry 0,
-- identity (unit) matrix I: 1s on the leading diagonal, 0s elsewhere:
-  I = (1  0; 0  1).
+Types of matrix:
+- row matrix: only one row. Column matrix: only one column.
+- square matrix: the same number of rows and columns.
+- zero (null) matrix: every entry is 0.
+- identity matrix I: 1s on the leading diagonal (top left to bottom right) and 0s everywhere else. I = (1  0; 0  1).
 
-Equal matrices have the same order and equal corresponding entries.
+Two matrices are equal when they have the same order AND every entry matches the entry in the same place.
+"""
+regular = """
+A matrix is a rectangular array of numbers in rows and columns. Here it is written row by row with semicolons: A = (2  5; 1  3).
 
-Addition and subtraction: only for matrices of the same order; add or subtract
-corresponding entries.
+A matrix with m rows and n columns has order m × n; aᵢⱼ is the entry in row i, column j (here a₁₂ = 5). Types: row, column, square, zero (null), and identity I = (1  0; 0  1). Equal matrices have the same order and equal corresponding entries.
+"""
 
-Scalar multiplication: multiply every entry by the number.
+[[concepts.lessons]]
+title = "Adding, subtracting and scaling"
+body = """
+Adding or subtracting:
+1. Check the two matrices have the same order. If not, you cannot add them.
+2. Add (or take away) the entries in the same place.
+
+    (1  2; 3  4) + (5  0; 1  2) = (1 + 5  2 + 0; 3 + 1  4 + 2) = (6  2; 4  6)
+
+Scalar multiplication: a scalar is just an ordinary number. Multiply EVERY entry by it.
+
     3(2  5; 1  3) = (6  15; 3  9)
 
-Transpose Aᵀ: rows become columns. (2  5; 1  3)ᵀ = (2  1; 5  3).
+Transpose Aᵀ: turn the rows into columns. Row 1 becomes column 1, row 2 becomes column 2.
+
+    (2  5; 1  3)ᵀ = (2  1; 5  3)
+"""
+regular = """
+Add or subtract matrices of the same order entry by entry. Scalar multiplication multiplies every entry: 3(2  5; 1  3) = (6  15; 3  9). The transpose Aᵀ turns rows into columns: (2  5; 1  3)ᵀ = (2  1; 5  3).
 """
 
 [[concepts.examples]]
 title = "Adding and scaling"
 body = """
+A = (1  4; -2  0) and B = (3  -1; 5  2). Find 2A - B.
+
+1. 2A: multiply every entry of A by 2. 2A = (2  8; -4  0).
+2. Both are 2 × 2, so we can subtract. Take each entry of B from the entry in the same place in 2A.
+3. Row 1: 2 - 3 = -1 and 8 - (-1) = 9.
+4. Row 2: -4 - 5 = -9 and 0 - 2 = -2.
+5. So 2A - B = (-1  9; -9  -2).
+6. Check one entry: top left, 2 × 1 - 3 = -1. ✓
+
+Answer: (-1  9; -9  -2).
+"""
+regular = """
 A = (1  4; -2  0) and B = (3  -1; 5  2). Find 2A - B.
 
 1. 2A = (2  8; -4  0).
@@ -56,6 +86,16 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Equal matrices"
 body = """
+(x + 1  4; 3  y) = (5  4; 3  -2). Find x and y.
+
+1. Equal matrices have equal entries in the same places.
+2. Top left: x + 1 = 5. Take 1 from both sides: x = 4.
+3. Bottom right: y = -2.
+4. Check the other entries match: 4 = 4 and 3 = 3. ✓
+
+Answer: x = 4, y = -2.
+"""
+regular = """
 (x + 1  4; 3  y) = (5  4; 3  -2). Find x and y.
 
 Corresponding entries are equal: x + 1 = 5, so x = 4; y = -2.
@@ -296,29 +336,65 @@ description = "Multiply matrices that are compatible, row by column."
 prerequisites = ["sss3_matrix_operations"]
 
 [[concepts.lessons]]
+title = "When can you multiply?"
+body = """
+You can multiply two matrices only if:
+
+    number of COLUMNS in the first = number of ROWS in the second
+
+The answer's order is (rows of the first) × (columns of the second).
+
+    (2 × 3) times (3 × 4)  ->  the middle numbers match (3 and 3)  ->  answer is 2 × 4
+    (2 × 3) times (2 × 2)  ->  3 and 2 do not match  ->  cannot multiply
+
+Order matters: AB is usually NOT the same as BA. Sometimes one exists and the other does not.
+"""
+regular = """
+Matrices can be multiplied only if the number of columns in the first equals the number of rows in the second: (m × n)(n × p) gives m × p. Order matters: AB is usually not equal to BA.
+"""
+
+[[concepts.lessons]]
 title = "Row times column"
 body = """
-Two matrices can be multiplied only if the number of columns in the first
-equals the number of rows in the second. An (m × n) matrix times an (n × p)
-matrix gives an (m × p) matrix.
+Each entry of the answer comes from one ROW of the first matrix and one COLUMN of the second.
 
-Each entry of the product is a row of the first matrix times a column of the
-second: multiply matching entries and add.
-
-    (2  1; 3  4) × (5; 6) = (2×5 + 1×6; 3×5 + 4×6) = (16; 39)
+Method for the entry in row i, column j:
+1. Take row i of the first matrix and column j of the second.
+2. Multiply the first numbers together, the second numbers together, and so on.
+3. Add those products.
 
     (1  2; 3  4) × (5  6; 7  8)
-      row 1 × col 1: 1×5 + 2×7 = 19     row 1 × col 2: 1×6 + 2×8 = 22
-      row 2 × col 1: 3×5 + 4×7 = 43     row 2 × col 2: 3×6 + 4×8 = 50
-      = (19  22; 43  50)
+    row 1 × column 1: 1×5 + 2×7 = 5 + 14 = 19
+    row 1 × column 2: 1×6 + 2×8 = 6 + 16 = 22
+    row 2 × column 1: 3×5 + 4×7 = 15 + 28 = 43
+    row 2 × column 2: 3×6 + 4×8 = 18 + 32 = 50
+    Answer: (19  22; 43  50)
 
-Order matters: AB is usually not equal to BA.
-For any square matrix A of the same size, AI = IA = A.
+The identity matrix I works like the number 1: AI = IA = A.
+"""
+regular = """
+Each entry of the product is a row of the first times a column of the second (multiply matching entries and add):
+
+    (1  2; 3  4)(5  6; 7  8) = (1×5 + 2×7  1×6 + 2×8; 3×5 + 4×7  3×6 + 4×8) = (19  22; 43  50)
+
+For a square A, AI = IA = A.
 """
 
 [[concepts.examples]]
 title = "A 2 × 2 product"
 body = """
+Find (2  0; 1  3) × (1  4; 2  -1).
+
+1. Both are 2 × 2. The middle numbers match, so the answer is 2 × 2.
+2. Row 1 × column 1: 2×1 + 0×2 = 2 + 0 = 2.
+3. Row 1 × column 2: 2×4 + 0×(-1) = 8 + 0 = 8.
+4. Row 2 × column 1: 1×1 + 3×2 = 1 + 6 = 7.
+5. Row 2 × column 2: 1×4 + 3×(-1) = 4 - 3 = 1.
+6. Put them in place: (2  8; 7  1).
+
+Answer: (2  8; 7  1).
+"""
+regular = """
 Find (2  0; 1  3) × (1  4; 2  -1).
 
 1. Row 1: (2×1 + 0×2, 2×4 + 0×(-1)) = (2, 8).
@@ -330,6 +406,15 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Can they be multiplied?"
 body = """
+A is 2 × 3 and B is 2 × 2. Which of AB and BA exists?
+
+1. AB: write the orders side by side, (2 × 3)(2 × 2). The middle numbers are 3 and 2. They do not match, so AB does not exist.
+2. BA: (2 × 2)(2 × 3). The middle numbers are 2 and 2. They match, so BA exists.
+3. BA's order is the outside numbers: 2 × 3.
+
+Answer: only BA exists, and it is 2 × 3.
+"""
+regular = """
 A is 2 × 3 and B is 2 × 2. Which of AB and BA exists?
 
 1. AB: columns of A (3) ≠ rows of B (2). Not possible.
@@ -573,25 +658,66 @@ description = "Find determinants of 2 × 2 and 3 × 3 matrices, recognise singul
 prerequisites = ["sss3_matrix_multiplication"]
 
 [[concepts.lessons]]
-title = "One number from a square matrix"
+title = "The determinant"
 body = """
-Determinant of a 2 × 2 matrix. For A = (a  b; c  d),
-    |A| = det A = ad - bc.
+The determinant is one number worked out from a square matrix. It is written |A| or det A.
 
-Determinant of a 3 × 3 matrix. Expand along the first row, with signs + - +:
+2 × 2: for A = (a  b; c  d),
+
+    |A| = ad - bc
+
+(Multiply down the leading diagonal, then take away the product of the other diagonal.)
+
+    |4  3; 1  2| = 4 × 2 - 3 × 1 = 8 - 3 = 5
+
+3 × 3: go along the first row. Each entry times the 2 × 2 determinant left when you cover its row and column. Use the signs + - +.
+
+    |a  b  c; d  e  f; g  h  i| = a(ei - fh) - b(di - fg) + c(dh - eg)
+
+If the determinant is 0, the matrix is singular: it has no inverse.
+"""
+regular = """
+For A = (a  b; c  d), |A| = det A = ad - bc. For a 3 × 3 matrix expand along the first row with signs + - +:
+
     |a  b  c; d  e  f; g  h  i| = a(ei - fh) - b(di - fg) + c(dh - eg).
 
-A matrix whose determinant is 0 is singular: it has no inverse.
+A matrix with determinant 0 is singular and has no inverse.
+"""
 
-Inverse of a 2 × 2 matrix. If |A| ≠ 0,
+[[concepts.lessons]]
+title = "The inverse of a 2 × 2 matrix"
+body = """
+The inverse A⁻¹ is the matrix that "undoes" A: A × A⁻¹ = I.
+
+For A = (a  b; c  d) with |A| not 0:
+
     A⁻¹ = (1/|A|) × (d  -b; -c  a)
-(swap the leading diagonal, change the signs of the other two, divide by the
-determinant). Check: A × A⁻¹ = I.
+
+Method:
+1. Work out |A| = ad - bc. If it is 0, stop: there is no inverse.
+2. Swap the two numbers on the leading diagonal (a and d).
+3. Change the signs of the other two (b and c).
+4. Divide every entry by |A|.
+5. Check: A × A⁻¹ should give I = (1  0; 0  1).
+"""
+regular = """
+If |A| ≠ 0, A⁻¹ = (1/|A|) × (d  -b; -c  a): swap the leading diagonal, change the signs of the other two, divide by the determinant. Check: A × A⁻¹ = I.
 """
 
 [[concepts.examples]]
 title = "Inverse"
 body = """
+Find the inverse of A = (4  3; 1  1).
+
+1. Determinant: |A| = 4 × 1 - 3 × 1 = 4 - 3 = 1. It is not 0, so the inverse exists.
+2. Swap the leading diagonal (4 and 1): (1  3; 1  4).
+3. Change the signs of the other two: (1  -3; -1  4).
+4. Divide by |A| = 1: nothing changes. A⁻¹ = (1  -3; -1  4).
+5. Check: (4  3; 1  1)(1  -3; -1  4) = (4 - 3  -12 + 12; 1 - 1  -3 + 4) = (1  0; 0  1) = I. ✓
+
+Answer: A⁻¹ = (1  -3; -1  4).
+"""
+regular = """
 Find the inverse of A = (4  3; 1  1).
 
 1. |A| = 4 × 1 - 3 × 1 = 1.
@@ -603,6 +729,17 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "A 3 × 3 determinant"
 body = """
+Find |1  2  0; 3  1  2; 0  1  4|.
+
+1. Go along the first row (1, 2, 0) with signs + - +.
+2. For 1: cover row 1 and column 1. Left: |1  2; 1  4| = 1×4 - 2×1 = 2. Term: +1 × 2 = 2.
+3. For 2: cover row 1 and column 2. Left: |3  2; 0  4| = 3×4 - 2×0 = 12. Term: -2 × 12 = -24.
+4. For 0: the term is 0 × (anything) = 0.
+5. Add: 2 - 24 + 0 = -22.
+
+Answer: -22.
+"""
+regular = """
 Find |1  2  0; 3  1  2; 0  1  4|.
 
 1(1×4 - 2×1) - 2(3×4 - 2×0) + 0 = 1(2) - 2(12) = 2 - 24 = -22.
@@ -840,30 +977,67 @@ description = "Solve two linear equations in two unknowns using the inverse matr
 prerequisites = ["sss3_determinants_inverse", "jss3_simultaneous_elimination"]
 
 [[concepts.lessons]]
-title = "AX = B, so X = A⁻¹B"
+title = "Writing equations as a matrix"
 body = """
-The equations
+Two equations like
+
     2x + 3y = 8
     x + 2y = 5
-can be written as one matrix equation AX = B:
-    (2  3; 1  2)(x; y) = (8; 5).
 
-Inverse method. Multiply both sides by A⁻¹: X = A⁻¹B.
-    |A| = 4 - 3 = 1, A⁻¹ = (2  -3; -1  2),
-    X = (2×8 - 3×5; -1×8 + 2×5) = (1; 2), so x = 1, y = 2.
+can be written as ONE matrix equation AX = B:
 
-Cramer's rule. With D = |A|,
-    x = Dₓ/D,  y = Dᵧ/D,
-where Dₓ is the determinant with the x-column replaced by the right-hand side,
-and Dᵧ is the determinant with the y-column replaced.
-    Dₓ = |8  3; 5  2| = 1,  Dᵧ = |2  8; 1  5| = 2,  so x = 1, y = 2.
+    (2  3; 1  2)(x; y) = (8; 5)
 
-If D = 0 there is no unique solution.
+- A holds the numbers in front of x and y (the coefficients), row by row.
+- X is the column of unknowns (x; y).
+- B is the column of answers on the right.
+
+Check by multiplying out: row 1 gives 2x + 3y, row 2 gives x + 2y. ✓
+"""
+regular = """
+2x + 3y = 8 and x + 2y = 5 can be written as AX = B: (2  3; 1  2)(x; y) = (8; 5).
+"""
+
+[[concepts.lessons]]
+title = "Two ways to solve it"
+body = """
+Inverse method: multiply both sides by A⁻¹. Then X = A⁻¹B.
+1. |A| = 2×2 - 3×1 = 1. A⁻¹ = (2  -3; -1  2).
+2. X = A⁻¹B = (2×8 - 3×5; -1×8 + 2×5) = (1; 2).
+3. So x = 1 and y = 2.
+
+Cramer's rule: uses three determinants.
+- D = |A|.
+- Dₓ = the determinant of A with the x-column replaced by the answers B.
+- Dᵧ = the determinant of A with the y-column replaced by B.
+- Then x = Dₓ ÷ D and y = Dᵧ ÷ D.
+
+    Dₓ = |8  3; 5  2| = 16 - 15 = 1    Dᵧ = |2  8; 1  5| = 10 - 8 = 2
+    x = 1 ÷ 1 = 1,   y = 2 ÷ 1 = 2
+
+If D = 0, there is no single solution.
+"""
+regular = """
+Inverse method: X = A⁻¹B. Here |A| = 1, A⁻¹ = (2  -3; -1  2), so X = (1; 2).
+
+Cramer's rule: x = Dₓ/D and y = Dᵧ/D, where Dₓ and Dᵧ replace the x- or y-column by the right-hand side. Dₓ = |8  3; 5  2| = 1 and Dᵧ = |2  8; 1  5| = 2. If D = 0 there is no unique solution.
 """
 
 [[concepts.examples]]
 title = "Cramer's rule"
 body = """
+Solve 3x - y = 5 and x + 2y = 4.
+
+1. Coefficient matrix: (3  -1; 1  2). D = 3 × 2 - (-1) × 1 = 6 + 1 = 7.
+2. Dₓ: replace the x-column (3, 1) with the answers (5, 4): |5  -1; 4  2| = 10 - (-4) = 14.
+3. x = Dₓ ÷ D = 14 ÷ 7 = 2.
+4. Dᵧ: replace the y-column (-1, 2) with (5, 4): |3  5; 1  4| = 12 - 5 = 7.
+5. y = Dᵧ ÷ D = 7 ÷ 7 = 1.
+6. Check: 3(2) - 1 = 5 ✓ and 2 + 2(1) = 4 ✓.
+
+Answer: x = 2, y = 1.
+"""
+regular = """
 Solve 3x - y = 5 and x + 2y = 4.
 
 1. D = |3  -1; 1  2| = 6 + 1 = 7.
@@ -875,6 +1049,16 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Writing the matrix equation"
 body = """
+Write 5x - 2y = 1 and 3x + 4y = 11 as a matrix equation.
+
+1. Coefficients of the first equation: 5 and -2. They make row 1.
+2. Coefficients of the second equation: 3 and 4. They make row 2.
+3. Unknowns: (x; y). Answers: (1; 11).
+4. Check: row 1 times (x; y) gives 5x - 2y. ✓
+
+Answer: (5  -2; 3  4)(x; y) = (1; 11).
+"""
+regular = """
 Write 5x - 2y = 1 and 3x + 4y = 11 as a matrix equation.
 
 (5  -2; 3  4)(x; y) = (1; 11).

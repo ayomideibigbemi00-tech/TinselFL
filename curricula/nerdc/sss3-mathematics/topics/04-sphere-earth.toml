@@ -14,26 +14,53 @@ description = "Find the surface area of spheres, solid hemispheres and hollow he
 prerequisites = ["sss1_surface_areas", "jss2_circle_measure"]
 
 [[concepts.lessons]]
-title = "Four great circles' worth"
+title = "Surface area of a sphere"
 body = """
-A sphere of radius r has surface area
-    A = 4πr²,
-four times the area of a circle with the same radius.
+The words:
+- A sphere is a perfectly round ball. Every point on it is the same distance, r, from the centre.
+- Surface area is the area of the outside skin.
 
-A hemisphere is half a sphere.
-- Curved surface area of a hemisphere = 2πr².
-- A solid hemisphere also has a flat circular face, so its total surface area
-  is 2πr² + πr² = 3πr².
-- An open hemispherical bowl has only its curved surface (outside, or inside,
-  or both if asked).
+    surface area of a sphere = 4πr²
 
-To find the radius from the surface area, divide by 4π and take the square
-root.
+That is exactly 4 times the area of a circle with the same radius (πr²).
+
+To find r from the surface area, go backwards:
+1. Divide the area by 4π. That gives r².
+2. Take the square root. That gives r.
+"""
+regular = """
+A sphere of radius r has surface area A = 4πr², four times the area of a circle of the same radius. To find r, divide by 4π and take the square root.
+"""
+
+[[concepts.lessons]]
+title = "Hemispheres"
+body = """
+A hemisphere is half a sphere, like a bowl or a dome.
+
+- Curved surface of a hemisphere = half of 4πr² = 2πr².
+- A SOLID hemisphere also has a flat circle on top (area πr²). Total surface area = 2πr² + πr² = 3πr².
+- An OPEN bowl has no lid, so it has only the curved surface, 2πr².
+
+Read the question carefully: does it want the curved part only, or the flat face too?
+"""
+regular = """
+A hemisphere's curved surface area is 2πr². A solid hemisphere also has a flat circular face, so its total surface area is 3πr². An open bowl has only its curved surface.
 """
 
 [[concepts.examples]]
 title = "A ball"
 body = """
+Find the surface area of a ball of radius 7 cm. (π = 22/7)
+
+1. A ball is a sphere, so use 4πr².
+2. r² = 7 × 7 = 49.
+3. 4 × 22/7 × 49: first 49 ÷ 7 = 7, so this is 4 × 22 × 7.
+4. 4 × 22 = 88, and 88 × 7 = 616.
+5. The units are cm × cm = cm².
+
+Answer: 616 cm².
+"""
+regular = """
 Find the surface area of a ball of radius 7 cm. (π = 22/7)
 
 4 × (22/7) × 49 = 616 cm².
@@ -43,6 +70,17 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "A solid hemisphere"
 body = """
+Find the total surface area of a solid hemisphere of radius 14 cm. (π = 22/7)
+
+1. A solid hemisphere has a curved surface (2πr²) and a flat circle (πr²). Total = 3πr².
+2. r² = 14 × 14 = 196.
+3. 3 × 22/7 × 196: first 196 ÷ 7 = 28, so this is 3 × 22 × 28.
+4. 3 × 22 = 66, and 66 × 28 = 1848.
+5. Check: curved part 2 × 22/7 × 196 = 1232, flat part 22/7 × 196 = 616. 1232 + 616 = 1848. ✓
+
+Answer: 1848 cm².
+"""
+regular = """
 Find the total surface area of a solid hemisphere of radius 14 cm. (π = 22/7)
 
 3 × (22/7) × 196 = 1848 cm².
@@ -273,26 +311,55 @@ description = "Find volumes of spheres, hemispheres and hollow spheres, and solv
 prerequisites = ["sss3_sphere_surface_area", "sss1_volume_prisms_pyramids"]
 
 [[concepts.lessons]]
-title = "Four-thirds pi r cubed"
+title = "Volume of a sphere"
 body = """
-A sphere of radius r has volume
-    V = (4/3)πr³.
-A hemisphere has half of that: (2/3)πr³.
+Volume is the space inside a solid.
 
-A hollow sphere (a shell) with outer radius R and inner radius r has volume of
-material
-    (4/3)π(R³ - r³).
+    volume of a sphere = (4/3)πr³
 
-Useful facts:
-- Melting and recasting keeps the volume the same: the volume of the new
-  shape equals the volume of the old one.
-- Compound solids (a cone on a hemisphere, a cylinder with hemispherical ends):
-  add the parts.
+r³ means r × r × r.
+
+A hemisphere is half a sphere, so its volume is half: (2/3)πr³.
+
+A hollow ball (a shell) has an outer radius R and an inner radius r. The material is the big ball take away the empty middle:
+
+    volume of material = (4/3)πR³ - (4/3)πr³ = (4/3)π(R³ - r³)
+"""
+regular = """
+A sphere of radius r has volume (4/3)πr³; a hemisphere has (2/3)πr³. A hollow sphere with outer radius R and inner radius r has volume of material (4/3)π(R³ - r³).
+"""
+
+[[concepts.lessons]]
+title = "Melting and joining solids"
+body = """
+Melting and recasting: when metal is melted and made into new shapes, none of it is lost. So:
+
+    total volume of the new shapes = volume of the old shape
+
+To find how many small shapes you get, divide the big volume by one small volume.
+
+Shortcut for spheres: if the radius is k times smaller, the volume is k³ times smaller.
+
+Compound solids: some solids are made of parts, like a cone on top of a hemisphere, or a cylinder with a hemisphere at each end. Find the volume of each part and add them.
+"""
+regular = """
+Melting and recasting keeps the volume the same. For compound solids (a cone on a hemisphere, a cylinder with hemispherical ends), add the parts.
 """
 
 [[concepts.examples]]
 title = "A ball"
 body = """
+Find the volume of a ball of radius 21 cm. (π = 22/7)
+
+1. A ball is a sphere, so use V = (4/3)πr³.
+2. r³ = 21 × 21 × 21 = 9261.
+3. V = 4/3 × 22/7 × 9261. Cancel first: 9261 ÷ 3 = 3087, and 3087 ÷ 7 = 441.
+4. So V = 4 × 22 × 441 = 88 × 441 = 38808.
+5. The units are cm × cm × cm = cm³.
+
+Answer: 38808 cm³.
+"""
+regular = """
 Find the volume of a ball of radius 21 cm. (π = 22/7)
 
 (4/3) × (22/7) × 21³ = (4/3) × (22/7) × 9261 = 38808 cm³.
@@ -302,6 +369,16 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Melting and recasting"
 body = """
+A metal sphere of radius 6 cm is melted and made into small spheres of radius 2 cm. How many are made?
+
+1. No metal is lost, so total small volume = big volume.
+2. Number of small spheres = big volume ÷ one small volume = (4/3)π × 6³ ÷ ((4/3)π × 2³).
+3. The (4/3)π cancels, leaving 6³ ÷ 2³ = 216 ÷ 8 = 27.
+4. Shortcut check: the radius is 3 times smaller, so the volume is 3³ = 27 times smaller. ✓
+
+Answer: 27 small spheres.
+"""
+regular = """
 A metal sphere of radius 6 cm is melted and made into small spheres of radius
 2 cm. How many are made?
 
@@ -535,32 +612,58 @@ description = "Describe positions with latitude and longitude, recognise great a
 prerequisites = ["sss3_sphere_surface_area", "jss3_trig_ratios"]
 
 [[concepts.lessons]]
-title = "A grid on a ball"
+title = "Circles on the earth"
 body = """
-We treat the earth as a sphere of radius R (about 6400 km), centre O, turning
-about the axis through the North and South Poles.
+We treat the earth as a sphere of radius R (about 6400 km) with centre O. It spins around a line (the axis) through the North and South Poles.
 
-- A great circle is a circle on the sphere whose centre is O. The equator and
-  every meridian (circle through both poles) are great circles.
-- A small circle has its centre elsewhere. Parallels of latitude (other than
-  the equator) are small circles.
+The words:
+- A great circle is a circle on the earth whose centre is O, the centre of the earth. It is the biggest circle you can draw on the ball.
+  The equator is a great circle. So is every meridian (a circle through both poles).
+- A small circle is a circle on the earth whose centre is NOT O.
+  Parallels of latitude (circles parallel to the equator) are small circles, except the equator itself.
 
-Latitude: the angle north or south of the equator, measured at O. The equator
-is 0°; the poles are 90°N and 90°S.
-Longitude: the angle east or west of the Greenwich meridian (0°), from 0° to
-180°E or 180°W.
+The parallel at latitude θ is a circle of radius:
 
-Difference in latitude: subtract if both are on the same side of the equator;
-add if they are on opposite sides. Longitude differences work the same way
-with east and west.
+    r = R cos θ
 
-The parallel of latitude θ is a circle of radius
-    r = R cos θ.
+The further from the equator, the smaller the circle. At the poles (90°), cos 90° = 0, so the circle shrinks to a point.
+"""
+regular = """
+Treat the earth as a sphere of radius R (about 6400 km), centre O. A great circle has centre O (the equator and every meridian); a small circle does not (parallels of latitude other than the equator). The parallel of latitude θ has radius r = R cos θ.
+"""
+
+[[concepts.lessons]]
+title = "Latitude and longitude"
+body = """
+Every place has two angles that say where it is.
+
+- Latitude: how far north or south of the equator, measured at the centre of the earth. The equator is 0°. The North Pole is 90°N and the South Pole is 90°S.
+- Longitude: how far east or west of the Greenwich meridian (0°), which runs through London. It goes up to 180°E or 180°W.
+
+Example: Lagos is about (6°N, 3°E).
+
+Difference in latitude between two places:
+- both on the SAME side of the equator (both N or both S): SUBTRACT.
+- on OPPOSITE sides (one N, one S): ADD.
+
+Longitude works the same way with E and W.
+"""
+regular = """
+Latitude is the angle north or south of the equator (0° to 90°N or 90°S); longitude is the angle east or west of the Greenwich meridian (0° to 180°E or 180°W). For differences, subtract if both places are on the same side, add if they are on opposite sides.
 """
 
 [[concepts.examples]]
 title = "Radius of a parallel"
 body = """
+Find the radius of the parallel of latitude 60°N. (R = 6400 km, cos 60° = 0.5)
+
+1. The parallel of latitude θ has radius r = R cos θ.
+2. r = 6400 × cos 60° = 6400 × 0.5 = 3200 km.
+3. Check: 3200 km is smaller than the earth's radius, which it should be for a small circle. ✓
+
+Answer: 3200 km.
+"""
+regular = """
 Find the radius of the parallel of latitude 60°N. (R = 6400 km, cos 60° = 0.5)
 
 r = 6400 × 0.5 = 3200 km.
@@ -570,6 +673,14 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Differences"
 body = """
+Find the difference in latitude between 25°N and 15°S, and the difference in longitude between 20°E and 35°E.
+
+1. Latitude: one place is north (N) and one is south (S), on opposite sides of the equator. So add: 25° + 15° = 40°.
+2. Longitude: both places are east (E), on the same side of Greenwich. So subtract: 35° - 20° = 15°.
+
+Answer: 40° of latitude; 15° of longitude.
+"""
+regular = """
 Find the difference in latitude between 25°N and 15°S, and the difference in
 longitude between 20°E and 35°E.
 
@@ -805,29 +916,51 @@ description = "Find the distance between two places on the same meridian, in kil
 prerequisites = ["sss3_earth_latitude_longitude", "jss3_sector_area_arc"]
 
 [[concepts.lessons]]
-title = "An arc of a great circle"
+title = "Distance along a meridian"
 body = """
-Two places on the same meridian (same longitude) lie on a great circle of
-radius R. The distance between them along the meridian is an arc:
+Two places on the same meridian have the same longitude. One is just further north or south than the other.
 
-    distance = (θ/360) × 2πR,
+A meridian is a great circle, with radius R. The distance between the two places is part of that circle (an arc):
 
-where θ is their difference in latitude.
+    distance = (θ ÷ 360) × 2πR
 
-Nautical miles. One nautical mile (nm) is the length of an arc of a great
-circle that subtends 1 minute (1/60 of a degree) at the centre. So along a
-meridian,
+where θ is their difference in latitude. (2πR is the whole way round; θ/360 is the fraction you travel.)
+"""
+regular = """
+Two places on the same meridian lie on a great circle of radius R. With θ their difference in latitude, the distance along the meridian is (θ/360) × 2πR.
+"""
 
-    distance = 60θ nautical miles.
+[[concepts.lessons]]
+title = "Nautical miles"
+body = """
+Sailors and pilots measure distance in nautical miles (nm).
 
-The shortest distance between two points on the earth is along a great circle.
-Places on the same meridian (or on opposite meridians through a pole) are
-joined by a great circle.
+1 nautical mile = the length of a great-circle arc that makes an angle of 1 minute at the centre of the earth. (1 minute is 1/60 of a degree.)
+
+So 1° along a great circle = 60 nautical miles. Along a meridian:
+
+    distance = 60 × θ nautical miles
+
+where θ is the difference in latitude in degrees.
+
+The shortest way between two places on the earth is along a great circle. Places on the same meridian are joined by a great circle, so the meridian route is the shortest.
+"""
+regular = """
+One nautical mile is the length of a great-circle arc subtending 1 minute at the centre, so along a meridian the distance is 60θ nautical miles. The shortest route between two points is along a great circle.
 """
 
 [[concepts.examples]]
 title = "In nautical miles"
 body = """
+P is at (20°N, 10°E) and Q is at (40°S, 10°E). Find the distance PQ along the meridian in nautical miles.
+
+1. Same longitude (10°E), so they are on the same meridian.
+2. Difference in latitude: one is N and one is S, so add. 20° + 40° = 60°.
+3. Distance = 60 × θ = 60 × 60 = 3600 nm.
+
+Answer: 3600 nautical miles.
+"""
+regular = """
 P is at (20°N, 10°E) and Q is at (40°S, 10°E). Find the distance PQ along the
 meridian in nautical miles.
 
@@ -839,6 +972,17 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "In kilometres"
 body = """
+P is at (20°N, 10°E) and Q is at (40°S, 10°E). With R = 6400 km and π = 22/7, find PQ in km, to the nearest km.
+
+1. Difference in latitude: 20° + 40° = 60° (opposite sides of the equator).
+2. Distance = (θ ÷ 360) × 2πR = (60 ÷ 360) × 2 × 22/7 × 6400.
+3. 60 ÷ 360 = 1/6. So distance = 1/6 × 2 × 22/7 × 6400 = 281600 ÷ 42.
+4. 281600 ÷ 42 = 6704.76...
+5. To the nearest km: 6705 km.
+
+Answer: about 6705 km.
+"""
+regular = """
 Same places, R = 6400 km, π = 22/7. Find PQ in km, to the nearest km.
 
 (60/360) × 2 × (22/7) × 6400 = 6704.76..., so about 6705 km.
@@ -1071,26 +1215,52 @@ description = "Find the distance between two places on the same parallel of lati
 prerequisites = ["sss3_distance_along_meridian"]
 
 [[concepts.lessons]]
-title = "An arc of a small circle"
+title = "Distance along a parallel"
 body = """
-Two places on the same parallel of latitude θ lie on a small circle of radius
-R cos θ. If their difference in longitude is φ, the distance along the
-parallel is
+Two places on the same parallel have the same latitude θ. One is just further east or west than the other.
 
-    distance = (φ/360) × 2πR cos θ.
+A parallel is a small circle of radius R cos θ (smaller than the earth's radius). The distance between the places is part of that circle:
+
+    distance = (φ ÷ 360) × 2πR cos θ
+
+where φ (say "fie") is their difference in LONGITUDE.
 
 In nautical miles:
-    distance = 60φ cos θ nm.
 
-On the equator, cos 0° = 1, so this is the same as along a great circle.
+    distance = 60 × φ × cos θ nautical miles
+"""
+regular = """
+Two places on the parallel of latitude θ lie on a small circle of radius R cos θ. With φ their difference in longitude:
 
-Note: the distance along a parallel is not the shortest route between the two
-places (except on the equator), because a parallel is not a great circle.
+    distance = (φ/360) × 2πR cos θ,   or   60φ cos θ nautical miles.
+"""
+
+[[concepts.lessons]]
+title = "It is not the shortest way"
+body = """
+On the equator, θ = 0° and cos 0° = 1, so the formula is the same as along a great circle.
+
+Everywhere else, a parallel is a small circle, not a great circle. So travelling along the parallel is NOT the shortest route between the two places. (The shortest route is along a great circle, which bends towards the pole.)
+
+Questions usually say "along the parallel", so use the formula above.
+"""
+regular = """
+On the equator cos 0° = 1, so this matches a great circle. Elsewhere a parallel is not a great circle, so the distance along it is not the shortest route.
 """
 
 [[concepts.examples]]
 title = "In nautical miles"
 body = """
+X is at (60°N, 10°W) and Y is at (60°N, 30°E). Find XY along the parallel in nautical miles. (cos 60° = 0.5)
+
+1. Same latitude (60°N), so they are on the same parallel. θ = 60°.
+2. Difference in longitude: one is W and one is E, so add. φ = 10° + 30° = 40°.
+3. Distance = 60 × φ × cos θ = 60 × 40 × 0.5.
+4. 60 × 40 = 2400, and 2400 × 0.5 = 1200.
+
+Answer: 1200 nautical miles.
+"""
+regular = """
 X is at (60°N, 10°W) and Y is at (60°N, 30°E). Find XY along the parallel in
 nautical miles. (cos 60° = 0.5)
 
@@ -1102,6 +1272,17 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "In kilometres"
 body = """
+X is at (60°N, 10°W) and Y is at (60°N, 30°E). With R = 6400 km and π = 22/7, find XY in km to the nearest km. (cos 60° = 0.5)
+
+1. φ = 10° + 30° = 40° (opposite sides of Greenwich). θ = 60°.
+2. Distance = (φ ÷ 360) × 2πR cos θ = (40 ÷ 360) × 2 × 22/7 × 6400 × 0.5.
+3. 40 ÷ 360 = 1/9, and 2 × 0.5 = 1. So distance = 1/9 × 22/7 × 6400 = 140800 ÷ 63.
+4. 140800 ÷ 63 = 2234.92...
+5. To the nearest km: 2235 km.
+
+Answer: about 2235 km.
+"""
+regular = """
 Same places, R = 6400 km, π = 22/7. Find XY in km to the nearest km.
 
 (40/360) × 2 × (22/7) × 6400 × 0.5 = 2234.92..., so about 2235 km.
@@ -1333,26 +1514,52 @@ prerequisites = ["sss3_earth_latitude_longitude"]
 [[concepts.lessons]]
 title = "The earth turns 15° an hour"
 body = """
-The earth turns through 360° in 24 hours, so 15° of longitude corresponds to 1
-hour of local (sun) time, and 1° to 4 minutes.
+The earth spins once (360°) every 24 hours.
 
-The earth turns from west to east, so places further east see the sun first:
-- going east, local time is ahead (add),
-- going west, local time is behind (subtract).
+    360° ÷ 24 hours = 15° every hour
+    60 minutes ÷ 15° = 4 minutes for every 1°
 
-Steps:
-1. Find the difference in longitude (subtract if on the same side of
-   Greenwich, add if on opposite sides).
-2. Convert to time: divide by 15 for hours (or multiply by 4 for minutes).
+So 15° of longitude = 1 hour of local time, and 1° = 4 minutes.
+
+The earth spins from west to east, so places further EAST see the sun first. That means:
+- going EAST, the local time is AHEAD: add.
+- going WEST, the local time is BEHIND: take away.
+
+These are local sun times. Official time zones are chosen by each country, so the clock time can be different.
+"""
+regular = """
+The earth turns 360° in 24 hours, so 15° of longitude is 1 hour of local (sun) time and 1° is 4 minutes. Places further east see the sun first: going east, local time is ahead; going west, it is behind. Official time zones may differ.
+"""
+
+[[concepts.lessons]]
+title = "Finding the local time"
+body = """
+Method:
+1. Find the difference in longitude. Same side of Greenwich (both E or both W): subtract. Opposite sides: add.
+2. Change it to time: divide by 15 for hours (or multiply by 4 for minutes).
+3. Is the new place further east? Add that time. Further west? Take it away.
+
+Example: noon at Greenwich (0°). At 30°W: 30 ÷ 15 = 2 hours, and it is west, so 12 noon - 2 hours = 10 a.m.
+"""
+regular = """
+1. Find the difference in longitude (subtract if on the same side of Greenwich, add if on opposite sides).
+2. Convert to time: ÷ 15 for hours, or × 4 for minutes.
 3. Add if the place is further east; subtract if further west.
-
-These are local sun times; official time zones are set by countries and may
-differ.
 """
 
 [[concepts.examples]]
 title = "East of Greenwich"
 body = """
+It is 12 noon at Greenwich (0°). What is the local time at 45°E?
+
+1. Difference in longitude: 45° - 0° = 45°.
+2. Change to time: 45 ÷ 15 = 3 hours.
+3. 45°E is east of Greenwich, so the time is ahead: add 3 hours.
+4. 12 noon + 3 hours = 3 p.m.
+
+Answer: 3 p.m.
+"""
+regular = """
 It is 12 noon at Greenwich (0°). What is the local time at 45°E?
 
 45 ÷ 15 = 3 hours ahead: 3 p.m.
@@ -1362,6 +1569,17 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Opposite sides"
 body = """
+It is 2 p.m. at A (30°E). What is the local time at B (45°W)?
+
+1. A is east of Greenwich and B is west, so add: 30° + 45° = 75°.
+2. Change to time: 75 ÷ 15 = 5 hours.
+3. B is west of A, so its time is behind: take away 5 hours.
+4. 2 p.m. - 5 hours = 9 a.m.
+5. Check: 75 × 4 = 300 minutes = 5 hours. ✓
+
+Answer: 9 a.m.
+"""
+regular = """
 It is 2 p.m. at A (30°E). What is the local time at B (45°W)?
 
 1. Difference: 30° + 45° = 75°, which is 75 ÷ 15 = 5 hours.

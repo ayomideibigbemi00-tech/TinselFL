@@ -14,24 +14,52 @@ description = "Solve problems on speed, density, rates of work, sharing profit i
 prerequisites = ["jss2_ratio", "jss3_direct_inverse_proportion"]
 
 [[concepts.lessons]]
-title = "One quantity per unit of another"
+title = "Rates"
 body = """
-A rate compares two different kinds of quantity.
+A rate tells you how much of one thing there is for ONE unit of another thing.
 
-- Speed = distance ÷ time (km/h, m/s).
-- Density = mass ÷ volume (g/cm³, kg/m³).
-- Rate of work: if a job takes 6 days, 1/6 of it is done each day. Working
-  together, add the fractions done per unit of time.
-- Exchange rate: how much of one currency buys one unit of another. If
-  $1 = ₦1500, then $40 = ₦60000 and ₦3000 = $2.
+- Speed = distance ÷ time. 120 km in 2 hours is 60 km per hour (km/h).
+- Density = mass ÷ volume. 200 g filling 40 cm³ is 5 g per cm³ (g/cm³).
+- Exchange rate: how much of one money buys 1 unit of another. If $1 = ₦1500, then
+  - dollars to naira: multiply. $40 = 40 × 1500 = ₦60000.
+  - naira to dollars: divide. ₦3000 = 3000 ÷ 1500 = $2.
 
-Partnership. When partners invest different amounts for different times, the
-profit is shared in the ratio of (amount × time) for each partner.
+Rate of work: if a job takes 6 days, then 1/6 of the job is done each day.
+When people (or pipes) work together, ADD the fractions they each do in one hour (or day). Then turn the total back into a time.
+"""
+regular = """
+A rate compares two different kinds of quantity: speed = distance ÷ time, density = mass ÷ volume. If a job takes 6 days, 1/6 of it is done each day; working together, add the fractions done per unit of time. Exchange rate: if $1 = ₦1500, then $40 = ₦60000 and ₦3000 = $2.
+"""
+
+[[concepts.lessons]]
+title = "Sharing profit in a partnership"
+body = """
+In a partnership, two or more people put money into a business. Sharing the profit fairly depends on BOTH:
+- how much each person put in, and
+- for how long.
+
+Method:
+1. For each partner, work out amount × time.
+2. Write these as a ratio and simplify it.
+3. Share the profit in that ratio: a partner's share = (their part ÷ total parts) × profit.
+"""
+regular = """
+When partners invest different amounts for different times, the profit is shared in the ratio of (amount × time) for each partner.
 """
 
 [[concepts.examples]]
 title = "Working together"
 body = """
+Pipe A fills a tank in 4 hours and pipe B in 12 hours. How long do they take together?
+
+1. In 1 hour, pipe A fills 1/4 of the tank, and pipe B fills 1/12.
+2. Together in 1 hour: 1/4 + 1/12. Same bottom: 3/12 + 1/12 = 4/12 = 1/3 of the tank.
+3. A third of the tank each hour means the whole tank takes 3 hours.
+4. Check: in 3 hours, A fills 3/4 and B fills 3/12 = 1/4. 3/4 + 1/4 = 1 whole tank. ✓
+
+Answer: 3 hours.
+"""
+regular = """
 Pipe A fills a tank in 4 hours and pipe B in 12 hours. How long do they take
 together?
 
@@ -43,6 +71,18 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Partnership"
 body = """
+A invests ₦200000 for 12 months and B invests ₦300000 for 6 months. The profit is ₦70000. How much does A get?
+
+1. Amount × time for A: 200000 × 12 = 2400000.
+2. Amount × time for B: 300000 × 6 = 1800000.
+3. Ratio A : B = 2400000 : 1800000. Divide both by 600000: 4 : 3.
+4. Total parts = 4 + 3 = 7.
+5. A's share = 4/7 × 70000 = 4 × 10000 = ₦40000.
+6. Check: B gets 3/7 × 70000 = ₦30000, and 40000 + 30000 = 70000. ✓
+
+Answer: ₦40000.
+"""
+regular = """
 A invests ₦200000 for 12 months and B invests ₦300000 for 6 months. The profit
 is ₦70000. How much does A get?
 
@@ -276,27 +316,60 @@ description = "Compare hire purchase with cash prices, and find depreciated valu
 prerequisites = ["jss3_compound_interest", "jss2_percentages"]
 
 [[concepts.lessons]]
-title = "Paying later and losing value"
+title = "Hire purchase"
 body = """
-Hire purchase (HP). Instead of paying the cash price at once, the buyer pays a
-deposit and then equal instalments.
-    HP price = deposit + (number of instalments × instalment).
-The extra paid (HP price - cash price) is the cost of the credit; it can be
-written as a percentage of the cash price.
+Hire purchase (HP) lets you take something home now and pay for it bit by bit.
 
-Depreciation is the loss in value of an asset, such as a car or machine, over
-time.
+The words:
+- The cash price is what you pay if you pay it all at once.
+- The deposit is the first payment you make.
+- Instalments are the equal payments you make after that, for example every month.
 
-- Straight-line method: the same amount is lost each year.
-    yearly depreciation = (cost - scrap value) ÷ useful life in years
-- Reducing-balance method: a fixed percentage of the current value is lost each
-  year (like compound interest in reverse).
-    value after n years = P(1 - r/100)ⁿ
+    HP price = deposit + (number of instalments × each instalment)
+
+HP usually costs more than the cash price. The extra is the cost of borrowing:
+
+    extra = HP price - cash price
+    as a percentage: extra ÷ cash price × 100%
+"""
+regular = """
+On hire purchase the buyer pays a deposit and then equal instalments: HP price = deposit + (number of instalments × instalment). The extra (HP price - cash price) is the cost of the credit, often given as a percentage of the cash price.
+"""
+
+[[concepts.lessons]]
+title = "Depreciation"
+body = """
+Depreciation is how much value something (a car, a machine) loses as it gets older.
+
+Two methods:
+
+1. Straight-line: the SAME AMOUNT is lost every year.
+       yearly depreciation = (cost - scrap value) ÷ number of years it is used
+   The scrap value is what it is worth at the end.
+
+2. Reducing balance: the same PERCENTAGE of what it is worth NOW is lost every year. Losing r% means keeping (100 - r)%, so multiply by (1 - r/100) each year:
+       value after n years = P(1 - r/100)ⁿ
+   P is the price it cost at the start.
+"""
+regular = """
+Depreciation is an asset's loss in value over time.
+- Straight-line: yearly depreciation = (cost - scrap value) ÷ useful life.
+- Reducing balance: a fixed percentage is lost each year; value after n years = P(1 - r/100)ⁿ.
 """
 
 [[concepts.examples]]
 title = "Hire purchase"
 body = """
+A fridge costs ₦150000 cash. On HP it needs a ₦30000 deposit and 12 monthly payments of ₦12000. How much more does HP cost?
+
+1. Instalments: 12 × 12000 = ₦144000.
+2. HP price = deposit + instalments = 30000 + 144000 = ₦174000.
+3. Extra = HP price - cash price = 174000 - 150000 = ₦24000.
+4. As a percentage of the cash price: 24000 ÷ 150000 × 100% = 16%.
+
+Answer: ₦24000 more (16% of the cash price).
+"""
+regular = """
 A fridge costs ₦150000 cash. On HP it needs a ₦30000 deposit and 12 monthly
 payments of ₦12000. How much more does HP cost?
 
@@ -308,6 +381,16 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Reducing balance"
 body = """
+A machine bought for ₦800000 depreciates by 10% a year on the reducing balance. Find its value after 2 years.
+
+1. Losing 10% means keeping 90%, so multiply by 0.9 each year.
+2. Two years: 800000 × 0.9 × 0.9 = 800000 × 0.81.
+3. 800000 × 0.81 = ₦648000.
+4. Check year by year: 800000 -> 720000 -> 648000. ✓
+
+Answer: ₦648000.
+"""
+regular = """
 A machine bought for ₦800000 depreciates by 10% a year on the reducing balance.
 Find its value after 2 years.
 
@@ -540,26 +623,59 @@ description = "Find the value of a series of equal payments with interest, and t
 prerequisites = ["sss3_hire_purchase_depreciation", "sss2_geometric_series"]
 
 [[concepts.lessons]]
-title = "Equal payments and compound interest"
+title = "Annuities"
 body = """
-An annuity is a series of equal payments made at equal intervals, such as a
-yearly saving or a pension.
+An annuity is a set of EQUAL payments made at EQUAL time gaps, for example saving ₦10000 at the end of every year.
 
-Value of an annuity. If P is paid at the end of each year for n years at r per
-year compound interest (r as a decimal), the payments grow into a geometric
-series:
+Each payment earns compound interest from the day it goes in. The first payment grows for the longest time; the last one has no time to grow.
+
+If P is paid at the end of each year for n years, at rate r per year (r as a decimal, so 10% is 0.1), the total at the end is:
+
+    amount = P[(1 + r)ⁿ - 1] ÷ r
+
+This comes from adding a GP: P + P(1 + r) + P(1 + r)² + ...
+"""
+regular = """
+An annuity is a series of equal payments at equal intervals. If P is paid at the end of each year for n years at rate r (as a decimal), the payments form a geometric series:
+
     amount = P[(1 + r)ⁿ - 1] / r.
+"""
 
-Amortisation means repaying a loan, with its interest, by equal instalments.
-The equal yearly payment for a loan L over n years at rate r is
-    payment = L × r(1 + r)ⁿ / [(1 + r)ⁿ - 1].
+[[concepts.lessons]]
+title = "Paying back a loan"
+body = """
+Amortisation means paying back a loan, plus its interest, in equal payments.
 
-The total interest paid is (payment × n) - L.
+For a loan L over n years at rate r (as a decimal), each yearly payment is:
+
+    payment = L × r(1 + r)ⁿ ÷ [(1 + r)ⁿ - 1]
+
+Then:
+
+    total paid = payment × n
+    total interest = total paid - L
+"""
+regular = """
+Amortisation means repaying a loan and its interest by equal instalments. For a loan L over n years at rate r:
+
+    payment = L × r(1 + r)ⁿ / [(1 + r)ⁿ - 1],
+
+and the total interest is (payment × n) - L.
 """
 
 [[concepts.examples]]
 title = "Saving every year"
 body = """
+₦10000 is saved at the end of each year for 3 years at 10% compound interest. Find the amount at the end.
+
+1. P = 10000, r = 0.1, n = 3.
+2. (1 + r)ⁿ = 1.1³ = 1.1 × 1.1 × 1.1 = 1.331.
+3. amount = 10000 × (1.331 - 1) ÷ 0.1 = 10000 × 0.331 ÷ 0.1 = 10000 × 3.31 = ₦33100.
+4. Check payment by payment: the 1st grows for 2 years (10000 × 1.21 = 12100), the 2nd for 1 year (11000), the 3rd not at all (10000). 12100 + 11000 + 10000 = 33100. ✓
+
+Answer: ₦33100.
+"""
+regular = """
 ₦10000 is saved at the end of each year for 3 years at 10% compound interest.
 Find the amount at the end.
 
@@ -572,6 +688,19 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Repaying a loan"
 body = """
+A loan of ₦21000 at 10% a year is repaid in 2 equal yearly payments. Find each payment.
+
+1. L = 21000, r = 0.1, n = 2.
+2. (1 + r)ⁿ = 1.1² = 1.21.
+3. Top: L × r × 1.21 = 21000 × 0.1 × 1.21 = 21000 × 0.121.
+4. Bottom: 1.21 - 1 = 0.21.
+5. Payment = 21000 × 0.121 ÷ 0.21 = 100000 × 0.121 = ₦12100. (21000 ÷ 0.21 = 100000.)
+6. Total interest = 2 × 12100 - 21000 = 24200 - 21000 = ₦3200.
+7. Check: after year 1 the debt is 21000 × 1.1 - 12100 = 11000. After year 2 it is 11000 × 1.1 - 12100 = 0. ✓
+
+Answer: ₦12100 each year.
+"""
+regular = """
 A loan of ₦21000 at 10% a year is repaid in 2 equal yearly payments. Find each
 payment.
 
@@ -812,30 +941,53 @@ description = "Calculate costs of shares, dividends, yields, bond interest and b
 prerequisites = ["jss2_percentages", "jss2_discount_commission"]
 
 [[concepts.lessons]]
-title = "Owning and lending"
+title = "Shares and dividends"
 body = """
-The capital market is where companies and governments raise long-term money.
-In Nigeria it is regulated by the Securities and Exchange Commission (SEC) and
-shares are traded on the Nigerian Exchange.
+The capital market is where companies and governments raise money for a long time. In Nigeria it is watched over by the Securities and Exchange Commission (SEC), and shares are bought and sold on the Nigerian Exchange.
 
-Shares (stocks). Buying shares makes you a part-owner of a company.
-- Nominal (face) value: the value printed on the share.
-- Market price: what it costs to buy now.
-- Dividend: the part of the profit paid to shareholders, often as a percentage
-  of the nominal value or as an amount per share.
-- Yield (%) = (dividend per share ÷ market price) × 100.
+Shares (stocks): buying shares makes you a part-owner of a company.
 
-Bonds and debentures. Buying them means lending money to a government or
-company. The holder receives fixed interest (the coupon) every year and the
-face value back at the end. Debenture holders are creditors, not owners.
+The words:
+- Nominal (face) value: the value printed on the share, for example ₦1.
+- Market price: what one share costs to buy today.
+- Dividend: the part of the company's profit paid to shareholders. It may be given as a percentage of the nominal value, or as an amount per share.
+- Yield: how much dividend you get compared with what you paid.
 
-A stockbroker charges a commission (brokerage), usually a percentage of the
-value traded.
+    yield (%) = dividend per share ÷ market price × 100
+"""
+regular = """
+The capital market is where companies and governments raise long-term money; in Nigeria it is regulated by the SEC and shares trade on the Nigerian Exchange.
+
+Shares make you a part-owner. Nominal value is printed on the share; market price is what it costs now; the dividend is the part of the profit paid out (as a percentage of nominal value or per share). Yield (%) = (dividend per share ÷ market price) × 100.
+"""
+
+[[concepts.lessons]]
+title = "Bonds and brokers"
+body = """
+Bonds and debentures: buying them means LENDING money to a government or company. You are not an owner.
+- Every year you get a fixed amount of interest (called the coupon).
+- At the end, you get the face value back.
+- Debenture holders are creditors (people who are owed money), not owners.
+
+A stockbroker buys and sells shares for you. The broker charges a commission (brokerage), usually a percentage of the value bought or sold.
+"""
+regular = """
+Bonds and debentures are loans to a government or company: the holder receives a fixed coupon each year and the face value at the end. Debenture holders are creditors, not owners. A stockbroker charges a commission (brokerage), usually a percentage of the value traded.
 """
 
 [[concepts.examples]]
 title = "Dividend"
 body = """
+An investor owns 2000 shares of nominal value ₦1. The company declares a dividend of 15%. How much does the investor receive?
+
+1. A percentage dividend is worked out on the nominal value.
+2. Total nominal value = 2000 × ₦1 = ₦2000.
+3. 15% of 2000 = 0.15 × 2000 = ₦300.
+4. Check: each share earns 15% of ₦1 = ₦0.15, and 2000 × 0.15 = 300. ✓
+
+Answer: ₦300.
+"""
+regular = """
 An investor owns 2000 shares of nominal value ₦1. The company declares a dividend
 of 15%. How much does the investor receive?
 
@@ -846,6 +998,16 @@ difficulty = 0.1
 [[concepts.examples]]
 title = "Yield"
 body = """
+A share is bought for ₦4 and pays a dividend of ₦0.20. Find the yield.
+
+1. Yield compares the dividend with the price paid: dividend ÷ market price × 100.
+2. 0.20 ÷ 4 = 0.05.
+3. 0.05 × 100 = 5%.
+4. Check: 5% of ₦4 is ₦0.20. ✓
+
+Answer: 5%.
+"""
+regular = """
 A share is bought for ₦4 and pays a dividend of ₦0.20. Find the yield.
 
 Yield = 0.20/4 × 100 = 5%.
