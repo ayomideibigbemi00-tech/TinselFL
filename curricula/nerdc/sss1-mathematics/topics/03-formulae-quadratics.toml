@@ -109,6 +109,15 @@ title = "Changing the subject"
 body = """
 Make x the subject of y = (6x + 5)/(x - 3).
 
+1. The subject is the letter on its own. Steps: Multiply both sides by (x - 3): y(x - 3) = 6x + 5. Expand: xy - 3y = 6x + 5. Collect the x terms: xy - 6x = 3y + 5. Factorise: x(y - 6) = 3y + 5. Divide by (y - 6).
+2. Clear fractions and roots first (multiply out, square both sides), then collect the terms containing x on one side.
+3. Factorise if x appears more than once, then divide: x = (3y + 5)/(y - 6).
+
+Answer: x = (3y + 5)/(y - 6)
+"""
+regular = """
+Make x the subject of y = (6x + 5)/(x - 3).
+
 1. Clear fractions and roots first (multiply out, square both sides), then collect the terms containing x on one side.
 2. Factorise if x appears more than once, then divide: x = (3y + 5)/(y - 6).
 
@@ -120,6 +129,15 @@ generated = true
 [[concepts.examples]]
 title = "Changing the subject"
 body = """
+Make x the subject of y = (2x + 5)/(x - 3).
+
+1. The subject is the letter on its own. Steps: Multiply both sides by (x - 3): y(x - 3) = 2x + 5. Expand: xy - 3y = 2x + 5. Collect the x terms: xy - 2x = 3y + 5. Factorise: x(y - 2) = 3y + 5. Divide by (y - 2).
+2. Clear fractions and roots first (multiply out, square both sides), then collect the terms containing x on one side.
+3. Factorise if x appears more than once, then divide: x = (3y + 5)/(y - 2).
+
+Answer: x = (3y + 5)/(y - 2)
+"""
+regular = """
 Make x the subject of y = (2x + 5)/(x - 3).
 
 1. Clear fractions and roots first (multiply out, square both sides), then collect the terms containing x on one side.
@@ -135,6 +153,15 @@ title = "Changing the subject"
 body = """
 Make x the subject of y = (5x + 1)/(x - 2).
 
+1. The subject is the letter on its own. Steps: Multiply both sides by (x - 2): y(x - 2) = 5x + 1. Expand: xy - 2y = 5x + 1. Collect the x terms: xy - 5x = 2y + 1. Factorise: x(y - 5) = 2y + 1. Divide by (y - 5).
+2. Clear fractions and roots first (multiply out, square both sides), then collect the terms containing x on one side.
+3. Factorise if x appears more than once, then divide: x = (2y + 1)/(y - 5).
+
+Answer: x = (2y + 1)/(y - 5)
+"""
+regular = """
+Make x the subject of y = (5x + 1)/(x - 2).
+
 1. Clear fractions and roots first (multiply out, square both sides), then collect the terms containing x on one side.
 2. Factorise if x appears more than once, then divide: x = (2y + 1)/(y - 5).
 
@@ -146,6 +173,15 @@ generated = true
 [[concepts.examples]]
 title = "Changing the subject"
 body = """
+Make x the subject of y = (3x + 3)/(x - 6).
+
+1. The subject is the letter on its own. Steps: Multiply both sides by (x - 6): y(x - 6) = 3x + 3. Expand: xy - 6y = 3x + 3. Collect the x terms: xy - 3x = 6y + 3. Factorise: x(y - 3) = 6y + 3. Divide by (y - 3).
+2. Clear fractions and roots first (multiply out, square both sides), then collect the terms containing x on one side.
+3. Factorise if x appears more than once, then divide: x = (6y + 3)/(y - 3).
+
+Answer: x = (6y + 3)/(y - 3)
+"""
+regular = """
 Make x the subject of y = (3x + 3)/(x - 6).
 
 1. Clear fractions and roots first (multiply out, square both sides), then collect the terms containing x on one side.
@@ -161,6 +197,15 @@ title = "Changing the subject"
 body = """
 Make m the subject of P = k(m - n)/m.
 
+1. The subject is the letter on its own. Steps: Multiply both sides by m: Pm = k(m - n). Expand: Pm = km - kn. Collect the m terms on one side: kn = km - Pm. Factorise: kn = m(k - P). Divide by (k - P).
+2. Clear fractions and roots first (multiply out, square both sides), then collect the terms containing m on one side.
+3. Factorise if m appears more than once, then divide: m = kn/(k - P).
+
+Answer: m = kn/(k - P)
+"""
+regular = """
+Make m the subject of P = k(m - n)/m.
+
 1. Clear fractions and roots first (multiply out, square both sides), then collect the terms containing m on one side.
 2. Factorise if m appears more than once, then divide: m = kn/(k - P).
 
@@ -172,6 +217,15 @@ generated = true
 [[concepts.examples]]
 title = "Rearrange, then substitute"
 body = """
+Using 1/f = 1/u + 1/v, find v when f = 14 and u = 16.
+
+1. First rearrange to get v on its own: take away 1/u, combine the fractions, then flip both sides. Then put the numbers in.
+2. v = uf/(u - f).
+3. v = 16 × 14 ÷ (16 - 14) = 224 ÷ 2 = 112.
+
+Answer: 112
+"""
+regular = """
 Using 1/f = 1/u + 1/v, find v when f = 14 and u = 16.
 
 1. v = uf/(u - f).
@@ -187,6 +241,15 @@ title = "Rearrange, then substitute"
 body = """
 Using v² = u² + 2as, find s when v = 6, u = 2 and a = 1.
 
+1. First rearrange to get s on its own: take away u² from both sides, then divide by 2a. Then put the numbers in.
+2. s = (v² - u²)/(2a).
+3. s = (36 - 4) ÷ 2 = 16.
+
+Answer: 16
+"""
+regular = """
+Using v² = u² + 2as, find s when v = 6, u = 2 and a = 1.
+
 1. s = (v² - u²)/(2a).
 2. s = (36 - 4) ÷ 2 = 16.
 
@@ -198,6 +261,15 @@ generated = true
 [[concepts.examples]]
 title = "Rearrange, then substitute"
 body = """
+Using v² = u² + 2as, find s when v = 13, u = 7 and a = 3.
+
+1. First rearrange to get s on its own: take away u² from both sides, then divide by 2a. Then put the numbers in.
+2. s = (v² - u²)/(2a).
+3. s = (169 - 49) ÷ 6 = 20.
+
+Answer: 20
+"""
+regular = """
 Using v² = u² + 2as, find s when v = 13, u = 7 and a = 3.
 
 1. s = (v² - u²)/(2a).
@@ -417,6 +489,16 @@ title = "Solving by factorising"
 body = """
 Solve x² - 13x + 40 = 0. What are the roots?
 
+1. If two brackets multiply to 0, one of them must be 0. So factorise, then set each bracket equal to 0.
+2. Two numbers that multiply to 40 and add to -13: -8 and -5.
+3. (x - 8)(x - 5) = 0.
+4. x = 8 or x = 5.
+
+Answer: 5 and 8
+"""
+regular = """
+Solve x² - 13x + 40 = 0. What are the roots?
+
 1. Two numbers that multiply to 40 and add to -13: -8 and -5.
 2. (x - 8)(x - 5) = 0.
 3. x = 8 or x = 5.
@@ -429,6 +511,16 @@ generated = true
 [[concepts.examples]]
 title = "Solving by factorising"
 body = """
+Solve x² - 10x + 24 = 0. What are the roots?
+
+1. If two brackets multiply to 0, one of them must be 0. So factorise, then set each bracket equal to 0.
+2. Two numbers that multiply to 24 and add to -10: -4 and -6.
+3. (x - 4)(x - 6) = 0.
+4. x = 4 or x = 6.
+
+Answer: 4 and 6
+"""
+regular = """
 Solve x² - 10x + 24 = 0. What are the roots?
 
 1. Two numbers that multiply to 24 and add to -10: -4 and -6.
@@ -445,6 +537,16 @@ title = "Solving by factorising"
 body = """
 Solve x² + 4x - 45 = 0. What are the roots?
 
+1. If two brackets multiply to 0, one of them must be 0. So factorise, then set each bracket equal to 0.
+2. Two numbers that multiply to -45 and add to 4: -5 and 9.
+3. (x - 5)(x + 9) = 0.
+4. x = 5 or x = -9.
+
+Answer: -9 and 5
+"""
+regular = """
+Solve x² + 4x - 45 = 0. What are the roots?
+
 1. Two numbers that multiply to -45 and add to 4: -5 and 9.
 2. (x - 5)(x + 9) = 0.
 3. x = 5 or x = -9.
@@ -457,6 +559,16 @@ generated = true
 [[concepts.examples]]
 title = "Solving by factorising"
 body = """
+Solve x² - 4x + 3 = 0. What are the roots?
+
+1. If two brackets multiply to 0, one of them must be 0. So factorise, then set each bracket equal to 0.
+2. Two numbers that multiply to 3 and add to -4: -3 and -1.
+3. (x - 3)(x - 1) = 0.
+4. x = 3 or x = 1.
+
+Answer: 1 and 3
+"""
+regular = """
 Solve x² - 4x + 3 = 0. What are the roots?
 
 1. Two numbers that multiply to 3 and add to -4: -3 and -1.
@@ -473,6 +585,16 @@ title = "A missing number term"
 body = """
 Solve 6x² = -6x. What are the roots?
 
+1. Make one side 0, then factorise. Both terms contain x, so x is a common factor.
+2. Bring everything to one side: 6x² + 6x = 0.
+3. Factorise: 6x(x + 1) = 0.
+4. x = 0 or x = -1. (Never divide by x: you would lose x = 0.)
+
+Answer: -1 and 0
+"""
+regular = """
+Solve 6x² = -6x. What are the roots?
+
 1. Bring everything to one side: 6x² + 6x = 0.
 2. Factorise: 6x(x + 1) = 0.
 3. x = 0 or x = -1. (Never divide by x: you would lose x = 0.)
@@ -485,6 +607,16 @@ generated = true
 [[concepts.examples]]
 title = "A missing number term"
 body = """
+Solve 3x² = -15x. What are the roots?
+
+1. Make one side 0, then factorise. Both terms contain x, so x is a common factor.
+2. Bring everything to one side: 3x² + 15x = 0.
+3. Factorise: 3x(x + 5) = 0.
+4. x = 0 or x = -5. (Never divide by x: you would lose x = 0.)
+
+Answer: -5 and 0
+"""
+regular = """
 Solve 3x² = -15x. What are the roots?
 
 1. Bring everything to one side: 3x² + 15x = 0.
@@ -501,6 +633,15 @@ title = "Leading coefficient"
 body = """
 Solve 3x² - 20x + 12 = 0. What are the roots?
 
+1. Factorise with the a × c method: a × c = 3 × 12 = 36. Find two numbers that multiply to 36 and add to -20: -18 and -2. Split the middle term and group.
+2. Factorise: (3x - 2)(x - 6) = 0.
+3. x = 2/3 or x = 6.
+
+Answer: 2/3 and 6
+"""
+regular = """
+Solve 3x² - 20x + 12 = 0. What are the roots?
+
 1. Factorise: (3x - 2)(x - 6) = 0.
 2. x = 2/3 or x = 6.
 
@@ -512,6 +653,15 @@ generated = true
 [[concepts.examples]]
 title = "Leading coefficient"
 body = """
+Solve 4x² + 5x + 1 = 0. What are the roots?
+
+1. Factorise with the a × c method: a × c = 4 × 1 = 4. Find two numbers that multiply to 4 and add to 5: 4 and 1. Split the middle term and group.
+2. Factorise: (4x + 1)(x + 1) = 0.
+3. x = -1/4 or x = -1.
+
+Answer: -1 and -1/4
+"""
+regular = """
 Solve 4x² + 5x + 1 = 0. What are the roots?
 
 1. Factorise: (4x + 1)(x + 1) = 0.
@@ -748,6 +898,15 @@ title = "The number to add"
 body = """
 What number must be added to both sides of x² + 18x = 1 to complete the square?
 
+1. x² + 2hx + h² = (x + h)², a perfect square. So the number to add is (half the number in front of x)².
+2. Half of 18 is 9.
+3. Add 9² = 81.
+
+Answer: 81
+"""
+regular = """
+What number must be added to both sides of x² + 18x = 1 to complete the square?
+
 1. Half of 18 is 9.
 2. Add 9² = 81.
 
@@ -761,6 +920,15 @@ title = "The number to add"
 body = """
 What number must be added to both sides of x² + 12x = -4 to complete the square?
 
+1. x² + 2hx + h² = (x + h)², a perfect square. So the number to add is (half the number in front of x)².
+2. Half of 12 is 6.
+3. Add 6² = 36.
+
+Answer: 36
+"""
+regular = """
+What number must be added to both sides of x² + 12x = -4 to complete the square?
+
 1. Half of 12 is 6.
 2. Add 6² = 36.
 
@@ -772,6 +940,16 @@ generated = true
 [[concepts.examples]]
 title = "Writing in completed-square form"
 body = """
+x² + 8x - 11 = 0 is rewritten as (x + 4)² = k. What is k?
+
+1. Expand the bracket to see what it gives, then adjust the number term so both sides match.
+2. (x + 4)² = x² + 8x + 16.
+3. So x² + 8x - 11 = (x + 4)² - 16 - 11.
+4. (x + 4)² = 16 - (-11) = 27.
+
+Answer: 27
+"""
+regular = """
 x² + 8x - 11 = 0 is rewritten as (x + 4)² = k. What is k?
 
 1. (x + 4)² = x² + 8x + 16.
@@ -788,6 +966,15 @@ title = "Square roots of both sides"
 body = """
 Solve (x + 3)² = 25. What are the roots?
 
+1. A number has two square roots, one positive and one negative: 5² = 25 and (-5)² = 25. So use ±.
+2. Take square roots: x + 3 = ±5.
+3. x = -3 + 5 = 2 or x = -3 - 5 = -8.
+
+Answer: -8 and 2
+"""
+regular = """
+Solve (x + 3)² = 25. What are the roots?
+
 1. Take square roots: x + 3 = ±5.
 2. x = -3 + 5 = 2 or x = -3 - 5 = -8.
 
@@ -801,6 +988,15 @@ title = "Square roots of both sides"
 body = """
 Solve (x - 4)² = 36. What are the roots?
 
+1. A number has two square roots, one positive and one negative: 6² = 36 and (-6)² = 36. So use ±.
+2. Take square roots: x - 4 = ±6.
+3. x = 4 + 6 = 10 or x = 4 - 6 = -2.
+
+Answer: -2 and 10
+"""
+regular = """
+Solve (x - 4)² = 36. What are the roots?
+
 1. Take square roots: x - 4 = ±6.
 2. x = 4 + 6 = 10 or x = 4 - 6 = -2.
 
@@ -812,6 +1008,16 @@ generated = true
 [[concepts.examples]]
 title = "Irrational roots"
 body = """
+Solve x² - 10x + 20 = 0 by completing the square.
+
+1. Completing the square: move the number term to the right, add (half the x number)² to both sides, write the left as a bracket squared, then square-root both sides with ±.
+2. x² - 10x = -20.
+3. Add 25: (x - 5)² = -20 + 25 = 5.
+4. x - 5 = ±√5, so x = 5 ± √5.
+
+Answer: x = 5 ± √5
+"""
+regular = """
 Solve x² - 10x + 20 = 0 by completing the square.
 
 1. x² - 10x = -20.
@@ -828,6 +1034,16 @@ title = "Irrational roots"
 body = """
 Solve x² + 12x + 26 = 0 by completing the square.
 
+1. Completing the square: move the number term to the right, add (half the x number)² to both sides, write the left as a bracket squared, then square-root both sides with ±.
+2. x² + 12x = -26.
+3. Add 36: (x + 6)² = -26 + 36 = 10.
+4. x + 6 = ±√10, so x = -6 ± √10.
+
+Answer: x = -6 ± √10
+"""
+regular = """
+Solve x² + 12x + 26 = 0 by completing the square.
+
 1. x² + 12x = -26.
 2. Add 36: (x + 6)² = -26 + 36 = 10.
 3. x + 6 = ±√10, so x = -6 ± √10.
@@ -840,6 +1056,16 @@ generated = true
 [[concepts.examples]]
 title = "Irrational roots"
 body = """
+Solve x² - 4x + 2 = 0 by completing the square.
+
+1. Completing the square: move the number term to the right, add (half the x number)² to both sides, write the left as a bracket squared, then square-root both sides with ±.
+2. x² - 4x = -2.
+3. Add 4: (x - 2)² = -2 + 4 = 2.
+4. x - 2 = ±√2, so x = 2 ± √2.
+
+Answer: x = 2 ± √2
+"""
+regular = """
 Solve x² - 4x + 2 = 0 by completing the square.
 
 1. x² - 4x = -2.
@@ -1064,6 +1290,15 @@ title = "The discriminant"
 body = """
 For 3x² + x + 5 = 0, what is the value of b² - 4ac?
 
+1. Read off a (the number in front of x²), b (in front of x) and c (on its own), keeping their signs. Use brackets around negative numbers.
+2. a = 3, b = 1, c = 5.
+3. b² - 4ac = 1 - 4 × 3 × 5 = -59.
+
+Answer: -59
+"""
+regular = """
+For 3x² + x + 5 = 0, what is the value of b² - 4ac?
+
 1. a = 3, b = 1, c = 5.
 2. b² - 4ac = 1 - 4 × 3 × 5 = -59.
 
@@ -1075,6 +1310,15 @@ generated = true
 [[concepts.examples]]
 title = "The discriminant"
 body = """
+For 5x² + 2x + 6 = 0, what is the value of b² - 4ac?
+
+1. Read off a (the number in front of x²), b (in front of x) and c (on its own), keeping their signs. Use brackets around negative numbers.
+2. a = 5, b = 2, c = 6.
+3. b² - 4ac = 4 - 4 × 5 × 6 = -116.
+
+Answer: -116
+"""
+regular = """
 For 5x² + 2x + 6 = 0, what is the value of b² - 4ac?
 
 1. a = 5, b = 2, c = 6.
@@ -1090,6 +1334,15 @@ title = "How many roots?"
 body = """
 How many real roots does 4x² - 6x = 0 have?
 
+1. The discriminant b² - 4ac tells you how many roots: positive means 2, zero means 1 (repeated), negative means none.
+2. b² - 4ac = 36 - 0 = 36.
+3. It is positive, so there are 2 real roots.
+
+Answer: 2
+"""
+regular = """
+How many real roots does 4x² - 6x = 0 have?
+
 1. b² - 4ac = 36 - 0 = 36.
 2. It is positive, so there are 2 real roots.
 
@@ -1101,6 +1354,16 @@ generated = true
 [[concepts.examples]]
 title = "Using the formula"
 body = """
+Use the formula to solve x² - 2x - 12 = 0.
+
+1. The quadratic formula: x = (-b ± √(b² - 4ac)) / (2a). Work out b² - 4ac first.
+2. a = 1, b = -2, c = -12.
+3. b² - 4ac = 4 - 4 × (-12) = 52 = 4 × 13.
+4. x = (2 ± 2√13) ÷ 2 = 1 ± √13.
+
+Answer: x = 1 ± √13
+"""
+regular = """
 Use the formula to solve x² - 2x - 12 = 0.
 
 1. a = 1, b = -2, c = -12.
@@ -1117,6 +1380,16 @@ title = "Using the formula"
 body = """
 Use the formula to solve x² + 2x - 2 = 0.
 
+1. The quadratic formula: x = (-b ± √(b² - 4ac)) / (2a). Work out b² - 4ac first.
+2. a = 1, b = 2, c = -2.
+3. b² - 4ac = 4 - 4 × (-2) = 12 = 4 × 3.
+4. x = (-2 ± 2√3) ÷ 2 = -1 ± √3.
+
+Answer: x = -1 ± √3
+"""
+regular = """
+Use the formula to solve x² + 2x - 2 = 0.
+
 1. a = 1, b = 2, c = -2.
 2. b² - 4ac = 4 - 4 × (-2) = 12 = 4 × 3.
 3. x = (-2 ± 2√3) ÷ 2 = -1 ± √3.
@@ -1129,6 +1402,16 @@ generated = true
 [[concepts.examples]]
 title = "Using the formula"
 body = """
+Use the formula to solve x² + 4x - 9 = 0.
+
+1. The quadratic formula: x = (-b ± √(b² - 4ac)) / (2a). Work out b² - 4ac first.
+2. a = 1, b = 4, c = -9.
+3. b² - 4ac = 16 - 4 × (-9) = 52 = 4 × 13.
+4. x = (-4 ± 2√13) ÷ 2 = -2 ± √13.
+
+Answer: x = -2 ± √13
+"""
+regular = """
 Use the formula to solve x² + 4x - 9 = 0.
 
 1. a = 1, b = 4, c = -9.
@@ -1145,6 +1428,15 @@ title = "Equal roots"
 body = """
 Find the positive value of k for which x² + kx + 1 = 0 has equal roots.
 
+1. Equal roots happen when the part under the square root in the formula is 0.
+2. Equal roots: b² - 4ac = 0.
+3. k² = 4 × 1 × 1 = 4, so k = 2.
+
+Answer: 2
+"""
+regular = """
+Find the positive value of k for which x² + kx + 1 = 0 has equal roots.
+
 1. Equal roots: b² - 4ac = 0.
 2. k² = 4 × 1 × 1 = 4, so k = 2.
 
@@ -1156,6 +1448,15 @@ generated = true
 [[concepts.examples]]
 title = "Equal roots"
 body = """
+Find the positive value of k for which 4x² + kx + 16 = 0 has equal roots.
+
+1. Equal roots happen when the part under the square root in the formula is 0.
+2. Equal roots: b² - 4ac = 0.
+3. k² = 4 × 4 × 16 = 256, so k = 16.
+
+Answer: 16
+"""
+regular = """
 Find the positive value of k for which 4x² + kx + 16 = 0 has equal roots.
 
 1. Equal roots: b² - 4ac = 0.
@@ -1369,6 +1670,15 @@ title = "From roots to equation"
 body = """
 Which equation has roots 4 and 7?
 
+1. Roots 4 and 7 come from (x - 4)(x - 7) = 0. Expanding always gives this pattern:
+2. x² - (sum of roots)x + (product of roots) = 0.
+3. Sum = 11, product = 28: x² - 11x + 28 = 0.
+
+Answer: x² - 11x + 28 = 0
+"""
+regular = """
+Which equation has roots 4 and 7?
+
 1. x² - (sum of roots)x + (product of roots) = 0.
 2. Sum = 11, product = 28: x² - 11x + 28 = 0.
 
@@ -1380,6 +1690,15 @@ generated = true
 [[concepts.examples]]
 title = "From roots to equation"
 body = """
+Which equation has roots 3 and 2?
+
+1. Roots 3 and 2 come from (x - 3)(x - 2) = 0. Expanding always gives this pattern:
+2. x² - (sum of roots)x + (product of roots) = 0.
+3. Sum = 5, product = 6: x² - 5x + 6 = 0.
+
+Answer: x² - 5x + 6 = 0
+"""
+regular = """
 Which equation has roots 3 and 2?
 
 1. x² - (sum of roots)x + (product of roots) = 0.
@@ -1395,6 +1714,15 @@ title = "From roots to equation"
 body = """
 Which equation has roots 5 and 8?
 
+1. Roots 5 and 8 come from (x - 5)(x - 8) = 0. Expanding always gives this pattern:
+2. x² - (sum of roots)x + (product of roots) = 0.
+3. Sum = 13, product = 40: x² - 13x + 40 = 0.
+
+Answer: x² - 13x + 40 = 0
+"""
+regular = """
+Which equation has roots 5 and 8?
+
 1. x² - (sum of roots)x + (product of roots) = 0.
 2. Sum = 13, product = 40: x² - 13x + 40 = 0.
 
@@ -1406,6 +1734,15 @@ generated = true
 [[concepts.examples]]
 title = "From roots to equation"
 body = """
+Which equation has roots 1 and 9?
+
+1. Roots 1 and 9 come from (x - 1)(x - 9) = 0. Expanding always gives this pattern:
+2. x² - (sum of roots)x + (product of roots) = 0.
+3. Sum = 10, product = 9: x² - 10x + 9 = 0.
+
+Answer: x² - 10x + 9 = 0
+"""
+regular = """
 Which equation has roots 1 and 9?
 
 1. x² - (sum of roots)x + (product of roots) = 0.
@@ -1421,6 +1758,15 @@ title = "Sum and product of roots"
 body = """
 What is the product of the roots of 2x² + x - 6 = 0? Give a fraction or whole number.
 
+1. Read off a = 2, b = 1, c = -6. Then use the rules below.
+2. Sum of roots = -b/a; product of roots = c/a.
+3. Product = -3.
+
+Answer: -3
+"""
+regular = """
+What is the product of the roots of 2x² + x - 6 = 0? Give a fraction or whole number.
+
 1. Sum of roots = -b/a; product of roots = c/a.
 2. Product = -3.
 
@@ -1432,6 +1778,15 @@ generated = true
 [[concepts.examples]]
 title = "Sum and product of roots"
 body = """
+What is the sum of the roots of 6x² + 7x + 4 = 0? Give a fraction or whole number.
+
+1. Read off a = 6, b = 7, c = 4. Then use the rules below.
+2. Sum of roots = -b/a; product of roots = c/a.
+3. Sum = -7/6.
+
+Answer: -7/6
+"""
+regular = """
 What is the sum of the roots of 6x² + 7x + 4 = 0? Give a fraction or whole number.
 
 1. Sum of roots = -b/a; product of roots = c/a.
@@ -1447,6 +1802,15 @@ title = "Fractional roots"
 body = """
 Which equation has roots -2/3 and 4?
 
+1. Each root r gives a bracket (x - r). Multiplying through clears the fraction.
+2. (x - (-2/3))(x - 4) = 0; multiply by 3 to clear the fraction.
+3. (3x + 2)(x - 4) = 0, which is 3x² - 10x - 8 = 0.
+
+Answer: 3x² - 10x - 8 = 0
+"""
+regular = """
+Which equation has roots -2/3 and 4?
+
 1. (x - (-2/3))(x - 4) = 0; multiply by 3 to clear the fraction.
 2. (3x + 2)(x - 4) = 0, which is 3x² - 10x - 8 = 0.
 
@@ -1458,6 +1822,15 @@ generated = true
 [[concepts.examples]]
 title = "Fractional roots"
 body = """
+Which equation has roots -2/5 and -5?
+
+1. Each root r gives a bracket (x - r). Multiplying through clears the fraction.
+2. (x - (-2/5))(x - (-5)) = 0; multiply by 5 to clear the fraction.
+3. (5x + 2)(x + 5) = 0, which is 5x² + 27x + 10 = 0.
+
+Answer: 5x² + 27x + 10 = 0
+"""
+regular = """
 Which equation has roots -2/5 and -5?
 
 1. (x - (-2/5))(x - (-5)) = 0; multiply by 5 to clear the fraction.
@@ -1675,6 +2048,15 @@ title = "Crossing the x-axis"
 body = """
 Where does the graph of y = x² - 1 cross the x-axis?
 
+1. The graph crosses the x-axis where y = 0. Put y = 0 and solve.
+2. Set y = 0: x² = 1.
+3. x = ±1.
+
+Answer: x = 1 and x = -1
+"""
+regular = """
+Where does the graph of y = x² - 1 cross the x-axis?
+
 1. Set y = 0: x² = 1.
 2. x = ±1.
 
@@ -1686,6 +2068,15 @@ generated = true
 [[concepts.examples]]
 title = "Crossing the x-axis"
 body = """
+Where does the graph of y = x² - 9 cross the x-axis?
+
+1. The graph crosses the x-axis where y = 0. Put y = 0 and solve.
+2. Set y = 0: x² = 9.
+3. x = ±3.
+
+Answer: x = 3 and x = -3
+"""
+regular = """
 Where does the graph of y = x² - 9 cross the x-axis?
 
 1. Set y = 0: x² = 9.
@@ -1701,6 +2092,15 @@ title = "Line of symmetry"
 body = """
 What is the equation of the line of symmetry of y = x² - 12x + 4?
 
+1. The parabola is the same on both sides of a vertical line. Read off a = 1 and b = -12.
+2. The line of symmetry is x = -b/(2a).
+3. x = -(-12) ÷ 2 = 6.
+
+Answer: x = 6
+"""
+regular = """
+What is the equation of the line of symmetry of y = x² - 12x + 4?
+
 1. The line of symmetry is x = -b/(2a).
 2. x = -(-12) ÷ 2 = 6.
 
@@ -1712,6 +2112,15 @@ generated = true
 [[concepts.examples]]
 title = "Minimum value"
 body = """
+What is the minimum value of y = x² - 8x + 14?
+
+1. The lowest point is on the line of symmetry, x = -b/(2a). Find that x, then put it into the equation to get y.
+2. The minimum is at x = -b/(2a) = 4.
+3. y = (4)² - 8 × 4 + 14 = -2.
+
+Answer: -2
+"""
+regular = """
 What is the minimum value of y = x² - 8x + 14?
 
 1. The minimum is at x = -b/(2a) = 4.
@@ -1727,6 +2136,15 @@ title = "Minimum value"
 body = """
 What is the minimum value of y = x² + 12x + 30?
 
+1. The lowest point is on the line of symmetry, x = -b/(2a). Find that x, then put it into the equation to get y.
+2. The minimum is at x = -b/(2a) = -6.
+3. y = (-6)² + 12 × (-6) + 30 = -6.
+
+Answer: -6
+"""
+regular = """
+What is the minimum value of y = x² + 12x + 30?
+
 1. The minimum is at x = -b/(2a) = -6.
 2. y = (-6)² + 12 × (-6) + 30 = -6.
 
@@ -1738,6 +2156,15 @@ generated = true
 [[concepts.examples]]
 title = "Minimum value"
 body = """
+What is the minimum value of y = 2x² + 24x + 77?
+
+1. The lowest point is on the line of symmetry, x = -b/(2a). Find that x, then put it into the equation to get y.
+2. The minimum is at x = -b/(2a) = -6.
+3. y = 2(-6)² + 24 × (-6) + 77 = 5.
+
+Answer: 5
+"""
+regular = """
 What is the minimum value of y = 2x² + 24x + 77?
 
 1. The minimum is at x = -b/(2a) = -6.
@@ -1753,6 +2180,15 @@ title = "Maximum or minimum?"
 body = """
 Does the graph of y = -2x² - 4x - 7 have a maximum or a minimum point?
 
+1. Look at the number in front of x². Positive: U-shape with a lowest point. Negative: upside-down U with a highest point.
+2. The coefficient of x² is -2.
+3. Negative: the curve opens downwards, so it has a maximum.
+
+Answer: Maximum
+"""
+regular = """
+Does the graph of y = -2x² - 4x - 7 have a maximum or a minimum point?
+
 1. The coefficient of x² is -2.
 2. Negative: the curve opens downwards, so it has a maximum.
 
@@ -1764,6 +2200,15 @@ generated = true
 [[concepts.examples]]
 title = "Maximum or minimum?"
 body = """
+Does the graph of y = -4x² - 1 have a maximum or a minimum point?
+
+1. Look at the number in front of x². Positive: U-shape with a lowest point. Negative: upside-down U with a highest point.
+2. The coefficient of x² is -4.
+3. Negative: the curve opens downwards, so it has a maximum.
+
+Answer: Maximum
+"""
+regular = """
 Does the graph of y = -4x² - 1 have a maximum or a minimum point?
 
 1. The coefficient of x² is -4.
@@ -1974,6 +2419,15 @@ title = "A growing square"
 body = """
 A square's side is increased by 5 cm, and its area becomes 100 cm². What was the original side, in cm?
 
+1. Let the original side be s. The new side is s + 5, and area = side × side.
+2. (s + 5)² = 100, so s + 5 = 10.
+3. s = 5 cm.
+
+Answer: 5 cm
+"""
+regular = """
+A square's side is increased by 5 cm, and its area becomes 100 cm². What was the original side, in cm?
+
 1. (s + 5)² = 100, so s + 5 = 10.
 2. s = 5 cm.
 
@@ -1985,6 +2439,15 @@ generated = true
 [[concepts.examples]]
 title = "A growing square"
 body = """
+A square's side is increased by 2 cm, and its area becomes 25 cm². What was the original side, in cm?
+
+1. Let the original side be s. The new side is s + 2, and area = side × side.
+2. (s + 2)² = 25, so s + 2 = 5.
+3. s = 3 cm.
+
+Answer: 3 cm
+"""
+regular = """
 A square's side is increased by 2 cm, and its area becomes 25 cm². What was the original side, in cm?
 
 1. (s + 2)² = 25, so s + 2 = 5.
@@ -2000,6 +2463,15 @@ title = "Rectangle problems"
 body = """
 A rectangle has length 4 m more than its width and area 221 m². What is its width, in m?
 
+1. Let the width be w. The length is w + 4, and area = length × width. A width cannot be negative.
+2. w(w + 4) = 221, so w² + 4w - 221 = 0.
+3. (w - 13)(w + 17) = 0, and the width must be positive: w = 13.
+
+Answer: 13 m
+"""
+regular = """
+A rectangle has length 4 m more than its width and area 221 m². What is its width, in m?
+
 1. w(w + 4) = 221, so w² + 4w - 221 = 0.
 2. (w - 13)(w + 17) = 0, and the width must be positive: w = 13.
 
@@ -2011,6 +2483,15 @@ generated = true
 [[concepts.examples]]
 title = "Number problems"
 body = """
+The sum of a positive number and its square is 156. What is the number?
+
+1. Let the number be n. Its square is n². Write the sum as an equation and make one side 0.
+2. n² + n - 156 = 0.
+3. (n - 12)(n + 13) = 0, and n is positive, so n = 12.
+
+Answer: 12
+"""
+regular = """
 The sum of a positive number and its square is 156. What is the number?
 
 1. n² + n - 156 = 0.
@@ -2026,6 +2507,15 @@ title = "Number problems"
 body = """
 The sum of a positive number and its square is 240. What is the number?
 
+1. Let the number be n. Its square is n². Write the sum as an equation and make one side 0.
+2. n² + n - 240 = 0.
+3. (n - 15)(n + 16) = 0, and n is positive, so n = 15.
+
+Answer: 15
+"""
+regular = """
+The sum of a positive number and its square is 240. What is the number?
+
 1. n² + n - 240 = 0.
 2. (n - 15)(n + 16) = 0, and n is positive, so n = 15.
 
@@ -2037,6 +2527,15 @@ generated = true
 [[concepts.examples]]
 title = "Projectiles"
 body = """
+A ball's height is h = 25t - 5t² metres after t seconds. After how many seconds does it land (h = 0, t > 0)?
+
+1. The ball is on the ground when h = 0. Both terms contain t, so take out 5t as a common factor. t = 0 is when it was thrown.
+2. 5t(5 - t) = 0 → t = 0 or t = 5.
+3. It lands after 5 s.
+
+Answer: 5 s
+"""
+regular = """
 A ball's height is h = 25t - 5t² metres after t seconds. After how many seconds does it land (h = 0, t > 0)?
 
 1. 5t(5 - t) = 0 → t = 0 or t = 5.
@@ -2052,6 +2551,16 @@ title = "Product and difference"
 body = """
 Two positive numbers differ by 2, and their product is 48. What is the larger number?
 
+1. If the smaller number is n, the larger is n + 2. Multiply them, make one side 0 and solve. The numbers are positive.
+2. Let the smaller be n: n(n + 2) = 48.
+3. n² + 2n - 48 = 0 → (n - 6)(n + 8) = 0.
+4. n = 6, so the larger is 8.
+
+Answer: 8
+"""
+regular = """
+Two positive numbers differ by 2, and their product is 48. What is the larger number?
+
 1. Let the smaller be n: n(n + 2) = 48.
 2. n² + 2n - 48 = 0 → (n - 6)(n + 8) = 0.
 3. n = 6, so the larger is 8.
@@ -2064,6 +2573,16 @@ generated = true
 [[concepts.examples]]
 title = "Product and difference"
 body = """
+Two positive numbers differ by 1, and their product is 12. What is the larger number?
+
+1. If the smaller number is n, the larger is n + 1. Multiply them, make one side 0 and solve. The numbers are positive.
+2. Let the smaller be n: n(n + 1) = 12.
+3. n² + n - 12 = 0 → (n - 3)(n + 4) = 0.
+4. n = 3, so the larger is 4.
+
+Answer: 4
+"""
+regular = """
 Two positive numbers differ by 1, and their product is 12. What is the larger number?
 
 1. Let the smaller be n: n(n + 1) = 12.

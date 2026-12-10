@@ -127,6 +127,16 @@ title = "Fractions in other bases"
 body = """
 Change 0.1 (base 2) to base ten.
 
+1. In base 2, the places after the point are worth 1/2, 1/4, and so on. Multiply each digit by its place value, then add.
+2. The whole part 0 (base 2) = 0.
+3. The fraction part = 1 × 2⁻¹ = 0.5.
+4. Total = 0.5.
+
+Answer: 0.5
+"""
+regular = """
+Change 0.1 (base 2) to base ten.
+
 1. The whole part 0 (base 2) = 0.
 2. The fraction part = 1 × 2⁻¹ = 0.5.
 3. Total = 0.5.
@@ -139,6 +149,16 @@ generated = true
 [[concepts.examples]]
 title = "Fractions in other bases"
 body = """
+Change 10.01 (base 2) to base ten.
+
+1. In base 2, the places after the point are worth 1/2, 1/4, and so on. Multiply each digit by its place value, then add.
+2. The whole part 10 (base 2) = 2.
+3. The fraction part = 0 × 2⁻¹ + 1 × 2⁻² = 0.25.
+4. Total = 2.25.
+
+Answer: 2.25
+"""
+regular = """
 Change 10.01 (base 2) to base ten.
 
 1. The whole part 10 (base 2) = 2.
@@ -155,6 +175,16 @@ title = "Fractions in other bases"
 body = """
 Change 76.06 (base 8) to base ten.
 
+1. In base 8, the places after the point are worth 1/8, 1/64, and so on. Multiply each digit by its place value, then add.
+2. The whole part 76 (base 8) = 62.
+3. The fraction part = 0 × 8⁻¹ + 6 × 8⁻² = 0.09375.
+4. Total = 62.09375.
+
+Answer: 62.09375
+"""
+regular = """
+Change 76.06 (base 8) to base ten.
+
 1. The whole part 76 (base 8) = 62.
 2. The fraction part = 0 × 8⁻¹ + 6 × 8⁻² = 0.09375.
 3. Total = 62.09375.
@@ -167,6 +197,16 @@ generated = true
 [[concepts.examples]]
 title = "Fractions in other bases"
 body = """
+Change 1.01 (base 2) to base ten.
+
+1. In base 2, the places after the point are worth 1/2, 1/4, and so on. Multiply each digit by its place value, then add.
+2. The whole part 1 (base 2) = 1.
+3. The fraction part = 0 × 2⁻¹ + 1 × 2⁻² = 0.25.
+4. Total = 1.25.
+
+Answer: 1.25
+"""
+regular = """
 Change 1.01 (base 2) to base ten.
 
 1. The whole part 1 (base 2) = 1.
@@ -183,6 +223,16 @@ title = "Decimal fractions to base two"
 body = """
 Change 8.625 (base ten) to base two. Type the digits with the point, for example 101.01.
 
+1. Do the whole part and the fraction part separately. For the fraction part, multiply by 2 again and again: the whole number in front of the point is the next digit, and you carry on with what is after the point.
+2. Whole part: 8 = 1000 (base two).
+3. Fraction part: multiply by 2 again and again, × 2 → 1.25 (digit 1); × 2 → 0.5 (digit 0); × 2 → 1 (digit 1).
+4. So 8.625 = 1000.101 (base two).
+
+Answer: 1000.101
+"""
+regular = """
+Change 8.625 (base ten) to base two. Type the digits with the point, for example 101.01.
+
 1. Whole part: 8 = 1000 (base two).
 2. Fraction part: multiply by 2 again and again, × 2 → 1.25 (digit 1); × 2 → 0.5 (digit 0); × 2 → 1 (digit 1).
 3. So 8.625 = 1000.101 (base two).
@@ -195,6 +245,16 @@ generated = true
 [[concepts.examples]]
 title = "Decimal fractions to base two"
 body = """
+Change 11.875 (base ten) to base two. Type the digits with the point, for example 101.01.
+
+1. Do the whole part and the fraction part separately. For the fraction part, multiply by 2 again and again: the whole number in front of the point is the next digit, and you carry on with what is after the point.
+2. Whole part: 11 = 1011 (base two).
+3. Fraction part: multiply by 2 again and again, × 2 → 1.75 (digit 1); × 2 → 1.5 (digit 1); × 2 → 1 (digit 1).
+4. So 11.875 = 1011.111 (base two).
+
+Answer: 1011.111
+"""
+regular = """
 Change 11.875 (base ten) to base two. Type the digits with the point, for example 101.01.
 
 1. Whole part: 11 = 1011 (base two).
@@ -211,6 +271,16 @@ title = "Decimal fractions to base two"
 body = """
 Change 11.25 (base ten) to base two. Type the digits with the point, for example 101.01.
 
+1. Do the whole part and the fraction part separately. For the fraction part, multiply by 2 again and again: the whole number in front of the point is the next digit, and you carry on with what is after the point.
+2. Whole part: 11 = 1011 (base two).
+3. Fraction part: multiply by 2 again and again, × 2 → 0.5 (digit 0); × 2 → 1 (digit 1).
+4. So 11.25 = 1011.01 (base two).
+
+Answer: 1011.01
+"""
+regular = """
+Change 11.25 (base ten) to base two. Type the digits with the point, for example 101.01.
+
 1. Whole part: 11 = 1011 (base two).
 2. Fraction part: multiply by 2 again and again, × 2 → 0.5 (digit 0); × 2 → 1 (digit 1).
 3. So 11.25 = 1011.01 (base two).
@@ -223,6 +293,16 @@ generated = true
 [[concepts.examples]]
 title = "Decimal fractions to base two"
 body = """
+Change 14.75 (base ten) to base two. Type the digits with the point, for example 101.01.
+
+1. Do the whole part and the fraction part separately. For the fraction part, multiply by 2 again and again: the whole number in front of the point is the next digit, and you carry on with what is after the point.
+2. Whole part: 14 = 1110 (base two).
+3. Fraction part: multiply by 2 again and again, × 2 → 1.5 (digit 1); × 2 → 1 (digit 1).
+4. So 14.75 = 1110.11 (base two).
+
+Answer: 1110.11
+"""
+regular = """
 Change 14.75 (base ten) to base two. Type the digits with the point, for example 101.01.
 
 1. Whole part: 14 = 1110 (base two).
@@ -449,6 +529,16 @@ title = "Finding the base"
 body = """
 Find the base b if 31 (base b) = 19 (base ten).
 
+1. We do not know the base, so call it b. In base b the places are worth b², b and 1. Write the number using these, then solve. A base must be a whole number bigger than every digit.
+2. 31 (base b) = 3b + 1.
+3. Set it equal to 19 and solve for a whole number b bigger than every digit: b = 6.
+4. Check: 31 (base 6) = 19. ✓
+
+Answer: 6
+"""
+regular = """
+Find the base b if 31 (base b) = 19 (base ten).
+
 1. 31 (base b) = 3b + 1.
 2. Set it equal to 19 and solve for a whole number b bigger than every digit: b = 6.
 3. Check: 31 (base 6) = 19. ✓
@@ -461,6 +551,16 @@ generated = true
 [[concepts.examples]]
 title = "Finding the base"
 body = """
+Find the base b if 27 (base b) = 23 (base ten).
+
+1. We do not know the base, so call it b. In base b the places are worth b², b and 1. Write the number using these, then solve. A base must be a whole number bigger than every digit.
+2. 27 (base b) = 2b + 7.
+3. Set it equal to 23 and solve for a whole number b bigger than every digit: b = 8.
+4. Check: 27 (base 8) = 23. ✓
+
+Answer: 8
+"""
+regular = """
 Find the base b if 27 (base b) = 23 (base ten).
 
 1. 27 (base b) = 2b + 7.
@@ -477,6 +577,16 @@ title = "Finding the base"
 body = """
 Find the base b if 406 (base b) = 202 (base ten).
 
+1. We do not know the base, so call it b. In base b the places are worth b², b and 1. Write the number using these, then solve. A base must be a whole number bigger than every digit.
+2. 406 (base b) = 4b² + 0b + 6.
+3. Set it equal to 202 and solve for a whole number b bigger than every digit: b = 7.
+4. Check: 406 (base 7) = 202. ✓
+
+Answer: 7
+"""
+regular = """
+Find the base b if 406 (base b) = 202 (base ten).
+
 1. 406 (base b) = 4b² + 0b + 6.
 2. Set it equal to 202 and solve for a whole number b bigger than every digit: b = 7.
 3. Check: 406 (base 7) = 202. ✓
@@ -489,6 +599,16 @@ generated = true
 [[concepts.examples]]
 title = "Finding the base"
 body = """
+Find the base b if 235 (base b) = 194 (base ten).
+
+1. We do not know the base, so call it b. In base b the places are worth b², b and 1. Write the number using these, then solve. A base must be a whole number bigger than every digit.
+2. 235 (base b) = 2b² + 3b + 5.
+3. Set it equal to 194 and solve for a whole number b bigger than every digit: b = 9.
+4. Check: 235 (base 9) = 194. ✓
+
+Answer: 9
+"""
+regular = """
 Find the base b if 235 (base b) = 194 (base ten).
 
 1. 235 (base b) = 2b² + 3b + 5.
@@ -505,6 +625,16 @@ title = "Finding the base from a sum"
 body = """
 Find the base b if 24 (base b) + 55 (base b) = 112 (base b).
 
+1. A base must be bigger than every digit used. Try each possible base and change every number to base ten to see if the sum works.
+2. Try bases bigger than the largest digit used.
+3. In base 7: 24 = 18, 55 = 40 and 112 = 58; 18 + 40 = 58. ✓
+4. So b = 7.
+
+Answer: 7
+"""
+regular = """
+Find the base b if 24 (base b) + 55 (base b) = 112 (base b).
+
 1. Try bases bigger than the largest digit used.
 2. In base 7: 24 = 18, 55 = 40 and 112 = 58; 18 + 40 = 58. ✓
 3. So b = 7.
@@ -517,6 +647,16 @@ generated = true
 [[concepts.examples]]
 title = "Finding the base from a sum"
 body = """
+Find the base b if 54 (base b) + 15 (base b) = 113 (base b).
+
+1. A base must be bigger than every digit used. Try each possible base and change every number to base ten to see if the sum works.
+2. Try bases bigger than the largest digit used.
+3. In base 6: 54 = 34, 15 = 11 and 113 = 45; 34 + 11 = 45. ✓
+4. So b = 6.
+
+Answer: 6
+"""
+regular = """
 Find the base b if 54 (base b) + 15 (base b) = 113 (base b).
 
 1. Try bases bigger than the largest digit used.
@@ -533,6 +673,16 @@ title = "Finding the base from a product"
 body = """
 In base b, 3 × 4 = 22. What is b?
 
+1. The product is the same number whatever base you write it in. Work it out in base ten, then write the base b answer using place values b and 1.
+2. In base ten, 3 × 4 = 12.
+3. 22 (base b) = 2b + 2, so 2b + 2 = 12.
+4. 2b = 10, so b = 5.
+
+Answer: 5
+"""
+regular = """
+In base b, 3 × 4 = 22. What is b?
+
 1. In base ten, 3 × 4 = 12.
 2. 22 (base b) = 2b + 2, so 2b + 2 = 12.
 3. 2b = 10, so b = 5.
@@ -545,6 +695,16 @@ generated = true
 [[concepts.examples]]
 title = "Finding the base from a product"
 body = """
+In base b, 3 × 2 = 12. What is b?
+
+1. The product is the same number whatever base you write it in. Work it out in base ten, then write the base b answer using place values b and 1.
+2. In base ten, 3 × 2 = 6.
+3. 12 (base b) = 1b + 2, so 1b + 2 = 6.
+4. 1b = 4, so b = 4.
+
+Answer: 4
+"""
+regular = """
 In base b, 3 × 2 = 12. What is b?
 
 1. In base ten, 3 × 2 = 6.
@@ -778,6 +938,15 @@ title = "Remainders"
 body = """
 What is 37 mod 4?
 
+1. mod 4 means the remainder after dividing by 4. Find how many whole 4s fit, then see what is left over.
+2. 37 = 4 × 9 + 1.
+3. The remainder is 1.
+
+Answer: 1
+"""
+regular = """
+What is 37 mod 4?
+
 1. 37 = 4 × 9 + 1.
 2. The remainder is 1.
 
@@ -789,6 +958,15 @@ generated = true
 [[concepts.examples]]
 title = "Remainders"
 body = """
+What is 111 mod 4?
+
+1. mod 4 means the remainder after dividing by 4. Find how many whole 4s fit, then see what is left over.
+2. 111 = 4 × 27 + 3.
+3. The remainder is 3.
+
+Answer: 3
+"""
+regular = """
 What is 111 mod 4?
 
 1. 111 = 4 × 27 + 3.
@@ -804,6 +982,15 @@ title = "Working mod m"
 body = """
 Find (29 × 9) mod 10.
 
+1. Work out the calculation as usual, then divide by 10 and keep only the remainder.
+2. 29 × 9 = 261.
+3. 261 = 10 × 26 + 1, so the answer is 1.
+
+Answer: 1
+"""
+regular = """
+Find (29 × 9) mod 10.
+
 1. 29 × 9 = 261.
 2. 261 = 10 × 26 + 1, so the answer is 1.
 
@@ -815,6 +1002,16 @@ generated = true
 [[concepts.examples]]
 title = "Subtracting mod m"
 body = """
+Find (9 - 23) mod 11.
+
+1. In mod 11 the answer must be between 0 and 10. If the answer is negative, add 11 until it is in that range.
+2. 9 - 23 = -14.
+3. Keep adding 11: -14 → -3 → 8.
+4. Add 11 until the result is between 0 and 10: 8.
+
+Answer: 8
+"""
+regular = """
 Find (9 - 23) mod 11.
 
 1. 9 - 23 = -14.
@@ -830,6 +1027,16 @@ title = "Subtracting mod m"
 body = """
 Find (17 - 19) mod 7.
 
+1. In mod 7 the answer must be between 0 and 6. If the answer is negative, add 7 until it is in that range.
+2. 17 - 19 = -2.
+3. Keep adding 7: -2 → 5.
+4. Add 7 until the result is between 0 and 6: 5.
+
+Answer: 5
+"""
+regular = """
+Find (17 - 19) mod 7.
+
 1. 17 - 19 = -2.
 2. Add 7 until the result is between 0 and 6: 5.
 
@@ -841,6 +1048,15 @@ generated = true
 [[concepts.examples]]
 title = "Modular equations"
 body = """
+Solve 4x + 3 ≡ 1 (mod 5), where x is a whole number from 0 to 4.
+
+1. In mod 5, x can only be 0, 1, 2, ..., 4. So you can test every value until one works.
+2. Try each value of x from 0 to 4.
+3. x = 2: 4 × 2 + 3 = 11, and 11 mod 5 = 1. ✓
+
+Answer: 2
+"""
+regular = """
 Solve 4x + 3 ≡ 1 (mod 5), where x is a whole number from 0 to 4.
 
 1. Try each value of x from 0 to 4.
@@ -856,6 +1072,16 @@ title = "Powers mod m"
 body = """
 Find 2¹² mod 6.
 
+1. Big powers are too large to work out directly. But remainders repeat in a cycle, so you only need to find the pattern.
+2. Work out the powers of 2 mod 6 one at a time and look for a repeating pattern.
+3. 2¹ ≡ 2, 2² ≡ 4, 2³ ≡ 2, 2⁴ ≡ 4, 2⁵ ≡ 2, 2⁶ ≡ 4...
+4. So 2¹² mod 6 = 4.
+
+Answer: 4
+"""
+regular = """
+Find 2¹² mod 6.
+
 1. Work out the powers of 2 mod 6 one at a time and look for a repeating pattern.
 2. 2¹ ≡ 2, 2² ≡ 4, 2³ ≡ 2, 2⁴ ≡ 4, 2⁵ ≡ 2, 2⁶ ≡ 4...
 3. So 2¹² mod 6 = 4.
@@ -868,6 +1094,16 @@ generated = true
 [[concepts.examples]]
 title = "Powers mod m"
 body = """
+Find 3¹² mod 4.
+
+1. Big powers are too large to work out directly. But remainders repeat in a cycle, so you only need to find the pattern.
+2. Work out the powers of 3 mod 4 one at a time and look for a repeating pattern.
+3. 3¹ ≡ 3, 3² ≡ 1, 3³ ≡ 3, 3⁴ ≡ 1, 3⁵ ≡ 3, 3⁶ ≡ 1...
+4. So 3¹² mod 4 = 1.
+
+Answer: 1
+"""
+regular = """
 Find 3¹² mod 4.
 
 1. Work out the powers of 3 mod 4 one at a time and look for a repeating pattern.
@@ -1080,6 +1316,16 @@ title = "Days of the week"
 body = """
 Today is Friday. What day of the week will it be in 18 days?
 
+1. Days of the week repeat every 7 days. Each full week brings you back to the same day, so only the remainder after dividing by 7 matters.
+2. 18 mod 7 = 4.
+3. Check: 18 = 7 × 2 + 4. The 2 full weeks bring you back to Friday.
+4. 4 days after Friday is Tuesday.
+
+Answer: Tuesday
+"""
+regular = """
+Today is Friday. What day of the week will it be in 18 days?
+
 1. 18 mod 7 = 4.
 2. 4 days after Friday is Tuesday.
 
@@ -1091,6 +1337,16 @@ generated = true
 [[concepts.examples]]
 title = "Days of the week"
 body = """
+Today is Friday. What day of the week will it be in 20 days?
+
+1. Days of the week repeat every 7 days. Each full week brings you back to the same day, so only the remainder after dividing by 7 matters.
+2. 20 mod 7 = 6.
+3. Check: 20 = 7 × 2 + 6. The 2 full weeks bring you back to Friday.
+4. 6 days after Friday is Thursday.
+
+Answer: Thursday
+"""
+regular = """
 Today is Friday. What day of the week will it be in 20 days?
 
 1. 20 mod 7 = 6.
@@ -1106,6 +1362,16 @@ title = "Days of the week"
 body = """
 Today is Monday. What day of the week will it be in 90 days?
 
+1. Days of the week repeat every 7 days. Each full week brings you back to the same day, so only the remainder after dividing by 7 matters.
+2. 90 mod 7 = 6.
+3. Check: 90 = 7 × 12 + 6. The 12 full weeks bring you back to Monday.
+4. 6 days after Monday is Sunday.
+
+Answer: Sunday
+"""
+regular = """
+Today is Monday. What day of the week will it be in 90 days?
+
 1. 90 mod 7 = 6.
 2. 6 days after Monday is Sunday.
 
@@ -1117,6 +1383,15 @@ generated = true
 [[concepts.examples]]
 title = "Clock arithmetic"
 body = """
+It is 11 o'clock on a 12-hour clock. What hour will it show after 85 hours?
+
+1. A 12-hour clock repeats every 12 hours, so only the remainder after dividing by 12 matters.
+2. 85 mod 12 = 1.
+3. 11 + 1 = 12.
+
+Answer: 12
+"""
+regular = """
 It is 11 o'clock on a 12-hour clock. What hour will it show after 85 hours?
 
 1. 85 mod 12 = 1.
@@ -1132,6 +1407,15 @@ title = "Clock arithmetic"
 body = """
 It is 10 o'clock on a 12-hour clock. What hour will it show after 197 hours?
 
+1. A 12-hour clock repeats every 12 hours, so only the remainder after dividing by 12 matters.
+2. 197 mod 12 = 5.
+3. 10 + 5 = 15, which is 3 on the clock.
+
+Answer: 3
+"""
+regular = """
+It is 10 o'clock on a 12-hour clock. What hour will it show after 197 hours?
+
 1. 197 mod 12 = 5.
 2. 10 + 5 = 15, which is 3 on the clock.
 
@@ -1143,6 +1427,14 @@ generated = true
 [[concepts.examples]]
 title = "The 24-hour clock"
 body = """
+It is 16:00 on a 24-hour clock. What hour will it be 47 hours later? Give the hour as a number from 0 to 23.
+
+1. A 24-hour clock repeats every 24 hours. Add the hours, then keep the remainder after dividing by 24.
+2. (16 + 47) mod 24 = 63 mod 24 = 15.
+
+Answer: 15
+"""
+regular = """
 It is 16:00 on a 24-hour clock. What hour will it be 47 hours later? Give the hour as a number from 0 to 23.
 
 1. (16 + 47) mod 24 = 63 mod 24 = 15.
@@ -1157,6 +1449,15 @@ title = "Rotas"
 body = """
 4 guards, A, B, C and D, take night duty in that order, starting with A on day 1. Who is on duty on day 6?
 
+1. Day 1 is guard A. Counting from 0 makes the cycle easier, so work with day number - 1, then take the remainder after dividing by 4.
+2. The pattern repeats every 4 days.
+3. (6 - 1) mod 4 = 1, so it is guard number 2: B.
+
+Answer: B
+"""
+regular = """
+4 guards, A, B, C and D, take night duty in that order, starting with A on day 1. Who is on duty on day 6?
+
 1. The pattern repeats every 4 days.
 2. (6 - 1) mod 4 = 1, so it is guard number 2: B.
 
@@ -1168,6 +1469,15 @@ generated = true
 [[concepts.examples]]
 title = "Rotas"
 body = """
+4 guards, A, B, C and D, take night duty in that order, starting with A on day 1. Who is on duty on day 71?
+
+1. Day 1 is guard A. Counting from 0 makes the cycle easier, so work with day number - 1, then take the remainder after dividing by 4.
+2. The pattern repeats every 4 days.
+3. (71 - 1) mod 4 = 2, so it is guard number 3: C.
+
+Answer: C
+"""
+regular = """
 4 guards, A, B, C and D, take night duty in that order, starting with A on day 1. Who is on duty on day 71?
 
 1. The pattern repeats every 4 days.
