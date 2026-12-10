@@ -107,6 +107,15 @@ title = "Reading an entry"
 body = """
 A = (2  8; -5  3; -2  5). What is the entry a21 (row 2, column 1)?
 
+1. Entry aᵢⱼ is in row i (across) and column j (down).
+2. Go to row 2, then column 1.
+3. a21 = -5.
+
+Answer: -5
+"""
+regular = """
+A = (2  8; -5  3; -2  5). What is the entry a21 (row 2, column 1)?
+
 1. Go to row 2, then column 1.
 2. a21 = -5.
 
@@ -118,6 +127,15 @@ generated = true
 [[concepts.examples]]
 title = "Reading an entry"
 body = """
+A = (5  2  4; 5  4  3; 2  8  4). What is the entry a11 (row 1, column 1)?
+
+1. Entry aᵢⱼ is in row i (across) and column j (down).
+2. Go to row 1, then column 1.
+3. a11 = 5.
+
+Answer: 5
+"""
+regular = """
 A = (5  2  4; 5  4  3; 2  8  4). What is the entry a11 (row 1, column 1)?
 
 1. Go to row 1, then column 1.
@@ -133,6 +151,15 @@ title = "Adding and subtracting matrices"
 body = """
 A = (8  3; -1  -1) and B = (9  6; 9  6). What is A - B?
 
+1. You can add or take away matrices only when they have the same order.
+2. Subtract the entries in the same positions.
+3. A - B = (-1  -3; -10  -7).
+
+Answer: (-1  -3; -10  -7)
+"""
+regular = """
+A = (8  3; -1  -1) and B = (9  6; 9  6). What is A - B?
+
 1. Subtract the entries in the same positions.
 2. A - B = (-1  -3; -10  -7).
 
@@ -144,6 +171,15 @@ generated = true
 [[concepts.examples]]
 title = "Adding and subtracting matrices"
 body = """
+A = (4  6; 4  -3) and B = (0  3; -2  3). What is A - B?
+
+1. You can add or take away matrices only when they have the same order.
+2. Subtract the entries in the same positions.
+3. A - B = (4  3; 6  -6).
+
+Answer: (4  3; 6  -6)
+"""
+regular = """
 A = (4  6; 4  -3) and B = (0  3; -2  3). What is A - B?
 
 1. Subtract the entries in the same positions.
@@ -159,6 +195,15 @@ title = "Transpose"
 body = """
 What is the transpose of (6  -3  4; -4  3  7)?
 
+1. The transpose turns the matrix on its side: row 1 becomes column 1, and so on.
+2. The rows of A become the columns of Aᵀ.
+3. Aᵀ = (6  -4; -3  3; 4  7).
+
+Answer: (6  -4; -3  3; 4  7)
+"""
+regular = """
+What is the transpose of (6  -3  4; -4  3  7)?
+
 1. The rows of A become the columns of Aᵀ.
 2. Aᵀ = (6  -4; -3  3; 4  7).
 
@@ -170,6 +215,15 @@ generated = true
 [[concepts.examples]]
 title = "Transpose"
 body = """
+What is the transpose of (-1  0  7; -2  8  1)?
+
+1. The transpose turns the matrix on its side: row 1 becomes column 1, and so on.
+2. The rows of A become the columns of Aᵀ.
+3. Aᵀ = (-1  -2; 0  8; 7  1).
+
+Answer: (-1  -2; 0  8; 7  1)
+"""
+regular = """
 What is the transpose of (-1  0  7; -2  8  1)?
 
 1. The rows of A become the columns of Aᵀ.
@@ -185,6 +239,16 @@ title = "Equal matrices"
 body = """
 (2x  -9; 11  y + 3) = (2  -9; 11  11). What is xy?
 
+1. Two matrices are equal only if every entry matches the one in the same place.
+2. Equal matrices have equal entries in the same positions.
+3. 2x = 2, so x = 1. y + 3 = 11, so y = 8.
+4. xy = 8.
+
+Answer: 8
+"""
+regular = """
+(2x  -9; 11  y + 3) = (2  -9; 11  11). What is xy?
+
 1. Equal matrices have equal entries in the same positions.
 2. 2x = 2, so x = 1. y + 3 = 11, so y = 8.
 3. xy = 8.
@@ -197,6 +261,16 @@ generated = true
 [[concepts.examples]]
 title = "Equal matrices"
 body = """
+(2x  0; 8  y + 6) = (4  0; 8  1). What is x - y?
+
+1. Two matrices are equal only if every entry matches the one in the same place.
+2. Equal matrices have equal entries in the same positions.
+3. 2x = 4, so x = 2. y + 6 = 1, so y = -5.
+4. x - y = 7.
+
+Answer: 7
+"""
+regular = """
 (2x  0; 8  y + 6) = (4  0; 8  1). What is x - y?
 
 1. Equal matrices have equal entries in the same positions.
@@ -427,6 +501,15 @@ title = "Order of a product"
 body = """
 A is a 1 × 3 matrix and B is a 3 × 1 matrix. What is the order of AB?
 
+1. Write the two orders side by side. The middle numbers must match; the outside numbers give the answer's order.
+2. The inner numbers match (3 = 3), so AB exists.
+3. AB takes the outer numbers: 1 × 1.
+
+Answer: 1 × 1
+"""
+regular = """
+A is a 1 × 3 matrix and B is a 3 × 1 matrix. What is the order of AB?
+
 1. The inner numbers match (3 = 3), so AB exists.
 2. AB takes the outer numbers: 1 × 1.
 
@@ -438,6 +521,15 @@ generated = true
 [[concepts.examples]]
 title = "Order of a product"
 body = """
+A is a 4 × 4 matrix and B is a 4 × 1 matrix. What is the order of AB?
+
+1. Write the two orders side by side. The middle numbers must match; the outside numbers give the answer's order.
+2. The inner numbers match (4 = 4), so AB exists.
+3. AB takes the outer numbers: 4 × 1.
+
+Answer: 4 × 1
+"""
+regular = """
 A is a 4 × 4 matrix and B is a 4 × 1 matrix. What is the order of AB?
 
 1. The inner numbers match (4 = 4), so AB exists.
@@ -453,6 +545,15 @@ title = "Matrix times a column"
 body = """
 What is (2  -3; 2  4) × (7; -1)?
 
+1. Each row of the matrix times the column gives one number: multiply matching entries and add.
+2. Row 1: 2 × 7 + (-3) × (-1) = 17.
+3. Row 2: 2 × 7 + 4 × (-1) = 10.
+
+Answer: (17; 10)
+"""
+regular = """
+What is (2  -3; 2  4) × (7; -1)?
+
 1. Row 1: 2 × 7 + (-3) × (-1) = 17.
 2. Row 2: 2 × 7 + 4 × (-1) = 10.
 
@@ -466,6 +567,15 @@ title = "Matrix times a column"
 body = """
 What is (1  -3; 4  -2) × (1; 5)?
 
+1. Each row of the matrix times the column gives one number: multiply matching entries and add.
+2. Row 1: 1 × 1 + (-3) × 5 = -14.
+3. Row 2: 4 × 1 + (-2) × 5 = -6.
+
+Answer: (-14; -6)
+"""
+regular = """
+What is (1  -3; 4  -2) × (1; 5)?
+
 1. Row 1: 1 × 1 + (-3) × 5 = -14.
 2. Row 2: 4 × 1 + (-2) × 5 = -6.
 
@@ -477,6 +587,16 @@ generated = true
 [[concepts.examples]]
 title = "Multiplying two matrices"
 body = """
+What is (3  1; 7  -4) × (1  2; 5  -3)?
+
+1. For each entry of the answer, take a row of the first matrix and a column of the second.
+2. Each entry is a row of the first matrix times a column of the second.
+3. Row 1: 8, 3. Row 2: -13, 26.
+4. The product is (8  3; -13  26).
+
+Answer: (8  3; -13  26)
+"""
+regular = """
 What is (3  1; 7  -4) × (1  2; 5  -3)?
 
 1. Each entry is a row of the first matrix times a column of the second.
@@ -493,6 +613,16 @@ title = "Multiplying two matrices"
 body = """
 What is (-3  4; -3  7) × (1  7; 3  6)?
 
+1. For each entry of the answer, take a row of the first matrix and a column of the second.
+2. Each entry is a row of the first matrix times a column of the second.
+3. Row 1: 9, 3. Row 2: 18, 21.
+4. The product is (9  3; 18  21).
+
+Answer: (9  3; 18  21)
+"""
+regular = """
+What is (-3  4; -3  7) × (1  7; 3  6)?
+
 1. Each entry is a row of the first matrix times a column of the second.
 2. Row 1: 9, 3. Row 2: 18, 21.
 3. The product is (9  3; 18  21).
@@ -507,6 +637,15 @@ title = "Squaring a matrix"
 body = """
 A = (5  -4; 7  3). In A², what is the entry in row 1, column 1?
 
+1. Squaring a matrix means multiplying it by itself, row times column.
+2. A² = A × A.
+3. Row 1 of A times column 1 of A: 5 × 5 + (-4) × 7 = -3.
+
+Answer: -3
+"""
+regular = """
+A = (5  -4; 7  3). In A², what is the entry in row 1, column 1?
+
 1. A² = A × A.
 2. Row 1 of A times column 1 of A: 5 × 5 + (-4) × 7 = -3.
 
@@ -518,6 +657,15 @@ generated = true
 [[concepts.examples]]
 title = "Squaring a matrix"
 body = """
+A = (2  2; -3  -2). In A², what is the entry in row 2, column 1?
+
+1. Squaring a matrix means multiplying it by itself, row times column.
+2. A² = A × A.
+3. Row 2 of A times column 1 of A: -3 × 2 + (-2) × (-3) = 0.
+
+Answer: 0
+"""
+regular = """
 A = (2  2; -3  -2). In A², what is the entry in row 2, column 1?
 
 1. A² = A × A.
@@ -751,6 +899,15 @@ title = "Determinant of a 2 × 2 matrix"
 body = """
 What is the determinant of (11  -6; -4  -1)?
 
+1. The determinant is one number: multiply down the leading diagonal, then take away the other diagonal.
+2. For (a  b; c  d), the determinant is ad - bc.
+3. 11 × (-1) - (-6) × (-4) = -35.
+
+Answer: -35
+"""
+regular = """
+What is the determinant of (11  -6; -4  -1)?
+
 1. For (a  b; c  d), the determinant is ad - bc.
 2. 11 × (-1) - (-6) × (-4) = -35.
 
@@ -762,6 +919,15 @@ generated = true
 [[concepts.examples]]
 title = "Determinant of a 2 × 2 matrix"
 body = """
+What is the determinant of (12  -1; 3  1)?
+
+1. The determinant is one number: multiply down the leading diagonal, then take away the other diagonal.
+2. For (a  b; c  d), the determinant is ad - bc.
+3. 12 × 1 - (-1) × 3 = 15.
+
+Answer: 15
+"""
+regular = """
 What is the determinant of (12  -1; 3  1)?
 
 1. For (a  b; c  d), the determinant is ad - bc.
@@ -777,6 +943,15 @@ title = "Singular matrices"
 body = """
 For what value of x is (x  12; -5  4) singular?
 
+1. A singular matrix has no inverse because its determinant is 0. Set the determinant to 0 and solve.
+2. A singular matrix has determinant 0.
+3. 4x - 12 × (-5) = 0, so 4x = -60 and x = -15.
+
+Answer: -15
+"""
+regular = """
+For what value of x is (x  12; -5  4) singular?
+
 1. A singular matrix has determinant 0.
 2. 4x - 12 × (-5) = 0, so 4x = -60 and x = -15.
 
@@ -790,6 +965,15 @@ title = "Singular matrices"
 body = """
 For what value of x is (x  9; 3  3) singular?
 
+1. A singular matrix has no inverse because its determinant is 0. Set the determinant to 0 and solve.
+2. A singular matrix has determinant 0.
+3. 3x - 9 × 3 = 0, so 3x = 27 and x = 9.
+
+Answer: 9
+"""
+regular = """
+For what value of x is (x  9; 3  3) singular?
+
 1. A singular matrix has determinant 0.
 2. 3x - 9 × 3 = 0, so 3x = 27 and x = 9.
 
@@ -801,6 +985,16 @@ generated = true
 [[concepts.examples]]
 title = "Inverse of a 2 × 2 matrix"
 body = """
+What is the inverse of (-4  1; 5  -1)?
+
+1. Find the determinant first. Then swap the leading diagonal, change the signs of the other two, and divide by the determinant.
+2. Determinant = -4 × (-1) - 1 × 5 = -1.
+3. Swap the leading diagonal, change the signs of the other two, then divide by the determinant.
+4. Inverse = (1  1; 5  4).
+
+Answer: (1  1; 5  4)
+"""
+regular = """
 What is the inverse of (-4  1; 5  -1)?
 
 1. Determinant = -4 × (-1) - 1 × 5 = -1.
@@ -817,6 +1011,16 @@ title = "Inverse of a 2 × 2 matrix"
 body = """
 What is the inverse of (-3  8; -1  3)?
 
+1. Find the determinant first. Then swap the leading diagonal, change the signs of the other two, and divide by the determinant.
+2. Determinant = -3 × 3 - 8 × (-1) = -1.
+3. Swap the leading diagonal, change the signs of the other two, then divide by the determinant.
+4. Inverse = (-3  8; -1  3).
+
+Answer: (-3  8; -1  3)
+"""
+regular = """
+What is the inverse of (-3  8; -1  3)?
+
 1. Determinant = -3 × 3 - 8 × (-1) = -1.
 2. Swap the leading diagonal, change the signs of the other two, then divide by the determinant.
 3. Inverse = (-3  8; -1  3).
@@ -831,6 +1035,16 @@ title = "Determinant of a 3 × 3 matrix"
 body = """
 Find the determinant of (0  -3  4; 0  2  3; 2  3  -3).
 
+1. Go along the first row with signs + - +. Each entry multiplies the small determinant left when you cover its row and column.
+2. Expand along the first row: a(ei - fh) - b(di - fg) + c(dh - eg).
+3. = 0 × (-15) - (-3) × (-6) + 4 × (-4)
+4. = 0 - 18 + (-16) = -34.
+
+Answer: -34
+"""
+regular = """
+Find the determinant of (0  -3  4; 0  2  3; 2  3  -3).
+
 1. Expand along the first row: a(ei - fh) - b(di - fg) + c(dh - eg).
 2. = 0 × (-15) - (-3) × (-6) + 4 × (-4)
 3. = 0 - 18 + (-16) = -34.
@@ -843,6 +1057,16 @@ generated = true
 [[concepts.examples]]
 title = "Determinant of a 3 × 3 matrix"
 body = """
+Find the determinant of (4  -3  -1; -3  2  -1; 1  -2  -1).
+
+1. Go along the first row with signs + - +. Each entry multiplies the small determinant left when you cover its row and column.
+2. Expand along the first row: a(ei - fh) - b(di - fg) + c(dh - eg).
+3. = 4 × (-4) - (-3) × 4 + (-1) × 4
+4. = -16 - (-12) + (-4) = -8.
+
+Answer: -8
+"""
+regular = """
 Find the determinant of (4  -3  -1; -3  2  -1; 1  -2  -1).
 
 1. Expand along the first row: a(ei - fh) - b(di - fg) + c(dh - eg).
@@ -1070,6 +1294,15 @@ title = "Writing a matrix equation"
 body = """
 Which matrix equation represents 6x + 2y = 36 and 6x - 3y = 21?
 
+1. Each equation gives one row: the number in front of x, then the number in front of y.
+2. Coefficients of x and y form the rows of the matrix.
+3. (6  2; 6  -3)(x; y) = (36; 21)
+
+Answer: (6  2; 6  -3)(x; y) = (36; 21)
+"""
+regular = """
+Which matrix equation represents 6x + 2y = 36 and 6x - 3y = 21?
+
 1. Coefficients of x and y form the rows of the matrix.
 2. (6  2; 6  -3)(x; y) = (36; 21)
 
@@ -1081,6 +1314,15 @@ generated = true
 [[concepts.examples]]
 title = "Writing a matrix equation"
 body = """
+Which matrix equation represents 5x + 6y = 19 and 4x - 4y = 24?
+
+1. Each equation gives one row: the number in front of x, then the number in front of y.
+2. Coefficients of x and y form the rows of the matrix.
+3. (5  6; 4  -4)(x; y) = (19; 24)
+
+Answer: (5  6; 4  -4)(x; y) = (19; 24)
+"""
+regular = """
 Which matrix equation represents 5x + 6y = 19 and 4x - 4y = 24?
 
 1. Coefficients of x and y form the rows of the matrix.
@@ -1096,6 +1338,15 @@ title = "The coefficient determinant"
 body = """
 For -5x + 2y = 14 and 3x + 2y = 14, what is the determinant D of the coefficient matrix?
 
+1. The coefficient matrix holds the numbers in front of x and y. Then find its determinant.
+2. The coefficient matrix is (-5  2; 3  2).
+3. D = -5 × 2 - 2 × 3 = -16.
+
+Answer: -16
+"""
+regular = """
+For -5x + 2y = 14 and 3x + 2y = 14, what is the determinant D of the coefficient matrix?
+
 1. The coefficient matrix is (-5  2; 3  2).
 2. D = -5 × 2 - 2 × 3 = -16.
 
@@ -1109,6 +1360,15 @@ title = "The coefficient determinant"
 body = """
 For -2x + 6y = -6 and 5x + 4y = 34, what is the determinant D of the coefficient matrix?
 
+1. The coefficient matrix holds the numbers in front of x and y. Then find its determinant.
+2. The coefficient matrix is (-2  6; 5  4).
+3. D = -2 × 4 - 6 × 5 = -38.
+
+Answer: -38
+"""
+regular = """
+For -2x + 6y = -6 and 5x + 4y = 34, what is the determinant D of the coefficient matrix?
+
 1. The coefficient matrix is (-2  6; 5  4).
 2. D = -2 × 4 - 6 × 5 = -38.
 
@@ -1120,6 +1380,16 @@ generated = true
 [[concepts.examples]]
 title = "Solving with the inverse matrix"
 body = """
+Use matrices to solve 5x - 4y = 36 and 2x - 5y = 11. What is y?
+
+1. Write the equations as AX = B. Then X = A⁻¹B.
+2. D = 5 × (-5) - (-4) × 2 = -17.
+3. (x; y) = (1/(-17)) (-5  4; -2  5)(36; 11) = (1/(-17))(-136; -17).
+4. So x = 8 and y = 1.
+
+Answer: 1
+"""
+regular = """
 Use matrices to solve 5x - 4y = 36 and 2x - 5y = 11. What is y?
 
 1. D = 5 × (-5) - (-4) × 2 = -17.
@@ -1136,6 +1406,16 @@ title = "Solving with the inverse matrix"
 body = """
 Use matrices to solve -5x - y = -42 and -x + y = 0. What is x?
 
+1. Write the equations as AX = B. Then X = A⁻¹B.
+2. D = -5 × 1 - (-1) × (-1) = -6.
+3. (x; y) = (1/(-6)) (1  1; 1  -5)(-42; 0) = (1/(-6))(-42; -42).
+4. So x = 7 and y = 7.
+
+Answer: 7
+"""
+regular = """
+Use matrices to solve -5x - y = -42 and -x + y = 0. What is x?
+
 1. D = -5 × 1 - (-1) × (-1) = -6.
 2. (x; y) = (1/(-6)) (1  1; 1  -5)(-42; 0) = (1/(-6))(-42; -42).
 3. So x = 7 and y = 7.
@@ -1150,6 +1430,16 @@ title = "Cramer's rule"
 body = """
 Use Cramer's rule to solve -5x - 4y = -10 and -4x + 3y = -8. What is x?
 
+1. Cramer's rule: x = Dₓ ÷ D and y = Dᵧ ÷ D. Replace a column with the answers to get Dₓ and Dᵧ.
+2. D = -5 × 3 - (-4) × (-4) = -31.
+3. Dx = det(-10  -4; -8  3) = -62; Dy = det(-5  -10; -4  -8) = 0.
+4. x = Dx ÷ D = -62 ÷ (-31) = 2.
+
+Answer: 2
+"""
+regular = """
+Use Cramer's rule to solve -5x - 4y = -10 and -4x + 3y = -8. What is x?
+
 1. D = -5 × 3 - (-4) × (-4) = -31.
 2. Dx = det(-10  -4; -8  3) = -62; Dy = det(-5  -10; -4  -8) = 0.
 3. x = Dx ÷ D = -62 ÷ (-31) = 2.
@@ -1162,6 +1452,16 @@ generated = true
 [[concepts.examples]]
 title = "Cramer's rule"
 body = """
+Use Cramer's rule to solve 3x - 2y = -11 and 2x - y = -7. What is x?
+
+1. Cramer's rule: x = Dₓ ÷ D and y = Dᵧ ÷ D. Replace a column with the answers to get Dₓ and Dᵧ.
+2. D = 3 × (-1) - (-2) × 2 = 1.
+3. Dx = det(-11  -2; -7  -1) = -3; Dy = det(3  -11; 2  -7) = 1.
+4. x = Dx ÷ D = -3 ÷ 1 = -3.
+
+Answer: -3
+"""
+regular = """
 Use Cramer's rule to solve 3x - 2y = -11 and 2x - y = -7. What is x?
 
 1. D = 3 × (-1) - (-2) × 2 = 1.

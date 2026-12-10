@@ -92,6 +92,15 @@ title = "Surface area of a sphere"
 body = """
 What is the surface area of a sphere of radius 14 cm, in cm²? (π = 22/7)
 
+1. The surface area of a sphere is 4 times the area of a circle with the same radius.
+2. Surface area = 4πr².
+3. 4 × 22/7 × 14² = 2,464 cm².
+
+Answer: 2464
+"""
+regular = """
+What is the surface area of a sphere of radius 14 cm, in cm²? (π = 22/7)
+
 1. Surface area = 4πr².
 2. 4 × 22/7 × 14² = 2,464 cm².
 
@@ -103,6 +112,15 @@ generated = true
 [[concepts.examples]]
 title = "Surface area of a sphere"
 body = """
+What is the surface area of a sphere of radius 17.5 cm, in cm²? (π = 22/7)
+
+1. The surface area of a sphere is 4 times the area of a circle with the same radius.
+2. Surface area = 4πr².
+3. 4 × 22/7 × 17.5² = 3,850 cm².
+
+Answer: 3850
+"""
+regular = """
 What is the surface area of a sphere of radius 17.5 cm, in cm²? (π = 22/7)
 
 1. Surface area = 4πr².
@@ -118,6 +136,15 @@ title = "Surface area of a hemisphere"
 body = """
 What is the total surface area of a solid hemisphere of radius 10.5 cm, in cm²? (π = 22/7)
 
+1. A solid hemisphere has a curved part (half a sphere) and a flat circle on top.
+2. Curved surface = 2πr² and the flat face = πr², so the total is 3πr².
+3. 3 × 22/7 × 10.5² = 1,039.5 cm².
+
+Answer: 1039.5
+"""
+regular = """
+What is the total surface area of a solid hemisphere of radius 10.5 cm, in cm²? (π = 22/7)
+
 1. Curved surface = 2πr² and the flat face = πr², so the total is 3πr².
 2. 3 × 22/7 × 10.5² = 1,039.5 cm².
 
@@ -129,6 +156,15 @@ generated = true
 [[concepts.examples]]
 title = "Surface area of a hemisphere"
 body = """
+What is the total surface area of a solid hemisphere of radius 21 cm, in cm²? (π = 22/7)
+
+1. A solid hemisphere has a curved part (half a sphere) and a flat circle on top.
+2. Curved surface = 2πr² and the flat face = πr², so the total is 3πr².
+3. 3 × 22/7 × 21² = 4,158 cm².
+
+Answer: 4158
+"""
+regular = """
 What is the total surface area of a solid hemisphere of radius 21 cm, in cm²? (π = 22/7)
 
 1. Curved surface = 2πr² and the flat face = πr², so the total is 3πr².
@@ -144,6 +180,15 @@ title = "Radius from surface area"
 body = """
 A sphere has surface area 15,400 cm². What is its radius, in cm? (π = 22/7)
 
+1. Go backwards: divide the area by 4π to get r², then take the square root.
+2. 4πr² = area, so r² = area ÷ 4π.
+3. r² = 15,400 ÷ (4 × 22/7) = 1,225, so r = 35 cm.
+
+Answer: 35
+"""
+regular = """
+A sphere has surface area 15,400 cm². What is its radius, in cm? (π = 22/7)
+
 1. 4πr² = area, so r² = area ÷ 4π.
 2. r² = 15,400 ÷ (4 × 22/7) = 1,225, so r = 35 cm.
 
@@ -155,6 +200,15 @@ generated = true
 [[concepts.examples]]
 title = "Radius from surface area"
 body = """
+A sphere has surface area 22,176 cm². What is its radius, in cm? (π = 22/7)
+
+1. Go backwards: divide the area by 4π to get r², then take the square root.
+2. 4πr² = area, so r² = area ÷ 4π.
+3. r² = 22,176 ÷ (4 × 22/7) = 1,764, so r = 42 cm.
+
+Answer: 42
+"""
+regular = """
 A sphere has surface area 22,176 cm². What is its radius, in cm? (π = 22/7)
 
 1. 4πr² = area, so r² = area ÷ 4π.
@@ -170,6 +224,15 @@ title = "Painting a dome"
 body = """
 The outside of a hemispherical dome of radius 14 m is painted at ₦1,150 per m². What does it cost, in naira? (π = 22/7)
 
+1. A dome is a hemisphere with no flat face, so only the curved surface is painted.
+2. Curved surface = 2πr² = 2 × 22/7 × 14² = 1,232 m².
+3. Cost = 1,232 × 1,150 = ₦1,416,800.
+
+Answer: 1416800
+"""
+regular = """
+The outside of a hemispherical dome of radius 14 m is painted at ₦1,150 per m². What does it cost, in naira? (π = 22/7)
+
 1. Curved surface = 2πr² = 2 × 22/7 × 14² = 1,232 m².
 2. Cost = 1,232 × 1,150 = ₦1,416,800.
 
@@ -181,6 +244,15 @@ generated = true
 [[concepts.examples]]
 title = "Painting a dome"
 body = """
+The outside of a hemispherical dome of radius 21 m is painted at ₦800 per m². What does it cost, in naira? (π = 22/7)
+
+1. A dome is a hemisphere with no flat face, so only the curved surface is painted.
+2. Curved surface = 2πr² = 2 × 22/7 × 21² = 2,772 m².
+3. Cost = 2,772 × 800 = ₦2,217,600.
+
+Answer: 2217600
+"""
+regular = """
 The outside of a hemispherical dome of radius 21 m is painted at ₦800 per m². What does it cost, in naira? (π = 22/7)
 
 1. Curved surface = 2πr² = 2 × 22/7 × 21² = 2,772 m².
@@ -392,6 +464,15 @@ title = "Volume of a sphere"
 body = """
 What is the volume of a sphere of radius 9 cm, in cm³? (π = 3.14)
 
+1. The volume of a sphere uses r³, which means r × r × r.
+2. Volume = (4/3)πr³.
+3. 4/3 × 3.14 × 9³ = 3,052.08 cm³.
+
+Answer: 3052.08
+"""
+regular = """
+What is the volume of a sphere of radius 9 cm, in cm³? (π = 3.14)
+
 1. Volume = (4/3)πr³.
 2. 4/3 × 3.14 × 9³ = 3,052.08 cm³.
 
@@ -403,6 +484,15 @@ generated = true
 [[concepts.examples]]
 title = "Volume of a sphere"
 body = """
+What is the volume of a sphere of radius 15 cm, in cm³? (π = 3.14)
+
+1. The volume of a sphere uses r³, which means r × r × r.
+2. Volume = (4/3)πr³.
+3. 4/3 × 3.14 × 15³ = 14,130 cm³.
+
+Answer: 14130
+"""
+regular = """
 What is the volume of a sphere of radius 15 cm, in cm³? (π = 3.14)
 
 1. Volume = (4/3)πr³.
@@ -418,6 +508,15 @@ title = "Volume of a hemisphere"
 body = """
 What is the volume of a hemisphere of radius 12 cm, in cm³? (π = 3.14)
 
+1. A hemisphere is half a sphere, so its volume is half of (4/3)πr³.
+2. Volume of a hemisphere = (2/3)πr³.
+3. 2/3 × 3.14 × 12³ = 3,617.28 cm³.
+
+Answer: 3617.28
+"""
+regular = """
+What is the volume of a hemisphere of radius 12 cm, in cm³? (π = 3.14)
+
 1. Volume of a hemisphere = (2/3)πr³.
 2. 2/3 × 3.14 × 12³ = 3,617.28 cm³.
 
@@ -429,6 +528,15 @@ generated = true
 [[concepts.examples]]
 title = "Radius from volume"
 body = """
+A sphere has volume 38,808 cm³. What is its radius, in cm? (π = 22/7)
+
+1. Go backwards: rearrange the volume formula to get r³, then find the cube root.
+2. (4/3)πr³ = volume, so r³ = volume × 3 ÷ (4π).
+3. r³ = 38,808 × 3 ÷ (4 × 22/7) = 9261, so r = 21 cm.
+
+Answer: 21
+"""
+regular = """
 A sphere has volume 38,808 cm³. What is its radius, in cm? (π = 22/7)
 
 1. (4/3)πr³ = volume, so r³ = volume × 3 ÷ (4π).
@@ -444,6 +552,15 @@ title = "Hollow spheres"
 body = """
 A hollow ball has outer radius 12 cm and inner radius 3 cm. What volume of material is it made of, in cm³? (π = 3.14)
 
+1. A hollow ball is the big ball with the empty middle taken away.
+2. Material = outer volume - inner volume = (4/3)π(R³ - r³).
+3. 4/3 × 3.14 × (12³ - 3³) = 4/3 × 3.14 × 1701 = 7,121.52 cm³.
+
+Answer: 7121.52
+"""
+regular = """
+A hollow ball has outer radius 12 cm and inner radius 3 cm. What volume of material is it made of, in cm³? (π = 3.14)
+
 1. Material = outer volume - inner volume = (4/3)π(R³ - r³).
 2. 4/3 × 3.14 × (12³ - 3³) = 4/3 × 3.14 × 1701 = 7,121.52 cm³.
 
@@ -455,6 +572,15 @@ generated = true
 [[concepts.examples]]
 title = "Hollow spheres"
 body = """
+A hollow ball has outer radius 9 cm and inner radius 3 cm. What volume of material is it made of, in cm³? (π = 3.14)
+
+1. A hollow ball is the big ball with the empty middle taken away.
+2. Material = outer volume - inner volume = (4/3)π(R³ - r³).
+3. 4/3 × 3.14 × (9³ - 3³) = 4/3 × 3.14 × 702 = 2,939.04 cm³.
+
+Answer: 2939.04
+"""
+regular = """
 A hollow ball has outer radius 9 cm and inner radius 3 cm. What volume of material is it made of, in cm³? (π = 3.14)
 
 1. Material = outer volume - inner volume = (4/3)π(R³ - r³).
@@ -470,6 +596,15 @@ title = "Melting and recasting"
 body = """
 A solid sphere of radius 16 cm is melted and recast into spheres of radius 4 cm. How many spheres are made?
 
+1. Melting does not lose any metal, so the volume stays the same.
+2. The volume is unchanged, and (4/3)π cancels.
+3. Number = (16 ÷ 4)³ = 4³ = 64.
+
+Answer: 64
+"""
+regular = """
+A solid sphere of radius 16 cm is melted and recast into spheres of radius 4 cm. How many spheres are made?
+
 1. The volume is unchanged, and (4/3)π cancels.
 2. Number = (16 ÷ 4)³ = 4³ = 64.
 
@@ -481,6 +616,15 @@ generated = true
 [[concepts.examples]]
 title = "Melting and recasting"
 body = """
+64 identical lead balls of radius 3 cm are melted into one solid sphere. What is its radius, in cm?
+
+1. Melting does not lose any metal, so the volume stays the same.
+2. The total volume is unchanged: R³ = n × r³.
+3. R³ = 64 × 3³ = 1728, so R = 12 cm.
+
+Answer: 12
+"""
+regular = """
 64 identical lead balls of radius 3 cm are melted into one solid sphere. What is its radius, in cm?
 
 1. The total volume is unchanged: R³ = n × r³.
@@ -694,6 +838,15 @@ title = "Difference in latitude"
 body = """
 What is the difference in latitude between 31°N and 28°N, in degrees?
 
+1. Latitude is measured north or south of the equator.
+2. Same hemisphere: subtract. Opposite hemispheres: add.
+3. Same hemisphere: 31 - 28 = 3°.
+
+Answer: 3
+"""
+regular = """
+What is the difference in latitude between 31°N and 28°N, in degrees?
+
 1. Same hemisphere: subtract. Opposite hemispheres: add.
 2. Same hemisphere: 31 - 28 = 3°.
 
@@ -705,6 +858,15 @@ generated = true
 [[concepts.examples]]
 title = "Difference in latitude"
 body = """
+What is the difference in latitude between 4°S and 36°N, in degrees?
+
+1. Latitude is measured north or south of the equator.
+2. Same hemisphere: subtract. Opposite hemispheres: add.
+3. Opposite hemispheres: 4 + 36 = 40°.
+
+Answer: 40
+"""
+regular = """
 What is the difference in latitude between 4°S and 36°N, in degrees?
 
 1. Same hemisphere: subtract. Opposite hemispheres: add.
@@ -720,6 +882,15 @@ title = "Difference in longitude"
 body = """
 What is the difference in longitude between 92°E and 57°W, in degrees?
 
+1. Longitude is measured east or west of the Greenwich meridian.
+2. Same side of Greenwich: subtract. Opposite sides: add.
+3. 92 + 57 = 149°.
+
+Answer: 149
+"""
+regular = """
+What is the difference in longitude between 92°E and 57°W, in degrees?
+
 1. Same side of Greenwich: subtract. Opposite sides: add.
 2. 92 + 57 = 149°.
 
@@ -731,6 +902,15 @@ generated = true
 [[concepts.examples]]
 title = "Difference in longitude"
 body = """
+What is the difference in longitude between 65°E and 92°W, in degrees?
+
+1. Longitude is measured east or west of the Greenwich meridian.
+2. Same side of Greenwich: subtract. Opposite sides: add.
+3. 65 + 92 = 157°.
+
+Answer: 157
+"""
+regular = """
 What is the difference in longitude between 65°E and 92°W, in degrees?
 
 1. Same side of Greenwich: subtract. Opposite sides: add.
@@ -746,6 +926,15 @@ title = "Radius of a parallel of latitude"
 body = """
 Taking R = 6400 km and cos 60° = 0.5, what is the radius of the parallel of latitude 60°S, to the nearest km?
 
+1. A parallel of latitude is a small circle. The further from the equator, the smaller it is.
+2. Radius of a parallel = R cos θ.
+3. 6400 × 0.5 = 3,200 km.
+
+Answer: 3200
+"""
+regular = """
+Taking R = 6400 km and cos 60° = 0.5, what is the radius of the parallel of latitude 60°S, to the nearest km?
+
 1. Radius of a parallel = R cos θ.
 2. 6400 × 0.5 = 3,200 km.
 
@@ -757,6 +946,15 @@ generated = true
 [[concepts.examples]]
 title = "Radius of a parallel of latitude"
 body = """
+Taking R = 6400 km and cos 20° = 0.9397, what is the radius of the parallel of latitude 20°N, to the nearest km?
+
+1. A parallel of latitude is a small circle. The further from the equator, the smaller it is.
+2. Radius of a parallel = R cos θ.
+3. 6400 × 0.9397 = 6,014.08 ≈ 6,014 km.
+
+Answer: 6014
+"""
+regular = """
 Taking R = 6400 km and cos 20° = 0.9397, what is the radius of the parallel of latitude 20°N, to the nearest km?
 
 1. Radius of a parallel = R cos θ.
@@ -772,6 +970,15 @@ title = "The opposite point"
 body = """
 A point P is at (51°N, 4°W). Which point on the earth is diametrically opposite P?
 
+1. The point straight through the centre of the earth is on the other side of both the equator and the Greenwich meridian.
+2. The opposite point has the same latitude in the other hemisphere,
+3. and its longitude differs by 180°: 4°W becomes 176°E. So it is (51°S, 176°E).
+
+Answer: (51°S, 176°E)
+"""
+regular = """
+A point P is at (51°N, 4°W). Which point on the earth is diametrically opposite P?
+
 1. The opposite point has the same latitude in the other hemisphere,
 2. and its longitude differs by 180°: 4°W becomes 176°E. So it is (51°S, 176°E).
 
@@ -783,6 +990,15 @@ generated = true
 [[concepts.examples]]
 title = "The opposite point"
 body = """
+A point P is at (11°S, 131°E). Which point on the earth is diametrically opposite P?
+
+1. The point straight through the centre of the earth is on the other side of both the equator and the Greenwich meridian.
+2. The opposite point has the same latitude in the other hemisphere,
+3. and its longitude differs by 180°: 131°E becomes 49°W. So it is (11°N, 49°W).
+
+Answer: (11°N, 49°W)
+"""
+regular = """
 A point P is at (11°S, 131°E). Which point on the earth is diametrically opposite P?
 
 1. The opposite point has the same latitude in the other hemisphere,
@@ -994,6 +1210,15 @@ title = "Distance in nautical miles"
 body = """
 Two towns on the same meridian have latitudes 54°N and 67°N. What is the distance between them along the meridian, in nautical miles?
 
+1. Along a meridian, each 1° of latitude is 60 nautical miles.
+2. Difference in latitude = 13°.
+3. 1° along a meridian is 60 nautical miles: 60 × 13 = 780 nm.
+
+Answer: 780
+"""
+regular = """
+Two towns on the same meridian have latitudes 54°N and 67°N. What is the distance between them along the meridian, in nautical miles?
+
 1. Difference in latitude = 13°.
 2. 1° along a meridian is 60 nautical miles: 60 × 13 = 780 nm.
 
@@ -1005,6 +1230,15 @@ generated = true
 [[concepts.examples]]
 title = "Distance in nautical miles"
 body = """
+Two towns on the same meridian have latitudes 55°S and 60°N. What is the distance between them along the meridian, in nautical miles?
+
+1. Along a meridian, each 1° of latitude is 60 nautical miles.
+2. Difference in latitude = 115°.
+3. 1° along a meridian is 60 nautical miles: 60 × 115 = 6,900 nm.
+
+Answer: 6900
+"""
+regular = """
 Two towns on the same meridian have latitudes 55°S and 60°N. What is the distance between them along the meridian, in nautical miles?
 
 1. Difference in latitude = 115°.
@@ -1020,6 +1254,15 @@ title = "Distance in kilometres"
 body = """
 A is at (34°N, 117°E) and B is at (34°S, 117°E). Taking R = 6400 km and π = 22/7, find AB along the meridian to the nearest km.
 
+1. A meridian is a great circle of radius R, so the distance is a fraction θ/360 of 2πR.
+2. Difference in latitude = 68°.
+3. AB = 68/360 × 2 × 22/7 × 6400 = 7598.73… ≈ 7,599 km.
+
+Answer: 7599
+"""
+regular = """
+A is at (34°N, 117°E) and B is at (34°S, 117°E). Taking R = 6400 km and π = 22/7, find AB along the meridian to the nearest km.
+
 1. Difference in latitude = 68°.
 2. AB = 68/360 × 2 × 22/7 × 6400 = 7598.73… ≈ 7,599 km.
 
@@ -1031,6 +1274,15 @@ generated = true
 [[concepts.examples]]
 title = "Distance in kilometres"
 body = """
+A is at (30°N, 35°W) and B is at (56°S, 35°W). Taking R = 6400 km and π = 22/7, find AB along the meridian to the nearest km.
+
+1. A meridian is a great circle of radius R, so the distance is a fraction θ/360 of 2πR.
+2. Difference in latitude = 86°.
+3. AB = 86/360 × 2 × 22/7 × 6400 = 9610.16… ≈ 9,610 km.
+
+Answer: 9610
+"""
+regular = """
 A is at (30°N, 35°W) and B is at (56°S, 35°W). Taking R = 6400 km and π = 22/7, find AB along the meridian to the nearest km.
 
 1. Difference in latitude = 86°.
@@ -1046,6 +1298,15 @@ title = "Finding a new latitude"
 body = """
 A ship sails due south along a meridian for 480 nautical miles, starting from 30°S. What is its new latitude?
 
+1. Each 60 nautical miles along a meridian is 1° of latitude.
+2. 480 ÷ 60 = 8° of latitude.
+3. From 30°S, moving 8° south gives 38°S.
+
+Answer: 38°S
+"""
+regular = """
+A ship sails due south along a meridian for 480 nautical miles, starting from 30°S. What is its new latitude?
+
 1. 480 ÷ 60 = 8° of latitude.
 2. From 30°S, moving 8° south gives 38°S.
 
@@ -1057,6 +1318,15 @@ generated = true
 [[concepts.examples]]
 title = "Finding a new latitude"
 body = """
+A ship sails due south along a meridian for 720 nautical miles, starting from 30°S. What is its new latitude?
+
+1. Each 60 nautical miles along a meridian is 1° of latitude.
+2. 720 ÷ 60 = 12° of latitude.
+3. From 30°S, moving 12° south gives 42°S.
+
+Answer: 42°S
+"""
+regular = """
 A ship sails due south along a meridian for 720 nautical miles, starting from 30°S. What is its new latitude?
 
 1. 720 ÷ 60 = 12° of latitude.
@@ -1072,6 +1342,15 @@ title = "Latitude from a distance"
 body = """
 Two places on the same meridian are 4,023 km apart, measured along the meridian. Taking R = 6400 km and π = 22/7, what is their difference in latitude, in degrees, to the nearest degree?
 
+1. Go backwards: rearrange the arc length formula to find the angle θ.
+2. θ/360 × 2πR = distance, so θ = distance × 360 ÷ (2πR).
+3. θ = 4,023 × 360 ÷ (2 × 22/7 × 6400) ≈ 36°.
+
+Answer: 36
+"""
+regular = """
+Two places on the same meridian are 4,023 km apart, measured along the meridian. Taking R = 6400 km and π = 22/7, what is their difference in latitude, in degrees, to the nearest degree?
+
 1. θ/360 × 2πR = distance, so θ = distance × 360 ÷ (2πR).
 2. θ = 4,023 × 360 ÷ (2 × 22/7 × 6400) ≈ 36°.
 
@@ -1083,6 +1362,15 @@ generated = true
 [[concepts.examples]]
 title = "Latitude from a distance"
 body = """
+Two places on the same meridian are 5,029 km apart, measured along the meridian. Taking R = 6400 km and π = 22/7, what is their difference in latitude, in degrees, to the nearest degree?
+
+1. Go backwards: rearrange the arc length formula to find the angle θ.
+2. θ/360 × 2πR = distance, so θ = distance × 360 ÷ (2πR).
+3. θ = 5,029 × 360 ÷ (2 × 22/7 × 6400) ≈ 45°.
+
+Answer: 45
+"""
+regular = """
 Two places on the same meridian are 5,029 km apart, measured along the meridian. Taking R = 6400 km and π = 22/7, what is their difference in latitude, in degrees, to the nearest degree?
 
 1. θ/360 × 2πR = distance, so θ = distance × 360 ÷ (2πR).
@@ -1294,6 +1582,15 @@ title = "Along the equator"
 body = """
 Two places on the equator are at 11°E and 113°E. What is the distance between them, in nautical miles?
 
+1. The equator is a great circle, so each 1° of longitude is 60 nautical miles.
+2. Difference in longitude = 102°.
+3. On the equator, 1° = 60 nm: 60 × 102 = 6,120 nm.
+
+Answer: 6120
+"""
+regular = """
+Two places on the equator are at 11°E and 113°E. What is the distance between them, in nautical miles?
+
 1. Difference in longitude = 102°.
 2. On the equator, 1° = 60 nm: 60 × 102 = 6,120 nm.
 
@@ -1305,6 +1602,15 @@ generated = true
 [[concepts.examples]]
 title = "Along the equator"
 body = """
+Two places on the equator are at 112°E and 141°E. What is the distance between them, in nautical miles?
+
+1. The equator is a great circle, so each 1° of longitude is 60 nautical miles.
+2. Difference in longitude = 29°.
+3. On the equator, 1° = 60 nm: 60 × 29 = 1,740 nm.
+
+Answer: 1740
+"""
+regular = """
 Two places on the equator are at 112°E and 141°E. What is the distance between them, in nautical miles?
 
 1. Difference in longitude = 29°.
@@ -1320,6 +1626,15 @@ title = "Along a parallel, in nautical miles"
 body = """
 P is at (60°S, 87°E) and Q is at (60°S, 15°W). Find PQ along the parallel in nautical miles. (cos 60° = 0.5)
 
+1. On a parallel of latitude θ, each 1° of longitude is 60 cos θ nautical miles, because the circle is smaller.
+2. Difference in longitude = 87 + 15 = 102°.
+3. PQ = 60 × 102 × cos 60° = 60 × 102 × 0.5 = 3,060 nm.
+
+Answer: 3060
+"""
+regular = """
+P is at (60°S, 87°E) and Q is at (60°S, 15°W). Find PQ along the parallel in nautical miles. (cos 60° = 0.5)
+
 1. Difference in longitude = 87 + 15 = 102°.
 2. PQ = 60 × 102 × cos 60° = 60 × 102 × 0.5 = 3,060 nm.
 
@@ -1331,6 +1646,15 @@ generated = true
 [[concepts.examples]]
 title = "Along a parallel, in nautical miles"
 body = """
+P is at (60°S, 39°E) and Q is at (60°S, 60°W). Find PQ along the parallel in nautical miles. (cos 60° = 0.5)
+
+1. On a parallel of latitude θ, each 1° of longitude is 60 cos θ nautical miles, because the circle is smaller.
+2. Difference in longitude = 39 + 60 = 99°.
+3. PQ = 60 × 99 × cos 60° = 60 × 99 × 0.5 = 2,970 nm.
+
+Answer: 2970
+"""
+regular = """
 P is at (60°S, 39°E) and Q is at (60°S, 60°W). Find PQ along the parallel in nautical miles. (cos 60° = 0.5)
 
 1. Difference in longitude = 39 + 60 = 99°.
@@ -1346,6 +1670,15 @@ title = "Along a parallel, in kilometres"
 body = """
 Two towns on latitude 45°N differ in longitude by 36°. Taking R = 6400 km, π = 22/7 and cos 45° = 0.7071, find the distance along the parallel to the nearest km.
 
+1. A parallel of latitude α is a small circle of radius R cos α.
+2. Distance = θ/360 × 2πR cos α, where θ is the longitude difference and α the latitude.
+3. 36/360 × 2 × 22/7 × 6400 × 0.7071 ≈ 2,845 km.
+
+Answer: 2845
+"""
+regular = """
+Two towns on latitude 45°N differ in longitude by 36°. Taking R = 6400 km, π = 22/7 and cos 45° = 0.7071, find the distance along the parallel to the nearest km.
+
 1. Distance = θ/360 × 2πR cos α, where θ is the longitude difference and α the latitude.
 2. 36/360 × 2 × 22/7 × 6400 × 0.7071 ≈ 2,845 km.
 
@@ -1357,6 +1690,15 @@ generated = true
 [[concepts.examples]]
 title = "Along a parallel, in kilometres"
 body = """
+Two towns on latitude 40°N differ in longitude by 20°. Taking R = 6400 km, π = 22/7 and cos 40° = 0.766, find the distance along the parallel to the nearest km.
+
+1. A parallel of latitude α is a small circle of radius R cos α.
+2. Distance = θ/360 × 2πR cos α, where θ is the longitude difference and α the latitude.
+3. 20/360 × 2 × 22/7 × 6400 × 0.766 ≈ 1,712 km.
+
+Answer: 1712
+"""
+regular = """
 Two towns on latitude 40°N differ in longitude by 20°. Taking R = 6400 km, π = 22/7 and cos 40° = 0.766, find the distance along the parallel to the nearest km.
 
 1. Distance = θ/360 × 2πR cos α, where θ is the longitude difference and α the latitude.
@@ -1372,6 +1714,15 @@ title = "Along a parallel, in kilometres"
 body = """
 X is at (20°N, 17°W) and Y is at (20°N, 73°E). Taking R = 6400 km, π = 22/7 and cos 20° = 0.9397, find XY along the parallel to the nearest km.
 
+1. A parallel of latitude α is a small circle of radius R cos α.
+2. Difference in longitude = 17 + 73 = 90°.
+3. XY = 90/360 × 2 × 22/7 × 6400 × 0.9397 ≈ 9,451 km.
+
+Answer: 9451
+"""
+regular = """
+X is at (20°N, 17°W) and Y is at (20°N, 73°E). Taking R = 6400 km, π = 22/7 and cos 20° = 0.9397, find XY along the parallel to the nearest km.
+
 1. Difference in longitude = 17 + 73 = 90°.
 2. XY = 90/360 × 2 × 22/7 × 6400 × 0.9397 ≈ 9,451 km.
 
@@ -1383,6 +1734,15 @@ generated = true
 [[concepts.examples]]
 title = "Along a parallel, in kilometres"
 body = """
+X is at (40°S, 12°W) and Y is at (40°S, 8°E). Taking R = 6400 km, π = 22/7 and cos 40° = 0.766, find XY along the parallel to the nearest km.
+
+1. A parallel of latitude α is a small circle of radius R cos α.
+2. Difference in longitude = 12 + 8 = 20°.
+3. XY = 20/360 × 2 × 22/7 × 6400 × 0.766 ≈ 1,712 km.
+
+Answer: 1712
+"""
+regular = """
 X is at (40°S, 12°W) and Y is at (40°S, 8°E). Taking R = 6400 km, π = 22/7 and cos 40° = 0.766, find XY along the parallel to the nearest km.
 
 1. Difference in longitude = 12 + 8 = 20°.
@@ -1592,6 +1952,15 @@ title = "Time from longitude"
 body = """
 Two places differ in longitude by 22°. What is the difference in their local times, in minutes?
 
+1. The earth turns 360° in 24 hours, which is 1° every 4 minutes.
+2. Each 1° of longitude is 4 minutes of time (360° in 24 hours).
+3. 4 × 22 = 88 minutes.
+
+Answer: 88
+"""
+regular = """
+Two places differ in longitude by 22°. What is the difference in their local times, in minutes?
+
 1. Each 1° of longitude is 4 minutes of time (360° in 24 hours).
 2. 4 × 22 = 88 minutes.
 
@@ -1603,6 +1972,15 @@ generated = true
 [[concepts.examples]]
 title = "Time from longitude"
 body = """
+Two places differ in longitude by 14°. What is the difference in their local times, in minutes?
+
+1. The earth turns 360° in 24 hours, which is 1° every 4 minutes.
+2. Each 1° of longitude is 4 minutes of time (360° in 24 hours).
+3. 4 × 14 = 56 minutes.
+
+Answer: 56
+"""
+regular = """
 Two places differ in longitude by 14°. What is the difference in their local times, in minutes?
 
 1. Each 1° of longitude is 4 minutes of time (360° in 24 hours).
@@ -1618,6 +1996,15 @@ title = "Local time"
 body = """
 It is 12 noon at Greenwich (0°). What is the local time at a town on 90°E?
 
+1. Places further east are ahead in time. Each 1° of longitude is 4 minutes.
+2. Difference in longitude = 90°, so the time difference is 4 × 90 = 360 minutes.
+3. 90°E is east of 0°, so its time is 360 minutes ahead: it is 6 p.m. there.
+
+Answer: 6 p.m.
+"""
+regular = """
+It is 12 noon at Greenwich (0°). What is the local time at a town on 90°E?
+
 1. Difference in longitude = 90°, so the time difference is 4 × 90 = 360 minutes.
 2. 90°E is east of 0°, so its time is 360 minutes ahead: it is 6 p.m. there.
 
@@ -1629,6 +2016,15 @@ generated = true
 [[concepts.examples]]
 title = "Local time"
 body = """
+It is 12 noon at Greenwich (0°). What is the local time at a town on 75°W?
+
+1. Places further east are ahead in time. Each 1° of longitude is 4 minutes.
+2. Difference in longitude = 75°, so the time difference is 4 × 75 = 300 minutes.
+3. 75°W is west of 0°, so its time is 300 minutes behind: it is 7 a.m. there.
+
+Answer: 7 a.m.
+"""
+regular = """
 It is 12 noon at Greenwich (0°). What is the local time at a town on 75°W?
 
 1. Difference in longitude = 75°, so the time difference is 4 × 75 = 300 minutes.
@@ -1644,6 +2040,15 @@ title = "Local time"
 body = """
 It is 6 a.m. at a town on 56°E. What is the local time at a town on 58°E?
 
+1. Places further east are ahead in time. Each 1° of longitude is 4 minutes.
+2. Difference in longitude = 2°, so the time difference is 4 × 2 = 8 minutes.
+3. 58°E is east of 56°E, so its time is 8 minutes ahead: it is 6:08 a.m. there.
+
+Answer: 6:08 a.m.
+"""
+regular = """
+It is 6 a.m. at a town on 56°E. What is the local time at a town on 58°E?
+
 1. Difference in longitude = 2°, so the time difference is 4 × 2 = 8 minutes.
 2. 58°E is east of 56°E, so its time is 8 minutes ahead: it is 6:08 a.m. there.
 
@@ -1655,6 +2060,15 @@ generated = true
 [[concepts.examples]]
 title = "Local time"
 body = """
+It is 8 a.m. at a town on 47°E. What is the local time at a town on 88°E?
+
+1. Places further east are ahead in time. Each 1° of longitude is 4 minutes.
+2. Difference in longitude = 41°, so the time difference is 4 × 41 = 164 minutes.
+3. 88°E is east of 47°E, so its time is 164 minutes ahead: it is 10:44 a.m. there.
+
+Answer: 10:44 a.m.
+"""
+regular = """
 It is 8 a.m. at a town on 47°E. What is the local time at a town on 88°E?
 
 1. Difference in longitude = 41°, so the time difference is 4 × 41 = 164 minutes.
@@ -1670,6 +2084,15 @@ title = "Longitude from time"
 body = """
 Two places have a local time difference of 2 hours 56 minutes. What is their difference in longitude, in degrees?
 
+1. Each 4 minutes of time is 1° of longitude. Change the time to minutes first.
+2. 2 hours 56 minutes = 176 minutes.
+3. Each degree is 4 minutes: 176 ÷ 4 = 44°.
+
+Answer: 44
+"""
+regular = """
+Two places have a local time difference of 2 hours 56 minutes. What is their difference in longitude, in degrees?
+
 1. 2 hours 56 minutes = 176 minutes.
 2. Each degree is 4 minutes: 176 ÷ 4 = 44°.
 
@@ -1681,6 +2104,15 @@ generated = true
 [[concepts.examples]]
 title = "Longitude from time"
 body = """
+Two places have a local time difference of 3 hours 8 minutes. What is their difference in longitude, in degrees?
+
+1. Each 4 minutes of time is 1° of longitude. Change the time to minutes first.
+2. 3 hours 8 minutes = 188 minutes.
+3. Each degree is 4 minutes: 188 ÷ 4 = 47°.
+
+Answer: 47
+"""
+regular = """
 Two places have a local time difference of 3 hours 8 minutes. What is their difference in longitude, in degrees?
 
 1. 3 hours 8 minutes = 188 minutes.

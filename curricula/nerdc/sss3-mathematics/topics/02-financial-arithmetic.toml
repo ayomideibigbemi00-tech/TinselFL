@@ -96,6 +96,15 @@ title = "Density"
 body = """
 A block of copper has mass 3204 g and volume 360 cm³. What is its density, in g/cm³?
 
+1. Density is the mass in each unit of volume.
+2. Density = mass ÷ volume.
+3. 3204 ÷ 360 = 8.9 g/cm³.
+
+Answer: 8.9
+"""
+regular = """
+A block of copper has mass 3204 g and volume 360 cm³. What is its density, in g/cm³?
+
 1. Density = mass ÷ volume.
 2. 3204 ÷ 360 = 8.9 g/cm³.
 
@@ -107,6 +116,15 @@ generated = true
 [[concepts.examples]]
 title = "Rates"
 body = """
+A car travels 172.5 km in 1.5 hours at a steady speed. What is its speed, in km/h?
+
+1. A rate is how much of one thing for each one unit of another.
+2. Speed = distance ÷ time.
+3. 172.5 ÷ 1.5 = 115 km/h.
+
+Answer: 115
+"""
+regular = """
 A car travels 172.5 km in 1.5 hours at a steady speed. What is its speed, in km/h?
 
 1. Speed = distance ÷ time.
@@ -122,6 +140,15 @@ title = "Exchange rates"
 body = """
 The exchange rate is CFA 1,000 = ₦2,900. How many CFA francs do you get for ₦185,600?
 
+1. To change naira to the foreign money, divide by the rate.
+2. ₦185,600 ÷ 2,900 = 64 lots of CFA 1,000.
+3. 64 × 1,000 = CFA 64,000.
+
+Answer: 64000
+"""
+regular = """
+The exchange rate is CFA 1,000 = ₦2,900. How many CFA francs do you get for ₦185,600?
+
 1. ₦185,600 ÷ 2,900 = 64 lots of CFA 1,000.
 2. 64 × 1,000 = CFA 64,000.
 
@@ -133,6 +160,15 @@ generated = true
 [[concepts.examples]]
 title = "Exchange rates"
 body = """
+The exchange rate is $1 = ₦1,700. How many dollars do you get for ₦39,100?
+
+1. The rate is the naira price of one unit, so divide to find how many units you get.
+2. Divide the naira by the rate.
+3. 39,100 ÷ 1,700 = 23.
+
+Answer: 23
+"""
+regular = """
 The exchange rate is $1 = ₦1,700. How many dollars do you get for ₦39,100?
 
 1. Divide the naira by the rate.
@@ -148,6 +184,15 @@ title = "Working together"
 body = """
 Ade can tile a floor in 4 days and Bisi in 12 days. How many days do they take working together?
 
+1. Each worker does a fraction of the job each day. Add the fractions, then turn the total back into days.
+2. In one day they do 1/4 + 1/12 = 1/3 of the job.
+3. Time = 1 ÷ 1/3 = 3 days.
+
+Answer: 3
+"""
+regular = """
+Ade can tile a floor in 4 days and Bisi in 12 days. How many days do they take working together?
+
 1. In one day they do 1/4 + 1/12 = 1/3 of the job.
 2. Time = 1 ÷ 1/3 = 3 days.
 
@@ -159,6 +204,15 @@ generated = true
 [[concepts.examples]]
 title = "Working together"
 body = """
+Dayo can weed a farm in 12 days and Chika in 36 days. How many days do they take working together?
+
+1. Each worker does a fraction of the job each day. Add the fractions, then turn the total back into days.
+2. In one day they do 1/12 + 1/36 = 1/9 of the job.
+3. Time = 1 ÷ 1/9 = 9 days.
+
+Answer: 9
+"""
+regular = """
 Dayo can weed a farm in 12 days and Chika in 36 days. How many days do they take working together?
 
 1. In one day they do 1/12 + 1/36 = 1/9 of the job.
@@ -174,6 +228,15 @@ title = "Sharing profit"
 body = """
 Two partners invest ₦400,000 for 9 months and ₦150,000 for 8 months. They share a profit of ₦140,000 by amount × time. How much does the first partner get, in naira?
 
+1. Profit is shared in the ratio of (amount × time) for each partner.
+2. Amount × time: 400,000 × 9 = 3,600,000 and 150,000 × 8 = 1,200,000.
+3. First share = 3,600,000 ÷ 4,800,000 × 140,000 = ₦105,000.
+
+Answer: 105000
+"""
+regular = """
+Two partners invest ₦400,000 for 9 months and ₦150,000 for 8 months. They share a profit of ₦140,000 by amount × time. How much does the first partner get, in naira?
+
 1. Amount × time: 400,000 × 9 = 3,600,000 and 150,000 × 8 = 1,200,000.
 2. First share = 3,600,000 ÷ 4,800,000 × 140,000 = ₦105,000.
 
@@ -185,6 +248,15 @@ generated = true
 [[concepts.examples]]
 title = "Sharing profit"
 body = """
+Two partners invest ₦400,000 for 4 months and ₦200,000 for 12 months. They share a profit of ₦30,000 by amount × time. How much does the first partner get, in naira?
+
+1. Profit is shared in the ratio of (amount × time) for each partner.
+2. Amount × time: 400,000 × 4 = 1,600,000 and 200,000 × 12 = 2,400,000.
+3. First share = 1,600,000 ÷ 4,000,000 × 30,000 = ₦12,000.
+
+Answer: 12000
+"""
+regular = """
 Two partners invest ₦400,000 for 4 months and ₦200,000 for 12 months. They share a profit of ₦30,000 by amount × time. How much does the first partner get, in naira?
 
 1. Amount × time: 400,000 × 4 = 1,600,000 and 200,000 × 12 = 2,400,000.
@@ -403,6 +475,15 @@ title = "Hire purchase price"
 body = """
 A fridge costs ₦510,000 cash. On hire purchase it is a ₦102,000 deposit and 12 monthly payments of ₦44,625. What is the hire purchase price, in naira?
 
+1. On hire purchase you pay a deposit first, then equal instalments.
+2. HP price = deposit + all the instalments.
+3. 102,000 + 12 × 44,625 = 637,500.
+
+Answer: 637500
+"""
+regular = """
+A fridge costs ₦510,000 cash. On hire purchase it is a ₦102,000 deposit and 12 monthly payments of ₦44,625. What is the hire purchase price, in naira?
+
 1. HP price = deposit + all the instalments.
 2. 102,000 + 12 × 44,625 = 637,500.
 
@@ -414,6 +495,15 @@ generated = true
 [[concepts.examples]]
 title = "Hire purchase price"
 body = """
+A fridge costs ₦60,000 cash. On hire purchase it is a ₦18,000 deposit and 6 monthly payments of ₦8,200. What is the hire purchase price, in naira?
+
+1. On hire purchase you pay a deposit first, then equal instalments.
+2. HP price = deposit + all the instalments.
+3. 18,000 + 6 × 8,200 = 67,200.
+
+Answer: 67200
+"""
+regular = """
 A fridge costs ₦60,000 cash. On hire purchase it is a ₦18,000 deposit and 6 monthly payments of ₦8,200. What is the hire purchase price, in naira?
 
 1. HP price = deposit + all the instalments.
@@ -429,6 +519,15 @@ title = "Cost of hire purchase"
 body = """
 A sewing machine costs ₦560,000 cash. On hire purchase it is a ₦56,000 deposit and 6 monthly payments of ₦98,000. How much more than the cash price is paid, in naira?
 
+1. The cost of HP is how much more you pay than the cash price.
+2. HP price = 56,000 + 6 × 98,000 = 644,000.
+3. Extra = 644,000 - 560,000 = 84,000.
+
+Answer: 84000
+"""
+regular = """
+A sewing machine costs ₦560,000 cash. On hire purchase it is a ₦56,000 deposit and 6 monthly payments of ₦98,000. How much more than the cash price is paid, in naira?
+
 1. HP price = 56,000 + 6 × 98,000 = 644,000.
 2. Extra = 644,000 - 560,000 = 84,000.
 
@@ -440,6 +539,15 @@ generated = true
 [[concepts.examples]]
 title = "Cost of hire purchase"
 body = """
+A generator costs ₦70,000 cash. On hire purchase it is a ₦7,000 deposit and 10 monthly payments of ₦8,050. How much more than the cash price is paid, in naira?
+
+1. The cost of HP is how much more you pay than the cash price.
+2. HP price = 7,000 + 10 × 8,050 = 87,500.
+3. Extra = 87,500 - 70,000 = 17,500.
+
+Answer: 17500
+"""
+regular = """
 A generator costs ₦70,000 cash. On hire purchase it is a ₦7,000 deposit and 10 monthly payments of ₦8,050. How much more than the cash price is paid, in naira?
 
 1. HP price = 7,000 + 10 × 8,050 = 87,500.
@@ -455,6 +563,15 @@ title = "Straight-line depreciation"
 body = """
 A phone costs ₦820,000 and has a scrap value of ₦410,000 after 5 years. Using the straight-line method, what is the yearly depreciation, in naira?
 
+1. Straight-line depreciation loses the same amount every year.
+2. Yearly depreciation = (cost - scrap value) ÷ years.
+3. (820,000 - 410,000) ÷ 5 = 82,000.
+
+Answer: 82000
+"""
+regular = """
+A phone costs ₦820,000 and has a scrap value of ₦410,000 after 5 years. Using the straight-line method, what is the yearly depreciation, in naira?
+
 1. Yearly depreciation = (cost - scrap value) ÷ years.
 2. (820,000 - 410,000) ÷ 5 = 82,000.
 
@@ -466,6 +583,15 @@ generated = true
 [[concepts.examples]]
 title = "Straight-line depreciation"
 body = """
+A fridge costs ₦240,000 and has a scrap value of ₦60,000 after 4 years. Using the straight-line method, what is its value after 2 years, in naira?
+
+1. Straight-line depreciation loses the same amount every year. Work out that amount first.
+2. Yearly depreciation = (240,000 - 60,000) ÷ 4 = 45,000.
+3. Value = 240,000 - 2 × 45,000 = 150,000.
+
+Answer: 150000
+"""
+regular = """
 A fridge costs ₦240,000 and has a scrap value of ₦60,000 after 4 years. Using the straight-line method, what is its value after 2 years, in naira?
 
 1. Yearly depreciation = (240,000 - 60,000) ÷ 4 = 45,000.
@@ -481,6 +607,15 @@ title = "Reducing-balance depreciation"
 body = """
 A sewing machine bought for ₦700,000 depreciates by 20% a year on the reducing balance. What is it worth after 2 years, in naira?
 
+1. Reducing balance loses the same percentage each year, so multiply by the same number each year.
+2. Each year it keeps 80% of its value: multiply by 0.8.
+3. 700,000 × 0.8^2 = 448,000.
+
+Answer: 448000
+"""
+regular = """
+A sewing machine bought for ₦700,000 depreciates by 20% a year on the reducing balance. What is it worth after 2 years, in naira?
+
 1. Each year it keeps 80% of its value: multiply by 0.8.
 2. 700,000 × 0.8^2 = 448,000.
 
@@ -492,6 +627,15 @@ generated = true
 [[concepts.examples]]
 title = "Reducing-balance depreciation"
 body = """
+A phone bought for ₦2,000,000 depreciates by 10% a year on the reducing balance. What is it worth after 3 years, in naira?
+
+1. Reducing balance loses the same percentage each year, so multiply by the same number each year.
+2. Each year it keeps 90% of its value: multiply by 0.9.
+3. 2,000,000 × 0.9^3 = 1,458,000.
+
+Answer: 1458000
+"""
+regular = """
 A phone bought for ₦2,000,000 depreciates by 10% a year on the reducing balance. What is it worth after 3 years, in naira?
 
 1. Each year it keeps 90% of its value: multiply by 0.9.
@@ -715,6 +859,15 @@ title = "Interest on a loan"
 body = """
 A loan of ₦540,000 is repaid in 10 monthly payments of ₦67,500. How much interest was paid in total, in naira?
 
+1. Interest is the extra paid: total repaid - amount borrowed.
+2. Total repaid = 10 × 67,500 = 675,000.
+3. Interest = 675,000 - 540,000 = 135,000.
+
+Answer: 135000
+"""
+regular = """
+A loan of ₦540,000 is repaid in 10 monthly payments of ₦67,500. How much interest was paid in total, in naira?
+
 1. Total repaid = 10 × 67,500 = 675,000.
 2. Interest = 675,000 - 540,000 = 135,000.
 
@@ -728,6 +881,15 @@ title = "Interest on a loan"
 body = """
 A loan of ₦540,000 is repaid in 10 monthly payments of ₦64,800. How much interest was paid in total, in naira?
 
+1. Interest is the extra paid: total repaid - amount borrowed.
+2. Total repaid = 10 × 64,800 = 648,000.
+3. Interest = 648,000 - 540,000 = 108,000.
+
+Answer: 108000
+"""
+regular = """
+A loan of ₦540,000 is repaid in 10 monthly payments of ₦64,800. How much interest was paid in total, in naira?
+
 1. Total repaid = 10 × 64,800 = 648,000.
 2. Interest = 648,000 - 540,000 = 108,000.
 
@@ -739,6 +901,16 @@ generated = true
 [[concepts.examples]]
 title = "Annuities"
 body = """
+₦12,000 is saved at the end of each year for 2 years at 20% compound interest a year. What is the total at the end of year 2, in naira?
+
+1. An annuity is equal payments at equal times. Each one grows with compound interest until the end.
+2. Each payment earns interest from when it is paid; the last earns none.
+3. Total = 12,000 × 1.2 + 12,000.
+4. = ₦26,400.
+
+Answer: 26400
+"""
+regular = """
 ₦12,000 is saved at the end of each year for 2 years at 20% compound interest a year. What is the total at the end of year 2, in naira?
 
 1. Each payment earns interest from when it is paid; the last earns none.
@@ -755,6 +927,16 @@ title = "Annuities"
 body = """
 ₦4,000 is saved at the end of each year for 2 years at 10% compound interest a year. What is the total at the end of year 2, in naira?
 
+1. An annuity is equal payments at equal times. Each one grows with compound interest until the end.
+2. Each payment earns interest from when it is paid; the last earns none.
+3. Total = 4,000 × 1.1 + 4,000.
+4. = ₦8,400.
+
+Answer: 8400
+"""
+regular = """
+₦4,000 is saved at the end of each year for 2 years at 10% compound interest a year. What is the total at the end of year 2, in naira?
+
 1. Each payment earns interest from when it is paid; the last earns none.
 2. Total = 4,000 × 1.1 + 4,000.
 3. = ₦8,400.
@@ -767,6 +949,16 @@ generated = true
 [[concepts.examples]]
 title = "Annuities"
 body = """
+₦3,000 is saved at the end of each year for 3 years at 10% compound interest a year. What is the total at the end of year 3, in naira?
+
+1. An annuity is equal payments at equal times. Each one grows with compound interest until the end.
+2. Each payment earns interest from when it is paid; the last earns none.
+3. Total = 3,000 × 1.1^2 + 3,000 × 1.1 + 3,000.
+4. = ₦9,930.
+
+Answer: 9930
+"""
+regular = """
 ₦3,000 is saved at the end of each year for 3 years at 10% compound interest a year. What is the total at the end of year 3, in naira?
 
 1. Each payment earns interest from when it is paid; the last earns none.
@@ -783,6 +975,16 @@ title = "Annuities"
 body = """
 ₦18,000 is saved at the end of each year for 3 years at 25% compound interest a year. What is the total at the end of year 3, in naira?
 
+1. An annuity is equal payments at equal times. Each one grows with compound interest until the end.
+2. Each payment earns interest from when it is paid; the last earns none.
+3. Total = 18,000 × 1.25^2 + 18,000 × 1.25 + 18,000.
+4. = ₦68,625.
+
+Answer: 68625
+"""
+regular = """
+₦18,000 is saved at the end of each year for 3 years at 25% compound interest a year. What is the total at the end of year 3, in naira?
+
 1. Each payment earns interest from when it is paid; the last earns none.
 2. Total = 18,000 × 1.25^2 + 18,000 × 1.25 + 18,000.
 3. = ₦68,625.
@@ -797,6 +999,16 @@ title = "Annuities"
 body = """
 ₦10,000 is saved at the end of each year for 4 years at 25% compound interest a year. What is the total at the end of year 4, in naira?
 
+1. An annuity is equal payments at equal times. Each one grows with compound interest until the end.
+2. Each payment earns interest from when it is paid; the last earns none.
+3. Total = 10,000 × 1.25^3 + 10,000 × 1.25^2 + 10,000 × 1.25 + 10,000.
+4. = ₦57,656.25.
+
+Answer: 57656.25
+"""
+regular = """
+₦10,000 is saved at the end of each year for 4 years at 25% compound interest a year. What is the total at the end of year 4, in naira?
+
 1. Each payment earns interest from when it is paid; the last earns none.
 2. Total = 10,000 × 1.25^3 + 10,000 × 1.25^2 + 10,000 × 1.25 + 10,000.
 3. = ₦57,656.25.
@@ -809,6 +1021,16 @@ generated = true
 [[concepts.examples]]
 title = "Annuities"
 body = """
+₦14,000 is saved at the end of each year for 4 years at 5% compound interest a year. What is the total at the end of year 4, in naira?
+
+1. An annuity is equal payments at equal times. Each one grows with compound interest until the end.
+2. Each payment earns interest from when it is paid; the last earns none.
+3. Total = 14,000 × 1.05^3 + 14,000 × 1.05^2 + 14,000 × 1.05 + 14,000.
+4. = ₦60,341.75.
+
+Answer: 60341.75
+"""
+regular = """
 ₦14,000 is saved at the end of each year for 4 years at 5% compound interest a year. What is the total at the end of year 4, in naira?
 
 1. Each payment earns interest from when it is paid; the last earns none.
@@ -1019,6 +1241,15 @@ title = "Buying shares"
 body = """
 How much do 4,300 shares cost at a market price of ₦14.10 each, in naira?
 
+1. Multiply the number of shares by the price of one share.
+2. Cost = number of shares × price.
+3. 4,300 × 14.10 = ₦60,630.
+
+Answer: 60630
+"""
+regular = """
+How much do 4,300 shares cost at a market price of ₦14.10 each, in naira?
+
 1. Cost = number of shares × price.
 2. 4,300 × 14.10 = ₦60,630.
 
@@ -1030,6 +1261,15 @@ generated = true
 [[concepts.examples]]
 title = "Buying shares"
 body = """
+How much do 3,600 shares cost at a market price of ₦1.60 each, in naira?
+
+1. Multiply the number of shares by the price of one share.
+2. Cost = number of shares × price.
+3. 3,600 × 1.60 = ₦5,760.
+
+Answer: 5760
+"""
+regular = """
 How much do 3,600 shares cost at a market price of ₦1.60 each, in naira?
 
 1. Cost = number of shares × price.
@@ -1045,6 +1285,15 @@ title = "Bonds and debentures"
 body = """
 A ₦70,000 debenture pays 6% interest a year. How much interest does it pay each year, in naira?
 
+1. A bond pays a fixed percentage of its face value every year.
+2. Interest = rate × face value.
+3. 6% of 70,000 = ₦4,200.
+
+Answer: 4200
+"""
+regular = """
+A ₦70,000 debenture pays 6% interest a year. How much interest does it pay each year, in naira?
+
 1. Interest = rate × face value.
 2. 6% of 70,000 = ₦4,200.
 
@@ -1056,6 +1305,15 @@ generated = true
 [[concepts.examples]]
 title = "Bonds and debentures"
 body = """
+A ₦290,000 treasury bond pays 12% interest a year. How much interest does it pay each year, in naira?
+
+1. A bond pays a fixed percentage of its face value every year.
+2. Interest = rate × face value.
+3. 12% of 290,000 = ₦34,800.
+
+Answer: 34800
+"""
+regular = """
 A ₦290,000 treasury bond pays 12% interest a year. How much interest does it pay each year, in naira?
 
 1. Interest = rate × face value.
@@ -1071,6 +1329,15 @@ title = "Dividend yield"
 body = """
 A share costs ₦24.20 and pays a yearly dividend of ₦0.95. What is the yield, in percent? Give the number only. Give your answer correct to 2 decimal places.
 
+1. Yield compares the dividend with the price you paid for the share.
+2. Yield = dividend ÷ price × 100.
+3. 0.95 ÷ 24.20 × 100 = 3.92562… ≈ 3.93%.
+
+Answer: 3.93
+"""
+regular = """
+A share costs ₦24.20 and pays a yearly dividend of ₦0.95. What is the yield, in percent? Give the number only. Give your answer correct to 2 decimal places.
+
 1. Yield = dividend ÷ price × 100.
 2. 0.95 ÷ 24.20 × 100 = 3.92562… ≈ 3.93%.
 
@@ -1082,6 +1349,15 @@ generated = true
 [[concepts.examples]]
 title = "Dividend yield"
 body = """
+A share costs ₦19.80 and pays a yearly dividend of ₦0.85. What is the yield, in percent? Give the number only. Give your answer correct to 2 decimal places.
+
+1. Yield compares the dividend with the price you paid for the share.
+2. Yield = dividend ÷ price × 100.
+3. 0.85 ÷ 19.80 × 100 = 4.29293… ≈ 4.29%.
+
+Answer: 4.29
+"""
+regular = """
 A share costs ₦19.80 and pays a yearly dividend of ₦0.85. What is the yield, in percent? Give the number only. Give your answer correct to 2 decimal places.
 
 1. Yield = dividend ÷ price × 100.
@@ -1097,6 +1373,15 @@ title = "Dividends"
 body = """
 A trader spends ₦280,000 on ₦1 shares at ₦0.80 each. The company declares a 20% dividend. How much dividend does the trader receive, in naira?
 
+1. First find how many shares the money buys, then the dividend on all of them.
+2. Shares bought = 280,000 ÷ 0.80 = 350,000.
+3. Dividend = 20% of the nominal value: 350,000 × ₦1 × 20/100 = ₦70,000.
+
+Answer: 70000
+"""
+regular = """
+A trader spends ₦280,000 on ₦1 shares at ₦0.80 each. The company declares a 20% dividend. How much dividend does the trader receive, in naira?
+
 1. Shares bought = 280,000 ÷ 0.80 = 350,000.
 2. Dividend = 20% of the nominal value: 350,000 × ₦1 × 20/100 = ₦70,000.
 
@@ -1108,6 +1393,15 @@ generated = true
 [[concepts.examples]]
 title = "Dividends"
 body = """
+A trader spends ₦80,000 on ₦1 shares at ₦3.20 each. The company declares a 20% dividend. How much dividend does the trader receive, in naira?
+
+1. First find how many shares the money buys, then the dividend on all of them.
+2. Shares bought = 80,000 ÷ 3.20 = 25,000.
+3. Dividend = 20% of the nominal value: 25,000 × ₦1 × 20/100 = ₦5,000.
+
+Answer: 5000
+"""
+regular = """
 A trader spends ₦80,000 on ₦1 shares at ₦3.20 each. The company declares a 20% dividend. How much dividend does the trader receive, in naira?
 
 1. Shares bought = 80,000 ÷ 3.20 = 25,000.

@@ -5,7 +5,7 @@ from __future__ import annotations
 import random
 from fractions import Fraction
 
-from ..qlib import Problem, article, commas, dstr, linear
+from ..qlib import Problem, article, commas, dstr, linear, simple
 from .sss2_geometry_trig import _tidy, _val, _wrap
 
 
@@ -72,6 +72,7 @@ def matrix_operations(rng: random.Random, level: float) -> Problem:
                 f"What is the order of a matrix with {rows} row{'s' if rows > 1 else ''} and {cols} column{'s' if cols > 1 else ''}?",
                 f"{rows} × {cols}",
                 [
+                    simple("Rows go across and columns go down. Count both."),
                     "The order is (number of rows) × (number of columns).",
                     f"So the order is {rows} × {cols}.",
                 ],
@@ -84,7 +85,11 @@ def matrix_operations(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"A = {_m(a)}. What is the entry a{i}{j} (row {i}, column {j})?",
             a[i - 1][j - 1],
-            [f"Go to row {i}, then column {j}.", f"a{i}{j} = {a[i - 1][j - 1]}."],
+            [
+                simple("Entry aᵢⱼ is in row i (across) and column j (down)."),
+                f"Go to row {i}, then column {j}.",
+                f"a{i}{j} = {a[i - 1][j - 1]}.",
+            ],
             title="Reading an entry",
         )
 
@@ -101,6 +106,9 @@ def matrix_operations(rng: random.Random, level: float) -> Problem:
             f"A = {_m(a)} and B = {_m(b)}. What is A {op} B?",
             _m(c),
             [
+                simple(
+                    "You can add or take away matrices only when they have the same order."
+                ),
                 f"{'Add' if op == '+' else 'Subtract'} the entries in the same positions.",
                 f"A {op} B = {_m(c)}.",
             ],
@@ -123,7 +131,11 @@ def matrix_operations(rng: random.Random, level: float) -> Problem:
             return Problem(
                 f"A = {_m(a)}. What is {k}A?",
                 _m(c),
-                [f"Multiply every entry by {k}.", f"{k}A = {_m(c)}."],
+                [
+                    simple("Multiplying by a number (a scalar) changes every entry."),
+                    f"Multiply every entry by {k}.",
+                    f"{k}A = {_m(c)}.",
+                ],
                 distractors=_distinct(
                     _m(c),
                     [
@@ -140,7 +152,13 @@ def matrix_operations(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"What is the transpose of {_m(a)}?",
             _m(t),
-            ["The rows of A become the columns of Aᵀ.", f"Aᵀ = {_m(t)}."],
+            [
+                simple(
+                    "The transpose turns the matrix on its side: row 1 becomes column 1, and so on."
+                ),
+                "The rows of A become the columns of Aᵀ.",
+                f"Aᵀ = {_m(t)}.",
+            ],
             distractors=_distinct(
                 _m(t),
                 [
@@ -167,6 +185,9 @@ def matrix_operations(rng: random.Random, level: float) -> Problem:
         f"{left} = {right}. What is {ask}?",
         value,
         [
+            simple(
+                "Two matrices are equal only if every entry matches the one in the same place."
+            ),
             "Equal matrices have equal entries in the same positions.",
             f"{p}x = {p * x}, so x = {x}. "
             + (
@@ -195,6 +216,9 @@ def matrix_multiplication(rng: random.Random, level: float) -> Problem:
                 f"A is a {m} × {n} matrix and B is a {n} × {q} matrix. What is the order of AB?",
                 answer,
                 [
+                    simple(
+                        "Write the two orders side by side. The middle numbers must match; the outside numbers give the answer's order."
+                    ),
                     f"The inner numbers match ({n} = {n}), so AB exists.",
                     f"AB takes the outer numbers: {answer}.",
                 ],
@@ -217,6 +241,9 @@ def matrix_multiplication(rng: random.Random, level: float) -> Problem:
             f"A is a {m} × {n} matrix and B is a {p} × {q} matrix. What is the order of AB?",
             "AB is not defined",
             [
+                simple(
+                    "Write the two orders side by side. The middle numbers must match for the product to exist."
+                ),
                 f"AB needs the columns of A ({n}) to equal the rows of B ({p}).",
                 "They differ, so AB is not defined.",
             ],
@@ -243,6 +270,9 @@ def matrix_multiplication(rng: random.Random, level: float) -> Problem:
             f"What is {_m(a)} × {_col([x[0] for x in v])}?",
             _col(flat),
             [
+                simple(
+                    "Each row of the matrix times the column gives one number: multiply matching entries and add."
+                ),
                 f"Row 1: {a[0][0]} × {_p(v[0][0])} + {_p(a[0][1])} × {_p(v[1][0])} = {flat[0]}.",
                 f"Row 2: {a[1][0]} × {_p(v[0][0])} + {_p(a[1][1])} × {_p(v[1][0])} = {flat[1]}.",
             ],
@@ -269,6 +299,9 @@ def matrix_multiplication(rng: random.Random, level: float) -> Problem:
             f"What is {_m(a)} × {_m(b)}?",
             _m(c),
             [
+                simple(
+                    "For each entry of the answer, take a row of the first matrix and a column of the second."
+                ),
                 "Each entry is a row of the first matrix times a column of the second.",
                 f"Row 1: {c[0][0]}, {c[0][1]}. Row 2: {c[1][0]}, {c[1][1]}.",
                 f"The product is {_m(c)}.",
@@ -292,6 +325,9 @@ def matrix_multiplication(rng: random.Random, level: float) -> Problem:
             f"A = {_m(a)}. In A², what is the entry in row {i}, column {j}?",
             sq[i - 1][j - 1],
             [
+                simple(
+                    "Squaring a matrix means multiplying it by itself, row times column."
+                ),
                 "A² = A × A.",
                 f"Row {i} of A times column {j} of A: {a[i - 1][0]} × {_p(a[0][j - 1])} + {_p(a[i - 1][1])} × {_p(a[1][j - 1])} = {sq[i - 1][j - 1]}.",
             ],
@@ -301,6 +337,9 @@ def matrix_multiplication(rng: random.Random, level: float) -> Problem:
         f"In {_m(a)} × {_m(b)}, what is the entry in row {i}, column {j}?",
         c[i - 1][j - 1],
         [
+            simple(
+                "You only need one row and one column: multiply matching entries and add."
+            ),
             f"Row {i} of the first matrix times column {j} of the second.",
             f"{a[i - 1][0]} × {_p(b[0][j - 1])} + {_p(a[i - 1][1])} × {_p(b[1][j - 1])} = {c[i - 1][j - 1]}.",
         ],
@@ -319,6 +358,9 @@ def determinants_inverse(rng: random.Random, level: float) -> Problem:
             f"What is the determinant of {_m(a)}?",
             d,
             [
+                simple(
+                    "The determinant is one number: multiply down the leading diagonal, then take away the other diagonal."
+                ),
                 "For (a  b; c  d), the determinant is ad - bc.",
                 f"{a[0][0]} × {_p(a[1][1])} - {_p(a[0][1])} × {_p(a[1][0])} = {d}.",
             ],
@@ -335,8 +377,11 @@ def determinants_inverse(rng: random.Random, level: float) -> Problem:
             f"For what value of x is {_m([['x', b], [c, d]])} singular?",
             x,
             [
+                simple(
+                    "A singular matrix has no inverse because its determinant is 0. Set the determinant to 0 and solve."
+                ),
                 "A singular matrix has determinant 0.",
-                f"{d}x - {_p(b)} × {_p(c)} = 0, so {d}x = {b * c} and x = {x}."
+                f"{linear([(d, 'x')])} - {_p(b)} × {_p(c)} = 0, so {linear([(d, 'x')])} = {b * c} and x = {x}."
                 if d != 1
                 else f"x - {_p(b * c)} = 0, so x = {x}.",
             ],
@@ -356,6 +401,9 @@ def determinants_inverse(rng: random.Random, level: float) -> Problem:
             f"What is the inverse of {_m(a)}?",
             _m(inv),
             [
+                simple(
+                    "Find the determinant first. Then swap the leading diagonal, change the signs of the other two, and divide by the determinant."
+                ),
                 f"Determinant = {a[0][0]} × {_p(a[1][1])} - {_p(a[0][1])} × {_p(a[1][0])} = {d}.",
                 "Swap the leading diagonal, change the signs of the other two, then divide by the determinant.",
                 f"Inverse = {_m(inv)}.",
@@ -381,6 +429,9 @@ def determinants_inverse(rng: random.Random, level: float) -> Problem:
         f"Find the determinant of {_m(a)}.",
         d,
         [
+            simple(
+                "Go along the first row with signs + - +. Each entry multiplies the small determinant left when you cover its row and column."
+            ),
             "Expand along the first row: a(ei - fh) - b(di - fg) + c(dh - eg).",
             f"= {a[0][0]} × {_p(m1)} - {_p(a[0][1])} × {_p(m2)} + {_p(a[0][2])} × {_p(m3)}",
             f"= {a[0][0] * m1} - {_p(a[0][1] * m2)} + {_p(a[0][2] * m3)} = {d}.",
@@ -413,7 +464,13 @@ def matrix_simultaneous(rng: random.Random, level: float) -> Problem:
         return Problem(
             f"Which matrix equation represents {system}?",
             answer,
-            ["Coefficients of x and y form the rows of the matrix.", answer],
+            [
+                simple(
+                    "Each equation gives one row: the number in front of x, then the number in front of y."
+                ),
+                "Coefficients of x and y form the rows of the matrix.",
+                answer,
+            ],
             distractors=_distinct(
                 answer,
                 [
@@ -431,6 +488,9 @@ def matrix_simultaneous(rng: random.Random, level: float) -> Problem:
             f"For {system}, what is the determinant D of the coefficient matrix?",
             det,
             [
+                simple(
+                    "The coefficient matrix holds the numbers in front of x and y. Then find its determinant."
+                ),
                 f"The coefficient matrix is {_m([[a, b], [c, d]])}.",
                 f"D = {a} × {_p(d)} - {_p(b)} × {_p(c)} = {det}.",
             ],
@@ -444,6 +504,7 @@ def matrix_simultaneous(rng: random.Random, level: float) -> Problem:
             f"Use matrices to solve {system}. What is {ask}?",
             value,
             [
+                simple("Write the equations as AX = B. Then X = A⁻¹B."),
                 f"D = {a} × {_p(d)} - {_p(b)} × {_p(c)} = {det}.",
                 f"(x; y) = (1/{_p(det)}) {_m([[d, -b], [-c, a]])}{_col([p, q])} = (1/{_p(det)}){_col([d * p - b * q, -c * p + a * q])}.",
                 f"So x = {x} and y = {y}.",
@@ -456,6 +517,9 @@ def matrix_simultaneous(rng: random.Random, level: float) -> Problem:
         f"Use Cramer's rule to solve {system}. What is {ask}?",
         value,
         [
+            simple(
+                "Cramer's rule: x = Dₓ ÷ D and y = Dᵧ ÷ D. Replace a column with the answers to get Dₓ and Dᵧ."
+            ),
             f"D = {a} × {_p(d)} - {_p(b)} × {_p(c)} = {det}.",
             f"Dx = det{_m([[p, b], [q, d]])} = {dx}; Dy = det{_m([[a, p], [c, q]])} = {dy}.",
             f"{ask} = D{ask} ÷ D = {dx if ask == 'x' else dy} ÷ {_p(det)} = {value}.",
@@ -521,6 +585,7 @@ def rates_exchange(rng: random.Random, level: float) -> Problem:
                 f"A block of {name} has mass {dstr(mass)} g and volume {volume} cm³. What is its density, in g/cm³?",
                 density,
                 [
+                    simple("Density is the mass in each unit of volume."),
                     "Density = mass ÷ volume.",
                     f"{dstr(mass)} ÷ {volume} = {dstr(density)} g/cm³.",
                 ],
@@ -532,6 +597,7 @@ def rates_exchange(rng: random.Random, level: float) -> Problem:
             f"A car travels {dstr(speed * hours)} km in {dstr(hours)} hours at a steady speed. What is its speed, in km/h?",
             speed,
             [
+                simple("A rate is how much of one thing for each one unit of another."),
                 "Speed = distance ÷ time.",
                 f"{dstr(speed * hours)} ÷ {dstr(hours)} = {speed} km/h.",
             ],
@@ -557,6 +623,9 @@ def rates_exchange(rng: random.Random, level: float) -> Problem:
                 f"The exchange rate is {cur} = ₦{commas(rate)}. How many naira do you get for {shown}?",
                 value,
                 [
+                    simple(
+                        "The rate tells you what one lot of the foreign money costs in naira, so multiply."
+                    ),
                     f"{shown} is {units} lot{'s' if units > 1 else ''} of {cur}.",
                     f"{units} × {commas(rate)} = ₦{commas(value)}.",
                 ],
@@ -569,6 +638,7 @@ def rates_exchange(rng: random.Random, level: float) -> Problem:
                 f"The exchange rate is CFA 1,000 = ₦{commas(rate)}. How many CFA francs do you get for ₦{commas(naira)}?",
                 units * 1000,
                 [
+                    simple("To change naira to the foreign money, divide by the rate."),
                     f"₦{commas(naira)} ÷ {commas(rate)} = {units} lots of CFA 1,000.",
                     f"{units} × 1,000 = CFA {commas(units * 1000)}.",
                 ],
@@ -578,6 +648,9 @@ def rates_exchange(rng: random.Random, level: float) -> Problem:
             f"The exchange rate is {cur} = ₦{commas(rate)}. How many {'dollars' if symbol == '$' else 'pounds' if symbol == '£' else 'euros'} do you get for ₦{commas(naira)}?",
             units,
             [
+                simple(
+                    "The rate is the naira price of one unit, so divide to find how many units you get."
+                ),
                 "Divide the naira by the rate.",
                 f"{commas(naira)} ÷ {commas(rate)} = {units}.",
             ],
@@ -598,6 +671,9 @@ def rates_exchange(rng: random.Random, level: float) -> Problem:
             f"{n1} can {job} in {a} days and {n2} in {b} days. How many days do they take working together?{note}",
             answer,
             [
+                simple(
+                    "Each worker does a fraction of the job each day. Add the fractions, then turn the total back into days."
+                ),
                 f"In one day they do 1/{a} + 1/{b} = {Fraction(1, a) + Fraction(1, b)} of the job.",
                 f"Time = 1 ÷ {Fraction(1, a) + Fraction(1, b)} = {work} days.",
             ],
@@ -617,6 +693,9 @@ def rates_exchange(rng: random.Random, level: float) -> Problem:
         f"How much does the first partner get, in naira?",
         int(share),
         [
+            simple(
+                "Profit is shared in the ratio of (amount × time) for each partner."
+            ),
             f"Amount × time: {commas(m1)} × {t1} = {commas(w1)} and {commas(m2)} × {t2} = {commas(w2)}.",
             f"First share = {commas(w1)} ÷ {commas(w1 + w2)} × {commas(profit)} = {_naira(share)}.",
         ],
@@ -657,6 +736,9 @@ def hire_purchase_depreciation(rng: random.Random, level: float) -> Problem:
                 f"What is the hire purchase price, in naira?",
                 hp,
                 [
+                    simple(
+                        "On hire purchase you pay a deposit first, then equal instalments."
+                    ),
                     "HP price = deposit + all the instalments.",
                     f"{commas(deposit)} + {n} × {commas(inst)} = {commas(hp)}.",
                 ],
@@ -668,6 +750,9 @@ def hire_purchase_depreciation(rng: random.Random, level: float) -> Problem:
                 f"How much more than the cash price is paid, in naira?",
                 hp - cash,
                 [
+                    simple(
+                        "The cost of HP is how much more you pay than the cash price."
+                    ),
                     f"HP price = {commas(deposit)} + {n} × {commas(inst)} = {commas(hp)}.",
                     f"Extra = {commas(hp)} - {commas(cash)} = {commas(hp - cash)}.",
                 ],
@@ -677,6 +762,9 @@ def hire_purchase_depreciation(rng: random.Random, level: float) -> Problem:
             f"A {item} costs {_naira(cash)} cash. Its hire purchase price is {_naira(hp)}. What percentage of the cash price is the extra cost? Give the number only.",
             extra_pct,
             [
+                simple(
+                    "Show the extra as a percentage of the cash price: extra ÷ cash price × 100."
+                ),
                 f"Extra = {commas(hp)} - {commas(cash)} = {commas(hp - cash)}.",
                 f"{commas(hp - cash)} ÷ {commas(cash)} × 100 = {extra_pct}%.",
             ],
@@ -695,6 +783,9 @@ def hire_purchase_depreciation(rng: random.Random, level: float) -> Problem:
                 f"A {item} costs {_naira(cost)} and has a scrap value of {_naira(scrap)} after {years} years. Using the straight-line method, what is the yearly depreciation, in naira?",
                 int(yearly),
                 [
+                    simple(
+                        "Straight-line depreciation loses the same amount every year."
+                    ),
                     "Yearly depreciation = (cost - scrap value) ÷ years.",
                     f"({commas(cost)} - {commas(scrap)}) ÷ {years} = {commas(int(yearly))}.",
                 ],
@@ -706,6 +797,9 @@ def hire_purchase_depreciation(rng: random.Random, level: float) -> Problem:
             f"A {item} costs {_naira(cost)} and has a scrap value of {_naira(scrap)} after {years} years. Using the straight-line method, what is its value after {t} year{'s' if t > 1 else ''}, in naira?",
             int(value),
             [
+                simple(
+                    "Straight-line depreciation loses the same amount every year. Work out that amount first."
+                ),
                 f"Yearly depreciation = ({commas(cost)} - {commas(scrap)}) ÷ {years} = {commas(int(yearly))}.",
                 f"Value = {commas(cost)} - {t} × {commas(int(yearly))} = {commas(int(value))}.",
             ],
@@ -723,6 +817,9 @@ def hire_purchase_depreciation(rng: random.Random, level: float) -> Problem:
         f"A {item} bought for {_naira(cost)} depreciates by {rate}% a year on the reducing balance. What is it worth after {years} years, in naira?",
         int(value),
         [
+            simple(
+                "Reducing balance loses the same percentage each year, so multiply by the same number each year."
+            ),
             f"Each year it keeps {100 - rate}% of its value: multiply by {dstr(factor)}.",
             f"{commas(cost)} × {dstr(factor)}^{years} = {commas(int(value))}.",
         ],
@@ -746,6 +843,7 @@ def annuities_amortisation(rng: random.Random, level: float) -> Problem:
             f"A loan of {_naira(loan)} is repaid in {n} {period} payments of {_naira(pay)}. How much interest was paid in total, in naira?",
             n * pay - loan,
             [
+                simple("Interest is the extra paid: total repaid - amount borrowed."),
                 f"Total repaid = {n} × {commas(pay)} = {commas(n * pay)}.",
                 f"Interest = {commas(n * pay)} - {commas(loan)} = {commas(n * pay - loan)}.",
             ],
@@ -769,6 +867,9 @@ def annuities_amortisation(rng: random.Random, level: float) -> Problem:
         f"{_naira(pmt)} is saved at the end of each year for {years} years at {rate}% compound interest a year. What is the total at the end of year {years}, in naira?",
         total,
         [
+            simple(
+                "An annuity is equal payments at equal times. Each one grows with compound interest until the end."
+            ),
             "Each payment earns interest from when it is paid; the last earns none.",
             f"Total = {parts}.",
             f"= {_naira(total)}.",
@@ -789,6 +890,7 @@ def capital_market(rng: random.Random, level: float) -> Problem:
             f"How much do {commas(n)} shares cost at a market price of {_naira(price)} each, in naira?",
             cost,
             [
+                simple("Multiply the number of shares by the price of one share."),
                 "Cost = number of shares × price.",
                 f"{commas(n)} × {_naira(price)[1:]} = {_naira(cost)}.",
             ],
@@ -803,6 +905,7 @@ def capital_market(rng: random.Random, level: float) -> Problem:
             f"A {_naira(face)} {kind_} pays {rate}% interest a year. How much interest does it pay each year, in naira?",
             Fraction(face * rate, 100),
             [
+                simple("A bond pays a fixed percentage of its face value every year."),
                 "Interest = rate × face value.",
                 f"{rate}% of {commas(face)} = {_naira(Fraction(face * rate, 100))}.",
             ],
@@ -818,6 +921,9 @@ def capital_market(rng: random.Random, level: float) -> Problem:
             f"A share costs {_naira(price)} and pays a yearly dividend of {_naira(div)}. What is the yield, in percent? Give the number only.{note}",
             answer,
             [
+                simple(
+                    "Yield compares the dividend with the price you paid for the share."
+                ),
                 "Yield = dividend ÷ price × 100.",
                 f"{_naira(div)[1:]} ÷ {_naira(price)[1:]} × 100 = {work}%.",
             ],
@@ -836,6 +942,9 @@ def capital_market(rng: random.Random, level: float) -> Problem:
         f"A trader spends {_naira(money)} on ₦1 shares at {_naira(price)} each. The company declares {article(pct)} {pct}% dividend. How much dividend does the trader receive, in naira?",
         div,
         [
+            simple(
+                "First find how many shares the money buys, then the dividend on all of them."
+            ),
             f"Shares bought = {commas(money)} ÷ {_naira(price)[1:]} = {commas(n)}.",
             f"Dividend = {pct}% of the nominal value: {commas(n)} × ₦1 × {pct}/100 = {_naira(div)}.",
         ],

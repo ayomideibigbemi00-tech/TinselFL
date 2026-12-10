@@ -97,6 +97,15 @@ title = "Limits by substitution"
 body = """
 What is lim(x → -4) (2x² - 5x + 8)?
 
+1. Try putting the value straight in. If you get a normal number, that is the limit.
+2. A polynomial is continuous, so substitute directly.
+3. 2(-4)² - 5(-4) + 8 = 60.
+
+Answer: 60
+"""
+regular = """
+What is lim(x → -4) (2x² - 5x + 8)?
+
 1. A polynomial is continuous, so substitute directly.
 2. 2(-4)² - 5(-4) + 8 = 60.
 
@@ -108,6 +117,15 @@ generated = true
 [[concepts.examples]]
 title = "Limits by substitution"
 body = """
+What is lim(x → 1) (-2x² + 5x - 3)?
+
+1. Try putting the value straight in. If you get a normal number, that is the limit.
+2. A polynomial is continuous, so substitute directly.
+3. -2(1)² + 5(1) - 3 = 0.
+
+Answer: 0
+"""
+regular = """
 What is lim(x → 1) (-2x² + 5x - 3)?
 
 1. A polynomial is continuous, so substitute directly.
@@ -123,6 +141,15 @@ title = "Limits by factorising"
 body = """
 What is lim(x → 2) (x² - 7x + 10)/(x - 2)?
 
+1. Putting the value in gives 0/0, so factorise, cancel the common bracket, then put the value in.
+2. Direct substitution gives 0/0, so factorise: (x - 2)(x - 5).
+3. Cancel (x - 2) and substitute x = 2: 2 - 5 = -3.
+
+Answer: -3
+"""
+regular = """
+What is lim(x → 2) (x² - 7x + 10)/(x - 2)?
+
 1. Direct substitution gives 0/0, so factorise: (x - 2)(x - 5).
 2. Cancel (x - 2) and substitute x = 2: 2 - 5 = -3.
 
@@ -134,6 +161,15 @@ generated = true
 [[concepts.examples]]
 title = "Limits by factorising"
 body = """
+What is lim(x → 4) (x² - x - 12)/(x - 4)?
+
+1. Putting the value in gives 0/0, so factorise, cancel the common bracket, then put the value in.
+2. Direct substitution gives 0/0, so factorise: (x - 4)(x + 3).
+3. Cancel (x - 4) and substitute x = 4: 4 + 3 = 7.
+
+Answer: 7
+"""
+regular = """
 What is lim(x → 4) (x² - x - 12)/(x - 4)?
 
 1. Direct substitution gives 0/0, so factorise: (x - 4)(x + 3).
@@ -149,6 +185,15 @@ title = "The difference quotient"
 body = """
 For f(x) = 6x² + 5x, [f(x + h) - f(x)]/h simplifies to which expression?
 
+1. Work out f(x + h) - f(x) by expanding the brackets. The terms without h cancel.
+2. f(x + h) - f(x) = 6(2xh + h²) + 5h.
+3. Divide by h: 12x + 6h + 5.
+
+Answer: 12x + 6h + 5
+"""
+regular = """
+For f(x) = 6x² + 5x, [f(x + h) - f(x)]/h simplifies to which expression?
+
 1. f(x + h) - f(x) = 6(2xh + h²) + 5h.
 2. Divide by h: 12x + 6h + 5.
 
@@ -160,6 +205,15 @@ generated = true
 [[concepts.examples]]
 title = "The difference quotient"
 body = """
+For f(x) = -6x² - 3x, [f(x + h) - f(x)]/h simplifies to which expression?
+
+1. Work out f(x + h) - f(x) by expanding the brackets. The terms without h cancel.
+2. f(x + h) - f(x) = -6(2xh + h²) - 3h.
+3. Divide by h: -12x - 6h - 3.
+
+Answer: -12x - 6h - 3
+"""
+regular = """
 For f(x) = -6x² - 3x, [f(x + h) - f(x)]/h simplifies to which expression?
 
 1. f(x + h) - f(x) = -6(2xh + h²) - 3h.
@@ -175,6 +229,15 @@ title = "Derivative from first principles"
 body = """
 From first principles, what is the derivative of y = 2x² + 4x?
 
+1. Divide by h, then let h shrink to 0. Any term with h in it disappears.
+2. [f(x + h) - f(x)]/h = 4x + 2h + 4.
+3. As h → 0 this becomes 4x + 4.
+
+Answer: 4x + 4
+"""
+regular = """
+From first principles, what is the derivative of y = 2x² + 4x?
+
 1. [f(x + h) - f(x)]/h = 4x + 2h + 4.
 2. As h → 0 this becomes 4x + 4.
 
@@ -186,6 +249,15 @@ generated = true
 [[concepts.examples]]
 title = "Derivative from first principles"
 body = """
+From first principles, what is the derivative of y = 6x² + 8?
+
+1. Divide by h, then let h shrink to 0. Any term with h in it disappears.
+2. [f(x + h) - f(x)]/h = 12x + 6h.
+3. As h → 0 this becomes 12x.
+
+Answer: 12x
+"""
+regular = """
 From first principles, what is the derivative of y = 6x² + 8?
 
 1. [f(x + h) - f(x)]/h = 12x + 6h.
@@ -406,6 +478,15 @@ title = "Differentiating a power"
 body = """
 Differentiate y = -x⁶.
 
+1. Bring the power down to multiply, then take 1 off the power.
+2. d/dx (axⁿ) = naxⁿ⁻¹.
+3. dy/dx = 6 × (-1)x⁵ = -6x⁵.
+
+Answer: -6x⁵
+"""
+regular = """
+Differentiate y = -x⁶.
+
 1. d/dx (axⁿ) = naxⁿ⁻¹.
 2. dy/dx = 6 × (-1)x⁵ = -6x⁵.
 
@@ -417,6 +498,15 @@ generated = true
 [[concepts.examples]]
 title = "Differentiating a power"
 body = """
+Differentiate y = -2x³.
+
+1. Bring the power down to multiply, then take 1 off the power.
+2. d/dx (axⁿ) = naxⁿ⁻¹.
+3. dy/dx = 3 × (-2)x² = -6x².
+
+Answer: -6x²
+"""
+regular = """
 Differentiate y = -2x³.
 
 1. d/dx (axⁿ) = naxⁿ⁻¹.
@@ -432,6 +522,15 @@ title = "Differentiating a polynomial"
 body = """
 Differentiate y = -4x³ + x² - 3x + 8.
 
+1. Do each term on its own: bring the power down, take 1 off the power.
+2. Differentiate term by term; a constant gives 0.
+3. dy/dx = -12x² + 2x - 3.
+
+Answer: -12x² + 2x - 3
+"""
+regular = """
+Differentiate y = -4x³ + x² - 3x + 8.
+
 1. Differentiate term by term; a constant gives 0.
 2. dy/dx = -12x² + 2x - 3.
 
@@ -443,6 +542,15 @@ generated = true
 [[concepts.examples]]
 title = "Differentiating a polynomial"
 body = """
+Differentiate y = 4x³ + x² - x + 5.
+
+1. Do each term on its own: bring the power down, take 1 off the power.
+2. Differentiate term by term; a constant gives 0.
+3. dy/dx = 12x² + 2x - 1.
+
+Answer: 12x² + 2x - 1
+"""
+regular = """
 Differentiate y = 4x³ + x² - x + 5.
 
 1. Differentiate term by term; a constant gives 0.
@@ -458,6 +566,15 @@ title = "Negative powers"
 body = """
 Differentiate y = 5/x³.
 
+1. Write the fraction as a negative power first, then use the power rule.
+2. Write y = 5x⁻³.
+3. dy/dx = -3 × 5x⁻⁴ = -15/x⁴.
+
+Answer: -15/x⁴
+"""
+regular = """
+Differentiate y = 5/x³.
+
 1. Write y = 5x⁻³.
 2. dy/dx = -3 × 5x⁻⁴ = -15/x⁴.
 
@@ -469,6 +586,15 @@ generated = true
 [[concepts.examples]]
 title = "Negative powers"
 body = """
+Differentiate y = 2/x.
+
+1. Write the fraction as a negative power first, then use the power rule.
+2. Write y = 2x⁻¹.
+3. dy/dx = -1 × 2x⁻² = -2/x².
+
+Answer: -2/x²
+"""
+regular = """
 Differentiate y = 2/x.
 
 1. Write y = 2x⁻¹.
@@ -484,6 +610,15 @@ title = "Expanding before differentiating"
 body = """
 Differentiate y = (2x + 1)(x - 1).
 
+1. The power rule needs single terms, so multiply out the brackets first.
+2. Expand first: y = 2x² - x - 1.
+3. dy/dx = 4x - 1.
+
+Answer: 4x - 1
+"""
+regular = """
+Differentiate y = (2x + 1)(x - 1).
+
 1. Expand first: y = 2x² - x - 1.
 2. dy/dx = 4x - 1.
 
@@ -495,6 +630,15 @@ generated = true
 [[concepts.examples]]
 title = "Expanding before differentiating"
 body = """
+Differentiate y = (2x + 3)(x - 3).
+
+1. The power rule needs single terms, so multiply out the brackets first.
+2. Expand first: y = 2x² - 3x - 9.
+3. dy/dx = 4x - 3.
+
+Answer: 4x - 3
+"""
+regular = """
 Differentiate y = (2x + 3)(x - 3).
 
 1. Expand first: y = 2x² - 3x - 9.
@@ -726,6 +870,15 @@ title = "Gradient at a point"
 body = """
 What is the gradient of y = 2x³ - 3x² + 5x at x = -3?
 
+1. dy/dx is the gradient formula. Find it, then put in the x-value.
+2. dy/dx = 6x² - 6x + 5.
+3. At x = -3: 77.
+
+Answer: 77
+"""
+regular = """
+What is the gradient of y = 2x³ - 3x² + 5x at x = -3?
+
 1. dy/dx = 6x² - 6x + 5.
 2. At x = -3: 77.
 
@@ -737,6 +890,15 @@ generated = true
 [[concepts.examples]]
 title = "Gradient at a point"
 body = """
+What is the gradient of y = -x³ - x² + 6x + 3 at x = 3?
+
+1. dy/dx is the gradient formula. Find it, then put in the x-value.
+2. dy/dx = -3x² - 2x + 6.
+3. At x = 3: -27.
+
+Answer: -27
+"""
+regular = """
 What is the gradient of y = -x³ - x² + 6x + 3 at x = 3?
 
 1. dy/dx = -3x² - 2x + 6.
@@ -752,6 +914,15 @@ title = "Turning points"
 body = """
 At what value of x does y = -2x² + 20x - 5 have a turning point?
 
+1. At a turning point the gradient is 0. Find dy/dx and set it equal to 0.
+2. dy/dx = -4x + 20.
+3. Set dy/dx = 0: -4x + 20 = 0, so x = 5.
+
+Answer: 5
+"""
+regular = """
+At what value of x does y = -2x² + 20x - 5 have a turning point?
+
 1. dy/dx = -4x + 20.
 2. Set dy/dx = 0: -4x + 20 = 0, so x = 5.
 
@@ -763,6 +934,15 @@ generated = true
 [[concepts.examples]]
 title = "Turning points"
 body = """
+At what value of x does y = -x² + 4x + 9 have a turning point?
+
+1. At a turning point the gradient is 0. Find dy/dx and set it equal to 0.
+2. dy/dx = -2x + 4.
+3. Set dy/dx = 0: -2x + 4 = 0, so x = 2.
+
+Answer: 2
+"""
+regular = """
 At what value of x does y = -x² + 4x + 9 have a turning point?
 
 1. dy/dx = -2x + 4.
@@ -778,6 +958,15 @@ title = "Velocity"
 body = """
 A particle moves so that s = t³ + t² - 6t metres after t seconds. What is its velocity at t = 3, in m/s?
 
+1. Velocity is how fast the distance changes, so differentiate s.
+2. v = ds/dt = 3t² + 2t - 6.
+3. At t = 3: v = 27 m/s.
+
+Answer: 27
+"""
+regular = """
+A particle moves so that s = t³ + t² - 6t metres after t seconds. What is its velocity at t = 3, in m/s?
+
 1. v = ds/dt = 3t² + 2t - 6.
 2. At t = 3: v = 27 m/s.
 
@@ -789,6 +978,15 @@ generated = true
 [[concepts.examples]]
 title = "Velocity"
 body = """
+A particle moves so that s = t³ - 3t² + 6t metres after t seconds. What is its velocity at t = 2, in m/s?
+
+1. Velocity is how fast the distance changes, so differentiate s.
+2. v = ds/dt = 3t² - 6t + 6.
+3. At t = 2: v = 6 m/s.
+
+Answer: 6
+"""
+regular = """
 A particle moves so that s = t³ - 3t² + 6t metres after t seconds. What is its velocity at t = 2, in m/s?
 
 1. v = ds/dt = 3t² - 6t + 6.
@@ -804,6 +1002,15 @@ title = "Maximum profit"
 body = """
 A trader's profit is P = 40x - 5x² thousand naira for x bags. For what x is the profit greatest?
 
+1. The profit is biggest where its gradient is 0. Differentiate and set it equal to 0.
+2. dP/dx = 40 - 10x.
+3. Set it to 0: 10x = 40, so x = 4. (d²P/dx² = -10 < 0, so this is a maximum.)
+
+Answer: 4
+"""
+regular = """
+A trader's profit is P = 40x - 5x² thousand naira for x bags. For what x is the profit greatest?
+
 1. dP/dx = 40 - 10x.
 2. Set it to 0: 10x = 40, so x = 4. (d²P/dx² = -10 < 0, so this is a maximum.)
 
@@ -815,6 +1022,15 @@ generated = true
 [[concepts.examples]]
 title = "Maximum profit"
 body = """
+A trader's profit is P = 170x - 5x² thousand naira for x items. For what x is the profit greatest?
+
+1. The profit is biggest where its gradient is 0. Differentiate and set it equal to 0.
+2. dP/dx = 170 - 10x.
+3. Set it to 0: 10x = 170, so x = 17. (d²P/dx² = -10 < 0, so this is a maximum.)
+
+Answer: 17
+"""
+regular = """
 A trader's profit is P = 170x - 5x² thousand naira for x items. For what x is the profit greatest?
 
 1. dP/dx = 170 - 10x.
@@ -1038,6 +1254,15 @@ title = "Integrating a power"
 body = """
 Find ∫ -18x⁵ dx.
 
+1. Add 1 to the power, then divide by the new power. Add c.
+2. ∫ axⁿ dx = axⁿ⁺¹/(n + 1) + c.
+3. ∫ -18x⁵ dx = -3x⁶ + c.
+
+Answer: -3x⁶ + c
+"""
+regular = """
+Find ∫ -18x⁵ dx.
+
 1. ∫ axⁿ dx = axⁿ⁺¹/(n + 1) + c.
 2. ∫ -18x⁵ dx = -3x⁶ + c.
 
@@ -1049,6 +1274,15 @@ generated = true
 [[concepts.examples]]
 title = "Integrating a power"
 body = """
+Find ∫ 25x⁴ dx.
+
+1. Add 1 to the power, then divide by the new power. Add c.
+2. ∫ axⁿ dx = axⁿ⁺¹/(n + 1) + c.
+3. ∫ 25x⁴ dx = 5x⁵ + c.
+
+Answer: 5x⁵ + c
+"""
+regular = """
 Find ∫ 25x⁴ dx.
 
 1. ∫ axⁿ dx = axⁿ⁺¹/(n + 1) + c.
@@ -1064,6 +1298,15 @@ title = "Integrating a polynomial"
 body = """
 Find ∫ (-3x² + 6x - 4) dx.
 
+1. Do each term on its own: add 1 to the power and divide by the new power.
+2. Integrate term by term and add a constant c.
+3. = -x³ + 3x² - 4x + c.
+
+Answer: -x³ + 3x² - 4x + c
+"""
+regular = """
+Find ∫ (-3x² + 6x - 4) dx.
+
 1. Integrate term by term and add a constant c.
 2. = -x³ + 3x² - 4x + c.
 
@@ -1075,6 +1318,15 @@ generated = true
 [[concepts.examples]]
 title = "Integrating a polynomial"
 body = """
+Find ∫ (-3x² - 8x - 7) dx.
+
+1. Do each term on its own: add 1 to the power and divide by the new power.
+2. Integrate term by term and add a constant c.
+3. = -x³ - 4x² - 7x + c.
+
+Answer: -x³ - 4x² - 7x + c
+"""
+regular = """
 Find ∫ (-3x² - 8x - 7) dx.
 
 1. Integrate term by term and add a constant c.
@@ -1090,6 +1342,15 @@ title = "Finding the constant"
 body = """
 dy/dx = 6x - 3 and the curve passes through (2, 10). What is the constant c in y = 3x² - 3x + c?
 
+1. Integrate the gradient to get y, then use the known point to find c.
+2. y = 3x² - 3x + c.
+3. At (2, 10): 10 = 6 + c, so c = 4.
+
+Answer: 4
+"""
+regular = """
+dy/dx = 6x - 3 and the curve passes through (2, 10). What is the constant c in y = 3x² - 3x + c?
+
 1. y = 3x² - 3x + c.
 2. At (2, 10): 10 = 6 + c, so c = 4.
 
@@ -1101,6 +1362,15 @@ generated = true
 [[concepts.examples]]
 title = "Finding the constant"
 body = """
+dy/dx = 6x - 4 and the curve passes through (0, 5). What is the constant c in y = 3x² - 4x + c?
+
+1. Integrate the gradient to get y, then use the known point to find c.
+2. y = 3x² - 4x + c.
+3. At (0, 5): 5 = 0 + c, so c = 5.
+
+Answer: 5
+"""
+regular = """
 dy/dx = 6x - 4 and the curve passes through (0, 5). What is the constant c in y = 3x² - 4x + c?
 
 1. y = 3x² - 4x + c.
@@ -1116,6 +1386,16 @@ title = "Using a known point"
 body = """
 dy/dx = 3x² + 4x and y = -2 when x = 3. What is y when x = 0?
 
+1. Integrate the gradient to get y, then put in the known point to find c.
+2. y = x³ + 2x² + c.
+3. -2 = 45 + c, so c = -47.
+4. At x = 0: y = 0 + (-47) = -47.
+
+Answer: -47
+"""
+regular = """
+dy/dx = 3x² + 4x and y = -2 when x = 3. What is y when x = 0?
+
 1. y = x³ + 2x² + c.
 2. -2 = 45 + c, so c = -47.
 3. At x = 0: y = 0 + (-47) = -47.
@@ -1128,6 +1408,16 @@ generated = true
 [[concepts.examples]]
 title = "Using a known point"
 body = """
+dy/dx = 9x² - 2x - 5 and y = -10 when x = -2. What is y when x = -3?
+
+1. Integrate the gradient to get y, then put in the known point to find c.
+2. y = 3x³ - x² - 5x + c.
+3. -10 = -18 + c, so c = 8.
+4. At x = -3: y = -75 + 8 = -67.
+
+Answer: -67
+"""
+regular = """
 dy/dx = 9x² - 2x - 5 and y = -10 when x = -2. What is y when x = -3?
 
 1. y = 3x³ - x² - 5x + c.
@@ -1349,6 +1639,15 @@ title = "Definite integrals"
 body = """
 Evaluate ∫ from 0 to 2 of 6x dx.
 
+1. Integrate, leave out c, then put in the top limit and take away the bottom limit.
+2. The integral is 3x².
+3. [3x²] from 0 to 2 = 12 - 0 = 12.
+
+Answer: 12
+"""
+regular = """
+Evaluate ∫ from 0 to 2 of 6x dx.
+
 1. The integral is 3x².
 2. [3x²] from 0 to 2 = 12 - 0 = 12.
 
@@ -1360,6 +1659,15 @@ generated = true
 [[concepts.examples]]
 title = "Definite integrals"
 body = """
+Evaluate ∫ from 0 to 2 of 2x dx.
+
+1. Integrate, leave out c, then put in the top limit and take away the bottom limit.
+2. The integral is x².
+3. [x²] from 0 to 2 = 4 - 0 = 4.
+
+Answer: 4
+"""
+regular = """
 Evaluate ∫ from 0 to 2 of 2x dx.
 
 1. The integral is x².
@@ -1375,6 +1683,15 @@ title = "Definite integrals"
 body = """
 Evaluate ∫ from 0 to 2 of (2x + 2) dx.
 
+1. Integrate, leave out c, then put in the top limit and take away the bottom limit.
+2. The integral is x² + 2x.
+3. [x² + 2x] from 0 to 2 = 8 - 0 = 8.
+
+Answer: 8
+"""
+regular = """
+Evaluate ∫ from 0 to 2 of (2x + 2) dx.
+
 1. The integral is x² + 2x.
 2. [x² + 2x] from 0 to 2 = 8 - 0 = 8.
 
@@ -1386,6 +1703,15 @@ generated = true
 [[concepts.examples]]
 title = "Definite integrals"
 body = """
+Evaluate ∫ from 1 to 2 of (4x - 4) dx.
+
+1. Integrate, leave out c, then put in the top limit and take away the bottom limit.
+2. The integral is 2x² - 4x.
+3. [2x² - 4x] from 1 to 2 = 0 - (-2) = 2.
+
+Answer: 2
+"""
+regular = """
 Evaluate ∫ from 1 to 2 of (4x - 4) dx.
 
 1. The integral is 2x² - 4x.
@@ -1401,6 +1727,15 @@ title = "Area under a curve"
 body = """
 Find the area under y = 3x² from x = 0 to x = 3, in square units.
 
+1. The area under the curve is the definite integral. Integrate, then top limit minus bottom limit.
+2. Area = ∫ from 0 to 3 of 3x² dx = [x³] from 0 to 3.
+3. = 3³ - 0 = 27.
+
+Answer: 27
+"""
+regular = """
+Find the area under y = 3x² from x = 0 to x = 3, in square units.
+
 1. Area = ∫ from 0 to 3 of 3x² dx = [x³] from 0 to 3.
 2. = 3³ - 0 = 27.
 
@@ -1412,6 +1747,15 @@ generated = true
 [[concepts.examples]]
 title = "Area under a curve"
 body = """
+Find the area under y = 6x² from x = 0 to x = 1, in square units.
+
+1. The area under the curve is the definite integral. Integrate, then top limit minus bottom limit.
+2. Area = ∫ from 0 to 1 of 6x² dx = [2x³] from 0 to 1.
+3. = 2 × 1³ - 0 = 2.
+
+Answer: 2
+"""
+regular = """
 Find the area under y = 6x² from x = 0 to x = 1, in square units.
 
 1. Area = ∫ from 0 to 1 of 6x² dx = [2x³] from 0 to 1.
@@ -1427,6 +1771,15 @@ title = "Definite integrals"
 body = """
 Evaluate ∫ from -1 to 2 of (8x³ - 4x - 2) dx.
 
+1. Integrate, leave out c, then put in the top limit and take away the bottom limit.
+2. The integral is 2x⁴ - 2x² - 2x.
+3. [2x⁴ - 2x² - 2x] from -1 to 2 = 20 - 2 = 18.
+
+Answer: 18
+"""
+regular = """
+Evaluate ∫ from -1 to 2 of (8x³ - 4x - 2) dx.
+
 1. The integral is 2x⁴ - 2x² - 2x.
 2. [2x⁴ - 2x² - 2x] from -1 to 2 = 20 - 2 = 18.
 
@@ -1438,6 +1791,15 @@ generated = true
 [[concepts.examples]]
 title = "Definite integrals"
 body = """
+Evaluate ∫ from -1 to 1 of (8x³ - 2x - 1) dx.
+
+1. Integrate, leave out c, then put in the top limit and take away the bottom limit.
+2. The integral is 2x⁴ - x² - x.
+3. [2x⁴ - x² - x] from -1 to 1 = 0 - 2 = -2.
+
+Answer: -2
+"""
+regular = """
 Evaluate ∫ from -1 to 1 of (8x³ - 2x - 1) dx.
 
 1. The integral is 2x⁴ - x² - x.
