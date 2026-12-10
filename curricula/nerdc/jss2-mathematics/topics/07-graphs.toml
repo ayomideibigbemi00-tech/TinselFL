@@ -102,6 +102,14 @@ body = """
 What is the y-coordinate of the point (-6, -5)?
 
 1. A point is written (x, y): across first, then up or down.
+2. So in (-6, -5), the x-coordinate is -6 and the y-coordinate is -5.
+
+Answer: -5
+"""
+regular = """
+What is the y-coordinate of the point (-6, -5)?
+
+1. A point is written (x, y): across first, then up or down.
 
 Answer: -5
 """
@@ -111,6 +119,14 @@ generated = true
 [[concepts.examples]]
 title = "Reading coordinates"
 body = """
+What is the x-coordinate of the point (-5, -2)?
+
+1. A point is written (x, y): across first, then up or down.
+2. So in (-5, -2), the x-coordinate is -5 and the y-coordinate is -2.
+
+Answer: -5
+"""
+regular = """
 What is the x-coordinate of the point (-5, -2)?
 
 1. A point is written (x, y): across first, then up or down.
@@ -125,6 +141,15 @@ title = "Quadrants"
 body = """
 In which quadrant is the point (-8, 4)?
 
+1. The axes cut the grid into four quadrants. Positive x is right, negative x is left; positive y is up, negative y is down.
+2. x = -8 is left of the y-axis and y = 4 is above the x-axis.
+3. So the point is in the top left quadrant.
+
+Answer: Top left
+"""
+regular = """
+In which quadrant is the point (-8, 4)?
+
 1. x = -8 is left of the y-axis and y = 4 is above the x-axis.
 
 Answer: Top left
@@ -135,6 +160,15 @@ generated = true
 [[concepts.examples]]
 title = "Quadrants"
 body = """
+In which quadrant is the point (-9, 8)?
+
+1. The axes cut the grid into four quadrants. Positive x is right, negative x is left; positive y is up, negative y is down.
+2. x = -9 is left of the y-axis and y = 8 is above the x-axis.
+3. So the point is in the top left quadrant.
+
+Answer: Top left
+"""
+regular = """
 In which quadrant is the point (-9, 8)?
 
 1. x = -9 is left of the y-axis and y = 8 is above the x-axis.
@@ -149,6 +183,14 @@ title = "Distance along a grid line"
 body = """
 How many units apart are the points (-3, 6) and (7, 6)?
 
+1. The points share a coordinate, so they lie on a straight line parallel to an axis. The distance is just the difference of the other coordinates.
+2. Distance = 7 - (-3) = 10.
+
+Answer: 10
+"""
+regular = """
+How many units apart are the points (-3, 6) and (7, 6)?
+
 1. The points share a coordinate, so they lie on a straight line parallel to an axis.
 2. Distance = 7 - (-3) = 10.
 
@@ -160,6 +202,14 @@ generated = true
 [[concepts.examples]]
 title = "Distance along a grid line"
 body = """
+How many units apart are the points (-1, -6) and (-1, -7)?
+
+1. The points share a coordinate, so they lie on a straight line parallel to an axis. The distance is just the difference of the other coordinates.
+2. Distance = -6 - (-7) = 1.
+
+Answer: 1
+"""
+regular = """
 How many units apart are the points (-1, -6) and (-1, -7)?
 
 1. The points share a coordinate, so they lie on a straight line parallel to an axis.
@@ -176,6 +226,15 @@ body = """
 Three corners of a rectangle are (-5, 3), (-3, 3), (-3, 10). What is the fourth corner?
 
 1. The sides of this rectangle run along grid lines, so each corner shares its x with one neighbour and its y with the other.
+2. Look at the x-coordinates: there are only two different ones, and each is used twice. The same is true of the y-coordinates. The missing corner uses the x and the y that appear only once.
+3. The missing corner is (-5, 10).
+
+Answer: (-5, 10)
+"""
+regular = """
+Three corners of a rectangle are (-5, 3), (-3, 3), (-3, 10). What is the fourth corner?
+
+1. The sides of this rectangle run along grid lines, so each corner shares its x with one neighbour and its y with the other.
 2. The missing corner is (-5, 10).
 
 Answer: (-5, 10)
@@ -186,6 +245,14 @@ generated = true
 [[concepts.examples]]
 title = "Area on a grid"
 body = """
+A rectangle has corners (-1, -4), (3, -4), (3, -2), (-1, -2). What is its area, in square units?
+
+1. Width: the x-coordinates go from -1 to 3, so the width is 4 units. Height: the y-coordinates go from -4 to -2, so the height is 2 units.
+2. Area of a rectangle = width × height = 4 × 2 = 8.
+
+Answer: 8
+"""
+regular = """
 A rectangle has corners (-1, -4), (3, -4), (3, -2), (-1, -2). What is its area, in square units?
 
 1. Width = 4 units and height = 2 units.
@@ -414,6 +481,14 @@ title = "Finding y from x"
 body = """
 For y = 4x - 7, what is y when x = -1?
 
+1. Replace x with -1 in the equation.
+2. y = 4 × (-1) + (-7) = -11.
+
+Answer: -11
+"""
+regular = """
+For y = 4x - 7, what is y when x = -1?
+
 1. y = 4 × (-1) + (-7) = -11.
 
 Answer: -11
@@ -424,6 +499,14 @@ generated = true
 [[concepts.examples]]
 title = "Finding y from x"
 body = """
+For y = 6x + 6, what is y when x = -3?
+
+1. Replace x with -3 in the equation.
+2. y = 6 × (-3) + (6) = -12.
+
+Answer: -12
+"""
+regular = """
 For y = 6x + 6, what is y when x = -3?
 
 1. y = 6 × (-3) + (6) = -12.
@@ -438,6 +521,14 @@ title = "The y-intercept"
 body = """
 Where does the line y = 5x + 3 cross the y-axis?
 
+1. Every point on the y-axis has x = 0, so put x = 0.
+2. y = 5 × 0 + (3) = 3, so the point is (0, 3).
+
+Answer: (0, 3)
+"""
+regular = """
+Where does the line y = 5x + 3 cross the y-axis?
+
 1. On the y-axis, x = 0.
 2. y = 5 × 0 + (3) = 3, so the point is (0, 3).
 
@@ -449,6 +540,14 @@ generated = true
 [[concepts.examples]]
 title = "The y-intercept"
 body = """
+Where does the line y = -2x + 6 cross the y-axis?
+
+1. Every point on the y-axis has x = 0, so put x = 0.
+2. y = -2 × 0 + (6) = 6, so the point is (0, 6).
+
+Answer: (0, 6)
+"""
+regular = """
 Where does the line y = -2x + 6 cross the y-axis?
 
 1. On the y-axis, x = 0.
@@ -465,6 +564,14 @@ body = """
 Which point lies on the line y = 5x + 7?
 
 1. Put each x into the equation and see if the y matches.
+2. For x = 0: y = 5 × 0 + (7) = 7, which matches the point (0, 7).
+
+Answer: (0, 7)
+"""
+regular = """
+Which point lies on the line y = 5x + 7?
+
+1. Put each x into the equation and see if the y matches.
 2. For x = 0: y = 7, which matches.
 
 Answer: (0, 7)
@@ -475,6 +582,14 @@ generated = true
 [[concepts.examples]]
 title = "Points on a line"
 body = """
+Which point lies on the line y = 4x + 2?
+
+1. Put each x into the equation and see if the y matches.
+2. For x = 4: y = 4 × 4 + (2) = 18, which matches the point (4, 18).
+
+Answer: (4, 18)
+"""
+regular = """
 Which point lies on the line y = 4x + 2?
 
 1. Put each x into the equation and see if the y matches.
@@ -490,6 +605,14 @@ title = "The x-intercept"
 body = """
 Where does the line y = 6x + 36 cross the x-axis?
 
+1. Every point on the x-axis has y = 0, so put y = 0.
+2. 0 = 6x + 36. Move the number over: 6x = -36. Divide by 6: x = -6.
+
+Answer: (-6, 0)
+"""
+regular = """
+Where does the line y = 6x + 36 cross the x-axis?
+
 1. On the x-axis, y = 0.
 2. 0 = 6x + 36, so x = -6.
 
@@ -501,6 +624,14 @@ generated = true
 [[concepts.examples]]
 title = "Gradient"
 body = """
+On the line y = -3x - 2, by how much does y change when x increases by 1?
+
+1. The number in front of x is the gradient: y changes by it for each step of 1 in x.
+2. In y = -3x - 2 the number in front of x is -3, so y changes by -3.
+
+Answer: -3
+"""
+regular = """
 On the line y = -3x - 2, by how much does y change when x increases by 1?
 
 1. The number in front of x is the gradient: y changes by it for each step of 1 in x.
@@ -754,6 +885,15 @@ title = "Speed from a distance–time graph"
 body = """
 A bus travels 212.5 km in 2.5 hours at a steady speed. What is its speed, in km/h?
 
+1. Speed is how far you go in one hour. Find it by dividing the distance by the time.
+2. Speed = distance ÷ time = 212.5 ÷ 2.5 = 85 km/h.
+3. Check: 85 km/h for 2.5 hours is 85 × 2.5 = 212.5 km. ✓
+
+Answer: 85 km/h
+"""
+regular = """
+A bus travels 212.5 km in 2.5 hours at a steady speed. What is its speed, in km/h?
+
 1. Speed = distance ÷ time = 212.5 ÷ 2.5 = 85 km/h.
 
 Answer: 85 km/h
@@ -766,6 +906,15 @@ title = "Speed from a distance–time graph"
 body = """
 A bus travels 135 km in 1.5 hours at a steady speed. What is its speed, in km/h?
 
+1. Speed is how far you go in one hour. Find it by dividing the distance by the time.
+2. Speed = distance ÷ time = 135 ÷ 1.5 = 90 km/h.
+3. Check: 90 km/h for 1.5 hours is 90 × 1.5 = 135 km. ✓
+
+Answer: 90 km/h
+"""
+regular = """
+A bus travels 135 km in 1.5 hours at a steady speed. What is its speed, in km/h?
+
 1. Speed = distance ÷ time = 135 ÷ 1.5 = 90 km/h.
 
 Answer: 90 km/h
@@ -776,6 +925,15 @@ generated = true
 [[concepts.examples]]
 title = "A cost graph"
 body = """
+A plumber charges a ₦2,500 call-out fee plus ₦3,500 per hour. Using y = 3500x + 2500, what does a 7-hour job cost, in naira?
+
+1. In y = 3500x + 2500, x is the number of hours and y is the cost. 2500 is the call-out fee and 3500 is the price per hour.
+2. Put x = 7: y = 3500 × 7 + 2500.
+3. y = 24,500 + 2,500 = 27,000. So the job costs ₦27,000.
+
+Answer: ₦27,000
+"""
+regular = """
 A plumber charges a ₦2,500 call-out fee plus ₦3,500 per hour. Using y = 3500x + 2500, what does a 7-hour job cost, in naira?
 
 1. Put x = 7: y = 3500 × 7 + 2500.
@@ -791,6 +949,15 @@ title = "A cost graph"
 body = """
 A plumber charges a ₦1,500 call-out fee plus ₦1,500 per hour. Using y = 1500x + 1500, what does a 7-hour job cost, in naira?
 
+1. In y = 1500x + 1500, x is the number of hours and y is the cost. 1500 is the call-out fee and 1500 is the price per hour.
+2. Put x = 7: y = 1500 × 7 + 1500.
+3. y = 10,500 + 1,500 = 12,000. So the job costs ₦12,000.
+
+Answer: ₦12,000
+"""
+regular = """
+A plumber charges a ₦1,500 call-out fee plus ₦1,500 per hour. Using y = 1500x + 1500, what does a 7-hour job cost, in naira?
+
 1. Put x = 7: y = 1500 × 7 + 1500.
 2. y = 10500 + 1500 = 12000.
 
@@ -804,6 +971,14 @@ title = "A conversion graph"
 body = """
 A conversion graph is a straight line through (0, 0) and (40, 64), changing miles to kilometres. How many kilometres is 115 miles?
 
+1. The point (40, 64) tells you 40 miles = 64 kilometres. So each mile is 64 ÷ 40 = 1.6 kilometres.
+2. For 115 miles, multiply: 115 × 1.6 = 184 kilometres.
+
+Answer: 184
+"""
+regular = """
+A conversion graph is a straight line through (0, 0) and (40, 64), changing miles to kilometres. How many kilometres is 115 miles?
+
 1. Each mile is 64 ÷ 40 = 1.6 kilometres.
 2. 115 × 1.6 = 184.
 
@@ -815,6 +990,14 @@ generated = true
 [[concepts.examples]]
 title = "A conversion graph"
 body = """
+A conversion graph is a straight line through (0, 0) and (25, 55), changing kilograms to pounds. How many pounds is 80 kilograms?
+
+1. The point (25, 55) tells you 25 kilograms = 55 pounds. So each kilogram is 55 ÷ 25 = 2.2 pounds.
+2. For 80 kilograms, multiply: 80 × 2.2 = 176 pounds.
+
+Answer: 176
+"""
+regular = """
 A conversion graph is a straight line through (0, 0) and (25, 55), changing kilograms to pounds. How many pounds is 80 kilograms?
 
 1. Each kilogram is 55 ÷ 25 = 2.2 pounds.

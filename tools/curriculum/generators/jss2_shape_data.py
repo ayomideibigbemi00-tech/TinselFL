@@ -5,7 +5,7 @@ from __future__ import annotations
 import random
 from fractions import Fraction
 
-from ..qlib import Problem, build, commas, dstr, frac
+from ..qlib import Problem, both, build, commas, dstr, frac, simple
 
 PI_7 = Fraction(22, 7)
 PI_D = Fraction(314, 100)
@@ -80,7 +80,13 @@ def quadrilateral_properties(rng: random.Random, level: float) -> Problem:
                     "In a parallelogram, neighbouring angles add to 180° and opposite "
                     "angles are equal."
                 ),
-                f"So the answer is {180 - a if neighbour else a}°.",
+                both(
+                    f"We want the neighbouring angle, so take {a}° from 180°: 180 - "
+                    f"{a} = {180 - a}°."
+                    if neighbour
+                    else f"We want the opposite angle, so it is the same: {a}°.",
+                    f"So the answer is {180 - a if neighbour else a}°.",
+                ),
             ],
             shown=f"{180 - a if neighbour else a}°",
             title="Angles in a parallelogram",
@@ -91,7 +97,14 @@ def quadrilateral_properties(rng: random.Random, level: float) -> Problem:
         return Problem(
             prompt,
             answer,
-            ["Recall the properties of the special quadrilaterals."],
+            [
+                "Recall the properties of the special quadrilaterals.",
+                simple(
+                    "Think about the sides (equal? parallel?), the angles, and the "
+                    "diagonals (equal? crossing at right angles? cut in half?). Check "
+                    "each choice against the question."
+                ),
+            ],
             distractors=wrong,
             title="Properties of quadrilaterals",
         )
@@ -108,7 +121,15 @@ def quadrilateral_properties(rng: random.Random, level: float) -> Problem:
             360 - sum(angles),
             [
                 "The angles of a quadrilateral add up to 360°.",
-                f"360 - {sum(angles)} = {360 - sum(angles)}°.",
+                simple(
+                    f"Add the three angles we know: {angles[0]} + {angles[1]} + "
+                    f"{angles[2]} = {sum(angles)}."
+                ),
+                both(
+                    f"The fourth angle is what is left of 360°: 360 - {sum(angles)} = "
+                    f"{360 - sum(angles)}°.",
+                    f"360 - {sum(angles)} = {360 - sum(angles)}°.",
+                ),
             ],
             shown=f"{360 - sum(angles)}°",
             title="The fourth angle",
@@ -125,7 +146,11 @@ def quadrilateral_properties(rng: random.Random, level: float) -> Problem:
             "What is each half, in degrees?",
             a // 2,
             [
-                "The diagonals of a rhombus bisect its angles.",
+                both(
+                    "The diagonals of a rhombus bisect its angles. Bisect means cut "
+                    "into two equal halves.",
+                    "The diagonals of a rhombus bisect its angles.",
+                ),
                 f"{a} ÷ 2 = {a // 2}°.",
             ],
             shown=f"{a // 2}°",
@@ -147,8 +172,21 @@ def quadrilateral_properties(rng: random.Random, level: float) -> Problem:
         "What is x?",
         int(x),
         [
-            f"{' + '.join(lab[:-1] for lab in labels)} = 360, so {total}x = 360.",
-            f"x = {int(x)}.",
+            both(
+                "The four angles of a quadrilateral add up to 360°, so "
+                f"{' + '.join(lab[:-1] for lab in labels)} = 360. Collect the x terms: "
+                f"{total}x = 360.",
+                f"{' + '.join(lab[:-1] for lab in labels)} = 360, so {total}x = 360.",
+            ),
+            both(
+                f"Divide both sides by {total}: x = 360 ÷ {total} = {int(x)}.",
+                f"x = {int(x)}.",
+            ),
+            simple(
+                "Check: the angles are "
+                + ", ".join(f"{p * int(x)}°" for p in parts)
+                + ", which add up to 360°. ✓"
+            ),
         ],
         title="Angles with a letter",
     )
@@ -167,7 +205,10 @@ def scale_drawing(rng: random.Random, level: float) -> Problem:
             f"A scale says 1 cm represents {k} m. A path is {d} cm long on the "
             "drawing. How long is the real path, in metres?",
             k * d,
-            [f"Each cm stands for {k} m, so {d} cm stands for {d} × {k} = {k * d} m."],
+            [
+                simple("Drawing to real life: the real thing is bigger, so multiply."),
+                f"Each cm stands for {k} m, so {d} cm stands for {d} × {k} = {k * d} m.",
+            ],
             shown=f"{k * d} m",
             title="Using a scale",
         )
@@ -180,7 +221,16 @@ def scale_drawing(rng: random.Random, level: float) -> Problem:
             f"Write the scale '1 cm represents {k} {unit}' as a ratio.",
             f"1 : {commas(n)}",
             [
-                f"{k} {unit} = {commas(n)} cm.",
+                simple(
+                    "A ratio scale has no units, so both sides must be in the same "
+                    "unit. Change everything to cm."
+                ),
+                both(
+                    f"{'1 m = 100 cm' if unit == 'm' else '1 km = 1,000 m = 100,000 cm'}"
+                    f", so {k} {unit} = {k} × "
+                    f"{'100' if unit == 'm' else '100,000'} = {commas(n)} cm.",
+                    f"{k} {unit} = {commas(n)} cm.",
+                ),
                 f"So the ratio is 1 : {commas(n)}.",
             ],
             distractors=[f"1 : {k}", f"1 : {commas(n // 10)}", f"1 : {commas(n * 10)}"],
@@ -196,8 +246,16 @@ def scale_drawing(rng: random.Random, level: float) -> Problem:
             "real length, in km?",
             dstr(km),
             [
-                f"Real length = {d} × {commas(n)} = {commas(d * n)} cm.",
-                f"{commas(d * n)} cm ÷ 100,000 = {dstr(km)} km.",
+                both(
+                    f"1 : {commas(n)} means 1 cm on the map is {commas(n)} cm in real "
+                    f"life. Real length = {d} × {commas(n)} = {commas(d * n)} cm.",
+                    f"Real length = {d} × {commas(n)} = {commas(d * n)} cm.",
+                ),
+                both(
+                    f"Change cm to km. 1 km = 100,000 cm, so divide by 100,000: "
+                    f"{commas(d * n)} ÷ 100,000 = {dstr(km)} km.",
+                    f"{commas(d * n)} cm ÷ 100,000 = {dstr(km)} km.",
+                ),
             ],
             shown=f"{dstr(km)} km",
             title="Map distances",
@@ -217,8 +275,17 @@ def scale_drawing(rng: random.Random, level: float) -> Problem:
             "is it on the drawing, in cm?",
             dstr(drawn),
             [
-                f"{real} m = {commas(real * 100)} cm.",
-                f"Drawing length = {commas(real * 100)} ÷ {commas(n)} = {dstr(drawn)} cm.",
+                both(
+                    f"Use the same unit as the drawing: 1 m = 100 cm, so {real} m = "
+                    f"{commas(real * 100)} cm.",
+                    f"{real} m = {commas(real * 100)} cm.",
+                ),
+                both(
+                    f"Real life to drawing: the drawing is smaller, so divide by "
+                    f"{commas(n)}. Drawing length = {commas(real * 100)} ÷ {commas(n)} = "
+                    f"{dstr(drawn)} cm.",
+                    f"Drawing length = {commas(real * 100)} ÷ {commas(n)} = {dstr(drawn)} cm.",
+                ),
             ],
             shown=f"{dstr(drawn)} cm",
             title="From real size to drawing",
@@ -233,11 +300,19 @@ def scale_drawing(rng: random.Random, level: float) -> Problem:
         "floor area of the room, in m²?",
         dstr(area),
         [
+            simple(
+                "Change each length to real size first, then find the area. (Do not "
+                "use the scale on the area itself.)"
+            ),
             (
                 f"Real lengths: {a} × {n} = {a * n} cm = {dstr(real_a)} m, and {b} × {n} "
                 f"= {b * n} cm = {dstr(real_b)} m."
             ),
-            f"Area = {dstr(real_a)} × {dstr(real_b)} = {dstr(area)} m².",
+            both(
+                f"Area of a rectangle = length × width = {dstr(real_a)} × "
+                f"{dstr(real_b)} = {dstr(area)} m².",
+                f"Area = {dstr(real_a)} × {dstr(real_b)} = {dstr(area)} m².",
+            ),
         ],
         shown=f"{dstr(area)} m²",
         title="Real area from a plan",
@@ -258,7 +333,18 @@ def circle_measure(rng: random.Random, level: float) -> Problem:
             f"Find the circumference of a circle of radius {radius} cm. Take π = 22/7. "
             "Give the number of cm.",
             int(c),
-            [f"C = 2πr = 2 × 22/7 × {radius} = {int(c)} cm."],
+            [
+                simple(
+                    "The circumference is the distance round the circle. Use "
+                    "C = 2πr, where r is the radius."
+                ),
+                both(
+                    f"C = 2 × 22/7 × {radius}. Divide {radius} by 7 first: "
+                    f"{radius} ÷ 7 = {radius // 7}. Then 2 × 22 × {radius // 7} = "
+                    f"{int(c)} cm.",
+                    f"C = 2πr = 2 × 22/7 × {radius} = {int(c)} cm.",
+                ),
+            ],
             shown=f"{int(c)} cm",
             title="Circumference",
         )
@@ -270,7 +356,15 @@ def circle_measure(rng: random.Random, level: float) -> Problem:
             f"Find the area of a circle of radius {radius} cm. Take π = 22/7. Give the "
             "number of cm².",
             int(a),
-            [f"A = πr² = 22/7 × {radius} × {radius} = {commas(int(a))} cm²."],
+            [
+                simple("The area is the space inside the circle. Use A = πr²."),
+                both(
+                    f"A = 22/7 × {radius} × {radius}. Divide one {radius} by 7: "
+                    f"{radius // 7}. Then 22 × {radius // 7} × {radius} = "
+                    f"{commas(int(a))} cm².",
+                    f"A = πr² = 22/7 × {radius} × {radius} = {commas(int(a))} cm².",
+                ),
+            ],
             shown=f"{commas(int(a))} cm²",
             title="Area of a circle",
         )
@@ -283,8 +377,16 @@ def circle_measure(rng: random.Random, level: float) -> Problem:
             "number of m².",
             dstr(a),
             [
-                f"The radius is half the diameter: {d // 2} m.",
-                f"A = 3.14 × {d // 2}² = {dstr(a)} m².",
+                both(
+                    f"The area formula A = πr² needs the radius. The radius is half "
+                    f"the diameter: {d} ÷ 2 = {d // 2} m.",
+                    f"The radius is half the diameter: {d // 2} m.",
+                ),
+                both(
+                    f"A = 3.14 × {d // 2} × {d // 2} = 3.14 × {(d // 2) ** 2} = "
+                    f"{dstr(a)} m².",
+                    f"A = 3.14 × {d // 2}² = {dstr(a)} m².",
+                ),
             ],
             shown=f"{dstr(a)} m²",
             title="Area from the diameter",
@@ -298,8 +400,17 @@ def circle_measure(rng: random.Random, level: float) -> Problem:
             "π = 22/7.",
             radius,
             [
-                "C = 2πr, so r = C ÷ (2π).",
-                f"r = {int(c)} ÷ (2 × 22/7) = {int(c)} × 7/44 = {radius} cm.",
+                both(
+                    "C = 2πr. To find r, undo the multiplying: divide C by 2π. So "
+                    "r = C ÷ (2π).",
+                    "C = 2πr, so r = C ÷ (2π).",
+                ),
+                both(
+                    f"2π = 2 × 22/7 = 44/7. Dividing by 44/7 is the same as "
+                    f"multiplying by 7/44: r = {int(c)} × 7/44 = {radius} cm.",
+                    f"r = {int(c)} ÷ (2 × 22/7) = {int(c)} × 7/44 = {radius} cm.",
+                ),
+                simple(f"Check: 2 × 22/7 × {radius} = {int(c)}. ✓"),
             ],
             shown=f"{radius} cm",
             title="Radius from circumference",
@@ -313,8 +424,16 @@ def circle_measure(rng: random.Random, level: float) -> Problem:
             "plus diameter), in cm? Take π = 22/7.",
             int(perim),
             [
+                simple(
+                    "A semicircle is half a circle. Its edge has two parts: the "
+                    "curved part and the straight diameter."
+                ),
                 f"Curved edge = half of 2πr = 22/7 × {radius} = {int(PI_7 * radius)} cm.",
-                f"Add the diameter, {2 * radius} cm: {int(perim)} cm.",
+                both(
+                    f"The diameter is 2 × {radius} = {2 * radius} cm. Add it: "
+                    f"{int(PI_7 * radius)} + {2 * radius} = {int(perim)} cm.",
+                    f"Add the diameter, {2 * radius} cm: {int(perim)} cm.",
+                ),
             ],
             shown=f"{int(perim)} cm",
             title="Perimeter of a semicircle",
@@ -328,8 +447,17 @@ def circle_measure(rng: random.Random, level: float) -> Problem:
         "bicycle move, in metres? Take π = 22/7.",
         dstr(distance / 100),
         [
-            f"One turn = circumference = 2 × 22/7 × {radius} = {int(2 * PI_7 * radius)} cm.",
-            f"{turns} turns = {commas(int(distance))} cm = {dstr(distance / 100)} m.",
+            both(
+                f"In one turn the wheel rolls its own circumference along the "
+                f"ground. One turn = 2 × 22/7 × {radius} = {int(2 * PI_7 * radius)} cm.",
+                f"One turn = circumference = 2 × 22/7 × {radius} = {int(2 * PI_7 * radius)} cm.",
+            ),
+            both(
+                f"{turns} turns = {turns} × {int(2 * PI_7 * radius)} = "
+                f"{commas(int(distance))} cm. Divide by 100 to change cm to m: "
+                f"{dstr(distance / 100)} m.",
+                f"{turns} turns = {commas(int(distance))} cm = {dstr(distance / 100)} m.",
+            ),
         ],
         shown=f"{dstr(distance / 100)} m",
         title="Distance travelled by a wheel",
@@ -348,7 +476,18 @@ def cylinder(rng: random.Random, level: float) -> Problem:
             f"Find the volume of a cylinder with radius {radius} cm and height {h} cm. "
             "Take π = 22/7. Give the number of cm³.",
             int(v),
-            [f"V = πr²h = 22/7 × {radius}² × {h} = {commas(int(v))} cm³."],
+            [
+                simple(
+                    "Volume of a cylinder = area of the circle at the bottom × height: "
+                    "V = πr²h."
+                ),
+                both(
+                    f"Area of the bottom: 22/7 × {radius} × {radius} = "
+                    f"{commas(int(PI_7 * radius * radius))} cm². Times the height: "
+                    f"{commas(int(PI_7 * radius * radius))} × {h} = {commas(int(v))} cm³.",
+                    f"V = πr²h = 22/7 × {radius}² × {h} = {commas(int(v))} cm³.",
+                ),
+            ],
             shown=f"{commas(int(v))} cm³",
             title="Volume of a cylinder",
         )
@@ -360,7 +499,17 @@ def cylinder(rng: random.Random, level: float) -> Problem:
             f"height {h} cm. Take π = 22/7. Give the number of cm².",
             int(csa),
             [
-                f"Curved area = 2πrh = 2 × 22/7 × {radius} × {h} = {commas(int(csa))} cm²."
+                simple(
+                    "The curved side unrolls into a rectangle. Its length is the "
+                    "circumference 2πr and its width is the height h. So the curved "
+                    "area = 2πrh."
+                ),
+                both(
+                    f"Circumference: 2 × 22/7 × {radius} = {int(2 * PI_7 * radius)} cm. "
+                    f"Times the height: {int(2 * PI_7 * radius)} × {h} = "
+                    f"{commas(int(csa))} cm².",
+                    f"Curved area = 2πrh = 2 × 22/7 × {radius} × {h} = {commas(int(csa))} cm².",
+                ),
             ],
             shown=f"{commas(int(csa))} cm²",
             title="Curved surface area",
@@ -373,9 +522,26 @@ def cylinder(rng: random.Random, level: float) -> Problem:
             f"and height {h} cm. Take π = 22/7. Give the number of cm².",
             int(total),
             [
-                f"Curved surface: 2πrh = {commas(int(2 * PI_7 * radius * h))} cm².",
-                f"Two circular ends: 2πr² = {commas(int(2 * PI_7 * radius * radius))} cm².",
-                f"Total = {commas(int(total))} cm².",
+                simple(
+                    "A closed cylinder has three parts to cover: the curved side and "
+                    "two circle ends."
+                ),
+                both(
+                    f"Curved surface: 2πrh = 2 × 22/7 × {radius} × {h} = "
+                    f"{commas(int(2 * PI_7 * radius * h))} cm².",
+                    f"Curved surface: 2πrh = {commas(int(2 * PI_7 * radius * h))} cm².",
+                ),
+                both(
+                    f"One end: πr² = 22/7 × {radius} × {radius} = "
+                    f"{commas(int(PI_7 * radius * radius))} cm². Two ends: "
+                    f"{commas(int(2 * PI_7 * radius * radius))} cm².",
+                    f"Two circular ends: 2πr² = {commas(int(2 * PI_7 * radius * radius))} cm².",
+                ),
+                both(
+                    f"Total = {commas(int(2 * PI_7 * radius * h))} + "
+                    f"{commas(int(2 * PI_7 * radius * radius))} = {commas(int(total))} cm².",
+                    f"Total = {commas(int(total))} cm².",
+                ),
             ],
             shown=f"{commas(int(total))} cm²",
             title="Total surface area",
@@ -388,10 +554,14 @@ def cylinder(rng: random.Random, level: float) -> Problem:
             "is its height, in cm? Take π = 22/7.",
             h,
             [
-                f"Base area = πr² = 22/7 × {radius}² = {int(PI_7 * radius * radius)} cm².",
+                simple("Volume = base area × height. So height = volume ÷ base area."),
+                f"Base area = πr² = 22/7 × {radius}² = {commas(int(PI_7 * radius * radius))} cm².",
                 (
                     f"Height = volume ÷ base area = {commas(int(v))} ÷ "
-                    f"{int(PI_7 * radius * radius)} = {h} cm."
+                    f"{commas(int(PI_7 * radius * radius))} = {h} cm."
+                ),
+                simple(
+                    f"Check: {commas(int(PI_7 * radius * radius))} × {h} = {commas(int(v))}. ✓"
                 ),
             ],
             shown=f"{h} cm",
@@ -407,8 +577,16 @@ def cylinder(rng: random.Random, level: float) -> Problem:
         "litres does it hold when full? Take π = 22/7.",
         dstr(litres),
         [
-            f"V = 22/7 × {radius}² × {h} = {commas(int(v))} cm³.",
-            f"1 litre = 1,000 cm³, so it holds {commas(int(litres))} litres.",
+            both(
+                f"Volume V = πr²h = 22/7 × {radius} × {radius} × {h} = "
+                f"{commas(int(v))} cm³.",
+                f"V = 22/7 × {radius}² × {h} = {commas(int(v))} cm³.",
+            ),
+            both(
+                f"1 litre = 1,000 cm³, so divide by 1,000: {commas(int(v))} ÷ 1,000 = "
+                f"{commas(int(litres))} litres.",
+                f"1 litre = 1,000 cm³, so it holds {commas(int(litres))} litres.",
+            ),
         ],
         shown=f"{commas(int(litres))} litres",
         title="Capacity of a tank",
@@ -427,7 +605,10 @@ def cone_volume(rng: random.Random, level: float) -> Problem:
             v // 3,
             [
                 "A cone holds one third of a cylinder with the same base and height.",
-                f"{commas(v)} ÷ 3 = {commas(v // 3)} cm³.",
+                both(
+                    f"One third means divide by 3: {commas(v)} ÷ 3 = {commas(v // 3)} cm³.",
+                    f"{commas(v)} ÷ 3 = {commas(v // 3)} cm³.",
+                ),
             ],
             shown=f"{commas(v // 3)} cm³",
             title="A cone and a cylinder",
@@ -440,7 +621,21 @@ def cone_volume(rng: random.Random, level: float) -> Problem:
             f"Find the volume of a cone with radius {radius} cm and height {h} cm. Take "
             "π = 22/7. Give the number of cm³.",
             int(v),
-            [f"V = 1/3 πr²h = 1/3 × 22/7 × {radius}² × {h} = {commas(int(v))} cm³."],
+            [
+                simple(
+                    "A cone holds one third of the cylinder with the same base and "
+                    "height: V = 1/3 × πr²h."
+                ),
+                both(
+                    f"Base area: 22/7 × {radius} × {radius} = "
+                    f"{commas(int(PI_7 * radius * radius))}. Times the height: "
+                    f"{commas(int(PI_7 * radius * radius))} × {h} = "
+                    f"{commas(int(PI_7 * radius * radius * h))}. One third: "
+                    f"{commas(int(PI_7 * radius * radius * h))} ÷ 3 = "
+                    f"{commas(int(v))} cm³.",
+                    f"V = 1/3 πr²h = 1/3 × 22/7 × {radius}² × {h} = {commas(int(v))} cm³.",
+                ),
+            ],
             shown=f"{commas(int(v))} cm³",
             title="Volume of a cone",
         )
@@ -452,7 +647,15 @@ def cone_volume(rng: random.Random, level: float) -> Problem:
             f"Find the volume of a cone with radius {radius} cm and height {h} cm. Take "
             "π = 3.14. Give the number of cm³.",
             dstr(v),
-            [f"V = 1/3 × 3.14 × {radius}² × {h} = {dstr(v)} cm³."],
+            [
+                simple("Volume of a cone: V = 1/3 × πr²h. Here π = 3.14."),
+                both(
+                    f"h = {h}, so 1/3 × {h} = {h // 3}. Now V = 3.14 × {radius} × "
+                    f"{radius} × {h // 3} = 3.14 × {radius * radius * h // 3} = "
+                    f"{dstr(v)} cm³.",
+                    f"V = 1/3 × 3.14 × {radius}² × {h} = {dstr(v)} cm³.",
+                ),
+            ],
             shown=f"{dstr(v)} cm³",
             title="Volume of a cone",
         )
@@ -464,9 +667,16 @@ def cone_volume(rng: random.Random, level: float) -> Problem:
         "height, in cm? Take π = 22/7.",
         h,
         [
-            "V = 1/3 πr²h, so h = 3V ÷ (πr²).",
-            f"3V = {commas(3 * int(v))}; πr² = 22/7 × {radius}² = {int(PI_7 * radius * radius)}.",
-            f"h = {commas(3 * int(v))} ÷ {int(PI_7 * radius * radius)} = {h} cm.",
+            both(
+                "V = 1/3 πr²h. Multiply both sides by 3 and divide by πr²: "
+                "h = 3V ÷ (πr²).",
+                "V = 1/3 πr²h, so h = 3V ÷ (πr²).",
+            ),
+            f"3V = {commas(3 * int(v))}; πr² = 22/7 × {radius}² = {commas(int(PI_7 * radius * radius))}.",
+            f"h = {commas(3 * int(v))} ÷ {commas(int(PI_7 * radius * radius))} = {h} cm.",
+            simple(
+                f"Check: 1/3 × {commas(int(PI_7 * radius * radius))} × {h} = {commas(int(v))}. ✓"
+            ),
         ],
         shown=f"{h} cm",
         title="Height of a cone",
@@ -497,7 +707,14 @@ def polygon_angles(rng: random.Random, level: float) -> Problem:
             f"What is the sum of the interior angles of {'an' if n == 8 else 'a'} {POLYGON_NAMES[n]} "
             f"({n} sides), in degrees?",
             total,
-            [f"Sum = (n - 2) × 180° = ({n} - 2) × 180 = {commas(total)}°."],
+            [
+                simple(
+                    f"From one corner, a polygon with n sides splits into (n - 2) "
+                    f"triangles. A {POLYGON_NAMES[n]} has {n} sides, so it makes "
+                    f"{n - 2} triangles, each with 180°."
+                ),
+                f"Sum = (n - 2) × 180° = ({n} - 2) × 180 = {commas(total)}°.",
+            ],
             shown=f"{commas(total)}°",
             title="Sum of interior angles",
         )
@@ -510,8 +727,17 @@ def polygon_angles(rng: random.Random, level: float) -> Problem:
             "degrees?",
             int(each),
             [
-                f"Each exterior angle = 360 ÷ {n} = {360 // n}°.",
-                f"Each interior angle = 180 - {360 // n} = {int(each)}°.",
+                both(
+                    f"The exterior angles of any polygon add up to 360°. In a regular "
+                    f"polygon they are all equal, so each exterior angle = 360 ÷ {n} = "
+                    f"{360 // n}°.",
+                    f"Each exterior angle = 360 ÷ {n} = {360 // n}°.",
+                ),
+                both(
+                    f"At each corner, interior + exterior = 180° (a straight line). So "
+                    f"each interior angle = 180 - {360 // n} = {int(each)}°.",
+                    f"Each interior angle = 180 - {360 // n} = {int(each)}°.",
+                ),
             ],
             shown=f"{int(each)}°",
             title="Interior angle of a regular polygon",
@@ -523,7 +749,15 @@ def polygon_angles(rng: random.Random, level: float) -> Problem:
             f"Each exterior angle of a regular polygon is {360 // n}°. How many sides "
             "does it have?",
             n,
-            ["The exterior angles add up to 360°.", f"360 ÷ {360 // n} = {n} sides."],
+            [
+                "The exterior angles add up to 360°.",
+                both(
+                    f"Each one is {360 // n}°, so count how many {360 // n}s make 360: "
+                    f"360 ÷ {360 // n} = {n} sides.",
+                    f"360 ÷ {360 // n} = {n} sides.",
+                ),
+                simple(f"Check: {n} × {360 // n}° = 360°. ✓"),
+            ],
             title="Sides from the exterior angle",
         )
 
@@ -535,8 +769,16 @@ def polygon_angles(rng: random.Random, level: float) -> Problem:
             "does it have?",
             n,
             [
-                f"Each exterior angle = 180 - {interior} = {360 // n}°.",
-                f"Number of sides = 360 ÷ {360 // n} = {n}.",
+                both(
+                    f"Interior + exterior = 180° at each corner. So each exterior angle "
+                    f"= 180 - {interior} = {360 // n}°.",
+                    f"Each exterior angle = 180 - {interior} = {360 // n}°.",
+                ),
+                both(
+                    f"The exterior angles add up to 360°. Number of sides = 360 ÷ "
+                    f"{360 // n} = {n}.",
+                    f"Number of sides = 360 ÷ {360 // n} = {n}.",
+                ),
             ],
             title="Sides from the interior angle",
         )
@@ -555,7 +797,14 @@ def polygon_angles(rng: random.Random, level: float) -> Problem:
         total - sum(known),
         [
             f"The angles of a {POLYGON_NAMES[n]} add to ({n} - 2) × 180 = {total}°.",
-            f"{total} - {sum(known)} = {total - sum(known)}°.",
+            simple(
+                f"Add the angles we know: {' + '.join(map(str, known))} = {sum(known)}."
+            ),
+            both(
+                f"The last angle is what is left: {total} - {sum(known)} = "
+                f"{total - sum(known)}°.",
+                f"{total} - {sum(known)} = {total - sum(known)}°.",
+            ),
         ],
         shown=f"{total - sum(known)}°",
         title="A missing angle",
@@ -589,6 +838,10 @@ def elevation_depression(rng: random.Random, level: float) -> Problem:
                     "Both angles are measured from the horizontal: elevation when looking "
                     "up, depression when looking down."
                 ),
+                simple(
+                    f"Here the person is looking {'up' if up else 'down'}, so it is the "
+                    f"{answer.lower()}."
+                ),
             ],
             distractors=[
                 "Angle of depression" if up else "Angle of elevation",
@@ -605,11 +858,18 @@ def elevation_depression(rng: random.Random, level: float) -> Problem:
             f"of depression of {name} from the kite, in degrees?",
             a,
             [
+                simple(
+                    f"Picture a flat (horizontal) line at {name}'s eyes and another at "
+                    "the kite. The line of sight joins them."
+                ),
                 (
                     "The two horizontal lines are parallel, so the angles are alternate "
                     "angles."
                 ),
-                f"They are equal: {a}°.",
+                both(
+                    f"Alternate angles are equal, so the angle of depression is {a}°.",
+                    f"They are equal: {a}°.",
+                ),
             ],
             shown=f"{a}°",
             title="Elevation equals depression",
@@ -622,8 +882,16 @@ def elevation_depression(rng: random.Random, level: float) -> Problem:
             "the vertical. What is the angle of depression of the car, in degrees?",
             a,
             [
-                "The horizontal and the vertical are at 90°.",
-                f"Angle of depression = 90 - {90 - a} = {a}°.",
+                both(
+                    "An angle of depression is measured from the horizontal, not the "
+                    "vertical. The horizontal and the vertical are at 90° to each other.",
+                    "The horizontal and the vertical are at 90°.",
+                ),
+                both(
+                    f"So the angle from the horizontal is what is left of 90°: "
+                    f"90 - {90 - a} = {a}°.",
+                    f"Angle of depression = 90 - {90 - a} = {a}°.",
+                ),
             ],
             shown=f"{a}°",
             title="From the vertical to the horizontal",
@@ -636,11 +904,19 @@ def elevation_depression(rng: random.Random, level: float) -> Problem:
             "top is 45°. How tall is the pole, in metres?",
             d,
             [
+                simple(
+                    "The pole, the ground and the line of sight make a right-angled "
+                    "triangle. Its angles are 90°, 45° and 180 - 90 - 45 = 45°."
+                ),
                 (
                     "With a 45° angle, the right-angled triangle has two equal angles, so "
                     "it is isosceles."
                 ),
-                f"The height equals the distance along the ground: {d} m.",
+                both(
+                    "In an isosceles triangle, the sides opposite the equal angles are "
+                    f"equal. So the height equals the distance along the ground: {d} m.",
+                    f"The height equals the distance along the ground: {d} m.",
+                ),
             ],
             shown=f"{d} m",
             title="The 45° case",
@@ -654,8 +930,16 @@ def elevation_depression(rng: random.Random, level: float) -> Problem:
         "45°. How tall is the building, in metres?",
         dstr(d + eye),
         [
+            simple(
+                "The 45° angle is measured from her eyes, not from the ground. So the "
+                "triangle starts at eye level."
+            ),
             f"From eye level, the 45° triangle rises {d} m (equal to the distance).",
-            f"Add her eye height: {d} + {dstr(eye)} = {dstr(d + eye)} m.",
+            both(
+                f"The building also has the part below her eye level. Add her eye "
+                f"height: {d} + {dstr(eye)} = {dstr(d + eye)} m.",
+                f"Add her eye height: {d} + {dstr(eye)} = {dstr(d + eye)} m.",
+            ),
         ],
         shown=f"{dstr(d + eye)} m",
         title="Allowing for eye height",
@@ -702,6 +986,11 @@ def bearings(rng: random.Random, level: float) -> Problem:
             _three(b),
             [
                 "Bearings are measured clockwise from north, with three figures.",
+                simple(
+                    "Going clockwise from north: east is 090°, south is 180°, west is "
+                    "270°. The in-between points (NE, SE, SW, NW) are 45° more than the "
+                    "point before them."
+                ),
                 f"{COMPASS_NAMES[key].capitalize()} is {_three(b)}.",
             ],
             distractors=rng.sample(
@@ -722,7 +1011,12 @@ def bearings(rng: random.Random, level: float) -> Problem:
             "Give the three digits only.",
             f"{back:03d}",
             [
-                "The back bearing differs by 180°.",
+                both(
+                    "The bearing of P from Q points the opposite way, so it differs by "
+                    "180°. Add 180° if the bearing is less than 180°; otherwise take "
+                    "180° away.",
+                    "The back bearing differs by 180°.",
+                ),
                 (
                     f"{b} {'+ 180' if b < 180 else '- 180'} = {back}, so the bearing is "
                     f"{_three(back)}."
@@ -748,7 +1042,19 @@ def bearings(rng: random.Random, level: float) -> Problem:
                     f"Start facing {'north' if quarter[0] == 'N' else 'south'} and turn "
                     f"{a}° towards the {'east' if quarter[1] == 'E' else 'west'}."
                 ),
-                f"Measured clockwise from north, that is {_three(b)}.",
+                both(
+                    "Measured clockwise from north, that is "
+                    + {
+                        ("N", "E"): f"just {a}°, so {_three(b)}.",
+                        ("S", "E"): f"180° - {a}° = {_three(b)} (south is 180°, and we "
+                        "turned back towards east).",
+                        ("S", "W"): f"180° + {a}° = {_three(b)} (past south, towards "
+                        "west).",
+                        ("N", "W"): f"360° - {a}° = {_three(b)} (back from north "
+                        "towards west).",
+                    }[quarter],
+                    f"Measured clockwise from north, that is {_three(b)}.",
+                ),
             ],
             distractors=[_three(a), _three(180 - a), _three(180 + a), _three(360 - a)],
             title="Compass bearings to three figures",
@@ -763,7 +1069,11 @@ def bearings(rng: random.Random, level: float) -> Problem:
         "degrees?",
         angle,
         [
-            f"{b2} - {b1} = {gap}°.",
+            both(
+                f"Both bearings are measured from the same north line, so the angle "
+                f"between them is the difference: {b2} - {b1} = {gap}°.",
+                f"{b2} - {b1} = {gap}°.",
+            ),
             f"The smaller angle between them is {angle}°."
             if angle == gap
             else f"That is more than 180°, so the smaller angle is 360 - {gap} = {angle}°.",
@@ -791,8 +1101,16 @@ def pythagoras(rng: random.Random, level: float) -> Problem:
             "How long is the hypotenuse, in cm?",
             c,
             [
+                simple(
+                    "The hypotenuse is the longest side, opposite the right angle. "
+                    "Pythagoras: c² = a² + b²."
+                ),
                 f"c² = {a}² + {b}² = {commas(a * a)} + {commas(b * b)} = {commas(c * c)}.",
-                f"c = √{commas(c * c)} = {c} cm.",
+                both(
+                    f"Take the square root: c = √{commas(c * c)} = {c} cm, because "
+                    f"{c} × {c} = {commas(c * c)}.",
+                    f"c = √{commas(c * c)} = {c} cm.",
+                ),
             ],
             shown=f"{c} cm",
             title="Finding the hypotenuse",
@@ -804,8 +1122,16 @@ def pythagoras(rng: random.Random, level: float) -> Problem:
             "is the other side, in m?",
             b,
             [
+                simple(
+                    "We know the hypotenuse and want a shorter side, so subtract: "
+                    "b² = c² - a²."
+                ),
                 f"b² = {c}² - {a}² = {commas(c * c)} - {commas(a * a)} = {commas(b * b)}.",
-                f"b = √{commas(b * b)} = {b} m.",
+                both(
+                    f"Take the square root: b = √{commas(b * b)} = {b} m, because "
+                    f"{b} × {b} = {commas(b * b)}.",
+                    f"b = √{commas(b * b)} = {b} m.",
+                ),
             ],
             shown=f"{b} m",
             title="Finding a shorter side",
@@ -844,8 +1170,17 @@ def pythagoras(rng: random.Random, level: float) -> Problem:
             "straight across it from corner to corner, in metres?",
             c,
             [
-                "The diagonal is the hypotenuse of a right-angled triangle.",
-                f"√({b}² + {a}²) = √{commas(c * c)} = {c} m.",
+                both(
+                    "The corners of a rectangle are right angles. The diagonal cuts the "
+                    "field into two right-angled triangles, and the diagonal is the "
+                    "hypotenuse.",
+                    "The diagonal is the hypotenuse of a right-angled triangle.",
+                ),
+                both(
+                    f"Diagonal² = {b}² + {a}² = {commas(b * b)} + {commas(a * a)} = "
+                    f"{commas(c * c)}. Diagonal = √{commas(c * c)} = {c} m.",
+                    f"√({b}² + {a}²) = √{commas(c * c)} = {c} m.",
+                ),
             ],
             shown=f"{c} m",
             title="Diagonal of a rectangle",
@@ -927,7 +1262,11 @@ def averages_frequency_tables(rng: random.Random, level: float) -> Problem:
             f"What is the range of the data {', '.join(map(str, values))}?",
             spread_,
             [
-                f"Range = largest - smallest = {max(values)} - {min(values)} = {spread_}."
+                simple(
+                    "The range shows how spread out the data is. Find the largest and "
+                    "the smallest values."
+                ),
+                f"Range = largest - smallest = {max(values)} - {min(values)} = {spread_}.",
             ],
             title="Range",
         )
@@ -946,7 +1285,11 @@ def averages_frequency_tables(rng: random.Random, level: float) -> Problem:
             "is the modal size?",
             mode,
             [
-                "The mode is the value with the highest frequency.",
+                both(
+                    "The mode is the value with the highest frequency (the one that "
+                    "happens most often). Look for the biggest number of pupils.",
+                    "The mode is the value with the highest frequency.",
+                ),
                 f"Size {mode} has the most pupils ({max(freqs)}).",
             ],
             title="Mode from a table",
@@ -972,9 +1315,20 @@ def averages_frequency_tables(rng: random.Random, level: float) -> Problem:
             "What is the mean number of goals per match?",
             dstr(mean),
             [
-                f"Total goals = Σfx = {products} = {weighted}.",
-                f"Number of matches = Σf = {total}.",
-                f"Mean = {weighted} ÷ {total} = {dstr(mean)}.",
+                both(
+                    f"Find the total number of goals. For each row, multiply the goals "
+                    f"by the number of matches, then add: Σfx = {products} = {weighted}.",
+                    f"Total goals = Σfx = {products} = {weighted}.",
+                ),
+                both(
+                    f"Add the matches to get the total number of matches: Σf = {total}.",
+                    f"Number of matches = Σf = {total}.",
+                ),
+                both(
+                    f"Mean = total goals ÷ number of matches = {weighted} ÷ {total} = "
+                    f"{dstr(mean)}.",
+                    f"Mean = {weighted} ÷ {total} = {dstr(mean)}.",
+                ),
             ],
             title="Mean from a table",
         )
@@ -1004,9 +1358,28 @@ def averages_frequency_tables(rng: random.Random, level: float) -> Problem:
             "the median mark?",
             dstr(median),
             [
+                simple(
+                    "The median is the middle value when all the marks are put in order."
+                ),
                 f"There are {n} pupils, so the median is {where} in order.",
-                f"Running totals of the frequencies: {', '.join(cumulative)}.",
-                f"Reading off the table, the median is {dstr(median)}.",
+                both(
+                    f"Add up the frequencies as you go down the table (running "
+                    f"totals): {', '.join(cumulative)}. These tell you how far through "
+                    "the ordered list each mark goes.",
+                    f"Running totals of the frequencies: {', '.join(cumulative)}.",
+                ),
+                both(
+                    (
+                        f"The {_nth(n // 2)} mark is {ordered[n // 2 - 1]} and the "
+                        f"{_nth(n // 2 + 1)} is {ordered[n // 2]}, so the median is "
+                        f"({ordered[n // 2 - 1]} + {ordered[n // 2]}) ÷ 2 = "
+                        f"{dstr(median)}."
+                    )
+                    if n % 2 == 0 and ordered[n // 2 - 1] != ordered[n // 2]
+                    else f"Find the first running total that reaches the middle "
+                    f"position. That row's mark is the median: {dstr(median)}.",
+                    f"Reading off the table, the median is {dstr(median)}.",
+                ),
             ],
             title="Median from a table",
         )
@@ -1024,8 +1397,17 @@ def averages_frequency_tables(rng: random.Random, level: float) -> Problem:
         f"{', '.join(map(str, known[:3]))} and {known[3]}. What is the fifth number?",
         x,
         [
-            f"Total of all five = 5 × {mean} = {5 * mean}.",
+            both(
+                f"Mean = total ÷ how many, so total = mean × how many. Total of all "
+                f"five = 5 × {mean} = {5 * mean}.",
+                f"Total of all five = 5 × {mean} = {5 * mean}.",
+            ),
+            simple(
+                f"The four we know add up to {' + '.join(map(str, known))} = "
+                f"{sum(known)}."
+            ),
             f"Fifth = {5 * mean} - {sum(known)} = {x}.",
+            simple(f"Check: ({sum(known)} + {x}) ÷ 5 = {5 * mean} ÷ 5 = {mean}. ✓"),
         ],
         title="A missing value",
     )
@@ -1045,7 +1427,21 @@ def experimental_probability(rng: random.Random, level: float) -> Problem:
             f"A coin is tossed {n} times and lands heads {h} times. What is the "
             f"experimental probability of heads? {tail}",
             frac(p),
-            [f"Experimental probability = {h}/{n} = {frac(p)}."],
+            [
+                simple(
+                    "Experimental probability = number of times it happened ÷ number "
+                    "of trials."
+                ),
+                both(
+                    f"Heads happened {h} times in {n} tosses: {h}/{n}. "
+                    + (
+                        f"In lowest terms that is {frac(p)}."
+                        if p.denominator != n
+                        else "This is already in lowest terms."
+                    ),
+                    f"Experimental probability = {h}/{n} = {frac(p)}.",
+                ),
+            ],
             title="Relative frequency",
         )
 
@@ -1066,8 +1462,16 @@ def experimental_probability(rng: random.Random, level: float) -> Problem:
             "you expect to germinate?",
             int(rate * planted),
             [
-                f"The germination rate is {frac(rate)}.",
-                f"Expected = {frac(rate)} × {planted} = {int(rate * planted)}.",
+                both(
+                    f"{int(rate * 100)} out of 100 is {int(rate * 100)}/100 = "
+                    f"{frac(rate)}. This is the probability that a seed germinates.",
+                    f"The germination rate is {frac(rate)}.",
+                ),
+                both(
+                    f"Expected number = probability × number planted = {frac(rate)} × "
+                    f"{planted} = {int(rate * planted)}.",
+                    f"Expected = {frac(rate)} × {planted} = {int(rate * planted)}.",
+                ),
             ],
             title="Expected number",
         )
@@ -1097,7 +1501,16 @@ def experimental_probability(rng: random.Random, level: float) -> Problem:
             f"A spinner is spun {n} times and lands on red {count} times. What is the "
             "best estimate of the probability of red?",
             frac(p),
-            [f"Estimate = {count}/{n} = {frac(p)}."],
+            [
+                simple(
+                    "The best estimate is the experimental probability: times it "
+                    "landed on red ÷ number of spins."
+                ),
+                both(
+                    f"{count}/{n}. Simplify: {count}/{n} = {frac(p)}.",
+                    f"Estimate = {count}/{n} = {frac(p)}.",
+                ),
+            ],
             distractors=wrong,
             title="Estimating a probability",
         )
@@ -1109,7 +1522,10 @@ def experimental_probability(rng: random.Random, level: float) -> Problem:
             f"A basketball player scores with {frac(p)} of her shots. About how many "
             f"of her next {trials} shots would you expect her to score?",
             int(p * trials),
-            [f"{frac(p)} × {trials} = {int(p * trials)}."],
+            [
+                simple("Expected number = probability × number of tries."),
+                f"{frac(p)} × {trials} = {int(p * trials)}.",
+            ],
             title="Expected number",
         )
 

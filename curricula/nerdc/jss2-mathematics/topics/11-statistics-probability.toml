@@ -132,6 +132,14 @@ title = "Range"
 body = """
 What is the range of the data 34, 16, 21, 3, 36?
 
+1. The range shows how spread out the data is. Find the largest and the smallest values.
+2. Range = largest - smallest = 36 - 3 = 33.
+
+Answer: 33
+"""
+regular = """
+What is the range of the data 34, 16, 21, 3, 36?
+
 1. Range = largest - smallest = 36 - 3 = 33.
 
 Answer: 33
@@ -142,6 +150,14 @@ generated = true
 [[concepts.examples]]
 title = "Range"
 body = """
+What is the range of the data 22, 19, 19, 12, 21, 34?
+
+1. The range shows how spread out the data is. Find the largest and the smallest values.
+2. Range = largest - smallest = 34 - 12 = 22.
+
+Answer: 22
+"""
+regular = """
 What is the range of the data 22, 19, 19, 12, 21, 34?
 
 1. Range = largest - smallest = 34 - 12 = 22.
@@ -156,6 +172,14 @@ title = "Mode from a table"
 body = """
 Shoe sizes of a class: size 36: 1 pupil; size 37: 3 pupils; size 38: 2 pupils; size 39: 7 pupils. What is the modal size?
 
+1. The mode is the value with the highest frequency (the one that happens most often). Look for the biggest number of pupils.
+2. Size 39 has the most pupils (7).
+
+Answer: 39
+"""
+regular = """
+Shoe sizes of a class: size 36: 1 pupil; size 37: 3 pupils; size 38: 2 pupils; size 39: 7 pupils. What is the modal size?
+
 1. The mode is the value with the highest frequency.
 2. Size 39 has the most pupils (7).
 
@@ -167,6 +191,15 @@ generated = true
 [[concepts.examples]]
 title = "Mean from a table"
 body = """
+Goals scored by a team in 26 matches: 0 goals in 3 matches; 1 goal in 9 matches; 2 goals in 4 matches; 3 goals in 5 matches; 4 goals in 5 matches. What is the mean number of goals per match?
+
+1. Find the total number of goals. For each row, multiply the goals by the number of matches, then add: Σfx = 0 × 3 + 1 × 9 + 2 × 4 + 3 × 5 + 4 × 5 = 52.
+2. Add the matches to get the total number of matches: Σf = 26.
+3. Mean = total goals ÷ number of matches = 52 ÷ 26 = 2.
+
+Answer: 2
+"""
+regular = """
 Goals scored by a team in 26 matches: 0 goals in 3 matches; 1 goal in 9 matches; 2 goals in 4 matches; 3 goals in 5 matches; 4 goals in 5 matches. What is the mean number of goals per match?
 
 1. Total goals = Σfx = 0 × 3 + 1 × 9 + 2 × 4 + 3 × 5 + 4 × 5 = 52.
@@ -183,6 +216,15 @@ title = "Mean from a table"
 body = """
 Goals scored by a team in 15 matches: 1 goal in 1 match; 2 goals in 2 matches; 3 goals in 5 matches; 4 goals in 1 match; 5 goals in 6 matches. What is the mean number of goals per match?
 
+1. Find the total number of goals. For each row, multiply the goals by the number of matches, then add: Σfx = 1 × 1 + 2 × 2 + 3 × 5 + 4 × 1 + 5 × 6 = 54.
+2. Add the matches to get the total number of matches: Σf = 15.
+3. Mean = total goals ÷ number of matches = 54 ÷ 15 = 3.6.
+
+Answer: 3.6
+"""
+regular = """
+Goals scored by a team in 15 matches: 1 goal in 1 match; 2 goals in 2 matches; 3 goals in 5 matches; 4 goals in 1 match; 5 goals in 6 matches. What is the mean number of goals per match?
+
 1. Total goals = Σfx = 1 × 1 + 2 × 2 + 3 × 5 + 4 × 1 + 5 × 6 = 54.
 2. Number of matches = Σf = 15.
 3. Mean = 54 ÷ 15 = 3.6.
@@ -195,6 +237,16 @@ generated = true
 [[concepts.examples]]
 title = "Median from a table"
 body = """
+Test marks out of 10: mark 4: 3 pupils; mark 5: 2 pupils; mark 6: 8 pupils; mark 7: 1 pupil. What is the median mark?
+
+1. The median is the middle value when all the marks are put in order.
+2. There are 14 pupils, so the median is the mean of the 7th and 8th marks in order.
+3. Add up the frequencies as you go down the table (running totals): 3, 5, 13, 14. These tell you how far through the ordered list each mark goes.
+4. Find the first running total that reaches the middle position. That row's mark is the median: 6.
+
+Answer: 6
+"""
+regular = """
 Test marks out of 10: mark 4: 3 pupils; mark 5: 2 pupils; mark 6: 8 pupils; mark 7: 1 pupil. What is the median mark?
 
 1. There are 14 pupils, so the median is the mean of the 7th and 8th marks in order.
@@ -211,6 +263,16 @@ title = "A missing value"
 body = """
 The mean of five numbers is 9. Four of them are 5, 10, 5 and 7. What is the fifth number?
 
+1. Mean = total ÷ how many, so total = mean × how many. Total of all five = 5 × 9 = 45.
+2. The four we know add up to 5 + 10 + 5 + 7 = 27.
+3. Fifth = 45 - 27 = 18.
+4. Check: (27 + 18) ÷ 5 = 45 ÷ 5 = 9. ✓
+
+Answer: 18
+"""
+regular = """
+The mean of five numbers is 9. Four of them are 5, 10, 5 and 7. What is the fifth number?
+
 1. Total of all five = 5 × 9 = 45.
 2. Fifth = 45 - 27 = 18.
 
@@ -222,6 +284,16 @@ generated = true
 [[concepts.examples]]
 title = "A missing value"
 body = """
+The mean of five numbers is 11. Four of them are 15, 13, 5 and 4. What is the fifth number?
+
+1. Mean = total ÷ how many, so total = mean × how many. Total of all five = 5 × 11 = 55.
+2. The four we know add up to 15 + 13 + 5 + 4 = 37.
+3. Fifth = 55 - 37 = 18.
+4. Check: (37 + 18) ÷ 5 = 55 ÷ 5 = 11. ✓
+
+Answer: 18
+"""
+regular = """
 The mean of five numbers is 11. Four of them are 15, 13, 5 and 4. What is the fifth number?
 
 1. Total of all five = 5 × 11 = 55.
@@ -439,6 +511,14 @@ title = "Relative frequency"
 body = """
 A coin is tossed 50 times and lands heads 23 times. What is the experimental probability of heads? Give a fraction in lowest terms, for example 2/5.
 
+1. Experimental probability = number of times it happened ÷ number of trials.
+2. Heads happened 23 times in 50 tosses: 23/50. This is already in lowest terms.
+
+Answer: 23/50
+"""
+regular = """
+A coin is tossed 50 times and lands heads 23 times. What is the experimental probability of heads? Give a fraction in lowest terms, for example 2/5.
+
 1. Experimental probability = 23/50 = 23/50.
 
 Answer: 23/50
@@ -451,6 +531,14 @@ title = "Relative frequency"
 body = """
 A coin is tossed 20 times and lands heads 13 times. What is the experimental probability of heads? Give a fraction in lowest terms, for example 2/5.
 
+1. Experimental probability = number of times it happened ÷ number of trials.
+2. Heads happened 13 times in 20 tosses: 13/20. This is already in lowest terms.
+
+Answer: 13/20
+"""
+regular = """
+A coin is tossed 20 times and lands heads 13 times. What is the experimental probability of heads? Give a fraction in lowest terms, for example 2/5.
+
 1. Experimental probability = 13/20 = 13/20.
 
 Answer: 13/20
@@ -461,6 +549,14 @@ generated = true
 [[concepts.examples]]
 title = "Expected number"
 body = """
+Records show that 90 out of 100 seeds germinate. If you plant 260 seeds, how many would you expect to germinate?
+
+1. 90 out of 100 is 90/100 = 9/10. This is the probability that a seed germinates.
+2. Expected number = probability × number planted = 9/10 × 260 = 234.
+
+Answer: 234
+"""
+regular = """
 Records show that 90 out of 100 seeds germinate. If you plant 260 seeds, how many would you expect to germinate?
 
 1. The germination rate is 9/10.
@@ -476,6 +572,14 @@ title = "Estimating a probability"
 body = """
 A spinner is spun 120 times and lands on red 30 times. What is the best estimate of the probability of red?
 
+1. The best estimate is the experimental probability: times it landed on red ÷ number of spins.
+2. 30/120. Simplify: 30/120 = 1/4.
+
+Answer: 1/4
+"""
+regular = """
+A spinner is spun 120 times and lands on red 30 times. What is the best estimate of the probability of red?
+
 1. Estimate = 30/120 = 1/4.
 
 Answer: 1/4
@@ -488,6 +592,14 @@ title = "Estimating a probability"
 body = """
 A spinner is spun 240 times and lands on red 48 times. What is the best estimate of the probability of red?
 
+1. The best estimate is the experimental probability: times it landed on red ÷ number of spins.
+2. 48/240. Simplify: 48/240 = 1/5.
+
+Answer: 1/5
+"""
+regular = """
+A spinner is spun 240 times and lands on red 48 times. What is the best estimate of the probability of red?
+
 1. Estimate = 48/240 = 1/5.
 
 Answer: 1/5
@@ -498,6 +610,14 @@ generated = true
 [[concepts.examples]]
 title = "Expected number"
 body = """
+A basketball player scores with 9/10 of her shots. About how many of her next 150 shots would you expect her to score?
+
+1. Expected number = probability × number of tries.
+2. 9/10 × 150 = 135.
+
+Answer: 135
+"""
+regular = """
 A basketball player scores with 9/10 of her shots. About how many of her next 150 shots would you expect her to score?
 
 1. 9/10 × 150 = 135.

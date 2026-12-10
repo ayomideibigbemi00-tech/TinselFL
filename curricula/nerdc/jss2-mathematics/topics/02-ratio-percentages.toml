@@ -115,6 +115,16 @@ title = "Simplifying a ratio"
 body = """
 Simplify the ratio 36 : 4.
 
+1. To simplify a ratio, divide both numbers by the same number, just like simplifying a fraction. Use the HCF (highest common factor) to do it in one step.
+2. The HCF of 36 and 4 is 4.
+3. Divide both by 4: 36 ÷ 4 = 9 and 4 ÷ 4 = 1.
+4. 9 and 1 have no common factor except 1, so 9 : 1 is as simple as it gets.
+
+Answer: 9 : 1
+"""
+regular = """
+Simplify the ratio 36 : 4.
+
 1. The HCF of 36 and 4 is 4.
 2. Divide both by 4: 36 ÷ 4 = 9 and 4 ÷ 4 = 1.
 
@@ -126,6 +136,16 @@ generated = true
 [[concepts.examples]]
 title = "Simplifying a ratio"
 body = """
+Simplify the ratio 24 : 16.
+
+1. To simplify a ratio, divide both numbers by the same number, just like simplifying a fraction. Use the HCF (highest common factor) to do it in one step.
+2. The HCF of 24 and 16 is 8.
+3. Divide both by 8: 24 ÷ 8 = 3 and 16 ÷ 8 = 2.
+4. 3 and 2 have no common factor except 1, so 3 : 2 is as simple as it gets.
+
+Answer: 3 : 2
+"""
+regular = """
 Simplify the ratio 24 : 16.
 
 1. The HCF of 24 and 16 is 8.
@@ -141,6 +161,14 @@ title = "Ratios with units"
 body = """
 Simplify the ratio 45 cm : 1 m.
 
+1. A ratio only compares like with like, so first change both to the same unit. 1 m = 1 × 100 = 100 cm.
+2. Now the ratio is 45 : 100. The HCF of 45 and 100 is 5. Divide both by 5: 45 ÷ 5 = 9 and 100 ÷ 5 = 20. So 9 : 20.
+
+Answer: 9 : 20
+"""
+regular = """
+Simplify the ratio 45 cm : 1 m.
+
 1. Use the same unit: 1 m = 100 cm.
 2. 45 : 100. Divide both by their HCF, 5: 9 : 20.
 
@@ -154,6 +182,14 @@ title = "Ratios with units"
 body = """
 Simplify the ratio 25 cm : 2 m.
 
+1. A ratio only compares like with like, so first change both to the same unit. 2 m = 2 × 100 = 200 cm.
+2. Now the ratio is 25 : 200. The HCF of 25 and 200 is 25. Divide both by 25: 25 ÷ 25 = 1 and 200 ÷ 25 = 8. So 1 : 8.
+
+Answer: 1 : 8
+"""
+regular = """
+Simplify the ratio 25 cm : 2 m.
+
 1. Use the same unit: 2 m = 200 cm.
 2. 25 : 200. Divide both by their HCF, 25: 1 : 8.
 
@@ -165,6 +201,16 @@ generated = true
 [[concepts.examples]]
 title = "Sharing in a ratio"
 body = """
+₦15,300 is shared between Ada and Bola in the ratio 8 : 1. How many naira does the larger share get?
+
+1. The ratio 8 : 1 means Ada gets 8 parts and Bola gets 1 part. Total parts: 8 + 1 = 9.
+2. One part: ₦15,300 ÷ 9 = ₦1,700.
+3. The larger share is 8 parts: 8 × ₦1,700 = ₦13,600.
+4. Check: the two shares are ₦13,600 and ₦1,700, which add up to ₦15,300. ✓
+
+Answer: ₦13,600
+"""
+regular = """
 ₦15,300 is shared between Ada and Bola in the ratio 8 : 1. How many naira does the larger share get?
 
 1. Total parts: 8 + 1 = 9.
@@ -181,6 +227,15 @@ title = "Finding a part"
 body = """
 In a class, the ratio of girls to boys is 6 : 7. There are 65 pupils. How many boys are there?
 
+1. Girls : boys = 6 : 7 means 6 parts are girls and 7 parts are boys. Together that is 6 + 7 = 13 parts, and they make 65 pupils. So one part is 65 ÷ 13 = 5.
+2. Boys: 7 × 5 = 35.
+3. Check: girls are 6 × 5 = 30, and 30 + 35 = 65. ✓
+
+Answer: 35
+"""
+regular = """
+In a class, the ratio of girls to boys is 6 : 7. There are 65 pupils. How many boys are there?
+
 1. 6 + 7 = 13 parts make 65 pupils, so one part is 65 ÷ 13 = 5.
 2. Boys: 7 × 5 = 35.
 
@@ -192,6 +247,15 @@ generated = true
 [[concepts.examples]]
 title = "Sharing in a three-part ratio"
 body = """
+₦84,000 is shared among three children in the ratio 8 : 1 : 3. How many naira is the largest share?
+
+1. Each number in the ratio is a number of parts. Total parts: 8 + 1 + 3 = 12.
+2. One part: ₦84,000 ÷ 12 = ₦7,000.
+3. The largest share has the most parts, 8. Largest share: 8 × ₦7,000 = ₦56,000.
+
+Answer: ₦56,000
+"""
+regular = """
 ₦84,000 is shared among three children in the ratio 8 : 1 : 3. How many naira is the largest share?
 
 1. Total parts: 8 + 1 + 3 = 12.
@@ -206,6 +270,15 @@ generated = true
 [[concepts.examples]]
 title = "Sharing in a three-part ratio"
 body = """
+₦240,000 is shared among three children in the ratio 9 : 3 : 8. How many naira is the largest share?
+
+1. Each number in the ratio is a number of parts. Total parts: 9 + 3 + 8 = 20.
+2. One part: ₦240,000 ÷ 20 = ₦12,000.
+3. The largest share has the most parts, 9. Largest share: 9 × ₦12,000 = ₦108,000.
+
+Answer: ₦108,000
+"""
+regular = """
 ₦240,000 is shared among three children in the ratio 9 : 3 : 8. How many naira is the largest share?
 
 1. Total parts: 9 + 3 + 8 = 20.
@@ -461,6 +534,15 @@ title = "Percentage of a quantity"
 body = """
 What is 40% of 220?
 
+1. Per cent means out of 100, so 40% = 40/100.
+2. "Of" means multiply, so work out 40/100 × 220.
+3. 220 ÷ 100 = 2.2, and 2.2 × 40 = 88. (This is 1% of 220, times 40.)
+
+Answer: 88
+"""
+regular = """
+What is 40% of 220?
+
 1. 40% = 40/100.
 2. 40/100 × 220 = 88.
 
@@ -472,6 +554,15 @@ generated = true
 [[concepts.examples]]
 title = "Percentage of a quantity"
 body = """
+What is 75% of 480?
+
+1. Per cent means out of 100, so 75% = 75/100.
+2. "Of" means multiply, so work out 75/100 × 480.
+3. 480 ÷ 100 = 4.8, and 4.8 × 75 = 360. (This is 1% of 480, times 75.)
+
+Answer: 360
+"""
+regular = """
 What is 75% of 480?
 
 1. 75% = 75/100.
@@ -487,6 +578,15 @@ title = "One number as a percentage of another"
 body = """
 Write 150 as a percentage of 625. Give the number only.
 
+1. Write a fraction with the part on top and the whole at the bottom: 150/625.
+2. Multiply by 100 to turn it into a percentage: 150/625 × 100 = 15,000 ÷ 625 = 24%.
+3. Check: 24% of 625 = 150. ✓
+
+Answer: 24%
+"""
+regular = """
+Write 150 as a percentage of 625. Give the number only.
+
 1. 150/625 × 100 = 24%.
 
 Answer: 24%
@@ -499,6 +599,15 @@ title = "One number as a percentage of another"
 body = """
 Write 45 as a percentage of 375. Give the number only.
 
+1. Write a fraction with the part on top and the whole at the bottom: 45/375.
+2. Multiply by 100 to turn it into a percentage: 45/375 × 100 = 4,500 ÷ 375 = 12%.
+3. Check: 12% of 375 = 45. ✓
+
+Answer: 12%
+"""
+regular = """
+Write 45 as a percentage of 375. Give the number only.
+
 1. 45/375 × 100 = 12%.
 
 Answer: 12%
@@ -509,6 +618,14 @@ generated = true
 [[concepts.examples]]
 title = "Increasing and decreasing by a percentage"
 body = """
+A school had 680 pupils. The number rose by 7.5%. How many pupils are there now?
+
+1. First find how much it changes by: 7.5% of 680 = 7.5/100 × 680 = 51.
+2. It went up, so add: 680 + 51 = 731.
+
+Answer: 731
+"""
+regular = """
 A school had 680 pupils. The number rose by 7.5%. How many pupils are there now?
 
 1. 7.5% of 680 = 51.
@@ -524,6 +641,14 @@ title = "Increasing and decreasing by a percentage"
 body = """
 A phone costs ₦8,100. Its price is cut by 45%. What is the new price, in naira?
 
+1. First find how much it changes by: 45% of 8,100 = 45/100 × 8,100 = 3,645.
+2. It went down, so take away: 8,100 - 3,645 = 4,455.
+
+Answer: ₦4,455
+"""
+regular = """
+A phone costs ₦8,100. Its price is cut by 45%. What is the new price, in naira?
+
 1. 45% of 8,100 = 3,645.
 2. 8,100 - 3,645 = 4,455.
 
@@ -535,6 +660,16 @@ generated = true
 [[concepts.examples]]
 title = "Finding the original amount"
 body = """
+After a 10% increase, the price of a bag of rice is ₦2,860. What was the price before the increase, in naira?
+
+1. The old price is 100%. After a 10% increase, the new price is 100% + 10% = 110% of the old price.
+2. So 110% is ₦2,860. Find 1% by dividing by 110: ₦2,860 ÷ 110 = ₦26.
+3. The old price is 100%: 100 × ₦26 = ₦2,600.
+4. Check: 10% of ₦2,600 is ₦260, and ₦2,600 + ₦260 = ₦2,860. ✓
+
+Answer: ₦2,600
+"""
+regular = """
 After a 10% increase, the price of a bag of rice is ₦2,860. What was the price before the increase, in naira?
 
 1. The new price is 110% of the old price.
@@ -549,6 +684,16 @@ generated = true
 [[concepts.examples]]
 title = "Finding the original amount"
 body = """
+After a 40% increase, the price of a bag of rice is ₦8,120. What was the price before the increase, in naira?
+
+1. The old price is 100%. After a 40% increase, the new price is 100% + 40% = 140% of the old price.
+2. So 140% is ₦8,120. Find 1% by dividing by 140: ₦8,120 ÷ 140 = ₦58.
+3. The old price is 100%: 100 × ₦58 = ₦5,800.
+4. Check: 40% of ₦5,800 is ₦2,320, and ₦5,800 + ₦2,320 = ₦8,120. ✓
+
+Answer: ₦5,800
+"""
+regular = """
 After a 40% increase, the price of a bag of rice is ₦8,120. What was the price before the increase, in naira?
 
 1. The new price is 140% of the old price.

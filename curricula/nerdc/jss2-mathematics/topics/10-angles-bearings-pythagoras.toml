@@ -106,6 +106,14 @@ title = "Sum of interior angles"
 body = """
 What is the sum of the interior angles of a decagon (10 sides), in degrees?
 
+1. From one corner, a polygon with n sides splits into (n - 2) triangles. A decagon has 10 sides, so it makes 8 triangles, each with 180°.
+2. Sum = (n - 2) × 180° = (10 - 2) × 180 = 1,440°.
+
+Answer: 1,440°
+"""
+regular = """
+What is the sum of the interior angles of a decagon (10 sides), in degrees?
+
 1. Sum = (n - 2) × 180° = (10 - 2) × 180 = 1,440°.
 
 Answer: 1,440°
@@ -118,6 +126,14 @@ title = "Sum of interior angles"
 body = """
 What is the sum of the interior angles of an octagon (8 sides), in degrees?
 
+1. From one corner, a polygon with n sides splits into (n - 2) triangles. A octagon has 8 sides, so it makes 6 triangles, each with 180°.
+2. Sum = (n - 2) × 180° = (8 - 2) × 180 = 1,080°.
+
+Answer: 1,080°
+"""
+regular = """
+What is the sum of the interior angles of an octagon (8 sides), in degrees?
+
 1. Sum = (n - 2) × 180° = (8 - 2) × 180 = 1,080°.
 
 Answer: 1,080°
@@ -128,6 +144,14 @@ generated = true
 [[concepts.examples]]
 title = "Interior angle of a regular polygon"
 body = """
+What is each interior angle of a regular polygon with 5 sides, in degrees?
+
+1. The exterior angles of any polygon add up to 360°. In a regular polygon they are all equal, so each exterior angle = 360 ÷ 5 = 72°.
+2. At each corner, interior + exterior = 180° (a straight line). So each interior angle = 180 - 72 = 108°.
+
+Answer: 108°
+"""
+regular = """
 What is each interior angle of a regular polygon with 5 sides, in degrees?
 
 1. Each exterior angle = 360 ÷ 5 = 72°.
@@ -144,6 +168,15 @@ body = """
 Each exterior angle of a regular polygon is 30°. How many sides does it have?
 
 1. The exterior angles add up to 360°.
+2. Each one is 30°, so count how many 30s make 360: 360 ÷ 30 = 12 sides.
+3. Check: 12 × 30° = 360°. ✓
+
+Answer: 12
+"""
+regular = """
+Each exterior angle of a regular polygon is 30°. How many sides does it have?
+
+1. The exterior angles add up to 360°.
 2. 360 ÷ 30 = 12 sides.
 
 Answer: 12
@@ -157,6 +190,15 @@ body = """
 Each exterior angle of a regular polygon is 18°. How many sides does it have?
 
 1. The exterior angles add up to 360°.
+2. Each one is 18°, so count how many 18s make 360: 360 ÷ 18 = 20 sides.
+3. Check: 20 × 18° = 360°. ✓
+
+Answer: 20
+"""
+regular = """
+Each exterior angle of a regular polygon is 18°. How many sides does it have?
+
+1. The exterior angles add up to 360°.
 2. 360 ÷ 18 = 20 sides.
 
 Answer: 20
@@ -167,6 +209,14 @@ generated = true
 [[concepts.examples]]
 title = "Sides from the interior angle"
 body = """
+Each interior angle of a regular polygon is 162°. How many sides does it have?
+
+1. Interior + exterior = 180° at each corner. So each exterior angle = 180 - 162 = 18°.
+2. The exterior angles add up to 360°. Number of sides = 360 ÷ 18 = 20.
+
+Answer: 20
+"""
+regular = """
 Each interior angle of a regular polygon is 162°. How many sides does it have?
 
 1. Each exterior angle = 180 - 162 = 18°.
@@ -183,6 +233,15 @@ body = """
 Four angles of a pentagon are 98°, 143°, 104° and 121°. What is the last angle, in degrees?
 
 1. The angles of a pentagon add to (5 - 2) × 180 = 540°.
+2. Add the angles we know: 98 + 143 + 104 + 121 = 466.
+3. The last angle is what is left: 540 - 466 = 74°.
+
+Answer: 74°
+"""
+regular = """
+Four angles of a pentagon are 98°, 143°, 104° and 121°. What is the last angle, in degrees?
+
+1. The angles of a pentagon add to (5 - 2) × 180 = 540°.
 2. 540 - 466 = 74°.
 
 Answer: 74°
@@ -193,6 +252,15 @@ generated = true
 [[concepts.examples]]
 title = "A missing angle"
 body = """
+Four angles of a pentagon are 111°, 109°, 143° and 105°. What is the last angle, in degrees?
+
+1. The angles of a pentagon add to (5 - 2) × 180 = 540°.
+2. Add the angles we know: 111 + 109 + 143 + 105 = 468.
+3. The last angle is what is left: 540 - 468 = 72°.
+
+Answer: 72°
+"""
+regular = """
 Four angles of a pentagon are 111°, 109°, 143° and 105°. What is the last angle, in degrees?
 
 1. The angles of a pentagon add to (5 - 2) × 180 = 540°.
@@ -409,6 +477,14 @@ body = """
 A boy on the ground looks up at the top of a tree. The angle between the horizontal and his line of sight is 70°. What is this angle called?
 
 1. Both angles are measured from the horizontal: elevation when looking up, depression when looking down.
+2. Here the person is looking up, so it is the angle of elevation.
+
+Answer: Angle of elevation
+"""
+regular = """
+A boy on the ground looks up at the top of a tree. The angle between the horizontal and his line of sight is 70°. What is this angle called?
+
+1. Both angles are measured from the horizontal: elevation when looking up, depression when looking down.
 
 Answer: Angle of elevation
 """
@@ -421,6 +497,14 @@ body = """
 A woman on a cliff looks down at a boat. The angle between the horizontal and her line of sight is 50°. What is this angle called?
 
 1. Both angles are measured from the horizontal: elevation when looking up, depression when looking down.
+2. Here the person is looking down, so it is the angle of depression.
+
+Answer: Angle of depression
+"""
+regular = """
+A woman on a cliff looks down at a boat. The angle between the horizontal and her line of sight is 50°. What is this angle called?
+
+1. Both angles are measured from the horizontal: elevation when looking up, depression when looking down.
 
 Answer: Angle of depression
 """
@@ -430,6 +514,15 @@ generated = true
 [[concepts.examples]]
 title = "Elevation equals depression"
 body = """
+The angle of elevation of a kite from Uche is 18°. What is the angle of depression of Uche from the kite, in degrees?
+
+1. Picture a flat (horizontal) line at Uche's eyes and another at the kite. The line of sight joins them.
+2. The two horizontal lines are parallel, so the angles are alternate angles.
+3. Alternate angles are equal, so the angle of depression is 18°.
+
+Answer: 18°
+"""
+regular = """
 The angle of elevation of a kite from Uche is 18°. What is the angle of depression of Uche from the kite, in degrees?
 
 1. The two horizontal lines are parallel, so the angles are alternate angles.
@@ -445,6 +538,14 @@ title = "From the vertical to the horizontal"
 body = """
 From the top of a tower, the line of sight to a car makes 14° with the vertical. What is the angle of depression of the car, in degrees?
 
+1. An angle of depression is measured from the horizontal, not the vertical. The horizontal and the vertical are at 90° to each other.
+2. So the angle from the horizontal is what is left of 90°: 90 - 14 = 76°.
+
+Answer: 76°
+"""
+regular = """
+From the top of a tower, the line of sight to a car makes 14° with the vertical. What is the angle of depression of the car, in degrees?
+
 1. The horizontal and the vertical are at 90°.
 2. Angle of depression = 90 - 14 = 76°.
 
@@ -456,6 +557,14 @@ generated = true
 [[concepts.examples]]
 title = "From the vertical to the horizontal"
 body = """
+From the top of a tower, the line of sight to a car makes 48° with the vertical. What is the angle of depression of the car, in degrees?
+
+1. An angle of depression is measured from the horizontal, not the vertical. The horizontal and the vertical are at 90° to each other.
+2. So the angle from the horizontal is what is left of 90°: 90 - 48 = 42°.
+
+Answer: 42°
+"""
+regular = """
 From the top of a tower, the line of sight to a car makes 48° with the vertical. What is the angle of depression of the car, in degrees?
 
 1. The horizontal and the vertical are at 90°.
@@ -471,6 +580,15 @@ title = "The 45° case"
 body = """
 From a point 31 m from the foot of a pole, the angle of elevation of its top is 45°. How tall is the pole, in metres?
 
+1. The pole, the ground and the line of sight make a right-angled triangle. Its angles are 90°, 45° and 180 - 90 - 45 = 45°.
+2. With a 45° angle, the right-angled triangle has two equal angles, so it is isosceles.
+3. In an isosceles triangle, the sides opposite the equal angles are equal. So the height equals the distance along the ground: 31 m.
+
+Answer: 31 m
+"""
+regular = """
+From a point 31 m from the foot of a pole, the angle of elevation of its top is 45°. How tall is the pole, in metres?
+
 1. With a 45° angle, the right-angled triangle has two equal angles, so it is isosceles.
 2. The height equals the distance along the ground: 31 m.
 
@@ -484,6 +602,15 @@ title = "Allowing for eye height"
 body = """
 A girl whose eyes are 1.8 m above the ground stands 19 m from a building. The angle of elevation of the top of the building from her eyes is 45°. How tall is the building, in metres?
 
+1. The 45° angle is measured from her eyes, not from the ground. So the triangle starts at eye level.
+2. From eye level, the 45° triangle rises 19 m (equal to the distance).
+3. The building also has the part below her eye level. Add her eye height: 19 + 1.8 = 20.8 m.
+
+Answer: 20.8 m
+"""
+regular = """
+A girl whose eyes are 1.8 m above the ground stands 19 m from a building. The angle of elevation of the top of the building from her eyes is 45°. How tall is the building, in metres?
+
 1. From eye level, the 45° triangle rises 19 m (equal to the distance).
 2. Add her eye height: 19 + 1.8 = 20.8 m.
 
@@ -495,6 +622,15 @@ generated = true
 [[concepts.examples]]
 title = "Allowing for eye height"
 body = """
+A girl whose eyes are 1.5 m above the ground stands 13 m from a building. The angle of elevation of the top of the building from her eyes is 45°. How tall is the building, in metres?
+
+1. The 45° angle is measured from her eyes, not from the ground. So the triangle starts at eye level.
+2. From eye level, the 45° triangle rises 13 m (equal to the distance).
+3. The building also has the part below her eye level. Add her eye height: 13 + 1.5 = 14.5 m.
+
+Answer: 14.5 m
+"""
+regular = """
 A girl whose eyes are 1.5 m above the ground stands 13 m from a building. The angle of elevation of the top of the building from her eyes is 45°. How tall is the building, in metres?
 
 1. From eye level, the 45° triangle rises 13 m (equal to the distance).
@@ -716,6 +852,15 @@ body = """
 What is the three-figure bearing of north-west?
 
 1. Bearings are measured clockwise from north, with three figures.
+2. Going clockwise from north: east is 090°, south is 180°, west is 270°. The in-between points (NE, SE, SW, NW) are 45° more than the point before them.
+3. North-west is 315°.
+
+Answer: 315°
+"""
+regular = """
+What is the three-figure bearing of north-west?
+
+1. Bearings are measured clockwise from north, with three figures.
 2. North-west is 315°.
 
 Answer: 315°
@@ -726,6 +871,15 @@ generated = true
 [[concepts.examples]]
 title = "Compass directions as bearings"
 body = """
+What is the three-figure bearing of south-east?
+
+1. Bearings are measured clockwise from north, with three figures.
+2. Going clockwise from north: east is 090°, south is 180°, west is 270°. The in-between points (NE, SE, SW, NW) are 45° more than the point before them.
+3. South-east is 135°.
+
+Answer: 135°
+"""
+regular = """
 What is the three-figure bearing of south-east?
 
 1. Bearings are measured clockwise from north, with three figures.
@@ -741,6 +895,14 @@ title = "Back bearings"
 body = """
 The bearing of Q from P is 022°. What is the bearing of P from Q? Give the three digits only.
 
+1. The bearing of P from Q points the opposite way, so it differs by 180°. Add 180° if the bearing is less than 180°; otherwise take 180° away.
+2. 22 + 180 = 202, so the bearing is 202°.
+
+Answer: 202
+"""
+regular = """
+The bearing of Q from P is 022°. What is the bearing of P from Q? Give the three digits only.
+
 1. The back bearing differs by 180°.
 2. 22 + 180 = 202, so the bearing is 202°.
 
@@ -754,6 +916,14 @@ title = "Back bearings"
 body = """
 The bearing of Q from P is 065°. What is the bearing of P from Q? Give the three digits only.
 
+1. The bearing of P from Q points the opposite way, so it differs by 180°. Add 180° if the bearing is less than 180°; otherwise take 180° away.
+2. 65 + 180 = 245, so the bearing is 245°.
+
+Answer: 245
+"""
+regular = """
+The bearing of Q from P is 065°. What is the bearing of P from Q? Give the three digits only.
+
 1. The back bearing differs by 180°.
 2. 65 + 180 = 245, so the bearing is 245°.
 
@@ -765,6 +935,14 @@ generated = true
 [[concepts.examples]]
 title = "Back bearings"
 body = """
+The bearing of Q from P is 359°. What is the bearing of P from Q? Give the three digits only.
+
+1. The bearing of P from Q points the opposite way, so it differs by 180°. Add 180° if the bearing is less than 180°; otherwise take 180° away.
+2. 359 - 180 = 179, so the bearing is 179°.
+
+Answer: 179
+"""
+regular = """
 The bearing of Q from P is 359°. What is the bearing of P from Q? Give the three digits only.
 
 1. The back bearing differs by 180°.
@@ -781,6 +959,14 @@ body = """
 Which three-figure bearing is the same as N 57° W?
 
 1. Start facing north and turn 57° towards the west.
+2. Measured clockwise from north, that is 360° - 57° = 303° (back from north towards west).
+
+Answer: 303°
+"""
+regular = """
+Which three-figure bearing is the same as N 57° W?
+
+1. Start facing north and turn 57° towards the west.
 2. Measured clockwise from north, that is 303°.
 
 Answer: 303°
@@ -791,6 +977,14 @@ generated = true
 [[concepts.examples]]
 title = "Angle between two bearings"
 body = """
+From a school, the bearing of a market is 085° and the bearing of a church is 200°. What is the angle between the two directions, in degrees?
+
+1. Both bearings are measured from the same north line, so the angle between them is the difference: 200 - 85 = 115°.
+2. The smaller angle between them is 115°.
+
+Answer: 115°
+"""
+regular = """
 From a school, the bearing of a market is 085° and the bearing of a church is 200°. What is the angle between the two directions, in degrees?
 
 1. 200 - 85 = 115°.
@@ -804,6 +998,14 @@ generated = true
 [[concepts.examples]]
 title = "Angle between two bearings"
 body = """
+From a school, the bearing of a market is 055° and the bearing of a church is 090°. What is the angle between the two directions, in degrees?
+
+1. Both bearings are measured from the same north line, so the angle between them is the difference: 90 - 55 = 35°.
+2. The smaller angle between them is 35°.
+
+Answer: 35°
+"""
+regular = """
 From a school, the bearing of a market is 055° and the bearing of a church is 090°. What is the angle between the two directions, in degrees?
 
 1. 90 - 55 = 35°.
@@ -1040,6 +1242,15 @@ title = "Finding the hypotenuse"
 body = """
 The two shorter sides of a right-angled triangle are 9 cm and 12 cm. How long is the hypotenuse, in cm?
 
+1. The hypotenuse is the longest side, opposite the right angle. Pythagoras: c² = a² + b².
+2. c² = 9² + 12² = 81 + 144 = 225.
+3. Take the square root: c = √225 = 15 cm, because 15 × 15 = 225.
+
+Answer: 15 cm
+"""
+regular = """
+The two shorter sides of a right-angled triangle are 9 cm and 12 cm. How long is the hypotenuse, in cm?
+
 1. c² = 9² + 12² = 81 + 144 = 225.
 2. c = √225 = 15 cm.
 
@@ -1053,6 +1264,15 @@ title = "Finding the hypotenuse"
 body = """
 The two shorter sides of a right-angled triangle are 5 cm and 12 cm. How long is the hypotenuse, in cm?
 
+1. The hypotenuse is the longest side, opposite the right angle. Pythagoras: c² = a² + b².
+2. c² = 5² + 12² = 25 + 144 = 169.
+3. Take the square root: c = √169 = 13 cm, because 13 × 13 = 169.
+
+Answer: 13 cm
+"""
+regular = """
+The two shorter sides of a right-angled triangle are 5 cm and 12 cm. How long is the hypotenuse, in cm?
+
 1. c² = 5² + 12² = 25 + 144 = 169.
 2. c = √169 = 13 cm.
 
@@ -1064,6 +1284,15 @@ generated = true
 [[concepts.examples]]
 title = "Finding a shorter side"
 body = """
+A right-angled triangle has hypotenuse 34 m and one side 16 m. How long is the other side, in m?
+
+1. We know the hypotenuse and want a shorter side, so subtract: b² = c² - a².
+2. b² = 34² - 16² = 1,156 - 256 = 900.
+3. Take the square root: b = √900 = 30 m, because 30 × 30 = 900.
+
+Answer: 30 m
+"""
+regular = """
 A right-angled triangle has hypotenuse 34 m and one side 16 m. How long is the other side, in m?
 
 1. b² = 34² - 16² = 1,156 - 256 = 900.
@@ -1103,6 +1332,14 @@ generated = true
 [[concepts.examples]]
 title = "Diagonal of a rectangle"
 body = """
+A rectangular field is 72 m long and 21 m wide. How long is the path straight across it from corner to corner, in metres?
+
+1. The corners of a rectangle are right angles. The diagonal cuts the field into two right-angled triangles, and the diagonal is the hypotenuse.
+2. Diagonal² = 72² + 21² = 5,184 + 441 = 5,625. Diagonal = √5,625 = 75 m.
+
+Answer: 75 m
+"""
+regular = """
 A rectangular field is 72 m long and 21 m wide. How long is the path straight across it from corner to corner, in metres?
 
 1. The diagonal is the hypotenuse of a right-angled triangle.

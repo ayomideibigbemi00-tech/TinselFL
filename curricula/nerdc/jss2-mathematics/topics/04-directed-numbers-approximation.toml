@@ -104,6 +104,14 @@ title = "Dividing directed numbers"
 body = """
 What is (-54) ÷ 6?
 
+1. Division follows the same sign rules as multiplication: same signs give a positive answer, different signs give a negative answer.
+2. Ignore the signs and divide: 54 ÷ 6 = 9. The signs are different, so the answer is negative: -9.
+
+Answer: -9
+"""
+regular = """
+What is (-54) ÷ 6?
+
 1. Division follows the same sign rules as multiplication.
 2. 54 ÷ 6 = 9, so the answer is -9.
 
@@ -115,6 +123,14 @@ generated = true
 [[concepts.examples]]
 title = "Dividing directed numbers"
 body = """
+What is (-35) ÷ (-7)?
+
+1. Division follows the same sign rules as multiplication: same signs give a positive answer, different signs give a negative answer.
+2. Ignore the signs and divide: 35 ÷ 7 = 5. The signs are the same, so the answer is positive: 5.
+
+Answer: 5
+"""
+regular = """
 What is (-35) ÷ (-7)?
 
 1. Division follows the same sign rules as multiplication.
@@ -130,6 +146,15 @@ title = "Multiplying directed numbers"
 body = """
 What is 5 × (-2)?
 
+1. First ignore the signs and multiply the sizes: 5 × 2 = 10.
+2. Same signs give a positive answer; different signs give a negative answer.
+3. Here the signs are different, so the answer is negative: -10.
+
+Answer: -10
+"""
+regular = """
+What is 5 × (-2)?
+
 1. Same signs give a positive answer; different signs give a negative answer.
 2. 5 × 2 = 10, so the answer is -10.
 
@@ -141,6 +166,15 @@ generated = true
 [[concepts.examples]]
 title = "Several directed numbers"
 body = """
+What is 6 × (-4) × 2?
+
+1. With more than two numbers, count the minus signs. An even number of them gives a positive answer; an odd number gives a negative answer.
+2. There is 1 negative sign: an odd number, so negative.
+3. 6 × 4 × 2 = 48, so the answer is -48.
+
+Answer: -48
+"""
+regular = """
 What is 6 × (-4) × 2?
 
 1. There is 1 negative sign: an odd number, so negative.
@@ -156,6 +190,15 @@ title = "Several directed numbers"
 body = """
 What is 6 × (-2) × 6?
 
+1. With more than two numbers, count the minus signs. An even number of them gives a positive answer; an odd number gives a negative answer.
+2. There is 1 negative sign: an odd number, so negative.
+3. 6 × 2 × 6 = 72, so the answer is -72.
+
+Answer: -72
+"""
+regular = """
+What is 6 × (-2) × 6?
+
 1. There is 1 negative sign: an odd number, so negative.
 2. 6 × 2 × 6 = 72, so the answer is -72.
 
@@ -167,6 +210,15 @@ generated = true
 [[concepts.examples]]
 title = "Order of operations with negatives"
 body = """
+What is (-6)² - 6 × (-2)?
+
+1. Powers first: (-6)² = (-6) × (-6) = 36. Two negatives make a positive.
+2. Then multiply: 6 × (-2) = -12. Different signs make a negative.
+3. Last, subtract: 36 - (-12). Taking away a negative is the same as adding, so 36 + 12 = 48.
+
+Answer: 48
+"""
+regular = """
 What is (-6)² - 6 × (-2)?
 
 1. Powers first: (-6)² = 36.
@@ -183,6 +235,16 @@ title = "Order of operations with negatives"
 body = """
 What is (-3 × 5) ÷ (-3) + 5 × (-3)?
 
+1. Follow the order: brackets first, then divide and multiply, then add.
+2. Brackets: -3 × 5 = -15.
+3. Divide: -15 ÷ (-3) = 5. Multiply: 5 × (-3) = -15.
+4. Add: 5 + (-15) = -10.
+
+Answer: -10
+"""
+regular = """
+What is (-3 × 5) ÷ (-3) + 5 × (-3)?
+
 1. Brackets: -3 × 5 = -15.
 2. Divide: -15 ÷ (-3) = 5. Multiply: 5 × (-3) = -15.
 3. Add: 5 + (-15) = -10.
@@ -195,6 +257,16 @@ generated = true
 [[concepts.examples]]
 title = "Order of operations with negatives"
 body = """
+What is (-9 × 6) ÷ (-3) + 3 × (-3)?
+
+1. Follow the order: brackets first, then divide and multiply, then add.
+2. Brackets: -9 × 6 = -54.
+3. Divide: -54 ÷ (-3) = 18. Multiply: 3 × (-3) = -9.
+4. Add: 18 + (-9) = 9.
+
+Answer: 9
+"""
+regular = """
 What is (-9 × 6) ÷ (-3) + 3 × (-3)?
 
 1. Brackets: -9 × 6 = -54.
@@ -406,6 +478,14 @@ title = "Rounding a product"
 body = """
 Work out 79.1 × 8.5 and give the answer correct to 1 decimal place.
 
+1. Work out the full answer first, without rounding: 79.1 × 8.5 = 672.35.
+2. To round to 1 decimal place, look at the second decimal place. If it is 5 or more, round up; if it is 4 or less, keep the first decimal place as it is. So 672.35 becomes 672.4.
+
+Answer: 672.4
+"""
+regular = """
+Work out 79.1 × 8.5 and give the answer correct to 1 decimal place.
+
 1. 79.1 × 8.5 = 672.35.
 2. Look at the second decimal place to round: 672.4.
 
@@ -419,6 +499,14 @@ title = "Rounding a product"
 body = """
 Work out 47.3 × 9.6 and give the answer correct to 1 decimal place.
 
+1. Work out the full answer first, without rounding: 47.3 × 9.6 = 454.08.
+2. To round to 1 decimal place, look at the second decimal place. If it is 5 or more, round up; if it is 4 or less, keep the first decimal place as it is. So 454.08 becomes 454.1.
+
+Answer: 454.1
+"""
+regular = """
+Work out 47.3 × 9.6 and give the answer correct to 1 decimal place.
+
 1. 47.3 × 9.6 = 454.08.
 2. Look at the second decimal place to round: 454.1.
 
@@ -430,6 +518,14 @@ generated = true
 [[concepts.examples]]
 title = "Rounding a product"
 body = """
+Work out 81.1 × 6.1 and give the answer correct to 1 decimal place.
+
+1. Work out the full answer first, without rounding: 81.1 × 6.1 = 494.71.
+2. To round to 1 decimal place, look at the second decimal place. If it is 5 or more, round up; if it is 4 or less, keep the first decimal place as it is. So 494.71 becomes 494.7.
+
+Answer: 494.7
+"""
+regular = """
 Work out 81.1 × 6.1 and give the answer correct to 1 decimal place.
 
 1. 81.1 × 6.1 = 494.71.
@@ -446,6 +542,15 @@ body = """
 Work out 827 ÷ 9 and give the answer correct to 3 significant figures.
 
 1. 827 ÷ 9 = 91.88889... (keep going past the third figure).
+2. Significant figures are counted from the first digit that is not zero.
+3. Keep 3 significant figures. Look at the fourth: if it is 5 or more, round the third figure up. So the answer is 91.9.
+
+Answer: 91.9
+"""
+regular = """
+Work out 827 ÷ 9 and give the answer correct to 3 significant figures.
+
+1. 827 ÷ 9 = 91.88889... (keep going past the third figure).
 2. Keep 3 significant figures and round using the fourth: 91.9.
 
 Answer: 91.9
@@ -456,6 +561,14 @@ generated = true
 [[concepts.examples]]
 title = "Rounding up in real life"
 body = """
+A 187-litre tank is filled from 3-litre containers. How many containers of water are needed to fill it completely? (The last one need not be full.)
+
+1. Divide the tank size by the container size: 187 ÷ 3 = 62.33.
+2. 62 containers hold only 186 litres, which is not enough. We need one more, so round up to 63.
+
+Answer: 63
+"""
+regular = """
 A 187-litre tank is filled from 3-litre containers. How many containers of water are needed to fill it completely? (The last one need not be full.)
 
 1. 187 ÷ 3 = 62.33.
@@ -471,6 +584,14 @@ title = "Rounding up in real life"
 body = """
 A 107-litre tank is filled from 3-litre containers. How many containers of water are needed to fill it completely? (The last one need not be full.)
 
+1. Divide the tank size by the container size: 107 ÷ 3 = 35.67.
+2. 35 containers hold only 105 litres, which is not enough. We need one more, so round up to 36.
+
+Answer: 36
+"""
+regular = """
+A 107-litre tank is filled from 3-litre containers. How many containers of water are needed to fill it completely? (The last one need not be full.)
+
 1. 107 ÷ 3 = 35.67.
 2. 35 containers are not enough, so round up to 36.
 
@@ -484,6 +605,14 @@ title = "Rounding down in real life"
 body = """
 Pens cost ₦290 each. How many pens can you buy with ₦4,900?
 
+1. Divide the money by the price of one pen: 4,900 ÷ 290 = 16.90.
+2. You cannot buy part of a pen, and 17 pens would cost ₦4,930, which is too much. So round down to 16.
+
+Answer: 16
+"""
+regular = """
+Pens cost ₦290 each. How many pens can you buy with ₦4,900?
+
 1. 4,900 ÷ 290 = 16.90.
 2. You cannot buy part of a pen, so round down to 16.
 
@@ -495,6 +624,14 @@ generated = true
 [[concepts.examples]]
 title = "Rounding down in real life"
 body = """
+Pens cost ₦550 each. How many pens can you buy with ₦3,400?
+
+1. Divide the money by the price of one pen: 3,400 ÷ 550 = 6.18.
+2. You cannot buy part of a pen, and 7 pens would cost ₦3,850, which is too much. So round down to 6.
+
+Answer: 6
+"""
+regular = """
 Pens cost ₦550 each. How many pens can you buy with ₦3,400?
 
 1. 3,400 ÷ 550 = 6.18.
