@@ -224,6 +224,15 @@ class PrerequisiteWarning(APIModel):
     mastery: float | None
 
 
+class EvaluationProgress(APIModel):
+    """How far the learner is through a concept's evaluation (its first
+    ``total`` answers), on the evaluation-first path."""
+
+    total: int
+    answered: int
+    correct: int
+
+
 class NextActivityResponse(APIModel):
     """The learner's next lesson, worked example or question on a concept."""
 
@@ -242,6 +251,7 @@ class NextActivityResponse(APIModel):
     content: LearningContentResponse | None
     question: PublicQuestion | None
     prerequisite_warning: list[PrerequisiteWarning]
+    evaluation: EvaluationProgress | None = None
 
 
 # Accounts and institutions

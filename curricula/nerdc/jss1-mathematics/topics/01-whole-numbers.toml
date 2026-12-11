@@ -152,7 +152,7 @@ generated = true
 [[concepts.examples]]
 title = "The value of a digit"
 body = """
-In 2,128,309, what is the value of the 8 that is digit number 4 from the left?
+In 2,128,309, what is the value of the digit 8?
 
 1. Each place is worth ten times the place on its right. Name the places from the right: ones, tens, hundreds, thousands, and so on.
 2. Counting from the right, that 8 is in the thousands place.
@@ -161,7 +161,7 @@ In 2,128,309, what is the value of the 8 that is digit number 4 from the left?
 Answer: 8,000 (eight thousand).
 """
 regular = """
-In 2,128,309, what is the value of the 8 that is digit number 4 from the left?
+In 2,128,309, what is the value of the digit 8?
 
 1. Counting from the right, that 8 is in the thousands place.
 2. So it stands for 8 thousands. Its value is 8 × 1,000 = 8,000.
@@ -202,21 +202,21 @@ generated = true
 [[concepts.examples]]
 title = "The value of a digit"
 body = """
-In 826,572,966, what is the value of the 6 that is digit number 8 from the left?
+In 826,572,966, what is the value of the digit 9?
 
 1. Each place is worth ten times the place on its right. Name the places from the right: ones, tens, hundreds, thousands, and so on.
-2. Counting from the right, that 6 is in the tens place.
-3. So it stands for 6 tens. Its value is 6 × 10 = 60.
+2. Counting from the right, that 9 is in the hundreds place.
+3. So it stands for 9 hundreds. Its value is 9 × 100 = 900.
 
-Answer: 60 (sixty).
+Answer: 900 (nine hundred).
 """
 regular = """
-In 826,572,966, what is the value of the 6 that is digit number 8 from the left?
+In 826,572,966, what is the value of the digit 9?
 
-1. Counting from the right, that 6 is in the tens place.
-2. So it stands for 6 tens. Its value is 6 × 10 = 60.
+1. Counting from the right, that 9 is in the hundreds place.
+2. So it stands for 9 hundreds. Its value is 9 × 100 = 900.
 
-Answer: 60 (sixty).
+Answer: 900 (nine hundred).
 """
 difficulty = 0.48
 generated = true
@@ -254,7 +254,7 @@ generated = true
 [[concepts.examples]]
 title = "The value of a digit"
 body = """
-In 5,386,144,742, what is the value of the 6 that is digit number 4 from the left?
+In 5,386,144,742, what is the value of the digit 6?
 
 1. Each place is worth ten times the place on its right. Name the places from the right: ones, tens, hundreds, thousands, and so on.
 2. Counting from the right, that 6 is in the millions place.
@@ -263,7 +263,7 @@ In 5,386,144,742, what is the value of the 6 that is digit number 4 from the lef
 Answer: 6,000,000 (six million).
 """
 regular = """
-In 5,386,144,742, what is the value of the 6 that is digit number 4 from the left?
+In 5,386,144,742, what is the value of the digit 6?
 
 1. Counting from the right, that 6 is in the millions place.
 2. So it stands for 6 millions. Its value is 6 × 1,000,000 = 6,000,000.
@@ -306,7 +306,7 @@ generated = true
 [[concepts.examples]]
 title = "The value of a digit"
 body = """
-In 656,442,568,141, what is the value of the 8 that is digit number 9 from the left?
+In 656,442,568,141, what is the value of the digit 8?
 
 1. Each place is worth ten times the place on its right. Name the places from the right: ones, tens, hundreds, thousands, and so on.
 2. Counting from the right, that 8 is in the thousands place.
@@ -315,7 +315,7 @@ In 656,442,568,141, what is the value of the 8 that is digit number 9 from the l
 Answer: 8,000 (eight thousand).
 """
 regular = """
-In 656,442,568,141, what is the value of the 8 that is digit number 9 from the left?
+In 656,442,568,141, what is the value of the digit 8?
 
 1. Counting from the right, that 8 is in the thousands place.
 2. So it stands for 8 thousands. Its value is 8 × 1,000 = 8,000.
@@ -359,10 +359,10 @@ answer = "False"
 difficulty = 0.3
 
 [[concepts.questions]]
-prompt = "In 823,949,749, which place is digit number 6 (counting from the left) in?"
+prompt = "In 823,949,749, which place is the digit 7 in?"
 type = "multiple_choice"
-options = ["thousands", "ten thousands", "hundreds", "millions"]
-answer = "thousands"
+options = ["hundreds", "thousands", "tens", "hundred thousands"]
+answer = "hundreds"
 difficulty = 0.35
 generated = true
 
@@ -374,18 +374,18 @@ answer = "2,006,050"
 difficulty = 0.4
 
 [[concepts.questions]]
-prompt = "In 7,376,555,811, which place is digit number 9 (counting from the left) in?"
+prompt = "In 7,376,555,811, which place is the digit 8 in?"
 type = "multiple_choice"
-options = ["ones", "hundreds", "tens", "ten thousands"]
-answer = "tens"
+options = ["tens", "thousands", "hundreds", "hundred thousands"]
+answer = "hundreds"
 difficulty = 0.42
 generated = true
 
 [[concepts.questions]]
-prompt = "In 37,765,316,577, which place is digit number 9 (counting from the left) in?"
+prompt = "In 37,765,316,577, which place is the digit 1 in?"
 type = "multiple_choice"
-options = ["hundreds", "tens", "hundred thousands", "thousands"]
-answer = "hundreds"
+options = ["ten thousands", "thousands", "ten millions", "hundred thousands"]
+answer = "ten thousands"
 difficulty = 0.49
 generated = true
 
@@ -421,22 +421,22 @@ difficulty = 0.7
 generated = true
 
 [[concepts.questions]]
-prompt = "What is the value of the digit in position 3 from the left of 6,251,677,166? Write it in figures, with commas."
+prompt = "In 6,251,677,166, what is the value of the digit 5? Write it in figures, with commas."
 type = "short_answer"
 answer = "50,000,000"
 difficulty = 0.76
 generated = true
 
 [[concepts.questions]]
-prompt = "What is the value of the digit in position 4 from the left of 69,022,737,680? Write it in figures, with commas."
+prompt = "In 69,022,737,680, what is the value of the digit 9? Write it in figures, with commas."
 type = "short_answer"
-answer = "20,000,000"
+answer = "9,000,000,000"
 difficulty = 0.83
 generated = true
 
 [[concepts.questions]]
-prompt = "What is the value of the digit in position 4 from the left of 652,705,277,058? Write it in figures, with commas."
+prompt = "In 652,705,277,058, what is the value of the digit 6? Write it in figures, with commas."
 type = "short_answer"
-answer = "700,000,000"
+answer = "600,000,000,000"
 difficulty = 0.9
 generated = true

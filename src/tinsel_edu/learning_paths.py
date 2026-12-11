@@ -11,18 +11,19 @@ LESSONS_FIRST = "lessons_first"
 EVALUATION_FIRST = "evaluation_first"
 
 # Stage names.
-DIAGNOSTIC = "diagnostic"
+EVALUATION = "evaluation"
 LESSON_STAGE = "lesson"
 EXAMPLES_STAGE = "worked_examples"
 QUESTIONS_STAGE = "questions"
 
 LEARNING_PATHS: dict[str, tuple[str, ...]] = {
     LESSONS_FIRST: (LESSON_STAGE, EXAMPLES_STAGE, QUESTIONS_STAGE),
-    EVALUATION_FIRST: (DIAGNOSTIC, LESSON_STAGE, EXAMPLES_STAGE, QUESTIONS_STAGE),
+    EVALUATION_FIRST: (EVALUATION, LESSON_STAGE, EXAMPLES_STAGE, QUESTIONS_STAGE),
 }
 
-# Questions answered on a concept before its lesson, on the evaluation-first path.
-DIAGNOSTIC_QUESTION_COUNT = 2
+# Questions in the evaluation that opens the evaluation-first path: a learner's
+# first answers on a concept, whenever they were given.
+EVALUATION_QUESTION_COUNT = 5
 
 # Activity types returned by ``next_step``.
 ACTIVITY_LESSON = "lesson"
@@ -39,8 +40,9 @@ class ConceptState:
     lessons_remaining: int
     examples_remaining: int
     examples_total: int
-    diagnostic_answered: int
     question_available: bool
+    evaluation_answered: int = 0
+    evaluation_missed: bool = False
 
 
 def next_step(path: str, state: ConceptState) -> str:
@@ -50,22 +52,33 @@ def next_step(path: str, state: ConceptState) -> str:
     it has nothing to offer. When every stage is done and no question is open,
     the learner reviews the concept's worked examples, which reopens its
     questions.
+
+    On the evaluation-first path the learner first answers
+    ``EVALUATION_QUESTION_COUNT`` questions (fewer if the concept runs out).
+    The lesson and worked examples follow only if they missed one; a learner
+    who got every evaluation question right goes on practising questions.
     """
 
     if path not in LEARNING_PATHS:
         raise ValueError(f"Unknown learning path: {path}")
 
+    evaluating = path == EVALUATION_FIRST
+    in_evaluation = (
+        evaluating
+        and state.evaluation_answered < EVALUATION_QUESTION_COUNT
+        and state.question_available
+    )
+    # After an evaluation with no mistakes there is nothing to learn first.
+    teach = not (
+        evaluating and state.evaluation_answered > 0 and not state.evaluation_missed
+    )
     stage_activity = {
-        DIAGNOSTIC: (
-            ACTIVITY_QUESTION
-            if state.lessons_remaining > 0
-            and state.diagnostic_answered < DIAGNOSTIC_QUESTION_COUNT
-            and state.question_available
-            else None
+        EVALUATION: ACTIVITY_QUESTION if in_evaluation else None,
+        LESSON_STAGE: (
+            ACTIVITY_LESSON if teach and state.lessons_remaining > 0 else None
         ),
-        LESSON_STAGE: ACTIVITY_LESSON if state.lessons_remaining > 0 else None,
         EXAMPLES_STAGE: (
-            ACTIVITY_WORKED_EXAMPLE if state.examples_remaining > 0 else None
+            ACTIVITY_WORKED_EXAMPLE if teach and state.examples_remaining > 0 else None
         ),
         QUESTIONS_STAGE: ACTIVITY_QUESTION if state.question_available else None,
     }

@@ -597,6 +597,7 @@ def create_app() -> FastAPI:
                 else None
             ),
             prerequisite_warning=result["prerequisite_warning"],
+            evaluation=result["evaluation"],
         )
 
     @application.post(

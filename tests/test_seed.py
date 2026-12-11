@@ -342,3 +342,74 @@ def test_refresh_content_updates_the_regular_text(database):
     assert summary.updated == 1
     stored = LearningContentRepository(database).get(first.content_id)
     assert stored.regular_body == "Fewer words."
+
+
+def _with_questions(curriculum, questions):
+    return dataclasses.replace(curriculum, questions=tuple(questions))
+
+
+def test_refresh_content_updates_questions_and_keeps_answers(database):
+    from tinsel_edu.questions import Question
+    from tinsel_edu.repositories import QuestionRepository
+    from tinsel_edu.seed import refresh_content
+
+    curriculum = build_demo_curriculum()
+    seed_institution(database, curriculum)
+    first = curriculum.questions[0]
+
+    with database.connect() as connection:
+        connection.execute(
+            "INSERT INTO responses VALUES (?, ?, ?, ?, ?, ?)",
+            ("answer_1", "learner_1", first.question_id, "x", 0, 1),
+        )
+
+    reworded = dataclasses.replace(first, prompt="A clearer question?")
+    extra = Question(
+        question_id=f"{first.concept_id}_extra",
+        concept_id=first.concept_id,
+        prompt="One more?",
+        difficulty=0.5,
+        question_type="short_answer",
+        correct_answer="1",
+    )
+    summary = refresh_content(
+        database,
+        _with_questions(curriculum, (reworded, *curriculum.questions[1:], extra)),
+    )
+
+    assert (summary.questions_updated, summary.questions_added) == (1, 1)
+    repository = QuestionRepository(database)
+    assert repository.get(first.question_id).prompt == "A clearer question?"
+    assert repository.get(extra.question_id).prompt == "One more?"
+
+    with database.connect() as connection:
+        rows = connection.execute("SELECT * FROM responses").fetchall()
+
+    assert len(rows) == 1
+
+
+def test_refresh_content_refuses_to_move_a_question(database):
+    from tinsel_edu.repositories import QuestionRepository
+    from tinsel_edu.seed import refresh_content
+
+    curriculum = build_demo_curriculum()
+    seed_institution(database, curriculum)
+    first, second = curriculum.questions[0], curriculum.questions[-1]
+    assert first.concept_id != second.concept_id
+    moved = dataclasses.replace(first, concept_id=second.concept_id, prompt="Moved")
+    changed = dataclasses.replace(curriculum.content[0], body="Changed")
+
+    with pytest.raises(ValueError, match="cannot move questions"):
+        refresh_content(
+            database,
+            dataclasses.replace(
+                curriculum,
+                content=(changed, *curriculum.content[1:]),
+                questions=(moved, *curriculum.questions[1:]),
+            ),
+        )
+
+    # Nothing changed, the lesson text included.
+    assert QuestionRepository(database).get(first.question_id).prompt == first.prompt
+    stored = LearningContentRepository(database).get(changed.content_id)
+    assert stored.body == curriculum.content[0].body

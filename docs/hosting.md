@@ -93,15 +93,18 @@ The step-by-step guide for E is in the project thread. In short:
 ### Updating the API
 
 In a PythonAnywhere Bash console, run `cd ~/TinselFL && git pull`, then press
-Reload on the Web tab. When lesson or worked-example text has changed, also run
-this before Reload. It updates the text in place and keeps every learner's
-progress:
+Reload on the Web tab. When lessons, worked examples or questions have changed,
+also run this before Reload, once per institution that holds the curriculum
+(the demo school too). It updates them in place and keeps every learner's
+progress; answers already given keep their marks:
 
 ```
 workon <virtualenv> && python -m tinsel_edu.seed --institution tinsel_independent --curriculum curricula/nerdc/sss3-mathematics --refresh-content
+python -m tinsel_edu.seed --institution demo_school --curriculum curricula/nerdc/sss3-mathematics --refresh-content
 ```
 
-A new concept or question still needs a full seed into an empty database.
+A refresh also adds new questions to existing concepts. A new concept still
+needs a full seed into an empty database.
 
 ### The demo school and staff roles
 

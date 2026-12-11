@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useParams } from "react-router";
 
 import type {
@@ -34,17 +34,32 @@ const PATHS: {
     id: "evaluation_first",
     title: "Evaluation first",
     description:
-      "Test yourself first, then learn what you missed.",
-    steps: ["Questions", "Lesson", "Worked examples", "Questions"],
-    start: "Start with questions",
+      "Answer a few questions first. If you miss any, learn the lesson and examples next.",
+    steps: ["Evaluation", "Lesson and examples if needed", "Questions"],
+    start: "Start the evaluation",
   },
 ];
+
+const PATH_KEY = "tinsel.path";
+
+function savedPath(): LearningPath {
+  return localStorage.getItem(PATH_KEY) === "evaluation_first"
+    ? "evaluation_first"
+    : "lessons_first";
+}
+
+// The concept being studied, per institution, kept for this browser tab so a
+// reload (phones often reload a tab after switching apps) resumes the session
+// instead of returning to the path choice.
+function studyKey(institutionId: string, conceptId: string): string {
+  return `tinsel.studying.${institutionId}.${conceptId}`;
+}
 
 export function ConceptPage() {
   const { conceptId = "" } = useParams();
   const { api, learnerId, institutionId } = useLearner();
   const [concepts, setConcepts] = useState<ConceptMastery[] | null>(null);
-  const [path, setPath] = useState<LearningPath>("lessons_first");
+  const [path, setPath] = useState<LearningPath>(savedPath);
   const [started, setStarted] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -55,10 +70,35 @@ export function ConceptPage() {
       .catch((exc: Error) => setError(exc.message));
   }, [api, learnerId]);
 
+  // Only a different concept or institution ends a study session. A new API
+  // client (for example after a sign-in token refresh) must not send the
+  // learner back to the path choice.
   useEffect(() => {
-    setStarted(false);
+    const resumed = sessionStorage.getItem(studyKey(institutionId, conceptId));
+
+    if (resumed === "lessons_first" || resumed === "evaluation_first") {
+      setPath(resumed);
+      setStarted(true);
+    } else {
+      setPath(savedPath());
+      setStarted(false);
+    }
+  }, [institutionId, conceptId]);
+
+  useEffect(() => {
     loadMap();
   }, [loadMap, institutionId, conceptId]);
+
+  function start() {
+    localStorage.setItem(PATH_KEY, path);
+    sessionStorage.setItem(studyKey(institutionId, conceptId), path);
+    setStarted(true);
+  }
+
+  function changePath() {
+    sessionStorage.removeItem(studyKey(institutionId, conceptId));
+    setStarted(false);
+  }
 
   if (error) {
     return (
@@ -115,7 +155,20 @@ export function ConceptPage() {
       )}
 
       {started ? (
-        <StudySession conceptId={concept.concept_id} path={path} onAnswered={loadMap} />
+        <>
+          <StudySession
+            key={`${institutionId}:${concept.concept_id}:${path}`}
+            conceptId={concept.concept_id}
+            path={path}
+            onAnswered={loadMap}
+          />
+          <p className="muted change-path">
+            Studying with {PATHS.find((item) => item.id === path)?.title.toLowerCase()}.{" "}
+            <button className="link-button" onClick={changePath}>
+              Change
+            </button>
+          </p>
+        </>
       ) : (
         <section aria-labelledby="path-heading">
           <h2 id="path-heading">How do you want to start?</h2>
@@ -138,7 +191,7 @@ export function ConceptPage() {
               </label>
             ))}
           </div>
-          <button className="button" onClick={() => setStarted(true)}>
+          <button className="button" onClick={start}>
             {PATHS.find((item) => item.id === path)?.start}
           </button>
         </section>
@@ -166,6 +219,9 @@ function StudySession({
 }) {
   const { api, learnerId } = useLearner();
   const [activity, setActivity] = useState<NextActivity | null>(null);
+  // The activity before this one, to say when an evaluation has just ended.
+  const [before, setBefore] = useState<NextActivity | null>(null);
+  const shown = useRef<NextActivity | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [level, setLevel] = useExplanationLevel();
@@ -174,7 +230,10 @@ function StudySession({
     setBusy(true);
 
     try {
-      setActivity(await api.nextActivity(learnerId, conceptId, path));
+      const next = await api.nextActivity(learnerId, conceptId, path);
+      setBefore(shown.current);
+      shown.current = next;
+      setActivity(next);
       setError(null);
     } catch (exc) {
       setError(exc instanceof Error ? exc.message : "Something went wrong");
@@ -234,10 +293,30 @@ function StudySession({
     );
   }
 
+  const evaluating = inEvaluation(activity);
+  const evaluation = activity.evaluation;
+  const evaluationEnded =
+    !evaluating && before !== null && inEvaluation(before) && !!evaluation;
+
   return (
     <article className="card study-card" aria-live="polite">
+      {evaluationEnded && evaluation && (
+        <div className="notice evaluation-result" role="status">
+          <strong>
+            Evaluation done: you got {evaluation.correct} of {evaluation.answered}{" "}
+            right.
+          </strong>{" "}
+          {evaluation.correct === evaluation.answered
+            ? "Keep practising with more questions."
+            : activity.content
+              ? "Next, the lesson and worked examples cover what you missed."
+              : "Keep practising with more questions."}
+        </div>
+      )}
       <span className="eyebrow">
-        {ACTIVITY_LABEL[activity.activity_type]}
+        {evaluating && evaluation
+          ? `Evaluation · question ${evaluation.answered + 1} of ${evaluation.total}`
+          : ACTIVITY_LABEL[activity.activity_type]}
         {activity.source === "prerequisite_review" &&
           ` · building block: ${activity.concept_name}`}
       </span>
@@ -269,9 +348,7 @@ function StudySession({
               disabled={busy}
               onClick={() => void finishContent(activity.content!.content_id)}
             >
-              {activity.content.kind === "lesson"
-                ? "Done, see an example"
-                : "Done, next"}
+              Done, next
             </button>
           </div>
         </>
@@ -281,11 +358,24 @@ function StudySession({
         <QuestionCard
           key={activity.question.question_id}
           question={activity.question}
+          evaluating={evaluating}
           onAnswered={onAnswered}
           onNext={() => void load()}
         />
       )}
     </article>
+  );
+}
+
+/** True while the activity is one of the evaluation's questions. */
+function inEvaluation(activity: NextActivity): boolean {
+  const evaluation = activity.evaluation;
+
+  return (
+    activity.path === "evaluation_first" &&
+    activity.activity_type === "question" &&
+    !!evaluation &&
+    evaluation.answered < evaluation.total
   );
 }
 
@@ -299,10 +389,12 @@ function answerChoices(question: PublicQuestion): string[] | null {
 
 function QuestionCard({
   question,
+  evaluating,
   onAnswered,
   onNext,
 }: {
   question: PublicQuestion;
+  evaluating: boolean;
   onAnswered: () => void;
   onNext: () => void;
 }) {
@@ -383,6 +475,11 @@ function QuestionCard({
           >
             {result.is_correct ? (
               <strong>Correct.</strong>
+            ) : evaluating ? (
+              <>
+                <strong>Not quite.</strong> Carry on with the evaluation. After
+                it, you'll learn what you missed.
+              </>
             ) : (
               <>
                 <strong>Not quite.</strong> Look back at the worked examples. You

@@ -221,10 +221,16 @@ added without changing the selection code:
 | Path | Stages |
 | --- | --- |
 | `lessons_first` (default) | lesson, worked examples, questions |
-| `evaluation_first` | 2 diagnostic questions, lesson, worked examples, questions |
+| `evaluation_first` | evaluation (5 questions), lesson and worked examples if any evaluation answer was wrong, questions |
 
 A stage is skipped when it is done or has nothing to offer. When every stage is
 done and no question is open, the learner reviews the concept's worked examples.
+
+The evaluation is the learner's first 5 answers on the concept (fewer if it has
+fewer questions), whenever and on whichever path they were given, so reading the
+lesson first does not skip it. A learner who answers every evaluation question
+correctly goes straight on to practice questions. The next-activity response
+reports `evaluation` progress (`total`, `answered`, `correct`) on this path.
 
 **Learner choice.** A learner may pick any concept. If a direct prerequisite is
 unattempted or below 0.70 mastery, the activity is still served, with a

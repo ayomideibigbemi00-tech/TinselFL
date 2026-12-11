@@ -248,9 +248,10 @@ def test_lesson_is_followed_by_examples_of_the_same_concept(learning, clock):
 
 
 def test_evaluation_first_sequence(learning, assessment, clock):
+    # The demo concept has 4 questions, so its evaluation is all 4 of them.
     seen = []
 
-    for _ in range(6):
+    for _ in range(8):
         result = learning.next_activity("ana", EVALUATION_FIRST)
         seen.append(result["activity_type"])
         do_activity(learning, assessment, clock, result)
@@ -258,11 +259,74 @@ def test_evaluation_first_sequence(learning, assessment, clock):
     assert seen == [
         "question",
         "question",
+        "question",
+        "question",
         "lesson",
         "worked_example",
         "worked_example",
         "question",
     ]
+
+
+def test_evaluation_progress_is_reported(learning, assessment, clock):
+    result = learning.next_activity("ana", EVALUATION_FIRST)
+
+    assert result["evaluation"] == {"total": 4, "answered": 0, "correct": 0}
+
+    question = result["question"]
+    answer(assessment, clock, question.question_id, question.correct_answer)
+    result = learning.next_activity("ana", EVALUATION_FIRST)
+
+    assert result["evaluation"] == {"total": 4, "answered": 1, "correct": 1}
+    assert learning.next_activity("ana", LESSONS_FIRST)["evaluation"] is None
+
+
+def test_evaluation_comes_first_even_after_the_lesson_was_read(
+    learning, assessment, clock
+):
+    # The reported bug: a learner who had read the lesson and then chose the
+    # evaluation was sent straight to the worked examples.
+    complete(learning, clock, "place_value_lesson")
+
+    result = learning.next_activity("ana", EVALUATION_FIRST, concept_id="place_value")
+
+    assert result["activity_type"] == "question"
+
+
+def test_evaluation_is_not_cut_short_by_answers_in_the_same_second(
+    learning, assessment, database
+):
+    # Timestamps are whole seconds, so quick answers can share one.
+    for number in (1, 2):
+        result = learning.next_activity("ana", EVALUATION_FIRST)
+        assessment.submit_answer(
+            question_id=result["question"].question_id,
+            response_id=f"same{number}",
+            learner_id="ana",
+            submitted_answer="wrong",
+            timestamp=5000,
+            require_open=True,
+        )
+
+    result = learning.next_activity("ana", EVALUATION_FIRST)
+
+    assert result["activity_type"] == "question"
+    assert result["evaluation"]["answered"] == 2
+
+
+def test_a_perfect_evaluation_skips_the_lesson(learning, assessment, clock):
+    def evaluate():
+        return learning.next_activity("ana", EVALUATION_FIRST, concept_id="place_value")
+
+    for _ in range(4):
+        question = evaluate()["question"]
+        answer(assessment, clock, question.question_id, question.correct_answer)
+
+    result = evaluate()
+
+    # Every question is answered, so the learner reviews an example, which
+    # reopens the questions; the lesson is not forced on them.
+    assert result["activity_type"] == "review_worked_example"
 
 
 def test_unknown_path_is_rejected(learning):

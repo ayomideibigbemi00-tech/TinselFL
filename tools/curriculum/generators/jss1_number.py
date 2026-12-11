@@ -67,6 +67,29 @@ def _group_readings(groups: list[str]) -> list[str]:
     return lines
 
 
+def _named_digit(text: str, position: int, low: int, high: int) -> tuple[str, int]:
+    """Make the digit at (or near) ``position`` one a question can name.
+
+    Learners read "digit number 9" as "the digit 9", so questions name the
+    digit itself ("the 5"), which only works if it appears once and is not 0.
+    The nearest such position between ``low`` and ``high`` is used. If there is
+    none, the digit at ``position`` is changed to one the number lacks. No
+    random numbers are drawn, so the rest of the generator is unchanged.
+    """
+
+    for spot in sorted(range(low, high + 1), key=lambda p: (abs(p - position), p)):
+        if text[spot] != "0" and text.count(text[spot]) == 1:
+            return text, spot
+
+    others = text[:position] + text[position + 1 :]
+    missing = [d for d in "123456789" if d not in others]
+
+    if not missing:
+        raise ValueError(f"No digit can be named uniquely in {text}")
+
+    return text[:position] + missing[0] + text[position + 1 :], position
+
+
 def large_numbers(rng: random.Random) -> Extra:
     x = Extra()
     ed = spread(8, 0.2, 0.85)
@@ -114,13 +137,15 @@ def large_numbers(rng: random.Random) -> Extra:
                 position = rng.randint(1, len(text) - 1)
                 digit = text[position]
 
+            text, position = _named_digit(text, position, 1, len(text) - 1)
+            n = int(text)
+            digit = text[position]
             place = len(text) - 1 - position
             value = int(digit) * 10**place
             x.example(
                 "The value of a digit",
                 worked(
-                    f"In {commas(n)}, what is the value of the {digit} that is "
-                    f"digit number {position + 1} from the left?",
+                    f"In {commas(n)}, what is the value of the digit {digit}?",
                     [
                         simple(
                             "Each place is worth ten times the place on its right. "
@@ -156,8 +181,10 @@ def large_numbers(rng: random.Random) -> Extra:
     # Place names.
     for index in range(3):
         n = _number_with_digit(rng, 9 + index)
-        text = str(n)
-        position = rng.randint(0, len(text) - 2)
+        text, position = _named_digit(
+            str(n), rng.randint(0, len(str(n)) - 2), 0, len(str(n)) - 2
+        )
+        n = int(text)
         place = len(text) - 1 - position
         wrong = [
             PLACE_NAMES[p]
@@ -165,8 +192,7 @@ def large_numbers(rng: random.Random) -> Extra:
             if 0 <= p < len(PLACE_NAMES)
         ]
         x.choice(
-            f"In {commas(n)}, which place is digit number {position + 1} "
-            "(counting from the left) in?",
+            f"In {commas(n)}, which place is the digit {text[position]} in?",
             PLACE_NAMES[place],
             wrong,
             qd[3 + index],
@@ -198,11 +224,13 @@ def large_numbers(rng: random.Random) -> Extra:
         while text[position] == "0":
             position += 1
 
+        text, position = _named_digit(text, position, 0, max(position, 4))
+        n = int(text)
         place = len(text) - 1 - position
         value = int(text[position]) * 10**place
         x.short(
-            f"What is the value of the digit in position {position + 1} from "
-            f"the left of {commas(n)}? Write it in figures, with commas.",
+            f"In {commas(n)}, what is the value of the digit {text[position]}? "
+            "Write it in figures, with commas.",
             commas(value),
             qd[9 + index],
         )
