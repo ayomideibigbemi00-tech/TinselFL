@@ -142,6 +142,15 @@ export interface EvaluationProgress {
   total: number;
   answered: number;
   correct: number;
+  /** The evaluation's answers so far, in order. Never the answer key. */
+  items?: EvaluationItem[];
+}
+
+export interface EvaluationItem {
+  question_id: string;
+  prompt: string;
+  difficulty: number;
+  is_correct: boolean;
 }
 
 export interface AnswerResult {

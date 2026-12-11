@@ -40,7 +40,31 @@ def test_evaluation_first_starts_with_a_question_without_the_answer(client):
     assert body["activity_type"] == "question"
     assert body["content"] is None
     assert "correct_answer" not in body["question"]
-    assert body["evaluation"] == {"total": 4, "answered": 0, "correct": 0}
+    assert body["evaluation"] == {
+        "total": 4,
+        "answered": 0,
+        "correct": 0,
+        "items": [],
+    }
+
+
+def test_evaluation_results_list_answers_without_the_answer_key(client):
+    first = next_activity(client, path="evaluation_first").json()["question"]
+    client.post(
+        "/api/v1/learners/ana/answers",
+        json={"question_id": first["question_id"], "submitted_answer": "zzz"},
+    )
+
+    items = next_activity(client, path="evaluation_first").json()["evaluation"]["items"]
+
+    assert items == [
+        {
+            "question_id": first["question_id"],
+            "prompt": first["prompt"],
+            "difficulty": first["difficulty"],
+            "is_correct": False,
+        }
+    ]
 
 
 def test_unknown_path_returns_422(client):

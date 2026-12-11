@@ -22,8 +22,9 @@ LEARNING_PATHS: dict[str, tuple[str, ...]] = {
 }
 
 # Questions in the evaluation that opens the evaluation-first path: a learner's
-# first answers on a concept, whenever they were given.
-EVALUATION_QUESTION_COUNT = 5
+# first answers on a concept, whenever they were given. They run from the
+# concept's easiest question to its hardest.
+EVALUATION_QUESTION_COUNT = 10
 
 # Activity types returned by ``next_step``.
 ACTIVITY_LESSON = "lesson"

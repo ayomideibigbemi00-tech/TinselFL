@@ -539,8 +539,99 @@ a:hover {
   font-weight: 600;
 }
 
-.evaluation-result {
-  margin-bottom: 18px;
+/* Evaluation results */
+
+.evaluation-results {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.evaluation-results h2,
+.evaluation-results h3,
+.evaluation-results p {
+  margin: 0;
+}
+
+.evaluation-results h3 {
+  margin-top: 8px;
+  font-size: 17px;
+}
+
+.results-score {
+  font-size: 18px;
+}
+
+.results-band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.results-levels {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.results-levels li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.results-levels .difficulty,
+.results-missed .difficulty {
+  margin: 0;
+  min-width: 64px;
+  text-align: center;
+}
+
+.results-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.results-columns > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.results-list li {
+  padding: 4px 0;
+}
+
+.results-details summary {
+  cursor: pointer;
+  color: var(--link);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.results-subhead {
+  font-weight: 600;
+}
+
+.results-missed {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-wrap: anywhere;
+}
+
+.results-link {
+  align-self: flex-start;
+  margin: 6px 0 0;
+  font-size: 14px;
 }
 
 .change-path {
@@ -589,6 +680,28 @@ a:hover {
   background: transparent;
   color: var(--muted);
   box-shadow: inset 0 0 0 1px var(--border);
+}
+
+/* Question difficulty, on the same pill as the mastery bands. */
+
+.difficulty {
+  align-self: flex-start;
+  margin-bottom: -8px;
+}
+
+.difficulty-easy {
+  background: var(--blue-tint);
+  color: var(--link-hover);
+}
+
+.difficulty-medium {
+  background: var(--purple-tint);
+  color: var(--purple);
+}
+
+.difficulty-hard {
+  background: var(--warn-bg);
+  color: var(--warn-text);
 }
 
 /* Concepts: ruled rows, not boxes. */
