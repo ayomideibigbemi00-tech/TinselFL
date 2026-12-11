@@ -539,6 +539,15 @@ a:hover {
   font-weight: 600;
 }
 
+.evaluation-result {
+  margin-bottom: 18px;
+}
+
+.change-path {
+  margin: 14px 0 0;
+  font-size: 14px;
+}
+
 .notice-error {
   background: var(--error-bg);
   color: var(--error-text);

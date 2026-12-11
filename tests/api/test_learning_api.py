@@ -31,6 +31,7 @@ def test_default_path_is_lessons_first_and_starts_with_a_lesson(client):
     assert body["content"]["content_id"] == "place_value_lesson"
     assert body["question"] is None
     assert body["prerequisite_warning"] == []
+    assert body["evaluation"] is None
 
 
 def test_evaluation_first_starts_with_a_question_without_the_answer(client):
@@ -39,6 +40,7 @@ def test_evaluation_first_starts_with_a_question_without_the_answer(client):
     assert body["activity_type"] == "question"
     assert body["content"] is None
     assert "correct_answer" not in body["question"]
+    assert body["evaluation"] == {"total": 4, "answered": 0, "correct": 0}
 
 
 def test_unknown_path_returns_422(client):

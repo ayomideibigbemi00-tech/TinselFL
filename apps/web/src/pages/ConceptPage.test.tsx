@@ -1,4 +1,4 @@
-import { screen } from "@testing-library/react";
+import { cleanup, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 
@@ -140,7 +140,7 @@ describe("ConceptPage", () => {
     });
 
     await userEvent.click(await screen.findByRole("radio", { name: /Evaluation first/ }));
-    await userEvent.click(screen.getByRole("button", { name: "Start with questions" }));
+    await userEvent.click(screen.getByRole("button", { name: "Start the evaluation" }));
     await userEvent.type(await screen.findByLabelText("Your answer"), "55");
     await userEvent.click(screen.getByRole("button", { name: "Check answer" }));
 
@@ -181,5 +181,70 @@ describe("ConceptPage", () => {
     await userEvent.click(await screen.findByRole("button", { name: "Start with the lesson" }));
 
     expect(await screen.findByText(/up to date on Long division/)).toBeInTheDocument();
+  });
+
+  it("counts through the evaluation and says when it ends", async () => {
+    const inEvaluation = {
+      ...question,
+      evaluation: { total: 5, answered: 4, correct: 3 },
+    };
+    const afterIt = {
+      ...lesson,
+      path: "evaluation_first" as const,
+      evaluation: { total: 5, answered: 5, correct: 3 },
+    };
+    let served = 0;
+    open({
+      "GET /api/v1/learners/ada/next-activity": () =>
+        served++ === 0 ? inEvaluation : afterIt,
+      "POST /api/v1/learners/ada/answers": {
+        response_id: "r1",
+        question_id: "ld_q1",
+        submitted_answer: "55",
+        is_correct: false,
+      },
+    });
+
+    await userEvent.click(await screen.findByRole("radio", { name: /Evaluation first/ }));
+    await userEvent.click(screen.getByRole("button", { name: "Start the evaluation" }));
+
+    expect(await screen.findByText("Evaluation · question 5 of 5")).toBeInTheDocument();
+
+    await userEvent.type(screen.getByLabelText("Your answer"), "55");
+    await userEvent.click(screen.getByRole("button", { name: "Check answer" }));
+
+    expect(await screen.findByText(/Carry on with the evaluation/)).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("button", { name: "Next" }));
+
+    expect(
+      await screen.findByText(/Evaluation done: you got 3 of 5 right/),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/lesson and worked examples cover what you missed/)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Long division step by step" })).toBeInTheDocument();
+  });
+
+  it("remembers the chosen path and resumes the session after a reload", async () => {
+    open({ "GET /api/v1/learners/ada/next-activity": question });
+
+    await userEvent.click(await screen.findByRole("radio", { name: /Evaluation first/ }));
+    await userEvent.click(screen.getByRole("button", { name: "Start the evaluation" }));
+    await screen.findByLabelText("Your answer");
+
+    expect(localStorage.getItem("tinsel.path")).toBe("evaluation_first");
+
+    // A phone browser reloading the tab remounts the page.
+    cleanup();
+    const calls = open({ "GET /api/v1/learners/ada/next-activity": question });
+
+    expect(await screen.findByLabelText("Your answer")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Start the evaluation" })).toBeNull();
+    expect(
+      calls.some((call) => call.path.includes("path=evaluation_first")),
+    ).toBe(true);
+
+    await userEvent.click(screen.getByRole("button", { name: "Change" }));
+
+    expect(await screen.findByRole("radio", { name: /Evaluation first/ })).toBeChecked();
   });
 });

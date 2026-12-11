@@ -134,6 +134,14 @@ export interface NextActivity {
   content: LearningContent | null;
   question: PublicQuestion | null;
   prerequisite_warning: PrerequisiteWarning[];
+  /** Evaluation-first only: the learner's first answers on the concept. */
+  evaluation?: EvaluationProgress | null;
+}
+
+export interface EvaluationProgress {
+  total: number;
+  answered: number;
+  correct: number;
 }
 
 export interface AnswerResult {

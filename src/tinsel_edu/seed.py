@@ -15,14 +15,15 @@ Run from the repository root::
 ``--curriculum`` loads a curriculum from TOML data files instead of the built-in
 demo; see ``curricula/README.md``.
 
-``--refresh-content`` updates the lesson and worked-example text of a database
-that is already seeded, keeping every learner record::
+``--refresh-content`` updates the lessons, worked examples and questions of a
+database that is already seeded, keeping every learner record::
 
     python -m tinsel_edu.seed --institution tinsel_independent \
         --curriculum curricula/nerdc/sss3-mathematics --refresh-content
 """
 
 import argparse
+import json
 import sqlite3
 from contextlib import closing
 from dataclasses import dataclass, field, replace
@@ -546,19 +547,24 @@ class RefreshSummary:
     updated: int
     added: int
     unchanged: int
+    questions_updated: int = 0
+    questions_added: int = 0
 
 
 def refresh_content(database: Database, curriculum: Curriculum) -> RefreshSummary:
-    """Bring the lessons and worked examples of a seeded database up to date.
+    """Bring the lessons, worked examples and questions of a seeded database
+    up to date.
 
-    Content is matched by ``content_id``. Changed text is updated in place and
-    new items (for example an extra lesson) are added, all in one transaction.
-    Nothing is deleted, and learners' completions, answers and mastery are left
-    alone. Questions, concepts and topics are not touched.
+    Content is matched by ``content_id`` and questions by ``question_id``.
+    Changed items are updated in place and new ones (for example an extra
+    lesson) are added, all in one transaction. Nothing is deleted, and
+    learners' completions, answers and mastery are left alone: an answer
+    already given keeps the mark it got. Concepts and topics are not touched,
+    and a question cannot move to another concept.
 
     Raises ``ValueError`` if the database has no curriculum yet, or if the
-    curriculum has content for a concept the database does not have (that
-    needs a full seed, not a refresh).
+    curriculum has content or questions for a concept the database does not
+    have (that needs a full seed, not a refresh).
     """
 
     validate_curriculum(curriculum)
@@ -575,7 +581,10 @@ def refresh_content(database: Database, curriculum: Curriculum) -> RefreshSummar
                 "seed it first"
             )
 
-        missing = sorted({item.concept_id for item in curriculum.content} - known)
+        missing = sorted(
+            {item.concept_id for item in (*curriculum.content, *curriculum.questions)}
+            - known
+        )
 
         if missing:
             raise ValueError(
@@ -593,6 +602,14 @@ def refresh_content(database: Database, curriculum: Curriculum) -> RefreshSummar
             )
         }
         updated = added = unchanged = 0
+        current_questions = {
+            row[0]: tuple(row[1:])
+            for row in connection.execute(
+                "SELECT question_id, concept_id, prompt, difficulty, "
+                "question_type, options, correct_answer FROM questions"
+            )
+        }
+        questions_updated = questions_added = unchanged_questions = 0
 
         try:
             with connection:
@@ -627,6 +644,45 @@ def refresh_content(database: Database, curriculum: Curriculum) -> RefreshSummar
                         "regular_body = excluded.regular_body",
                         (item.content_id, *values),
                     )
+
+                for question in curriculum.questions:
+                    values = (
+                        question.concept_id,
+                        question.prompt,
+                        question.difficulty,
+                        question.question_type,
+                        json.dumps(question.options),
+                        question.correct_answer,
+                    )
+                    old = current_questions.get(question.question_id)
+
+                    if old == values:
+                        unchanged_questions += 1
+                        continue
+
+                    if old is None:
+                        questions_added += 1
+                    elif old[0] != question.concept_id:
+                        raise ValueError(
+                            f"question {question.question_id} would move from "
+                            f"{old[0]} to {question.concept_id}; a refresh "
+                            "cannot move questions between concepts"
+                        )
+                    else:
+                        questions_updated += 1
+
+                    connection.execute(
+                        "INSERT INTO questions (question_id, concept_id, prompt, "
+                        "difficulty, question_type, options, correct_answer) "
+                        "VALUES (?, ?, ?, ?, ?, ?, ?) "
+                        "ON CONFLICT (question_id) DO UPDATE SET "
+                        "prompt = excluded.prompt, "
+                        "difficulty = excluded.difficulty, "
+                        "question_type = excluded.question_type, "
+                        "options = excluded.options, "
+                        "correct_answer = excluded.correct_answer",
+                        (question.question_id, *values),
+                    )
         except sqlite3.IntegrityError as exc:
             raise ValueError(
                 f"content refresh failed and nothing was changed: {exc}"
@@ -637,6 +693,8 @@ def refresh_content(database: Database, curriculum: Curriculum) -> RefreshSummar
         updated=updated,
         added=added,
         unchanged=unchanged,
+        questions_updated=questions_updated,
+        questions_added=questions_added,
     )
 
 
@@ -686,8 +744,8 @@ def main(argv: list[str] | None = None) -> int:
         "--refresh-content",
         action="store_true",
         help=(
-            "update the lesson and worked-example text of an already seeded "
-            "database, keeping all learner records"
+            "update the lessons, worked examples and questions of an already "
+            "seeded database, keeping all learner records"
         ),
     )
     parser.add_argument("--institution", default="tinsel_demo")
@@ -716,7 +774,9 @@ def main(argv: list[str] | None = None) -> int:
             print(
                 f"Refreshed {refreshed.institution_id} at {database.database_path}: "
                 f"{refreshed.updated} updated, {refreshed.added} added, "
-                f"{refreshed.unchanged} unchanged"
+                f"{refreshed.unchanged} unchanged; questions: "
+                f"{refreshed.questions_updated} updated, "
+                f"{refreshed.questions_added} added"
             )
             return 0
 

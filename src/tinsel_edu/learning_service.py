@@ -10,6 +10,8 @@ from .learning_paths import (
     ACTIVITY_QUESTION,
     ACTIVITY_REVIEW_EXAMPLE,
     ACTIVITY_WORKED_EXAMPLE,
+    EVALUATION_FIRST,
+    EVALUATION_QUESTION_COUNT,
     LEARNING_PATHS,
     ConceptState,
     next_step,
@@ -272,7 +274,9 @@ class LearningService:
             )
 
         concept = self.concepts.get(concept_id)
-        activity_type, item, question = self._select(learner_id, path, concept_id)
+        activity_type, item, question, evaluation = self._select(
+            learner_id, path, concept_id
+        )
 
         return {
             "learner_id": learner_id,
@@ -284,6 +288,7 @@ class LearningService:
             "content": item,
             "question": question,
             "prerequisite_warning": warning,
+            "evaluation": evaluation if path == EVALUATION_FIRST else None,
         }
 
     def _choose_concept(
@@ -342,7 +347,7 @@ class LearningService:
         learner_id: str,
         path: str,
         concept_id: str,
-    ) -> tuple[str, LearningContent | None, object]:
+    ) -> tuple[str, LearningContent | None, object, dict[str, int]]:
         items = self.content.get_by_concept(concept_id)
         lessons = [item for item in items if item.kind == LESSON]
         examples = [item for item in items if item.kind == WORKED_EXAMPLE]
@@ -357,24 +362,11 @@ class LearningService:
             item for item in examples if item.content_id not in completed_at
         ]
 
-        first_lesson_done = min(
-            (
-                completed_at[item.content_id]
-                for item in lessons
-                if item not in lessons_left
-            ),
-            default=None,
-        )
         concept_question_ids = {
             question.question_id
             for question in self.assessment.questions.get_by_concept(concept_id)
         }
-        diagnostic_answered = sum(
-            1
-            for response in self.assessment.responses.get_by_learner(learner_id)
-            if response.question_id in concept_question_ids
-            and (first_lesson_done is None or response.timestamp < first_lesson_done)
-        )
+        evaluation = self._evaluation(learner_id, concept_question_ids)
 
         question = self.assessment.get_next_question(
             learner_id=learner_id,
@@ -388,24 +380,56 @@ class LearningService:
                 lessons_remaining=len(lessons_left),
                 examples_remaining=len(examples_left),
                 examples_total=len(examples),
-                diagnostic_answered=diagnostic_answered,
                 question_available=question is not None,
+                evaluation_answered=evaluation["answered"],
+                evaluation_missed=evaluation["answered"] > evaluation["correct"],
             ),
         )
 
         if activity == ACTIVITY_QUESTION:
-            return activity, None, question
+            return activity, None, question, evaluation
 
         if activity == ACTIVITY_LESSON:
-            return activity, lessons_left[0], None
+            return activity, lessons_left[0], None, evaluation
 
         if activity == ACTIVITY_WORKED_EXAMPLE:
-            return activity, examples_left[0], None
+            return activity, examples_left[0], None, evaluation
 
         if activity == ACTIVITY_REVIEW_EXAMPLE:
-            return activity, self._least_recent_example(learner_id, examples), None
+            return (
+                activity,
+                self._least_recent_example(learner_id, examples),
+                None,
+                evaluation,
+            )
 
-        return activity, None, None
+        return activity, None, None, evaluation
+
+    def _evaluation(
+        self,
+        learner_id: str,
+        concept_question_ids: set[str],
+    ) -> dict[str, int]:
+        """The learner's evaluation on a concept: their first answers to it.
+
+        ``total`` is the evaluation's length, shorter when the concept has
+        fewer questions; ``answered`` and ``correct`` count those first answers.
+        """
+
+        first = sorted(
+            (
+                response
+                for response in self.assessment.responses.get_by_learner(learner_id)
+                if response.question_id in concept_question_ids
+            ),
+            key=lambda response: (response.timestamp, response.response_id),
+        )[:EVALUATION_QUESTION_COUNT]
+
+        return {
+            "total": min(EVALUATION_QUESTION_COUNT, len(concept_question_ids)),
+            "answered": len(first),
+            "correct": sum(1 for response in first if response.is_correct),
+        }
 
     def _least_recent_example(
         self,
