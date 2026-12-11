@@ -136,6 +136,7 @@ describe("ConceptPage", () => {
         question_id: "ld_q1",
         submitted_answer: "55",
         is_correct: false,
+        correct_answer: "56",
       },
     });
 
@@ -145,6 +146,9 @@ describe("ConceptPage", () => {
     await userEvent.click(screen.getByRole("button", { name: "Check answer" }));
 
     expect(await screen.findByText(/Not quite/)).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Not quite. You answered 55. The correct answer is 56.",
+    );
     expect(screen.getByText(/answer this question again after you finish them/)).toBeInTheDocument();
     expect(calls.find((call) => call.method === "POST")?.body).toEqual({
       question_id: "ld_q1",
@@ -269,5 +273,27 @@ describe("ConceptPage", () => {
     await userEvent.click(screen.getByRole("button", { name: "Change" }));
 
     expect(await screen.findByRole("radio", { name: /Evaluation first/ })).toBeChecked();
+  });
+
+  it("confirms a correct answer", async () => {
+    open({
+      "GET /api/v1/learners/ada/next-activity": question,
+      "POST /api/v1/learners/ada/answers": {
+        response_id: "r1",
+        question_id: "ld_q1",
+        submitted_answer: "56",
+        is_correct: true,
+        correct_answer: null,
+      },
+    });
+
+    await userEvent.click(await screen.findByRole("button", { name: "Start with the lesson" }));
+    await userEvent.type(await screen.findByLabelText("Your answer"), "56");
+    await userEvent.click(screen.getByRole("button", { name: "Check answer" }));
+
+    expect(await screen.findByRole("status")).toHaveTextContent(
+      "Correct. Your answer, 56, is right. Well done.",
+    );
+    expect(screen.queryByText(/correct answer is/)).toBeNull();
   });
 });

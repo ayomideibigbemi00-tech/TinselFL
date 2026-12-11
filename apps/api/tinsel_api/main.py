@@ -682,6 +682,11 @@ def create_app() -> FastAPI:
             submitted_answer=response.submitted_answer,
             is_correct=response.is_correct,
             timestamp=response.timestamp,
+            correct_answer=(
+                None
+                if response.is_correct
+                else assessment.questions.get(response.question_id).correct_answer
+            ),
         )
 
     # Accounts, schools and memberships

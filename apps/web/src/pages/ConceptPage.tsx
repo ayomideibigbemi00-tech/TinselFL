@@ -499,16 +499,26 @@ function QuestionCard({
             role="status"
           >
             {result.is_correct ? (
-              <strong>Correct.</strong>
-            ) : evaluating ? (
-              <>
-                <strong>Not quite.</strong> Carry on with the evaluation. After
-                it, you'll learn what you missed.
-              </>
+              <p>
+                <strong>Correct.</strong> Your answer, {result.submitted_answer}, is
+                right. Well done.
+              </p>
             ) : (
               <>
-                <strong>Not quite.</strong> Look back at the worked examples. You
-                can answer this question again after you finish them.
+                <p>
+                  <strong>Not quite.</strong> You answered {result.submitted_answer}.
+                  {result.correct_answer ? (
+                    <>
+                      {" "}
+                      The correct answer is <strong>{result.correct_answer}</strong>.
+                    </>
+                  ) : null}
+                </p>
+                <p>
+                  {evaluating
+                    ? "Carry on with the evaluation. After it, the lesson and worked examples show how to get answers like this one."
+                    : "Look back at the worked examples to see how to get it. You can answer this question again after you finish them."}
+                </p>
               </>
             )}
           </div>

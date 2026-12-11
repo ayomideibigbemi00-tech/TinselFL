@@ -924,6 +924,14 @@ a:hover {
 .result {
   border-radius: var(--radius-small);
   padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.result p {
+  margin: 0;
+  overflow-wrap: anywhere;
 }
 
 .result-correct {

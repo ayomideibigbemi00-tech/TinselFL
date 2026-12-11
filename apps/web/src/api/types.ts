@@ -158,6 +158,8 @@ export interface AnswerResult {
   question_id: string;
   submitted_answer: string;
   is_correct: boolean;
+  /** Only after a wrong answer. */
+  correct_answer?: string | null;
 }
 
 // Teacher, school admin and Tinsel admin portals (apps/api schemas).
