@@ -108,6 +108,12 @@ export function SchoolAdminPage() {
               Students page.
             </p>
           )}
+          {info.suspended_students > 0 && (
+            <p className="muted">
+              {info.suspended_students} suspended, not counted above.{" "}
+              <Link to="/classes">See who</Link>
+            </p>
+          )}
         </section>
       )}
 

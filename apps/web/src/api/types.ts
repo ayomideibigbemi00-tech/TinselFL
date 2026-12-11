@@ -16,7 +16,8 @@ export interface Membership {
   account_id: string;
   institution_id: string;
   role: "student" | "teacher" | "school_admin";
-  status: "pending" | "active" | "rejected";
+  /** "suspended": the school has paused it; the learner keeps Independent. */
+  status: "pending" | "active" | "rejected" | "suspended";
   /** Confirmed class ("" if none). */
   class_level: ClassLevel | "";
   /** A class the student asked for, waiting for a teacher ("" if none). */
@@ -76,9 +77,13 @@ export interface ConceptMastery {
 export interface Student {
   membership_id: string;
   display_name: string;
-  status: "pending" | "active";
+  status: "pending" | "active" | "suspended";
   class_level: ClassLevel | "";
   requested_class_level: ClassLevel | "";
+  /** While suspended: when (Unix seconds), by whom, in which role. */
+  suspended_at: number;
+  suspended_by_name: string;
+  suspended_by_role: "" | "teacher" | "school_admin";
 }
 
 export interface Recommendation {
@@ -232,6 +237,7 @@ export interface SchoolOverview {
   class_changes: number;
   students_by_class: Record<ClassLevel, number>;
   unassigned_students: number;
+  suspended_students: number;
 }
 
 export interface StaffMember {

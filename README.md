@@ -175,6 +175,8 @@ by default no cross-origin access is allowed.
 | POST | `/api/v1/school/staff/{membership_id}/classes` | Link a teacher to classes (school admin) |
 | GET | `/api/v1/school/invite-codes` | Codes that still work (school admin) |
 | POST | `/api/v1/school/invite-codes/{code}/revoke` | Stop a code working (school admin) |
+| POST | `/api/v1/school/students/{membership_id}/suspend` | Suspend a student (school admin: anyone; teacher: their classes) |
+| POST | `/api/v1/school/students/{membership_id}/reinstate` | Lift a suspension (only a school admin lifts a school admin's) |
 | GET | `/api/v1/platform/institutions` | Every institution with member counts (Tinsel admin) |
 | POST | `/api/v1/platform/institutions/{id}/status` | Approve, suspend or reinstate a school (Tinsel admin) |
 

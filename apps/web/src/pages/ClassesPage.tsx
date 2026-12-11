@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 
 import type { ClassLevel, Student } from "../api/types";
 import { CLASS_LABEL, CLASS_LEVELS } from "../lib/classes";
+import { dateLabel } from "../lib/time";
 import { INDEPENDENT, useLearner } from "../session/learner";
 
 const UNNAMED = "Unnamed student";
@@ -10,6 +11,9 @@ const NO_CLASS = "none";
 /**
  * Teachers and school admins: who is in each class, join requests, and class
  * changes waiting for a decision. Students are shown by name, never by ID.
+ *
+ * Staff can also suspend a student: school admins anyone, teachers students
+ * in the classes they teach. The server enforces the same rules.
  */
 export function ClassesPage() {
   const { api, institutionId, role } = useLearner();
@@ -17,6 +21,9 @@ export function ClassesPage() {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [filter, setFilter] = useState<ClassLevel | "all">("all");
+  // Classes a teacher teaches (who they may suspend); null until loaded.
+  const [taught, setTaught] = useState<ClassLevel[] | null>(null);
+  const [confirming, setConfirming] = useState<string | null>(null);
 
   const managesSchool =
     institutionId !== INDEPENDENT && (role === "teacher" || role === "school_admin");
@@ -36,9 +43,19 @@ export function ClassesPage() {
     }
   }, [load, managesSchool]);
 
+  useEffect(() => {
+    if (managesSchool && role === "teacher") {
+      api
+        .teachingScope()
+        .then((scope) => setTaught(scope.classes))
+        .catch(() => setTaught([]));
+    }
+  }, [api, managesSchool, role]);
+
   async function act(action: () => Promise<unknown>) {
     setBusy(true);
     setError(null);
+    setConfirming(null);
 
     try {
       await action();
@@ -75,6 +92,10 @@ export function ClassesPage() {
 
     return groups;
   }, [students]);
+  const suspended = useMemo(
+    () => (students ?? []).filter((item) => item.status === "suspended"),
+    [students],
+  );
 
   if (!managesSchool) {
     return (
@@ -91,6 +112,13 @@ export function ClassesPage() {
   }
 
   const name = (item: Student) => item.display_name || UNNAMED;
+  const classOf = (item: Student) => item.class_level || item.requested_class_level;
+  const maySuspend = (item: Student) =>
+    role === "school_admin" ||
+    (taught ?? []).includes(classOf(item) as ClassLevel);
+  const mayReinstate = (item: Student) =>
+    maySuspend(item) &&
+    !(role === "teacher" && item.suspended_by_role === "school_admin");
   const shownClasses = [
     ...CLASS_LEVELS.filter((level) => filter === "all" || filter === level),
     ...(filter === "all" ? [NO_CLASS] : []),
@@ -103,7 +131,7 @@ export function ClassesPage() {
         <p className="muted">
           Join requests, class changes, and who is in each class. Students
           choose their class and you confirm it. You can also set a
-          student's class yourself.
+          student's class yourself, or suspend a student.
         </p>
       </div>
 
@@ -251,38 +279,76 @@ export function ClassesPage() {
                 ) : (
                   <ul className="plain-list">
                     {members.map((item) => (
-                      <li key={item.membership_id} className="row-between">
+                      <li key={item.membership_id} className="row-between row-wrap">
                         <span>{name(item)}</span>
-                        <label className="field field-inline">
-                          <span className="visually-hidden">
-                            Class for {name(item)}
+                        {confirming === item.membership_id ? (
+                          <span className="actions actions-center">
+                            <span className="muted">
+                              Suspend {name(item)}? They lose access to this
+                              school but keep learning on their own. Nothing is
+                              deleted.
+                            </span>
+                            <button
+                              className="button button-danger"
+                              disabled={busy}
+                              onClick={() =>
+                                void act(() => api.suspendStudent(item.membership_id))
+                              }
+                            >
+                              Suspend
+                            </button>
+                            <button
+                              className="button button-secondary"
+                              disabled={busy}
+                              onClick={() => setConfirming(null)}
+                            >
+                              Cancel
+                            </button>
                           </span>
-                          <select
-                            value={item.class_level}
-                            disabled={busy}
-                            onChange={(event) => {
-                              const level = event.target.value as ClassLevel;
-                              void act(() =>
-                                api.assignClass(
-                                  institutionId,
-                                  item.membership_id,
-                                  level,
-                                ),
-                              );
-                            }}
-                          >
-                            {!item.class_level && (
-                              <option value="" disabled>
-                                Set class
-                              </option>
+                        ) : (
+                          <span className="actions actions-center">
+                            <label className="field field-inline">
+                              <span className="visually-hidden">
+                                Class for {name(item)}
+                              </span>
+                              <select
+                                value={item.class_level}
+                                disabled={busy}
+                                onChange={(event) => {
+                                  const level = event.target.value as ClassLevel;
+                                  void act(() =>
+                                    api.assignClass(
+                                      institutionId,
+                                      item.membership_id,
+                                      level,
+                                    ),
+                                  );
+                                }}
+                              >
+                                {!item.class_level && (
+                                  <option value="" disabled>
+                                    Set class
+                                  </option>
+                                )}
+                                {CLASS_LEVELS.map((level) => (
+                                  <option key={level} value={level}>
+                                    {CLASS_LABEL[level]}
+                                  </option>
+                                ))}
+                              </select>
+                            </label>
+                            {maySuspend(item) && (
+                              <button
+                                className="button button-secondary"
+                                disabled={busy}
+                                aria-label={`Suspend ${name(item)}`}
+                                onClick={() => setConfirming(item.membership_id)}
+                              >
+                                Suspend
+                              </button>
                             )}
-                            {CLASS_LEVELS.map((level) => (
-                              <option key={level} value={level}>
-                                {CLASS_LABEL[level]}
-                              </option>
-                            ))}
-                          </select>
-                        </label>
+                          </span>
+                        )}
                       </li>
                     ))}
                   </ul>
@@ -290,6 +356,53 @@ export function ClassesPage() {
               </section>
             );
           })}
+
+          {suspended.length > 0 && (
+            <section className="card" aria-labelledby="suspended-heading">
+              <h2 id="suspended-heading">
+                Suspended <span className="muted">({suspended.length})</span>
+              </h2>
+              <p className="muted">
+                Suspended students can't use this school's space, but keep
+                learning on their own. Their records are kept, and come back
+                when you reinstate them.
+              </p>
+              <ul className="plain-list">
+                {suspended.map((item) => (
+                  <li key={item.membership_id} className="row-between">
+                    <span>
+                      {name(item)}
+                      <span className="muted">
+                        {classOf(item) &&
+                          ` · ${CLASS_LABEL[classOf(item) as ClassLevel]}`}
+                        {" · "}suspended
+                        {item.suspended_at > 0 && ` ${dateLabel(item.suspended_at)}`}
+                        {item.suspended_by_name && ` by ${item.suspended_by_name}`}
+                      </span>
+                    </span>
+                    {mayReinstate(item) ? (
+                      <button
+                        className="button"
+                        disabled={busy}
+                        aria-label={`Reinstate ${name(item)}`}
+                        onClick={() =>
+                          void act(() => api.reinstateStudent(item.membership_id))
+                        }
+                      >
+                        Reinstate
+                      </button>
+                    ) : (
+                      maySuspend(item) && (
+                        <span className="muted">
+                          Only a school admin can reinstate
+                        </span>
+                      )
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           {students.filter((item) => item.status === "active").length === 0 && (
             <p className="muted">

@@ -270,7 +270,7 @@ class MembershipResponse(APIModel):
     account_id: str
     institution_id: str
     role: Literal["student", "teacher", "school_admin"]
-    status: Literal["pending", "active", "rejected"]
+    status: Literal["pending", "active", "rejected", "suspended"]
     class_level: ClassLevelOrNone
     requested_class_level: ClassLevelOrNone
 
@@ -361,9 +361,13 @@ class StudentResponse(APIModel):
 
     membership_id: str
     display_name: str
-    status: Literal["pending", "active"]
+    status: Literal["pending", "active", "suspended"]
     class_level: ClassLevelOrNone
     requested_class_level: ClassLevelOrNone
+    # Only while suspended: when (Unix seconds), by whom, in which role.
+    suspended_at: int = 0
+    suspended_by_name: str = ""
+    suspended_by_role: Literal["", "teacher", "school_admin"] = ""
 
 
 # Teacher, school admin and Tinsel admin portals. Mastery appears only as
@@ -493,6 +497,7 @@ class SchoolOverviewResponse(APIModel):
     class_changes: int
     students_by_class: dict[str, int]
     unassigned_students: int
+    suspended_students: int = 0
 
 
 class InstitutionSummaryResponse(APIModel):

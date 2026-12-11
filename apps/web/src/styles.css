@@ -231,6 +231,15 @@ a:hover {
   color: var(--text);
 }
 
+/* Confirms something a person should not do by accident (suspending). */
+.button-danger,
+.button-danger:hover {
+  background: var(--error-text);
+  border-color: var(--error-text);
+  color: var(--card);
+  box-shadow: none;
+}
+
 .button-small {
   min-height: 40px;
   padding: 0 18px;
@@ -457,6 +466,14 @@ a:hover {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
+}
+
+.row-wrap {
+  flex-wrap: wrap;
+}
+
+.actions-center {
+  align-items: center;
 }
 
 .dashboard-grid {
