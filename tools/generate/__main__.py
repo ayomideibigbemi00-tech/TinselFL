@@ -1,0 +1,154 @@
+"""Tinsel's content generator. Runs on a PC or in a cloud session, never in
+the API: learners never wait on a model.
+
+    # Draft one topic of an existing bundle into build/generated/ for review
+    python -m tools.generate topic --bundle curricula/nerdc/jss1-mathematics \\
+        --topic jss1_fractions --source tools/generate/sources/nerdc-jss1-mathematics.md
+
+    # Propose topics, concepts and prerequisites from a scheme of work
+    python -m tools.generate outline --subject jss1_mathematics \\
+        --source tools/generate/sources/nerdc-jss1-mathematics.md
+
+    # Check that a runner answers
+    python -m tools.generate ping --runner cloudflare
+
+    # Back up the training-data log as a versioned zip
+    python -m tools.generate export --out backups/generation-2026-12-11.zip
+
+Runners: ``cloudflare`` (needs CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN),
+``ollama`` (a local copy of the same model; OLLAMA_HOST, default
+localhost:11434) or ``auto`` (Cloudflare, then Ollama).
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+from .datalog import DEFAULT_ROOT, GenerationLog
+from .runners import RunnerError, runner_from_name
+
+DEFAULT_OUT = Path("build") / "generated"
+
+
+def _source(args: argparse.Namespace) -> tuple[str, dict]:
+    path = Path(args.source)
+    record = {
+        "path": str(path),
+        "owner": args.source_owner,
+        "licence": args.source_licence,
+        "training_allowed": args.training_allowed,
+    }
+    return path.read_text(encoding="utf-8"), record
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="python -m tools.generate")
+    parser.add_argument("--log", type=Path, default=DEFAULT_ROOT)
+    commands = parser.add_subparsers(dest="command", required=True)
+
+    def runner_options(command: argparse.ArgumentParser) -> None:
+        command.add_argument("--runner", default="auto")
+        command.add_argument("--model", default=None)
+
+    def source_options(command: argparse.ArgumentParser) -> None:
+        command.add_argument("--source", required=True)
+        command.add_argument("--source-owner", default="Tinsel (NERDC themes)")
+        command.add_argument(
+            "--source-licence", default="Tinsel's own summary of public themes"
+        )
+        command.add_argument(
+            "--training-allowed",
+            choices=("yes", "no", "unknown"),
+            default="unknown",
+            help="May this source be used to train Tinsel's own model later?",
+        )
+
+    topic = commands.add_parser("topic", help="draft one topic of a bundle")
+    topic.add_argument("--bundle", type=Path, required=True)
+    topic.add_argument("--topic", required=True)
+    topic.add_argument("--concept", action="append", dest="concepts")
+    topic.add_argument("--rounds", type=int, default=3)
+    topic.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    runner_options(topic)
+    source_options(topic)
+
+    outline = commands.add_parser("outline", help="propose concepts from a scheme")
+    outline.add_argument("--subject", required=True)
+    outline.add_argument("--requires", type=Path, action="append", default=[])
+    outline.add_argument("--out", type=Path, default=DEFAULT_OUT / "outline")
+    runner_options(outline)
+    source_options(outline)
+
+    ping = commands.add_parser("ping", help="check that a runner answers")
+    runner_options(ping)
+
+    export = commands.add_parser("export", help="back up the training-data log")
+    export.add_argument("--out", type=Path, required=True)
+
+    args = parser.parse_args(argv)
+    log = GenerationLog(args.log)
+
+    if args.command == "export":
+        manifest = log.export(args.out)
+        print(f"Wrote {args.out}: {manifest['files']}")
+        return 0
+
+    try:
+        runner = runner_from_name(args.runner, args.model)
+
+        if args.command == "ping":
+            reply = runner.complete(
+                "Reply with one word.", "Say ready.", max_tokens=200
+            )
+            print(f"{reply.runner} ({reply.model}) answered in {reply.seconds:.1f}s")
+            return 0
+
+        text, source = _source(args)
+
+        if args.command == "outline":
+            from .outline import generate_outline
+
+            written, problems = generate_outline(
+                runner,
+                log,
+                source_text=text,
+                source=source,
+                subject_id=args.subject,
+                requires=args.requires,
+                out_dir=args.out,
+            )
+
+            for problem in problems:
+                print(f"problem: {problem}", file=sys.stderr)
+
+            for path in written:
+                print(f"wrote {path}")
+
+            return 1 if problems else 0
+
+        from .pipeline import Targets, generate_topic
+
+        target, report = generate_topic(
+            runner,
+            log,
+            bundle=args.bundle,
+            topic_id=args.topic,
+            source_text=text,
+            source=source,
+            out_dir=args.out,
+            concept_ids=args.concepts,
+            targets=Targets(),
+            max_rounds=args.rounds,
+        )
+        print(report)
+        print(f"Topic written to {target} (not into curricula/).")
+        return 0 if "Not usable yet" not in report else 1
+    except RunnerError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
