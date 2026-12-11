@@ -1,4 +1,4 @@
-import { screen } from "@testing-library/react";
+import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it } from "vitest";
 
@@ -52,6 +52,8 @@ describe("SubjectPicker", () => {
     renderAs(<DashboardPage />);
 
     expect(await screen.findByLabelText("Subject")).toHaveValue("");
-    expect(localStorage.getItem("tinsel.subject")).toBe("");
+    // A select shows its first option for an unknown value before the effect
+    // that forgets the choice has run, so wait for the stored value itself.
+    await waitFor(() => expect(localStorage.getItem("tinsel.subject")).toBe(""));
   });
 });
