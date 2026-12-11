@@ -72,6 +72,7 @@ from tinsel_edu.directory import (
     PENDING,
     SCHOOL,
     SCHOOL_ADMIN,
+    SUSPENDED,
     TEACHER,
     DirectoryError,
 )
@@ -1164,6 +1165,7 @@ def create_app() -> FastAPI:
             ),
             students_by_class=by_class,
             unassigned_students=sum(1 for entry in roster if not entry.class_level),
+            suspended_students=sum(1 for item in students if item.status == SUSPENDED),
         )
 
     @application.get("/api/v1/school/staff", response_model=list[StaffResponse])
@@ -1203,6 +1205,50 @@ def create_app() -> FastAPI:
             vars_safe(item)
             for item in directory.staff(context.institution_id)
             if item.membership_id == membership_id
+        )
+
+    def _student_of_this_school(context, membership_id: str) -> None:
+        membership = _directory_call(
+            lambda: get_directory().get_membership(membership_id)
+        )
+
+        if membership.institution_id != context.institution_id:
+            raise HTTPException(status_code=404, detail="Not found")
+
+    @application.post(
+        "/api/v1/school/students/{membership_id}/suspend",
+        response_model=MembershipResponse,
+    )
+    def suspend_student(membership_id: ResourceId, context: CurrentContext):
+        """Suspend a student of the caller's school.
+
+        School admins: any student. Teachers: students in classes they teach.
+        The student keeps learning independently; nothing is deleted.
+        """
+
+        _student_of_this_school(context, membership_id)
+        return vars_safe(
+            _directory_call(
+                lambda: get_directory().suspend_student(
+                    membership_id, suspended_by=context.account.account_id
+                )
+            )
+        )
+
+    @application.post(
+        "/api/v1/school/students/{membership_id}/reinstate",
+        response_model=MembershipResponse,
+    )
+    def reinstate_student(membership_id: ResourceId, context: CurrentContext):
+        """Lift a suspension (only a school admin can lift an admin's)."""
+
+        _student_of_this_school(context, membership_id)
+        return vars_safe(
+            _directory_call(
+                lambda: get_directory().reinstate_student(
+                    membership_id, reinstated_by=context.account.account_id
+                )
+            )
         )
 
     @application.get(

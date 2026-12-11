@@ -322,3 +322,110 @@ def test_class_report_names_what_students_are_stuck_on(client, directory):
 
     assert stuck
     assert not any(name.startswith("jss") for name in stuck)
+
+
+def kid(directory, name, class_level):
+    """A development-signed-in student of the demo school, in a class."""
+
+    directory.sign_in("development", name, name.title(), f"{name}@x.test", name)
+    membership = directory.add_member(name, DEMO_SCHOOL_ID, STUDENT)
+    directory._set_classes(membership.membership_id, class_level, "")
+    return membership.membership_id
+
+
+def test_school_admin_suspends_and_reinstates_a_student(client, directory):
+    staff(directory, "head", SCHOOL_ADMIN)
+    membership_id = kid(directory, "kemi", "jss2")
+    url = f"/api/v1/school/students/{membership_id}"
+
+    suspended = client.post(f"{url}/suspend", headers=as_user("head"))
+
+    assert suspended.status_code == 200
+    assert suspended.json()["status"] == "suspended"
+
+    # The student is told, loses the school, and keeps independent learning.
+    me = client.get("/api/v1/me", headers=as_user("kemi", None)).json()
+    assert {m["institution_id"]: m["status"] for m in me["memberships"]} == {
+        DEMO_SCHOOL_ID: "suspended",
+        "tinsel_independent": "active",
+    }
+    assert client.get("/api/v1/subjects", headers=as_user("kemi")).status_code == 403
+    assert (
+        client.get(
+            "/api/v1/subjects", headers=as_user("kemi", "tinsel_independent")
+        ).status_code
+        == 200
+    )
+
+    # Staff still see them, marked suspended, with who did it.
+    students = client.get(
+        f"/api/v1/schools/{DEMO_SCHOOL_ID}/students", headers=as_user("head")
+    ).json()
+    record = next(item for item in students if item["membership_id"] == membership_id)
+    assert record["status"] == "suspended"
+    assert record["suspended_by_name"] == "head"
+    assert record["suspended_by_role"] == "school_admin"
+    overview = client.get("/api/v1/school/overview", headers=as_user("head")).json()
+    assert overview["suspended_students"] == 1
+
+    reinstated = client.post(f"{url}/reinstate", headers=as_user("head"))
+
+    assert reinstated.json()["status"] == "active"
+    assert client.get("/api/v1/subjects", headers=as_user("kemi")).status_code == 200
+
+
+def test_teacher_suspends_only_in_their_classes(client, directory):
+    staff(directory, "head", SCHOOL_ADMIN)
+    staff(directory, "tutor", TEACHER, ("jss2",))
+    mine = kid(directory, "kemi", "jss2")
+    theirs = kid(directory, "tolu", "ss1")
+
+    refused = client.post(
+        f"/api/v1/school/students/{theirs}/suspend", headers=as_user("tutor")
+    )
+    allowed = client.post(
+        f"/api/v1/school/students/{mine}/suspend", headers=as_user("tutor")
+    )
+
+    assert refused.status_code == 403
+    assert "classes you teach" in refused.json()["detail"]
+    assert allowed.status_code == 200
+
+    # A school admin's suspension needs a school admin to lift it.
+    client.post(f"/api/v1/school/students/{mine}/reinstate", headers=as_user("tutor"))
+    client.post(f"/api/v1/school/students/{mine}/suspend", headers=as_user("head"))
+    blocked = client.post(
+        f"/api/v1/school/students/{mine}/reinstate", headers=as_user("tutor")
+    )
+    assert blocked.status_code == 403
+
+
+def test_suspension_is_refused_outside_the_callers_school(client, directory):
+    staff(directory, "head", SCHOOL_ADMIN)
+    membership_id = kid(directory, "kemi", "jss2")
+    directory.create_school("other_school", "Other School", status=ACTIVE)
+    staff(directory, "rival", SCHOOL_ADMIN, school="other_school")
+
+    other = client.post(
+        f"/api/v1/school/students/{membership_id}/suspend",
+        headers=as_user("rival", "other_school"),
+    )
+    student = client.post(
+        f"/api/v1/school/students/{membership_id}/suspend",
+        headers=as_user("kemi"),
+    )
+    unknown = client.post(
+        "/api/v1/school/students/nobody/suspend", headers=as_user("head")
+    )
+    twice = [
+        client.post(
+            f"/api/v1/school/students/{membership_id}/suspend",
+            headers=as_user("head"),
+        ).status_code
+        for _ in range(2)
+    ]
+
+    assert other.status_code == 404
+    assert student.status_code == 403
+    assert unknown.status_code == 404
+    assert twice == [200, 409]

@@ -94,7 +94,7 @@ tests. Without `TINSEL_CLERK_ISSUER`, clerk mode refuses every request.
 |---|---|
 | `institutions` | schools (`pending`, `active`, `suspended`) and the built-in `tinsel_independent` |
 | `accounts` | one per login-provider user, plus the Tinsel admin flag |
-| `memberships` | account, institution, role (`student`, `teacher`, `school_admin`), status (`pending`, `active`, `rejected`) |
+| `memberships` | account, institution, role (`student`, `teacher`, `school_admin`), status (`pending`, `active`, `rejected`, `suspended`); who suspended a student, in which role, and when |
 | `invite_codes` | school codes for students or teachers, with expiry and use limits |
 
 No learning data is stored in the directory.
@@ -116,6 +116,13 @@ Learner routes also require `learner_id` to be the caller's own account ID.
 - While a request is pending, the learner keeps learning in Tinsel Independent.
 - Progress is kept per institution. Independent progress is not copied into a
   school when a learner joins.
+- Schools can suspend a student: school admins any student, teachers students in
+  the classes they teach (by confirmed class, else the class asked for). Only a
+  school admin can lift a school admin's suspension. A suspended student loses
+  the school's space but keeps Tinsel Independent; nothing is deleted, and
+  reinstating restores the same membership and class. Tinsel admins do not
+  suspend individual students. Older directories are upgraded in place on
+  start-up (the memberships table is rebuilt to allow the new status).
 - Tinsel admins are flagged with a script (`Directory.make_platform_admin`); there
   is no admin screen yet.
 

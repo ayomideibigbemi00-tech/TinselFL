@@ -113,6 +113,13 @@ export function createApi(
         { class_level: classLevel },
       ),
 
+    // Suspend or reinstate a student of the current school. School admins:
+    // anyone; teachers: students in the classes they teach.
+    suspendStudent: (membershipId: string) =>
+      post<Membership>(`/api/v1/school/students/${enc(membershipId)}/suspend`),
+    reinstateStudent: (membershipId: string) =>
+      post<Membership>(`/api/v1/school/students/${enc(membershipId)}/reinstate`),
+
     // Teacher portal (the current school, from the caller's membership).
     teachingScope: () => request<TeachingScope>("/api/v1/teaching/scope"),
     teachingClasses: () => request<ClassSummary[]>("/api/v1/teaching/classes"),

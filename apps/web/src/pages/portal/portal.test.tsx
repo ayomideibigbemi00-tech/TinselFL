@@ -230,6 +230,7 @@ describe("school admin portal", () => {
     class_changes: 1,
     students_by_class: { jss1: 6, jss2: 5, jss3: 5, ss1: 5, ss2: 4, ss3: 4 },
     unassigned_students: 0,
+    suspended_students: 0,
   };
   const STAFF: StaffMember[] = [
     { membership_id: "a1", display_name: "Mrs Adeyemi", email: "", role: "school_admin", classes: [] },

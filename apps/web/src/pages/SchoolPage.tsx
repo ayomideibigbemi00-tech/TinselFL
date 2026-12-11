@@ -8,10 +8,11 @@ const STATUS_LABEL = {
   pending: "Waiting for your school to verify you",
   active: "Member",
   rejected: "Request declined",
+  suspended: "Suspended by your school",
 } as const;
 
 function classNote(item: Membership): string | null {
-  if (item.role !== "student" || item.status === "rejected") {
+  if (item.role !== "student" || item.status === "rejected" || item.status === "suspended") {
     return null;
   }
 
@@ -137,6 +138,13 @@ export function SchoolPage() {
               </li>
             ))}
           </ul>
+          {schoolMemberships.some((item) => item.status === "suspended") && (
+            <p className="muted">
+              While your school has you suspended you can keep learning on your
+              own in Tinsel Independent. Your school progress is kept. Speak to
+              your school to be reinstated.
+            </p>
+          )}
         </section>
       )}
 

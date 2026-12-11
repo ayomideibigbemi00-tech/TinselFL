@@ -14,6 +14,33 @@ const greenfield = {
 };
 
 describe("SchoolPage", () => {
+  it("tells a suspended student, and does not offer to rejoin", async () => {
+    fakeFetch({
+      "GET /api/v1/me": {
+        ...ME,
+        memberships: [
+          ...ME.memberships,
+          {
+            membership_id: "m2",
+            account_id: "ada",
+            institution_id: "greenfield",
+            role: "student",
+            status: "suspended",
+            class_level: "jss1",
+            requested_class_level: "",
+          },
+        ],
+      },
+      "GET /api/v1/schools": [greenfield],
+    });
+    renderAs(<SchoolPage />);
+
+    expect(await screen.findByText("Suspended by your school")).toBeInTheDocument();
+    expect(screen.getByText(/keep learning on your own/)).toBeInTheDocument();
+    await userEvent.type(screen.getByLabelText("School name"), "green");
+    expect(screen.queryByRole("button", { name: "Ask to join" })).toBeNull();
+  });
+
   it("asks to join a listed school", async () => {
     const calls = fakeFetch({
       "GET /api/v1/me": ME,

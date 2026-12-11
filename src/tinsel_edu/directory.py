@@ -97,6 +97,10 @@ class StudentRecord:
     status: str
     class_level: str
     requested_class_level: str
+    # Set while the school has suspended the student (status "suspended").
+    suspended_at: int = 0
+    suspended_by_name: str = ""
+    suspended_by_role: str = ""
 
 
 @dataclass(frozen=True, slots=True)
@@ -149,7 +153,39 @@ class InviteCode:
     uses: int
 
 
-SCHEMA = """
+# The memberships table body, shared by SCHEMA and the upgrade that rebuilds
+# the table for directories created before students could be suspended.
+_MEMBERSHIPS_TABLE = """
+    membership_id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES accounts(account_id),
+    institution_id TEXT NOT NULL REFERENCES institutions(institution_id),
+    role TEXT NOT NULL CHECK (role IN ('student', 'teacher', 'school_admin')),
+    status TEXT NOT NULL
+        CHECK (status IN ('pending', 'active', 'rejected', 'suspended')),
+    created_at INTEGER NOT NULL,
+    decided_by TEXT REFERENCES accounts(account_id),
+    class_level TEXT NOT NULL DEFAULT '',
+    requested_class_level TEXT NOT NULL DEFAULT '',
+    -- Who suspended a student, in which role, and when ('' / 0 otherwise).
+    suspended_by TEXT NOT NULL DEFAULT '',
+    suspended_by_role TEXT NOT NULL DEFAULT '',
+    suspended_at INTEGER NOT NULL DEFAULT 0,
+
+    UNIQUE (account_id, institution_id, role)
+""".strip("\n")
+
+# Present in the memberships definition once the table allows suspension.
+_SUSPENDED_CHECK = "'rejected', 'suspended'"
+assert _SUSPENDED_CHECK in _MEMBERSHIPS_TABLE
+
+_MEMBERSHIP_INDEXES = """
+CREATE INDEX IF NOT EXISTS idx_memberships_account ON memberships(account_id);
+CREATE INDEX IF NOT EXISTS idx_memberships_institution
+    ON memberships(institution_id);
+"""
+
+SCHEMA = (
+    """
 CREATE TABLE IF NOT EXISTS institutions (
     institution_id TEXT PRIMARY KEY,
     name TEXT NOT NULL,
@@ -172,17 +208,7 @@ CREATE TABLE IF NOT EXISTS accounts (
 );
 
 CREATE TABLE IF NOT EXISTS memberships (
-    membership_id TEXT PRIMARY KEY,
-    account_id TEXT NOT NULL REFERENCES accounts(account_id),
-    institution_id TEXT NOT NULL REFERENCES institutions(institution_id),
-    role TEXT NOT NULL CHECK (role IN ('student', 'teacher', 'school_admin')),
-    status TEXT NOT NULL CHECK (status IN ('pending', 'active', 'rejected')),
-    created_at INTEGER NOT NULL,
-    decided_by TEXT REFERENCES accounts(account_id),
-    class_level TEXT NOT NULL DEFAULT '',
-    requested_class_level TEXT NOT NULL DEFAULT '',
-
-    UNIQUE (account_id, institution_id, role)
+{memberships}
 );
 
 CREATE TABLE IF NOT EXISTS invite_codes (
@@ -202,11 +228,9 @@ CREATE TABLE IF NOT EXISTS teacher_classes (
 
     PRIMARY KEY (membership_id, class_level)
 );
-
-CREATE INDEX IF NOT EXISTS idx_memberships_account ON memberships(account_id);
-CREATE INDEX IF NOT EXISTS idx_memberships_institution
-    ON memberships(institution_id);
-"""
+""".replace("{memberships}", _MEMBERSHIPS_TABLE)
+    + _MEMBERSHIP_INDEXES
+)
 
 
 class Directory:
@@ -242,6 +266,7 @@ class Directory:
                 (INDEPENDENT_INSTITUTION_ID, INDEPENDENT_INSTITUTION_NAME, _now()),
             )
 
+        _allow_suspended_memberships(self.path)
         self.institution_database(INDEPENDENT_INSTITUTION_ID).initialize()
 
     def institution_database(self, institution_id: str) -> Database:
@@ -690,6 +715,9 @@ class Directory:
         if membership.status == REJECTED:
             raise DirectoryError("This membership was declined")
 
+        if membership.status == SUSPENDED:
+            raise DirectoryError("Your school has suspended this membership")
+
         kind = self.get_institution(membership.institution_id).kind
 
         if kind == INDEPENDENT or class_level == membership.class_level:
@@ -712,7 +740,7 @@ class Directory:
         if not self.can_manage(decided_by, membership.institution_id):
             raise PermissionError("Not allowed to decide classes for this school")
 
-        if not membership.requested_class_level:
+        if membership.status == SUSPENDED or not membership.requested_class_level:
             raise DirectoryError("There is no class change waiting for a decision")
 
         if approve:
@@ -739,14 +767,14 @@ class Directory:
         if not self.can_manage(assigned_by, membership.institution_id):
             raise PermissionError("Not allowed to set classes for this school")
 
-        if membership.role != STUDENT or membership.status == REJECTED:
+        if membership.role != STUDENT or membership.status in (REJECTED, SUSPENDED):
             raise DirectoryError("Only current students have a class")
 
         self._set_classes(membership_id, class_level, "")
         return self.get_membership(membership_id)
 
     def students(self, institution_id: str) -> list[StudentRecord]:
-        """Current and waiting students of an institution, by name."""
+        """Current, waiting and suspended students of an institution, by name."""
 
         self.get_institution(institution_id)
 
@@ -754,11 +782,14 @@ class Directory:
             rows = connection.execute(
                 """
                 SELECT m.membership_id, a.display_name, m.status,
-                       m.class_level, m.requested_class_level
+                       m.class_level, m.requested_class_level,
+                       m.suspended_at, m.suspended_by_role,
+                       COALESCE(s.display_name, '') AS suspended_by_name
                 FROM memberships m
                 JOIN accounts a ON a.account_id = m.account_id
+                LEFT JOIN accounts s ON s.account_id = m.suspended_by
                 WHERE m.institution_id = ? AND m.role = 'student'
-                  AND m.status IN ('pending', 'active')
+                  AND m.status IN ('pending', 'active', 'suspended')
                 ORDER BY a.display_name COLLATE NOCASE, m.membership_id
                 """,
                 (institution_id,),
@@ -796,6 +827,110 @@ class Directory:
             )
             for row in rows
         ]
+
+    # Suspending students
+
+    def suspend_student(self, membership_id: str, suspended_by: str) -> Membership:
+        """Pause a student's membership of their school.
+
+        A suspended student loses access to the school (its lessons, class and
+        teachers' view) but keeps learning in Tinsel Independent. Nothing is
+        deleted: their school learning records stay in the school's database
+        and come back when they are reinstated.
+
+        School admins may suspend any student of their school; teachers only
+        students in the classes they teach.
+        """
+
+        membership = self.get_membership(membership_id)
+        role = self._discipline_role(suspended_by, membership, "suspend")
+
+        if membership.status == PENDING:
+            raise DirectoryError(
+                "This student is still asking to join. Decline the request instead."
+            )
+
+        if membership.status != ACTIVE:
+            raise DirectoryError("Only current students can be suspended")
+
+        with closing(self.connect()) as connection, connection:
+            connection.execute(
+                "UPDATE memberships SET status = 'suspended', suspended_by = ?, "
+                "suspended_by_role = ?, suspended_at = ? WHERE membership_id = ?",
+                (suspended_by, role, _now(), membership_id),
+            )
+
+        return self.get_membership(membership_id)
+
+    def reinstate_student(
+        self,
+        membership_id: str,
+        reinstated_by: str,
+    ) -> Membership:
+        """Lift a suspension. The student's records and class are as they were.
+
+        Same people as ``suspend_student``, except that only a school admin
+        can lift a suspension a school admin made.
+        """
+
+        membership = self.get_membership(membership_id)
+        role = self._discipline_role(reinstated_by, membership, "reinstate")
+
+        if membership.status != SUSPENDED:
+            raise DirectoryError("This student is not suspended")
+
+        with closing(self.connect()) as connection:
+            suspended_by_role = connection.execute(
+                "SELECT suspended_by_role FROM memberships WHERE membership_id = ?",
+                (membership_id,),
+            ).fetchone()["suspended_by_role"]
+
+        if suspended_by_role == SCHOOL_ADMIN and role != SCHOOL_ADMIN:
+            raise PermissionError(
+                "A school admin suspended this student, so only a school admin "
+                "can reinstate them"
+            )
+
+        with closing(self.connect()) as connection, connection:
+            connection.execute(
+                "UPDATE memberships SET status = 'active', suspended_by = '', "
+                "suspended_by_role = '', suspended_at = 0 WHERE membership_id = ?",
+                (membership_id,),
+            )
+
+        return self.get_membership(membership_id)
+
+    def _discipline_role(
+        self,
+        account_id: str,
+        membership: Membership,
+        action: str,
+    ) -> str:
+        """The staff role that lets an account suspend or reinstate a student.
+
+        Raises PermissionError when the account may not. Tinsel admins have no
+        say over who is in a school unless they also hold a staff role there.
+        """
+
+        if membership.role != STUDENT:
+            raise DirectoryError("Only students can be suspended")
+
+        staff = self.active_membership(account_id, membership.institution_id)
+
+        if staff is not None and staff.role == SCHOOL_ADMIN:
+            return SCHOOL_ADMIN
+
+        if staff is not None and staff.role == TEACHER:
+            if membership.effective_class_level in self.teacher_classes(
+                staff.membership_id
+            ):
+                return TEACHER
+
+            raise PermissionError(
+                f"You can only {action} students in the classes you teach"
+            )
+
+        raise PermissionError(f"Not allowed to {action} students of this school")
 
     # Staff
 
@@ -1067,6 +1202,12 @@ class Directory:
                 if existing[0].status == ACTIVE:
                     raise DirectoryError("You are already a member of this school")
 
+                if existing[0].status == SUSPENDED:
+                    raise DirectoryError(
+                        "Your school has suspended your membership. "
+                        "Ask your school to reinstate you."
+                    )
+
                 connection.execute(
                     "UPDATE memberships SET status = 'active', decided_by = NULL "
                     "WHERE membership_id = ?",
@@ -1165,8 +1306,72 @@ _LATER_COLUMNS = {
     "memberships": {
         "class_level": "TEXT NOT NULL DEFAULT ''",
         "requested_class_level": "TEXT NOT NULL DEFAULT ''",
+        "suspended_by": "TEXT NOT NULL DEFAULT ''",
+        "suspended_by_role": "TEXT NOT NULL DEFAULT ''",
+        "suspended_at": "INTEGER NOT NULL DEFAULT 0",
     },
 }
+
+
+def _allow_suspended_memberships(path: Path) -> None:
+    """Rebuild an older memberships table so its status may be 'suspended'.
+
+    SQLite cannot change a CHECK constraint in place, so this follows SQLite's
+    documented table-rebuild steps, in one transaction: create the new table,
+    copy every row, drop the old table, rename the new one. Rows, IDs and the
+    teacher_classes links are kept as they are. Directories created with the
+    current schema are left untouched.
+    """
+
+    def current_definition(connection: sqlite3.Connection) -> str:
+        row = connection.execute(
+            "SELECT sql FROM sqlite_master WHERE type = 'table' "
+            "AND name = 'memberships'"
+        ).fetchone()
+        return row[0] if row is not None else ""
+
+    with closing(sqlite3.connect(path, isolation_level=None)) as connection:
+        if _SUSPENDED_CHECK in current_definition(connection):
+            return
+
+        # Must be set outside a transaction; the old table is dropped while
+        # teacher_classes still refers to it by name.
+        connection.execute("PRAGMA foreign_keys = OFF")
+        connection.execute("BEGIN IMMEDIATE")
+
+        try:
+            # Another process may have upgraded it while we waited.
+            if _SUSPENDED_CHECK not in current_definition(connection):
+                columns = ", ".join(
+                    row[1]
+                    for row in connection.execute("PRAGMA table_info(memberships)")
+                )
+                connection.execute(
+                    f"CREATE TABLE memberships_upgrade ({_MEMBERSHIPS_TABLE})"
+                )
+                connection.execute(
+                    f"INSERT INTO memberships_upgrade ({columns}) "
+                    f"SELECT {columns} FROM memberships"
+                )
+                connection.execute("DROP TABLE memberships")
+                connection.execute(
+                    "ALTER TABLE memberships_upgrade RENAME TO memberships"
+                )
+                for statement in _MEMBERSHIP_INDEXES.split(";"):
+                    if statement.strip():
+                        connection.execute(statement)
+
+                problems = connection.execute("PRAGMA foreign_key_check").fetchall()
+
+                if problems:
+                    raise sqlite3.IntegrityError(
+                        f"Directory upgrade found broken links: {problems[:5]}"
+                    )
+
+            connection.execute("COMMIT")
+        except BaseException:
+            connection.execute("ROLLBACK")
+            raise
 
 
 def _add_missing_columns(connection: sqlite3.Connection) -> None:

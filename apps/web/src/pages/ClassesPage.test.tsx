@@ -23,6 +23,12 @@ const TEACHER: Me = {
   ],
 };
 
+const NOT_SUSPENDED = {
+  suspended_at: 0,
+  suspended_by_name: "",
+  suspended_by_role: "",
+} as const;
+
 const STUDENTS: Student[] = [
   {
     membership_id: "s1",
@@ -30,6 +36,7 @@ const STUDENTS: Student[] = [
     status: "active",
     class_level: "jss1",
     requested_class_level: "",
+    ...NOT_SUSPENDED,
   },
   {
     membership_id: "s2",
@@ -37,6 +44,7 @@ const STUDENTS: Student[] = [
     status: "active",
     class_level: "jss1",
     requested_class_level: "jss2",
+    ...NOT_SUSPENDED,
   },
   {
     membership_id: "s3",
@@ -44,6 +52,49 @@ const STUDENTS: Student[] = [
     status: "pending",
     class_level: "",
     requested_class_level: "ss1",
+    ...NOT_SUSPENDED,
+  },
+];
+
+const ADMIN: Me = {
+  ...TEACHER,
+  memberships: [
+    ME.memberships[0],
+    { ...TEACHER.memberships[1], membership_id: "a1", role: "school_admin" },
+  ],
+};
+
+// Dami is in SS2, which the teacher does not teach. Efe and Femi are
+// suspended: Efe by a school admin, Femi by a teacher.
+const MORE: Student[] = [
+  ...STUDENTS,
+  {
+    membership_id: "s4",
+    display_name: "Dami Ojo",
+    status: "active",
+    class_level: "ss2",
+    requested_class_level: "",
+    ...NOT_SUSPENDED,
+  },
+  {
+    membership_id: "s5",
+    display_name: "Efe Musa",
+    status: "suspended",
+    class_level: "jss1",
+    requested_class_level: "",
+    suspended_at: 1_796_947_200,
+    suspended_by_name: "Mrs Adeyemi",
+    suspended_by_role: "school_admin",
+  },
+  {
+    membership_id: "s6",
+    display_name: "Femi Lawal",
+    status: "suspended",
+    class_level: "jss1",
+    requested_class_level: "",
+    suspended_at: 1_796_947_200,
+    suspended_by_name: "Mrs Bello",
+    suspended_by_role: "teacher",
   },
 ];
 
@@ -98,6 +149,68 @@ describe("ClassesPage", () => {
       ["/api/v1/schools/greenfield/join-requests/s3", { approve: true }],
       ["/api/v1/schools/greenfield/students/s1/class", { class_level: "jss2" }],
     ]);
+  });
+
+  it("lets a teacher suspend students in their classes, after confirming", async () => {
+    const calls = fakeFetch({
+      "GET /api/v1/me": TEACHER,
+      "GET /api/v1/schools/greenfield/students": MORE,
+      "GET /api/v1/teaching/scope": { role: "teacher", classes: ["jss1"] },
+      "POST /api/v1/school/students/s1/suspend": { ...STUDENTS[0], status: "suspended" },
+    });
+    renderAs(<ClassesPage />);
+
+    const suspend = await screen.findByRole("button", { name: "Suspend Bola Ade" });
+    expect(screen.queryByRole("button", { name: "Suspend Dami Ojo" })).toBeNull();
+
+    await userEvent.click(suspend);
+    expect(screen.getByText(/Nothing is deleted/)).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(calls.filter((call) => call.method === "POST")).toEqual([]);
+
+    await userEvent.click(screen.getByRole("button", { name: "Suspend Bola Ade" }));
+    await userEvent.click(screen.getByRole("button", { name: "Suspend" }));
+
+    expect(
+      calls.filter((call) => call.method === "POST").map((call) => call.path),
+    ).toEqual(["/api/v1/school/students/s1/suspend"]);
+  });
+
+  it("lists suspended students; only admins lift an admin's suspension", async () => {
+    const calls = fakeFetch({
+      "GET /api/v1/me": TEACHER,
+      "GET /api/v1/schools/greenfield/students": MORE,
+      "GET /api/v1/teaching/scope": { role: "teacher", classes: ["jss1"] },
+      "POST /api/v1/school/students/s6/reinstate": { ...MORE[5], status: "active" },
+    });
+    renderAs(<ClassesPage />);
+
+    const list = await screen.findByRole("region", { name: /Suspended/ });
+    expect(within(list).getByText(/by Mrs Adeyemi/)).toBeInTheDocument();
+    expect(within(list).getByText(/Only a school admin can reinstate/)).toBeInTheDocument();
+    expect(within(list).queryByRole("button", { name: "Reinstate Efe Musa" })).toBeNull();
+    // Suspended students are not listed in their class.
+    const jss1 = screen.getByRole("region", { name: /JSS1/ });
+    expect(within(jss1).queryByText("Efe Musa")).toBeNull();
+
+    await userEvent.click(within(list).getByRole("button", { name: "Reinstate Femi Lawal" }));
+
+    expect(
+      calls.filter((call) => call.method === "POST").map((call) => call.path),
+    ).toEqual(["/api/v1/school/students/s6/reinstate"]);
+  });
+
+  it("lets a school admin suspend anyone and reinstate anyone", async () => {
+    localStorage.setItem("tinsel.institution", "greenfield");
+    fakeFetch({
+      "GET /api/v1/me": ADMIN,
+      "GET /api/v1/schools/greenfield/students": MORE,
+    });
+    renderAs(<ClassesPage />);
+
+    expect(await screen.findByRole("button", { name: "Suspend Dami Ojo" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Reinstate Efe Musa" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Reinstate Femi Lawal" })).toBeInTheDocument();
   });
 
   it("is only for teachers and school admins", async () => {
