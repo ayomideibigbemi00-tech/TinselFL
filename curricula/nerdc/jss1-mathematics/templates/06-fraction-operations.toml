@@ -1,0 +1,142 @@
+# Question templates for JSS1 Fraction operations.
+
+[[templates]]
+id = "jss1_add_subtract_fractions_t1"
+concept = "jss1_add_subtract_fractions"
+difficulty = 0.4
+type = "short_answer"
+prompt = "Work out {a}/{b} + {c}/{d}. Give a fraction in lowest terms, for example 3/7."
+answer = "frac(a, b) + frac(c, d)"
+format = "fraction"
+where = ["b != d", "gcd(a, b) == 1", "gcd(c, d) == 1", "answer_ok"]
+working = [
+    "The bottom numbers are different, so first make them the same. The LCM of {b} and {d} is {m}.",
+    "{a}/{b} = {a * m // b}/{m} (multiply the top and bottom by {m // b}). {c}/{d} = {c * m // d}/{m} (multiply the top and bottom by {m // d}).",
+    "Add the top numbers and keep the bottom: {a * m // b} + {c * m // d} = {top}, so {top}/{m}.",
+    { when = "gcd(top, m) > 1", text = "Simplify: divide the top and bottom by {gcd(top, m)} to get {answer:fraction}." },
+]
+checks = ["answer * m == top"]
+
+[templates.vars]
+b = "randint(2, 10)"
+d = "randint(2, 10)"
+a = "randint(1, b - 1)"
+c = "randint(1, d - 1)"
+m = "lcm(b, d)"
+top = "a * m // b + c * m // d"
+answer_ok = "m <= 60"
+
+[[templates]]
+id = "jss1_add_subtract_fractions_t2"
+concept = "jss1_add_subtract_fractions"
+difficulty = 0.6
+type = "short_answer"
+prompt = "Work out {a}/{b} - {c}/{d}. Give a fraction in lowest terms, for example 3/7."
+answer = "frac(a, b) - frac(c, d)"
+format = "fraction"
+where = ["b != d", "gcd(a, b) == 1", "gcd(c, d) == 1", "frac(a, b) > frac(c, d)", "m <= 60"]
+working = [
+    "The bottom numbers are different, so first make them the same. The LCM of {b} and {d} is {m}.",
+    "{a}/{b} = {a * m // b}/{m} and {c}/{d} = {c * m // d}/{m}.",
+    "Take away the top numbers and keep the bottom: {a * m // b} - {c * m // d} = {top}, so {top}/{m}.",
+    { when = "gcd(top, m) > 1", text = "Simplify: divide the top and bottom by {gcd(top, m)} to get {answer:fraction}." },
+]
+checks = ["answer > 0", "answer * m == top"]
+
+[templates.vars]
+b = "randint(2, 10)"
+d = "randint(2, 10)"
+a = "randint(1, b - 1)"
+c = "randint(1, d - 1)"
+m = "lcm(b, d)"
+top = "a * m // b - c * m // d"
+
+[[templates]]
+id = "jss1_add_subtract_fractions_t3"
+concept = "jss1_add_subtract_fractions"
+difficulty = 0.75
+type = "short_answer"
+prompt = "{name} had {a}/{b} of a cake and gave away {c}/{d} of the cake. What fraction of the cake does {name} have left? Give a fraction in lowest terms."
+answer = "frac(a, b) - frac(c, d)"
+format = "fraction"
+where = ["b != d", "gcd(a, b) == 1", "gcd(c, d) == 1", "frac(a, b) > frac(c, d)", "m <= 60"]
+working = [
+    "What is left = what {name} had - what was given away = {a}/{b} - {c}/{d}.",
+    "Make the bottom numbers the same. The LCM of {b} and {d} is {m}: {a}/{b} = {a * m // b}/{m} and {c}/{d} = {c * m // d}/{m}.",
+    "{a * m // b}/{m} - {c * m // d}/{m} = {top}/{m}.",
+    { when = "gcd(top, m) > 1", text = "Simplify: divide the top and bottom by {gcd(top, m)} to get {answer:fraction}." },
+]
+checks = ["answer > 0", "answer < 1"]
+
+[templates.vars]
+name = "choice('Ada', 'Musa', 'Ngozi', 'Tunde', 'Bola', 'Chidi', 'Amina')"
+b = "randint(3, 10)"
+d = "randint(3, 12)"
+a = "randint(2, b - 1)"
+c = "randint(1, d - 1)"
+m = "lcm(b, d)"
+top = "a * m // b - c * m // d"
+
+[[templates]]
+id = "jss1_multiply_divide_fractions_t1"
+concept = "jss1_multiply_divide_fractions"
+difficulty = 0.25
+type = "short_answer"
+prompt = "Work out {a}/{b} × {c}/{d}. Give a fraction in lowest terms, for example 3/7."
+answer = "frac(a, b) * frac(c, d)"
+format = "fraction"
+where = ["gcd(a, b) == 1", "gcd(c, d) == 1"]
+working = [
+    "To multiply fractions, multiply the top numbers together and the bottom numbers together.",
+    "Top: {a} × {c} = {a * c}. Bottom: {b} × {d} = {b * d}. So {a * c}/{b * d}.",
+    { when = "gcd(a * c, b * d) > 1", text = "Simplify: divide the top and bottom by {gcd(a * c, b * d)} to get {answer:fraction}." },
+]
+
+[templates.vars]
+b = "randint(2, 9)"
+d = "randint(2, 9)"
+a = "randint(1, b - 1)"
+c = "randint(1, d - 1)"
+
+[[templates]]
+id = "jss1_multiply_divide_fractions_t2"
+concept = "jss1_multiply_divide_fractions"
+difficulty = 0.45
+type = "short_answer"
+prompt = "What is {a}/{b} of ₦{amount:comma}? Give the number of naira."
+answer = "frac(a, b) * amount"
+format = "int"
+where = ["gcd(a, b) == 1"]
+working = [
+    "'Of' means multiply. First find 1/{b} by dividing by {b}: ₦{amount:comma} ÷ {b} = ₦{amount // b:comma}.",
+    "Then {a}/{b} is {a} of those parts: {a} × ₦{amount // b:comma} = ₦{answer:comma}.",
+]
+checks = ["answer * b == a * amount"]
+
+[templates.vars]
+b = "randint(2, 10)"
+a = "randint(1, b - 1)"
+amount = "b * randint(2, 50) * choice(10, 50, 100)"
+
+[[templates]]
+id = "jss1_multiply_divide_fractions_t3"
+concept = "jss1_multiply_divide_fractions"
+difficulty = 0.7
+type = "short_answer"
+prompt = "Work out {a}/{b} ÷ {c}/{d}. Give a mixed number in lowest terms, for example 2 3/4."
+answer = "frac(a, b) / frac(c, d)"
+format = "mixed"
+where = ["gcd(a, b) == 1", "gcd(c, d) == 1", "answer_value > 1", "den(answer_value) > 1"]
+working = [
+    "To divide by a fraction, turn it upside down and multiply: {a}/{b} ÷ {c}/{d} = {a}/{b} × {d}/{c}.",
+    "Top: {a} × {d} = {a * d}. Bottom: {b} × {c} = {b * c}. So {a * d}/{b * c}.",
+    { when = "gcd(a * d, b * c) > 1", text = "Simplify: divide the top and bottom by {gcd(a * d, b * c)} to get {answer_value:fraction}." },
+    "As a mixed number: {num(answer_value)} ÷ {den(answer_value)} = {whole(answer_value)} remainder {num(answer_value) % den(answer_value)}, so {answer:mixed}.",
+]
+
+[templates.vars]
+b = "randint(2, 9)"
+a = "randint(1, b - 1)"
+d = "randint(2, 12)"
+c = "randint(1, d - 1)"
+answer_value = "frac(a, b) / frac(c, d)"

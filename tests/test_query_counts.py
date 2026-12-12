@@ -212,3 +212,63 @@ def test_counts_are_per_concept(maths):
 
     assert len(per_concept) == 214
     assert min(per_concept.values()) >= 15
+
+
+# A next activity with question templates also reads the templates and the
+# concept's answered template questions: a few more round trips, still fixed.
+MAX_CONNECTIONS_PER_ACTIVITY = 30
+
+
+@pytest.fixture
+def template_services(maths):
+    from tinsel_edu.repositories import QuestionTemplateRepository
+
+    questions = QuestionRepository(maths)
+    content = LearningContentRepository(maths)
+    completions = ContentCompletionRepository(maths)
+    assessment = AssessmentService(
+        questions=questions,
+        responses=ResponseRepository(maths),
+        school_id=maths.institution_id,
+        interactions=InteractionRepository(maths),
+        content=content,
+        completions=completions,
+        templates=QuestionTemplateRepository(maths),
+    )
+    learning = LearningService(
+        assessment=assessment,
+        concepts=ConceptRepository(maths),
+        content=content,
+        completions=completions,
+    )
+
+    return assessment, learning
+
+
+def test_template_activity_connections_do_not_grow_with_answers(template_services):
+    assessment, learning = template_services
+    learner = "template_learner"
+
+    def answer_on(concept_id, count):
+        for index in range(count):
+            question = learning.next_activity(
+                learner, "evaluation_first", concept_id=concept_id
+            )["question"]
+            assessment.submit_answer(
+                question_id=question.question_id,
+                response_id=f"{learner}_{concept_id}_{index}",
+                learner_id=learner,
+                submitted_answer=question.correct_answer,
+                timestamp=10_000 + index,
+                require_open=True,
+            )
+
+    answer_on("jss1_hcf", 10)
+    answer_on("jss1_lcm", 10)
+
+    for path in ("evaluation_first", "lessons_first"):
+        before = CountingDatabase.connections
+        learning.next_activity(learner, path, concept_id="jss1_add_subtract_fractions")
+        used = CountingDatabase.connections - before
+
+        assert used <= MAX_CONNECTIONS_PER_ACTIVITY, (path, used)

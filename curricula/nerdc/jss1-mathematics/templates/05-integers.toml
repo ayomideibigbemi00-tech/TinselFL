@@ -1,0 +1,96 @@
+# Question templates for JSS1 Integers (directed numbers).
+
+[[templates]]
+id = "jss1_number_line_t1"
+concept = "jss1_number_line"
+difficulty = 0.2
+type = "multiple_choice"
+prompt = "Which is greater: {a} or {b}?"
+answer = "max(a, b)"
+options = ["min(a, b)"]
+format = "int"
+where = ["a != b", "a < 0 or b < 0"]
+working = [
+    "On a number line, numbers get bigger as you go to the right.",
+    "{min(a, b)} is to the left of {max(a, b)}.",
+    "So {answer} is greater.",
+]
+
+[templates.vars]
+a = "randint(-30, 10)"
+b = "randint(-30, 10)"
+
+[[templates]]
+id = "jss1_number_line_t2"
+concept = "jss1_number_line"
+difficulty = 0.35
+type = "true_false"
+prompt = "True or false: {a} is greater than {b}."
+answer = "a > b"
+where = ["a != b", "a < 0", "b < 0"]
+working = [
+    "For negative numbers, the one closer to 0 is greater. On a number line it is further to the right.",
+    "{max(a, b)} is closer to 0 than {min(a, b)}.",
+    "So {max(a, b)} is greater, and the statement is {'true' if answer else 'false'}.",
+]
+
+[templates.vars]
+a = "randint(-20, -1)"
+b = "randint(-20, -1)"
+
+[[templates]]
+id = "jss1_number_line_t3"
+concept = "jss1_number_line"
+difficulty = 0.6
+type = "short_answer"
+prompt = "At night the temperature on a hill is {low} °C. By noon it is {high} °C. By how many degrees has it risen?"
+answer = "high - low"
+format = "int"
+working = [
+    "The rise is the difference: the noon temperature minus the night temperature.",
+    "{high} - ({low}) = {high} + {-low} = {answer}.",
+    "Check on a number line: from {low} up to 0 is {-low} degrees, then up to {high} is {high} more. {-low} + {high} = {answer}.",
+]
+checks = ["answer > high"]
+
+[templates.vars]
+low = "randint(-12, -1)"
+high = "randint(1, 18)"
+
+[[templates]]
+id = "jss1_add_subtract_integers_t1"
+concept = "jss1_add_subtract_integers"
+difficulty = 0.3
+type = "short_answer"
+prompt = "Work out {a} + {br(b)}."
+answer = "a + b"
+format = "int"
+where = ["a < 0 or b < 0", "a != 0", "b != 0"]
+working = [
+    { when = "b < 0", text = "Adding a negative number is the same as taking away: {a} + {br(b)} = {a} - {-b}." },
+    { when = "b > 0", text = "Start at {a} on the number line and move {b} to the right." },
+    "{a} + {br(b)} = {answer}.",
+]
+
+[templates.vars]
+a = "randint(-20, 20)"
+b = "randint(-20, 20)"
+
+[[templates]]
+id = "jss1_add_subtract_integers_t2"
+concept = "jss1_add_subtract_integers"
+difficulty = 0.6
+type = "short_answer"
+prompt = "Work out {a} - {br(b)}."
+answer = "a - b"
+format = "int"
+where = ["a != 0", "b != 0", "a < 0 or b < 0"]
+working = [
+    { when = "b < 0", text = "Taking away a negative number is the same as adding: {a} - {br(b)} = {a} + {-b}." },
+    { when = "b > 0", text = "Start at {a} on the number line and move {b} to the left." },
+    "{a} - {br(b)} = {answer}.",
+]
+
+[templates.vars]
+a = "randint(-30, 30)"
+b = "randint(-30, 30)"

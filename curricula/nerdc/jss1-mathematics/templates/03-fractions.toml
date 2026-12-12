@@ -1,0 +1,259 @@
+# Question templates for JSS1 Fractions.
+
+[[templates]]
+id = "jss1_equivalent_fractions_t1"
+concept = "jss1_equivalent_fractions"
+difficulty = 0.2
+type = "short_answer"
+prompt = "Fill the gap: {a}/{b} = ?/{b * k}. Type the missing number."
+answer = "a * k"
+format = "int"
+where = ["gcd(a, b) == 1"]
+working = [
+    "Equivalent fractions are equal fractions. Whatever you do to the bottom number, do the same to the top number.",
+    "The bottom number went from {b} to {b * k}. {b} × {k} = {b * k}.",
+    "So multiply the top number by {k} too: {a} × {k} = {answer}.",
+]
+checks = ["frac(answer, b * k) == frac(a, b)"]
+
+[templates.vars]
+b = "randint(2, 12)"
+a = "randint(1, b - 1)"
+k = "randint(2, 9)"
+
+[[templates]]
+id = "jss1_equivalent_fractions_t2"
+concept = "jss1_equivalent_fractions"
+difficulty = 0.45
+type = "short_answer"
+prompt = "Write {a * k}/{b * k} in its lowest terms. Give a fraction like 2/3."
+answer = "frac(a, b)"
+format = "fraction"
+where = ["gcd(a, b) == 1"]
+working = [
+    "Lowest terms means no whole number bigger than 1 divides both the top and the bottom.",
+    "The HCF of {a * k} and {b * k} is {k}.",
+    "Divide both by {k}: {a * k} ÷ {k} = {a} and {b * k} ÷ {k} = {b}.",
+]
+checks = ["den(answer) == b"]
+
+[templates.vars]
+b = "randint(3, 12)"
+a = "randint(1, b - 1)"
+k = "randint(2, 9)"
+
+[[templates]]
+id = "jss1_equivalent_fractions_t3"
+concept = "jss1_equivalent_fractions"
+difficulty = 0.35
+type = "multiple_choice"
+prompt = "Which fraction is NOT equivalent to {a}/{b}?"
+answer = "fr(a * m + s, b * m)"
+options = ["fr(a * k1, b * k1)", "fr(a * k2, b * k2)", "fr(a * k3, b * k3)"]
+format = "text"
+where = ["gcd(a, b) == 1", "k1 < k2", "k2 < k3", "gcd(a * m + s, b * m) == 1", "a * m + s > 0"]
+working = [
+    "Equivalent fractions come from multiplying the top and the bottom by the same number.",
+    "{a * k1}/{b * k1}: both × {k1}. {a * k2}/{b * k2}: both × {k2}. {a * k3}/{b * k3}: both × {k3}. These are all equal to {a}/{b}.",
+    "{a * m + s}/{b * m} cannot be made that way, because it is already in lowest terms, so it is not equal to {a}/{b}.",
+]
+checks = ["frac(a * m + s, b * m) != frac(a, b)"]
+
+[templates.vars]
+b = "randint(3, 9)"
+a = "randint(1, b - 1)"
+k1 = "randint(2, 6)"
+k2 = "randint(3, 7)"
+k3 = "randint(4, 9)"
+m = "randint(2, 8)"
+s = "choice(1, -1)"
+
+[[templates]]
+id = "jss1_comparing_fractions_t1"
+concept = "jss1_comparing_fractions"
+difficulty = 0.35
+type = "multiple_choice"
+prompt = "Which is larger: {a}/{b} or {c}/{d}?"
+answer = "fr(a, b) if frac(a, b) > frac(c, d) else fr(c, d)"
+options = ["fr(c, d) if frac(a, b) > frac(c, d) else fr(a, b)"]
+format = "text"
+where = ["b != d", "gcd(a, b) == 1", "gcd(c, d) == 1", "frac(a, b) != frac(c, d)"]
+working = [
+    "To compare fractions, give them the same bottom number. The LCM of {b} and {d} is {lcm(b, d)}.",
+    "{a}/{b} = {a * lcm(b, d) // b}/{lcm(b, d)} and {c}/{d} = {c * lcm(b, d) // d}/{lcm(b, d)}.",
+    "Now compare the top numbers: the bigger one belongs to the larger fraction, {answer}.",
+]
+
+[templates.vars]
+b = "randint(2, 12)"
+d = "randint(2, 12)"
+a = "randint(1, b - 1)"
+c = "randint(1, d - 1)"
+
+[[templates]]
+id = "jss1_comparing_fractions_t2"
+concept = "jss1_comparing_fractions"
+difficulty = 0.5
+type = "true_false"
+prompt = "True or false: {a}/{b} is greater than {c}/{d}."
+answer = "frac(a, b) > frac(c, d)"
+where = ["b != d", "gcd(a, b) == 1", "gcd(c, d) == 1", "frac(a, b) != frac(c, d)"]
+working = [
+    "Make the bottom numbers the same. The LCM of {b} and {d} is {lcm(b, d)}.",
+    "{a}/{b} = {a * lcm(b, d) // b}/{lcm(b, d)} and {c}/{d} = {c * lcm(b, d) // d}/{lcm(b, d)}.",
+    "{max(frac(a, b), frac(c, d)):fraction} is the greater fraction, so the statement is {'true' if answer else 'false'}.",
+]
+
+[templates.vars]
+b = "randint(3, 12)"
+d = "randint(3, 12)"
+a = "randint(1, b - 1)"
+c = "randint(1, d - 1)"
+
+[[templates]]
+id = "jss1_comparing_fractions_t3"
+concept = "jss1_comparing_fractions"
+difficulty = 0.7
+type = "multiple_choice"
+prompt = "Put these fractions in order, smallest first: {join(', ', shown, 'fraction')}."
+answer = "join(', ', sorted(shown), 'fraction')"
+options = [
+    "join(', ', (sorted(shown)[1], sorted(shown)[0], sorted(shown)[2]), 'fraction')",
+    "join(', ', (sorted(shown)[0], sorted(shown)[2], sorted(shown)[1]), 'fraction')",
+    "join(', ', (sorted(shown)[2], sorted(shown)[1], sorted(shown)[0]), 'fraction')",
+]
+format = "text"
+where = ["x != y", "y != z", "x != z", "den(x) != den(y)", "den(y) != den(z)", "den(x) != den(z)", "den(x) > 1", "den(y) > 1", "den(z) > 1"]
+working = [
+    "Give all three fractions the same bottom number. The LCM of {den(x)}, {den(y)} and {den(z)} is {lcm(den(x), den(y), den(z))}.",
+    "{x:fraction} = {x * lcm(den(x), den(y), den(z))}/{lcm(den(x), den(y), den(z))}, {y:fraction} = {y * lcm(den(x), den(y), den(z))}/{lcm(den(x), den(y), den(z))}, {z:fraction} = {z * lcm(den(x), den(y), den(z))}/{lcm(den(x), den(y), den(z))}.",
+    "Order them by their top numbers, smallest first: {answer}.",
+]
+
+[templates.vars]
+x = "frac(randint(1, 8), randint(2, 9))"
+y = "frac(randint(1, 8), randint(2, 9))"
+z = "frac(randint(1, 10), randint(2, 11))"
+shown = "(x, y, z)"
+
+[[templates]]
+id = "jss1_fractions_decimals_percentages_t1"
+concept = "jss1_fractions_decimals_percentages"
+difficulty = 0.25
+type = "short_answer"
+prompt = "Write {a}/{b} as a decimal."
+answer = "frac(a, b)"
+format = "decimal"
+where = ["gcd(a, b) == 1"]
+working = [
+    "A fraction means the top number divided by the bottom number.",
+    "Make the bottom number 10, 100 or 1000: {b} × {p // b} = {p}, so {a}/{b} = {a * p // b}/{p}.",
+    "{a * p // b}/{p} = {answer:decimal}.",
+]
+
+[templates.vars]
+b = "choice(2, 4, 5, 8, 10, 20, 25, 50)"
+a = "randint(1, b - 1)"
+p = "10 if 10 % b == 0 else (100 if 100 % b == 0 else 1000)"
+
+[[templates]]
+id = "jss1_fractions_decimals_percentages_t2"
+concept = "jss1_fractions_decimals_percentages"
+difficulty = 0.5
+type = "short_answer"
+prompt = "Write {p}% as a fraction in its lowest terms (for example 2/5)."
+answer = "frac(p, 100)"
+format = "fraction"
+where = ["gcd(p, 100) > 1"]
+working = [
+    "Per cent means out of 100, so {p}% = {p}/100.",
+    "The HCF of {p} and 100 is {gcd(p, 100)}. Divide the top and the bottom by {gcd(p, 100)}.",
+    "{p} ÷ {gcd(p, 100)} = {num(answer)} and 100 ÷ {gcd(p, 100)} = {den(answer)}.",
+]
+
+[templates.vars]
+p = "randint(2, 98)"
+
+[[templates]]
+id = "jss1_fractions_decimals_percentages_t3"
+concept = "jss1_fractions_decimals_percentages"
+difficulty = 0.4
+type = "short_answer"
+prompt = "Write {x:decimal} as a percentage. Type the number only, without the % sign."
+answer = "x * 100"
+format = "decimal"
+working = [
+    "To change a decimal to a percentage, multiply by 100.",
+    "{x:decimal} × 100 = {answer:decimal}.",
+    "So {x:decimal} = {answer:decimal}%.",
+]
+
+[templates.vars]
+x = "frac(randint(1, 199), choice(100, 100, 1000))"
+
+[[templates]]
+id = "jss1_fraction_types_t1"
+concept = "jss1_fraction_types"
+difficulty = 0.2
+type = "multiple_choice"
+prompt = "What kind of fraction is {shown}?"
+answer = "kind"
+options = ["choice_a", "choice_b"]
+format = "text"
+working = [
+    "A proper fraction has a top number smaller than its bottom number. An improper fraction has a top number equal to or bigger than its bottom number. A mixed number is a whole number with a fraction.",
+    "Look at {shown}: {why}.",
+    "So it is {'a' if kind != 'improper fraction' else 'an'} {kind}.",
+]
+
+[templates.vars]
+style = "randint(0, 2)"
+b = "randint(2, 12)"
+a = "randint(1, b - 1)"
+w = "randint(1, 9)"
+top = "randint(b, 3 * b)"
+str_mixed = "text(w) + ' ' + fr(a, b)"
+shown = "fr(a, b) if style == 0 else (fr(top, b) if style == 1 else str_mixed)"
+kind = "('proper fraction', 'improper fraction', 'mixed number')[style]"
+why = "('the top number ' + text(a) + ' is smaller than the bottom number ' + text(b), 'the top number ' + text(top) + ' is not smaller than the bottom number ' + text(b), 'it is the whole number ' + text(w) + ' with the fraction ' + fr(a, b))[style]"
+choice_a = "('improper fraction', 'proper fraction', 'proper fraction')[style]"
+choice_b = "('mixed number', 'mixed number', 'improper fraction')[style]"
+
+[[templates]]
+id = "jss1_fraction_types_t2"
+concept = "jss1_fraction_types"
+difficulty = 0.35
+type = "short_answer"
+prompt = "Write {w} {a}/{b} as an improper fraction (for example 9/2)."
+answer = "frac(w * b + a, b)"
+format = "fraction"
+where = ["gcd(a, b) == 1"]
+working = [
+    "An improper fraction has a top number bigger than its bottom number. Each whole one is {b}/{b}.",
+    "So {w} wholes = {w} × {b} = {w * b} pieces of size 1/{b}, which is {w * b}/{b}.",
+    "Add the {a}/{b}: {w * b} + {a} = {w * b + a}. So {w} {a}/{b} = {w * b + a}/{b}.",
+]
+
+[templates.vars]
+b = "randint(2, 12)"
+a = "randint(1, b - 1)"
+w = "randint(1, 12)"
+
+[[templates]]
+id = "jss1_fraction_types_t3"
+concept = "jss1_fraction_types"
+difficulty = 0.6
+type = "short_answer"
+prompt = "Write {top}/{b} as a mixed number, with a space, for example 2 1/3."
+answer = "frac(top, b)"
+format = "mixed"
+where = ["top % b != 0", "gcd(top, b) == 1"]
+working = [
+    "Divide the top number by the bottom number: {top} ÷ {b} = {top // b} remainder {top % b}.",
+    "The answer to the division, {top // b}, is the whole number. The remainder, {top % b}, is the new top number, over {b}.",
+    "So {top}/{b} = {answer:mixed}.",
+]
+
+[templates.vars]
+b = "randint(2, 12)"
+top = "randint(b + 1, 12 * b)"

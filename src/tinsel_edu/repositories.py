@@ -4,12 +4,14 @@ import json
 import sqlite3
 import uuid
 from contextlib import closing
+from functools import lru_cache
 
 from .concepts import Concept
 from .content import ContentCompletion, LearningContent
 from .curriculum import AcademicField, Subject, Topic
 from .data import Interaction
 from .database import Database
+from .question_templates import QuestionTemplate
 from .questions import Question
 from .responses import LearnerResponse
 
@@ -648,9 +650,10 @@ class QuestionRepository:
                 options,
                 correct_answer,
                 working,
-                working_regular
+                working_regular,
+                template_id
             )
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 question.question_id,
@@ -662,8 +665,31 @@ class QuestionRepository:
                 question.correct_answer,
                 question.working,
                 question.working_regular,
+                question.template_id,
             ),
         )
+
+    def add_instance(
+        self,
+        question: Question,
+        connection: sqlite3.Connection,
+    ) -> None:
+        """Store a question made from a template, if it is not stored yet.
+
+        Two answers to the same new question can arrive together; the second
+        finds it stored and leaves it as it is.
+        """
+
+        if not question.template_id:
+            raise ValueError("Only questions made from a template are instances")
+
+        exists = connection.execute(
+            "SELECT 1 FROM questions WHERE question_id = ?",
+            (question.question_id,),
+        ).fetchone()
+
+        if exists is None:
+            self._insert(question, connection)
 
     def _build_question(self, row) -> Question:
         """Convert a database row into a Question object."""
@@ -684,6 +710,7 @@ class QuestionRepository:
             working_regular=row["working_regular"]
             if "working_regular" in columns
             else "",
+            template_id=row["template_id"] if "template_id" in columns else "",
         )
 
     def get(self, question_id: str) -> Question:
@@ -701,7 +728,8 @@ class QuestionRepository:
                     options,
                     correct_answer,
                     working,
-                    working_regular
+                    working_regular,
+                    template_id
                 FROM questions
                 WHERE question_id = ?
                 """,
@@ -713,8 +741,12 @@ class QuestionRepository:
 
         return self._build_question(row)
 
-    def get_all(self) -> list[Question]:
-        """Retrieve every question."""
+    def get_all(self, include_instances: bool = False) -> list[Question]:
+        """Retrieve every question of the fixed bank.
+
+        With ``include_instances``, questions made from templates for
+        learners (stored once answered) are included too.
+        """
 
         with closing(self.database.connect()) as connection:
             rows = connection.execute(
@@ -726,16 +758,27 @@ class QuestionRepository:
                     difficulty,
                     question_type,
                     options,
-                    correct_answer
+                    correct_answer,
+                    template_id
                 FROM questions
+                WHERE ? OR template_id = ''
                 ORDER BY question_id
-                """
+                """,
+                (include_instances,),
             ).fetchall()
 
         return [self._build_question(row) for row in rows]
 
-    def get_by_concept(self, concept_id: str) -> list[Question]:
-        """Retrieve all questions belonging to a concept."""
+    def get_by_concept(
+        self,
+        concept_id: str,
+        include_instances: bool = False,
+    ) -> list[Question]:
+        """Retrieve a concept's questions from the fixed bank.
+
+        With ``include_instances``, questions made from its templates for
+        learners (stored once answered) are included too.
+        """
 
         with closing(self.database.connect()) as connection:
             rows = connection.execute(
@@ -747,12 +790,13 @@ class QuestionRepository:
                     difficulty,
                     question_type,
                     options,
-                    correct_answer
+                    correct_answer,
+                    template_id
                 FROM questions
-                WHERE concept_id = ?
+                WHERE concept_id = ? AND (? OR template_id = '')
                 ORDER BY question_id
                 """,
-                (concept_id,),
+                (concept_id, include_instances),
             ).fetchall()
 
         return [self._build_question(row) for row in rows]
@@ -770,6 +814,22 @@ class QuestionRepository:
             ).fetchall()
 
         return {row["question_id"]: row["concept_id"] for row in rows}
+
+    def slots_by_question(self) -> dict[str, tuple[str, str]]:
+        """Map every question ID to (concept ID, template ID), in one query.
+
+        The template ID is "" for fixed questions. A learner's answers to
+        questions made from one template count against that template.
+        """
+
+        with closing(self.database.connect()) as connection:
+            rows = connection.execute(
+                "SELECT question_id, concept_id, template_id FROM questions"
+            ).fetchall()
+
+        return {
+            row["question_id"]: (row["concept_id"], row["template_id"]) for row in rows
+        }
 
     def get_by_difficulty(
         self,
@@ -795,13 +855,114 @@ class QuestionRepository:
                     options,
                     correct_answer
                 FROM questions
-                WHERE difficulty BETWEEN ? AND ?
+                WHERE difficulty BETWEEN ? AND ? AND template_id = ''
                 ORDER BY difficulty, question_id
                 """,
                 (minimum, maximum),
             ).fetchall()
 
         return [self._build_question(row) for row in rows]
+
+
+@lru_cache(maxsize=2048)
+def _template_from_json(spec: str) -> QuestionTemplate:
+    return QuestionTemplate.from_spec(json.loads(spec))
+
+
+class QuestionTemplateRepository:
+    """Store and retrieve question templates from an institution database."""
+
+    def __init__(self, database: Database) -> None:
+        self.database = database
+
+    def add(
+        self,
+        template: QuestionTemplate,
+        connection: sqlite3.Connection | None = None,
+    ) -> None:
+        """Save a template, optionally using an existing transaction."""
+
+        if connection is not None:
+            self._insert(template, connection)
+            return
+
+        with closing(self.database.connect()) as owned_connection, owned_connection:
+            self._insert(template, owned_connection)
+
+    @staticmethod
+    def spec_json(template: QuestionTemplate) -> str:
+        """The template as JSON. Key order is kept: values are worked out in
+        the order ``vars`` lists them."""
+
+        return json.dumps(template.spec, ensure_ascii=False)
+
+    def _insert(
+        self,
+        template: QuestionTemplate,
+        connection: sqlite3.Connection,
+    ) -> None:
+        connection.execute(
+            """
+            INSERT INTO question_templates (
+                template_id,
+                concept_id,
+                difficulty,
+                question_type,
+                spec
+            )
+            VALUES (?, ?, ?, ?, ?)
+            """,
+            (
+                template.template_id,
+                template.concept_id,
+                template.difficulty,
+                template.question_type,
+                self.spec_json(template),
+            ),
+        )
+
+    def get(self, template_id: str) -> QuestionTemplate:
+        with closing(self.database.connect()) as connection:
+            row = connection.execute(
+                "SELECT spec FROM question_templates WHERE template_id = ?",
+                (template_id,),
+            ).fetchone()
+
+        if row is None:
+            raise KeyError(f"Unknown question template: {template_id}")
+
+        return _template_from_json(row["spec"])
+
+    def get_all(self) -> list[QuestionTemplate]:
+        with closing(self.database.connect()) as connection:
+            rows = connection.execute(
+                "SELECT spec FROM question_templates ORDER BY template_id"
+            ).fetchall()
+
+        return [_template_from_json(row["spec"]) for row in rows]
+
+    def get_by_concept(self, concept_id: str) -> list[QuestionTemplate]:
+        with closing(self.database.connect()) as connection:
+            rows = connection.execute(
+                """
+                SELECT spec FROM question_templates
+                WHERE concept_id = ?
+                ORDER BY template_id
+                """,
+                (concept_id,),
+            ).fetchall()
+
+        return [_template_from_json(row["spec"]) for row in rows]
+
+    def concept_ids_by_template(self) -> dict[str, str]:
+        """Map every template ID to its concept ID, in one query."""
+
+        with closing(self.database.connect()) as connection:
+            rows = connection.execute(
+                "SELECT template_id, concept_id FROM question_templates"
+            ).fetchall()
+
+        return {row["template_id"]: row["concept_id"] for row in rows}
 
 
 class ResponseRepository:

@@ -34,15 +34,20 @@ from .concepts import Concept
 from .content import LESSON, WORKED_EXAMPLE, LearningContent
 from .curriculum import AcademicField, Subject, Topic
 from .database import Database
+from .question_templates import QuestionTemplate, TemplateError, check_template
 from .questions import Question
 from .repositories import (
     AcademicFieldRepository,
     ConceptRepository,
     LearningContentRepository,
     QuestionRepository,
+    QuestionTemplateRepository,
     SubjectRepository,
     TopicRepository,
 )
+
+# Questions each template must make without a problem before it is stored.
+TEMPLATE_CHECK_SAMPLES = 60
 
 
 @dataclass(frozen=True)
@@ -55,6 +60,9 @@ class Curriculum:
     concepts: tuple[Concept, ...]
     content: tuple[LearningContent, ...]
     questions: tuple[Question, ...]
+    # Question templates (fresh numbers for each learner); see
+    # ``tinsel_edu.question_templates``.
+    templates: tuple[QuestionTemplate, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -437,8 +445,10 @@ def build_demo_curriculum() -> Curriculum:
 def validate_curriculum(curriculum: Curriculum) -> None:
     """Check a curriculum bundle before writing it.
 
-    Raises ``ValueError`` for unknown or circular prerequisites, and for any
-    concept that lacks a lesson, a worked example or a question.
+    Raises ``ValueError`` for unknown or circular prerequisites, for any
+    concept that lacks a lesson, a worked example or a question (fixed or
+    from a template), and for templates that name an unknown concept, reuse
+    an ID, or fail ``check_template``.
     """
 
     catalogue = ConceptCatalogue()
@@ -463,9 +473,57 @@ def validate_curriculum(curriculum: Curriculum) -> None:
 
         if not any(
             question.concept_id == concept.concept_id
-            for question in curriculum.questions
+            for question in (*curriculum.questions, *curriculum.templates)
         ):
             raise ValueError(f"Concept {concept.concept_id} has no questions")
+
+    validate_templates(curriculum)
+
+
+def validate_templates(
+    curriculum: Curriculum,
+    samples: int = TEMPLATE_CHECK_SAMPLES,
+) -> None:
+    """Check every template: known concept, unique ID, and ``samples``
+    questions made and checked without a problem."""
+
+    concept_ids = {concept.concept_id for concept in curriculum.concepts}
+    question_ids = {question.question_id for question in curriculum.questions}
+    seen: set[str] = set()
+
+    for template in curriculum.templates:
+        template_id = template.template_id
+
+        if template_id in seen:
+            raise ValueError(f"Duplicate template ID: {template_id}")
+
+        if template_id in question_ids:
+            raise ValueError(f"Template ID {template_id} is also a question ID")
+
+        if template.concept_id not in concept_ids:
+            raise ValueError(
+                f"Template {template_id} names unknown concept {template.concept_id}"
+            )
+
+        seen.add(template_id)
+
+        try:
+            _check_once(template, samples)
+        except TemplateError as exc:
+            raise ValueError(str(exc)) from exc
+
+
+# Templates already checked in this process, by content fingerprint: loading
+# and seeding the same curriculum again does not repeat the check.
+_CHECKED: set[tuple[str, str, int]] = set()
+
+
+def _check_once(template: QuestionTemplate, samples: int) -> None:
+    key = (template.template_id, template.fingerprint, samples)
+
+    if key not in _CHECKED:
+        check_template(template, samples=samples)
+        _CHECKED.add(key)
 
 
 def seed_institution(
@@ -526,6 +584,11 @@ def seed_institution(
             for item in curriculum.questions:
                 QuestionRepository(database).add(item, connection=connection)
 
+            for template in curriculum.templates:
+                QuestionTemplateRepository(database).add(
+                    template, connection=connection
+                )
+
     return SeedSummary(
         institution_id=database.institution_id,
         counts={
@@ -535,6 +598,7 @@ def seed_institution(
             "concepts": len(curriculum.concepts),
             "content": len(curriculum.content),
             "questions": len(curriculum.questions),
+            "templates": len(curriculum.templates),
         },
     )
 
@@ -549,6 +613,9 @@ class RefreshSummary:
     unchanged: int
     questions_updated: int = 0
     questions_added: int = 0
+    templates_updated: int = 0
+    templates_added: int = 0
+    templates_removed: int = 0
 
 
 def refresh_content(database: Database, curriculum: Curriculum) -> RefreshSummary:
@@ -561,6 +628,11 @@ def refresh_content(database: Database, curriculum: Curriculum) -> RefreshSummar
     learners' completions, answers and mastery are left alone: an answer
     already given keeps the mark it got. Concepts and topics are not touched,
     and a question cannot move to another concept.
+
+    Question templates are matched by ``template_id``. A template that is no
+    longer in the curriculum, for a concept the curriculum covers, is removed:
+    templates hold no learner records (questions learners answered were
+    stored when they answered them and stay).
 
     Raises ``ValueError`` if the database has no curriculum yet, or if the
     curriculum has content or questions for a concept the database does not
@@ -582,7 +654,14 @@ def refresh_content(database: Database, curriculum: Curriculum) -> RefreshSummar
             )
 
         missing = sorted(
-            {item.concept_id for item in (*curriculum.content, *curriculum.questions)}
+            {
+                item.concept_id
+                for item in (
+                    *curriculum.content,
+                    *curriculum.questions,
+                    *curriculum.templates,
+                )
+            }
             - known
         )
 
@@ -611,6 +690,13 @@ def refresh_content(database: Database, curriculum: Curriculum) -> RefreshSummar
             )
         }
         questions_updated = questions_added = unchanged_questions = 0
+        current_templates = {
+            row[0]: (row[1], row[2])
+            for row in connection.execute(
+                "SELECT template_id, concept_id, spec FROM question_templates"
+            )
+        }
+        templates_updated = templates_added = templates_removed = 0
 
         try:
             with connection:
@@ -689,6 +775,51 @@ def refresh_content(database: Database, curriculum: Curriculum) -> RefreshSummar
                         "working_regular = excluded.working_regular",
                         (question.question_id, *values),
                     )
+
+                covered = {concept.concept_id for concept in curriculum.concepts}
+                wanted = {template.template_id for template in curriculum.templates}
+
+                for template_id, (concept_id, _) in current_templates.items():
+                    if concept_id in covered and template_id not in wanted:
+                        connection.execute(
+                            "DELETE FROM question_templates WHERE template_id = ?",
+                            (template_id,),
+                        )
+                        templates_removed += 1
+
+                for template in curriculum.templates:
+                    spec = QuestionTemplateRepository.spec_json(template)
+                    old_template = current_templates.get(template.template_id)
+
+                    if old_template == (template.concept_id, spec):
+                        continue
+
+                    if old_template is None:
+                        templates_added += 1
+                    elif old_template[0] != template.concept_id:
+                        raise ValueError(
+                            f"template {template.template_id} would move from "
+                            f"{old_template[0]} to {template.concept_id}; a "
+                            "refresh cannot move templates between concepts"
+                        )
+                    else:
+                        templates_updated += 1
+
+                    connection.execute(
+                        "INSERT INTO question_templates (template_id, concept_id, "
+                        "difficulty, question_type, spec) VALUES (?, ?, ?, ?, ?) "
+                        "ON CONFLICT (template_id) DO UPDATE SET "
+                        "difficulty = excluded.difficulty, "
+                        "question_type = excluded.question_type, "
+                        "spec = excluded.spec",
+                        (
+                            template.template_id,
+                            template.concept_id,
+                            template.difficulty,
+                            template.question_type,
+                            spec,
+                        ),
+                    )
         except sqlite3.IntegrityError as exc:
             raise ValueError(
                 f"content refresh failed and nothing was changed: {exc}"
@@ -701,6 +832,9 @@ def refresh_content(database: Database, curriculum: Curriculum) -> RefreshSummar
         unchanged=unchanged,
         questions_updated=questions_updated,
         questions_added=questions_added,
+        templates_updated=templates_updated,
+        templates_added=templates_added,
+        templates_removed=templates_removed,
     )
 
 
@@ -782,7 +916,10 @@ def main(argv: list[str] | None = None) -> int:
                 f"{refreshed.updated} updated, {refreshed.added} added, "
                 f"{refreshed.unchanged} unchanged; questions: "
                 f"{refreshed.questions_updated} updated, "
-                f"{refreshed.questions_added} added"
+                f"{refreshed.questions_added} added; templates: "
+                f"{refreshed.templates_updated} updated, "
+                f"{refreshed.templates_added} added, "
+                f"{refreshed.templates_removed} removed"
             )
             return 0
 

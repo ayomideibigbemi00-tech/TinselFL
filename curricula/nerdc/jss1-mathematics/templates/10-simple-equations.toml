@@ -1,0 +1,159 @@
+# Question templates for JSS1 Simple equations.
+
+[[templates]]
+id = "jss1_one_step_equations_t1"
+concept = "jss1_one_step_equations"
+difficulty = 0.2
+type = "short_answer"
+prompt = "Solve {v} + {a} = {x + a}. Give the value of {v}."
+answer = "x"
+format = "int"
+working = [
+    "To get {v} on its own, undo the + {a} by taking away {a} from both sides.",
+    "{v} = {x + a} - {a} = {x}.",
+    "Check: {x} + {a} = {x + a}.",
+]
+
+[templates.vars]
+v = "choice('p', 't', 'x', 'y', 'm')"
+a = "randint(3, 40)"
+x = "randint(2, 40)"
+
+[[templates]]
+id = "jss1_one_step_equations_t2"
+concept = "jss1_one_step_equations"
+difficulty = 0.45
+type = "short_answer"
+prompt = "Solve {a}{v} = {a * x}. Give the value of {v}."
+answer = "x"
+format = "int"
+working = [
+    "{a}{v} means {a} × {v}. Undo the × {a} by dividing both sides by {a}.",
+    "{v} = {a * x} ÷ {a} = {x}.",
+    "Check: {a} × {br(x)} = {a * x}.",
+]
+
+[templates.vars]
+v = "choice('p', 'k', 'n', 'x')"
+a = "randint(2, 12)"
+x = "choice(randint(2, 15), -randint(2, 15))"
+
+[[templates]]
+id = "jss1_one_step_equations_t3"
+concept = "jss1_one_step_equations"
+difficulty = 0.55
+type = "short_answer"
+prompt = "Solve {v}/{a} = {x}. Give the value of {v}."
+answer = "a * x"
+format = "int"
+working = [
+    "{v}/{a} means {v} ÷ {a}. Undo the ÷ {a} by multiplying both sides by {a}.",
+    "{v} = {x} × {a} = {answer}.",
+    "Check: {answer} ÷ {a} = {x}.",
+]
+
+[templates.vars]
+v = "choice('p', 'y', 'q', 'x')"
+a = "randint(2, 9)"
+x = "choice(randint(2, 12), -randint(2, 12))"
+
+[[templates]]
+id = "jss1_two_step_equations_t1"
+concept = "jss1_two_step_equations"
+difficulty = 0.35
+type = "short_answer"
+prompt = "Solve {poly(a, v, b, '')} = {a * x + b}. Give the value of {v}."
+answer = "x"
+format = "int"
+working = [
+    "Get the {v} term on its own first: {'take away ' + text(b) + ' from' if b > 0 else 'add ' + text(-b) + ' to'} both sides. {a}{v} = {a * x + b} {'-' if b > 0 else '+'} {abs(b)} = {a * x}.",
+    "Then divide both sides by {a}: {v} = {a * x} ÷ {a} = {x}.",
+    "Check: {a} × {br(x)} {'+' if b > 0 else '-'} {abs(b)} = {a * x} {'+' if b > 0 else '-'} {abs(b)} = {a * x + b}.",
+]
+
+[templates.vars]
+v = "choice('t', 'a', 'x', 'n', 'k')"
+a = "randint(2, 9)"
+b = "choice(randint(1, 30), -randint(1, 30))"
+x = "randint(1, 15)"
+
+[[templates]]
+id = "jss1_two_step_equations_t2"
+concept = "jss1_two_step_equations"
+difficulty = 0.7
+type = "short_answer"
+prompt = "Solve {poly(a, v, b, '')} = {poly(c, v, d, '')}. Give the value of {v}."
+answer = "x"
+format = "int"
+where = ["a > c", "b != d", "a * x + b == c * x + d"]
+working = [
+    "Get the {v} terms on one side: take {poly(c, v)} from both sides. {poly(a - c, v, b, '')} = {d}.",
+    "Get the numbers on the other side: {poly(a - c, v)} = {d} {'-' if b > 0 else '+'} {abs(b)} = {d - b}.",
+    { when = "a - c != 1", text = "Divide both sides by {a - c}: {v} = {d - b} ÷ {a - c} = {x}." },
+    "Check: both sides come to {a * x + b} when {v} = {x}.",
+]
+
+[templates.vars]
+v = "choice('k', 'x', 'm', 'y')"
+a = "randint(3, 9)"
+c = "randint(1, 8)"
+x = "choice(randint(1, 12), -randint(1, 12))"
+b = "choice(randint(1, 20), -randint(1, 20))"
+d = "(a - c) * x + b"
+
+[[templates]]
+id = "jss1_equation_word_problems_t1"
+concept = "jss1_equation_word_problems"
+difficulty = 0.35
+type = "short_answer"
+prompt = "I think of a number, multiply it by {a} and {'add' if b > 0 else 'subtract'} {abs(b)}. The answer is {a * x + b}. What is the number?"
+answer = "x"
+format = "int"
+working = [
+    "Call the number n. Then {poly(a, 'n', b, '')} = {a * x + b}.",
+    "Undo the {'adding' if b > 0 else 'subtracting'}: {a}n = {a * x + b} {'-' if b > 0 else '+'} {abs(b)} = {a * x}.",
+    "Undo the multiplying: n = {a * x} ÷ {a} = {x}.",
+]
+
+[templates.vars]
+a = "randint(2, 9)"
+b = "choice(randint(2, 20), -randint(2, 20))"
+x = "randint(2, 20)"
+
+[[templates]]
+id = "jss1_equation_word_problems_t2"
+concept = "jss1_equation_word_problems"
+difficulty = 0.65
+type = "short_answer"
+prompt = "{name}'s {relative} is {k} times as old as {name}. Their ages add up to {(k + 1) * x} years. How old is {name}, in years?"
+answer = "x"
+format = "int"
+working = [
+    "Let {name}'s age be a years. Then the {relative} is {k}a years.",
+    "Together: a + {k}a = {(k + 1) * x}, so {k + 1}a = {(k + 1) * x}.",
+    "Divide both sides by {k + 1}: a = {(k + 1) * x} ÷ {k + 1} = {x}.",
+]
+
+[templates.vars]
+name = "choice('Chidi', 'Amina', 'Tunde', 'Ngozi', 'Emeka', 'Fatima')"
+relative = "choice('father', 'mother', 'uncle', 'aunt')"
+k = "randint(2, 4)"
+x = "randint(8, 16)"
+
+[[templates]]
+id = "jss1_equation_word_problems_t3"
+concept = "jss1_equation_word_problems"
+difficulty = 0.75
+type = "short_answer"
+prompt = "A rectangle is {extra} cm longer than it is wide. Its perimeter is {2 * (2 * w + extra)} cm. What is its width, in cm?"
+answer = "w"
+format = "int"
+working = [
+    "Let the width be w cm. Then the length is w + {extra} cm.",
+    "Perimeter = 2 × (length + width) = 2 × (2w + {extra}) = 4w + {2 * extra}. So 4w + {2 * extra} = {2 * (2 * w + extra)}.",
+    "Take away {2 * extra}: 4w = {4 * w}. Divide by 4: w = {w}.",
+]
+
+[templates.vars]
+extra = "randint(2, 15)"
+w = "randint(3, 20)"

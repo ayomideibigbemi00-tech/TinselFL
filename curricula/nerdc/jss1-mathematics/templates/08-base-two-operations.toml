@@ -1,0 +1,59 @@
+# Question templates for JSS1 Base two operations.
+
+[[templates]]
+id = "jss1_base_two_add_subtract_t1"
+concept = "jss1_base_two_add_subtract"
+difficulty = 0.35
+type = "short_answer"
+prompt = "Work out {to_base(a, 2)} + {to_base(b, 2)} in base two. Type the digits only."
+answer = "to_base(a + b, 2)"
+format = "text"
+working = [
+    "In base two, 1 + 1 = 10: write 0 and carry 1. And 1 + 1 + 1 = 11: write 1 and carry 1.",
+    "Add column by column from the right, carrying as you go: {to_base(a, 2)} + {to_base(b, 2)} = {answer}.",
+    "Check in base ten: {a} + {b} = {a + b}, and {answer} in base ten is {a + b}.",
+]
+checks = ["from_base(answer, 2) == a + b"]
+
+[templates.vars]
+a = "randint(3, 31)"
+b = "randint(3, 31)"
+
+[[templates]]
+id = "jss1_base_two_add_subtract_t2"
+concept = "jss1_base_two_add_subtract"
+difficulty = 0.6
+type = "short_answer"
+prompt = "Work out {to_base(a, 2)} - {to_base(b, 2)} in base two. Type the digits only."
+answer = "to_base(a - b, 2)"
+format = "text"
+where = ["a > b"]
+working = [
+    "In base two, when you need to borrow, the 1 you borrow is worth 2 in the column on its right. So 10 - 1 = 1.",
+    "Take away column by column from the right, borrowing as you go: {to_base(a, 2)} - {to_base(b, 2)} = {answer}.",
+    "Check in base ten: {a} - {b} = {a - b}, and {answer} in base ten is {a - b}.",
+]
+checks = ["from_base(answer, 2) == a - b"]
+
+[templates.vars]
+a = "randint(8, 63)"
+b = "randint(3, 40)"
+
+[[templates]]
+id = "jss1_base_two_multiply_t1"
+concept = "jss1_base_two_multiply"
+difficulty = 0.5
+type = "short_answer"
+prompt = "Work out {to_base(a, 2)} × {to_base(b, 2)} in base two. Type the digits only."
+answer = "to_base(a * b, 2)"
+format = "text"
+working = [
+    "Multiply like long multiplication. Each 1 in {to_base(b, 2)} gives a copy of {to_base(a, 2)}, moved left by its place; each 0 gives nothing.",
+    "Add the copies in base two (1 + 1 = 10): the total is {answer}.",
+    "Check in base ten: {a} × {b} = {a * b}, and {answer} in base ten is {a * b}.",
+]
+checks = ["from_base(answer, 2) == a * b"]
+
+[templates.vars]
+a = "randint(3, 31)"
+b = "randint(2, 7)"

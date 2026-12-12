@@ -6,7 +6,10 @@ and eventually produced by curriculum ingestion. A curriculum directory holds:
 * ``curriculum.toml`` with the curriculum's metadata, its academic fields and
   its subjects;
 * ``topics/*.toml``, one file per topic, each holding the topic and its
-  concepts. Every concept carries its lessons, worked examples and questions.
+  concepts. Every concept carries its lessons, worked examples and questions;
+* optionally ``templates/*.toml``, each holding ``[[templates]]``: question
+  templates that give learners fresh numbers every time (see
+  ``docs/question-templates.md``).
 
 Files in ``topics/`` are read in name order. See ``curricula/README.md`` for the
 full format.
@@ -17,7 +20,7 @@ import operator
 import re
 import tomllib
 from collections.abc import Callable, Iterable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from fractions import Fraction
 from pathlib import Path
 from typing import Any
@@ -26,11 +29,13 @@ from .class_levels import CLASS_LEVELS
 from .concepts import Concept
 from .content import LESSON, WORKED_EXAMPLE, LearningContent
 from .curriculum import AcademicField, Subject, Topic
+from .question_templates import QuestionTemplate, TemplateError
 from .questions import Question
 from .seed import Curriculum, validate_curriculum
 
 CURRICULUM_FILE = "curriculum.toml"
 TOPICS_DIRECTORY = "topics"
+TEMPLATES_DIRECTORY = "templates"
 
 _QUESTION_TYPES = {"multiple_choice", "short_answer", "true_false"}
 
@@ -103,6 +108,7 @@ class _Bundle:
     alignment: dict[str, str]
     example_difficulties: dict[str, list[float | None]]
     standards: ContentStandards = ContentStandards()
+    templates: list[QuestionTemplate] = field(default_factory=list)
 
 
 def load_curriculum(directory: Path) -> LoadedCurriculum:
@@ -177,6 +183,7 @@ def load_curricula(directories: Iterable[Path]) -> LoadedCurriculum:
         concepts=tuple(item for b in ordered for item in b.concepts),
         content=tuple(item for b in ordered for item in b.content),
         questions=tuple(item for b in ordered for item in b.questions),
+        templates=tuple(item for b in ordered for item in b.templates),
     )
     checks = tuple(item for b in ordered for item in b.checks)
     alignment = {key: value for b in ordered for key, value in b.alignment.items()}
@@ -262,8 +269,31 @@ def _read_bundle(directory: Path) -> _Bundle:
         )
 
     _check_standards(bundle)
+    bundle.templates = _read_templates(directory)
 
     return bundle
+
+
+def _read_templates(directory: Path) -> list[QuestionTemplate]:
+    """Read ``templates/*.toml`` (optional), in name order."""
+
+    templates = []
+
+    for path in sorted((directory / TEMPLATES_DIRECTORY).glob("*.toml")):
+        data = _read_toml(path)
+        where = f"{directory.name}/{TEMPLATES_DIRECTORY}/{path.name}"
+        unknown = set(data) - {"templates"}
+
+        if unknown:
+            raise CurriculumFileError(f"{where} has unknown keys: {sorted(unknown)}")
+
+        for item in _tables(data, "templates", where):
+            try:
+                templates.append(QuestionTemplate.from_spec(item))
+            except TemplateError as exc:
+                raise CurriculumFileError(f"{where}: {exc}") from exc
+
+    return templates
 
 
 def _standards(root: dict, bundle_name: str) -> ContentStandards:
@@ -518,6 +548,7 @@ def _check_references(curriculum: Curriculum) -> None:
         ("concept", [item.concept_id for item in curriculum.concepts]),
         ("content", [item.content_id for item in curriculum.content]),
         ("question", [item.question_id for item in curriculum.questions]),
+        ("template", [item.template_id for item in curriculum.templates]),
     ):
         duplicates = sorted({item for item in ids if ids.count(item) > 1})
 

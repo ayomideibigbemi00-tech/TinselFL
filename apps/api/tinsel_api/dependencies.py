@@ -29,6 +29,7 @@ from tinsel_edu.repositories import (
     InteractionRepository,
     LearningContentRepository,
     QuestionRepository,
+    QuestionTemplateRepository,
     ResponseRepository,
     SubjectRepository,
     TopicRepository,
@@ -58,6 +59,7 @@ def get_repositories(institution_id: str) -> dict:
         "topics": TopicRepository(database),
         "concepts": ConceptRepository(database),
         "questions": QuestionRepository(database),
+        "templates": QuestionTemplateRepository(database),
         "responses": ResponseRepository(database),
         "interactions": InteractionRepository(database),
         "content": LearningContentRepository(database),
@@ -77,6 +79,7 @@ def create_assessment_service(repositories: dict) -> AssessmentService:
         interactions=repositories["interactions"],
         content=repositories["content"],
         completions=repositories["completions"],
+        templates=repositories["templates"],
     )
 
 
