@@ -479,3 +479,25 @@ def test_stored_templates_keep_the_order_of_their_values(tmp_path):
 
     assert stored.fingerprint == ordered.fingerprint
     assert stored.generate(5) == ordered.generate(5)
+
+
+def test_other_learners_template_questions_are_not_read(database, clock):
+    """The cost of a request follows the learner's own history."""
+
+    assessment, _ = services(database)
+
+    for number in range(5):
+        answer(
+            assessment,
+            clock,
+            template_question(assessment, f"other_{number}"),
+            learner=f"other_{number}",
+        )
+
+    mine = template_question(assessment)
+    answer(assessment, clock, mine)
+    answered = assessment.answered_template_questions(
+        ResponseRepository(database).get_by_learner("ana")
+    )
+
+    assert [question.question_id for question in answered] == [mine.question_id]

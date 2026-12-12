@@ -364,9 +364,15 @@ class LearningService:
             item for item in examples if item.content_id not in completed_at
         ]
 
-        concept_questions = self.assessment.questions.get_by_concept(
-            concept_id, include_instances=True
-        )
+        # The concept's fixed questions, plus the template questions this
+        # learner has answered on it (for the evaluation results).
+        concept_questions = self.assessment.questions.get_by_concept(concept_id) + [
+            question
+            for question in self.assessment.answered_template_questions(
+                self.assessment.responses.get_by_learner(learner_id)
+            )
+            if question.concept_id == concept_id
+        ]
         templates = (
             self.assessment.templates.get_by_concept(concept_id)
             if self.assessment.templates is not None

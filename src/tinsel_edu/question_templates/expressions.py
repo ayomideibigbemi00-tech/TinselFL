@@ -899,6 +899,11 @@ class Expression:
                     "not allowed"
                 )
 
+            if isinstance(child, ast.cmpop) and type(child) not in _COMPARE:
+                raise TemplateExpressionError(
+                    f"{self.source!r}: use == and != to compare, not is"
+                )
+
             if isinstance(child, ast.UnaryOp) and not isinstance(
                 child.op, (ast.USub, ast.UAdd, ast.Not)
             ):

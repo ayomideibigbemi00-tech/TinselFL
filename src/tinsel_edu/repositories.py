@@ -801,6 +801,41 @@ class QuestionRepository:
 
         return [self._build_question(row) for row in rows]
 
+    def get_many(self, question_ids) -> list[Question]:
+        """Retrieve the questions with these IDs (unknown IDs are skipped).
+
+        Used for one learner's answered questions, so the cost follows that
+        learner's history, not every learner's stored template questions.
+        """
+
+        ids = sorted(set(question_ids))
+        questions: list[Question] = []
+
+        with closing(self.database.connect()) as connection:
+            for start in range(0, len(ids), 500):
+                chunk = ids[start : start + 500]
+                marks = ", ".join("?" for _ in chunk)
+                rows = connection.execute(
+                    f"""
+                    SELECT
+                        question_id,
+                        concept_id,
+                        prompt,
+                        difficulty,
+                        question_type,
+                        options,
+                        correct_answer,
+                        template_id
+                    FROM questions
+                    WHERE question_id IN ({marks})
+                    ORDER BY question_id
+                    """,
+                    chunk,
+                ).fetchall()
+                questions += [self._build_question(row) for row in rows]
+
+        return questions
+
     def concept_ids_by_question(self) -> dict[str, str]:
         """Map every question ID to its concept ID, in one query.
 

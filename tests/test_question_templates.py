@@ -89,6 +89,9 @@ def test_rounding_is_half_up_and_exact():
         "f'{x}'",
         "x := 3",
         "_secret",
+        "x is None",
+        "~x",
+        "x @ x",
     ],
 )
 def test_unsafe_formulas_are_refused(source):

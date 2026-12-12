@@ -53,7 +53,8 @@ class StaleQuestionError(QuestionAlreadyAnsweredError):
         self.question_id = question_id
         ValueError.__init__(
             self,
-            f"Question {question_id} is no longer open. Load the next question.",
+            f"Question {question_id} is no longer open. Reload the page to get "
+            "your next question.",
         )
 
 
@@ -223,8 +224,8 @@ class AssessmentService:
 
         ``answered`` lists the questions from this template they have already
         answered; one with the same wording (and options) is avoided where
-        possible. None if
-        the template is broken (it is logged and skipped, never shown).
+        possible. None if the template is broken (it is logged and skipped,
+        never shown).
         """
 
         seen = {question_key(question) for question in answered}
@@ -278,13 +279,10 @@ class AssessmentService:
         if not templates:
             return []
 
-        answered_ids = {response.question_id for response in responses}
         answered_by_template: dict[str, list[Question]] = {}
 
-        for question in self.questions.get_by_concept(
-            concept_id, include_instances=True
-        ):
-            if question.template_id and question.question_id in answered_ids:
+        for question in self.answered_template_questions(responses):
+            if question.concept_id == concept_id:
                 answered_by_template.setdefault(question.template_id, []).append(
                     question
                 )
@@ -302,6 +300,27 @@ class AssessmentService:
                 questions.append(question)
 
         return questions
+
+    def answered_template_questions(
+        self,
+        responses: list[LearnerResponse],
+    ) -> list[Question]:
+        """The template questions among a learner's answered questions."""
+
+        instance_ids = {
+            response.question_id
+            for response in responses
+            if parse_instance_id(response.question_id) is not None
+        }
+
+        if not instance_ids:
+            return []
+
+        return [
+            question
+            for question in self.questions.get_many(instance_ids)
+            if question.template_id
+        ]
 
     def open_questions(
         self,
