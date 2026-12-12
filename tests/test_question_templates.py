@@ -370,3 +370,31 @@ def test_question_key_tells_multiple_choice_options_apart():
 
     assert question_key(one) == question_key(choice.generate(1))
     assert question_key(one) != question_key(template().generate(1))
+
+
+def test_options_that_often_clash_are_refused():
+    """Like a triangle template whose wrong answers repeat the right one for
+    one kind of triangle: that kind would never be asked."""
+
+    clashing = template(
+        id="clash",
+        type="multiple_choice",
+        vars={"k": "randint(0, 2)", "a": "1", "b": "2", "c": "1", "d": "3"},
+        where=[],
+        answer="('x', 'y', 'z')[k]",
+        options=["('y', 'z', 'z')[k]"],
+        format="text",
+        working=["Kind {k}."],
+        checks=[],
+        min_variety=2,
+    )
+
+    with pytest.raises(TemplateError, match="two options read the same"):
+        check_template(clashing)
+
+
+def test_templates_that_throw_away_most_draws_are_refused():
+    wasteful = template(where=["b != d", "a == 1", "c == 1", "b > 5"], checks=[])
+
+    with pytest.raises(TemplateError, match="draws per question"):
+        check_template(wasteful, samples=50)

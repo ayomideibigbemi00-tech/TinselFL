@@ -7,7 +7,7 @@ difficulty = 0.25
 type = "multiple_choice"
 prompt = "What kind of angle measures {x}°?"
 answer = "kind"
-options = ["('Obtuse', 'Acute', 'Obtuse', 'Obtuse')[style]", "('Reflex', 'Reflex', 'Acute', 'Acute')[style]", "('Right', 'Right', 'Reflex', 'Right')[style]"]
+options = ["('Obtuse', 'Acute', 'Obtuse', 'Obtuse')[style]", "('Reflex', 'Reflex', 'Acute', 'Acute')[style]", "('Right', 'Right', 'Right', 'Reflex')[style]"]
 format = "text"
 working = [
     "Acute: less than 90°. Right: exactly 90°. Obtuse: between 90° and 180°. Reflex: between 180° and 360°.",
@@ -198,17 +198,18 @@ id = "jss1_angles_in_triangle_t3"
 concept = "jss1_angles_in_triangle"
 difficulty = 0.7
 type = "short_answer"
-prompt = "The angles of a triangle are {p}x°, {q}x° and {r}x°. What is x?"
+prompt = "The angles of a triangle are {poly(p, 'x')}°, {poly(q, 'x')}° and {poly(r, 'x')}°. What is x?"
 answer = "frac(180, p + q + r)"
 format = "int"
 where = ["180 % (p + q + r) == 0", "p < q", "q < r"]
 working = [
-    "The angles add up to 180°: {p}x + {q}x + {r}x = 180.",
+    "The angles add up to 180°: {poly(p, 'x', q, 'x', r, 'x')} = 180.",
     "Collect the x terms: {p + q + r}x = 180.",
     "x = 180 ÷ {p + q + r} = {answer}.",
 ]
 
 [templates.vars]
-p = "randint(1, 6)"
-q = "randint(2, 8)"
-r = "randint(3, 10)"
+parts = "choice((1, 2, 3), (1, 3, 5), (2, 3, 4), (3, 4, 5), (1, 4, 5), (2, 3, 7), (1, 2, 6), (4, 5, 6), (2, 4, 6), (1, 5, 6), (3, 5, 7), (2, 5, 8), (4, 6, 8), (1, 3, 8), (5, 6, 7))"
+p = "parts[0]"
+q = "parts[1]"
+r = "parts[2]"

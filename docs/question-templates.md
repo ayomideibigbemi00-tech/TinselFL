@@ -154,8 +154,13 @@ fraction says "in lowest terms" and uses `fraction`.
 ## Checking a template
 
 `check_template(template, samples=200)` makes that many questions and fails if
-any seed finds no values in 200 tries, any check fails, a formula breaks, or
-there are fewer than `min_variety` different questions. The loader runs it
+any seed finds no values in 200 tries, any check fails, a formula breaks,
+there are fewer than `min_variety` different questions, more than 10 draws per
+question are needed on average (so a seed almost never runs out of tries), or
+more than 15% of draws are thrown away because two multiple-choice options
+read the same. That last rule catches wrong-answer formulas that repeat the
+right answer for one case, which would silently stop that case (say, scalene
+triangles) from ever being asked. The loader runs it
 with 60 samples on every template; the test suite runs 500 per JSS1 template.
 
 ## Extending to Further Maths, Physics and Chemistry

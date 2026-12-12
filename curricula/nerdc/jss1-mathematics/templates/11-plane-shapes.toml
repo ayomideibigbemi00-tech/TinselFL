@@ -161,9 +161,9 @@ difficulty = 0.35
 type = "multiple_choice"
 prompt = "A triangle has sides {a} cm, {b} cm and {c} cm. What kind of triangle is it?"
 answer = "kind"
-options = ["('Isosceles', 'Scalene', 'Scalene')[style]", "('Scalene', 'Equilateral', 'Isosceles')[style]"]
+options = ["('Isosceles', 'Equilateral', 'Equilateral')[style]", "('Scalene', 'Scalene', 'Isosceles')[style]"]
 format = "text"
-where = ["a + b > c", "b + c > a", "a + c > b"]
+where = ["a + b > c", "b + c > a", "a + c > b", "style != 2 or (a != b and b != c and a != c)"]
 working = [
     "Equilateral: all three sides equal. Isosceles: exactly two sides equal. Scalene: no sides equal.",
     "{why}",

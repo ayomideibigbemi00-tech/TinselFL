@@ -26,7 +26,7 @@ type = "multiple_choice"
 prompt = "Which of these is a factor of {n}?"
 answer = "f"
 options = ["w1", "w2", "w3"]
-where = ["n % w1 != 0", "n % w2 != 0", "n % w3 != 0", "w1 != w2", "w2 != w3", "w1 != w3", "f != 1", "f != n"]
+where = ["n % w1 != 0", "n % w2 != 0", "n % w3 != 0", "f != 1", "f != n"]
 working = [
     "A factor of {n} divides {n} exactly, with no remainder.",
     "{n} ÷ {f} = {n // f}, with no remainder, so {f} is a factor.",
@@ -37,9 +37,10 @@ checks = ["n % answer == 0"]
 [templates.vars]
 n = "choice(24, 30, 36, 40, 42, 45, 48, 56, 60, 63, 72, 84, 90, 96)"
 f = "choice(factors(n))"
-w1 = "randint(3, 15)"
-w2 = "randint(3, 15)"
-w3 = "randint(3, 15)"
+picked = "sample(3, 7, 9, 11, 13, 14, 16, 17, 19, 22, 23, 25, 26, 27, 32, 35)"
+w1 = "picked[0]"
+w2 = "picked[1]"
+w3 = "picked[2]"
 
 [[templates]]
 id = "jss1_factors_multiples_t3"
@@ -83,10 +84,12 @@ working = [
 checks = ["len(factors(answer)) == 2"]
 
 [templates.vars]
-p = "randint(11, 97)"
-c1 = "randint(3, 49) * 2 + 1"
-c2 = "randint(3, 49) * 2 + 1"
-c3 = "randint(3, 49) * 2 + 1"
+p = "choice(11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97)"
+odd_composites = "(9, 15, 21, 25, 27, 33, 35, 39, 45, 49, 51, 55, 57, 63, 65, 69, 75, 77, 81, 85, 87, 91, 93, 95, 99)"
+picked = "sample(3, odd_composites)"
+c1 = "picked[0]"
+c2 = "picked[1]"
+c3 = "picked[2]"
 
 [[templates]]
 id = "jss1_prime_factorisation_t2"

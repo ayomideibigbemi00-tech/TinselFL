@@ -471,6 +471,13 @@ class QuestionTemplate:
         check fails (the template is wrong, not the values).
         """
 
+        return self._generate(seed)[0]
+
+    def _generate(self, seed: int) -> tuple[Question, int, int]:
+        """The question for ``seed``, how many draws were thrown away because
+        two multiple-choice options read the same, and how many draws it
+        took in all."""
+
         if (
             isinstance(seed, bool)
             or not isinstance(seed, int)
@@ -480,8 +487,9 @@ class QuestionTemplate:
 
         rng = random.Random(seed)
         last_problem = "the where conditions were never all true"
+        clashes = 0
 
-        for _ in range(MAX_ATTEMPTS):
+        for attempt in range(1, MAX_ATTEMPTS + 1):
             try:
                 built = self._attempt(rng, seed)
             except EvaluationFailed as exc:
@@ -491,21 +499,26 @@ class QuestionTemplate:
                 raise TemplateError(f"Template {self.template_id}: {exc}") from exc
 
             if built is None:
-                last_problem = "the where conditions failed or options clashed"
+                last_problem = "the where conditions were not all true"
+                continue
+
+            if built is _CLASH:
+                clashes += 1
+                last_problem = "two options read the same"
                 continue
 
             values, question = built
             self._run_checks(values)
-            return question
+            return question, clashes, attempt
 
         raise TemplateError(
             f"Template {self.template_id} found no suitable values for seed {seed} "
             f"in {MAX_ATTEMPTS} tries (last problem: {last_problem})"
         )
 
-    def _attempt(
-        self, rng: random.Random, seed: int
-    ) -> tuple[dict[str, Any], Question] | None:
+    def _attempt(self, rng: random.Random, seed: int) -> Any:
+        """One draw of values: (values, question), None when a where
+        condition fails, or ``_CLASH`` when two options read the same."""
         values: dict[str, Any] = {}
 
         for name, expression in self._vars:
@@ -545,7 +558,7 @@ class QuestionTemplate:
                 ):
                     # Two options would look the same (or equal the answer):
                     # choose other values.
-                    return None
+                    return _CLASH
 
                 chosen.append((value, text))
 
@@ -612,6 +625,19 @@ class QuestionTemplate:
                     f"Template {self.template_id}: check {check.source!r} failed "
                     f"with {shown}"
                 )
+
+
+_CLASH = object()
+
+# A check refuses a template that needs more than this many draws per
+# question on average: at 10 (1 in 10 accepted) the chance that a seed finds
+# nothing in MAX_ATTEMPTS draws is below one in a billion.
+MAX_AVERAGE_DRAWS = 10
+
+# A check refuses a multiple-choice template that throws away more than this
+# share of its draws because options clash: some of its questions (often a
+# whole case, such as one kind of triangle) could never be asked.
+MAX_CLASH_SHARE = 0.15
 
 
 def _same_option(value: Any, text: str, other_value: Any, other_text: str) -> bool:
@@ -690,16 +716,35 @@ def check_template(template: QuestionTemplate, samples: int = 200) -> TemplateRe
     """Make ``samples`` questions and fail on any problem.
 
     Every seed must give a question (within the attempt limit), every check
-    must pass, and the template must give at least ``min_variety`` different
+    must pass, few draws may be thrown away (``MAX_AVERAGE_DRAWS``) and
+    multiple-choice options must rarely clash (``MAX_CLASH_SHARE``), and the
+    template must give at least ``min_variety`` different
     questions (by wording and options), or as many as it was asked for if
     fewer.
     """
 
     prompts = set()
+    clashes = draws = 0
 
     for seed in range(samples):
-        question = template.generate(seed)
+        question, thrown_away, used = template._generate(seed)
+        clashes += thrown_away
+        draws += used
         prompts.add(question_key(question))
+
+    if draws > MAX_AVERAGE_DRAWS * samples:
+        raise TemplateError(
+            f"Template {template.template_id} needed {draws / samples:.1f} draws "
+            f"per question on average (at most {MAX_AVERAGE_DRAWS}); choose "
+            "values more directly so fewer are thrown away by where"
+        )
+
+    if clashes > MAX_CLASH_SHARE * (samples + clashes):
+        raise TemplateError(
+            f"Template {template.template_id} threw away {clashes} of "
+            f"{samples + clashes} draws because two options read the same; "
+            "check its wrong-answer formulas (some questions may never appear)"
+        )
 
     needed = min(template.min_variety, samples)
 

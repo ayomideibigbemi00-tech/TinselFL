@@ -16,8 +16,8 @@ working = [
 checks = ["answer * 10 == x * 10 + y * 10"]
 
 [templates.vars]
-x = "frac(randint(11, 299), 10)"
-y = "frac(randint(11, 299), 10)"
+x = "frac(10 * randint(1, 29) + randint(1, 9), 10)"
+y = "frac(10 * randint(1, 29) + randint(1, 9), 10)"
 
 [[templates]]
 id = "jss1_decimal_operations_t2"
@@ -104,6 +104,7 @@ type = "short_answer"
 prompt = "Work out {a * b} ÷ {b} + {c} × {d} - {e}."
 answer = "a + c * d - e"
 format = "int"
+where = ["a + c * d - e >= 0"]
 working = [
     "BODMAS: division and multiplication come before addition and subtraction.",
     "{a * b} ÷ {b} = {a} and {c} × {d} = {c * d}.",

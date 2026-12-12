@@ -92,7 +92,7 @@ id = "jss1_like_terms_t1"
 concept = "jss1_like_terms"
 difficulty = 0.3
 type = "multiple_choice"
-prompt = "Simplify {a}{v} + {b}{v} - {c}{v}."
+prompt = "Simplify {poly(a, v)} + {poly(b, v)} - {poly(c, v)}."
 answer = "poly(a + b - c, v)"
 options = ["poly(a + b + c, v)", "poly(a - b - c, v) if a - b - c != 0 else poly(a + b - c + 2, v)", "text(a + b - c) + v + '²'"]
 format = "text"
