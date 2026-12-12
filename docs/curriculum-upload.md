@@ -113,9 +113,10 @@ bundle adds a reference for free.
 
 ## What stage 2 does
 
-- **API** (`apps/api/tinsel_api/curriculum_uploads.py`), school admins only;
-  the school is the caller's active membership, never a school named in the
-  request:
+- **API** (`apps/api/tinsel_api/curriculum_uploads.py`). School admins
+  upload, correct and confirm; teachers can only list and read confirmed
+  uploads (drafts are 404 to them); students get 403. The school is the
+  caller's active membership, never a school named in the request:
   - `POST /api/v1/school/curriculum/uploads`: `{filename, content_base64}`
     for a file or `{text}` for pasted text, plus `training_allowed`. Reads
     and splits at once (no model) and returns the split.
@@ -134,7 +135,8 @@ bundle adds a reference for free.
   who uploaded and confirmed, and the training opt-in (off unless ticked).
   The file itself is not kept. Older school databases get the table
   automatically (`CREATE TABLE IF NOT EXISTS`).
-- **Web app**: School admin > Curriculum (`/school-admin/curriculum`). Upload
+- **Web app**: School admin > Curriculum (`/school-admin/curriculum`);
+  teachers reach a read-only view from their Classes page. Upload
   a file or paste text, then check the split: one card per class, subject and
   term, open when it has something to fix or check, with class, term and
   subject controls and Remove for sections and topics. Confirm is enabled

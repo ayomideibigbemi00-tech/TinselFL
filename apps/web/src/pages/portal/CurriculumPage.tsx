@@ -10,7 +10,7 @@ import type {
 } from "../../api/types";
 import { CLASS_LABEL, CLASS_LEVELS } from "../../lib/classes";
 import { dateLabel } from "../../lib/time";
-import { useLearner } from "../../session/learner";
+import { isSchoolStaff, useLearner } from "../../session/learner";
 import { useLoad } from "./useLoad";
 
 const MAX_FILE_BYTES = 10 * 1024 * 1024;
@@ -50,18 +50,24 @@ function readBase64(file: File): Promise<string> {
   });
 }
 
-function useAdmin() {
+/** School admins upload and confirm; teachers only read confirmed uploads. */
+function useStaff() {
   const learner = useLearner();
-  return { ...learner, isAdmin: learner.role === "school_admin" };
+  return {
+    ...learner,
+    isStaff: isSchoolStaff(learner.role, learner.institutionId),
+    isAdmin: learner.role === "school_admin",
+  };
 }
 
-function NotAdmin() {
+function NotStaff() {
   return (
     <main className="page page-narrow">
       <div className="page-head">
         <h1>Curriculum</h1>
         <p className="muted">
-          Switch to a school where you are a school admin to upload its curriculum.
+          Switch to a school where you are a teacher or school admin to see its
+          curriculum.
         </p>
       </div>
     </main>
@@ -70,10 +76,10 @@ function NotAdmin() {
 
 /** School admins: upload a scheme of work and see earlier uploads. */
 export function CurriculumPage() {
-  const { api, isAdmin, institutionId } = useAdmin();
+  const { api, isAdmin, isStaff, institutionId } = useStaff();
   const navigate = useNavigate();
   const loadUploads = useCallback(() => api.schemeUploads(), [api]);
-  const uploads = useLoad(loadUploads, isAdmin);
+  const uploads = useLoad(loadUploads, isStaff);
   const [mode, setMode] = useState<"file" | "text">("file");
   const [file, setFile] = useState<File | null>(null);
   const [text, setText] = useState("");
@@ -81,8 +87,8 @@ export function CurriculumPage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  if (!isAdmin) {
-    return <NotAdmin />;
+  if (!isStaff) {
+    return <NotStaff />;
   }
 
   async function submit(event: FormEvent) {
@@ -127,13 +133,17 @@ export function CurriculumPage() {
     <main className="page" key={institutionId}>
       <div className="page-head">
         <p className="eyebrow">
-          <Link to="/school-admin">School admin</Link>
+          {isAdmin ? (
+            <Link to="/school-admin">School admin</Link>
+          ) : (
+            <Link to="/teach">Teacher</Link>
+          )}
         </p>
         <h1>Curriculum</h1>
         <p className="muted">
-          Upload your scheme of work. Tinsel splits it into classes, subjects,
-          terms and topics for you to check. It stays in your school's own
-          records.
+          {isAdmin
+            ? "Upload your scheme of work. Tinsel splits it into classes, subjects, terms and topics for you to check. It stays in your school's own records."
+            : "Your school's scheme of work, as confirmed by a school admin. Lessons and questions are made from it."}
         </p>
       </div>
 
@@ -143,73 +153,83 @@ export function CurriculumPage() {
         </div>
       )}
 
-      <section className="card" aria-labelledby="upload-heading">
-        <h2 id="upload-heading">Upload a scheme of work</h2>
-        <p className="muted">
-          A Word file (.docx), a PDF with real text, or text pasted from a web
-          page. One class or the whole school in one file is fine. Scanned pages
-          and photos can't be read yet.
-        </p>
-        <div className="chip-row" role="group" aria-label="Upload a file or paste text">
-          <button
-            type="button"
-            className="chip-toggle"
-            aria-pressed={mode === "file"}
-            onClick={() => setMode("file")}
-          >
-            File
-          </button>
-          <button
-            type="button"
-            className="chip-toggle"
-            aria-pressed={mode === "text"}
-            onClick={() => setMode("text")}
-          >
-            Paste text
-          </button>
-        </div>
-        <form onSubmit={(event) => void submit(event)}>
-          {mode === "file" ? (
-            <label className="field">
-              <span>Scheme of work file</span>
-              <input
-                type="file"
-                accept=".docx,.pdf,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain"
-                onChange={(event) => setFile(event.target.files?.[0] ?? null)}
-              />
-            </label>
-          ) : (
-            <label className="field">
-              <span>Scheme of work text</span>
-              <textarea
-                rows={10}
-                value={text}
-                onChange={(event) => setText(event.target.value)}
-              />
-            </label>
-          )}
-          <label className="field-inline">
-            <input
-              type="checkbox"
-              checked={training}
-              onChange={(event) => setTraining(event.target.checked)}
-            />{" "}
-            Tinsel may use this scheme to improve its own teaching model (never
-            any student's data)
-          </label>
-          <p>
-            <button className="button" disabled={busy}>
-              {busy ? "Reading…" : "Upload and split"}
-            </button>
+      {isAdmin && (
+        <section className="card" aria-labelledby="upload-heading">
+          <h2 id="upload-heading">Upload a scheme of work</h2>
+          <p className="muted">
+            A Word file (.docx), a PDF with real text, or text pasted from a web page.
+            One class or the whole school in one file is fine. Scanned pages and photos
+            can't be read yet.
           </p>
-        </form>
-      </section>
+          <div
+            className="chip-row"
+            role="group"
+            aria-label="Upload a file or paste text"
+          >
+            <button
+              type="button"
+              className="chip-toggle"
+              aria-pressed={mode === "file"}
+              onClick={() => setMode("file")}
+            >
+              File
+            </button>
+            <button
+              type="button"
+              className="chip-toggle"
+              aria-pressed={mode === "text"}
+              onClick={() => setMode("text")}
+            >
+              Paste text
+            </button>
+          </div>
+          <form onSubmit={(event) => void submit(event)}>
+            {mode === "file" ? (
+              <label className="field">
+                <span>Scheme of work file</span>
+                <input
+                  type="file"
+                  accept=".docx,.pdf,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain"
+                  onChange={(event) => setFile(event.target.files?.[0] ?? null)}
+                />
+              </label>
+            ) : (
+              <label className="field">
+                <span>Scheme of work text</span>
+                <textarea
+                  rows={10}
+                  value={text}
+                  onChange={(event) => setText(event.target.value)}
+                />
+              </label>
+            )}
+            <label className="field-inline">
+              <input
+                type="checkbox"
+                checked={training}
+                onChange={(event) => setTraining(event.target.checked)}
+              />{" "}
+              Tinsel may use this scheme to improve its own teaching model (never any
+              student's data)
+            </label>
+            <p>
+              <button className="button" disabled={busy}>
+                {busy ? "Reading…" : "Upload and split"}
+              </button>
+            </p>
+          </form>
+        </section>
+      )}
 
       <section className="card" aria-labelledby="uploads-heading">
         <h2 id="uploads-heading">Uploads</h2>
         {uploads.data === null && !uploads.error && <p className="muted">Loading…</p>}
         {uploads.data !== null && uploads.data.length === 0 && (
-          <p className="muted">Nothing uploaded yet.</p>
+          <p className="muted">
+            {isAdmin
+              ? "Nothing uploaded yet."
+              : "Nothing confirmed yet. A school admin uploads and confirms the scheme of work."}
+          </p>
         )}
         {uploads.data !== null && uploads.data.length > 0 && (
           <ul className="concept-list">
@@ -247,16 +267,16 @@ export function CurriculumPage() {
 
 /** One upload: the split, its problems, corrections and Confirm. */
 export function CurriculumUploadPage() {
-  const { api, isAdmin } = useAdmin();
+  const { api, isAdmin, isStaff } = useStaff();
   const { uploadId = "" } = useParams();
   const loadUpload = useCallback(() => api.schemeUpload(uploadId), [api, uploadId]);
-  const loaded = useLoad(loadUpload, isAdmin);
+  const loaded = useLoad(loadUpload, isStaff);
   const [upload, setUpload] = useState<SchemeUpload | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  if (!isAdmin) {
-    return <NotAdmin />;
+  if (!isStaff) {
+    return <NotStaff />;
   }
 
   const current = upload ?? loaded.data;
@@ -318,12 +338,12 @@ export function CurriculumUploadPage() {
         </div>
       )}
 
-      {draft ? (
+      {draft && isAdmin ? (
         <section className="card" aria-labelledby="confirm-heading">
           <h2 id="confirm-heading">Check and confirm</h2>
           <p className="muted">
-            Fix anything marked "must fix", check anything Tinsel guessed, then
-            confirm. Lessons and questions are made from confirmed uploads only.
+            Fix anything marked "must fix", check anything Tinsel guessed, then confirm.
+            Lessons and questions are made from confirmed uploads only.
           </p>
           <button
             className="button"
@@ -335,8 +355,9 @@ export function CurriculumUploadPage() {
         </section>
       ) : (
         <div className="notice" role="status">
-          Confirmed on {dateLabel(current.confirmed_at)}. Upload a new file to
-          make changes.
+          {isAdmin
+            ? `Confirmed on ${dateLabel(current.confirmed_at)}. Upload a new file to make changes.`
+            : `Confirmed by a school admin on ${dateLabel(current.confirmed_at)}.`}
         </div>
       )}
 
@@ -347,7 +368,8 @@ export function CurriculumUploadPage() {
           key={`${section.index}-${section.label}`}
           section={section}
           issues={current.issues.filter((issue) => issue.section === section.index)}
-          busy={busy || !draft}
+          busy={busy}
+          editable={draft && isAdmin}
           onEdit={edit}
         />
       ))}
@@ -406,11 +428,13 @@ function SectionCard({
   section,
   issues,
   busy,
+  editable,
   onEdit,
 }: {
   section: SchemeSection;
   issues: SchemeIssue[];
   busy: boolean;
+  editable: boolean;
   onEdit: (edit: SectionEdit) => void;
 }) {
   const [subject, setSubject] = useState(section.subject);
@@ -433,75 +457,80 @@ function SectionCard({
           {!mustFix && toCheck && <span className="warn-tag">Please check</span>}
         </summary>
         <IssueList issues={issues} />
-        <form
-          className="inline-form scheme-controls"
-          onSubmit={(event) => {
-            event.preventDefault();
+        {editable && (
+          <form
+            className="inline-form scheme-controls"
+            onSubmit={(event) => {
+              event.preventDefault();
 
-            if (subject.trim() && subject.trim() !== section.subject) {
-              onEdit({ section: section.index, subject });
-            }
-          }}
-        >
-          <label className="field">
-            <span>Class ({SOURCE_TAG[section.class_source]})</span>
-            <select
-              value={section.class_level}
-              disabled={busy}
-              onChange={(event) =>
-                onEdit({
-                  section: section.index,
-                  class_level: event.target.value as ClassLevel,
-                })
+              if (subject.trim() && subject.trim() !== section.subject) {
+                onEdit({ section: section.index, subject });
               }
-            >
-              {section.class_level === "" && <option value="">Choose a class</option>}
-              {CLASS_LEVELS.map((level) => (
-                <option key={level} value={level}>
-                  {CLASS_LABEL[level]}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="field">
-            <span>Term</span>
-            <select
-              value={section.term}
-              disabled={busy}
-              onChange={(event) =>
-                onEdit({ section: section.index, term: Number(event.target.value) })
-              }
-            >
-              <option value={0}>No term</option>
-              <option value={1}>First term</option>
-              <option value={2}>Second term</option>
-              <option value={3}>Third term</option>
-            </select>
-          </label>
-          <label className="field">
-            <span>Subject</span>
-            <input
-              value={subject}
-              maxLength={80}
-              disabled={busy}
-              onChange={(event) => setSubject(event.target.value)}
-            />
-          </label>
-          {subject.trim() !== section.subject && (
-            <button className="button button-small" disabled={busy || !subject.trim()}>
-              Save subject
-            </button>
-          )}
-          <button
-            type="button"
-            className="button button-secondary button-small"
-            disabled={busy}
-            aria-label={`Remove ${section.label}`}
-            onClick={() => onEdit({ section: section.index, drop: true })}
+            }}
           >
-            Remove section
-          </button>
-        </form>
+            <label className="field">
+              <span>Class ({SOURCE_TAG[section.class_source]})</span>
+              <select
+                value={section.class_level}
+                disabled={busy}
+                onChange={(event) =>
+                  onEdit({
+                    section: section.index,
+                    class_level: event.target.value as ClassLevel,
+                  })
+                }
+              >
+                {section.class_level === "" && <option value="">Choose a class</option>}
+                {CLASS_LEVELS.map((level) => (
+                  <option key={level} value={level}>
+                    {CLASS_LABEL[level]}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="field">
+              <span>Term</span>
+              <select
+                value={section.term}
+                disabled={busy}
+                onChange={(event) =>
+                  onEdit({ section: section.index, term: Number(event.target.value) })
+                }
+              >
+                <option value={0}>No term</option>
+                <option value={1}>First term</option>
+                <option value={2}>Second term</option>
+                <option value={3}>Third term</option>
+              </select>
+            </label>
+            <label className="field">
+              <span>Subject</span>
+              <input
+                value={subject}
+                maxLength={80}
+                disabled={busy}
+                onChange={(event) => setSubject(event.target.value)}
+              />
+            </label>
+            {subject.trim() !== section.subject && (
+              <button
+                className="button button-small"
+                disabled={busy || !subject.trim()}
+              >
+                Save subject
+              </button>
+            )}
+            <button
+              type="button"
+              className="button button-secondary button-small"
+              disabled={busy}
+              aria-label={`Remove ${section.label}`}
+              onClick={() => onEdit({ section: section.index, drop: true })}
+            >
+              Remove section
+            </button>
+          </form>
+        )}
         <ul className="concept-list">
           {section.topics.map((topic, position) => (
             <li key={`${topic.line}-${position}`} className="gap-row scheme-topic-row">
@@ -521,16 +550,18 @@ function SectionCard({
                   </span>
                 )}
               </span>
-              <button
-                className="link-button"
-                disabled={busy}
-                aria-label={`Remove topic ${topic.title}`}
-                onClick={() =>
-                  onEdit({ section: section.index, drop_topics: [position] })
-                }
-              >
-                Remove
-              </button>
+              {editable && (
+                <button
+                  className="link-button"
+                  disabled={busy}
+                  aria-label={`Remove topic ${topic.title}`}
+                  onClick={() =>
+                    onEdit({ section: section.index, drop_topics: [position] })
+                  }
+                >
+                  Remove
+                </button>
+              )}
             </li>
           ))}
         </ul>
