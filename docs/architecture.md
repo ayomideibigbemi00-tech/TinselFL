@@ -228,16 +228,23 @@ added without changing the selection code:
 | Path | Stages |
 | --- | --- |
 | `lessons_first` (default) | lesson, worked examples, questions |
-| `evaluation_first` | evaluation (5 questions), lesson and worked examples if any evaluation answer was wrong, questions |
+| `evaluation_first` | evaluation (10 questions, easiest to hardest), lesson and worked examples if any evaluation answer was wrong, questions |
 
 A stage is skipped when it is done or has nothing to offer. When every stage is
 done and no question is open, the learner reviews the concept's worked examples.
 
-The evaluation is the learner's first 5 answers on the concept (fewer if it has
+The evaluation is the learner's first 10 answers on the concept (fewer if it has
 fewer questions), whenever and on whichever path they were given, so reading the
-lesson first does not skip it. A learner who answers every evaluation question
+lesson first does not skip it. Its questions do not adapt: they are spread evenly
+along the concept's questions ranked by difficulty, so the first is the easiest
+and the last the hardest. A learner who answers every evaluation question
 correctly goes straight on to practice questions. The next-activity response
-reports `evaluation` progress (`total`, `answered`, `correct`) on this path.
+reports `evaluation` progress (`total`, `answered`, `correct`, and `items`: each
+evaluation answer's question, difficulty and whether it was right, never the
+answer key) on this path. The web app labels every question Easy (< 0.4), Medium
+(< 0.7) or Hard, and ends the evaluation with a results screen: score, results
+per difficulty level, the concept's mastery band, strengths, questions missed,
+unmastered prerequisites and what comes next.
 
 **Learner choice.** A learner may pick any concept. If a direct prerequisite is
 unattempted or below 0.70 mastery, the activity is still served, with a

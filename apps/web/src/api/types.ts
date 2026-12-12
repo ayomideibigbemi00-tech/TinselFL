@@ -142,6 +142,15 @@ export interface EvaluationProgress {
   total: number;
   answered: number;
   correct: number;
+  /** The evaluation's answers so far, in order. Never the answer key. */
+  items?: EvaluationItem[];
+}
+
+export interface EvaluationItem {
+  question_id: string;
+  prompt: string;
+  difficulty: number;
+  is_correct: boolean;
 }
 
 export interface AnswerResult {
@@ -149,6 +158,8 @@ export interface AnswerResult {
   question_id: string;
   submitted_answer: string;
   is_correct: boolean;
+  /** Only after a wrong answer. */
+  correct_answer?: string | null;
 }
 
 // Teacher, school admin and Tinsel admin portals (apps/api schemas).

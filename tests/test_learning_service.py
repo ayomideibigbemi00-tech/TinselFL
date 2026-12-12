@@ -271,13 +271,30 @@ def test_evaluation_first_sequence(learning, assessment, clock):
 def test_evaluation_progress_is_reported(learning, assessment, clock):
     result = learning.next_activity("ana", EVALUATION_FIRST)
 
-    assert result["evaluation"] == {"total": 4, "answered": 0, "correct": 0}
+    assert result["evaluation"] == {
+        "total": 4,
+        "answered": 0,
+        "correct": 0,
+        "items": [],
+    }
 
     question = result["question"]
     answer(assessment, clock, question.question_id, question.correct_answer)
     result = learning.next_activity("ana", EVALUATION_FIRST)
 
-    assert result["evaluation"] == {"total": 4, "answered": 1, "correct": 1}
+    assert result["evaluation"] == {
+        "total": 4,
+        "answered": 1,
+        "correct": 1,
+        "items": [
+            {
+                "question_id": question.question_id,
+                "prompt": question.prompt,
+                "difficulty": question.difficulty,
+                "is_correct": True,
+            }
+        ],
+    }
     assert learning.next_activity("ana", LESSONS_FIRST)["evaluation"] is None
 
 
@@ -413,3 +430,52 @@ def test_failed_prerequisite_leads_to_review_instead_of_a_dead_end(
 
     assert reopened["activity_type"] == "question"
     assert reopened["concept_id"] == "place_value"
+
+
+def test_evaluation_runs_from_easiest_to_hardest(tmp_path):
+    from pathlib import Path
+
+    from tinsel_edu.curriculum_files import load_curricula
+    from tinsel_edu.learning_paths import EVALUATION_QUESTION_COUNT
+
+    database = Database("ladder_test", tmp_path)
+    bundle = Path(__file__).resolve().parents[1] / "curricula/nerdc/jss1-mathematics"
+    seed_institution(database, load_curricula([bundle]).curriculum)
+    assessment = AssessmentService(
+        questions=QuestionRepository(database),
+        responses=ResponseRepository(database),
+        school_id="ladder_test",
+        interactions=InteractionRepository(database),
+        content=LearningContentRepository(database),
+        completions=ContentCompletionRepository(database),
+    )
+    learning = LearningService(
+        assessment=assessment,
+        concepts=ConceptRepository(database),
+        content=LearningContentRepository(database),
+        completions=ContentCompletionRepository(database),
+    )
+    clock = Clock()
+    concept = "jss1_large_numbers"
+    available = sorted(
+        question.difficulty
+        for question in QuestionRepository(database).get_by_concept(concept)
+    )
+    assert len(available) > EVALUATION_QUESTION_COUNT
+
+    asked = []
+
+    for step in range(EVALUATION_QUESTION_COUNT):
+        result = learning.next_activity("ana", EVALUATION_FIRST, concept_id=concept)
+        assert result["evaluation"]["answered"] == step
+        question = result["question"]
+        asked.append(question.difficulty)
+        # Right and wrong answers alike: the ladder does not adapt.
+        text = question.correct_answer if step % 2 else "wrong"
+        answer(assessment, clock, question.question_id, text)
+
+    assert asked == sorted(asked)
+    assert asked[0] == available[0]
+    assert asked[-1] == available[-1]
+    after = learning.next_activity("ana", EVALUATION_FIRST, concept_id=concept)
+    assert after["activity_type"] == "lesson"

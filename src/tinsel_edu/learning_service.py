@@ -16,6 +16,7 @@ from .learning_paths import (
     ConceptState,
     next_step,
 )
+from .questions import Question
 from .recommender import (
     LOW_MASTERY_THRESHOLD,
     NO_AVAILABLE_QUESTIONS,
@@ -347,7 +348,7 @@ class LearningService:
         learner_id: str,
         path: str,
         concept_id: str,
-    ) -> tuple[str, LearningContent | None, object, dict[str, int]]:
+    ) -> tuple[str, LearningContent | None, object, dict[str, object]]:
         items = self.content.get_by_concept(concept_id)
         lessons = [item for item in items if item.kind == LESSON]
         examples = [item for item in items if item.kind == WORKED_EXAMPLE]
@@ -362,17 +363,19 @@ class LearningService:
             item for item in examples if item.content_id not in completed_at
         ]
 
-        concept_question_ids = {
-            question.question_id
-            for question in self.assessment.questions.get_by_concept(concept_id)
-        }
-        evaluation = self._evaluation(learner_id, concept_question_ids)
+        concept_questions = self.assessment.questions.get_by_concept(concept_id)
+        evaluation = self._evaluation(learner_id, concept_questions)
 
-        question = self.assessment.get_next_question(
-            learner_id=learner_id,
-            concept_id=concept_id,
-            starting_difficulty=self._starting_difficulty(learner_id, concept_id),
-        )
+        if path == EVALUATION_FIRST and evaluation["answered"] < evaluation["total"]:
+            question = self._evaluation_question(
+                learner_id, concept_questions, evaluation
+            )
+        else:
+            question = self.assessment.get_next_question(
+                learner_id=learner_id,
+                concept_id=concept_id,
+                starting_difficulty=self._starting_difficulty(learner_id, concept_id),
+            )
 
         activity = next_step(
             path,
@@ -408,28 +411,74 @@ class LearningService:
     def _evaluation(
         self,
         learner_id: str,
-        concept_question_ids: set[str],
-    ) -> dict[str, int]:
+        questions: list[Question],
+    ) -> dict[str, object]:
         """The learner's evaluation on a concept: their first answers to it.
 
         ``total`` is the evaluation's length, shorter when the concept has
-        fewer questions; ``answered`` and ``correct`` count those first answers.
+        fewer questions; ``answered`` and ``correct`` count those first
+        answers, and ``items`` lists them in order (question, difficulty and
+        whether it was right, never the correct answer) for the results screen.
         """
 
+        by_id = {question.question_id: question for question in questions}
         first = sorted(
             (
                 response
                 for response in self.assessment.responses.get_by_learner(learner_id)
-                if response.question_id in concept_question_ids
+                if response.question_id in by_id
             ),
             key=lambda response: (response.timestamp, response.response_id),
         )[:EVALUATION_QUESTION_COUNT]
 
         return {
-            "total": min(EVALUATION_QUESTION_COUNT, len(concept_question_ids)),
+            "total": min(EVALUATION_QUESTION_COUNT, len(by_id)),
             "answered": len(first),
             "correct": sum(1 for response in first if response.is_correct),
+            "items": [
+                {
+                    "question_id": response.question_id,
+                    "prompt": by_id[response.question_id].prompt,
+                    "difficulty": by_id[response.question_id].difficulty,
+                    "is_correct": response.is_correct,
+                }
+                for response in first
+            ],
         }
+
+    def _evaluation_question(
+        self,
+        learner_id: str,
+        questions: list[Question],
+        evaluation: dict[str, object],
+    ) -> Question | None:
+        """The next evaluation question: a ladder from easiest to hardest.
+
+        The concept's questions are ranked by difficulty and the evaluation's
+        questions are spread evenly along that ranking, so question 1 is the
+        easiest and the last is the hardest. If the question at a step is
+        closed (already answered), the nearest open one is used, preferring
+        the harder one.
+        """
+
+        ladder = sorted(
+            questions, key=lambda question: (question.difficulty, question.question_id)
+        )
+        closed = self.assessment.closed_question_ids(learner_id)
+        open_steps = [
+            (rank, question)
+            for rank, question in enumerate(ladder)
+            if question.question_id not in closed
+        ]
+
+        if not open_steps:
+            return None
+
+        step = int(evaluation["answered"])
+        last = int(evaluation["total"]) - 1
+        target = round(step * (len(ladder) - 1) / last) if last > 0 else 0
+
+        return min(open_steps, key=lambda item: (abs(item[0] - target), -item[0]))[1]
 
     def _least_recent_example(
         self,

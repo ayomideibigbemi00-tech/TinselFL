@@ -9,9 +9,11 @@ import type {
   PublicQuestion,
 } from "../api/types";
 import { BandPill } from "../components/BandPill";
+import { EvaluationResults } from "../components/EvaluationResults";
 import { unmetPrerequisites } from "../lib/bands";
 import { ExplanationToggle } from "../components/ExplanationToggle";
 import { explanationText, useExplanationLevel } from "../lib/explanations";
+import { DIFFICULTY_LABEL, difficultyLevel } from "../lib/difficulty";
 import { contentParagraphs, paragraphSegments } from "../lib/text";
 import { useLearner } from "../session/learner";
 
@@ -158,7 +160,8 @@ export function ConceptPage() {
         <>
           <StudySession
             key={`${institutionId}:${concept.concept_id}:${path}`}
-            conceptId={concept.concept_id}
+            concept={concept}
+            gaps={unmet}
             path={path}
             onAnswered={loadMap}
           />
@@ -209,18 +212,21 @@ const ACTIVITY_LABEL: Record<NextActivity["activity_type"], string> = {
 };
 
 function StudySession({
-  conceptId,
+  concept,
+  gaps,
   path,
   onAnswered,
 }: {
-  conceptId: string;
+  concept: ConceptMastery;
+  gaps: ConceptMastery[];
   path: LearningPath;
   onAnswered: () => void;
 }) {
+  const conceptId = concept.concept_id;
   const { api, learnerId } = useLearner();
   const [activity, setActivity] = useState<NextActivity | null>(null);
-  // The activity before this one, to say when an evaluation has just ended.
-  const [before, setBefore] = useState<NextActivity | null>(null);
+  // The results screen opens by itself when an evaluation has just ended.
+  const [showResults, setShowResults] = useState(false);
   const shown = useRef<NextActivity | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -231,7 +237,12 @@ function StudySession({
 
     try {
       const next = await api.nextActivity(learnerId, conceptId, path);
-      setBefore(shown.current);
+      const previous = shown.current;
+
+      if (previous && inEvaluation(previous) && !inEvaluation(next) && next.evaluation) {
+        setShowResults(true);
+      }
+
       shown.current = next;
       setActivity(next);
       setError(null);
@@ -295,24 +306,28 @@ function StudySession({
 
   const evaluating = inEvaluation(activity);
   const evaluation = activity.evaluation;
-  const evaluationEnded =
-    !evaluating && before !== null && inEvaluation(before) && !!evaluation;
+  const evaluationDone =
+    activity.path === "evaluation_first" &&
+    !evaluating &&
+    !!evaluation &&
+    evaluation.answered > 0;
+
+  if (showResults && evaluation) {
+    return (
+      <article className="card study-card" aria-live="polite">
+        <EvaluationResults
+          evaluation={evaluation}
+          concept={concept}
+          gaps={gaps}
+          next={activity}
+          onContinue={() => setShowResults(false)}
+        />
+      </article>
+    );
+  }
 
   return (
     <article className="card study-card" aria-live="polite">
-      {evaluationEnded && evaluation && (
-        <div className="notice evaluation-result" role="status">
-          <strong>
-            Evaluation done: you got {evaluation.correct} of {evaluation.answered}{" "}
-            right.
-          </strong>{" "}
-          {evaluation.correct === evaluation.answered
-            ? "Keep practising with more questions."
-            : activity.content
-              ? "Next, the lesson and worked examples cover what you missed."
-              : "Keep practising with more questions."}
-        </div>
-      )}
       <span className="eyebrow">
         {evaluating && evaluation
           ? `Evaluation · question ${evaluation.answered + 1} of ${evaluation.total}`
@@ -320,6 +335,11 @@ function StudySession({
         {activity.source === "prerequisite_review" &&
           ` · building block: ${activity.concept_name}`}
       </span>
+      {evaluationDone && (
+        <button className="link-button results-link" onClick={() => setShowResults(true)}>
+          See your evaluation results
+        </button>
+      )}
 
       {activity.content && (
         <>
@@ -404,6 +424,7 @@ function QuestionCard({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const choices = answerChoices(question);
+  const level = difficultyLevel(question.difficulty);
 
   async function submit(event: FormEvent) {
     event.preventDefault();
@@ -427,6 +448,10 @@ function QuestionCard({
 
   return (
     <form onSubmit={submit} className="question">
+      <span className={`band difficulty difficulty-${level}`}>
+        <span className="visually-hidden">Difficulty: </span>
+        {DIFFICULTY_LABEL[level]}
+      </span>
       <h2>{question.prompt}</h2>
 
       {choices ? (
@@ -474,16 +499,26 @@ function QuestionCard({
             role="status"
           >
             {result.is_correct ? (
-              <strong>Correct.</strong>
-            ) : evaluating ? (
-              <>
-                <strong>Not quite.</strong> Carry on with the evaluation. After
-                it, you'll learn what you missed.
-              </>
+              <p>
+                <strong>Correct.</strong> Your answer, {result.submitted_answer}, is
+                right. Well done.
+              </p>
             ) : (
               <>
-                <strong>Not quite.</strong> Look back at the worked examples. You
-                can answer this question again after you finish them.
+                <p>
+                  <strong>Not quite.</strong> You answered {result.submitted_answer}.
+                  {result.correct_answer ? (
+                    <>
+                      {" "}
+                      The correct answer is <strong>{result.correct_answer}</strong>.
+                    </>
+                  ) : null}
+                </p>
+                <p>
+                  {evaluating
+                    ? "Carry on with the evaluation. After it, the lesson and worked examples show how to get answers like this one."
+                    : "Look back at the worked examples to see how to get it. You can answer this question again after you finish them."}
+                </p>
               </>
             )}
           </div>

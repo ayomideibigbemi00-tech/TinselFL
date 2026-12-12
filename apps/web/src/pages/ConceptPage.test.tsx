@@ -136,6 +136,7 @@ describe("ConceptPage", () => {
         question_id: "ld_q1",
         submitted_answer: "55",
         is_correct: false,
+        correct_answer: "56",
       },
     });
 
@@ -145,6 +146,9 @@ describe("ConceptPage", () => {
     await userEvent.click(screen.getByRole("button", { name: "Check answer" }));
 
     expect(await screen.findByText(/Not quite/)).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Not quite. You answered 55. The correct answer is 56.",
+    );
     expect(screen.getByText(/answer this question again after you finish them/)).toBeInTheDocument();
     expect(calls.find((call) => call.method === "POST")?.body).toEqual({
       question_id: "ld_q1",
@@ -183,15 +187,20 @@ describe("ConceptPage", () => {
     expect(await screen.findByText(/up to date on Long division/)).toBeInTheDocument();
   });
 
-  it("counts through the evaluation and says when it ends", async () => {
+  it("counts through the evaluation and shows the results at the end", async () => {
+    const items = [
+      { question_id: "q1", prompt: "Easy one?", difficulty: 0.2, is_correct: true },
+      { question_id: "q2", prompt: "Medium one?", difficulty: 0.5, is_correct: true },
+      { question_id: "q3", prompt: "Hard one?", difficulty: 0.8, is_correct: false },
+    ];
     const inEvaluation = {
       ...question,
-      evaluation: { total: 5, answered: 4, correct: 3 },
+      evaluation: { total: 3, answered: 2, correct: 2, items: items.slice(0, 2) },
     };
     const afterIt = {
       ...lesson,
       path: "evaluation_first" as const,
-      evaluation: { total: 5, answered: 5, correct: 3 },
+      evaluation: { total: 3, answered: 3, correct: 2, items },
     };
     let served = 0;
     open({
@@ -208,7 +217,9 @@ describe("ConceptPage", () => {
     await userEvent.click(await screen.findByRole("radio", { name: /Evaluation first/ }));
     await userEvent.click(screen.getByRole("button", { name: "Start the evaluation" }));
 
-    expect(await screen.findByText("Evaluation · question 5 of 5")).toBeInTheDocument();
+    expect(await screen.findByText("Evaluation · question 3 of 3")).toBeInTheDocument();
+    // Difficulty 0.5 shows as Medium.
+    expect(screen.getByText("Medium")).toBeInTheDocument();
 
     await userEvent.type(screen.getByLabelText("Your answer"), "55");
     await userEvent.click(screen.getByRole("button", { name: "Check answer" }));
@@ -218,10 +229,26 @@ describe("ConceptPage", () => {
     await userEvent.click(screen.getByRole("button", { name: "Next" }));
 
     expect(
-      await screen.findByText(/Evaluation done: you got 3 of 5 right/),
+      await screen.findByRole("heading", { name: "Thank you for completing the evaluation!" }),
     ).toBeInTheDocument();
-    expect(screen.getByText(/lesson and worked examples cover what you missed/)).toBeInTheDocument();
+    expect(screen.getByText(/questions right/)).toHaveTextContent("You got 2 of 3 questions right.");
+    expect(screen.getByText(/Strong at easy questions/)).toHaveTextContent("(1 of 1 right)");
+    expect(screen.getByText(/More practice on hard questions/)).toHaveTextContent("(0 of 1 right)");
+    expect(screen.getByText("See the 2 questions you got right")).toBeInTheDocument();
+    expect(screen.getByText("Hard one?")).toBeInTheDocument();
+    // Long division builds on short division, which needs work.
+    expect(screen.getByText(/Building blocks to check/)).toBeInTheDocument();
+    expect(screen.getByText(/Next comes the lesson and worked examples/)).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("button", { name: "Continue" }));
+
     expect(screen.getByRole("heading", { name: "Long division step by step" })).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("button", { name: "See your evaluation results" }));
+
+    expect(
+      screen.getByRole("heading", { name: "Thank you for completing the evaluation!" }),
+    ).toBeInTheDocument();
   });
 
   it("remembers the chosen path and resumes the session after a reload", async () => {
@@ -246,5 +273,27 @@ describe("ConceptPage", () => {
     await userEvent.click(screen.getByRole("button", { name: "Change" }));
 
     expect(await screen.findByRole("radio", { name: /Evaluation first/ })).toBeChecked();
+  });
+
+  it("confirms a correct answer", async () => {
+    open({
+      "GET /api/v1/learners/ada/next-activity": question,
+      "POST /api/v1/learners/ada/answers": {
+        response_id: "r1",
+        question_id: "ld_q1",
+        submitted_answer: "56",
+        is_correct: true,
+        correct_answer: null,
+      },
+    });
+
+    await userEvent.click(await screen.findByRole("button", { name: "Start with the lesson" }));
+    await userEvent.type(await screen.findByLabelText("Your answer"), "56");
+    await userEvent.click(screen.getByRole("button", { name: "Check answer" }));
+
+    expect(await screen.findByRole("status")).toHaveTextContent(
+      "Correct. Your answer, 56, is right. Well done.",
+    );
+    expect(screen.queryByText(/correct answer is/)).toBeNull();
   });
 });

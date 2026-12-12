@@ -187,6 +187,8 @@ class AnswerSubmissionResponse(APIModel):
     submitted_answer: str
     is_correct: bool
     timestamp: int
+    # Set only after a wrong answer, so the learner can see what was expected.
+    correct_answer: str | None = None
 
 
 class ContentCompletionResponse(APIModel):
@@ -224,6 +226,15 @@ class PrerequisiteWarning(APIModel):
     mastery: float | None
 
 
+class EvaluationItem(APIModel):
+    """One evaluation answer, for the results screen. Never the answer key."""
+
+    question_id: str
+    prompt: str
+    difficulty: float
+    is_correct: bool
+
+
 class EvaluationProgress(APIModel):
     """How far the learner is through a concept's evaluation (its first
     ``total`` answers), on the evaluation-first path."""
@@ -231,6 +242,7 @@ class EvaluationProgress(APIModel):
     total: int
     answered: int
     correct: int
+    items: list[EvaluationItem] = []
 
 
 class NextActivityResponse(APIModel):

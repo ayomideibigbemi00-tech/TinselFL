@@ -40,7 +40,31 @@ def test_evaluation_first_starts_with_a_question_without_the_answer(client):
     assert body["activity_type"] == "question"
     assert body["content"] is None
     assert "correct_answer" not in body["question"]
-    assert body["evaluation"] == {"total": 4, "answered": 0, "correct": 0}
+    assert body["evaluation"] == {
+        "total": 4,
+        "answered": 0,
+        "correct": 0,
+        "items": [],
+    }
+
+
+def test_evaluation_results_list_answers_without_the_answer_key(client):
+    first = next_activity(client, path="evaluation_first").json()["question"]
+    client.post(
+        "/api/v1/learners/ana/answers",
+        json={"question_id": first["question_id"], "submitted_answer": "zzz"},
+    )
+
+    items = next_activity(client, path="evaluation_first").json()["evaluation"]["items"]
+
+    assert items == [
+        {
+            "question_id": first["question_id"],
+            "prompt": first["prompt"],
+            "difficulty": first["difficulty"],
+            "is_correct": False,
+        }
+    ]
 
 
 def test_unknown_path_returns_422(client):
@@ -95,3 +119,30 @@ def test_reanswering_returns_409_until_examples_are_completed(client):
         client.post(f"/api/v1/learners/ana/content/{content_id}/complete")
 
     assert submit().status_code == 200
+
+
+def test_a_wrong_answer_shows_the_correct_answer_and_a_right_one_does_not(client):
+    from tinsel_edu.seed import build_demo_curriculum
+
+    key = {q.question_id: q.correct_answer for q in build_demo_curriculum().questions}
+
+    first = next_activity(client, path="evaluation_first").json()["question"]
+    wrong = client.post(
+        "/api/v1/learners/ana/answers",
+        json={"question_id": first["question_id"], "submitted_answer": "zzz"},
+    ).json()
+
+    assert wrong["is_correct"] is False
+    assert wrong["correct_answer"] == key[first["question_id"]]
+
+    second = next_activity(client, path="evaluation_first").json()["question"]
+    right = client.post(
+        "/api/v1/learners/ana/answers",
+        json={
+            "question_id": second["question_id"],
+            "submitted_answer": key[second["question_id"]],
+        },
+    ).json()
+
+    assert right["is_correct"] is True
+    assert right["correct_answer"] is None
