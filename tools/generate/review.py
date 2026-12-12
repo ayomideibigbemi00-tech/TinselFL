@@ -46,7 +46,7 @@ from .runners import (
 )
 from .verify import _NUMBERS, question_key, verify_question
 
-REVIEW_VERSION = "r3-2026-12-12"
+REVIEW_VERSION = "r4-2026-12-12"
 EXAMPLE_LIMIT = 500  # characters of each worked example shown to the reviewer
 ISSUES = ("off_topic", "wording", "ambiguous", "answer_form", "level", "repeat")
 
@@ -76,6 +76,8 @@ terms" or "which is larger: 2/3 or 3/5?" (the learner types one of the two). \
 True/false and multiple choice questions never have this issue.
 5. level: right for the class and the concept.
 6. repeat: almost the same as another item in the list.
+Tinsel's definitions (these are not mistakes): an improper fraction has a top \
+equal to or greater than its bottom, so 5/5 is improper and not proper.
 
 For each item decide:
 - "keep": passes every rule.

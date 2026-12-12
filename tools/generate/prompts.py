@@ -6,7 +6,7 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass
 
-PROMPT_VERSION = "m1-2026-12-12c"
+PROMPT_VERSION = "m1-2026-12-12d"
 
 SYSTEM = """You write maths teaching material for Tinsel, a learning app for \
 Nigerian secondary school students. Many learners struggle with maths and \
@@ -45,6 +45,9 @@ that starts with the answer and is true only for the answer, e.g. "3/4 > 2/3" \
 or "2/9 < 1".
 - true_false questions have answer "True" or "False" and a check that is the \
 claim the question asks about, e.g. "3/4 == 0.75" or "4/7 < 1".
+- Definitions: a proper fraction has a top smaller than its bottom (3/4); an \
+improper fraction has a top equal to or greater than its bottom, so 5/5 and \
+9/4 are improper.
 - Never ask for a list or an order as the answer.
 - Every sum you write in text as "a op b = c" must be correct.
 
