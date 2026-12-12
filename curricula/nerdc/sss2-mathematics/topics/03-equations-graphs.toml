@@ -370,6 +370,13 @@ prompt = "Solve x + y = 5 and xy = 6."
 type = "multiple_choice"
 options = ["(2, 3) and (3, 2)", "(1, 6) and (6, 1)", "(-2, -3) and (-3, -2)", "(5, 0) and (0, 5)"]
 answer = "(2, 3) and (3, 2)"
+working = """
+1. From the first equation, y = 5 - x. Substitute: x(5 - x) = 6.
+2. 5x - x² = 6, so x² - 5x + 6 = 0, which is (x - 2)(x - 3) = 0.
+3. x = 2 gives y = 3; x = 3 gives y = 2. So (2, 3) and (3, 2).
+
+Answer: (2, 3) and (3, 2)
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -400,6 +407,13 @@ prompt = "Solve y = 2x and y = x² - 3."
 type = "multiple_choice"
 options = ["(3, 6) and (-1, -2)", "(-3, -6) and (1, 2)", "(3, 6) and (1, 2)", "(2, 4) and (-2, -4)"]
 answer = "(3, 6) and (-1, -2)"
+working = """
+1. Set them equal: x² - 3 = 2x, so x² - 2x - 3 = 0.
+2. Factorise: (x - 3)(x + 1) = 0, so x = 3 or x = -1.
+3. y = 2x: x = 3 gives y = 6; x = -1 gives y = -2. So (3, 6) and (-1, -2).
+
+Answer: (3, 6) and (-1, -2)
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -449,6 +463,13 @@ generated = true
 prompt = "Solve y = x + 4 and y = x² + 2x - 2. What is the larger value of x?"
 type = "short_answer"
 answer = "2"
+working = """
+1. Set them equal: x² + 2x - 2 = x + 4, so x² + x - 6 = 0.
+2. Factorise: (x + 3)(x - 2) = 0, so x = -3 or x = 2.
+3. The larger value is 2.
+
+Answer: 2
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -476,6 +497,13 @@ prompt = "Solve 2x + y = 7 and x² + y = 10. Which pair is a solution?"
 type = "multiple_choice"
 options = ["(3, 1)", "(1, 5)", "(2, 3)", "(3, -1)"]
 answer = "(3, 1)"
+working = """
+1. From the first, y = 7 - 2x. Substitute: x² + 7 - 2x = 10, so x² - 2x - 3 = 0.
+2. (x - 3)(x + 1) = 0, so x = 3 or x = -1.
+3. x = 3 gives y = 7 - 6 = 1. So (3, 1) is a solution. (The other is (-1, 9).)
+
+Answer: (3, 1)
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
@@ -872,6 +900,12 @@ prompt = "The graphs of y = x² and y = 9 are drawn. At what x-values do they cr
 type = "multiple_choice"
 options = ["x = 3 and x = -3", "x = 9 only", "x = 3 only", "x = 81"]
 answer = "x = 3 and x = -3"
+working = """
+1. They cross where x² = 9.
+2. x = 3 or x = -3.
+
+Answer: x = 3 and x = -3
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -919,6 +953,13 @@ generated = true
 prompt = "How many times does the line y = -1 meet the curve y = x²?"
 type = "short_answer"
 answer = "0"
+working = """
+1. They meet where x² = -1.
+2. A square is never negative, so there is no solution. The line is below the whole curve.
+3. They meet 0 times.
+
+Answer: 0
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -989,6 +1030,12 @@ prompt = "The graph of y = x² - 4x + 3 is drawn. Which line solves x² - 4x + 1
 type = "multiple_choice"
 options = ["y = 2", "y = -2", "y = 1", "y = 4x"]
 answer = "y = 2"
+working = """
+1. Make the drawn curve appear: x² - 4x + 1 = 0 is the same as x² - 4x + 3 = 2.
+2. So the solutions are where the curve y = x² - 4x + 3 meets the line y = 2.
+
+Answer: y = 2
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -1017,6 +1064,13 @@ prompt = "The graph of y = x² - 2x - 3 is drawn. Which line must be drawn to so
 type = "multiple_choice"
 options = ["y = x - 2", "y = x + 2", "y = -x - 2", "y = 3x + 1"]
 answer = "y = x - 2"
+working = """
+1. Rewrite x² - 3x - 1 = 0 so the left side is the drawn curve: x² - 2x - 3 = x - 2. (Add x - 2 to both sides of x² - 3x - 1 = 0.)
+2. Check: x² - 2x - 3 - (x - 2) = x² - 3x - 1 ✓.
+3. So draw y = x - 2. Where it meets the curve gives the solutions.
+
+Answer: y = x - 2
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
@@ -1417,6 +1471,12 @@ prompt = "What is the gradient of the line through (1, 2) and (4, 14)?"
 type = "short_answer"
 answer = "4"
 check = "(14 - 2) / (4 - 1)"
+working = """
+1. Gradient = change in y ÷ change in x.
+2. (14 - 2) ÷ (4 - 1) = 12 ÷ 3 = 4.
+
+Answer: 4
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -1463,6 +1523,12 @@ generated = true
 prompt = "What is the gradient of the line 2y = 6x - 4?"
 type = "short_answer"
 answer = "3"
+working = """
+1. Write it as y = mx + c: divide everything by 2. y = 3x - 2.
+2. The gradient is the number in front of x: 3.
+
+Answer: 3
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -1470,6 +1536,13 @@ prompt = "Which is the equation of the line through (0, 5) with gradient -2?"
 type = "multiple_choice"
 options = ["y = -2x + 5", "y = 5x - 2", "y = 2x + 5", "y = -2x - 5"]
 answer = "y = -2x + 5"
+working = """
+1. y = mx + c, where m is the gradient and c is where the line crosses the y-axis.
+2. m = -2 and the line passes through (0, 5), so c = 5.
+3. y = -2x + 5.
+
+Answer: y = -2x + 5
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -1538,12 +1611,25 @@ prompt = "Which is the equation of the line through (1, 1) and (3, -5)?"
 type = "multiple_choice"
 options = ["y = -3x + 4", "y = 3x - 2", "y = -3x - 2", "y = -2x + 3"]
 answer = "y = -3x + 4"
+working = """
+1. Gradient = (-5 - 1) ÷ (3 - 1) = -6 ÷ 2 = -3.
+2. Use y = -3x + c with (1, 1): 1 = -3 + c, so c = 4.
+3. y = -3x + 4. Check (3, -5): -9 + 4 = -5 ✓.
+
+Answer: y = -3x + 4
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
 prompt = "A line is perpendicular to y = 2x + 1. What is its gradient? Give a fraction."
 type = "short_answer"
 answer = "-1/2"
+working = """
+1. Perpendicular gradients multiply to -1.
+2. The given gradient is 2, so the other is -1 ÷ 2 = -1/2.
+
+Answer: -1/2
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -1957,12 +2043,24 @@ prompt = "A tangent to a curve passes through (1, 1) and (3, 7). What is the gra
 type = "short_answer"
 answer = "3"
 check = "(7 - 1) / (3 - 1)"
+working = """
+1. The gradient of a curve at a point equals the gradient of the tangent there.
+2. Tangent gradient = (7 - 1) ÷ (3 - 1) = 6 ÷ 2 = 3.
+
+Answer: 3
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
 prompt = "What is the gradient of a curve at its minimum point?"
 type = "short_answer"
 answer = "0"
+working = """
+1. At a minimum point the curve stops going down and starts going up, so the tangent there is flat (horizontal).
+2. A horizontal line has gradient 0.
+
+Answer: 0
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -2032,6 +2130,13 @@ prompt = "The curve y = 4 - x² is drawn. Is its gradient at x = 1 positive, neg
 type = "multiple_choice"
 options = ["Negative", "Positive", "Zero"]
 answer = "Negative"
+working = """
+1. y = 4 - x² is an upside-down U with its top at x = 0.
+2. To the right of the top (x = 1), the curve is going down as x increases.
+3. So the gradient is negative.
+
+Answer: Negative
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -2039,6 +2144,13 @@ prompt = "On a distance-time graph (metres and seconds), the tangent at t = 4 pa
 type = "short_answer"
 answer = "5"
 check = "(25 - 5) / (6 - 2)"
+working = """
+1. On a distance-time graph, the gradient is the speed.
+2. Tangent gradient = (25 - 5) ÷ (6 - 2) = 20 ÷ 4 = 5.
+3. So the speed is 5 m/s.
+
+Answer: 5
+"""
 difficulty = 0.5
 
 [[concepts.questions]]

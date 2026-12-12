@@ -328,12 +328,24 @@ prompt = "Where do the perpendicular bisectors of two non-parallel chords of a c
 type = "multiple_choice"
 options = ["At the centre", "On the circle", "At the mid-point of one chord", "They do not meet"]
 answer = "At the centre"
+working = """
+1. The perpendicular bisector of any chord passes through the centre of the circle.
+2. Two such lines both pass through the centre, so they meet at the centre.
+
+Answer: At the centre
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
 prompt = "Chords AB and CD of a circle are equal. AB subtends 70° at the centre. What angle, in degrees, does CD subtend at the centre?"
 type = "short_answer"
 answer = "70"
+working = """
+1. Equal chords subtend equal angles at the centre.
+2. So CD also subtends 70°.
+
+Answer: 70
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -402,6 +414,13 @@ generated = true
 prompt = "A chord is 8 cm from the centre of a circle of radius 17 cm. How long is the chord, in cm?"
 type = "short_answer"
 answer = "30"
+working = """
+1. The perpendicular from the centre bisects the chord. Half the chord, the distance 8 and the radius 17 make a right-angled triangle.
+2. half chord = √(17² - 8²) = √(289 - 64) = √225 = 15 cm.
+3. chord = 2 × 15 = 30 cm.
+
+Answer: 30
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -409,6 +428,12 @@ prompt = "In a circle, chord PQ is 3 cm from the centre and chord RS is 5 cm fro
 type = "multiple_choice"
 options = ["PQ", "RS", "They are equal"]
 answer = "PQ"
+working = """
+1. The closer a chord is to the centre, the longer it is (the diameter, through the centre, is the longest).
+2. PQ is closer (3 cm), so PQ is longer.
+
+Answer: PQ
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -864,6 +889,12 @@ prompt = "O is the centre of a circle. Angle AOB = 130°. C is on the major arc.
 type = "short_answer"
 answer = "65"
 check = "130 / 2"
+working = """
+1. The angle at the centre is twice the angle at the circumference on the same arc.
+2. Angle ACB = 130 ÷ 2 = 65°.
+
+Answer: 65
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -911,6 +942,12 @@ prompt = "AB is a diameter and C is on the circle. Angle ABC = 41°. What is ang
 type = "short_answer"
 answer = "49"
 check = "180 - 90 - 41"
+working = """
+1. The angle in a semicircle is 90°, so angle ACB = 90°.
+2. Angles in triangle ABC add to 180°: angle BAC = 180 - 90 - 41 = 49°.
+
+Answer: 49
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -978,6 +1015,12 @@ prompt = "The reflex angle AOB at the centre is 250°. D is on the minor arc AB.
 type = "short_answer"
 answer = "125"
 check = "250 / 2"
+working = """
+1. D is on the minor arc, so angle ADB stands on the major arc, whose angle at the centre is the reflex 250°.
+2. The angle at the circumference is half: 250 ÷ 2 = 125°.
+
+Answer: 125
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -1025,6 +1068,13 @@ prompt = "O is the centre, A and B are on the circle, and angle OAB = 25°. What
 type = "short_answer"
 answer = "65"
 check = "(180 - 2 * 25) / 2"
+working = """
+1. OA = OB (radii), so triangle OAB is isosceles: angle OBA = 25° too.
+2. Angle AOB = 180 - 25 - 25 = 130°.
+3. Angle at the circumference is half: ACB = 130 ÷ 2 = 65°.
+
+Answer: 65
+"""
 difficulty = 0.8
 
 [[concepts.questions]]
@@ -1392,6 +1442,12 @@ prompt = "ABCD is a cyclic quadrilateral with angle A = 75°. What is angle C, i
 type = "short_answer"
 answer = "105"
 check = "180 - 75"
+working = """
+1. Opposite angles of a cyclic quadrilateral add up to 180°.
+2. Angle C = 180 - 75 = 105°.
+
+Answer: 105
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -1458,6 +1514,13 @@ generated = true
 prompt = "PQRS is a cyclic quadrilateral. Side QR is extended to T. Angle P = 84°. What is the exterior angle SRT, in degrees?"
 type = "short_answer"
 answer = "84"
+working = """
+1. The exterior angle of a cyclic quadrilateral equals the interior opposite angle.
+2. The angle opposite R is P, so angle SRT = 84°.
+3. (Reason: angle QRS = 180 - 84 = 96°, and SRT = 180 - 96 = 84°.)
+
+Answer: 84
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -1465,6 +1528,13 @@ prompt = "In a cyclic quadrilateral, two opposite angles are (x + 30)° and 2x°
 type = "short_answer"
 answer = "50"
 check = "(180 - 30) / 3"
+working = """
+1. Opposite angles add up to 180°: x + 30 + 2x = 180.
+2. 3x = 150, so x = 50.
+3. Check: 80° + 100° = 180° ✓.
+
+Answer: 50
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -1532,6 +1602,13 @@ prompt = "Which quadrilateral can always be drawn with all four vertices on a ci
 type = "multiple_choice"
 options = ["A rectangle", "A rhombus that is not a square", "A parallelogram that is not a rectangle", "A trapezium with unequal non-parallel sides"]
 answer = "A rectangle"
+working = """
+1. A quadrilateral is cyclic when its opposite angles add up to 180°.
+2. A rectangle's angles are all 90°, so opposite angles always add to 180°.
+3. The other shapes have opposite angles that do not add to 180° (a non-square rhombus has equal opposite angles that are not 90°).
+
+Answer: A rectangle
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
@@ -1904,6 +1981,12 @@ generated = true
 prompt = "What angle, in degrees, does a tangent make with the radius at the point of contact?"
 type = "short_answer"
 answer = "90"
+working = """
+1. A tangent is always perpendicular to the radius at the point where it touches.
+2. So the angle is 90°.
+
+Answer: 90
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -1970,6 +2053,12 @@ generated = true
 prompt = "A point is 10 cm from the centre of a circle of radius 6 cm. How long is the tangent from the point to the circle, in cm?"
 type = "short_answer"
 answer = "8"
+working = """
+1. The tangent, the radius (6) and the line to the centre (10) form a right-angled triangle, with the right angle at the point of contact.
+2. tangent = √(10² - 6²) = √(100 - 36) = √64 = 8 cm.
+
+Answer: 8
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -1997,6 +2086,12 @@ prompt = "Two tangents from P touch a circle, centre O, at A and B. Angle APB = 
 type = "short_answer"
 answer = "130"
 check = "180 - 50"
+working = """
+1. In quadrilateral OAPB, the angles at A and B are 90° (tangent meets radius).
+2. The four angles add to 360°: AOB = 360 - 90 - 90 - 50 = 130°.
+
+Answer: 130
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -2044,6 +2139,12 @@ prompt = "Tangents PA and PB are drawn from P. Angle PAB = 64°. What is angle A
 type = "short_answer"
 answer = "52"
 check = "180 - 2 * 64"
+working = """
+1. Tangents from the same point are equal: PA = PB. So triangle PAB is isosceles and angle PBA = 64° too.
+2. Angle APB = 180 - 64 - 64 = 52°.
+
+Answer: 52
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -2462,6 +2563,12 @@ generated = true
 prompt = "A tangent at P makes an angle of 47° with the chord PQ. R is on the circle in the alternate segment. What is angle PRQ, in degrees?"
 type = "short_answer"
 answer = "47"
+working = """
+1. The alternate segment theorem: the angle between a tangent and a chord equals the angle in the alternate segment.
+2. So angle PRQ = 47°.
+
+Answer: 47
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -2509,6 +2616,11 @@ prompt = "Which angle does the alternate segment theorem say is equal to the ang
 type = "multiple_choice"
 options = ["The angle the chord subtends at the circumference in the other segment", "The angle the chord subtends at the centre", "The angle between the chord and the radius", "Half the angle between two tangents"]
 answer = "The angle the chord subtends at the circumference in the other segment"
+working = """
+1. The theorem says the tangent-chord angle equals the angle that the chord subtends at the circumference in the other (alternate) segment.
+
+Answer: The angle the chord subtends at the circumference in the other segment
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -2596,6 +2708,13 @@ prompt = "TA is a tangent at A, AC is a diameter, and B is on the circle. Angle 
 type = "short_answer"
 answer = "25"
 check = "180 - 90 - 65"
+working = """
+1. A tangent is perpendicular to the diameter at A: angle TAC = 90°.
+2. Angle BAC = TAC - TAB = 90 - 65 = 25°.
+3. (Check with the theorem: angle ACB = 65°, and in triangle ABC, angle ABC = 90° (semicircle), so BAC = 180 - 90 - 65 = 25°.)
+
+Answer: 25
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
@@ -2603,6 +2722,12 @@ prompt = "A tangent at A makes an angle of 72° with chord AB. What is the angle
 type = "short_answer"
 answer = "144"
 check = "2 * 72"
+working = """
+1. By the alternate segment theorem, AB subtends 72° at the circumference in the alternate segment.
+2. The angle at the centre is twice that: 2 × 72 = 144°.
+
+Answer: 144
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
