@@ -1,0 +1,25 @@
+SS 3 DIGITAL TECHNOLOGIES
+
+FIRST TERM
+Week 1: Review of SS2 digital technologies
+Week 2: Advanced programming: functions and modules
+Week 3: Advanced programming: lists and files
+Week 4: The systems development life cycle
+Week 5: Networking; addressing and security
+Week 6: Cloud computing and virtualisation
+Week 7: The Internet of Things
+Week 8: Data protection and backup
+Week 9: Revision
+Week 10: Examination
+
+SECOND TERM
+Week 1: Advanced web design
+Week 2: Database management; queries and relationships
+Week 3: Networking; troubleshooting and maintenance
+Week 4: Digital project management
+Week 5: Emerging technologies
+Week 6: Practical project: planning
+Week 7: Practical project: building and presenting
+Week 8: WASSCE revision
+Week 9: Revision
+Week 10: Examination

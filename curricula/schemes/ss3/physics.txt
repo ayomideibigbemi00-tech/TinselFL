@@ -1,0 +1,26 @@
+SS 3 PHYSICS
+
+FIRST TERM
+Week 1: Conversion of energy; transmission systems
+Week 2: Machines; uses, repair and maintenance
+Week 3: Dams and energy production
+Week 4: Gravitational field; Kepler's laws and escape velocity
+Week 5: Rockets and satellites; Nigeria's satellites
+Week 6: Electric field; potential, capacitance and the potentiometer
+Week 7: Conduction in liquids and gases
+Week 8: Semiconductors; diodes and transistors
+Week 9: Lasers and fibre optics
+Week 10: Revision
+Week 11: Examination
+
+SECOND TERM
+Week 1: Magnets and magnetic fields review
+Week 2: Electromagnetic induction; transformers and generators
+Week 3: Alternating current circuits; reactance and resonance
+Week 4: Models of the atom; isotopes
+Week 5: Radioactivity and nuclear energy
+Week 6: Energy quantisation and the photoelectric effect
+Week 7: WASSCE practicals
+Week 8: WASSCE revision and past questions
+Week 9: Revision
+Week 10: Examination

@@ -1,0 +1,26 @@
+SS 3 MATHEMATICS
+
+FIRST TERM
+Week 1: Review of logarithms and surds
+Week 2: Logic and truth tables review
+Week 3: Matrices and determinants
+Week 4: Linear and quadratic equations review
+Week 5: Spheres and hemispheres; surface area and volume
+Week 6: Longitude and latitude; great and small circles
+Week 7: Distances along great and small circles
+Week 8: Binary operations
+Week 9: Arithmetic of finance; interest, depreciation and annuities
+Week 10: Revision
+Week 11: Examination
+
+SECOND TERM
+Week 1: Financial mathematics; taxes, rates and instalments
+Week 2: Coordinate geometry of the straight line
+Week 3: Construction and loci review
+Week 4: Differentiation: rules and gradients
+Week 5: Differentiation: maximum and minimum
+Week 6: Integration of algebraic functions
+Week 7: Functions and mappings
+Week 8: WASSCE revision and past questions
+Week 9: Revision
+Week 10: Examination
