@@ -443,3 +443,25 @@ def test_a_plain_subject_title_starts_the_document():
     split = split_text(lines("General Mathematics", "JSS 1", "First term", "- Ratio"))
 
     assert outline(split) == [("jss1", "Mathematics", 1, 1)]
+
+
+def test_web_page_furniture_inside_a_term_is_not_a_topic():
+    split = split_text(
+        lines(
+            "JSS 1 MATHEMATICS",
+            "FIRST TERM",
+            "Week 1: Whole numbers",
+            "Posted by admin. Share this post.",
+            "Click here to download the PDF",
+            "Week 2: Fractions",
+        )
+    )
+
+    assert [topic.title for topic in split.sections[0].topics] == [
+        "Whole numbers",
+        "Fractions",
+    ]
+    assert [text for _, text in split.skipped][-2:] == [
+        "Posted by admin. Share this post.",
+        "Click here to download the PDF",
+    ]

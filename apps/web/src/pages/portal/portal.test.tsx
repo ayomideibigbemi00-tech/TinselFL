@@ -291,6 +291,7 @@ describe("Tinsel admin portal", () => {
     const calls = fakeFetch({
       "GET /api/v1/me": staffMe("teacher", true),
       "GET /api/v1/platform/institutions": SCHOOLS,
+      "GET /api/v1/platform/content-jobs": { schools: [], run_now_available: false },
       "POST /api/v1/platform/institutions/new/status": (call: Call) => call.body,
       "POST /api/v1/platform/institutions/demo_school/status": (call: Call) => call.body,
     });
@@ -307,6 +308,56 @@ describe("Tinsel admin portal", () => {
       { status: "active" },
       { status: "suspended" },
     ]);
+  });
+
+  it("shows content counts and runs the worker now", async () => {
+    const counts = { reused: 3, queued: 1, running: 0, done: 2, failed: 1, unsupported: 4 };
+    const calls = fakeFetch({
+      "GET /api/v1/me": staffMe("teacher", true),
+      "GET /api/v1/platform/institutions": SCHOOLS,
+      "GET /api/v1/platform/content-jobs": {
+        schools: [{ institution_id: "demo_school", name: "Tinsel Demo Secondary School", counts }],
+        run_now_available: true,
+      },
+      "POST /api/v1/platform/content-jobs/run": { started: true, message: "The worker is starting." },
+      "POST /api/v1/platform/content-jobs/requeue-failed": { requeued: 1 },
+    });
+    renderAs(<PlatformPage />);
+
+    const card = await screen.findByRole("region", { name: "Lessons from schools' schemes of work" });
+    const row = await within(card).findByRole("row", { name: /Tinsel Demo Secondary School/ });
+    expect(within(row).getAllByRole("cell").map((cell) => cell.textContent)).toEqual([
+      "3",
+      "1",
+      "0",
+      "2",
+      "1",
+      "4",
+    ]);
+
+    await userEvent.click(within(card).getByRole("button", { name: "Run now" }));
+    expect(await within(card).findByText("The worker is starting.")).toBeInTheDocument();
+    await userEvent.click(within(card).getByRole("button", { name: "Try failed topics again" }));
+    expect(await within(card).findByText("1 topics are waiting again.")).toBeInTheDocument();
+
+    const posts = calls.filter((call) => call.method === "POST").map((call) => call.path);
+    expect(posts).toEqual([
+      "/api/v1/platform/content-jobs/run",
+      "/api/v1/platform/content-jobs/requeue-failed",
+    ]);
+  });
+
+  it("explains why Run now is off", async () => {
+    fakeFetch({
+      "GET /api/v1/me": staffMe("teacher", true),
+      "GET /api/v1/platform/institutions": SCHOOLS,
+      "GET /api/v1/platform/content-jobs": { schools: [], run_now_available: false },
+    });
+    renderAs(<PlatformPage />);
+
+    expect(await screen.findByRole("button", { name: "Run now" })).toBeDisabled();
+    expect(screen.getByText(/needs a GitHub key on the server/)).toBeInTheDocument();
+    expect(screen.getByText("No school has confirmed a scheme of work yet.")).toBeInTheDocument();
   });
 
   it("is only for Tinsel staff", async () => {

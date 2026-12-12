@@ -88,6 +88,13 @@ _BULLET = re.compile(
 _NUMBERED_TOPIC = re.compile(r"^\s*(\d{1,2})\s+(?=[A-Za-z])")
 _SPLIT_DETAILS = re.compile(r"\s*[•●▪;]\s*")
 _MENTIONS_SCHEME = re.compile(r"\bSCHEMES?\s+OF\s+WORKS?\b", re.IGNORECASE)
+# Web page furniture copied along with a scheme ("Posted by admin. Share
+# this post", "Click here to download").
+_PAGE_FURNITURE = re.compile(
+    r"\b(?:posted\s+(?:by|on)|share\s+(?:this|on)|click\s+here|read\s+more|"
+    r"leave\s+a\s+(?:comment|reply)|subscribe|download\s+(?:the|this|our|pdf))\b",
+    re.IGNORECASE,
+)
 _SCHEME_FOR = re.compile(r"SCHEMES?\s+OF\s+WORK\s+(?:FOR|IN|ON)\s+(.+)", re.IGNORECASE)
 
 
@@ -607,7 +614,11 @@ class _Splitter:
 
         section = self.section(line)
 
-        if section is None or _MENTIONS_SCHEME.search(text):
+        if (
+            section is None
+            or _MENTIONS_SCHEME.search(text)
+            or _PAGE_FURNITURE.search(text)
+        ):
             # Titles, introductions and links ("Scheme of work for SS2").
             self.skipped.append((line, text))
             self.week_line_open = None

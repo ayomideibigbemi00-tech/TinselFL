@@ -1,8 +1,8 @@
 # Curriculum upload
 
-Status: **stages 1 and 2 of 3 built** (reading and splitting; upload,
-correction and confirmation by a school admin). Nothing is generated from an
-upload yet.
+Status: **all 3 stages built**: reading and splitting; upload, correction
+and confirmation by a school admin; reuse of Tinsel's own topics and a
+generation worker for the rest (Mathematics only).
 
 A school admin uploads the school's scheme of work. Tinsel splits it into
 class, subject, term, week and topic. The admin confirms the split, Tinsel
@@ -13,11 +13,8 @@ and everything is stored in that school's own database.
 
 1. **Read and split** (`src/tinsel_edu/scheme_import/`, built).
 2. **Upload and confirm** (built, see below).
-3. **Reuse and generate** (planned). Topics that match Tinsel's NERDC content
-   reuse it. The rest go through `tools/generate` (outline, then lessons,
-   worked examples and questions, code checks and the review model). Where
-   that runs is E's decision: GitHub Actions on a schedule (recommended),
-   E's PC, or PythonAnywhere in small steps.
+3. **Reuse and generate** (built, see below). E chose GitHub Actions on a
+   schedule (every 30 minutes) plus a "Run now" button for Tinsel admins.
 
 ## What stage 1 does
 
@@ -141,6 +138,46 @@ bundle adds a reference for free.
   term, open when it has something to fix or check, with class, term and
   subject controls and Remove for sections and topics. Confirm is enabled
   once nothing is marked "must fix".
+
+## What stage 3 does
+
+```
+confirm ──> plan_upload (school_content.py), at once, no model:
+              matching Tinsel topic ─> copied into the school (with the
+                                       prerequisite chain behind it)  reused
+              other Mathematics    ─> content job                    queued
+              other subjects       ─>                                unsupported
+worker (GitHub Actions every 30 min, or "Run now", or a PC with Ollama):
+   claim ─> outline ─> draft ─> code checks ─> second-model review ─> send back
+server: loads the topic with the seed's own loader inside a copy of Tinsel's
+        bundles (answer checks, standards, prerequisites), then copies it
+        into the school ─> done
+```
+
+- **Jobs** (`tinsel_edu.content_jobs`, table `content_jobs` in the school's
+  own database): one per topic of a confirmed upload. A job whose models are
+  unreachable or whose free allowance is used up goes back to the queue
+  without using an attempt; a job whose content fails the checks 3 times is
+  `failed` until a Tinsel admin queues it again; a run that dies is noticed
+  after 3 hours and queued again. Re-uploading the same topic reuses written
+  content and replaces waiting requests (`superseded`).
+- **Training data**: every draft, check result and review decision the
+  worker made is stored with the job (`content_job_logs`), marked with the
+  upload's training opt-in.
+- **IDs**: everything a job writes starts with `<class>_x<8 characters of the
+  job id>_`, and the server refuses any other ID, so generated content can
+  never replace Tinsel's topics or another job's.
+- **Worker API** (`apps/api/tinsel_api/content_worker.py`): `POST
+  /api/v1/worker/jobs/claim`, `.../{job}/complete`, `.../{job}/fail`, with
+  `Authorization: Bearer $TINSEL_WORKER_TOKEN` (at least 32 characters; no
+  token on the server means no worker).
+- **Tinsel admin** (`/platform`): counts per school, **Run now** (starts the
+  GitHub workflow through GitHub's API; needs `TINSEL_GITHUB_TOKEN`), and
+  **Try failed topics again**. School admins and teachers see each topic's
+  state on the Curriculum page.
+- **Known limits**: Mathematics only. Multiple-choice and true/false answers
+  checked by a claim are verified by the worker's checks, not again on the
+  server (only numeric `check` expressions travel in the topic file).
 
 ## Tinsel Independent's own schemes
 
