@@ -501,3 +501,31 @@ def test_other_learners_template_questions_are_not_read(database, clock):
     )
 
     assert [question.question_id for question in answered] == [mine.question_id]
+
+
+def test_every_template_between_two_evaluation_steps_still_gets_used(tmp_path, clock):
+    # 4 fixed questions + 12 templates make a ladder of 16 for 10 steps, so
+    # the steps' targets are about 1.7 rungs apart and some templates sit
+    # between two targets. Each must still belong to a step and be asked.
+    database = Database("gap_test", tmp_path)
+    templates = [
+        times_table(f"mf_times_t{number}", difficulty=round(0.05 + number * 0.07, 2))
+        for number in range(1, 13)
+    ]
+    seed_institution(database, curriculum_with(*templates))
+    assessment, learning = services(database)
+    seen = []
+
+    for _ in range(10):
+        question = learning.next_activity(
+            "ana", EVALUATION_FIRST, concept_id="multiplication_facts"
+        )["question"]
+        seen.append((question.difficulty, question.template_id))
+        answer(assessment, clock, question)
+
+    # 9 of the 10 steps have a template in their stretch of the ladder (the
+    # old rule, which only looked near each target, used 7).
+    assert sum(1 for _, template_id in seen if template_id) == 9
+    assert [difficulty for difficulty, _ in seen] == sorted(
+        difficulty for difficulty, _ in seen
+    )

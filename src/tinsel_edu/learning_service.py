@@ -511,8 +511,16 @@ class LearningService:
 
         step = int(evaluation["answered"])
         last = int(evaluation["total"]) - 1
-        spacing = (len(ladder) - 1) / last if last > 0 else 0
         target = round(step * (len(ladder) - 1) / last) if last > 0 else 0
+
+        def step_of(rank: int) -> int:
+            """The evaluation step whose stretch of the ladder holds a rank.
+
+            Every rank belongs to exactly one step, so no template falls in
+            the gap between two steps' targets and goes unused.
+            """
+
+            return round(rank * last / (len(ladder) - 1)) if len(ladder) > 1 else 0
 
         def nearest(steps: list[tuple[int, str]]) -> tuple[int, str]:
             return min(steps, key=lambda item: (abs(item[0] - target), -item[0]))
@@ -521,7 +529,7 @@ class LearningService:
             near_templates = [
                 item
                 for item in open_steps
-                if item[1] in template_ids and abs(item[0] - target) <= spacing / 2
+                if item[1] in template_ids and step_of(item[0]) == step
             ]
             current = {
                 question.template_id: question
