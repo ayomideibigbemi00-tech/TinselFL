@@ -12,7 +12,7 @@ found only in B are listed and not added.
 | File | A | B | Result |
 | --- | --- | --- | --- |
 | `english-studies.txt` | All terms (speech work only in the text read) | syllabus.ng English (speech, grammar, reading, writing, literature) | Sound sequence from A; grammar, reading, writing and literature from B, which follows the same sound order. |
-| `mathematics.txt` | All terms | Tinsel's JSS2 Mathematics bundle | Every topic is in the bundle. |
+| `mathematics.txt` | All terms | Tinsel's JSS2 Mathematics bundle | 16 of 24 topics match a bundle topic closely enough to reuse its content automatically at upload. The rest are revision weeks or topics the bundle groups under a broader name; those are generated instead. |
 | `physical-and-health-education.txt` | All terms | syllabus.ng PHE | Same topics in a different term order: recreation and dance, racket games, first aid, accidents, school health, pollution, non-communicable diseases, posture, human trafficking, sports laws. B only: judo, field events. |
 | `christian-religious-studies.txt` | All terms | syllabus.ng CRS | Match on the birth of Jesus, baptism, temptation, disciples, Beatitudes, salt and light, the passion and resurrection. B only: the parables (to recheck in JSS3), Jesus and the law. |
 | `islamic-religious-studies.txt` | All terms | syllabus.ng IRS | Match on angels, prophets, fasting, Hadith. B only: Suratul-Jinn, environmental sanitation, child's rights, the Hijrah and early Islamic history (battles, Hudaibiyyah, conquest of Makkah), Jumu'ah prayer. |

@@ -13,7 +13,7 @@ weeks of term 2 are WASSCE revision.
 | File | A | B | Result |
 | --- | --- | --- | --- |
 | `english-language.txt` | Terms 1 and 2 | syllabus.ng English | Same weekly plan in both. |
-| `mathematics.txt` | Terms 1 and 2 | Tinsel's SS3 Mathematics bundle | Every topic is in the bundle. |
+| `mathematics.txt` | Terms 1 and 2 | Tinsel's SS3 Mathematics bundle | 8 of 16 topics match a bundle topic closely enough to reuse its content automatically at upload. The rest are revision weeks or topics the bundle groups under a broader name; those are generated instead. |
 | `citizenship-and-heritage-studies.txt` | All terms | syllabus.ng Civic Education | Match on human rights, civil society, participation, democracy. B only: political apathy, human trafficking (in our SS1 file). A's third term is folded into term 2 because of the WASSCE. |
 | `digital-technologies.txt` | All terms (term 2 partly) | syllabus.ng Information Technology | Match on programming, networking, databases, the web, security. B only: CorelDraw and Photoshop, number bases (in our SS1 file). |
 | `biology.txt` | Term 1 | syllabus.ng Biology, term 1 only | Match on regulation, nervous system, genetics. Term 2 is Tinsel's WASSCE revision plan, plus cell division (missing elsewhere). |
@@ -24,7 +24,7 @@ weeks of term 2 are WASSCE revision.
 | `food-and-nutrition.txt` | Terms 1 and 2 | syllabus.ng Food and Nutrition | Same topics in the same order. |
 | `geography.txt` | Term 1 | syllabus.ng Geography | Same topics; term 2 follows B. |
 | `technical-drawing.txt` | Terms 1 and 2 | syllabus.ng Technical Drawing | Same topics in the same order. |
-| `nigerian-history.txt` | Terms 1 to 3 (term 3 partly) | syllabus.ng History index | Follows A, condensed into two terms. |
+| `nigerian-history.txt` | Terms 1 to 3 (term 3 partly) | syllabus.ng History | Different focus: A covers West Africa, colonialism, nationalism and apartheid; B revises pre-colonial Nigeria (in our SS1 file) and covers the regions of Africa, debt relief and peacekeeping. Follows A, condensed into two terms. Gap: B's regions of Africa. |
 | `government.txt` | Not on the page read | syllabus.ng Government | Follows B. |
 | `economics.txt` | Not on the page read | syllabus.ng Economics | Follows B. |
 | `commerce.txt` | Not on the page read | syllabus.ng Commerce | Follows B, with e-commerce added. |

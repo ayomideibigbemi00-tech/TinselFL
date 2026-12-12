@@ -28,7 +28,7 @@ THIRD TERM
 Week 1: Linear programming: forming inequalities
 Week 2: Linear programming: graphical solutions and optimum values
 Week 3: Bearings and distances
-Week 4: Angles of elevation and depression in three dimensions
+Week 4: Angles of elevation and depression; problems in two and three dimensions
 Week 5: Frequency distribution; grouped data
 Week 6: Cumulative frequency; the ogive; quartiles
 Week 7: Measures of spread; range, mean deviation and standard deviation

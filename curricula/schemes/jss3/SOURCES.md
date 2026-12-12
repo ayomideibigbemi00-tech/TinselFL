@@ -9,8 +9,8 @@ weeks before the examination.
 
 | File | A | B | Result |
 | --- | --- | --- | --- |
-| `english-studies.txt` | All terms (speech, grammar, reading, writing, literature) | syllabus.ng English index | A is complete; B lists the same strands. |
-| `mathematics.txt` | All terms | Tinsel's JSS3 Mathematics bundle | Every topic is in the bundle. |
+| `english-studies.txt` | All terms (speech, grammar, reading, writing, literature) | syllabus.ng English | Same strands and topics in the same order in both. |
+| `mathematics.txt` | All terms | Tinsel's JSS3 Mathematics bundle | 11 of 22 topics match a bundle topic closely enough to reuse its content automatically at upload. The rest are revision weeks or topics the bundle groups under a broader name; those are generated instead. |
 | `physical-and-health-education.txt` | All terms | syllabus.ng PHE | Match on pole vault, javelin, hockey, combined events, sports heroes, swimming, gymnastics, taekwondo, boxing, family health, STIs, drug abuse. |
 | `christian-religious-studies.txt` | Terms 1 and 2 | syllabus.ng CRS, all terms | Match on the Holy Spirit, fellowship, deacons, persecution, Peter and Paul. Term 3 (Paul before Felix, Festus and Agrippa; the church today) follows B. |
 | `islamic-religious-studies.txt` | All terms | syllabus.ng IRS | Hadith and ethics match. B only: Suratul-Mulk, the four Rightly Guided Caliphs, the attributes of Allah, Nigerian Islamic scholars (Uthman Dan Fodio and others), Sujud as-Sahwi. Gap worth a teacher's view: the Caliphs and Nigerian scholars are common in schools. |

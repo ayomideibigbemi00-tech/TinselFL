@@ -11,7 +11,7 @@ Checked 12 December 2026. Same method as [JSS1](../jss1/SOURCES.md) and
 | File | A | B | Result |
 | --- | --- | --- | --- |
 | `english-language.txt` | All terms (strands only, no topic names in the text read) | syllabus.ng English | Topics follow B; A's weekly strands (structure, oral, comprehension, summary, writing, vocabulary) match. |
-| `mathematics.txt` | All terms | Tinsel's SS2 Mathematics bundle | Every topic is in the bundle. |
+| `mathematics.txt` | All terms | Tinsel's SS2 Mathematics bundle | 16 of 24 topics match a bundle topic closely enough to reuse its content automatically at upload. The rest are revision weeks or topics the bundle groups under a broader name; those are generated instead. |
 | `citizenship-and-heritage-studies.txt` | All terms | syllabus.ng Civic Education | Match on citizenship, parties and elections, human rights, popular participation. B only: drug abuse, responsible parenthood, road safety, interpersonal and intercommunal relations. |
 | `digital-technologies.txt` | All terms | syllabus.ng Information Technology | Match on spreadsheets, the web, programming, security and ethics. B only: logic circuits, the fetch-execute cycle, computer files, systems development cycle, CorelDraw; B teaches Java where A teaches general programming. |
 | `biology.txt` | All terms | syllabus.ng Biology | Same topics in a different term order (digestion, transport, respiration, excretion, reproduction, pollination, fruits, population ecology). B only: cell division (to cover in SS3), skeleton and joints (in our SS1 file). |

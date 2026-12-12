@@ -18,7 +18,7 @@ the published syllabus.
 | File | A | B | Result |
 | --- | --- | --- | --- |
 | `english-language.txt` | All terms | syllabus.ng English | Same weekly plan in both. |
-| `mathematics.txt` | All terms | Tinsel's SS1 Mathematics bundle | Every topic is in the bundle. |
+| `mathematics.txt` | All terms | Tinsel's SS1 Mathematics bundle | 18 of 26 topics match a bundle topic closely enough to reuse its content automatically at upload. The rest are revision weeks or topics the bundle groups under a broader name; those are generated instead. |
 | `citizenship-and-heritage-studies.txt` | All terms | syllabus.ng Civic Education | 2025 subject replacing Civic Education. Match on citizenship, rule of law, democracy, human rights, human trafficking. B only: values, HIV/AIDS, youth empowerment, free press, cultism. |
 | `digital-technologies.txt` | All terms | syllabus.ng Information Technology | Match on computer history, hardware, software, networks, word processing, presentations. B only: Python programming. Gap: A has no programming in SS1. |
 | `biology.txt` | All terms | syllabus.ng Biology | Same topics in the same order. |
