@@ -319,6 +319,12 @@ prompt = "A photo 6 cm wide is enlarged to 15 cm wide. What is the scale factor?
 type = "short_answer"
 answer = "2.5"
 check = "15 / 6"
+working = """
+1. Scale factor = new length ÷ old length.
+2. 15 ÷ 6 = 2.5.
+
+Answer: 2.5
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -365,6 +371,13 @@ prompt = "Two similar triangles have matching sides 5 cm and 8 cm. Another side 
 type = "short_answer"
 answer = "16"
 check = "10 * 8 / 5"
+working = """
+1. Similar shapes: every length is multiplied by the same scale factor. Scale factor = 8 ÷ 5 = 1.6.
+2. 10 × 1.6 = 16 cm.
+3. (Or: 10 is 2 × 5, so its match is 2 × 8 = 16.)
+
+Answer: 16
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -372,6 +385,13 @@ prompt = "Which pair of shapes is always similar?"
 type = "multiple_choice"
 options = ["Two rectangles", "Two squares", "Two triangles", "Two parallelograms"]
 answer = "Two squares"
+working = """
+1. Similar means same shape: equal angles and sides in the same ratio.
+2. Two rectangles can be different shapes (long and thin vs nearly square). The same goes for triangles and parallelograms.
+3. Every square has 90° angles and equal sides, so any two squares are similar.
+
+Answer: Two squares
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -439,6 +459,13 @@ prompt = "A 1.5 m tall girl casts a 2 m shadow. At the same time, a building cas
 type = "short_answer"
 answer = "18"
 check = "1.5 * 24 / 2"
+working = """
+1. At the same time, the sun makes similar triangles, so height ÷ shadow is the same for both.
+2. The building's shadow is 24 ÷ 2 = 12 times as long as the girl's.
+3. So the building is 12 × 1.5 = 18 m tall.
+
+Answer: 18
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -854,6 +881,12 @@ prompt = "Two similar triangles have a length scale factor of 4. How many times 
 type = "short_answer"
 answer = "16"
 check = "4**2"
+working = """
+1. Area is length × length, so the area scale factor is the length scale factor squared.
+2. 4² = 16. The area is 16 times bigger.
+
+Answer: 16
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -901,6 +934,12 @@ prompt = "A cube is enlarged so that each edge is 3 times as long. How many time
 type = "short_answer"
 answer = "27"
 check = "3**3"
+working = """
+1. Volume is length × length × length, so the volume scale factor is the length scale factor cubed.
+2. 3³ = 27. The volume is 27 times bigger.
+
+Answer: 27
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -970,6 +1009,12 @@ prompt = "Two similar maps have areas in the ratio 1 : 25. What is the ratio of 
 type = "multiple_choice"
 options = ["1 : 5", "1 : 25", "1 : 625", "5 : 1"]
 answer = "1 : 5"
+working = """
+1. Area ratio = (length ratio)². So length ratio = √(area ratio).
+2. √1 = 1 and √25 = 5. The lengths are in the ratio 1 : 5.
+
+Answer: 1 : 5
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -1021,6 +1066,13 @@ prompt = "A model car is made with scale factor 1/20. The real car's roof has ar
 type = "short_answer"
 answer = "75"
 check = "3 * 10000 / 20**2"
+working = """
+1. Change units first: 3 m² = 3 × 10,000 = 30,000 cm².
+2. Area scale factor = (1/20)² = 1/400.
+3. Model roof = 30,000 ÷ 400 = 75 cm².
+
+Answer: 75
+"""
 difficulty = 0.8
 
 [[concepts.questions]]
@@ -1425,6 +1477,13 @@ prompt = "A shape is a square of side 10 cm with a right-angled triangle on top,
 type = "short_answer"
 answer = "130"
 check = "10 * 10 + 1/2 * 10 * 6"
+working = """
+1. Split the shape into its parts. Square: 10 × 10 = 100 cm².
+2. Triangle: 1/2 × base × height = 1/2 × 10 × 6 = 30 cm².
+3. Total = 100 + 30 = 130 cm².
+
+Answer: 130
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -1496,6 +1555,13 @@ prompt = "A square tile of side 14 cm has a circle of radius 7 cm cut out of it.
 type = "short_answer"
 answer = "42"
 check = "14**2 - 22/7 * 7**2"
+working = """
+1. Square: 14 × 14 = 196 cm².
+2. Circle: πr² = 22/7 × 7 × 7 = 154 cm².
+3. Left = 196 - 154 = 42 cm².
+
+Answer: 42
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -1503,6 +1569,13 @@ prompt = "A semicircle has diameter 28 cm. What is its area, in cm²? Take π = 
 type = "short_answer"
 answer = "308"
 check = "1/2 * 22/7 * 14**2"
+working = """
+1. Radius = 28 ÷ 2 = 14 cm.
+2. Full circle: 22/7 × 14 × 14 = 616 cm².
+3. A semicircle is half: 616 ÷ 2 = 308 cm².
+
+Answer: 308
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -1552,6 +1625,13 @@ prompt = "A trapezium-shaped plot has parallel sides 30 m and 50 m, 20 m apart. 
 type = "short_answer"
 answer = "764"
 check = "1/2 * (30 + 50) * 20 - 6**2"
+working = """
+1. Trapezium area = 1/2 × (sum of parallel sides) × height = 1/2 × (30 + 50) × 20 = 40 × 20 = 800 m².
+2. Shed: 6 × 6 = 36 m².
+3. Left = 800 - 36 = 764 m².
+
+Answer: 764
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -1957,6 +2037,12 @@ prompt = "What fraction of a circle is a sector with angle 120°? Give a fractio
 type = "short_answer"
 answer = "1/3"
 check = "120 / 360"
+working = """
+1. A whole circle is 360°. So the sector is 120/360 of the circle.
+2. Divide top and bottom by 120: 1/3.
+
+Answer: 1/3
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -2044,6 +2130,13 @@ prompt = "Find the area of a sector with radius 7 cm and angle 72°. Take π = 2
 type = "short_answer"
 answer = "30.8"
 check = "72/360 * 22/7 * 7**2"
+working = """
+1. Sector area = (angle/360) × πr².
+2. Circle area: 22/7 × 7 × 7 = 154 cm². Fraction: 72/360 = 1/5.
+3. Sector = 154 ÷ 5 = 30.8 cm².
+
+Answer: 30.8
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -2051,6 +2144,13 @@ prompt = "Find the arc length of a sector with radius 21 cm and angle 120°. Tak
 type = "short_answer"
 answer = "44"
 check = "120/360 * 2 * 22/7 * 21"
+working = """
+1. Arc length = (angle/360) × 2πr.
+2. Circumference: 2 × 22/7 × 21 = 2 × 22 × 3 = 132 cm. Fraction: 120/360 = 1/3.
+3. Arc = 132 ÷ 3 = 44 cm.
+
+Answer: 44
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -2121,6 +2221,13 @@ prompt = "A sector of radius 10 cm has area 50π cm². What is its angle, in deg
 type = "short_answer"
 answer = "180"
 check = "50 / 10**2 * 360"
+working = """
+1. Whole circle area = πr² = π × 10 × 10 = 100π cm².
+2. The sector is 50π/100π = 1/2 of the circle.
+3. Half of 360° = 180°.
+
+Answer: 180
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
@@ -2496,12 +2603,25 @@ prompt = "A sector has area 100 cm², and its triangle has area 64 cm². What is
 type = "short_answer"
 answer = "36"
 check = "100 - 64"
+working = """
+1. A segment is the part of a sector between the chord and the arc. Segment = sector - triangle.
+2. 100 - 64 = 36 cm².
+
+Answer: 36
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
 prompt = "True or false: a chord divides a circle into two segments."
 type = "true_false"
 answer = "True"
+working = """
+1. A chord is a straight line joining two points on the circle.
+2. It cuts the circle into two pieces, a minor segment and a major segment.
+3. So the statement is true.
+
+Answer: True
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -2633,6 +2753,13 @@ prompt = "A 90° sector is cut from a circle of radius 7 cm. What is the area of
 type = "short_answer"
 answer = "14"
 check = "90/360 * 22/7 * 7**2 - 1/2 * 7 * 7"
+working = """
+1. Sector: 90/360 = 1/4 of the circle. Circle = 22/7 × 7 × 7 = 154, so the sector is 154 ÷ 4 = 38.5 cm².
+2. The triangle has two radii at 90°: 1/2 × 7 × 7 = 24.5 cm².
+3. Segment = 38.5 - 24.5 = 14 cm².
+
+Answer: 14
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -2640,6 +2767,13 @@ prompt = "A 90° sector is cut from a circle of radius 10 cm. What is the area o
 type = "short_answer"
 answer = "28.5"
 check = "90/360 * 3.14 * 10**2 - 1/2 * 10 * 10"
+working = """
+1. Sector: 1/4 of the circle. Circle = 3.14 × 10 × 10 = 314, so the sector is 314 ÷ 4 = 78.5 cm².
+2. Triangle: 1/2 × 10 × 10 = 50 cm².
+3. Segment = 78.5 - 50 = 28.5 cm².
+
+Answer: 28.5
+"""
 difficulty = 0.6
 
 [[concepts.questions]]

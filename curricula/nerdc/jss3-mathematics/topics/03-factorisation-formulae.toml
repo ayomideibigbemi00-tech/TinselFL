@@ -362,6 +362,13 @@ prompt = "Factorise mx + my + nx + ny."
 type = "multiple_choice"
 options = ["(m + n)(x + y)", "(m + x)(n + y)", "mn(x + y)", "(mx + ny)(x + y)"]
 answer = "(m + n)(x + y)"
+working = """
+1. Group the terms in pairs and take a common factor from each pair.
+2. mx + my = m(x + y) and nx + ny = n(x + y).
+3. Both have (x + y), so take it out: (m + n)(x + y).
+
+Answer: (m + n)(x + y)
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -417,6 +424,12 @@ prompt = "Factorise 3a + 3b + ac + bc."
 type = "multiple_choice"
 options = ["(a + b)(3 + c)", "(a + 3)(b + c)", "3c(a + b)", "(3 + a)(3 + b)"]
 answer = "(a + b)(3 + c)"
+working = """
+1. Group in pairs: 3a + 3b = 3(a + b) and ac + bc = c(a + b).
+2. Both have (a + b), so take it out: (a + b)(3 + c).
+
+Answer: (a + b)(3 + c)
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -496,6 +509,13 @@ prompt = "Factorise pq - 2p + 5q - 10."
 type = "multiple_choice"
 options = ["(p + 5)(q - 2)", "(p - 5)(q + 2)", "(p + 2)(q - 5)", "(p - 2)(q + 5)"]
 answer = "(p + 5)(q - 2)"
+working = """
+1. Group in pairs: pq - 2p = p(q - 2) and 5q - 10 = 5(q - 2).
+2. Both have (q - 2), so take it out: (p + 5)(q - 2).
+3. Check: (p + 5)(q - 2) = pq - 2p + 5q - 10.
+
+Answer: (p + 5)(q - 2)
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -527,6 +547,13 @@ prompt = "Factorise xy - 3x - 4y + 12."
 type = "multiple_choice"
 options = ["(x - 4)(y - 3)", "(x + 4)(y - 3)", "(x - 3)(y - 4)", "(x - 4)(y + 3)"]
 answer = "(x - 4)(y - 3)"
+working = """
+1. Group in pairs: xy - 3x = x(y - 3). For -4y + 12, take out -4 so the bracket matches: -4(y - 3).
+2. Both have (y - 3), so take it out: (x - 4)(y - 3).
+3. Check: (x - 4)(y - 3) = xy - 3x - 4y + 12.
+
+Answer: (x - 4)(y - 3)
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
@@ -966,6 +993,13 @@ prompt = "Factorise x² - 81."
 type = "multiple_choice"
 options = ["(x + 9)(x - 9)", "(x - 9)²", "(x + 9)²", "(x - 81)(x + 1)"]
 answer = "(x + 9)(x - 9)"
+working = """
+1. This is a difference of two squares: a² - b² = (a + b)(a - b).
+2. x² is x squared and 81 is 9 squared.
+3. So x² - 81 = (x + 9)(x - 9).
+
+Answer: (x + 9)(x - 9)
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -1039,6 +1073,13 @@ prompt = "Factorise 4a² - 9b²."
 type = "multiple_choice"
 options = ["(2a + 3b)(2a - 3b)", "(4a + 9b)(a - b)", "(2a - 3b)²", "(4a - 3b)(a + 3b)"]
 answer = "(2a + 3b)(2a - 3b)"
+working = """
+1. Difference of two squares: a² - b² = (a + b)(a - b).
+2. 4a² = (2a)² and 9b² = (3b)².
+3. So 4a² - 9b² = (2a + 3b)(2a - 3b).
+
+Answer: (2a + 3b)(2a - 3b)
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -1046,6 +1087,13 @@ prompt = "Evaluate 54² - 46² without a calculator. Give the number without com
 type = "short_answer"
 answer = "800"
 check = "54**2 - 46**2"
+working = """
+1. Use the difference of two squares: 54² - 46² = (54 + 46)(54 - 46).
+2. 54 + 46 = 100 and 54 - 46 = 8.
+3. 100 × 8 = 800.
+
+Answer: 800
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -1097,6 +1145,13 @@ prompt = "Factorise fully 3x² - 75."
 type = "multiple_choice"
 options = ["3(x + 5)(x - 5)", "(3x + 5)(x - 15)", "3(x - 5)²", "(3x - 25)(x + 3)"]
 answer = "3(x + 5)(x - 5)"
+working = """
+1. First take out the common factor 3: 3(x² - 25).
+2. x² - 25 is a difference of two squares: (x + 5)(x - 5).
+3. So 3x² - 75 = 3(x + 5)(x - 5).
+
+Answer: 3(x + 5)(x - 5)
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -1540,6 +1595,13 @@ prompt = "Factorise x² + 8x + 16."
 type = "multiple_choice"
 options = ["(x + 4)²", "(x + 8)(x + 2)", "(x - 4)²", "(x + 16)(x + 1)"]
 answer = "(x + 4)²"
+working = """
+1. A perfect square (x + a)² expands to x² + 2ax + a².
+2. Here 16 = 4² and 8x = 2 × 4 × x, so a = 4.
+3. x² + 8x + 16 = (x + 4)².
+
+Answer: (x + 4)²
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -1611,6 +1673,13 @@ prompt = "Factorise 9p² - 6p + 1."
 type = "multiple_choice"
 options = ["(3p - 1)²", "(3p + 1)²", "(9p - 1)(p - 1)", "(3p - 1)(3p + 1)"]
 answer = "(3p - 1)²"
+working = """
+1. Check for a perfect square: 9p² = (3p)² and 1 = 1².
+2. The middle term is 2 × 3p × 1 = 6p, with a minus sign. So it is (3p - 1)².
+3. Check: (3p - 1)(3p - 1) = 9p² - 3p - 3p + 1 = 9p² - 6p + 1.
+
+Answer: (3p - 1)²
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -1618,12 +1687,26 @@ prompt = "What number must be added to x² - 12x to make a perfect square?"
 type = "short_answer"
 answer = "36"
 check = "(12 / 2)**2"
+working = """
+1. (x - a)² = x² - 2ax + a². Match -2a with -12, so a = 6.
+2. We need a² = 6² = 36.
+3. So add 36: x² - 12x + 36 = (x - 6)².
+
+Answer: 36
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
 prompt = "True or false: x² + 6x + 8 is a perfect square."
 type = "true_false"
 answer = "False"
+working = """
+1. For x² + 6x + … to be a perfect square, it must be (x + 3)² = x² + 6x + 9.
+2. Here the last number is 8, not 9.
+3. In fact x² + 6x + 8 = (x + 2)(x + 4). So the statement is false.
+
+Answer: False
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -2128,6 +2211,12 @@ prompt = "For 5x² + 13x + 6, what is a × c?"
 type = "short_answer"
 answer = "30"
 check = "5 * 6"
+working = """
+1. A quadratic is written ax² + bx + c. Here a = 5, b = 13, c = 6.
+2. a × c = 5 × 6 = 30.
+
+Answer: 30
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -2180,6 +2269,13 @@ prompt = "Factorise 2x² + 5x + 2."
 type = "multiple_choice"
 options = ["(2x + 1)(x + 2)", "(2x + 2)(x + 1)", "(x + 1)(x + 2)", "(2x - 1)(x - 2)"]
 answer = "(2x + 1)(x + 2)"
+working = """
+1. a × c = 2 × 2 = 4. Find two numbers that multiply to 4 and add to 5: 4 and 1.
+2. Split the middle: 2x² + 4x + x + 2.
+3. Group: 2x(x + 2) + 1(x + 2) = (2x + 1)(x + 2).
+
+Answer: (2x + 1)(x + 2)
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -2256,6 +2352,13 @@ prompt = "Factorise 3y² - 10y + 3."
 type = "multiple_choice"
 options = ["(3y - 1)(y - 3)", "(3y + 1)(y + 3)", "(3y - 3)(y - 1)", "(y - 1)(y - 3)"]
 answer = "(3y - 1)(y - 3)"
+working = """
+1. a × c = 3 × 3 = 9. Find two numbers that multiply to 9 and add to -10: -9 and -1.
+2. Split the middle: 3y² - 9y - y + 3.
+3. Group: 3y(y - 3) - 1(y - 3) = (3y - 1)(y - 3).
+
+Answer: (3y - 1)(y - 3)
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -2287,6 +2390,13 @@ prompt = "Factorise 6m² + m - 2."
 type = "multiple_choice"
 options = ["(3m + 2)(2m - 1)", "(3m - 2)(2m + 1)", "(6m - 1)(m + 2)", "(2m + 2)(3m - 1)"]
 answer = "(3m + 2)(2m - 1)"
+working = """
+1. a × c = 6 × (-2) = -12. Find two numbers that multiply to -12 and add to 1: 4 and -3.
+2. Split the middle: 6m² + 4m - 3m - 2.
+3. Group: 2m(3m + 2) - 1(3m + 2) = (3m + 2)(2m - 1).
+
+Answer: (3m + 2)(2m - 1)
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
@@ -2695,6 +2805,13 @@ prompt = "Solve 36/x = 9. Give the value of x."
 type = "short_answer"
 answer = "4"
 check = "36 / 9"
+working = """
+1. Multiply both sides by x to clear the fraction: 36 = 9x.
+2. Divide by 9: x = 4.
+3. Check: 36 ÷ 4 = 9.
+
+Answer: 4
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -2766,6 +2883,13 @@ prompt = "Solve 3/(x - 2) = 1. Give the value of x."
 type = "short_answer"
 answer = "5"
 check = "3 + 2"
+working = """
+1. Multiply both sides by (x - 2): 3 = x - 2.
+2. Add 2: x = 5.
+3. Check: 3 ÷ (5 - 2) = 1.
+
+Answer: 5
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -2841,6 +2965,13 @@ prompt = "Solve 6/(x + 2) = 4/x. Give the value of x."
 type = "short_answer"
 answer = "4"
 check = "8 / (6 - 4)"
+working = """
+1. Cross-multiply: 6x = 4(x + 2).
+2. Expand: 6x = 4x + 8. Take 4x: 2x = 8, so x = 4.
+3. Check: 6/6 = 1 and 4/4 = 1.
+
+Answer: 4
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -2894,6 +3025,14 @@ prompt = "When a number is divided into 45, the result is 3 more than when it is
 type = "short_answer"
 answer = "5"
 check = "(45 - 30) / 3"
+working = """
+1. 'A number n divided into 45' means 45 ÷ n. So 45/n = 30/n + 3.
+2. Take 30/n from both sides: 15/n = 3.
+3. So 15 = 3n, and n = 5.
+4. Check: 45 ÷ 5 = 9 and 30 ÷ 5 = 6, and 9 is 3 more than 6.
+
+Answer: 5
+"""
 difficulty = 0.8
 
 [[concepts.questions]]
@@ -3269,6 +3408,13 @@ prompt = "Make a the subject of P = a + b + c."
 type = "multiple_choice"
 options = ["a = P - b - c", "a = P + b + c", "a = P/(b + c)", "a = b + c - P"]
 answer = "a = P - b - c"
+working = """
+1. The subject is the letter on its own on one side. We want a = …
+2. b and c are added to a, so take them away from both sides: P - b - c = a.
+3. So a = P - b - c.
+
+Answer: a = P - b - c
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -3342,6 +3488,13 @@ prompt = "Make t the subject of v = u + at."
 type = "multiple_choice"
 options = ["t = (v - u)/a", "t = v - u - a", "t = (v + u)/a", "t = a/(v - u)"]
 answer = "t = (v - u)/a"
+working = """
+1. First undo the + u: take u from both sides. v - u = at.
+2. at means a × t, so divide both sides by a: (v - u)/a = t.
+3. So t = (v - u)/a.
+
+Answer: t = (v - u)/a
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -3371,6 +3524,12 @@ prompt = "Make r the subject of A = πr²."
 type = "multiple_choice"
 options = ["r = √(A/π)", "r = A/(2π)", "r = √A/π", "r = (A/π)²"]
 answer = "r = √(A/π)"
+working = """
+1. Divide both sides by π: A/π = r².
+2. Undo the square by taking the square root: r = √(A/π).
+
+Answer: r = √(A/π)
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -3422,6 +3581,12 @@ prompt = "Make b the subject of a = √(b + c)."
 type = "multiple_choice"
 options = ["b = a² - c", "b = √a - c", "b = a² + c", "b = (a - c)²"]
 answer = "b = a² - c"
+working = """
+1. Undo the square root by squaring both sides: a² = b + c.
+2. Take c from both sides: b = a² - c.
+
+Answer: b = a² - c
+"""
 difficulty = 0.6
 
 [[concepts.questions]]

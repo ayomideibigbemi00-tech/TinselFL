@@ -301,6 +301,12 @@ prompt = "Which average is the only one you can use for favourite colours?"
 type = "multiple_choice"
 options = ["Mean", "Median", "Mode", "Range"]
 answer = "Mode"
+working = """
+1. Colours are words, not numbers, so you cannot add them (mean) or put them in number order (median). Range needs numbers too, and it is not an average.
+2. You can still count which colour is chosen most often. That is the mode.
+
+Answer: Mode
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -371,6 +377,13 @@ prompt = "House rents (thousands of naira): 300, 320, 350, 360, 2000. Which aver
 type = "multiple_choice"
 options = ["Mean", "Median", "Mode", "None of them"]
 answer = "Median"
+working = """
+1. The 2,000 is an outlier: far bigger than the rest. It pulls the mean up to 666, which is more than four of the five rents.
+2. The median (middle value in order) is 350, which is close to most rents. No value repeats, so there is no mode.
+3. So the median best shows a typical rent.
+
+Answer: Median
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -378,6 +391,13 @@ prompt = "Class A's test marks have range 12, and Class B's have range 35. Which
 type = "multiple_choice"
 options = ["Class A", "Class B", "They are the same", "You cannot tell"]
 answer = "Class A"
+working = """
+1. The range measures spread: a smaller range means the marks are closer together.
+2. Class A's range (12) is smaller than Class B's (35).
+3. So Class A's marks are more consistent.
+
+Answer: Class A
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -471,6 +491,13 @@ prompt = "The mean of 6 numbers is 15. One number, 30, is removed. What is the m
 type = "short_answer"
 answer = "12"
 check = "(6 * 15 - 30) / 5"
+working = """
+1. Total of the 6 numbers = mean × 6 = 15 × 6 = 90.
+2. Remove 30: the other 5 total 90 - 30 = 60.
+3. New mean = 60 ÷ 5 = 12.
+
+Answer: 12
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
@@ -880,6 +907,12 @@ prompt = "What is the class mark (mid-point) of the class 40–49?"
 type = "short_answer"
 answer = "44.5"
 check = "(40 + 49) / 2"
+working = """
+1. Class mark = (lowest + highest) ÷ 2.
+2. (40 + 49) ÷ 2 = 89 ÷ 2 = 44.5.
+
+Answer: 44.5
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -887,12 +920,25 @@ prompt = "Marks: 0–9 -> 3 pupils, 10–19 -> 8 pupils, 20–29 -> 12 pupils, 3
 type = "multiple_choice"
 options = ["0–9", "10–19", "20–29", "30–39"]
 answer = "20–29"
+working = """
+1. The modal class is the class with the highest frequency (most pupils).
+2. The frequencies are 3, 8, 12, 7. The biggest is 12, for 20–29.
+
+Answer: 20–29
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
 prompt = "True or false: the bars of a histogram have gaps between them."
 type = "true_false"
 answer = "False"
+working = """
+1. A histogram shows continuous data in groups that follow on from each other.
+2. So its bars touch, with no gaps. (Bar charts have gaps.)
+3. The statement is false.
+
+Answer: False
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -1002,6 +1048,13 @@ prompt = "Using class marks, estimate the mean of: 0–4 -> 2 values, 5–9 -> 6
 type = "short_answer"
 answer = "7"
 check = "(2 * 2 + 7 * 6 + 12 * 2) / 10"
+working = """
+1. Find each class mark (mid-point): 0–4 → 2, 5–9 → 7, 10–14 → 12.
+2. Multiply each by its frequency: 2 × 2 = 4, 7 × 6 = 42, 12 × 2 = 24. Total = 70.
+3. Number of values = 2 + 6 + 2 = 10. Estimated mean = 70 ÷ 10 = 7.
+
+Answer: 7
+"""
 difficulty = 0.6
 
 [[concepts.questions]]

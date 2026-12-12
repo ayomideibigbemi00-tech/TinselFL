@@ -307,6 +307,12 @@ prompt = "In a right-angled triangle, which ratio is opposite ÷ adjacent?"
 type = "multiple_choice"
 options = ["sin θ", "cos θ", "tan θ", "hypotenuse"]
 answer = "tan θ"
+working = """
+1. Remember SOH CAH TOA: sin = opposite/hypotenuse, cos = adjacent/hypotenuse, tan = opposite/adjacent.
+2. So opposite ÷ adjacent is tan θ.
+
+Answer: tan θ
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -335,6 +341,12 @@ generated = true
 prompt = "What is the value of tan 45°?"
 type = "short_answer"
 answer = "1"
+working = """
+1. In a right-angled triangle with a 45° angle, the other angle is also 45°, so the two shorter sides are equal.
+2. tan = opposite ÷ adjacent, and these are equal, so tan 45° = 1.
+
+Answer: 1
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -384,6 +396,13 @@ prompt = "A right-angled triangle has sides 6, 8 and 10. The angle θ is opposit
 type = "short_answer"
 answer = "4/5"
 check = "8/10"
+working = """
+1. The hypotenuse is the longest side, 10. The side opposite θ is 6, so the adjacent side is 8.
+2. cos θ = adjacent ÷ hypotenuse = 8/10.
+3. Simplify: 8/10 = 4/5.
+
+Answer: 4/5
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -450,6 +469,13 @@ generated = true
 prompt = "θ is acute and cos θ = 3/5. What is tan θ? Give a fraction in lowest terms."
 type = "short_answer"
 answer = "4/3"
+working = """
+1. cos θ = adjacent/hypotenuse = 3/5, so draw a triangle with adjacent 3 and hypotenuse 5.
+2. Pythagoras: opposite² = 5² - 3² = 25 - 9 = 16, so opposite = 4.
+3. tan θ = opposite/adjacent = 4/3.
+
+Answer: 4/3
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -866,6 +892,12 @@ prompt = "A right-angled triangle has hypotenuse 20 cm and an angle of 30°. How
 type = "short_answer"
 answer = "10"
 check = "20 * 0.5"
+working = """
+1. We know the hypotenuse and want the opposite side, so use sin: sin 30° = opposite ÷ hypotenuse.
+2. opposite = 20 × sin 30° = 20 × 0.5 = 10 cm.
+
+Answer: 10
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -932,12 +964,24 @@ prompt = "In a right-angled triangle, the angle is 50° and the hypotenuse is 10
 type = "short_answer"
 answer = "6.43"
 check = "10 * 0.643"
+working = """
+1. We know the hypotenuse and want the adjacent side, so use cos: cos 50° = adjacent ÷ hypotenuse.
+2. adjacent = 10 × 0.643 = 6.43 cm.
+
+Answer: 6.43
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
 prompt = "A right-angled triangle has opposite 7 cm and adjacent 7 cm. What is the angle, in degrees?"
 type = "short_answer"
 answer = "45"
+working = """
+1. tan θ = opposite ÷ adjacent = 7 ÷ 7 = 1.
+2. tan 45° = 1, so θ = 45°.
+
+Answer: 45
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -985,6 +1029,12 @@ prompt = "The angle is 60° and the adjacent side is 5 cm. Find the hypotenuse, 
 type = "short_answer"
 answer = "10"
 check = "5 / 0.5"
+working = """
+1. cos 60° = adjacent ÷ hypotenuse, so 0.5 = 5 ÷ hypotenuse.
+2. hypotenuse = 5 ÷ 0.5 = 10 cm.
+
+Answer: 10
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -1389,6 +1439,12 @@ prompt = "From 50 m away, the angle of elevation of the top of a mast is 45°. H
 type = "short_answer"
 answer = "50"
 check = "50 * 1"
+working = """
+1. The distance along the ground is adjacent to the angle, and the height is opposite. tan = opposite ÷ adjacent.
+2. height = 50 × tan 45° = 50 × 1 = 50 m.
+
+Answer: 50
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -1454,6 +1510,12 @@ prompt = "From 40 m away, the angle of elevation of a tower top is 30°. Take ta
 type = "short_answer"
 answer = "23.08"
 check = "40 * 0.577"
+working = """
+1. tan 30° = height ÷ 40 (opposite over adjacent).
+2. height = 40 × 0.577 = 23.08 m.
+
+Answer: 23.08
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -1501,6 +1563,12 @@ prompt = "A ladder 10 m long leans against a wall, making 60° with the ground. 
 type = "short_answer"
 answer = "8.66"
 check = "10 * 0.866"
+working = """
+1. The ladder is the hypotenuse. The height up the wall is opposite the 60° angle, so use sin.
+2. height = 10 × sin 60° = 10 × 0.866 = 8.66 m.
+
+Answer: 8.66
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -1528,6 +1596,12 @@ prompt = "A boy whose eyes are 1.5 m above the ground stands 20 m from a buildin
 type = "short_answer"
 answer = "21.5"
 check = "20 * 1 + 1.5"
+working = """
+1. The angle is measured from his eyes, so first find the height above his eyes: 20 × tan 45° = 20 × 1 = 20 m.
+2. Add the height of his eyes above the ground: 20 + 1.5 = 21.5 m.
+
+Answer: 21.5
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
