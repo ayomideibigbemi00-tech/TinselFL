@@ -1,0 +1,37 @@
+SS 2 PHYSICS
+
+FIRST TERM
+Week 1: Light waves: reflection at plane and curved mirrors
+Week 2: Light waves: refraction, lenses and total internal reflection
+Week 3: Sound waves; production, speed and echoes
+Week 4: The human eye and optical instruments
+Week 5: Applications of sound waves; resonance and musical notes
+Week 6: Electric charges; electrostatics
+Week 7: Fields; types and properties
+Week 8: The gravitational field; Newton's law of gravitation
+Week 9: Revision
+Week 10: Examination
+
+SECOND TERM
+Week 1: The electric field; Coulomb's law; capacitors
+Week 2: Magnetic fields; magnets and the earth's field
+Week 3: Electromagnetic fields; force on a conductor; motors
+Week 4: Electromagnetic induction; generators and transformers
+Week 5: Simple a.c. circuits
+Week 6: Cells and batteries
+Week 7: Solar collectors and solar panels
+Week 8: Electrical continuity testing
+Week 9: Revision
+Week 10: Examination
+
+THIRD TERM
+Week 1: Electroplating
+Week 2: Applications of electromagnetic fields
+Week 3: Models of the atom
+Week 4: The nucleus; radioactivity and half-life
+Week 5: Energy quantisation; the photoelectric effect
+Week 6: Wave-particle duality
+Week 7: Energy and society; sources and their effects
+Week 8: Review of electricity and modern physics
+Week 9: Revision
+Week 10: Examination

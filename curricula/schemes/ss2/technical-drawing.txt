@@ -1,0 +1,37 @@
+SS 2 TECHNICAL DRAWING
+
+FIRST TERM
+Week 1: Special curves; cycloids, involutes and helices
+Week 2: Surface development of prisms and cylinders
+Week 3: Surface development of pyramids and cones
+Week 4: Intersection of solids: prisms and cylinders
+Week 5: Intersection of solids: cones and pyramids
+Week 6: Pictorial drawing: isometric views
+Week 7: Pictorial drawing: oblique views
+Week 8: Revision of solid geometry
+Week 9: Revision
+Week 10: Examination
+
+SECOND TERM
+Week 1: Orthographic projection: first angle
+Week 2: Orthographic projection: third angle
+Week 3: Converting orthographic views to isometric views
+Week 4: Perspective drawing
+Week 5: Auxiliary views
+Week 6: True lengths of lines in space
+Week 7: Introduction to building drawing
+Week 8: Sectional views
+Week 9: Revision
+Week 10: Examination
+
+THIRD TERM
+Week 1: Building designs and working drawings
+Week 2: Floor plans
+Week 3: Elevations of buildings
+Week 4: Structural parts of a building
+Week 5: Sections through a building
+Week 6: Freehand sketching of objects
+Week 7: Freehand sketching of buildings
+Week 8: Building drawing project
+Week 9: Revision
+Week 10: Examination

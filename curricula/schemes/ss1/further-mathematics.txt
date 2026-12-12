@@ -1,0 +1,37 @@
+SS 1 FURTHER MATHEMATICS
+
+FIRST TERM
+Week 1: Sets; operations and Venn diagrams
+Week 2: Indices and logarithms
+Week 3: Surds; simplifying and rationalising
+Week 4: Linear inequalities; solving and graphing
+Week 5: Binary operations; closure, commutativity and associativity
+Week 6: Identity and inverse elements
+Week 7: Functions; domain, range and composite functions
+Week 8: Sequences and series; arithmetic and geometric progressions
+Week 9: Revision
+Week 10: Examination
+
+SECOND TERM
+Week 1: Special angles
+Week 2: Logical reasoning
+Week 3: Calculating devices
+Week 4: The straight line in coordinate geometry; gradient and equations
+Week 5: Distance and midpoint; parallel and perpendicular lines
+Week 6: Vectors in two dimensions: representation and operations
+Week 7: Vectors in two dimensions: magnitude, direction and unit vectors
+Week 8: Position vectors
+Week 9: Revision
+Week 10: Examination
+
+THIRD TERM
+Week 1: Measures of location; mean, median and mode
+Week 2: Quartiles and percentiles
+Week 3: Measures of dispersion; range and mean deviation
+Week 4: Variance and standard deviation
+Week 5: History and nature of operations research
+Week 6: Models in operations research
+Week 7: Applying models to simple problems
+Week 8: Review of statistics
+Week 9: Revision
+Week 10: Examination

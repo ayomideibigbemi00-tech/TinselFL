@@ -41,6 +41,14 @@ Status key:
 
 Update this file in the same pull request that adds or changes a bundle.
 
+## Schemes of work for every subject
+
+Before bundles exist, every subject has a topic-level scheme of work for each
+class in [schemes/](schemes/README.md) (JSS1 to SS3, 105 files, added 12
+December 2026). They go through the school curriculum upload, so content can
+be generated a few topics at a time; the step order below still applies to
+hand-built, reviewed bundles.
+
 ## Source alignment
 
 The detailed 2025 revised subject documents were not public when this roadmap
