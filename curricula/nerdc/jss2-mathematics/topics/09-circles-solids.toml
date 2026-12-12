@@ -306,6 +306,12 @@ prompt = "Find the circumference of a circle of radius 7 cm. Take π = 22/7. Giv
 type = "short_answer"
 answer = "44"
 check = "2 * 22/7 * 7"
+working = """
+1. Circumference is the distance round the circle. C = 2πr, where r is the radius.
+2. C = 2 × 22/7 × 7. The 7s cancel: 2 × 22 = 44 cm.
+
+Answer: 44
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -349,6 +355,13 @@ prompt = "Find the area of a circle of radius 14 cm. Take π = 22/7. Give the nu
 type = "short_answer"
 answer = "616"
 check = "22/7 * 14**2"
+working = """
+1. Area of a circle: A = πr².
+2. A = 22/7 × 14 × 14. 14 ÷ 7 = 2, so A = 22 × 2 × 14.
+3. 22 × 2 = 44 and 44 × 14 = 616 cm².
+
+Answer: 616
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -375,6 +388,12 @@ prompt = "Find the area of a circle of diameter 20 m. Take π = 3.14. Give the n
 type = "short_answer"
 answer = "314"
 check = "3.14 * 10**2"
+working = """
+1. The formula uses the radius, which is half the diameter: r = 20 ÷ 2 = 10 m.
+2. A = πr² = 3.14 × 10 × 10 = 3.14 × 100 = 314 m².
+
+Answer: 314
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -441,6 +460,14 @@ prompt = "A bicycle wheel has circumference 220 cm. What is its radius in cm? Ta
 type = "short_answer"
 answer = "35"
 check = "220 / (2 * 22/7)"
+working = """
+1. C = 2πr, so 220 = 2 × 22/7 × r = 44/7 × r.
+2. r = 220 ÷ 44/7 = 220 × 7/44.
+3. 220 ÷ 44 = 5, and 5 × 7 = 35 cm.
+4. Check: 2 × 22/7 × 35 = 44 × 5 = 220.
+
+Answer: 35
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
@@ -838,6 +865,13 @@ prompt = "Find the volume of a cylinder with radius 7 cm and height 5 cm. Take �
 type = "short_answer"
 answer = "770"
 check = "22/7 * 7**2 * 5"
+working = """
+1. Volume of a cylinder = area of the circle end × height = πr²h.
+2. Circle area: 22/7 × 7 × 7 = 22 × 7 = 154 cm².
+3. Volume = 154 × 5 = 770 cm³.
+
+Answer: 770
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -899,6 +933,13 @@ prompt = "Find the curved surface area of a cylinder with radius 14 cm and heigh
 type = "short_answer"
 answer = "880"
 check = "2 * 22/7 * 14 * 10"
+working = """
+1. Unroll the curved surface and it is a rectangle: the circumference long and the height high. So curved area = 2πrh.
+2. Circumference: 2 × 22/7 × 14 = 2 × 22 × 2 = 88 cm.
+3. Curved area = 88 × 10 = 880 cm².
+
+Answer: 880
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -950,6 +991,14 @@ prompt = "Find the total surface area of a closed cylinder with radius 7 cm and 
 type = "short_answer"
 answer = "440"
 check = "2 * 22/7 * 7 * 3 + 2 * 22/7 * 7**2"
+working = """
+1. Total surface = two circle ends + the curved side.
+2. Each circle: πr² = 22/7 × 7 × 7 = 154. Two circles: 308 cm².
+3. Curved side: 2πrh = 2 × 22/7 × 7 × 3 = 44 × 3 = 132 cm².
+4. Total = 308 + 132 = 440 cm².
+
+Answer: 440
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -978,6 +1027,13 @@ prompt = "A cylinder has volume 1,540 cm³ and radius 7 cm. What is its height i
 type = "short_answer"
 answer = "10"
 check = "1540 / (22/7 * 7**2)"
+working = """
+1. V = πr²h. First find the circle area: 22/7 × 7 × 7 = 154 cm².
+2. So 1,540 = 154 × h.
+3. h = 1,540 ÷ 154 = 10 cm.
+
+Answer: 10
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
@@ -1354,6 +1410,12 @@ prompt = "A cylinder holds 1,200 cm³. A cone with the same radius and height ho
 type = "short_answer"
 answer = "400"
 check = "1200 / 3"
+working = """
+1. A cone holds one third of a cylinder with the same radius and height (V = 1/3 πr²h).
+2. 1,200 ÷ 3 = 400 cm³.
+
+Answer: 400
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -1397,6 +1459,13 @@ generated = true
 prompt = "True or false: in V = 1/3 πr²h for a cone, h is the length of the sloping side."
 type = "true_false"
 answer = "False"
+working = """
+1. In the formula, h is the perpendicular height: straight up from the centre of the base to the tip.
+2. The sloping side is longer than this and is called the slant height.
+3. So the statement is false.
+
+Answer: False
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -1422,6 +1491,13 @@ prompt = "Find the volume of a cone with radius 7 cm and height 6 cm. Take π = 
 type = "short_answer"
 answer = "308"
 check = "1/3 * 22/7 * 7**2 * 6"
+working = """
+1. V = 1/3 × πr²h.
+2. πr² = 22/7 × 7 × 7 = 154.
+3. V = 1/3 × 154 × 6 = 154 × 2 = 308 cm³.
+
+Answer: 308
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -1465,6 +1541,13 @@ prompt = "Find the volume of a cone with radius 3 cm and height 10 cm. Take π =
 type = "short_answer"
 answer = "94.2"
 check = "1/3 * 3.14 * 3**2 * 10"
+working = """
+1. V = 1/3 × πr²h = 1/3 × 3.14 × 3 × 3 × 10.
+2. 1/3 × 3 × 3 = 3, so V = 3.14 × 3 × 10 = 3.14 × 30.
+3. 3.14 × 30 = 94.2 cm³.
+
+Answer: 94.2
+"""
 difficulty = 0.6
 
 [[concepts.questions]]

@@ -326,6 +326,13 @@ generated = true
 prompt = "Shoe sizes: size 38 -> 4 pupils, size 39 -> 7 pupils, size 40 -> 5 pupils, size 41 -> 2 pupils. What is the modal size?"
 type = "short_answer"
 answer = "39"
+working = """
+1. The mode (modal size) is the size with the highest frequency (most pupils).
+2. The frequencies are 4, 7, 5, 2. The biggest is 7, for size 39.
+3. So the modal size is 39.
+
+Answer: 39
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -351,6 +358,13 @@ prompt = "What is the range of the data 12, 7, 19, 4, 15?"
 type = "short_answer"
 answer = "15"
 check = "19 - 4"
+working = """
+1. Range = largest value - smallest value.
+2. Largest is 19, smallest is 4.
+3. 19 - 4 = 15.
+
+Answer: 15
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -414,6 +428,13 @@ prompt = "Goals scored in 10 matches: 0 goals -> 2 matches, 1 goal -> 3 matches,
 type = "short_answer"
 answer = "1.4"
 check = "(0*2 + 1*3 + 2*4 + 3*1) / 10"
+working = """
+1. Mean = total goals ÷ number of matches. Find the total by multiplying each number of goals by how many matches had it.
+2. 0 × 2 = 0; 1 × 3 = 3; 2 × 4 = 8; 3 × 1 = 3. Total = 0 + 3 + 8 + 3 = 14 goals.
+3. Mean = 14 ÷ 10 = 1.4.
+
+Answer: 1.4
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -462,6 +483,13 @@ generated = true
 prompt = "Marks out of 5: mark 1 -> 2 pupils, mark 2 -> 5 pupils, mark 3 -> 6 pupils, mark 4 -> 4 pupils, mark 5 -> 2 pupils. What is the median mark?"
 type = "short_answer"
 answer = "3"
+working = """
+1. Total pupils: 2 + 5 + 6 + 4 + 2 = 19. The median is the middle pupil in order: the 10th, because (19 + 1) ÷ 2 = 10.
+2. Count up: mark 1 covers pupils 1–2, mark 2 covers pupils 3–7, mark 3 covers pupils 8–13.
+3. The 10th pupil is in mark 3. So the median is 3.
+
+Answer: 3
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -849,12 +877,25 @@ prompt = "A coin is tossed 40 times and lands heads 22 times. What is the experi
 type = "short_answer"
 answer = "11/20"
 check = "22/40"
+working = """
+1. Experimental probability = number of times it happened ÷ number of tries.
+2. 22/40. Simplify by dividing top and bottom by 2: 11/20.
+
+Answer: 11/20
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
 prompt = "True or false: after 10 tosses of a fair coin you will always get exactly 5 heads."
 type = "true_false"
 answer = "False"
+working = """
+1. The probability of heads is 1/2, so we expect about 5 heads in 10 tosses.
+2. But each toss is random. You might get 4, 6 or even 8 heads.
+3. So 'always exactly 5' is false.
+
+Answer: False
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -899,6 +940,12 @@ prompt = "A spinner is spun 200 times and lands on red 50 times. What is the bes
 type = "multiple_choice"
 options = ["1/2", "1/4", "1/5", "1/50"]
 answer = "1/4"
+working = """
+1. Estimate the probability by the experiment: red results ÷ total spins.
+2. 50/200. Divide top and bottom by 50: 1/4.
+
+Answer: 1/4
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -925,6 +972,13 @@ prompt = "A seed packet's records show that 85 out of 100 seeds germinate. If yo
 type = "short_answer"
 answer = "51"
 check = "85/100 * 60"
+working = """
+1. The probability a seed germinates is 85/100 = 0.85.
+2. Expected number = probability × number planted = 0.85 × 60.
+3. 0.85 × 60 = 51.
+
+Answer: 51
+"""
 difficulty = 0.5
 
 [[concepts.questions]]

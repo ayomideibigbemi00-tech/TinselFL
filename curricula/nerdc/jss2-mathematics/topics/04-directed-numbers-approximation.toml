@@ -303,6 +303,12 @@ prompt = "What is (-9) × 6?"
 type = "short_answer"
 answer = "-54"
 check = "-9 * 6"
+working = """
+1. Sign rule: a negative times a positive gives a negative.
+2. 9 × 6 = 54, so (-9) × 6 = -54.
+
+Answer: -54
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -329,6 +335,12 @@ prompt = "What is (-72) ÷ (-8)?"
 type = "short_answer"
 answer = "9"
 check = "-72 / -8"
+working = """
+1. Sign rule: a negative divided by a negative gives a positive.
+2. 72 ÷ 8 = 9, so (-72) ÷ (-8) = 9.
+
+Answer: 9
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -374,6 +386,12 @@ prompt = "What is (-2) × (-3) × (-4)?"
 type = "short_answer"
 answer = "-24"
 check = "-2 * -3 * -4"
+working = """
+1. Work two at a time. (-2) × (-3) = 6 (negative × negative = positive).
+2. Then 6 × (-4) = -24 (positive × negative = negative).
+
+Answer: -24
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -462,6 +480,13 @@ prompt = "What is (-5)² - 3 × (-4)?"
 type = "short_answer"
 answer = "37"
 check = "(-5)**2 - 3 * (-4)"
+working = """
+1. BODMAS: powers first. (-5)² = (-5) × (-5) = 25.
+2. Then multiply: 3 × (-4) = -12.
+3. Now 25 - (-12). Taking away a negative is adding: 25 + 12 = 37.
+
+Answer: 37
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
@@ -883,12 +908,26 @@ generated = true
 prompt = "Work out 12.6 × 4.3 and give the answer correct to 1 decimal place."
 type = "short_answer"
 answer = "54.2"
+working = """
+1. Multiply without the points: 126 × 43 = 5,418.
+2. There are 2 decimal places in the question (one in 12.6, one in 4.3), so the answer is 54.18.
+3. To 1 decimal place: the next digit after 1 is 8, so round up to 54.2.
+
+Answer: 54.2
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
 prompt = "Biros cost ₦180 each. How many can you buy with ₦2,000?"
 type = "short_answer"
 answer = "11"
+working = """
+1. 2,000 ÷ 180 = 11.11…
+2. You cannot buy part of a biro, and 12 biros would cost 2,160, which is too much. So round down.
+3. You can buy 11 (costing 1,980).
+
+Answer: 11
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -915,12 +954,25 @@ generated = true
 prompt = "Work out 158 ÷ 7 and give the answer correct to 3 significant figures."
 type = "short_answer"
 answer = "22.6"
+working = """
+1. 158 ÷ 7 = 22.571…
+2. 3 significant figures are 2, 2 and 5. The next digit is 7, so round up: 22.6.
+
+Answer: 22.6
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
 prompt = "A 50-litre drum is filled from 3-litre jerrycans. How many jerrycans of water are needed to fill it completely? (The last jerrycan need not be emptied.)"
 type = "short_answer"
 answer = "17"
+working = """
+1. 50 ÷ 3 = 16.67 jerrycans.
+2. 16 jerrycans give only 48 litres, which does not fill the drum. So round up.
+3. 17 jerrycans are needed.
+
+Answer: 17
+"""
 difficulty = 0.5
 
 [[concepts.questions]]

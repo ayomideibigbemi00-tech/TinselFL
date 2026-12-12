@@ -313,6 +313,13 @@ prompt = "Solve y/5 = 7. Give the value of y."
 type = "short_answer"
 answer = "35"
 check = "7 * 5"
+working = """
+1. y/5 means y ÷ 5. To undo ÷ 5, multiply both sides by 5.
+2. y = 7 × 5 = 35.
+3. Check: 35 ÷ 5 = 7.
+
+Answer: 35
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -379,6 +386,14 @@ prompt = "Solve 4(x - 3) = 2x + 6. Give the value of x."
 type = "short_answer"
 answer = "9"
 check = "(6 + 12) / (4 - 2)"
+working = """
+1. Expand the bracket: 4x - 12 = 2x + 6.
+2. Take 2x from both sides: 2x - 12 = 6.
+3. Add 12 to both sides: 2x = 18. Divide by 2: x = 9.
+4. Check: 4(9 - 3) = 24 and 2 × 9 + 6 = 24.
+
+Answer: 9
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -449,6 +464,14 @@ prompt = "Solve x/2 - x/5 = 6. Give the value of x."
 type = "short_answer"
 answer = "20"
 check = "6 / (1/2 - 1/5)"
+working = """
+1. Clear the fractions: multiply every term by 10 (the LCM of 2 and 5).
+2. 10 × x/2 = 5x and 10 × x/5 = 2x, so 5x - 2x = 60.
+3. 3x = 60, so x = 20.
+4. Check: 20/2 - 20/5 = 10 - 4 = 6.
+
+Answer: 20
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -477,6 +500,14 @@ prompt = "Solve (2m + 1)/3 = (m + 4)/2. Give the value of m."
 type = "short_answer"
 answer = "10"
 check = "(12 - 2) / (4 - 3)"
+working = """
+1. Cross-multiply to clear the fractions: 2(2m + 1) = 3(m + 4).
+2. Expand: 4m + 2 = 3m + 12.
+3. Take 3m from both sides: m + 2 = 12. Take 2: m = 10.
+4. Check: (20 + 1)/3 = 7 and (10 + 4)/2 = 7.
+
+Answer: 10
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
@@ -858,6 +889,13 @@ prompt = "Solve x - 4 > 9."
 type = "multiple_choice"
 options = ["x > 13", "x > 5", "x < 13", "x ≥ 13"]
 answer = "x > 13"
+working = """
+1. Solve an inequality like an equation, keeping the sign. Add 4 to both sides.
+2. x > 9 + 4, so x > 13.
+3. Check: x = 14 gives 10 > 9 ✓, and x = 13 gives 9 > 9, which is false, so 13 itself is not included.
+
+Answer: x > 13
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -923,6 +961,12 @@ prompt = "Solve 5n - 2 ≥ 18."
 type = "multiple_choice"
 options = ["n ≥ 4", "n ≥ 3.2", "n ≤ 4", "n > 4"]
 answer = "n ≥ 4"
+working = """
+1. Add 2 to both sides: 5n ≥ 20.
+2. Divide both sides by 5 (a positive number, so the sign stays): n ≥ 4.
+
+Answer: n ≥ 4
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -949,6 +993,13 @@ generated = true
 prompt = "What is the largest whole number x for which 2x + 1 ≤ 9 is true?"
 type = "short_answer"
 answer = "4"
+working = """
+1. Take 1 from both sides: 2x ≤ 8.
+2. Divide by 2: x ≤ 4.
+3. The largest whole number that is 4 or less is 4. Check: 2 × 4 + 1 = 9 ≤ 9 ✓.
+
+Answer: 4
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -997,6 +1048,13 @@ prompt = "Solve -3k < 12."
 type = "multiple_choice"
 options = ["k < -4", "k > -4", "k < 4", "k > 4"]
 answer = "k > -4"
+working = """
+1. Divide both sides by -3. When you multiply or divide an inequality by a negative number, you must turn the sign round.
+2. 12 ÷ (-3) = -4, and < becomes >: k > -4.
+3. Check: k = 0 gives 0 < 12 ✓; k = -5 gives 15 < 12, false ✓.
+
+Answer: k > -4
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -1392,6 +1450,13 @@ prompt = "For x < 5, is the circle at 5 open or closed?"
 type = "multiple_choice"
 options = ["Open", "Closed"]
 answer = "Open"
+working = """
+1. An open (empty) circle means the number is NOT included. A closed (filled) circle means it is included.
+2. x < 5 means less than 5, so 5 itself is not included.
+3. So the circle is open.
+
+Answer: Open
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -1420,6 +1485,13 @@ prompt = "On a number line, which inequality is shown by a filled circle at -1 w
 type = "multiple_choice"
 options = ["x > -1", "x ≥ -1", "x < -1", "x ≤ -1"]
 answer = "x ≥ -1"
+working = """
+1. A filled circle means -1 is included, so the sign has 'or equal to' (≥ or ≤).
+2. The arrow to the right means numbers bigger than -1.
+3. So it is x ≥ -1.
+
+Answer: x ≥ -1
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -1488,6 +1560,13 @@ generated = true
 prompt = "How many integers satisfy -3 < x ≤ 2?"
 type = "short_answer"
 answer = "5"
+working = """
+1. -3 < x means bigger than -3, so -3 is not included. x ≤ 2 means 2 is included.
+2. The integers are -2, -1, 0, 1, 2.
+3. That is 5 integers.
+
+Answer: 5
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -1534,6 +1613,13 @@ generated = true
 prompt = "What is the smallest integer that satisfies 2x - 3 > 4?"
 type = "short_answer"
 answer = "4"
+working = """
+1. Add 3 to both sides: 2x > 7. Divide by 2: x > 3.5.
+2. The smallest integer bigger than 3.5 is 4.
+3. Check: 2 × 4 - 3 = 5 > 4 ✓, and 2 × 3 - 3 = 3, which is not > 4.
+
+Answer: 4
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
