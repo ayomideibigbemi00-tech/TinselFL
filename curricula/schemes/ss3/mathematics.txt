@@ -21,6 +21,6 @@ Week 4: Differentiation: rules and gradients
 Week 5: Differentiation: maximum and minimum
 Week 6: Integration of algebraic functions
 Week 7: Functions and mappings
-Week 8: WASSCE revision and past questions
+Week 8: Revision
 Week 9: Revision
 Week 10: Examination
