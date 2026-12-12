@@ -4,6 +4,7 @@ import { Link, useParams } from "react-router";
 import type {
   AnswerResult,
   ConceptMastery,
+  LearningContent,
   LearningPath,
   NextActivity,
   PublicQuestion,
@@ -63,6 +64,9 @@ export function ConceptPage() {
   const [concepts, setConcepts] = useState<ConceptMastery[] | null>(null);
   const [path, setPath] = useState<LearningPath>(savedPath);
   const [started, setStarted] = useState(false);
+  // True when the learner has just pressed Start (not when a session resumes):
+  // "Lessons first" then always opens at the lesson, even one read before.
+  const [freshStart, setFreshStart] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const loadMap = useCallback(() => {
@@ -81,6 +85,7 @@ export function ConceptPage() {
     if (resumed === "lessons_first" || resumed === "evaluation_first") {
       setPath(resumed);
       setStarted(true);
+      setFreshStart(false);
     } else {
       setPath(savedPath());
       setStarted(false);
@@ -94,6 +99,7 @@ export function ConceptPage() {
   function start() {
     localStorage.setItem(PATH_KEY, path);
     sessionStorage.setItem(studyKey(institutionId, conceptId), path);
+    setFreshStart(true);
     setStarted(true);
   }
 
@@ -163,7 +169,9 @@ export function ConceptPage() {
             concept={concept}
             gaps={unmet}
             path={path}
+            openLesson={freshStart && path === "lessons_first"}
             onAnswered={loadMap}
+            onChangePath={changePath}
           />
           <p className="muted change-path">
             Studying with {PATHS.find((item) => item.id === path)?.title.toLowerCase()}.{" "}
@@ -215,12 +223,17 @@ function StudySession({
   concept,
   gaps,
   path,
+  openLesson,
   onAnswered,
+  onChangePath,
 }: {
   concept: ConceptMastery;
   gaps: ConceptMastery[];
   path: LearningPath;
+  /** Open at the lesson's first part, whatever the learner has read before. */
+  openLesson: boolean;
   onAnswered: () => void;
+  onChangePath: () => void;
 }) {
   const conceptId = concept.concept_id;
   const { api, learnerId } = useLearner();
@@ -231,6 +244,35 @@ function StudySession({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [level, setLevel] = useExplanationLevel();
+  // The concept's lesson parts, in order, so the learner can page back and
+  // forth through them (null while loading).
+  const [lessons, setLessons] = useState<LearningContent[] | null>(null);
+  // The lesson part the learner chose to look at, or null to follow the path.
+  const [reading, setReading] = useState<number | null>(openLesson ? 0 : null);
+  // True when the lesson was reopened from a later step, to return there.
+  const [revisiting, setRevisiting] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    api
+      .conceptContent(conceptId)
+      .then((items) => {
+        if (!cancelled) {
+          setLessons(
+            items
+              .filter((item) => item.kind === "lesson")
+              .sort((a, b) => a.position - b.position),
+          );
+        }
+      })
+      // Paging back is a convenience: without the list, the path still works.
+      .catch(() => !cancelled && setLessons([]));
+
+    return () => {
+      cancelled = true;
+    };
+  }, [api, conceptId]);
 
   const load = useCallback(async () => {
     setBusy(true);
@@ -284,24 +326,64 @@ function StudySession({
     return <p className="muted">Loading…</p>;
   }
 
-  if (activity.activity_type === "none") {
-    return (
-      <article className="card study-card">
-        <h2>You're up to date on {activity.concept_name}</h2>
-        <p className="muted">
-          You've worked through everything available for this concept for now.
-          New questions will appear as the curriculum grows.
-        </p>
-        <div className="actions">
-          <Link className="button" to="/">
-            Back to home
-          </Link>
-          <Link className="button button-secondary" to="/learn">
-            Choose another concept
-          </Link>
-        </div>
-      </article>
+  // A lesson part on screen: the one the learner paged to, else the path's.
+  const pathLesson =
+    activity.activity_type === "lesson" && activity.content && lessons
+      ? lessons.findIndex((item) => item.content_id === activity.content!.content_id)
+      : -1;
+  const lessonIndex = reading ?? (pathLesson >= 0 ? pathLesson : null);
+
+  if (lessons === null && (reading !== null || activity.activity_type === "lesson")) {
+    return <p className="muted">Loading…</p>;
+  }
+
+  function showPart(index: number | null) {
+    setReading(index);
+    // On a phone the buttons sit below a long text: start the next part at its top.
+    requestAnimationFrame(() =>
+      document.querySelector(".study-card")?.scrollIntoView?.({ block: "start" }),
     );
+  }
+
+  async function nextPart(index: number) {
+    const parts = lessons ?? [];
+    setBusy(true);
+
+    try {
+      await api.completeContent(learnerId, parts[index].content_id);
+
+      if (index < parts.length - 1) {
+        showPart(index + 1);
+        setBusy(false);
+      } else if (revisiting) {
+        // Back to the worked example or question the learner left.
+        setRevisiting(false);
+        showPart(null);
+        setBusy(false);
+      } else {
+        showPart(null);
+        await load();
+      }
+    } catch (exc) {
+      setError(exc instanceof Error ? exc.message : "Something went wrong");
+      setBusy(false);
+    }
+  }
+
+  function previousPart(index: number) {
+    if (index > 0) {
+      showPart(index - 1);
+    } else if (revisiting) {
+      setRevisiting(false);
+      showPart(null);
+    } else {
+      onChangePath();
+    }
+  }
+
+  function reopenLesson(index: number) {
+    setRevisiting(true);
+    showPart(index);
   }
 
   const evaluating = inEvaluation(activity);
@@ -326,6 +408,60 @@ function StudySession({
     );
   }
 
+  if (lessons && lessonIndex !== null && lessonIndex < lessons.length) {
+    const part = lessons[lessonIndex];
+    const last = lessonIndex === lessons.length - 1;
+
+    return (
+      <article className="card study-card" aria-live="polite">
+        <span className="eyebrow">
+          {lessons.length > 1
+            ? `Lesson · part ${lessonIndex + 1} of ${lessons.length}`
+            : "Lesson"}
+        </span>
+        <h2>{part.title}</h2>
+        <ExplanationToggle level={level} onChange={setLevel} />
+        <ContentBody text={explanationText(part, level)} />
+        <div className="actions">
+          <button
+            className="button button-secondary"
+            disabled={busy}
+            onClick={() => previousPart(lessonIndex)}
+          >
+            ‹ Back
+          </button>
+          <button
+            className="button"
+            disabled={busy}
+            onClick={() => void nextPart(lessonIndex)}
+          >
+            {!last ? "Next part" : revisiting ? "Done, back to where I was" : "Done, next"}
+          </button>
+        </div>
+      </article>
+    );
+  }
+
+  if (activity.activity_type === "none") {
+    return (
+      <article className="card study-card">
+        <h2>You're up to date on {activity.concept_name}</h2>
+        <p className="muted">
+          You've worked through everything available for this concept for now.
+          New questions will appear as the curriculum grows.
+        </p>
+        <div className="actions">
+          <Link className="button" to="/">
+            Back to home
+          </Link>
+          <Link className="button button-secondary" to="/learn">
+            Choose another concept
+          </Link>
+        </div>
+      </article>
+    );
+  }
+
   return (
     <article className="card study-card" aria-live="polite">
       <span className="eyebrow">
@@ -338,6 +474,18 @@ function StudySession({
       {evaluationDone && (
         <button className="link-button results-link" onClick={() => setShowResults(true)}>
           See your evaluation results
+        </button>
+      )}
+      {lessons && lessons.length > 0 && !evaluating && (
+        <button
+          className="link-button lesson-link"
+          onClick={() =>
+            reopenLesson(activity.activity_type === "question" ? 0 : lessons.length - 1)
+          }
+        >
+          {activity.activity_type === "question"
+            ? "Read the lesson again"
+            : "‹ Back to the lesson"}
         </button>
       )}
 

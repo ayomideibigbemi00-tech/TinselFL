@@ -189,9 +189,12 @@ prerequisites. An invalid concept is never returned.
 subjects record the class they are taught in. With a class, recommendations
 start there instead of at JSS1, and the thresholds above are unchanged:
 
-- The pool is the learner's class, plus earlier-class concepts they have
-  practised, plus the direct prerequisites of any concept they are struggling
-  with (at least 3 answers and mastery below 0.40).
+- The pool is the learner's class, plus earlier-class concepts on the class's
+  own prerequisite chains: those the learner has practised, and the
+  prerequisites of any pool concept they are struggling with (at least 3
+  answers and mastery below 0.40). Practice on an earlier concept that the
+  class does not build on (a JSS1 topic tried by an SS2 learner) stays out of
+  the pool, so it never replaces the class's own work.
 - An earlier-class prerequisite the learner has never attempted is *presumed*
   met (`presumed_mastered` in `recommend_next_concept`), and not counted when
   ordering by prerequisite count. Once attempted, its real mastery counts.

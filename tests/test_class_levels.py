@@ -186,11 +186,62 @@ def test_scope_never_presumes_the_learners_own_or_later_classes() -> None:
     assert not scope.presumed & {"b1", "b2", "c1", "c2"}
 
 
-def test_scope_keeps_earlier_concepts_the_learner_has_practised() -> None:
-    scope = class_scope("ss1", chain_concepts(), SUBJECT_LEVELS, {"a2": 0.9}, {"a2": 1})
+def test_scope_keeps_practised_foundations_of_the_class() -> None:
+    # SS1's c1 builds directly on JSS2's b2.
+    scope = class_scope("ss1", chain_concepts(), SUBJECT_LEVELS, {"b2": 0.3}, {"b2": 1})
 
     assert scope is not None
-    assert scope.pool == ("a2", "c1", "c2")
+    assert scope.pool == ("b2", "c1", "c2")
+
+
+def test_scope_follows_practised_foundations_down_the_chain() -> None:
+    # c1 builds on b2, which builds on b1: practice on both counts.
+    scope = class_scope(
+        "ss1",
+        chain_concepts(),
+        SUBJECT_LEVELS,
+        {"b2": 0.8, "b1": 0.3},
+        {"b2": 1, "b1": 1},
+    )
+
+    assert scope is not None
+    assert scope.pool == ("b1", "b2", "c1", "c2")
+
+
+def test_other_earlier_practice_stays_out_of_the_class() -> None:
+    # JSS1's a2 was tried (and missed), but SS1 does not build on it directly.
+    scope = class_scope("ss1", chain_concepts(), SUBJECT_LEVELS, {"a2": 0.2}, {"a2": 1})
+
+    assert scope is not None
+    assert scope.pool == ("c1", "c2")
+
+
+def test_struggling_outside_the_class_exposes_nothing() -> None:
+    scope = class_scope(
+        "ss1",
+        chain_concepts(),
+        SUBJECT_LEVELS,
+        {"a2": 0.1},
+        {"a2": STRUGGLING_MIN_ATTEMPTS},
+    )
+
+    assert scope is not None
+    assert scope.pool == ("c1", "c2")
+    assert scope.exposed == frozenset()
+
+
+def test_a_weak_foundation_exposes_the_next_step_back() -> None:
+    scope = class_scope(
+        "ss1",
+        chain_concepts(),
+        SUBJECT_LEVELS,
+        {"c1": 0.2, "b2": 0.2},
+        {"c1": STRUGGLING_MIN_ATTEMPTS, "b2": STRUGGLING_MIN_ATTEMPTS},
+    )
+
+    assert scope is not None
+    assert scope.exposed == {"b2", "b1"}
+    assert "a2" in scope.presumed
 
 
 def test_struggling_exposes_the_earlier_foundation() -> None:
@@ -347,6 +398,21 @@ def test_struggling_sends_the_learner_back_one_step(
 
     assert recommendation["recommended_concept"] == "b2"
     assert "earlier class" in str(recommendation["reason"])
+
+
+def test_missing_an_earlier_class_concept_does_not_take_over_the_class(
+    learning: LearningService,
+) -> None:
+    # Struggling on a JSS1 concept that SS1 does not build on directly.
+    answer_wrong(learning, "a2", STRUGGLING_MIN_ATTEMPTS)
+
+    recommendation = learning.recommend("ana", "ss1")
+    assert recommendation["recommended_concept"] == "c1"
+    # Practice outside SS1 is not mentioned as SS1 practice.
+    assert "practised" not in str(recommendation["reason"])
+    # JSS2 builds on a2, so there the gap is real: the learner goes back to
+    # a2's own foundation, a1.
+    assert learning.recommend("ana", "jss2")["recommended_concept"] == "a1"
 
 
 def test_warnings_leave_out_presumed_prerequisites(learning: LearningService) -> None:

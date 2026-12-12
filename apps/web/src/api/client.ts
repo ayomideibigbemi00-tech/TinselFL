@@ -9,6 +9,7 @@ import type {
   Institution,
   InstitutionSummary,
   InviteCode,
+  LearningContent,
   LearningPath,
   Me,
   Membership,
@@ -164,6 +165,9 @@ export function createApi(
       request<NextActivity>(
         `/api/v1/learners/${enc(learnerId)}/next-activity?path=${path}&concept_id=${enc(conceptId)}`,
       ),
+    /** A concept's lessons, then its worked examples, in teaching order. */
+    conceptContent: (conceptId: string) =>
+      request<LearningContent[]>(`/api/v1/concepts/${enc(conceptId)}/content`),
     completeContent: (learnerId: string, contentId: string) =>
       post<unknown>(
         `/api/v1/learners/${enc(learnerId)}/content/${enc(contentId)}/complete`,
