@@ -350,6 +350,13 @@ generated = true
 prompt = "How many zeros are there in one billion written in figures?"
 type = "short_answer"
 answer = "9"
+working = """
+1. One thousand is 1,000 (3 zeros). One million is a thousand thousands: 1,000,000 (6 zeros).
+2. One billion is a thousand millions: 1,000,000,000.
+3. Count the zeros: three groups of three zeros, so 3 + 3 + 3 = 9.
+
+Answer: 9
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -398,6 +405,13 @@ generated = true
 prompt = "True or false: 909,999,999 is greater than 1,000,000,000."
 type = "true_false"
 answer = "False"
+working = """
+1. To compare whole numbers, first count the digits. The number with more digits is bigger.
+2. 909,999,999 has 9 digits. 1,000,000,000 has 10 digits.
+3. So 1,000,000,000 is bigger, and the statement is false.
+
+Answer: False
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -427,6 +441,13 @@ prompt = "Which number is 'two million, six thousand and fifty'?"
 type = "multiple_choice"
 options = ["2,600,050", "2,006,050", "2,060,050", "2,006,500"]
 answer = "2,006,050"
+working = """
+1. Big numbers are said in groups of three digits: millions, thousands, then units.
+2. Millions: two = 2. Thousands: six = 006 (every group after the first has three digits). Units: fifty = 050.
+3. Put the groups side by side: 2 | 006 | 050, which is 2,006,050.
+
+Answer: 2,006,050
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -500,6 +521,13 @@ prompt = "What is the value of the digit 4 in 5,421,370,000? Write it in figures
 type = "short_answer"
 answer = "400,000,000"
 check = "4 * 10**8"
+working = """
+1. The value of a digit is the digit times its place. Read the places from the left: 5 is in the billions place, then 4 is in the hundred-millions place.
+2. One hundred million is 100,000,000.
+3. So the 4 is worth 4 × 100,000,000 = 400,000,000.
+
+Answer: 400,000,000
+"""
 difficulty = 0.6
 
 [[concepts.questions]]

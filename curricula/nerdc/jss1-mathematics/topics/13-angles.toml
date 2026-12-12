@@ -298,6 +298,12 @@ prompt = "How many degrees are there in a quarter turn?"
 type = "short_answer"
 answer = "90"
 check = "360 / 4"
+working = """
+1. A full turn is 360°.
+2. A quarter turn is 360 ÷ 4 = 90°. It makes a square corner (a right angle).
+
+Answer: 90
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -326,6 +332,12 @@ prompt = "What kind of angle measures 172°?"
 type = "multiple_choice"
 options = ["Acute", "Obtuse", "Straight", "Reflex"]
 answer = "Obtuse"
+working = """
+1. Less than 90° is acute. Between 90° and 180° is obtuse. Exactly 180° is straight. Between 180° and 360° is reflex.
+2. 172° is between 90° and 180°, so it is obtuse.
+
+Answer: Obtuse
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -333,6 +345,12 @@ prompt = "What kind of angle measures 305°?"
 type = "multiple_choice"
 options = ["Acute", "Obtuse", "Straight", "Reflex"]
 answer = "Reflex"
+working = """
+1. Less than 90° is acute. Between 90° and 180° is obtuse. Exactly 180° is straight. Between 180° and 360° is reflex.
+2. 305° is between 180° and 360°, so it is reflex.
+
+Answer: Reflex
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -443,6 +461,13 @@ prompt = "What is the smaller angle between the hands of a clock at 5 o'clock, i
 type = "short_answer"
 answer = "150"
 check = "5 * 30"
+working = """
+1. A clock face is a full turn, 360°, split into 12 hour spaces. Each space is 360 ÷ 12 = 30°.
+2. At 5 o'clock the minute hand is on 12 and the hour hand is on 5. That is 5 spaces apart.
+3. 5 × 30 = 150°. (The other way round is 7 spaces, 210°, which is bigger.)
+
+Answer: 150
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -874,12 +899,25 @@ prompt = "Two angles on a straight line are 47° and a°. What is a, in degrees?
 type = "short_answer"
 answer = "133"
 check = "180 - 47"
+working = """
+1. Angles on a straight line add up to 180°.
+2. So a = 180 - 47 = 133°.
+3. Check: 47 + 133 = 180.
+
+Answer: 133
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
 prompt = "Two straight lines cross. One of the angles is 74°. What is the angle vertically opposite it, in degrees?"
 type = "short_answer"
 answer = "74"
+working = """
+1. When two straight lines cross, the angles opposite each other (vertically opposite angles) are equal.
+2. So the opposite angle is also 74°.
+
+Answer: 74
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -928,6 +966,13 @@ prompt = "Four angles meet at a point: 85°, 110°, 95° and b°. What is b, in 
 type = "short_answer"
 answer = "70"
 check = "360 - 85 - 110 - 95"
+working = """
+1. Angles round a point add up to 360° (a full turn).
+2. Add the ones we know: 85 + 110 + 95 = 290.
+3. b = 360 - 290 = 70°.
+
+Answer: 70
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -1010,6 +1055,14 @@ prompt = "Angles of 2x° and (x + 30)° lie on a straight line. What is x?"
 type = "short_answer"
 answer = "50"
 check = "(180 - 30) / 3"
+working = """
+1. Angles on a straight line add up to 180°. So 2x + x + 30 = 180, which is 3x + 30 = 180.
+2. Take 30 from both sides: 3x = 150.
+3. Divide by 3: x = 50.
+4. Check: the angles are 100° and 80°, and 100 + 80 = 180.
+
+Answer: 50
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
@@ -1363,12 +1416,24 @@ generated = true
 prompt = "True or false: parallel lines meet if you extend them far enough."
 type = "true_false"
 answer = "False"
+working = """
+1. Parallel lines run in the same direction and stay the same distance apart, like railway tracks.
+2. However far you extend them, they never meet. The statement is false.
+
+Answer: False
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
 prompt = "Perpendicular lines meet at an angle of how many degrees?"
 type = "short_answer"
 answer = "90"
+working = """
+1. Perpendicular lines meet at a square corner, a right angle.
+2. A right angle is 90°.
+
+Answer: 90
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -1454,6 +1519,13 @@ prompt = "In a rectangle ABCD, which side is parallel to side AB?"
 type = "multiple_choice"
 options = ["BC", "CD", "DA", "AC"]
 answer = "CD"
+working = """
+1. The letters go round the rectangle in order: A to B to C to D and back to A.
+2. In a rectangle, opposite sides are parallel. The side opposite AB is CD.
+3. (BC and DA meet AB at right angles, and AC is a diagonal.)
+
+Answer: CD
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -1541,6 +1613,13 @@ prompt = "Which shape always has two pairs of parallel sides and perpendicular d
 type = "multiple_choice"
 options = ["Rhombus", "Rectangle", "Trapezium", "Kite"]
 answer = "Rhombus"
+working = """
+1. Two pairs of parallel sides: rectangle and rhombus (not trapezium, not kite).
+2. A rectangle's diagonals are not usually perpendicular, and it always has right angles.
+3. A rhombus has diagonals that cross at 90°, and its corners need not be right angles. So it is a rhombus.
+
+Answer: Rhombus
+"""
 difficulty = 0.8
 
 [[concepts.questions]]
@@ -1875,6 +1954,12 @@ prompt = "Where a transversal crosses parallel lines, corresponding angles are..
 type = "multiple_choice"
 options = ["equal", "supplementary", "complementary", "always 90°"]
 answer = "equal"
+working = """
+1. A transversal is a line that crosses two parallel lines. Corresponding angles are in the same position at each crossing (an F shape).
+2. Because the lines are parallel, the two crossings look exactly the same, so corresponding angles are equal.
+
+Answer: equal
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -1882,6 +1967,12 @@ prompt = "Which letter shape do alternate angles make?"
 type = "multiple_choice"
 options = ["F", "Z", "C", "X"]
 answer = "Z"
+working = """
+1. Alternate angles are on opposite sides of the transversal, between the parallel lines.
+2. Trace them and you draw a Z shape (corresponding angles make an F, co-interior angles make a C).
+
+Answer: Z
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -1947,6 +2038,12 @@ prompt = "A co-interior angle between two parallel lines is 112°. What is the o
 type = "short_answer"
 answer = "68"
 check = "180 - 112"
+working = """
+1. Co-interior angles are between the parallel lines on the same side of the transversal (a C shape). They add up to 180°.
+2. So the other angle is 180 - 112 = 68°.
+
+Answer: 68
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -1992,6 +2089,14 @@ prompt = "Corresponding angles between parallel lines are (2y + 10)° and 70°. 
 type = "short_answer"
 answer = "30"
 check = "(70 - 10) / 2"
+working = """
+1. Corresponding angles are equal, so 2y + 10 = 70.
+2. Take 10 from both sides: 2y = 60.
+3. Divide by 2: y = 30.
+4. Check: 2 × 30 + 10 = 70.
+
+Answer: 30
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -2317,6 +2422,13 @@ prompt = "Two angles of a triangle are 90° and 35°. What is the third angle, i
 type = "short_answer"
 answer = "55"
 check = "180 - 90 - 35"
+working = """
+1. The angles in a triangle add up to 180°.
+2. Add the two we know: 90 + 35 = 125.
+3. Third angle = 180 - 125 = 55°.
+
+Answer: 55
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -2324,6 +2436,12 @@ prompt = "What is each angle of an equilateral triangle, in degrees?"
 type = "short_answer"
 answer = "60"
 check = "180 / 3"
+working = """
+1. An equilateral triangle has 3 equal sides and 3 equal angles. The angles add up to 180°.
+2. 180 ÷ 3 = 60°.
+
+Answer: 60
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -2394,6 +2512,12 @@ prompt = "The base angles of an isosceles triangle are each 52°. What is the th
 type = "short_answer"
 answer = "76"
 check = "180 - 2 * 52"
+working = """
+1. The angles in a triangle add up to 180°. The two base angles together are 52 + 52 = 104.
+2. Third angle = 180 - 104 = 76°.
+
+Answer: 76
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -2442,6 +2566,13 @@ prompt = "The angles of a triangle are x°, 2x° and 3x°. What is x?"
 type = "short_answer"
 answer = "30"
 check = "180 / 6"
+working = """
+1. The angles add up to 180°: x + 2x + 3x = 180, so 6x = 180.
+2. Divide by 6: x = 30.
+3. Check: 30 + 60 + 90 = 180.
+
+Answer: 30
+"""
 difficulty = 0.6
 
 [[concepts.questions]]

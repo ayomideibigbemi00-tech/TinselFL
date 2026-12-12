@@ -232,6 +232,17 @@ prompt = "Which is greater: -20 or -9?"
 type = "multiple_choice"
 options = ["-9", "-20"]
 answer = "-9"
+working = """
+1. Picture a number line. Numbers get bigger as you go right and smaller as you go left.
+2. Both are negative. -9 is closer to 0 than -20, so it is further right (owing ₦9 is better than owing ₦20). -9 is greater.
+
+Answer: -9
+"""
+working_regular = """
+1. Both are negative. -9 is closer to 0 than -20, so it is further right (owing ₦9 is better than owing ₦20). -9 is greater.
+
+Answer: -9
+"""
 difficulty = 0.15
 generated = true
 
@@ -240,6 +251,13 @@ prompt = "Which is the smallest number?"
 type = "multiple_choice"
 options = ["-9", "-4", "0", "3"]
 answer = "-9"
+working = """
+1. Picture a number line. The smallest number is the one furthest to the left.
+2. Negative numbers are to the left of 0. Of -9 and -4, -9 is further from 0, so it is further left.
+3. So the smallest is -9.
+
+Answer: -9
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -247,6 +265,17 @@ prompt = "Which is greater: -6 or -14?"
 type = "multiple_choice"
 options = ["-6", "-14"]
 answer = "-6"
+working = """
+1. Picture a number line. Numbers get bigger as you go right and smaller as you go left.
+2. Both are negative. -6 is closer to 0 than -14, so it is further right (owing ₦6 is better than owing ₦14). -6 is greater.
+
+Answer: -6
+"""
+working_regular = """
+1. Both are negative. -6 is closer to 0 than -14, so it is further right (owing ₦6 is better than owing ₦14). -6 is greater.
+
+Answer: -6
+"""
 difficulty = 0.21
 generated = true
 
@@ -255,6 +284,17 @@ prompt = "Which is greater: -7 or -8?"
 type = "multiple_choice"
 options = ["-7", "-8"]
 answer = "-7"
+working = """
+1. Picture a number line. Numbers get bigger as you go right and smaller as you go left.
+2. Both are negative. -7 is closer to 0 than -8, so it is further right (owing ₦7 is better than owing ₦8). -7 is greater.
+
+Answer: -7
+"""
+working_regular = """
+1. Both are negative. -7 is closer to 0 than -8, so it is further right (owing ₦7 is better than owing ₦8). -7 is greater.
+
+Answer: -7
+"""
 difficulty = 0.28
 generated = true
 
@@ -262,12 +302,25 @@ generated = true
 prompt = "True or false: -8 is greater than -2."
 type = "true_false"
 answer = "False"
+working = """
+1. On a number line, numbers get bigger as you go right.
+2. -2 is closer to 0 than -8, so -2 is further right. Owing ₦2 is better than owing ₦8.
+3. So -8 is less than -2. The statement is false.
+
+Answer: False
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
 prompt = "The temperature in a cold room is 6 degrees below zero. Write it as an integer."
 type = "short_answer"
 answer = "-6"
+working = """
+1. Numbers below zero are negative. We write them with a minus sign.
+2. 6 degrees below zero is -6.
+
+Answer: -6
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -275,6 +328,17 @@ prompt = "Which is greater: -22 or -25?"
 type = "multiple_choice"
 options = ["-25", "-22"]
 answer = "-22"
+working = """
+1. Picture a number line. Numbers get bigger as you go right and smaller as you go left.
+2. Both are negative. -22 is closer to 0 than -25, so it is further right (owing ₦22 is better than owing ₦25). -22 is greater.
+
+Answer: -22
+"""
+working_regular = """
+1. Both are negative. -22 is closer to 0 than -25, so it is further right (owing ₦22 is better than owing ₦25). -22 is greater.
+
+Answer: -22
+"""
 difficulty = 0.34
 generated = true
 
@@ -283,12 +347,33 @@ prompt = "Which list is in order from smallest to largest?"
 type = "multiple_choice"
 options = ["-1, -5, 0, 3", "-5, -1, 0, 3", "0, -1, -5, 3", "-5, 0, -1, 3"]
 answer = "-5, -1, 0, 3"
+working = """
+1. Picture a number line. Numbers get bigger as you go right.
+2. The negative numbers come first. The further a negative number is from 0, the smaller it is, so -5 comes before -1.
+3. Then 0, then the positive number 3.
+4. So the order is -5, -1, 0, 3.
+
+Answer: -5, -1, 0, 3
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
 prompt = "What is the smallest of these numbers: -9, -19, 8, -11?"
 type = "short_answer"
 answer = "-19"
+working = """
+1. Picture a number line. The smallest number is the one furthest to the left.
+2. The negative numbers are smallest. The further a negative number is from 0, the smaller it is (owing ₦20 is worse than owing ₦5). So the negatives in order are -19, -11, -9.
+3. So the smallest is -19.
+
+Answer: -19
+"""
+working_regular = """
+1. Negatives first; the further from 0, the smaller: -19, -11, -9.
+2. So the smallest is -19.
+
+Answer: -19
+"""
 difficulty = 0.4
 generated = true
 
@@ -296,6 +381,19 @@ generated = true
 prompt = "What is the smallest of these numbers: -3, 22, 8, -10?"
 type = "short_answer"
 answer = "-10"
+working = """
+1. Picture a number line. The smallest number is the one furthest to the left.
+2. The negative numbers are smallest. The further a negative number is from 0, the smaller it is (owing ₦20 is worse than owing ₦5). So the negatives in order are -10, -3.
+3. So the smallest is -10.
+
+Answer: -10
+"""
+working_regular = """
+1. Negatives first; the further from 0, the smaller: -10, -3.
+2. So the smallest is -10.
+
+Answer: -10
+"""
 difficulty = 0.47
 generated = true
 
@@ -303,6 +401,19 @@ generated = true
 prompt = "What is the smallest of these numbers: -16, -14, 18, 23?"
 type = "short_answer"
 answer = "-16"
+working = """
+1. Picture a number line. The smallest number is the one furthest to the left.
+2. The negative numbers are smallest. The further a negative number is from 0, the smaller it is (owing ₦20 is worse than owing ₦5). So the negatives in order are -16, -14.
+3. So the smallest is -16.
+
+Answer: -16
+"""
+working_regular = """
+1. Negatives first; the further from 0, the smaller: -16, -14.
+2. So the smallest is -16.
+
+Answer: -16
+"""
 difficulty = 0.53
 generated = true
 
@@ -310,6 +421,19 @@ generated = true
 prompt = "What is the smallest of these numbers: -3, 15, 5, 7?"
 type = "short_answer"
 answer = "-3"
+working = """
+1. Picture a number line. The smallest number is the one furthest to the left.
+2. The only negative number is -3. It is the smallest.
+3. So the smallest is -3.
+
+Answer: -3
+"""
+working_regular = """
+1. The only negative number is -3. It is the smallest.
+2. So the smallest is -3.
+
+Answer: -3
+"""
 difficulty = 0.6
 generated = true
 
@@ -317,6 +441,19 @@ generated = true
 prompt = "At night the temperature is -10 °C. By noon it is 2 °C. By how many degrees has it risen?"
 type = "short_answer"
 answer = "12"
+working = """
+1. A rise in temperature is the number of steps from the start to the end on a thermometer (a number line).
+2. Count from the smaller number, -10, up to the larger, 2.
+3. From -10 up to 0 is 10 steps. From 0 up to 2 is 2 steps. Together: 10 + 2 = 12.
+
+Answer: 12
+"""
+working_regular = """
+1. Count from the smaller number, -10, up to the larger, 2.
+2. From -10 up to 0 is 10 steps. From 0 up to 2 is 2 steps. Together: 10 + 2 = 12.
+
+Answer: 12
+"""
 difficulty = 0.66
 generated = true
 
@@ -324,6 +461,19 @@ generated = true
 prompt = "At night the temperature is -9 °C. By noon it is 6 °C. By how many degrees has it risen?"
 type = "short_answer"
 answer = "15"
+working = """
+1. A rise in temperature is the number of steps from the start to the end on a thermometer (a number line).
+2. Count from the smaller number, -9, up to the larger, 6.
+3. From -9 up to 0 is 9 steps. From 0 up to 6 is 6 steps. Together: 9 + 6 = 15.
+
+Answer: 15
+"""
+working_regular = """
+1. Count from the smaller number, -9, up to the larger, 6.
+2. From -9 up to 0 is 9 steps. From 0 up to 6 is 6 steps. Together: 9 + 6 = 15.
+
+Answer: 15
+"""
 difficulty = 0.72
 generated = true
 
@@ -331,6 +481,19 @@ generated = true
 prompt = "At night the temperature is -4 °C. By noon it is 15 °C. By how many degrees has it risen?"
 type = "short_answer"
 answer = "19"
+working = """
+1. A rise in temperature is the number of steps from the start to the end on a thermometer (a number line).
+2. Count from the smaller number, -4, up to the larger, 15.
+3. From -4 up to 0 is 4 steps. From 0 up to 15 is 15 steps. Together: 4 + 15 = 19.
+
+Answer: 19
+"""
+working_regular = """
+1. Count from the smaller number, -4, up to the larger, 15.
+2. From -4 up to 0 is 4 steps. From 0 up to 15 is 15 steps. Together: 4 + 15 = 19.
+
+Answer: 19
+"""
 difficulty = 0.79
 generated = true
 
@@ -338,6 +501,19 @@ generated = true
 prompt = "At night the temperature is -14 °C. By noon it is 15 °C. By how many degrees has it risen?"
 type = "short_answer"
 answer = "29"
+working = """
+1. A rise in temperature is the number of steps from the start to the end on a thermometer (a number line).
+2. Count from the smaller number, -14, up to the larger, 15.
+3. From -14 up to 0 is 14 steps. From 0 up to 15 is 15 steps. Together: 14 + 15 = 29.
+
+Answer: 29
+"""
+working_regular = """
+1. Count from the smaller number, -14, up to the larger, 15.
+2. From -14 up to 0 is 14 steps. From 0 up to 15 is 15 steps. Together: 14 + 15 = 29.
+
+Answer: 29
+"""
 difficulty = 0.85
 generated = true
 
@@ -611,6 +787,20 @@ generated = true
 prompt = "Work out -2 + (-3)."
 type = "short_answer"
 answer = "-5"
+working = """
+1. Start at -2 on the number line.
+2. Adding a positive number moves you right. Adding a negative number moves you left. So move 3 steps to the left.
+3. You land on -5.
+
+Answer: -5
+"""
+working_regular = """
+1. Start at -2 on the number line.
+2. Move 3 steps to the left.
+3. You land on -5.
+
+Answer: -5
+"""
 difficulty = 0.2
 generated = true
 
@@ -618,6 +808,20 @@ generated = true
 prompt = "Work out 7 + (-16)."
 type = "short_answer"
 answer = "-9"
+working = """
+1. Start at 7 on the number line.
+2. Adding a positive number moves you right. Adding a negative number moves you left. So move 16 steps to the left.
+3. From 7 it takes 7 steps to reach 0. The other 9 steps take you to -9.
+
+Answer: -9
+"""
+working_regular = """
+1. Start at 7 on the number line.
+2. Move 16 steps to the left.
+3. From 7 it takes 7 steps to reach 0. The other 9 steps take you to -9.
+
+Answer: -9
+"""
 difficulty = 0.26
 generated = true
 
@@ -626,12 +830,33 @@ prompt = "What is -7 + 4?"
 type = "short_answer"
 answer = "-3"
 check = "-7 + 4"
+working = """
+1. Start at -7 on the number line.
+2. Adding a positive number moves you right. Move 4 steps right: -6, -5, -4, -3.
+3. You land on -3.
+
+Answer: -3
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
 prompt = "Work out -14 + 10."
 type = "short_answer"
 answer = "-4"
+working = """
+1. Start at -14 on the number line.
+2. Adding a positive number moves you right. Adding a negative number moves you left. So move 10 steps to the right.
+3. You land on -4.
+
+Answer: -4
+"""
+working_regular = """
+1. Start at -14 on the number line.
+2. Move 10 steps to the right.
+3. You land on -4.
+
+Answer: -4
+"""
 difficulty = 0.33
 generated = true
 
@@ -639,6 +864,20 @@ generated = true
 prompt = "Work out -2 + (-12)."
 type = "short_answer"
 answer = "-14"
+working = """
+1. Start at -2 on the number line.
+2. Adding a positive number moves you right. Adding a negative number moves you left. So move 12 steps to the left.
+3. You land on -14.
+
+Answer: -14
+"""
+working_regular = """
+1. Start at -2 on the number line.
+2. Move 12 steps to the left.
+3. You land on -14.
+
+Answer: -14
+"""
 difficulty = 0.39
 generated = true
 
@@ -647,6 +886,13 @@ prompt = "What is 6 - (-5)?"
 type = "short_answer"
 answer = "11"
 check = "6 - (-5)"
+working = """
+1. Subtracting a negative number is the same as adding the positive number. The two minus signs make a plus.
+2. So 6 - (-5) = 6 + 5.
+3. 6 + 5 = 11.
+
+Answer: 11
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -654,12 +900,33 @@ prompt = "What is -8 - 7?"
 type = "short_answer"
 answer = "-15"
 check = "-8 - 7"
+working = """
+1. Taking away a positive number moves you left on the number line.
+2. Start at -8 and move 7 steps left.
+3. You land on -15. (Owing ₦8 and then owing ₦7 more means owing ₦15.)
+
+Answer: -15
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
 prompt = "Work out -5 + (-15)."
 type = "short_answer"
 answer = "-20"
+working = """
+1. Start at -5 on the number line.
+2. Adding a positive number moves you right. Adding a negative number moves you left. So move 15 steps to the left.
+3. You land on -20.
+
+Answer: -20
+"""
+working_regular = """
+1. Start at -5 on the number line.
+2. Move 15 steps to the left.
+3. You land on -20.
+
+Answer: -20
+"""
 difficulty = 0.45
 generated = true
 
@@ -667,6 +934,20 @@ generated = true
 prompt = "Work out -30 + 21."
 type = "short_answer"
 answer = "-9"
+working = """
+1. Start at -30 on the number line.
+2. Adding a positive number moves you right. Adding a negative number moves you left. So move 21 steps to the right.
+3. You land on -9.
+
+Answer: -9
+"""
+working_regular = """
+1. Start at -30 on the number line.
+2. Move 21 steps to the right.
+3. You land on -9.
+
+Answer: -9
+"""
 difficulty = 0.52
 generated = true
 
@@ -674,6 +955,19 @@ generated = true
 prompt = "Work out -34 - 27."
 type = "short_answer"
 answer = "-61"
+working = """
+1. Taking away a positive number moves you to the left on the number line.
+2. Start at -34 and move 27 steps to the left.
+3. You land on -61.
+
+Answer: -61
+"""
+working_regular = """
+1. Start at -34 and move 27 steps to the left.
+2. You land on -61.
+
+Answer: -61
+"""
 difficulty = 0.58
 generated = true
 
@@ -682,12 +976,36 @@ prompt = "A diver is 12 m below sea level (-12 m). She swims up 5 m, then down 9
 type = "short_answer"
 answer = "-16"
 check = "-12 + 5 - 9"
+working = """
+1. Up is adding, down is subtracting. Start at -12.
+2. Up 5 m: -12 + 5 = -7.
+3. Down 9 m: -7 - 9 = -16.
+4. So she is 16 m below sea level: -16.
+
+Answer: -16
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
 prompt = "Work out -8 - (-28)."
 type = "short_answer"
 answer = "20"
+working = """
+1. Subtracting a negative number is the same as adding the positive number. The two minus signs make a plus.
+2. So -8 - (-28) = -8 + 28.
+3. Start at -8. Adding 28 moves you 28 steps to the right.
+4. From -8 it takes 8 steps to reach 0. The other 20 steps take you to 20.
+
+Answer: 20
+"""
+working_regular = """
+1. Subtracting a negative is the same as adding.
+2. So -8 - (-28) = -8 + 28.
+3. Start at -8. Adding 28 moves you 28 steps to the right.
+4. From -8 it takes 8 steps to reach 0. The other 20 steps take you to 20.
+
+Answer: 20
+"""
 difficulty = 0.65
 generated = true
 
@@ -695,6 +1013,22 @@ generated = true
 prompt = "Work out 27 - (-19)."
 type = "short_answer"
 answer = "46"
+working = """
+1. Subtracting a negative number is the same as adding the positive number. The two minus signs make a plus.
+2. So 27 - (-19) = 27 + 19.
+3. Start at 27. Adding 19 moves you 19 steps to the right.
+4. You land on 46.
+
+Answer: 46
+"""
+working_regular = """
+1. Subtracting a negative is the same as adding.
+2. So 27 - (-19) = 27 + 19.
+3. Start at 27. Adding 19 moves you 19 steps to the right.
+4. You land on 46.
+
+Answer: 46
+"""
 difficulty = 0.71
 generated = true
 
@@ -702,6 +1036,22 @@ generated = true
 prompt = "Work out 40 - (-25)."
 type = "short_answer"
 answer = "65"
+working = """
+1. Subtracting a negative number is the same as adding the positive number. The two minus signs make a plus.
+2. So 40 - (-25) = 40 + 25.
+3. Start at 40. Adding 25 moves you 25 steps to the right.
+4. You land on 65.
+
+Answer: 65
+"""
+working_regular = """
+1. Subtracting a negative is the same as adding.
+2. So 40 - (-25) = 40 + 25.
+3. Start at 40. Adding 25 moves you 25 steps to the right.
+4. You land on 65.
+
+Answer: 65
+"""
 difficulty = 0.77
 generated = true
 
@@ -709,6 +1059,22 @@ generated = true
 prompt = "Work out 17 - (-32)."
 type = "short_answer"
 answer = "49"
+working = """
+1. Subtracting a negative number is the same as adding the positive number. The two minus signs make a plus.
+2. So 17 - (-32) = 17 + 32.
+3. Start at 17. Adding 32 moves you 32 steps to the right.
+4. You land on 49.
+
+Answer: 49
+"""
+working_regular = """
+1. Subtracting a negative is the same as adding.
+2. So 17 - (-32) = 17 + 32.
+3. Start at 17. Adding 32 moves you 32 steps to the right.
+4. You land on 49.
+
+Answer: 49
+"""
 difficulty = 0.84
 generated = true
 
@@ -716,5 +1082,21 @@ generated = true
 prompt = "Work out 1 - (-9)."
 type = "short_answer"
 answer = "10"
+working = """
+1. Subtracting a negative number is the same as adding the positive number. The two minus signs make a plus.
+2. So 1 - (-9) = 1 + 9.
+3. Start at 1. Adding 9 moves you 9 steps to the right.
+4. You land on 10.
+
+Answer: 10
+"""
+working_regular = """
+1. Subtracting a negative is the same as adding.
+2. So 1 - (-9) = 1 + 9.
+3. Start at 1. Adding 9 moves you 9 steps to the right.
+4. You land on 10.
+
+Answer: 10
+"""
 difficulty = 0.9
 generated = true

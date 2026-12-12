@@ -266,6 +266,12 @@ prompt = "What is the perimeter of a square of side 7 cm? Give the number of cm 
 type = "short_answer"
 answer = "28"
 check = "4 * 7"
+working = """
+1. Perimeter is the distance all the way round the edge. A square has 4 equal sides.
+2. 7 + 7 + 7 + 7 = 4 × 7 = 28 cm.
+
+Answer: 28
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -293,6 +299,12 @@ prompt = "A rectangle is 12 m long and 5 m wide. What is its perimeter in metres
 type = "short_answer"
 answer = "34"
 check = "2 * (12 + 5)"
+working = """
+1. Perimeter is the distance all the way round. A rectangle has two lengths and two widths.
+2. 12 + 5 + 12 + 5 = 34 m. (Or 2 × (12 + 5) = 2 × 17 = 34.)
+
+Answer: 34
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -338,6 +350,13 @@ prompt = "A square plot has a perimeter of 96 m. How long is each side, in metre
 type = "short_answer"
 answer = "24"
 check = "96 / 4"
+working = """
+1. A square has 4 equal sides, and together they make the perimeter, 96 m.
+2. So one side is 96 ÷ 4 = 24 m.
+3. Check: 4 × 24 = 96.
+
+Answer: 24
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -401,6 +420,14 @@ prompt = "A rectangle has perimeter 50 cm and length 16 cm. What is its width in
 type = "short_answer"
 answer = "9"
 check = "50 / 2 - 16"
+working = """
+1. Perimeter = length + width + length + width. Half the perimeter is one length + one width.
+2. Half of 50 is 25. So 16 + width = 25.
+3. Width = 25 - 16 = 9 cm.
+4. Check: 16 + 9 + 16 + 9 = 50.
+
+Answer: 9
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -744,6 +771,12 @@ prompt = "What is the area of a rectangle 9 cm long and 4 cm wide? Give the numb
 type = "short_answer"
 answer = "36"
 check = "9 * 4"
+working = """
+1. Area is the amount of flat space inside the shape, counted in squares. For a rectangle, area = length × width.
+2. 9 × 4 = 36 cm².
+
+Answer: 36
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -810,6 +843,12 @@ generated = true
 prompt = "A square has an area of 81 m². How long is one side, in metres?"
 type = "short_answer"
 answer = "9"
+working = """
+1. For a square, area = side × side. So we need a number that times itself gives 81.
+2. 9 × 9 = 81, so each side is 9 m.
+
+Answer: 9
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -838,6 +877,13 @@ prompt = "An L-shaped room is made of two rectangles: 6 m by 4 m and 3 m by 2 m.
 type = "short_answer"
 answer = "30"
 check = "6 * 4 + 3 * 2"
+working = """
+1. Find the area of each rectangle (length × width), then add them.
+2. First: 6 × 4 = 24 m². Second: 3 × 2 = 6 m².
+3. Total: 24 + 6 = 30 m².
+
+Answer: 30
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -881,6 +927,13 @@ prompt = "A rectangular wall is 5 m long and 3 m high. One tin of paint covers 6
 type = "multiple_choice"
 options = ["2", "3", "15", "16"]
 answer = "3"
+working = """
+1. Area of the wall = 5 × 3 = 15 m².
+2. Each tin covers 6 m². 15 ÷ 6 = 2.5 tins.
+3. You cannot buy half a tin, and 2 tins would only cover 12 m². So you need 3 whole tins.
+
+Answer: 3
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -1253,6 +1306,12 @@ prompt = "A triangle has base 10 cm and height 6 cm. What is its area in cm²?"
 type = "short_answer"
 answer = "30"
 check = "1/2 * 10 * 6"
+working = """
+1. A triangle is half of a rectangle with the same base and height. So area = 1/2 × base × height.
+2. 1/2 × 10 × 6 = 1/2 × 60 = 30 cm².
+
+Answer: 30
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -1325,6 +1384,12 @@ prompt = "A parallelogram has base 8 m and perpendicular height 5 m. Its slanted
 type = "short_answer"
 answer = "40"
 check = "8 * 5"
+working = """
+1. Area of a parallelogram = base × perpendicular height (the straight-up height, not the slanted side).
+2. 8 × 5 = 40 m². The 6 m slanted side is not used.
+
+Answer: 40
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -1370,6 +1435,13 @@ prompt = "A trapezium has parallel sides 7 cm and 11 cm, with height 6 cm. What 
 type = "short_answer"
 answer = "54"
 check = "1/2 * (7 + 11) * 6"
+working = """
+1. Area of a trapezium = 1/2 × (sum of the parallel sides) × height.
+2. Add the parallel sides: 7 + 11 = 18.
+3. 1/2 × 18 × 6 = 9 × 6 = 54 cm².
+
+Answer: 54
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -1392,6 +1464,13 @@ prompt = "A triangle has area 24 cm² and base 8 cm. What is its height in cm?"
 type = "short_answer"
 answer = "6"
 check = "2 * 24 / 8"
+working = """
+1. Area = 1/2 × base × height, so 24 = 1/2 × 8 × height = 4 × height.
+2. Height = 24 ÷ 4 = 6 cm.
+3. Check: 1/2 × 8 × 6 = 24.
+
+Answer: 6
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
@@ -1725,6 +1804,12 @@ prompt = "A circle has radius 7 cm. What is its diameter in cm?"
 type = "short_answer"
 answer = "14"
 check = "2 * 7"
+working = """
+1. The radius goes from the centre to the edge. The diameter goes right across through the centre, so it is two radii long.
+2. 2 × 7 = 14 cm.
+
+Answer: 14
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -1751,6 +1836,13 @@ prompt = "Which shape has exactly one pair of parallel sides?"
 type = "multiple_choice"
 options = ["Rectangle", "Trapezium", "Parallelogram", "Rhombus"]
 answer = "Trapezium"
+working = """
+1. Parallel sides run in the same direction and never meet.
+2. A rectangle, a parallelogram and a rhombus each have two pairs of parallel sides.
+3. A trapezium has exactly one pair.
+
+Answer: Trapezium
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -1758,6 +1850,13 @@ prompt = "A triangle has sides 6 cm, 6 cm and 9 cm. What kind of triangle is it?
 type = "multiple_choice"
 options = ["Equilateral", "Isosceles", "Scalene", "Right-angled"]
 answer = "Isosceles"
+working = """
+1. Equilateral: all 3 sides equal. Isosceles: exactly 2 sides equal. Scalene: no sides equal.
+2. Here two sides are 6 cm and one is 9 cm. Two sides are equal.
+3. So it is isosceles.
+
+Answer: Isosceles
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -1797,6 +1896,13 @@ generated = true
 prompt = "True or false: every rectangle is a square."
 type = "true_false"
 answer = "False"
+working = """
+1. A square is a rectangle with all four sides equal.
+2. A rectangle can be long and thin, for example 8 cm by 2 cm. That is not a square.
+3. So not every rectangle is a square. The statement is false. (But every square is a rectangle.)
+
+Answer: False
+"""
 difficulty = 0.4
 
 [[concepts.questions]]

@@ -295,12 +295,26 @@ generated = true
 prompt = "How many edges does a cube have?"
 type = "short_answer"
 answer = "12"
+working = """
+1. An edge is a line where two faces meet.
+2. Count on a die: 4 edges round the top, 4 round the bottom and 4 going up the sides.
+3. 4 + 4 + 4 = 12 edges.
+
+Answer: 12
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
 prompt = "How many vertices does a cuboid have?"
 type = "short_answer"
 answer = "8"
+working = """
+1. A vertex is a corner. A cuboid is box-shaped, like a carton.
+2. It has 4 corners on the top and 4 on the bottom.
+3. 4 + 4 = 8 vertices.
+
+Answer: 8
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -367,6 +381,13 @@ generated = true
 prompt = "True or false: every cube is a cuboid."
 type = "true_false"
 answer = "True"
+working = """
+1. A cuboid is a solid with 6 rectangular faces.
+2. A cube has 6 square faces, and every square is a rectangle.
+3. So every cube is a cuboid. The statement is true.
+
+Answer: True
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -434,6 +455,13 @@ prompt = "Which solid has 5 faces, 9 edges and 6 vertices?"
 type = "multiple_choice"
 options = ["Cube", "Square-based pyramid", "Triangular prism", "Cylinder"]
 answer = "Triangular prism"
+working = """
+1. Count for each solid. A cube has 6 faces, 12 edges, 8 vertices. A square-based pyramid has 5 faces, 8 edges, 5 vertices. A cylinder has curved surfaces and no corners.
+2. A triangular prism has 2 triangle ends and 3 rectangles (5 faces), 3 + 3 + 3 = 9 edges, and 3 + 3 = 6 vertices.
+3. So it is a triangular prism.
+
+Answer: Triangular prism
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -826,6 +854,12 @@ prompt = "What is the volume of a cube of side 4 cm? Give the number of cm³ onl
 type = "short_answer"
 answer = "64"
 check = "4**3"
+working = """
+1. Volume is the space inside a solid, counted in cubes. For a cube, volume = side × side × side.
+2. 4 × 4 × 4 = 16 × 4 = 64 cm³.
+
+Answer: 64
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -833,6 +867,12 @@ prompt = "A cuboid is 10 cm by 6 cm by 3 cm. What is its volume in cm³?"
 type = "short_answer"
 answer = "180"
 check = "10 * 6 * 3"
+working = """
+1. Volume of a cuboid = length × width × height.
+2. 10 × 6 × 3 = 60 × 3 = 180 cm³.
+
+Answer: 180
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -927,6 +967,13 @@ prompt = "A cuboid has volume 240 cm³. Its length is 10 cm and width is 6 cm. W
 type = "short_answer"
 answer = "4"
 check = "240 / (10 * 6)"
+working = """
+1. Volume = length × width × height, so 240 = 10 × 6 × height = 60 × height.
+2. Height = 240 ÷ 60 = 4 cm.
+3. Check: 10 × 6 × 4 = 240.
+
+Answer: 4
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -955,6 +1002,12 @@ prompt = "A fish tank measures 50 cm by 30 cm by 40 cm. How many litres does it 
 type = "short_answer"
 answer = "60"
 check = "50 * 30 * 40 / 1000"
+working = """
+1. Volume = 50 × 30 × 40 = 1,500 × 40 = 60,000 cm³.
+2. 1 litre = 1,000 cm³. So divide by 1,000: 60,000 ÷ 1,000 = 60 litres.
+
+Answer: 60
+"""
 difficulty = 0.7
 
 [[concepts.questions]]

@@ -251,6 +251,14 @@ generated = true
 prompt = "Round 4,738 to the nearest hundred. Write the number without commas."
 type = "short_answer"
 answer = "4700"
+working = """
+1. Find the hundreds digit in 4,738. It is 7.
+2. Look at the digit just to its right (tens). It is 3.
+3. Less than 5 means keep the 7 as it is, and change the digits after it to 0.
+4. So 4,738 rounds to 4,700. Check: 4,738 is nearer to 4,700 than to 4,800.
+
+Answer: 4700
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -289,6 +297,14 @@ generated = true
 prompt = "Round 96,503 to the nearest thousand. Write the number without commas."
 type = "short_answer"
 answer = "97000"
+working = """
+1. Find the thousands digit in 96,503. It is 6.
+2. Look at the digit just to its right (hundreds). It is 5.
+3. 5 or more means round up: 6 becomes 7. Change the digits after it to 0.
+4. So 96,503 rounds to 97,000.
+
+Answer: 97000
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -296,6 +312,14 @@ prompt = "A stadium holds 24,950 people. What is this to the nearest thousand?"
 type = "multiple_choice"
 options = ["24,000", "24,900", "25,000", "30,000"]
 answer = "25,000"
+working = """
+1. Find the thousands digit in 24,950. It is 4.
+2. Look at the digit just to its right (hundreds). It is 9.
+3. 5 or more means round up: 4 becomes 5, and the digits after it become 0.
+4. So 24,950 is 25,000 to the nearest thousand.
+
+Answer: 25,000
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -350,6 +374,13 @@ generated = true
 prompt = "True or false: 3,995 rounded to the nearest ten is 4,000."
 type = "true_false"
 answer = "True"
+working = """
+1. Find the tens digit in 3,995. It is 9.
+2. The digit to its right is 5, so round up. 9 tens + 1 ten = 10 tens, which carries into the hundreds, then the thousands.
+3. 3,995 rounds up to 4,000. The statement is true.
+
+Answer: True
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -767,6 +798,14 @@ generated = true
 prompt = "Round 7.3862 to 1 decimal place."
 type = "short_answer"
 answer = "7.4"
+working = """
+1. 1 decimal place means keep one digit after the point. That digit is 3.
+2. Look at the next digit. It is 8.
+3. 5 or more means round up: 3 becomes 4.
+4. So 7.3862 is 7.4 to 1 decimal place.
+
+Answer: 7.4
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -842,6 +881,14 @@ generated = true
 prompt = "Round 2.0549 to 2 decimal places."
 type = "short_answer"
 answer = "2.05"
+working = """
+1. 2 decimal places means keep two digits after the point: 2.05.
+2. Look at the next digit. It is 4.
+3. Less than 5 means keep 2.05 as it is (ignore the digits after the 4 too).
+4. So 2.0549 is 2.05 to 2 decimal places.
+
+Answer: 2.05
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -849,6 +896,14 @@ prompt = "What is 36,847 to 2 significant figures?"
 type = "multiple_choice"
 options = ["36", "37", "36,000", "37,000"]
 answer = "37,000"
+working = """
+1. Significant figures are counted from the first non-zero digit. The first two are 3 and 6.
+2. Look at the next digit. It is 8, so round up: 36 becomes 37.
+3. Keep the number the same size by filling the other places with zeros: 37,000.
+4. (37 alone would be far too small.)
+
+Answer: 37,000
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -924,6 +979,13 @@ generated = true
 prompt = "Round 0.003496 to 2 significant figures."
 type = "short_answer"
 answer = "0.0035"
+working = """
+1. Significant figures start at the first non-zero digit. The zeros at the front do not count. The first two significant figures are 3 and 4.
+2. Look at the next digit. It is 9, so round up: 34 becomes 35.
+3. Keep the leading zeros so the number stays the same size: 0.0035.
+
+Answer: 0.0035
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
@@ -1370,6 +1432,12 @@ prompt = "Using 1 significant figure for each number, estimate 712 × 29. Write 
 type = "short_answer"
 answer = "21000"
 check = "700 * 30"
+working = """
+1. Round each number to 1 significant figure: 712 ≈ 700 and 29 ≈ 30.
+2. Multiply: 700 × 30 = 7 × 3 × 1,000 = 21,000.
+
+Answer: 21000
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -1377,6 +1445,12 @@ prompt = "Which is the best estimate of 5,980 ÷ 31?"
 type = "multiple_choice"
 options = ["20", "200", "2,000", "180,000"]
 answer = "200"
+working = """
+1. Round each number to 1 significant figure: 5,980 ≈ 6,000 and 31 ≈ 30.
+2. Divide: 6,000 ÷ 30 = 600 ÷ 3 = 200.
+
+Answer: 200
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -1405,6 +1479,13 @@ generated = true
 prompt = "True or false: an estimate shows that 49 × 51 = 24,990 must be wrong."
 type = "true_false"
 answer = "True"
+working = """
+1. Estimate: 49 ≈ 50 and 51 ≈ 50, so 49 × 51 ≈ 50 × 50 = 2,500.
+2. 24,990 is about ten times too big.
+3. So 24,990 must be wrong. The statement is true. (The real answer is 2,499.)
+
+Answer: True
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -1456,6 +1537,13 @@ prompt = "A trader sells 19 bags of rice at ₦48,500 each. Rounding each number
 type = "short_answer"
 answer = "1000000"
 check = "20 * 50000"
+working = """
+1. Round each number to 1 significant figure: 19 ≈ 20 and ₦48,500 ≈ ₦50,000.
+2. Total ≈ 20 × 50,000 = 1,000,000.
+3. So she receives roughly ₦1000000 (one million naira).
+
+Answer: 1000000
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -1808,6 +1896,13 @@ prompt = "Which is the best estimate of the height of a classroom door?"
 type = "multiple_choice"
 options = ["20 cm", "2 m", "20 m", "2 km"]
 answer = "2 m"
+working = """
+1. Compare with something you know. A tall adult is a little under 2 m, and a door is a bit taller than an adult.
+2. 20 cm is about a ruler's length (too small). 20 m is as tall as a six-storey building, and 2 km is far too big.
+3. So about 2 m.
+
+Answer: 2 m
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -1828,6 +1923,13 @@ prompt = "Which unit is most sensible for the mass of a mango?"
 type = "multiple_choice"
 options = ["grams", "kilograms", "tonnes", "litres"]
 answer = "grams"
+working = """
+1. A mango is light enough to hold in one hand. A bag of sugar is 1 kg, and a mango is much lighter than that.
+2. Tonnes are for lorries, and litres measure liquid, not mass.
+3. So grams are the sensible unit (a mango is a few hundred grams).
+
+Answer: grams
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -1835,6 +1937,13 @@ prompt = "Which is the best estimate of how much water a bucket holds?"
 type = "multiple_choice"
 options = ["10 ml", "100 ml", "10 litres", "1,000 litres"]
 answer = "10 litres"
+working = """
+1. A big bottle of water holds about 1 litre. A bucket holds about ten big bottles.
+2. 10 ml and 100 ml are a spoonful and a small cup. 1,000 litres is a large water tank.
+3. So about 10 litres.
+
+Answer: 10 litres
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -1868,6 +1977,12 @@ prompt = "Walking 1 km takes about 15 minutes. Roughly how many minutes would a 
 type = "short_answer"
 answer = "45"
 check = "3 * 15"
+working = """
+1. Each kilometre takes about 15 minutes, and there are 3 kilometres.
+2. 3 × 15 = 45 minutes.
+
+Answer: 45
+"""
 difficulty = 0.4
 
 [[concepts.questions]]

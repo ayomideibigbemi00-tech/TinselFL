@@ -299,6 +299,13 @@ prompt = "Work out 4.6 + 2.35."
 type = "short_answer"
 answer = "6.95"
 check = "4.6 + 2.35"
+working = """
+1. Line up the decimal points. Give 4.6 a zero so both have 2 decimal places: 4.60 + 2.35.
+2. Add column by column from the right: hundredths 0 + 5 = 5; tenths 6 + 3 = 9; ones 4 + 2 = 6.
+3. Put the point straight below the other points: 6.95.
+
+Answer: 6.95
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -342,6 +349,13 @@ prompt = "Work out 10 - 6.28."
 type = "short_answer"
 answer = "3.72"
 check = "10 - 6.28"
+working = """
+1. Line up the points. Write 10 as 10.00 so both have 2 decimal places: 10.00 - 6.28.
+2. Subtract from the right, borrowing when the top digit is too small: 10.00 - 6.28 = 3.72.
+3. Check: 3.72 + 6.28 = 10.00.
+
+Answer: 3.72
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -367,6 +381,13 @@ prompt = "Work out 12.07 - 4.9."
 type = "short_answer"
 answer = "7.17"
 check = "12.07 - 4.9"
+working = """
+1. Line up the points. Write 4.9 as 4.90 so both have 2 decimal places: 12.07 - 4.90.
+2. Subtract from the right, borrowing when the top digit is too small: 12.07 - 4.90 = 7.17.
+3. Check: 7.17 + 4.90 = 12.07.
+
+Answer: 7.17
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -410,6 +431,13 @@ prompt = "A tailor has 5 m of cloth. She uses 1.75 m for a skirt and 2.4 m for a
 type = "short_answer"
 answer = "0.85"
 check = "5 - 1.75 - 2.4"
+working = """
+1. First find how much she uses: 1.75 + 2.40 = 4.15 m.
+2. Then take it from what she had: 5.00 - 4.15 = 0.85 m.
+3. Check: 0.85 + 4.15 = 5.00.
+
+Answer: 0.85
+"""
 difficulty = 0.6
 
 [[concepts.questions]]

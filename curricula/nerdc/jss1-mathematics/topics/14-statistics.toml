@@ -339,6 +339,13 @@ generated = true
 prompt = "A tally shows two complete bundles of five and then 3 single strokes. How many items is that?"
 type = "short_answer"
 answer = "13"
+working = """
+1. In a tally, each bundle (four strokes with a fifth across them) is 5.
+2. Two bundles: 2 × 5 = 10.
+3. Add the 3 single strokes: 10 + 3 = 13.
+
+Answer: 13
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -368,6 +375,12 @@ prompt = "A frequency table of shoe sizes shows: size 36 -> 4 pupils, size 37 ->
 type = "short_answer"
 answer = "25"
 check = "4 + 9 + 7 + 5"
+working = """
+1. Frequency means how many. The total is the sum of all the frequencies.
+2. 4 + 9 + 7 + 5 = 25 pupils.
+
+Answer: 25
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -419,6 +432,13 @@ prompt = "In a pictogram, one symbol stands for 10 bags of cement. How many symb
 type = "multiple_choice"
 options = ["3", "3 and a half", "4", "35"]
 answer = "3 and a half"
+working = """
+1. Each symbol is 10 bags, so divide: 35 ÷ 10 = 3.5.
+2. 3 whole symbols show 30 bags. The other 5 bags are half of 10, so half a symbol.
+3. So 3 and a half symbols.
+
+Answer: 3 and a half
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -426,6 +446,12 @@ prompt = "A bar chart of favourite fruits has bars of height 8 for mango, 5 for 
 type = "short_answer"
 answer = "6"
 check = "11 - 5"
+working = """
+1. 'How many more' means find the difference: banana minus orange.
+2. 11 - 5 = 6.
+
+Answer: 6
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -897,6 +923,13 @@ generated = true
 prompt = "What is the mode of 3, 7, 4, 7, 2, 4, 7?"
 type = "short_answer"
 answer = "7"
+working = """
+1. The mode is the value that appears most often.
+2. Count each: 3 once, 7 three times, 4 twice, 2 once.
+3. 7 appears most often, so the mode is 7.
+
+Answer: 7
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -966,12 +999,26 @@ generated = true
 prompt = "What is the median of 11, 4, 9, 2, 7?"
 type = "short_answer"
 answer = "7"
+working = """
+1. The median is the middle value when the data are in order.
+2. In order: 2, 4, 7, 9, 11.
+3. There are 5 values, so the middle one is the 3rd: 7.
+
+Answer: 7
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
 prompt = "True or false: the data 2, 4, 6, 8 has no mode."
 type = "true_false"
 answer = "True"
+working = """
+1. The mode is the value that appears most often.
+2. Each of 2, 4, 6 and 8 appears exactly once, so no value appears more than the others.
+3. So there is no mode. The statement is true.
+
+Answer: True
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -1039,6 +1086,13 @@ prompt = "What is the median of 5, 1, 8, 3, 10, 6?"
 type = "short_answer"
 answer = "5.5"
 check = "(5 + 6) / 2"
+working = """
+1. The median is the middle value when the data are in order. In order: 1, 3, 5, 6, 8, 10.
+2. There are 6 values, an even number, so there are two middle values: 5 and 6.
+3. The median is halfway between them: (5 + 6) ÷ 2 = 11 ÷ 2 = 5.5.
+
+Answer: 5.5
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -1480,6 +1534,13 @@ prompt = "What is the mean of 6, 9, 3, 10 and 7?"
 type = "short_answer"
 answer = "7"
 check = "(6 + 9 + 3 + 10 + 7) / 5"
+working = """
+1. Mean = total of the values ÷ how many values there are.
+2. Total: 6 + 9 + 3 + 10 + 7 = 35. There are 5 values.
+3. 35 ÷ 5 = 7.
+
+Answer: 7
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -1537,6 +1598,12 @@ prompt = "The mean age of 5 children is 9 years. What is the total of their ages
 type = "short_answer"
 answer = "45"
 check = "9 * 5"
+working = """
+1. Mean = total ÷ number of children. So total = mean × number of children.
+2. 9 × 5 = 45 years.
+
+Answer: 45
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -1569,6 +1636,12 @@ prompt = "What is the mean of 2.5, 4 and 5.5?"
 type = "short_answer"
 answer = "4"
 check = "(2.5 + 4 + 5.5) / 3"
+working = """
+1. Total: 2.5 + 4 + 5.5 = 12. There are 3 values.
+2. Mean = 12 ÷ 3 = 4.
+
+Answer: 4
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -1620,6 +1693,14 @@ prompt = "The mean of four numbers is 20. Three of them are 18, 25 and 14. What 
 type = "short_answer"
 answer = "23"
 check = "20 * 4 - 18 - 25 - 14"
+working = """
+1. Total of all four = mean × 4 = 20 × 4 = 80.
+2. Total of the three we know: 18 + 25 + 14 = 57.
+3. Fourth number = 80 - 57 = 23.
+4. Check: (18 + 25 + 14 + 23) ÷ 4 = 80 ÷ 4 = 20.
+
+Answer: 23
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -2046,6 +2127,13 @@ generated = true
 prompt = "A fair coin is tossed. What is the probability of a tail? Give a fraction, for example 2/5."
 type = "short_answer"
 answer = "1/2"
+working = """
+1. Probability = number of ways we want ÷ number of ways in all.
+2. A coin has 2 sides, heads and tails, and 'fair' means each is equally likely. We want 1 of them (tails).
+3. P(tail) = 1/2.
+
+Answer: 1/2
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -2076,6 +2164,13 @@ prompt = "Which event is impossible?"
 type = "multiple_choice"
 options = ["Rolling a 6 on a fair die", "Rolling a 0 on a fair die", "A coin landing heads", "Picking a red bead from a bag of red beads"]
 answer = "Rolling a 0 on a fair die"
+working = """
+1. An impossible event can never happen: its probability is 0.
+2. A fair die has the numbers 1 to 6. There is no 0 on it.
+3. So rolling a 0 is impossible. (Rolling a 6 and getting heads can happen, and picking red from all-red beads is certain.)
+
+Answer: Rolling a 0 on a fair die
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -2129,6 +2224,13 @@ prompt = "A bag has 4 green and 6 yellow sweets. One is taken without looking. W
 type = "short_answer"
 answer = "2/5"
 check = "4 / (4 + 6)"
+working = """
+1. Probability = number of ways we want ÷ number of ways in all.
+2. Total sweets: 4 + 6 = 10. Green sweets: 4.
+3. P(green) = 4/10. Simplify by dividing top and bottom by 2: 2/5.
+
+Answer: 2/5
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -2159,6 +2261,12 @@ prompt = "The probability that it rains tomorrow is 3/10. What is the probabilit
 type = "short_answer"
 answer = "7/10"
 check = "1 - 3/10"
+working = """
+1. It either rains or it does not, so the two probabilities add up to 1.
+2. P(not rain) = 1 - 3/10 = 10/10 - 3/10 = 7/10.
+
+Answer: 7/10
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -2683,6 +2791,12 @@ prompt = "In a pie chart of 60 people, 15 people chose rice. What is the angle o
 type = "short_answer"
 answer = "90"
 check = "15 / 60 * 360"
+working = """
+1. The whole pie is 360° for all 60 people. Rice is 15 out of 60, which is 15/60 = 1/4 of the pie.
+2. 1/4 of 360° = 360 ÷ 4 = 90°.
+
+Answer: 90
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -2690,6 +2804,12 @@ prompt = "A sector of a pie chart has an angle of 120°. What fraction of the wh
 type = "short_answer"
 answer = "1/3"
 check = "120 / 360"
+working = """
+1. The whole pie chart is 360°. So the sector is 120/360 of the whole.
+2. Simplify: divide top and bottom by 120. 120/360 = 1/3.
+
+Answer: 1/3
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -2697,6 +2817,13 @@ prompt = "Which chart has bars that touch, because it shows continuous groups?"
 type = "multiple_choice"
 options = ["Bar chart", "Pie chart", "Histogram", "Pictogram"]
 answer = "Histogram"
+working = """
+1. Continuous data can take any value in a range (like heights or times), so the groups follow on with no gaps.
+2. A bar chart has gaps between bars. A histogram has touching bars to show there are no gaps between the groups.
+3. So it is a histogram.
+
+Answer: Histogram
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -2767,6 +2894,12 @@ prompt = "A pie chart shows how 720 students travel to school. The bus sector is
 type = "short_answer"
 answer = "100"
 check = "50 / 360 * 720"
+working = """
+1. The whole pie is 360° for all 720 students. So each degree stands for 720 ÷ 360 = 2 students.
+2. The bus sector is 50°, so 50 × 2 = 100 students.
+
+Answer: 100
+"""
 difficulty = 0.6
 
 [[concepts.questions]]

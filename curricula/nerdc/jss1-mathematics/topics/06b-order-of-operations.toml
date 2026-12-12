@@ -305,6 +305,13 @@ prompt = "Work out 5 + 6 × 2."
 type = "short_answer"
 answer = "17"
 check = "5 + 6 * 2"
+working = """
+1. BODMAS says multiply before adding, even though the + comes first.
+2. Multiply: 6 × 2 = 12. Now we have 5 + 12.
+3. Add: 5 + 12 = 17.
+
+Answer: 17
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -377,6 +384,13 @@ prompt = "Work out 48 ÷ 6 ÷ 2."
 type = "short_answer"
 answer = "4"
 check = "48 / 6 / 2"
+working = """
+1. When there are only ÷ signs (or only × and ÷), work from left to right.
+2. 48 ÷ 6 = 8.
+3. 8 ÷ 2 = 4.
+
+Answer: 4
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -407,6 +421,13 @@ prompt = "Work out 3 × (7 - 9) + 10."
 type = "short_answer"
 answer = "4"
 check = "3 * (7 - 9) + 10"
+working = """
+1. BODMAS: Brackets first. 7 - 9 = -2.
+2. Then multiply: 3 × (-2) = -6.
+3. Then add: -6 + 10 = 4.
+
+Answer: 4
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -476,6 +497,14 @@ prompt = "Work out 2/3 - 1/3 ÷ 2. Give a fraction in lowest terms."
 type = "short_answer"
 answer = "1/2"
 check = "2/3 - (1/3) / 2"
+working = """
+1. BODMAS: divide before subtracting. 1/3 ÷ 2 = 1/3 × 1/2 = 1/6.
+2. Now 2/3 - 1/6. Make the bottoms the same: 2/3 = 4/6.
+3. 4/6 - 1/6 = 3/6.
+4. Simplify: 3/6 = 1/2.
+
+Answer: 1/2
+"""
 difficulty = 0.7
 
 [[concepts.questions]]

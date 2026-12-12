@@ -343,6 +343,14 @@ prompt = "Work out 1/2 + 1/3. Give a fraction in lowest terms, for example 3/7."
 type = "short_answer"
 answer = "5/6"
 check = "1/2 + 1/3"
+working = """
+1. The bottom numbers are different, so the pieces are different sizes. Make them the same first. The LCM of 2 and 3 is 6.
+2. 1/2 = 3/6 and 1/3 = 2/6.
+3. Now add the tops and keep the bottom: 3/6 + 2/6 = 5/6.
+4. 5 and 6 share no factor except 1, so 5/6 is in lowest terms.
+
+Answer: 5/6
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -413,6 +421,14 @@ prompt = "Work out 7/8 - 1/6. Give a fraction in lowest terms, for example 3/7."
 type = "short_answer"
 answer = "17/24"
 check = "7/8 - 1/6"
+working = """
+1. Make the bottom numbers the same. The LCM of 8 and 6 is 24.
+2. 7/8 = 21/24 (× 3) and 1/6 = 4/24 (× 4).
+3. Take away the tops and keep the bottom: 21/24 - 4/24 = 17/24.
+4. 17 is prime and does not divide 24, so 17/24 is in lowest terms.
+
+Answer: 17/24
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -468,6 +484,14 @@ prompt = "What is 2 1/2 + 1 3/5?"
 type = "multiple_choice"
 options = ["3 4/7", "3 1/10", "4 1/10", "4 1/5"]
 answer = "4 1/10"
+working = """
+1. Add the whole numbers first: 2 + 1 = 3.
+2. Then add the fractions. The LCM of 2 and 5 is 10: 1/2 = 5/10 and 3/5 = 6/10. 5/10 + 6/10 = 11/10.
+3. 11/10 is more than one whole: 11/10 = 1 1/10.
+4. Put them together: 3 + 1 1/10 = 4 1/10.
+
+Answer: 4 1/10
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -475,6 +499,14 @@ prompt = "Bisi spent 1/4 of her pocket money on transport and 2/5 on food. What 
 type = "short_answer"
 answer = "13/20"
 check = "1/4 + 2/5"
+working = """
+1. Altogether means add: 1/4 + 2/5.
+2. Make the bottom numbers the same. The LCM of 4 and 5 is 20: 1/4 = 5/20 and 2/5 = 8/20.
+3. 5/20 + 8/20 = 13/20.
+4. 13 is prime and does not divide 20, so 13/20 is in lowest terms.
+
+Answer: 13/20
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -936,6 +968,14 @@ prompt = "What is 2/3 of ₦1,500? Give the number of naira without commas."
 type = "short_answer"
 answer = "1000"
 check = "2/3 * 1500"
+working = """
+1. 'Of' means multiply. To find 2/3 of something, divide by the bottom (3), then multiply by the top (2).
+2. 1,500 ÷ 3 = 500. That is 1/3.
+3. 500 × 2 = 1,000. That is 2/3.
+4. So 2/3 of ₦1,500 is ₦1000.
+
+Answer: 1000
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -980,6 +1020,14 @@ prompt = "Work out 3/5 × 10/21. Give a fraction in lowest terms, for example 3/
 type = "short_answer"
 answer = "2/7"
 check = "3/5 * 10/21"
+working = """
+1. To multiply fractions, multiply the tops and multiply the bottoms. Cancelling first keeps the numbers small.
+2. Cancel 3 (top) with 21 (bottom): both divide by 3, giving 1 and 7. Cancel 10 (top) with 5 (bottom): both divide by 5, giving 2 and 1.
+3. Now multiply: (1 × 2)/(1 × 7) = 2/7.
+4. Check without cancelling: 30/105, and dividing top and bottom by 15 gives 2/7.
+
+Answer: 2/7
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -1005,6 +1053,14 @@ prompt = "Work out 5/6 ÷ 5/12."
 type = "short_answer"
 answer = "2"
 check = "(5/6) / (5/12)"
+working = """
+1. To divide by a fraction, turn it upside down and multiply. 5/12 upside down is 12/5.
+2. 5/6 × 12/5 = (5 × 12)/(6 × 5) = 60/30.
+3. 60/30 = 2.
+4. Check: how many 5/12s fit in 5/6 = 10/12? Two.
+
+Answer: 2
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -1053,6 +1109,13 @@ prompt = "What is 1 1/2 × 2 2/3?"
 type = "multiple_choice"
 options = ["2 1/3", "3", "4", "3 1/3"]
 answer = "4"
+working = """
+1. Change mixed numbers to improper fractions first: 1 1/2 = 3/2 and 2 2/3 = 8/3.
+2. Multiply tops and bottoms: (3 × 8)/(2 × 3) = 24/6.
+3. 24/6 = 4.
+
+Answer: 4
+"""
 difficulty = 0.6
 
 [[concepts.questions]]

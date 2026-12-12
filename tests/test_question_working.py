@@ -12,11 +12,11 @@ BUNDLES = ROOT / "curricula" / "nerdc"
 
 # Classes whose every question has its working written. Add each class as it
 # is finished.
-COMPLETE: list[str] = []
+COMPLETE = ["jss1"]
 
 # Classes whose generated questions all have working (hand-written ones may
 # still be missing).
-GENERATED_COMPLETE = ["jss2", "jss3", "sss1", "sss2", "sss3"]
+GENERATED_COMPLETE = ["jss1", "jss2", "jss3", "sss1", "sss2", "sss3"]
 
 
 @pytest.fixture(scope="module")

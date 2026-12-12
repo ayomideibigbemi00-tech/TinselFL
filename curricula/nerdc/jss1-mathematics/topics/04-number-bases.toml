@@ -297,12 +297,33 @@ generated = true
 prompt = "Write 6 (base ten) in base two. Type the digits only, for example 101."
 type = "short_answer"
 answer = "110"
+working = """
+1. Divide by 2 again and again until the answer is 0, writing down each remainder: 6 ÷ 2 = 3 remainder 0; 3 ÷ 2 = 1 remainder 1; 1 ÷ 2 = 0 remainder 1.
+2. Read the remainders from the bottom up: 110.
+3. Check: 4 + 2 = 6.
+
+Answer: 110
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
 prompt = "Write 74 (base ten) in base two. Type the digits only."
 type = "short_answer"
 answer = "1001010"
+working = """
+1. Divide by 2 again and again until the answer is 0, writing down each remainder (0 or 1): 74 ÷ 2 = 37 remainder 0; 37 ÷ 2 = 18 remainder 1; 18 ÷ 2 = 9 remainder 0; 9 ÷ 2 = 4 remainder 1; 4 ÷ 2 = 2 remainder 0; 2 ÷ 2 = 1 remainder 0; 1 ÷ 2 = 0 remainder 1.
+2. Read the remainders from the bottom up: 1001010.
+3. Check by adding the place values under each 1: 64 + 8 + 2 = 74.
+
+Answer: 1001010
+"""
+working_regular = """
+1. Divide by 2 repeatedly: 74 ÷ 2 = 37 remainder 0; 37 ÷ 2 = 18 remainder 1; 18 ÷ 2 = 9 remainder 0; 9 ÷ 2 = 4 remainder 1; 4 ÷ 2 = 2 remainder 0; 2 ÷ 2 = 1 remainder 0; 1 ÷ 2 = 0 remainder 1.
+2. Read the remainders from the bottom up: 1001010.
+3. Check by adding the place values under each 1: 64 + 8 + 2 = 74.
+
+Answer: 1001010
+"""
 difficulty = 0.2
 generated = true
 
@@ -310,6 +331,20 @@ generated = true
 prompt = "Write 76 (base ten) in base two. Type the digits only."
 type = "short_answer"
 answer = "1001100"
+working = """
+1. Divide by 2 again and again until the answer is 0, writing down each remainder (0 or 1): 76 ÷ 2 = 38 remainder 0; 38 ÷ 2 = 19 remainder 0; 19 ÷ 2 = 9 remainder 1; 9 ÷ 2 = 4 remainder 1; 4 ÷ 2 = 2 remainder 0; 2 ÷ 2 = 1 remainder 0; 1 ÷ 2 = 0 remainder 1.
+2. Read the remainders from the bottom up: 1001100.
+3. Check by adding the place values under each 1: 64 + 8 + 4 = 76.
+
+Answer: 1001100
+"""
+working_regular = """
+1. Divide by 2 repeatedly: 76 ÷ 2 = 38 remainder 0; 38 ÷ 2 = 19 remainder 0; 19 ÷ 2 = 9 remainder 1; 9 ÷ 2 = 4 remainder 1; 4 ÷ 2 = 2 remainder 0; 2 ÷ 2 = 1 remainder 0; 1 ÷ 2 = 0 remainder 1.
+2. Read the remainders from the bottom up: 1001100.
+3. Check by adding the place values under each 1: 64 + 8 + 4 = 76.
+
+Answer: 1001100
+"""
 difficulty = 0.26
 generated = true
 
@@ -317,6 +352,20 @@ generated = true
 prompt = "Write 90 (base ten) in base two. Type the digits only."
 type = "short_answer"
 answer = "1011010"
+working = """
+1. Divide by 2 again and again until the answer is 0, writing down each remainder (0 or 1): 90 ÷ 2 = 45 remainder 0; 45 ÷ 2 = 22 remainder 1; 22 ÷ 2 = 11 remainder 0; 11 ÷ 2 = 5 remainder 1; 5 ÷ 2 = 2 remainder 1; 2 ÷ 2 = 1 remainder 0; 1 ÷ 2 = 0 remainder 1.
+2. Read the remainders from the bottom up: 1011010.
+3. Check by adding the place values under each 1: 64 + 16 + 8 + 2 = 90.
+
+Answer: 1011010
+"""
+working_regular = """
+1. Divide by 2 repeatedly: 90 ÷ 2 = 45 remainder 0; 45 ÷ 2 = 22 remainder 1; 22 ÷ 2 = 11 remainder 0; 11 ÷ 2 = 5 remainder 1; 5 ÷ 2 = 2 remainder 1; 2 ÷ 2 = 1 remainder 0; 1 ÷ 2 = 0 remainder 1.
+2. Read the remainders from the bottom up: 1011010.
+3. Check by adding the place values under each 1: 64 + 16 + 8 + 2 = 90.
+
+Answer: 1011010
+"""
 difficulty = 0.33
 generated = true
 
@@ -324,6 +373,20 @@ generated = true
 prompt = "Write 104 (base ten) in base two. Type the digits only."
 type = "short_answer"
 answer = "1101000"
+working = """
+1. Divide by 2 again and again until the answer is 0, writing down each remainder (0 or 1): 104 ÷ 2 = 52 remainder 0; 52 ÷ 2 = 26 remainder 0; 26 ÷ 2 = 13 remainder 0; 13 ÷ 2 = 6 remainder 1; 6 ÷ 2 = 3 remainder 0; 3 ÷ 2 = 1 remainder 1; 1 ÷ 2 = 0 remainder 1.
+2. Read the remainders from the bottom up: 1101000.
+3. Check by adding the place values under each 1: 64 + 32 + 8 = 104.
+
+Answer: 1101000
+"""
+working_regular = """
+1. Divide by 2 repeatedly: 104 ÷ 2 = 52 remainder 0; 52 ÷ 2 = 26 remainder 0; 26 ÷ 2 = 13 remainder 0; 13 ÷ 2 = 6 remainder 1; 6 ÷ 2 = 3 remainder 0; 3 ÷ 2 = 1 remainder 1; 1 ÷ 2 = 0 remainder 1.
+2. Read the remainders from the bottom up: 1101000.
+3. Check by adding the place values under each 1: 64 + 32 + 8 = 104.
+
+Answer: 1101000
+"""
 difficulty = 0.39
 generated = true
 
@@ -331,12 +394,33 @@ generated = true
 prompt = "Write 19 (base ten) in base two. Type the digits only, for example 101."
 type = "short_answer"
 answer = "10011"
+working = """
+1. Divide by 2 again and again until the answer is 0: 19 ÷ 2 = 9 r 1; 9 ÷ 2 = 4 r 1; 4 ÷ 2 = 2 r 0; 2 ÷ 2 = 1 r 0; 1 ÷ 2 = 0 r 1.
+2. Read the remainders from the bottom up: 10011.
+3. Check: 16 + 2 + 1 = 19.
+
+Answer: 10011
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
 prompt = "Write 121 (base ten) in base two. Type the digits only."
 type = "short_answer"
 answer = "1111001"
+working = """
+1. Divide by 2 again and again until the answer is 0, writing down each remainder (0 or 1): 121 ÷ 2 = 60 remainder 1; 60 ÷ 2 = 30 remainder 0; 30 ÷ 2 = 15 remainder 0; 15 ÷ 2 = 7 remainder 1; 7 ÷ 2 = 3 remainder 1; 3 ÷ 2 = 1 remainder 1; 1 ÷ 2 = 0 remainder 1.
+2. Read the remainders from the bottom up: 1111001.
+3. Check by adding the place values under each 1: 64 + 32 + 16 + 8 + 1 = 121.
+
+Answer: 1111001
+"""
+working_regular = """
+1. Divide by 2 repeatedly: 121 ÷ 2 = 60 remainder 1; 60 ÷ 2 = 30 remainder 0; 30 ÷ 2 = 15 remainder 0; 15 ÷ 2 = 7 remainder 1; 7 ÷ 2 = 3 remainder 1; 3 ÷ 2 = 1 remainder 1; 1 ÷ 2 = 0 remainder 1.
+2. Read the remainders from the bottom up: 1111001.
+3. Check by adding the place values under each 1: 64 + 32 + 16 + 8 + 1 = 121.
+
+Answer: 1111001
+"""
 difficulty = 0.45
 generated = true
 
@@ -345,12 +429,33 @@ prompt = "Which is 42 (base ten) written in base two?"
 type = "multiple_choice"
 options = ["101010", "100110", "110010", "101100"]
 answer = "101010"
+working = """
+1. Divide by 2 again and again: 42 ÷ 2 = 21 r 0; 21 ÷ 2 = 10 r 1; 10 ÷ 2 = 5 r 0; 5 ÷ 2 = 2 r 1; 2 ÷ 2 = 1 r 0; 1 ÷ 2 = 0 r 1.
+2. Read the remainders from the bottom up: 101010.
+3. Check: 32 + 8 + 2 = 42.
+
+Answer: 101010
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
 prompt = "Write 132 (base ten) in base two. Type the digits only."
 type = "short_answer"
 answer = "10000100"
+working = """
+1. Divide by 2 again and again until the answer is 0, writing down each remainder (0 or 1): 132 ÷ 2 = 66 remainder 0; 66 ÷ 2 = 33 remainder 0; 33 ÷ 2 = 16 remainder 1; 16 ÷ 2 = 8 remainder 0; 8 ÷ 2 = 4 remainder 0; 4 ÷ 2 = 2 remainder 0; 2 ÷ 2 = 1 remainder 0; 1 ÷ 2 = 0 remainder 1.
+2. Read the remainders from the bottom up: 10000100.
+3. Check by adding the place values under each 1: 128 + 4 = 132.
+
+Answer: 10000100
+"""
+working_regular = """
+1. Divide by 2 repeatedly: 132 ÷ 2 = 66 remainder 0; 66 ÷ 2 = 33 remainder 0; 33 ÷ 2 = 16 remainder 1; 16 ÷ 2 = 8 remainder 0; 8 ÷ 2 = 4 remainder 0; 4 ÷ 2 = 2 remainder 0; 2 ÷ 2 = 1 remainder 0; 1 ÷ 2 = 0 remainder 1.
+2. Read the remainders from the bottom up: 10000100.
+3. Check by adding the place values under each 1: 128 + 4 = 132.
+
+Answer: 10000100
+"""
 difficulty = 0.52
 generated = true
 
@@ -358,6 +463,20 @@ generated = true
 prompt = "Write 141 (base ten) in base two. Type the digits only."
 type = "short_answer"
 answer = "10001101"
+working = """
+1. Divide by 2 again and again until the answer is 0, writing down each remainder (0 or 1): 141 ÷ 2 = 70 remainder 1; 70 ÷ 2 = 35 remainder 0; 35 ÷ 2 = 17 remainder 1; 17 ÷ 2 = 8 remainder 1; 8 ÷ 2 = 4 remainder 0; 4 ÷ 2 = 2 remainder 0; 2 ÷ 2 = 1 remainder 0; 1 ÷ 2 = 0 remainder 1.
+2. Read the remainders from the bottom up: 10001101.
+3. Check by adding the place values under each 1: 128 + 8 + 4 + 1 = 141.
+
+Answer: 10001101
+"""
+working_regular = """
+1. Divide by 2 repeatedly: 141 ÷ 2 = 70 remainder 1; 70 ÷ 2 = 35 remainder 0; 35 ÷ 2 = 17 remainder 1; 17 ÷ 2 = 8 remainder 1; 8 ÷ 2 = 4 remainder 0; 4 ÷ 2 = 2 remainder 0; 2 ÷ 2 = 1 remainder 0; 1 ÷ 2 = 0 remainder 1.
+2. Read the remainders from the bottom up: 10001101.
+3. Check by adding the place values under each 1: 128 + 8 + 4 + 1 = 141.
+
+Answer: 10001101
+"""
 difficulty = 0.58
 generated = true
 
@@ -365,6 +484,20 @@ generated = true
 prompt = "Write 148 (base ten) in base two. Type the digits only."
 type = "short_answer"
 answer = "10010100"
+working = """
+1. Divide by 2 again and again until the answer is 0, writing down each remainder (0 or 1): 148 ÷ 2 = 74 remainder 0; 74 ÷ 2 = 37 remainder 0; 37 ÷ 2 = 18 remainder 1; 18 ÷ 2 = 9 remainder 0; 9 ÷ 2 = 4 remainder 1; 4 ÷ 2 = 2 remainder 0; 2 ÷ 2 = 1 remainder 0; 1 ÷ 2 = 0 remainder 1.
+2. Read the remainders from the bottom up: 10010100.
+3. Check by adding the place values under each 1: 128 + 16 + 4 = 148.
+
+Answer: 10010100
+"""
+working_regular = """
+1. Divide by 2 repeatedly: 148 ÷ 2 = 74 remainder 0; 74 ÷ 2 = 37 remainder 0; 37 ÷ 2 = 18 remainder 1; 18 ÷ 2 = 9 remainder 0; 9 ÷ 2 = 4 remainder 1; 4 ÷ 2 = 2 remainder 0; 2 ÷ 2 = 1 remainder 0; 1 ÷ 2 = 0 remainder 1.
+2. Read the remainders from the bottom up: 10010100.
+3. Check by adding the place values under each 1: 128 + 16 + 4 = 148.
+
+Answer: 10010100
+"""
 difficulty = 0.65
 generated = true
 
@@ -372,12 +505,33 @@ generated = true
 prompt = "Write 100 (base ten) in base two. Type the digits only, for example 101."
 type = "short_answer"
 answer = "1100100"
+working = """
+1. Divide by 2 again and again: 100 ÷ 2 = 50 r 0; 50 ÷ 2 = 25 r 0; 25 ÷ 2 = 12 r 1; 12 ÷ 2 = 6 r 0; 6 ÷ 2 = 3 r 0; 3 ÷ 2 = 1 r 1; 1 ÷ 2 = 0 r 1.
+2. Read the remainders from the bottom up: 1100100.
+3. Check: 64 + 32 + 4 = 100.
+
+Answer: 1100100
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
 prompt = "Write 161 (base ten) in base two. Type the digits only."
 type = "short_answer"
 answer = "10100001"
+working = """
+1. Divide by 2 again and again until the answer is 0, writing down each remainder (0 or 1): 161 ÷ 2 = 80 remainder 1; 80 ÷ 2 = 40 remainder 0; 40 ÷ 2 = 20 remainder 0; 20 ÷ 2 = 10 remainder 0; 10 ÷ 2 = 5 remainder 0; 5 ÷ 2 = 2 remainder 1; 2 ÷ 2 = 1 remainder 0; 1 ÷ 2 = 0 remainder 1.
+2. Read the remainders from the bottom up: 10100001.
+3. Check by adding the place values under each 1: 128 + 32 + 1 = 161.
+
+Answer: 10100001
+"""
+working_regular = """
+1. Divide by 2 repeatedly: 161 ÷ 2 = 80 remainder 1; 80 ÷ 2 = 40 remainder 0; 40 ÷ 2 = 20 remainder 0; 20 ÷ 2 = 10 remainder 0; 10 ÷ 2 = 5 remainder 0; 5 ÷ 2 = 2 remainder 1; 2 ÷ 2 = 1 remainder 0; 1 ÷ 2 = 0 remainder 1.
+2. Read the remainders from the bottom up: 10100001.
+3. Check by adding the place values under each 1: 128 + 32 + 1 = 161.
+
+Answer: 10100001
+"""
 difficulty = 0.71
 generated = true
 
@@ -385,6 +539,20 @@ generated = true
 prompt = "Write 171 (base ten) in base two. Type the digits only."
 type = "short_answer"
 answer = "10101011"
+working = """
+1. Divide by 2 again and again until the answer is 0, writing down each remainder (0 or 1): 171 ÷ 2 = 85 remainder 1; 85 ÷ 2 = 42 remainder 1; 42 ÷ 2 = 21 remainder 0; 21 ÷ 2 = 10 remainder 1; 10 ÷ 2 = 5 remainder 0; 5 ÷ 2 = 2 remainder 1; 2 ÷ 2 = 1 remainder 0; 1 ÷ 2 = 0 remainder 1.
+2. Read the remainders from the bottom up: 10101011.
+3. Check by adding the place values under each 1: 128 + 32 + 8 + 2 + 1 = 171.
+
+Answer: 10101011
+"""
+working_regular = """
+1. Divide by 2 repeatedly: 171 ÷ 2 = 85 remainder 1; 85 ÷ 2 = 42 remainder 1; 42 ÷ 2 = 21 remainder 0; 21 ÷ 2 = 10 remainder 1; 10 ÷ 2 = 5 remainder 0; 5 ÷ 2 = 2 remainder 1; 2 ÷ 2 = 1 remainder 0; 1 ÷ 2 = 0 remainder 1.
+2. Read the remainders from the bottom up: 10101011.
+3. Check by adding the place values under each 1: 128 + 32 + 8 + 2 + 1 = 171.
+
+Answer: 10101011
+"""
 difficulty = 0.77
 generated = true
 
@@ -392,6 +560,20 @@ generated = true
 prompt = "Write 196 (base ten) in base two. Type the digits only."
 type = "short_answer"
 answer = "11000100"
+working = """
+1. Divide by 2 again and again until the answer is 0, writing down each remainder (0 or 1): 196 ÷ 2 = 98 remainder 0; 98 ÷ 2 = 49 remainder 0; 49 ÷ 2 = 24 remainder 1; 24 ÷ 2 = 12 remainder 0; 12 ÷ 2 = 6 remainder 0; 6 ÷ 2 = 3 remainder 0; 3 ÷ 2 = 1 remainder 1; 1 ÷ 2 = 0 remainder 1.
+2. Read the remainders from the bottom up: 11000100.
+3. Check by adding the place values under each 1: 128 + 64 + 4 = 196.
+
+Answer: 11000100
+"""
+working_regular = """
+1. Divide by 2 repeatedly: 196 ÷ 2 = 98 remainder 0; 98 ÷ 2 = 49 remainder 0; 49 ÷ 2 = 24 remainder 1; 24 ÷ 2 = 12 remainder 0; 12 ÷ 2 = 6 remainder 0; 6 ÷ 2 = 3 remainder 0; 3 ÷ 2 = 1 remainder 1; 1 ÷ 2 = 0 remainder 1.
+2. Read the remainders from the bottom up: 11000100.
+3. Check by adding the place values under each 1: 128 + 64 + 4 = 196.
+
+Answer: 11000100
+"""
 difficulty = 0.84
 generated = true
 
@@ -399,6 +581,20 @@ generated = true
 prompt = "Write 233 (base ten) in base two. Type the digits only."
 type = "short_answer"
 answer = "11101001"
+working = """
+1. Divide by 2 again and again until the answer is 0, writing down each remainder (0 or 1): 233 ÷ 2 = 116 remainder 1; 116 ÷ 2 = 58 remainder 0; 58 ÷ 2 = 29 remainder 0; 29 ÷ 2 = 14 remainder 1; 14 ÷ 2 = 7 remainder 0; 7 ÷ 2 = 3 remainder 1; 3 ÷ 2 = 1 remainder 1; 1 ÷ 2 = 0 remainder 1.
+2. Read the remainders from the bottom up: 11101001.
+3. Check by adding the place values under each 1: 128 + 64 + 32 + 8 + 1 = 233.
+
+Answer: 11101001
+"""
+working_regular = """
+1. Divide by 2 repeatedly: 233 ÷ 2 = 116 remainder 1; 116 ÷ 2 = 58 remainder 0; 58 ÷ 2 = 29 remainder 0; 29 ÷ 2 = 14 remainder 1; 14 ÷ 2 = 7 remainder 0; 7 ÷ 2 = 3 remainder 1; 3 ÷ 2 = 1 remainder 1; 1 ÷ 2 = 0 remainder 1.
+2. Read the remainders from the bottom up: 11101001.
+3. Check by adding the place values under each 1: 128 + 64 + 32 + 8 + 1 = 233.
+
+Answer: 11101001
+"""
 difficulty = 0.9
 generated = true
 
@@ -654,12 +850,33 @@ prompt = "What is 111 (base 2) in base ten?"
 type = "short_answer"
 answer = "7"
 check = "4 + 2 + 1"
+working = """
+1. In base two the place values, from the right, are 1, 2, 4, 8, … (doubling each time).
+2. 111 has a 1 in the 4s, 2s and 1s places: 1 × 4 + 1 × 2 + 1 × 1.
+3. 4 + 2 + 1 = 7.
+
+Answer: 7
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
 prompt = "Change 101000 (base two) to base ten."
 type = "short_answer"
 answer = "40"
+working = """
+1. Write the place values over the digits. Start with 1 on the right and double each time as you go left: 32, 16, 8, 4, 2, 1.
+2. Multiply each digit by its place value: 1 × 32 + 0 × 16 + 1 × 8 + 0 × 4 + 0 × 2 + 0 × 1.
+3. A 0 adds nothing, so only the places with a 1 count: 32 + 8 = 40.
+
+Answer: 40
+"""
+working_regular = """
+1. Place values: 32, 16, 8, 4, 2, 1.
+2. Multiply each digit by its place value: 1 × 32 + 0 × 16 + 1 × 8 + 0 × 4 + 0 × 2 + 0 × 1.
+3. Add them: 32 + 8 = 40.
+
+Answer: 40
+"""
 difficulty = 0.2
 generated = true
 
@@ -667,6 +884,20 @@ generated = true
 prompt = "Change 1101001 (base two) to base ten."
 type = "short_answer"
 answer = "105"
+working = """
+1. Write the place values over the digits. Start with 1 on the right and double each time as you go left: 64, 32, 16, 8, 4, 2, 1.
+2. Multiply each digit by its place value: 1 × 64 + 1 × 32 + 0 × 16 + 1 × 8 + 0 × 4 + 0 × 2 + 1 × 1.
+3. A 0 adds nothing, so only the places with a 1 count: 64 + 32 + 8 + 1 = 105.
+
+Answer: 105
+"""
+working_regular = """
+1. Place values: 64, 32, 16, 8, 4, 2, 1.
+2. Multiply each digit by its place value: 1 × 64 + 1 × 32 + 0 × 16 + 1 × 8 + 0 × 4 + 0 × 2 + 1 × 1.
+3. Add them: 64 + 32 + 8 + 1 = 105.
+
+Answer: 105
+"""
 difficulty = 0.26
 generated = true
 
@@ -674,12 +905,33 @@ generated = true
 prompt = "True or false: 1000 (base 2) is equal to 8 in base ten."
 type = "true_false"
 answer = "True"
+working = """
+1. In base two the place values, from the right, are 1, 2, 4, 8.
+2. 1000 has a 1 in the 8s place and 0 everywhere else: 1 × 8 = 8.
+3. So 1000 (base 2) = 8. The statement is true.
+
+Answer: True
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
 prompt = "Change 10100010 (base two) to base ten."
 type = "short_answer"
 answer = "162"
+working = """
+1. Write the place values over the digits. Start with 1 on the right and double each time as you go left: 128, 64, 32, 16, 8, 4, 2, 1.
+2. Multiply each digit by its place value: 1 × 128 + 0 × 64 + 1 × 32 + 0 × 16 + 0 × 8 + 0 × 4 + 1 × 2 + 0 × 1.
+3. A 0 adds nothing, so only the places with a 1 count: 128 + 32 + 2 = 162.
+
+Answer: 162
+"""
+working_regular = """
+1. Place values: 128, 64, 32, 16, 8, 4, 2, 1.
+2. Multiply each digit by its place value: 1 × 128 + 0 × 64 + 1 × 32 + 0 × 16 + 0 × 8 + 0 × 4 + 1 × 2 + 0 × 1.
+3. Add them: 128 + 32 + 2 = 162.
+
+Answer: 162
+"""
 difficulty = 0.33
 generated = true
 
@@ -687,6 +939,20 @@ generated = true
 prompt = "Change 10101001 (base two) to base ten."
 type = "short_answer"
 answer = "169"
+working = """
+1. Write the place values over the digits. Start with 1 on the right and double each time as you go left: 128, 64, 32, 16, 8, 4, 2, 1.
+2. Multiply each digit by its place value: 1 × 128 + 0 × 64 + 1 × 32 + 0 × 16 + 1 × 8 + 0 × 4 + 0 × 2 + 1 × 1.
+3. A 0 adds nothing, so only the places with a 1 count: 128 + 32 + 8 + 1 = 169.
+
+Answer: 169
+"""
+working_regular = """
+1. Place values: 128, 64, 32, 16, 8, 4, 2, 1.
+2. Multiply each digit by its place value: 1 × 128 + 0 × 64 + 1 × 32 + 0 × 16 + 1 × 8 + 0 × 4 + 0 × 2 + 1 × 1.
+3. Add them: 128 + 32 + 8 + 1 = 169.
+
+Answer: 169
+"""
 difficulty = 0.39
 generated = true
 
@@ -695,12 +961,33 @@ prompt = "What is 10101 (base 2) in base ten?"
 type = "short_answer"
 answer = "21"
 check = "16 + 4 + 1"
+working = """
+1. Place values from the right: 1, 2, 4, 8, 16.
+2. 10101 has a 1 in the 16s, 4s and 1s places. A 0 adds nothing.
+3. 16 + 4 + 1 = 21.
+
+Answer: 21
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
 prompt = "Change 11010010 (base two) to base ten."
 type = "short_answer"
 answer = "210"
+working = """
+1. Write the place values over the digits. Start with 1 on the right and double each time as you go left: 128, 64, 32, 16, 8, 4, 2, 1.
+2. Multiply each digit by its place value: 1 × 128 + 1 × 64 + 0 × 32 + 1 × 16 + 0 × 8 + 0 × 4 + 1 × 2 + 0 × 1.
+3. A 0 adds nothing, so only the places with a 1 count: 128 + 64 + 16 + 2 = 210.
+
+Answer: 210
+"""
+working_regular = """
+1. Place values: 128, 64, 32, 16, 8, 4, 2, 1.
+2. Multiply each digit by its place value: 1 × 128 + 1 × 64 + 0 × 32 + 1 × 16 + 0 × 8 + 0 × 4 + 1 × 2 + 0 × 1.
+3. Add them: 128 + 64 + 16 + 2 = 210.
+
+Answer: 210
+"""
 difficulty = 0.45
 generated = true
 
@@ -708,6 +995,20 @@ generated = true
 prompt = "Change 100000101 (base two) to base ten."
 type = "short_answer"
 answer = "261"
+working = """
+1. Write the place values over the digits. Start with 1 on the right and double each time as you go left: 256, 128, 64, 32, 16, 8, 4, 2, 1.
+2. Multiply each digit by its place value: 1 × 256 + 0 × 128 + 0 × 64 + 0 × 32 + 0 × 16 + 0 × 8 + 1 × 4 + 0 × 2 + 1 × 1.
+3. A 0 adds nothing, so only the places with a 1 count: 256 + 4 + 1 = 261.
+
+Answer: 261
+"""
+working_regular = """
+1. Place values: 256, 128, 64, 32, 16, 8, 4, 2, 1.
+2. Multiply each digit by its place value: 1 × 256 + 0 × 128 + 0 × 64 + 0 × 32 + 0 × 16 + 0 × 8 + 1 × 4 + 0 × 2 + 1 × 1.
+3. Add them: 256 + 4 + 1 = 261.
+
+Answer: 261
+"""
 difficulty = 0.52
 generated = true
 
@@ -715,6 +1016,20 @@ generated = true
 prompt = "Change 101010000 (base two) to base ten."
 type = "short_answer"
 answer = "336"
+working = """
+1. Write the place values over the digits. Start with 1 on the right and double each time as you go left: 256, 128, 64, 32, 16, 8, 4, 2, 1.
+2. Multiply each digit by its place value: 1 × 256 + 0 × 128 + 1 × 64 + 0 × 32 + 1 × 16 + 0 × 8 + 0 × 4 + 0 × 2 + 0 × 1.
+3. A 0 adds nothing, so only the places with a 1 count: 256 + 64 + 16 = 336.
+
+Answer: 336
+"""
+working_regular = """
+1. Place values: 256, 128, 64, 32, 16, 8, 4, 2, 1.
+2. Multiply each digit by its place value: 1 × 256 + 0 × 128 + 1 × 64 + 0 × 32 + 1 × 16 + 0 × 8 + 0 × 4 + 0 × 2 + 0 × 1.
+3. Add them: 256 + 64 + 16 = 336.
+
+Answer: 336
+"""
 difficulty = 0.58
 generated = true
 
@@ -723,12 +1038,33 @@ prompt = "What is 110111 (base 2) in base ten?"
 type = "short_answer"
 answer = "55"
 check = "32 + 16 + 4 + 2 + 1"
+working = """
+1. Place values from the right: 1, 2, 4, 8, 16, 32.
+2. 110111 has a 1 in the 32s, 16s, 4s, 2s and 1s places (the 8s place is 0).
+3. 32 + 16 + 4 + 2 + 1 = 55.
+
+Answer: 55
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
 prompt = "Change 101100000 (base two) to base ten."
 type = "short_answer"
 answer = "352"
+working = """
+1. Write the place values over the digits. Start with 1 on the right and double each time as you go left: 256, 128, 64, 32, 16, 8, 4, 2, 1.
+2. Multiply each digit by its place value: 1 × 256 + 0 × 128 + 1 × 64 + 1 × 32 + 0 × 16 + 0 × 8 + 0 × 4 + 0 × 2 + 0 × 1.
+3. A 0 adds nothing, so only the places with a 1 count: 256 + 64 + 32 = 352.
+
+Answer: 352
+"""
+working_regular = """
+1. Place values: 256, 128, 64, 32, 16, 8, 4, 2, 1.
+2. Multiply each digit by its place value: 1 × 256 + 0 × 128 + 1 × 64 + 1 × 32 + 0 × 16 + 0 × 8 + 0 × 4 + 0 × 2 + 0 × 1.
+3. Add them: 256 + 64 + 32 = 352.
+
+Answer: 352
+"""
 difficulty = 0.65
 generated = true
 
@@ -736,6 +1072,20 @@ generated = true
 prompt = "Change 110001111 (base two) to base ten."
 type = "short_answer"
 answer = "399"
+working = """
+1. Write the place values over the digits. Start with 1 on the right and double each time as you go left: 256, 128, 64, 32, 16, 8, 4, 2, 1.
+2. Multiply each digit by its place value: 1 × 256 + 1 × 128 + 0 × 64 + 0 × 32 + 0 × 16 + 1 × 8 + 1 × 4 + 1 × 2 + 1 × 1.
+3. A 0 adds nothing, so only the places with a 1 count: 256 + 128 + 8 + 4 + 2 + 1 = 399.
+
+Answer: 399
+"""
+working_regular = """
+1. Place values: 256, 128, 64, 32, 16, 8, 4, 2, 1.
+2. Multiply each digit by its place value: 1 × 256 + 1 × 128 + 0 × 64 + 0 × 32 + 0 × 16 + 1 × 8 + 1 × 4 + 1 × 2 + 1 × 1.
+3. Add them: 256 + 128 + 8 + 4 + 2 + 1 = 399.
+
+Answer: 399
+"""
 difficulty = 0.71
 generated = true
 
@@ -743,6 +1093,20 @@ generated = true
 prompt = "Change 111011100 (base two) to base ten."
 type = "short_answer"
 answer = "476"
+working = """
+1. Write the place values over the digits. Start with 1 on the right and double each time as you go left: 256, 128, 64, 32, 16, 8, 4, 2, 1.
+2. Multiply each digit by its place value: 1 × 256 + 1 × 128 + 1 × 64 + 0 × 32 + 1 × 16 + 1 × 8 + 1 × 4 + 0 × 2 + 0 × 1.
+3. A 0 adds nothing, so only the places with a 1 count: 256 + 128 + 64 + 16 + 8 + 4 = 476.
+
+Answer: 476
+"""
+working_regular = """
+1. Place values: 256, 128, 64, 32, 16, 8, 4, 2, 1.
+2. Multiply each digit by its place value: 1 × 256 + 1 × 128 + 1 × 64 + 0 × 32 + 1 × 16 + 1 × 8 + 1 × 4 + 0 × 2 + 0 × 1.
+3. Add them: 256 + 128 + 64 + 16 + 8 + 4 = 476.
+
+Answer: 476
+"""
 difficulty = 0.77
 generated = true
 
@@ -750,6 +1114,20 @@ generated = true
 prompt = "Change 111011111 (base two) to base ten."
 type = "short_answer"
 answer = "479"
+working = """
+1. Write the place values over the digits. Start with 1 on the right and double each time as you go left: 256, 128, 64, 32, 16, 8, 4, 2, 1.
+2. Multiply each digit by its place value: 1 × 256 + 1 × 128 + 1 × 64 + 0 × 32 + 1 × 16 + 1 × 8 + 1 × 4 + 1 × 2 + 1 × 1.
+3. A 0 adds nothing, so only the places with a 1 count: 256 + 128 + 64 + 16 + 8 + 4 + 2 + 1 = 479.
+
+Answer: 479
+"""
+working_regular = """
+1. Place values: 256, 128, 64, 32, 16, 8, 4, 2, 1.
+2. Multiply each digit by its place value: 1 × 256 + 1 × 128 + 1 × 64 + 0 × 32 + 1 × 16 + 1 × 8 + 1 × 4 + 1 × 2 + 1 × 1.
+3. Add them: 256 + 128 + 64 + 16 + 8 + 4 + 2 + 1 = 479.
+
+Answer: 479
+"""
 difficulty = 0.84
 generated = true
 
@@ -757,5 +1135,19 @@ generated = true
 prompt = "Change 111110011 (base two) to base ten."
 type = "short_answer"
 answer = "499"
+working = """
+1. Write the place values over the digits. Start with 1 on the right and double each time as you go left: 256, 128, 64, 32, 16, 8, 4, 2, 1.
+2. Multiply each digit by its place value: 1 × 256 + 1 × 128 + 1 × 64 + 1 × 32 + 1 × 16 + 0 × 8 + 0 × 4 + 1 × 2 + 1 × 1.
+3. A 0 adds nothing, so only the places with a 1 count: 256 + 128 + 64 + 32 + 16 + 2 + 1 = 499.
+
+Answer: 499
+"""
+working_regular = """
+1. Place values: 256, 128, 64, 32, 16, 8, 4, 2, 1.
+2. Multiply each digit by its place value: 1 × 256 + 1 × 128 + 1 × 64 + 1 × 32 + 1 × 16 + 0 × 8 + 0 × 4 + 1 × 2 + 1 × 1.
+3. Add them: 256 + 128 + 64 + 32 + 16 + 2 + 1 = 499.
+
+Answer: 499
+"""
 difficulty = 0.9
 generated = true
