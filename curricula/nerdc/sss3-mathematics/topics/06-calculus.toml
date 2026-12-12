@@ -272,6 +272,19 @@ generated = true
 prompt = "What is lim(x → 2) (-2x² - 3x - 2)?"
 type = "short_answer"
 answer = "-16"
+working = """
+1. Try putting the value straight in. If you get a normal number, that is the limit.
+2. A polynomial is continuous, so substitute directly.
+3. -2(2)² - 3(2) - 2 = -16.
+
+Answer: -16
+"""
+working_regular = """
+1. A polynomial is continuous, so substitute directly.
+2. -2(2)² - 3(2) - 2 = -16.
+
+Answer: -16
+"""
 difficulty = 0.15
 generated = true
 
@@ -285,6 +298,19 @@ difficulty = 0.2
 prompt = "What is lim(x → 5) (-2x² - 6x + 3)?"
 type = "short_answer"
 answer = "-77"
+working = """
+1. Try putting the value straight in. If you get a normal number, that is the limit.
+2. A polynomial is continuous, so substitute directly.
+3. -2(5)² - 6(5) + 3 = -77.
+
+Answer: -77
+"""
+working_regular = """
+1. A polynomial is continuous, so substitute directly.
+2. -2(5)² - 6(5) + 3 = -77.
+
+Answer: -77
+"""
 difficulty = 0.22
 generated = true
 
@@ -292,6 +318,19 @@ generated = true
 prompt = "What is lim(x → 5) (-2x² - 6x + 7)?"
 type = "short_answer"
 answer = "-73"
+working = """
+1. Try putting the value straight in. If you get a normal number, that is the limit.
+2. A polynomial is continuous, so substitute directly.
+3. -2(5)² - 6(5) + 7 = -73.
+
+Answer: -73
+"""
+working_regular = """
+1. A polynomial is continuous, so substitute directly.
+2. -2(5)² - 6(5) + 7 = -73.
+
+Answer: -73
+"""
 difficulty = 0.3
 generated = true
 
@@ -299,6 +338,19 @@ generated = true
 prompt = "What is lim(x → 1) (x² - 8x + 7)/(x - 1)?"
 type = "short_answer"
 answer = "-6"
+working = """
+1. Putting the value in gives 0/0, so factorise, cancel the common bracket, then put the value in.
+2. Direct substitution gives 0/0, so factorise: (x - 1)(x - 7).
+3. Cancel (x - 1) and substitute x = 1: 1 - 7 = -6.
+
+Answer: -6
+"""
+working_regular = """
+1. Direct substitution gives 0/0, so factorise: (x - 1)(x - 7).
+2. Cancel (x - 1) and substitute x = 1: 1 - 7 = -6.
+
+Answer: -6
+"""
 difficulty = 0.37
 generated = true
 
@@ -306,6 +358,19 @@ generated = true
 prompt = "What is lim(x → 2) (x² - 9x + 14)/(x - 2)?"
 type = "short_answer"
 answer = "-5"
+working = """
+1. Putting the value in gives 0/0, so factorise, cancel the common bracket, then put the value in.
+2. Direct substitution gives 0/0, so factorise: (x - 2)(x - 7).
+3. Cancel (x - 2) and substitute x = 2: 2 - 7 = -5.
+
+Answer: -5
+"""
+working_regular = """
+1. Direct substitution gives 0/0, so factorise: (x - 2)(x - 7).
+2. Cancel (x - 2) and substitute x = 2: 2 - 7 = -5.
+
+Answer: -5
+"""
 difficulty = 0.44
 generated = true
 
@@ -325,6 +390,19 @@ difficulty = 0.5
 prompt = "What is lim(x → 1) (x² + 4x - 5)/(x - 1)?"
 type = "short_answer"
 answer = "6"
+working = """
+1. Putting the value in gives 0/0, so factorise, cancel the common bracket, then put the value in.
+2. Direct substitution gives 0/0, so factorise: (x - 1)(x + 5).
+3. Cancel (x - 1) and substitute x = 1: 1 + 5 = 6.
+
+Answer: 6
+"""
+working_regular = """
+1. Direct substitution gives 0/0, so factorise: (x - 1)(x + 5).
+2. Cancel (x - 1) and substitute x = 1: 1 + 5 = 6.
+
+Answer: 6
+"""
 difficulty = 0.51
 generated = true
 
@@ -333,6 +411,19 @@ prompt = "For f(x) = -2x² + x, [f(x + h) - f(x)]/h simplifies to which expressi
 type = "multiple_choice"
 options = ["-4x + 1", "-4x - 2h + 1", "-4x - 4h + 1", "-2x - 2h + 1"]
 answer = "-4x - 2h + 1"
+working = """
+1. Work out f(x + h) - f(x) by expanding the brackets. The terms without h cancel.
+2. f(x + h) - f(x) = -2(2xh + h²) + 1h.
+3. Divide by h: -4x - 2h + 1.
+
+Answer: -4x - 2h + 1
+"""
+working_regular = """
+1. f(x + h) - f(x) = -2(2xh + h²) + 1h.
+2. Divide by h: -4x - 2h + 1.
+
+Answer: -4x - 2h + 1
+"""
 difficulty = 0.59
 generated = true
 
@@ -348,6 +439,19 @@ prompt = "For f(x) = 4x² + 3x, [f(x + h) - f(x)]/h simplifies to which expressi
 type = "multiple_choice"
 options = ["4x + 4h + 3", "8x + 4h + 3", "8x + 8h + 3", "8x + 3"]
 answer = "8x + 4h + 3"
+working = """
+1. Work out f(x + h) - f(x) by expanding the brackets. The terms without h cancel.
+2. f(x + h) - f(x) = 4(2xh + h²) + 3h.
+3. Divide by h: 8x + 4h + 3.
+
+Answer: 8x + 4h + 3
+"""
+working_regular = """
+1. f(x + h) - f(x) = 4(2xh + h²) + 3h.
+2. Divide by h: 8x + 4h + 3.
+
+Answer: 8x + 4h + 3
+"""
 difficulty = 0.66
 generated = true
 
@@ -356,6 +460,19 @@ prompt = "For f(x) = 7x², [f(x + h) - f(x)]/h simplifies to which expression?"
 type = "multiple_choice"
 options = ["7x + 7h", "14x", "14x + 14h", "14x + 7h"]
 answer = "14x + 7h"
+working = """
+1. Work out f(x + h) - f(x) by expanding the brackets. The terms without h cancel.
+2. f(x + h) - f(x) = 7(2xh + h²).
+3. Divide by h: 14x + 7h.
+
+Answer: 14x + 7h
+"""
+working_regular = """
+1. f(x + h) - f(x) = 7(2xh + h²).
+2. Divide by h: 14x + 7h.
+
+Answer: 14x + 7h
+"""
 difficulty = 0.73
 generated = true
 
@@ -364,6 +481,19 @@ prompt = "From first principles, what is the derivative of y = x² + 5x + 7?"
 type = "multiple_choice"
 options = ["2x + 5 + 7", "2x + 5", "2x² + 5x", "x + 5"]
 answer = "2x + 5"
+working = """
+1. Divide by h, then let h shrink to 0. Any term with h in it disappears.
+2. [f(x + h) - f(x)]/h = 2x + h + 5.
+3. As h → 0 this becomes 2x + 5.
+
+Answer: 2x + 5
+"""
+working_regular = """
+1. [f(x + h) - f(x)]/h = 2x + h + 5.
+2. As h → 0 this becomes 2x + 5.
+
+Answer: 2x + 5
+"""
 difficulty = 0.8
 generated = true
 
@@ -372,6 +502,19 @@ prompt = "From first principles, what is the derivative of y = 3x² + 3?"
 type = "multiple_choice"
 options = ["6x", "3x", "6x²", "6x + 3"]
 answer = "6x"
+working = """
+1. Divide by h, then let h shrink to 0. Any term with h in it disappears.
+2. [f(x + h) - f(x)]/h = 6x + 3h.
+3. As h → 0 this becomes 6x.
+
+Answer: 6x
+"""
+working_regular = """
+1. [f(x + h) - f(x)]/h = 6x + 3h.
+2. As h → 0 this becomes 6x.
+
+Answer: 6x
+"""
 difficulty = 0.88
 generated = true
 
@@ -380,6 +523,19 @@ prompt = "From first principles, what is the derivative of y = -4x² + 8x + 5?"
 type = "multiple_choice"
 options = ["-4x + 8", "-8x² + 8x", "-8x + 8 + 5", "-8x + 8"]
 answer = "-8x + 8"
+working = """
+1. Divide by h, then let h shrink to 0. Any term with h in it disappears.
+2. [f(x + h) - f(x)]/h = -8x - 4h + 8.
+3. As h → 0 this becomes -8x + 8.
+
+Answer: -8x + 8
+"""
+working_regular = """
+1. [f(x + h) - f(x)]/h = -8x - 4h + 8.
+2. As h → 0 this becomes -8x + 8.
+
+Answer: -8x + 8
+"""
 difficulty = 0.95
 generated = true
 
@@ -654,6 +810,19 @@ prompt = "Differentiate y = -x²."
 type = "multiple_choice"
 options = ["-2x", "-2x²", "-x", "-2x³"]
 answer = "-2x"
+working = """
+1. Bring the power down to multiply, then take 1 off the power.
+2. d/dx (axⁿ) = naxⁿ⁻¹.
+3. dy/dx = 2 × (-1)x = -2x.
+
+Answer: -2x
+"""
+working_regular = """
+1. d/dx (axⁿ) = naxⁿ⁻¹.
+2. dy/dx = 2 × (-1)x = -2x.
+
+Answer: -2x
+"""
 difficulty = 0.15
 generated = true
 
@@ -669,6 +838,19 @@ prompt = "Differentiate y = 6x⁴."
 type = "multiple_choice"
 options = ["6x³", "24x³", "24x⁵", "24x⁴"]
 answer = "24x³"
+working = """
+1. Bring the power down to multiply, then take 1 off the power.
+2. d/dx (axⁿ) = naxⁿ⁻¹.
+3. dy/dx = 4 × 6x³ = 24x³.
+
+Answer: 24x³
+"""
+working_regular = """
+1. d/dx (axⁿ) = naxⁿ⁻¹.
+2. dy/dx = 4 × 6x³ = 24x³.
+
+Answer: 24x³
+"""
 difficulty = 0.22
 generated = true
 
@@ -684,6 +866,19 @@ prompt = "Differentiate y = -8x²."
 type = "multiple_choice"
 options = ["-16x³", "-16x²", "-16x", "-8x"]
 answer = "-16x"
+working = """
+1. Bring the power down to multiply, then take 1 off the power.
+2. d/dx (axⁿ) = naxⁿ⁻¹.
+3. dy/dx = 2 × (-8)x = -16x.
+
+Answer: -16x
+"""
+working_regular = """
+1. d/dx (axⁿ) = naxⁿ⁻¹.
+2. dy/dx = 2 × (-8)x = -16x.
+
+Answer: -16x
+"""
 difficulty = 0.3
 generated = true
 
@@ -692,6 +887,19 @@ prompt = "Differentiate y = 4x³ - 6x² + 2x + 4."
 type = "multiple_choice"
 options = ["12x³ - 12x² + 2x", "12x² - 12x + 2", "12x² - 12x + 2 + 4", "4x² - 6x + 2"]
 answer = "12x² - 12x + 2"
+working = """
+1. Do each term on its own: bring the power down, take 1 off the power.
+2. Differentiate term by term; a constant gives 0.
+3. dy/dx = 12x² - 12x + 2.
+
+Answer: 12x² - 12x + 2
+"""
+working_regular = """
+1. Differentiate term by term; a constant gives 0.
+2. dy/dx = 12x² - 12x + 2.
+
+Answer: 12x² - 12x + 2
+"""
 difficulty = 0.37
 generated = true
 
@@ -700,6 +908,19 @@ prompt = "Differentiate y = -x³ + 6x + 3."
 type = "multiple_choice"
 options = ["-3x² + 6 + 3", "-3x³ + 6x", "-3x² + 6", "-x² + 6"]
 answer = "-3x² + 6"
+working = """
+1. Do each term on its own: bring the power down, take 1 off the power.
+2. Differentiate term by term; a constant gives 0.
+3. dy/dx = -3x² + 6.
+
+Answer: -3x² + 6
+"""
+working_regular = """
+1. Differentiate term by term; a constant gives 0.
+2. dy/dx = -3x² + 6.
+
+Answer: -3x² + 6
+"""
 difficulty = 0.44
 generated = true
 
@@ -715,6 +936,19 @@ prompt = "Differentiate y = 2x³ - x² - 6x + 4."
 type = "multiple_choice"
 options = ["6x² - 2x - 6", "2x² - x - 6", "6x² - 2x - 6 + 4", "6x³ - 2x² - 6x"]
 answer = "6x² - 2x - 6"
+working = """
+1. Do each term on its own: bring the power down, take 1 off the power.
+2. Differentiate term by term; a constant gives 0.
+3. dy/dx = 6x² - 2x - 6.
+
+Answer: 6x² - 2x - 6
+"""
+working_regular = """
+1. Differentiate term by term; a constant gives 0.
+2. dy/dx = 6x² - 2x - 6.
+
+Answer: 6x² - 2x - 6
+"""
 difficulty = 0.51
 generated = true
 
@@ -723,6 +957,19 @@ prompt = "Differentiate y = 5/x⁴."
 type = "multiple_choice"
 options = ["-20/x⁵", "20/x³", "20/x⁵", "-20/x⁴"]
 answer = "-20/x⁵"
+working = """
+1. Write the fraction as a negative power first, then use the power rule.
+2. Write y = 5x⁻⁴.
+3. dy/dx = -4 × 5x⁻⁵ = -20/x⁵.
+
+Answer: -20/x⁵
+"""
+working_regular = """
+1. Write y = 5x⁻⁴.
+2. dy/dx = -4 × 5x⁻⁵ = -20/x⁵.
+
+Answer: -20/x⁵
+"""
 difficulty = 0.59
 generated = true
 
@@ -738,6 +985,19 @@ prompt = "Differentiate y = 6/x²."
 type = "multiple_choice"
 options = ["-12/x³", "12/x", "12/x³", "-12/x²"]
 answer = "-12/x³"
+working = """
+1. Write the fraction as a negative power first, then use the power rule.
+2. Write y = 6x⁻².
+3. dy/dx = -2 × 6x⁻³ = -12/x³.
+
+Answer: -12/x³
+"""
+working_regular = """
+1. Write y = 6x⁻².
+2. dy/dx = -2 × 6x⁻³ = -12/x³.
+
+Answer: -12/x³
+"""
 difficulty = 0.66
 generated = true
 
@@ -746,6 +1006,19 @@ prompt = "Differentiate y = 4/x⁴."
 type = "multiple_choice"
 options = ["-16/x⁵", "16/x⁵", "16/x³", "-16/x⁴"]
 answer = "-16/x⁵"
+working = """
+1. Write the fraction as a negative power first, then use the power rule.
+2. Write y = 4x⁻⁴.
+3. dy/dx = -4 × 4x⁻⁵ = -16/x⁵.
+
+Answer: -16/x⁵
+"""
+working_regular = """
+1. Write y = 4x⁻⁴.
+2. dy/dx = -4 × 4x⁻⁵ = -16/x⁵.
+
+Answer: -16/x⁵
+"""
 difficulty = 0.73
 generated = true
 
@@ -754,6 +1027,19 @@ prompt = "Differentiate y = (x - 5)(x - 1)."
 type = "multiple_choice"
 options = ["x - 6", "2x - 6", "1", "2x + 6"]
 answer = "2x - 6"
+working = """
+1. The power rule needs single terms, so multiply out the brackets first.
+2. Expand first: y = x² - 6x + 5.
+3. dy/dx = 2x - 6.
+
+Answer: 2x - 6
+"""
+working_regular = """
+1. Expand first: y = x² - 6x + 5.
+2. dy/dx = 2x - 6.
+
+Answer: 2x - 6
+"""
 difficulty = 0.8
 generated = true
 
@@ -762,6 +1048,19 @@ prompt = "Differentiate y = (2x + 5)(x - 4)."
 type = "multiple_choice"
 options = ["4x + 1", "2", "4x - 3", "2x - 3"]
 answer = "4x - 3"
+working = """
+1. The power rule needs single terms, so multiply out the brackets first.
+2. Expand first: y = 2x² - 3x - 20.
+3. dy/dx = 4x - 3.
+
+Answer: 4x - 3
+"""
+working_regular = """
+1. Expand first: y = 2x² - 3x - 20.
+2. dy/dx = 4x - 3.
+
+Answer: 4x - 3
+"""
 difficulty = 0.88
 generated = true
 
@@ -770,6 +1069,19 @@ prompt = "Differentiate y = (2x + 2)(x + 5)."
 type = "multiple_choice"
 options = ["4x + 12", "4x + 7", "2", "2x + 12"]
 answer = "4x + 12"
+working = """
+1. The power rule needs single terms, so multiply out the brackets first.
+2. Expand first: y = 2x² + 12x + 10.
+3. dy/dx = 4x + 12.
+
+Answer: 4x + 12
+"""
+working_regular = """
+1. Expand first: y = 2x² + 12x + 10.
+2. dy/dx = 4x + 12.
+
+Answer: 4x + 12
+"""
 difficulty = 0.95
 generated = true
 
@@ -1045,6 +1357,19 @@ generated = true
 prompt = "What is the gradient of y = -x³ + 2x² - 3x - 3 at x = 0?"
 type = "short_answer"
 answer = "-3"
+working = """
+1. dy/dx is the gradient formula. Find it, then put in the x-value.
+2. dy/dx = -3x² + 4x - 3.
+3. At x = 0: -3.
+
+Answer: -3
+"""
+working_regular = """
+1. dy/dx = -3x² + 4x - 3.
+2. At x = 0: -3.
+
+Answer: -3
+"""
 difficulty = 0.15
 generated = true
 
@@ -1052,6 +1377,19 @@ generated = true
 prompt = "What is the gradient of y = -x³ - x² + 5x - 1 at x = 3?"
 type = "short_answer"
 answer = "-28"
+working = """
+1. dy/dx is the gradient formula. Find it, then put in the x-value.
+2. dy/dx = -3x² - 2x + 5.
+3. At x = 3: -28.
+
+Answer: -28
+"""
+working_regular = """
+1. dy/dx = -3x² - 2x + 5.
+2. At x = 3: -28.
+
+Answer: -28
+"""
 difficulty = 0.22
 generated = true
 
@@ -1059,6 +1397,19 @@ generated = true
 prompt = "What is the gradient of y = x³ - 2x² - 4x + 2 at x = 1?"
 type = "short_answer"
 answer = "-5"
+working = """
+1. dy/dx is the gradient formula. Find it, then put in the x-value.
+2. dy/dx = 3x² - 4x - 4.
+3. At x = 1: -5.
+
+Answer: -5
+"""
+working_regular = """
+1. dy/dx = 3x² - 4x - 4.
+2. At x = 1: -5.
+
+Answer: -5
+"""
 difficulty = 0.3
 generated = true
 
@@ -1066,6 +1417,19 @@ generated = true
 prompt = "At what value of x does y = x² - 10x + 3 have a turning point?"
 type = "short_answer"
 answer = "5"
+working = """
+1. At a turning point the gradient is 0. Find dy/dx and set it equal to 0.
+2. dy/dx = 2x - 10.
+3. Set dy/dx = 0: 2x - 10 = 0, so x = 5.
+
+Answer: 5
+"""
+working_regular = """
+1. dy/dx = 2x - 10.
+2. Set dy/dx = 0: 2x - 10 = 0, so x = 5.
+
+Answer: 5
+"""
 difficulty = 0.37
 generated = true
 
@@ -1086,6 +1450,19 @@ difficulty = 0.4
 prompt = "At what value of x does y = 3x² + 30x + 5 have a turning point?"
 type = "short_answer"
 answer = "-5"
+working = """
+1. At a turning point the gradient is 0. Find dy/dx and set it equal to 0.
+2. dy/dx = 6x + 30.
+3. Set dy/dx = 0: 6x + 30 = 0, so x = -5.
+
+Answer: -5
+"""
+working_regular = """
+1. dy/dx = 6x + 30.
+2. Set dy/dx = 0: 6x + 30 = 0, so x = -5.
+
+Answer: -5
+"""
 difficulty = 0.44
 generated = true
 
@@ -1100,6 +1477,19 @@ difficulty = 0.5
 prompt = "At what value of x does y = x² - 4x + 8 have a turning point?"
 type = "short_answer"
 answer = "2"
+working = """
+1. At a turning point the gradient is 0. Find dy/dx and set it equal to 0.
+2. dy/dx = 2x - 4.
+3. Set dy/dx = 0: 2x - 4 = 0, so x = 2.
+
+Answer: 2
+"""
+working_regular = """
+1. dy/dx = 2x - 4.
+2. Set dy/dx = 0: 2x - 4 = 0, so x = 2.
+
+Answer: 2
+"""
 difficulty = 0.51
 generated = true
 
@@ -1107,6 +1497,19 @@ generated = true
 prompt = "A particle moves so that s = t³ - t² - 2t metres after t seconds. What is its acceleration at t = 3, in m/s²?"
 type = "short_answer"
 answer = "16"
+working = """
+1. Acceleration is how fast the velocity changes, so differentiate twice.
+2. v = 3t² - 2t - 2, a = dv/dt = 6t - 2.
+3. At t = 3: a = 16 m/s².
+
+Answer: 16
+"""
+working_regular = """
+1. v = 3t² - 2t - 2, a = dv/dt = 6t - 2.
+2. At t = 3: a = 16 m/s².
+
+Answer: 16
+"""
 difficulty = 0.59
 generated = true
 
@@ -1121,6 +1524,19 @@ difficulty = 0.6
 prompt = "A particle moves so that s = t³ + 3t² metres after t seconds. What is its acceleration at t = 4, in m/s²?"
 type = "short_answer"
 answer = "30"
+working = """
+1. Acceleration is how fast the velocity changes, so differentiate twice.
+2. v = 3t² + 6t, a = dv/dt = 6t + 6.
+3. At t = 4: a = 30 m/s².
+
+Answer: 30
+"""
+working_regular = """
+1. v = 3t² + 6t, a = dv/dt = 6t + 6.
+2. At t = 4: a = 30 m/s².
+
+Answer: 30
+"""
 difficulty = 0.66
 generated = true
 
@@ -1135,6 +1551,19 @@ difficulty = 0.7
 prompt = "A particle moves so that s = 2t³ + 4t² - 3t metres after t seconds. What is its velocity at t = 5, in m/s?"
 type = "short_answer"
 answer = "187"
+working = """
+1. Velocity is how fast the distance changes, so differentiate s.
+2. v = ds/dt = 6t² + 8t - 3.
+3. At t = 5: v = 187 m/s.
+
+Answer: 187
+"""
+working_regular = """
+1. v = ds/dt = 6t² + 8t - 3.
+2. At t = 5: v = 187 m/s.
+
+Answer: 187
+"""
 difficulty = 0.73
 generated = true
 
@@ -1142,6 +1571,19 @@ generated = true
 prompt = "A trader's profit is P = 168x - 4x² thousand naira for x bags. For what x is the profit greatest?"
 type = "short_answer"
 answer = "21"
+working = """
+1. The profit is biggest where its gradient is 0. Differentiate and set it equal to 0.
+2. dP/dx = 168 - 8x.
+3. Set it to 0: 8x = 168, so x = 21. (d²P/dx² = -8 < 0, so this is a maximum.)
+
+Answer: 21
+"""
+working_regular = """
+1. dP/dx = 168 - 8x.
+2. Set it to 0: 8x = 168, so x = 21. (d²P/dx² = -8 < 0, so this is a maximum.)
+
+Answer: 21
+"""
 difficulty = 0.8
 generated = true
 
@@ -1149,6 +1591,19 @@ generated = true
 prompt = "A trader's profit is P = 160x - 5x² thousand naira for x chairs. For what x is the profit greatest?"
 type = "short_answer"
 answer = "16"
+working = """
+1. The profit is biggest where its gradient is 0. Differentiate and set it equal to 0.
+2. dP/dx = 160 - 10x.
+3. Set it to 0: 10x = 160, so x = 16. (d²P/dx² = -10 < 0, so this is a maximum.)
+
+Answer: 16
+"""
+working_regular = """
+1. dP/dx = 160 - 10x.
+2. Set it to 0: 10x = 160, so x = 16. (d²P/dx² = -10 < 0, so this is a maximum.)
+
+Answer: 16
+"""
 difficulty = 0.88
 generated = true
 
@@ -1157,6 +1612,19 @@ prompt = "The point (0, 0) is a turning point of y = x³ + 3x². Is it a maximum
 type = "multiple_choice"
 options = ["Maximum", "Minimum", "Neither"]
 answer = "Minimum"
+working = """
+1. Differentiate twice. Positive means a minimum, negative means a maximum.
+2. d²y/dx² = 6x + 6.
+3. At x = 0: d²y/dx² = 6, which is positive, so it is a minimum.
+
+Answer: Minimum
+"""
+working_regular = """
+1. d²y/dx² = 6x + 6.
+2. At x = 0: d²y/dx² = 6, which is positive, so it is a minimum.
+
+Answer: Minimum
+"""
 difficulty = 0.95
 generated = true
 
@@ -1434,6 +1902,19 @@ prompt = "Find ∫ 10x dx."
 type = "multiple_choice"
 options = ["10", "5x² + c", "5x²", "10x² + c"]
 answer = "5x² + c"
+working = """
+1. Add 1 to the power, then divide by the new power. Add c.
+2. ∫ axⁿ dx = axⁿ⁺¹/(n + 1) + c.
+3. ∫ 10x dx = 5x² + c.
+
+Answer: 5x² + c
+"""
+working_regular = """
+1. ∫ axⁿ dx = axⁿ⁺¹/(n + 1) + c.
+2. ∫ 10x dx = 5x² + c.
+
+Answer: 5x² + c
+"""
 difficulty = 0.15
 generated = true
 
@@ -1442,6 +1923,19 @@ prompt = "Find ∫ -4x³ dx."
 type = "multiple_choice"
 options = ["-x⁴", "-x⁴ + c", "-4x⁴ + c", "-12x²"]
 answer = "-x⁴ + c"
+working = """
+1. Add 1 to the power, then divide by the new power. Add c.
+2. ∫ axⁿ dx = axⁿ⁺¹/(n + 1) + c.
+3. ∫ -4x³ dx = -x⁴ + c.
+
+Answer: -x⁴ + c
+"""
+working_regular = """
+1. ∫ axⁿ dx = axⁿ⁺¹/(n + 1) + c.
+2. ∫ -4x³ dx = -x⁴ + c.
+
+Answer: -x⁴ + c
+"""
 difficulty = 0.22
 generated = true
 
@@ -1457,6 +1951,19 @@ prompt = "Find ∫ -12x⁵ dx."
 type = "multiple_choice"
 options = ["-2x⁶ + c", "-12x⁶ + c", "-60x⁴", "-2x⁶"]
 answer = "-2x⁶ + c"
+working = """
+1. Add 1 to the power, then divide by the new power. Add c.
+2. ∫ axⁿ dx = axⁿ⁺¹/(n + 1) + c.
+3. ∫ -12x⁵ dx = -2x⁶ + c.
+
+Answer: -2x⁶ + c
+"""
+working_regular = """
+1. ∫ axⁿ dx = axⁿ⁺¹/(n + 1) + c.
+2. ∫ -12x⁵ dx = -2x⁶ + c.
+
+Answer: -2x⁶ + c
+"""
 difficulty = 0.3
 generated = true
 
@@ -1465,6 +1972,19 @@ prompt = "Find ∫ (-6x² + 2x - 8) dx."
 type = "multiple_choice"
 options = ["-6x³ + 2x² - 8x + c", "-12x + 2 + c", "-2x³ + x² + c", "-2x³ + x² - 8x + c"]
 answer = "-2x³ + x² - 8x + c"
+working = """
+1. Do each term on its own: add 1 to the power and divide by the new power.
+2. Integrate term by term and add a constant c.
+3. = -2x³ + x² - 8x + c.
+
+Answer: -2x³ + x² - 8x + c
+"""
+working_regular = """
+1. Integrate term by term and add a constant c.
+2. = -2x³ + x² - 8x + c.
+
+Answer: -2x³ + x² - 8x + c
+"""
 difficulty = 0.37
 generated = true
 
@@ -1480,6 +2000,19 @@ prompt = "Find ∫ (6x² + 2x + 6) dx."
 type = "multiple_choice"
 options = ["12x + 2 + c", "2x³ + x² + 6x + c", "2x³ + x² + c", "6x³ + 2x² + 6x + c"]
 answer = "2x³ + x² + 6x + c"
+working = """
+1. Do each term on its own: add 1 to the power and divide by the new power.
+2. Integrate term by term and add a constant c.
+3. = 2x³ + x² + 6x + c.
+
+Answer: 2x³ + x² + 6x + c
+"""
+working_regular = """
+1. Integrate term by term and add a constant c.
+2. = 2x³ + x² + 6x + c.
+
+Answer: 2x³ + x² + 6x + c
+"""
 difficulty = 0.44
 generated = true
 
@@ -1494,6 +2027,19 @@ prompt = "Find ∫ (-3x² - 4x - 8) dx."
 type = "multiple_choice"
 options = ["-6x - 4 + c", "-3x³ - 4x² - 8x + c", "-x³ - 2x² - 8x + c", "-x³ - 2x² + c"]
 answer = "-x³ - 2x² - 8x + c"
+working = """
+1. Do each term on its own: add 1 to the power and divide by the new power.
+2. Integrate term by term and add a constant c.
+3. = -x³ - 2x² - 8x + c.
+
+Answer: -x³ - 2x² - 8x + c
+"""
+working_regular = """
+1. Integrate term by term and add a constant c.
+2. = -x³ - 2x² - 8x + c.
+
+Answer: -x³ - 2x² - 8x + c
+"""
 difficulty = 0.51
 generated = true
 
@@ -1501,6 +2047,19 @@ generated = true
 prompt = "dy/dx = -2x + 5 and the curve passes through (3, 10). What is the constant c in y = -x² + 5x + c?"
 type = "short_answer"
 answer = "4"
+working = """
+1. Integrate the gradient to get y, then use the known point to find c.
+2. y = -x² + 5x + c.
+3. At (3, 10): 10 = 6 + c, so c = 4.
+
+Answer: 4
+"""
+working_regular = """
+1. y = -x² + 5x + c.
+2. At (3, 10): 10 = 6 + c, so c = 4.
+
+Answer: 4
+"""
 difficulty = 0.59
 generated = true
 
@@ -1508,6 +2067,19 @@ generated = true
 prompt = "dy/dx = 2x + 5 and the curve passes through (-1, -9). What is the constant c in y = x² + 5x + c?"
 type = "short_answer"
 answer = "-5"
+working = """
+1. Integrate the gradient to get y, then use the known point to find c.
+2. y = x² + 5x + c.
+3. At (-1, -9): -9 = -4 + c, so c = -5.
+
+Answer: -5
+"""
+working_regular = """
+1. y = x² + 5x + c.
+2. At (-1, -9): -9 = -4 + c, so c = -5.
+
+Answer: -5
+"""
 difficulty = 0.66
 generated = true
 
@@ -1522,6 +2094,19 @@ difficulty = 0.7
 prompt = "dy/dx = 4x - 4 and the curve passes through (0, -2). What is the constant c in y = 2x² - 4x + c?"
 type = "short_answer"
 answer = "-2"
+working = """
+1. Integrate the gradient to get y, then use the known point to find c.
+2. y = 2x² - 4x + c.
+3. At (0, -2): -2 = 0 + c, so c = -2.
+
+Answer: -2
+"""
+working_regular = """
+1. y = 2x² - 4x + c.
+2. At (0, -2): -2 = 0 + c, so c = -2.
+
+Answer: -2
+"""
 difficulty = 0.73
 generated = true
 
@@ -1529,6 +2114,21 @@ generated = true
 prompt = "dy/dx = 3x² - 4x + 2 and y = -9 when x = 0. What is y when x = -3?"
 type = "short_answer"
 answer = "-60"
+working = """
+1. Integrate the gradient to get y, then put in the known point to find c.
+2. y = x³ - 2x² + 2x + c.
+3. -9 = 0 + c, so c = -9.
+4. At x = -3: y = -51 + (-9) = -60.
+
+Answer: -60
+"""
+working_regular = """
+1. y = x³ - 2x² + 2x + c.
+2. -9 = 0 + c, so c = -9.
+3. At x = -3: y = -51 + (-9) = -60.
+
+Answer: -60
+"""
 difficulty = 0.8
 generated = true
 
@@ -1536,6 +2136,21 @@ generated = true
 prompt = "dy/dx = 3x² + 4 and y = 4 when x = 0. What is y when x = -3?"
 type = "short_answer"
 answer = "-35"
+working = """
+1. Integrate the gradient to get y, then put in the known point to find c.
+2. y = x³ + 4x + c.
+3. 4 = 0 + c, so c = 4.
+4. At x = -3: y = -39 + 4 = -35.
+
+Answer: -35
+"""
+working_regular = """
+1. y = x³ + 4x + c.
+2. 4 = 0 + c, so c = 4.
+3. At x = -3: y = -39 + 4 = -35.
+
+Answer: -35
+"""
 difficulty = 0.88
 generated = true
 
@@ -1543,6 +2158,21 @@ generated = true
 prompt = "dy/dx = 3x² + 6x - 3 and y = 19 when x = 3. What is y when x = -2?"
 type = "short_answer"
 answer = "-16"
+working = """
+1. Integrate the gradient to get y, then put in the known point to find c.
+2. y = x³ + 3x² - 3x + c.
+3. 19 = 45 + c, so c = -26.
+4. At x = -2: y = 10 + (-26) = -16.
+
+Answer: -16
+"""
+working_regular = """
+1. y = x³ + 3x² - 3x + c.
+2. 19 = 45 + c, so c = -26.
+3. At x = -2: y = 10 + (-26) = -16.
+
+Answer: -16
+"""
 difficulty = 0.95
 generated = true
 
@@ -1814,6 +2444,19 @@ generated = true
 prompt = "Evaluate ∫ from 0 to 2 of 9x² dx."
 type = "short_answer"
 answer = "24"
+working = """
+1. Integrate, leave out c, then put in the top limit and take away the bottom limit.
+2. The integral is 3x³.
+3. [3x³] from 0 to 2 = 24 - 0 = 24.
+
+Answer: 24
+"""
+working_regular = """
+1. The integral is 3x³.
+2. [3x³] from 0 to 2 = 24 - 0 = 24.
+
+Answer: 24
+"""
 difficulty = 0.15
 generated = true
 
@@ -1821,6 +2464,19 @@ generated = true
 prompt = "Evaluate ∫ from 0 to 4 of 12x³ dx."
 type = "short_answer"
 answer = "768"
+working = """
+1. Integrate, leave out c, then put in the top limit and take away the bottom limit.
+2. The integral is 3x⁴.
+3. [3x⁴] from 0 to 4 = 768 - 0 = 768.
+
+Answer: 768
+"""
+working_regular = """
+1. The integral is 3x⁴.
+2. [3x⁴] from 0 to 4 = 768 - 0 = 768.
+
+Answer: 768
+"""
 difficulty = 0.22
 generated = true
 
@@ -1828,6 +2484,19 @@ generated = true
 prompt = "Evaluate ∫ from 0 to 1 of 6x² dx."
 type = "short_answer"
 answer = "2"
+working = """
+1. Integrate, leave out c, then put in the top limit and take away the bottom limit.
+2. The integral is 2x³.
+3. [2x³] from 0 to 1 = 2 - 0 = 2.
+
+Answer: 2
+"""
+working_regular = """
+1. The integral is 2x³.
+2. [2x³] from 0 to 1 = 2 - 0 = 2.
+
+Answer: 2
+"""
 difficulty = 0.3
 generated = true
 
@@ -1835,6 +2504,19 @@ generated = true
 prompt = "Evaluate ∫ from 0 to 3 of (8x + 1) dx."
 type = "short_answer"
 answer = "39"
+working = """
+1. Integrate, leave out c, then put in the top limit and take away the bottom limit.
+2. The integral is 4x² + x.
+3. [4x² + x] from 0 to 3 = 39 - 0 = 39.
+
+Answer: 39
+"""
+working_regular = """
+1. The integral is 4x² + x.
+2. [4x² + x] from 0 to 3 = 39 - 0 = 39.
+
+Answer: 39
+"""
 difficulty = 0.37
 generated = true
 
@@ -1849,6 +2531,19 @@ difficulty = 0.4
 prompt = "Evaluate ∫ from 1 to 4 of (2x + 5) dx."
 type = "short_answer"
 answer = "30"
+working = """
+1. Integrate, leave out c, then put in the top limit and take away the bottom limit.
+2. The integral is x² + 5x.
+3. [x² + 5x] from 1 to 4 = 36 - 6 = 30.
+
+Answer: 30
+"""
+working_regular = """
+1. The integral is x² + 5x.
+2. [x² + 5x] from 1 to 4 = 36 - 6 = 30.
+
+Answer: 30
+"""
 difficulty = 0.44
 generated = true
 
@@ -1870,6 +2565,19 @@ difficulty = 0.5
 prompt = "Evaluate ∫ from 1 to 4 of (4x + 5) dx."
 type = "short_answer"
 answer = "45"
+working = """
+1. Integrate, leave out c, then put in the top limit and take away the bottom limit.
+2. The integral is 2x² + 5x.
+3. [2x² + 5x] from 1 to 4 = 52 - 7 = 45.
+
+Answer: 45
+"""
+working_regular = """
+1. The integral is 2x² + 5x.
+2. [2x² + 5x] from 1 to 4 = 52 - 7 = 45.
+
+Answer: 45
+"""
 difficulty = 0.51
 generated = true
 
@@ -1877,6 +2585,19 @@ generated = true
 prompt = "Find the area under y = 3x² from x = 0 to x = 2, in square units."
 type = "short_answer"
 answer = "8"
+working = """
+1. The area under the curve is the definite integral. Integrate, then top limit minus bottom limit.
+2. Area = ∫ from 0 to 2 of 3x² dx = [x³] from 0 to 2.
+3. = 2³ - 0 = 8.
+
+Answer: 8
+"""
+working_regular = """
+1. Area = ∫ from 0 to 2 of 3x² dx = [x³] from 0 to 2.
+2. = 2³ - 0 = 8.
+
+Answer: 8
+"""
 difficulty = 0.59
 generated = true
 
@@ -1884,6 +2605,19 @@ generated = true
 prompt = "Find the area under y = 6x² from x = 0 to x = 2, in square units."
 type = "short_answer"
 answer = "16"
+working = """
+1. The area under the curve is the definite integral. Integrate, then top limit minus bottom limit.
+2. Area = ∫ from 0 to 2 of 6x² dx = [2x³] from 0 to 2.
+3. = 2 × 2³ - 0 = 16.
+
+Answer: 16
+"""
+working_regular = """
+1. Area = ∫ from 0 to 2 of 6x² dx = [2x³] from 0 to 2.
+2. = 2 × 2³ - 0 = 16.
+
+Answer: 16
+"""
 difficulty = 0.66
 generated = true
 
@@ -1898,6 +2632,19 @@ difficulty = 0.7
 prompt = "Find the area under y = 6x² from x = 0 to x = 3, in square units."
 type = "short_answer"
 answer = "54"
+working = """
+1. The area under the curve is the definite integral. Integrate, then top limit minus bottom limit.
+2. Area = ∫ from 0 to 3 of 6x² dx = [2x³] from 0 to 3.
+3. = 2 × 3³ - 0 = 54.
+
+Answer: 54
+"""
+working_regular = """
+1. Area = ∫ from 0 to 3 of 6x² dx = [2x³] from 0 to 3.
+2. = 2 × 3³ - 0 = 54.
+
+Answer: 54
+"""
 difficulty = 0.73
 generated = true
 
@@ -1905,6 +2652,19 @@ generated = true
 prompt = "Evaluate ∫ from 2 to 3 of (4x³ - 4x - 3) dx."
 type = "short_answer"
 answer = "52"
+working = """
+1. Integrate, leave out c, then put in the top limit and take away the bottom limit.
+2. The integral is x⁴ - 2x² - 3x.
+3. [x⁴ - 2x² - 3x] from 2 to 3 = 54 - 2 = 52.
+
+Answer: 52
+"""
+working_regular = """
+1. The integral is x⁴ - 2x² - 3x.
+2. [x⁴ - 2x² - 3x] from 2 to 3 = 54 - 2 = 52.
+
+Answer: 52
+"""
 difficulty = 0.8
 generated = true
 
@@ -1912,6 +2672,19 @@ generated = true
 prompt = "Evaluate ∫ from 2 to 3 of (4x³ - 4x) dx."
 type = "short_answer"
 answer = "55"
+working = """
+1. Integrate, leave out c, then put in the top limit and take away the bottom limit.
+2. The integral is x⁴ - 2x².
+3. [x⁴ - 2x²] from 2 to 3 = 63 - 8 = 55.
+
+Answer: 55
+"""
+working_regular = """
+1. The integral is x⁴ - 2x².
+2. [x⁴ - 2x²] from 2 to 3 = 63 - 8 = 55.
+
+Answer: 55
+"""
 difficulty = 0.88
 generated = true
 
@@ -1919,5 +2692,18 @@ generated = true
 prompt = "Evaluate ∫ from 2 to 3 of (4x³ - 6x + 1) dx."
 type = "short_answer"
 answer = "51"
+working = """
+1. Integrate, leave out c, then put in the top limit and take away the bottom limit.
+2. The integral is x⁴ - 3x² + x.
+3. [x⁴ - 3x² + x] from 2 to 3 = 57 - 6 = 51.
+
+Answer: 51
+"""
+working_regular = """
+1. The integral is x⁴ - 3x² + x.
+2. [x⁴ - 3x² + x] from 2 to 3 = 57 - 6 = 51.
+
+Answer: 51
+"""
 difficulty = 0.95
 generated = true

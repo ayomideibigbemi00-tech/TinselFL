@@ -280,6 +280,19 @@ prompt = "House rents (thousands of naira): 310, 330, 370, 370, 2100. Which aver
 type = "multiple_choice"
 options = ["Median", "Mode", "Range", "Mean"]
 answer = "Median"
+working = """
+1. The mean adds everything and shares it equally, so one very big value pulls it up. The median is the middle value when the data is in order.
+2. Step 1: 2100 is far bigger than the rest and would pull the mean up.
+3. Step 2: The median is not affected by one extreme value, so it is the best choice.
+
+Answer: Median
+"""
+working_regular = """
+1. 2100 is far bigger than the rest and would pull the mean up.
+2. The median is not affected by one extreme value, so it is the best choice.
+
+Answer: Median
+"""
 difficulty = 0.15
 generated = true
 
@@ -295,6 +308,19 @@ prompt = "House rents (thousands of naira): 320, 340, 360, 380, 1800. Which aver
 type = "multiple_choice"
 options = ["Mode", "Range", "Median", "Mean"]
 answer = "Median"
+working = """
+1. The mean adds everything and shares it equally, so one very big value pulls it up. The median is the middle value when the data is in order.
+2. Step 1: 1800 is far bigger than the rest and would pull the mean up.
+3. Step 2: The median is not affected by one extreme value, so it is the best choice.
+
+Answer: Median
+"""
+working_regular = """
+1. 1800 is far bigger than the rest and would pull the mean up.
+2. The median is not affected by one extreme value, so it is the best choice.
+
+Answer: Median
+"""
 difficulty = 0.22
 generated = true
 
@@ -303,6 +329,19 @@ prompt = "House rents (thousands of naira): 240, 280, 300, 300, 1760. Which aver
 type = "multiple_choice"
 options = ["Median", "Mean", "Range", "Mode"]
 answer = "Median"
+working = """
+1. The mean adds everything and shares it equally, so one very big value pulls it up. The median is the middle value when the data is in order.
+2. Step 1: 1760 is far bigger than the rest and would pull the mean up.
+3. Step 2: The median is not affected by one extreme value, so it is the best choice.
+
+Answer: Median
+"""
+working_regular = """
+1. 1760 is far bigger than the rest and would pull the mean up.
+2. The median is not affected by one extreme value, so it is the best choice.
+
+Answer: Median
+"""
 difficulty = 0.3
 generated = true
 
@@ -311,6 +350,19 @@ prompt = "Class A's test marks have range 17, and Class B's have range 25. The m
 type = "multiple_choice"
 options = ["Class A", "Both the same", "You cannot tell", "Class B"]
 answer = "Class A"
+working = """
+1. Consistent means the marks stay close together. The range (highest minus lowest) shows how spread out they are.
+2. Step 1: A smaller range means the marks are closer together.
+3. Step 2: 17 is smaller than 25, so Class A is more consistent.
+
+Answer: Class A
+"""
+working_regular = """
+1. A smaller range means the marks are closer together.
+2. Class A has the smaller range.
+
+Answer: Class A
+"""
 difficulty = 0.37
 generated = true
 
@@ -333,6 +385,19 @@ prompt = "Class B's test marks have range 19, and Class A's have range 43. The m
 type = "multiple_choice"
 options = ["Class A", "Class B", "You cannot tell", "Both the same"]
 answer = "Class B"
+working = """
+1. Consistent means the marks stay close together. The range (highest minus lowest) shows how spread out they are.
+2. Step 1: A smaller range means the marks are closer together.
+3. Step 2: 19 is smaller than 43, so Class B is more consistent.
+
+Answer: Class B
+"""
+working_regular = """
+1. A smaller range means the marks are closer together.
+2. Class B has the smaller range.
+
+Answer: Class B
+"""
 difficulty = 0.44
 generated = true
 
@@ -340,6 +405,21 @@ generated = true
 prompt = "The mean of 5 numbers is 20. One number, 30, is removed. What is the mean of the other 4?"
 type = "short_answer"
 answer = "17.5"
+working = """
+1. Mean = total ÷ how many. So total = mean × how many.
+2. Step 1: Total of all 5 = 5 × 20 = 100.
+3. Step 2: Take away the removed number: 100 - 30 = 70.
+4. Step 3: Share among the 4 left: 70 ÷ 4 = 17.5.
+
+Answer: 17.5
+"""
+working_regular = """
+1. Total = 5 × 20 = 100.
+2. New total = 100 - 30 = 70.
+3. New mean = 70 ÷ 4 = 17.5.
+
+Answer: 17.5
+"""
 difficulty = 0.51
 generated = true
 
@@ -347,6 +427,21 @@ generated = true
 prompt = "The mean of 8 numbers is 22. One number, 43, is removed. What is the mean of the other 7?"
 type = "short_answer"
 answer = "19"
+working = """
+1. Mean = total ÷ how many. So total = mean × how many.
+2. Step 1: Total of all 8 = 8 × 22 = 176.
+3. Step 2: Take away the removed number: 176 - 43 = 133.
+4. Step 3: Share among the 7 left: 133 ÷ 7 = 19.
+
+Answer: 19
+"""
+working_regular = """
+1. Total = 8 × 22 = 176.
+2. New total = 176 - 43 = 133.
+3. New mean = 133 ÷ 7 = 19.
+
+Answer: 19
+"""
 difficulty = 0.59
 generated = true
 
@@ -354,6 +449,20 @@ generated = true
 prompt = "A class of 17 pupils has mean mark 75. Another class of 16 pupils has mean mark 42. What is the mean mark of all 33 pupils?"
 type = "short_answer"
 answer = "59"
+working = """
+1. You cannot just average the two means, because the classes are different sizes. Find each class's total, add them, then divide by all the pupils.
+2. Step 1: Totals: 17 × 75 = 1,275 and 16 × 42 = 672.
+3. Step 2: Together: 1,275 + 672 = 1,947 marks, from 17 + 16 = 33 pupils.
+4. Step 3: Mean = 1,947 ÷ 33 = 59.
+
+Answer: 59
+"""
+working_regular = """
+1. Totals: 17 × 75 = 1,275 and 16 × 42 = 672.
+2. Combined: 1,947 ÷ 33 = 59.
+
+Answer: 59
+"""
 difficulty = 0.66
 generated = true
 
@@ -368,6 +477,20 @@ difficulty = 0.7
 prompt = "A class of 17 pupils has mean mark 46. Another class of 17 pupils has mean mark 43. What is the mean mark of all 34 pupils?"
 type = "short_answer"
 answer = "44.5"
+working = """
+1. You cannot just average the two means, because the classes are different sizes. Find each class's total, add them, then divide by all the pupils.
+2. Step 1: Totals: 17 × 46 = 782 and 17 × 43 = 731.
+3. Step 2: Together: 782 + 731 = 1,513 marks, from 17 + 17 = 34 pupils.
+4. Step 3: Mean = 1,513 ÷ 34 = 44.5.
+
+Answer: 44.5
+"""
+working_regular = """
+1. Totals: 17 × 46 = 782 and 17 × 43 = 731.
+2. Combined: 1,513 ÷ 34 = 44.5.
+
+Answer: 44.5
+"""
 difficulty = 0.73
 generated = true
 
@@ -375,6 +498,21 @@ generated = true
 prompt = "The data 2, 8, 12, 16, 17, 28 has median 14. The value 41 is added. By how much does the median increase?"
 type = "short_answer"
 answer = "2"
+working = """
+1. The median is the middle value when the data is in order. With an even number of values, it is halfway between the two middle ones.
+2. Step 1: In order, the new data is 2, 8, 12, 16, 17, 28, 41.
+3. Step 2: There are 7 values now, so the new median is the middle one, 16.
+4. Step 3: Increase = 16 - 14 = 2.
+
+Answer: 2
+"""
+working_regular = """
+1. In order the new data is 2, 8, 12, 16, 17, 28, 41.
+2. New median = 16.
+3. Increase = 16 - 14 = 2.
+
+Answer: 2
+"""
 difficulty = 0.8
 generated = true
 
@@ -382,6 +520,21 @@ generated = true
 prompt = "The data 7, 12, 13, 16, 24, 24 has median 14.5. The value 50 is added. By how much does the median increase?"
 type = "short_answer"
 answer = "1.5"
+working = """
+1. The median is the middle value when the data is in order. With an even number of values, it is halfway between the two middle ones.
+2. Step 1: In order, the new data is 7, 12, 13, 16, 24, 24, 50.
+3. Step 2: There are 7 values now, so the new median is the middle one, 16.
+4. Step 3: Increase = 16 - 14.5 = 1.5.
+
+Answer: 1.5
+"""
+working_regular = """
+1. In order the new data is 7, 12, 13, 16, 24, 24, 50.
+2. New median = 16.
+3. Increase = 16 - 14.5 = 1.5.
+
+Answer: 1.5
+"""
 difficulty = 0.88
 generated = true
 
@@ -389,6 +542,21 @@ generated = true
 prompt = "The data 2, 2, 6, 8, 19, 20, 22, 30, 30 has median 19. The value 32 is added. By how much does the median increase?"
 type = "short_answer"
 answer = "0.5"
+working = """
+1. The median is the middle value when the data is in order. With an even number of values, it is halfway between the two middle ones.
+2. Step 1: In order, the new data is 2, 2, 6, 8, 19, 20, 22, 30, 30, 32.
+3. Step 2: There are 10 values now, so the new median is halfway between 19 and 20, which is 19.5.
+4. Step 3: Increase = 19.5 - 19 = 0.5.
+
+Answer: 0.5
+"""
+working_regular = """
+1. In order the new data is 2, 2, 6, 8, 19, 20, 22, 30, 30, 32.
+2. New median = 19.5.
+3. Increase = 19.5 - 19 = 0.5.
+
+Answer: 0.5
+"""
 difficulty = 0.95
 generated = true
 
@@ -675,6 +843,17 @@ generated = true
 prompt = "What is the class mark (mid-point) of the class 30–34?"
 type = "short_answer"
 answer = "32"
+working = """
+1. The class mark is the middle of the class: add the two ends and divide by 2.
+2. Step 1: Class mark = (30 + 34) ÷ 2 = 64 ÷ 2 = 32.
+
+Answer: 32
+"""
+working_regular = """
+1. Class mark = (30 + 34) ÷ 2 = 32.
+
+Answer: 32
+"""
 difficulty = 0.15
 generated = true
 
@@ -682,6 +861,17 @@ generated = true
 prompt = "What is the class mark (mid-point) of the class 50–59?"
 type = "short_answer"
 answer = "54.5"
+working = """
+1. The class mark is the middle of the class: add the two ends and divide by 2.
+2. Step 1: Class mark = (50 + 59) ÷ 2 = 109 ÷ 2 = 54.5.
+
+Answer: 54.5
+"""
+working_regular = """
+1. Class mark = (50 + 59) ÷ 2 = 54.5.
+
+Answer: 54.5
+"""
 difficulty = 0.22
 generated = true
 
@@ -709,6 +899,17 @@ difficulty = 0.3
 prompt = "What is the class mark (mid-point) of the class 20–29?"
 type = "short_answer"
 answer = "24.5"
+working = """
+1. The class mark is the middle of the class: add the two ends and divide by 2.
+2. Step 1: Class mark = (20 + 29) ÷ 2 = 49 ÷ 2 = 24.5.
+
+Answer: 24.5
+"""
+working_regular = """
+1. Class mark = (20 + 29) ÷ 2 = 24.5.
+
+Answer: 24.5
+"""
 difficulty = 0.3
 generated = true
 
@@ -717,6 +918,19 @@ prompt = "Marks (class: number of pupils) 40–49: 14, 50–59: 5, 60–69: 1, 7
 type = "multiple_choice"
 options = ["60–69", "70–79", "50–59", "40–49"]
 answer = "40–49"
+working = """
+1. Frequency means how many. The modal class is the class with the most.
+2. Step 1: Look for the biggest frequency in the list.
+3. Step 2: The biggest is 14, for 40–49.
+
+Answer: 40–49
+"""
+working_regular = """
+1. The modal class has the highest frequency.
+2. 40–49 has 14 pupils.
+
+Answer: 40–49
+"""
 difficulty = 0.37
 generated = true
 
@@ -725,6 +939,19 @@ prompt = "Marks (class: number of pupils) 15–19: 10, 20–24: 4, 25–29: 9, 3
 type = "multiple_choice"
 options = ["20–24", "30–34", "25–29", "15–19"]
 answer = "15–19"
+working = """
+1. Frequency means how many. The modal class is the class with the most.
+2. Step 1: Look for the biggest frequency in the list.
+3. Step 2: The biggest is 10, for 15–19.
+
+Answer: 15–19
+"""
+working_regular = """
+1. The modal class has the highest frequency.
+2. 15–19 has 10 pupils.
+
+Answer: 15–19
+"""
 difficulty = 0.44
 generated = true
 
@@ -733,6 +960,19 @@ prompt = "Marks (class: number of pupils) 10–19: 9, 20–29: 9, 30–39: 5, 40
 type = "multiple_choice"
 options = ["20–29", "10–19", "30–39", "40–49"]
 answer = "40–49"
+working = """
+1. The median is the middle pupil when all pupils are in order. Find that pupil's position, then count through the classes.
+2. Step 1: There are 51 pupils, so the median position is (51 + 1) ÷ 2 = 26.
+3. Step 2: Running totals: up to 19: 9, up to 29: 18, up to 39: 23, up to 49: 36, up to 59: 51. The first to reach 26 is 40–49.
+
+Answer: 40–49
+"""
+working_regular = """
+1. There are 51 pupils, so the median position is (51 + 1) ÷ 2 = 26.
+2. Add frequencies until the running total reaches it: the class is 40–49.
+
+Answer: 40–49
+"""
 difficulty = 0.51
 generated = true
 
@@ -741,6 +981,19 @@ prompt = "Marks (class: number of pupils) 15–19: 4, 20–24: 1, 25–29: 9, 30
 type = "multiple_choice"
 options = ["30–34", "25–29", "15–19", "20–24"]
 answer = "25–29"
+working = """
+1. The median is the middle pupil when all pupils are in order. Find that pupil's position, then count through the classes.
+2. Step 1: There are 21 pupils, so the median position is (21 + 1) ÷ 2 = 11.
+3. Step 2: Running totals: up to 19: 4, up to 24: 5, up to 29: 14, up to 34: 21. The first to reach 11 is 25–29.
+
+Answer: 25–29
+"""
+working_regular = """
+1. There are 21 pupils, so the median position is (21 + 1) ÷ 2 = 11.
+2. Add frequencies until the running total reaches it: the class is 25–29.
+
+Answer: 25–29
+"""
 difficulty = 0.59
 generated = true
 
@@ -755,6 +1008,22 @@ difficulty = 0.6
 prompt = "Using class marks, estimate the mean of: 5–9: 6, 10–14: 6, 15–19: 5, 20–24: 8 (class: frequency)."
 type = "short_answer"
 answer = "15"
+working = """
+1. We do not know each exact value, so use the class mark (the middle) for everyone in that class. Mean ≈ Σfx ÷ Σf. Σ means 'add them all up', f is the frequency and x is the class mark.
+2. Step 1: Class marks: 7, 12, 17, 22.
+3. Step 2: Multiply each class mark by its frequency: 7 × 6 = 42, 12 × 6 = 72, 17 × 5 = 85, 22 × 8 = 176.
+4. Step 3: Add them: Σfx = 375. Add the frequencies: Σf = 25.
+5. Step 4: Mean ≈ 375 ÷ 25 = 15.
+
+Answer: 15
+"""
+working_regular = """
+1. Class marks: 7, 12, 17, 22.
+2. Σfx = 375 and Σf = 25.
+3. Mean ≈ 375 ÷ 25 = 15.
+
+Answer: 15
+"""
 difficulty = 0.66
 generated = true
 
@@ -762,6 +1031,22 @@ generated = true
 prompt = "Using class marks, estimate the mean of: 20–24: 4, 25–29: 4, 30–34: 8, 35–39: 4 (class: frequency)."
 type = "short_answer"
 answer = "30"
+working = """
+1. We do not know each exact value, so use the class mark (the middle) for everyone in that class. Mean ≈ Σfx ÷ Σf. Σ means 'add them all up', f is the frequency and x is the class mark.
+2. Step 1: Class marks: 22, 27, 32, 37.
+3. Step 2: Multiply each class mark by its frequency: 22 × 4 = 88, 27 × 4 = 108, 32 × 8 = 256, 37 × 4 = 148.
+4. Step 3: Add them: Σfx = 600. Add the frequencies: Σf = 20.
+5. Step 4: Mean ≈ 600 ÷ 20 = 30.
+
+Answer: 30
+"""
+working_regular = """
+1. Class marks: 22, 27, 32, 37.
+2. Σfx = 600 and Σf = 20.
+3. Mean ≈ 600 ÷ 20 = 30.
+
+Answer: 30
+"""
 difficulty = 0.73
 generated = true
 
@@ -769,6 +1054,17 @@ generated = true
 prompt = "True or false: a mean worked out from grouped data is only an estimate."
 type = "true_false"
 answer = "True"
+working = """
+1. We use class marks, not the actual values.
+2. So the statement is true.
+
+Answer: True
+"""
+working_regular = """
+1. We use class marks, not the actual values.
+
+Answer: True
+"""
 difficulty = 0.8
 generated = true
 
@@ -776,6 +1072,17 @@ generated = true
 prompt = "True or false: the class width of 60–69 is 9."
 type = "true_false"
 answer = "False"
+working = """
+1. The width is the gap between lower limits: 10, not 9.
+2. So the statement is false.
+
+Answer: False
+"""
+working_regular = """
+1. The width is the gap between lower limits: 10, not 9.
+
+Answer: False
+"""
 difficulty = 0.88
 generated = true
 
@@ -783,5 +1090,16 @@ generated = true
 prompt = "True or false: the class width of 0–9 is 10."
 type = "true_false"
 answer = "True"
+working = """
+1. Class width = 10 - 0 = 10.
+2. So the statement is true.
+
+Answer: True
+"""
+working_regular = """
+1. Class width = 10 - 0 = 10.
+
+Answer: True
+"""
 difficulty = 0.95
 generated = true

@@ -353,6 +353,24 @@ prompt = "Expand (m + 7)(m + 1)."
 type = "multiple_choice"
 options = ["m² + 8m - 7", "m² + 8m + 7", "m² + 7", "m² - 8m + 7"]
 answer = "m² + 8m + 7"
+working = """
+1. Multiply each term in the first bracket by each term in the second.
+2. Use FOIL: First, Outer, Inner, Last. Keep each sign with the number after it.
+3. First: m × m = m².
+4. Outer: m × 1 = m. Inner: 7 × m = 7m.
+5. These are like terms, so collect them: m and 7m make 8m.
+6. Last: 7 × 1 = 7.
+7. So the answer is m² + 8m + 7.
+
+Answer: m² + 8m + 7
+"""
+working_regular = """
+1. Multiply each term in the first bracket by each term in the second.
+2. m × m = m²; outer and inner terms: m and 7m, which add to 8m; last terms: 7 × 1 = 7.
+3. So the answer is m² + 8m + 7.
+
+Answer: m² + 8m + 7
+"""
 difficulty = 0.15
 generated = true
 
@@ -361,6 +379,24 @@ prompt = "Expand (a + 5)²."
 type = "multiple_choice"
 options = ["a² + 10a - 25", "a² + 25", "a² + 10a + 25", "a² - 10a + 25"]
 answer = "a² + 10a + 25"
+working = """
+1. Squaring means multiplying the bracket by itself, so write it as (a + 5)(a + 5).
+2. Use FOIL: First, Outer, Inner, Last. Keep each sign with the number after it.
+3. First: a × a = a².
+4. Outer: a × 5 = 5a. Inner: 5 × a = 5a.
+5. These are like terms, so collect them: 5a and 5a make 10a.
+6. Last: 5 × 5 = 25.
+7. So the answer is a² + 10a + 25.
+
+Answer: a² + 10a + 25
+"""
+working_regular = """
+1. Write it as (a + 5)(a + 5).
+2. a × a = a²; outer and inner terms: 5a and 5a, which add to 10a; last terms: 5 × 5 = 25.
+3. So the answer is a² + 10a + 25.
+
+Answer: a² + 10a + 25
+"""
 difficulty = 0.22
 generated = true
 
@@ -376,6 +412,24 @@ prompt = "Expand (k + 5)(k + 7)."
 type = "multiple_choice"
 options = ["k² + 12k - 35", "k² - 12k + 35", "k² + 35", "k² + 12k + 35"]
 answer = "k² + 12k + 35"
+working = """
+1. Multiply each term in the first bracket by each term in the second.
+2. Use FOIL: First, Outer, Inner, Last. Keep each sign with the number after it.
+3. First: k × k = k².
+4. Outer: k × 7 = 7k. Inner: 5 × k = 5k.
+5. These are like terms, so collect them: 7k and 5k make 12k.
+6. Last: 5 × 7 = 35.
+7. So the answer is k² + 12k + 35.
+
+Answer: k² + 12k + 35
+"""
+working_regular = """
+1. Multiply each term in the first bracket by each term in the second.
+2. k × k = k²; outer and inner terms: 7k and 5k, which add to 12k; last terms: 5 × 7 = 35.
+3. So the answer is k² + 12k + 35.
+
+Answer: k² + 12k + 35
+"""
 difficulty = 0.3
 generated = true
 
@@ -384,6 +438,24 @@ prompt = "Expand (x + 7)(x + 6)."
 type = "multiple_choice"
 options = ["x² - 13x + 42", "x² + 13x + 42", "x² + 42", "x² + 13x - 42"]
 answer = "x² + 13x + 42"
+working = """
+1. Multiply each term in the first bracket by each term in the second.
+2. Use FOIL: First, Outer, Inner, Last. Keep each sign with the number after it.
+3. First: x × x = x².
+4. Outer: x × 6 = 6x. Inner: 7 × x = 7x.
+5. These are like terms, so collect them: 6x and 7x make 13x.
+6. Last: 7 × 6 = 42.
+7. So the answer is x² + 13x + 42.
+
+Answer: x² + 13x + 42
+"""
+working_regular = """
+1. Multiply each term in the first bracket by each term in the second.
+2. x × x = x²; outer and inner terms: 6x and 7x, which add to 13x; last terms: 7 × 6 = 42.
+3. So the answer is x² + 13x + 42.
+
+Answer: x² + 13x + 42
+"""
 difficulty = 0.37
 generated = true
 
@@ -392,6 +464,24 @@ prompt = "Expand (x + 6)(x - 4)."
 type = "multiple_choice"
 options = ["x² - 2x - 24", "x² + 2x - 24", "x² - 24", "x² + 2x + 24"]
 answer = "x² + 2x - 24"
+working = """
+1. Multiply each term in the first bracket by each term in the second.
+2. Use FOIL: First, Outer, Inner, Last. Keep each sign with the number after it.
+3. First: x × x = x².
+4. Outer: x × (-4) = -4x. Inner: 6 × x = 6x.
+5. These are like terms, so collect them: -4x and 6x make 2x.
+6. Last: 6 × (-4) = -24.
+7. So the answer is x² + 2x - 24.
+
+Answer: x² + 2x - 24
+"""
+working_regular = """
+1. Multiply each term in the first bracket by each term in the second.
+2. x × x = x²; outer and inner terms: -4x and 6x, which add to 2x; last terms: 6 × -4 = -24.
+3. So the answer is x² + 2x - 24.
+
+Answer: x² + 2x - 24
+"""
 difficulty = 0.44
 generated = true
 
@@ -414,6 +504,24 @@ prompt = "Expand (x + 5)(x - 7)."
 type = "multiple_choice"
 options = ["x² - 2x - 35", "x² + 2x - 35", "x² - 2x + 35", "x² - 35"]
 answer = "x² - 2x - 35"
+working = """
+1. Multiply each term in the first bracket by each term in the second.
+2. Use FOIL: First, Outer, Inner, Last. Keep each sign with the number after it.
+3. First: x × x = x².
+4. Outer: x × (-7) = -7x. Inner: 5 × x = 5x.
+5. These are like terms, so collect them: -7x and 5x make -2x.
+6. Last: 5 × (-7) = -35.
+7. So the answer is x² - 2x - 35.
+
+Answer: x² - 2x - 35
+"""
+working_regular = """
+1. Multiply each term in the first bracket by each term in the second.
+2. x × x = x²; outer and inner terms: -7x and 5x, which add to -2x; last terms: 5 × -7 = -35.
+3. So the answer is x² - 2x - 35.
+
+Answer: x² - 2x - 35
+"""
 difficulty = 0.51
 generated = true
 
@@ -422,6 +530,24 @@ prompt = "Expand (m - 7)(m - 5)."
 type = "multiple_choice"
 options = ["m² + 12m + 35", "m² + 35", "m² - 12m + 35", "m² - 12m - 35"]
 answer = "m² - 12m + 35"
+working = """
+1. Multiply each term in the first bracket by each term in the second.
+2. Use FOIL: First, Outer, Inner, Last. Keep each sign with the number after it.
+3. First: m × m = m².
+4. Outer: m × (-5) = -5m. Inner: (-7) × m = -7m.
+5. These are like terms, so collect them: -5m and -7m make -12m.
+6. Last: (-7) × (-5) = 35.
+7. So the answer is m² - 12m + 35.
+
+Answer: m² - 12m + 35
+"""
+working_regular = """
+1. Multiply each term in the first bracket by each term in the second.
+2. m × m = m²; outer and inner terms: -5m and -7m, which add to -12m; last terms: -7 × -5 = 35.
+3. So the answer is m² - 12m + 35.
+
+Answer: m² - 12m + 35
+"""
 difficulty = 0.59
 generated = true
 
@@ -430,6 +556,24 @@ prompt = "Expand (t + 8)²."
 type = "multiple_choice"
 options = ["t² + 64", "t² - 16t + 64", "t² + 16t + 64", "t² + 16t - 64"]
 answer = "t² + 16t + 64"
+working = """
+1. Squaring means multiplying the bracket by itself, so write it as (t + 8)(t + 8).
+2. Use FOIL: First, Outer, Inner, Last. Keep each sign with the number after it.
+3. First: t × t = t².
+4. Outer: t × 8 = 8t. Inner: 8 × t = 8t.
+5. These are like terms, so collect them: 8t and 8t make 16t.
+6. Last: 8 × 8 = 64.
+7. So the answer is t² + 16t + 64.
+
+Answer: t² + 16t + 64
+"""
+working_regular = """
+1. Write it as (t + 8)(t + 8).
+2. t × t = t²; outer and inner terms: 8t and 8t, which add to 16t; last terms: 8 × 8 = 64.
+3. So the answer is t² + 16t + 64.
+
+Answer: t² + 16t + 64
+"""
 difficulty = 0.66
 generated = true
 
@@ -445,6 +589,24 @@ prompt = "Expand (k + 7)²."
 type = "multiple_choice"
 options = ["k² + 14k + 49", "k² - 14k + 49", "k² + 14k - 49", "k² + 49"]
 answer = "k² + 14k + 49"
+working = """
+1. Squaring means multiplying the bracket by itself, so write it as (k + 7)(k + 7).
+2. Use FOIL: First, Outer, Inner, Last. Keep each sign with the number after it.
+3. First: k × k = k².
+4. Outer: k × 7 = 7k. Inner: 7 × k = 7k.
+5. These are like terms, so collect them: 7k and 7k make 14k.
+6. Last: 7 × 7 = 49.
+7. So the answer is k² + 14k + 49.
+
+Answer: k² + 14k + 49
+"""
+working_regular = """
+1. Write it as (k + 7)(k + 7).
+2. k × k = k²; outer and inner terms: 7k and 7k, which add to 14k; last terms: 7 × 7 = 49.
+3. So the answer is k² + 14k + 49.
+
+Answer: k² + 14k + 49
+"""
 difficulty = 0.73
 generated = true
 
@@ -453,6 +615,24 @@ prompt = "Expand (2a + 1)(3a - 1)."
 type = "multiple_choice"
 options = ["6a² + a + 1", "6a² + a - 1", "6a² - a - 1", "6a² - 1"]
 answer = "6a² + a - 1"
+working = """
+1. Multiply each term in the first bracket by each term in the second.
+2. Use FOIL: First, Outer, Inner, Last. Keep each sign with the number after it.
+3. First: 2a × 3a = 6a².
+4. Outer: 2a × (-1) = -2a. Inner: 1 × 3a = 3a.
+5. These are like terms, so collect them: -2a and 3a make a.
+6. Last: 1 × (-1) = -1.
+7. So the answer is 6a² + a - 1.
+
+Answer: 6a² + a - 1
+"""
+working_regular = """
+1. Multiply each term in the first bracket by each term in the second.
+2. 2a × 3a = 6a²; outer and inner terms: -2a and 3a, which add to a; last terms: 1 × -1 = -1.
+3. So the answer is 6a² + a - 1.
+
+Answer: 6a² + a - 1
+"""
 difficulty = 0.8
 generated = true
 
@@ -461,6 +641,24 @@ prompt = "Expand (2n - 2)(n + 5)."
 type = "multiple_choice"
 options = ["2n² - 8n - 10", "2n² - 10", "2n² + 8n + 10", "2n² + 8n - 10"]
 answer = "2n² + 8n - 10"
+working = """
+1. Multiply each term in the first bracket by each term in the second.
+2. Use FOIL: First, Outer, Inner, Last. Keep each sign with the number after it.
+3. First: 2n × n = 2n².
+4. Outer: 2n × 5 = 10n. Inner: (-2) × n = -2n.
+5. These are like terms, so collect them: 10n and -2n make 8n.
+6. Last: (-2) × 5 = -10.
+7. So the answer is 2n² + 8n - 10.
+
+Answer: 2n² + 8n - 10
+"""
+working_regular = """
+1. Multiply each term in the first bracket by each term in the second.
+2. 2n × n = 2n²; outer and inner terms: 10n and -2n, which add to 8n; last terms: -2 × 5 = -10.
+3. So the answer is 2n² + 8n - 10.
+
+Answer: 2n² + 8n - 10
+"""
 difficulty = 0.88
 generated = true
 
@@ -469,6 +667,24 @@ prompt = "Expand (4k - 5)(2k + 3)."
 type = "multiple_choice"
 options = ["8k² + 2k - 15", "8k² - 2k - 15", "8k² - 15", "8k² + 2k + 15"]
 answer = "8k² + 2k - 15"
+working = """
+1. Multiply each term in the first bracket by each term in the second.
+2. Use FOIL: First, Outer, Inner, Last. Keep each sign with the number after it.
+3. First: 4k × 2k = 8k².
+4. Outer: 4k × 3 = 12k. Inner: (-5) × 2k = -10k.
+5. These are like terms, so collect them: 12k and -10k make 2k.
+6. Last: (-5) × 3 = -15.
+7. So the answer is 8k² + 2k - 15.
+
+Answer: 8k² + 2k - 15
+"""
+working_regular = """
+1. Multiply each term in the first bracket by each term in the second.
+2. 4k × 2k = 8k²; outer and inner terms: 12k and -10k, which add to 2k; last terms: -5 × 3 = -15.
+3. So the answer is 8k² + 2k - 15.
+
+Answer: 8k² + 2k - 15
+"""
 difficulty = 0.95
 generated = true
 
@@ -757,6 +973,20 @@ prompt = "Factorise 3m + 21."
 type = "multiple_choice"
 options = ["3(m - 7)", "21(m + 1)", "3(m + 7)", "3(m + 21)"]
 answer = "3(m + 7)"
+working = """
+1. Factorising is expanding backwards. Find what every term shares and put it outside a bracket.
+2. The HCF of 3 and 21 is 3.
+3. Divide each term by 3: 3m ÷ 3 = m and 21 ÷ 3 = 7. So 3m + 21 = 3(m + 7).
+4. Check by expanding: 3(m + 7) = 3m + 21. ✓
+
+Answer: 3(m + 7)
+"""
+working_regular = """
+1. The HCF of 3 and 21 is 3.
+2. Divide each term by 3: 3(m + 7).
+
+Answer: 3(m + 7)
+"""
 difficulty = 0.15
 generated = true
 
@@ -772,6 +1002,20 @@ prompt = "Factorise 16p - 72."
 type = "multiple_choice"
 options = ["8(2p - 72)", "8(2p + 9)", "16(p - 9)", "8(2p - 9)"]
 answer = "8(2p - 9)"
+working = """
+1. Factorising is expanding backwards. Find what every term shares and put it outside a bracket.
+2. The HCF of 16 and 72 is 8.
+3. Divide each term by 8: 16p ÷ 8 = 2p and (-72) ÷ 8 = -9. So 16p - 72 = 8(2p - 9).
+4. Check by expanding: 8(2p - 9) = 16p - 72. ✓
+
+Answer: 8(2p - 9)
+"""
+working_regular = """
+1. The HCF of 16 and 72 is 8.
+2. Divide each term by 8: 8(2p - 9).
+
+Answer: 8(2p - 9)
+"""
 difficulty = 0.22
 generated = true
 
@@ -780,6 +1024,20 @@ prompt = "Factorise 9k + 33."
 type = "multiple_choice"
 options = ["3(3k + 33)", "9(k + 11)", "3(3k - 11)", "3(3k + 11)"]
 answer = "3(3k + 11)"
+working = """
+1. Factorising is expanding backwards. Find what every term shares and put it outside a bracket.
+2. The HCF of 9 and 33 is 3.
+3. Divide each term by 3: 9k ÷ 3 = 3k and 33 ÷ 3 = 11. So 9k + 33 = 3(3k + 11).
+4. Check by expanding: 3(3k + 11) = 9k + 33. ✓
+
+Answer: 3(3k + 11)
+"""
+working_regular = """
+1. The HCF of 9 and 33 is 3.
+2. Divide each term by 3: 3(3k + 11).
+
+Answer: 3(3k + 11)
+"""
 difficulty = 0.3
 generated = true
 
@@ -788,6 +1046,20 @@ prompt = "Factorise 15p - 20."
 type = "multiple_choice"
 options = ["15(p - 4)", "5(3p - 4)", "5(3p + 4)", "5(3p - 20)"]
 answer = "5(3p - 4)"
+working = """
+1. Factorising is expanding backwards. Find what every term shares and put it outside a bracket.
+2. The HCF of 15 and 20 is 5.
+3. Divide each term by 5: 15p ÷ 5 = 3p and (-20) ÷ 5 = -4. So 15p - 20 = 5(3p - 4).
+4. Check by expanding: 5(3p - 4) = 15p - 20. ✓
+
+Answer: 5(3p - 4)
+"""
+working_regular = """
+1. The HCF of 15 and 20 is 5.
+2. Divide each term by 5: 5(3p - 4).
+
+Answer: 5(3p - 4)
+"""
 difficulty = 0.37
 generated = true
 
@@ -802,6 +1074,19 @@ prompt = "Factorise fully 15m² - 27m."
 type = "multiple_choice"
 options = ["3m(5m + 9)", "3m(5m - 9)", "3(5m² - 9m)", "m(15m - 27)"]
 answer = "3m(5m - 9)"
+working = """
+1. Numbers: the HCF of 15 and 27 is 3. Letters: m² = m × m, so both terms contain m. The common factor is 3m.
+2. Divide each term by 3m: 15m² ÷ 3m = 5m and -27m ÷ 3m = -9. So 15m² - 27m = 3m(5m - 9).
+3. Check by expanding: 3m(5m - 9) = 15m² - 27m. ✓
+
+Answer: 3m(5m - 9)
+"""
+working_regular = """
+1. Both terms share the number 3 and the letter m.
+2. Take out 3m: 15m² - 27m = 3m(5m - 9).
+
+Answer: 3m(5m - 9)
+"""
 difficulty = 0.44
 generated = true
 
@@ -824,6 +1109,19 @@ prompt = "Factorise fully 6y² + 6y."
 type = "multiple_choice"
 options = ["6y(y + 1)", "6(y² + y)", "6y(y - 1)", "y(6y + 6)"]
 answer = "6y(y + 1)"
+working = """
+1. Numbers: the HCF of 6 and 6 is 6. Letters: y² = y × y, so both terms contain y. The common factor is 6y.
+2. Divide each term by 6y: 6y² ÷ 6y = y and 6y ÷ 6y = 1. So 6y² + 6y = 6y(y + 1).
+3. Check by expanding: 6y(y + 1) = 6y² + 6y. ✓
+
+Answer: 6y(y + 1)
+"""
+working_regular = """
+1. Both terms share the number 6 and the letter y.
+2. Take out 6y: 6y² + 6y = 6y(y + 1).
+
+Answer: 6y(y + 1)
+"""
 difficulty = 0.51
 generated = true
 
@@ -832,6 +1130,19 @@ prompt = "Factorise fully 25n² - 20n."
 type = "multiple_choice"
 options = ["5n(5n + 4)", "5(5n² - 4n)", "5n(5n - 4)", "n(25n - 20)"]
 answer = "5n(5n - 4)"
+working = """
+1. Numbers: the HCF of 25 and 20 is 5. Letters: n² = n × n, so both terms contain n. The common factor is 5n.
+2. Divide each term by 5n: 25n² ÷ 5n = 5n and -20n ÷ 5n = -4. So 25n² - 20n = 5n(5n - 4).
+3. Check by expanding: 5n(5n - 4) = 25n² - 20n. ✓
+
+Answer: 5n(5n - 4)
+"""
+working_regular = """
+1. Both terms share the number 5 and the letter n.
+2. Take out 5n: 25n² - 20n = 5n(5n - 4).
+
+Answer: 5n(5n - 4)
+"""
 difficulty = 0.59
 generated = true
 
@@ -840,6 +1151,19 @@ prompt = "Factorise fully 10ms + 35s²."
 type = "multiple_choice"
 options = ["5s(2m + 7s)", "5(2ms + 7s²)", "s(10m + 35s)", "5s(2m + 7)"]
 answer = "5s(2m + 7s)"
+working = """
+1. Numbers: the HCF of 10 and 35 is 5. Letters: s is in both terms, but m is only in the first. The common factor is 5s.
+2. Divide each term by 5s: 10ms ÷ 5s = 2m and 35s² ÷ 5s = 7s. So 5s(2m + 7s).
+3. Check by expanding: 5s(2m + 7s) = 10ms + 35s². ✓
+
+Answer: 5s(2m + 7s)
+"""
+working_regular = """
+1. Both terms contain 5 and s.
+2. Take out 5s: 5s(2m + 7s).
+
+Answer: 5s(2m + 7s)
+"""
 difficulty = 0.66
 generated = true
 
@@ -848,6 +1172,19 @@ prompt = "Factorise fully 25ms + 15s²."
 type = "multiple_choice"
 options = ["5s(5m + 3)", "5(5ms + 3s²)", "s(25m + 15s)", "5s(5m + 3s)"]
 answer = "5s(5m + 3s)"
+working = """
+1. Numbers: the HCF of 25 and 15 is 5. Letters: s is in both terms, but m is only in the first. The common factor is 5s.
+2. Divide each term by 5s: 25ms ÷ 5s = 5m and 15s² ÷ 5s = 3s. So 5s(5m + 3s).
+3. Check by expanding: 5s(5m + 3s) = 25ms + 15s². ✓
+
+Answer: 5s(5m + 3s)
+"""
+working_regular = """
+1. Both terms contain 5 and s.
+2. Take out 5s: 5s(5m + 3s).
+
+Answer: 5s(5m + 3s)
+"""
 difficulty = 0.73
 generated = true
 
@@ -856,6 +1193,19 @@ prompt = "Factorise fully 15p³ + 20p² - 20p."
 type = "multiple_choice"
 options = ["5(3p³ + 4p² - 4p)", "5p(3p² - 4p - 4)", "5p(3p² + 4p - 4)", "p(15p² + 20p - 20)"]
 answer = "5p(3p² + 4p - 4)"
+working = """
+1. Numbers: 5 divides every number, and what is left has no common factor. Letters: every term has at least one p. The lowest power is p, so the common factor is 5p.
+2. Divide each term by 5p. Dividing by p lowers each power by 1: p³ becomes p², p² becomes p, and p becomes 1. So 5p(3p² + 4p - 4).
+3. Check by expanding the bracket: you get back the question. ✓
+
+Answer: 5p(3p² + 4p - 4)
+"""
+working_regular = """
+1. Every term has the number 5 and at least one p.
+2. Take out 5p: 5p(3p² + 4p - 4).
+
+Answer: 5p(3p² + 4p - 4)
+"""
 difficulty = 0.8
 generated = true
 
@@ -864,6 +1214,19 @@ prompt = "Factorise fully 8a³ - 2a² - 6a."
 type = "multiple_choice"
 options = ["2a(4a² - a - 3)", "2(4a³ - a² - 3a)", "a(8a² - 2a - 6)", "2a(4a² + a - 3)"]
 answer = "2a(4a² - a - 3)"
+working = """
+1. Numbers: 2 divides every number, and what is left has no common factor. Letters: every term has at least one a. The lowest power is a, so the common factor is 2a.
+2. Divide each term by 2a. Dividing by a lowers each power by 1: a³ becomes a², a² becomes a, and a becomes 1. So 2a(4a² - a - 3).
+3. Check by expanding the bracket: you get back the question. ✓
+
+Answer: 2a(4a² - a - 3)
+"""
+working_regular = """
+1. Every term has the number 2 and at least one a.
+2. Take out 2a: 2a(4a² - a - 3).
+
+Answer: 2a(4a² - a - 3)
+"""
 difficulty = 0.88
 generated = true
 
@@ -872,6 +1235,19 @@ prompt = "Factorise fully 8y³ - 8y² + 4y."
 type = "multiple_choice"
 options = ["4y(2y² + 2y + 1)", "4y(2y² - 2y + 1)", "y(8y² - 8y + 4)", "4(2y³ - 2y² + y)"]
 answer = "4y(2y² - 2y + 1)"
+working = """
+1. Numbers: 4 divides every number, and what is left has no common factor. Letters: every term has at least one y. The lowest power is y, so the common factor is 4y.
+2. Divide each term by 4y. Dividing by y lowers each power by 1: y³ becomes y², y² becomes y, and y becomes 1. So 4y(2y² - 2y + 1).
+3. Check by expanding the bracket: you get back the question. ✓
+
+Answer: 4y(2y² - 2y + 1)
+"""
+working_regular = """
+1. Every term has the number 4 and at least one y.
+2. Take out 4y: 4y(2y² - 2y + 1).
+
+Answer: 4y(2y² - 2y + 1)
+"""
 difficulty = 0.95
 generated = true
 
@@ -1165,6 +1541,20 @@ prompt = "Factorise y² + 11y + 30."
 type = "multiple_choice"
 options = ["(y + 5)(y + 6)", "(y - 5)(y - 6)", "(y + 5)(y - 6)", "(y - 5)(y + 6)"]
 answer = "(y + 5)(y + 6)"
+working = """
+1. Find two numbers that multiply to 30 (the number on its own) and add to 11 (the number in front of y).
+2. The product is positive, so both numbers have the same sign: both positive.
+3. They are 5 and 6: 5 × 6 = 30 and 5 + 6 = 11. So y² + 11y + 30 = (y + 5)(y + 6).
+4. Check by expanding (y + 5)(y + 6): you get y² + 11y + 30. ✓
+
+Answer: (y + 5)(y + 6)
+"""
+working_regular = """
+1. Find two numbers that multiply to 30 and add to 11.
+2. They are 5 and 6, so y² + 11y + 30 = (y + 5)(y + 6).
+
+Answer: (y + 5)(y + 6)
+"""
 difficulty = 0.15
 generated = true
 
@@ -1173,6 +1563,20 @@ prompt = "Factorise p² + 7p + 10."
 type = "multiple_choice"
 options = ["(p - 2)(p - 5)", "(p + 2)(p - 5)", "(p + 2)(p + 5)", "(p - 2)(p + 5)"]
 answer = "(p + 2)(p + 5)"
+working = """
+1. Find two numbers that multiply to 10 (the number on its own) and add to 7 (the number in front of p).
+2. The product is positive, so both numbers have the same sign: both positive.
+3. They are 2 and 5: 2 × 5 = 10 and 2 + 5 = 7. So p² + 7p + 10 = (p + 2)(p + 5).
+4. Check by expanding (p + 2)(p + 5): you get p² + 7p + 10. ✓
+
+Answer: (p + 2)(p + 5)
+"""
+working_regular = """
+1. Find two numbers that multiply to 10 and add to 7.
+2. They are 2 and 5, so p² + 7p + 10 = (p + 2)(p + 5).
+
+Answer: (p + 2)(p + 5)
+"""
 difficulty = 0.22
 generated = true
 
@@ -1188,6 +1592,20 @@ prompt = "Factorise n² + 12n + 32."
 type = "multiple_choice"
 options = ["(n - 4)(n - 8)", "(n - 4)(n + 8)", "(n + 4)(n + 8)", "(n + 4)(n - 8)"]
 answer = "(n + 4)(n + 8)"
+working = """
+1. Find two numbers that multiply to 32 (the number on its own) and add to 12 (the number in front of n).
+2. The product is positive, so both numbers have the same sign: both positive.
+3. They are 4 and 8: 4 × 8 = 32 and 4 + 8 = 12. So n² + 12n + 32 = (n + 4)(n + 8).
+4. Check by expanding (n + 4)(n + 8): you get n² + 12n + 32. ✓
+
+Answer: (n + 4)(n + 8)
+"""
+working_regular = """
+1. Find two numbers that multiply to 32 and add to 12.
+2. They are 4 and 8, so n² + 12n + 32 = (n + 4)(n + 8).
+
+Answer: (n + 4)(n + 8)
+"""
 difficulty = 0.3
 generated = true
 
@@ -1196,6 +1614,20 @@ prompt = "Factorise p² - 5p + 4."
 type = "multiple_choice"
 options = ["(p + 4)(p + 1)", "(p - 4)(p + 1)", "(p - 4)(p - 1)", "(p + 4)(p - 1)"]
 answer = "(p - 4)(p - 1)"
+working = """
+1. Find two numbers that multiply to 4 (the number on its own) and add to -5 (the number in front of p).
+2. The product is positive, so both numbers have the same sign: both negative.
+3. They are -4 and -1: -4 × (-1) = 4 and -4 + (-1) = -5. So p² - 5p + 4 = (p - 4)(p - 1).
+4. Check by expanding (p - 4)(p - 1): you get p² - 5p + 4. ✓
+
+Answer: (p - 4)(p - 1)
+"""
+working_regular = """
+1. Find two numbers that multiply to 4 and add to -5.
+2. They are -4 and -1, so p² - 5p + 4 = (p - 4)(p - 1).
+
+Answer: (p - 4)(p - 1)
+"""
 difficulty = 0.37
 generated = true
 
@@ -1204,6 +1636,20 @@ prompt = "Factorise p² - 6p + 8."
 type = "multiple_choice"
 options = ["(p - 4)(p - 2)", "(p - 4)(p + 2)", "(p + 4)(p + 2)", "(p + 4)(p - 2)"]
 answer = "(p - 4)(p - 2)"
+working = """
+1. Find two numbers that multiply to 8 (the number on its own) and add to -6 (the number in front of p).
+2. The product is positive, so both numbers have the same sign: both negative.
+3. They are -4 and -2: -4 × (-2) = 8 and -4 + (-2) = -6. So p² - 6p + 8 = (p - 4)(p - 2).
+4. Check by expanding (p - 4)(p - 2): you get p² - 6p + 8. ✓
+
+Answer: (p - 4)(p - 2)
+"""
+working_regular = """
+1. Find two numbers that multiply to 8 and add to -6.
+2. They are -4 and -2, so p² - 6p + 8 = (p - 4)(p - 2).
+
+Answer: (p - 4)(p - 2)
+"""
 difficulty = 0.44
 generated = true
 
@@ -1219,6 +1665,20 @@ prompt = "Factorise p² - 14p + 45."
 type = "multiple_choice"
 options = ["(p + 9)(p - 5)", "(p + 9)(p + 5)", "(p - 9)(p + 5)", "(p - 9)(p - 5)"]
 answer = "(p - 9)(p - 5)"
+working = """
+1. Find two numbers that multiply to 45 (the number on its own) and add to -14 (the number in front of p).
+2. The product is positive, so both numbers have the same sign: both negative.
+3. They are -9 and -5: -9 × (-5) = 45 and -9 + (-5) = -14. So p² - 14p + 45 = (p - 9)(p - 5).
+4. Check by expanding (p - 9)(p - 5): you get p² - 14p + 45. ✓
+
+Answer: (p - 9)(p - 5)
+"""
+working_regular = """
+1. Find two numbers that multiply to 45 and add to -14.
+2. They are -9 and -5, so p² - 14p + 45 = (p - 9)(p - 5).
+
+Answer: (p - 9)(p - 5)
+"""
 difficulty = 0.51
 generated = true
 
@@ -1227,6 +1687,20 @@ prompt = "Factorise n² + 6n - 27."
 type = "multiple_choice"
 options = ["(n - 9)(n - 3)", "(n + 9)(n - 3)", "(n + 9)(n + 3)", "(n - 9)(n + 3)"]
 answer = "(n + 9)(n - 3)"
+working = """
+1. Find two numbers that multiply to -27 (the number on its own) and add to 6 (the number in front of n).
+2. The product is negative, so one number is positive and the other negative.
+3. They are 9 and -3: 9 × (-3) = -27 and 9 + (-3) = 6. So n² + 6n - 27 = (n + 9)(n - 3).
+4. Check by expanding (n + 9)(n - 3): you get n² + 6n - 27. ✓
+
+Answer: (n + 9)(n - 3)
+"""
+working_regular = """
+1. Find two numbers that multiply to -27 and add to 6.
+2. They are 9 and -3, so n² + 6n - 27 = (n + 9)(n - 3).
+
+Answer: (n + 9)(n - 3)
+"""
 difficulty = 0.59
 generated = true
 
@@ -1242,6 +1716,20 @@ prompt = "Factorise a² - a - 30."
 type = "multiple_choice"
 options = ["(a - 5)(a + 6)", "(a + 5)(a - 6)", "(a + 5)(a + 6)", "(a - 5)(a - 6)"]
 answer = "(a + 5)(a - 6)"
+working = """
+1. Find two numbers that multiply to -30 (the number on its own) and add to -1 (the number in front of a).
+2. The product is negative, so one number is positive and the other negative.
+3. They are 5 and -6: 5 × (-6) = -30 and 5 + (-6) = -1. So a² - a - 30 = (a + 5)(a - 6).
+4. Check by expanding (a + 5)(a - 6): you get a² - a - 30. ✓
+
+Answer: (a + 5)(a - 6)
+"""
+working_regular = """
+1. Find two numbers that multiply to -30 and add to -1.
+2. They are 5 and -6, so a² - a - 30 = (a + 5)(a - 6).
+
+Answer: (a + 5)(a - 6)
+"""
 difficulty = 0.66
 generated = true
 
@@ -1256,6 +1744,19 @@ prompt = "Factorise y² - 64."
 type = "multiple_choice"
 options = ["(y + 64)(y - 1)", "(y + 8)(y - 8)", "(y - 8)(y - 8)", "(y + 8)(y + 8)"]
 answer = "(y + 8)(y - 8)"
+working = """
+1. 64 = 8 × 8 = 8². So y² - 64 is one square take away another: a difference of two squares, y² - 8².
+2. a² - b² = (a + b)(a - b), so y² - 8² = (y + 8)(y - 8).
+3. Check by expanding: y² - 8y + 8y - 64. The middle terms cancel, leaving y² - 64. ✓
+
+Answer: (y + 8)(y - 8)
+"""
+working_regular = """
+1. y² - 64 is a difference of two squares: y² - 8².
+2. a² - b² = (a + b)(a - b), so y² - 8² = (y + 8)(y - 8).
+
+Answer: (y + 8)(y - 8)
+"""
 difficulty = 0.73
 generated = true
 
@@ -1264,6 +1765,19 @@ prompt = "Factorise m² - 81."
 type = "multiple_choice"
 options = ["(m + 9)(m - 9)", "(m + 9)(m + 9)", "(m - 9)(m - 9)", "(m + 81)(m - 1)"]
 answer = "(m + 9)(m - 9)"
+working = """
+1. 81 = 9 × 9 = 9². So m² - 81 is one square take away another: a difference of two squares, m² - 9².
+2. a² - b² = (a + b)(a - b), so m² - 9² = (m + 9)(m - 9).
+3. Check by expanding: m² - 9m + 9m - 81. The middle terms cancel, leaving m² - 81. ✓
+
+Answer: (m + 9)(m - 9)
+"""
+working_regular = """
+1. m² - 81 is a difference of two squares: m² - 9².
+2. a² - b² = (a + b)(a - b), so m² - 9² = (m + 9)(m - 9).
+
+Answer: (m + 9)(m - 9)
+"""
 difficulty = 0.8
 generated = true
 
@@ -1271,6 +1785,18 @@ generated = true
 prompt = "a² + 8a - 48 = (a + 12)(a + k). What is k?"
 type = "short_answer"
 answer = "-4"
+working = """
+1. In (a + p)(a + q), the two numbers p and q multiply to give the number on its own and add to give the number in front of a. Here they multiply to -48 and add to 8.
+2. One number is 12. So 12 × k = -48, and k = -48 ÷ 12 = -4. Check: 12 + (-4) = 8. ✓
+
+Answer: -4
+"""
+working_regular = """
+1. The two numbers multiply to -48 and add to 8.
+2. 12 × k = -48, so k = -4. Check: 12 + (-4) = 8.
+
+Answer: -4
+"""
 difficulty = 0.88
 generated = true
 
@@ -1278,6 +1804,18 @@ generated = true
 prompt = "p² - 6p - 55 = (p + 5)(p + k). What is k?"
 type = "short_answer"
 answer = "-11"
+working = """
+1. In (p + p)(p + q), the two numbers p and q multiply to give the number on its own and add to give the number in front of p. Here they multiply to -55 and add to -6.
+2. One number is 5. So 5 × k = -55, and k = -55 ÷ 5 = -11. Check: 5 + (-11) = -6. ✓
+
+Answer: -11
+"""
+working_regular = """
+1. The two numbers multiply to -55 and add to -6.
+2. 5 × k = -55, so k = -11. Check: 5 + (-11) = -6.
+
+Answer: -11
+"""
 difficulty = 0.95
 generated = true
 
@@ -1580,6 +2118,20 @@ prompt = "Simplify m/4 + m/5."
 type = "multiple_choice"
 options = ["2m/9", "m/20", "9m/20", "9m/40"]
 answer = "9m/20"
+working = """
+1. To add fractions, the bottoms must be the same. Use the LCM of 4 and 5, which is 20.
+2. Change each fraction so it has 20 at the bottom. Multiply top and bottom of m/4 by 5: 5m/20. Multiply top and bottom of m/5 by 4: 4m/20.
+3. Now add the tops and keep the bottom: (5 + 4)m/20 = 9m/20.
+
+Answer: 9m/20
+"""
+working_regular = """
+1. The LCM of 4 and 5 is 20.
+2. m/4 = 5m/20 and m/5 = 4m/20.
+3. (5 + 4)m/20 = 9m/20.
+
+Answer: 9m/20
+"""
 difficulty = 0.15
 generated = true
 
@@ -1588,6 +2140,20 @@ prompt = "Simplify y/6 + y/4."
 type = "multiple_choice"
 options = ["5y/12", "y/5", "5y/24", "y/12"]
 answer = "5y/12"
+working = """
+1. To add fractions, the bottoms must be the same. Use the LCM of 6 and 4, which is 12.
+2. Change each fraction so it has 12 at the bottom. Multiply top and bottom of y/6 by 2: 2y/12. Multiply top and bottom of y/4 by 3: 3y/12.
+3. Now add the tops and keep the bottom: (2 + 3)y/12 = 5y/12.
+
+Answer: 5y/12
+"""
+working_regular = """
+1. The LCM of 6 and 4 is 12.
+2. y/6 = 2y/12 and y/4 = 3y/12.
+3. (2 + 3)y/12 = 5y/12.
+
+Answer: 5y/12
+"""
 difficulty = 0.22
 generated = true
 
@@ -1603,6 +2169,20 @@ prompt = "Simplify m/2 + m/6."
 type = "multiple_choice"
 options = ["m/4", "m/3", "m/6", "2m/3"]
 answer = "2m/3"
+working = """
+1. To add fractions, the bottoms must be the same. Use the LCM of 2 and 6, which is 6.
+2. Change each fraction so it has 6 at the bottom. Multiply top and bottom of m/2 by 3: 3m/6. m/6 already has 6 at the bottom.
+3. Now add the tops and keep the bottom: (3 + 1)m/6 = 2m/3.
+
+Answer: 2m/3
+"""
+working_regular = """
+1. The LCM of 2 and 6 is 6.
+2. m/2 = 3m/6 and m/6 = m/6.
+3. (3 + 1)m/6 = 2m/3.
+
+Answer: 2m/3
+"""
 difficulty = 0.3
 generated = true
 
@@ -1611,6 +2191,20 @@ prompt = "Simplify 5k/2 - k/12."
 type = "multiple_choice"
 options = ["29k/24", "2k/7", "29k/12", "k/12"]
 answer = "29k/12"
+working = """
+1. To subtract fractions, the bottoms must be the same. Use the LCM of 2 and 12, which is 12.
+2. Change each fraction so it has 12 at the bottom. Multiply top and bottom of 5k/2 by 6: 30k/12. k/12 already has 12 at the bottom.
+3. Now subtract the tops and keep the bottom: (30 - 1)k/12 = 29k/12.
+
+Answer: 29k/12
+"""
+working_regular = """
+1. The LCM of 2 and 12 is 12.
+2. 5k/2 = 30k/12 and k/12 = k/12.
+3. (30 - 1)k/12 = 29k/12.
+
+Answer: 29k/12
+"""
 difficulty = 0.37
 generated = true
 
@@ -1626,6 +2220,20 @@ prompt = "Simplify 4k/3 - k/12."
 type = "multiple_choice"
 options = ["k/12", "k/5", "5k/4", "5k/8"]
 answer = "5k/4"
+working = """
+1. To subtract fractions, the bottoms must be the same. Use the LCM of 3 and 12, which is 12.
+2. Change each fraction so it has 12 at the bottom. Multiply top and bottom of 4k/3 by 4: 16k/12. k/12 already has 12 at the bottom.
+3. Now subtract the tops and keep the bottom: (16 - 1)k/12 = 5k/4.
+
+Answer: 5k/4
+"""
+working_regular = """
+1. The LCM of 3 and 12 is 12.
+2. 4k/3 = 16k/12 and k/12 = k/12.
+3. (16 - 1)k/12 = 5k/4.
+
+Answer: 5k/4
+"""
 difficulty = 0.44
 generated = true
 
@@ -1634,6 +2242,20 @@ prompt = "Simplify 5x/4 - x/10."
 type = "multiple_choice"
 options = ["23x/20", "x/20", "2x/7", "23x/40"]
 answer = "23x/20"
+working = """
+1. To subtract fractions, the bottoms must be the same. Use the LCM of 4 and 10, which is 20.
+2. Change each fraction so it has 20 at the bottom. Multiply top and bottom of 5x/4 by 5: 25x/20. Multiply top and bottom of x/10 by 2: 2x/20.
+3. Now subtract the tops and keep the bottom: (25 - 2)x/20 = 23x/20.
+
+Answer: 23x/20
+"""
+working_regular = """
+1. The LCM of 4 and 10 is 20.
+2. 5x/4 = 25x/20 and x/10 = 2x/20.
+3. (25 - 2)x/20 = 23x/20.
+
+Answer: 23x/20
+"""
 difficulty = 0.51
 generated = true
 
@@ -1642,6 +2264,21 @@ prompt = "Simplify (2x - 1)/6 + (x - 2)/5."
 type = "multiple_choice"
 options = ["(16x - 17)/30", "(3x - 3)/11", "(16x - 3)/30", "(16x + 7)/30"]
 answer = "(16x - 17)/30"
+working = """
+1. The common denominator is the LCM of 6 and 5, which is 30.
+2. Multiply the first numerator by 5 and the second by 6: 5(2x - 1) + 6(x - 2).
+3. Expand the brackets: 10x - 5 and 6x - 12.
+4. Collect like terms (watch the sign in front of the second bracket): 16x - 17, over 30.
+
+Answer: (16x - 17)/30
+"""
+working_regular = """
+1. The common denominator is 30.
+2. Multiply the first numerator by 5 and the second by 6: 5(2x - 1) + 6(x - 2).
+3. Collect like terms (watch the sign in front of the second bracket): 16x - 17, over 30.
+
+Answer: (16x - 17)/30
+"""
 difficulty = 0.59
 generated = true
 
@@ -1657,6 +2294,21 @@ prompt = "Simplify (2y - 2)/2 + (y + 5)/4."
 type = "multiple_choice"
 options = ["(5y + 3)/4", "(5y + 1)/4", "(5y - 9)/4", "(3y + 3)/6"]
 answer = "(5y + 1)/4"
+working = """
+1. The common denominator is the LCM of 2 and 4, which is 4.
+2. Multiply the first numerator by 2 and the second by 1: 2(2y - 2) + 1(y + 5).
+3. Expand the brackets: 4y - 4 and y + 5.
+4. Collect like terms (watch the sign in front of the second bracket): 5y + 1, over 4.
+
+Answer: (5y + 1)/4
+"""
+working_regular = """
+1. The common denominator is 4.
+2. Multiply the first numerator by 2 and the second by 1: 2(2y - 2) + 1(y + 5).
+3. Collect like terms (watch the sign in front of the second bracket): 5y + 1, over 4.
+
+Answer: (5y + 1)/4
+"""
 difficulty = 0.66
 generated = true
 
@@ -1672,6 +2324,21 @@ prompt = "Simplify (p + 4)/6 + (p + 2)/5."
 type = "multiple_choice"
 options = ["(11p + 8)/30", "(11p + 32)/30", "(11p + 6)/30", "(2p + 6)/11"]
 answer = "(11p + 32)/30"
+working = """
+1. The common denominator is the LCM of 6 and 5, which is 30.
+2. Multiply the first numerator by 5 and the second by 6: 5(p + 4) + 6(p + 2).
+3. Expand the brackets: 5p + 20 and 6p + 12.
+4. Collect like terms (watch the sign in front of the second bracket): 11p + 32, over 30.
+
+Answer: (11p + 32)/30
+"""
+working_regular = """
+1. The common denominator is 30.
+2. Multiply the first numerator by 5 and the second by 6: 5(p + 4) + 6(p + 2).
+3. Collect like terms (watch the sign in front of the second bracket): 11p + 32, over 30.
+
+Answer: (11p + 32)/30
+"""
 difficulty = 0.73
 generated = true
 
@@ -1680,6 +2347,21 @@ prompt = "Simplify (p - 2)/5 - (p + 5)/6."
 type = "multiple_choice"
 options = ["(p + 13)/30", "(p - 7)/30", "(p - 37)/30"]
 answer = "(p - 37)/30"
+working = """
+1. The common denominator is the LCM of 5 and 6, which is 30.
+2. Multiply the first numerator by 6 and the second by 5: 6(p - 2) - 5(p + 5).
+3. Expand the brackets: 6p - 12 and 5p + 25. The minus sign in front changes the sign of every term in the second bracket.
+4. Collect like terms (watch the sign in front of the second bracket): p - 37, over 30.
+
+Answer: (p - 37)/30
+"""
+working_regular = """
+1. The common denominator is 30.
+2. Multiply the first numerator by 6 and the second by 5: 6(p - 2) - 5(p + 5).
+3. Collect like terms (watch the sign in front of the second bracket): p - 37, over 30.
+
+Answer: (p - 37)/30
+"""
 difficulty = 0.8
 generated = true
 
@@ -1688,6 +2370,21 @@ prompt = "Simplify (x + 5)/2 - (x - 2)/5."
 type = "multiple_choice"
 options = ["(3x + 29)/10", "(3x + 21)/10", "(3x + 39)/10", "(3x + 7)/10"]
 answer = "(3x + 29)/10"
+working = """
+1. The common denominator is the LCM of 2 and 5, which is 10.
+2. Multiply the first numerator by 5 and the second by 2: 5(x + 5) - 2(x - 2).
+3. Expand the brackets: 5x + 25 and 2x - 4. The minus sign in front changes the sign of every term in the second bracket.
+4. Collect like terms (watch the sign in front of the second bracket): 3x + 29, over 10.
+
+Answer: (3x + 29)/10
+"""
+working_regular = """
+1. The common denominator is 10.
+2. Multiply the first numerator by 5 and the second by 2: 5(x + 5) - 2(x - 2).
+3. Collect like terms (watch the sign in front of the second bracket): 3x + 29, over 10.
+
+Answer: (3x + 29)/10
+"""
 difficulty = 0.88
 generated = true
 
@@ -1696,5 +2393,20 @@ prompt = "Simplify (2p + 2)/5 - (p + 4)/3."
 type = "multiple_choice"
 options = ["(p - 14)/15", "(p + 26)/15", "(p - 2)/15", "(p - 2)/8"]
 answer = "(p - 14)/15"
+working = """
+1. The common denominator is the LCM of 5 and 3, which is 15.
+2. Multiply the first numerator by 3 and the second by 5: 3(2p + 2) - 5(p + 4).
+3. Expand the brackets: 6p + 6 and 5p + 20. The minus sign in front changes the sign of every term in the second bracket.
+4. Collect like terms (watch the sign in front of the second bracket): p - 14, over 15.
+
+Answer: (p - 14)/15
+"""
+working_regular = """
+1. The common denominator is 15.
+2. Multiply the first numerator by 3 and the second by 5: 3(2p + 2) - 5(p + 4).
+3. Collect like terms (watch the sign in front of the second bracket): p - 14, over 15.
+
+Answer: (p - 14)/15
+"""
 difficulty = 0.95
 generated = true

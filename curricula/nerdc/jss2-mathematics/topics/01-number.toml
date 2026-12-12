@@ -317,6 +317,21 @@ prompt = "Which is 1,830 in standard form?"
 type = "multiple_choice"
 options = ["18.3 × 10^2", "1.83 × 10^3", "0.183 × 10^4", "1.83 × 10^2"]
 answer = "1.83 × 10^3"
+working = """
+1. Standard form is A × 10^n with A from 1 up to (not including) 10.
+2. Put the point after the first non-zero digit: A = 1.83.
+3. Count how many places the point moves to get from 1,830 to 1.83: 3 places left. The number is big, so n is positive: n = 3.
+4. Check: 1.83 is between 1 and 10, and moving its point 3 places right gives back 1,830. ✓
+
+Answer: 1.83 × 10^3
+"""
+working_regular = """
+1. Standard form is A × 10^n with A from 1 up to (not including) 10.
+2. Put the point after the first non-zero digit: A = 1.83.
+3. The point moves 3 places left, so n = 3.
+
+Answer: 1.83 × 10^3
+"""
 difficulty = 0.15
 generated = true
 
@@ -325,6 +340,21 @@ prompt = "Which is 170,000,000 in standard form?"
 type = "multiple_choice"
 options = ["17 × 10^7", "1.7 × 10^8", "1.7 × 10^7", "0.17 × 10^9"]
 answer = "1.7 × 10^8"
+working = """
+1. Standard form is A × 10^n with A from 1 up to (not including) 10.
+2. Put the point after the first non-zero digit: A = 1.7.
+3. Count how many places the point moves to get from 170,000,000 to 1.7: 8 places left. The number is big, so n is positive: n = 8.
+4. Check: 1.7 is between 1 and 10, and moving its point 8 places right gives back 170,000,000. ✓
+
+Answer: 1.7 × 10^8
+"""
+working_regular = """
+1. Standard form is A × 10^n with A from 1 up to (not including) 10.
+2. Put the point after the first non-zero digit: A = 1.7.
+3. The point moves 8 places left, so n = 8.
+
+Answer: 1.7 × 10^8
+"""
 difficulty = 0.22
 generated = true
 
@@ -340,6 +370,21 @@ prompt = "Which is 250,000 in standard form?"
 type = "multiple_choice"
 options = ["0.25 × 10^6", "25 × 10^4", "2.5 × 10^5", "2.5 × 10^4"]
 answer = "2.5 × 10^5"
+working = """
+1. Standard form is A × 10^n with A from 1 up to (not including) 10.
+2. Put the point after the first non-zero digit: A = 2.5.
+3. Count how many places the point moves to get from 250,000 to 2.5: 5 places left. The number is big, so n is positive: n = 5.
+4. Check: 2.5 is between 1 and 10, and moving its point 5 places right gives back 250,000. ✓
+
+Answer: 2.5 × 10^5
+"""
+working_regular = """
+1. Standard form is A × 10^n with A from 1 up to (not including) 10.
+2. Put the point after the first non-zero digit: A = 2.5.
+3. The point moves 5 places left, so n = 5.
+
+Answer: 2.5 × 10^5
+"""
 difficulty = 0.3
 generated = true
 
@@ -348,6 +393,21 @@ prompt = "Which is 0.000074 in standard form?"
 type = "multiple_choice"
 options = ["7.4 × 10^-4", "74 × 10^-6", "7.4 × 10^-5", "0.74 × 10^-4"]
 answer = "7.4 × 10^-5"
+working = """
+1. Standard form is A × 10^n with A from 1 up to (not including) 10.
+2. Put the point after the first non-zero digit: A = 7.4.
+3. Count how many places the point moves to get from 0.000074 to 7.4: 5 places right. The number is less than 1, so n is negative: n = -5.
+4. Check: 7.4 is between 1 and 10, and moving its point 5 places left gives back 0.000074. ✓
+
+Answer: 7.4 × 10^-5
+"""
+working_regular = """
+1. Standard form is A × 10^n with A from 1 up to (not including) 10.
+2. Put the point after the first non-zero digit: A = 7.4.
+3. The point moves 5 places right, so n = -5.
+
+Answer: 7.4 × 10^-5
+"""
 difficulty = 0.37
 generated = true
 
@@ -363,6 +423,21 @@ prompt = "Which is 0.097 in standard form?"
 type = "multiple_choice"
 options = ["9.7 × 10^-1", "9.7 × 10^-2", "97 × 10^-3", "0.97 × 10^-1"]
 answer = "9.7 × 10^-2"
+working = """
+1. Standard form is A × 10^n with A from 1 up to (not including) 10.
+2. Put the point after the first non-zero digit: A = 9.7.
+3. Count how many places the point moves to get from 0.097 to 9.7: 2 places right. The number is less than 1, so n is negative: n = -2.
+4. Check: 9.7 is between 1 and 10, and moving its point 2 places left gives back 0.097. ✓
+
+Answer: 9.7 × 10^-2
+"""
+working_regular = """
+1. Standard form is A × 10^n with A from 1 up to (not including) 10.
+2. Put the point after the first non-zero digit: A = 9.7.
+3. The point moves 2 places right, so n = -2.
+
+Answer: 9.7 × 10^-2
+"""
 difficulty = 0.44
 generated = true
 
@@ -378,6 +453,21 @@ prompt = "Which is 0.0000078 in standard form?"
 type = "multiple_choice"
 options = ["78 × 10^-7", "0.78 × 10^-5", "7.8 × 10^-6", "7.8 × 10^-5"]
 answer = "7.8 × 10^-6"
+working = """
+1. Standard form is A × 10^n with A from 1 up to (not including) 10.
+2. Put the point after the first non-zero digit: A = 7.8.
+3. Count how many places the point moves to get from 0.0000078 to 7.8: 6 places right. The number is less than 1, so n is negative: n = -6.
+4. Check: 7.8 is between 1 and 10, and moving its point 6 places left gives back 0.0000078. ✓
+
+Answer: 7.8 × 10^-6
+"""
+working_regular = """
+1. Standard form is A × 10^n with A from 1 up to (not including) 10.
+2. Put the point after the first non-zero digit: A = 7.8.
+3. The point moves 6 places right, so n = -6.
+
+Answer: 7.8 × 10^-6
+"""
 difficulty = 0.51
 generated = true
 
@@ -385,6 +475,19 @@ generated = true
 prompt = "Write 3.2 × 10^6 as an ordinary number, without commas."
 type = "short_answer"
 answer = "3200000"
+working = """
+1. 10^6 tells you to move the point 6 places right, because the power is positive (the number gets bigger).
+2. Fill any empty places with zeros as the point moves.
+3. 3.2 becomes 3,200,000.
+
+Answer: 3200000
+"""
+working_regular = """
+1. 10^6 moves the point 6 places right.
+2. 3.2 becomes 3,200,000.
+
+Answer: 3200000
+"""
 difficulty = 0.59
 generated = true
 
@@ -399,6 +502,19 @@ difficulty = 0.6
 prompt = "Write 9.4 × 10^5 as an ordinary number, without commas."
 type = "short_answer"
 answer = "940000"
+working = """
+1. 10^5 tells you to move the point 5 places right, because the power is positive (the number gets bigger).
+2. Fill any empty places with zeros as the point moves.
+3. 9.4 becomes 940,000.
+
+Answer: 940000
+"""
+working_regular = """
+1. 10^5 moves the point 5 places right.
+2. 9.4 becomes 940,000.
+
+Answer: 940000
+"""
 difficulty = 0.66
 generated = true
 
@@ -406,6 +522,19 @@ generated = true
 prompt = "Write 5.8 × 10^3 as an ordinary number, without commas."
 type = "short_answer"
 answer = "5800"
+working = """
+1. 10^3 tells you to move the point 3 places right, because the power is positive (the number gets bigger).
+2. Fill any empty places with zeros as the point moves.
+3. 5.8 becomes 5,800.
+
+Answer: 5800
+"""
+working_regular = """
+1. 10^3 moves the point 3 places right.
+2. 5.8 becomes 5,800.
+
+Answer: 5800
+"""
 difficulty = 0.73
 generated = true
 
@@ -414,6 +543,21 @@ prompt = "Work out (8 × 10^3) × (2 × 10^4). Give the answer in standard form.
 type = "multiple_choice"
 options = ["1.6 × 10^7", "16 × 10^7", "1.6 × 10^8", "1.6 × 10^12"]
 answer = "1.6 × 10^8"
+working = """
+1. Deal with the numbers and the powers of 10 separately, then put them together.
+2. Multiply the numbers: 8 × 2 = 16.
+3. Add the powers, because multiplying powers of 10 adds the number of zeros: 10^3 × 10^4 = 10^7.
+4. In standard form the first number must be from 1 up to 10, but 16 is not. Write 16 = 1.6 × 10^1. So the power becomes 7 + 1 = 8.
+
+Answer: 1.6 × 10^8
+"""
+working_regular = """
+1. Multiply the numbers: 8 × 2 = 16.
+2. Add the powers: 10^3 × 10^4 = 10^7.
+3. 16 is not between 1 and 10: 16 = 1.6 × 10^1, so the power becomes 8.
+
+Answer: 1.6 × 10^8
+"""
 difficulty = 0.8
 generated = true
 
@@ -422,6 +566,21 @@ prompt = "Work out (7 × 10^4) × (4 × 10^6). Give the answer in standard form.
 type = "multiple_choice"
 options = ["2.8 × 10^11", "2.8 × 10^10", "2.8 × 10^24", "28 × 10^10"]
 answer = "2.8 × 10^11"
+working = """
+1. Deal with the numbers and the powers of 10 separately, then put them together.
+2. Multiply the numbers: 7 × 4 = 28.
+3. Add the powers, because multiplying powers of 10 adds the number of zeros: 10^4 × 10^6 = 10^10.
+4. In standard form the first number must be from 1 up to 10, but 28 is not. Write 28 = 2.8 × 10^1. So the power becomes 10 + 1 = 11.
+
+Answer: 2.8 × 10^11
+"""
+working_regular = """
+1. Multiply the numbers: 7 × 4 = 28.
+2. Add the powers: 10^4 × 10^6 = 10^10.
+3. 28 is not between 1 and 10: 28 = 2.8 × 10^1, so the power becomes 11.
+
+Answer: 2.8 × 10^11
+"""
 difficulty = 0.88
 generated = true
 
@@ -430,6 +589,21 @@ prompt = "Work out (8 × 10^5) × (9 × 10^4). Give the answer in standard form.
 type = "multiple_choice"
 options = ["72 × 10^9", "7.2 × 10^9", "7.2 × 10^10", "7.2 × 10^20"]
 answer = "7.2 × 10^10"
+working = """
+1. Deal with the numbers and the powers of 10 separately, then put them together.
+2. Multiply the numbers: 8 × 9 = 72.
+3. Add the powers, because multiplying powers of 10 adds the number of zeros: 10^5 × 10^4 = 10^9.
+4. In standard form the first number must be from 1 up to 10, but 72 is not. Write 72 = 7.2 × 10^1. So the power becomes 9 + 1 = 10.
+
+Answer: 7.2 × 10^10
+"""
+working_regular = """
+1. Multiply the numbers: 8 × 9 = 72.
+2. Add the powers: 10^5 × 10^4 = 10^9.
+3. 72 is not between 1 and 10: 72 = 7.2 × 10^1, so the power becomes 10.
+
+Answer: 7.2 × 10^10
+"""
 difficulty = 0.95
 generated = true
 
@@ -730,6 +904,17 @@ generated = true
 prompt = "What is 24²?"
 type = "short_answer"
 answer = "576"
+working = """
+1. The small 2 means multiply 24 by itself.
+2. 24 × 24: split the second 24 into 20 and 4. 24 × 20 = 480 and 24 × 4 = 96. Add: 480 + 96 = 576.
+
+Answer: 576
+"""
+working_regular = """
+1. 24² means 24 × 24 = 576.
+
+Answer: 576
+"""
 difficulty = 0.15
 generated = true
 
@@ -744,6 +929,17 @@ difficulty = 0.2
 prompt = "What is 14²?"
 type = "short_answer"
 answer = "196"
+working = """
+1. The small 2 means multiply 14 by itself.
+2. 14 × 14: split the second 14 into 10 and 4. 14 × 10 = 140 and 14 × 4 = 56. Add: 140 + 56 = 196.
+
+Answer: 196
+"""
+working_regular = """
+1. 14² means 14 × 14 = 196.
+
+Answer: 196
+"""
 difficulty = 0.22
 generated = true
 
@@ -751,6 +947,17 @@ generated = true
 prompt = "What is 26²?"
 type = "short_answer"
 answer = "676"
+working = """
+1. The small 2 means multiply 26 by itself.
+2. 26 × 26: split the second 26 into 20 and 6. 26 × 20 = 520 and 26 × 6 = 156. Add: 520 + 156 = 676.
+
+Answer: 676
+"""
+working_regular = """
+1. 26² means 26 × 26 = 676.
+
+Answer: 676
+"""
 difficulty = 0.3
 generated = true
 
@@ -758,6 +965,19 @@ generated = true
 prompt = "What is √(64/81)? Give a fraction, for example 2/3."
 type = "short_answer"
 answer = "8/9"
+working = """
+1. To find the square root of a fraction, take the square root of the top and the square root of the bottom separately.
+2. √64 = 8 and √81 = 9, so the answer is 8/9.
+3. Check: 8/9 × 8/9 = 64/81. ✓
+
+Answer: 8/9
+"""
+working_regular = """
+1. Take the square root of the top and of the bottom.
+2. √64 = 8 and √81 = 9, so the answer is 8/9.
+
+Answer: 8/9
+"""
 difficulty = 0.37
 generated = true
 
@@ -777,6 +997,19 @@ difficulty = 0.4
 prompt = "What is √(81/121)? Give a fraction, for example 2/3."
 type = "short_answer"
 answer = "9/11"
+working = """
+1. To find the square root of a fraction, take the square root of the top and the square root of the bottom separately.
+2. √81 = 9 and √121 = 11, so the answer is 9/11.
+3. Check: 9/11 × 9/11 = 81/121. ✓
+
+Answer: 9/11
+"""
+working_regular = """
+1. Take the square root of the top and of the bottom.
+2. √81 = 9 and √121 = 11, so the answer is 9/11.
+
+Answer: 9/11
+"""
 difficulty = 0.44
 generated = true
 
@@ -784,6 +1017,19 @@ generated = true
 prompt = "What is √0.49?"
 type = "short_answer"
 answer = "0.7"
+working = """
+1. Write the decimal as a fraction: two decimal places means hundredths, so 0.49 = 49/100.
+2. √49 = 7 and √100 = 10, so the root is 7/10 = 0.7.
+3. Check: 0.7 × 0.7 = 0.49. ✓
+
+Answer: 0.7
+"""
+working_regular = """
+1. 0.49 = 49/100.
+2. √49 = 7 and √100 = 10, so the root is 7/10 = 0.7.
+
+Answer: 0.7
+"""
 difficulty = 0.51
 generated = true
 
@@ -791,6 +1037,19 @@ generated = true
 prompt = "What is √0.36?"
 type = "short_answer"
 answer = "0.6"
+working = """
+1. Write the decimal as a fraction: two decimal places means hundredths, so 0.36 = 36/100.
+2. √36 = 6 and √100 = 10, so the root is 6/10 = 0.6.
+3. Check: 0.6 × 0.6 = 0.36. ✓
+
+Answer: 0.6
+"""
+working_regular = """
+1. 0.36 = 36/100.
+2. √36 = 6 and √100 = 10, so the root is 6/10 = 0.6.
+
+Answer: 0.6
+"""
 difficulty = 0.59
 generated = true
 
@@ -798,6 +1057,19 @@ generated = true
 prompt = "What is √0.16?"
 type = "short_answer"
 answer = "0.4"
+working = """
+1. Write the decimal as a fraction: two decimal places means hundredths, so 0.16 = 16/100.
+2. √16 = 4 and √100 = 10, so the root is 4/10 = 0.4.
+3. Check: 0.4 × 0.4 = 0.16. ✓
+
+Answer: 0.4
+"""
+working_regular = """
+1. 0.16 = 16/100.
+2. √16 = 4 and √100 = 10, so the root is 4/10 = 0.4.
+
+Answer: 0.4
+"""
 difficulty = 0.66
 generated = true
 
@@ -811,6 +1083,21 @@ difficulty = 0.7
 prompt = "What is the smallest whole number you can multiply 640 by to make a perfect square?"
 type = "short_answer"
 answer = "10"
+working = """
+1. A perfect square is a whole number times itself, such as 36 = 6 × 6. Its factors come in matching pairs.
+2. 640 = 10 × 8² = 10 × 64.
+3. 8² = 8 × 8 is already a pair. The factor 10 is on its own: it has no partner.
+4. Give 10 a partner by multiplying by 10: 640 × 10 = 6,400, and 6,400 = 80 × 80 = (80)².
+
+Answer: 10
+"""
+working_regular = """
+1. 640 = 10 × 8² = 10 × 64.
+2. 8² is already a square; the factor 10 has no partner.
+3. Multiplying by 10 gives 6400 = (80)².
+
+Answer: 10
+"""
 difficulty = 0.73
 generated = true
 
@@ -818,6 +1105,21 @@ generated = true
 prompt = "What is the smallest whole number you can multiply 18 by to make a perfect square?"
 type = "short_answer"
 answer = "2"
+working = """
+1. A perfect square is a whole number times itself, such as 36 = 6 × 6. Its factors come in matching pairs.
+2. 18 = 2 × 3² = 2 × 9.
+3. 3² = 3 × 3 is already a pair. The factor 2 is on its own: it has no partner.
+4. Give 2 a partner by multiplying by 2: 18 × 2 = 36, and 36 = 6 × 6 = (6)².
+
+Answer: 2
+"""
+working_regular = """
+1. 18 = 2 × 3² = 2 × 9.
+2. 3² is already a square; the factor 2 has no partner.
+3. Multiplying by 2 gives 36 = (6)².
+
+Answer: 2
+"""
 difficulty = 0.8
 generated = true
 
@@ -825,6 +1127,21 @@ generated = true
 prompt = "What is the smallest whole number you can multiply 90 by to make a perfect square?"
 type = "short_answer"
 answer = "10"
+working = """
+1. A perfect square is a whole number times itself, such as 36 = 6 × 6. Its factors come in matching pairs.
+2. 90 = 10 × 3² = 10 × 9.
+3. 3² = 3 × 3 is already a pair. The factor 10 is on its own: it has no partner.
+4. Give 10 a partner by multiplying by 10: 90 × 10 = 900, and 900 = 30 × 30 = (30)².
+
+Answer: 10
+"""
+working_regular = """
+1. 90 = 10 × 3² = 10 × 9.
+2. 3² is already a square; the factor 10 has no partner.
+3. Multiplying by 10 gives 900 = (30)².
+
+Answer: 10
+"""
 difficulty = 0.88
 generated = true
 
@@ -832,5 +1149,20 @@ generated = true
 prompt = "What is the smallest whole number you can multiply 27 by to make a perfect square?"
 type = "short_answer"
 answer = "3"
+working = """
+1. A perfect square is a whole number times itself, such as 36 = 6 × 6. Its factors come in matching pairs.
+2. 27 = 3 × 3² = 3 × 9.
+3. 3² = 3 × 3 is already a pair. The factor 3 is on its own: it has no partner.
+4. Give 3 a partner by multiplying by 3: 27 × 3 = 81, and 81 = 9 × 9 = (9)².
+
+Answer: 3
+"""
+working_regular = """
+1. 27 = 3 × 3² = 3 × 9.
+2. 3² is already a square; the factor 3 has no partner.
+3. Multiplying by 3 gives 81 = (9)².
+
+Answer: 3
+"""
 difficulty = 0.95
 generated = true

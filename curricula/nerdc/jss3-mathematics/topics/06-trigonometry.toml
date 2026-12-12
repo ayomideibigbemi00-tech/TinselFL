@@ -285,6 +285,20 @@ prompt = "In a right-angled triangle, the side opposite θ is 5, the side adjace
 type = "multiple_choice"
 options = ["None of these", "cos θ", "sin θ", "tan θ"]
 answer = "tan θ"
+working = """
+1. The opposite side is across from θ. The adjacent side is next to θ but is not the hypotenuse.
+2. SOH CAH TOA: Sin = Opposite ÷ Hypotenuse, Cos = Adjacent ÷ Hypotenuse, Tan = Opposite ÷ Adjacent. The hypotenuse is the longest side, across from the right angle.
+3. Step 1: 5/12 is opposite ÷ adjacent.
+4. Step 2: Opposite ÷ adjacent is tan θ.
+
+Answer: tan θ
+"""
+working_regular = """
+1. 5/12 is opposite ÷ adjacent.
+2. SOH CAH TOA: that is tan θ.
+
+Answer: tan θ
+"""
 difficulty = 0.15
 generated = true
 
@@ -300,6 +314,20 @@ prompt = "In a right-angled triangle, the side opposite θ is 10, the side adjac
 type = "multiple_choice"
 options = ["cos θ", "tan θ", "sin θ", "None of these"]
 answer = "tan θ"
+working = """
+1. The opposite side is across from θ. The adjacent side is next to θ but is not the hypotenuse.
+2. SOH CAH TOA: Sin = Opposite ÷ Hypotenuse, Cos = Adjacent ÷ Hypotenuse, Tan = Opposite ÷ Adjacent. The hypotenuse is the longest side, across from the right angle.
+3. Step 1: 10/24 is opposite ÷ adjacent.
+4. Step 2: Opposite ÷ adjacent is tan θ.
+
+Answer: tan θ
+"""
+working_regular = """
+1. 10/24 is opposite ÷ adjacent.
+2. SOH CAH TOA: that is tan θ.
+
+Answer: tan θ
+"""
 difficulty = 0.22
 generated = true
 
@@ -314,6 +342,20 @@ prompt = "In a right-angled triangle, the side opposite θ is 9, the side adjace
 type = "multiple_choice"
 options = ["sin θ", "None of these", "tan θ", "cos θ"]
 answer = "tan θ"
+working = """
+1. The opposite side is across from θ. The adjacent side is next to θ but is not the hypotenuse.
+2. SOH CAH TOA: Sin = Opposite ÷ Hypotenuse, Cos = Adjacent ÷ Hypotenuse, Tan = Opposite ÷ Adjacent. The hypotenuse is the longest side, across from the right angle.
+3. Step 1: 9/12 is opposite ÷ adjacent.
+4. Step 2: Opposite ÷ adjacent is tan θ.
+
+Answer: tan θ
+"""
+working_regular = """
+1. 9/12 is opposite ÷ adjacent.
+2. SOH CAH TOA: that is tan θ.
+
+Answer: tan θ
+"""
 difficulty = 0.3
 generated = true
 
@@ -321,6 +363,19 @@ generated = true
 prompt = "A right-angled triangle has sides 10, 24 and 26. The angle θ is opposite the side 10. What is tan θ? Give a fraction in lowest terms."
 type = "short_answer"
 answer = "5/12"
+working = """
+1. SOH CAH TOA: Sin = Opposite ÷ Hypotenuse, Cos = Adjacent ÷ Hypotenuse, Tan = Opposite ÷ Adjacent. The hypotenuse is the longest side, across from the right angle.
+2. Step 1: The hypotenuse is the longest side, 26. The side opposite θ is 10, so the other side, 24, is adjacent.
+3. Step 2: tan θ = opposite ÷ adjacent = 10/24. In lowest terms that is 5/12.
+
+Answer: 5/12
+"""
+working_regular = """
+1. Opposite = 10, adjacent = 24, hypotenuse = 26.
+2. tan θ = 5/12.
+
+Answer: 5/12
+"""
 difficulty = 0.37
 generated = true
 
@@ -335,6 +390,19 @@ difficulty = 0.4
 prompt = "A right-angled triangle has sides 8, 15 and 17. The angle θ is opposite the side 8. What is sin θ? Give a fraction in lowest terms."
 type = "short_answer"
 answer = "8/17"
+working = """
+1. SOH CAH TOA: Sin = Opposite ÷ Hypotenuse, Cos = Adjacent ÷ Hypotenuse, Tan = Opposite ÷ Adjacent. The hypotenuse is the longest side, across from the right angle.
+2. Step 1: The hypotenuse is the longest side, 17. The side opposite θ is 8, so the other side, 15, is adjacent.
+3. Step 2: sin θ = opposite ÷ hypotenuse = 8/17.
+
+Answer: 8/17
+"""
+working_regular = """
+1. Opposite = 8, adjacent = 15, hypotenuse = 17.
+2. sin θ = 8/17.
+
+Answer: 8/17
+"""
 difficulty = 0.44
 generated = true
 
@@ -342,6 +410,19 @@ generated = true
 prompt = "A right-angled triangle has sides 24, 45 and 51. The angle θ is opposite the side 24. What is cos θ? Give a fraction in lowest terms."
 type = "short_answer"
 answer = "15/17"
+working = """
+1. SOH CAH TOA: Sin = Opposite ÷ Hypotenuse, Cos = Adjacent ÷ Hypotenuse, Tan = Opposite ÷ Adjacent. The hypotenuse is the longest side, across from the right angle.
+2. Step 1: The hypotenuse is the longest side, 51. The side opposite θ is 24, so the other side, 45, is adjacent.
+3. Step 2: cos θ = adjacent ÷ hypotenuse = 45/51. In lowest terms that is 15/17.
+
+Answer: 15/17
+"""
+working_regular = """
+1. Opposite = 24, adjacent = 45, hypotenuse = 51.
+2. cos θ = 15/17.
+
+Answer: 15/17
+"""
 difficulty = 0.51
 generated = true
 
@@ -349,6 +430,19 @@ generated = true
 prompt = "A right-angled triangle has sides 24, 45 and 51. The angle θ is opposite the side 24. What is sin θ? Give a fraction in lowest terms."
 type = "short_answer"
 answer = "8/17"
+working = """
+1. SOH CAH TOA: Sin = Opposite ÷ Hypotenuse, Cos = Adjacent ÷ Hypotenuse, Tan = Opposite ÷ Adjacent. The hypotenuse is the longest side, across from the right angle.
+2. Step 1: The hypotenuse is the longest side, 51. The side opposite θ is 24, so the other side, 45, is adjacent.
+3. Step 2: sin θ = opposite ÷ hypotenuse = 24/51. In lowest terms that is 8/17.
+
+Answer: 8/17
+"""
+working_regular = """
+1. Opposite = 24, adjacent = 45, hypotenuse = 51.
+2. sin θ = 8/17.
+
+Answer: 8/17
+"""
 difficulty = 0.59
 generated = true
 
@@ -362,6 +456,21 @@ difficulty = 0.6
 prompt = "θ is acute and sin θ = 20/29. What is tan θ? Give a fraction in lowest terms."
 type = "short_answer"
 answer = "20/21"
+working = """
+1. SOH CAH TOA: Sin = Opposite ÷ Hypotenuse, Cos = Adjacent ÷ Hypotenuse, Tan = Opposite ÷ Adjacent. The hypotenuse is the longest side, across from the right angle.
+2. Step 1: sin θ = opposite ÷ hypotenuse = 20/29. Draw a right-angled triangle with those two sides.
+3. Step 2: Find the third side with Pythagoras: adjacent = √(29² - 20²) = √(841 - 400) = √441 = 21.
+4. Step 3: tan θ = opposite ÷ adjacent = 20/21.
+
+Answer: 20/21
+"""
+working_regular = """
+1. Draw a right-angled triangle matching sin θ = 20/29.
+2. Pythagoras gives the sides 20, 21 and 29 (hypotenuse 29).
+3. tan θ = 20/21.
+
+Answer: 20/21
+"""
 difficulty = 0.66
 generated = true
 
@@ -369,6 +478,21 @@ generated = true
 prompt = "θ is acute and cos θ = 4/5. What is tan θ? Give a fraction in lowest terms."
 type = "short_answer"
 answer = "3/4"
+working = """
+1. SOH CAH TOA: Sin = Opposite ÷ Hypotenuse, Cos = Adjacent ÷ Hypotenuse, Tan = Opposite ÷ Adjacent. The hypotenuse is the longest side, across from the right angle.
+2. Step 1: cos θ = adjacent ÷ hypotenuse = 4/5. Draw a right-angled triangle with those two sides.
+3. Step 2: Find the third side with Pythagoras: opposite = √(5² - 4²) = √(25 - 16) = √9 = 3.
+4. Step 3: tan θ = opposite ÷ adjacent = 3/4.
+
+Answer: 3/4
+"""
+working_regular = """
+1. Draw a right-angled triangle matching cos θ = 4/5.
+2. Pythagoras gives the sides 3, 4 and 5 (hypotenuse 5).
+3. tan θ = 3/4.
+
+Answer: 3/4
+"""
 difficulty = 0.73
 generated = true
 
@@ -376,6 +500,19 @@ generated = true
 prompt = "Without tables, work out cos 0° + cos 60°. Give a fraction or whole number."
 type = "short_answer"
 answer = "3/2"
+working = """
+1. Learn these special values: sin 30° = cos 60° = 1/2, tan 45° = 1, sin 90° = cos 0° = 1, and sin 0° = cos 90° = tan 0° = 0.
+2. Step 1: cos 0° = 1 and cos 60° = 1/2.
+3. Step 2: Add: 1 + 1/2 = 3/2.
+
+Answer: 3/2
+"""
+working_regular = """
+1. cos 0° = 1 and cos 60° = 1/2.
+2. Sum = 3/2.
+
+Answer: 3/2
+"""
 difficulty = 0.8
 generated = true
 
@@ -383,6 +520,19 @@ generated = true
 prompt = "Without tables, work out tan 0° + tan 45°. Give a fraction or whole number."
 type = "short_answer"
 answer = "1"
+working = """
+1. Learn these special values: sin 30° = cos 60° = 1/2, tan 45° = 1, sin 90° = cos 0° = 1, and sin 0° = cos 90° = tan 0° = 0.
+2. Step 1: tan 0° = 0 and tan 45° = 1.
+3. Step 2: Add: 0 + 1 = 1.
+
+Answer: 1
+"""
+working_regular = """
+1. tan 0° = 0 and tan 45° = 1.
+2. Sum = 1.
+
+Answer: 1
+"""
 difficulty = 0.88
 generated = true
 
@@ -390,6 +540,19 @@ generated = true
 prompt = "Without tables, work out sin 0° + cos 60°. Give a fraction or whole number."
 type = "short_answer"
 answer = "1/2"
+working = """
+1. Learn these special values: sin 30° = cos 60° = 1/2, tan 45° = 1, sin 90° = cos 0° = 1, and sin 0° = cos 90° = tan 0° = 0.
+2. Step 1: sin 0° = 0 and cos 60° = 1/2.
+3. Step 2: Add: 0 + 1/2 = 1/2.
+
+Answer: 1/2
+"""
+working_regular = """
+1. sin 0° = 0 and cos 60° = 1/2.
+2. Sum = 1/2.
+
+Answer: 1/2
+"""
 difficulty = 0.95
 generated = true
 
@@ -664,6 +827,18 @@ generated = true
 prompt = "A right-angled triangle has hypotenuse 42 cm and an angle of 30°. How long is the side opposite the 30° angle, in cm? (sin 30° = 0.5.)"
 type = "short_answer"
 answer = "21"
+working = """
+1. sin = opposite ÷ hypotenuse. So opposite = hypotenuse × sin.
+2. Step 1: Opposite = hypotenuse × sin 30° = 42 × 0.5 = 21 cm.
+3. Check: multiplying by 0.5 is halving, and half of 42 is 21.
+
+Answer: 21
+"""
+working_regular = """
+1. Opposite = hyp × sin 30° = 42 × 0.5 = 21 cm.
+
+Answer: 21
+"""
 difficulty = 0.15
 generated = true
 
@@ -671,6 +846,18 @@ generated = true
 prompt = "A right-angled triangle has hypotenuse 32 cm and an angle of 30°. How long is the side opposite the 30° angle, in cm? (sin 30° = 0.5.)"
 type = "short_answer"
 answer = "16"
+working = """
+1. sin = opposite ÷ hypotenuse. So opposite = hypotenuse × sin.
+2. Step 1: Opposite = hypotenuse × sin 30° = 32 × 0.5 = 16 cm.
+3. Check: multiplying by 0.5 is halving, and half of 32 is 16.
+
+Answer: 16
+"""
+working_regular = """
+1. Opposite = hyp × sin 30° = 32 × 0.5 = 16 cm.
+
+Answer: 16
+"""
 difficulty = 0.22
 generated = true
 
@@ -685,6 +872,18 @@ difficulty = 0.3
 prompt = "A right-angled triangle has hypotenuse 34 cm and an angle of 30°. How long is the side opposite the 30° angle, in cm? (sin 30° = 0.5.)"
 type = "short_answer"
 answer = "17"
+working = """
+1. sin = opposite ÷ hypotenuse. So opposite = hypotenuse × sin.
+2. Step 1: Opposite = hypotenuse × sin 30° = 34 × 0.5 = 17 cm.
+3. Check: multiplying by 0.5 is halving, and half of 34 is 17.
+
+Answer: 17
+"""
+working_regular = """
+1. Opposite = hyp × sin 30° = 34 × 0.5 = 17 cm.
+
+Answer: 17
+"""
 difficulty = 0.3
 generated = true
 
@@ -692,6 +891,19 @@ generated = true
 prompt = "In a right-angled triangle, an angle is 35° and the hypotenuse is 6 cm. Find the opposite side, in cm, correct to 1 decimal place. Take sin 35° = 0.574."
 type = "short_answer"
 answer = "3.4"
+working = """
+1. sin = opposite ÷ hypotenuse. So opposite = hypotenuse × sin.
+2. Step 1: Opposite = hypotenuse × sin 35° = 6 × 0.574 = 3.444.
+3. Step 2: Round to 1 decimal place. Look at the second decimal digit: 5 or more rounds up. The answer is 3.4 cm.
+
+Answer: 3.4
+"""
+working_regular = """
+1. Opposite = hypotenuse × sin 35° = 6 × 0.574 = 3.444.
+2. Correct to 1 decimal place: 3.4 cm.
+
+Answer: 3.4
+"""
 difficulty = 0.37
 generated = true
 
@@ -699,6 +911,19 @@ generated = true
 prompt = "In a right-angled triangle, an angle is 30° and the hypotenuse is 27 cm. Find the adjacent side, in cm, correct to 1 decimal place. Take cos 30° = 0.866."
 type = "short_answer"
 answer = "23.4"
+working = """
+1. cos = adjacent ÷ hypotenuse. So adjacent = hypotenuse × cos.
+2. Step 1: Adjacent = hypotenuse × cos 30° = 27 × 0.866 = 23.382.
+3. Step 2: Round to 1 decimal place. Look at the second decimal digit: 5 or more rounds up. The answer is 23.4 cm.
+
+Answer: 23.4
+"""
+working_regular = """
+1. Adjacent = hypotenuse × cos 30° = 27 × 0.866 = 23.382.
+2. Correct to 1 decimal place: 23.4 cm.
+
+Answer: 23.4
+"""
 difficulty = 0.44
 generated = true
 
@@ -719,6 +944,19 @@ difficulty = 0.5
 prompt = "In a right-angled triangle, an angle is 55° and the hypotenuse is 8 cm. Find the opposite side, in cm, correct to 1 decimal place. Take sin 55° = 0.819."
 type = "short_answer"
 answer = "6.6"
+working = """
+1. sin = opposite ÷ hypotenuse. So opposite = hypotenuse × sin.
+2. Step 1: Opposite = hypotenuse × sin 55° = 8 × 0.819 = 6.552.
+3. Step 2: Round to 1 decimal place. Look at the second decimal digit: 5 or more rounds up. The answer is 6.6 cm.
+
+Answer: 6.6
+"""
+working_regular = """
+1. Opposite = hypotenuse × sin 55° = 8 × 0.819 = 6.552.
+2. Correct to 1 decimal place: 6.6 cm.
+
+Answer: 6.6
+"""
 difficulty = 0.51
 generated = true
 
@@ -726,6 +964,19 @@ generated = true
 prompt = "In a right-angled triangle, an angle is 60° and the hypotenuse is 7 cm. Find the adjacent side, in cm, correct to 1 decimal place. Take cos 60° = 0.5."
 type = "short_answer"
 answer = "3.5"
+working = """
+1. cos = adjacent ÷ hypotenuse. So adjacent = hypotenuse × cos.
+2. Step 1: Adjacent = hypotenuse × cos 60° = 7 × 0.5 = 3.5.
+3. Step 2: Round to 1 decimal place. Look at the second decimal digit: 5 or more rounds up. The answer is 3.5 cm.
+
+Answer: 3.5
+"""
+working_regular = """
+1. Adjacent = hypotenuse × cos 60° = 7 × 0.5 = 3.5.
+2. Correct to 1 decimal place: 3.5 cm.
+
+Answer: 3.5
+"""
 difficulty = 0.59
 generated = true
 
@@ -740,6 +991,19 @@ difficulty = 0.6
 prompt = "In a right-angled triangle, an angle is 60° and the side adjacent to it is 39 cm. Find the opposite side, in cm, correct to 1 decimal place. Take tan 60° = 1.732."
 type = "short_answer"
 answer = "67.5"
+working = """
+1. tan = opposite ÷ adjacent. So opposite = adjacent × tan.
+2. Step 1: Opposite = adjacent × tan 60° = 39 × 1.732 = 67.548.
+3. Step 2: Round to 1 decimal place. Look at the second decimal digit: 5 or more rounds up. The answer is 67.5 cm.
+
+Answer: 67.5
+"""
+working_regular = """
+1. Opposite = adjacent × tan 60° = 39 × 1.732 = 67.548.
+2. Correct to 1 decimal place: 67.5 cm.
+
+Answer: 67.5
+"""
 difficulty = 0.66
 generated = true
 
@@ -747,6 +1011,19 @@ generated = true
 prompt = "In a right-angled triangle, an angle is 30° and the side adjacent to it is 27 cm. Find the opposite side, in cm, correct to 1 decimal place. Take tan 30° = 0.577."
 type = "short_answer"
 answer = "15.6"
+working = """
+1. tan = opposite ÷ adjacent. So opposite = adjacent × tan.
+2. Step 1: Opposite = adjacent × tan 30° = 27 × 0.577 = 15.579.
+3. Step 2: Round to 1 decimal place. Look at the second decimal digit: 5 or more rounds up. The answer is 15.6 cm.
+
+Answer: 15.6
+"""
+working_regular = """
+1. Opposite = adjacent × tan 30° = 27 × 0.577 = 15.579.
+2. Correct to 1 decimal place: 15.6 cm.
+
+Answer: 15.6
+"""
 difficulty = 0.73
 generated = true
 
@@ -754,6 +1031,19 @@ generated = true
 prompt = "A right-angled triangle has opposite 19 cm and hypotenuse 38 cm. What is the angle θ, in degrees?"
 type = "short_answer"
 answer = "30"
+working = """
+1. SOH CAH TOA: Sin = Opposite ÷ Hypotenuse, Cos = Adjacent ÷ Hypotenuse, Tan = Opposite ÷ Adjacent. The hypotenuse is the longest side, across from the right angle.
+2. Step 1: sin θ = opposite ÷ hypotenuse = 19 ÷ 38 = 0.5.
+3. Step 2: From the special angles, sin 30° = 0.5, so θ = 30°.
+
+Answer: 30
+"""
+working_regular = """
+1. sin θ = 19 ÷ 38 = 0.5.
+2. sin 30° = 0.5, so θ = 30°.
+
+Answer: 30
+"""
 difficulty = 0.8
 generated = true
 
@@ -761,6 +1051,19 @@ generated = true
 prompt = "A right-angled triangle has opposite 5 cm and hypotenuse 10 cm. What is the angle θ, in degrees?"
 type = "short_answer"
 answer = "30"
+working = """
+1. SOH CAH TOA: Sin = Opposite ÷ Hypotenuse, Cos = Adjacent ÷ Hypotenuse, Tan = Opposite ÷ Adjacent. The hypotenuse is the longest side, across from the right angle.
+2. Step 1: sin θ = opposite ÷ hypotenuse = 5 ÷ 10 = 0.5.
+3. Step 2: From the special angles, sin 30° = 0.5, so θ = 30°.
+
+Answer: 30
+"""
+working_regular = """
+1. sin θ = 5 ÷ 10 = 0.5.
+2. sin 30° = 0.5, so θ = 30°.
+
+Answer: 30
+"""
 difficulty = 0.88
 generated = true
 
@@ -768,6 +1071,19 @@ generated = true
 prompt = "A right-angled triangle has opposite 23 cm and hypotenuse 46 cm. What is the angle θ, in degrees?"
 type = "short_answer"
 answer = "30"
+working = """
+1. SOH CAH TOA: Sin = Opposite ÷ Hypotenuse, Cos = Adjacent ÷ Hypotenuse, Tan = Opposite ÷ Adjacent. The hypotenuse is the longest side, across from the right angle.
+2. Step 1: sin θ = opposite ÷ hypotenuse = 23 ÷ 46 = 0.5.
+3. Step 2: From the special angles, sin 30° = 0.5, so θ = 30°.
+
+Answer: 30
+"""
+working_regular = """
+1. sin θ = 23 ÷ 46 = 0.5.
+2. sin 30° = 0.5, so θ = 30°.
+
+Answer: 30
+"""
 difficulty = 0.95
 generated = true
 
@@ -1036,6 +1352,17 @@ generated = true
 prompt = "From 20 m away, the angle of elevation of the top of a mast is 45°. How tall is the mast, in metres? (tan 45° = 1.)"
 type = "short_answer"
 answer = "20"
+working = """
+1. The angle of elevation is the angle you look up from flat ground to the top. tan = opposite ÷ adjacent, so height = distance × tan.
+2. Step 1: Height = 20 × tan 45° = 20 × 1 = 20 m.
+
+Answer: 20
+"""
+working_regular = """
+1. Height = 20 × tan 45° = 20 × 1 = 20 m.
+
+Answer: 20
+"""
 difficulty = 0.15
 generated = true
 
@@ -1043,6 +1370,17 @@ generated = true
 prompt = "From 75 m away, the angle of elevation of the top of a mast is 45°. How tall is the mast, in metres? (tan 45° = 1.)"
 type = "short_answer"
 answer = "75"
+working = """
+1. The angle of elevation is the angle you look up from flat ground to the top. tan = opposite ÷ adjacent, so height = distance × tan.
+2. Step 1: Height = 75 × tan 45° = 75 × 1 = 75 m.
+
+Answer: 75
+"""
+working_regular = """
+1. Height = 75 × tan 45° = 75 × 1 = 75 m.
+
+Answer: 75
+"""
 difficulty = 0.22
 generated = true
 
@@ -1057,6 +1395,17 @@ difficulty = 0.3
 prompt = "From 71 m away, the angle of elevation of the top of a mast is 45°. How tall is the mast, in metres? (tan 45° = 1.)"
 type = "short_answer"
 answer = "71"
+working = """
+1. The angle of elevation is the angle you look up from flat ground to the top. tan = opposite ÷ adjacent, so height = distance × tan.
+2. Step 1: Height = 71 × tan 45° = 71 × 1 = 71 m.
+
+Answer: 71
+"""
+working_regular = """
+1. Height = 71 × tan 45° = 71 × 1 = 71 m.
+
+Answer: 71
+"""
 difficulty = 0.3
 generated = true
 
@@ -1064,6 +1413,19 @@ generated = true
 prompt = "From 30 m away, the angle of elevation of the top of a tower is 30°. Take tan 30° = 0.577. How tall is the tower, in metres, correct to 1 decimal place?"
 type = "short_answer"
 answer = "17.3"
+working = """
+1. The angle of elevation is the angle you look up from flat ground to the top. The height is opposite the angle; the distance on the ground is adjacent.
+2. Step 1: tan = opposite ÷ adjacent, so tan 30° = height ÷ 30.
+3. Step 2: Multiply both sides by 30: height = 30 × 0.577 = 17.31 ≈ 17.3 m.
+
+Answer: 17.3
+"""
+working_regular = """
+1. tan 30° = height ÷ 30.
+2. Height = 30 × 0.577 = 17.31 ≈ 17.3 m.
+
+Answer: 17.3
+"""
 difficulty = 0.37
 generated = true
 
@@ -1071,6 +1433,19 @@ generated = true
 prompt = "From 10 m away, the angle of elevation of the top of a tower is 30°. Take tan 30° = 0.577. How tall is the tower, in metres, correct to 1 decimal place?"
 type = "short_answer"
 answer = "5.8"
+working = """
+1. The angle of elevation is the angle you look up from flat ground to the top. The height is opposite the angle; the distance on the ground is adjacent.
+2. Step 1: tan = opposite ÷ adjacent, so tan 30° = height ÷ 10.
+3. Step 2: Multiply both sides by 10: height = 10 × 0.577 = 5.77 ≈ 5.8 m.
+
+Answer: 5.8
+"""
+working_regular = """
+1. tan 30° = height ÷ 10.
+2. Height = 10 × 0.577 = 5.77 ≈ 5.8 m.
+
+Answer: 5.8
+"""
 difficulty = 0.44
 generated = true
 
@@ -1085,6 +1460,19 @@ difficulty = 0.5
 prompt = "From 18 m away, the angle of elevation of the top of a tower is 35°. Take tan 35° = 0.7. How tall is the tower, in metres, correct to 1 decimal place?"
 type = "short_answer"
 answer = "12.6"
+working = """
+1. The angle of elevation is the angle you look up from flat ground to the top. The height is opposite the angle; the distance on the ground is adjacent.
+2. Step 1: tan = opposite ÷ adjacent, so tan 35° = height ÷ 18.
+3. Step 2: Multiply both sides by 18: height = 18 × 0.7 = 12.6 ≈ 12.6 m.
+
+Answer: 12.6
+"""
+working_regular = """
+1. tan 35° = height ÷ 18.
+2. Height = 18 × 0.7 = 12.6 ≈ 12.6 m.
+
+Answer: 12.6
+"""
 difficulty = 0.51
 generated = true
 
@@ -1092,6 +1480,19 @@ generated = true
 prompt = "From 22 m away, the angle of elevation of the top of a tower is 50°. Take tan 50° = 1.192. How tall is the tower, in metres, correct to 1 decimal place?"
 type = "short_answer"
 answer = "26.2"
+working = """
+1. The angle of elevation is the angle you look up from flat ground to the top. The height is opposite the angle; the distance on the ground is adjacent.
+2. Step 1: tan = opposite ÷ adjacent, so tan 50° = height ÷ 22.
+3. Step 2: Multiply both sides by 22: height = 22 × 1.192 = 26.224 ≈ 26.2 m.
+
+Answer: 26.2
+"""
+working_regular = """
+1. tan 50° = height ÷ 22.
+2. Height = 22 × 1.192 = 26.224 ≈ 26.2 m.
+
+Answer: 26.2
+"""
 difficulty = 0.59
 generated = true
 
@@ -1106,6 +1507,19 @@ difficulty = 0.6
 prompt = "A ladder 5 m long leans against a wall, making 20° with the ground. Take sin 20° = 0.342. How high up the wall does it reach, in metres, correct to 1 decimal place?"
 type = "short_answer"
 answer = "1.7"
+working = """
+1. The ladder is the hypotenuse (the longest side). The height up the wall is opposite the angle at the ground.
+2. Step 1: sin = opposite ÷ hypotenuse, so sin 20° = height ÷ 5.
+3. Step 2: Multiply both sides by 5: height = 5 × 0.342 = 1.71 ≈ 1.7 m.
+
+Answer: 1.7
+"""
+working_regular = """
+1. sin 20° = height ÷ 5.
+2. Height = 5 × 0.342 = 1.71 ≈ 1.7 m.
+
+Answer: 1.7
+"""
 difficulty = 0.66
 generated = true
 
@@ -1120,6 +1534,19 @@ difficulty = 0.7
 prompt = "A ladder 10 m long leans against a wall, making 25° with the ground. Take sin 25° = 0.423. How high up the wall does it reach, in metres, correct to 1 decimal place?"
 type = "short_answer"
 answer = "4.2"
+working = """
+1. The ladder is the hypotenuse (the longest side). The height up the wall is opposite the angle at the ground.
+2. Step 1: sin = opposite ÷ hypotenuse, so sin 25° = height ÷ 10.
+3. Step 2: Multiply both sides by 10: height = 10 × 0.423 = 4.23 ≈ 4.2 m.
+
+Answer: 4.2
+"""
+working_regular = """
+1. sin 25° = height ÷ 10.
+2. Height = 10 × 0.423 = 4.23 ≈ 4.2 m.
+
+Answer: 4.2
+"""
 difficulty = 0.73
 generated = true
 
@@ -1127,6 +1554,19 @@ generated = true
 prompt = "A boy whose eyes are 1.8 m above the ground stands 12 m from a building. The angle of elevation of the top is 35°. Take tan 35° = 0.7. How tall is the building, in metres, correct to 1 decimal place?"
 type = "short_answer"
 answer = "10.2"
+working = """
+1. The angle is measured from the boy's eyes, not from the ground. Find the height above his eyes with tan, then add his eye height.
+2. Step 1: Height above eye level = 12 × tan 35° = 12 × 0.7 = 8.4 m.
+3. Step 2: Add the eye height: 8.4 + 1.8 = 10.2 ≈ 10.2 m.
+
+Answer: 10.2
+"""
+working_regular = """
+1. Height above eye level = 12 × 0.7 = 8.4 m.
+2. Add the eye height: 8.4 + 1.8 = 10.2 ≈ 10.2 m.
+
+Answer: 10.2
+"""
 difficulty = 0.8
 generated = true
 
@@ -1134,6 +1574,19 @@ generated = true
 prompt = "A boy whose eyes are 1.8 m above the ground stands 30 m from a building. The angle of elevation of the top is 50°. Take tan 50° = 1.192. How tall is the building, in metres, correct to 1 decimal place?"
 type = "short_answer"
 answer = "37.6"
+working = """
+1. The angle is measured from the boy's eyes, not from the ground. Find the height above his eyes with tan, then add his eye height.
+2. Step 1: Height above eye level = 30 × tan 50° = 30 × 1.192 = 35.76 m.
+3. Step 2: Add the eye height: 35.76 + 1.8 = 37.56 ≈ 37.6 m.
+
+Answer: 37.6
+"""
+working_regular = """
+1. Height above eye level = 30 × 1.192 = 35.76 m.
+2. Add the eye height: 35.76 + 1.8 = 37.56 ≈ 37.6 m.
+
+Answer: 37.6
+"""
 difficulty = 0.88
 generated = true
 
@@ -1141,5 +1594,18 @@ generated = true
 prompt = "A boy whose eyes are 1.6 m above the ground stands 22 m from a building. The angle of elevation of the top is 20°. Take tan 20° = 0.364. How tall is the building, in metres, correct to 1 decimal place?"
 type = "short_answer"
 answer = "9.6"
+working = """
+1. The angle is measured from the boy's eyes, not from the ground. Find the height above his eyes with tan, then add his eye height.
+2. Step 1: Height above eye level = 22 × tan 20° = 22 × 0.364 = 8.008 m.
+3. Step 2: Add the eye height: 8.008 + 1.6 = 9.608 ≈ 9.6 m.
+
+Answer: 9.6
+"""
+working_regular = """
+1. Height above eye level = 22 × 0.364 = 8.008 m.
+2. Add the eye height: 8.008 + 1.6 = 9.608 ≈ 9.6 m.
+
+Answer: 9.6
+"""
 difficulty = 0.95
 generated = true

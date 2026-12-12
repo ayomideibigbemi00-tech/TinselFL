@@ -606,7 +606,8 @@ def refresh_content(database: Database, curriculum: Curriculum) -> RefreshSummar
             row[0]: tuple(row[1:])
             for row in connection.execute(
                 "SELECT question_id, concept_id, prompt, difficulty, "
-                "question_type, options, correct_answer FROM questions"
+                "question_type, options, correct_answer, working, "
+                "working_regular FROM questions"
             )
         }
         questions_updated = questions_added = unchanged_questions = 0
@@ -653,6 +654,8 @@ def refresh_content(database: Database, curriculum: Curriculum) -> RefreshSummar
                         question.question_type,
                         json.dumps(question.options),
                         question.correct_answer,
+                        question.working,
+                        question.working_regular,
                     )
                     old = current_questions.get(question.question_id)
 
@@ -673,14 +676,17 @@ def refresh_content(database: Database, curriculum: Curriculum) -> RefreshSummar
 
                     connection.execute(
                         "INSERT INTO questions (question_id, concept_id, prompt, "
-                        "difficulty, question_type, options, correct_answer) "
-                        "VALUES (?, ?, ?, ?, ?, ?, ?) "
+                        "difficulty, question_type, options, correct_answer, "
+                        "working, working_regular) "
+                        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) "
                         "ON CONFLICT (question_id) DO UPDATE SET "
                         "prompt = excluded.prompt, "
                         "difficulty = excluded.difficulty, "
                         "question_type = excluded.question_type, "
                         "options = excluded.options, "
-                        "correct_answer = excluded.correct_answer",
+                        "correct_answer = excluded.correct_answer, "
+                        "working = excluded.working, "
+                        "working_regular = excluded.working_regular",
                         (question.question_id, *values),
                     )
         except sqlite3.IntegrityError as exc:

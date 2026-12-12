@@ -267,6 +267,17 @@ generated = true
 prompt = "What is the y-coordinate of the point (-2, -7)?"
 type = "short_answer"
 answer = "-7"
+working = """
+1. A point is written (x, y): across first, then up or down.
+2. So in (-2, -7), the x-coordinate is -2 and the y-coordinate is -7.
+
+Answer: -7
+"""
+working_regular = """
+1. A point is written (x, y): across first, then up or down.
+
+Answer: -7
+"""
 difficulty = 0.15
 generated = true
 
@@ -280,6 +291,17 @@ difficulty = 0.2
 prompt = "What is the y-coordinate of the point (-5, 7)?"
 type = "short_answer"
 answer = "7"
+working = """
+1. A point is written (x, y): across first, then up or down.
+2. So in (-5, 7), the x-coordinate is -5 and the y-coordinate is 7.
+
+Answer: 7
+"""
+working_regular = """
+1. A point is written (x, y): across first, then up or down.
+
+Answer: 7
+"""
 difficulty = 0.22
 generated = true
 
@@ -294,6 +316,17 @@ difficulty = 0.3
 prompt = "What is the y-coordinate of the point (-5, 8)?"
 type = "short_answer"
 answer = "8"
+working = """
+1. A point is written (x, y): across first, then up or down.
+2. So in (-5, 8), the x-coordinate is -5 and the y-coordinate is 8.
+
+Answer: 8
+"""
+working_regular = """
+1. A point is written (x, y): across first, then up or down.
+
+Answer: 8
+"""
 difficulty = 0.3
 generated = true
 
@@ -302,6 +335,18 @@ prompt = "In which quadrant is the point (8, 8)?"
 type = "multiple_choice"
 options = ["Bottom left", "Bottom right", "Top right", "Top left"]
 answer = "Top right"
+working = """
+1. The axes cut the grid into four quadrants. Positive x is right, negative x is left; positive y is up, negative y is down.
+2. x = 8 is right of the y-axis and y = 8 is above the x-axis.
+3. So the point is in the top right quadrant.
+
+Answer: Top right
+"""
+working_regular = """
+1. x = 8 is right of the y-axis and y = 8 is above the x-axis.
+
+Answer: Top right
+"""
 difficulty = 0.37
 generated = true
 
@@ -317,6 +362,18 @@ prompt = "In which quadrant is the point (10, 5)?"
 type = "multiple_choice"
 options = ["Top left", "Bottom right", "Bottom left", "Top right"]
 answer = "Top right"
+working = """
+1. The axes cut the grid into four quadrants. Positive x is right, negative x is left; positive y is up, negative y is down.
+2. x = 10 is right of the y-axis and y = 5 is above the x-axis.
+3. So the point is in the top right quadrant.
+
+Answer: Top right
+"""
+working_regular = """
+1. x = 10 is right of the y-axis and y = 5 is above the x-axis.
+
+Answer: Top right
+"""
 difficulty = 0.44
 generated = true
 
@@ -332,6 +389,18 @@ prompt = "In which quadrant is the point (-6, 6)?"
 type = "multiple_choice"
 options = ["Top left", "Bottom right", "Bottom left", "Top right"]
 answer = "Top left"
+working = """
+1. The axes cut the grid into four quadrants. Positive x is right, negative x is left; positive y is up, negative y is down.
+2. x = -6 is left of the y-axis and y = 6 is above the x-axis.
+3. So the point is in the top left quadrant.
+
+Answer: Top left
+"""
+working_regular = """
+1. x = -6 is left of the y-axis and y = 6 is above the x-axis.
+
+Answer: Top left
+"""
 difficulty = 0.51
 generated = true
 
@@ -339,6 +408,18 @@ generated = true
 prompt = "How many units apart are the points (-5, -9) and (-5, -3)?"
 type = "short_answer"
 answer = "6"
+working = """
+1. The points share a coordinate, so they lie on a straight line parallel to an axis. The distance is just the difference of the other coordinates.
+2. Distance = -3 - (-9) = 6.
+
+Answer: 6
+"""
+working_regular = """
+1. The points share a coordinate, so they lie on a straight line parallel to an axis.
+2. Distance = -3 - (-9) = 6.
+
+Answer: 6
+"""
 difficulty = 0.59
 generated = true
 
@@ -346,6 +427,18 @@ generated = true
 prompt = "How many units apart are the points (-1, 0) and (4, 0)?"
 type = "short_answer"
 answer = "5"
+working = """
+1. The points share a coordinate, so they lie on a straight line parallel to an axis. The distance is just the difference of the other coordinates.
+2. Distance = 4 - (-1) = 5.
+
+Answer: 5
+"""
+working_regular = """
+1. The points share a coordinate, so they lie on a straight line parallel to an axis.
+2. Distance = 4 - (-1) = 5.
+
+Answer: 5
+"""
 difficulty = 0.66
 generated = true
 
@@ -353,6 +446,18 @@ generated = true
 prompt = "How many units apart are the points (0, -6) and (0, -5)?"
 type = "short_answer"
 answer = "1"
+working = """
+1. The points share a coordinate, so they lie on a straight line parallel to an axis. The distance is just the difference of the other coordinates.
+2. Distance = -5 - (-6) = 1.
+
+Answer: 1
+"""
+working_regular = """
+1. The points share a coordinate, so they lie on a straight line parallel to an axis.
+2. Distance = -5 - (-6) = 1.
+
+Answer: 1
+"""
 difficulty = 0.73
 generated = true
 
@@ -361,6 +466,19 @@ prompt = "Three corners of a rectangle are (-3, -2), (5, 6), (-3, 6). What is th
 type = "multiple_choice"
 options = ["(5, -2)", "(13, -2)", "(-2, 5)", "(-5, -2)"]
 answer = "(5, -2)"
+working = """
+1. The sides of this rectangle run along grid lines, so each corner shares its x with one neighbour and its y with the other.
+2. Look at the x-coordinates: there are only two different ones, and each is used twice. The same is true of the y-coordinates. The missing corner uses the x and the y that appear only once.
+3. The missing corner is (5, -2).
+
+Answer: (5, -2)
+"""
+working_regular = """
+1. The sides of this rectangle run along grid lines, so each corner shares its x with one neighbour and its y with the other.
+2. The missing corner is (5, -2).
+
+Answer: (5, -2)
+"""
 difficulty = 0.8
 generated = true
 
@@ -369,6 +487,19 @@ prompt = "Three corners of a rectangle are (-2, 0), (2, 0), (-2, 5). What is the
 type = "multiple_choice"
 options = ["(5, 2)", "(2, 5)", "(6, 5)"]
 answer = "(2, 5)"
+working = """
+1. The sides of this rectangle run along grid lines, so each corner shares its x with one neighbour and its y with the other.
+2. Look at the x-coordinates: there are only two different ones, and each is used twice. The same is true of the y-coordinates. The missing corner uses the x and the y that appear only once.
+3. The missing corner is (2, 5).
+
+Answer: (2, 5)
+"""
+working_regular = """
+1. The sides of this rectangle run along grid lines, so each corner shares its x with one neighbour and its y with the other.
+2. The missing corner is (2, 5).
+
+Answer: (2, 5)
+"""
 difficulty = 0.88
 generated = true
 
@@ -376,6 +507,18 @@ generated = true
 prompt = "A rectangle has corners (-2, -1), (2, -1), (2, 6), (-2, 6). What is its area, in square units?"
 type = "short_answer"
 answer = "28"
+working = """
+1. Width: the x-coordinates go from -2 to 2, so the width is 4 units. Height: the y-coordinates go from -1 to 6, so the height is 7 units.
+2. Area of a rectangle = width × height = 4 × 7 = 28.
+
+Answer: 28
+"""
+working_regular = """
+1. Width = 4 units and height = 7 units.
+2. Area = 4 × 7 = 28.
+
+Answer: 28
+"""
 difficulty = 0.95
 generated = true
 
@@ -646,6 +789,17 @@ generated = true
 prompt = "For y = 5x - 7, what is y when x = -3?"
 type = "short_answer"
 answer = "-22"
+working = """
+1. Replace x with -3 in the equation.
+2. y = 5 × (-3) + (-7) = -22.
+
+Answer: -22
+"""
+working_regular = """
+1. y = 5 × (-3) + (-7) = -22.
+
+Answer: -22
+"""
 difficulty = 0.15
 generated = true
 
@@ -660,6 +814,17 @@ difficulty = 0.2
 prompt = "For y = -x + 8, what is y when x = 0?"
 type = "short_answer"
 answer = "8"
+working = """
+1. Replace x with 0 in the equation.
+2. y = -1 × 0 + (8) = 8.
+
+Answer: 8
+"""
+working_regular = """
+1. y = -1 × 0 + (8) = 8.
+
+Answer: 8
+"""
 difficulty = 0.22
 generated = true
 
@@ -667,6 +832,17 @@ generated = true
 prompt = "For y = 5x + 9, what is y when x = 1?"
 type = "short_answer"
 answer = "14"
+working = """
+1. Replace x with 1 in the equation.
+2. y = 5 × 1 + (9) = 14.
+
+Answer: 14
+"""
+working_regular = """
+1. y = 5 × 1 + (9) = 14.
+
+Answer: 14
+"""
 difficulty = 0.3
 generated = true
 
@@ -675,6 +851,18 @@ prompt = "Where does the line y = -5x - 5 cross the y-axis?"
 type = "multiple_choice"
 options = ["(-5, 0)", "(0, 5)", "(0, -10)", "(0, -5)"]
 answer = "(0, -5)"
+working = """
+1. Every point on the y-axis has x = 0, so put x = 0.
+2. y = -5 × 0 + (-5) = -5, so the point is (0, -5).
+
+Answer: (0, -5)
+"""
+working_regular = """
+1. On the y-axis, x = 0.
+2. y = -5 × 0 + (-5) = -5, so the point is (0, -5).
+
+Answer: (0, -5)
+"""
 difficulty = 0.37
 generated = true
 
@@ -690,6 +878,18 @@ prompt = "Where does the line y = -4x + 1 cross the y-axis?"
 type = "multiple_choice"
 options = ["(-4, 0)", "(0, 1)", "(1, 0)", "(0, -4)"]
 answer = "(0, 1)"
+working = """
+1. Every point on the y-axis has x = 0, so put x = 0.
+2. y = -4 × 0 + (1) = 1, so the point is (0, 1).
+
+Answer: (0, 1)
+"""
+working_regular = """
+1. On the y-axis, x = 0.
+2. y = -4 × 0 + (1) = 1, so the point is (0, 1).
+
+Answer: (0, 1)
+"""
 difficulty = 0.44
 generated = true
 
@@ -711,6 +911,18 @@ prompt = "Where does the line y = 5x - 1 cross the y-axis?"
 type = "multiple_choice"
 options = ["(0, -1)", "(0, 5)", "(5, 0)", "(-1, 0)"]
 answer = "(0, -1)"
+working = """
+1. Every point on the y-axis has x = 0, so put x = 0.
+2. y = 5 × 0 + (-1) = -1, so the point is (0, -1).
+
+Answer: (0, -1)
+"""
+working_regular = """
+1. On the y-axis, x = 0.
+2. y = 5 × 0 + (-1) = -1, so the point is (0, -1).
+
+Answer: (0, -1)
+"""
 difficulty = 0.51
 generated = true
 
@@ -719,6 +931,18 @@ prompt = "Which point lies on the line y = x - 7?"
 type = "multiple_choice"
 options = ["(-3, -6)", "(-2, -9)", "(-1, -9)", "(-2, -8)"]
 answer = "(-2, -9)"
+working = """
+1. Put each x into the equation and see if the y matches.
+2. For x = -2: y = 1 × (-2) + (-7) = -9, which matches the point (-2, -9).
+
+Answer: (-2, -9)
+"""
+working_regular = """
+1. Put each x into the equation and see if the y matches.
+2. For x = -2: y = -9, which matches.
+
+Answer: (-2, -9)
+"""
 difficulty = 0.59
 generated = true
 
@@ -727,6 +951,18 @@ prompt = "Which point lies on the line y = -x - 9?"
 type = "multiple_choice"
 options = ["(-3, -5)", "(-2, -6)", "(-4, -5)", "(-3, -6)"]
 answer = "(-3, -6)"
+working = """
+1. Put each x into the equation and see if the y matches.
+2. For x = -3: y = -1 × (-3) + (-9) = -6, which matches the point (-3, -6).
+
+Answer: (-3, -6)
+"""
+working_regular = """
+1. Put each x into the equation and see if the y matches.
+2. For x = -3: y = -6, which matches.
+
+Answer: (-3, -6)
+"""
 difficulty = 0.66
 generated = true
 
@@ -735,6 +971,18 @@ prompt = "Which point lies on the line y = 4x + 8?"
 type = "multiple_choice"
 options = ["(-2, 0)", "(-1, 0)", "(-2, 1)", "(-3, 6)"]
 answer = "(-2, 0)"
+working = """
+1. Put each x into the equation and see if the y matches.
+2. For x = -2: y = 4 × (-2) + (8) = 0, which matches the point (-2, 0).
+
+Answer: (-2, 0)
+"""
+working_regular = """
+1. Put each x into the equation and see if the y matches.
+2. For x = -2: y = 0, which matches.
+
+Answer: (-2, 0)
+"""
 difficulty = 0.73
 generated = true
 
@@ -742,6 +990,18 @@ generated = true
 prompt = "On the line y = -x - 3, by how much does y change when x increases by 1?"
 type = "short_answer"
 answer = "-1"
+working = """
+1. The number in front of x is the gradient: y changes by it for each step of 1 in x.
+2. In y = -x - 3 the number in front of x is -1, so y changes by -1.
+
+Answer: -1
+"""
+working_regular = """
+1. The number in front of x is the gradient: y changes by it for each step of 1 in x.
+2. So y changes by -1.
+
+Answer: -1
+"""
 difficulty = 0.8
 generated = true
 
@@ -750,6 +1010,18 @@ prompt = "Where does the line y = x - 3 cross the x-axis?"
 type = "multiple_choice"
 options = ["(3, 0)", "(0, -3)", "(0, 3)", "(-3, 0)"]
 answer = "(3, 0)"
+working = """
+1. Every point on the x-axis has y = 0, so put y = 0.
+2. 0 = x - 3. Move the number over: x = 3. Divide by 1: x = 3.
+
+Answer: (3, 0)
+"""
+working_regular = """
+1. On the x-axis, y = 0.
+2. 0 = x - 3, so x = 3.
+
+Answer: (3, 0)
+"""
 difficulty = 0.88
 generated = true
 
@@ -757,6 +1029,18 @@ generated = true
 prompt = "On the line y = 4x + 9, by how much does y change when x increases by 1?"
 type = "short_answer"
 answer = "4"
+working = """
+1. The number in front of x is the gradient: y changes by it for each step of 1 in x.
+2. In y = 4x + 9 the number in front of x is 4, so y changes by 4.
+
+Answer: 4
+"""
+working_regular = """
+1. The number in front of x is the gradient: y changes by it for each step of 1 in x.
+2. So y changes by 4.
+
+Answer: 4
+"""
 difficulty = 0.95
 generated = true
 
@@ -1013,6 +1297,11 @@ prompt = "A taxi fare graph is a straight line that starts at ₦500 on the cost
 type = "multiple_choice"
 options = ["The total for 10 km", "A fixed charge before any distance", "The fare for 1 km", "The cost per kilometre"]
 answer = "A fixed charge before any distance"
+working = """
+1. Read what each axis shows, then what the shape of the line means.
+
+Answer: A fixed charge before any distance
+"""
 difficulty = 0.15
 generated = true
 
@@ -1028,6 +1317,11 @@ prompt = "A water tank is being emptied at a steady rate. What does its volume�
 type = "multiple_choice"
 options = ["A straight line sloping up", "A vertical line", "A horizontal line", "A straight line sloping down"]
 answer = "A straight line sloping down"
+working = """
+1. Read what each axis shows, then what the shape of the line means.
+
+Answer: A straight line sloping down
+"""
 difficulty = 0.22
 generated = true
 
@@ -1036,6 +1330,11 @@ prompt = "On a distance–time graph, which axis usually shows time?"
 type = "multiple_choice"
 options = ["The horizontal axis", "Neither axis", "Both axes", "The vertical axis"]
 answer = "The horizontal axis"
+working = """
+1. Read what each axis shows, then what the shape of the line means.
+
+Answer: The horizontal axis
+"""
 difficulty = 0.3
 generated = true
 
@@ -1043,6 +1342,18 @@ generated = true
 prompt = "A bus travels 105 km in 3 hours at a steady speed. What is its speed, in km/h?"
 type = "short_answer"
 answer = "35"
+working = """
+1. Speed is how far you go in one hour. Find it by dividing the distance by the time.
+2. Speed = distance ÷ time = 105 ÷ 3 = 35 km/h.
+3. Check: 35 km/h for 3 hours is 35 × 3 = 105 km. ✓
+
+Answer: 35
+"""
+working_regular = """
+1. Speed = distance ÷ time = 105 ÷ 3 = 35 km/h.
+
+Answer: 35
+"""
 difficulty = 0.37
 generated = true
 
@@ -1064,6 +1375,18 @@ difficulty = 0.4
 prompt = "A bus travels 160 km in 2 hours at a steady speed. What is its speed, in km/h?"
 type = "short_answer"
 answer = "80"
+working = """
+1. Speed is how far you go in one hour. Find it by dividing the distance by the time.
+2. Speed = distance ÷ time = 160 ÷ 2 = 80 km/h.
+3. Check: 80 km/h for 2 hours is 80 × 2 = 160 km. ✓
+
+Answer: 80
+"""
+working_regular = """
+1. Speed = distance ÷ time = 160 ÷ 2 = 80 km/h.
+
+Answer: 80
+"""
 difficulty = 0.44
 generated = true
 
@@ -1071,6 +1394,18 @@ generated = true
 prompt = "A bus travels 350 km in 3.5 hours at a steady speed. What is its speed, in km/h?"
 type = "short_answer"
 answer = "100"
+working = """
+1. Speed is how far you go in one hour. Find it by dividing the distance by the time.
+2. Speed = distance ÷ time = 350 ÷ 3.5 = 100 km/h.
+3. Check: 100 km/h for 3.5 hours is 100 × 3.5 = 350 km. ✓
+
+Answer: 100
+"""
+working_regular = """
+1. Speed = distance ÷ time = 350 ÷ 3.5 = 100 km/h.
+
+Answer: 100
+"""
 difficulty = 0.51
 generated = true
 
@@ -1078,6 +1413,19 @@ generated = true
 prompt = "A plumber charges a ₦3,500 call-out fee plus ₦1,500 per hour. Using y = 1500x + 3500, what does a 3-hour job cost, in naira? Give the number without commas."
 type = "short_answer"
 answer = "8000"
+working = """
+1. In y = 1500x + 3500, x is the number of hours and y is the cost. 3500 is the call-out fee and 1500 is the price per hour.
+2. Put x = 3: y = 1500 × 3 + 3500.
+3. y = 4,500 + 3,500 = 8,000. So the job costs ₦8,000.
+
+Answer: 8000
+"""
+working_regular = """
+1. Put x = 3: y = 1500 × 3 + 3500.
+2. y = 4500 + 3500 = 8000.
+
+Answer: 8000
+"""
 difficulty = 0.59
 generated = true
 
@@ -1092,6 +1440,19 @@ difficulty = 0.6
 prompt = "A plumber charges a ₦2,500 call-out fee plus ₦1,500 per hour. Using y = 1500x + 2500, what does a 4-hour job cost, in naira? Give the number without commas."
 type = "short_answer"
 answer = "8500"
+working = """
+1. In y = 1500x + 2500, x is the number of hours and y is the cost. 2500 is the call-out fee and 1500 is the price per hour.
+2. Put x = 4: y = 1500 × 4 + 2500.
+3. y = 6,000 + 2,500 = 8,500. So the job costs ₦8,500.
+
+Answer: 8500
+"""
+working_regular = """
+1. Put x = 4: y = 1500 × 4 + 2500.
+2. y = 6000 + 2500 = 8500.
+
+Answer: 8500
+"""
 difficulty = 0.66
 generated = true
 
@@ -1099,6 +1460,19 @@ generated = true
 prompt = "A plumber charges a ₦2,000 call-out fee plus ₦2,500 per hour. Using y = 2500x + 2000, what does a 5-hour job cost, in naira? Give the number without commas."
 type = "short_answer"
 answer = "14500"
+working = """
+1. In y = 2500x + 2000, x is the number of hours and y is the cost. 2000 is the call-out fee and 2500 is the price per hour.
+2. Put x = 5: y = 2500 × 5 + 2000.
+3. y = 12,500 + 2,000 = 14,500. So the job costs ₦14,500.
+
+Answer: 14500
+"""
+working_regular = """
+1. Put x = 5: y = 2500 × 5 + 2000.
+2. y = 12500 + 2000 = 14500.
+
+Answer: 14500
+"""
 difficulty = 0.73
 generated = true
 
@@ -1106,6 +1480,18 @@ generated = true
 prompt = "A conversion graph is a straight line through (0, 0) and (30, 75), changing inches to centimetres. How many centimetres is 110 inches?"
 type = "short_answer"
 answer = "275"
+working = """
+1. The point (30, 75) tells you 30 inches = 75 centimetres. So each inche is 75 ÷ 30 = 2.5 centimetres.
+2. For 110 inches, multiply: 110 × 2.5 = 275 centimetres.
+
+Answer: 275
+"""
+working_regular = """
+1. Each inche is 75 ÷ 30 = 2.5 centimetres.
+2. 110 × 2.5 = 275.
+
+Answer: 275
+"""
 difficulty = 0.8
 generated = true
 
@@ -1113,6 +1499,18 @@ generated = true
 prompt = "A conversion graph is a straight line through (0, 0) and (50, 80), changing miles to kilometres. How many kilometres is 115 miles?"
 type = "short_answer"
 answer = "184"
+working = """
+1. The point (50, 80) tells you 50 miles = 80 kilometres. So each mile is 80 ÷ 50 = 1.6 kilometres.
+2. For 115 miles, multiply: 115 × 1.6 = 184 kilometres.
+
+Answer: 184
+"""
+working_regular = """
+1. Each mile is 80 ÷ 50 = 1.6 kilometres.
+2. 115 × 1.6 = 184.
+
+Answer: 184
+"""
 difficulty = 0.88
 generated = true
 
@@ -1120,5 +1518,17 @@ generated = true
 prompt = "A conversion graph is a straight line through (0, 0) and (40, 64), changing miles to kilometres. How many kilometres is 35 miles?"
 type = "short_answer"
 answer = "56"
+working = """
+1. The point (40, 64) tells you 40 miles = 64 kilometres. So each mile is 64 ÷ 40 = 1.6 kilometres.
+2. For 35 miles, multiply: 35 × 1.6 = 56 kilometres.
+
+Answer: 56
+"""
+working_regular = """
+1. Each mile is 64 ÷ 40 = 1.6 kilometres.
+2. 35 × 1.6 = 56.
+
+Answer: 56
+"""
 difficulty = 0.95
 generated = true

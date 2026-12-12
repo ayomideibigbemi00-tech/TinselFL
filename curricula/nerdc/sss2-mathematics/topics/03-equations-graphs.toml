@@ -284,6 +284,19 @@ prompt = "Solve x + y = -1 and xy = -6."
 type = "multiple_choice"
 options = ["(-2, 3) and (3, -2)", "(-1, 0) and (0, -1)", "(-3, 2) and (2, -3)", "(-4, 3) and (3, -4)"]
 answer = "(-3, 2) and (2, -3)"
+working = """
+1. Use the linear equation to write y in terms of x, then substitute into the other equation.
+2. y = -1 - x, so x(-1 - x) = -6.
+3. x² + x - 6 = 0 gives x = -3 or 2, and y = -1 - x.
+
+Answer: (-3, 2) and (2, -3)
+"""
+working_regular = """
+1. y = -1 - x, so x(-1 - x) = -6.
+2. x² + x - 6 = 0 gives x = -3 or 2, and y = -1 - x.
+
+Answer: (-3, 2) and (2, -3)
+"""
 difficulty = 0.15
 generated = true
 
@@ -292,6 +305,19 @@ prompt = "Solve x + y = 6 and xy = 0."
 type = "multiple_choice"
 options = ["(-6, 0) and (0, -6)", "(0, 6) and (6, 0)", "(1, 5) and (5, 1)"]
 answer = "(0, 6) and (6, 0)"
+working = """
+1. Use the linear equation to write y in terms of x, then substitute into the other equation.
+2. y = 6 - x, so x(6 - x) = 0.
+3. x² - 6x = 0 gives x = 0 or 6, and y = 6 - x.
+
+Answer: (0, 6) and (6, 0)
+"""
+working_regular = """
+1. y = 6 - x, so x(6 - x) = 0.
+2. x² - 6x = 0 gives x = 0 or 6, and y = 6 - x.
+
+Answer: (0, 6) and (6, 0)
+"""
 difficulty = 0.22
 generated = true
 
@@ -300,6 +326,19 @@ prompt = "Solve x + y = -8 and xy = 12."
 type = "multiple_choice"
 options = ["(-6, -2) and (-2, -6)", "(-8, 0) and (0, -8)", "(2, 6) and (6, 2)", "(-7, -1) and (-1, -7)"]
 answer = "(-6, -2) and (-2, -6)"
+working = """
+1. Use the linear equation to write y in terms of x, then substitute into the other equation.
+2. y = -8 - x, so x(-8 - x) = 12.
+3. x² + 8x + 12 = 0 gives x = -6 or -2, and y = -8 - x.
+
+Answer: (-6, -2) and (-2, -6)
+"""
+working_regular = """
+1. y = -8 - x, so x(-8 - x) = 12.
+2. x² + 8x + 12 = 0 gives x = -6 or -2, and y = -8 - x.
+
+Answer: (-6, -2) and (-2, -6)
+"""
 difficulty = 0.3
 generated = true
 
@@ -308,6 +347,21 @@ prompt = "Solve y = -x + 2 and y = x² + 4x + 6."
 type = "multiple_choice"
 options = ["(-4, 6) and (-1, 3)", "(1, 3) and (4, 6)", "(-4, -6) and (-1, -3)", "(3, -1) and (6, -4)"]
 answer = "(-4, 6) and (-1, 3)"
+working = """
+1. Both equations say what y is, so set them equal and solve the quadratic.
+2. Set the right-hand sides equal: x² + 5x + 4 = 0.
+3. (x + 4)(x + 1) = 0, so x = -4 or -1.
+4. Substitute into the line: (-4, 6) and (-1, 3).
+
+Answer: (-4, 6) and (-1, 3)
+"""
+working_regular = """
+1. Set the right-hand sides equal: x² + 5x + 4 = 0.
+2. (x + 4)(x + 1) = 0, so x = -4 or -1.
+3. Substitute into the line: (-4, 6) and (-1, 3).
+
+Answer: (-4, 6) and (-1, 3)
+"""
 difficulty = 0.37
 generated = true
 
@@ -323,6 +377,21 @@ prompt = "Solve y = x + 5 and y = x² + 3x + 5."
 type = "multiple_choice"
 options = ["(0, 5) and (2, 3)", "(-2, -3) and (0, -5)", "(-2, 3) and (0, 5)", "(3, -2) and (5, 0)"]
 answer = "(-2, 3) and (0, 5)"
+working = """
+1. Both equations say what y is, so set them equal and solve the quadratic.
+2. Set the right-hand sides equal: x² + 2x = 0.
+3. (x + 2)(x - 0) = 0, so x = -2 or 0.
+4. Substitute into the line: (-2, 3) and (0, 5).
+
+Answer: (-2, 3) and (0, 5)
+"""
+working_regular = """
+1. Set the right-hand sides equal: x² + 2x = 0.
+2. (x + 2)(x - 0) = 0, so x = -2 or 0.
+3. Substitute into the line: (-2, 3) and (0, 5).
+
+Answer: (-2, 3) and (0, 5)
+"""
 difficulty = 0.44
 generated = true
 
@@ -338,6 +407,21 @@ prompt = "Solve y = x and y = x² + 5x - 5."
 type = "multiple_choice"
 options = ["(-1, 1) and (5, -5)", "(-5, 5) and (1, -1)", "(-5, -5) and (1, 1)"]
 answer = "(-5, -5) and (1, 1)"
+working = """
+1. Both equations say what y is, so set them equal and solve the quadratic.
+2. Set the right-hand sides equal: x² + 4x - 5 = 0.
+3. (x + 5)(x - 1) = 0, so x = -5 or 1.
+4. Substitute into the line: (-5, -5) and (1, 1).
+
+Answer: (-5, -5) and (1, 1)
+"""
+working_regular = """
+1. Set the right-hand sides equal: x² + 4x - 5 = 0.
+2. (x + 5)(x - 1) = 0, so x = -5 or 1.
+3. Substitute into the line: (-5, -5) and (1, 1).
+
+Answer: (-5, -5) and (1, 1)
+"""
 difficulty = 0.51
 generated = true
 
@@ -345,6 +429,19 @@ generated = true
 prompt = "Solve y = 4x - 4 and y = x² + 10x + 1. What is the smaller value of x?"
 type = "short_answer"
 answer = "-5"
+working = """
+1. Where the line meets the curve, both y-values are equal. Set them equal and solve.
+2. x² + 6x + 5 = 0.
+3. x = -5 or x = -1; the smaller is -5.
+
+Answer: -5
+"""
+working_regular = """
+1. x² + 6x + 5 = 0.
+2. x = -5 or x = -1; the smaller is -5.
+
+Answer: -5
+"""
 difficulty = 0.59
 generated = true
 
@@ -358,6 +455,19 @@ difficulty = 0.6
 prompt = "Solve y = x + 3 and y = x² + 5x + 3. What is the smaller value of x?"
 type = "short_answer"
 answer = "-4"
+working = """
+1. Where the line meets the curve, both y-values are equal. Set them equal and solve.
+2. x² + 4x = 0.
+3. x = -4 or x = 0; the smaller is -4.
+
+Answer: -4
+"""
+working_regular = """
+1. x² + 4x = 0.
+2. x = -4 or x = 0; the smaller is -4.
+
+Answer: -4
+"""
 difficulty = 0.66
 generated = true
 
@@ -372,6 +482,19 @@ difficulty = 0.7
 prompt = "Solve y = x + 2 and y = x² - 4. What is the larger value of x?"
 type = "short_answer"
 answer = "3"
+working = """
+1. Where the line meets the curve, both y-values are equal. Set them equal and solve.
+2. x² - x - 6 = 0.
+3. x = -2 or x = 3; the larger is 3.
+
+Answer: 3
+"""
+working_regular = """
+1. x² - x - 6 = 0.
+2. x = -2 or x = 3; the larger is 3.
+
+Answer: 3
+"""
 difficulty = 0.73
 generated = true
 
@@ -379,6 +502,19 @@ generated = true
 prompt = "Solve -4x + y = 3 and y = x² + 8x - 2. What is the sum of the two x-values?"
 type = "short_answer"
 answer = "-4"
+working = """
+1. Make y the subject of the line, then substitute it into the curve.
+2. y = 4x + 3; substitute: x² + 4x - 5 = 0.
+3. The roots are -5 and 1, so the sum is -4.
+
+Answer: -4
+"""
+working_regular = """
+1. y = 4x + 3; substitute: x² + 4x - 5 = 0.
+2. The roots are -5 and 1, so the sum is -4.
+
+Answer: -4
+"""
 difficulty = 0.8
 generated = true
 
@@ -386,6 +522,19 @@ generated = true
 prompt = "Solve 2x + y = 6 and y = x² - x - 6. What is the sum of the two x-values?"
 type = "short_answer"
 answer = "-1"
+working = """
+1. Make y the subject of the line, then substitute it into the curve.
+2. y = -2x + 6; substitute: x² + x - 12 = 0.
+3. The roots are -4 and 3, so the sum is -1.
+
+Answer: -1
+"""
+working_regular = """
+1. y = -2x + 6; substitute: x² + x - 12 = 0.
+2. The roots are -4 and 3, so the sum is -1.
+
+Answer: -1
+"""
 difficulty = 0.88
 generated = true
 
@@ -393,6 +542,19 @@ generated = true
 prompt = "Solve -3x + y = -2 and y = x² + 5x - 17. What is the sum of the two x-values?"
 type = "short_answer"
 answer = "-2"
+working = """
+1. Make y the subject of the line, then substitute it into the curve.
+2. y = 3x - 2; substitute: x² + 2x - 15 = 0.
+3. The roots are -5 and 3, so the sum is -2.
+
+Answer: -2
+"""
+working_regular = """
+1. y = 3x - 2; substitute: x² + 2x - 15 = 0.
+2. The roots are -5 and 3, so the sum is -2.
+
+Answer: -2
+"""
 difficulty = 0.95
 generated = true
 
@@ -669,6 +831,19 @@ generated = true
 prompt = "How many times does the line y = -2 meet the curve y = x²?"
 type = "short_answer"
 answer = "0"
+working = """
+1. The graphs cross where both equations are true. The number of solutions is the number of crossing points.
+2. Solve x² = -2.
+3. A positive number has two square roots, 0 has one, and a negative number has none. So 0.
+
+Answer: 0
+"""
+working_regular = """
+1. Solve x² = -2.
+2. A positive number has two square roots, 0 has one, and a negative number has none. So 0.
+
+Answer: 0
+"""
 difficulty = 0.15
 generated = true
 
@@ -676,6 +851,19 @@ generated = true
 prompt = "How many times does the line y = 0 meet the curve y = x²?"
 type = "short_answer"
 answer = "1"
+working = """
+1. The graphs cross where both equations are true. The number of solutions is the number of crossing points.
+2. Solve x² = 0.
+3. A positive number has two square roots, 0 has one, and a negative number has none. So 1.
+
+Answer: 1
+"""
+working_regular = """
+1. Solve x² = 0.
+2. A positive number has two square roots, 0 has one, and a negative number has none. So 1.
+
+Answer: 1
+"""
 difficulty = 0.22
 generated = true
 
@@ -690,6 +878,19 @@ difficulty = 0.3
 prompt = "How many times does the line y = -7 meet the curve y = x²?"
 type = "short_answer"
 answer = "0"
+working = """
+1. The graphs cross where both equations are true. The number of solutions is the number of crossing points.
+2. Solve x² = -7.
+3. A positive number has two square roots, 0 has one, and a negative number has none. So 0.
+
+Answer: 0
+"""
+working_regular = """
+1. Solve x² = -7.
+2. A positive number has two square roots, 0 has one, and a negative number has none. So 0.
+
+Answer: 0
+"""
 difficulty = 0.3
 generated = true
 
@@ -698,6 +899,19 @@ prompt = "The graph of y = x² - 4x + 4 is drawn. Which line must be drawn to so
 type = "multiple_choice"
 options = ["y = 10", "y = -10", "y = -6", "y = 11"]
 answer = "y = 10"
+working = """
+1. Rearrange the equation so one side is exactly the drawn curve. The other side is the line to draw.
+2. x² - 4x - 6 = 0 means x² - 4x + 4 = 10.
+3. So draw y = 10 and read the x-values where it meets the curve.
+
+Answer: y = 10
+"""
+working_regular = """
+1. x² - 4x - 6 = 0 means x² - 4x + 4 = 10.
+2. So draw y = 10 and read the x-values where it meets the curve.
+
+Answer: y = 10
+"""
 difficulty = 0.37
 generated = true
 
@@ -712,6 +926,19 @@ prompt = "The graph of y = x² - x + 1 is drawn. Which line must be drawn to sol
 type = "multiple_choice"
 options = ["y = 5", "y = -5", "y = 6", "y = -4"]
 answer = "y = -5"
+working = """
+1. Rearrange the equation so one side is exactly the drawn curve. The other side is the line to draw.
+2. x² - x + 6 = 0 means x² - x + 1 = -5.
+3. So draw y = -5 and read the x-values where it meets the curve.
+
+Answer: y = -5
+"""
+working_regular = """
+1. x² - x + 6 = 0 means x² - x + 1 = -5.
+2. So draw y = -5 and read the x-values where it meets the curve.
+
+Answer: y = -5
+"""
 difficulty = 0.44
 generated = true
 
@@ -720,6 +947,19 @@ prompt = "The graph of y = x² + 6x + 6 is drawn. Which line must be drawn to so
 type = "multiple_choice"
 options = ["y = 4", "y = -4", "y = 2", "y = 5"]
 answer = "y = 4"
+working = """
+1. Rearrange the equation so one side is exactly the drawn curve. The other side is the line to draw.
+2. x² + 6x + 2 = 0 means x² + 6x + 6 = 4.
+3. So draw y = 4 and read the x-values where it meets the curve.
+
+Answer: y = 4
+"""
+working_regular = """
+1. x² + 6x + 2 = 0 means x² + 6x + 6 = 4.
+2. So draw y = 4 and read the x-values where it meets the curve.
+
+Answer: y = 4
+"""
 difficulty = 0.51
 generated = true
 
@@ -728,6 +968,19 @@ prompt = "The graph of y = x² - 4x - 4 is drawn. Which line must be drawn to so
 type = "multiple_choice"
 options = ["y = 5x + 8", "y = x + 4", "y = -5x + 8", "y = -5x - 8"]
 answer = "y = -5x - 8"
+working = """
+1. Make one side exactly the drawn curve. Whatever is left on the other side is the line to draw.
+2. Subtract: (x² - 4x - 4) - (x² + x + 4) = -5x - 8.
+3. So x² + x + 4 = 0 is the same as x² - 4x - 4 = -5x - 8: draw y = -5x - 8.
+
+Answer: y = -5x - 8
+"""
+working_regular = """
+1. Subtract: (x² - 4x - 4) - (x² + x + 4) = -5x - 8.
+2. So x² + x + 4 = 0 is the same as x² - 4x - 4 = -5x - 8: draw y = -5x - 8.
+
+Answer: y = -5x - 8
+"""
 difficulty = 0.59
 generated = true
 
@@ -743,6 +996,19 @@ prompt = "The graph of y = x² - 3x - 7 is drawn. Which line must be drawn to so
 type = "multiple_choice"
 options = ["y = -x - 7", "y = -2x + 1", "y = 2x", "y = -2x"]
 answer = "y = -2x"
+working = """
+1. Make one side exactly the drawn curve. Whatever is left on the other side is the line to draw.
+2. Subtract: (x² - 3x - 7) - (x² - x - 7) = -2x.
+3. So x² - x - 7 = 0 is the same as x² - 3x - 7 = -2x: draw y = -2x.
+
+Answer: y = -2x
+"""
+working_regular = """
+1. Subtract: (x² - 3x - 7) - (x² - x - 7) = -2x.
+2. So x² - x - 7 = 0 is the same as x² - 3x - 7 = -2x: draw y = -2x.
+
+Answer: y = -2x
+"""
 difficulty = 0.66
 generated = true
 
@@ -758,6 +1024,19 @@ prompt = "The graph of y = x² + 6x + 6 is drawn. Which line must be drawn to so
 type = "multiple_choice"
 options = ["y = 8x + 1", "y = 8x", "y = -8x", "y = -2x + 6"]
 answer = "y = 8x"
+working = """
+1. Make one side exactly the drawn curve. Whatever is left on the other side is the line to draw.
+2. Subtract: (x² + 6x + 6) - (x² - 2x + 6) = 8x.
+3. So x² - 2x + 6 = 0 is the same as x² + 6x + 6 = 8x: draw y = 8x.
+
+Answer: y = 8x
+"""
+working_regular = """
+1. Subtract: (x² + 6x + 6) - (x² - 2x + 6) = 8x.
+2. So x² - 2x + 6 = 0 is the same as x² + 6x + 6 = 8x: draw y = 8x.
+
+Answer: y = 8x
+"""
 difficulty = 0.73
 generated = true
 
@@ -766,6 +1045,19 @@ prompt = "The graph of y = x² - 2x - 2 is drawn. Which line must be drawn to so
 type = "multiple_choice"
 options = ["y = 6x + 9", "y = -6x + 9", "y = 4x + 7", "y = -6x - 9"]
 answer = "y = -6x - 9"
+working = """
+1. Make one side exactly the drawn curve. Whatever is left on the other side is the line to draw.
+2. Subtract: (x² - 2x - 2) - (x² + 4x + 7) = -6x - 9.
+3. So x² + 4x + 7 = 0 is the same as x² - 2x - 2 = -6x - 9: draw y = -6x - 9.
+
+Answer: y = -6x - 9
+"""
+working_regular = """
+1. Subtract: (x² - 2x - 2) - (x² + 4x + 7) = -6x - 9.
+2. So x² + 4x + 7 = 0 is the same as x² - 2x - 2 = -6x - 9: draw y = -6x - 9.
+
+Answer: y = -6x - 9
+"""
 difficulty = 0.8
 generated = true
 
@@ -774,6 +1066,19 @@ prompt = "The graph of y = x² - x + 5 is drawn. Which line must be drawn to sol
 type = "multiple_choice"
 options = ["y = -7x - 11", "y = -7x + 11", "y = 7x - 11", "y = 6x - 6"]
 answer = "y = -7x + 11"
+working = """
+1. Make one side exactly the drawn curve. Whatever is left on the other side is the line to draw.
+2. Subtract: (x² - x + 5) - (x² + 6x - 6) = -7x + 11.
+3. So x² + 6x - 6 = 0 is the same as x² - x + 5 = -7x + 11: draw y = -7x + 11.
+
+Answer: y = -7x + 11
+"""
+working_regular = """
+1. Subtract: (x² - x + 5) - (x² + 6x - 6) = -7x + 11.
+2. So x² + 6x - 6 = 0 is the same as x² - x + 5 = -7x + 11: draw y = -7x + 11.
+
+Answer: y = -7x + 11
+"""
 difficulty = 0.88
 generated = true
 
@@ -782,6 +1087,19 @@ prompt = "The graph of y = x² - x - 5 is drawn. Which line must be drawn to sol
 type = "multiple_choice"
 options = ["y = 3x - 7", "y = -4x - 2", "y = -4x + 2", "y = 4x - 2"]
 answer = "y = -4x + 2"
+working = """
+1. Make one side exactly the drawn curve. Whatever is left on the other side is the line to draw.
+2. Subtract: (x² - x - 5) - (x² + 3x - 7) = -4x + 2.
+3. So x² + 3x - 7 = 0 is the same as x² - x - 5 = -4x + 2: draw y = -4x + 2.
+
+Answer: y = -4x + 2
+"""
+working_regular = """
+1. Subtract: (x² - x - 5) - (x² + 3x - 7) = -4x + 2.
+2. So x² + 3x - 7 = 0 is the same as x² - x - 5 = -4x + 2: draw y = -4x + 2.
+
+Answer: y = -4x + 2
+"""
 difficulty = 0.95
 generated = true
 
@@ -1058,6 +1376,19 @@ generated = true
 prompt = "What is the gradient of the line through (-6, -3) and (5, 30)? Give a fraction or whole number."
 type = "short_answer"
 answer = "3"
+working = """
+1. Gradient = change in y ÷ change in x. Take the points in the same order both times.
+2. Gradient = (y₂ - y₁)/(x₂ - x₁).
+3. (30 - (-3)) ÷ (5 - (-6)) = 33 ÷ 11 = 3.
+
+Answer: 3
+"""
+working_regular = """
+1. Gradient = (y₂ - y₁)/(x₂ - x₁).
+2. (30 - (-3)) ÷ (5 - (-6)) = 33 ÷ 11 = 3.
+
+Answer: 3
+"""
 difficulty = 0.15
 generated = true
 
@@ -1065,6 +1396,19 @@ generated = true
 prompt = "What is the gradient of the line through (2, 5) and (4, 6)? Give a fraction or whole number."
 type = "short_answer"
 answer = "1/2"
+working = """
+1. Gradient = change in y ÷ change in x. Take the points in the same order both times.
+2. Gradient = (y₂ - y₁)/(x₂ - x₁).
+3. (6 - 5) ÷ (4 - 2) = 1 ÷ 2 = 1/2.
+
+Answer: 1/2
+"""
+working_regular = """
+1. Gradient = (y₂ - y₁)/(x₂ - x₁).
+2. (6 - 5) ÷ (4 - 2) = 1 ÷ 2 = 1/2.
+
+Answer: 1/2
+"""
 difficulty = 0.22
 generated = true
 
@@ -1079,6 +1423,19 @@ difficulty = 0.3
 prompt = "What is the gradient of the line through (5, -2) and (7, 1)? Give a fraction or whole number."
 type = "short_answer"
 answer = "3/2"
+working = """
+1. Gradient = change in y ÷ change in x. Take the points in the same order both times.
+2. Gradient = (y₂ - y₁)/(x₂ - x₁).
+3. (1 - (-2)) ÷ (7 - 5) = 3 ÷ 2 = 3/2.
+
+Answer: 3/2
+"""
+working_regular = """
+1. Gradient = (y₂ - y₁)/(x₂ - x₁).
+2. (1 - (-2)) ÷ (7 - 5) = 3 ÷ 2 = 3/2.
+
+Answer: 3/2
+"""
 difficulty = 0.3
 generated = true
 
@@ -1086,6 +1443,19 @@ generated = true
 prompt = "What is the gradient of the line 3y = -5x + 7? Give a fraction or whole number."
 type = "short_answer"
 answer = "-5/3"
+working = """
+1. Make y the subject first. Then the number in front of x is the gradient.
+2. Divide by 3: y = (-5x + 7)/3.
+3. The gradient is the coefficient of x: -5/3.
+
+Answer: -5/3
+"""
+working_regular = """
+1. Divide by 3: y = (-5x + 7)/3.
+2. The gradient is the coefficient of x: -5/3.
+
+Answer: -5/3
+"""
 difficulty = 0.37
 generated = true
 
@@ -1106,6 +1476,19 @@ difficulty = 0.4
 prompt = "What is the gradient of the line 3y = -8x + 4? Give a fraction or whole number."
 type = "short_answer"
 answer = "-8/3"
+working = """
+1. Make y the subject first. Then the number in front of x is the gradient.
+2. Divide by 3: y = (-8x + 4)/3.
+3. The gradient is the coefficient of x: -8/3.
+
+Answer: -8/3
+"""
+working_regular = """
+1. Divide by 3: y = (-8x + 4)/3.
+2. The gradient is the coefficient of x: -8/3.
+
+Answer: -8/3
+"""
 difficulty = 0.44
 generated = true
 
@@ -1113,6 +1496,19 @@ generated = true
 prompt = "What is the gradient of the line 2y = 2x - 7? Give a fraction or whole number."
 type = "short_answer"
 answer = "1"
+working = """
+1. Make y the subject first. Then the number in front of x is the gradient.
+2. Divide by 2: y = (2x - 7)/2.
+3. The gradient is the coefficient of x: 1.
+
+Answer: 1
+"""
+working_regular = """
+1. Divide by 2: y = (2x - 7)/2.
+2. The gradient is the coefficient of x: 1.
+
+Answer: 1
+"""
 difficulty = 0.51
 generated = true
 
@@ -1121,6 +1517,19 @@ prompt = "Which is the equation of the line through (0, 4) with gradient 1?"
 type = "multiple_choice"
 options = ["y = x + 4", "y = 4x + 1", "y = -x + 4", "y = x - 4"]
 answer = "y = x + 4"
+working = """
+1. In y = mx + c, m is the gradient and c is where the line crosses the y-axis.
+2. y = mx + c with m = 1 and c = 4 (the y-intercept).
+3. y = x + 4.
+
+Answer: y = x + 4
+"""
+working_regular = """
+1. y = mx + c with m = 1 and c = 4 (the y-intercept).
+2. y = x + 4.
+
+Answer: y = x + 4
+"""
 difficulty = 0.59
 generated = true
 
@@ -1142,6 +1551,19 @@ prompt = "Which is the equation of the line through (0, 5) with gradient 3?"
 type = "multiple_choice"
 options = ["y = 3x + 5", "y = -3x + 5", "y = 3x - 5", "y = 5x + 3"]
 answer = "y = 3x + 5"
+working = """
+1. In y = mx + c, m is the gradient and c is where the line crosses the y-axis.
+2. y = mx + c with m = 3 and c = 5 (the y-intercept).
+3. y = 3x + 5.
+
+Answer: y = 3x + 5
+"""
+working_regular = """
+1. y = mx + c with m = 3 and c = 5 (the y-intercept).
+2. y = 3x + 5.
+
+Answer: y = 3x + 5
+"""
 difficulty = 0.66
 generated = true
 
@@ -1150,6 +1572,19 @@ prompt = "Which is the equation of the line through (0, -2) with gradient -4?"
 type = "multiple_choice"
 options = ["y = -2x - 4", "y = -4x - 2", "y = 4x - 2", "y = -4x + 2"]
 answer = "y = -4x - 2"
+working = """
+1. In y = mx + c, m is the gradient and c is where the line crosses the y-axis.
+2. y = mx + c with m = -4 and c = -2 (the y-intercept).
+3. y = -4x - 2.
+
+Answer: y = -4x - 2
+"""
+working_regular = """
+1. y = mx + c with m = -4 and c = -2 (the y-intercept).
+2. y = -4x - 2.
+
+Answer: y = -4x - 2
+"""
 difficulty = 0.73
 generated = true
 
@@ -1158,6 +1593,19 @@ prompt = "Which is the equation of the line through (-3, 12) and (-1, 2)?"
 type = "multiple_choice"
 options = ["y = -5x + 12", "y = -5x - 3", "y = 5x - 3", "y = -3x - 5"]
 answer = "y = -5x - 3"
+working = """
+1. First find the gradient from the two points, then use one point to find c.
+2. m = (2 - 12) ÷ (-1 - (-3)) = -5.
+3. c = 12 - (-5) × (-3) = -3, so y = -5x - 3.
+
+Answer: y = -5x - 3
+"""
+working_regular = """
+1. m = (2 - 12) ÷ (-1 - (-3)) = -5.
+2. c = 12 - (-5) × (-3) = -3, so y = -5x - 3.
+
+Answer: y = -5x - 3
+"""
 difficulty = 0.8
 generated = true
 
@@ -1166,6 +1614,19 @@ prompt = "Which is the equation of the line through (2, -13) and (5, -25)?"
 type = "multiple_choice"
 options = ["y = -5x - 4", "y = 4x - 5", "y = -4x - 5", "y = -4x - 13"]
 answer = "y = -4x - 5"
+working = """
+1. First find the gradient from the two points, then use one point to find c.
+2. m = (-25 - (-13)) ÷ (5 - 2) = -4.
+3. c = -13 - (-4) × 2 = -5, so y = -4x - 5.
+
+Answer: y = -4x - 5
+"""
+working_regular = """
+1. m = (-25 - (-13)) ÷ (5 - 2) = -4.
+2. c = -13 - (-4) × 2 = -5, so y = -4x - 5.
+
+Answer: y = -4x - 5
+"""
 difficulty = 0.88
 generated = true
 
@@ -1174,6 +1635,19 @@ prompt = "Which is the equation of the line through (-2, -5) and (1, -8)?"
 type = "multiple_choice"
 options = ["y = -x - 5", "y = -x - 7", "y = -7x - 1", "y = x - 7"]
 answer = "y = -x - 7"
+working = """
+1. First find the gradient from the two points, then use one point to find c.
+2. m = (-8 - (-5)) ÷ (1 - (-2)) = -1.
+3. c = -5 - (-1) × (-2) = -7, so y = -x - 7.
+
+Answer: y = -x - 7
+"""
+working_regular = """
+1. m = (-8 - (-5)) ÷ (1 - (-2)) = -1.
+2. c = -5 - (-1) × (-2) = -7, so y = -x - 7.
+
+Answer: y = -x - 7
+"""
 difficulty = 0.95
 generated = true
 
@@ -1442,6 +1916,19 @@ generated = true
 prompt = "A tangent to a curve passes through (3, -5) and (5, -13). What is the gradient of the curve at the point of contact? Give a fraction or whole number."
 type = "short_answer"
 answer = "-4"
+working = """
+1. A tangent just touches the curve at one point. Its gradient is the curve's gradient there.
+2. The gradient of a curve at a point is the gradient of the tangent there.
+3. (-13 - (-5)) ÷ (5 - 3) = -4.
+
+Answer: -4
+"""
+working_regular = """
+1. The gradient of a curve at a point is the gradient of the tangent there.
+2. (-13 - (-5)) ÷ (5 - 3) = -4.
+
+Answer: -4
+"""
 difficulty = 0.15
 generated = true
 
@@ -1449,6 +1936,19 @@ generated = true
 prompt = "A tangent to a curve passes through (4, -4) and (9, 6). What is the gradient of the curve at the point of contact? Give a fraction or whole number."
 type = "short_answer"
 answer = "2"
+working = """
+1. A tangent just touches the curve at one point. Its gradient is the curve's gradient there.
+2. The gradient of a curve at a point is the gradient of the tangent there.
+3. (6 - (-4)) ÷ (9 - 4) = 2.
+
+Answer: 2
+"""
+working_regular = """
+1. The gradient of a curve at a point is the gradient of the tangent there.
+2. (6 - (-4)) ÷ (9 - 4) = 2.
+
+Answer: 2
+"""
 difficulty = 0.22
 generated = true
 
@@ -1469,6 +1969,19 @@ difficulty = 0.3
 prompt = "A tangent to a curve passes through (0, -5) and (1, -1). What is the gradient of the curve at the point of contact? Give a fraction or whole number."
 type = "short_answer"
 answer = "4"
+working = """
+1. A tangent just touches the curve at one point. Its gradient is the curve's gradient there.
+2. The gradient of a curve at a point is the gradient of the tangent there.
+3. (-1 - (-5)) ÷ (1 - 0) = 4.
+
+Answer: 4
+"""
+working_regular = """
+1. The gradient of a curve at a point is the gradient of the tangent there.
+2. (-1 - (-5)) ÷ (1 - 0) = 4.
+
+Answer: 4
+"""
 difficulty = 0.3
 generated = true
 
@@ -1477,6 +1990,19 @@ prompt = "The curve y = 3 + x² is drawn. Is its gradient at x = 1 positive, neg
 type = "multiple_choice"
 options = ["Negative", "Positive", "Zero"]
 answer = "Positive"
+working = """
+1. Going up from left to right means a positive gradient; going down means negative; at the turning point it is 0.
+2. The curve is a valley with its turning point at x = 0.
+3. At x = 1 the curve is rising from left to right, so the gradient is positive.
+
+Answer: Positive
+"""
+working_regular = """
+1. The curve is a valley with its turning point at x = 0.
+2. At x = 1 the curve is rising from left to right, so the gradient is positive.
+
+Answer: Positive
+"""
 difficulty = 0.37
 generated = true
 
@@ -1485,6 +2011,19 @@ prompt = "The curve y = 5 - x² is drawn. Is its gradient at x = 5 positive, neg
 type = "multiple_choice"
 options = ["Zero", "Negative", "Positive"]
 answer = "Negative"
+working = """
+1. Going up from left to right means a positive gradient; going down means negative; at the turning point it is 0.
+2. The curve is a hill with its turning point at x = 0.
+3. At x = 5 the curve is falling from left to right, so the gradient is negative.
+
+Answer: Negative
+"""
+working_regular = """
+1. The curve is a hill with its turning point at x = 0.
+2. At x = 5 the curve is falling from left to right, so the gradient is negative.
+
+Answer: Negative
+"""
 difficulty = 0.44
 generated = true
 
@@ -1507,6 +2046,19 @@ prompt = "The curve y = 4 + x² is drawn. Is its gradient at x = -2 positive, ne
 type = "multiple_choice"
 options = ["Zero", "Negative", "Positive"]
 answer = "Negative"
+working = """
+1. Going up from left to right means a positive gradient; going down means negative; at the turning point it is 0.
+2. The curve is a valley with its turning point at x = 0.
+3. At x = -2 the curve is falling from left to right, so the gradient is negative.
+
+Answer: Negative
+"""
+working_regular = """
+1. The curve is a valley with its turning point at x = 0.
+2. At x = -2 the curve is falling from left to right, so the gradient is negative.
+
+Answer: Negative
+"""
 difficulty = 0.51
 generated = true
 
@@ -1514,6 +2066,19 @@ generated = true
 prompt = "On a distance-time graph (metres and seconds), the tangent at t = 4 passes through (2, 12) and (6, 32). What is the speed at t = 4, in m/s?"
 type = "short_answer"
 answer = "5"
+working = """
+1. On a distance-time graph, the gradient tells you the speed.
+2. Speed is the gradient of a distance-time graph.
+3. (32 - 12) ÷ (6 - 2) = 5 m/s.
+
+Answer: 5
+"""
+working_regular = """
+1. Speed is the gradient of a distance-time graph.
+2. (32 - 12) ÷ (6 - 2) = 5 m/s.
+
+Answer: 5
+"""
 difficulty = 0.59
 generated = true
 
@@ -1521,6 +2086,19 @@ generated = true
 prompt = "On a distance-time graph (metres and seconds), the tangent at t = 8 passes through (5, 15) and (10, 45). What is the speed at t = 8, in m/s?"
 type = "short_answer"
 answer = "6"
+working = """
+1. On a distance-time graph, the gradient tells you the speed.
+2. Speed is the gradient of a distance-time graph.
+3. (45 - 15) ÷ (10 - 5) = 6 m/s.
+
+Answer: 6
+"""
+working_regular = """
+1. Speed is the gradient of a distance-time graph.
+2. (45 - 15) ÷ (10 - 5) = 6 m/s.
+
+Answer: 6
+"""
 difficulty = 0.66
 generated = true
 
@@ -1528,6 +2106,19 @@ generated = true
 prompt = "On a distance-time graph (metres and seconds), the tangent at t = 7 passes through (5, 7) and (9, 17). What is the speed at t = 7, in m/s?"
 type = "short_answer"
 answer = "2.5"
+working = """
+1. On a distance-time graph, the gradient tells you the speed.
+2. Speed is the gradient of a distance-time graph.
+3. (17 - 7) ÷ (9 - 5) = 2.5 m/s.
+
+Answer: 2.5
+"""
+working_regular = """
+1. Speed is the gradient of a distance-time graph.
+2. (17 - 7) ÷ (9 - 5) = 2.5 m/s.
+
+Answer: 2.5
+"""
 difficulty = 0.73
 generated = true
 
@@ -1535,6 +2126,19 @@ generated = true
 prompt = "On a velocity-time graph (m/s and seconds), the tangent at t = 6 passes through (3, 20) and (5, 37). What is the acceleration at t = 6, in m/s²?"
 type = "short_answer"
 answer = "8.5"
+working = """
+1. On a velocity-time graph, the gradient tells you the acceleration.
+2. Acceleration is the gradient of a velocity-time graph.
+3. (37 - 20) ÷ (5 - 3) = 8.5 m/s².
+
+Answer: 8.5
+"""
+working_regular = """
+1. Acceleration is the gradient of a velocity-time graph.
+2. (37 - 20) ÷ (5 - 3) = 8.5 m/s².
+
+Answer: 8.5
+"""
 difficulty = 0.8
 generated = true
 
@@ -1542,6 +2146,19 @@ generated = true
 prompt = "On a velocity-time graph (m/s and seconds), the tangent at t = 5 passes through (2, 2) and (7, 47). What is the acceleration at t = 5, in m/s²?"
 type = "short_answer"
 answer = "9"
+working = """
+1. On a velocity-time graph, the gradient tells you the acceleration.
+2. Acceleration is the gradient of a velocity-time graph.
+3. (47 - 2) ÷ (7 - 2) = 9 m/s².
+
+Answer: 9
+"""
+working_regular = """
+1. Acceleration is the gradient of a velocity-time graph.
+2. (47 - 2) ÷ (7 - 2) = 9 m/s².
+
+Answer: 9
+"""
 difficulty = 0.88
 generated = true
 
@@ -1549,5 +2166,18 @@ generated = true
 prompt = "On a velocity-time graph (m/s and seconds), the tangent at t = 8 passes through (7, 3) and (9, 17). What is the acceleration at t = 8, in m/s²?"
 type = "short_answer"
 answer = "7"
+working = """
+1. On a velocity-time graph, the gradient tells you the acceleration.
+2. Acceleration is the gradient of a velocity-time graph.
+3. (17 - 3) ÷ (9 - 7) = 7 m/s².
+
+Answer: 7
+"""
+working_regular = """
+1. Acceleration is the gradient of a velocity-time graph.
+2. (17 - 3) ÷ (9 - 7) = 7 m/s².
+
+Answer: 7
+"""
 difficulty = 0.95
 generated = true

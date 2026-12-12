@@ -219,6 +219,15 @@ generated = true
 prompt = "Round 7,349 to the nearest ten. Give the number without commas."
 type = "short_answer"
 answer = "7350"
+working = """
+1. Find the tens digit in 7,349. It is 4.
+2. Look at the digit just to its right. It is 9.
+3. 5 or more means round up: the tens digit 4 becomes 5.
+4. Change every digit after the tens place to 0.
+5. Check: 7,349 is between 7,340 and 7,350, and it is nearer to 7,350.
+
+Answer: 7350
+"""
 difficulty = 0.15
 generated = true
 
@@ -226,6 +235,15 @@ generated = true
 prompt = "Round 9,213 to the nearest ten. Give the number without commas."
 type = "short_answer"
 answer = "9210"
+working = """
+1. Find the tens digit in 9,213. It is 1.
+2. Look at the digit just to its right. It is 3.
+3. Less than 5 means round down: the tens digit stays 1.
+4. Change every digit after the tens place to 0.
+5. Check: 9,213 is between 9,210 and 9,220, and it is nearer to 9,210.
+
+Answer: 9210
+"""
 difficulty = 0.22
 generated = true
 
@@ -239,6 +257,15 @@ difficulty = 0.3
 prompt = "Round 2,243 to the nearest ten. Give the number without commas."
 type = "short_answer"
 answer = "2240"
+working = """
+1. Find the tens digit in 2,243. It is 4.
+2. Look at the digit just to its right. It is 3.
+3. Less than 5 means round down: the tens digit stays 4.
+4. Change every digit after the tens place to 0.
+5. Check: 2,243 is between 2,240 and 2,250, and it is nearer to 2,240.
+
+Answer: 2240
+"""
 difficulty = 0.3
 generated = true
 
@@ -246,6 +273,15 @@ generated = true
 prompt = "Round 27,143 to the nearest hundred. Give the number without commas."
 type = "short_answer"
 answer = "27100"
+working = """
+1. Find the hundreds digit in 27,143. It is 1.
+2. Look at the digit just to its right. It is 4.
+3. Less than 5 means round down: the hundreds digit stays 1.
+4. Change every digit after the hundreds place to 0.
+5. Check: 27,143 is between 27,100 and 27,200, and it is nearer to 27,100.
+
+Answer: 27100
+"""
 difficulty = 0.37
 generated = true
 
@@ -266,6 +302,15 @@ difficulty = 0.4
 prompt = "Round 18,168 to the nearest hundred. Give the number without commas."
 type = "short_answer"
 answer = "18200"
+working = """
+1. Find the hundreds digit in 18,168. It is 1.
+2. Look at the digit just to its right. It is 6.
+3. 5 or more means round up: the hundreds digit 1 becomes 2.
+4. Change every digit after the hundreds place to 0.
+5. Check: 18,168 is between 18,100 and 18,200, and it is nearer to 18,200.
+
+Answer: 18200
+"""
 difficulty = 0.44
 generated = true
 
@@ -273,6 +318,15 @@ generated = true
 prompt = "Round 20,625 to the nearest hundred. Give the number without commas."
 type = "short_answer"
 answer = "20600"
+working = """
+1. Find the hundreds digit in 20,625. It is 6.
+2. Look at the digit just to its right. It is 2.
+3. Less than 5 means round down: the hundreds digit stays 6.
+4. Change every digit after the hundreds place to 0.
+5. Check: 20,625 is between 20,600 and 20,700, and it is nearer to 20,600.
+
+Answer: 20600
+"""
 difficulty = 0.51
 generated = true
 
@@ -280,6 +334,15 @@ generated = true
 prompt = "Round 140,302 to the nearest thousand. Give the number without commas."
 type = "short_answer"
 answer = "140000"
+working = """
+1. Find the thousands digit in 140,302. It is 0.
+2. Look at the digit just to its right. It is 3.
+3. Less than 5 means round down: the thousands digit stays 0.
+4. Change every digit after the thousands place to 0.
+5. Check: 140,302 is between 140,000 and 141,000, and it is nearer to 140,000.
+
+Answer: 140000
+"""
 difficulty = 0.59
 generated = true
 
@@ -293,6 +356,15 @@ difficulty = 0.6
 prompt = "Round 167,950 to the nearest thousand. Give the number without commas."
 type = "short_answer"
 answer = "168000"
+working = """
+1. Find the thousands digit in 167,950. It is 7.
+2. Look at the digit just to its right. It is 9.
+3. 5 or more means round up: the thousands digit 7 becomes 8.
+4. Change every digit after the thousands place to 0.
+5. Check: 167,950 is between 167,000 and 168,000, and it is nearer to 168,000.
+
+Answer: 168000
+"""
 difficulty = 0.66
 generated = true
 
@@ -300,6 +372,15 @@ generated = true
 prompt = "Round 399,629 to the nearest thousand. Give the number without commas."
 type = "short_answer"
 answer = "400000"
+working = """
+1. Find the thousands digit in 399,629. It is 9.
+2. Look at the digit just to its right. It is 6.
+3. So round up. The thousands digit is 9, and 9 + 1 = 10: write 0 and carry 1 to the next place on the left.
+4. Change every digit after the thousands place to 0.
+5. Check: 399,629 is between 399,000 and 400,000, and it is nearer to 400,000.
+
+Answer: 400000
+"""
 difficulty = 0.73
 generated = true
 
@@ -307,6 +388,15 @@ generated = true
 prompt = "Round 9,995,102 to the nearest ten thousand. Give the number without commas."
 type = "short_answer"
 answer = "10000000"
+working = """
+1. Find the ten thousands digit in 9,995,102. It is 9.
+2. Look at the digit just to its right. It is 5.
+3. So round up. The ten thousands digit is 9, and 9 + 1 = 10: write 0 and carry 1 to the next place on the left.
+4. Change every digit after the ten thousands place to 0.
+5. Check: 9,995,102 is between 9,990,000 and 10,000,000, and it is nearer to 10,000,000.
+
+Answer: 10000000
+"""
 difficulty = 0.8
 generated = true
 
@@ -314,6 +404,15 @@ generated = true
 prompt = "A stadium recorded 20,171 fans at a match. A newspaper gives the crowd to the nearest thousand. What number does it print? Give the number without commas."
 type = "short_answer"
 answer = "20000"
+working = """
+1. Find the thousands digit in 20,171. It is 0.
+2. Look at the digit just to its right. It is 1.
+3. Less than 5 means round down: the thousands digit stays 0.
+4. Change every digit after the thousands place to 0.
+5. Check: 20,171 is between 20,000 and 21,000, and it is nearer to 20,000.
+
+Answer: 20000
+"""
 difficulty = 0.88
 generated = true
 
@@ -321,6 +420,15 @@ generated = true
 prompt = "A stadium recorded 77,882 fans at a match. A newspaper gives the crowd to the nearest thousand. What number does it print? Give the number without commas."
 type = "short_answer"
 answer = "78000"
+working = """
+1. Find the thousands digit in 77,882. It is 7.
+2. Look at the digit just to its right. It is 8.
+3. 5 or more means round up: the thousands digit 7 becomes 8.
+4. Change every digit after the thousands place to 0.
+5. Check: 77,882 is between 77,000 and 78,000, and it is nearer to 78,000.
+
+Answer: 78000
+"""
 difficulty = 0.95
 generated = true
 
@@ -613,6 +721,22 @@ generated = true
 prompt = "Round 26.2835 to 1 decimal place."
 type = "short_answer"
 answer = "26.3"
+working = """
+1. Decimal places are the digits after the point. Keep 1 digit after the point: 26.2 | 835.
+2. Look at the next digit, just after the line. It is 8.
+3. 8 is 5 or more, so round up: add 1 to the last digit you kept.
+4. Drop every digit after the line. So 26.2835 becomes 26.3.
+
+Answer: 26.3
+"""
+working_regular = """
+1. Keep 1 digit after the point: 26.2 | 835.
+2. Look at the next digit, just after the line. It is 8.
+3. 8 is 5 or more, so round up: add 1 to the last digit you kept.
+4. Drop every digit after the line. So 26.2835 becomes 26.3.
+
+Answer: 26.3
+"""
 difficulty = 0.15
 generated = true
 
@@ -620,6 +744,22 @@ generated = true
 prompt = "Round 86.7077 to 1 decimal place."
 type = "short_answer"
 answer = "86.7"
+working = """
+1. Decimal places are the digits after the point. Keep 1 digit after the point: 86.7 | 077.
+2. Look at the next digit, just after the line. It is 0.
+3. 0 is less than 5, so leave the digits you kept as they are.
+4. Drop every digit after the line. So 86.7077 becomes 86.7.
+
+Answer: 86.7
+"""
+working_regular = """
+1. Keep 1 digit after the point: 86.7 | 077.
+2. Look at the next digit, just after the line. It is 0.
+3. 0 is less than 5, so leave the digits you kept as they are.
+4. Drop every digit after the line. So 86.7077 becomes 86.7.
+
+Answer: 86.7
+"""
 difficulty = 0.22
 generated = true
 
@@ -633,6 +773,22 @@ difficulty = 0.3
 prompt = "Round 38.4364 to 1 decimal place."
 type = "short_answer"
 answer = "38.4"
+working = """
+1. Decimal places are the digits after the point. Keep 1 digit after the point: 38.4 | 364.
+2. Look at the next digit, just after the line. It is 3.
+3. 3 is less than 5, so leave the digits you kept as they are.
+4. Drop every digit after the line. So 38.4364 becomes 38.4.
+
+Answer: 38.4
+"""
+working_regular = """
+1. Keep 1 digit after the point: 38.4 | 364.
+2. Look at the next digit, just after the line. It is 3.
+3. 3 is less than 5, so leave the digits you kept as they are.
+4. Drop every digit after the line. So 38.4364 becomes 38.4.
+
+Answer: 38.4
+"""
 difficulty = 0.3
 generated = true
 
@@ -640,6 +796,22 @@ generated = true
 prompt = "Round 5.3411 to 2 decimal places."
 type = "short_answer"
 answer = "5.34"
+working = """
+1. Decimal places are the digits after the point. Keep 2 digits after the point: 5.34 | 11.
+2. Look at the next digit, just after the line. It is 1.
+3. 1 is less than 5, so leave the digits you kept as they are.
+4. Drop every digit after the line. So 5.3411 becomes 5.34.
+
+Answer: 5.34
+"""
+working_regular = """
+1. Keep 2 digits after the point: 5.34 | 11.
+2. Look at the next digit, just after the line. It is 1.
+3. 1 is less than 5, so leave the digits you kept as they are.
+4. Drop every digit after the line. So 5.3411 becomes 5.34.
+
+Answer: 5.34
+"""
 difficulty = 0.37
 generated = true
 
@@ -647,6 +819,22 @@ generated = true
 prompt = "Round 54.7428 to 2 decimal places."
 type = "short_answer"
 answer = "54.74"
+working = """
+1. Decimal places are the digits after the point. Keep 2 digits after the point: 54.74 | 28.
+2. Look at the next digit, just after the line. It is 2.
+3. 2 is less than 5, so leave the digits you kept as they are.
+4. Drop every digit after the line. So 54.7428 becomes 54.74.
+
+Answer: 54.74
+"""
+working_regular = """
+1. Keep 2 digits after the point: 54.74 | 28.
+2. Look at the next digit, just after the line. It is 2.
+3. 2 is less than 5, so leave the digits you kept as they are.
+4. Drop every digit after the line. So 54.7428 becomes 54.74.
+
+Answer: 54.74
+"""
 difficulty = 0.44
 generated = true
 
@@ -667,6 +855,22 @@ difficulty = 0.5
 prompt = "Round 7.035 to 2 decimal places."
 type = "short_answer"
 answer = "7.04"
+working = """
+1. Decimal places are the digits after the point. Keep 2 digits after the point: 7.03 | 5.
+2. Look at the next digit, just after the line. It is 5.
+3. 5 is 5 or more, so round up: add 1 to the last digit you kept.
+4. Drop every digit after the line. So 7.035 becomes 7.04.
+
+Answer: 7.04
+"""
+working_regular = """
+1. Keep 2 digits after the point: 7.03 | 5.
+2. Look at the next digit, just after the line. It is 5.
+3. 5 is 5 or more, so round up: add 1 to the last digit you kept.
+4. Drop every digit after the line. So 7.035 becomes 7.04.
+
+Answer: 7.04
+"""
 difficulty = 0.51
 generated = true
 
@@ -674,6 +878,22 @@ generated = true
 prompt = "Round 244,143 to 2 significant figures. Give the number without commas."
 type = "short_answer"
 answer = "240000"
+working = """
+1. Significant figures are counted from the first digit that is not zero. In 244,143, that is the 2.
+2. Count 2 significant figures from there: 2, 4.
+3. Look at the next digit. It is 4. Less than 5, so the digits you kept stay as they are.
+4. Change the places after them to zeros, so the number stays about the same size: 240,000.
+
+Answer: 240000
+"""
+working_regular = """
+1. Start counting at the first non-zero digit, the 2.
+2. Count 2 significant figures from there: 2, 4.
+3. Look at the next digit. It is 4. Less than 5, so the digits you kept stay as they are.
+4. Change the places after them to zeros, so the number stays about the same size: 240,000.
+
+Answer: 240000
+"""
 difficulty = 0.59
 generated = true
 
@@ -681,6 +901,22 @@ generated = true
 prompt = "Round 0.004842 to 2 significant figures."
 type = "short_answer"
 answer = "0.0048"
+working = """
+1. Significant figures are counted from the first digit that is not zero. In 0.004842, that is the 4. The zeros in front of it only show the size, so they do not count.
+2. Count 2 significant figures from there: 4, 8.
+3. Look at the next digit. It is 4. Less than 5, so the digits you kept stay as they are.
+4. Drop the digits after them: 0.0048.
+
+Answer: 0.0048
+"""
+working_regular = """
+1. Start counting at the first non-zero digit, the 4.
+2. Count 2 significant figures from there: 4, 8.
+3. Look at the next digit. It is 4. Less than 5, so the digits you kept stay as they are.
+4. Drop the digits after them: 0.0048.
+
+Answer: 0.0048
+"""
 difficulty = 0.66
 generated = true
 
@@ -694,6 +930,22 @@ difficulty = 0.7
 prompt = "Round 446,923 to 2 significant figures. Give the number without commas."
 type = "short_answer"
 answer = "450000"
+working = """
+1. Significant figures are counted from the first digit that is not zero. In 446,923, that is the 4.
+2. Count 2 significant figures from there: 4, 4.
+3. Look at the next digit. It is 6. 5 or more, so round up: add 1 to the last digit you kept.
+4. Change the places after them to zeros, so the number stays about the same size: 450,000.
+
+Answer: 450000
+"""
+working_regular = """
+1. Start counting at the first non-zero digit, the 4.
+2. Count 2 significant figures from there: 4, 4.
+3. Look at the next digit. It is 6. 5 or more, so round up: add 1 to the last digit you kept.
+4. Change the places after them to zeros, so the number stays about the same size: 450,000.
+
+Answer: 450000
+"""
 difficulty = 0.73
 generated = true
 
@@ -701,6 +953,22 @@ generated = true
 prompt = "Round 610,241 to 3 significant figures. Give the number without commas."
 type = "short_answer"
 answer = "610000"
+working = """
+1. Significant figures are counted from the first digit that is not zero. In 610,241, that is the 6.
+2. Count 3 significant figures from there: 6, 1, 0.
+3. Look at the next digit. It is 2. Less than 5, so the digits you kept stay as they are.
+4. Change the places after them to zeros, so the number stays about the same size: 610,000.
+
+Answer: 610000
+"""
+working_regular = """
+1. Start counting at the first non-zero digit, the 6.
+2. Count 3 significant figures from there: 6, 1, 0.
+3. Look at the next digit. It is 2. Less than 5, so the digits you kept stay as they are.
+4. Change the places after them to zeros, so the number stays about the same size: 610,000.
+
+Answer: 610000
+"""
 difficulty = 0.8
 generated = true
 
@@ -708,6 +976,22 @@ generated = true
 prompt = "Round 43,819 to 2 significant figures. Give the number without commas."
 type = "short_answer"
 answer = "44000"
+working = """
+1. Significant figures are counted from the first digit that is not zero. In 43,819, that is the 4.
+2. Count 2 significant figures from there: 4, 3.
+3. Look at the next digit. It is 8. 5 or more, so round up: add 1 to the last digit you kept.
+4. Change the places after them to zeros, so the number stays about the same size: 44,000.
+
+Answer: 44000
+"""
+working_regular = """
+1. Start counting at the first non-zero digit, the 4.
+2. Count 2 significant figures from there: 4, 3.
+3. Look at the next digit. It is 8. 5 or more, so round up: add 1 to the last digit you kept.
+4. Change the places after them to zeros, so the number stays about the same size: 44,000.
+
+Answer: 44000
+"""
 difficulty = 0.88
 generated = true
 
@@ -715,6 +999,22 @@ generated = true
 prompt = "Round 0.3402 to 2 significant figures."
 type = "short_answer"
 answer = "0.34"
+working = """
+1. Significant figures are counted from the first digit that is not zero. In 0.3402, that is the 3. The zeros in front of it only show the size, so they do not count.
+2. Count 2 significant figures from there: 3, 4.
+3. Look at the next digit. It is 0. Less than 5, so the digits you kept stay as they are.
+4. Drop the digits after them: 0.34.
+
+Answer: 0.34
+"""
+working_regular = """
+1. Start counting at the first non-zero digit, the 3.
+2. Count 2 significant figures from there: 3, 4.
+3. Look at the next digit. It is 0. Less than 5, so the digits you kept stay as they are.
+4. Drop the digits after them: 0.34.
+
+Answer: 0.34
+"""
 difficulty = 0.95
 generated = true
 
@@ -981,6 +1281,21 @@ generated = true
 prompt = "Using 1 significant figure for each number, estimate 22 × 55. Give the number without commas."
 type = "short_answer"
 answer = "1200"
+working = """
+1. To estimate, make each number simpler first. Round each one to 1 significant figure, so it has only one digit that is not zero.
+2. 22 ≈ 20 and 55 ≈ 60. (≈ means 'is about'.)
+3. Now multiply the simple numbers: 20 × 60 = 1,200. Tip: multiply the first digits, then add on the zeros.
+4. The exact answer is 1,210, which is close to 1,200. The estimate tells us roughly how big the answer should be.
+
+Answer: 1200
+"""
+working_regular = """
+1. 22 ≈ 20 and 55 ≈ 60.
+2. 20 × 60 = 1,200.
+3. (Exact: 1,210, close to the estimate.)
+
+Answer: 1200
+"""
 difficulty = 0.15
 generated = true
 
@@ -988,6 +1303,21 @@ generated = true
 prompt = "Using 1 significant figure for each number, estimate 41 × 14."
 type = "short_answer"
 answer = "400"
+working = """
+1. To estimate, make each number simpler first. Round each one to 1 significant figure, so it has only one digit that is not zero.
+2. 41 ≈ 40 and 14 ≈ 10. (≈ means 'is about'.)
+3. Now multiply the simple numbers: 40 × 10 = 400. Tip: multiply the first digits, then add on the zeros.
+4. The exact answer is 574, which is close to 400. The estimate tells us roughly how big the answer should be.
+
+Answer: 400
+"""
+working_regular = """
+1. 41 ≈ 40 and 14 ≈ 10.
+2. 40 × 10 = 400.
+3. (Exact: 574, close to the estimate.)
+
+Answer: 400
+"""
 difficulty = 0.22
 generated = true
 
@@ -995,6 +1325,21 @@ generated = true
 prompt = "Using 1 significant figure for each number, estimate 31 × 65. Give the number without commas."
 type = "short_answer"
 answer = "2100"
+working = """
+1. To estimate, make each number simpler first. Round each one to 1 significant figure, so it has only one digit that is not zero.
+2. 31 ≈ 30 and 65 ≈ 70. (≈ means 'is about'.)
+3. Now multiply the simple numbers: 30 × 70 = 2,100. Tip: multiply the first digits, then add on the zeros.
+4. The exact answer is 2,015, which is close to 2,100. The estimate tells us roughly how big the answer should be.
+
+Answer: 2100
+"""
+working_regular = """
+1. 31 ≈ 30 and 65 ≈ 70.
+2. 30 × 70 = 2,100.
+3. (Exact: 2,015, close to the estimate.)
+
+Answer: 2100
+"""
 difficulty = 0.3
 generated = true
 
@@ -1002,6 +1347,21 @@ generated = true
 prompt = "Using 1 significant figure for each number, estimate 25 × 67. Give the number without commas."
 type = "short_answer"
 answer = "2100"
+working = """
+1. To estimate, make each number simpler first. Round each one to 1 significant figure, so it has only one digit that is not zero.
+2. 25 ≈ 30 and 67 ≈ 70. (≈ means 'is about'.)
+3. Now multiply the simple numbers: 30 × 70 = 2,100. Tip: multiply the first digits, then add on the zeros.
+4. The exact answer is 1,675, which is close to 2,100. The estimate tells us roughly how big the answer should be.
+
+Answer: 2100
+"""
+working_regular = """
+1. 25 ≈ 30 and 67 ≈ 70.
+2. 30 × 70 = 2,100.
+3. (Exact: 1,675, close to the estimate.)
+
+Answer: 2100
+"""
 difficulty = 0.37
 generated = true
 
@@ -1023,6 +1383,21 @@ difficulty = 0.4
 prompt = "Using 1 significant figure for each number, estimate 67 × 12."
 type = "short_answer"
 answer = "700"
+working = """
+1. To estimate, make each number simpler first. Round each one to 1 significant figure, so it has only one digit that is not zero.
+2. 67 ≈ 70 and 12 ≈ 10. (≈ means 'is about'.)
+3. Now multiply the simple numbers: 70 × 10 = 700. Tip: multiply the first digits, then add on the zeros.
+4. The exact answer is 804, which is close to 700. The estimate tells us roughly how big the answer should be.
+
+Answer: 700
+"""
+working_regular = """
+1. 67 ≈ 70 and 12 ≈ 10.
+2. 70 × 10 = 700.
+3. (Exact: 804, close to the estimate.)
+
+Answer: 700
+"""
 difficulty = 0.44
 generated = true
 
@@ -1036,6 +1411,21 @@ difficulty = 0.5
 prompt = "Using 1 significant figure for each number, estimate 6,683 × 88. Give the number without commas."
 type = "short_answer"
 answer = "630000"
+working = """
+1. To estimate, make each number simpler first. Round each one to 1 significant figure, so it has only one digit that is not zero.
+2. 6,683 ≈ 7,000 and 88 ≈ 90. (≈ means 'is about'.)
+3. Now multiply the simple numbers: 7,000 × 90 = 630,000. Tip: multiply the first digits, then add on the zeros.
+4. The exact answer is 588,104, which is close to 630,000. The estimate tells us roughly how big the answer should be.
+
+Answer: 630000
+"""
+working_regular = """
+1. 6,683 ≈ 7,000 and 88 ≈ 90.
+2. 7,000 × 90 = 630,000.
+3. (Exact: 588,104, close to the estimate.)
+
+Answer: 630000
+"""
 difficulty = 0.51
 generated = true
 
@@ -1043,6 +1433,21 @@ generated = true
 prompt = "Using 1 significant figure for each number, estimate 1,683 × 61. Give the number without commas."
 type = "short_answer"
 answer = "120000"
+working = """
+1. To estimate, make each number simpler first. Round each one to 1 significant figure, so it has only one digit that is not zero.
+2. 1,683 ≈ 2,000 and 61 ≈ 60. (≈ means 'is about'.)
+3. Now multiply the simple numbers: 2,000 × 60 = 120,000. Tip: multiply the first digits, then add on the zeros.
+4. The exact answer is 102,663, which is close to 120,000. The estimate tells us roughly how big the answer should be.
+
+Answer: 120000
+"""
+working_regular = """
+1. 1,683 ≈ 2,000 and 61 ≈ 60.
+2. 2,000 × 60 = 120,000.
+3. (Exact: 102,663, close to the estimate.)
+
+Answer: 120000
+"""
 difficulty = 0.59
 generated = true
 
@@ -1057,6 +1462,19 @@ difficulty = 0.6
 prompt = "Using 1 significant figure for each number, estimate 379 ÷ 44."
 type = "short_answer"
 answer = "10"
+working = """
+1. Round each number to 1 significant figure, so it has only one digit that is not zero.
+2. 379 ≈ 400 and 44 ≈ 40.
+3. Now divide the simple numbers: 400 ÷ 40 = 10. Check: 10 × 40 = 400.
+
+Answer: 10
+"""
+working_regular = """
+1. 379 ≈ 400 and 44 ≈ 40.
+2. Now divide the simple numbers: 400 ÷ 40 = 10. Check: 10 × 40 = 400.
+
+Answer: 10
+"""
 difficulty = 0.66
 generated = true
 
@@ -1064,6 +1482,19 @@ generated = true
 prompt = "Using 1 significant figure for each number, estimate 9,198 ÷ 43."
 type = "short_answer"
 answer = "225"
+working = """
+1. Round each number to 1 significant figure, so it has only one digit that is not zero.
+2. 9,198 ≈ 9,000 and 43 ≈ 40.
+3. Now divide the simple numbers: 9,000 ÷ 40 = 225. Check: 225 × 40 = 9,000.
+
+Answer: 225
+"""
+working_regular = """
+1. 9,198 ≈ 9,000 and 43 ≈ 40.
+2. Now divide the simple numbers: 9,000 ÷ 40 = 225. Check: 225 × 40 = 9,000.
+
+Answer: 225
+"""
 difficulty = 0.73
 generated = true
 
@@ -1071,6 +1502,19 @@ generated = true
 prompt = "A trader buys 62 cartons at ₦38,000 each. Rounding each number to 1 significant figure, roughly how much does she spend, in naira? Give the number without commas."
 type = "short_answer"
 answer = "2400000"
+working = """
+1. The total cost is the number of cartons times the price of one carton. We only need a rough answer, so round first.
+2. Round each number to 1 significant figure: ₦38,000 ≈ ₦40,000 and 62 ≈ 60.
+3. Multiply: 60 × ₦40,000 = ₦2,400,000.
+
+Answer: 2400000
+"""
+working_regular = """
+1. Round each number to 1 significant figure: ₦38,000 ≈ ₦40,000 and 62 ≈ 60.
+2. Multiply: 60 × ₦40,000 = ₦2,400,000.
+
+Answer: 2400000
+"""
 difficulty = 0.8
 generated = true
 
@@ -1078,6 +1522,19 @@ generated = true
 prompt = "A trader buys 17 cartons at ₦49,060 each. Rounding each number to 1 significant figure, roughly how much does she spend, in naira? Give the number without commas."
 type = "short_answer"
 answer = "1000000"
+working = """
+1. The total cost is the number of cartons times the price of one carton. We only need a rough answer, so round first.
+2. Round each number to 1 significant figure: ₦49,060 ≈ ₦50,000 and 17 ≈ 20.
+3. Multiply: 20 × ₦50,000 = ₦1,000,000.
+
+Answer: 1000000
+"""
+working_regular = """
+1. Round each number to 1 significant figure: ₦49,060 ≈ ₦50,000 and 17 ≈ 20.
+2. Multiply: 20 × ₦50,000 = ₦1,000,000.
+
+Answer: 1000000
+"""
 difficulty = 0.88
 generated = true
 
@@ -1085,6 +1542,19 @@ generated = true
 prompt = "A trader buys 44 cartons at ₦77,170 each. Rounding each number to 1 significant figure, roughly how much does she spend, in naira? Give the number without commas."
 type = "short_answer"
 answer = "3200000"
+working = """
+1. The total cost is the number of cartons times the price of one carton. We only need a rough answer, so round first.
+2. Round each number to 1 significant figure: ₦77,170 ≈ ₦80,000 and 44 ≈ 40.
+3. Multiply: 40 × ₦80,000 = ₦3,200,000.
+
+Answer: 3200000
+"""
+working_regular = """
+1. Round each number to 1 significant figure: ₦77,170 ≈ ₦80,000 and 44 ≈ 40.
+2. Multiply: 40 × ₦80,000 = ₦3,200,000.
+
+Answer: 3200000
+"""
 difficulty = 0.95
 generated = true
 
@@ -1319,6 +1789,17 @@ prompt = "Which unit is most sensible for measuring the length of a classroom?"
 type = "multiple_choice"
 options = ["millimetres", "kilometres", "litres", "metres"]
 answer = "metres"
+working = """
+1. Small things need small units, and big things need big units. A good unit gives a number that is not tiny and not huge.
+2. For the length of a classroom, the sensible unit is metres.
+
+Answer: metres
+"""
+working_regular = """
+1. For the length of a classroom, the sensible unit is metres.
+
+Answer: metres
+"""
 difficulty = 0.15
 generated = true
 
@@ -1333,6 +1814,12 @@ difficulty = 0.2
 prompt = "A bucket holds about 15 litres. About how many buckets of water fill a 165-litre drum?"
 type = "short_answer"
 answer = "11"
+working = """
+1. Each bucket adds about 15 litres to the drum.
+2. How many lots of 15 litres make 165 litres? Divide: 165 ÷ 15 = 11.
+
+Answer: 11
+"""
 difficulty = 0.22
 generated = true
 
@@ -1354,6 +1841,12 @@ difficulty = 0.3
 prompt = "Walking 1 km takes about 15 minutes. Roughly how many minutes does a 2 km walk take?"
 type = "short_answer"
 answer = "30"
+working = """
+1. Each kilometre takes about 15 minutes.
+2. 2 km is 2 lots of 15 minutes. Multiply: 2 × 15 = 30 minutes.
+
+Answer: 30
+"""
 difficulty = 0.3
 generated = true
 
@@ -1361,6 +1854,12 @@ generated = true
 prompt = "A pupil's pace is about 60 cm. About how many paces does it take to walk along a corridor 6 m long?"
 type = "short_answer"
 answer = "10"
+working = """
+1. The pace is in centimetres but the corridor is in metres. Change to the same unit first: 1 m = 100 cm, so 6 m = 600 cm.
+2. Each pace covers about 60 cm. How many 60s fit into 600? 600 ÷ 60 = 10.
+
+Answer: 10
+"""
 difficulty = 0.37
 generated = true
 
@@ -1375,6 +1874,12 @@ difficulty = 0.4
 prompt = "A pupil's pace is about 60 cm. About how many paces does it take to walk along a corridor 21 m long?"
 type = "short_answer"
 answer = "35"
+working = """
+1. The pace is in centimetres but the corridor is in metres. Change to the same unit first: 1 m = 100 cm, so 21 m = 2100 cm.
+2. Each pace covers about 60 cm. How many 60s fit into 2100? 2100 ÷ 60 = 35.
+
+Answer: 35
+"""
 difficulty = 0.44
 generated = true
 
@@ -1382,6 +1887,12 @@ generated = true
 prompt = "A bucket holds about 5 litres. About how many buckets of water fill a 90-litre drum?"
 type = "short_answer"
 answer = "18"
+working = """
+1. Each bucket adds about 5 litres to the drum.
+2. How many lots of 5 litres make 90 litres? Divide: 90 ÷ 5 = 18.
+
+Answer: 18
+"""
 difficulty = 0.51
 generated = true
 
@@ -1390,6 +1901,19 @@ prompt = "Which is the best estimate of how much a teaspoon holds?"
 type = "multiple_choice"
 options = ["50 litres", "500 ml", "5 ml", "5 litres"]
 answer = "5 ml"
+working = """
+1. Compare with things whose size you know: a school ruler is 30 cm long, a classroom door is about 2 m high, a bag of sugar is 1 kg, a bucket holds about 10 litres.
+2. Think about each choice. The wrong ones are about ten times too big or too small.
+3. Only 5 ml is a sensible size for how much a teaspoon holds.
+
+Answer: 5 ml
+"""
+working_regular = """
+1. Think about each choice. The wrong ones are about ten times too big or too small.
+2. Only 5 ml is a sensible size for how much a teaspoon holds.
+
+Answer: 5 ml
+"""
 difficulty = 0.59
 generated = true
 
@@ -1397,6 +1921,12 @@ generated = true
 prompt = "A bucket holds about 15 litres. About how many buckets of water fill a 45-litre drum?"
 type = "short_answer"
 answer = "3"
+working = """
+1. Each bucket adds about 15 litres to the drum.
+2. How many lots of 15 litres make 45 litres? Divide: 45 ÷ 15 = 3.
+
+Answer: 3
+"""
 difficulty = 0.66
 generated = true
 
@@ -1404,6 +1934,12 @@ generated = true
 prompt = "A bucket holds about 5 litres. About how many buckets of water fill a 150-litre drum?"
 type = "short_answer"
 answer = "30"
+working = """
+1. Each bucket adds about 5 litres to the drum.
+2. How many lots of 5 litres make 150 litres? Divide: 150 ÷ 5 = 30.
+
+Answer: 30
+"""
 difficulty = 0.73
 generated = true
 
@@ -1411,6 +1947,12 @@ generated = true
 prompt = "A pupil's pace is about 75 cm. About how many paces does it take to walk along a corridor 15 m long?"
 type = "short_answer"
 answer = "20"
+working = """
+1. The pace is in centimetres but the corridor is in metres. Change to the same unit first: 1 m = 100 cm, so 15 m = 1500 cm.
+2. Each pace covers about 75 cm. How many 75s fit into 1500? 1500 ÷ 75 = 20.
+
+Answer: 20
+"""
 difficulty = 0.8
 generated = true
 
@@ -1418,6 +1960,12 @@ generated = true
 prompt = "A pupil's pace is about 60 cm. About how many paces does it take to walk along a corridor 36 m long?"
 type = "short_answer"
 answer = "60"
+working = """
+1. The pace is in centimetres but the corridor is in metres. Change to the same unit first: 1 m = 100 cm, so 36 m = 3600 cm.
+2. Each pace covers about 60 cm. How many 60s fit into 3600? 3600 ÷ 60 = 60.
+
+Answer: 60
+"""
 difficulty = 0.88
 generated = true
 
@@ -1426,5 +1974,18 @@ prompt = "Which is the best estimate of the distance by road from Lagos to Abuja
 type = "multiple_choice"
 options = ["75 km", "7,500 km", "75 m", "750 km"]
 answer = "750 km"
+working = """
+1. Compare with things whose size you know: a school ruler is 30 cm long, a classroom door is about 2 m high, a bag of sugar is 1 kg, a bucket holds about 10 litres.
+2. Think about each choice. The wrong ones are about ten times too big or too small.
+3. Only 750 km is a sensible size for the distance by road from Lagos to Abuja.
+
+Answer: 750 km
+"""
+working_regular = """
+1. Think about each choice. The wrong ones are about ten times too big or too small.
+2. Only 750 km is a sensible size for the distance by road from Lagos to Abuja.
+
+Answer: 750 km
+"""
 difficulty = 0.95
 generated = true

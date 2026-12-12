@@ -283,6 +283,21 @@ generated = true
 prompt = "A chord is 36 cm from the centre of a circle of radius 39 cm. How long is the chord, in cm?"
 type = "short_answer"
 answer = "30"
+working = """
+1. The radius, half the chord and the distance from the centre make a right-angled triangle. The radius is the longest side.
+2. The perpendicular from the centre bisects the chord.
+3. Half the chord = √(39² - 36²) = √225 = 15 cm.
+4. The chord is 2 × 15 = 30 cm.
+
+Answer: 30
+"""
+working_regular = """
+1. The perpendicular from the centre bisects the chord.
+2. Half the chord = √(39² - 36²) = √225 = 15 cm.
+3. The chord is 2 × 15 = 30 cm.
+
+Answer: 30
+"""
 difficulty = 0.15
 generated = true
 
@@ -290,6 +305,21 @@ generated = true
 prompt = "A chord is 18 cm from the centre of a circle of radius 82 cm. How long is the chord, in cm?"
 type = "short_answer"
 answer = "160"
+working = """
+1. The radius, half the chord and the distance from the centre make a right-angled triangle. The radius is the longest side.
+2. The perpendicular from the centre bisects the chord.
+3. Half the chord = √(82² - 18²) = √6400 = 80 cm.
+4. The chord is 2 × 80 = 160 cm.
+
+Answer: 160
+"""
+working_regular = """
+1. The perpendicular from the centre bisects the chord.
+2. Half the chord = √(82² - 18²) = √6400 = 80 cm.
+3. The chord is 2 × 80 = 160 cm.
+
+Answer: 160
+"""
 difficulty = 0.22
 generated = true
 
@@ -310,6 +340,21 @@ difficulty = 0.3
 prompt = "A chord is 40 cm from the centre of a circle of radius 41 cm. How long is the chord, in cm?"
 type = "short_answer"
 answer = "18"
+working = """
+1. The radius, half the chord and the distance from the centre make a right-angled triangle. The radius is the longest side.
+2. The perpendicular from the centre bisects the chord.
+3. Half the chord = √(41² - 40²) = √81 = 9 cm.
+4. The chord is 2 × 9 = 18 cm.
+
+Answer: 18
+"""
+working_regular = """
+1. The perpendicular from the centre bisects the chord.
+2. Half the chord = √(41² - 40²) = √81 = 9 cm.
+3. The chord is 2 × 9 = 18 cm.
+
+Answer: 18
+"""
 difficulty = 0.3
 generated = true
 
@@ -317,6 +362,19 @@ generated = true
 prompt = "A chord of length 6 cm is drawn in a circle of radius 5 cm. How far is the chord from the centre, in cm?"
 type = "short_answer"
 answer = "4"
+working = """
+1. The radius, half the chord and the distance from the centre make a right-angled triangle. Use Pythagoras.
+2. The perpendicular from the centre bisects the chord, so each half is 3 cm.
+3. Distance = √(5² - 3²) = √16 = 4 cm.
+
+Answer: 4
+"""
+working_regular = """
+1. The perpendicular from the centre bisects the chord, so each half is 3 cm.
+2. Distance = √(5² - 3²) = √16 = 4 cm.
+
+Answer: 4
+"""
 difficulty = 0.37
 generated = true
 
@@ -324,6 +382,19 @@ generated = true
 prompt = "A chord of length 12 cm is drawn in a circle of radius 10 cm. How far is the chord from the centre, in cm?"
 type = "short_answer"
 answer = "8"
+working = """
+1. The radius, half the chord and the distance from the centre make a right-angled triangle. Use Pythagoras.
+2. The perpendicular from the centre bisects the chord, so each half is 6 cm.
+3. Distance = √(10² - 6²) = √64 = 8 cm.
+
+Answer: 8
+"""
+working_regular = """
+1. The perpendicular from the centre bisects the chord, so each half is 6 cm.
+2. Distance = √(10² - 6²) = √64 = 8 cm.
+
+Answer: 8
+"""
 difficulty = 0.44
 generated = true
 
@@ -344,6 +415,19 @@ difficulty = 0.5
 prompt = "A chord of length 24 cm is drawn in a circle of radius 13 cm. How far is the chord from the centre, in cm?"
 type = "short_answer"
 answer = "5"
+working = """
+1. The radius, half the chord and the distance from the centre make a right-angled triangle. Use Pythagoras.
+2. The perpendicular from the centre bisects the chord, so each half is 12 cm.
+3. Distance = √(13² - 12²) = √25 = 5 cm.
+
+Answer: 5
+"""
+working_regular = """
+1. The perpendicular from the centre bisects the chord, so each half is 12 cm.
+2. Distance = √(13² - 12²) = √25 = 5 cm.
+
+Answer: 5
+"""
 difficulty = 0.51
 generated = true
 
@@ -351,6 +435,19 @@ generated = true
 prompt = "A chord of length 160 cm is 18 cm from the centre of a circle. What is the radius, in cm?"
 type = "short_answer"
 answer = "82"
+working = """
+1. The radius, half the chord and the distance from the centre make a right-angled triangle. The radius is the longest side.
+2. Half the chord is 80 cm, and it meets the perpendicular from the centre at a right angle.
+3. Radius = √(80² + 18²) = √6724 = 82 cm.
+
+Answer: 82
+"""
+working_regular = """
+1. Half the chord is 80 cm, and it meets the perpendicular from the centre at a right angle.
+2. Radius = √(80² + 18²) = √6724 = 82 cm.
+
+Answer: 82
+"""
 difficulty = 0.59
 generated = true
 
@@ -358,6 +455,19 @@ generated = true
 prompt = "A chord of length 18 cm is 12 cm from the centre of a circle. What is the radius, in cm?"
 type = "short_answer"
 answer = "15"
+working = """
+1. The radius, half the chord and the distance from the centre make a right-angled triangle. The radius is the longest side.
+2. Half the chord is 9 cm, and it meets the perpendicular from the centre at a right angle.
+3. Radius = √(9² + 12²) = √225 = 15 cm.
+
+Answer: 15
+"""
+working_regular = """
+1. Half the chord is 9 cm, and it meets the perpendicular from the centre at a right angle.
+2. Radius = √(9² + 12²) = √225 = 15 cm.
+
+Answer: 15
+"""
 difficulty = 0.66
 generated = true
 
@@ -365,6 +475,19 @@ generated = true
 prompt = "A chord of length 80 cm is 9 cm from the centre of a circle. What is the radius, in cm?"
 type = "short_answer"
 answer = "41"
+working = """
+1. The radius, half the chord and the distance from the centre make a right-angled triangle. The radius is the longest side.
+2. Half the chord is 40 cm, and it meets the perpendicular from the centre at a right angle.
+3. Radius = √(40² + 9²) = √1681 = 41 cm.
+
+Answer: 41
+"""
+working_regular = """
+1. Half the chord is 40 cm, and it meets the perpendicular from the centre at a right angle.
+2. Radius = √(40² + 9²) = √1681 = 41 cm.
+
+Answer: 41
+"""
 difficulty = 0.73
 generated = true
 
@@ -372,6 +495,21 @@ generated = true
 prompt = "Two parallel chords of lengths 48 cm and 40 cm lie on the same side of the centre of a circle of radius 25 cm. How far apart are they, in cm?"
 type = "short_answer"
 answer = "8"
+working = """
+1. Find how far each chord is from the centre using Pythagoras, then decide whether to add or take away the distances.
+2. Distance of the 48 cm chord from the centre = √(25² - 24²) = 7 cm.
+3. Distance of the 40 cm chord from the centre = √(25² - 20²) = 15 cm.
+4. Same side: 15 - 7 = 8 cm.
+
+Answer: 8
+"""
+working_regular = """
+1. Distance of the 48 cm chord from the centre = √(25² - 24²) = 7 cm.
+2. Distance of the 40 cm chord from the centre = √(25² - 20²) = 15 cm.
+3. Same side: 15 - 7 = 8 cm.
+
+Answer: 8
+"""
 difficulty = 0.8
 generated = true
 
@@ -379,6 +517,21 @@ generated = true
 prompt = "Two parallel chords of lengths 32 cm and 60 cm lie on the same side of the centre of a circle of radius 34 cm. How far apart are they, in cm?"
 type = "short_answer"
 answer = "14"
+working = """
+1. Find how far each chord is from the centre using Pythagoras, then decide whether to add or take away the distances.
+2. Distance of the 32 cm chord from the centre = √(34² - 16²) = 30 cm.
+3. Distance of the 60 cm chord from the centre = √(34² - 30²) = 16 cm.
+4. Same side: 30 - 16 = 14 cm.
+
+Answer: 14
+"""
+working_regular = """
+1. Distance of the 32 cm chord from the centre = √(34² - 16²) = 30 cm.
+2. Distance of the 60 cm chord from the centre = √(34² - 30²) = 16 cm.
+3. Same side: 30 - 16 = 14 cm.
+
+Answer: 14
+"""
 difficulty = 0.88
 generated = true
 
@@ -386,6 +539,21 @@ generated = true
 prompt = "Two parallel chords of lengths 42 cm and 40 cm lie on the same side of the centre of a circle of radius 29 cm. How far apart are they, in cm?"
 type = "short_answer"
 answer = "1"
+working = """
+1. Find how far each chord is from the centre using Pythagoras, then decide whether to add or take away the distances.
+2. Distance of the 42 cm chord from the centre = √(29² - 21²) = 20 cm.
+3. Distance of the 40 cm chord from the centre = √(29² - 20²) = 21 cm.
+4. Same side: 21 - 20 = 1 cm.
+
+Answer: 1
+"""
+working_regular = """
+1. Distance of the 42 cm chord from the centre = √(29² - 21²) = 20 cm.
+2. Distance of the 40 cm chord from the centre = √(29² - 20²) = 21 cm.
+3. Same side: 21 - 20 = 1 cm.
+
+Answer: 1
+"""
 difficulty = 0.95
 generated = true
 
@@ -655,6 +823,19 @@ generated = true
 prompt = "F, G and J are on a circle with centre O, and J is on the major arc. Angle FJG = 40°. What is angle FOG, in degrees?"
 type = "short_answer"
 answer = "80"
+working = """
+1. Both angles stand on the same arc. The one at the edge is half the one at the centre.
+2. The angle at the centre is twice the angle at the circumference.
+3. Angle FOG = 2 × 40 = 80°.
+
+Answer: 80
+"""
+working_regular = """
+1. The angle at the centre is twice the angle at the circumference.
+2. Angle FOG = 2 × 40 = 80°.
+
+Answer: 80
+"""
 difficulty = 0.15
 generated = true
 
@@ -662,6 +843,19 @@ generated = true
 prompt = "B, M and Z are on a circle with centre O, and Z is on the major arc. Angle BZM = 33°. What is angle BOM, in degrees?"
 type = "short_answer"
 answer = "66"
+working = """
+1. Both angles stand on the same arc. The one at the edge is half the one at the centre.
+2. The angle at the centre is twice the angle at the circumference.
+3. Angle BOM = 2 × 33 = 66°.
+
+Answer: 66
+"""
+working_regular = """
+1. The angle at the centre is twice the angle at the circumference.
+2. Angle BOM = 2 × 33 = 66°.
+
+Answer: 66
+"""
 difficulty = 0.22
 generated = true
 
@@ -676,6 +870,19 @@ difficulty = 0.3
 prompt = "O is the centre of a circle. Angle AOP = 78°. D is on the major arc. What is angle ADP, in degrees?"
 type = "short_answer"
 answer = "39"
+working = """
+1. Both angles stand on the same arc. The one at the centre is twice the one at the edge.
+2. The angle at the centre is twice the angle at the circumference.
+3. Angle ADP = 78 ÷ 2 = 39°.
+
+Answer: 39
+"""
+working_regular = """
+1. The angle at the centre is twice the angle at the circumference.
+2. Angle ADP = 78 ÷ 2 = 39°.
+
+Answer: 39
+"""
 difficulty = 0.3
 generated = true
 
@@ -683,6 +890,19 @@ generated = true
 prompt = "YW is a diameter of a circle and P is on the circle. Angle YWP = 14°. What is angle WYP, in degrees?"
 type = "short_answer"
 answer = "76"
+working = """
+1. A diameter goes through the centre. The angle it makes at the edge is always 90°.
+2. The angle in a semicircle is 90°, so angle YPW = 90°.
+3. Angle WYP = 180 - 90 - 14 = 76°.
+
+Answer: 76
+"""
+working_regular = """
+1. The angle in a semicircle is 90°, so angle YPW = 90°.
+2. Angle WYP = 180 - 90 - 14 = 76°.
+
+Answer: 76
+"""
 difficulty = 0.37
 generated = true
 
@@ -697,6 +917,19 @@ difficulty = 0.4
 prompt = "SR is a diameter of a circle and M is on the circle. Angle SRM = 42°. What is angle RSM, in degrees?"
 type = "short_answer"
 answer = "48"
+working = """
+1. A diameter goes through the centre. The angle it makes at the edge is always 90°.
+2. The angle in a semicircle is 90°, so angle SMR = 90°.
+3. Angle RSM = 180 - 90 - 42 = 48°.
+
+Answer: 48
+"""
+working_regular = """
+1. The angle in a semicircle is 90°, so angle SMR = 90°.
+2. Angle RSM = 180 - 90 - 42 = 48°.
+
+Answer: 48
+"""
 difficulty = 0.44
 generated = true
 
@@ -704,6 +937,19 @@ generated = true
 prompt = "LM is a diameter of a circle and U is on the circle. Angle LMU = 70°. What is angle MLU, in degrees?"
 type = "short_answer"
 answer = "20"
+working = """
+1. A diameter goes through the centre. The angle it makes at the edge is always 90°.
+2. The angle in a semicircle is 90°, so angle LUM = 90°.
+3. Angle MLU = 180 - 90 - 70 = 20°.
+
+Answer: 20
+"""
+working_regular = """
+1. The angle in a semicircle is 90°, so angle LUM = 90°.
+2. Angle MLU = 180 - 90 - 70 = 20°.
+
+Answer: 20
+"""
 difficulty = 0.51
 generated = true
 
@@ -711,6 +957,19 @@ generated = true
 prompt = "O is the centre of a circle. The reflex angle EOH is 308°. R is on the minor arc EH. What is angle ERH, in degrees?"
 type = "short_answer"
 answer = "154"
+working = """
+1. When C is on the small arc, its angle stands on the big (reflex) angle at the centre, so it is half of that.
+2. R is on the minor arc, so angle ERH is half the reflex angle at the centre.
+3. Angle ERH = 308 ÷ 2 = 154°.
+
+Answer: 154
+"""
+working_regular = """
+1. R is on the minor arc, so angle ERH is half the reflex angle at the centre.
+2. Angle ERH = 308 ÷ 2 = 154°.
+
+Answer: 154
+"""
 difficulty = 0.59
 generated = true
 
@@ -725,6 +984,19 @@ difficulty = 0.6
 prompt = "O is the centre of a circle. The reflex angle FOE is 328°. X is on the minor arc FE. What is angle FXE, in degrees?"
 type = "short_answer"
 answer = "164"
+working = """
+1. When C is on the small arc, its angle stands on the big (reflex) angle at the centre, so it is half of that.
+2. X is on the minor arc, so angle FXE is half the reflex angle at the centre.
+3. Angle FXE = 328 ÷ 2 = 164°.
+
+Answer: 164
+"""
+working_regular = """
+1. X is on the minor arc, so angle FXE is half the reflex angle at the centre.
+2. Angle FXE = 328 ÷ 2 = 164°.
+
+Answer: 164
+"""
 difficulty = 0.66
 generated = true
 
@@ -732,6 +1004,19 @@ generated = true
 prompt = "O is the centre of a circle. Angle QOX = 166°. P is on the minor arc QX. What is angle QPX, in degrees?"
 type = "short_answer"
 answer = "97"
+working = """
+1. A reflex angle is more than 180°. The angles round the centre add up to 360°.
+2. The reflex angle QOX = 360 - 166 = 194°.
+3. Angle QPX = 194 ÷ 2 = 97°.
+
+Answer: 97
+"""
+working_regular = """
+1. The reflex angle QOX = 360 - 166 = 194°.
+2. Angle QPX = 194 ÷ 2 = 97°.
+
+Answer: 97
+"""
 difficulty = 0.73
 generated = true
 
@@ -746,6 +1031,19 @@ difficulty = 0.8
 prompt = "O is the centre of a circle through T and Q, and angle OTQ = 20°. C is on the minor arc. What is angle TCQ, in degrees?"
 type = "short_answer"
 answer = "110"
+working = """
+1. Two radii make an isosceles triangle with the centre, so its two base angles are equal.
+2. OT = OQ (radii), so angle OQT = 20° and angle TOQ = 180 - 2 × 20 = 140°.
+3. C is on the minor arc, so angle TCQ = (360 - 140) ÷ 2 = 110°.
+
+Answer: 110
+"""
+working_regular = """
+1. OT = OQ (radii), so angle OQT = 20° and angle TOQ = 180 - 2 × 20 = 140°.
+2. C is on the minor arc, so angle TCQ = (360 - 140) ÷ 2 = 110°.
+
+Answer: 110
+"""
 difficulty = 0.8
 generated = true
 
@@ -753,6 +1051,19 @@ generated = true
 prompt = "O is the centre of a circle through L and E, and angle OLE = 22°. P is on the major arc. What is angle LPE, in degrees?"
 type = "short_answer"
 answer = "68"
+working = """
+1. Two radii make an isosceles triangle with the centre, so its two base angles are equal.
+2. OL = OE (radii), so angle OEL = 22° and angle LOE = 180 - 2 × 22 = 136°.
+3. Angle LPE = 136 ÷ 2 = 68°.
+
+Answer: 68
+"""
+working_regular = """
+1. OL = OE (radii), so angle OEL = 22° and angle LOE = 180 - 2 × 22 = 136°.
+2. Angle LPE = 136 ÷ 2 = 68°.
+
+Answer: 68
+"""
 difficulty = 0.88
 generated = true
 
@@ -760,6 +1071,19 @@ generated = true
 prompt = "O is the centre of a circle through C and T, and angle OCT = 47°. M is on the minor arc. What is angle CMT, in degrees?"
 type = "short_answer"
 answer = "137"
+working = """
+1. Two radii make an isosceles triangle with the centre, so its two base angles are equal.
+2. OC = OT (radii), so angle OTC = 47° and angle COT = 180 - 2 × 47 = 86°.
+3. M is on the minor arc, so angle CMT = (360 - 86) ÷ 2 = 137°.
+
+Answer: 137
+"""
+working_regular = """
+1. OC = OT (radii), so angle OTC = 47° and angle COT = 180 - 2 × 47 = 86°.
+2. M is on the minor arc, so angle CMT = (360 - 86) ÷ 2 = 137°.
+
+Answer: 137
+"""
 difficulty = 0.95
 generated = true
 
@@ -1027,6 +1351,19 @@ generated = true
 prompt = "FGHJ is a cyclic quadrilateral with angle F = 83°. What is angle H, in degrees?"
 type = "short_answer"
 answer = "97"
+working = """
+1. A cyclic quadrilateral has all four corners on the circle.
+2. Opposite angles of a cyclic quadrilateral add up to 180°.
+3. Angle H = 180 - 83 = 97°.
+
+Answer: 97
+"""
+working_regular = """
+1. Opposite angles of a cyclic quadrilateral add up to 180°.
+2. Angle H = 180 - 83 = 97°.
+
+Answer: 97
+"""
 difficulty = 0.15
 generated = true
 
@@ -1034,6 +1371,19 @@ generated = true
 prompt = "U, V, W and X lie on a circle, with W and X on the same side of UV. Angle UWV = 72°. What is angle UXV, in degrees?"
 type = "short_answer"
 answer = "72"
+working = """
+1. Points on the same side of a chord are in the same segment.
+2. Angles in the same segment, standing on the same chord, are equal.
+3. Angle UXV = 72°.
+
+Answer: 72
+"""
+working_regular = """
+1. Angles in the same segment, standing on the same chord, are equal.
+2. Angle UXV = 72°.
+
+Answer: 72
+"""
 difficulty = 0.22
 generated = true
 
@@ -1048,6 +1398,19 @@ difficulty = 0.3
 prompt = "T, U, V and W lie on a circle, with V and W on the same side of TU. Angle TVU = 74°. What is angle TWU, in degrees?"
 type = "short_answer"
 answer = "74"
+working = """
+1. Points on the same side of a chord are in the same segment.
+2. Angles in the same segment, standing on the same chord, are equal.
+3. Angle TWU = 74°.
+
+Answer: 74
+"""
+working_regular = """
+1. Angles in the same segment, standing on the same chord, are equal.
+2. Angle TWU = 74°.
+
+Answer: 74
+"""
 difficulty = 0.3
 generated = true
 
@@ -1055,6 +1418,19 @@ generated = true
 prompt = "FGHJ is a cyclic quadrilateral. Side GH is extended to E. Angle F = 105°. What is the exterior angle JHE, in degrees?"
 type = "short_answer"
 answer = "105"
+working = """
+1. An exterior angle is made by extending one side of the quadrilateral.
+2. The exterior angle of a cyclic quadrilateral equals the interior opposite angle.
+3. Angle JHE = angle F = 105°.
+
+Answer: 105
+"""
+working_regular = """
+1. The exterior angle of a cyclic quadrilateral equals the interior opposite angle.
+2. Angle JHE = angle F = 105°.
+
+Answer: 105
+"""
 difficulty = 0.37
 generated = true
 
@@ -1062,6 +1438,19 @@ generated = true
 prompt = "JKLM is a cyclic quadrilateral. Side KL is extended to Z. Angle J = 120°. What is the exterior angle MLZ, in degrees?"
 type = "short_answer"
 answer = "120"
+working = """
+1. An exterior angle is made by extending one side of the quadrilateral.
+2. The exterior angle of a cyclic quadrilateral equals the interior opposite angle.
+3. Angle MLZ = angle J = 120°.
+
+Answer: 120
+"""
+working_regular = """
+1. The exterior angle of a cyclic quadrilateral equals the interior opposite angle.
+2. Angle MLZ = angle J = 120°.
+
+Answer: 120
+"""
 difficulty = 0.44
 generated = true
 
@@ -1082,6 +1471,19 @@ difficulty = 0.5
 prompt = "LMNP is a cyclic quadrilateral. Side MN is extended to G. Angle L = 50°. What is the exterior angle PNG, in degrees?"
 type = "short_answer"
 answer = "50"
+working = """
+1. An exterior angle is made by extending one side of the quadrilateral.
+2. The exterior angle of a cyclic quadrilateral equals the interior opposite angle.
+3. Angle PNG = angle L = 50°.
+
+Answer: 50
+"""
+working_regular = """
+1. The exterior angle of a cyclic quadrilateral equals the interior opposite angle.
+2. Angle PNG = angle L = 50°.
+
+Answer: 50
+"""
 difficulty = 0.51
 generated = true
 
@@ -1089,6 +1491,19 @@ generated = true
 prompt = "In a cyclic quadrilateral, two opposite angles are (4x + 20)° and (4x - 8)°. What is x?"
 type = "short_answer"
 answer = "21"
+working = """
+1. Write the angle rule as an equation in x, then solve it.
+2. Opposite angles add up to 180°.
+3. 8x + 12 = 180, so 8x = 168 and x = 21.
+
+Answer: 21
+"""
+working_regular = """
+1. Opposite angles add up to 180°.
+2. 8x + 12 = 180, so 8x = 168 and x = 21.
+
+Answer: 21
+"""
 difficulty = 0.59
 generated = true
 
@@ -1096,6 +1511,19 @@ generated = true
 prompt = "In a cyclic quadrilateral, two opposite angles are (2x + 10)° and (4x - 16)°. What is x?"
 type = "short_answer"
 answer = "31"
+working = """
+1. Write the angle rule as an equation in x, then solve it.
+2. Opposite angles add up to 180°.
+3. 6x - 6 = 180, so 6x = 186 and x = 31.
+
+Answer: 31
+"""
+working_regular = """
+1. Opposite angles add up to 180°.
+2. 6x - 6 = 180, so 6x = 186 and x = 31.
+
+Answer: 31
+"""
 difficulty = 0.66
 generated = true
 
@@ -1110,6 +1538,19 @@ difficulty = 0.7
 prompt = "In a cyclic quadrilateral, two opposite angles are (3x + 1)° and (x + 19)°. What is x?"
 type = "short_answer"
 answer = "40"
+working = """
+1. Write the angle rule as an equation in x, then solve it.
+2. Opposite angles add up to 180°.
+3. 4x + 20 = 180, so 4x = 160 and x = 40.
+
+Answer: 40
+"""
+working_regular = """
+1. Opposite angles add up to 180°.
+2. 4x + 20 = 180, so 4x = 160 and x = 40.
+
+Answer: 40
+"""
 difficulty = 0.73
 generated = true
 
@@ -1117,6 +1558,19 @@ generated = true
 prompt = "PQRS is a cyclic quadrilateral. Angle QPR = 59° and angle PRQ = 34°. What is angle PSR, in degrees?"
 type = "short_answer"
 answer = "93"
+working = """
+1. Use one angle fact at a time, and say the reason for each angle you find.
+2. In triangle PQR: angle PQR = 180 - 59 - 34 = 87°.
+3. Angles Q and S are opposite, so angle PSR = 180 - 87 = 93°.
+
+Answer: 93
+"""
+working_regular = """
+1. In triangle PQR: angle PQR = 180 - 59 - 34 = 87°.
+2. Angles Q and S are opposite, so angle PSR = 180 - 87 = 93°.
+
+Answer: 93
+"""
 difficulty = 0.8
 generated = true
 
@@ -1124,6 +1578,19 @@ generated = true
 prompt = "STUV is a cyclic quadrilateral. Angle TSU = 36° and angle SUT = 52°. What is angle SVU, in degrees?"
 type = "short_answer"
 answer = "88"
+working = """
+1. Use one angle fact at a time, and say the reason for each angle you find.
+2. In triangle STU: angle STU = 180 - 36 - 52 = 92°.
+3. Angles T and V are opposite, so angle SVU = 180 - 92 = 88°.
+
+Answer: 88
+"""
+working_regular = """
+1. In triangle STU: angle STU = 180 - 36 - 52 = 92°.
+2. Angles T and V are opposite, so angle SVU = 180 - 92 = 88°.
+
+Answer: 88
+"""
 difficulty = 0.88
 generated = true
 
@@ -1131,6 +1598,19 @@ generated = true
 prompt = "GHJK is a cyclic quadrilateral. Angle HGJ = 37° and angle GJH = 27°. What is angle GKJ, in degrees?"
 type = "short_answer"
 answer = "64"
+working = """
+1. Use one angle fact at a time, and say the reason for each angle you find.
+2. In triangle GHJ: angle GHJ = 180 - 37 - 27 = 116°.
+3. Angles H and K are opposite, so angle GKJ = 180 - 116 = 64°.
+
+Answer: 64
+"""
+working_regular = """
+1. In triangle GHJ: angle GHJ = 180 - 37 - 27 = 116°.
+2. Angles H and K are opposite, so angle GKJ = 180 - 116 = 64°.
+
+Answer: 64
+"""
 difficulty = 0.95
 generated = true
 
@@ -1404,6 +1884,19 @@ generated = true
 prompt = "The tangent from a point W to a circle of radius 16 cm is 30 cm long. How far is W from the centre, in cm?"
 type = "short_answer"
 answer = "34"
+working = """
+1. The line from the point to the centre is the longest side of the right-angled triangle.
+2. The radius, the tangent and the line to the centre make a right-angled triangle.
+3. Distance = √(16² + 30²) = √1156 = 34 cm.
+
+Answer: 34
+"""
+working_regular = """
+1. The radius, the tangent and the line to the centre make a right-angled triangle.
+2. Distance = √(16² + 30²) = √1156 = 34 cm.
+
+Answer: 34
+"""
 difficulty = 0.15
 generated = true
 
@@ -1417,6 +1910,19 @@ difficulty = 0.2
 prompt = "The tangent from a point V to a circle of radius 18 cm is 80 cm long. How far is V from the centre, in cm?"
 type = "short_answer"
 answer = "82"
+working = """
+1. The line from the point to the centre is the longest side of the right-angled triangle.
+2. The radius, the tangent and the line to the centre make a right-angled triangle.
+3. Distance = √(18² + 80²) = √6724 = 82 cm.
+
+Answer: 82
+"""
+working_regular = """
+1. The radius, the tangent and the line to the centre make a right-angled triangle.
+2. Distance = √(18² + 80²) = √6724 = 82 cm.
+
+Answer: 82
+"""
 difficulty = 0.22
 generated = true
 
@@ -1424,6 +1930,19 @@ generated = true
 prompt = "The tangent from a point W to a circle of radius 3 cm is 4 cm long. How far is W from the centre, in cm?"
 type = "short_answer"
 answer = "5"
+working = """
+1. The line from the point to the centre is the longest side of the right-angled triangle.
+2. The radius, the tangent and the line to the centre make a right-angled triangle.
+3. Distance = √(3² + 4²) = √25 = 5 cm.
+
+Answer: 5
+"""
+working_regular = """
+1. The radius, the tangent and the line to the centre make a right-angled triangle.
+2. Distance = √(3² + 4²) = √25 = 5 cm.
+
+Answer: 5
+"""
 difficulty = 0.3
 generated = true
 
@@ -1431,6 +1950,19 @@ generated = true
 prompt = "Two tangents from V touch a circle, centre O, at Q and Y. Angle QOY = 123°. What is angle QVY, in degrees?"
 type = "short_answer"
 answer = "57"
+working = """
+1. The shape made by the two tangents and two radii has four angles that add up to 360°.
+2. Angles OQV and OYV are 90°.
+3. Angle QVY = 360 - 90 - 90 - 123 = 57°.
+
+Answer: 57
+"""
+working_regular = """
+1. Angles OQV and OYV are 90°.
+2. Angle QVY = 360 - 90 - 90 - 123 = 57°.
+
+Answer: 57
+"""
 difficulty = 0.37
 generated = true
 
@@ -1444,6 +1976,19 @@ difficulty = 0.4
 prompt = "Two tangents from C touch a circle, centre O, at U and V. Angle UCV = 125°. What is angle UOV, in degrees?"
 type = "short_answer"
 answer = "55"
+working = """
+1. The shape made by the two tangents and two radii has four angles that add up to 360°.
+2. Angles OUC and OVC are 90°.
+3. In quadrilateral OUCV: angle UOV = 360 - 90 - 90 - 125 = 55°.
+
+Answer: 55
+"""
+working_regular = """
+1. Angles OUC and OVC are 90°.
+2. In quadrilateral OUCV: angle UOV = 360 - 90 - 90 - 125 = 55°.
+
+Answer: 55
+"""
 difficulty = 0.44
 generated = true
 
@@ -1458,6 +2003,19 @@ difficulty = 0.5
 prompt = "Two tangents from B touch a circle, centre O, at N and C. Angle NOC = 120°. What is angle NBC, in degrees?"
 type = "short_answer"
 answer = "60"
+working = """
+1. The shape made by the two tangents and two radii has four angles that add up to 360°.
+2. Angles ONB and OCB are 90°.
+3. Angle NBC = 360 - 90 - 90 - 120 = 60°.
+
+Answer: 60
+"""
+working_regular = """
+1. Angles ONB and OCB are 90°.
+2. Angle NBC = 360 - 90 - 90 - 120 = 60°.
+
+Answer: 60
+"""
 difficulty = 0.51
 generated = true
 
@@ -1465,6 +2023,19 @@ generated = true
 prompt = "Tangents EA and EN touch a circle at A and N. Angle EAN = 79°. What is angle AEN, in degrees?"
 type = "short_answer"
 answer = "22"
+working = """
+1. Two tangents from one point are the same length, so the triangle they make with the chord is isosceles.
+2. Tangents from one point are equal, so EA = EN and angle ENA = 79°.
+3. Angle AEN = 180 - 2 × 79 = 22°.
+
+Answer: 22
+"""
+working_regular = """
+1. Tangents from one point are equal, so EA = EN and angle ENA = 79°.
+2. Angle AEN = 180 - 2 × 79 = 22°.
+
+Answer: 22
+"""
 difficulty = 0.59
 generated = true
 
@@ -1479,6 +2050,19 @@ difficulty = 0.6
 prompt = "Tangents PS and PN touch a circle at S and N. Angle SPN = 78°. What is angle PSN, in degrees?"
 type = "short_answer"
 answer = "51"
+working = """
+1. Two tangents from one point are the same length, so the base angles of the triangle are equal.
+2. PS = PN, so triangle PSN is isosceles.
+3. Angle PSN = (180 - 78) ÷ 2 = 51°.
+
+Answer: 51
+"""
+working_regular = """
+1. PS = PN, so triangle PSN is isosceles.
+2. Angle PSN = (180 - 78) ÷ 2 = 51°.
+
+Answer: 51
+"""
 difficulty = 0.66
 generated = true
 
@@ -1486,6 +2070,19 @@ generated = true
 prompt = "Tangents LT and LE touch a circle at T and E. Angle TLE = 36°. What is angle LTE, in degrees?"
 type = "short_answer"
 answer = "72"
+working = """
+1. Two tangents from one point are the same length, so the base angles of the triangle are equal.
+2. LT = LE, so triangle LTE is isosceles.
+3. Angle LTE = (180 - 36) ÷ 2 = 72°.
+
+Answer: 72
+"""
+working_regular = """
+1. LT = LE, so triangle LTE is isosceles.
+2. Angle LTE = (180 - 36) ÷ 2 = 72°.
+
+Answer: 72
+"""
 difficulty = 0.73
 generated = true
 
@@ -1493,6 +2090,21 @@ generated = true
 prompt = "Tangents YU and YA touch a circle, centre O and radius 20 cm, at U and A. OY = 29 cm. What is the area of the kite OUYA, in cm²?"
 type = "short_answer"
 answer = "420"
+working = """
+1. The two tangents, two radii and the line to the centre make two equal right-angled triangles.
+2. YU = √(29² - 20²) = 21 cm.
+3. Triangle OUY has area ½ × 20 × 21 = 210 cm².
+4. The kite is two such triangles: 420 cm².
+
+Answer: 420
+"""
+working_regular = """
+1. YU = √(29² - 20²) = 21 cm.
+2. Triangle OUY has area ½ × 20 × 21 = 210 cm².
+3. The kite is two such triangles: 420 cm².
+
+Answer: 420
+"""
 difficulty = 0.8
 generated = true
 
@@ -1500,6 +2112,21 @@ generated = true
 prompt = "Tangents YZ and YS touch a circle, centre O and radius 24 cm, at Z and S. OY = 25 cm. What is the area of the kite OZYS, in cm²?"
 type = "short_answer"
 answer = "168"
+working = """
+1. The two tangents, two radii and the line to the centre make two equal right-angled triangles.
+2. YZ = √(25² - 24²) = 7 cm.
+3. Triangle OZY has area ½ × 24 × 7 = 84 cm².
+4. The kite is two such triangles: 168 cm².
+
+Answer: 168
+"""
+working_regular = """
+1. YZ = √(25² - 24²) = 7 cm.
+2. Triangle OZY has area ½ × 24 × 7 = 84 cm².
+3. The kite is two such triangles: 168 cm².
+
+Answer: 168
+"""
 difficulty = 0.88
 generated = true
 
@@ -1507,6 +2134,21 @@ generated = true
 prompt = "Tangents QA and QX touch a circle, centre O and radius 12 cm, at A and X. OQ = 15 cm. What is the area of the kite OAQX, in cm²?"
 type = "short_answer"
 answer = "108"
+working = """
+1. The two tangents, two radii and the line to the centre make two equal right-angled triangles.
+2. QA = √(15² - 12²) = 9 cm.
+3. Triangle OAQ has area ½ × 12 × 9 = 54 cm².
+4. The kite is two such triangles: 108 cm².
+
+Answer: 108
+"""
+working_regular = """
+1. QA = √(15² - 12²) = 9 cm.
+2. Triangle OAQ has area ½ × 12 × 9 = 54 cm².
+3. The kite is two such triangles: 108 cm².
+
+Answer: 108
+"""
 difficulty = 0.95
 generated = true
 
@@ -1780,6 +2422,19 @@ generated = true
 prompt = "The tangent at D makes an angle of 85° with the chord DX. M is on the circle in the alternate segment. What is angle DMX, in degrees?"
 type = "short_answer"
 answer = "85"
+working = """
+1. The alternate segment is the part of the circle on the other side of the chord.
+2. The angle between a tangent and a chord equals the angle in the alternate segment.
+3. Angle DMX = 85°.
+
+Answer: 85
+"""
+working_regular = """
+1. The angle between a tangent and a chord equals the angle in the alternate segment.
+2. Angle DMX = 85°.
+
+Answer: 85
+"""
 difficulty = 0.15
 generated = true
 
@@ -1787,6 +2442,19 @@ generated = true
 prompt = "The tangent at P makes an angle of 67° with the chord PC. E is on the circle in the alternate segment. What is angle PEC, in degrees?"
 type = "short_answer"
 answer = "67"
+working = """
+1. The alternate segment is the part of the circle on the other side of the chord.
+2. The angle between a tangent and a chord equals the angle in the alternate segment.
+3. Angle PEC = 67°.
+
+Answer: 67
+"""
+working_regular = """
+1. The angle between a tangent and a chord equals the angle in the alternate segment.
+2. Angle PEC = 67°.
+
+Answer: 67
+"""
 difficulty = 0.22
 generated = true
 
@@ -1800,6 +2468,19 @@ difficulty = 0.3
 prompt = "The tangent at N makes an angle of 63° with the chord NG. A is on the circle in the alternate segment. What is angle NAG, in degrees?"
 type = "short_answer"
 answer = "63"
+working = """
+1. The alternate segment is the part of the circle on the other side of the chord.
+2. The angle between a tangent and a chord equals the angle in the alternate segment.
+3. Angle NAG = 63°.
+
+Answer: 63
+"""
+working_regular = """
+1. The angle between a tangent and a chord equals the angle in the alternate segment.
+2. Angle NAG = 63°.
+
+Answer: 63
+"""
 difficulty = 0.3
 generated = true
 
@@ -1807,6 +2488,19 @@ generated = true
 prompt = "The tangent at N makes an angle of 62° with the chord NF. What angle does NF subtend at the centre O, in degrees?"
 type = "short_answer"
 answer = "124"
+working = """
+1. Use the alternate segment theorem first, then the other angle facts.
+2. The angle in the alternate segment is 62°.
+3. The angle at the centre is twice that: 2 × 62 = 124°.
+
+Answer: 124
+"""
+working_regular = """
+1. The angle in the alternate segment is 62°.
+2. The angle at the centre is twice that: 2 × 62 = 124°.
+
+Answer: 124
+"""
 difficulty = 0.37
 generated = true
 
@@ -1821,6 +2515,19 @@ difficulty = 0.4
 prompt = "The tangent at Q makes an angle of 38° with the chord QK. What angle does QK subtend at the centre O, in degrees?"
 type = "short_answer"
 answer = "76"
+working = """
+1. Use the alternate segment theorem first, then the other angle facts.
+2. The angle in the alternate segment is 38°.
+3. The angle at the centre is twice that: 2 × 38 = 76°.
+
+Answer: 76
+"""
+working_regular = """
+1. The angle in the alternate segment is 38°.
+2. The angle at the centre is twice that: 2 × 38 = 76°.
+
+Answer: 76
+"""
 difficulty = 0.44
 generated = true
 
@@ -1828,6 +2535,19 @@ generated = true
 prompt = "The tangent at N makes an angle of 34° with the chord NB. What angle does NB subtend at the centre O, in degrees?"
 type = "short_answer"
 answer = "68"
+working = """
+1. Use the alternate segment theorem first, then the other angle facts.
+2. The angle in the alternate segment is 34°.
+3. The angle at the centre is twice that: 2 × 34 = 68°.
+
+Answer: 68
+"""
+working_regular = """
+1. The angle in the alternate segment is 34°.
+2. The angle at the centre is twice that: 2 × 34 = 68°.
+
+Answer: 68
+"""
 difficulty = 0.51
 generated = true
 
@@ -1835,6 +2555,19 @@ generated = true
 prompt = "R, T and S lie on a circle. The tangent at R makes an angle of 56° with RT, and S is in the alternate segment. Angle RTS = 77°. What is angle TRS, in degrees?"
 type = "short_answer"
 answer = "47"
+working = """
+1. The tangent-chord angle equals the angle in the other segment. Then use angles in a triangle.
+2. By the alternate segment theorem, angle RST = 56°.
+3. Angle TRS = 180 - 56 - 77 = 47°.
+
+Answer: 47
+"""
+working_regular = """
+1. By the alternate segment theorem, angle RST = 56°.
+2. Angle TRS = 180 - 56 - 77 = 47°.
+
+Answer: 47
+"""
 difficulty = 0.59
 generated = true
 
@@ -1842,6 +2575,19 @@ generated = true
 prompt = "K, P and R lie on a circle. The tangent at K makes an angle of 68° with KP, and R is in the alternate segment. Angle KPR = 50°. What is angle PKR, in degrees?"
 type = "short_answer"
 answer = "62"
+working = """
+1. The tangent-chord angle equals the angle in the other segment. Then use angles in a triangle.
+2. By the alternate segment theorem, angle KRP = 68°.
+3. Angle PKR = 180 - 68 - 50 = 62°.
+
+Answer: 62
+"""
+working_regular = """
+1. By the alternate segment theorem, angle KRP = 68°.
+2. Angle PKR = 180 - 68 - 50 = 62°.
+
+Answer: 62
+"""
 difficulty = 0.66
 generated = true
 
@@ -1863,6 +2609,19 @@ difficulty = 0.7
 prompt = "X, E and G lie on a circle. The tangent at X makes an angle of 35° with XE, and G is in the alternate segment. Angle XEG = 69°. What is angle EXG, in degrees?"
 type = "short_answer"
 answer = "76"
+working = """
+1. The tangent-chord angle equals the angle in the other segment. Then use angles in a triangle.
+2. By the alternate segment theorem, angle XGE = 35°.
+3. Angle EXG = 180 - 35 - 69 = 76°.
+
+Answer: 76
+"""
+working_regular = """
+1. By the alternate segment theorem, angle XGE = 35°.
+2. Angle EXG = 180 - 35 - 69 = 76°.
+
+Answer: 76
+"""
 difficulty = 0.73
 generated = true
 
@@ -1870,6 +2629,19 @@ generated = true
 prompt = "The tangent at X makes an angle of 29° with the chord XW. C is on the minor arc XW, on the same side as this angle. What is angle XCW, in degrees?"
 type = "short_answer"
 answer = "151"
+working = """
+1. Use the alternate segment theorem, then opposite angles of a cyclic quadrilateral add up to 180°.
+2. A point K in the alternate segment has angle XKW = 29°.
+3. XCWK is cyclic, so angle XCW = 180 - 29 = 151°.
+
+Answer: 151
+"""
+working_regular = """
+1. A point K in the alternate segment has angle XKW = 29°.
+2. XCWK is cyclic, so angle XCW = 180 - 29 = 151°.
+
+Answer: 151
+"""
 difficulty = 0.8
 generated = true
 
@@ -1877,6 +2649,19 @@ generated = true
 prompt = "The tangent at W makes an angle of 67° with the chord WK. C is on the minor arc WK, on the same side as this angle. What is angle WCK, in degrees?"
 type = "short_answer"
 answer = "113"
+working = """
+1. Use the alternate segment theorem, then opposite angles of a cyclic quadrilateral add up to 180°.
+2. A point P in the alternate segment has angle WPK = 67°.
+3. WCKP is cyclic, so angle WCK = 180 - 67 = 113°.
+
+Answer: 113
+"""
+working_regular = """
+1. A point P in the alternate segment has angle WPK = 67°.
+2. WCKP is cyclic, so angle WCK = 180 - 67 = 113°.
+
+Answer: 113
+"""
 difficulty = 0.88
 generated = true
 
@@ -1884,5 +2669,18 @@ generated = true
 prompt = "The tangent at S makes an angle of 72° with the chord SJ. L is on the minor arc SJ, on the same side as this angle. What is angle SLJ, in degrees?"
 type = "short_answer"
 answer = "108"
+working = """
+1. Use the alternate segment theorem, then opposite angles of a cyclic quadrilateral add up to 180°.
+2. A point E in the alternate segment has angle SEJ = 72°.
+3. SLJE is cyclic, so angle SLJ = 180 - 72 = 108°.
+
+Answer: 108
+"""
+working_regular = """
+1. A point E in the alternate segment has angle SEJ = 72°.
+2. SLJE is cyclic, so angle SLJ = 180 - 72 = 108°.
+
+Answer: 108
+"""
 difficulty = 0.95
 generated = true

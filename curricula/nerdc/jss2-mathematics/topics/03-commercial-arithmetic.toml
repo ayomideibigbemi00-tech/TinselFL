@@ -289,6 +289,19 @@ generated = true
 prompt = "A table is bought for ₦13,000 and sold for ₦10,500. What is the loss, in naira? Give the number without commas."
 type = "short_answer"
 answer = "2500"
+working = """
+1. The cost price is what was paid: ₦13,000. The selling price is what it was sold for: ₦10,500.
+2. Selling price is less than cost price, so it is a loss.
+3. Loss = cost price - selling price: 13,000 - 10,500 = 2,500.
+
+Answer: 2500
+"""
+working_regular = """
+1. Selling price is less than cost price, so it is a loss.
+2. 13,000 - 10,500 = 2,500.
+
+Answer: 2500
+"""
 difficulty = 0.15
 generated = true
 
@@ -309,6 +322,19 @@ difficulty = 0.2
 prompt = "A sewing machine is bought for ₦40,000 and sold for ₦41,750. What is the profit, in naira? Give the number without commas."
 type = "short_answer"
 answer = "1750"
+working = """
+1. The cost price is what was paid: ₦40,000. The selling price is what it was sold for: ₦41,750.
+2. Selling price is more than cost price, so it is a profit.
+3. Profit = selling price - cost price: 41,750 - 40,000 = 1,750.
+
+Answer: 1750
+"""
+working_regular = """
+1. Selling price is more than cost price, so it is a profit.
+2. 41,750 - 40,000 = 1,750.
+
+Answer: 1750
+"""
 difficulty = 0.22
 generated = true
 
@@ -316,6 +342,19 @@ generated = true
 prompt = "A phone is bought for ₦3,000 and sold for ₦2,000. What is the loss, in naira? Give the number without commas."
 type = "short_answer"
 answer = "1000"
+working = """
+1. The cost price is what was paid: ₦3,000. The selling price is what it was sold for: ₦2,000.
+2. Selling price is less than cost price, so it is a loss.
+3. Loss = cost price - selling price: 3,000 - 2,000 = 1,000.
+
+Answer: 1000
+"""
+working_regular = """
+1. Selling price is less than cost price, so it is a loss.
+2. 3,000 - 2,000 = 1,000.
+
+Answer: 1000
+"""
 difficulty = 0.3
 generated = true
 
@@ -323,6 +362,19 @@ generated = true
 prompt = "A table bought for ₦37,000 is sold for ₦51,800. What is the profit percentage? Give the number only."
 type = "short_answer"
 answer = "40"
+working = """
+1. Profit = selling price - cost price = 51,800 - 37,000 = ₦14,800.
+2. A profit percentage is always worked out on the cost price (what was paid).
+3. Profit % = 14,800/37,000 × 100 = 40%.
+
+Answer: 40
+"""
+working_regular = """
+1. Profit: ₦14,800.
+2. Profit % = 14,800/37,000 × 100 = 40%.
+
+Answer: 40
+"""
 difficulty = 0.37
 generated = true
 
@@ -337,6 +389,19 @@ difficulty = 0.4
 prompt = "A fan bought for ₦14,000 is sold for ₦16,100. What is the profit percentage? Give the number only."
 type = "short_answer"
 answer = "15"
+working = """
+1. Profit = selling price - cost price = 16,100 - 14,000 = ₦2,100.
+2. A profit percentage is always worked out on the cost price (what was paid).
+3. Profit % = 2,100/14,000 × 100 = 15%.
+
+Answer: 15
+"""
+working_regular = """
+1. Profit: ₦2,100.
+2. Profit % = 2,100/14,000 × 100 = 15%.
+
+Answer: 15
+"""
 difficulty = 0.44
 generated = true
 
@@ -344,6 +409,18 @@ generated = true
 prompt = "A radio bought for ₦23,000 is sold at a profit of 25%. What is the selling price, in naira? Give the number without commas."
 type = "short_answer"
 answer = "28750"
+working = """
+1. The profit is 25% of the cost price: 25/100 × 23,000 = ₦5,750.
+2. A profit means the item was sold for more, so add. Selling price = 23,000 + 5,750 = ₦28,750.
+
+Answer: 28750
+"""
+working_regular = """
+1. 25% of ₦23,000 = ₦5,750.
+2. Selling price = 23,000 + 5,750 = ₦28,750.
+
+Answer: 28750
+"""
 difficulty = 0.51
 generated = true
 
@@ -351,6 +428,18 @@ generated = true
 prompt = "A table bought for ₦18,000 is sold at a loss of 25%. What is the selling price, in naira? Give the number without commas."
 type = "short_answer"
 answer = "13500"
+working = """
+1. The loss is 25% of the cost price: 25/100 × 18,000 = ₦4,500.
+2. A loss means the item was sold for less, so take away. Selling price = 18,000 - 4,500 = ₦13,500.
+
+Answer: 13500
+"""
+working_regular = """
+1. 25% of ₦18,000 = ₦4,500.
+2. Selling price = 18,000 - 4,500 = ₦13,500.
+
+Answer: 13500
+"""
 difficulty = 0.59
 generated = true
 
@@ -365,6 +454,18 @@ difficulty = 0.6
 prompt = "A sewing machine bought for ₦16,500 is sold at a profit of 5%. What is the selling price, in naira? Give the number without commas."
 type = "short_answer"
 answer = "17325"
+working = """
+1. The profit is 5% of the cost price: 5/100 × 16,500 = ₦825.
+2. A profit means the item was sold for more, so add. Selling price = 16,500 + 825 = ₦17,325.
+
+Answer: 17325
+"""
+working_regular = """
+1. 5% of ₦16,500 = ₦825.
+2. Selling price = 16,500 + 825 = ₦17,325.
+
+Answer: 17325
+"""
 difficulty = 0.66
 generated = true
 
@@ -372,6 +473,19 @@ generated = true
 prompt = "A trader sold a radio for ₦64,400 and made a profit of 40%. What did she pay for it, in naira? Give the number without commas."
 type = "short_answer"
 answer = "46000"
+working = """
+1. The cost price is 100%. A 40% profit means the selling price is 100% + 40% = 140% of the cost price.
+2. So 140% is ₦64,400. Divide by 140 to get 1%, then multiply by 100: ₦64,400 × 100 ÷ 140 = ₦46,000.
+3. Check: 40% of ₦46,000 is ₦18,400, and ₦46,000 + ₦18,400 = ₦64,400. ✓
+
+Answer: 46000
+"""
+working_regular = """
+1. The selling price is 140% of the cost price.
+2. Cost = ₦64,400 × 100 ÷ 140 = ₦46,000.
+
+Answer: 46000
+"""
 difficulty = 0.73
 generated = true
 
@@ -379,6 +493,19 @@ generated = true
 prompt = "A trader sold a fan for ₦55,000 and made a profit of 25%. What did she pay for it, in naira? Give the number without commas."
 type = "short_answer"
 answer = "44000"
+working = """
+1. The cost price is 100%. A 25% profit means the selling price is 100% + 25% = 125% of the cost price.
+2. So 125% is ₦55,000. Divide by 125 to get 1%, then multiply by 100: ₦55,000 × 100 ÷ 125 = ₦44,000.
+3. Check: 25% of ₦44,000 is ₦11,000, and ₦44,000 + ₦11,000 = ₦55,000. ✓
+
+Answer: 44000
+"""
+working_regular = """
+1. The selling price is 125% of the cost price.
+2. Cost = ₦55,000 × 100 ÷ 125 = ₦44,000.
+
+Answer: 44000
+"""
 difficulty = 0.8
 generated = true
 
@@ -386,6 +513,21 @@ generated = true
 prompt = "A trader buys 39 exercise books at ₦350 each and sells them all at ₦525 each. What is her profit percentage? Give the number only."
 type = "short_answer"
 answer = "50"
+working = """
+1. Total cost price: 39 × 350 = ₦13,650. Total selling price: 39 × 525 = ₦20,475.
+2. Profit = selling price - cost price = 20,475 - 13,650 = ₦6,825.
+3. Profit percentage is worked out on the cost price.
+4. Profit % = 6,825/13,650 × 100 = 50%.
+
+Answer: 50
+"""
+working_regular = """
+1. Cost: 39 × 350 = ₦13,650. Sales: 39 × 525 = ₦20,475.
+2. Profit: ₦6,825.
+3. Profit % = 6,825/13,650 × 100 = 50%.
+
+Answer: 50
+"""
 difficulty = 0.88
 generated = true
 
@@ -393,6 +535,21 @@ generated = true
 prompt = "A trader buys 14 exercise books at ₦100 each and sells them all at ₦325 each. What is her profit percentage? Give the number only."
 type = "short_answer"
 answer = "225"
+working = """
+1. Total cost price: 14 × 100 = ₦1,400. Total selling price: 14 × 325 = ₦4,550.
+2. Profit = selling price - cost price = 4,550 - 1,400 = ₦3,150.
+3. Profit percentage is worked out on the cost price.
+4. Profit % = 3,150/1,400 × 100 = 225%.
+
+Answer: 225
+"""
+working_regular = """
+1. Cost: 14 × 100 = ₦1,400. Sales: 14 × 325 = ₦4,550.
+2. Profit: ₦3,150.
+3. Profit % = 3,150/1,400 × 100 = 225%.
+
+Answer: 225
+"""
 difficulty = 0.95
 generated = true
 
@@ -668,6 +825,19 @@ generated = true
 prompt = "Find the simple interest on ₦38,000 for 3 years at 5% per annum. Give the number of naira, without commas."
 type = "short_answer"
 answer = "5700"
+working = """
+1. Write what we know: P (principal) = 38,000, R (rate) = 5, T (time in years) = 3. Use I = P × R × T ÷ 100.
+2. I = 38,000 × 5 × 3 ÷ 100 = 5,700.
+3. Check: one year's interest is 5% of 38,000 = 1,900, and 3 × 1,900 = 5,700. ✓
+
+Answer: 5700
+"""
+working_regular = """
+1. I = P × R × T ÷ 100.
+2. I = 38,000 × 5 × 3 ÷ 100 = 5,700.
+
+Answer: 5700
+"""
 difficulty = 0.15
 generated = true
 
@@ -675,6 +845,19 @@ generated = true
 prompt = "Find the simple interest on ₦97,000 for 4 years at 15% per annum. Give the number of naira, without commas."
 type = "short_answer"
 answer = "58200"
+working = """
+1. Write what we know: P (principal) = 97,000, R (rate) = 15, T (time in years) = 4. Use I = P × R × T ÷ 100.
+2. I = 97,000 × 15 × 4 ÷ 100 = 58,200.
+3. Check: one year's interest is 15% of 97,000 = 14,550, and 4 × 14,550 = 58,200. ✓
+
+Answer: 58200
+"""
+working_regular = """
+1. I = P × R × T ÷ 100.
+2. I = 97,000 × 15 × 4 ÷ 100 = 58,200.
+
+Answer: 58200
+"""
 difficulty = 0.22
 generated = true
 
@@ -689,6 +872,19 @@ difficulty = 0.3
 prompt = "Find the simple interest on ₦24,000 for 5 years at 2% per annum. Give the number of naira, without commas."
 type = "short_answer"
 answer = "2400"
+working = """
+1. Write what we know: P (principal) = 24,000, R (rate) = 2, T (time in years) = 5. Use I = P × R × T ÷ 100.
+2. I = 24,000 × 2 × 5 ÷ 100 = 2,400.
+3. Check: one year's interest is 2% of 24,000 = 480, and 5 × 480 = 2,400. ✓
+
+Answer: 2400
+"""
+working_regular = """
+1. I = P × R × T ÷ 100.
+2. I = 24,000 × 2 × 5 ÷ 100 = 2,400.
+
+Answer: 2400
+"""
 difficulty = 0.3
 generated = true
 
@@ -696,6 +892,18 @@ generated = true
 prompt = "₦76,000 is borrowed for 6 years at 15% simple interest per annum. What is the total amount to repay, in naira? Give the number without commas."
 type = "short_answer"
 answer = "144400"
+working = """
+1. First find the interest with I = P × R × T ÷ 100: 76,000 × 15 × 6 ÷ 100 = ₦68,400.
+2. The borrower pays back the money borrowed plus the interest. Amount = principal + interest = 76,000 + 68,400 = ₦144,400.
+
+Answer: 144400
+"""
+working_regular = """
+1. Interest = 76,000 × 15 × 6 ÷ 100 = ₦68,400.
+2. Amount = principal + interest = ₦144,400.
+
+Answer: 144400
+"""
 difficulty = 0.37
 generated = true
 
@@ -703,6 +911,18 @@ generated = true
 prompt = "₦44,000 is borrowed for 4 years at 5% simple interest per annum. What is the total amount to repay, in naira? Give the number without commas."
 type = "short_answer"
 answer = "52800"
+working = """
+1. First find the interest with I = P × R × T ÷ 100: 44,000 × 5 × 4 ÷ 100 = ₦8,800.
+2. The borrower pays back the money borrowed plus the interest. Amount = principal + interest = 44,000 + 8,800 = ₦52,800.
+
+Answer: 52800
+"""
+working_regular = """
+1. Interest = 44,000 × 5 × 4 ÷ 100 = ₦8,800.
+2. Amount = principal + interest = ₦52,800.
+
+Answer: 52800
+"""
 difficulty = 0.44
 generated = true
 
@@ -717,6 +937,18 @@ difficulty = 0.5
 prompt = "Find the simple interest on ₦14,000 for 18 months at 15% per annum. Give the number of naira, without commas."
 type = "short_answer"
 answer = "3150"
+working = """
+1. In the formula, T must be in years. There are 12 months in a year, so 18 months = 18/12 of a year.
+2. I = 14,000 × 15 × 18/12 ÷ 100 = 3,150.
+
+Answer: 3150
+"""
+working_regular = """
+1. 18 months = 18/12 of a year.
+2. I = 14,000 × 15 × 18/12 ÷ 100 = 3,150.
+
+Answer: 3150
+"""
 difficulty = 0.51
 generated = true
 
@@ -724,6 +956,18 @@ generated = true
 prompt = "Find the simple interest on ₦38,000 for 3 months at 12% per annum. Give the number of naira, without commas."
 type = "short_answer"
 answer = "1140"
+working = """
+1. In the formula, T must be in years. There are 12 months in a year, so 3 months = 3/12 of a year.
+2. I = 38,000 × 12 × 3/12 ÷ 100 = 1,140.
+
+Answer: 1140
+"""
+working_regular = """
+1. 3 months = 3/12 of a year.
+2. I = 38,000 × 12 × 3/12 ÷ 100 = 1,140.
+
+Answer: 1140
+"""
 difficulty = 0.59
 generated = true
 
@@ -738,6 +982,18 @@ difficulty = 0.6
 prompt = "How many years does it take ₦5,000 to earn ₦450 simple interest at 3% per annum?"
 type = "short_answer"
 answer = "3"
+working = """
+1. Simple interest is the same every year. One year's interest is 3% of 5,000: 5,000 × 3 ÷ 100 = ₦150.
+2. How many years of ₦150 make ₦450? T = 450 ÷ 150 = 3.
+
+Answer: 3
+"""
+working_regular = """
+1. One year's interest: 5,000 × 3 ÷ 100 = ₦150.
+2. T = 450 ÷ 150 = 3.
+
+Answer: 3
+"""
 difficulty = 0.66
 generated = true
 
@@ -752,6 +1008,18 @@ difficulty = 0.7
 prompt = "How many years does it take ₦6,000 to earn ₦180 simple interest at 3% per annum?"
 type = "short_answer"
 answer = "1"
+working = """
+1. Simple interest is the same every year. One year's interest is 3% of 6,000: 6,000 × 3 ÷ 100 = ₦180.
+2. How many years of ₦180 make ₦180? T = 180 ÷ 180 = 1.
+
+Answer: 1
+"""
+working_regular = """
+1. One year's interest: 6,000 × 3 ÷ 100 = ₦180.
+2. T = 180 ÷ 180 = 1.
+
+Answer: 1
+"""
 difficulty = 0.73
 generated = true
 
@@ -759,6 +1027,19 @@ generated = true
 prompt = "₦80,000 earns ₦32,000 simple interest in 4 years. What is the rate per annum? Give the number only."
 type = "short_answer"
 answer = "10"
+working = """
+1. We want the rate, so rearrange I = P × R × T ÷ 100 to get R = I × 100 ÷ (P × T).
+2. R = 32,000 × 100 ÷ (80,000 × 4) = 10.
+3. Check: 80,000 × 10 × 4 ÷ 100 = 32,000. ✓
+
+Answer: 10
+"""
+working_regular = """
+1. R = I × 100 ÷ (P × T).
+2. R = 32,000 × 100 ÷ (80,000 × 4) = 10.
+
+Answer: 10
+"""
 difficulty = 0.8
 generated = true
 
@@ -766,6 +1047,19 @@ generated = true
 prompt = "What sum of money earns ₦2,520 simple interest in 1 year at 3% per annum, in naira? Give the number without commas."
 type = "short_answer"
 answer = "84000"
+working = """
+1. We want the principal (the sum of money), so rearrange I = P × R × T ÷ 100 to get P = I × 100 ÷ (R × T).
+2. P = 2,520 × 100 ÷ (3 × 1) = 84,000.
+3. Check: 84,000 × 3 × 1 ÷ 100 = 2,520. ✓
+
+Answer: 84000
+"""
+working_regular = """
+1. P = I × 100 ÷ (R × T).
+2. P = 2,520 × 100 ÷ (3 × 1) = 84,000.
+
+Answer: 84000
+"""
 difficulty = 0.88
 generated = true
 
@@ -773,6 +1067,19 @@ generated = true
 prompt = "What sum of money earns ₦11,040 simple interest in 4 years at 12% per annum, in naira? Give the number without commas."
 type = "short_answer"
 answer = "23000"
+working = """
+1. We want the principal (the sum of money), so rearrange I = P × R × T ÷ 100 to get P = I × 100 ÷ (R × T).
+2. P = 11,040 × 100 ÷ (12 × 4) = 23,000.
+3. Check: 23,000 × 12 × 4 ÷ 100 = 11,040. ✓
+
+Answer: 23000
+"""
+working_regular = """
+1. P = I × 100 ÷ (R × T).
+2. P = 11,040 × 100 ÷ (12 × 4) = 23,000.
+
+Answer: 23000
+"""
 difficulty = 0.95
 generated = true
 
@@ -1039,6 +1346,17 @@ generated = true
 prompt = "A mattress is marked ₦117,900. A discount of 40% is given. How much is the discount, in naira? Give the number without commas."
 type = "short_answer"
 answer = "47160"
+working = """
+1. A discount is money taken off the marked price. It is a percentage of the marked price.
+2. 40% of ₦117,900 = 40/100 × 117,900 = ₦47,160.
+
+Answer: 47160
+"""
+working_regular = """
+1. 40% of ₦117,900 = 40/100 × 117,900 = ₦47,160.
+
+Answer: 47160
+"""
 difficulty = 0.15
 generated = true
 
@@ -1046,6 +1364,17 @@ generated = true
 prompt = "A shirt is marked ₦14,700. A discount of 15% is given. How much is the discount, in naira? Give the number without commas."
 type = "short_answer"
 answer = "2205"
+working = """
+1. A discount is money taken off the marked price. It is a percentage of the marked price.
+2. 15% of ₦14,700 = 15/100 × 14,700 = ₦2,205.
+
+Answer: 2205
+"""
+working_regular = """
+1. 15% of ₦14,700 = 15/100 × 14,700 = ₦2,205.
+
+Answer: 2205
+"""
 difficulty = 0.22
 generated = true
 
@@ -1060,6 +1389,17 @@ difficulty = 0.3
 prompt = "A cooker is marked ₦195,400. A discount of 5% is given. How much is the discount, in naira? Give the number without commas."
 type = "short_answer"
 answer = "9770"
+working = """
+1. A discount is money taken off the marked price. It is a percentage of the marked price.
+2. 5% of ₦195,400 = 5/100 × 195,400 = ₦9,770.
+
+Answer: 9770
+"""
+working_regular = """
+1. 5% of ₦195,400 = 5/100 × 195,400 = ₦9,770.
+
+Answer: 9770
+"""
 difficulty = 0.3
 generated = true
 
@@ -1067,6 +1407,19 @@ generated = true
 prompt = "A mattress is marked ₦105,200. After a 5% discount, what is the price paid, in naira? Give the number without commas."
 type = "short_answer"
 answer = "99940"
+working = """
+1. First find the discount: 5% of ₦105,200 = 5/100 × 105,200 = ₦5,260.
+2. The discount is taken off, so subtract. Price paid: 105,200 - 5,260 = ₦99,940.
+3. Check in one step: the buyer pays 95% of the price. 95/100 × 105,200 = 99,940. ✓
+
+Answer: 99940
+"""
+working_regular = """
+1. Discount: 5% of ₦105,200 = ₦5,260.
+2. Price paid: 105,200 - 5,260 = ₦99,940.
+
+Answer: 99940
+"""
 difficulty = 0.37
 generated = true
 
@@ -1081,6 +1434,19 @@ difficulty = 0.4
 prompt = "A cooker is marked ₦298,900. After a 25% discount, what is the price paid, in naira? Give the number without commas."
 type = "short_answer"
 answer = "224175"
+working = """
+1. First find the discount: 25% of ₦298,900 = 25/100 × 298,900 = ₦74,725.
+2. The discount is taken off, so subtract. Price paid: 298,900 - 74,725 = ₦224,175.
+3. Check in one step: the buyer pays 75% of the price. 75/100 × 298,900 = 224,175. ✓
+
+Answer: 224175
+"""
+working_regular = """
+1. Discount: 25% of ₦298,900 = ₦74,725.
+2. Price paid: 298,900 - 74,725 = ₦224,175.
+
+Answer: 224175
+"""
 difficulty = 0.44
 generated = true
 
@@ -1095,6 +1461,19 @@ difficulty = 0.5
 prompt = "A fridge is marked ₦331,000. After a 25% discount, what is the price paid, in naira? Give the number without commas."
 type = "short_answer"
 answer = "248250"
+working = """
+1. First find the discount: 25% of ₦331,000 = 25/100 × 331,000 = ₦82,750.
+2. The discount is taken off, so subtract. Price paid: 331,000 - 82,750 = ₦248,250.
+3. Check in one step: the buyer pays 75% of the price. 75/100 × 331,000 = 248,250. ✓
+
+Answer: 248250
+"""
+working_regular = """
+1. Discount: 25% of ₦331,000 = ₦82,750.
+2. Price paid: 331,000 - 82,750 = ₦248,250.
+
+Answer: 248250
+"""
 difficulty = 0.51
 generated = true
 
@@ -1102,6 +1481,17 @@ generated = true
 prompt = "An agent earns 1.5% commission. She sells a car for ₦5,010,000. What is her commission, in naira? Give the number without commas."
 type = "short_answer"
 answer = "75150"
+working = """
+1. Commission is a percentage of the value of what the agent sells.
+2. 1% of ₦5,010,000 is ₦5,010,000 ÷ 100 = ₦50,100. So 1.5% is 1.5 × ₦50,100 = ₦75,150.
+
+Answer: 75150
+"""
+working_regular = """
+1. 1.5% of ₦5,010,000 = ₦75,150.
+
+Answer: 75150
+"""
 difficulty = 0.59
 generated = true
 
@@ -1109,6 +1499,17 @@ generated = true
 prompt = "An agent earns 5% commission. She sells a car for ₦11,180,000. What is her commission, in naira? Give the number without commas."
 type = "short_answer"
 answer = "559000"
+working = """
+1. Commission is a percentage of the value of what the agent sells.
+2. 1% of ₦11,180,000 is ₦11,180,000 ÷ 100 = ₦111,800. So 5% is 5 × ₦111,800 = ₦559,000.
+
+Answer: 559000
+"""
+working_regular = """
+1. 5% of ₦11,180,000 = ₦559,000.
+
+Answer: 559000
+"""
 difficulty = 0.66
 generated = true
 
@@ -1123,6 +1524,17 @@ difficulty = 0.7
 prompt = "An agent earns 4% commission. She sells a car for ₦9,740,000. What is her commission, in naira? Give the number without commas."
 type = "short_answer"
 answer = "389600"
+working = """
+1. Commission is a percentage of the value of what the agent sells.
+2. 1% of ₦9,740,000 is ₦9,740,000 ÷ 100 = ₦97,400. So 4% is 4 × ₦97,400 = ₦389,600.
+
+Answer: 389600
+"""
+working_regular = """
+1. 4% of ₦9,740,000 = ₦389,600.
+
+Answer: 389600
+"""
 difficulty = 0.73
 generated = true
 
@@ -1130,6 +1542,19 @@ generated = true
 prompt = "After a 10% discount, a fridge costs ₦409,410. What was its marked price, in naira? Give the number without commas."
 type = "short_answer"
 answer = "454900"
+working = """
+1. The marked price is 100%. After 10% is taken off, the price paid is 100% - 10% = 90% of the marked price.
+2. So 90% is ₦409,410. Divide by 90 to get 1%, then multiply by 100: 409,410 × 100 ÷ 90 = ₦454,900.
+3. Check: 10% of ₦454,900 is ₦45,490, and ₦454,900 - ₦45,490 = ₦409,410. ✓
+
+Answer: 454900
+"""
+working_regular = """
+1. The price paid is 90% of the marked price.
+2. Marked price = 409,410 × 100 ÷ 90 = ₦454,900.
+
+Answer: 454900
+"""
 difficulty = 0.8
 generated = true
 
@@ -1137,6 +1562,19 @@ generated = true
 prompt = "After a 5% discount, a cooker costs ₦278,065. What was its marked price, in naira? Give the number without commas."
 type = "short_answer"
 answer = "292700"
+working = """
+1. The marked price is 100%. After 5% is taken off, the price paid is 100% - 5% = 95% of the marked price.
+2. So 95% is ₦278,065. Divide by 95 to get 1%, then multiply by 100: 278,065 × 100 ÷ 95 = ₦292,700.
+3. Check: 5% of ₦292,700 is ₦14,635, and ₦292,700 - ₦14,635 = ₦278,065. ✓
+
+Answer: 292700
+"""
+working_regular = """
+1. The price paid is 95% of the marked price.
+2. Marked price = 278,065 × 100 ÷ 95 = ₦292,700.
+
+Answer: 292700
+"""
 difficulty = 0.88
 generated = true
 
@@ -1144,6 +1582,19 @@ generated = true
 prompt = "After a 5% discount, a shirt costs ₦4,180. What was its marked price, in naira? Give the number without commas."
 type = "short_answer"
 answer = "4400"
+working = """
+1. The marked price is 100%. After 5% is taken off, the price paid is 100% - 5% = 95% of the marked price.
+2. So 95% is ₦4,180. Divide by 95 to get 1%, then multiply by 100: 4,180 × 100 ÷ 95 = ₦4,400.
+3. Check: 5% of ₦4,400 is ₦220, and ₦4,400 - ₦220 = ₦4,180. ✓
+
+Answer: 4400
+"""
+working_regular = """
+1. The price paid is 95% of the marked price.
+2. Marked price = 4,180 × 100 ÷ 95 = ₦4,400.
+
+Answer: 4400
+"""
 difficulty = 0.95
 generated = true
 
@@ -1407,6 +1858,17 @@ generated = true
 prompt = "An electricity meter reading went from 1,882 to 2,034 units. How many units were used?"
 type = "short_answer"
 answer = "152"
+working = """
+1. The meter keeps counting up. The units used are the difference between the two readings.
+2. Units used = new reading - old reading = 2,034 - 1,882 = 152.
+
+Answer: 152
+"""
+working_regular = """
+1. Units used = new reading - old reading = 152.
+
+Answer: 152
+"""
 difficulty = 0.15
 generated = true
 
@@ -1421,6 +1883,17 @@ difficulty = 0.2
 prompt = "An electricity meter reading went from 8,609 to 8,954 units. How many units were used?"
 type = "short_answer"
 answer = "345"
+working = """
+1. The meter keeps counting up. The units used are the difference between the two readings.
+2. Units used = new reading - old reading = 8,954 - 8,609 = 345.
+
+Answer: 345
+"""
+working_regular = """
+1. Units used = new reading - old reading = 345.
+
+Answer: 345
+"""
 difficulty = 0.22
 generated = true
 
@@ -1435,6 +1908,17 @@ difficulty = 0.3
 prompt = "An electricity meter reading went from 5,222 to 5,286 units. How many units were used?"
 type = "short_answer"
 answer = "64"
+working = """
+1. The meter keeps counting up. The units used are the difference between the two readings.
+2. Units used = new reading - old reading = 5,286 - 5,222 = 64.
+
+Answer: 64
+"""
+working_regular = """
+1. Units used = new reading - old reading = 64.
+
+Answer: 64
+"""
 difficulty = 0.3
 generated = true
 
@@ -1442,6 +1926,17 @@ generated = true
 prompt = "A family uses 244 units of electricity at ₦126 per unit. What is the cost, in naira? Give the number without commas."
 type = "short_answer"
 answer = "30744"
+working = """
+1. Each unit costs ₦126, so multiply the number of units by the price of one unit.
+2. 244 × 126 = ₦30,744.
+
+Answer: 30744
+"""
+working_regular = """
+1. 244 × 126 = ₦30,744.
+
+Answer: 30744
+"""
 difficulty = 0.37
 generated = true
 
@@ -1449,6 +1944,17 @@ generated = true
 prompt = "A family uses 103 units of electricity at ₦216 per unit. What is the cost, in naira? Give the number without commas."
 type = "short_answer"
 answer = "22248"
+working = """
+1. Each unit costs ₦216, so multiply the number of units by the price of one unit.
+2. 103 × 216 = ₦22,248.
+
+Answer: 22248
+"""
+working_regular = """
+1. 103 × 216 = ₦22,248.
+
+Answer: 22248
+"""
 difficulty = 0.44
 generated = true
 
@@ -1463,6 +1969,18 @@ difficulty = 0.5
 prompt = "A phone plan charges ₦1,200 a month plus ₦21 for each minute of calls. Femi makes 94 minutes of calls in a month. What is his bill, in naira? Give the number without commas."
 type = "short_answer"
 answer = "3174"
+working = """
+1. Cost of calls = minutes × price per minute: 94 × 21 = ₦1,974.
+2. The ₦1,200 is paid every month whatever he uses, so add it on: 1,200 + 1,974 = ₦3,174.
+
+Answer: 3174
+"""
+working_regular = """
+1. Calls: 94 × 21 = ₦1,974.
+2. Total: 1,200 + 1,974 = ₦3,174.
+
+Answer: 3174
+"""
 difficulty = 0.51
 generated = true
 
@@ -1470,6 +1988,18 @@ generated = true
 prompt = "A phone plan charges ₦800 a month plus ₦25 for each minute of calls. Femi makes 59 minutes of calls in a month. What is his bill, in naira? Give the number without commas."
 type = "short_answer"
 answer = "2275"
+working = """
+1. Cost of calls = minutes × price per minute: 59 × 25 = ₦1,475.
+2. The ₦800 is paid every month whatever he uses, so add it on: 800 + 1,475 = ₦2,275.
+
+Answer: 2275
+"""
+working_regular = """
+1. Calls: 59 × 25 = ₦1,475.
+2. Total: 800 + 1,475 = ₦2,275.
+
+Answer: 2275
+"""
 difficulty = 0.59
 generated = true
 
@@ -1477,6 +2007,18 @@ generated = true
 prompt = "A restaurant bill is ₦31,600 before VAT. VAT is 7.5%. What is the total bill, in naira? Give the number without commas."
 type = "short_answer"
 answer = "33970"
+working = """
+1. VAT is a tax added on top of the bill. VAT: 7.5% of ₦31,600 = 7.5/100 × 31,600 = ₦2,370.
+2. Total: 31,600 + 2,370 = ₦33,970.
+
+Answer: 33970
+"""
+working_regular = """
+1. VAT: 7.5% of ₦31,600 = ₦2,370.
+2. Total: 31,600 + 2,370 = ₦33,970.
+
+Answer: 33970
+"""
 difficulty = 0.66
 generated = true
 
@@ -1491,6 +2033,18 @@ difficulty = 0.7
 prompt = "A restaurant bill is ₦13,200 before VAT. VAT is 7.5%. What is the total bill, in naira? Give the number without commas."
 type = "short_answer"
 answer = "14190"
+working = """
+1. VAT is a tax added on top of the bill. VAT: 7.5% of ₦13,200 = 7.5/100 × 13,200 = ₦990.
+2. Total: 13,200 + 990 = ₦14,190.
+
+Answer: 14190
+"""
+working_regular = """
+1. VAT: 7.5% of ₦13,200 = ₦990.
+2. Total: 13,200 + 990 = ₦14,190.
+
+Answer: 14190
+"""
 difficulty = 0.73
 generated = true
 
@@ -1498,6 +2052,19 @@ generated = true
 prompt = "A man earns ₦5,700,000 a year and has tax-free allowances of ₦250,000. Tax is 5% of taxable income. How much tax does he pay, in naira? Give the number without commas."
 type = "short_answer"
 answer = "272500"
+working = """
+1. Allowances are not taxed. Tax is only charged on the rest, the taxable income.
+2. Taxable income = 5,700,000 - 250,000 = ₦5,450,000.
+3. Tax = 5% of ₦5,450,000 = 5/100 × 5,450,000 = ₦272,500.
+
+Answer: 272500
+"""
+working_regular = """
+1. Taxable income = 5,700,000 - 250,000 = ₦5,450,000.
+2. Tax = 5% of ₦5,450,000 = ₦272,500.
+
+Answer: 272500
+"""
 difficulty = 0.8
 generated = true
 
@@ -1505,6 +2072,19 @@ generated = true
 prompt = "A man earns ₦5,700,000 a year and has tax-free allowances of ₦300,000. Tax is 5% of taxable income. How much tax does he pay, in naira? Give the number without commas."
 type = "short_answer"
 answer = "270000"
+working = """
+1. Allowances are not taxed. Tax is only charged on the rest, the taxable income.
+2. Taxable income = 5,700,000 - 300,000 = ₦5,400,000.
+3. Tax = 5% of ₦5,400,000 = 5/100 × 5,400,000 = ₦270,000.
+
+Answer: 270000
+"""
+working_regular = """
+1. Taxable income = 5,700,000 - 300,000 = ₦5,400,000.
+2. Tax = 5% of ₦5,400,000 = ₦270,000.
+
+Answer: 270000
+"""
 difficulty = 0.88
 generated = true
 
@@ -1512,5 +2092,18 @@ generated = true
 prompt = "A man earns ₦4,100,000 a year and has tax-free allowances of ₦450,000. Tax is 5% of taxable income. How much tax does he pay, in naira? Give the number without commas."
 type = "short_answer"
 answer = "182500"
+working = """
+1. Allowances are not taxed. Tax is only charged on the rest, the taxable income.
+2. Taxable income = 4,100,000 - 450,000 = ₦3,650,000.
+3. Tax = 5% of ₦3,650,000 = 5/100 × 3,650,000 = ₦182,500.
+
+Answer: 182500
+"""
+working_regular = """
+1. Taxable income = 4,100,000 - 450,000 = ₦3,650,000.
+2. Tax = 5% of ₦3,650,000 = ₦182,500.
+
+Answer: 182500
+"""
 difficulty = 0.95
 generated = true

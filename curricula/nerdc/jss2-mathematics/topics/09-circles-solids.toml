@@ -269,6 +269,17 @@ generated = true
 prompt = "Find the circumference of a circle of radius 35 cm. Take π = 22/7. Give the number of cm."
 type = "short_answer"
 answer = "220"
+working = """
+1. The circumference is the distance round the circle. Use C = 2πr, where r is the radius.
+2. C = 2 × 22/7 × 35. Divide 35 by 7 first: 35 ÷ 7 = 5. Then 2 × 22 × 5 = 220 cm.
+
+Answer: 220
+"""
+working_regular = """
+1. C = 2πr = 2 × 22/7 × 35 = 220 cm.
+
+Answer: 220
+"""
 difficulty = 0.15
 generated = true
 
@@ -276,6 +287,17 @@ generated = true
 prompt = "Find the circumference of a circle of radius 14 cm. Take π = 22/7. Give the number of cm."
 type = "short_answer"
 answer = "88"
+working = """
+1. The circumference is the distance round the circle. Use C = 2πr, where r is the radius.
+2. C = 2 × 22/7 × 14. Divide 14 by 7 first: 14 ÷ 7 = 2. Then 2 × 22 × 2 = 88 cm.
+
+Answer: 88
+"""
+working_regular = """
+1. C = 2πr = 2 × 22/7 × 14 = 88 cm.
+
+Answer: 88
+"""
 difficulty = 0.22
 generated = true
 
@@ -290,6 +312,17 @@ difficulty = 0.3
 prompt = "Find the area of a circle of radius 21 cm. Take π = 22/7. Give the number of cm², without commas."
 type = "short_answer"
 answer = "1386"
+working = """
+1. The area is the space inside the circle. Use A = πr².
+2. A = 22/7 × 21 × 21. Divide one 21 by 7: 3. Then 22 × 3 × 21 = 1,386 cm².
+
+Answer: 1386
+"""
+working_regular = """
+1. A = πr² = 22/7 × 21 × 21 = 1,386 cm².
+
+Answer: 1386
+"""
 difficulty = 0.3
 generated = true
 
@@ -297,6 +330,17 @@ generated = true
 prompt = "Find the area of a circle of radius 7 cm. Take π = 22/7. Give the number of cm²."
 type = "short_answer"
 answer = "154"
+working = """
+1. The area is the space inside the circle. Use A = πr².
+2. A = 22/7 × 7 × 7. Divide one 7 by 7: 1. Then 22 × 1 × 7 = 154 cm².
+
+Answer: 154
+"""
+working_regular = """
+1. A = πr² = 22/7 × 7 × 7 = 154 cm².
+
+Answer: 154
+"""
 difficulty = 0.37
 generated = true
 
@@ -311,6 +355,18 @@ difficulty = 0.4
 prompt = "Find the area of a circle of diameter 22 m. Take π = 3.14. Give the number of m²."
 type = "short_answer"
 answer = "379.94"
+working = """
+1. The area formula A = πr² needs the radius. The radius is half the diameter: 22 ÷ 2 = 11 m.
+2. A = 3.14 × 11 × 11 = 3.14 × 121 = 379.94 m².
+
+Answer: 379.94
+"""
+working_regular = """
+1. The radius is half the diameter: 11 m.
+2. A = 3.14 × 11² = 379.94 m².
+
+Answer: 379.94
+"""
 difficulty = 0.44
 generated = true
 
@@ -325,6 +381,18 @@ difficulty = 0.5
 prompt = "Find the area of a circle of diameter 16 m. Take π = 3.14. Give the number of m²."
 type = "short_answer"
 answer = "200.96"
+working = """
+1. The area formula A = πr² needs the radius. The radius is half the diameter: 16 ÷ 2 = 8 m.
+2. A = 3.14 × 8 × 8 = 3.14 × 64 = 200.96 m².
+
+Answer: 200.96
+"""
+working_regular = """
+1. The radius is half the diameter: 8 m.
+2. A = 3.14 × 8² = 200.96 m².
+
+Answer: 200.96
+"""
 difficulty = 0.51
 generated = true
 
@@ -332,6 +400,19 @@ generated = true
 prompt = "A wheel has circumference 88 cm. What is its radius, in cm? Take π = 22/7."
 type = "short_answer"
 answer = "14"
+working = """
+1. C = 2πr. To find r, undo the multiplying: divide C by 2π. So r = C ÷ (2π).
+2. 2π = 2 × 22/7 = 44/7. Dividing by 44/7 is the same as multiplying by 7/44: r = 88 × 7/44 = 14 cm.
+3. Check: 2 × 22/7 × 14 = 88. ✓
+
+Answer: 14
+"""
+working_regular = """
+1. C = 2πr, so r = C ÷ (2π).
+2. r = 88 ÷ (2 × 22/7) = 88 × 7/44 = 14 cm.
+
+Answer: 14
+"""
 difficulty = 0.59
 generated = true
 
@@ -339,6 +420,19 @@ generated = true
 prompt = "A wheel has circumference 396 cm. What is its radius, in cm? Take π = 22/7."
 type = "short_answer"
 answer = "63"
+working = """
+1. C = 2πr. To find r, undo the multiplying: divide C by 2π. So r = C ÷ (2π).
+2. 2π = 2 × 22/7 = 44/7. Dividing by 44/7 is the same as multiplying by 7/44: r = 396 × 7/44 = 63 cm.
+3. Check: 2 × 22/7 × 63 = 396. ✓
+
+Answer: 63
+"""
+working_regular = """
+1. C = 2πr, so r = C ÷ (2π).
+2. r = 396 ÷ (2 × 22/7) = 396 × 7/44 = 63 cm.
+
+Answer: 63
+"""
 difficulty = 0.66
 generated = true
 
@@ -353,6 +447,19 @@ difficulty = 0.7
 prompt = "A semicircle has radius 7 cm. What is its perimeter (curved edge plus diameter), in cm? Take π = 22/7."
 type = "short_answer"
 answer = "36"
+working = """
+1. A semicircle is half a circle. Its edge has two parts: the curved part and the straight diameter.
+2. Curved edge = half of 2πr = 22/7 × 7 = 22 cm.
+3. The diameter is 2 × 7 = 14 cm. Add it: 22 + 14 = 36 cm.
+
+Answer: 36
+"""
+working_regular = """
+1. Curved edge = half of 2πr = 22/7 × 7 = 22 cm.
+2. Add the diameter, 14 cm: 36 cm.
+
+Answer: 36
+"""
 difficulty = 0.73
 generated = true
 
@@ -360,6 +467,19 @@ generated = true
 prompt = "A semicircle has radius 14 cm. What is its perimeter (curved edge plus diameter), in cm? Take π = 22/7."
 type = "short_answer"
 answer = "72"
+working = """
+1. A semicircle is half a circle. Its edge has two parts: the curved part and the straight diameter.
+2. Curved edge = half of 2πr = 22/7 × 14 = 44 cm.
+3. The diameter is 2 × 14 = 28 cm. Add it: 44 + 28 = 72 cm.
+
+Answer: 72
+"""
+working_regular = """
+1. Curved edge = half of 2πr = 22/7 × 14 = 44 cm.
+2. Add the diameter, 28 cm: 72 cm.
+
+Answer: 72
+"""
 difficulty = 0.8
 generated = true
 
@@ -367,6 +487,18 @@ generated = true
 prompt = "A bicycle wheel of radius 21 cm turns 70 times. How far does the bicycle move, in metres? Take π = 22/7."
 type = "short_answer"
 answer = "92.4"
+working = """
+1. In one turn the wheel rolls its own circumference along the ground. One turn = 2 × 22/7 × 21 = 132 cm.
+2. 70 turns = 70 × 132 = 9,240 cm. Divide by 100 to change cm to m: 92.4 m.
+
+Answer: 92.4
+"""
+working_regular = """
+1. One turn = circumference = 2 × 22/7 × 21 = 132 cm.
+2. 70 turns = 9,240 cm = 92.4 m.
+
+Answer: 92.4
+"""
 difficulty = 0.88
 generated = true
 
@@ -374,6 +506,18 @@ generated = true
 prompt = "A bicycle wheel of radius 21 cm turns 21 times. How far does the bicycle move, in metres? Take π = 22/7."
 type = "short_answer"
 answer = "27.72"
+working = """
+1. In one turn the wheel rolls its own circumference along the ground. One turn = 2 × 22/7 × 21 = 132 cm.
+2. 21 turns = 21 × 132 = 2,772 cm. Divide by 100 to change cm to m: 27.72 m.
+
+Answer: 27.72
+"""
+working_regular = """
+1. One turn = circumference = 2 × 22/7 × 21 = 132 cm.
+2. 21 turns = 2,772 cm = 27.72 m.
+
+Answer: 27.72
+"""
 difficulty = 0.95
 generated = true
 
@@ -657,6 +801,17 @@ generated = true
 prompt = "Find the volume of a cylinder with radius 21 cm and height 11 cm. Take π = 22/7. Give the number of cm³, without commas."
 type = "short_answer"
 answer = "15246"
+working = """
+1. Volume of a cylinder = area of the circle at the bottom × height: V = πr²h.
+2. Area of the bottom: 22/7 × 21 × 21 = 1,386 cm². Times the height: 1,386 × 11 = 15,246 cm³.
+
+Answer: 15246
+"""
+working_regular = """
+1. V = πr²h = 22/7 × 21² × 11 = 15,246 cm³.
+
+Answer: 15246
+"""
 difficulty = 0.15
 generated = true
 
@@ -664,6 +819,17 @@ generated = true
 prompt = "Find the volume of a cylinder with radius 14 cm and height 3 cm. Take π = 22/7. Give the number of cm³, without commas."
 type = "short_answer"
 answer = "1848"
+working = """
+1. Volume of a cylinder = area of the circle at the bottom × height: V = πr²h.
+2. Area of the bottom: 22/7 × 14 × 14 = 616 cm². Times the height: 616 × 3 = 1,848 cm³.
+
+Answer: 1848
+"""
+working_regular = """
+1. V = πr²h = 22/7 × 14² × 3 = 1,848 cm³.
+
+Answer: 1848
+"""
 difficulty = 0.22
 generated = true
 
@@ -678,6 +844,17 @@ difficulty = 0.3
 prompt = "Find the volume of a cylinder with radius 7 cm and height 18 cm. Take π = 22/7. Give the number of cm³, without commas."
 type = "short_answer"
 answer = "2772"
+working = """
+1. Volume of a cylinder = area of the circle at the bottom × height: V = πr²h.
+2. Area of the bottom: 22/7 × 7 × 7 = 154 cm². Times the height: 154 × 18 = 2,772 cm³.
+
+Answer: 2772
+"""
+working_regular = """
+1. V = πr²h = 22/7 × 7² × 18 = 2,772 cm³.
+
+Answer: 2772
+"""
 difficulty = 0.3
 generated = true
 
@@ -685,6 +862,17 @@ generated = true
 prompt = "Find the curved surface area of a cylinder with radius 7 cm and height 17 cm. Take π = 22/7. Give the number of cm²."
 type = "short_answer"
 answer = "748"
+working = """
+1. The curved side unrolls into a rectangle. Its length is the circumference 2πr and its width is the height h. So the curved area = 2πrh.
+2. Circumference: 2 × 22/7 × 7 = 44 cm. Times the height: 44 × 17 = 748 cm².
+
+Answer: 748
+"""
+working_regular = """
+1. Curved area = 2πrh = 2 × 22/7 × 7 × 17 = 748 cm².
+
+Answer: 748
+"""
 difficulty = 0.37
 generated = true
 
@@ -692,6 +880,17 @@ generated = true
 prompt = "Find the curved surface area of a cylinder with radius 7 cm and height 9 cm. Take π = 22/7. Give the number of cm²."
 type = "short_answer"
 answer = "396"
+working = """
+1. The curved side unrolls into a rectangle. Its length is the circumference 2πr and its width is the height h. So the curved area = 2πrh.
+2. Circumference: 2 × 22/7 × 7 = 44 cm. Times the height: 44 × 9 = 396 cm².
+
+Answer: 396
+"""
+working_regular = """
+1. Curved area = 2πrh = 2 × 22/7 × 7 × 9 = 396 cm².
+
+Answer: 396
+"""
 difficulty = 0.44
 generated = true
 
@@ -706,6 +905,21 @@ difficulty = 0.5
 prompt = "Find the total surface area of a closed cylinder with radius 21 cm and height 6 cm. Take π = 22/7. Give the number of cm², without commas."
 type = "short_answer"
 answer = "3564"
+working = """
+1. A closed cylinder has three parts to cover: the curved side and two circle ends.
+2. Curved surface: 2πrh = 2 × 22/7 × 21 × 6 = 792 cm².
+3. One end: πr² = 22/7 × 21 × 21 = 1,386 cm². Two ends: 2,772 cm².
+4. Total = 792 + 2,772 = 3,564 cm².
+
+Answer: 3564
+"""
+working_regular = """
+1. Curved surface: 2πrh = 792 cm².
+2. Two circular ends: 2πr² = 2,772 cm².
+3. Total = 3,564 cm².
+
+Answer: 3564
+"""
 difficulty = 0.51
 generated = true
 
@@ -713,6 +927,21 @@ generated = true
 prompt = "Find the total surface area of a closed cylinder with radius 14 cm and height 15 cm. Take π = 22/7. Give the number of cm², without commas."
 type = "short_answer"
 answer = "2552"
+working = """
+1. A closed cylinder has three parts to cover: the curved side and two circle ends.
+2. Curved surface: 2πrh = 2 × 22/7 × 14 × 15 = 1,320 cm².
+3. One end: πr² = 22/7 × 14 × 14 = 616 cm². Two ends: 1,232 cm².
+4. Total = 1,320 + 1,232 = 2,552 cm².
+
+Answer: 2552
+"""
+working_regular = """
+1. Curved surface: 2πrh = 1,320 cm².
+2. Two circular ends: 2πr² = 1,232 cm².
+3. Total = 2,552 cm².
+
+Answer: 2552
+"""
 difficulty = 0.59
 generated = true
 
@@ -727,6 +956,20 @@ difficulty = 0.6
 prompt = "A cylinder has volume 5,544 cm³ and radius 14 cm. What is its height, in cm? Take π = 22/7."
 type = "short_answer"
 answer = "9"
+working = """
+1. Volume = base area × height. So height = volume ÷ base area.
+2. Base area = πr² = 22/7 × 14² = 616 cm².
+3. Height = volume ÷ base area = 5,544 ÷ 616 = 9 cm.
+4. Check: 616 × 9 = 5,544. ✓
+
+Answer: 9
+"""
+working_regular = """
+1. Base area = πr² = 22/7 × 14² = 616 cm².
+2. Height = volume ÷ base area = 5,544 ÷ 616 = 9 cm.
+
+Answer: 9
+"""
 difficulty = 0.66
 generated = true
 
@@ -741,6 +984,20 @@ difficulty = 0.7
 prompt = "A cylinder has volume 9,702 cm³ and radius 21 cm. What is its height, in cm? Take π = 22/7."
 type = "short_answer"
 answer = "7"
+working = """
+1. Volume = base area × height. So height = volume ÷ base area.
+2. Base area = πr² = 22/7 × 21² = 1,386 cm².
+3. Height = volume ÷ base area = 9,702 ÷ 1,386 = 7 cm.
+4. Check: 1,386 × 7 = 9,702. ✓
+
+Answer: 7
+"""
+working_regular = """
+1. Base area = πr² = 22/7 × 21² = 1,386 cm².
+2. Height = volume ÷ base area = 9,702 ÷ 1,386 = 7 cm.
+
+Answer: 7
+"""
 difficulty = 0.73
 generated = true
 
@@ -748,6 +1005,18 @@ generated = true
 prompt = "A cylindrical water tank has radius 140 cm and height 130 cm. How many litres does it hold when full? Take π = 22/7. Give the number without commas."
 type = "short_answer"
 answer = "8008"
+working = """
+1. Volume V = πr²h = 22/7 × 140 × 140 × 130 = 8,008,000 cm³.
+2. 1 litre = 1,000 cm³, so divide by 1,000: 8,008,000 ÷ 1,000 = 8,008 litres.
+
+Answer: 8008
+"""
+working_regular = """
+1. V = 22/7 × 140² × 130 = 8,008,000 cm³.
+2. 1 litre = 1,000 cm³, so it holds 8,008 litres.
+
+Answer: 8008
+"""
 difficulty = 0.8
 generated = true
 
@@ -755,6 +1024,18 @@ generated = true
 prompt = "A cylindrical water tank has radius 280 cm and height 120 cm. How many litres does it hold when full? Take π = 22/7. Give the number without commas."
 type = "short_answer"
 answer = "29568"
+working = """
+1. Volume V = πr²h = 22/7 × 280 × 280 × 120 = 29,568,000 cm³.
+2. 1 litre = 1,000 cm³, so divide by 1,000: 29,568,000 ÷ 1,000 = 29,568 litres.
+
+Answer: 29568
+"""
+working_regular = """
+1. V = 22/7 × 280² × 120 = 29,568,000 cm³.
+2. 1 litre = 1,000 cm³, so it holds 29,568 litres.
+
+Answer: 29568
+"""
 difficulty = 0.88
 generated = true
 
@@ -762,6 +1043,18 @@ generated = true
 prompt = "A cylindrical water tank has radius 210 cm and height 70 cm. How many litres does it hold when full? Take π = 22/7. Give the number without commas."
 type = "short_answer"
 answer = "9702"
+working = """
+1. Volume V = πr²h = 22/7 × 210 × 210 × 70 = 9,702,000 cm³.
+2. 1 litre = 1,000 cm³, so divide by 1,000: 9,702,000 ÷ 1,000 = 9,702 litres.
+
+Answer: 9702
+"""
+working_regular = """
+1. V = 22/7 × 210² × 70 = 9,702,000 cm³.
+2. 1 litre = 1,000 cm³, so it holds 9,702 litres.
+
+Answer: 9702
+"""
 difficulty = 0.95
 generated = true
 
@@ -1022,6 +1315,18 @@ generated = true
 prompt = "A cylinder holds 7,500 cm³. A cone with the same radius and height holds how many cm³? Give the number without commas."
 type = "short_answer"
 answer = "2500"
+working = """
+1. A cone holds one third of a cylinder with the same base and height.
+2. One third means divide by 3: 7,500 ÷ 3 = 2,500 cm³.
+
+Answer: 2500
+"""
+working_regular = """
+1. A cone holds one third of a cylinder with the same base and height.
+2. 7,500 ÷ 3 = 2,500 cm³.
+
+Answer: 2500
+"""
 difficulty = 0.15
 generated = true
 
@@ -1029,6 +1334,18 @@ generated = true
 prompt = "A cylinder holds 6,600 cm³. A cone with the same radius and height holds how many cm³? Give the number without commas."
 type = "short_answer"
 answer = "2200"
+working = """
+1. A cone holds one third of a cylinder with the same base and height.
+2. One third means divide by 3: 6,600 ÷ 3 = 2,200 cm³.
+
+Answer: 2200
+"""
+working_regular = """
+1. A cone holds one third of a cylinder with the same base and height.
+2. 6,600 ÷ 3 = 2,200 cm³.
+
+Answer: 2200
+"""
 difficulty = 0.22
 generated = true
 
@@ -1043,6 +1360,18 @@ difficulty = 0.3
 prompt = "A cylinder holds 900 cm³. A cone with the same radius and height holds how many cm³?"
 type = "short_answer"
 answer = "300"
+working = """
+1. A cone holds one third of a cylinder with the same base and height.
+2. One third means divide by 3: 900 ÷ 3 = 300 cm³.
+
+Answer: 300
+"""
+working_regular = """
+1. A cone holds one third of a cylinder with the same base and height.
+2. 900 ÷ 3 = 300 cm³.
+
+Answer: 300
+"""
 difficulty = 0.3
 generated = true
 
@@ -1050,6 +1379,17 @@ generated = true
 prompt = "Find the volume of a cone with radius 14 cm and height 6 cm. Take π = 22/7. Give the number of cm³, without commas."
 type = "short_answer"
 answer = "1232"
+working = """
+1. A cone holds one third of the cylinder with the same base and height: V = 1/3 × πr²h.
+2. Base area: 22/7 × 14 × 14 = 616. Times the height: 616 × 6 = 3,696. One third: 3,696 ÷ 3 = 1,232 cm³.
+
+Answer: 1232
+"""
+working_regular = """
+1. V = 1/3 πr²h = 1/3 × 22/7 × 14² × 6 = 1,232 cm³.
+
+Answer: 1232
+"""
 difficulty = 0.37
 generated = true
 
@@ -1063,6 +1403,17 @@ difficulty = 0.4
 prompt = "Find the volume of a cone with radius 21 cm and height 21 cm. Take π = 22/7. Give the number of cm³, without commas."
 type = "short_answer"
 answer = "9702"
+working = """
+1. A cone holds one third of the cylinder with the same base and height: V = 1/3 × πr²h.
+2. Base area: 22/7 × 21 × 21 = 1,386. Times the height: 1,386 × 21 = 29,106. One third: 29,106 ÷ 3 = 9,702 cm³.
+
+Answer: 9702
+"""
+working_regular = """
+1. V = 1/3 πr²h = 1/3 × 22/7 × 21² × 21 = 9,702 cm³.
+
+Answer: 9702
+"""
 difficulty = 0.44
 generated = true
 
@@ -1077,6 +1428,17 @@ difficulty = 0.5
 prompt = "Find the volume of a cone with radius 14 cm and height 24 cm. Take π = 22/7. Give the number of cm³, without commas."
 type = "short_answer"
 answer = "4928"
+working = """
+1. A cone holds one third of the cylinder with the same base and height: V = 1/3 × πr²h.
+2. Base area: 22/7 × 14 × 14 = 616. Times the height: 616 × 24 = 14,784. One third: 14,784 ÷ 3 = 4,928 cm³.
+
+Answer: 4928
+"""
+working_regular = """
+1. V = 1/3 πr²h = 1/3 × 22/7 × 14² × 24 = 4,928 cm³.
+
+Answer: 4928
+"""
 difficulty = 0.51
 generated = true
 
@@ -1084,6 +1446,17 @@ generated = true
 prompt = "Find the volume of a cone with radius 21 cm and height 12 cm. Take π = 22/7. Give the number of cm³, without commas."
 type = "short_answer"
 answer = "5544"
+working = """
+1. A cone holds one third of the cylinder with the same base and height: V = 1/3 × πr²h.
+2. Base area: 22/7 × 21 × 21 = 1,386. Times the height: 1,386 × 12 = 16,632. One third: 16,632 ÷ 3 = 5,544 cm³.
+
+Answer: 5544
+"""
+working_regular = """
+1. V = 1/3 πr²h = 1/3 × 22/7 × 21² × 12 = 5,544 cm³.
+
+Answer: 5544
+"""
 difficulty = 0.59
 generated = true
 
@@ -1098,6 +1471,17 @@ difficulty = 0.6
 prompt = "Find the volume of a cone with radius 10 cm and height 12 cm. Take π = 3.14. Give the number of cm³, without commas."
 type = "short_answer"
 answer = "1256"
+working = """
+1. Volume of a cone: V = 1/3 × πr²h. Here π = 3.14.
+2. h = 12, so 1/3 × 12 = 4. Now V = 3.14 × 10 × 10 × 4 = 3.14 × 400 = 1256 cm³.
+
+Answer: 1256
+"""
+working_regular = """
+1. V = 1/3 × 3.14 × 10² × 12 = 1256 cm³.
+
+Answer: 1256
+"""
 difficulty = 0.66
 generated = true
 
@@ -1105,6 +1489,17 @@ generated = true
 prompt = "Find the volume of a cone with radius 4 cm and height 18 cm. Take π = 3.14. Give the number of cm³."
 type = "short_answer"
 answer = "301.44"
+working = """
+1. Volume of a cone: V = 1/3 × πr²h. Here π = 3.14.
+2. h = 18, so 1/3 × 18 = 6. Now V = 3.14 × 4 × 4 × 6 = 3.14 × 96 = 301.44 cm³.
+
+Answer: 301.44
+"""
+working_regular = """
+1. V = 1/3 × 3.14 × 4² × 18 = 301.44 cm³.
+
+Answer: 301.44
+"""
 difficulty = 0.73
 generated = true
 
@@ -1112,6 +1507,21 @@ generated = true
 prompt = "A cone has volume 770 cm³ and radius 7 cm. What is its height, in cm? Take π = 22/7."
 type = "short_answer"
 answer = "15"
+working = """
+1. V = 1/3 πr²h. Multiply both sides by 3 and divide by πr²: h = 3V ÷ (πr²).
+2. 3V = 2,310; πr² = 22/7 × 7² = 154.
+3. h = 2,310 ÷ 154 = 15 cm.
+4. Check: 1/3 × 154 × 15 = 770. ✓
+
+Answer: 15
+"""
+working_regular = """
+1. V = 1/3 πr²h, so h = 3V ÷ (πr²).
+2. 3V = 2,310; πr² = 22/7 × 7² = 154.
+3. h = 2,310 ÷ 154 = 15 cm.
+
+Answer: 15
+"""
 difficulty = 0.8
 generated = true
 
@@ -1119,6 +1529,21 @@ generated = true
 prompt = "A cone has volume 3,696 cm³ and radius 14 cm. What is its height, in cm? Take π = 22/7."
 type = "short_answer"
 answer = "18"
+working = """
+1. V = 1/3 πr²h. Multiply both sides by 3 and divide by πr²: h = 3V ÷ (πr²).
+2. 3V = 11,088; πr² = 22/7 × 14² = 616.
+3. h = 11,088 ÷ 616 = 18 cm.
+4. Check: 1/3 × 616 × 18 = 3,696. ✓
+
+Answer: 18
+"""
+working_regular = """
+1. V = 1/3 πr²h, so h = 3V ÷ (πr²).
+2. 3V = 11,088; πr² = 22/7 × 14² = 616.
+3. h = 11,088 ÷ 616 = 18 cm.
+
+Answer: 18
+"""
 difficulty = 0.88
 generated = true
 
@@ -1126,5 +1551,20 @@ generated = true
 prompt = "A cone has volume 3,080 cm³ and radius 14 cm. What is its height, in cm? Take π = 22/7."
 type = "short_answer"
 answer = "15"
+working = """
+1. V = 1/3 πr²h. Multiply both sides by 3 and divide by πr²: h = 3V ÷ (πr²).
+2. 3V = 9,240; πr² = 22/7 × 14² = 616.
+3. h = 9,240 ÷ 616 = 15 cm.
+4. Check: 1/3 × 616 × 15 = 3,080. ✓
+
+Answer: 15
+"""
+working_regular = """
+1. V = 1/3 πr²h, so h = 3V ÷ (πr²).
+2. 3V = 9,240; πr² = 22/7 × 14² = 616.
+3. h = 9,240 ÷ 616 = 15 cm.
+
+Answer: 15
+"""
 difficulty = 0.95
 generated = true

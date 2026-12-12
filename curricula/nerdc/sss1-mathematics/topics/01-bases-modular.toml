@@ -318,6 +318,21 @@ generated = true
 prompt = "Change 0.111 (base 2) to base ten."
 type = "short_answer"
 answer = "0.875"
+working = """
+1. In base 2, the places after the point are worth 1/2, 1/4, and so on. Multiply each digit by its place value, then add.
+2. The whole part 0 (base 2) = 0.
+3. The fraction part = 1 × 2⁻¹ + 1 × 2⁻² + 1 × 2⁻³ = 0.875.
+4. Total = 0.875.
+
+Answer: 0.875
+"""
+working_regular = """
+1. The whole part 0 (base 2) = 0.
+2. The fraction part = 1 × 2⁻¹ + 1 × 2⁻² + 1 × 2⁻³ = 0.875.
+3. Total = 0.875.
+
+Answer: 0.875
+"""
 difficulty = 0.15
 generated = true
 
@@ -325,6 +340,21 @@ generated = true
 prompt = "Change 11.1 (base 2) to base ten."
 type = "short_answer"
 answer = "3.5"
+working = """
+1. In base 2, the places after the point are worth 1/2, 1/4, and so on. Multiply each digit by its place value, then add.
+2. The whole part 11 (base 2) = 3.
+3. The fraction part = 1 × 2⁻¹ = 0.5.
+4. Total = 3.5.
+
+Answer: 3.5
+"""
+working_regular = """
+1. The whole part 11 (base 2) = 3.
+2. The fraction part = 1 × 2⁻¹ = 0.5.
+3. Total = 3.5.
+
+Answer: 3.5
+"""
 difficulty = 0.22
 generated = true
 
@@ -339,6 +369,21 @@ difficulty = 0.3
 prompt = "Change 10.001 (base 2) to base ten."
 type = "short_answer"
 answer = "2.125"
+working = """
+1. In base 2, the places after the point are worth 1/2, 1/4, and so on. Multiply each digit by its place value, then add.
+2. The whole part 10 (base 2) = 2.
+3. The fraction part = 0 × 2⁻¹ + 0 × 2⁻² + 1 × 2⁻³ = 0.125.
+4. Total = 2.125.
+
+Answer: 2.125
+"""
+working_regular = """
+1. The whole part 10 (base 2) = 2.
+2. The fraction part = 0 × 2⁻¹ + 0 × 2⁻² + 1 × 2⁻³ = 0.125.
+3. Total = 2.125.
+
+Answer: 2.125
+"""
 difficulty = 0.3
 generated = true
 
@@ -346,6 +391,21 @@ generated = true
 prompt = "Change 12.32 (base 5) to base ten."
 type = "short_answer"
 answer = "7.68"
+working = """
+1. In base 5, the places after the point are worth 1/5, 1/25, and so on. Multiply each digit by its place value, then add.
+2. The whole part 12 (base 5) = 7.
+3. The fraction part = 3 × 5⁻¹ + 2 × 5⁻² = 0.68.
+4. Total = 7.68.
+
+Answer: 7.68
+"""
+working_regular = """
+1. The whole part 12 (base 5) = 7.
+2. The fraction part = 3 × 5⁻¹ + 2 × 5⁻² = 0.68.
+3. Total = 7.68.
+
+Answer: 7.68
+"""
 difficulty = 0.37
 generated = true
 
@@ -353,6 +413,21 @@ generated = true
 prompt = "Change 23.01 (base 4) to base ten."
 type = "short_answer"
 answer = "11.0625"
+working = """
+1. In base 4, the places after the point are worth 1/4, 1/16, and so on. Multiply each digit by its place value, then add.
+2. The whole part 23 (base 4) = 11.
+3. The fraction part = 0 × 4⁻¹ + 1 × 4⁻² = 0.0625.
+4. Total = 11.0625.
+
+Answer: 11.0625
+"""
+working_regular = """
+1. The whole part 23 (base 4) = 11.
+2. The fraction part = 0 × 4⁻¹ + 1 × 4⁻² = 0.0625.
+3. Total = 11.0625.
+
+Answer: 11.0625
+"""
 difficulty = 0.44
 generated = true
 
@@ -373,6 +448,21 @@ difficulty = 0.5
 prompt = "Change 11.011 (base 2) to base ten."
 type = "short_answer"
 answer = "3.375"
+working = """
+1. In base 2, the places after the point are worth 1/2, 1/4, and so on. Multiply each digit by its place value, then add.
+2. The whole part 11 (base 2) = 3.
+3. The fraction part = 0 × 2⁻¹ + 1 × 2⁻² + 1 × 2⁻³ = 0.375.
+4. Total = 3.375.
+
+Answer: 3.375
+"""
+working_regular = """
+1. The whole part 11 (base 2) = 3.
+2. The fraction part = 0 × 2⁻¹ + 1 × 2⁻² + 1 × 2⁻³ = 0.375.
+3. Total = 3.375.
+
+Answer: 3.375
+"""
 difficulty = 0.51
 generated = true
 
@@ -380,6 +470,21 @@ generated = true
 prompt = "Change 9.75 (base ten) to base two. Type the digits with the point, for example 101.01."
 type = "short_answer"
 answer = "1001.11"
+working = """
+1. Do the whole part and the fraction part separately. For the fraction part, multiply by 2 again and again: the whole number in front of the point is the next digit, and you carry on with what is after the point.
+2. Whole part: 9 = 1001 (base two).
+3. Fraction part: multiply by 2 again and again, × 2 → 1.5 (digit 1); × 2 → 1 (digit 1).
+4. So 9.75 = 1001.11 (base two).
+
+Answer: 1001.11
+"""
+working_regular = """
+1. Whole part: 9 = 1001 (base two).
+2. Fraction part: multiply by 2 again and again, × 2 → 1.5 (digit 1); × 2 → 1 (digit 1).
+3. So 9.75 = 1001.11 (base two).
+
+Answer: 1001.11
+"""
 difficulty = 0.59
 generated = true
 
@@ -393,6 +498,21 @@ difficulty = 0.6
 prompt = "Change 0.5 (base ten) to base two. Type the digits with the point, for example 101.01."
 type = "short_answer"
 answer = "0.1"
+working = """
+1. Do the whole part and the fraction part separately. For the fraction part, multiply by 2 again and again: the whole number in front of the point is the next digit, and you carry on with what is after the point.
+2. Whole part: 0 = 0 (base two).
+3. Fraction part: multiply by 2 again and again, × 2 → 1 (digit 1).
+4. So 0.5 = 0.1 (base two).
+
+Answer: 0.1
+"""
+working_regular = """
+1. Whole part: 0 = 0 (base two).
+2. Fraction part: multiply by 2 again and again, × 2 → 1 (digit 1).
+3. So 0.5 = 0.1 (base two).
+
+Answer: 0.1
+"""
 difficulty = 0.66
 generated = true
 
@@ -400,6 +520,21 @@ generated = true
 prompt = "Change 12.75 (base ten) to base two. Type the digits with the point, for example 101.01."
 type = "short_answer"
 answer = "1100.11"
+working = """
+1. Do the whole part and the fraction part separately. For the fraction part, multiply by 2 again and again: the whole number in front of the point is the next digit, and you carry on with what is after the point.
+2. Whole part: 12 = 1100 (base two).
+3. Fraction part: multiply by 2 again and again, × 2 → 1.5 (digit 1); × 2 → 1 (digit 1).
+4. So 12.75 = 1100.11 (base two).
+
+Answer: 1100.11
+"""
+working_regular = """
+1. Whole part: 12 = 1100 (base two).
+2. Fraction part: multiply by 2 again and again, × 2 → 1.5 (digit 1); × 2 → 1 (digit 1).
+3. So 12.75 = 1100.11 (base two).
+
+Answer: 1100.11
+"""
 difficulty = 0.73
 generated = true
 
@@ -407,6 +542,21 @@ generated = true
 prompt = "Change 8.3125 (base ten) to base two. Type the digits with the point, for example 101.01."
 type = "short_answer"
 answer = "1000.0101"
+working = """
+1. Do the whole part and the fraction part separately. For the fraction part, multiply by 2 again and again: the whole number in front of the point is the next digit, and you carry on with what is after the point.
+2. Whole part: 8 = 1000 (base two).
+3. Fraction part: multiply by 2 again and again, × 2 → 0.625 (digit 0); × 2 → 1.25 (digit 1); × 2 → 0.5 (digit 0); × 2 → 1 (digit 1).
+4. So 8.3125 = 1000.0101 (base two).
+
+Answer: 1000.0101
+"""
+working_regular = """
+1. Whole part: 8 = 1000 (base two).
+2. Fraction part: multiply by 2 again and again, × 2 → 0.625 (digit 0); × 2 → 1.25 (digit 1); × 2 → 0.5 (digit 0); × 2 → 1 (digit 1).
+3. So 8.3125 = 1000.0101 (base two).
+
+Answer: 1000.0101
+"""
 difficulty = 0.8
 generated = true
 
@@ -414,6 +564,21 @@ generated = true
 prompt = "Change 0.75 (base ten) to base two. Type the digits with the point, for example 101.01."
 type = "short_answer"
 answer = "0.11"
+working = """
+1. Do the whole part and the fraction part separately. For the fraction part, multiply by 2 again and again: the whole number in front of the point is the next digit, and you carry on with what is after the point.
+2. Whole part: 0 = 0 (base two).
+3. Fraction part: multiply by 2 again and again, × 2 → 1.5 (digit 1); × 2 → 1 (digit 1).
+4. So 0.75 = 0.11 (base two).
+
+Answer: 0.11
+"""
+working_regular = """
+1. Whole part: 0 = 0 (base two).
+2. Fraction part: multiply by 2 again and again, × 2 → 1.5 (digit 1); × 2 → 1 (digit 1).
+3. So 0.75 = 0.11 (base two).
+
+Answer: 0.11
+"""
 difficulty = 0.88
 generated = true
 
@@ -421,6 +586,21 @@ generated = true
 prompt = "Change 6.6875 (base ten) to base two. Type the digits with the point, for example 101.01."
 type = "short_answer"
 answer = "110.1011"
+working = """
+1. Do the whole part and the fraction part separately. For the fraction part, multiply by 2 again and again: the whole number in front of the point is the next digit, and you carry on with what is after the point.
+2. Whole part: 6 = 110 (base two).
+3. Fraction part: multiply by 2 again and again, × 2 → 1.375 (digit 1); × 2 → 0.75 (digit 0); × 2 → 1.5 (digit 1); × 2 → 1 (digit 1).
+4. So 6.6875 = 110.1011 (base two).
+
+Answer: 110.1011
+"""
+working_regular = """
+1. Whole part: 6 = 110 (base two).
+2. Fraction part: multiply by 2 again and again, × 2 → 1.375 (digit 1); × 2 → 0.75 (digit 0); × 2 → 1.5 (digit 1); × 2 → 1 (digit 1).
+3. So 6.6875 = 110.1011 (base two).
+
+Answer: 110.1011
+"""
 difficulty = 0.95
 generated = true
 
@@ -720,6 +900,21 @@ generated = true
 prompt = "Find the base b if 13 (base b) = 12 (base ten)."
 type = "short_answer"
 answer = "9"
+working = """
+1. We do not know the base, so call it b. In base b the places are worth b², b and 1. Write the number using these, then solve. A base must be a whole number bigger than every digit.
+2. 13 (base b) = 1b + 3.
+3. Set it equal to 12 and solve for a whole number b bigger than every digit: b = 9.
+4. Check: 13 (base 9) = 12. ✓
+
+Answer: 9
+"""
+working_regular = """
+1. 13 (base b) = 1b + 3.
+2. Set it equal to 12 and solve for a whole number b bigger than every digit: b = 9.
+3. Check: 13 (base 9) = 12. ✓
+
+Answer: 9
+"""
 difficulty = 0.15
 generated = true
 
@@ -727,6 +922,21 @@ generated = true
 prompt = "Find the base b if 30 (base b) = 21 (base ten)."
 type = "short_answer"
 answer = "7"
+working = """
+1. We do not know the base, so call it b. In base b the places are worth b², b and 1. Write the number using these, then solve. A base must be a whole number bigger than every digit.
+2. 30 (base b) = 3b + 0.
+3. Set it equal to 21 and solve for a whole number b bigger than every digit: b = 7.
+4. Check: 30 (base 7) = 21. ✓
+
+Answer: 7
+"""
+working_regular = """
+1. 30 (base b) = 3b + 0.
+2. Set it equal to 21 and solve for a whole number b bigger than every digit: b = 7.
+3. Check: 30 (base 7) = 21. ✓
+
+Answer: 7
+"""
 difficulty = 0.22
 generated = true
 
@@ -734,6 +944,21 @@ generated = true
 prompt = "Find the base b if 15 (base b) = 12 (base ten)."
 type = "short_answer"
 answer = "7"
+working = """
+1. We do not know the base, so call it b. In base b the places are worth b², b and 1. Write the number using these, then solve. A base must be a whole number bigger than every digit.
+2. 15 (base b) = 1b + 5.
+3. Set it equal to 12 and solve for a whole number b bigger than every digit: b = 7.
+4. Check: 15 (base 7) = 12. ✓
+
+Answer: 7
+"""
+working_regular = """
+1. 15 (base b) = 1b + 5.
+2. Set it equal to 12 and solve for a whole number b bigger than every digit: b = 7.
+3. Check: 15 (base 7) = 12. ✓
+
+Answer: 7
+"""
 difficulty = 0.3
 generated = true
 
@@ -741,6 +966,21 @@ generated = true
 prompt = "Find the base b if 130 (base b) = 28 (base ten)."
 type = "short_answer"
 answer = "4"
+working = """
+1. We do not know the base, so call it b. In base b the places are worth b², b and 1. Write the number using these, then solve. A base must be a whole number bigger than every digit.
+2. 130 (base b) = 1b² + 3b + 0.
+3. Set it equal to 28 and solve for a whole number b bigger than every digit: b = 4.
+4. Check: 130 (base 4) = 28. ✓
+
+Answer: 4
+"""
+working_regular = """
+1. 130 (base b) = 1b² + 3b + 0.
+2. Set it equal to 28 and solve for a whole number b bigger than every digit: b = 4.
+3. Check: 130 (base 4) = 28. ✓
+
+Answer: 4
+"""
 difficulty = 0.37
 generated = true
 
@@ -762,6 +1002,21 @@ difficulty = 0.4
 prompt = "Find the base b if 220 (base b) = 84 (base ten)."
 type = "short_answer"
 answer = "6"
+working = """
+1. We do not know the base, so call it b. In base b the places are worth b², b and 1. Write the number using these, then solve. A base must be a whole number bigger than every digit.
+2. 220 (base b) = 2b² + 2b + 0.
+3. Set it equal to 84 and solve for a whole number b bigger than every digit: b = 6.
+4. Check: 220 (base 6) = 84. ✓
+
+Answer: 6
+"""
+working_regular = """
+1. 220 (base b) = 2b² + 2b + 0.
+2. Set it equal to 84 and solve for a whole number b bigger than every digit: b = 6.
+3. Check: 220 (base 6) = 84. ✓
+
+Answer: 6
+"""
 difficulty = 0.44
 generated = true
 
@@ -769,6 +1024,21 @@ generated = true
 prompt = "Find the base b if 127 (base b) = 87 (base ten)."
 type = "short_answer"
 answer = "8"
+working = """
+1. We do not know the base, so call it b. In base b the places are worth b², b and 1. Write the number using these, then solve. A base must be a whole number bigger than every digit.
+2. 127 (base b) = 1b² + 2b + 7.
+3. Set it equal to 87 and solve for a whole number b bigger than every digit: b = 8.
+4. Check: 127 (base 8) = 87. ✓
+
+Answer: 8
+"""
+working_regular = """
+1. 127 (base b) = 1b² + 2b + 7.
+2. Set it equal to 87 and solve for a whole number b bigger than every digit: b = 8.
+3. Check: 127 (base 8) = 87. ✓
+
+Answer: 8
+"""
 difficulty = 0.51
 generated = true
 
@@ -776,6 +1046,21 @@ generated = true
 prompt = "Find the base b if 43 (base b) + 17 (base b) = 61 (base b)."
 type = "short_answer"
 answer = "9"
+working = """
+1. A base must be bigger than every digit used. Try each possible base and change every number to base ten to see if the sum works.
+2. Try bases bigger than the largest digit used.
+3. In base 9: 43 = 39, 17 = 16 and 61 = 55; 39 + 16 = 55. ✓
+4. So b = 9.
+
+Answer: 9
+"""
+working_regular = """
+1. Try bases bigger than the largest digit used.
+2. In base 9: 43 = 39, 17 = 16 and 61 = 55; 39 + 16 = 55. ✓
+3. So b = 9.
+
+Answer: 9
+"""
 difficulty = 0.59
 generated = true
 
@@ -789,6 +1074,21 @@ difficulty = 0.6
 prompt = "Find the base b if 54 (base b) + 13 (base b) = 100 (base b)."
 type = "short_answer"
 answer = "7"
+working = """
+1. A base must be bigger than every digit used. Try each possible base and change every number to base ten to see if the sum works.
+2. Try bases bigger than the largest digit used.
+3. In base 7: 54 = 39, 13 = 10 and 100 = 49; 39 + 10 = 49. ✓
+4. So b = 7.
+
+Answer: 7
+"""
+working_regular = """
+1. Try bases bigger than the largest digit used.
+2. In base 7: 54 = 39, 13 = 10 and 100 = 49; 39 + 10 = 49. ✓
+3. So b = 7.
+
+Answer: 7
+"""
 difficulty = 0.66
 generated = true
 
@@ -802,6 +1102,21 @@ difficulty = 0.7
 prompt = "Find the base b if 31 (base b) + 22 (base b) = 103 (base b)."
 type = "short_answer"
 answer = "5"
+working = """
+1. A base must be bigger than every digit used. Try each possible base and change every number to base ten to see if the sum works.
+2. Try bases bigger than the largest digit used.
+3. In base 5: 31 = 16, 22 = 12 and 103 = 28; 16 + 12 = 28. ✓
+4. So b = 5.
+
+Answer: 5
+"""
+working_regular = """
+1. Try bases bigger than the largest digit used.
+2. In base 5: 31 = 16, 22 = 12 and 103 = 28; 16 + 12 = 28. ✓
+3. So b = 5.
+
+Answer: 5
+"""
 difficulty = 0.73
 generated = true
 
@@ -809,6 +1124,21 @@ generated = true
 prompt = "In base b, 3 × 3 = 21. What is b?"
 type = "short_answer"
 answer = "4"
+working = """
+1. The product is the same number whatever base you write it in. Work it out in base ten, then write the base b answer using place values b and 1.
+2. In base ten, 3 × 3 = 9.
+3. 21 (base b) = 2b + 1, so 2b + 1 = 9.
+4. 2b = 8, so b = 4.
+
+Answer: 4
+"""
+working_regular = """
+1. In base ten, 3 × 3 = 9.
+2. 21 (base b) = 2b + 1, so 2b + 1 = 9.
+3. 2b = 8, so b = 4.
+
+Answer: 4
+"""
 difficulty = 0.8
 generated = true
 
@@ -816,6 +1146,21 @@ generated = true
 prompt = "In base b, 6 × 3 = 24. What is b?"
 type = "short_answer"
 answer = "7"
+working = """
+1. The product is the same number whatever base you write it in. Work it out in base ten, then write the base b answer using place values b and 1.
+2. In base ten, 6 × 3 = 18.
+3. 24 (base b) = 2b + 4, so 2b + 4 = 18.
+4. 2b = 14, so b = 7.
+
+Answer: 7
+"""
+working_regular = """
+1. In base ten, 6 × 3 = 18.
+2. 24 (base b) = 2b + 4, so 2b + 4 = 18.
+3. 2b = 14, so b = 7.
+
+Answer: 7
+"""
 difficulty = 0.88
 generated = true
 
@@ -823,6 +1168,21 @@ generated = true
 prompt = "In base b, 4 × 4 = 31. What is b?"
 type = "short_answer"
 answer = "5"
+working = """
+1. The product is the same number whatever base you write it in. Work it out in base ten, then write the base b answer using place values b and 1.
+2. In base ten, 4 × 4 = 16.
+3. 31 (base b) = 3b + 1, so 3b + 1 = 16.
+4. 3b = 15, so b = 5.
+
+Answer: 5
+"""
+working_regular = """
+1. In base ten, 4 × 4 = 16.
+2. 31 (base b) = 3b + 1, so 3b + 1 = 16.
+3. 3b = 15, so b = 5.
+
+Answer: 5
+"""
 difficulty = 0.95
 generated = true
 
@@ -1119,6 +1479,19 @@ generated = true
 prompt = "What is 140 mod 4?"
 type = "short_answer"
 answer = "0"
+working = """
+1. mod 4 means the remainder after dividing by 4. Find how many whole 4s fit, then see what is left over.
+2. 140 = 4 × 35 + 0.
+3. The remainder is 0.
+
+Answer: 0
+"""
+working_regular = """
+1. 140 = 4 × 35 + 0.
+2. The remainder is 0.
+
+Answer: 0
+"""
 difficulty = 0.15
 generated = true
 
@@ -1132,6 +1505,19 @@ difficulty = 0.2
 prompt = "What is 130 mod 12?"
 type = "short_answer"
 answer = "10"
+working = """
+1. mod 12 means the remainder after dividing by 12. Find how many whole 12s fit, then see what is left over.
+2. 130 = 12 × 10 + 10.
+3. The remainder is 10.
+
+Answer: 10
+"""
+working_regular = """
+1. 130 = 12 × 10 + 10.
+2. The remainder is 10.
+
+Answer: 10
+"""
 difficulty = 0.22
 generated = true
 
@@ -1145,6 +1531,19 @@ difficulty = 0.3
 prompt = "What is 66 mod 9?"
 type = "short_answer"
 answer = "3"
+working = """
+1. mod 9 means the remainder after dividing by 9. Find how many whole 9s fit, then see what is left over.
+2. 66 = 9 × 7 + 3.
+3. The remainder is 3.
+
+Answer: 3
+"""
+working_regular = """
+1. 66 = 9 × 7 + 3.
+2. The remainder is 3.
+
+Answer: 3
+"""
 difficulty = 0.3
 generated = true
 
@@ -1152,6 +1551,19 @@ generated = true
 prompt = "Find (27 × 13) mod 4."
 type = "short_answer"
 answer = "3"
+working = """
+1. Work out the calculation as usual, then divide by 4 and keep only the remainder.
+2. 27 × 13 = 351.
+3. 351 = 4 × 87 + 3, so the answer is 3.
+
+Answer: 3
+"""
+working_regular = """
+1. 27 × 13 = 351.
+2. 351 = 4 × 87 + 3, so the answer is 3.
+
+Answer: 3
+"""
 difficulty = 0.37
 generated = true
 
@@ -1159,6 +1571,19 @@ generated = true
 prompt = "Find (19 + 27) mod 10."
 type = "short_answer"
 answer = "6"
+working = """
+1. Work out the calculation as usual, then divide by 10 and keep only the remainder.
+2. 19 + 27 = 46.
+3. 46 = 10 × 4 + 6, so the answer is 6.
+
+Answer: 6
+"""
+working_regular = """
+1. 19 + 27 = 46.
+2. 46 = 10 × 4 + 6, so the answer is 6.
+
+Answer: 6
+"""
 difficulty = 0.44
 generated = true
 
@@ -1172,6 +1597,20 @@ difficulty = 0.5
 prompt = "Find (7 - 10) mod 12."
 type = "short_answer"
 answer = "9"
+working = """
+1. In mod 12 the answer must be between 0 and 11. If the answer is negative, add 12 until it is in that range.
+2. 7 - 10 = -3.
+3. Keep adding 12: -3 → 9.
+4. Add 12 until the result is between 0 and 11: 9.
+
+Answer: 9
+"""
+working_regular = """
+1. 7 - 10 = -3.
+2. Add 12 until the result is between 0 and 11: 9.
+
+Answer: 9
+"""
 difficulty = 0.51
 generated = true
 
@@ -1179,6 +1618,20 @@ generated = true
 prompt = "Find (2 - 24) mod 3."
 type = "short_answer"
 answer = "2"
+working = """
+1. In mod 3 the answer must be between 0 and 2. If the answer is negative, add 3 until it is in that range.
+2. 2 - 24 = -22.
+3. Keep adding 3: -22 → -19 → -16 → -13 → -10 → -7 → -4 → -1 → 2.
+4. Add 3 until the result is between 0 and 2: 2.
+
+Answer: 2
+"""
+working_regular = """
+1. 2 - 24 = -22.
+2. Add 3 until the result is between 0 and 2: 2.
+
+Answer: 2
+"""
 difficulty = 0.59
 generated = true
 
@@ -1192,6 +1645,19 @@ difficulty = 0.6
 prompt = "Solve 3x + 4 ≡ 3 (mod 5), where x is a whole number from 0 to 4."
 type = "short_answer"
 answer = "3"
+working = """
+1. In mod 5, x can only be 0, 1, 2, ..., 4. So you can test every value until one works.
+2. Try each value of x from 0 to 4.
+3. x = 3: 3 × 3 + 4 = 13, and 13 mod 5 = 3. ✓
+
+Answer: 3
+"""
+working_regular = """
+1. Try each value of x from 0 to 4.
+2. x = 3: 3 × 3 + 4 = 13, and 13 mod 5 = 3. ✓
+
+Answer: 3
+"""
 difficulty = 0.66
 generated = true
 
@@ -1199,6 +1665,19 @@ generated = true
 prompt = "Solve 2x + 1 ≡ 1 (mod 5), where x is a whole number from 0 to 4."
 type = "short_answer"
 answer = "0"
+working = """
+1. In mod 5, x can only be 0, 1, 2, ..., 4. So you can test every value until one works.
+2. Try each value of x from 0 to 4.
+3. x = 0: 2 × 0 + 1 = 1, and 1 mod 5 = 1. ✓
+
+Answer: 0
+"""
+working_regular = """
+1. Try each value of x from 0 to 4.
+2. x = 0: 2 × 0 + 1 = 1, and 1 mod 5 = 1. ✓
+
+Answer: 0
+"""
 difficulty = 0.73
 generated = true
 
@@ -1206,6 +1685,21 @@ generated = true
 prompt = "Find 8⁸ mod 5."
 type = "short_answer"
 answer = "1"
+working = """
+1. Big powers are too large to work out directly. But remainders repeat in a cycle, so you only need to find the pattern.
+2. Work out the powers of 8 mod 5 one at a time and look for a repeating pattern.
+3. 8¹ ≡ 3, 8² ≡ 4, 8³ ≡ 2, 8⁴ ≡ 1, 8⁵ ≡ 3, 8⁶ ≡ 4...
+4. So 8⁸ mod 5 = 1.
+
+Answer: 1
+"""
+working_regular = """
+1. Work out the powers of 8 mod 5 one at a time and look for a repeating pattern.
+2. 8¹ ≡ 3, 8² ≡ 4, 8³ ≡ 2, 8⁴ ≡ 1, 8⁵ ≡ 3, 8⁶ ≡ 4...
+3. So 8⁸ mod 5 = 1.
+
+Answer: 1
+"""
 difficulty = 0.8
 generated = true
 
@@ -1213,6 +1707,21 @@ generated = true
 prompt = "Find 5⁴ mod 9."
 type = "short_answer"
 answer = "4"
+working = """
+1. Big powers are too large to work out directly. But remainders repeat in a cycle, so you only need to find the pattern.
+2. Work out the powers of 5 mod 9 one at a time and look for a repeating pattern.
+3. 5¹ ≡ 5, 5² ≡ 7, 5³ ≡ 8, 5⁴ ≡ 4.
+4. So 5⁴ mod 9 = 4.
+
+Answer: 4
+"""
+working_regular = """
+1. Work out the powers of 5 mod 9 one at a time and look for a repeating pattern.
+2. 5¹ ≡ 5, 5² ≡ 7, 5³ ≡ 8, 5⁴ ≡ 4.
+3. So 5⁴ mod 9 = 4.
+
+Answer: 4
+"""
 difficulty = 0.88
 generated = true
 
@@ -1220,6 +1729,21 @@ generated = true
 prompt = "Find 3¹⁰ mod 4."
 type = "short_answer"
 answer = "1"
+working = """
+1. Big powers are too large to work out directly. But remainders repeat in a cycle, so you only need to find the pattern.
+2. Work out the powers of 3 mod 4 one at a time and look for a repeating pattern.
+3. 3¹ ≡ 3, 3² ≡ 1, 3³ ≡ 3, 3⁴ ≡ 1, 3⁵ ≡ 3, 3⁶ ≡ 1...
+4. So 3¹⁰ mod 4 = 1.
+
+Answer: 1
+"""
+working_regular = """
+1. Work out the powers of 3 mod 4 one at a time and look for a repeating pattern.
+2. 3¹ ≡ 3, 3² ≡ 1, 3³ ≡ 3, 3⁴ ≡ 1, 3⁵ ≡ 3, 3⁶ ≡ 1...
+3. So 3¹⁰ mod 4 = 1.
+
+Answer: 1
+"""
 difficulty = 0.95
 generated = true
 
@@ -1493,6 +2017,20 @@ prompt = "Today is Monday. What day of the week will it be in 18 days?"
 type = "multiple_choice"
 options = ["Tuesday", "Saturday", "Sunday", "Friday"]
 answer = "Friday"
+working = """
+1. Days of the week repeat every 7 days. Each full week brings you back to the same day, so only the remainder after dividing by 7 matters.
+2. 18 mod 7 = 4.
+3. Check: 18 = 7 × 2 + 4. The 2 full weeks bring you back to Monday.
+4. 4 days after Monday is Friday.
+
+Answer: Friday
+"""
+working_regular = """
+1. 18 mod 7 = 4.
+2. 4 days after Monday is Friday.
+
+Answer: Friday
+"""
 difficulty = 0.15
 generated = true
 
@@ -1501,6 +2039,20 @@ prompt = "Today is Tuesday. What day of the week will it be in 38 days?"
 type = "multiple_choice"
 options = ["Tuesday", "Friday", "Monday", "Sunday"]
 answer = "Friday"
+working = """
+1. Days of the week repeat every 7 days. Each full week brings you back to the same day, so only the remainder after dividing by 7 matters.
+2. 38 mod 7 = 3.
+3. Check: 38 = 7 × 5 + 3. The 5 full weeks bring you back to Tuesday.
+4. 3 days after Tuesday is Friday.
+
+Answer: Friday
+"""
+working_regular = """
+1. 38 mod 7 = 3.
+2. 3 days after Tuesday is Friday.
+
+Answer: Friday
+"""
 difficulty = 0.22
 generated = true
 
@@ -1509,6 +2061,20 @@ prompt = "Today is Saturday. What day of the week will it be in 29 days?"
 type = "multiple_choice"
 options = ["Sunday", "Thursday", "Saturday", "Friday"]
 answer = "Sunday"
+working = """
+1. Days of the week repeat every 7 days. Each full week brings you back to the same day, so only the remainder after dividing by 7 matters.
+2. 29 mod 7 = 1.
+3. Check: 29 = 7 × 4 + 1. The 4 full weeks bring you back to Saturday.
+4. 1 days after Saturday is Sunday.
+
+Answer: Sunday
+"""
+working_regular = """
+1. 29 mod 7 = 1.
+2. 1 days after Saturday is Sunday.
+
+Answer: Sunday
+"""
 difficulty = 0.3
 generated = true
 
@@ -1517,6 +2083,20 @@ prompt = "Today is Thursday. What day of the week will it be in 118 days?"
 type = "multiple_choice"
 options = ["Wednesday", "Saturday", "Thursday", "Sunday"]
 answer = "Wednesday"
+working = """
+1. Days of the week repeat every 7 days. Each full week brings you back to the same day, so only the remainder after dividing by 7 matters.
+2. 118 mod 7 = 6.
+3. Check: 118 = 7 × 16 + 6. The 16 full weeks bring you back to Thursday.
+4. 6 days after Thursday is Wednesday.
+
+Answer: Wednesday
+"""
+working_regular = """
+1. 118 mod 7 = 6.
+2. 6 days after Thursday is Wednesday.
+
+Answer: Wednesday
+"""
 difficulty = 0.37
 generated = true
 
@@ -1538,6 +2118,20 @@ prompt = "Today is Thursday. What day of the week will it be in 212 days?"
 type = "multiple_choice"
 options = ["Monday", "Saturday", "Tuesday", "Wednesday"]
 answer = "Saturday"
+working = """
+1. Days of the week repeat every 7 days. Each full week brings you back to the same day, so only the remainder after dividing by 7 matters.
+2. 212 mod 7 = 2.
+3. Check: 212 = 7 × 30 + 2. The 30 full weeks bring you back to Thursday.
+4. 2 days after Thursday is Saturday.
+
+Answer: Saturday
+"""
+working_regular = """
+1. 212 mod 7 = 2.
+2. 2 days after Thursday is Saturday.
+
+Answer: Saturday
+"""
 difficulty = 0.44
 generated = true
 
@@ -1545,6 +2139,19 @@ generated = true
 prompt = "It is 4 o'clock on a 12-hour clock. What hour will it show after 144 hours?"
 type = "short_answer"
 answer = "4"
+working = """
+1. A 12-hour clock repeats every 12 hours, so only the remainder after dividing by 12 matters.
+2. 144 mod 12 = 0.
+3. 4 + 0 = 4.
+
+Answer: 4
+"""
+working_regular = """
+1. 144 mod 12 = 0.
+2. 4 + 0 = 4.
+
+Answer: 4
+"""
 difficulty = 0.51
 generated = true
 
@@ -1552,6 +2159,19 @@ generated = true
 prompt = "It is 8 o'clock on a 12-hour clock. What hour will it show after 66 hours?"
 type = "short_answer"
 answer = "2"
+working = """
+1. A 12-hour clock repeats every 12 hours, so only the remainder after dividing by 12 matters.
+2. 66 mod 12 = 6.
+3. 8 + 6 = 14, which is 2 on the clock.
+
+Answer: 2
+"""
+working_regular = """
+1. 66 mod 12 = 6.
+2. 8 + 6 = 14, which is 2 on the clock.
+
+Answer: 2
+"""
 difficulty = 0.59
 generated = true
 
@@ -1572,6 +2192,17 @@ difficulty = 0.6
 prompt = "It is 15:00 on a 24-hour clock. What hour will it be 27 hours later? Give the hour as a number from 0 to 23."
 type = "short_answer"
 answer = "18"
+working = """
+1. A 24-hour clock repeats every 24 hours. Add the hours, then keep the remainder after dividing by 24.
+2. (15 + 27) mod 24 = 42 mod 24 = 18.
+
+Answer: 18
+"""
+working_regular = """
+1. (15 + 27) mod 24 = 42 mod 24 = 18.
+
+Answer: 18
+"""
 difficulty = 0.66
 generated = true
 
@@ -1579,6 +2210,17 @@ generated = true
 prompt = "It is 06:00 on a 24-hour clock. What hour will it be 81 hours later? Give the hour as a number from 0 to 23."
 type = "short_answer"
 answer = "15"
+working = """
+1. A 24-hour clock repeats every 24 hours. Add the hours, then keep the remainder after dividing by 24.
+2. (6 + 81) mod 24 = 87 mod 24 = 15.
+
+Answer: 15
+"""
+working_regular = """
+1. (6 + 81) mod 24 = 87 mod 24 = 15.
+
+Answer: 15
+"""
 difficulty = 0.73
 generated = true
 
@@ -1587,6 +2229,19 @@ prompt = "5 guards, A, B, C, D and E, take night duty in that order, starting wi
 type = "multiple_choice"
 options = ["E", "B", "C", "A"]
 answer = "E"
+working = """
+1. Day 1 is guard A. Counting from 0 makes the cycle easier, so work with day number - 1, then take the remainder after dividing by 5.
+2. The pattern repeats every 5 days.
+3. (65 - 1) mod 5 = 4, so it is guard number 5: E.
+
+Answer: E
+"""
+working_regular = """
+1. The pattern repeats every 5 days.
+2. (65 - 1) mod 5 = 4, so it is guard number 5: E.
+
+Answer: E
+"""
 difficulty = 0.8
 generated = true
 
@@ -1595,6 +2250,19 @@ prompt = "5 guards, A, B, C, D and E, take night duty in that order, starting wi
 type = "multiple_choice"
 options = ["D", "B", "C", "A"]
 answer = "D"
+working = """
+1. Day 1 is guard A. Counting from 0 makes the cycle easier, so work with day number - 1, then take the remainder after dividing by 5.
+2. The pattern repeats every 5 days.
+3. (94 - 1) mod 5 = 3, so it is guard number 4: D.
+
+Answer: D
+"""
+working_regular = """
+1. The pattern repeats every 5 days.
+2. (94 - 1) mod 5 = 3, so it is guard number 4: D.
+
+Answer: D
+"""
 difficulty = 0.88
 generated = true
 
@@ -1603,5 +2271,18 @@ prompt = "4 guards, A, B, C and D, take night duty in that order, starting with 
 type = "multiple_choice"
 options = ["B", "A", "D", "C"]
 answer = "D"
+working = """
+1. Day 1 is guard A. Counting from 0 makes the cycle easier, so work with day number - 1, then take the remainder after dividing by 4.
+2. The pattern repeats every 4 days.
+3. (32 - 1) mod 4 = 3, so it is guard number 4: D.
+
+Answer: D
+"""
+working_regular = """
+1. The pattern repeats every 4 days.
+2. (32 - 1) mod 4 = 3, so it is guard number 4: D.
+
+Answer: D
+"""
 difficulty = 0.95
 generated = true

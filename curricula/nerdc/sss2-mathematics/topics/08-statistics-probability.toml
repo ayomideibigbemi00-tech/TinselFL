@@ -287,6 +287,19 @@ generated = true
 prompt = "For a grouped distribution, Σfx = 212 and Σf = 17. What is the mean? Give your answer correct to 1 decimal place."
 type = "short_answer"
 answer = "12.5"
+working = """
+1. Σfx is the total of all the values, and Σf is how many values there are. The mean is the total shared equally.
+2. Mean = Σfx ÷ Σf.
+3. Mean = 212 ÷ 17 = 12.4706… ≈ 12.5.
+
+Answer: 12.5
+"""
+working_regular = """
+1. Mean = Σfx ÷ Σf.
+2. Mean = 212 ÷ 17 = 12.4706… ≈ 12.5.
+
+Answer: 12.5
+"""
 difficulty = 0.15
 generated = true
 
@@ -301,6 +314,19 @@ difficulty = 0.2
 prompt = "For a grouped distribution, Σfx = 1142 and Σf = 36. What is the mean? Give your answer correct to 1 decimal place."
 type = "short_answer"
 answer = "31.7"
+working = """
+1. Σfx is the total of all the values, and Σf is how many values there are. The mean is the total shared equally.
+2. Mean = Σfx ÷ Σf.
+3. Mean = 1142 ÷ 36 = 31.7222… ≈ 31.7.
+
+Answer: 31.7
+"""
+working_regular = """
+1. Mean = Σfx ÷ Σf.
+2. Mean = 1142 ÷ 36 = 31.7222… ≈ 31.7.
+
+Answer: 31.7
+"""
 difficulty = 0.22
 generated = true
 
@@ -308,6 +334,19 @@ generated = true
 prompt = "For a grouped distribution, Σfx = 812 and Σf = 14. What is the mean?"
 type = "short_answer"
 answer = "58"
+working = """
+1. Σfx is the total of all the values, and Σf is how many values there are. The mean is the total shared equally.
+2. Mean = Σfx ÷ Σf.
+3. Mean = 812 ÷ 14 = 58.
+
+Answer: 58
+"""
+working_regular = """
+1. Mean = Σfx ÷ Σf.
+2. Mean = 812 ÷ 14 = 58.
+
+Answer: 58
+"""
 difficulty = 0.3
 generated = true
 
@@ -315,6 +354,19 @@ generated = true
 prompt = "Class marks 60, 80, 100 have frequencies 11, 5, 4. What is the mean?"
 type = "short_answer"
 answer = "73"
+working = """
+1. Use each class mark (the middle of the class) to stand for every value in that class.
+2. Σfx = 60 × 11 + 80 × 5 + 100 × 4 = 1460; Σf = 20.
+3. Mean = 1460 ÷ 20 = 73.
+
+Answer: 73
+"""
+working_regular = """
+1. Σfx = 60 × 11 + 80 × 5 + 100 × 4 = 1460; Σf = 20.
+2. Mean = 1460 ÷ 20 = 73.
+
+Answer: 73
+"""
 difficulty = 0.37
 generated = true
 
@@ -329,6 +381,19 @@ difficulty = 0.4
 prompt = "Class marks 40, 50, 60 have frequencies 1, 11, 9. What is the mean? Give your answer correct to 1 decimal place."
 type = "short_answer"
 answer = "53.8"
+working = """
+1. Use each class mark (the middle of the class) to stand for every value in that class.
+2. Σfx = 40 × 1 + 50 × 11 + 60 × 9 = 1130; Σf = 21.
+3. Mean = 1130 ÷ 21 = 53.8095… ≈ 53.8.
+
+Answer: 53.8
+"""
+working_regular = """
+1. Σfx = 40 × 1 + 50 × 11 + 60 × 9 = 1130; Σf = 21.
+2. Mean = 1130 ÷ 21 = 53.8095… ≈ 53.8.
+
+Answer: 53.8
+"""
 difficulty = 0.44
 generated = true
 
@@ -343,6 +408,19 @@ difficulty = 0.5
 prompt = "Class marks 10, 20, 30 have frequencies 1, 2, 5. What is the mean?"
 type = "short_answer"
 answer = "25"
+working = """
+1. Use each class mark (the middle of the class) to stand for every value in that class.
+2. Σfx = 10 × 1 + 20 × 2 + 30 × 5 = 200; Σf = 8.
+3. Mean = 200 ÷ 8 = 25.
+
+Answer: 25
+"""
+working_regular = """
+1. Σfx = 10 × 1 + 20 × 2 + 30 × 5 = 200; Σf = 8.
+2. Mean = 200 ÷ 8 = 25.
+
+Answer: 25
+"""
 difficulty = 0.51
 generated = true
 
@@ -350,6 +428,19 @@ generated = true
 prompt = "Using an assumed mean A = 15, a grouped distribution has Σfd = 11 and Σf = 40, where d = x - A. What is the mean? Give your answer correct to 2 decimal places."
 type = "short_answer"
 answer = "15.28"
+working = """
+1. The assumed mean A is a guess near the middle. Σfd ÷ Σf corrects the guess.
+2. Mean = A + Σfd ÷ Σf.
+3. Mean = 15 + (11) ÷ 40 = 15 + (0.275) = 15.275 ≈ 15.28.
+
+Answer: 15.28
+"""
+working_regular = """
+1. Mean = A + Σfd ÷ Σf.
+2. Mean = 15 + (11) ÷ 40 = 15 + (0.275) = 15.275 ≈ 15.28.
+
+Answer: 15.28
+"""
 difficulty = 0.59
 generated = true
 
@@ -364,6 +455,19 @@ difficulty = 0.6
 prompt = "Using an assumed mean A = 20, a grouped distribution has Σfd = -14 and Σf = 20, where d = x - A. What is the mean?"
 type = "short_answer"
 answer = "19.3"
+working = """
+1. The assumed mean A is a guess near the middle. Σfd ÷ Σf corrects the guess.
+2. Mean = A + Σfd ÷ Σf.
+3. Mean = 20 + (-14) ÷ 20 = 20 + (-0.7) = 19.3.
+
+Answer: 19.3
+"""
+working_regular = """
+1. Mean = A + Σfd ÷ Σf.
+2. Mean = 20 + (-14) ÷ 20 = 20 + (-0.7) = 19.3.
+
+Answer: 19.3
+"""
 difficulty = 0.66
 generated = true
 
@@ -371,6 +475,19 @@ generated = true
 prompt = "Using an assumed mean A = 55, a grouped distribution has Σfd = 84 and Σf = 40, where d = x - A. What is the mean?"
 type = "short_answer"
 answer = "57.1"
+working = """
+1. The assumed mean A is a guess near the middle. Σfd ÷ Σf corrects the guess.
+2. Mean = A + Σfd ÷ Σf.
+3. Mean = 55 + (84) ÷ 40 = 55 + (2.1) = 57.1.
+
+Answer: 57.1
+"""
+working_regular = """
+1. Mean = A + Σfd ÷ Σf.
+2. Mean = 55 + (84) ÷ 40 = 55 + (2.1) = 57.1.
+
+Answer: 57.1
+"""
 difficulty = 0.73
 generated = true
 
@@ -378,6 +495,21 @@ generated = true
 prompt = "Classes 4-7, 8-11, 12-15 have frequencies 11, 5, 12. What is the mean? Give your answer correct to 1 decimal place."
 type = "short_answer"
 answer = "9.6"
+working = """
+1. The class mark is the middle of the class. Multiply each one by its frequency, add, and divide by the total frequency.
+2. Class marks: 5.5, 9.5, 13.5.
+3. Σfx = 270 and Σf = 28.
+4. Mean = 270 ÷ 28 = 9.6429… ≈ 9.6.
+
+Answer: 9.6
+"""
+working_regular = """
+1. Class marks: 5.5, 9.5, 13.5.
+2. Σfx = 270 and Σf = 28.
+3. Mean = 270 ÷ 28 = 9.6429… ≈ 9.6.
+
+Answer: 9.6
+"""
 difficulty = 0.8
 generated = true
 
@@ -385,6 +517,21 @@ generated = true
 prompt = "Classes 30-39, 40-49, 50-59, 60-69, 70-79 have frequencies 9, 6, 12, 14, 2. What is the mean? Give your answer correct to 1 decimal place."
 type = "short_answer"
 answer = "53.1"
+working = """
+1. The class mark is the middle of the class. Multiply each one by its frequency, add, and divide by the total frequency.
+2. Class marks: 34.5, 44.5, 54.5, 64.5, 74.5.
+3. Σfx = 2283.5 and Σf = 43.
+4. Mean = 2283.5 ÷ 43 = 53.1047… ≈ 53.1.
+
+Answer: 53.1
+"""
+working_regular = """
+1. Class marks: 34.5, 44.5, 54.5, 64.5, 74.5.
+2. Σfx = 2283.5 and Σf = 43.
+3. Mean = 2283.5 ÷ 43 = 53.1047… ≈ 53.1.
+
+Answer: 53.1
+"""
 difficulty = 0.88
 generated = true
 
@@ -392,6 +539,21 @@ generated = true
 prompt = "Classes 50-59, 60-69, 70-79, 80-89, 90-99 have frequencies 2, 13, 2, 11, 15. What is the mean? Give your answer correct to 1 decimal place."
 type = "short_answer"
 answer = "80.1"
+working = """
+1. The class mark is the middle of the class. Multiply each one by its frequency, add, and divide by the total frequency.
+2. Class marks: 54.5, 64.5, 74.5, 84.5, 94.5.
+3. Σfx = 3443.5 and Σf = 43.
+4. Mean = 3443.5 ÷ 43 = 80.0814… ≈ 80.1.
+
+Answer: 80.1
+"""
+working_regular = """
+1. Class marks: 54.5, 64.5, 74.5, 84.5, 94.5.
+2. Σfx = 3443.5 and Σf = 43.
+3. Mean = 3443.5 ÷ 43 = 80.0814… ≈ 80.1.
+
+Answer: 80.1
+"""
 difficulty = 0.95
 generated = true
 
@@ -685,6 +847,19 @@ prompt = "Classes 40-49, 50-59, 60-69, 70-79, 80-89, 90-99 have frequencies 2, 1
 type = "multiple_choice"
 options = ["60-69", "50-59", "90-99", "70-79"]
 answer = "70-79"
+working = """
+1. The median is the middle value. Keep a running total of the frequencies until you pass the middle.
+2. N = 66, so the median is about the 33rd value.
+3. Cumulative frequencies: 2, 17, 28, 48, 55, 66. The 33rd value is in 70-79.
+
+Answer: 70-79
+"""
+working_regular = """
+1. N = 66, so the median is about the 33rd value.
+2. Cumulative frequencies: 2, 17, 28, 48, 55, 66. The 33rd value is in 70-79.
+
+Answer: 70-79
+"""
 difficulty = 0.15
 generated = true
 
@@ -693,6 +868,19 @@ prompt = "Classes 10-14, 15-19, 20-24, 25-29, 30-34 have frequencies 19, 10, 13,
 type = "multiple_choice"
 options = ["30-34", "10-14", "15-19", "25-29"]
 answer = "15-19"
+working = """
+1. The median is the middle value. Keep a running total of the frequencies until you pass the middle.
+2. N = 52, so the median is about the 26th value.
+3. Cumulative frequencies: 19, 29, 42, 46, 52. The 26th value is in 15-19.
+
+Answer: 15-19
+"""
+working_regular = """
+1. N = 52, so the median is about the 26th value.
+2. Cumulative frequencies: 19, 29, 42, 46, 52. The 26th value is in 15-19.
+
+Answer: 15-19
+"""
 difficulty = 0.22
 generated = true
 
@@ -701,6 +889,19 @@ prompt = "Classes 60-69, 70-79, 80-89, 90-99, 100-109, 110-119 have frequencies 
 type = "multiple_choice"
 options = ["100-109", "60-69", "80-89", "70-79"]
 answer = "80-89"
+working = """
+1. The median is the middle value. Keep a running total of the frequencies until you pass the middle.
+2. N = 84, so the median is about the 42nd value.
+3. Cumulative frequencies: 20, 31, 45, 61, 67, 84. The 42nd value is in 80-89.
+
+Answer: 80-89
+"""
+working_regular = """
+1. N = 84, so the median is about the 42nd value.
+2. Cumulative frequencies: 20, 31, 45, 61, 67, 84. The 42nd value is in 80-89.
+
+Answer: 80-89
+"""
 difficulty = 0.3
 generated = true
 
@@ -709,6 +910,19 @@ prompt = "Classes 10-19, 20-29, 30-39, 40-49, 50-59 have frequencies 2, 6, 14, 5
 type = "multiple_choice"
 options = ["40-49", "30-39", "50-59", "10-19"]
 answer = "30-39"
+working = """
+1. The modal class is the class with the most values in it.
+2. The modal class has the highest frequency.
+3. The highest frequency is 14, for 30-39.
+
+Answer: 30-39
+"""
+working_regular = """
+1. The modal class has the highest frequency.
+2. The highest frequency is 14, for 30-39.
+
+Answer: 30-39
+"""
 difficulty = 0.37
 generated = true
 
@@ -724,6 +938,19 @@ prompt = "Classes 15-19, 20-24, 25-29, 30-34 have frequencies 6, 10, 8, 13. Whic
 type = "multiple_choice"
 options = ["15-19", "30-34", "20-24", "25-29"]
 answer = "30-34"
+working = """
+1. The modal class is the class with the most values in it.
+2. The modal class has the highest frequency.
+3. The highest frequency is 13, for 30-34.
+
+Answer: 30-34
+"""
+working_regular = """
+1. The modal class has the highest frequency.
+2. The highest frequency is 13, for 30-34.
+
+Answer: 30-34
+"""
 difficulty = 0.44
 generated = true
 
@@ -732,6 +959,19 @@ prompt = "Classes 60-69, 70-79, 80-89, 90-99, 100-109, 110-119 have frequencies 
 type = "multiple_choice"
 options = ["110-119", "90-99", "60-69", "70-79"]
 answer = "70-79"
+working = """
+1. The modal class is the class with the most values in it.
+2. The modal class has the highest frequency.
+3. The highest frequency is 20, for 70-79.
+
+Answer: 70-79
+"""
+working_regular = """
+1. The modal class has the highest frequency.
+2. The highest frequency is 20, for 70-79.
+
+Answer: 70-79
+"""
 difficulty = 0.51
 generated = true
 
@@ -739,6 +979,21 @@ generated = true
 prompt = "The modal class is 80-99 with frequency 21. The classes before and after it have frequencies 9 and 2. Find the mode. Give your answer correct to 2 decimal places."
 type = "short_answer"
 answer = "87.24"
+working = """
+1. L is the lower class boundary of the modal class. d₁ and d₂ compare its frequency with the classes either side.
+2. Mode = L + (d₁ ÷ (d₁ + d₂)) × c, with L = 79.5, c = 20.
+3. d₁ = 21 - 9 = 12, d₂ = 21 - 2 = 19.
+4. Mode = 79.5 + (12 ÷ 31) × 20 = 87.24194… ≈ 87.24.
+
+Answer: 87.24
+"""
+working_regular = """
+1. Mode = L + (d₁ ÷ (d₁ + d₂)) × c, with L = 79.5, c = 20.
+2. d₁ = 21 - 9 = 12, d₂ = 21 - 2 = 19.
+3. Mode = 79.5 + (12 ÷ 31) × 20 = 87.24194… ≈ 87.24.
+
+Answer: 87.24
+"""
 difficulty = 0.59
 generated = true
 
@@ -760,6 +1015,21 @@ difficulty = 0.6
 prompt = "The modal class is 30-34 with frequency 24. The classes before and after it have frequencies 13 and 10. Find the mode."
 type = "short_answer"
 answer = "31.7"
+working = """
+1. L is the lower class boundary of the modal class. d₁ and d₂ compare its frequency with the classes either side.
+2. Mode = L + (d₁ ÷ (d₁ + d₂)) × c, with L = 29.5, c = 5.
+3. d₁ = 24 - 13 = 11, d₂ = 24 - 10 = 14.
+4. Mode = 29.5 + (11 ÷ 25) × 5 = 31.7.
+
+Answer: 31.7
+"""
+working_regular = """
+1. Mode = L + (d₁ ÷ (d₁ + d₂)) × c, with L = 29.5, c = 5.
+2. d₁ = 24 - 13 = 11, d₂ = 24 - 10 = 14.
+3. Mode = 29.5 + (11 ÷ 25) × 5 = 31.7.
+
+Answer: 31.7
+"""
 difficulty = 0.66
 generated = true
 
@@ -773,6 +1043,21 @@ difficulty = 0.7
 prompt = "The modal class is 30-39 with frequency 15. The classes before and after it have frequencies 4 and 4. Find the mode."
 type = "short_answer"
 answer = "34.5"
+working = """
+1. L is the lower class boundary of the modal class. d₁ and d₂ compare its frequency with the classes either side.
+2. Mode = L + (d₁ ÷ (d₁ + d₂)) × c, with L = 29.5, c = 10.
+3. d₁ = 15 - 4 = 11, d₂ = 15 - 4 = 11.
+4. Mode = 29.5 + (11 ÷ 22) × 10 = 34.5.
+
+Answer: 34.5
+"""
+working_regular = """
+1. Mode = L + (d₁ ÷ (d₁ + d₂)) × c, with L = 29.5, c = 10.
+2. d₁ = 15 - 4 = 11, d₂ = 15 - 4 = 11.
+3. Mode = 29.5 + (11 ÷ 22) × 10 = 34.5.
+
+Answer: 34.5
+"""
 difficulty = 0.73
 generated = true
 
@@ -780,6 +1065,19 @@ generated = true
 prompt = "For grouped data, N = 114, the median class is 40-49, the frequencies before it total 50, and the median class has frequency 10. Find the median."
 type = "short_answer"
 answer = "46.5"
+working = """
+1. L is the lower class boundary of the median class, F is the total before it, f is its frequency and c is the class width.
+2. Median = L + ((N/2 - F) ÷ f) × c, with L = 39.5, c = 10.
+3. Median = 39.5 + ((57 - 50) ÷ 10) × 10 = 46.5.
+
+Answer: 46.5
+"""
+working_regular = """
+1. Median = L + ((N/2 - F) ÷ f) × c, with L = 39.5, c = 10.
+2. Median = 39.5 + ((57 - 50) ÷ 10) × 10 = 46.5.
+
+Answer: 46.5
+"""
 difficulty = 0.8
 generated = true
 
@@ -787,6 +1085,19 @@ generated = true
 prompt = "For grouped data, N = 94, the median class is 25-29, the frequencies before it total 43, and the median class has frequency 15. Find the median. Give your answer correct to 2 decimal places."
 type = "short_answer"
 answer = "25.83"
+working = """
+1. L is the lower class boundary of the median class, F is the total before it, f is its frequency and c is the class width.
+2. Median = L + ((N/2 - F) ÷ f) × c, with L = 24.5, c = 5.
+3. Median = 24.5 + ((47 - 43) ÷ 15) × 5 = 25.83333… ≈ 25.83.
+
+Answer: 25.83
+"""
+working_regular = """
+1. Median = L + ((N/2 - F) ÷ f) × c, with L = 24.5, c = 5.
+2. Median = 24.5 + ((47 - 43) ÷ 15) × 5 = 25.83333… ≈ 25.83.
+
+Answer: 25.83
+"""
 difficulty = 0.88
 generated = true
 
@@ -794,6 +1105,19 @@ generated = true
 prompt = "For grouped data, N = 80, the median class is 10-14, the frequencies before it total 35, and the median class has frequency 18. Find the median. Give your answer correct to 2 decimal places."
 type = "short_answer"
 answer = "10.89"
+working = """
+1. L is the lower class boundary of the median class, F is the total before it, f is its frequency and c is the class width.
+2. Median = L + ((N/2 - F) ÷ f) × c, with L = 9.5, c = 5.
+3. Median = 9.5 + ((40 - 35) ÷ 18) × 5 = 10.88889… ≈ 10.89.
+
+Answer: 10.89
+"""
+working_regular = """
+1. Median = L + ((N/2 - F) ÷ f) × c, with L = 9.5, c = 5.
+2. Median = 9.5 + ((40 - 35) ÷ 18) × 5 = 10.88889… ≈ 10.89.
+
+Answer: 10.89
+"""
 difficulty = 0.95
 generated = true
 
@@ -1071,6 +1395,19 @@ generated = true
 prompt = "Frequencies are 18, 19, 22, 9. What is the cumulative frequency of class number 4?"
 type = "short_answer"
 answer = "68"
+working = """
+1. Start with the first frequency, then keep adding the next one.
+2. Cumulative frequency is the running total.
+3. 18 + 19 + 22 + 9 = 68.
+
+Answer: 68
+"""
+working_regular = """
+1. Cumulative frequency is the running total.
+2. 18 + 19 + 22 + 9 = 68.
+
+Answer: 68
+"""
 difficulty = 0.15
 generated = true
 
@@ -1085,6 +1422,19 @@ difficulty = 0.2
 prompt = "Frequencies are 24, 7, 13, 19, 9, 22. What is the cumulative frequency of class number 5?"
 type = "short_answer"
 answer = "72"
+working = """
+1. Start with the first frequency, then keep adding the next one.
+2. Cumulative frequency is the running total.
+3. 24 + 7 + 13 + 19 + 9 = 72.
+
+Answer: 72
+"""
+working_regular = """
+1. Cumulative frequency is the running total.
+2. 24 + 7 + 13 + 19 + 9 = 72.
+
+Answer: 72
+"""
 difficulty = 0.22
 generated = true
 
@@ -1098,6 +1448,19 @@ difficulty = 0.3
 prompt = "Frequencies are 8, 5, 8, 2, 10, 25. What is the cumulative frequency of class number 5?"
 type = "short_answer"
 answer = "33"
+working = """
+1. Start with the first frequency, then keep adding the next one.
+2. Cumulative frequency is the running total.
+3. 8 + 5 + 8 + 2 + 10 = 33.
+
+Answer: 33
+"""
+working_regular = """
+1. Cumulative frequency is the running total.
+2. 8 + 5 + 8 + 2 + 10 = 33.
+
+Answer: 33
+"""
 difficulty = 0.3
 generated = true
 
@@ -1105,6 +1468,19 @@ generated = true
 prompt = "Cumulative frequencies are 19, 26, 29, 39 for classes 20-29, 30-39, 40-49, 50-59. How many values are in the class 30-39?"
 type = "short_answer"
 answer = "7"
+working = """
+1. Cumulative frequency is a running total, so taking away the one before gives back each frequency.
+2. Each frequency is a cumulative frequency minus the one before it.
+3. 26 - 19 = 7.
+
+Answer: 7
+"""
+working_regular = """
+1. Each frequency is a cumulative frequency minus the one before it.
+2. 26 - 19 = 7.
+
+Answer: 7
+"""
 difficulty = 0.37
 generated = true
 
@@ -1119,6 +1495,19 @@ difficulty = 0.4
 prompt = "Cumulative frequencies are 23, 34, 51, 65, 73, 84 for classes 0-9, 10-19, 20-29, 30-39, 40-49, 50-59. How many values are in the class 10-19?"
 type = "short_answer"
 answer = "11"
+working = """
+1. Cumulative frequency is a running total, so taking away the one before gives back each frequency.
+2. Each frequency is a cumulative frequency minus the one before it.
+3. 34 - 23 = 11.
+
+Answer: 11
+"""
+working_regular = """
+1. Each frequency is a cumulative frequency minus the one before it.
+2. 34 - 23 = 11.
+
+Answer: 11
+"""
 difficulty = 0.44
 generated = true
 
@@ -1133,6 +1522,19 @@ difficulty = 0.5
 prompt = "Cumulative frequencies are 25, 45, 59, 64, 85, 89 for classes 12-15, 16-19, 20-23, 24-27, 28-31, 32-35. How many values are in the class 32-35?"
 type = "short_answer"
 answer = "4"
+working = """
+1. Cumulative frequency is a running total, so taking away the one before gives back each frequency.
+2. Each frequency is a cumulative frequency minus the one before it.
+3. 89 - 85 = 4.
+
+Answer: 4
+"""
+working_regular = """
+1. Each frequency is a cumulative frequency minus the one before it.
+2. 89 - 85 = 4.
+
+Answer: 4
+"""
 difficulty = 0.51
 generated = true
 
@@ -1140,6 +1542,19 @@ generated = true
 prompt = "Cumulative frequencies are 13, 33, 36, 56 for classes 50-59, 60-69, 70-79, 80-89. How many values are less than 89.5?"
 type = "short_answer"
 answer = "56"
+working = """
+1. The cumulative frequency up to a class tells you how many values are below its upper boundary.
+2. 89.5 is the upper class boundary of 80-89.
+3. The cumulative frequency there is 56.
+
+Answer: 56
+"""
+working_regular = """
+1. 89.5 is the upper class boundary of 80-89.
+2. The cumulative frequency there is 56.
+
+Answer: 56
+"""
 difficulty = 0.59
 generated = true
 
@@ -1147,6 +1562,19 @@ generated = true
 prompt = "Cumulative frequencies are 11, 30, 32, 53, 75, 96 for classes 20-24, 25-29, 30-34, 35-39, 40-44, 45-49. How many values are less than 49.5?"
 type = "short_answer"
 answer = "96"
+working = """
+1. The cumulative frequency up to a class tells you how many values are below its upper boundary.
+2. 49.5 is the upper class boundary of 45-49.
+3. The cumulative frequency there is 96.
+
+Answer: 96
+"""
+working_regular = """
+1. 49.5 is the upper class boundary of 45-49.
+2. The cumulative frequency there is 96.
+
+Answer: 96
+"""
 difficulty = 0.66
 generated = true
 
@@ -1154,6 +1582,19 @@ generated = true
 prompt = "Cumulative frequencies are 4, 7, 28, 38 for classes 24-27, 28-31, 32-35, 36-39. How many values are less than 39.5?"
 type = "short_answer"
 answer = "38"
+working = """
+1. The cumulative frequency up to a class tells you how many values are below its upper boundary.
+2. 39.5 is the upper class boundary of 36-39.
+3. The cumulative frequency there is 38.
+
+Answer: 38
+"""
+working_regular = """
+1. 39.5 is the upper class boundary of 36-39.
+2. The cumulative frequency there is 38.
+
+Answer: 38
+"""
 difficulty = 0.73
 generated = true
 
@@ -1161,6 +1602,19 @@ generated = true
 prompt = "Cumulative frequencies are 20, 32, 41, 66, 86, 94 for classes 20-29, 30-39, 40-49, 50-59, 60-69, 70-79. How many values are greater than 49.5?"
 type = "short_answer"
 answer = "53"
+working = """
+1. Values above = total - values below.
+2. Values below 49.5: the cumulative frequency of 40-49, which is 41.
+3. Values above: 94 - 41 = 53.
+
+Answer: 53
+"""
+working_regular = """
+1. Values below 49.5: the cumulative frequency of 40-49, which is 41.
+2. Values above: 94 - 41 = 53.
+
+Answer: 53
+"""
 difficulty = 0.8
 generated = true
 
@@ -1168,6 +1622,19 @@ generated = true
 prompt = "Cumulative frequencies are 17, 24, 27, 35, 58, 62 for classes 60-79, 80-99, 100-119, 120-139, 140-159, 160-179. How many values are greater than 119.5?"
 type = "short_answer"
 answer = "35"
+working = """
+1. Values above = total - values below.
+2. Values below 119.5: the cumulative frequency of 100-119, which is 27.
+3. Values above: 62 - 27 = 35.
+
+Answer: 35
+"""
+working_regular = """
+1. Values below 119.5: the cumulative frequency of 100-119, which is 27.
+2. Values above: 62 - 27 = 35.
+
+Answer: 35
+"""
 difficulty = 0.88
 generated = true
 
@@ -1175,6 +1642,19 @@ generated = true
 prompt = "Cumulative frequencies are 21, 43, 60, 70, 84 for classes 8-11, 12-15, 16-19, 20-23, 24-27. How many values are greater than 15.5?"
 type = "short_answer"
 answer = "41"
+working = """
+1. Values above = total - values below.
+2. Values below 15.5: the cumulative frequency of 12-15, which is 43.
+3. Values above: 84 - 43 = 41.
+
+Answer: 41
+"""
+working_regular = """
+1. Values below 15.5: the cumulative frequency of 12-15, which is 43.
+2. Values above: 84 - 43 = 41.
+
+Answer: 41
+"""
 difficulty = 0.95
 generated = true
 
@@ -1453,6 +1933,19 @@ generated = true
 prompt = "An ogive is drawn for 440 values. At what cumulative frequency do you read the 90th percentile?"
 type = "short_answer"
 answer = "396"
+working = """
+1. Find the right fraction of the total frequency, go across to the curve, then down to read the value.
+2. The 90th percentile is 9/10 of the way through the data.
+3. 9/10 × 440 = 396.
+
+Answer: 396
+"""
+working_regular = """
+1. The 90th percentile is 9/10 of the way through the data.
+2. 9/10 × 440 = 396.
+
+Answer: 396
+"""
 difficulty = 0.15
 generated = true
 
@@ -1460,6 +1953,19 @@ generated = true
 prompt = "An ogive is drawn for 80 values. At what cumulative frequency do you read the lower quartile?"
 type = "short_answer"
 answer = "20"
+working = """
+1. Find the right fraction of the total frequency, go across to the curve, then down to read the value.
+2. The lower quartile is 1/4 of the way through the data.
+3. 1/4 × 80 = 20.
+
+Answer: 20
+"""
+working_regular = """
+1. The lower quartile is 1/4 of the way through the data.
+2. 1/4 × 80 = 20.
+
+Answer: 20
+"""
 difficulty = 0.22
 generated = true
 
@@ -1474,6 +1980,19 @@ difficulty = 0.3
 prompt = "An ogive is drawn for 260 values. At what cumulative frequency do you read the upper quartile?"
 type = "short_answer"
 answer = "195"
+working = """
+1. Find the right fraction of the total frequency, go across to the curve, then down to read the value.
+2. The upper quartile is 3/4 of the way through the data.
+3. 3/4 × 260 = 195.
+
+Answer: 195
+"""
+working_regular = """
+1. The upper quartile is 3/4 of the way through the data.
+2. 3/4 × 260 = 195.
+
+Answer: 195
+"""
 difficulty = 0.3
 generated = true
 
@@ -1481,6 +2000,19 @@ generated = true
 prompt = "From an ogive, Q₁ = 18 and Q₃ = 31. What is the semi-interquartile range?"
 type = "short_answer"
 answer = "6.5"
+working = """
+1. The semi-interquartile range is half of the interquartile range.
+2. Semi-interquartile range = (Q₃ - Q₁) ÷ 2.
+3. (31 - 18) ÷ 2 = 6.5.
+
+Answer: 6.5
+"""
+working_regular = """
+1. Semi-interquartile range = (Q₃ - Q₁) ÷ 2.
+2. (31 - 18) ÷ 2 = 6.5.
+
+Answer: 6.5
+"""
 difficulty = 0.37
 generated = true
 
@@ -1502,6 +2034,19 @@ difficulty = 0.4
 prompt = "From an ogive, Q₁ = 48 and Q₃ = 78. What is the interquartile range?"
 type = "short_answer"
 answer = "30"
+working = """
+1. The interquartile range is the spread of the middle half of the data.
+2. Interquartile range = Q₃ - Q₁.
+3. 78 - 48 = 30.
+
+Answer: 30
+"""
+working_regular = """
+1. Interquartile range = Q₃ - Q₁.
+2. 78 - 48 = 30.
+
+Answer: 30
+"""
 difficulty = 0.44
 generated = true
 
@@ -1515,6 +2060,19 @@ difficulty = 0.5
 prompt = "From an ogive, Q₁ = 27 and Q₃ = 50. What is the interquartile range?"
 type = "short_answer"
 answer = "23"
+working = """
+1. The interquartile range is the spread of the middle half of the data.
+2. Interquartile range = Q₃ - Q₁.
+3. 50 - 27 = 23.
+
+Answer: 23
+"""
+working_regular = """
+1. Interquartile range = Q₃ - Q₁.
+2. 50 - 27 = 23.
+
+Answer: 23
+"""
 difficulty = 0.51
 generated = true
 
@@ -1522,6 +2080,21 @@ generated = true
 prompt = "Find the lower quartile of 16, 32, 13, 38, 15, 46, 4, 18, 14, 57, 24."
 type = "short_answer"
 answer = "14"
+working = """
+1. Put the data in order first. Q₁ is a quarter of the way through and Q₃ is three quarters of the way through.
+2. In order: 4, 13, 14, 15, 16, 18, 24, 32, 38, 46, 57.
+3. With n = 11, Q₁ is the 3rd value (14) and Q₃ is the 9th value (38).
+4. The lower quartile is 14.
+
+Answer: 14
+"""
+working_regular = """
+1. In order: 4, 13, 14, 15, 16, 18, 24, 32, 38, 46, 57.
+2. With n = 11, Q₁ is the 3rd value (14) and Q₃ is the 9th value (38).
+3. The lower quartile is 14.
+
+Answer: 14
+"""
 difficulty = 0.59
 generated = true
 
@@ -1529,6 +2102,21 @@ generated = true
 prompt = "Find the upper quartile of 32, 53, 22, 19, 41, 47, 36."
 type = "short_answer"
 answer = "47"
+working = """
+1. Put the data in order first. Q₁ is a quarter of the way through and Q₃ is three quarters of the way through.
+2. In order: 19, 22, 32, 36, 41, 47, 53.
+3. With n = 7, Q₁ is the 2nd value (22) and Q₃ is the 6th value (47).
+4. The upper quartile is 47.
+
+Answer: 47
+"""
+working_regular = """
+1. In order: 19, 22, 32, 36, 41, 47, 53.
+2. With n = 7, Q₁ is the 2nd value (22) and Q₃ is the 6th value (47).
+3. The upper quartile is 47.
+
+Answer: 47
+"""
 difficulty = 0.66
 generated = true
 
@@ -1536,6 +2124,21 @@ generated = true
 prompt = "Find the lower quartile of 36, 25, 58, 24, 55, 56, 38."
 type = "short_answer"
 answer = "25"
+working = """
+1. Put the data in order first. Q₁ is a quarter of the way through and Q₃ is three quarters of the way through.
+2. In order: 24, 25, 36, 38, 55, 56, 58.
+3. With n = 7, Q₁ is the 2nd value (25) and Q₃ is the 6th value (56).
+4. The lower quartile is 25.
+
+Answer: 25
+"""
+working_regular = """
+1. In order: 24, 25, 36, 38, 55, 56, 58.
+2. With n = 7, Q₁ is the 2nd value (25) and Q₃ is the 6th value (56).
+3. The lower quartile is 25.
+
+Answer: 25
+"""
 difficulty = 0.73
 generated = true
 
@@ -1543,6 +2146,19 @@ generated = true
 prompt = "Classes 8-11, 12-15, 16-19, 20-23, 24-27 have frequencies 9, 23, 6, 9, 13. Use the formula to find Q₁. Give your answer correct to 2 decimal places."
 type = "short_answer"
 answer = "12.54"
+working = """
+1. Use the same formula as the median, with the quartile's position instead of N/2.
+2. N = 60, so Q₁ is the 15th value, in class 12-15 (F = 9 before it, f = 23).
+3. Q₁ = L + ((position - F) ÷ f) × c = 11.5 + ((15 - 9) ÷ 23) × 4 = 12.54348… ≈ 12.54.
+
+Answer: 12.54
+"""
+working_regular = """
+1. N = 60, so Q₁ is the 15th value, in class 12-15 (F = 9 before it, f = 23).
+2. Q₁ = L + ((position - F) ÷ f) × c = 11.5 + ((15 - 9) ÷ 23) × 4 = 12.54348… ≈ 12.54.
+
+Answer: 12.54
+"""
 difficulty = 0.8
 generated = true
 
@@ -1550,6 +2166,19 @@ generated = true
 prompt = "Classes 20-24, 25-29, 30-34, 35-39, 40-44 have frequencies 14, 7, 17, 11, 11. Use the formula to find Q₁. Give your answer correct to 2 decimal places."
 type = "short_answer"
 answer = "25.21"
+working = """
+1. Use the same formula as the median, with the quartile's position instead of N/2.
+2. N = 60, so Q₁ is the 15th value, in class 25-29 (F = 14 before it, f = 7).
+3. Q₁ = L + ((position - F) ÷ f) × c = 24.5 + ((15 - 14) ÷ 7) × 5 = 25.21429… ≈ 25.21.
+
+Answer: 25.21
+"""
+working_regular = """
+1. N = 60, so Q₁ is the 15th value, in class 25-29 (F = 14 before it, f = 7).
+2. Q₁ = L + ((position - F) ÷ f) × c = 24.5 + ((15 - 14) ÷ 7) × 5 = 25.21429… ≈ 25.21.
+
+Answer: 25.21
+"""
 difficulty = 0.88
 generated = true
 
@@ -1557,6 +2186,19 @@ generated = true
 prompt = "Classes 24-27, 28-31, 32-35, 36-39, 40-43 have frequencies 25, 23, 21, 22, 13. Use the formula to find Q₃. Give your answer correct to 2 decimal places."
 type = "short_answer"
 answer = "37.14"
+working = """
+1. Use the same formula as the median, with the quartile's position instead of N/2.
+2. N = 104, so Q₃ is the 78th value, in class 36-39 (F = 69 before it, f = 22).
+3. Q₃ = L + ((position - F) ÷ f) × c = 35.5 + ((78 - 69) ÷ 22) × 4 = 37.13636… ≈ 37.14.
+
+Answer: 37.14
+"""
+working_regular = """
+1. N = 104, so Q₃ is the 78th value, in class 36-39 (F = 69 before it, f = 22).
+2. Q₃ = L + ((position - F) ÷ f) × c = 35.5 + ((78 - 69) ÷ 22) × 4 = 37.13636… ≈ 37.14.
+
+Answer: 37.14
+"""
 difficulty = 0.95
 generated = true
 
@@ -1845,6 +2487,19 @@ generated = true
 prompt = "What is the range of 39, 42, 14, 47, 10, 17?"
 type = "short_answer"
 answer = "37"
+working = """
+1. The range shows how spread out the data is: from the smallest to the largest.
+2. Range = largest - smallest.
+3. 47 - 10 = 37.
+
+Answer: 37
+"""
+working_regular = """
+1. Range = largest - smallest.
+2. 47 - 10 = 37.
+
+Answer: 37
+"""
 difficulty = 0.15
 generated = true
 
@@ -1859,6 +2514,19 @@ difficulty = 0.2
 prompt = "What is the range of 62, 49, 90, 96, 73?"
 type = "short_answer"
 answer = "47"
+working = """
+1. The range shows how spread out the data is: from the smallest to the largest.
+2. Range = largest - smallest.
+3. 96 - 49 = 47.
+
+Answer: 47
+"""
+working_regular = """
+1. Range = largest - smallest.
+2. 96 - 49 = 47.
+
+Answer: 47
+"""
 difficulty = 0.22
 generated = true
 
@@ -1866,6 +2534,19 @@ generated = true
 prompt = "What is the range of 97, 57, 28, 36, 34?"
 type = "short_answer"
 answer = "69"
+working = """
+1. The range shows how spread out the data is: from the smallest to the largest.
+2. Range = largest - smallest.
+3. 97 - 28 = 69.
+
+Answer: 69
+"""
+working_regular = """
+1. Range = largest - smallest.
+2. 97 - 28 = 69.
+
+Answer: 69
+"""
 difficulty = 0.3
 generated = true
 
@@ -1873,6 +2554,21 @@ generated = true
 prompt = "What is the mean deviation of 14, 5, 16, 17, 8?"
 type = "short_answer"
 answer = "4.4"
+working = """
+1. Mean deviation is the average distance from the mean, ignoring minus signs.
+2. Mean = 60 ÷ 5 = 12.
+3. |x - mean|: 2, 7, 4, 5, 4; their total is 22.
+4. Mean deviation = 22 ÷ 5 = 4.4.
+
+Answer: 4.4
+"""
+working_regular = """
+1. Mean = 60 ÷ 5 = 12.
+2. |x - mean|: 2, 7, 4, 5, 4; their total is 22.
+3. Mean deviation = 22 ÷ 5 = 4.4.
+
+Answer: 4.4
+"""
 difficulty = 0.37
 generated = true
 
@@ -1886,6 +2582,21 @@ difficulty = 0.4
 prompt = "What is the mean deviation of 4, 20, 7, 15, 19?"
 type = "short_answer"
 answer = "6"
+working = """
+1. Mean deviation is the average distance from the mean, ignoring minus signs.
+2. Mean = 65 ÷ 5 = 13.
+3. |x - mean|: 9, 7, 6, 2, 6; their total is 30.
+4. Mean deviation = 30 ÷ 5 = 6.
+
+Answer: 6
+"""
+working_regular = """
+1. Mean = 65 ÷ 5 = 13.
+2. |x - mean|: 9, 7, 6, 2, 6; their total is 30.
+3. Mean deviation = 30 ÷ 5 = 6.
+
+Answer: 6
+"""
 difficulty = 0.44
 generated = true
 
@@ -1900,6 +2611,21 @@ difficulty = 0.5
 prompt = "What is the mean deviation of 6, 6, 4, 8?"
 type = "short_answer"
 answer = "1"
+working = """
+1. Mean deviation is the average distance from the mean, ignoring minus signs.
+2. Mean = 24 ÷ 4 = 6.
+3. |x - mean|: 0, 0, 2, 2; their total is 4.
+4. Mean deviation = 4 ÷ 4 = 1.
+
+Answer: 1
+"""
+working_regular = """
+1. Mean = 24 ÷ 4 = 6.
+2. |x - mean|: 0, 0, 2, 2; their total is 4.
+3. Mean deviation = 4 ÷ 4 = 1.
+
+Answer: 1
+"""
 difficulty = 0.51
 generated = true
 
@@ -1907,6 +2633,21 @@ generated = true
 prompt = "What is the variance of 11, 10, 2, 12, 15?"
 type = "short_answer"
 answer = "18.8"
+working = """
+1. Variance is the average of the squared distances from the mean.
+2. Mean = 50 ÷ 5 = 10.
+3. (x - mean)²: 1, 0, 64, 4, 25; total 94.
+4. Variance = 94 ÷ 5 = 18.8.
+
+Answer: 18.8
+"""
+working_regular = """
+1. Mean = 50 ÷ 5 = 10.
+2. (x - mean)²: 1, 0, 64, 4, 25; total 94.
+3. Variance = 94 ÷ 5 = 18.8.
+
+Answer: 18.8
+"""
 difficulty = 0.59
 generated = true
 
@@ -1921,6 +2662,21 @@ difficulty = 0.6
 prompt = "What is the variance of 19, 7, 15, 3?"
 type = "short_answer"
 answer = "40"
+working = """
+1. Variance is the average of the squared distances from the mean.
+2. Mean = 44 ÷ 4 = 11.
+3. (x - mean)²: 64, 16, 16, 64; total 160.
+4. Variance = 160 ÷ 4 = 40.
+
+Answer: 40
+"""
+working_regular = """
+1. Mean = 44 ÷ 4 = 11.
+2. (x - mean)²: 64, 16, 16, 64; total 160.
+3. Variance = 160 ÷ 4 = 40.
+
+Answer: 40
+"""
 difficulty = 0.66
 generated = true
 
@@ -1928,6 +2684,21 @@ generated = true
 prompt = "What is the variance of 10, 10, 20, 13, 17?"
 type = "short_answer"
 answer = "15.6"
+working = """
+1. Variance is the average of the squared distances from the mean.
+2. Mean = 70 ÷ 5 = 14.
+3. (x - mean)²: 16, 16, 36, 1, 9; total 78.
+4. Variance = 78 ÷ 5 = 15.6.
+
+Answer: 15.6
+"""
+working_regular = """
+1. Mean = 70 ÷ 5 = 14.
+2. (x - mean)²: 16, 16, 36, 1, 9; total 78.
+3. Variance = 78 ÷ 5 = 15.6.
+
+Answer: 15.6
+"""
 difficulty = 0.73
 generated = true
 
@@ -1935,6 +2706,21 @@ generated = true
 prompt = "What is the standard deviation of 11, 2, 8, 8, 18, 1? Give your answer correct to 2 decimal places."
 type = "short_answer"
 answer = "5.69"
+working = """
+1. Standard deviation is the square root of the variance.
+2. Mean = 48 ÷ 6 = 8.
+3. (x - mean)²: 9, 36, 0, 0, 100, 49; variance = 194 ÷ 6 = 97/3.
+4. Standard deviation = √97/3 ≈ 5.69.
+
+Answer: 5.69
+"""
+working_regular = """
+1. Mean = 48 ÷ 6 = 8.
+2. (x - mean)²: 9, 36, 0, 0, 100, 49; variance = 194 ÷ 6 = 97/3.
+3. Standard deviation = √97/3 ≈ 5.69.
+
+Answer: 5.69
+"""
 difficulty = 0.8
 generated = true
 
@@ -1942,6 +2728,21 @@ generated = true
 prompt = "What is the standard deviation of 7, 3, 18, 20? Give your answer correct to 2 decimal places."
 type = "short_answer"
 answer = "7.18"
+working = """
+1. Standard deviation is the square root of the variance.
+2. Mean = 48 ÷ 4 = 12.
+3. (x - mean)²: 25, 81, 36, 64; variance = 206 ÷ 4 = 51.5.
+4. Standard deviation = √51.5 ≈ 7.18.
+
+Answer: 7.18
+"""
+working_regular = """
+1. Mean = 48 ÷ 4 = 12.
+2. (x - mean)²: 25, 81, 36, 64; variance = 206 ÷ 4 = 51.5.
+3. Standard deviation = √51.5 ≈ 7.18.
+
+Answer: 7.18
+"""
 difficulty = 0.88
 generated = true
 
@@ -1949,6 +2750,21 @@ generated = true
 prompt = "What is the standard deviation of 16, 7, 10, 11, 16, 12? Give your answer correct to 2 decimal places."
 type = "short_answer"
 answer = "3.21"
+working = """
+1. Standard deviation is the square root of the variance.
+2. Mean = 72 ÷ 6 = 12.
+3. (x - mean)²: 16, 25, 4, 1, 16, 0; variance = 62 ÷ 6 = 31/3.
+4. Standard deviation = √31/3 ≈ 3.21.
+
+Answer: 3.21
+"""
+working_regular = """
+1. Mean = 72 ÷ 6 = 12.
+2. (x - mean)²: 16, 25, 4, 1, 16, 0; variance = 62 ÷ 6 = 31/3.
+3. Standard deviation = √31/3 ≈ 3.21.
+
+Answer: 3.21
+"""
 difficulty = 0.95
 generated = true
 
@@ -2227,6 +3043,19 @@ generated = true
 prompt = "A bag holds 3 white, 4 blue and 11 yellow balls. One is picked at random. What is the probability that it is blue? Give a fraction in lowest terms."
 type = "short_answer"
 answer = "2/9"
+working = """
+1. Probability = favourable outcomes ÷ total outcomes, when each ball is equally likely.
+2. There are 18 balls and 4 are blue.
+3. P(blue) = 4/18 = 2/9.
+
+Answer: 2/9
+"""
+working_regular = """
+1. There are 18 balls and 4 are blue.
+2. P(blue) = 4/18 = 2/9.
+
+Answer: 2/9
+"""
 difficulty = 0.15
 generated = true
 
@@ -2234,6 +3063,19 @@ generated = true
 prompt = "A bag holds 4 green and 5 blue balls. One is picked at random. What is the probability that it is blue? Give a fraction in lowest terms."
 type = "short_answer"
 answer = "5/9"
+working = """
+1. Probability = favourable outcomes ÷ total outcomes, when each ball is equally likely.
+2. There are 9 balls and 5 are blue.
+3. P(blue) = 5/9.
+
+Answer: 5/9
+"""
+working_regular = """
+1. There are 9 balls and 5 are blue.
+2. P(blue) = 5/9.
+
+Answer: 5/9
+"""
 difficulty = 0.22
 generated = true
 
@@ -2253,6 +3095,19 @@ difficulty = 0.3
 prompt = "A bag holds 5 yellow, 5 blue and 10 red balls. One is picked at random. What is the probability that it is red? Give a fraction in lowest terms."
 type = "short_answer"
 answer = "1/2"
+working = """
+1. Probability = favourable outcomes ÷ total outcomes, when each ball is equally likely.
+2. There are 20 balls and 10 are red.
+3. P(red) = 10/20 = 1/2.
+
+Answer: 1/2
+"""
+working_regular = """
+1. There are 20 balls and 10 are red.
+2. P(red) = 10/20 = 1/2.
+
+Answer: 1/2
+"""
 difficulty = 0.3
 generated = true
 
@@ -2260,6 +3115,19 @@ generated = true
 prompt = "A fair die is thrown. What is the probability of a number greater than 4? Give a fraction in lowest terms."
 type = "short_answer"
 answer = "1/3"
+working = """
+1. A die has 6 equally likely outcomes. Count the ones that fit the event.
+2. Favourable outcomes: 5, 6 (2 of 6).
+3. P = 2/6 = 1/3.
+
+Answer: 1/3
+"""
+working_regular = """
+1. Favourable outcomes: 5, 6 (2 of 6).
+2. P = 2/6 = 1/3.
+
+Answer: 1/3
+"""
 difficulty = 0.37
 generated = true
 
@@ -2273,6 +3141,19 @@ difficulty = 0.4
 prompt = "Cards numbered 1 to 10 are shuffled and one is drawn. What is the probability that it shows a multiple of 3? Give a fraction in lowest terms."
 type = "short_answer"
 answer = "3/10"
+working = """
+1. Each card is equally likely. Count the numbers that fit, then divide by how many cards there are.
+2. Favourable numbers: 3, 6, 9 (3 of 10).
+3. P = 3/10.
+
+Answer: 3/10
+"""
+working_regular = """
+1. Favourable numbers: 3, 6, 9 (3 of 10).
+2. P = 3/10.
+
+Answer: 3/10
+"""
 difficulty = 0.44
 generated = true
 
@@ -2287,6 +3168,19 @@ difficulty = 0.5
 prompt = "Cards numbered 1 to 10 are shuffled and one is drawn. What is the probability that it shows an even number? Give a fraction in lowest terms."
 type = "short_answer"
 answer = "1/2"
+working = """
+1. Each card is equally likely. Count the numbers that fit, then divide by how many cards there are.
+2. Favourable numbers: 2, 4, 6, 8, 10 (5 of 10).
+3. P = 5/10 = 1/2.
+
+Answer: 1/2
+"""
+working_regular = """
+1. Favourable numbers: 2, 4, 6, 8, 10 (5 of 10).
+2. P = 5/10 = 1/2.
+
+Answer: 1/2
+"""
 difficulty = 0.51
 generated = true
 
@@ -2294,6 +3188,21 @@ generated = true
 prompt = "Two fair dice are thrown. What is the probability that the product is 4? Give a fraction in lowest terms."
 type = "short_answer"
 answer = "1/12"
+working = """
+1. List or draw a 6 by 6 table of the two dice, then count the boxes that fit.
+2. There are 6 × 6 = 36 equally likely outcomes.
+3. Favourable: (1, 4), (2, 2), (4, 1): 3 outcomes.
+4. P = 3/36 = 1/12.
+
+Answer: 1/12
+"""
+working_regular = """
+1. There are 6 × 6 = 36 equally likely outcomes.
+2. Favourable: (1, 4), (2, 2), (4, 1): 3 outcomes.
+3. P = 3/36 = 1/12.
+
+Answer: 1/12
+"""
 difficulty = 0.59
 generated = true
 
@@ -2301,6 +3210,21 @@ generated = true
 prompt = "Two fair dice are thrown. What is the probability that the product is 12? Give a fraction in lowest terms."
 type = "short_answer"
 answer = "1/9"
+working = """
+1. List or draw a 6 by 6 table of the two dice, then count the boxes that fit.
+2. There are 6 × 6 = 36 equally likely outcomes.
+3. Favourable: (2, 6), (3, 4), (4, 3), (6, 2): 4 outcomes.
+4. P = 4/36 = 1/9.
+
+Answer: 1/9
+"""
+working_regular = """
+1. There are 6 × 6 = 36 equally likely outcomes.
+2. Favourable: (2, 6), (3, 4), (4, 3), (6, 2): 4 outcomes.
+3. P = 4/36 = 1/9.
+
+Answer: 1/9
+"""
 difficulty = 0.66
 generated = true
 
@@ -2308,6 +3232,21 @@ generated = true
 prompt = "Two fair dice are thrown. What is the probability that the total is 9? Give a fraction in lowest terms."
 type = "short_answer"
 answer = "1/9"
+working = """
+1. List or draw a 6 by 6 table of the two dice, then count the boxes that fit.
+2. There are 6 × 6 = 36 equally likely outcomes.
+3. Favourable: (3, 6), (4, 5), (5, 4), (6, 3): 4 outcomes.
+4. P = 4/36 = 1/9.
+
+Answer: 1/9
+"""
+working_regular = """
+1. There are 6 × 6 = 36 equally likely outcomes.
+2. Favourable: (3, 6), (4, 5), (5, 4), (6, 3): 4 outcomes.
+3. P = 4/36 = 1/9.
+
+Answer: 1/9
+"""
 difficulty = 0.73
 generated = true
 
@@ -2315,6 +3254,19 @@ generated = true
 prompt = "A card is drawn from a well-shuffled pack of 52 playing cards. What is the probability that it is an ace or a king? Give a fraction in lowest terms."
 type = "short_answer"
 answer = "2/13"
+working = """
+1. Count the cards that fit, then divide by 52.
+2. A pack has 4 suits of 13 cards: 26 red, 26 black, and 12 picture cards.
+3. Favourable cards: 8. P = 8/52 = 2/13.
+
+Answer: 2/13
+"""
+working_regular = """
+1. A pack has 4 suits of 13 cards: 26 red, 26 black, and 12 picture cards.
+2. Favourable cards: 8. P = 8/52 = 2/13.
+
+Answer: 2/13
+"""
 difficulty = 0.8
 generated = true
 
@@ -2322,6 +3274,19 @@ generated = true
 prompt = "A card is drawn from a well-shuffled pack of 52 playing cards. What is the probability that it is a red picture card? Give a fraction in lowest terms."
 type = "short_answer"
 answer = "3/26"
+working = """
+1. Count the cards that fit, then divide by 52.
+2. A pack has 4 suits of 13 cards: 26 red, 26 black, and 12 picture cards.
+3. Favourable cards: 6. P = 6/52 = 3/26.
+
+Answer: 3/26
+"""
+working_regular = """
+1. A pack has 4 suits of 13 cards: 26 red, 26 black, and 12 picture cards.
+2. Favourable cards: 6. P = 6/52 = 3/26.
+
+Answer: 3/26
+"""
 difficulty = 0.88
 generated = true
 
@@ -2329,6 +3294,19 @@ generated = true
 prompt = "A card is drawn from a well-shuffled pack of 52 playing cards. What is the probability that it is a picture card (jack, queen or king)? Give a fraction in lowest terms."
 type = "short_answer"
 answer = "3/13"
+working = """
+1. Count the cards that fit, then divide by 52.
+2. A pack has 4 suits of 13 cards: 26 red, 26 black, and 12 picture cards.
+3. Favourable cards: 12. P = 12/52 = 3/13.
+
+Answer: 3/13
+"""
+working_regular = """
+1. A pack has 4 suits of 13 cards: 26 red, 26 black, and 12 picture cards.
+2. Favourable cards: 12. P = 12/52 = 3/13.
+
+Answer: 3/13
+"""
 difficulty = 0.95
 generated = true
 
@@ -2599,6 +3577,19 @@ generated = true
 prompt = "The probability that a bus is late is 0.37. What is the probability that it does not happen?"
 type = "short_answer"
 answer = "0.63"
+working = """
+1. An event either happens or it does not, so the two probabilities add up to 1.
+2. P(not A) = 1 - P(A).
+3. 1 - 0.37 = 0.63.
+
+Answer: 0.63
+"""
+working_regular = """
+1. P(not A) = 1 - P(A).
+2. 1 - 0.37 = 0.63.
+
+Answer: 0.63
+"""
 difficulty = 0.15
 generated = true
 
@@ -2613,6 +3604,19 @@ difficulty = 0.2
 prompt = "The probability that Kemi is chosen is 1/4. What is the probability that she is not chosen? Give a fraction in lowest terms."
 type = "short_answer"
 answer = "3/4"
+working = """
+1. An event either happens or it does not, so the two probabilities add up to 1.
+2. P(not A) = 1 - P(A).
+3. 1 - 1/4 = 3/4.
+
+Answer: 3/4
+"""
+working_regular = """
+1. P(not A) = 1 - P(A).
+2. 1 - 1/4 = 3/4.
+
+Answer: 3/4
+"""
 difficulty = 0.22
 generated = true
 
@@ -2620,6 +3624,19 @@ generated = true
 prompt = "The probability that a team wins its match is 0.53. What is the probability that it does not happen?"
 type = "short_answer"
 answer = "0.47"
+working = """
+1. An event either happens or it does not, so the two probabilities add up to 1.
+2. P(not A) = 1 - P(A).
+3. 1 - 0.53 = 0.47.
+
+Answer: 0.47
+"""
+working_regular = """
+1. P(not A) = 1 - P(A).
+2. 1 - 0.53 = 0.47.
+
+Answer: 0.47
+"""
 difficulty = 0.3
 generated = true
 
@@ -2627,6 +3644,19 @@ generated = true
 prompt = "A bag holds 6 blue, 11 green and 9 red beads. One is picked at random. What is the probability that it is red or blue? Give a fraction in lowest terms."
 type = "short_answer"
 answer = "15/26"
+working = """
+1. Mutually exclusive events cannot happen together, so P(A or B) = P(A) + P(B).
+2. A bead cannot be both colours, so the events are mutually exclusive: add.
+3. P = 9/26 + 6/26 = 15/26.
+
+Answer: 15/26
+"""
+working_regular = """
+1. A bead cannot be both colours, so the events are mutually exclusive: add.
+2. P = 9/26 + 6/26 = 15/26.
+
+Answer: 15/26
+"""
 difficulty = 0.37
 generated = true
 
@@ -2648,6 +3678,19 @@ difficulty = 0.4
 prompt = "A bag holds 11 blue, 11 red and 9 green beads. One is picked at random. What is the probability that it is blue or green? Give a fraction in lowest terms."
 type = "short_answer"
 answer = "20/31"
+working = """
+1. Mutually exclusive events cannot happen together, so P(A or B) = P(A) + P(B).
+2. A bead cannot be both colours, so the events are mutually exclusive: add.
+3. P = 11/31 + 9/31 = 20/31.
+
+Answer: 20/31
+"""
+working_regular = """
+1. A bead cannot be both colours, so the events are mutually exclusive: add.
+2. P = 11/31 + 9/31 = 20/31.
+
+Answer: 20/31
+"""
 difficulty = 0.44
 generated = true
 
@@ -2655,6 +3698,19 @@ generated = true
 prompt = "A bag holds 8 yellow, 3 red and 5 green beads. One is picked at random. What is the probability that it is green or yellow? Give a fraction in lowest terms."
 type = "short_answer"
 answer = "13/16"
+working = """
+1. Mutually exclusive events cannot happen together, so P(A or B) = P(A) + P(B).
+2. A bead cannot be both colours, so the events are mutually exclusive: add.
+3. P = 5/16 + 8/16 = 13/16.
+
+Answer: 13/16
+"""
+working_regular = """
+1. A bead cannot be both colours, so the events are mutually exclusive: add.
+2. P = 5/16 + 8/16 = 13/16.
+
+Answer: 13/16
+"""
 difficulty = 0.51
 generated = true
 
@@ -2662,6 +3718,19 @@ generated = true
 prompt = "A number is chosen at random from 1 to 24. What is the probability that it is a multiple of 4 or a multiple of 3? Give a fraction in lowest terms."
 type = "short_answer"
 answer = "1/2"
+working = """
+1. When events can happen together, take away the overlap once so it is not counted twice.
+2. Multiples of 4: 6. Multiples of 3: 8. Both: 2 (12, 24).
+3. P(A or B) = P(A) + P(B) - P(A and B) = (6 + 8 - 2)/24 = 12/24 = 1/2.
+
+Answer: 1/2
+"""
+working_regular = """
+1. Multiples of 4: 6. Multiples of 3: 8. Both: 2 (12, 24).
+2. P(A or B) = P(A) + P(B) - P(A and B) = (6 + 8 - 2)/24 = 12/24 = 1/2.
+
+Answer: 1/2
+"""
 difficulty = 0.59
 generated = true
 
@@ -2669,6 +3738,19 @@ generated = true
 prompt = "A number is chosen at random from 1 to 50. What is the probability that it is a prime number or a multiple of 3? Give a fraction in lowest terms."
 type = "short_answer"
 answer = "3/5"
+working = """
+1. When events can happen together, take away the overlap once so it is not counted twice.
+2. Prime numbers: 15. Multiples of 3: 16. Both: 1 (3).
+3. P(A or B) = P(A) + P(B) - P(A and B) = (15 + 16 - 1)/50 = 30/50 = 3/5.
+
+Answer: 3/5
+"""
+working_regular = """
+1. Prime numbers: 15. Multiples of 3: 16. Both: 1 (3).
+2. P(A or B) = P(A) + P(B) - P(A and B) = (15 + 16 - 1)/50 = 30/50 = 3/5.
+
+Answer: 3/5
+"""
 difficulty = 0.66
 generated = true
 
@@ -2683,6 +3765,19 @@ difficulty = 0.7
 prompt = "A number is chosen at random from 1 to 36. What is the probability that it is a perfect square or a multiple of 5? Give a fraction in lowest terms."
 type = "short_answer"
 answer = "1/3"
+working = """
+1. When events can happen together, take away the overlap once so it is not counted twice.
+2. Perfect squares: 6. Multiples of 5: 7. Both: 1 (25).
+3. P(A or B) = P(A) + P(B) - P(A and B) = (6 + 7 - 1)/36 = 12/36 = 1/3.
+
+Answer: 1/3
+"""
+working_regular = """
+1. Perfect squares: 6. Multiples of 5: 7. Both: 1 (25).
+2. P(A or B) = P(A) + P(B) - P(A and B) = (6 + 7 - 1)/36 = 12/36 = 1/3.
+
+Answer: 1/3
+"""
 difficulty = 0.73
 generated = true
 
@@ -2690,6 +3785,19 @@ generated = true
 prompt = "P(A) = 0.5, P(B) = 0.4 and P(A and B) = 0.3. What is P(A or B)?"
 type = "short_answer"
 answer = "0.6"
+working = """
+1. Adding P(A) and P(B) counts the overlap twice, so take it away once.
+2. P(A or B) = P(A) + P(B) - P(A and B).
+3. 0.5 + 0.4 - 0.3 = 0.6.
+
+Answer: 0.6
+"""
+working_regular = """
+1. P(A or B) = P(A) + P(B) - P(A and B).
+2. 0.5 + 0.4 - 0.3 = 0.6.
+
+Answer: 0.6
+"""
 difficulty = 0.8
 generated = true
 
@@ -2697,6 +3805,19 @@ generated = true
 prompt = "A card is drawn from a pack of 52. What is the probability that it is a picture card or a club? Give a fraction in lowest terms."
 type = "short_answer"
 answer = "11/26"
+working = """
+1. Some cards are in both groups. Take away the overlap once so it is not counted twice.
+2. P(picture card) = 12/52 and P(club) = 13/52; 3 cards are both.
+3. P = (12 + 13 - 3)/52 = 22/52 = 11/26.
+
+Answer: 11/26
+"""
+working_regular = """
+1. P(picture card) = 12/52 and P(club) = 13/52; 3 cards are both.
+2. P = (12 + 13 - 3)/52 = 22/52 = 11/26.
+
+Answer: 11/26
+"""
 difficulty = 0.88
 generated = true
 
@@ -2704,6 +3825,19 @@ generated = true
 prompt = "P(A) = 0.6, P(B) = 0.7 and P(A and B) = 0.4. What is P(A or B)?"
 type = "short_answer"
 answer = "0.9"
+working = """
+1. Adding P(A) and P(B) counts the overlap twice, so take it away once.
+2. P(A or B) = P(A) + P(B) - P(A and B).
+3. 0.6 + 0.7 - 0.4 = 0.9.
+
+Answer: 0.9
+"""
+working_regular = """
+1. P(A or B) = P(A) + P(B) - P(A and B).
+2. 0.6 + 0.7 - 0.4 = 0.9.
+
+Answer: 0.9
+"""
 difficulty = 0.95
 generated = true
 
@@ -2976,6 +4110,19 @@ generated = true
 prompt = "A coin is tossed and a die is thrown. What is the probability of a head and a number greater than 4? Give a fraction in lowest terms."
 type = "short_answer"
 answer = "1/6"
+working = """
+1. Independent events do not affect each other, so P(A and B) = P(A) × P(B).
+2. The events are independent, so multiply.
+3. P = 1/2 × 2/6 = 1/6.
+
+Answer: 1/6
+"""
+working_regular = """
+1. The events are independent, so multiply.
+2. P = 1/2 × 2/6 = 1/6.
+
+Answer: 1/6
+"""
 difficulty = 0.15
 generated = true
 
@@ -2983,6 +4130,19 @@ generated = true
 prompt = "A coin is tossed and a die is thrown. What is the probability of a head and an even number? Give a fraction in lowest terms."
 type = "short_answer"
 answer = "1/4"
+working = """
+1. Independent events do not affect each other, so P(A and B) = P(A) × P(B).
+2. The events are independent, so multiply.
+3. P = 1/2 × 3/6 = 1/4.
+
+Answer: 1/4
+"""
+working_regular = """
+1. The events are independent, so multiply.
+2. P = 1/2 × 3/6 = 1/4.
+
+Answer: 1/4
+"""
 difficulty = 0.22
 generated = true
 
@@ -2997,6 +4157,19 @@ difficulty = 0.3
 prompt = "A coin is tossed and a die is thrown. What is the probability of a tail and an odd number? Give a fraction in lowest terms."
 type = "short_answer"
 answer = "1/4"
+working = """
+1. Independent events do not affect each other, so P(A and B) = P(A) × P(B).
+2. The events are independent, so multiply.
+3. P = 1/2 × 3/6 = 1/4.
+
+Answer: 1/4
+"""
+working_regular = """
+1. The events are independent, so multiply.
+2. P = 1/2 × 3/6 = 1/4.
+
+Answer: 1/4
+"""
 difficulty = 0.3
 generated = true
 
@@ -3004,6 +4177,19 @@ generated = true
 prompt = "A bag has 6 green and 6 black balls. One is taken, replaced, and another taken. What is the probability that both are green? Give a fraction in lowest terms."
 type = "short_answer"
 answer = "1/4"
+working = """
+1. With replacement, the ball goes back, so the second draw has the same chances as the first.
+2. With replacement, the draws are independent.
+3. P = 6/12 × 6/12 = 1/4.
+
+Answer: 1/4
+"""
+working_regular = """
+1. With replacement, the draws are independent.
+2. P = 6/12 × 6/12 = 1/4.
+
+Answer: 1/4
+"""
 difficulty = 0.37
 generated = true
 
@@ -3018,6 +4204,19 @@ difficulty = 0.4
 prompt = "A bag has 6 black and 5 white balls. One is taken, replaced, and another taken. What is the probability that both are black? Give a fraction in lowest terms."
 type = "short_answer"
 answer = "36/121"
+working = """
+1. With replacement, the ball goes back, so the second draw has the same chances as the first.
+2. With replacement, the draws are independent.
+3. P = 6/11 × 6/11 = 36/121.
+
+Answer: 36/121
+"""
+working_regular = """
+1. With replacement, the draws are independent.
+2. P = 6/11 × 6/11 = 36/121.
+
+Answer: 36/121
+"""
 difficulty = 0.44
 generated = true
 
@@ -3025,6 +4224,19 @@ generated = true
 prompt = "A bag has 7 red and 6 green balls. One is taken, replaced, and another taken. What is the probability that both are red? Give a fraction in lowest terms."
 type = "short_answer"
 answer = "49/169"
+working = """
+1. With replacement, the ball goes back, so the second draw has the same chances as the first.
+2. With replacement, the draws are independent.
+3. P = 7/13 × 7/13 = 49/169.
+
+Answer: 49/169
+"""
+working_regular = """
+1. With replacement, the draws are independent.
+2. P = 7/13 × 7/13 = 49/169.
+
+Answer: 49/169
+"""
 difficulty = 0.51
 generated = true
 
@@ -3032,6 +4244,19 @@ generated = true
 prompt = "A bag has 11 red and 9 blue sweets. Two are taken without replacement. What is the probability of one of each colour? Give a fraction in lowest terms."
 type = "short_answer"
 answer = "99/190"
+working = """
+1. There are two orders, this colour then that one, or that then this. Find each and add them.
+2. Red then blue: 11/20 × 9/19. Blue then red: 9/20 × 11/19.
+3. Add: 2 × 99/380 = 99/190.
+
+Answer: 99/190
+"""
+working_regular = """
+1. Red then blue: 11/20 × 9/19. Blue then red: 9/20 × 11/19.
+2. Add: 2 × 99/380 = 99/190.
+
+Answer: 99/190
+"""
 difficulty = 0.59
 generated = true
 
@@ -3046,6 +4271,19 @@ difficulty = 0.6
 prompt = "A bag has 12 black and 6 yellow sweets. Two are taken without replacement. What is the probability of one of each colour? Give a fraction in lowest terms."
 type = "short_answer"
 answer = "8/17"
+working = """
+1. There are two orders, this colour then that one, or that then this. Find each and add them.
+2. Black then yellow: 12/18 × 6/17. Yellow then black: 6/18 × 12/17.
+3. Add: 2 × 72/306 = 8/17.
+
+Answer: 8/17
+"""
+working_regular = """
+1. Black then yellow: 12/18 × 6/17. Yellow then black: 6/18 × 12/17.
+2. Add: 2 × 72/306 = 8/17.
+
+Answer: 8/17
+"""
 difficulty = 0.66
 generated = true
 
@@ -3060,6 +4298,19 @@ difficulty = 0.7
 prompt = "A bag has 4 black and 4 blue sweets. Two are taken without replacement. What is the probability of one of each colour? Give a fraction in lowest terms."
 type = "short_answer"
 answer = "4/7"
+working = """
+1. There are two orders, this colour then that one, or that then this. Find each and add them.
+2. Black then blue: 4/8 × 4/7. Blue then black: 4/8 × 4/7.
+3. Add: 2 × 16/56 = 4/7.
+
+Answer: 4/7
+"""
+working_regular = """
+1. Black then blue: 4/8 × 4/7. Blue then black: 4/8 × 4/7.
+2. Add: 2 × 16/56 = 4/7.
+
+Answer: 4/7
+"""
 difficulty = 0.73
 generated = true
 
@@ -3067,6 +4318,19 @@ generated = true
 prompt = "The probabilities that Ada and Bayo hit a target are 0.3 and 0.2, independently. What is the probability that both hit it?"
 type = "short_answer"
 answer = "0.06"
+working = """
+1. Independent events do not affect each other, so multiply the probabilities.
+2. The two shots are independent, so multiply probabilities.
+3. P(both) = 0.3 × 0.2 = 0.06.
+
+Answer: 0.06
+"""
+working_regular = """
+1. The two shots are independent, so multiply probabilities.
+2. P(both) = 0.3 × 0.2 = 0.06.
+
+Answer: 0.06
+"""
 difficulty = 0.8
 generated = true
 
@@ -3074,6 +4338,19 @@ generated = true
 prompt = "The probabilities that Ada and Bayo hit a target are 0.5 and 0.9, independently. What is the probability that at least one hits it?"
 type = "short_answer"
 answer = "0.95"
+working = """
+1. Independent events do not affect each other, so multiply the probabilities.
+2. The two shots are independent, so multiply probabilities.
+3. P(neither) = 0.5 × 0.1 = 0.05, so P(at least one) = 1 - 0.05 = 0.95.
+
+Answer: 0.95
+"""
+working_regular = """
+1. The two shots are independent, so multiply probabilities.
+2. P(neither) = 0.5 × 0.1 = 0.05, so P(at least one) = 1 - 0.05 = 0.95.
+
+Answer: 0.95
+"""
 difficulty = 0.88
 generated = true
 
@@ -3081,5 +4358,18 @@ generated = true
 prompt = "The probabilities that Ada and Bayo hit a target are 0.7 and 0.2, independently. What is the probability that both hit it?"
 type = "short_answer"
 answer = "0.14"
+working = """
+1. Independent events do not affect each other, so multiply the probabilities.
+2. The two shots are independent, so multiply probabilities.
+3. P(both) = 0.7 × 0.2 = 0.14.
+
+Answer: 0.14
+"""
+working_regular = """
+1. The two shots are independent, so multiply probabilities.
+2. P(both) = 0.7 × 0.2 = 0.14.
+
+Answer: 0.14
+"""
 difficulty = 0.95
 generated = true

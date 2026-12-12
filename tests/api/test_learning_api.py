@@ -146,3 +146,29 @@ def test_a_wrong_answer_shows_the_correct_answer_and_a_right_one_does_not(client
 
     assert right["is_correct"] is True
     assert right["correct_answer"] is None
+
+
+def test_working_comes_only_with_the_answer(sign_in):
+    signed_in = sign_in("working_api_test", "ana")
+    database = signed_in.repositories["database"]
+    seed_institution(database)
+    client = TestClient(create_app(), headers=signed_in.headers)
+
+    question = next_activity(client, path="evaluation_first").json()["question"]
+
+    assert "working" not in question
+
+    with database.connect() as connection:
+        connection.execute(
+            "UPDATE questions SET working = ?, working_regular = ? "
+            "WHERE question_id = ?",
+            ("1. Every step.\n\nAnswer: x", "1. Short.", question["question_id"]),
+        )
+
+    result = client.post(
+        "/api/v1/learners/ana/answers",
+        json={"question_id": question["question_id"], "submitted_answer": "zzz"},
+    ).json()
+
+    assert result["working"] == "1. Every step.\n\nAnswer: x"
+    assert result["working_regular"] == "1. Short."

@@ -199,6 +199,8 @@ class Database:
                         ),
                     options TEXT NOT NULL DEFAULT '[]',
                     correct_answer TEXT NOT NULL DEFAULT '',
+                    working TEXT NOT NULL DEFAULT '',
+                    working_regular TEXT NOT NULL DEFAULT '',
 
                     FOREIGN KEY (concept_id)
                         REFERENCES concepts(concept_id)
@@ -340,6 +342,10 @@ _LATER_COLUMNS = {
     },
     "learning_content": {
         "regular_body": "TEXT NOT NULL DEFAULT ''",
+    },
+    "questions": {
+        "working": "TEXT NOT NULL DEFAULT ''",
+        "working_regular": "TEXT NOT NULL DEFAULT ''",
     },
 }
 

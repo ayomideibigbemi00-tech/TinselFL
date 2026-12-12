@@ -295,6 +295,20 @@ prompt = "Simplify the ratio 25 : 35."
 type = "multiple_choice"
 options = ["7 : 5", "5 : 7", "5 : 12", "12 : 7"]
 answer = "5 : 7"
+working = """
+1. To simplify a ratio, divide both numbers by the same number, just like simplifying a fraction. Use the HCF (highest common factor) to do it in one step.
+2. The HCF of 25 and 35 is 5.
+3. Divide both by 5: 25 ÷ 5 = 5 and 35 ÷ 5 = 7.
+4. 5 and 7 have no common factor except 1, so 5 : 7 is as simple as it gets.
+
+Answer: 5 : 7
+"""
+working_regular = """
+1. The HCF of 25 and 35 is 5.
+2. Divide both by 5: 25 ÷ 5 = 5 and 35 ÷ 5 = 7.
+
+Answer: 5 : 7
+"""
 difficulty = 0.15
 generated = true
 
@@ -310,6 +324,20 @@ prompt = "Simplify the ratio 63 : 56."
 type = "multiple_choice"
 options = ["9 : 8", "9 : 17", "8 : 9", "17 : 8"]
 answer = "9 : 8"
+working = """
+1. To simplify a ratio, divide both numbers by the same number, just like simplifying a fraction. Use the HCF (highest common factor) to do it in one step.
+2. The HCF of 63 and 56 is 7.
+3. Divide both by 7: 63 ÷ 7 = 9 and 56 ÷ 7 = 8.
+4. 9 and 8 have no common factor except 1, so 9 : 8 is as simple as it gets.
+
+Answer: 9 : 8
+"""
+working_regular = """
+1. The HCF of 63 and 56 is 7.
+2. Divide both by 7: 63 ÷ 7 = 9 and 56 ÷ 7 = 8.
+
+Answer: 9 : 8
+"""
 difficulty = 0.22
 generated = true
 
@@ -318,6 +346,20 @@ prompt = "Simplify the ratio 35 : 40."
 type = "multiple_choice"
 options = ["8 : 7", "7 : 8", "7 : 15", "15 : 8"]
 answer = "7 : 8"
+working = """
+1. To simplify a ratio, divide both numbers by the same number, just like simplifying a fraction. Use the HCF (highest common factor) to do it in one step.
+2. The HCF of 35 and 40 is 5.
+3. Divide both by 5: 35 ÷ 5 = 7 and 40 ÷ 5 = 8.
+4. 7 and 8 have no common factor except 1, so 7 : 8 is as simple as it gets.
+
+Answer: 7 : 8
+"""
+working_regular = """
+1. The HCF of 35 and 40 is 5.
+2. Divide both by 5: 35 ÷ 5 = 7 and 40 ÷ 5 = 8.
+
+Answer: 7 : 8
+"""
 difficulty = 0.3
 generated = true
 
@@ -326,6 +368,18 @@ prompt = "Simplify the ratio 5 g : 2 kg."
 type = "multiple_choice"
 options = ["5 : 2", "1 : 400", "1 : 4000", "400 : 1"]
 answer = "1 : 400"
+working = """
+1. A ratio only compares like with like, so first change both to the same unit. 2 kg = 2 × 1000 = 2000 g.
+2. Now the ratio is 5 : 2000. The HCF of 5 and 2000 is 5. Divide both by 5: 5 ÷ 5 = 1 and 2000 ÷ 5 = 400. So 1 : 400.
+
+Answer: 1 : 400
+"""
+working_regular = """
+1. Use the same unit: 2 kg = 2000 g.
+2. 5 : 2000. Divide both by their HCF, 5: 1 : 400.
+
+Answer: 1 : 400
+"""
 difficulty = 0.37
 generated = true
 
@@ -341,6 +395,18 @@ prompt = "Simplify the ratio 65 m : 1 km."
 type = "multiple_choice"
 options = ["65 : 1", "13 : 2000", "13 : 200", "200 : 13"]
 answer = "13 : 200"
+working = """
+1. A ratio only compares like with like, so first change both to the same unit. 1 km = 1 × 1000 = 1000 m.
+2. Now the ratio is 65 : 1000. The HCF of 65 and 1000 is 5. Divide both by 5: 65 ÷ 5 = 13 and 1000 ÷ 5 = 200. So 13 : 200.
+
+Answer: 13 : 200
+"""
+working_regular = """
+1. Use the same unit: 1 km = 1000 m.
+2. 65 : 1000. Divide both by their HCF, 5: 13 : 200.
+
+Answer: 13 : 200
+"""
 difficulty = 0.44
 generated = true
 
@@ -355,6 +421,21 @@ difficulty = 0.5
 prompt = "₦6,400 is shared between Ada and Bola in the ratio 3 : 5. How many naira does the smaller share get? Give the number without commas."
 type = "short_answer"
 answer = "2400"
+working = """
+1. The ratio 3 : 5 means Ada gets 3 parts and Bola gets 5 parts. Total parts: 3 + 5 = 8.
+2. One part: ₦6,400 ÷ 8 = ₦800.
+3. The smaller share is 3 parts: 3 × ₦800 = ₦2,400.
+4. Check: the two shares are ₦2,400 and ₦4,000, which add up to ₦6,400. ✓
+
+Answer: 2400
+"""
+working_regular = """
+1. Total parts: 3 + 5 = 8.
+2. One part: ₦6,400 ÷ 8 = ₦800.
+3. The smaller share is 3 parts: ₦2,400.
+
+Answer: 2400
+"""
 difficulty = 0.51
 generated = true
 
@@ -362,6 +443,21 @@ generated = true
 prompt = "₦32,000 is shared between Ada and Bola in the ratio 7 : 3. How many naira does the smaller share get? Give the number without commas."
 type = "short_answer"
 answer = "9600"
+working = """
+1. The ratio 7 : 3 means Ada gets 7 parts and Bola gets 3 parts. Total parts: 7 + 3 = 10.
+2. One part: ₦32,000 ÷ 10 = ₦3,200.
+3. The smaller share is 3 parts: 3 × ₦3,200 = ₦9,600.
+4. Check: the two shares are ₦22,400 and ₦9,600, which add up to ₦32,000. ✓
+
+Answer: 9600
+"""
+working_regular = """
+1. Total parts: 7 + 3 = 10.
+2. One part: ₦32,000 ÷ 10 = ₦3,200.
+3. The smaller share is 3 parts: ₦9,600.
+
+Answer: 9600
+"""
 difficulty = 0.59
 generated = true
 
@@ -376,6 +472,21 @@ difficulty = 0.6
 prompt = "₦6,600 is shared between Ada and Bola in the ratio 8 : 3. How many naira does the smaller share get? Give the number without commas."
 type = "short_answer"
 answer = "1800"
+working = """
+1. The ratio 8 : 3 means Ada gets 8 parts and Bola gets 3 parts. Total parts: 8 + 3 = 11.
+2. One part: ₦6,600 ÷ 11 = ₦600.
+3. The smaller share is 3 parts: 3 × ₦600 = ₦1,800.
+4. Check: the two shares are ₦4,800 and ₦1,800, which add up to ₦6,600. ✓
+
+Answer: 1800
+"""
+working_regular = """
+1. Total parts: 8 + 3 = 11.
+2. One part: ₦6,600 ÷ 11 = ₦600.
+3. The smaller share is 3 parts: ₦1,800.
+
+Answer: 1800
+"""
 difficulty = 0.66
 generated = true
 
@@ -383,6 +494,19 @@ generated = true
 prompt = "In a class, the ratio of girls to boys is 7 : 4. There are 99 pupils. How many boys are there?"
 type = "short_answer"
 answer = "36"
+working = """
+1. Girls : boys = 7 : 4 means 7 parts are girls and 4 parts are boys. Together that is 7 + 4 = 11 parts, and they make 99 pupils. So one part is 99 ÷ 11 = 9.
+2. Boys: 4 × 9 = 36.
+3. Check: girls are 7 × 9 = 63, and 63 + 36 = 99. ✓
+
+Answer: 36
+"""
+working_regular = """
+1. 7 + 4 = 11 parts make 99 pupils, so one part is 99 ÷ 11 = 9.
+2. Boys: 4 × 9 = 36.
+
+Answer: 36
+"""
 difficulty = 0.73
 generated = true
 
@@ -390,6 +514,19 @@ generated = true
 prompt = "In a class, the ratio of girls to boys is 3 : 2. There are 30 pupils. How many boys are there?"
 type = "short_answer"
 answer = "12"
+working = """
+1. Girls : boys = 3 : 2 means 3 parts are girls and 2 parts are boys. Together that is 3 + 2 = 5 parts, and they make 30 pupils. So one part is 30 ÷ 5 = 6.
+2. Boys: 2 × 6 = 12.
+3. Check: girls are 3 × 6 = 18, and 18 + 12 = 30. ✓
+
+Answer: 12
+"""
+working_regular = """
+1. 3 + 2 = 5 parts make 30 pupils, so one part is 30 ÷ 5 = 6.
+2. Boys: 2 × 6 = 12.
+
+Answer: 12
+"""
 difficulty = 0.8
 generated = true
 
@@ -397,6 +534,20 @@ generated = true
 prompt = "₦27,000 is shared among three children in the ratio 7 : 5 : 6. How many naira is the largest share? Give the number without commas."
 type = "short_answer"
 answer = "10500"
+working = """
+1. Each number in the ratio is a number of parts. Total parts: 7 + 5 + 6 = 18.
+2. One part: ₦27,000 ÷ 18 = ₦1,500.
+3. The largest share has the most parts, 7. Largest share: 7 × ₦1,500 = ₦10,500.
+
+Answer: 10500
+"""
+working_regular = """
+1. Total parts: 7 + 5 + 6 = 18.
+2. One part: ₦27,000 ÷ 18 = ₦1,500.
+3. Largest share: 7 × ₦1,500 = ₦10,500.
+
+Answer: 10500
+"""
 difficulty = 0.88
 generated = true
 
@@ -404,6 +555,20 @@ generated = true
 prompt = "₦71,500 is shared among three children in the ratio 8 : 2 : 1. How many naira is the largest share? Give the number without commas."
 type = "short_answer"
 answer = "52000"
+working = """
+1. Each number in the ratio is a number of parts. Total parts: 8 + 2 + 1 = 11.
+2. One part: ₦71,500 ÷ 11 = ₦6,500.
+3. The largest share has the most parts, 8. Largest share: 8 × ₦6,500 = ₦52,000.
+
+Answer: 52000
+"""
+working_regular = """
+1. Total parts: 8 + 2 + 1 = 11.
+2. One part: ₦71,500 ÷ 11 = ₦6,500.
+3. Largest share: 8 × ₦6,500 = ₦52,000.
+
+Answer: 52000
+"""
 difficulty = 0.95
 generated = true
 
@@ -709,6 +874,19 @@ generated = true
 prompt = "What is 35% of 600?"
 type = "short_answer"
 answer = "210"
+working = """
+1. Per cent means out of 100, so 35% = 35/100.
+2. "Of" means multiply, so work out 35/100 × 600.
+3. 600 ÷ 100 = 6, and 6 × 35 = 210. (This is 1% of 600, times 35.)
+
+Answer: 210
+"""
+working_regular = """
+1. 35% = 35/100.
+2. 35/100 × 600 = 210.
+
+Answer: 210
+"""
 difficulty = 0.15
 generated = true
 
@@ -716,6 +894,19 @@ generated = true
 prompt = "What is 5% of 280?"
 type = "short_answer"
 answer = "14"
+working = """
+1. Per cent means out of 100, so 5% = 5/100.
+2. "Of" means multiply, so work out 5/100 × 280.
+3. 280 ÷ 100 = 2.8, and 2.8 × 5 = 14. (This is 1% of 280, times 5.)
+
+Answer: 14
+"""
+working_regular = """
+1. 5% = 5/100.
+2. 5/100 × 280 = 14.
+
+Answer: 14
+"""
 difficulty = 0.22
 generated = true
 
@@ -730,6 +921,19 @@ difficulty = 0.3
 prompt = "What is 30% of 160?"
 type = "short_answer"
 answer = "48"
+working = """
+1. Per cent means out of 100, so 30% = 30/100.
+2. "Of" means multiply, so work out 30/100 × 160.
+3. 160 ÷ 100 = 1.6, and 1.6 × 30 = 48. (This is 1% of 160, times 30.)
+
+Answer: 48
+"""
+working_regular = """
+1. 30% = 30/100.
+2. 30/100 × 160 = 48.
+
+Answer: 48
+"""
 difficulty = 0.3
 generated = true
 
@@ -737,6 +941,18 @@ generated = true
 prompt = "Write 440 as a percentage of 550. Give the number only."
 type = "short_answer"
 answer = "80"
+working = """
+1. Write a fraction with the part on top and the whole at the bottom: 440/550.
+2. Multiply by 100 to turn it into a percentage: 440/550 × 100 = 44,000 ÷ 550 = 80%.
+3. Check: 80% of 550 = 440. ✓
+
+Answer: 80
+"""
+working_regular = """
+1. 440/550 × 100 = 80%.
+
+Answer: 80
+"""
 difficulty = 0.37
 generated = true
 
@@ -758,6 +974,18 @@ difficulty = 0.4
 prompt = "Write 50 as a percentage of 500. Give the number only."
 type = "short_answer"
 answer = "10"
+working = """
+1. Write a fraction with the part on top and the whole at the bottom: 50/500.
+2. Multiply by 100 to turn it into a percentage: 50/500 × 100 = 5,000 ÷ 500 = 10%.
+3. Check: 10% of 500 = 50. ✓
+
+Answer: 10
+"""
+working_regular = """
+1. 50/500 × 100 = 10%.
+
+Answer: 10
+"""
 difficulty = 0.44
 generated = true
 
@@ -765,6 +993,18 @@ generated = true
 prompt = "A school had 540 pupils. The number rose by 10%. How many pupils are there now?"
 type = "short_answer"
 answer = "594"
+working = """
+1. First find how much it changes by: 10% of 540 = 10/100 × 540 = 54.
+2. It went up, so add: 540 + 54 = 594.
+
+Answer: 594
+"""
+working_regular = """
+1. 10% of 540 = 54.
+2. 540 + 54 = 594.
+
+Answer: 594
+"""
 difficulty = 0.51
 generated = true
 
@@ -772,6 +1012,18 @@ generated = true
 prompt = "A school had 700 pupils. The number rose by 75%. How many pupils are there now? Give the number without commas."
 type = "short_answer"
 answer = "1225"
+working = """
+1. First find how much it changes by: 75% of 700 = 75/100 × 700 = 525.
+2. It went up, so add: 700 + 525 = 1,225.
+
+Answer: 1225
+"""
+working_regular = """
+1. 75% of 700 = 525.
+2. 700 + 525 = 1,225.
+
+Answer: 1225
+"""
 difficulty = 0.59
 generated = true
 
@@ -786,6 +1038,18 @@ difficulty = 0.6
 prompt = "A school had 840 pupils. The number rose by 5%. How many pupils are there now?"
 type = "short_answer"
 answer = "882"
+working = """
+1. First find how much it changes by: 5% of 840 = 5/100 × 840 = 42.
+2. It went up, so add: 840 + 42 = 882.
+
+Answer: 882
+"""
+working_regular = """
+1. 5% of 840 = 42.
+2. 840 + 42 = 882.
+
+Answer: 882
+"""
 difficulty = 0.66
 generated = true
 
@@ -793,6 +1057,18 @@ generated = true
 prompt = "A phone costs ₦24,400. Its price is cut by 20%. What is the new price, in naira? Give the number without commas."
 type = "short_answer"
 answer = "19520"
+working = """
+1. First find how much it changes by: 20% of 24,400 = 20/100 × 24,400 = 4,880.
+2. It went down, so take away: 24,400 - 4,880 = 19,520.
+
+Answer: 19520
+"""
+working_regular = """
+1. 20% of 24,400 = 4,880.
+2. 24,400 - 4,880 = 19,520.
+
+Answer: 19520
+"""
 difficulty = 0.73
 generated = true
 
@@ -800,6 +1076,18 @@ generated = true
 prompt = "A phone costs ₦10,100. Its price is cut by 20%. What is the new price, in naira? Give the number without commas."
 type = "short_answer"
 answer = "8080"
+working = """
+1. First find how much it changes by: 20% of 10,100 = 20/100 × 10,100 = 2,020.
+2. It went down, so take away: 10,100 - 2,020 = 8,080.
+
+Answer: 8080
+"""
+working_regular = """
+1. 20% of 10,100 = 2,020.
+2. 10,100 - 2,020 = 8,080.
+
+Answer: 8080
+"""
 difficulty = 0.8
 generated = true
 
@@ -807,6 +1095,21 @@ generated = true
 prompt = "After a 20% increase, the price of a bag of rice is ₦13,680. What was the price before the increase, in naira? Give the number without commas."
 type = "short_answer"
 answer = "11400"
+working = """
+1. The old price is 100%. After a 20% increase, the new price is 100% + 20% = 120% of the old price.
+2. So 120% is ₦13,680. Find 1% by dividing by 120: ₦13,680 ÷ 120 = ₦114.
+3. The old price is 100%: 100 × ₦114 = ₦11,400.
+4. Check: 20% of ₦11,400 is ₦2,280, and ₦11,400 + ₦2,280 = ₦13,680. ✓
+
+Answer: 11400
+"""
+working_regular = """
+1. The new price is 120% of the old price.
+2. 1% is ₦13,680 ÷ 120 = ₦114.
+3. 100% is ₦11,400.
+
+Answer: 11400
+"""
 difficulty = 0.88
 generated = true
 
@@ -814,5 +1117,20 @@ generated = true
 prompt = "After a 15% increase, the price of a bag of rice is ₦13,800. What was the price before the increase, in naira? Give the number without commas."
 type = "short_answer"
 answer = "12000"
+working = """
+1. The old price is 100%. After a 15% increase, the new price is 100% + 15% = 115% of the old price.
+2. So 115% is ₦13,800. Find 1% by dividing by 115: ₦13,800 ÷ 115 = ₦120.
+3. The old price is 100%: 100 × ₦120 = ₦12,000.
+4. Check: 15% of ₦12,000 is ₦1,800, and ₦12,000 + ₦1,800 = ₦13,800. ✓
+
+Answer: 12000
+"""
+working_regular = """
+1. The new price is 115% of the old price.
+2. 1% is ₦13,800 ÷ 115 = ₦120.
+3. 100% is ₦12,000.
+
+Answer: 12000
+"""
 difficulty = 0.95
 generated = true

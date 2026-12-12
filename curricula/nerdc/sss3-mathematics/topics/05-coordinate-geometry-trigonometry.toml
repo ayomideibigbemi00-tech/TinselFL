@@ -276,6 +276,19 @@ generated = true
 prompt = "What is the distance between (6, -1) and (-9, -9)?"
 type = "short_answer"
 answer = "17"
+working = """
+1. The changes in x and y make a right-angled triangle. Use Pythagoras.
+2. Distance = √((x₂ - x₁)² + (y₂ - y₁)²).
+3. √((-15)² + (-8)²) = √289 = 17.
+
+Answer: 17
+"""
+working_regular = """
+1. Distance = √((x₂ - x₁)² + (y₂ - y₁)²).
+2. √((-15)² + (-8)²) = √289 = 17.
+
+Answer: 17
+"""
 difficulty = 0.15
 generated = true
 
@@ -283,6 +296,19 @@ generated = true
 prompt = "What is the distance between (4, 0) and (-8, 5)?"
 type = "short_answer"
 answer = "13"
+working = """
+1. The changes in x and y make a right-angled triangle. Use Pythagoras.
+2. Distance = √((x₂ - x₁)² + (y₂ - y₁)²).
+3. √((-12)² + 5²) = √169 = 13.
+
+Answer: 13
+"""
+working_regular = """
+1. Distance = √((x₂ - x₁)² + (y₂ - y₁)²).
+2. √((-12)² + 5²) = √169 = 13.
+
+Answer: 13
+"""
 difficulty = 0.22
 generated = true
 
@@ -297,6 +323,19 @@ difficulty = 0.3
 prompt = "What is the distance between (-6, 0) and (10, 12)?"
 type = "short_answer"
 answer = "20"
+working = """
+1. The changes in x and y make a right-angled triangle. Use Pythagoras.
+2. Distance = √((x₂ - x₁)² + (y₂ - y₁)²).
+3. √(16² + 12²) = √400 = 20.
+
+Answer: 20
+"""
+working_regular = """
+1. Distance = √((x₂ - x₁)² + (y₂ - y₁)²).
+2. √(16² + 12²) = √400 = 20.
+
+Answer: 20
+"""
 difficulty = 0.3
 generated = true
 
@@ -305,6 +344,19 @@ prompt = "What is the mid-point of the line joining (-4, 4) and (-3, -8)?"
 type = "multiple_choice"
 options = ["(1, -12)", "(-3.5, -2)", "(-7, -4)", "(0.5, -6)"]
 answer = "(-3.5, -2)"
+working = """
+1. The mid-point is halfway: add the x's and halve, add the y's and halve.
+2. Mid-point = ((x₁ + x₂)/2, (y₁ + y₂)/2).
+3. ((-4 + (-3))/2, (4 + (-8))/2) = (-3.5, -2).
+
+Answer: (-3.5, -2)
+"""
+working_regular = """
+1. Mid-point = ((x₁ + x₂)/2, (y₁ + y₂)/2).
+2. ((-4 + (-3))/2, (4 + (-8))/2) = (-3.5, -2).
+
+Answer: (-3.5, -2)
+"""
 difficulty = 0.37
 generated = true
 
@@ -319,6 +371,19 @@ prompt = "What is the mid-point of the line joining (0, -4) and (-8, -3)?"
 type = "multiple_choice"
 options = ["(-4, 0.5)", "(-8, 1)", "(-8, -7)", "(-4, -3.5)"]
 answer = "(-4, -3.5)"
+working = """
+1. The mid-point is halfway: add the x's and halve, add the y's and halve.
+2. Mid-point = ((x₁ + x₂)/2, (y₁ + y₂)/2).
+3. ((0 + (-8))/2, (-4 + (-3))/2) = (-4, -3.5).
+
+Answer: (-4, -3.5)
+"""
+working_regular = """
+1. Mid-point = ((x₁ + x₂)/2, (y₁ + y₂)/2).
+2. ((0 + (-8))/2, (-4 + (-3))/2) = (-4, -3.5).
+
+Answer: (-4, -3.5)
+"""
 difficulty = 0.44
 generated = true
 
@@ -334,6 +399,19 @@ prompt = "What is the mid-point of the line joining (1, 6) and (-5, -6)?"
 type = "multiple_choice"
 options = ["(-3, -6)", "(-6, -12)", "(-2, 0)", "(-4, 0)"]
 answer = "(-2, 0)"
+working = """
+1. The mid-point is halfway: add the x's and halve, add the y's and halve.
+2. Mid-point = ((x₁ + x₂)/2, (y₁ + y₂)/2).
+3. ((1 + (-5))/2, (6 + (-6))/2) = (-2, 0).
+
+Answer: (-2, 0)
+"""
+working_regular = """
+1. Mid-point = ((x₁ + x₂)/2, (y₁ + y₂)/2).
+2. ((1 + (-5))/2, (6 + (-6))/2) = (-2, 0).
+
+Answer: (-2, 0)
+"""
 difficulty = 0.51
 generated = true
 
@@ -342,6 +420,19 @@ prompt = "M(-2, 5) is the mid-point of PQ and P is (2, 2). What is Q?"
 type = "multiple_choice"
 options = ["(0, 3.5)", "(6, -8)", "(-4, 3)", "(-6, 8)"]
 answer = "(-6, 8)"
+working = """
+1. Q is as far past the mid-point M as P is before it.
+2. Q = 2M - P, coordinate by coordinate.
+3. Q = (2 × (-2) - 2, 2 × 5 - 2) = (-6, 8).
+
+Answer: (-6, 8)
+"""
+working_regular = """
+1. Q = 2M - P, coordinate by coordinate.
+2. Q = (2 × (-2) - 2, 2 × 5 - 2) = (-6, 8).
+
+Answer: (-6, 8)
+"""
 difficulty = 0.59
 generated = true
 
@@ -350,6 +441,19 @@ prompt = "M(-4, 3) is the mid-point of PQ and P is (3, 0). What is Q?"
 type = "multiple_choice"
 options = ["(-7, 3)", "(-11, 6)", "(-0.5, 1.5)", "(11, -6)"]
 answer = "(-11, 6)"
+working = """
+1. Q is as far past the mid-point M as P is before it.
+2. Q = 2M - P, coordinate by coordinate.
+3. Q = (2 × (-4) - 3, 2 × 3 - 0) = (-11, 6).
+
+Answer: (-11, 6)
+"""
+working_regular = """
+1. Q = 2M - P, coordinate by coordinate.
+2. Q = (2 × (-4) - 3, 2 × 3 - 0) = (-11, 6).
+
+Answer: (-11, 6)
+"""
 difficulty = 0.66
 generated = true
 
@@ -364,6 +468,19 @@ prompt = "M(5, 3) is the mid-point of PQ and P is (-2, -4). What is Q?"
 type = "multiple_choice"
 options = ["(1.5, -0.5)", "(12, 10)", "(-12, -10)", "(7, 7)"]
 answer = "(12, 10)"
+working = """
+1. Q is as far past the mid-point M as P is before it.
+2. Q = 2M - P, coordinate by coordinate.
+3. Q = (2 × 5 - (-2), 2 × 3 - (-4)) = (12, 10).
+
+Answer: (12, 10)
+"""
+working_regular = """
+1. Q = 2M - P, coordinate by coordinate.
+2. Q = (2 × 5 - (-2), 2 × 3 - (-4)) = (12, 10).
+
+Answer: (12, 10)
+"""
 difficulty = 0.73
 generated = true
 
@@ -371,6 +488,19 @@ generated = true
 prompt = "The distance from (7, k) to (-1, -6) is 10 and k > -6. What is k?"
 type = "short_answer"
 answer = "0"
+working = """
+1. Use the distance formula, then solve for the unknown.
+2. (7 - (-1))² + (k - (-6))² = 10², so (k - (-6))² = 100 - 64 = 36.
+3. k - (-6) = ±6, so k = 0 or -12. Since k > -6, k = 0.
+
+Answer: 0
+"""
+working_regular = """
+1. (7 - (-1))² + (k - (-6))² = 10², so (k - (-6))² = 100 - 64 = 36.
+2. k - (-6) = ±6, so k = 0 or -12. Since k > -6, k = 0.
+
+Answer: 0
+"""
 difficulty = 0.8
 generated = true
 
@@ -378,6 +508,19 @@ generated = true
 prompt = "The distance from (8, k) to (-4, 5) is 13 and k > 5. What is k?"
 type = "short_answer"
 answer = "10"
+working = """
+1. Use the distance formula, then solve for the unknown.
+2. (8 - (-4))² + (k - 5)² = 13², so (k - 5)² = 169 - 144 = 25.
+3. k - 5 = ±5, so k = 10 or 0. Since k > 5, k = 10.
+
+Answer: 10
+"""
+working_regular = """
+1. (8 - (-4))² + (k - 5)² = 13², so (k - 5)² = 169 - 144 = 25.
+2. k - 5 = ±5, so k = 10 or 0. Since k > 5, k = 10.
+
+Answer: 10
+"""
 difficulty = 0.88
 generated = true
 
@@ -385,6 +528,19 @@ generated = true
 prompt = "The distance from (1, k) to (-4, -3) is 13 and k > -3. What is k?"
 type = "short_answer"
 answer = "9"
+working = """
+1. Use the distance formula, then solve for the unknown.
+2. (1 - (-4))² + (k - (-3))² = 13², so (k - (-3))² = 169 - 25 = 144.
+3. k - (-3) = ±12, so k = 9 or -15. Since k > -3, k = 9.
+
+Answer: 9
+"""
+working_regular = """
+1. (1 - (-4))² + (k - (-3))² = 13², so (k - (-3))² = 169 - 25 = 144.
+2. k - (-3) = ±12, so k = 9 or -15. Since k > -3, k = 9.
+
+Answer: 9
+"""
 difficulty = 0.95
 generated = true
 
@@ -659,6 +815,19 @@ generated = true
 prompt = "What is the y-intercept of -x + y = 8?"
 type = "short_answer"
 answer = "8"
+working = """
+1. The y-intercept is where the line crosses the y-axis; the x-intercept is where it crosses the x-axis.
+2. The y-intercept is where x = 0.
+3. y = 8, so y = 8.
+
+Answer: 8
+"""
+working_regular = """
+1. The y-intercept is where x = 0.
+2. y = 8, so y = 8.
+
+Answer: 8
+"""
 difficulty = 0.15
 generated = true
 
@@ -666,6 +835,19 @@ generated = true
 prompt = "What is the y-intercept of -3x + 5y = -40?"
 type = "short_answer"
 answer = "-8"
+working = """
+1. The y-intercept is where the line crosses the y-axis; the x-intercept is where it crosses the x-axis.
+2. The y-intercept is where x = 0.
+3. 5y = -40, so y = -8.
+
+Answer: -8
+"""
+working_regular = """
+1. The y-intercept is where x = 0.
+2. 5y = -40, so y = -8.
+
+Answer: -8
+"""
 difficulty = 0.22
 generated = true
 
@@ -679,6 +861,19 @@ difficulty = 0.3
 prompt = "What is the y-intercept of 6x + 5y = -10?"
 type = "short_answer"
 answer = "-2"
+working = """
+1. The y-intercept is where the line crosses the y-axis; the x-intercept is where it crosses the x-axis.
+2. The y-intercept is where x = 0.
+3. 5y = -10, so y = -2.
+
+Answer: -2
+"""
+working_regular = """
+1. The y-intercept is where x = 0.
+2. 5y = -10, so y = -2.
+
+Answer: -2
+"""
 difficulty = 0.3
 generated = true
 
@@ -686,6 +881,19 @@ generated = true
 prompt = "What is the gradient of 5x + 8y + 9 = 0? Give a fraction or whole number."
 type = "short_answer"
 answer = "-5/8"
+working = """
+1. Make y the subject. Then the number in front of x is the gradient.
+2. Make y the subject: 8y = -5x - 9.
+3. Gradient = -(coefficient of x) ÷ (coefficient of y) = -5/8.
+
+Answer: -5/8
+"""
+working_regular = """
+1. Make y the subject: 8y = -5x - 9.
+2. Gradient = -(coefficient of x) ÷ (coefficient of y) = -5/8.
+
+Answer: -5/8
+"""
 difficulty = 0.37
 generated = true
 
@@ -693,6 +901,19 @@ generated = true
 prompt = "What is the gradient of -5x + 2y + 9 = 0? Give a fraction or whole number."
 type = "short_answer"
 answer = "5/2"
+working = """
+1. Make y the subject. Then the number in front of x is the gradient.
+2. Make y the subject: 2y = 5x - 9.
+3. Gradient = -(coefficient of x) ÷ (coefficient of y) = 5/2.
+
+Answer: 5/2
+"""
+working_regular = """
+1. Make y the subject: 2y = 5x - 9.
+2. Gradient = -(coefficient of x) ÷ (coefficient of y) = 5/2.
+
+Answer: 5/2
+"""
 difficulty = 0.44
 generated = true
 
@@ -713,6 +934,19 @@ difficulty = 0.5
 prompt = "What is the gradient of -8x + 7y - 4 = 0? Give a fraction or whole number."
 type = "short_answer"
 answer = "8/7"
+working = """
+1. Make y the subject. Then the number in front of x is the gradient.
+2. Make y the subject: 7y = 8x + 4.
+3. Gradient = -(coefficient of x) ÷ (coefficient of y) = 8/7.
+
+Answer: 8/7
+"""
+working_regular = """
+1. Make y the subject: 7y = 8x + 4.
+2. Gradient = -(coefficient of x) ÷ (coefficient of y) = 8/7.
+
+Answer: 8/7
+"""
 difficulty = 0.51
 generated = true
 
@@ -721,6 +955,19 @@ prompt = "Which is the equation of the line through (-2, -2) parallel to y = -2x
 type = "multiple_choice"
 options = ["y = -2x + 1", "y = x/2 - 1", "y = -2x - 6", "y = -2x + 2"]
 answer = "y = -2x - 6"
+working = """
+1. Parallel lines never meet, so they have the same steepness.
+2. Parallel lines have equal gradients: m = -2.
+3. -2 = -2 × (-2) + c, so c = -6: y = -2x - 6.
+
+Answer: y = -2x - 6
+"""
+working_regular = """
+1. Parallel lines have equal gradients: m = -2.
+2. -2 = -2 × (-2) + c, so c = -6: y = -2x - 6.
+
+Answer: y = -2x - 6
+"""
 difficulty = 0.59
 generated = true
 
@@ -729,6 +976,19 @@ prompt = "Which is the equation of the line through (-1, 1) parallel to y = 3x -
 type = "multiple_choice"
 options = ["y = 3x - 5", "y = -x/3 + 2/3", "y = 3x + 4", "y = 3x - 2"]
 answer = "y = 3x + 4"
+working = """
+1. Parallel lines never meet, so they have the same steepness.
+2. Parallel lines have equal gradients: m = 3.
+3. 1 = 3 × (-1) + c, so c = 4: y = 3x + 4.
+
+Answer: y = 3x + 4
+"""
+working_regular = """
+1. Parallel lines have equal gradients: m = 3.
+2. 1 = 3 × (-1) + c, so c = 4: y = 3x + 4.
+
+Answer: y = 3x + 4
+"""
 difficulty = 0.66
 generated = true
 
@@ -744,6 +1004,19 @@ prompt = "Which is the equation of the line through (-2, -6) parallel to y = -3x
 type = "multiple_choice"
 options = ["y = -3x + 5", "y = -3x", "y = -3x - 12", "y = x/3 - 16/3"]
 answer = "y = -3x - 12"
+working = """
+1. Parallel lines never meet, so they have the same steepness.
+2. Parallel lines have equal gradients: m = -3.
+3. -6 = -3 × (-2) + c, so c = -12: y = -3x - 12.
+
+Answer: y = -3x - 12
+"""
+working_regular = """
+1. Parallel lines have equal gradients: m = -3.
+2. -6 = -3 × (-2) + c, so c = -12: y = -3x - 12.
+
+Answer: y = -3x - 12
+"""
 difficulty = 0.73
 generated = true
 
@@ -752,6 +1025,19 @@ prompt = "Which line is perpendicular to y = -3x - 3 and passes through (-3, 2)?
 type = "multiple_choice"
 options = ["y = -x/3 + 1", "y = x/3 + 2", "y = -3x - 7", "y = x/3 + 3"]
 answer = "y = x/3 + 3"
+working = """
+1. Perpendicular lines meet at a right angle. Flip the gradient and change its sign.
+2. Perpendicular gradients multiply to -1: m = -1 ÷ (-3) = 1/3.
+3. 2 = 1/3 × (-3) + c, so c = 3: y = x/3 + 3.
+
+Answer: y = x/3 + 3
+"""
+working_regular = """
+1. Perpendicular gradients multiply to -1: m = -1 ÷ (-3) = 1/3.
+2. 2 = 1/3 × (-3) + c, so c = 3: y = x/3 + 3.
+
+Answer: y = x/3 + 3
+"""
 difficulty = 0.8
 generated = true
 
@@ -760,6 +1046,19 @@ prompt = "Which line is perpendicular to y = 4x - 4 and passes through (-1, 5)?"
 type = "multiple_choice"
 options = ["y = -x/4 + 19/4", "y = -x/4 + 5", "y = x/4 + 21/4", "y = 4x + 9"]
 answer = "y = -x/4 + 19/4"
+working = """
+1. Perpendicular lines meet at a right angle. Flip the gradient and change its sign.
+2. Perpendicular gradients multiply to -1: m = -1 ÷ 4 = -1/4.
+3. 5 = -1/4 × (-1) + c, so c = 19/4: y = -x/4 + 19/4.
+
+Answer: y = -x/4 + 19/4
+"""
+working_regular = """
+1. Perpendicular gradients multiply to -1: m = -1 ÷ 4 = -1/4.
+2. 5 = -1/4 × (-1) + c, so c = 19/4: y = -x/4 + 19/4.
+
+Answer: y = -x/4 + 19/4
+"""
 difficulty = 0.88
 generated = true
 
@@ -768,6 +1067,19 @@ prompt = "Which line is perpendicular to y = -2x - 4 and passes through (4, -6)?
 type = "multiple_choice"
 options = ["y = x/2 - 8", "y = -2x + 2", "y = x/2 - 6", "y = -x/2 - 4"]
 answer = "y = x/2 - 8"
+working = """
+1. Perpendicular lines meet at a right angle. Flip the gradient and change its sign.
+2. Perpendicular gradients multiply to -1: m = -1 ÷ (-2) = 1/2.
+3. -6 = 1/2 × 4 + c, so c = -8: y = x/2 - 8.
+
+Answer: y = x/2 - 8
+"""
+working_regular = """
+1. Perpendicular gradients multiply to -1: m = -1 ÷ (-2) = 1/2.
+2. -6 = 1/2 × 4 + c, so c = -8: y = x/2 - 8.
+
+Answer: y = x/2 - 8
+"""
 difficulty = 0.95
 generated = true
 
@@ -1034,6 +1346,19 @@ generated = true
 prompt = "WXYZ is a parallelogram of area 92 cm². F is a point on ZY. What is the area of triangle WXF, in cm²?"
 type = "short_answer"
 answer = "46"
+working = """
+1. A triangle on the same base and between the same parallels as a parallelogram has half its area.
+2. Triangle WXF and the parallelogram share base WX and lie between the same parallels.
+3. So the triangle has half the area: 92 ÷ 2 = 46 cm².
+
+Answer: 46
+"""
+working_regular = """
+1. Triangle WXF and the parallelogram share base WX and lie between the same parallels.
+2. So the triangle has half the area: 92 ÷ 2 = 46 cm².
+
+Answer: 46
+"""
 difficulty = 0.15
 generated = true
 
@@ -1047,6 +1372,19 @@ difficulty = 0.2
 prompt = "PQRS is a parallelogram of area 72 cm². T is a point on SR. What is the area of triangle PQT, in cm²?"
 type = "short_answer"
 answer = "36"
+working = """
+1. A triangle on the same base and between the same parallels as a parallelogram has half its area.
+2. Triangle PQT and the parallelogram share base PQ and lie between the same parallels.
+3. So the triangle has half the area: 72 ÷ 2 = 36 cm².
+
+Answer: 36
+"""
+working_regular = """
+1. Triangle PQT and the parallelogram share base PQ and lie between the same parallels.
+2. So the triangle has half the area: 72 ÷ 2 = 36 cm².
+
+Answer: 36
+"""
 difficulty = 0.22
 generated = true
 
@@ -1060,6 +1398,19 @@ difficulty = 0.3
 prompt = "KLMN is a parallelogram of area 20 cm². T is a point on NM. What is the area of triangle KLT, in cm²?"
 type = "short_answer"
 answer = "10"
+working = """
+1. A triangle on the same base and between the same parallels as a parallelogram has half its area.
+2. Triangle KLT and the parallelogram share base KL and lie between the same parallels.
+3. So the triangle has half the area: 20 ÷ 2 = 10 cm².
+
+Answer: 10
+"""
+working_regular = """
+1. Triangle KLT and the parallelogram share base KL and lie between the same parallels.
+2. So the triangle has half the area: 20 ÷ 2 = 10 cm².
+
+Answer: 10
+"""
 difficulty = 0.3
 generated = true
 
@@ -1067,6 +1418,19 @@ generated = true
 prompt = "Two parallelograms stand on the same base and between the same parallels. One has area 26 cm². What is the area of the other, in cm²?"
 type = "short_answer"
 answer = "26"
+working = """
+1. Between the same parallels means the same height. Same base and same height give the same area.
+2. Parallelograms on the same base and between the same parallels are equal in area.
+3. So the other also has area 26 cm².
+
+Answer: 26
+"""
+working_regular = """
+1. Parallelograms on the same base and between the same parallels are equal in area.
+2. So the other also has area 26 cm².
+
+Answer: 26
+"""
 difficulty = 0.37
 generated = true
 
@@ -1080,6 +1444,19 @@ difficulty = 0.4
 prompt = "Two parallelograms stand on the same base and between the same parallels. One has area 12 cm². What is the area of the other, in cm²?"
 type = "short_answer"
 answer = "12"
+working = """
+1. Between the same parallels means the same height. Same base and same height give the same area.
+2. Parallelograms on the same base and between the same parallels are equal in area.
+3. So the other also has area 12 cm².
+
+Answer: 12
+"""
+working_regular = """
+1. Parallelograms on the same base and between the same parallels are equal in area.
+2. So the other also has area 12 cm².
+
+Answer: 12
+"""
 difficulty = 0.44
 generated = true
 
@@ -1087,6 +1464,19 @@ generated = true
 prompt = "Two parallelograms stand on the same base and between the same parallels. One has area 46 cm². What is the area of the other, in cm²?"
 type = "short_answer"
 answer = "46"
+working = """
+1. Between the same parallels means the same height. Same base and same height give the same area.
+2. Parallelograms on the same base and between the same parallels are equal in area.
+3. So the other also has area 46 cm².
+
+Answer: 46
+"""
+working_regular = """
+1. Parallelograms on the same base and between the same parallels are equal in area.
+2. So the other also has area 46 cm².
+
+Answer: 46
+"""
 difficulty = 0.51
 generated = true
 
@@ -1094,6 +1484,19 @@ generated = true
 prompt = "Triangles ABC and ABD lie on the same base AB, with CD parallel to AB. Triangle ABC has area 44 cm². What is the area of triangle ABD, in cm²?"
 type = "short_answer"
 answer = "44"
+working = """
+1. Between the same parallels means the same height. Same base and same height give the same area.
+2. Triangles on the same base and between the same parallels are equal in area.
+3. So triangle ABD also has area 44 cm².
+
+Answer: 44
+"""
+working_regular = """
+1. Triangles on the same base and between the same parallels are equal in area.
+2. So triangle ABD also has area 44 cm².
+
+Answer: 44
+"""
 difficulty = 0.59
 generated = true
 
@@ -1108,6 +1511,19 @@ difficulty = 0.6
 prompt = "Triangles ABC and ABD lie on the same base AB, with CD parallel to AB. Triangle ABC has area 54 cm². What is the area of triangle ABD, in cm²?"
 type = "short_answer"
 answer = "54"
+working = """
+1. Between the same parallels means the same height. Same base and same height give the same area.
+2. Triangles on the same base and between the same parallels are equal in area.
+3. So triangle ABD also has area 54 cm².
+
+Answer: 54
+"""
+working_regular = """
+1. Triangles on the same base and between the same parallels are equal in area.
+2. So triangle ABD also has area 54 cm².
+
+Answer: 54
+"""
 difficulty = 0.66
 generated = true
 
@@ -1115,6 +1531,19 @@ generated = true
 prompt = "Triangles PQR and PQS lie on the same base PQ, with RS parallel to PQ. Triangle PQR has area 32 cm². What is the area of triangle PQS, in cm²?"
 type = "short_answer"
 answer = "32"
+working = """
+1. Between the same parallels means the same height. Same base and same height give the same area.
+2. Triangles on the same base and between the same parallels are equal in area.
+3. So triangle PQS also has area 32 cm².
+
+Answer: 32
+"""
+working_regular = """
+1. Triangles on the same base and between the same parallels are equal in area.
+2. So triangle PQS also has area 32 cm².
+
+Answer: 32
+"""
 difficulty = 0.73
 generated = true
 
@@ -1122,6 +1551,19 @@ generated = true
 prompt = "A triangle and a parallelogram stand on the same 12 cm base between the same parallels. The triangle's area is 24 cm². What is the area of the parallelogram, in cm²?"
 type = "short_answer"
 answer = "48"
+working = """
+1. Same base, same parallels: the triangle is half the parallelogram, so the parallelogram is double.
+2. The parallelogram has twice the triangle's area.
+3. 2 × 24 = 48 cm².
+
+Answer: 48
+"""
+working_regular = """
+1. The parallelogram has twice the triangle's area.
+2. 2 × 24 = 48 cm².
+
+Answer: 48
+"""
 difficulty = 0.8
 generated = true
 
@@ -1129,6 +1571,19 @@ generated = true
 prompt = "A triangle and a parallelogram stand on the same 13 cm base between the same parallels. The triangle's area is 71.5 cm². What is the distance between the parallels, in cm?"
 type = "short_answer"
 answer = "11"
+working = """
+1. Between the same parallels means the same height. Find the height from the area.
+2. Triangle area = ½ × base × height.
+3. 71.5 = ½ × 13 × h, so h = 11 cm.
+
+Answer: 11
+"""
+working_regular = """
+1. Triangle area = ½ × base × height.
+2. 71.5 = ½ × 13 × h, so h = 11 cm.
+
+Answer: 11
+"""
 difficulty = 0.88
 generated = true
 
@@ -1136,6 +1591,19 @@ generated = true
 prompt = "A triangle and a parallelogram stand on the same 8 cm base between the same parallels. The triangle's area is 56 cm². What is the distance between the parallels, in cm?"
 type = "short_answer"
 answer = "14"
+working = """
+1. Between the same parallels means the same height. Find the height from the area.
+2. Triangle area = ½ × base × height.
+3. 56 = ½ × 8 × h, so h = 14 cm.
+
+Answer: 14
+"""
+working_regular = """
+1. Triangle area = ½ × base × height.
+2. 56 = ½ × 8 × h, so h = 14 cm.
+
+Answer: 14
+"""
 difficulty = 0.95
 generated = true
 
@@ -1422,6 +1890,19 @@ generated = true
 prompt = "What is the exact value of 2 × sin 60° × cos 30°? Give a fraction or whole number."
 type = "short_answer"
 answer = "3/2"
+working = """
+1. Put in the exact values, then use the surd rules.
+2. sin 60° = √3/2 and cos 30° = √3/2.
+3. 2 × sin 60° × cos 30° = 2 × √3/2 × √3/2 = 3/2.
+
+Answer: 3/2
+"""
+working_regular = """
+1. sin 60° = √3/2 and cos 30° = √3/2.
+2. 2 × sin 60° × cos 30° = 2 × √3/2 × √3/2 = 3/2.
+
+Answer: 3/2
+"""
 difficulty = 0.15
 generated = true
 
@@ -1429,6 +1910,19 @@ generated = true
 prompt = "What is the exact value of 4 tan² 45°? Give a fraction or whole number."
 type = "short_answer"
 answer = "4"
+working = """
+1. Put in the exact values, then use the surd rules.
+2. tan 45° = 1 and tan 45° = 1.
+3. 4 tan² 45° = 4 × 1 × 1 = 4.
+
+Answer: 4
+"""
+working_regular = """
+1. tan 45° = 1 and tan 45° = 1.
+2. 4 tan² 45° = 4 × 1 × 1 = 4.
+
+Answer: 4
+"""
 difficulty = 0.22
 generated = true
 
@@ -1436,6 +1930,19 @@ generated = true
 prompt = "What is the exact value of cos² 30°? Give a fraction or whole number."
 type = "short_answer"
 answer = "3/4"
+working = """
+1. Put in the exact values, then use the surd rules.
+2. cos 30° = √3/2 and cos 30° = √3/2.
+3. cos² 30° = √3/2 × √3/2 = 3/4.
+
+Answer: 3/4
+"""
+working_regular = """
+1. cos 30° = √3/2 and cos 30° = √3/2.
+2. cos² 30° = √3/2 × √3/2 = 3/4.
+
+Answer: 3/4
+"""
 difficulty = 0.3
 generated = true
 
@@ -1444,6 +1951,19 @@ prompt = "Solve sin x = √3/2 for 0° ≤ x ≤ 360°."
 type = "multiple_choice"
 options = ["x = 60° only", "x = 60° or 120°", "x = 60° or 300°", "x = 150° or 210°"]
 answer = "x = 60° or 120°"
+working = """
+1. Find the reference angle first, then use the signs in the four quarters to find every answer.
+2. The acute angle with sin = √3/2 is 60°.
+3. sin is positive in the 1st and 2nd quadrants, so x = 60° or 120°.
+
+Answer: x = 60° or 120°
+"""
+working_regular = """
+1. The acute angle with sin = √3/2 is 60°.
+2. sin is positive in the 1st and 2nd quadrants, so x = 60° or 120°.
+
+Answer: x = 60° or 120°
+"""
 difficulty = 0.37
 generated = true
 
@@ -1466,6 +1986,19 @@ prompt = "Solve cos x = -1/2 for 0° ≤ x ≤ 360°."
 type = "multiple_choice"
 options = ["x = 60° or 300°", "x = 120° only", "x = 60° or 120°", "x = 120° or 240°"]
 answer = "x = 120° or 240°"
+working = """
+1. Find the reference angle first, then use the signs in the four quarters to find every answer.
+2. The acute angle with cos = 1/2 is 60°.
+3. cos is negative in the 2nd and 3rd quadrants, so x = 120° or 240°.
+
+Answer: x = 120° or 240°
+"""
+working_regular = """
+1. The acute angle with cos = 1/2 is 60°.
+2. cos is negative in the 2nd and 3rd quadrants, so x = 120° or 240°.
+
+Answer: x = 120° or 240°
+"""
 difficulty = 0.44
 generated = true
 
@@ -1487,6 +2020,19 @@ prompt = "Solve sin x = √2/2 for 0° ≤ x ≤ 360°."
 type = "multiple_choice"
 options = ["x = 45° or 135°", "x = 135° or 225°", "x = 45° or 315°", "x = 45° only"]
 answer = "x = 45° or 135°"
+working = """
+1. Find the reference angle first, then use the signs in the four quarters to find every answer.
+2. The acute angle with sin = √2/2 is 45°.
+3. sin is positive in the 1st and 2nd quadrants, so x = 45° or 135°.
+
+Answer: x = 45° or 135°
+"""
+working_regular = """
+1. The acute angle with sin = √2/2 is 45°.
+2. sin is positive in the 1st and 2nd quadrants, so x = 45° or 135°.
+
+Answer: x = 45° or 135°
+"""
 difficulty = 0.51
 generated = true
 
@@ -1495,6 +2041,19 @@ prompt = "Solve 2 cos x - 3 = -2 for 0° ≤ x ≤ 360°."
 type = "multiple_choice"
 options = ["x = 60° only", "x = 120° or 240°", "x = 60° or 120°", "x = 60° or 300°"]
 answer = "x = 60° or 300°"
+working = """
+1. Rearrange to get sin x, cos x or tan x on its own first.
+2. 2 cos x = 1, so cos x = 1/2.
+3. cos is positive in the 1st and 4th quadrants, so x = 60° or 300°.
+
+Answer: x = 60° or 300°
+"""
+working_regular = """
+1. 2 cos x = 1, so cos x = 1/2.
+2. cos is positive in the 1st and 4th quadrants, so x = 60° or 300°.
+
+Answer: x = 60° or 300°
+"""
 difficulty = 0.59
 generated = true
 
@@ -1510,6 +2069,19 @@ prompt = "Solve 2 sin x - √2 = 0 for 0° ≤ x ≤ 360°."
 type = "multiple_choice"
 options = ["x = 135° or 225°", "x = 45° only", "x = 45° or 315°", "x = 45° or 135°"]
 answer = "x = 45° or 135°"
+working = """
+1. Rearrange to get sin x, cos x or tan x on its own first.
+2. Rearrange: sin x = √2/2.
+3. sin is positive in the 1st and 2nd quadrants, so x = 45° or 135°.
+
+Answer: x = 45° or 135°
+"""
+working_regular = """
+1. Rearrange: sin x = √2/2.
+2. sin is positive in the 1st and 2nd quadrants, so x = 45° or 135°.
+
+Answer: x = 45° or 135°
+"""
 difficulty = 0.66
 generated = true
 
@@ -1518,6 +2090,19 @@ prompt = "Solve 2 tan x - 5 = -3 for 0° ≤ x ≤ 360°."
 type = "multiple_choice"
 options = ["x = 45° only", "x = 45° or 225°", "x = 135° or 225°", "x = 45° or 135°"]
 answer = "x = 45° or 225°"
+working = """
+1. Rearrange to get sin x, cos x or tan x on its own first.
+2. 2 tan x = 2, so tan x = 1.
+3. tan is positive in the 1st and 3rd quadrants, so x = 45° or 225°.
+
+Answer: x = 45° or 225°
+"""
+working_regular = """
+1. 2 tan x = 2, so tan x = 1.
+2. tan is positive in the 1st and 3rd quadrants, so x = 45° or 225°.
+
+Answer: x = 45° or 225°
+"""
 difficulty = 0.73
 generated = true
 
@@ -1525,6 +2110,19 @@ generated = true
 prompt = "θ is acute and cos θ = 9/41. What is tan θ? Give a fraction."
 type = "short_answer"
 answer = "40/9"
+working = """
+1. Draw a right-angled triangle with sides that fit the given ratio, then read off the other ratios.
+2. Draw a right-angled triangle: opposite 40, adjacent 9, hypotenuse 41 (since 40² + 9² = 41²).
+3. tan θ = 40/9.
+
+Answer: 40/9
+"""
+working_regular = """
+1. Draw a right-angled triangle: opposite 40, adjacent 9, hypotenuse 41 (since 40² + 9² = 41²).
+2. tan θ = 40/9.
+
+Answer: 40/9
+"""
 difficulty = 0.8
 generated = true
 
@@ -1532,6 +2130,19 @@ generated = true
 prompt = "θ is acute and tan θ = 12/5. What is sin θ? Give a fraction."
 type = "short_answer"
 answer = "12/13"
+working = """
+1. Draw a right-angled triangle with sides that fit the given ratio, then read off the other ratios.
+2. Draw a right-angled triangle: opposite 12, adjacent 5, hypotenuse 13 (since 12² + 5² = 13²).
+3. sin θ = 12/13.
+
+Answer: 12/13
+"""
+working_regular = """
+1. Draw a right-angled triangle: opposite 12, adjacent 5, hypotenuse 13 (since 12² + 5² = 13²).
+2. sin θ = 12/13.
+
+Answer: 12/13
+"""
 difficulty = 0.88
 generated = true
 
@@ -1539,5 +2150,18 @@ generated = true
 prompt = "θ is acute and tan θ = 21/20. What is cos θ? Give a fraction."
 type = "short_answer"
 answer = "20/29"
+working = """
+1. Draw a right-angled triangle with sides that fit the given ratio, then read off the other ratios.
+2. Draw a right-angled triangle: opposite 21, adjacent 20, hypotenuse 29 (since 21² + 20² = 29²).
+3. cos θ = 20/29.
+
+Answer: 20/29
+"""
+working_regular = """
+1. Draw a right-angled triangle: opposite 21, adjacent 20, hypotenuse 29 (since 21² + 20² = 29²).
+2. cos θ = 20/29.
+
+Answer: 20/29
+"""
 difficulty = 0.95
 generated = true

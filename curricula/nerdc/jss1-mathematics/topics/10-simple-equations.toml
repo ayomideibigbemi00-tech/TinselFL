@@ -259,6 +259,18 @@ generated = true
 prompt = "Solve p + 13 = 21. Give the value of p."
 type = "short_answer"
 answer = "8"
+working = """
+1. 13 was added to p. To undo adding, take away. Take 13 from both sides to keep the balance: p = 21 - 13 = 8.
+2. Check: 8 + 13 = 21. ✓
+
+Answer: 8
+"""
+working_regular = """
+1. Take 13 from both sides: p = 21 - 13 = 8.
+2. Check: 8 + 13 = 21. ✓
+
+Answer: 8
+"""
 difficulty = 0.15
 generated = true
 
@@ -273,6 +285,18 @@ difficulty = 0.2
 prompt = "Solve x + 28 = 31. Give the value of x."
 type = "short_answer"
 answer = "3"
+working = """
+1. 28 was added to x. To undo adding, take away. Take 28 from both sides to keep the balance: x = 31 - 28 = 3.
+2. Check: 3 + 28 = 31. ✓
+
+Answer: 3
+"""
+working_regular = """
+1. Take 28 from both sides: x = 31 - 28 = 3.
+2. Check: 3 + 28 = 31. ✓
+
+Answer: 3
+"""
 difficulty = 0.22
 generated = true
 
@@ -287,6 +311,18 @@ difficulty = 0.3
 prompt = "Solve t + 24 = 27. Give the value of t."
 type = "short_answer"
 answer = "3"
+working = """
+1. 24 was added to t. To undo adding, take away. Take 24 from both sides to keep the balance: t = 27 - 24 = 3.
+2. Check: 3 + 24 = 27. ✓
+
+Answer: 3
+"""
+working_regular = """
+1. Take 24 from both sides: t = 27 - 24 = 3.
+2. Check: 3 + 24 = 27. ✓
+
+Answer: 3
+"""
 difficulty = 0.3
 generated = true
 
@@ -294,6 +330,18 @@ generated = true
 prompt = "Solve x - 19 = -15. Give the value of x."
 type = "short_answer"
 answer = "4"
+working = """
+1. 19 was taken away from x. To undo taking away, add. Add 19 to both sides to keep the balance: x = (-15) + 19 = 4.
+2. Check: 4 - 19 = -15. ✓
+
+Answer: 4
+"""
+working_regular = """
+1. Add 19 to both sides: x = (-15) + 19 = 4.
+2. Check: 4 - 19 = -15. ✓
+
+Answer: 4
+"""
 difficulty = 0.37
 generated = true
 
@@ -308,6 +356,18 @@ difficulty = 0.4
 prompt = "Solve n - 9 = 1. Give the value of n."
 type = "short_answer"
 answer = "10"
+working = """
+1. 9 was taken away from n. To undo taking away, add. Add 9 to both sides to keep the balance: n = 1 + 9 = 10.
+2. Check: 10 - 9 = 1. ✓
+
+Answer: 10
+"""
+working_regular = """
+1. Add 9 to both sides: n = 1 + 9 = 10.
+2. Check: 10 - 9 = 1. ✓
+
+Answer: 10
+"""
 difficulty = 0.44
 generated = true
 
@@ -322,6 +382,18 @@ difficulty = 0.5
 prompt = "Solve x - 25 = -13. Give the value of x."
 type = "short_answer"
 answer = "12"
+working = """
+1. 25 was taken away from x. To undo taking away, add. Add 25 to both sides to keep the balance: x = (-13) + 25 = 12.
+2. Check: 12 - 25 = -13. ✓
+
+Answer: 12
+"""
+working_regular = """
+1. Add 25 to both sides: x = (-13) + 25 = 12.
+2. Check: 12 - 25 = -13. ✓
+
+Answer: 12
+"""
 difficulty = 0.51
 generated = true
 
@@ -329,6 +401,18 @@ generated = true
 prompt = "Solve -4m = -72. Give the value of m."
 type = "short_answer"
 answer = "18"
+working = """
+1. -4m means -4 × m. To undo multiplying, divide. Divide both sides by -4: m = -72 ÷ (-4) = 18.
+2. Check: -4 × 18 = -72. ✓
+
+Answer: 18
+"""
+working_regular = """
+1. Divide both sides by -4: m = -72 ÷ (-4) = 18.
+2. Check: -4 × 18 = -72. ✓
+
+Answer: 18
+"""
 difficulty = 0.59
 generated = true
 
@@ -336,6 +420,18 @@ generated = true
 prompt = "Solve 6m = -60. Give the value of m."
 type = "short_answer"
 answer = "-10"
+working = """
+1. 6m means 6 × m. To undo multiplying, divide. Divide both sides by 6: m = -60 ÷ 6 = -10.
+2. Check: 6 × (-10) = -60. ✓
+
+Answer: -10
+"""
+working_regular = """
+1. Divide both sides by 6: m = -60 ÷ 6 = -10.
+2. Check: 6 × (-10) = -60. ✓
+
+Answer: -10
+"""
 difficulty = 0.66
 generated = true
 
@@ -343,6 +439,18 @@ generated = true
 prompt = "Solve 2p = 54. Give the value of p."
 type = "short_answer"
 answer = "27"
+working = """
+1. 2p means 2 × p. To undo multiplying, divide. Divide both sides by 2: p = 54 ÷ 2 = 27.
+2. Check: 2 × 27 = 54. ✓
+
+Answer: 27
+"""
+working_regular = """
+1. Divide both sides by 2: p = 54 ÷ 2 = 27.
+2. Check: 2 × 27 = 54. ✓
+
+Answer: 27
+"""
 difficulty = 0.73
 generated = true
 
@@ -350,6 +458,18 @@ generated = true
 prompt = "Solve k/8 = 28. Give the value of k."
 type = "short_answer"
 answer = "224"
+working = """
+1. k/8 means k ÷ 8. To undo dividing, multiply. Multiply both sides by 8: k = 28 × 8 = 224.
+2. Check: 224 ÷ 8 = 28. ✓
+
+Answer: 224
+"""
+working_regular = """
+1. Multiply both sides by 8: k = 28 × 8 = 224.
+2. Check: 224 ÷ 8 = 28. ✓
+
+Answer: 224
+"""
 difficulty = 0.8
 generated = true
 
@@ -357,6 +477,18 @@ generated = true
 prompt = "Solve a/9 = -13. Give the value of a."
 type = "short_answer"
 answer = "-117"
+working = """
+1. a/9 means a ÷ 9. To undo dividing, multiply. Multiply both sides by 9: a = (-13) × 9 = -117.
+2. Check: -117 ÷ 9 = -13. ✓
+
+Answer: -117
+"""
+working_regular = """
+1. Multiply both sides by 9: a = (-13) × 9 = -117.
+2. Check: -117 ÷ 9 = -13. ✓
+
+Answer: -117
+"""
 difficulty = 0.88
 generated = true
 
@@ -364,6 +496,18 @@ generated = true
 prompt = "Solve d/6 = 16. Give the value of d."
 type = "short_answer"
 answer = "96"
+working = """
+1. d/6 means d ÷ 6. To undo dividing, multiply. Multiply both sides by 6: d = 16 × 6 = 96.
+2. Check: 96 ÷ 6 = 16. ✓
+
+Answer: 96
+"""
+working_regular = """
+1. Multiply both sides by 6: d = 16 × 6 = 96.
+2. Check: 96 ÷ 6 = 16. ✓
+
+Answer: 96
+"""
 difficulty = 0.95
 generated = true
 
@@ -714,6 +858,21 @@ generated = true
 prompt = "Solve 9t + 20 = 155. Give the value of t."
 type = "short_answer"
 answer = "15"
+working = """
+1. Look at what was done to t: it was multiplied by 9, then 20 was added. We undo these in reverse order, so we deal with the + 20 first.
+2. The opposite of adding 20 is taking away 20. Take 20 from both sides: 9t = 155 - 20 = 135.
+3. The opposite of multiplying by 9 is dividing by 9. Divide both sides by 9: t = 135 ÷ 9 = 15.
+4. Check: 9 × 15 + 20 = 135 + 20 = 155. ✓
+
+Answer: 15
+"""
+working_regular = """
+1. Take 20 from both sides: 9t = 155 - 20 = 135.
+2. Divide both sides by 9: t = 135 ÷ 9 = 15.
+3. Check: 9 × 15 + 20 = 135 + 20 = 155. ✓
+
+Answer: 15
+"""
 difficulty = 0.15
 generated = true
 
@@ -721,6 +880,21 @@ generated = true
 prompt = "Solve 5c + 11 = 51. Give the value of c."
 type = "short_answer"
 answer = "8"
+working = """
+1. Look at what was done to c: it was multiplied by 5, then 11 was added. We undo these in reverse order, so we deal with the + 11 first.
+2. The opposite of adding 11 is taking away 11. Take 11 from both sides: 5c = 51 - 11 = 40.
+3. The opposite of multiplying by 5 is dividing by 5. Divide both sides by 5: c = 40 ÷ 5 = 8.
+4. Check: 5 × 8 + 11 = 40 + 11 = 51. ✓
+
+Answer: 8
+"""
+working_regular = """
+1. Take 11 from both sides: 5c = 51 - 11 = 40.
+2. Divide both sides by 5: c = 40 ÷ 5 = 8.
+3. Check: 5 × 8 + 11 = 40 + 11 = 51. ✓
+
+Answer: 8
+"""
 difficulty = 0.22
 generated = true
 
@@ -735,6 +909,21 @@ difficulty = 0.3
 prompt = "Solve 3b + 20 = 26. Give the value of b."
 type = "short_answer"
 answer = "2"
+working = """
+1. Look at what was done to b: it was multiplied by 3, then 20 was added. We undo these in reverse order, so we deal with the + 20 first.
+2. The opposite of adding 20 is taking away 20. Take 20 from both sides: 3b = 26 - 20 = 6.
+3. The opposite of multiplying by 3 is dividing by 3. Divide both sides by 3: b = 6 ÷ 3 = 2.
+4. Check: 3 × 2 + 20 = 6 + 20 = 26. ✓
+
+Answer: 2
+"""
+working_regular = """
+1. Take 20 from both sides: 3b = 26 - 20 = 6.
+2. Divide both sides by 3: b = 6 ÷ 3 = 2.
+3. Check: 3 × 2 + 20 = 6 + 20 = 26. ✓
+
+Answer: 2
+"""
 difficulty = 0.3
 generated = true
 
@@ -742,6 +931,21 @@ generated = true
 prompt = "Solve 4a - 20 = 40. Give the value of a."
 type = "short_answer"
 answer = "15"
+working = """
+1. Look at what was done to a: it was multiplied by 4, then 20 was taken away. We undo these in reverse order, so we deal with the - 20 first.
+2. The opposite of taking away 20 is adding 20. Add 20 to both sides: 4a = 40 + 20 = 60.
+3. The opposite of multiplying by 4 is dividing by 4. Divide both sides by 4: a = 60 ÷ 4 = 15.
+4. Check: 4 × 15 - 20 = 60 - 20 = 40. ✓
+
+Answer: 15
+"""
+working_regular = """
+1. Add 20 to both sides: 4a = 40 + 20 = 60.
+2. Divide both sides by 4: a = 60 ÷ 4 = 15.
+3. Check: 4 × 15 - 20 = 60 - 20 = 40. ✓
+
+Answer: 15
+"""
 difficulty = 0.37
 generated = true
 
@@ -756,6 +960,21 @@ difficulty = 0.4
 prompt = "Solve 4t - 16 = 8. Give the value of t."
 type = "short_answer"
 answer = "6"
+working = """
+1. Look at what was done to t: it was multiplied by 4, then 16 was taken away. We undo these in reverse order, so we deal with the - 16 first.
+2. The opposite of taking away 16 is adding 16. Add 16 to both sides: 4t = 8 + 16 = 24.
+3. The opposite of multiplying by 4 is dividing by 4. Divide both sides by 4: t = 24 ÷ 4 = 6.
+4. Check: 4 × 6 - 16 = 24 - 16 = 8. ✓
+
+Answer: 6
+"""
+working_regular = """
+1. Add 16 to both sides: 4t = 8 + 16 = 24.
+2. Divide both sides by 4: t = 24 ÷ 4 = 6.
+3. Check: 4 × 6 - 16 = 24 - 16 = 8. ✓
+
+Answer: 6
+"""
 difficulty = 0.44
 generated = true
 
@@ -763,6 +982,21 @@ generated = true
 prompt = "Solve 9p - 13 = 50. Give the value of p."
 type = "short_answer"
 answer = "7"
+working = """
+1. Look at what was done to p: it was multiplied by 9, then 13 was taken away. We undo these in reverse order, so we deal with the - 13 first.
+2. The opposite of taking away 13 is adding 13. Add 13 to both sides: 9p = 50 + 13 = 63.
+3. The opposite of multiplying by 9 is dividing by 9. Divide both sides by 9: p = 63 ÷ 9 = 7.
+4. Check: 9 × 7 - 13 = 63 - 13 = 50. ✓
+
+Answer: 7
+"""
+working_regular = """
+1. Add 13 to both sides: 9p = 50 + 13 = 63.
+2. Divide both sides by 9: p = 63 ÷ 9 = 7.
+3. Check: 9 × 7 - 13 = 63 - 13 = 50. ✓
+
+Answer: 7
+"""
 difficulty = 0.51
 generated = true
 
@@ -770,6 +1004,21 @@ generated = true
 prompt = "Solve 6(n + 9) = 6. Give the value of n."
 type = "short_answer"
 answer = "-8"
+working = """
+1. 6(n + 9) means 6 times the whole of (n + 9). The last thing done was multiplying by 6, so undo that first.
+2. Divide both sides by 6: n + 9 = 6 ÷ 6 = 1. Now it is a one-step equation.
+3. The opposite of adding 9 is taking away 9. Take 9 from both sides: n = 1 - 9 = -8.
+4. Check: (-8) + 9 = 1, and 6 × 1 = 6. ✓
+
+Answer: -8
+"""
+working_regular = """
+1. Divide both sides by 6: n + 9 = 6 ÷ 6 = 1. Now it is a one-step equation.
+2. The opposite of adding 9 is taking away 9. Take 9 from both sides: n = 1 - 9 = -8.
+3. Check: (-8) + 9 = 1, and 6 × 1 = 6. ✓
+
+Answer: -8
+"""
 difficulty = 0.59
 generated = true
 
@@ -791,6 +1040,21 @@ difficulty = 0.6
 prompt = "Solve 2(y + 2) = -14. Give the value of y."
 type = "short_answer"
 answer = "-9"
+working = """
+1. 2(y + 2) means 2 times the whole of (y + 2). The last thing done was multiplying by 2, so undo that first.
+2. Divide both sides by 2: y + 2 = -14 ÷ 2 = -7. Now it is a one-step equation.
+3. The opposite of adding 2 is taking away 2. Take 2 from both sides: y = -7 - 2 = -9.
+4. Check: (-9) + 2 = -7, and 2 × (-7) = -14. ✓
+
+Answer: -9
+"""
+working_regular = """
+1. Divide both sides by 2: y + 2 = -14 ÷ 2 = -7. Now it is a one-step equation.
+2. The opposite of adding 2 is taking away 2. Take 2 from both sides: y = -7 - 2 = -9.
+3. Check: (-9) + 2 = -7, and 2 × (-7) = -14. ✓
+
+Answer: -9
+"""
 difficulty = 0.66
 generated = true
 
@@ -798,6 +1062,20 @@ generated = true
 prompt = "Solve 4k - 14 = 3k - 19. Give the value of k."
 type = "short_answer"
 answer = "-5"
+working = """
+1. k is on both sides. We want it on one side only. 3k is the smaller k term, so take 3k away from both sides. 4k - 14 - 3k = 3k - 19 - 3k, which leaves k - 14 = -19.
+2. Now add 14 to both sides, to leave the k term alone: k = (-19) + 14 = -5.
+3. Check both sides with k = -5. Left: 4 × (-5) - 14 = -34. Right: 3 × (-5) - 19 = -34. They are equal. ✓
+
+Answer: -5
+"""
+working_regular = """
+1. Take 3k from both sides: k - 14 = -19.
+2. Now add 14 to both sides, to leave the k term alone: k = (-19) + 14 = -5.
+3. Check both sides with k = -5. Left: 4 × (-5) - 14 = -34. Right: 3 × (-5) - 19 = -34. They are equal. ✓
+
+Answer: -5
+"""
 difficulty = 0.73
 generated = true
 
@@ -805,6 +1083,22 @@ generated = true
 prompt = "Solve 8x + 3 = 5x + 9. Give the value of x."
 type = "short_answer"
 answer = "2"
+working = """
+1. x is on both sides. We want it on one side only. 5x is the smaller x term, so take 5x away from both sides. 8x + 3 - 5x = 5x + 9 - 5x, which leaves 3x + 3 = 9.
+2. Now take 3 from both sides, to leave the x term alone: 3x = 9 - 3 = 6.
+3. Divide both sides by 3: x = 6 ÷ 3 = 2.
+4. Check both sides with x = 2. Left: 8 × 2 + 3 = 19. Right: 5 × 2 + 9 = 19. They are equal. ✓
+
+Answer: 2
+"""
+working_regular = """
+1. Take 5x from both sides: 3x + 3 = 9.
+2. Now take 3 from both sides, to leave the x term alone: 3x = 9 - 3 = 6.
+3. Divide both sides by 3: x = 6 ÷ 3 = 2.
+4. Check both sides with x = 2. Left: 8 × 2 + 3 = 19. Right: 5 × 2 + 9 = 19. They are equal. ✓
+
+Answer: 2
+"""
 difficulty = 0.8
 generated = true
 
@@ -812,6 +1106,20 @@ generated = true
 prompt = "Solve 9b = b + 16. Give the value of b."
 type = "short_answer"
 answer = "2"
+working = """
+1. b is on both sides. We want it on one side only. b is the smaller b term, so take b away from both sides. 9b - b = b + 16 - b, which leaves 8b = 16.
+2. Divide both sides by 8: b = 16 ÷ 8 = 2.
+3. Check both sides with b = 2. Left: 9 × 2 = 18. Right: 2 + 16 = 18. They are equal. ✓
+
+Answer: 2
+"""
+working_regular = """
+1. Take b from both sides: 8b = 16.
+2. Divide both sides by 8: b = 16 ÷ 8 = 2.
+3. Check both sides with b = 2. Left: 9 × 2 = 18. Right: 2 + 16 = 18. They are equal. ✓
+
+Answer: 2
+"""
 difficulty = 0.88
 generated = true
 
@@ -819,6 +1127,20 @@ generated = true
 prompt = "Solve 9d + 5 = 8d + 10. Give the value of d."
 type = "short_answer"
 answer = "5"
+working = """
+1. d is on both sides. We want it on one side only. 8d is the smaller d term, so take 8d away from both sides. 9d + 5 - 8d = 8d + 10 - 8d, which leaves d + 5 = 10.
+2. Now take 5 from both sides, to leave the d term alone: d = 10 - 5 = 5.
+3. Check both sides with d = 5. Left: 9 × 5 + 5 = 50. Right: 8 × 5 + 10 = 50. They are equal. ✓
+
+Answer: 5
+"""
+working_regular = """
+1. Take 8d from both sides: d + 5 = 10.
+2. Now take 5 from both sides, to leave the d term alone: d = 10 - 5 = 5.
+3. Check both sides with d = 5. Left: 9 × 5 + 5 = 50. Right: 8 × 5 + 10 = 50. They are equal. ✓
+
+Answer: 5
+"""
 difficulty = 0.95
 generated = true
 
@@ -1032,6 +1354,15 @@ generated = true
 prompt = "I think of a number, multiply it by 2 and add 7. The answer is 39. What is the number?"
 type = "short_answer"
 answer = "16"
+working = """
+1. We do not know the number, so call it n.
+2. Turn the words into an equation. 'Multiply it by 2' gives 2n. 'Add 7' gives 2n + 7. 'The answer is 39' gives 2n + 7 = 39.
+3. Undo the + 7: take 7 from both sides. 2n = 32.
+4. Undo the × 2: divide both sides by 2. n = 32 ÷ 2 = 16.
+5. Check with the story: 16 × 2 = 32, and 32 + 7 = 39. ✓
+
+Answer: 16
+"""
 difficulty = 0.15
 generated = true
 
@@ -1039,6 +1370,15 @@ generated = true
 prompt = "I think of a number, multiply it by 4 and add 27. The answer is 83. What is the number?"
 type = "short_answer"
 answer = "14"
+working = """
+1. We do not know the number, so call it n.
+2. Turn the words into an equation. 'Multiply it by 4' gives 4n. 'Add 27' gives 4n + 27. 'The answer is 83' gives 4n + 27 = 83.
+3. Undo the + 27: take 27 from both sides. 4n = 56.
+4. Undo the × 4: divide both sides by 4. n = 56 ÷ 4 = 14.
+5. Check with the story: 14 × 4 = 56, and 56 + 27 = 83. ✓
+
+Answer: 14
+"""
 difficulty = 0.22
 generated = true
 
@@ -1046,6 +1386,15 @@ generated = true
 prompt = "I think of a number, multiply it by 8 and add 8. The answer is 88. What is the number?"
 type = "short_answer"
 answer = "10"
+working = """
+1. We do not know the number, so call it n.
+2. Turn the words into an equation. 'Multiply it by 8' gives 8n. 'Add 8' gives 8n + 8. 'The answer is 88' gives 8n + 8 = 88.
+3. Undo the + 8: take 8 from both sides. 8n = 80.
+4. Undo the × 8: divide both sides by 8. n = 80 ÷ 8 = 10.
+5. Check with the story: 10 × 8 = 80, and 80 + 8 = 88. ✓
+
+Answer: 10
+"""
 difficulty = 0.3
 generated = true
 
@@ -1053,6 +1402,23 @@ generated = true
 prompt = "The sum of 5 consecutive whole numbers is 90. What is the smallest of them?"
 type = "short_answer"
 answer = "16"
+working = """
+1. Consecutive means one after the other, like 7, 8, 9. Each number is 1 more than the one before.
+2. Call the smallest number n. Then the numbers are n, n + 1, n + 2, n + 3, n + 4.
+3. Add them: there are 5 n's and the plain numbers add to 10. So the sum is 5n + 10.
+4. The sum is 90, so 5n + 10 = 90. Take 10 from both sides: 5n = 80. Divide by 5: n = 16.
+5. Check: 16 + 17 + 18 + 19 + 20 = 90. ✓
+
+Answer: 16
+"""
+working_regular = """
+1. Call the smallest number n. Then the numbers are n, n + 1, n + 2, n + 3, n + 4.
+2. Add them: there are 5 n's and the plain numbers add to 10. So the sum is 5n + 10.
+3. The sum is 90, so 5n + 10 = 90. Take 10 from both sides: 5n = 80. Divide by 5: n = 16.
+4. Check: 16 + 17 + 18 + 19 + 20 = 90. ✓
+
+Answer: 16
+"""
 difficulty = 0.37
 generated = true
 
@@ -1067,6 +1433,23 @@ difficulty = 0.4
 prompt = "The sum of 5 consecutive whole numbers is 205. What is the smallest of them?"
 type = "short_answer"
 answer = "39"
+working = """
+1. Consecutive means one after the other, like 7, 8, 9. Each number is 1 more than the one before.
+2. Call the smallest number n. Then the numbers are n, n + 1, n + 2, n + 3, n + 4.
+3. Add them: there are 5 n's and the plain numbers add to 10. So the sum is 5n + 10.
+4. The sum is 205, so 5n + 10 = 205. Take 10 from both sides: 5n = 195. Divide by 5: n = 39.
+5. Check: 39 + 40 + 41 + 42 + 43 = 205. ✓
+
+Answer: 39
+"""
+working_regular = """
+1. Call the smallest number n. Then the numbers are n, n + 1, n + 2, n + 3, n + 4.
+2. Add them: there are 5 n's and the plain numbers add to 10. So the sum is 5n + 10.
+3. The sum is 205, so 5n + 10 = 205. Take 10 from both sides: 5n = 195. Divide by 5: n = 39.
+4. Check: 39 + 40 + 41 + 42 + 43 = 205. ✓
+
+Answer: 39
+"""
 difficulty = 0.44
 generated = true
 
@@ -1081,6 +1464,15 @@ difficulty = 0.5
 prompt = "Chidi's father is 4 times as old as Chidi. Their ages add up to 55 years. How old is Chidi, in years?"
 type = "short_answer"
 answer = "11"
+working = """
+1. We do not know Chidi's age, so call it c. His father is 4 times as old, so the father's age is 4c.
+2. Their ages add up to 55: c + 4c = 55.
+3. c is the same as 1c. So c + 4c = 5c, and 5c = 55.
+4. Divide both sides by 5: c = 55 ÷ 5 = 11.
+5. Check: the father is 4 × 11 = 44, and 11 + 44 = 55. ✓
+
+Answer: 11
+"""
 difficulty = 0.51
 generated = true
 
@@ -1088,6 +1480,15 @@ generated = true
 prompt = "Chidi's father is 3 times as old as Chidi. Their ages add up to 52 years. How old is Chidi, in years?"
 type = "short_answer"
 answer = "13"
+working = """
+1. We do not know Chidi's age, so call it c. His father is 3 times as old, so the father's age is 3c.
+2. Their ages add up to 52: c + 3c = 52.
+3. c is the same as 1c. So c + 3c = 4c, and 4c = 52.
+4. Divide both sides by 4: c = 52 ÷ 4 = 13.
+5. Check: the father is 3 × 13 = 39, and 13 + 39 = 52. ✓
+
+Answer: 13
+"""
 difficulty = 0.59
 generated = true
 
@@ -1102,6 +1503,15 @@ difficulty = 0.6
 prompt = "A rectangle is 6 cm longer than it is wide. Its perimeter is 60 cm. What is its width, in cm?"
 type = "short_answer"
 answer = "12"
+working = """
+1. Call the width w cm. The length is 6 cm more, so the length is w + 6.
+2. The perimeter is the distance all the way round: width + length + width + length. So w + (w + 6) + w + (w + 6) = 60.
+3. Collect like terms: 4w + 12 = 60.
+4. Take 12 from both sides: 4w = 48. Divide by 4: w = 12.
+5. Check: the length is 18 cm, and 12 + 18 + 12 + 18 = 60. ✓
+
+Answer: 12
+"""
 difficulty = 0.66
 generated = true
 
@@ -1116,6 +1526,15 @@ difficulty = 0.7
 prompt = "A rectangle is 14 cm longer than it is wide. Its perimeter is 80 cm. What is its width, in cm?"
 type = "short_answer"
 answer = "13"
+working = """
+1. Call the width w cm. The length is 14 cm more, so the length is w + 14.
+2. The perimeter is the distance all the way round: width + length + width + length. So w + (w + 14) + w + (w + 14) = 80.
+3. Collect like terms: 4w + 28 = 80.
+4. Take 28 from both sides: 4w = 52. Divide by 4: w = 13.
+5. Check: the length is 27 cm, and 13 + 27 + 13 + 27 = 80. ✓
+
+Answer: 13
+"""
 difficulty = 0.73
 generated = true
 
@@ -1123,6 +1542,15 @@ generated = true
 prompt = "A pen costs ₦200 more than a pencil. 2 pens and 3 pencils cost ₦500 altogether. How much does one pencil cost, in naira?"
 type = "short_answer"
 answer = "20"
+working = """
+1. Call the cost of one pencil p naira. A pen costs ₦200 more, so one pen costs p + 200.
+2. 2 pens cost 2(p + 200) = 2p + 400. 3 pencils cost 3p.
+3. Altogether: 2p + 400 + 3p = 500. Collect the p terms: 5p + 400 = 500.
+4. Take 400 from both sides: 5p = 100. Divide by 5: p = 20.
+5. Check: a pen costs 20 + 200 = 220. 2 × 220 + 3 × 20 = 440 + 60 = 500. ✓
+
+Answer: 20
+"""
 difficulty = 0.8
 generated = true
 
@@ -1130,6 +1558,15 @@ generated = true
 prompt = "A pen costs ₦300 more than a pencil. 4 pens and 2 pencils cost ₦1,800 altogether. How much does one pencil cost, in naira?"
 type = "short_answer"
 answer = "100"
+working = """
+1. Call the cost of one pencil p naira. A pen costs ₦300 more, so one pen costs p + 300.
+2. 4 pens cost 4(p + 300) = 4p + 1200. 2 pencils cost 2p.
+3. Altogether: 4p + 1200 + 2p = 1800. Collect the p terms: 6p + 1200 = 1800.
+4. Take 1200 from both sides: 6p = 600. Divide by 6: p = 100.
+5. Check: a pen costs 100 + 300 = 400. 4 × 400 + 2 × 100 = 1600 + 200 = 1,800. ✓
+
+Answer: 100
+"""
 difficulty = 0.88
 generated = true
 
@@ -1137,5 +1574,14 @@ generated = true
 prompt = "A pen costs ₦280 more than a pencil. 3 pens and 5 pencils cost ₦2,120 altogether. How much does one pencil cost, in naira?"
 type = "short_answer"
 answer = "160"
+working = """
+1. Call the cost of one pencil p naira. A pen costs ₦280 more, so one pen costs p + 280.
+2. 3 pens cost 3(p + 280) = 3p + 840. 5 pencils cost 5p.
+3. Altogether: 3p + 840 + 5p = 2120. Collect the p terms: 8p + 840 = 2120.
+4. Take 840 from both sides: 8p = 1280. Divide by 8: p = 160.
+5. Check: a pen costs 160 + 280 = 440. 3 × 440 + 5 × 160 = 1320 + 800 = 2,120. ✓
+
+Answer: 160
+"""
 difficulty = 0.95
 generated = true

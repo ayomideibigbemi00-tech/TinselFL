@@ -245,6 +245,19 @@ generated = true
 prompt = "What is the perimeter of a square of side 15 cm, in cm?"
 type = "short_answer"
 answer = "60"
+working = """
+1. Perimeter means the distance all the way round the edge of the shape. Add up the lengths of all the sides.
+2. A square has 4 sides, all the same length. So add 15 four times: 15 + 15 + 15 + 15.
+3. That is the same as 4 × 15 = 60 cm.
+
+Answer: 60
+"""
+working_regular = """
+1. A square has 4 equal sides.
+2. That is the same as 4 × 15 = 60 cm.
+
+Answer: 60
+"""
 difficulty = 0.15
 generated = true
 
@@ -259,6 +272,19 @@ difficulty = 0.2
 prompt = "What is the perimeter of a square of side 21 cm, in cm?"
 type = "short_answer"
 answer = "84"
+working = """
+1. Perimeter means the distance all the way round the edge of the shape. Add up the lengths of all the sides.
+2. A square has 4 sides, all the same length. So add 21 four times: 21 + 21 + 21 + 21.
+3. That is the same as 4 × 21 = 84 cm.
+
+Answer: 84
+"""
+working_regular = """
+1. A square has 4 equal sides.
+2. That is the same as 4 × 21 = 84 cm.
+
+Answer: 84
+"""
 difficulty = 0.22
 generated = true
 
@@ -273,6 +299,18 @@ difficulty = 0.3
 prompt = "A rectangle is 29 m long and 8 m wide. What is its perimeter, in metres?"
 type = "short_answer"
 answer = "74"
+working = """
+1. Perimeter means the distance all the way round. A rectangle has two long sides and two short sides.
+2. Add all four sides: 29 + 8 + 29 + 8.
+3. A quick way: one length and one width make 29 + 8 = 37. Going all the way round is twice that: 2 × 37 = 74 m.
+
+Answer: 74
+"""
+working_regular = """
+1. Perimeter = 2 × (29 + 8) = 2 × 37 = 74 m.
+
+Answer: 74
+"""
 difficulty = 0.3
 generated = true
 
@@ -280,6 +318,18 @@ generated = true
 prompt = "A rectangle is 17 m long and 9 m wide. What is its perimeter, in metres?"
 type = "short_answer"
 answer = "52"
+working = """
+1. Perimeter means the distance all the way round. A rectangle has two long sides and two short sides.
+2. Add all four sides: 17 + 9 + 17 + 9.
+3. A quick way: one length and one width make 17 + 9 = 26. Going all the way round is twice that: 2 × 26 = 52 m.
+
+Answer: 52
+"""
+working_regular = """
+1. Perimeter = 2 × (17 + 9) = 2 × 26 = 52 m.
+
+Answer: 52
+"""
 difficulty = 0.37
 generated = true
 
@@ -294,6 +344,17 @@ difficulty = 0.4
 prompt = "A regular hexagon has sides of 11 cm. What is its perimeter, in cm?"
 type = "short_answer"
 answer = "66"
+working = """
+1. A hexagon has 6 sides. Regular means all the sides are the same length.
+2. So the perimeter is 6 sides of 11 cm each: 6 × 11 = 66 cm.
+
+Answer: 66
+"""
+working_regular = """
+1. So the perimeter is 6 sides of 11 cm each: 6 × 11 = 66 cm.
+
+Answer: 66
+"""
 difficulty = 0.44
 generated = true
 
@@ -301,6 +362,17 @@ generated = true
 prompt = "A regular pentagon has sides of 7 cm. What is its perimeter, in cm?"
 type = "short_answer"
 answer = "35"
+working = """
+1. A pentagon has 5 sides. Regular means all the sides are the same length.
+2. So the perimeter is 5 sides of 7 cm each: 5 × 7 = 35 cm.
+
+Answer: 35
+"""
+working_regular = """
+1. So the perimeter is 5 sides of 7 cm each: 5 × 7 = 35 cm.
+
+Answer: 35
+"""
 difficulty = 0.51
 generated = true
 
@@ -308,6 +380,19 @@ generated = true
 prompt = "A square plot has a perimeter of 48 m. How long is each side, in metres?"
 type = "short_answer"
 answer = "12"
+working = """
+1. The perimeter is all 4 sides added together, and the sides of a square are equal. So 4 sides make 48 m.
+2. Share the perimeter into 4 equal parts: 48 ÷ 4 = 12 m.
+3. Check: 4 × 12 = 48. ✓
+
+Answer: 12
+"""
+working_regular = """
+1. Share the perimeter into 4 equal parts: 48 ÷ 4 = 12 m.
+2. Check: 4 × 12 = 48. ✓
+
+Answer: 12
+"""
 difficulty = 0.59
 generated = true
 
@@ -322,6 +407,19 @@ difficulty = 0.6
 prompt = "A square plot has a perimeter of 156 m. How long is each side, in metres?"
 type = "short_answer"
 answer = "39"
+working = """
+1. The perimeter is all 4 sides added together, and the sides of a square are equal. So 4 sides make 156 m.
+2. Share the perimeter into 4 equal parts: 156 ÷ 4 = 39 m.
+3. Check: 4 × 39 = 156. ✓
+
+Answer: 39
+"""
+working_regular = """
+1. Share the perimeter into 4 equal parts: 156 ÷ 4 = 39 m.
+2. Check: 4 × 39 = 156. ✓
+
+Answer: 39
+"""
 difficulty = 0.66
 generated = true
 
@@ -329,6 +427,19 @@ generated = true
 prompt = "An L-shaped room is a 30 m by 19 m rectangle with a 21 m by 6 m rectangle cut from one corner. What is the perimeter of the room, in metres?"
 type = "short_answer"
 answer = "98"
+working = """
+1. Imagine the full rectangle with the corner still in. Cutting out the corner pushes two edges inwards, like a step.
+2. The step's two edges are exactly as long as the two edges they replace. So the distance round does not change.
+3. So the perimeter is the same as the full rectangle's: 2 × (30 + 19) = 2 × 49 = 98 m.
+
+Answer: 98
+"""
+working_regular = """
+1. Cutting out the corner moves two edges inwards but does not change their total length.
+2. So the perimeter is the same as the full rectangle's: 2 × (30 + 19) = 2 × 49 = 98 m.
+
+Answer: 98
+"""
 difficulty = 0.73
 generated = true
 
@@ -336,6 +447,19 @@ generated = true
 prompt = "An L-shaped room is a 22 m by 12 m rectangle with an 8 m by 7 m rectangle cut from one corner. What is the perimeter of the room, in metres?"
 type = "short_answer"
 answer = "68"
+working = """
+1. Imagine the full rectangle with the corner still in. Cutting out the corner pushes two edges inwards, like a step.
+2. The step's two edges are exactly as long as the two edges they replace. So the distance round does not change.
+3. So the perimeter is the same as the full rectangle's: 2 × (22 + 12) = 2 × 34 = 68 m.
+
+Answer: 68
+"""
+working_regular = """
+1. Cutting out the corner moves two edges inwards but does not change their total length.
+2. So the perimeter is the same as the full rectangle's: 2 × (22 + 12) = 2 × 34 = 68 m.
+
+Answer: 68
+"""
 difficulty = 0.8
 generated = true
 
@@ -343,6 +467,13 @@ generated = true
 prompt = "A farm is a rectangle 37 m by 8 m. It is fenced all round except for a gate 4 m wide. Fencing costs ₦2,900 per metre. What is the cost of the fencing, in naira? Give the number without commas."
 type = "short_answer"
 answer = "249400"
+working = """
+1. First find the distance all the way round (the perimeter): 2 × (37 + 8) = 2 × 45 = 90 m.
+2. The gate needs no fence, so take it away: 90 - 4 = 86 m of fencing.
+3. Each metre costs ₦2,900, so multiply: 86 × ₦2,900 = ₦249,400.
+
+Answer: 249400
+"""
 difficulty = 0.88
 generated = true
 
@@ -350,6 +481,13 @@ generated = true
 prompt = "A farm is a rectangle 26 m by 24 m. It is fenced all round except for a gate 4 m wide. Fencing costs ₦500 per metre. What is the cost of the fencing, in naira? Give the number without commas."
 type = "short_answer"
 answer = "48000"
+working = """
+1. First find the distance all the way round (the perimeter): 2 × (26 + 24) = 2 × 50 = 100 m.
+2. The gate needs no fence, so take it away: 100 - 4 = 96 m of fencing.
+3. Each metre costs ₦500, so multiply: 96 × ₦500 = ₦48,000.
+
+Answer: 48000
+"""
 difficulty = 0.95
 generated = true
 
@@ -587,6 +725,17 @@ difficulty = 0.95
 prompt = "What is the area of a rectangle 10 cm long and 5 cm wide, in cm²?"
 type = "short_answer"
 answer = "50"
+working = """
+1. Area is the amount of flat space inside the shape. We measure it in squares. 1 cm² is a square 1 cm long and 1 cm wide.
+2. The rectangle holds 5 rows of 10 small squares. So multiply: area = length × width = 10 × 5 = 50 cm².
+
+Answer: 50
+"""
+working_regular = """
+1. Area = length × width = 10 × 5 = 50 cm².
+
+Answer: 50
+"""
 difficulty = 0.15
 generated = true
 
@@ -601,6 +750,17 @@ difficulty = 0.2
 prompt = "What is the area of a rectangle 20 cm long and 13 cm wide, in cm²?"
 type = "short_answer"
 answer = "260"
+working = """
+1. Area is the amount of flat space inside the shape. We measure it in squares. 1 cm² is a square 1 cm long and 1 cm wide.
+2. The rectangle holds 13 rows of 20 small squares. So multiply: area = length × width = 20 × 13 = 260 cm².
+
+Answer: 260
+"""
+working_regular = """
+1. Area = length × width = 20 × 13 = 260 cm².
+
+Answer: 260
+"""
 difficulty = 0.22
 generated = true
 
@@ -608,6 +768,20 @@ generated = true
 prompt = "A square has an area of 121 m². How long is each side, in metres?"
 type = "short_answer"
 answer = "11"
+working = """
+1. The area of a square is side × side. So we need a number that, multiplied by itself, makes 121.
+2. Try numbers: 11 × 11 = 121. That is the one. (This is called the square root of 121.)
+3. So each side is 11 m.
+
+Answer: 11
+"""
+working_regular = """
+1. Side × side = 121, so the side is the square root of 121.
+2. 11 × 11 = 121.
+3. So each side is 11 m.
+
+Answer: 11
+"""
 difficulty = 0.3
 generated = true
 
@@ -615,6 +789,20 @@ generated = true
 prompt = "A square has an area of 196 m². How long is each side, in metres?"
 type = "short_answer"
 answer = "14"
+working = """
+1. The area of a square is side × side. So we need a number that, multiplied by itself, makes 196.
+2. Try numbers: 14 × 14 = 196. That is the one. (This is called the square root of 196.)
+3. So each side is 14 m.
+
+Answer: 14
+"""
+working_regular = """
+1. Side × side = 196, so the side is the square root of 196.
+2. 14 × 14 = 196.
+3. So each side is 14 m.
+
+Answer: 14
+"""
 difficulty = 0.37
 generated = true
 
@@ -628,6 +816,20 @@ difficulty = 0.4
 prompt = "A rectangle has area 16 cm² and length 4 cm. What is its width, in cm?"
 type = "short_answer"
 answer = "4"
+working = """
+1. Area = length × width. We know the area and the length, so 4 × width = 16.
+2. Dividing undoes multiplying. Width = area ÷ length = 16 ÷ 4 = 4 cm.
+3. Check: 4 × 4 = 16. ✓
+
+Answer: 4
+"""
+working_regular = """
+1. Area = length × width. We know the area and the length, so 4 × width = 16.
+2. Width = area ÷ length = 16 ÷ 4 = 4 cm.
+3. Check: 4 × 4 = 16. ✓
+
+Answer: 4
+"""
 difficulty = 0.44
 generated = true
 
@@ -642,6 +844,20 @@ difficulty = 0.5
 prompt = "A rectangle has area 360 cm² and length 30 cm. What is its width, in cm?"
 type = "short_answer"
 answer = "12"
+working = """
+1. Area = length × width. We know the area and the length, so 30 × width = 360.
+2. Dividing undoes multiplying. Width = area ÷ length = 360 ÷ 30 = 12 cm.
+3. Check: 30 × 12 = 360. ✓
+
+Answer: 12
+"""
+working_regular = """
+1. Area = length × width. We know the area and the length, so 30 × width = 360.
+2. Width = area ÷ length = 360 ÷ 30 = 12 cm.
+3. Check: 30 × 12 = 360. ✓
+
+Answer: 12
+"""
 difficulty = 0.51
 generated = true
 
@@ -649,6 +865,14 @@ generated = true
 prompt = "An L-shaped floor is made of two rectangles: 6 m by 4 m and 4 m by 4 m. What is its total area, in m²?"
 type = "short_answer"
 answer = "40"
+working = """
+1. Split the L-shape into its two rectangles. Find each area, then add.
+2. First rectangle: 6 × 4 = 24 m².
+3. Second rectangle: 4 × 4 = 16 m².
+4. Add the two areas: 24 + 16 = 40 m².
+
+Answer: 40
+"""
 difficulty = 0.59
 generated = true
 
@@ -663,6 +887,14 @@ difficulty = 0.6
 prompt = "An L-shaped floor is made of two rectangles: 14 m by 9 m and 8 m by 2 m. What is its total area, in m²?"
 type = "short_answer"
 answer = "142"
+working = """
+1. Split the L-shape into its two rectangles. Find each area, then add.
+2. First rectangle: 14 × 9 = 126 m².
+3. Second rectangle: 8 × 2 = 16 m².
+4. Add the two areas: 126 + 16 = 142 m².
+
+Answer: 142
+"""
 difficulty = 0.66
 generated = true
 
@@ -670,6 +902,20 @@ generated = true
 prompt = "A wall is 10 m long and 3 m high. One tin of paint covers 4 m². How many whole tins must be bought?"
 type = "short_answer"
 answer = "8"
+working = """
+1. Find the area of the wall: 10 × 3 = 30 m².
+2. Each tin covers 4 m². How many lots of 4 are in 30? 30 ÷ 4 = 7 1/2.
+3. You cannot buy part of a tin, and fewer tins would leave some wall unpainted. So round up to 8 tins.
+
+Answer: 8
+"""
+working_regular = """
+1. Find the area of the wall: 10 × 3 = 30 m².
+2. Each tin covers 4 m². How many lots of 4 are in 30? 30 ÷ 4 = 7 1/2.
+3. Round up (part of a tin is not enough): 8 tins.
+
+Answer: 8
+"""
 difficulty = 0.73
 generated = true
 
@@ -677,6 +923,20 @@ generated = true
 prompt = "A wall is 6 m long and 5 m high. One tin of paint covers 8 m². How many whole tins must be bought?"
 type = "short_answer"
 answer = "4"
+working = """
+1. Find the area of the wall: 6 × 5 = 30 m².
+2. Each tin covers 8 m². How many lots of 8 are in 30? 30 ÷ 8 = 3 3/4.
+3. You cannot buy part of a tin, and fewer tins would leave some wall unpainted. So round up to 4 tins.
+
+Answer: 4
+"""
+working_regular = """
+1. Find the area of the wall: 6 × 5 = 30 m².
+2. Each tin covers 8 m². How many lots of 8 are in 30? 30 ÷ 8 = 3 3/4.
+3. Round up (part of a tin is not enough): 4 tins.
+
+Answer: 4
+"""
 difficulty = 0.8
 generated = true
 
@@ -684,6 +944,13 @@ generated = true
 prompt = "A floor 7 m by 3 m is covered with square tiles of side 20 cm. How many tiles are needed?"
 type = "short_answer"
 answer = "525"
+working = """
+1. The floor is in metres but the tiles are in centimetres. Change to the same unit: 1 m = 100 cm, so 7 m = 700 cm and 3 m = 300 cm.
+2. How many tiles fit along the length? 700 ÷ 20 = 35. Along the width? 300 ÷ 20 = 15.
+3. So there are 15 rows with 35 tiles in each row: 35 × 15 = 525 tiles.
+
+Answer: 525
+"""
 difficulty = 0.88
 generated = true
 
@@ -691,6 +958,13 @@ generated = true
 prompt = "A floor 8 m by 2 m is covered with square tiles of side 50 cm. How many tiles are needed?"
 type = "short_answer"
 answer = "64"
+working = """
+1. The floor is in metres but the tiles are in centimetres. Change to the same unit: 1 m = 100 cm, so 8 m = 800 cm and 2 m = 200 cm.
+2. How many tiles fit along the length? 800 ÷ 50 = 16. Along the width? 200 ÷ 50 = 4.
+3. So there are 4 rows with 16 tiles in each row: 16 × 4 = 64 tiles.
+
+Answer: 64
+"""
 difficulty = 0.95
 generated = true
 
@@ -936,6 +1210,20 @@ generated = true
 prompt = "A triangle has base 32 cm and height 13 cm. What is its area, in cm²?"
 type = "short_answer"
 answer = "208"
+working = """
+1. A triangle is half of a rectangle with the same base and height. So area = 1/2 × base × height.
+2. Multiply base and height: 32 × 13 = 416.
+3. Take half: 416 ÷ 2 = 208 cm².
+
+Answer: 208
+"""
+working_regular = """
+1. Area of a triangle = 1/2 × base × height.
+2. Multiply base and height: 32 × 13 = 416.
+3. Take half: 416 ÷ 2 = 208 cm².
+
+Answer: 208
+"""
 difficulty = 0.15
 generated = true
 
@@ -943,6 +1231,20 @@ generated = true
 prompt = "A triangle has base 16 cm and height 12 cm. What is its area, in cm²?"
 type = "short_answer"
 answer = "96"
+working = """
+1. A triangle is half of a rectangle with the same base and height. So area = 1/2 × base × height.
+2. Multiply base and height: 16 × 12 = 192.
+3. Take half: 192 ÷ 2 = 96 cm².
+
+Answer: 96
+"""
+working_regular = """
+1. Area of a triangle = 1/2 × base × height.
+2. Multiply base and height: 16 × 12 = 192.
+3. Take half: 192 ÷ 2 = 96 cm².
+
+Answer: 96
+"""
 difficulty = 0.22
 generated = true
 
@@ -957,6 +1259,20 @@ difficulty = 0.3
 prompt = "A parallelogram has base 7 m and perpendicular height 10 m. Its slanting sides are 13 m long. What is its area, in m²?"
 type = "short_answer"
 answer = "70"
+working = """
+1. Cut a triangle off one end of a parallelogram and move it to the other end. You get a rectangle. So area = base × height.
+2. The height must be perpendicular: measured straight up, at a right angle to the base. The slanting side (13 m) is not the height, so we do not use it.
+3. Area = 7 × 10 = 70 m².
+
+Answer: 70
+"""
+working_regular = """
+1. Area of a parallelogram = base × perpendicular height.
+2. Use the perpendicular height, not the slanting side (13 m).
+3. Area = 7 × 10 = 70 m².
+
+Answer: 70
+"""
 difficulty = 0.3
 generated = true
 
@@ -964,6 +1280,20 @@ generated = true
 prompt = "A parallelogram has base 5 m and perpendicular height 11 m. Its slanting sides are 12 m long. What is its area, in m²?"
 type = "short_answer"
 answer = "55"
+working = """
+1. Cut a triangle off one end of a parallelogram and move it to the other end. You get a rectangle. So area = base × height.
+2. The height must be perpendicular: measured straight up, at a right angle to the base. The slanting side (12 m) is not the height, so we do not use it.
+3. Area = 5 × 11 = 55 m².
+
+Answer: 55
+"""
+working_regular = """
+1. Area of a parallelogram = base × perpendicular height.
+2. Use the perpendicular height, not the slanting side (12 m).
+3. Area = 5 × 11 = 55 m².
+
+Answer: 55
+"""
 difficulty = 0.37
 generated = true
 
@@ -971,6 +1301,22 @@ generated = true
 prompt = "A trapezium has parallel sides 8 cm and 11 cm, and height 4 cm. What is its area, in cm²?"
 type = "short_answer"
 answer = "38"
+working = """
+1. A trapezium has two parallel sides. Area = 1/2 × (add the parallel sides) × height.
+2. Add the parallel sides: 8 + 11 = 19.
+3. Multiply by the height: 19 × 4 = 76.
+4. Take half: 76 ÷ 2 = 38 cm².
+
+Answer: 38
+"""
+working_regular = """
+1. Area = 1/2 × (sum of parallel sides) × height.
+2. Add the parallel sides: 8 + 11 = 19.
+3. Multiply by the height: 19 × 4 = 76.
+4. Take half: 76 ÷ 2 = 38 cm².
+
+Answer: 38
+"""
 difficulty = 0.44
 generated = true
 
@@ -985,6 +1331,22 @@ difficulty = 0.5
 prompt = "A trapezium has parallel sides 10 cm and 11 cm, and height 8 cm. What is its area, in cm²?"
 type = "short_answer"
 answer = "84"
+working = """
+1. A trapezium has two parallel sides. Area = 1/2 × (add the parallel sides) × height.
+2. Add the parallel sides: 10 + 11 = 21.
+3. Multiply by the height: 21 × 8 = 168.
+4. Take half: 168 ÷ 2 = 84 cm².
+
+Answer: 84
+"""
+working_regular = """
+1. Area = 1/2 × (sum of parallel sides) × height.
+2. Add the parallel sides: 10 + 11 = 21.
+3. Multiply by the height: 21 × 8 = 168.
+4. Take half: 168 ÷ 2 = 84 cm².
+
+Answer: 84
+"""
 difficulty = 0.51
 generated = true
 
@@ -992,6 +1354,14 @@ generated = true
 prompt = "A triangle has area 126 cm² and base 28 cm. What is its height, in cm?"
 type = "short_answer"
 answer = "9"
+working = """
+1. Area = 1/2 × base × height. Put in what we know: 126 = 1/2 × 28 × height.
+2. Half of 28 is 14, so 126 = 14 × height.
+3. Divide to undo the ×: height = 126 ÷ 14 = 9 cm.
+4. Check: 1/2 × 28 × 9 = 126. ✓
+
+Answer: 9
+"""
 difficulty = 0.59
 generated = true
 
@@ -1006,6 +1376,14 @@ difficulty = 0.6
 prompt = "A triangle has area 78 cm² and base 12 cm. What is its height, in cm?"
 type = "short_answer"
 answer = "13"
+working = """
+1. Area = 1/2 × base × height. Put in what we know: 78 = 1/2 × 12 × height.
+2. Half of 12 is 6, so 78 = 6 × height.
+3. Divide to undo the ×: height = 78 ÷ 6 = 13 cm.
+4. Check: 1/2 × 12 × 13 = 78. ✓
+
+Answer: 13
+"""
 difficulty = 0.66
 generated = true
 
@@ -1020,6 +1398,20 @@ difficulty = 0.7
 prompt = "A right-angled triangle has the two shorter sides 8 cm and 28 cm. What is its area, in cm²?"
 type = "short_answer"
 answer = "112"
+working = """
+1. In a right-angled triangle, the two shorter sides meet at the right angle. So one can be the base and the other is the perpendicular height.
+2. Area = 1/2 × base × height = 1/2 × 8 × 28.
+3. 8 × 28 = 224, and half of that is 112 cm².
+
+Answer: 112
+"""
+working_regular = """
+1. The two shorter sides are the base and the perpendicular height.
+2. Area = 1/2 × base × height = 1/2 × 8 × 28.
+3. 8 × 28 = 224, and half of that is 112 cm².
+
+Answer: 112
+"""
 difficulty = 0.73
 generated = true
 
@@ -1027,6 +1419,20 @@ generated = true
 prompt = "A right-angled triangle has the two shorter sides 15 cm and 26 cm. What is its area, in cm²?"
 type = "short_answer"
 answer = "195"
+working = """
+1. In a right-angled triangle, the two shorter sides meet at the right angle. So one can be the base and the other is the perpendicular height.
+2. Area = 1/2 × base × height = 1/2 × 15 × 26.
+3. 15 × 26 = 390, and half of that is 195 cm².
+
+Answer: 195
+"""
+working_regular = """
+1. The two shorter sides are the base and the perpendicular height.
+2. Area = 1/2 × base × height = 1/2 × 15 × 26.
+3. 15 × 26 = 390, and half of that is 195 cm².
+
+Answer: 195
+"""
 difficulty = 0.8
 generated = true
 
@@ -1034,6 +1440,14 @@ generated = true
 prompt = "The front of a house is a rectangle 12 m wide and 6 m high with a triangle on top of the same width and 4 m high. What is the total area of the front, in m²?"
 type = "short_answer"
 answer = "96"
+working = """
+1. Split the shape into a rectangle and a triangle. Find each area, then add.
+2. Rectangle: length × width = 12 × 6 = 72 m².
+3. Triangle: 1/2 × base × height = 1/2 × 12 × 4 = 24 m².
+4. Total: 72 + 24 = 96 m².
+
+Answer: 96
+"""
 difficulty = 0.88
 generated = true
 
@@ -1041,6 +1455,14 @@ generated = true
 prompt = "The front of a house is a rectangle 11 m wide and 10 m high with a triangle on top of the same width and 8 m high. What is the total area of the front, in m²?"
 type = "short_answer"
 answer = "154"
+working = """
+1. Split the shape into a rectangle and a triangle. Find each area, then add.
+2. Rectangle: length × width = 11 × 10 = 110 m².
+3. Triangle: 1/2 × base × height = 1/2 × 11 × 8 = 44 m².
+4. Total: 110 + 44 = 154 m².
+
+Answer: 154
+"""
 difficulty = 0.95
 generated = true
 
@@ -1283,6 +1705,18 @@ generated = true
 prompt = "A circle has radius 19 cm. What is its diameter, in cm?"
 type = "short_answer"
 answer = "38"
+working = """
+1. The radius goes from the centre to the edge. The diameter goes right across, through the centre. It is two radii long.
+2. So the diameter is 2 × 19 = 38 cm.
+
+Answer: 38
+"""
+working_regular = """
+1. The diameter is twice the radius.
+2. So the diameter is 2 × 19 = 38 cm.
+
+Answer: 38
+"""
 difficulty = 0.15
 generated = true
 
@@ -1297,6 +1731,18 @@ difficulty = 0.2
 prompt = "A circle has diameter 34 cm. What is its radius, in cm?"
 type = "short_answer"
 answer = "17"
+working = """
+1. The diameter goes right across the circle through the centre. The radius goes only from the centre to the edge, so it is half the diameter.
+2. So the radius is 34 ÷ 2 = 17 cm.
+
+Answer: 17
+"""
+working_regular = """
+1. The radius is half the diameter.
+2. So the radius is 34 ÷ 2 = 17 cm.
+
+Answer: 17
+"""
 difficulty = 0.22
 generated = true
 
@@ -1318,6 +1764,18 @@ difficulty = 0.3
 prompt = "A circle has diameter 48 cm. What is its radius, in cm?"
 type = "short_answer"
 answer = "24"
+working = """
+1. The diameter goes right across the circle through the centre. The radius goes only from the centre to the edge, so it is half the diameter.
+2. So the radius is 48 ÷ 2 = 24 cm.
+
+Answer: 24
+"""
+working_regular = """
+1. The radius is half the diameter.
+2. So the radius is 48 ÷ 2 = 24 cm.
+
+Answer: 24
+"""
 difficulty = 0.3
 generated = true
 
@@ -1326,6 +1784,12 @@ prompt = "Which shape has four equal sides and four right angles?"
 type = "multiple_choice"
 options = ["Rectangle", "Square", "Rhombus", "Kite"]
 answer = "Square"
+working = """
+1. Four equal sides could be a square or a rhombus. Only the square must also have four right angles.
+2. So the answer is Square.
+
+Answer: Square
+"""
 difficulty = 0.37
 generated = true
 
@@ -1339,6 +1803,18 @@ difficulty = 0.4
 prompt = "A circle has radius 25 cm. What is its diameter, in cm?"
 type = "short_answer"
 answer = "50"
+working = """
+1. The radius goes from the centre to the edge. The diameter goes right across, through the centre. It is two radii long.
+2. So the diameter is 2 × 25 = 50 cm.
+
+Answer: 50
+"""
+working_regular = """
+1. The diameter is twice the radius.
+2. So the diameter is 2 × 25 = 50 cm.
+
+Answer: 50
+"""
 difficulty = 0.44
 generated = true
 
@@ -1346,6 +1822,18 @@ generated = true
 prompt = "A circle has radius 12 cm. What is its diameter, in cm?"
 type = "short_answer"
 answer = "24"
+working = """
+1. The radius goes from the centre to the edge. The diameter goes right across, through the centre. It is two radii long.
+2. So the diameter is 2 × 12 = 24 cm.
+
+Answer: 24
+"""
+working_regular = """
+1. The diameter is twice the radius.
+2. So the diameter is 2 × 12 = 24 cm.
+
+Answer: 24
+"""
 difficulty = 0.51
 generated = true
 
@@ -1353,6 +1841,18 @@ generated = true
 prompt = "A circle has radius 15 cm. What is its diameter, in cm?"
 type = "short_answer"
 answer = "30"
+working = """
+1. The radius goes from the centre to the edge. The diameter goes right across, through the centre. It is two radii long.
+2. So the diameter is 2 × 15 = 30 cm.
+
+Answer: 30
+"""
+working_regular = """
+1. The diameter is twice the radius.
+2. So the diameter is 2 × 15 = 30 cm.
+
+Answer: 30
+"""
 difficulty = 0.59
 generated = true
 
@@ -1361,6 +1861,12 @@ prompt = "How many lines of symmetry does a rectangle (that is not a square) hav
 type = "multiple_choice"
 options = ["4", "0", "1", "2"]
 answer = "2"
+working = """
+1. A line of symmetry folds a shape into two matching halves. A rectangle folds exactly only along the two lines through the middles of opposite sides. Folding corner to corner does not match.
+2. So the answer is 2.
+
+Answer: 2
+"""
 difficulty = 0.66
 generated = true
 
@@ -1369,6 +1875,12 @@ prompt = "How many lines of symmetry does a square have?"
 type = "multiple_choice"
 options = ["4", "2", "8", "1"]
 answer = "4"
+working = """
+1. A line of symmetry folds a shape into two matching halves. A square folds exactly along both diagonals (corner to corner) and along both lines through the middles of opposite sides.
+2. So the answer is 4.
+
+Answer: 4
+"""
 difficulty = 0.73
 generated = true
 
@@ -1377,6 +1889,12 @@ prompt = "Which shape has opposite sides parallel and equal, but no right angles
 type = "multiple_choice"
 options = ["Parallelogram", "Rectangle", "Rhombus", "Kite"]
 answer = "Parallelogram"
+working = """
+1. Opposite sides parallel and equal makes a parallelogram. With no right angles it is not a rectangle, and with unequal sides next to each other it is not a rhombus.
+2. So the answer is Parallelogram.
+
+Answer: Parallelogram
+"""
 difficulty = 0.8
 generated = true
 
@@ -1384,6 +1902,18 @@ generated = true
 prompt = "A circle has diameter 98 cm. What is its radius, in cm?"
 type = "short_answer"
 answer = "49"
+working = """
+1. The diameter goes right across the circle through the centre. The radius goes only from the centre to the edge, so it is half the diameter.
+2. So the radius is 98 ÷ 2 = 49 cm.
+
+Answer: 49
+"""
+working_regular = """
+1. The radius is half the diameter.
+2. So the radius is 98 ÷ 2 = 49 cm.
+
+Answer: 49
+"""
 difficulty = 0.88
 generated = true
 
@@ -1391,5 +1921,17 @@ generated = true
 prompt = "A circle has diameter 82 cm. What is its radius, in cm?"
 type = "short_answer"
 answer = "41"
+working = """
+1. The diameter goes right across the circle through the centre. The radius goes only from the centre to the edge, so it is half the diameter.
+2. So the radius is 82 ÷ 2 = 41 cm.
+
+Answer: 41
+"""
+working_regular = """
+1. The radius is half the diameter.
+2. So the radius is 82 ÷ 2 = 41 cm.
+
+Answer: 41
+"""
 difficulty = 0.95
 generated = true

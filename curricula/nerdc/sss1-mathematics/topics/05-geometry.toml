@@ -270,6 +270,19 @@ prompt = "A goat is tied to a post by a rope 11 m long. What shape is the region
 type = "multiple_choice"
 options = ["A circular region, centre the post, radius 5.5 m", "A circular region, centre the post, radius 11 m", "A strip 11 m wide", "A square region of side 11 m"]
 answer = "A circular region, centre the post, radius 11 m"
+working = """
+1. The rope stops the goat going further than its length, but it can go anywhere closer.
+2. The goat can reach every point not more than the rope's length from the post.
+3. That is a circle of radius 11 m and its inside.
+
+Answer: A circular region, centre the post, radius 11 m
+"""
+working_regular = """
+1. The goat can reach every point not more than the rope's length from the post.
+2. That is a circle of radius 11 m and its inside.
+
+Answer: A circular region, centre the post, radius 11 m
+"""
 difficulty = 0.15
 generated = true
 
@@ -285,6 +298,19 @@ prompt = "What is the locus of points 8.5 cm from a fixed point O (in a plane)?"
 type = "multiple_choice"
 options = ["A circle, centre O, radius 17 cm", "A straight line 8.5 cm from O", "A circle, centre O, radius 8.5 cm", "A pair of parallel lines 8.5 cm apart"]
 answer = "A circle, centre O, radius 8.5 cm"
+working = """
+1. A locus is the set of all points that obey a rule. Picture every place the point could be.
+2. Every point at a fixed distance from O lies on a circle round O.
+3. The radius is the distance: 8.5 cm.
+
+Answer: A circle, centre O, radius 8.5 cm
+"""
+working_regular = """
+1. Every point at a fixed distance from O lies on a circle round O.
+2. The radius is the distance: 8.5 cm.
+
+Answer: A circle, centre O, radius 8.5 cm
+"""
 difficulty = 0.22
 generated = true
 
@@ -300,6 +326,19 @@ prompt = "What is the locus of points 11 cm from a fixed point O (in a plane)?"
 type = "multiple_choice"
 options = ["A straight line 11 cm from O", "A circle, centre O, radius 22 cm", "A circle, centre O, radius 11 cm", "A pair of parallel lines 11 cm apart"]
 answer = "A circle, centre O, radius 11 cm"
+working = """
+1. A locus is the set of all points that obey a rule. Picture every place the point could be.
+2. Every point at a fixed distance from O lies on a circle round O.
+3. The radius is the distance: 11 cm.
+
+Answer: A circle, centre O, radius 11 cm
+"""
+working_regular = """
+1. Every point at a fixed distance from O lies on a circle round O.
+2. The radius is the distance: 11 cm.
+
+Answer: A circle, centre O, radius 11 cm
+"""
 difficulty = 0.3
 generated = true
 
@@ -308,6 +347,19 @@ prompt = "Points G and W are 24 cm apart. What is the locus of points equidistan
 type = "multiple_choice"
 options = ["The line GW", "A circle of radius 12 cm round G", "A circle with diameter GW", "The perpendicular bisector of GW"]
 answer = "The perpendicular bisector of GW"
+working = """
+1. Being the same distance from two points means being exactly halfway across, all along a line.
+2. A point equally far from G and W lies on the line through the mid-point of GW, at right angles to it.
+3. That line is the perpendicular bisector of GW.
+
+Answer: The perpendicular bisector of GW
+"""
+working_regular = """
+1. A point equally far from G and W lies on the line through the mid-point of GW, at right angles to it.
+2. That line is the perpendicular bisector of GW.
+
+Answer: The perpendicular bisector of GW
+"""
 difficulty = 0.37
 generated = true
 
@@ -316,6 +368,19 @@ prompt = "What is the locus of points 15 cm from a straight line WR (in a plane,
 type = "multiple_choice"
 options = ["A circle of radius 15 cm round W", "A pair of lines perpendicular to WR, 15 cm apart", "One line parallel to WR, 15 cm from it", "A pair of lines parallel to WR, each 15 cm from it"]
 answer = "A pair of lines parallel to WR, each 15 cm from it"
+working = """
+1. A locus is the set of all points that obey a rule. Picture every place the point could be, on both sides.
+2. Points at a fixed distance from a line lie on both sides of it.
+3. So the locus is two lines parallel to it, one on each side.
+
+Answer: A pair of lines parallel to WR, each 15 cm from it
+"""
+working_regular = """
+1. Points at a fixed distance from a line lie on both sides of it.
+2. So the locus is two lines parallel to it, one on each side.
+
+Answer: A pair of lines parallel to WR, each 15 cm from it
+"""
 difficulty = 0.44
 generated = true
 
@@ -331,6 +396,19 @@ prompt = "What is the locus of points 6 cm from a straight line DU (in a plane, 
 type = "multiple_choice"
 options = ["A circle of radius 6 cm round D", "One line parallel to DU, 6 cm from it", "A pair of lines perpendicular to DU, 6 cm apart", "A pair of lines parallel to DU, each 6 cm from it"]
 answer = "A pair of lines parallel to DU, each 6 cm from it"
+working = """
+1. A locus is the set of all points that obey a rule. Picture every place the point could be, on both sides.
+2. Points at a fixed distance from a line lie on both sides of it.
+3. So the locus is two lines parallel to it, one on each side.
+
+Answer: A pair of lines parallel to DU, each 6 cm from it
+"""
+working_regular = """
+1. Points at a fixed distance from a line lie on both sides of it.
+2. So the locus is two lines parallel to it, one on each side.
+
+Answer: A pair of lines parallel to DU, each 6 cm from it
+"""
 difficulty = 0.51
 generated = true
 
@@ -339,6 +417,19 @@ prompt = "Lines GL and GN meet at G, and angle LGN = 139°. What is the locus of
 type = "multiple_choice"
 options = ["A circle, centre G", "The bisector of angle LGN", "The perpendicular bisector of LN", "A line through G perpendicular to GL"]
 answer = "The bisector of angle LGN"
+working = """
+1. Being the same distance from two lines that meet means being in the middle of the angle between them.
+2. Points equally far from two meeting lines lie on the line that halves the angle between them.
+3. So the locus is the bisector of angle LGN, making 69.5° with each line.
+
+Answer: The bisector of angle LGN
+"""
+working_regular = """
+1. Points equally far from two meeting lines lie on the line that halves the angle between them.
+2. So the locus is the bisector of angle LGN, making 69.5° with each line.
+
+Answer: The bisector of angle LGN
+"""
 difficulty = 0.59
 generated = true
 
@@ -347,6 +438,19 @@ prompt = "Lines EB and ET meet at E, and angle BET = 129°. What is the locus of
 type = "multiple_choice"
 options = ["The perpendicular bisector of BT", "The bisector of angle BET", "A circle, centre E", "A line through E perpendicular to EB"]
 answer = "The bisector of angle BET"
+working = """
+1. Being the same distance from two lines that meet means being in the middle of the angle between them.
+2. Points equally far from two meeting lines lie on the line that halves the angle between them.
+3. So the locus is the bisector of angle BET, making 64.5° with each line.
+
+Answer: The bisector of angle BET
+"""
+working_regular = """
+1. Points equally far from two meeting lines lie on the line that halves the angle between them.
+2. So the locus is the bisector of angle BET, making 64.5° with each line.
+
+Answer: The bisector of angle BET
+"""
 difficulty = 0.66
 generated = true
 
@@ -361,6 +465,19 @@ prompt = "Lines DA and DE meet at D, and angle ADE = 74°. What is the locus of 
 type = "multiple_choice"
 options = ["A line through D perpendicular to DA", "The bisector of angle ADE", "A circle, centre D", "The perpendicular bisector of AE"]
 answer = "The bisector of angle ADE"
+working = """
+1. Being the same distance from two lines that meet means being in the middle of the angle between them.
+2. Points equally far from two meeting lines lie on the line that halves the angle between them.
+3. So the locus is the bisector of angle ADE, making 37° with each line.
+
+Answer: The bisector of angle ADE
+"""
+working_regular = """
+1. Points equally far from two meeting lines lie on the line that halves the angle between them.
+2. So the locus is the bisector of angle ADE, making 37° with each line.
+
+Answer: The bisector of angle ADE
+"""
 difficulty = 0.73
 generated = true
 
@@ -368,6 +485,19 @@ generated = true
 prompt = "Points E and U are 5 cm apart. How many points are 5 cm from E and 6 cm from U?"
 type = "short_answer"
 answer = "2"
+working = """
+1. For two rules, draw both loci. The points that obey both are where the loci meet.
+2. Locus 1: circle, centre E, radius 5 cm. Locus 2: circle, centre U, radius 6 cm.
+3. 1 < 5 < 11, so the circles cross: 2 points.
+
+Answer: 2
+"""
+working_regular = """
+1. Locus 1: circle, centre E, radius 5 cm. Locus 2: circle, centre U, radius 6 cm.
+2. 1 < 5 < 11, so the circles cross: 2 points.
+
+Answer: 2
+"""
 difficulty = 0.8
 generated = true
 
@@ -375,6 +505,19 @@ generated = true
 prompt = "Points J and T are 11 cm apart. How many points are 6 cm from J and 2 cm from T?"
 type = "short_answer"
 answer = "0"
+working = """
+1. For two rules, draw both loci. The points that obey both are where the loci meet.
+2. Locus 1: circle, centre J, radius 6 cm. Locus 2: circle, centre T, radius 2 cm.
+3. 6 + 2 = 8, less than 11, so the circles do not reach each other: 0 points.
+
+Answer: 0
+"""
+working_regular = """
+1. Locus 1: circle, centre J, radius 6 cm. Locus 2: circle, centre T, radius 2 cm.
+2. 6 + 2 = 8, less than 11, so the circles do not reach each other: 0 points.
+
+Answer: 0
+"""
 difficulty = 0.88
 generated = true
 
@@ -382,6 +525,19 @@ generated = true
 prompt = "Points W and K are 7 cm apart. How many points are 10 cm from W and 3 cm from K?"
 type = "short_answer"
 answer = "1"
+working = """
+1. For two rules, draw both loci. The points that obey both are where the loci meet.
+2. Locus 1: circle, centre W, radius 10 cm. Locus 2: circle, centre K, radius 3 cm.
+3. The difference of the radii is 7, so one circle touches the other from inside: 1 point.
+
+Answer: 1
+"""
+working_regular = """
+1. Locus 1: circle, centre W, radius 10 cm. Locus 2: circle, centre K, radius 3 cm.
+2. The difference of the radii is 7, so one circle touches the other from inside: 1 point.
+
+Answer: 1
+"""
 difficulty = 0.95
 generated = true
 
@@ -654,6 +810,19 @@ generated = true
 prompt = "The angle between the equal sides of an isosceles triangle is 92°. What is each base angle, in degrees?"
 type = "short_answer"
 answer = "44"
+working = """
+1. An isosceles triangle has two equal sides, and the two angles at the base of those sides (the base angles) are equal.
+2. The base angles are equal and the three angles add up to 180°.
+3. (180 - 92) ÷ 2 = 44°.
+
+Answer: 44
+"""
+working_regular = """
+1. The base angles are equal and the three angles add up to 180°.
+2. (180 - 92) ÷ 2 = 44°.
+
+Answer: 44
+"""
 difficulty = 0.15
 generated = true
 
@@ -661,6 +830,19 @@ generated = true
 prompt = "An exterior angle of a triangle is 88°. One interior opposite angle is 46°. What is the other interior opposite angle, in degrees?"
 type = "short_answer"
 answer = "42"
+working = """
+1. An exterior angle is made by extending one side of the triangle. The interior opposite angles are the two inside angles not next to it.
+2. An exterior angle equals the sum of the two interior opposite angles.
+3. 88 - 46 = 42°.
+
+Answer: 42
+"""
+working_regular = """
+1. An exterior angle equals the sum of the two interior opposite angles.
+2. 88 - 46 = 42°.
+
+Answer: 42
+"""
 difficulty = 0.22
 generated = true
 
@@ -682,6 +864,19 @@ difficulty = 0.3
 prompt = "An exterior angle of a triangle is 151°. One interior opposite angle is 77°. What is the other interior opposite angle, in degrees?"
 type = "short_answer"
 answer = "74"
+working = """
+1. An exterior angle is made by extending one side of the triangle. The interior opposite angles are the two inside angles not next to it.
+2. An exterior angle equals the sum of the two interior opposite angles.
+3. 151 - 77 = 74°.
+
+Answer: 74
+"""
+working_regular = """
+1. An exterior angle equals the sum of the two interior opposite angles.
+2. 151 - 77 = 74°.
+
+Answer: 74
+"""
 difficulty = 0.3
 generated = true
 
@@ -689,6 +884,19 @@ generated = true
 prompt = "The angles of a triangle are in the ratio 1 : 4 : 5. What is the largest angle, in degrees?"
 type = "short_answer"
 answer = "90"
+working = """
+1. When angles are in a ratio, think of them as parts. Add the parts, then share 180° equally among them.
+2. 1 + 4 + 5 = 10 parts = 180°, so one part is 18°.
+3. The largest angle is 5 × 18 = 90°.
+
+Answer: 90
+"""
+working_regular = """
+1. 1 + 4 + 5 = 10 parts = 180°, so one part is 18°.
+2. The largest angle is 5 × 18 = 90°.
+
+Answer: 90
+"""
 difficulty = 0.37
 generated = true
 
@@ -696,6 +904,19 @@ generated = true
 prompt = "The angles of a triangle are in the ratio 1 : 3 : 6. What is the largest angle, in degrees?"
 type = "short_answer"
 answer = "108"
+working = """
+1. When angles are in a ratio, think of them as parts. Add the parts, then share 180° equally among them.
+2. 1 + 3 + 6 = 10 parts = 180°, so one part is 18°.
+3. The largest angle is 6 × 18 = 108°.
+
+Answer: 108
+"""
+working_regular = """
+1. 1 + 3 + 6 = 10 parts = 180°, so one part is 18°.
+2. The largest angle is 6 × 18 = 108°.
+
+Answer: 108
+"""
 difficulty = 0.44
 generated = true
 
@@ -717,6 +938,19 @@ difficulty = 0.5
 prompt = "Each interior angle of a regular polygon is 120°. How many sides does it have?"
 type = "short_answer"
 answer = "6"
+working = """
+1. At each corner, the interior and exterior angles make a straight line, 180°. The exterior angles of any polygon add up to 360°.
+2. Each exterior angle is 180 - 120 = 60°.
+3. Number of sides = 360 ÷ 60 = 6.
+
+Answer: 6
+"""
+working_regular = """
+1. Each exterior angle is 180 - 120 = 60°.
+2. Number of sides = 360 ÷ 60 = 6.
+
+Answer: 6
+"""
 difficulty = 0.51
 generated = true
 
@@ -724,6 +958,19 @@ generated = true
 prompt = "What is the sum of the interior angles of a 7-sided polygon, in degrees?"
 type = "short_answer"
 answer = "900"
+working = """
+1. A polygon with n sides can be split into n - 2 triangles from one corner, and each triangle has 180°.
+2. Sum = (n - 2) × 180°.
+3. (7 - 2) × 180 = 900°.
+
+Answer: 900
+"""
+working_regular = """
+1. Sum = (n - 2) × 180°.
+2. (7 - 2) × 180 = 900°.
+
+Answer: 900
+"""
 difficulty = 0.59
 generated = true
 
@@ -731,6 +978,21 @@ generated = true
 prompt = "The angles of a triangle are (2x + 27)°, (2x + 29)° and (3x + 5)°. What is x?"
 type = "short_answer"
 answer = "17"
+working = """
+1. Write an equation using the fact below, then solve it like any equation.
+2. The angles add up to 180°.
+3. 7x + 61 = 180.
+4. 7x = 119, so x = 17.
+
+Answer: 17
+"""
+working_regular = """
+1. The angles add up to 180°.
+2. 7x + 61 = 180.
+3. 7x = 119, so x = 17.
+
+Answer: 17
+"""
 difficulty = 0.66
 generated = true
 
@@ -738,6 +1000,21 @@ generated = true
 prompt = "The angles of a triangle are (2x + 21)°, (2x + 8)° and (2x + 91)°. What is x?"
 type = "short_answer"
 answer = "10"
+working = """
+1. Write an equation using the fact below, then solve it like any equation.
+2. The angles add up to 180°.
+3. 6x + 120 = 180.
+4. 6x = 60, so x = 10.
+
+Answer: 10
+"""
+working_regular = """
+1. The angles add up to 180°.
+2. 6x + 120 = 180.
+3. 6x = 60, so x = 10.
+
+Answer: 10
+"""
 difficulty = 0.73
 generated = true
 
@@ -745,6 +1022,21 @@ generated = true
 prompt = "An exterior angle of a triangle is (5x)°. The two interior opposite angles are (x + 13)° and (3x - 2)°. What is the size of the exterior angle, in degrees?"
 type = "short_answer"
 answer = "55"
+working = """
+1. Write an equation using the fact below, then solve it like any equation.
+2. Exterior angle = sum of the interior opposite angles.
+3. 5x = 4x + 11, so x = 11 and x = 11.
+4. Exterior angle = 5 × 11 = 55°.
+
+Answer: 55
+"""
+working_regular = """
+1. Exterior angle = sum of the interior opposite angles.
+2. 5x = 4x + 11, so x = 11 and x = 11.
+3. Exterior angle = 5 × 11 = 55°.
+
+Answer: 55
+"""
 difficulty = 0.8
 generated = true
 
@@ -752,6 +1044,21 @@ generated = true
 prompt = "An exterior angle of a triangle is (5x + 6)°. The two interior opposite angles are (2x + 6)° and (2x + 12)°. What is the size of the exterior angle, in degrees?"
 type = "short_answer"
 answer = "66"
+working = """
+1. Write an equation using the fact below, then solve it like any equation.
+2. Exterior angle = sum of the interior opposite angles.
+3. 5x + 6 = 4x + 18, so x = 12 and x = 12.
+4. Exterior angle = 5 × 12 + 6 = 66°.
+
+Answer: 66
+"""
+working_regular = """
+1. Exterior angle = sum of the interior opposite angles.
+2. 5x + 6 = 4x + 18, so x = 12 and x = 12.
+3. Exterior angle = 5 × 12 + 6 = 66°.
+
+Answer: 66
+"""
 difficulty = 0.88
 generated = true
 
@@ -759,6 +1066,21 @@ generated = true
 prompt = "An exterior angle of a triangle is (7x - 17)°. The two interior opposite angles are (3x - 1)° and (3x)°. What is the size of the exterior angle, in degrees?"
 type = "short_answer"
 answer = "95"
+working = """
+1. Write an equation using the fact below, then solve it like any equation.
+2. Exterior angle = sum of the interior opposite angles.
+3. 7x - 17 = 6x - 1, so x = 16 and x = 16.
+4. Exterior angle = 7 × 16 - 17 = 95°.
+
+Answer: 95
+"""
+working_regular = """
+1. Exterior angle = sum of the interior opposite angles.
+2. 7x - 17 = 6x - 1, so x = 16 and x = 16.
+3. Exterior angle = 7 × 16 - 17 = 95°.
+
+Answer: 95
+"""
 difficulty = 0.95
 generated = true
 
@@ -1007,6 +1329,19 @@ prompt = "In triangles QZE and WPN, angle Q = angle W = 72°, angle Z = angle P 
 type = "multiple_choice"
 options = ["ASA (or AAS)", "Not enough to prove congruence", "SSS", "SAS"]
 answer = "Not enough to prove congruence"
+working = """
+1. Check what is given: sides (S), angles (A), a right angle and hypotenuse (RHS). The angle in SAS must be between the two sides.
+2. Equal angles alone (AAA) give similar triangles, which may differ in size.
+3. So the answer is: Not enough to prove congruence.
+
+Answer: Not enough to prove congruence
+"""
+working_regular = """
+1. Equal angles alone (AAA) give similar triangles, which may differ in size.
+2. So the answer is: Not enough to prove congruence.
+
+Answer: Not enough to prove congruence
+"""
 difficulty = 0.15
 generated = true
 
@@ -1015,6 +1350,19 @@ prompt = "In triangles MJY and KXN, MJ = KX = 3 cm, JY = XN = 12 cm and angle Y 
 type = "multiple_choice"
 options = ["ASA (or AAS)", "SSS", "Not enough to prove congruence", "SAS"]
 answer = "Not enough to prove congruence"
+working = """
+1. Check what is given: sides (S), angles (A), a right angle and hypotenuse (RHS). The angle in SAS must be between the two sides.
+2. The equal angle is not between the equal sides (SSA), which does not fix the triangle.
+3. So the answer is: Not enough to prove congruence.
+
+Answer: Not enough to prove congruence
+"""
+working_regular = """
+1. The equal angle is not between the equal sides (SSA), which does not fix the triangle.
+2. So the answer is: Not enough to prove congruence.
+
+Answer: Not enough to prove congruence
+"""
 difficulty = 0.22
 generated = true
 
@@ -1037,6 +1385,19 @@ prompt = "In triangles FVN and TQX, FV = TQ = 4 cm, VN = QX = 4 cm and angle N =
 type = "multiple_choice"
 options = ["SSS", "SAS", "Not enough to prove congruence", "ASA (or AAS)"]
 answer = "Not enough to prove congruence"
+working = """
+1. Check what is given: sides (S), angles (A), a right angle and hypotenuse (RHS). The angle in SAS must be between the two sides.
+2. The equal angle is not between the equal sides (SSA), which does not fix the triangle.
+3. So the answer is: Not enough to prove congruence.
+
+Answer: Not enough to prove congruence
+"""
+working_regular = """
+1. The equal angle is not between the equal sides (SSA), which does not fix the triangle.
+2. So the answer is: Not enough to prove congruence.
+
+Answer: Not enough to prove congruence
+"""
 difficulty = 0.3
 generated = true
 
@@ -1045,6 +1406,12 @@ prompt = "Triangle GQZ ≡ triangle JVN. Which angle is equal to angle G?"
 type = "multiple_choice"
 options = ["Angle N", "Angle V", "Angle Q", "Angle J"]
 answer = "Angle J"
+working = """
+1. Matching letters are in the same order: G ↔ J, Q ↔ V, Z ↔ N.
+2. So angle G matches angle J.
+
+Answer: Angle J
+"""
 difficulty = 0.37
 generated = true
 
@@ -1053,6 +1420,12 @@ prompt = "Triangle JXZ ≡ triangle LCU. Which side is equal to XZ?"
 type = "multiple_choice"
 options = ["JZ", "LU", "LC", "CU"]
 answer = "CU"
+working = """
+1. Matching letters are in the same order: J ↔ L, X ↔ C, Z ↔ U.
+2. So XZ matches CU.
+
+Answer: CU
+"""
 difficulty = 0.44
 generated = true
 
@@ -1075,6 +1448,12 @@ prompt = "Triangle XZS ≡ triangle KLM. Which angle is equal to angle Z?"
 type = "multiple_choice"
 options = ["Angle K", "Angle M", "Angle L", "Angle S"]
 answer = "Angle L"
+working = """
+1. Matching letters are in the same order: X ↔ K, Z ↔ L, S ↔ M.
+2. So angle Z matches angle L.
+
+Answer: Angle L
+"""
 difficulty = 0.51
 generated = true
 
@@ -1082,6 +1461,19 @@ generated = true
 prompt = "Triangle GPD ≡ triangle FJV. GP = 14 cm, PD = 12 cm and the perimeter of GPD is 44 cm. What is FV, in cm?"
 type = "short_answer"
 answer = "18"
+working = """
+1. Congruent triangles have the same perimeter, because all three sides match. Find the missing side from the perimeter.
+2. GD = 44 - 14 - 12 = 18 cm.
+3. FV matches GD, so FV = 18 cm.
+
+Answer: 18
+"""
+working_regular = """
+1. GD = 44 - 14 - 12 = 18 cm.
+2. FV matches GD, so FV = 18 cm.
+
+Answer: 18
+"""
 difficulty = 0.59
 generated = true
 
@@ -1089,6 +1481,19 @@ generated = true
 prompt = "Triangle REF ≡ triangle ZNQ. RE = 13 cm, EF = 6 cm and the perimeter of REF is 35 cm. What is ZQ, in cm?"
 type = "short_answer"
 answer = "16"
+working = """
+1. Congruent triangles have the same perimeter, because all three sides match. Find the missing side from the perimeter.
+2. RF = 35 - 13 - 6 = 16 cm.
+3. ZQ matches RF, so ZQ = 16 cm.
+
+Answer: 16
+"""
+working_regular = """
+1. RF = 35 - 13 - 6 = 16 cm.
+2. ZQ matches RF, so ZQ = 16 cm.
+
+Answer: 16
+"""
 difficulty = 0.66
 generated = true
 
@@ -1096,6 +1501,19 @@ generated = true
 prompt = "Triangle HZL ≡ triangle NRV. Angle H = 31° and angle Z = 71°. What is angle V, in degrees?"
 type = "short_answer"
 answer = "78"
+working = """
+1. In congruent triangles, matching angles and sides are equal. The order of the letters tells you which match.
+2. Angle V matches angle L.
+3. Angle L = 180 - 31 - 71 = 78°, so angle V = 78°.
+
+Answer: 78
+"""
+working_regular = """
+1. Angle V matches angle L.
+2. Angle L = 180 - 31 - 71 = 78°, so angle V = 78°.
+
+Answer: 78
+"""
 difficulty = 0.73
 generated = true
 
@@ -1103,6 +1521,21 @@ generated = true
 prompt = "Triangle AQP ≡ triangle EHL. AQ = (4x - 11) cm and EH = (3x + 1) cm. How long is AQ, in cm?"
 type = "short_answer"
 answer = "37"
+working = """
+1. In congruent triangles, matching sides are equal. Write an equation and solve it.
+2. AQ and EH are corresponding sides, so 4x - 11 = 3x + 1.
+3. x = 12.
+4. AQ = 4 × 12 - 11 = 37 cm.
+
+Answer: 37
+"""
+working_regular = """
+1. AQ and EH are corresponding sides, so 4x - 11 = 3x + 1.
+2. x = 12.
+3. AQ = 4 × 12 - 11 = 37 cm.
+
+Answer: 37
+"""
 difficulty = 0.8
 generated = true
 
@@ -1110,6 +1543,21 @@ generated = true
 prompt = "Triangle VDN ≡ triangle QTJ. VD = (5x - 11) cm and QT = (x + 9) cm. How long is VD, in cm?"
 type = "short_answer"
 answer = "14"
+working = """
+1. In congruent triangles, matching sides are equal. Write an equation and solve it.
+2. VD and QT are corresponding sides, so 5x - 11 = x + 9.
+3. 4x = 20, so x = 5.
+4. VD = 5 × 5 - 11 = 14 cm.
+
+Answer: 14
+"""
+working_regular = """
+1. VD and QT are corresponding sides, so 5x - 11 = x + 9.
+2. 4x = 20, so x = 5.
+3. VD = 5 × 5 - 11 = 14 cm.
+
+Answer: 14
+"""
 difficulty = 0.88
 generated = true
 
@@ -1117,6 +1565,21 @@ generated = true
 prompt = "Triangle QLX ≡ triangle DPE. QL = (5x + 3) cm and DP = (2x + 12) cm. How long is QL, in cm?"
 type = "short_answer"
 answer = "18"
+working = """
+1. In congruent triangles, matching sides are equal. Write an equation and solve it.
+2. QL and DP are corresponding sides, so 5x + 3 = 2x + 12.
+3. 3x = 9, so x = 3.
+4. QL = 5 × 3 + 3 = 18 cm.
+
+Answer: 18
+"""
+working_regular = """
+1. QL and DP are corresponding sides, so 5x + 3 = 2x + 12.
+2. 3x = 9, so x = 3.
+3. QL = 5 × 3 + 3 = 18 cm.
+
+Answer: 18
+"""
 difficulty = 0.95
 generated = true
 
@@ -1377,6 +1840,19 @@ generated = true
 prompt = "In parallelogram TGPH, angle T = 78°. What is angle P, in degrees?"
 type = "short_answer"
 answer = "78"
+working = """
+1. A parallelogram has two pairs of parallel sides. Its opposite angles are equal.
+2. Opposite angles of a parallelogram are equal.
+3. Angle P = angle T = 78°.
+
+Answer: 78
+"""
+working_regular = """
+1. Opposite angles of a parallelogram are equal.
+2. Angle P = angle T = 78°.
+
+Answer: 78
+"""
 difficulty = 0.15
 generated = true
 
@@ -1390,6 +1866,19 @@ difficulty = 0.2
 prompt = "In parallelogram KNHX, angle K = 101°. What is angle H, in degrees?"
 type = "short_answer"
 answer = "101"
+working = """
+1. A parallelogram has two pairs of parallel sides. Its opposite angles are equal.
+2. Opposite angles of a parallelogram are equal.
+3. Angle H = angle K = 101°.
+
+Answer: 101
+"""
+working_regular = """
+1. Opposite angles of a parallelogram are equal.
+2. Angle H = angle K = 101°.
+
+Answer: 101
+"""
 difficulty = 0.22
 generated = true
 
@@ -1403,6 +1892,19 @@ difficulty = 0.3
 prompt = "In parallelogram EQXS, the diagonals meet at M and EX = 25 cm. What is EM, in cm?"
 type = "short_answer"
 answer = "12.5"
+working = """
+1. Bisect means cut exactly in half. Each diagonal cuts the other into two equal parts.
+2. The diagonals of a parallelogram bisect each other.
+3. EM = 25 ÷ 2 = 12.5 cm.
+
+Answer: 12.5
+"""
+working_regular = """
+1. The diagonals of a parallelogram bisect each other.
+2. EM = 25 ÷ 2 = 12.5 cm.
+
+Answer: 12.5
+"""
 difficulty = 0.3
 generated = true
 
@@ -1410,6 +1912,19 @@ generated = true
 prompt = "J and Y are the mid-points of sides HU and HL of triangle HUL. If JY = 9 cm, what is UL, in cm?"
 type = "short_answer"
 answer = "18"
+working = """
+1. The mid-point of a side is the point exactly halfway along it.
+2. The line joining the mid-points of two sides is half as long as the third side.
+3. UL = 2 × 9 = 18 cm.
+
+Answer: 18
+"""
+working_regular = """
+1. The line joining the mid-points of two sides is half as long as the third side.
+2. UL = 2 × 9 = 18 cm.
+
+Answer: 18
+"""
 difficulty = 0.37
 generated = true
 
@@ -1424,6 +1939,19 @@ difficulty = 0.4
 prompt = "Z and V are the mid-points of sides TA and TR of triangle TAR. If AR = 27 cm, what is ZV, in cm?"
 type = "short_answer"
 answer = "13.5"
+working = """
+1. The mid-point of a side is the point exactly halfway along it.
+2. The line joining the mid-points of two sides is parallel to the third side and half as long.
+3. ZV = 27 ÷ 2 = 13.5 cm.
+
+Answer: 13.5
+"""
+working_regular = """
+1. The line joining the mid-points of two sides is parallel to the third side and half as long.
+2. ZV = 27 ÷ 2 = 13.5 cm.
+
+Answer: 13.5
+"""
 difficulty = 0.44
 generated = true
 
@@ -1431,6 +1959,19 @@ generated = true
 prompt = "U and Q are the mid-points of sides JV and JL of triangle JVL. If UQ = 24 cm, what is VL, in cm?"
 type = "short_answer"
 answer = "48"
+working = """
+1. The mid-point of a side is the point exactly halfway along it.
+2. The line joining the mid-points of two sides is half as long as the third side.
+3. VL = 2 × 24 = 48 cm.
+
+Answer: 48
+"""
+working_regular = """
+1. The line joining the mid-points of two sides is half as long as the third side.
+2. VL = 2 × 24 = 48 cm.
+
+Answer: 48
+"""
 difficulty = 0.51
 generated = true
 
@@ -1438,6 +1979,19 @@ generated = true
 prompt = "In triangle ABK, MW is parallel to BK, with M on AB and W on AK. AM = 12 cm, MB = 4 cm and AW = 6 cm. What is WK, in cm?"
 type = "short_answer"
 answer = "2"
+working = """
+1. A line parallel to one side of a triangle cuts the other two sides in the same ratio. Write the ratio, then solve.
+2. The parallel line cuts the sides in the same ratio: AM : MB = AW : WK.
+3. 12 : 4 = 6 : WK, so WK = 6 × 4 ÷ 12 = 2 cm.
+
+Answer: 2
+"""
+working_regular = """
+1. The parallel line cuts the sides in the same ratio: AM : MB = AW : WK.
+2. 12 : 4 = 6 : WK, so WK = 6 × 4 ÷ 12 = 2 cm.
+
+Answer: 2
+"""
 difficulty = 0.59
 generated = true
 
@@ -1452,6 +2006,19 @@ difficulty = 0.6
 prompt = "In triangle SNR, QU is parallel to NR, with Q on SN and U on SR. SQ = 3 cm, QN = 9 cm and SU = 12 cm. What is UR, in cm?"
 type = "short_answer"
 answer = "36"
+working = """
+1. A line parallel to one side of a triangle cuts the other two sides in the same ratio. Write the ratio, then solve.
+2. The parallel line cuts the sides in the same ratio: SQ : QN = SU : UR.
+3. 3 : 9 = 12 : UR, so UR = 12 × 9 ÷ 3 = 36 cm.
+
+Answer: 36
+"""
+working_regular = """
+1. The parallel line cuts the sides in the same ratio: SQ : QN = SU : UR.
+2. 3 : 9 = 12 : UR, so UR = 12 × 9 ÷ 3 = 36 cm.
+
+Answer: 36
+"""
 difficulty = 0.66
 generated = true
 
@@ -1459,6 +2026,19 @@ generated = true
 prompt = "In triangle EVQ, NH is parallel to VQ, with N on EV and H on EQ. EN = 3 cm, NV = 3 cm and EH = 6 cm. What is HQ, in cm?"
 type = "short_answer"
 answer = "6"
+working = """
+1. A line parallel to one side of a triangle cuts the other two sides in the same ratio. Write the ratio, then solve.
+2. The parallel line cuts the sides in the same ratio: EN : NV = EH : HQ.
+3. 3 : 3 = 6 : HQ, so HQ = 6 × 3 ÷ 3 = 6 cm.
+
+Answer: 6
+"""
+working_regular = """
+1. The parallel line cuts the sides in the same ratio: EN : NV = EH : HQ.
+2. 3 : 3 = 6 : HQ, so HQ = 6 × 3 ÷ 3 = 6 cm.
+
+Answer: 6
+"""
 difficulty = 0.73
 generated = true
 
@@ -1466,6 +2046,19 @@ generated = true
 prompt = "In parallelogram FKZD, angle F = (4t + 72)° and angle K = (3t - 11)°. What is t?"
 type = "short_answer"
 answer = "17"
+working = """
+1. Next to each other (adjacent) angles of a parallelogram add up to 180°, so you can make an equation.
+2. Angles F and K are adjacent, so they add up to 180°.
+3. 7t + 61 = 180, so 7t = 119 and t = 17.
+
+Answer: 17
+"""
+working_regular = """
+1. Angles F and K are adjacent, so they add up to 180°.
+2. 7t + 61 = 180, so 7t = 119 and t = 17.
+
+Answer: 17
+"""
 difficulty = 0.8
 generated = true
 
@@ -1473,6 +2066,19 @@ generated = true
 prompt = "In parallelogram KGPW, angle K = (2t - 15)° and angle G = (4t + 57)°. What is t?"
 type = "short_answer"
 answer = "23"
+working = """
+1. Next to each other (adjacent) angles of a parallelogram add up to 180°, so you can make an equation.
+2. Angles K and G are adjacent, so they add up to 180°.
+3. 6t + 42 = 180, so 6t = 138 and t = 23.
+
+Answer: 23
+"""
+working_regular = """
+1. Angles K and G are adjacent, so they add up to 180°.
+2. 6t + 42 = 180, so 6t = 138 and t = 23.
+
+Answer: 23
+"""
 difficulty = 0.88
 generated = true
 
@@ -1480,5 +2086,18 @@ generated = true
 prompt = "In parallelogram KJNT, angle K = (5t - 1)° and angle N = (3t + 43)°. What is t?"
 type = "short_answer"
 answer = "22"
+working = """
+1. Opposite angles of a parallelogram are equal, so you can make an equation.
+2. Angles K and N are opposite, so 5t - 1 = 3t + 43.
+3. 2t = 44, so t = 22.
+
+Answer: 22
+"""
+working_regular = """
+1. Angles K and N are opposite, so 5t - 1 = 3t + 43.
+2. 2t = 44, so t = 22.
+
+Answer: 22
+"""
 difficulty = 0.95
 generated = true

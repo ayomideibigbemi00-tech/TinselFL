@@ -284,6 +284,18 @@ prompt = "Which expression means 'subtract 20 from the product of 8 and 5'?"
 type = "multiple_choice"
 options = ["8 × (5 - 20)", "20 - 8 × 5", "8 × 5 - 20", "(8 - 20) × 5"]
 answer = "8 × 5 - 20"
+working = """
+1. 'Product' means multiply, so 'the product of 8 and 5' is 8 × 5.
+2. 'Subtract 20 from' something means that something - 20. So we get 8 × 5 - 20 = 40 - 20 = 20.
+
+Answer: 8 × 5 - 20
+"""
+working_regular = """
+1. 'The product of 8 and 5' is 8 × 5.
+2. Subtracting 20 from it gives 8 × 5 - 20 = 20.
+
+Answer: 8 × 5 - 20
+"""
 difficulty = 0.15
 generated = true
 
@@ -292,6 +304,18 @@ prompt = "Which expression means 'subtract 7 from the product of 3 and 8'?"
 type = "multiple_choice"
 options = ["7 - 3 × 8", "3 × 8 - 7", "(3 - 7) × 8", "3 × (8 - 7)"]
 answer = "3 × 8 - 7"
+working = """
+1. 'Product' means multiply, so 'the product of 3 and 8' is 3 × 8.
+2. 'Subtract 7 from' something means that something - 7. So we get 3 × 8 - 7 = 24 - 7 = 17.
+
+Answer: 3 × 8 - 7
+"""
+working_regular = """
+1. 'The product of 3 and 8' is 3 × 8.
+2. Subtracting 7 from it gives 3 × 8 - 7 = 17.
+
+Answer: 3 × 8 - 7
+"""
 difficulty = 0.22
 generated = true
 
@@ -307,6 +331,18 @@ prompt = "Which expression means 'subtract 19 from the product of 3 and 12'?"
 type = "multiple_choice"
 options = ["19 - 3 × 12", "3 × (12 - 19)", "(3 - 19) × 12", "3 × 12 - 19"]
 answer = "3 × 12 - 19"
+working = """
+1. 'Product' means multiply, so 'the product of 3 and 12' is 3 × 12.
+2. 'Subtract 19 from' something means that something - 19. So we get 3 × 12 - 19 = 36 - 19 = 17.
+
+Answer: 3 × 12 - 19
+"""
+working_regular = """
+1. 'The product of 3 and 12' is 3 × 12.
+2. Subtracting 19 from it gives 3 × 12 - 19 = 17.
+
+Answer: 3 × 12 - 19
+"""
 difficulty = 0.3
 generated = true
 
@@ -314,6 +350,18 @@ generated = true
 prompt = "Find 2/5 of the sum of 40 and 15."
 type = "short_answer"
 answer = "22"
+working = """
+1. 'Sum' means add. Work it out first: 40 + 15 = 55.
+2. 'Of' means multiply. To find 2/5 of 55, divide by 5 and multiply by 2: 55 ÷ 5 = 11, and 11 × 2 = 22.
+
+Answer: 22
+"""
+working_regular = """
+1. The sum is 40 + 15 = 55.
+2. 2/5 of 55 = 55 ÷ 5 × 2 = 22.
+
+Answer: 22
+"""
 difficulty = 0.37
 generated = true
 
@@ -328,6 +376,18 @@ difficulty = 0.4
 prompt = "Find 3/4 of the sum of 32 and 20."
 type = "short_answer"
 answer = "39"
+working = """
+1. 'Sum' means add. Work it out first: 32 + 20 = 52.
+2. 'Of' means multiply. To find 3/4 of 52, divide by 4 and multiply by 3: 52 ÷ 4 = 13, and 13 × 3 = 39.
+
+Answer: 39
+"""
+working_regular = """
+1. The sum is 32 + 20 = 52.
+2. 3/4 of 52 = 52 ÷ 4 × 3 = 39.
+
+Answer: 39
+"""
 difficulty = 0.44
 generated = true
 
@@ -342,6 +402,21 @@ difficulty = 0.5
 prompt = "Divide the difference between 137 and 119 by the sum of 4 and 5."
 type = "short_answer"
 answer = "2"
+working = """
+1. As one expression: (137 - 119) ÷ (4 + 5). The brackets are worked out first.
+2. Difference: 137 - 119 = 18.
+3. Sum: 4 + 5 = 9.
+4. 18 ÷ 9 = 2.
+
+Answer: 2
+"""
+working_regular = """
+1. Difference: 137 - 119 = 18.
+2. Sum: 4 + 5 = 9.
+3. 18 ÷ 9 = 2.
+
+Answer: 2
+"""
 difficulty = 0.51
 generated = true
 
@@ -349,6 +424,21 @@ generated = true
 prompt = "Divide the difference between 73 and 29 by the sum of 5 and 6."
 type = "short_answer"
 answer = "4"
+working = """
+1. As one expression: (73 - 29) ÷ (5 + 6). The brackets are worked out first.
+2. Difference: 73 - 29 = 44.
+3. Sum: 5 + 6 = 11.
+4. 44 ÷ 11 = 4.
+
+Answer: 4
+"""
+working_regular = """
+1. Difference: 73 - 29 = 44.
+2. Sum: 5 + 6 = 11.
+3. 44 ÷ 11 = 4.
+
+Answer: 4
+"""
 difficulty = 0.59
 generated = true
 
@@ -363,6 +453,18 @@ difficulty = 0.6
 prompt = "Musa buys 3 pens at ₦250 each and 3 books at ₦600 each, and pays with ₦4,000. How much change is given, in naira? Give the number without commas."
 type = "short_answer"
 answer = "1450"
+working = """
+1. Find the total cost. Pens: 3 × 250 = 750. Books: 3 × 600 = 1,800. Total: 750 + 1,800 = 2,550.
+2. Change is what is left of the money paid: 4,000 - 2,550 = 1,450.
+
+Answer: 1450
+"""
+working_regular = """
+1. Cost = 3 × 250 + 3 × 600 = 750 + 1,800 = 2,550.
+2. Change = 4,000 - 2,550 = 1,450.
+
+Answer: 1450
+"""
 difficulty = 0.66
 generated = true
 
@@ -370,6 +472,18 @@ generated = true
 prompt = "Chidi buys 6 pens at ₦300 each and 3 books at ₦600 each, and pays with ₦5,000. How much change is given, in naira? Give the number without commas."
 type = "short_answer"
 answer = "1400"
+working = """
+1. Find the total cost. Pens: 6 × 300 = 1,800. Books: 3 × 600 = 1,800. Total: 1,800 + 1,800 = 3,600.
+2. Change is what is left of the money paid: 5,000 - 3,600 = 1,400.
+
+Answer: 1400
+"""
+working_regular = """
+1. Cost = 6 × 300 + 3 × 600 = 1,800 + 1,800 = 3,600.
+2. Change = 5,000 - 3,600 = 1,400.
+
+Answer: 1400
+"""
 difficulty = 0.73
 generated = true
 
@@ -377,6 +491,21 @@ generated = true
 prompt = "Multiply the sum of 9 and 20 by 8, then subtract the square of 3. What is the result?"
 type = "short_answer"
 answer = "223"
+working = """
+1. Write it as one expression: (9 + 20) × 8 - 3². The sum must come first, so it goes in brackets.
+2. (9 + 20) × 8 = 29 × 8 = 232.
+3. The square of 3 is 3 × 3 = 9.
+4. 232 - 9 = 223.
+
+Answer: 223
+"""
+working_regular = """
+1. (9 + 20) × 8 = 29 × 8 = 232.
+2. The square of 3 is 9.
+3. 232 - 9 = 223.
+
+Answer: 223
+"""
 difficulty = 0.8
 generated = true
 
@@ -384,6 +513,21 @@ generated = true
 prompt = "Multiply the sum of 7 and 14 by 7, then subtract the square of 3. What is the result?"
 type = "short_answer"
 answer = "138"
+working = """
+1. Write it as one expression: (7 + 14) × 7 - 3². The sum must come first, so it goes in brackets.
+2. (7 + 14) × 7 = 21 × 7 = 147.
+3. The square of 3 is 3 × 3 = 9.
+4. 147 - 9 = 138.
+
+Answer: 138
+"""
+working_regular = """
+1. (7 + 14) × 7 = 21 × 7 = 147.
+2. The square of 3 is 9.
+3. 147 - 9 = 138.
+
+Answer: 138
+"""
 difficulty = 0.88
 generated = true
 
@@ -391,6 +535,21 @@ generated = true
 prompt = "Multiply the sum of 3 and 29 by 7, then subtract the square of 6. What is the result?"
 type = "short_answer"
 answer = "188"
+working = """
+1. Write it as one expression: (3 + 29) × 7 - 6². The sum must come first, so it goes in brackets.
+2. (3 + 29) × 7 = 32 × 7 = 224.
+3. The square of 6 is 6 × 6 = 36.
+4. 224 - 36 = 188.
+
+Answer: 188
+"""
+working_regular = """
+1. (3 + 29) × 7 = 32 × 7 = 224.
+2. The square of 6 is 36.
+3. 224 - 36 = 188.
+
+Answer: 188
+"""
 difficulty = 0.95
 generated = true
 
@@ -682,6 +841,19 @@ generated = true
 prompt = "5 bottles of water cost ₦3,750. How much do 11 cost, in naira? Give the number without commas."
 type = "short_answer"
 answer = "8250"
+working = """
+1. More items cost more money: direct proportion. Find the cost of one first.
+2. One costs 3,750 ÷ 5 = 750.
+3. 11 cost 11 × 750 = 8,250.
+
+Answer: 8250
+"""
+working_regular = """
+1. One costs 3,750 ÷ 5 = 750.
+2. 11 cost 11 × 750 = 8,250.
+
+Answer: 8250
+"""
 difficulty = 0.15
 generated = true
 
@@ -689,6 +861,19 @@ generated = true
 prompt = "5 pencils cost ₦3,750. How much do 7 cost, in naira? Give the number without commas."
 type = "short_answer"
 answer = "5250"
+working = """
+1. More items cost more money: direct proportion. Find the cost of one first.
+2. One costs 3,750 ÷ 5 = 750.
+3. 7 cost 7 × 750 = 5,250.
+
+Answer: 5250
+"""
+working_regular = """
+1. One costs 3,750 ÷ 5 = 750.
+2. 7 cost 7 × 750 = 5,250.
+
+Answer: 5250
+"""
 difficulty = 0.22
 generated = true
 
@@ -703,6 +888,19 @@ difficulty = 0.3
 prompt = "5 pencils cost ₦2,750. How much do 12 cost, in naira? Give the number without commas."
 type = "short_answer"
 answer = "6600"
+working = """
+1. More items cost more money: direct proportion. Find the cost of one first.
+2. One costs 2,750 ÷ 5 = 550.
+3. 12 cost 12 × 550 = 6,600.
+
+Answer: 6600
+"""
+working_regular = """
+1. One costs 2,750 ÷ 5 = 550.
+2. 12 cost 12 × 550 = 6,600.
+
+Answer: 6600
+"""
 difficulty = 0.3
 generated = true
 
@@ -710,6 +908,20 @@ generated = true
 prompt = "10 men can clear a farm in 6 days. How many days would 12 men take, working at the same rate?"
 type = "short_answer"
 answer = "5"
+working = """
+1. More men means fewer days: inverse proportion.
+2. Find the total work: 10 men × 6 days = 60 man-days. (1 man would need 60 days.)
+3. Share the work among 12 men: 60 ÷ 12 = 5 days.
+
+Answer: 5
+"""
+working_regular = """
+1. More men means fewer days: inverse proportion.
+2. Total work = 10 × 6 = 60 man-days.
+3. 60 ÷ 12 = 5 days.
+
+Answer: 5
+"""
 difficulty = 0.37
 generated = true
 
@@ -724,6 +936,20 @@ difficulty = 0.4
 prompt = "12 men can clear a farm in 5 days. How many days would 6 men take, working at the same rate?"
 type = "short_answer"
 answer = "10"
+working = """
+1. More men means fewer days: inverse proportion.
+2. Find the total work: 12 men × 5 days = 60 man-days. (1 man would need 60 days.)
+3. Share the work among 6 men: 60 ÷ 6 = 10 days.
+
+Answer: 10
+"""
+working_regular = """
+1. More men means fewer days: inverse proportion.
+2. Total work = 12 × 5 = 60 man-days.
+3. 60 ÷ 6 = 10 days.
+
+Answer: 10
+"""
 difficulty = 0.44
 generated = true
 
@@ -745,6 +971,19 @@ difficulty = 0.5
 prompt = "A journey takes 3 hours at 100 km/h. How many hours does it take at 60 km/h?"
 type = "short_answer"
 answer = "5"
+working = """
+1. Faster speed means less time: inverse proportion. The distance stays the same.
+2. Distance = speed × time = 100 × 3 = 300 km.
+3. Time = distance ÷ speed = 300 ÷ 60 = 5 hours.
+
+Answer: 5
+"""
+working_regular = """
+1. Distance = 100 × 3 = 300 km.
+2. Time = 300 ÷ 60 = 5 hours.
+
+Answer: 5
+"""
 difficulty = 0.51
 generated = true
 
@@ -752,6 +991,19 @@ generated = true
 prompt = "A journey takes 2 hours at 90 km/h. How many hours does it take at 60 km/h?"
 type = "short_answer"
 answer = "3"
+working = """
+1. Faster speed means less time: inverse proportion. The distance stays the same.
+2. Distance = speed × time = 90 × 2 = 180 km.
+3. Time = distance ÷ speed = 180 ÷ 60 = 3 hours.
+
+Answer: 3
+"""
+working_regular = """
+1. Distance = 90 × 2 = 180 km.
+2. Time = 180 ÷ 60 = 3 hours.
+
+Answer: 3
+"""
 difficulty = 0.59
 generated = true
 
@@ -759,6 +1011,19 @@ generated = true
 prompt = "A store of food lasts 25 students for 12 days. If 5 more students join, how many days will it last?"
 type = "short_answer"
 answer = "10"
+working = """
+1. More students means the food runs out sooner: inverse proportion.
+2. Total food = 25 × 12 = 300 student-days (enough for 1 student for 300 days).
+3. Now there are 25 + 5 = 30 students: 300 ÷ 30 = 10 days.
+
+Answer: 10
+"""
+working_regular = """
+1. Total = 25 × 12 = 300 student-days.
+2. Now there are 30 students: 300 ÷ 30 = 10 days.
+
+Answer: 10
+"""
 difficulty = 0.66
 generated = true
 
@@ -766,6 +1031,19 @@ generated = true
 prompt = "A store of food lasts 30 students for 30 days. If 6 more students join, how many days will it last?"
 type = "short_answer"
 answer = "25"
+working = """
+1. More students means the food runs out sooner: inverse proportion.
+2. Total food = 30 × 30 = 900 student-days (enough for 1 student for 900 days).
+3. Now there are 30 + 6 = 36 students: 900 ÷ 36 = 25 days.
+
+Answer: 25
+"""
+working_regular = """
+1. Total = 30 × 30 = 900 student-days.
+2. Now there are 36 students: 900 ÷ 36 = 25 days.
+
+Answer: 25
+"""
 difficulty = 0.73
 generated = true
 
@@ -773,6 +1051,19 @@ generated = true
 prompt = "6 painters can paint a school in 9 days. How many painters are needed to finish it in 2 days?"
 type = "short_answer"
 answer = "27"
+working = """
+1. Fewer days needs more painters: inverse proportion.
+2. Total work = 6 × 9 = 54 painter-days.
+3. To do 54 painter-days of work in 2 days: 54 ÷ 2 = 27 painters.
+
+Answer: 27
+"""
+working_regular = """
+1. Total work = 6 × 9 = 54 painter-days.
+2. 54 ÷ 2 = 27 painters.
+
+Answer: 27
+"""
 difficulty = 0.8
 generated = true
 
@@ -780,6 +1071,19 @@ generated = true
 prompt = "4 painters can paint a school in 18 days. How many painters are needed to finish it in 12 days?"
 type = "short_answer"
 answer = "6"
+working = """
+1. Fewer days needs more painters: inverse proportion.
+2. Total work = 4 × 18 = 72 painter-days.
+3. To do 72 painter-days of work in 12 days: 72 ÷ 12 = 6 painters.
+
+Answer: 6
+"""
+working_regular = """
+1. Total work = 4 × 18 = 72 painter-days.
+2. 72 ÷ 12 = 6 painters.
+
+Answer: 6
+"""
 difficulty = 0.88
 generated = true
 
@@ -787,6 +1091,19 @@ generated = true
 prompt = "5 painters can paint a school in 15 days. How many painters are needed to finish it in 3 days?"
 type = "short_answer"
 answer = "25"
+working = """
+1. Fewer days needs more painters: inverse proportion.
+2. Total work = 5 × 15 = 75 painter-days.
+3. To do 75 painter-days of work in 3 days: 75 ÷ 3 = 25 painters.
+
+Answer: 25
+"""
+working_regular = """
+1. Total work = 5 × 15 = 75 painter-days.
+2. 75 ÷ 3 = 25 painters.
+
+Answer: 25
+"""
 difficulty = 0.95
 generated = true
 
@@ -1061,6 +1378,18 @@ generated = true
 prompt = "y varies directly as x, and y = 72 when x = 6. Find y when x = 5."
 type = "short_answer"
 answer = "60"
+working = """
+1. 'Varies directly' means y = kx. Put in y = 72 and x = 6: 72 = k × 6. Divide by 6: k = 12.
+2. So y = 12x. When x = 5: y = 12 × 5 = 60.
+
+Answer: 60
+"""
+working_regular = """
+1. y = kx, so 72 = k × 6 and k = 12.
+2. y = 12 × 5 = 60.
+
+Answer: 60
+"""
 difficulty = 0.15
 generated = true
 
@@ -1068,6 +1397,18 @@ generated = true
 prompt = "y varies directly as x, and y = 32 when x = 4. Find y when x = 9."
 type = "short_answer"
 answer = "72"
+working = """
+1. 'Varies directly' means y = kx. Put in y = 32 and x = 4: 32 = k × 4. Divide by 4: k = 8.
+2. So y = 8x. When x = 9: y = 8 × 9 = 72.
+
+Answer: 72
+"""
+working_regular = """
+1. y = kx, so 32 = k × 4 and k = 8.
+2. y = 8 × 9 = 72.
+
+Answer: 72
+"""
 difficulty = 0.22
 generated = true
 
@@ -1089,6 +1430,18 @@ difficulty = 0.3
 prompt = "y varies directly as x, and y = 77 when x = 7. Find y when x = 11."
 type = "short_answer"
 answer = "121"
+working = """
+1. 'Varies directly' means y = kx. Put in y = 77 and x = 7: 77 = k × 7. Divide by 7: k = 11.
+2. So y = 11x. When x = 11: y = 11 × 11 = 121.
+
+Answer: 121
+"""
+working_regular = """
+1. y = kx, so 77 = k × 7 and k = 11.
+2. y = 11 × 11 = 121.
+
+Answer: 121
+"""
 difficulty = 0.3
 generated = true
 
@@ -1096,6 +1449,18 @@ generated = true
 prompt = "y varies inversely as x, and y = 3 when x = 16. Find y when x = 3."
 type = "short_answer"
 answer = "16"
+working = """
+1. 'Varies inversely' means y = k/x. Multiply both sides by x: k = xy = 16 × 3 = 48.
+2. So y = 48/x. When x = 3: y = 48 ÷ 3 = 16.
+
+Answer: 16
+"""
+working_regular = """
+1. y = k/x, so k = xy = 16 × 3 = 48.
+2. y = 48 ÷ 3 = 16.
+
+Answer: 16
+"""
 difficulty = 0.37
 generated = true
 
@@ -1110,6 +1475,18 @@ difficulty = 0.4
 prompt = "y varies inversely as x, and y = 5 when x = 12. Find y when x = 30."
 type = "short_answer"
 answer = "2"
+working = """
+1. 'Varies inversely' means y = k/x. Multiply both sides by x: k = xy = 12 × 5 = 60.
+2. So y = 60/x. When x = 30: y = 60 ÷ 30 = 2.
+
+Answer: 2
+"""
+working_regular = """
+1. y = k/x, so k = xy = 12 × 5 = 60.
+2. y = 60 ÷ 30 = 2.
+
+Answer: 2
+"""
 difficulty = 0.44
 generated = true
 
@@ -1117,6 +1494,18 @@ generated = true
 prompt = "A varies directly as the square of r, and A = 75 when r = 5. Find A when r = 9."
 type = "short_answer"
 answer = "243"
+working = """
+1. 'Directly as the square of r' means A = kr². Put in r = 5: r² = 25, so 75 = k × 25. Divide: k = 3.
+2. So A = 3r². When r = 9: A = 3 × 9 × 9 = 243.
+
+Answer: 243
+"""
+working_regular = """
+1. A = kr², so 75 = k × 25 and k = 3.
+2. A = 3 × 9² = 243.
+
+Answer: 243
+"""
 difficulty = 0.51
 generated = true
 
@@ -1124,6 +1513,18 @@ generated = true
 prompt = "A varies directly as the square of r, and A = 32 when r = 4. Find A when r = 3."
 type = "short_answer"
 answer = "18"
+working = """
+1. 'Directly as the square of r' means A = kr². Put in r = 4: r² = 16, so 32 = k × 16. Divide: k = 2.
+2. So A = 2r². When r = 3: A = 2 × 3 × 3 = 18.
+
+Answer: 18
+"""
+working_regular = """
+1. A = kr², so 32 = k × 16 and k = 2.
+2. A = 2 × 3² = 18.
+
+Answer: 18
+"""
 difficulty = 0.59
 generated = true
 
@@ -1138,6 +1539,18 @@ difficulty = 0.6
 prompt = "F varies inversely as the square of d, and F = 400 when d = 1. Find F when d = 2."
 type = "short_answer"
 answer = "100"
+working = """
+1. 'Inversely as the square of d' means F = k/d². Multiply both sides by d²: k = F × d² = 400 × 1 = 400.
+2. So F = 400/d². When d = 2: d² = 4, so F = 400 ÷ 4 = 100.
+
+Answer: 100
+"""
+working_regular = """
+1. F = k/d², so k = F × d² = 400 × 1 = 400.
+2. F = 400 ÷ 4 = 100.
+
+Answer: 100
+"""
 difficulty = 0.66
 generated = true
 
@@ -1145,6 +1558,18 @@ generated = true
 prompt = "F varies inversely as the square of d, and F = 32 when d = 3. Find F when d = 2."
 type = "short_answer"
 answer = "72"
+working = """
+1. 'Inversely as the square of d' means F = k/d². Multiply both sides by d²: k = F × d² = 32 × 9 = 288.
+2. So F = 288/d². When d = 2: d² = 4, so F = 288 ÷ 4 = 72.
+
+Answer: 72
+"""
+working_regular = """
+1. F = k/d², so k = F × d² = 32 × 9 = 288.
+2. F = 288 ÷ 4 = 72.
+
+Answer: 72
+"""
 difficulty = 0.73
 generated = true
 
@@ -1152,6 +1577,18 @@ generated = true
 prompt = "y varies directly as x, and y = 48 when x = 6. Find x when y = 38."
 type = "short_answer"
 answer = "4.75"
+working = """
+1. 'Varies directly' means y = kx. Use y = 48 when x = 6: k = 48 ÷ 6 = 8.
+2. So y = 8x. This time we know y = 38 and want x: 38 = 8x. Divide both sides by 8: x = 4.75.
+
+Answer: 4.75
+"""
+working_regular = """
+1. y = kx, so k = 48 ÷ 6 = 8.
+2. 38 = 8x, so x = 38 ÷ 8 = 4.75.
+
+Answer: 4.75
+"""
 difficulty = 0.8
 generated = true
 
@@ -1159,6 +1596,18 @@ generated = true
 prompt = "y varies directly as x, and y = 18 when x = 2. Find x when y = 36."
 type = "short_answer"
 answer = "4"
+working = """
+1. 'Varies directly' means y = kx. Use y = 18 when x = 2: k = 18 ÷ 2 = 9.
+2. So y = 9x. This time we know y = 36 and want x: 36 = 9x. Divide both sides by 9: x = 4.
+
+Answer: 4
+"""
+working_regular = """
+1. y = kx, so k = 18 ÷ 2 = 9.
+2. 36 = 9x, so x = 36 ÷ 9 = 4.
+
+Answer: 4
+"""
 difficulty = 0.88
 generated = true
 
@@ -1166,6 +1615,18 @@ generated = true
 prompt = "y varies directly as x, and y = 36 when x = 4. Find x when y = 27."
 type = "short_answer"
 answer = "3"
+working = """
+1. 'Varies directly' means y = kx. Use y = 36 when x = 4: k = 36 ÷ 4 = 9.
+2. So y = 9x. This time we know y = 27 and want x: 27 = 9x. Divide both sides by 9: x = 3.
+
+Answer: 3
+"""
+working_regular = """
+1. y = kx, so k = 36 ÷ 4 = 9.
+2. 27 = 9x, so x = 27 ÷ 9 = 3.
+
+Answer: 3
+"""
 difficulty = 0.95
 generated = true
 
@@ -1447,6 +1908,18 @@ generated = true
 prompt = "P varies jointly as q and r, and P = 48 when q = 6 and r = 4. Find P when q = 8 and r = 7."
 type = "short_answer"
 answer = "112"
+working = """
+1. 'Jointly as q and r' means P = kqr. Put in the first values: 48 = k × 6 × 4 = 24k. Divide by 24: k = 2.
+2. So P = 2qr. Now P = 2 × 8 × 7 = 112.
+
+Answer: 112
+"""
+working_regular = """
+1. P = kqr, so 48 = k × 6 × 4 and k = 2.
+2. P = 2 × 8 × 7 = 112.
+
+Answer: 112
+"""
 difficulty = 0.15
 generated = true
 
@@ -1454,6 +1927,18 @@ generated = true
 prompt = "P varies jointly as q and r, and P = 36 when q = 4 and r = 3. Find P when q = 3 and r = 7."
 type = "short_answer"
 answer = "63"
+working = """
+1. 'Jointly as q and r' means P = kqr. Put in the first values: 36 = k × 4 × 3 = 12k. Divide by 12: k = 3.
+2. So P = 3qr. Now P = 3 × 3 × 7 = 63.
+
+Answer: 63
+"""
+working_regular = """
+1. P = kqr, so 36 = k × 4 × 3 and k = 3.
+2. P = 3 × 3 × 7 = 63.
+
+Answer: 63
+"""
 difficulty = 0.22
 generated = true
 
@@ -1461,6 +1946,18 @@ generated = true
 prompt = "P varies jointly as q and r, and P = 18 when q = 3 and r = 3. Find P when q = 8 and r = 2."
 type = "short_answer"
 answer = "32"
+working = """
+1. 'Jointly as q and r' means P = kqr. Put in the first values: 18 = k × 3 × 3 = 9k. Divide by 9: k = 2.
+2. So P = 2qr. Now P = 2 × 8 × 2 = 32.
+
+Answer: 32
+"""
+working_regular = """
+1. P = kqr, so 18 = k × 3 × 3 and k = 2.
+2. P = 2 × 8 × 2 = 32.
+
+Answer: 32
+"""
 difficulty = 0.3
 generated = true
 
@@ -1468,6 +1965,18 @@ generated = true
 prompt = "P varies jointly as q and r, and P = 16 when q = 2 and r = 2. Find P when q = 2 and r = 9."
 type = "short_answer"
 answer = "72"
+working = """
+1. 'Jointly as q and r' means P = kqr. Put in the first values: 16 = k × 2 × 2 = 4k. Divide by 4: k = 4.
+2. So P = 4qr. Now P = 4 × 2 × 9 = 72.
+
+Answer: 72
+"""
+working_regular = """
+1. P = kqr, so 16 = k × 2 × 2 and k = 4.
+2. P = 4 × 2 × 9 = 72.
+
+Answer: 72
+"""
 difficulty = 0.37
 generated = true
 
@@ -1482,6 +1991,18 @@ difficulty = 0.4
 prompt = "P varies jointly as q and r, and P = 24 when q = 3 and r = 2. Find P when q = 2 and r = 8."
 type = "short_answer"
 answer = "64"
+working = """
+1. 'Jointly as q and r' means P = kqr. Put in the first values: 24 = k × 3 × 2 = 6k. Divide by 6: k = 4.
+2. So P = 4qr. Now P = 4 × 2 × 8 = 64.
+
+Answer: 64
+"""
+working_regular = """
+1. P = kqr, so 24 = k × 3 × 2 and k = 4.
+2. P = 4 × 2 × 8 = 64.
+
+Answer: 64
+"""
 difficulty = 0.44
 generated = true
 
@@ -1496,6 +2017,18 @@ difficulty = 0.5
 prompt = "y varies directly as x and inversely as z. y = 6 when x = 3 and z = 1. Find y when x = 24 and z = 8."
 type = "short_answer"
 answer = "6"
+working = """
+1. Directly as x (on top), inversely as z (underneath): y = kx/z. Rearranged, k = yz/x = 6 × 1 ÷ 3 = 2.
+2. So y = 2x/z. Now y = 2 × 24 ÷ 8 = 48 ÷ 8 = 6.
+
+Answer: 6
+"""
+working_regular = """
+1. y = kx/z, so k = yz/x = 6 × 1 ÷ 3 = 2.
+2. y = 2 × 24 ÷ 8 = 6.
+
+Answer: 6
+"""
 difficulty = 0.51
 generated = true
 
@@ -1503,6 +2036,18 @@ generated = true
 prompt = "y varies directly as x and inversely as z. y = 12 when x = 9 and z = 3. Find y when x = 16 and z = 8."
 type = "short_answer"
 answer = "8"
+working = """
+1. Directly as x (on top), inversely as z (underneath): y = kx/z. Rearranged, k = yz/x = 12 × 3 ÷ 9 = 4.
+2. So y = 4x/z. Now y = 4 × 16 ÷ 8 = 64 ÷ 8 = 8.
+
+Answer: 8
+"""
+working_regular = """
+1. y = kx/z, so k = yz/x = 12 × 3 ÷ 9 = 4.
+2. y = 4 × 16 ÷ 8 = 8.
+
+Answer: 8
+"""
 difficulty = 0.59
 generated = true
 
@@ -1517,6 +2062,22 @@ difficulty = 0.6
 prompt = "C is partly constant and partly varies as n. C = 267 when n = 2, and C = 311 when n = 6. Find C when n = 25."
 type = "short_answer"
 answer = "520"
+working = """
+1. Partly constant and partly varying: C = a + bn. a is the constant part and b is the amount for each n.
+2. Write both facts: a + 2b = 267 and a + 6b = 311. Subtract to remove a: 311 - 267 = 4b, so 44 = 4b and b = 11.
+3. Then a = 267 - 11 × 2 = 245.
+4. C = 245 + 11 × 25 = 520.
+
+Answer: 520
+"""
+working_regular = """
+1. C = a + bn.
+2. Subtract: 311 - 267 = b × (6 - 2), so b = 11.
+3. Then a = 267 - 11 × 2 = 245.
+4. C = 245 + 11 × 25 = 520.
+
+Answer: 520
+"""
 difficulty = 0.66
 generated = true
 
@@ -1531,6 +2092,22 @@ difficulty = 0.7
 prompt = "C is partly constant and partly varies as n. C = 223 when n = 1, and C = 271 when n = 7. Find C when n = 17."
 type = "short_answer"
 answer = "351"
+working = """
+1. Partly constant and partly varying: C = a + bn. a is the constant part and b is the amount for each n.
+2. Write both facts: a + 1b = 223 and a + 7b = 271. Subtract to remove a: 271 - 223 = 6b, so 48 = 6b and b = 8.
+3. Then a = 223 - 8 × 1 = 215.
+4. C = 215 + 8 × 17 = 351.
+
+Answer: 351
+"""
+working_regular = """
+1. C = a + bn.
+2. Subtract: 271 - 223 = b × (7 - 1), so b = 8.
+3. Then a = 223 - 8 × 1 = 215.
+4. C = 215 + 8 × 17 = 351.
+
+Answer: 351
+"""
 difficulty = 0.73
 generated = true
 
@@ -1538,6 +2115,21 @@ generated = true
 prompt = "A taxi fare is partly fixed and partly varies as the number of kilometres. It is ₦5,400 for 1 kilometre and ₦7,200 for 3 kilometres. What is it for 16 kilometres, in naira? Give the number without commas."
 type = "short_answer"
 answer = "18900"
+working = """
+1. Charge = a + bn, where a is the fixed part and b is the amount for each kilometre.
+2. The two charges differ by 7,200 - 5,400 = 1,800. The fixed part is the same in both, so this difference comes from 2 kilometres more. So b = 1,800 ÷ 2 = 900.
+3. a = 5,400 - 900 × 1 = 4,500.
+4. For 16 kilometres: 4,500 + 900 × 16 = 18,900.
+
+Answer: 18900
+"""
+working_regular = """
+1. Charge = a + bn. The difference 7,200 - 5,400 comes from 2 kilometres, so b = 900.
+2. a = 5,400 - 900 × 1 = 4,500.
+3. For 16 kilometres: 4,500 + 900 × 16 = 18,900.
+
+Answer: 18900
+"""
 difficulty = 0.8
 generated = true
 
@@ -1545,6 +2137,21 @@ generated = true
 prompt = "A plumber's charge is partly fixed and partly varies as the number of hours. It is ₦10,600 for 2 hours and ₦17,800 for 6 hours. What is it for 17 hours, in naira? Give the number without commas."
 type = "short_answer"
 answer = "37600"
+working = """
+1. Charge = a + bn, where a is the fixed part and b is the amount for each hour.
+2. The two charges differ by 17,800 - 10,600 = 7,200. The fixed part is the same in both, so this difference comes from 4 hours more. So b = 7,200 ÷ 4 = 1,800.
+3. a = 10,600 - 1,800 × 2 = 7,000.
+4. For 17 hours: 7,000 + 1,800 × 17 = 37,600.
+
+Answer: 37600
+"""
+working_regular = """
+1. Charge = a + bn. The difference 17,800 - 10,600 comes from 4 hours, so b = 1,800.
+2. a = 10,600 - 1,800 × 2 = 7,000.
+3. For 17 hours: 7,000 + 1,800 × 17 = 37,600.
+
+Answer: 37600
+"""
 difficulty = 0.88
 generated = true
 
@@ -1552,6 +2159,21 @@ generated = true
 prompt = "A plumber's charge is partly fixed and partly varies as the number of hours. It is ₦17,500 for 6 hours and ₦20,500 for 8 hours. What is it for 12 hours, in naira? Give the number without commas."
 type = "short_answer"
 answer = "26500"
+working = """
+1. Charge = a + bn, where a is the fixed part and b is the amount for each hour.
+2. The two charges differ by 20,500 - 17,500 = 3,000. The fixed part is the same in both, so this difference comes from 2 hours more. So b = 3,000 ÷ 2 = 1,500.
+3. a = 17,500 - 1,500 × 6 = 8,500.
+4. For 12 hours: 8,500 + 1,500 × 12 = 26,500.
+
+Answer: 26500
+"""
+working_regular = """
+1. Charge = a + bn. The difference 20,500 - 17,500 comes from 2 hours, so b = 1,500.
+2. a = 17,500 - 1,500 × 6 = 8,500.
+3. For 12 hours: 8,500 + 1,500 × 12 = 26,500.
+
+Answer: 26500
+"""
 difficulty = 0.95
 generated = true
 
@@ -1830,6 +2452,19 @@ generated = true
 prompt = "True or false: √87 is a rational number."
 type = "true_false"
 answer = "False"
+working = """
+1. The square root of a whole number is rational only if the number is a perfect square (1, 4, 9, 16, 25, ...).
+2. 87 is not a perfect square: 9² = 81 and 10² = 100, and 87 is neither.
+3. So √87 is irrational.
+
+Answer: False
+"""
+working_regular = """
+1. 87 is not a perfect square.
+2. So √87 is irrational.
+
+Answer: False
+"""
 difficulty = 0.15
 generated = true
 
@@ -1837,6 +2472,19 @@ generated = true
 prompt = "True or false: √140 is a rational number."
 type = "true_false"
 answer = "False"
+working = """
+1. The square root of a whole number is rational only if the number is a perfect square (1, 4, 9, 16, 25, ...).
+2. 140 is not a perfect square: 11² = 121 and 12² = 144, and 140 is neither.
+3. So √140 is irrational.
+
+Answer: False
+"""
+working_regular = """
+1. 140 is not a perfect square.
+2. So √140 is irrational.
+
+Answer: False
+"""
 difficulty = 0.22
 generated = true
 
@@ -1858,6 +2506,19 @@ difficulty = 0.3
 prompt = "True or false: √44 is a rational number."
 type = "true_false"
 answer = "False"
+working = """
+1. The square root of a whole number is rational only if the number is a perfect square (1, 4, 9, 16, 25, ...).
+2. 44 is not a perfect square: 6² = 36 and 7² = 49, and 44 is neither.
+3. So √44 is irrational.
+
+Answer: False
+"""
+working_regular = """
+1. 44 is not a perfect square.
+2. So √44 is irrational.
+
+Answer: False
+"""
 difficulty = 0.3
 generated = true
 
@@ -1865,6 +2526,19 @@ generated = true
 prompt = "Write the recurring decimal 0.8888... as a fraction in lowest terms (for example 2/9)."
 type = "short_answer"
 answer = "8/9"
+working = """
+1. Let x = 0.8888... One digit repeats, so multiply by 10. This moves the point one place right: 10x = 8.888...
+2. Subtract x from 10x. The repeating parts after the point are the same, so they cancel.
+3. 10x - x = 8, so 9x = 8 and x = 8/9.
+
+Answer: 8/9
+"""
+working_regular = """
+1. Let x = 0.8888... Then 10x = 8.888...
+2. 10x - x = 8, so 9x = 8 and x = 8/9.
+
+Answer: 8/9
+"""
 difficulty = 0.37
 generated = true
 
@@ -1878,6 +2552,19 @@ difficulty = 0.4
 prompt = "Write the recurring decimal 0.2222... as a fraction in lowest terms (for example 2/9)."
 type = "short_answer"
 answer = "2/9"
+working = """
+1. Let x = 0.2222... One digit repeats, so multiply by 10. This moves the point one place right: 10x = 2.222...
+2. Subtract x from 10x. The repeating parts after the point are the same, so they cancel.
+3. 10x - x = 2, so 9x = 2 and x = 2/9.
+
+Answer: 2/9
+"""
+working_regular = """
+1. Let x = 0.2222... Then 10x = 2.222...
+2. 10x - x = 2, so 9x = 2 and x = 2/9.
+
+Answer: 2/9
+"""
 difficulty = 0.44
 generated = true
 
@@ -1885,6 +2572,19 @@ generated = true
 prompt = "Write the recurring decimal 0.949494... as a fraction in lowest terms (for example 2/9)."
 type = "short_answer"
 answer = "94/99"
+working = """
+1. Let x = 0.949494... Two digits repeat, so multiply by 100. This moves the point two places right: 100x = 94.9494...
+2. Subtract x from 100x. The repeating parts after the point cancel.
+3. 100x - x = 94, so 99x = 94 and x = 94/99.
+
+Answer: 94/99
+"""
+working_regular = """
+1. Let x = 0.949494... Two digits repeat, so multiply by 100.
+2. 100x - x = 94, so 99x = 94 and x = 94/99.
+
+Answer: 94/99
+"""
 difficulty = 0.51
 generated = true
 
@@ -1892,6 +2592,19 @@ generated = true
 prompt = "Write the recurring decimal 0.797979... as a fraction in lowest terms (for example 2/9)."
 type = "short_answer"
 answer = "79/99"
+working = """
+1. Let x = 0.797979... Two digits repeat, so multiply by 100. This moves the point two places right: 100x = 79.7979...
+2. Subtract x from 100x. The repeating parts after the point cancel.
+3. 100x - x = 79, so 99x = 79 and x = 79/99.
+
+Answer: 79/99
+"""
+working_regular = """
+1. Let x = 0.797979... Two digits repeat, so multiply by 100.
+2. 100x - x = 79, so 99x = 79 and x = 79/99.
+
+Answer: 79/99
+"""
 difficulty = 0.59
 generated = true
 
@@ -1906,6 +2619,19 @@ prompt = "√90 lies between which two whole numbers?"
 type = "multiple_choice"
 options = ["8 and 9", "44 and 45", "10 and 11", "9 and 10"]
 answer = "9 and 10"
+working = """
+1. Find the perfect squares just below and just above 90.
+2. 9² = 81 and 10² = 100.
+3. 90 is between them, so √90 is between 9 and 10.
+
+Answer: 9 and 10
+"""
+working_regular = """
+1. 9² = 81 and 10² = 100.
+2. 90 is between them, so √90 is between 9 and 10.
+
+Answer: 9 and 10
+"""
 difficulty = 0.66
 generated = true
 
@@ -1914,6 +2640,19 @@ prompt = "√37 lies between which two whole numbers?"
 type = "multiple_choice"
 options = ["5 and 6", "6 and 7", "17 and 18", "7 and 8"]
 answer = "6 and 7"
+working = """
+1. Find the perfect squares just below and just above 37.
+2. 6² = 36 and 7² = 49.
+3. 37 is between them, so √37 is between 6 and 7.
+
+Answer: 6 and 7
+"""
+working_regular = """
+1. 6² = 36 and 7² = 49.
+2. 37 is between them, so √37 is between 6 and 7.
+
+Answer: 6 and 7
+"""
 difficulty = 0.73
 generated = true
 
@@ -1921,6 +2660,19 @@ generated = true
 prompt = "Write 1.1111... as an improper fraction in lowest terms (for example 14/9)."
 type = "short_answer"
 answer = "10/9"
+working = """
+1. Split it into the whole number 1 and the recurring part 0.1111...
+2. One repeating digit over 9: 0.1111... = 1/9.
+3. 1 + 1/9 = 10/9.
+
+Answer: 10/9
+"""
+working_regular = """
+1. 0.1111... = 1/9.
+2. 1 + 1/9 = 10/9.
+
+Answer: 10/9
+"""
 difficulty = 0.8
 generated = true
 
@@ -1928,6 +2680,19 @@ generated = true
 prompt = "Write 4.4444... as an improper fraction in lowest terms (for example 14/9)."
 type = "short_answer"
 answer = "40/9"
+working = """
+1. Split it into the whole number 4 and the recurring part 0.4444...
+2. One repeating digit over 9: 0.4444... = 4/9.
+3. 4 + 4/9 = 40/9.
+
+Answer: 40/9
+"""
+working_regular = """
+1. 0.4444... = 4/9.
+2. 4 + 4/9 = 40/9.
+
+Answer: 40/9
+"""
 difficulty = 0.88
 generated = true
 
@@ -1935,6 +2700,19 @@ generated = true
 prompt = "Write 1.2222... as an improper fraction in lowest terms (for example 14/9)."
 type = "short_answer"
 answer = "11/9"
+working = """
+1. Split it into the whole number 1 and the recurring part 0.2222...
+2. One repeating digit over 9: 0.2222... = 2/9.
+3. 1 + 2/9 = 11/9.
+
+Answer: 11/9
+"""
+working_regular = """
+1. 0.2222... = 2/9.
+2. 1 + 2/9 = 11/9.
+
+Answer: 11/9
+"""
 difficulty = 0.95
 generated = true
 
@@ -2226,6 +3004,21 @@ generated = true
 prompt = "₦10,000 is saved at 10% compound interest per year. What is the amount after 2 years, in naira? Give the number without commas."
 type = "short_answer"
 answer = "12100"
+working = """
+1. With compound interest, each year's interest is added on, and next year's interest is worked out on the new amount.
+2. Adding 10% is the same as multiplying by 100% + 10% = 110%, which is 1.1. So each year multiply by 1.1.
+3. Year 1: 10,000 × 1.1 = 11,000.
+4. Year 2: 11,000 × 1.1 = 12,100.
+
+Answer: 12100
+"""
+working_regular = """
+1. Each year multiply by 1 + 10/100 = 1.1.
+2. Year 1: 10,000 × 1.1 = 11,000.
+3. Year 2: 11,000 × 1.1 = 12,100.
+
+Answer: 12100
+"""
 difficulty = 0.15
 generated = true
 
@@ -2233,6 +3026,21 @@ generated = true
 prompt = "₦6,000 is saved at 10% compound interest per year. What is the amount after 2 years, in naira? Give the number without commas."
 type = "short_answer"
 answer = "7260"
+working = """
+1. With compound interest, each year's interest is added on, and next year's interest is worked out on the new amount.
+2. Adding 10% is the same as multiplying by 100% + 10% = 110%, which is 1.1. So each year multiply by 1.1.
+3. Year 1: 6,000 × 1.1 = 6,600.
+4. Year 2: 6,600 × 1.1 = 7,260.
+
+Answer: 7260
+"""
+working_regular = """
+1. Each year multiply by 1 + 10/100 = 1.1.
+2. Year 1: 6,000 × 1.1 = 6,600.
+3. Year 2: 6,600 × 1.1 = 7,260.
+
+Answer: 7260
+"""
 difficulty = 0.22
 generated = true
 
@@ -2240,6 +3048,21 @@ generated = true
 prompt = "₦2,000 is saved at 10% compound interest per year. What is the amount after 2 years, in naira? Give the number without commas."
 type = "short_answer"
 answer = "2420"
+working = """
+1. With compound interest, each year's interest is added on, and next year's interest is worked out on the new amount.
+2. Adding 10% is the same as multiplying by 100% + 10% = 110%, which is 1.1. So each year multiply by 1.1.
+3. Year 1: 2,000 × 1.1 = 2,200.
+4. Year 2: 2,200 × 1.1 = 2,420.
+
+Answer: 2420
+"""
+working_regular = """
+1. Each year multiply by 1 + 10/100 = 1.1.
+2. Year 1: 2,000 × 1.1 = 2,200.
+3. Year 2: 2,200 × 1.1 = 2,420.
+
+Answer: 2420
+"""
 difficulty = 0.3
 generated = true
 
@@ -2247,6 +3070,21 @@ generated = true
 prompt = "Find the compound interest on ₦4,000 for 2 years at 5% per year, in naira."
 type = "short_answer"
 answer = "410"
+working = """
+1. Find the amount first. Each year the money is multiplied by 100% + 5% = 105% = 1.05.
+2. Year 1: 4,000 × 1.05 = 4,200.
+3. Year 2: 4,200 × 1.05 = 4,410.
+4. The compound interest is the extra money: amount - principal = 4,410 - 4,000 = 410.
+
+Answer: 410
+"""
+working_regular = """
+1. Year 1: 4,000 × 1.05 = 4,200.
+2. Year 2: 4,200 × 1.05 = 4,410.
+3. Interest = 4,410 - 4,000 = 410.
+
+Answer: 410
+"""
 difficulty = 0.37
 generated = true
 
@@ -2267,6 +3105,21 @@ difficulty = 0.4
 prompt = "Find the compound interest on ₦48,000 for 2 years at 15% per year, in naira. Give the number without commas."
 type = "short_answer"
 answer = "15480"
+working = """
+1. Find the amount first. Each year the money is multiplied by 100% + 15% = 115% = 1.15.
+2. Year 1: 48,000 × 1.15 = 55,200.
+3. Year 2: 55,200 × 1.15 = 63,480.
+4. The compound interest is the extra money: amount - principal = 63,480 - 48,000 = 15,480.
+
+Answer: 15480
+"""
+working_regular = """
+1. Year 1: 48,000 × 1.15 = 55,200.
+2. Year 2: 55,200 × 1.15 = 63,480.
+3. Interest = 63,480 - 48,000 = 15,480.
+
+Answer: 15480
+"""
 difficulty = 0.44
 generated = true
 
@@ -2281,6 +3134,23 @@ difficulty = 0.5
 prompt = "₦18,000 is saved at 10% compound interest per year. What is the amount after 3 years, in naira? Give the number without commas."
 type = "short_answer"
 answer = "23958"
+working = """
+1. With compound interest, each year's interest is added on, and next year's interest is worked out on the new amount.
+2. Adding 10% is the same as multiplying by 100% + 10% = 110%, which is 1.1. So each year multiply by 1.1.
+3. Year 1: 18,000 × 1.1 = 19,800.
+4. Year 2: 19,800 × 1.1 = 21,780.
+5. Year 3: 21,780 × 1.1 = 23,958.
+
+Answer: 23958
+"""
+working_regular = """
+1. Each year multiply by 1 + 10/100 = 1.1.
+2. Year 1: 18,000 × 1.1 = 19,800.
+3. Year 2: 19,800 × 1.1 = 21,780.
+4. Year 3: 21,780 × 1.1 = 23,958.
+
+Answer: 23958
+"""
 difficulty = 0.51
 generated = true
 
@@ -2288,6 +3158,21 @@ generated = true
 prompt = "₦44,000 is saved at 5% compound interest per year. What is the amount after 2 years, in naira? Give the number without commas."
 type = "short_answer"
 answer = "48510"
+working = """
+1. With compound interest, each year's interest is added on, and next year's interest is worked out on the new amount.
+2. Adding 5% is the same as multiplying by 100% + 5% = 105%, which is 1.05. So each year multiply by 1.05.
+3. Year 1: 44,000 × 1.05 = 46,200.
+4. Year 2: 46,200 × 1.05 = 48,510.
+
+Answer: 48510
+"""
+working_regular = """
+1. Each year multiply by 1 + 5/100 = 1.05.
+2. Year 1: 44,000 × 1.05 = 46,200.
+3. Year 2: 46,200 × 1.05 = 48,510.
+
+Answer: 48510
+"""
 difficulty = 0.59
 generated = true
 
@@ -2302,6 +3187,23 @@ difficulty = 0.6
 prompt = "Find the compound interest on ₦40,000 for 3 years at 5% per year, in naira. Give the number without commas."
 type = "short_answer"
 answer = "6305"
+working = """
+1. Find the amount first. Each year the money is multiplied by 100% + 5% = 105% = 1.05.
+2. Year 1: 40,000 × 1.05 = 42,000.
+3. Year 2: 42,000 × 1.05 = 44,100.
+4. Year 3: 44,100 × 1.05 = 46,305.
+5. The compound interest is the extra money: amount - principal = 46,305 - 40,000 = 6,305.
+
+Answer: 6305
+"""
+working_regular = """
+1. Year 1: 40,000 × 1.05 = 42,000.
+2. Year 2: 42,000 × 1.05 = 44,100.
+3. Year 3: 44,100 × 1.05 = 46,305.
+4. Interest = 46,305 - 40,000 = 6,305.
+
+Answer: 6305
+"""
 difficulty = 0.66
 generated = true
 
@@ -2309,6 +3211,21 @@ generated = true
 prompt = "Find the compound interest on ₦44,000 for 2 years at 10% per year, in naira. Give the number without commas."
 type = "short_answer"
 answer = "9240"
+working = """
+1. Find the amount first. Each year the money is multiplied by 100% + 10% = 110% = 1.1.
+2. Year 1: 44,000 × 1.1 = 48,400.
+3. Year 2: 48,400 × 1.1 = 53,240.
+4. The compound interest is the extra money: amount - principal = 53,240 - 44,000 = 9,240.
+
+Answer: 9240
+"""
+working_regular = """
+1. Year 1: 44,000 × 1.1 = 48,400.
+2. Year 2: 48,400 × 1.1 = 53,240.
+3. Interest = 53,240 - 44,000 = 9,240.
+
+Answer: 9240
+"""
 difficulty = 0.73
 generated = true
 
@@ -2316,6 +3233,22 @@ generated = true
 prompt = "A machine bought for ₦440,000 loses 15% of its value each year. What is it worth after 3 years, in naira? Give the number without commas."
 type = "short_answer"
 answer = "270215"
+working = """
+1. Losing 15% each year leaves 100% - 15% = 85% of the value. So each year multiply by 0.85.
+2. Year 1: 440,000 × 0.85 = 374,000.
+3. Year 2: 374,000 × 0.85 = 317,900.
+4. Year 3: 317,900 × 0.85 = 270,215.
+
+Answer: 270215
+"""
+working_regular = """
+1. Each year multiply by 1 - 15/100 = 0.85.
+2. Year 1: 440,000 × 0.85 = 374,000.
+3. Year 2: 374,000 × 0.85 = 317,900.
+4. Year 3: 317,900 × 0.85 = 270,215.
+
+Answer: 270215
+"""
 difficulty = 0.8
 generated = true
 
@@ -2323,6 +3256,22 @@ generated = true
 prompt = "A machine bought for ₦440,000 loses 10% of its value each year. What is it worth after 3 years, in naira? Give the number without commas."
 type = "short_answer"
 answer = "320760"
+working = """
+1. Losing 10% each year leaves 100% - 10% = 90% of the value. So each year multiply by 0.9.
+2. Year 1: 440,000 × 0.9 = 396,000.
+3. Year 2: 396,000 × 0.9 = 356,400.
+4. Year 3: 356,400 × 0.9 = 320,760.
+
+Answer: 320760
+"""
+working_regular = """
+1. Each year multiply by 1 - 10/100 = 0.9.
+2. Year 1: 440,000 × 0.9 = 396,000.
+3. Year 2: 396,000 × 0.9 = 356,400.
+4. Year 3: 356,400 × 0.9 = 320,760.
+
+Answer: 320760
+"""
 difficulty = 0.88
 generated = true
 
@@ -2330,5 +3279,19 @@ generated = true
 prompt = "A machine bought for ₦430,000 loses 10% of its value each year. What is it worth after 2 years, in naira? Give the number without commas."
 type = "short_answer"
 answer = "348300"
+working = """
+1. Losing 10% each year leaves 100% - 10% = 90% of the value. So each year multiply by 0.9.
+2. Year 1: 430,000 × 0.9 = 387,000.
+3. Year 2: 387,000 × 0.9 = 348,300.
+
+Answer: 348300
+"""
+working_regular = """
+1. Each year multiply by 1 - 10/100 = 0.9.
+2. Year 1: 430,000 × 0.9 = 387,000.
+3. Year 2: 387,000 × 0.9 = 348,300.
+
+Answer: 348300
+"""
 difficulty = 0.95
 generated = true

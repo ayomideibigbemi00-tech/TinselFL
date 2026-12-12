@@ -277,6 +277,19 @@ prompt = "What kind of angle measures 10°?"
 type = "multiple_choice"
 options = ["Acute", "Reflex", "Obtuse", "Straight"]
 answer = "Acute"
+working = """
+1. Compare the angle with a right angle (90°, a square corner) and a straight line (180°).
+2. Less than 90° is acute (sharp). Between 90° and 180° is obtuse (blunt). Between 180° and 360° is reflex.
+3. 10° is less than 90°, so it is acute.
+
+Answer: Acute
+"""
+working_regular = """
+1. Acute is under 90°, obtuse is between 90° and 180°, and reflex is between 180° and 360°.
+2. 10° is less than 90°, so it is acute.
+
+Answer: Acute
+"""
 difficulty = 0.15
 generated = true
 
@@ -292,6 +305,19 @@ prompt = "What kind of angle measures 71°?"
 type = "multiple_choice"
 options = ["Reflex", "Acute", "Obtuse", "Straight"]
 answer = "Acute"
+working = """
+1. Compare the angle with a right angle (90°, a square corner) and a straight line (180°).
+2. Less than 90° is acute (sharp). Between 90° and 180° is obtuse (blunt). Between 180° and 360° is reflex.
+3. 71° is less than 90°, so it is acute.
+
+Answer: Acute
+"""
+working_regular = """
+1. Acute is under 90°, obtuse is between 90° and 180°, and reflex is between 180° and 360°.
+2. 71° is less than 90°, so it is acute.
+
+Answer: Acute
+"""
 difficulty = 0.22
 generated = true
 
@@ -314,6 +340,19 @@ prompt = "What kind of angle measures 58°?"
 type = "multiple_choice"
 options = ["Obtuse", "Straight", "Reflex", "Acute"]
 answer = "Acute"
+working = """
+1. Compare the angle with a right angle (90°, a square corner) and a straight line (180°).
+2. Less than 90° is acute (sharp). Between 90° and 180° is obtuse (blunt). Between 180° and 360° is reflex.
+3. 58° is less than 90°, so it is acute.
+
+Answer: Acute
+"""
+working_regular = """
+1. Acute is under 90°, obtuse is between 90° and 180°, and reflex is between 180° and 360°.
+2. 58° is less than 90°, so it is acute.
+
+Answer: Acute
+"""
 difficulty = 0.3
 generated = true
 
@@ -322,6 +361,19 @@ prompt = "What kind of angle measures 219°?"
 type = "multiple_choice"
 options = ["Obtuse", "Acute", "Straight", "Reflex"]
 answer = "Reflex"
+working = """
+1. Compare the angle with a right angle (90°, a square corner) and a straight line (180°).
+2. Less than 90° is acute (sharp). Between 90° and 180° is obtuse (blunt). Between 180° and 360° is reflex.
+3. 219° is between 180° and 360°, so it is reflex.
+
+Answer: Reflex
+"""
+working_regular = """
+1. Acute is under 90°, obtuse is between 90° and 180°, and reflex is between 180° and 360°.
+2. 219° is between 180° and 360°, so it is reflex.
+
+Answer: Reflex
+"""
 difficulty = 0.37
 generated = true
 
@@ -330,6 +382,19 @@ prompt = "What kind of angle measures 149°?"
 type = "multiple_choice"
 options = ["Obtuse", "Reflex", "Acute", "Straight"]
 answer = "Obtuse"
+working = """
+1. Compare the angle with a right angle (90°, a square corner) and a straight line (180°).
+2. Less than 90° is acute (sharp). Between 90° and 180° is obtuse (blunt). Between 180° and 360° is reflex.
+3. 149° is between 90° and 180°, so it is obtuse.
+
+Answer: Obtuse
+"""
+working_regular = """
+1. Acute is under 90°, obtuse is between 90° and 180°, and reflex is between 180° and 360°.
+2. 149° is between 90° and 180°, so it is obtuse.
+
+Answer: Obtuse
+"""
 difficulty = 0.44
 generated = true
 
@@ -337,6 +402,19 @@ generated = true
 prompt = "How many degrees are there in 1/4 of a full turn?"
 type = "short_answer"
 answer = "90"
+working = """
+1. A full turn (all the way round) is 360°.
+2. 1/4 of 360 means: divide 360 into 4 equal parts, then take 1. 360 ÷ 4 = 90.
+3. So 1/4 of a full turn is 90°.
+
+Answer: 90
+"""
+working_regular = """
+1. 1/4 of 360 means: divide 360 into 4 equal parts, then take 1. 360 ÷ 4 = 90.
+2. So 1/4 of a full turn is 90°.
+
+Answer: 90
+"""
 difficulty = 0.51
 generated = true
 
@@ -344,6 +422,19 @@ generated = true
 prompt = "How many degrees are there in 2/3 of a full turn?"
 type = "short_answer"
 answer = "240"
+working = """
+1. A full turn (all the way round) is 360°.
+2. 2/3 of 360 means: divide 360 into 3 equal parts, then take 2. 360 ÷ 3 = 120, and 120 × 2 = 240.
+3. So 2/3 of a full turn is 240°.
+
+Answer: 240
+"""
+working_regular = """
+1. 2/3 of 360 means: divide 360 into 3 equal parts, then take 2. 360 ÷ 3 = 120, and 120 × 2 = 240.
+2. So 2/3 of a full turn is 240°.
+
+Answer: 240
+"""
 difficulty = 0.59
 generated = true
 
@@ -358,6 +449,19 @@ difficulty = 0.6
 prompt = "How many degrees are there in 1/2 of a full turn?"
 type = "short_answer"
 answer = "180"
+working = """
+1. A full turn (all the way round) is 360°.
+2. 1/2 of 360 means: divide 360 into 2 equal parts, then take 1. 360 ÷ 2 = 180.
+3. So 1/2 of a full turn is 180°.
+
+Answer: 180
+"""
+working_regular = """
+1. 1/2 of 360 means: divide 360 into 2 equal parts, then take 1. 360 ÷ 2 = 180.
+2. So 1/2 of a full turn is 180°.
+
+Answer: 180
+"""
 difficulty = 0.66
 generated = true
 
@@ -365,6 +469,20 @@ generated = true
 prompt = "What is the smaller angle between the hands of a clock at 1 o'clock, in degrees?"
 type = "short_answer"
 answer = "30"
+working = """
+1. A clock face is a full turn, 360°, split into 12 equal hour spaces. So each hour space is 360 ÷ 12 = 30°.
+2. At 1 o'clock the minute hand points at 12 and the hour hand points at 1. They are 1 hour spaces apart: 1 × 30 = 30°.
+3. So the smaller angle between the hands is 30°.
+
+Answer: 30
+"""
+working_regular = """
+1. Each hour space is 360 ÷ 12 = 30°.
+2. At 1 o'clock the minute hand points at 12 and the hour hand points at 1. They are 1 hour spaces apart: 1 × 30 = 30°.
+3. So the smaller angle between the hands is 30°.
+
+Answer: 30
+"""
 difficulty = 0.73
 generated = true
 
@@ -372,6 +490,20 @@ generated = true
 prompt = "What is the smaller angle between the hands of a clock at 3 o'clock, in degrees?"
 type = "short_answer"
 answer = "90"
+working = """
+1. A clock face is a full turn, 360°, split into 12 equal hour spaces. So each hour space is 360 ÷ 12 = 30°.
+2. At 3 o'clock the minute hand points at 12 and the hour hand points at 3. They are 3 hour spaces apart: 3 × 30 = 90°.
+3. So the smaller angle between the hands is 90°.
+
+Answer: 90
+"""
+working_regular = """
+1. Each hour space is 360 ÷ 12 = 30°.
+2. At 3 o'clock the minute hand points at 12 and the hour hand points at 3. They are 3 hour spaces apart: 3 × 30 = 90°.
+3. So the smaller angle between the hands is 90°.
+
+Answer: 90
+"""
 difficulty = 0.8
 generated = true
 
@@ -379,6 +511,24 @@ generated = true
 prompt = "What is the smaller angle between the hands of a clock at half past 10, in degrees?"
 type = "short_answer"
 answer = "135"
+working = """
+1. A clock face is a full turn, 360°, split into 12 equal hour spaces. So each hour space is 360 ÷ 12 = 30°.
+2. At half past, the minute hand points at 6. That is 6 × 30 = 180° from 12.
+3. The hour hand has gone half way from 10 to 11. That is 10 × 30 + 15 = 315° from 12.
+4. The gap between the hands is the difference: 135°. (If the gap is more than 180°, go the shorter way round: 360° minus the gap.)
+5. So the smaller angle between the hands is 135°.
+
+Answer: 135
+"""
+working_regular = """
+1. Each hour space is 360 ÷ 12 = 30°.
+2. At half past, the minute hand points at 6. That is 6 × 30 = 180° from 12.
+3. The hour hand has gone half way from 10 to 11. That is 10 × 30 + 15 = 315° from 12.
+4. The gap between the hands is the difference: 135°. (If the gap is more than 180°, go the shorter way round: 360° minus the gap.)
+5. So the smaller angle between the hands is 135°.
+
+Answer: 135
+"""
 difficulty = 0.88
 generated = true
 
@@ -386,6 +536,24 @@ generated = true
 prompt = "What is the smaller angle between the hands of a clock at half past 5, in degrees?"
 type = "short_answer"
 answer = "15"
+working = """
+1. A clock face is a full turn, 360°, split into 12 equal hour spaces. So each hour space is 360 ÷ 12 = 30°.
+2. At half past, the minute hand points at 6. That is 6 × 30 = 180° from 12.
+3. The hour hand has gone half way from 5 to 6. That is 5 × 30 + 15 = 165° from 12.
+4. The gap between the hands is the difference: 15°. (If the gap is more than 180°, go the shorter way round: 360° minus the gap.)
+5. So the smaller angle between the hands is 15°.
+
+Answer: 15
+"""
+working_regular = """
+1. Each hour space is 360 ÷ 12 = 30°.
+2. At half past, the minute hand points at 6. That is 6 × 30 = 180° from 12.
+3. The hour hand has gone half way from 5 to 6. That is 5 × 30 + 15 = 165° from 12.
+4. The gap between the hands is the difference: 15°. (If the gap is more than 180°, go the shorter way round: 360° minus the gap.)
+5. So the smaller angle between the hands is 15°.
+
+Answer: 15
+"""
 difficulty = 0.95
 generated = true
 
@@ -659,6 +827,22 @@ difficulty = 0.95
 prompt = "Two angles on a straight line are 57° and x°. What is x?"
 type = "short_answer"
 answer = "123"
+working = """
+1. A straight line is a half turn, which is 180°. So angles that sit together on a straight line add up to 180°.
+2. So 57 + x = 180.
+3. Take 57 from both sides: x = 180 - 57 = 123.
+4. Check: 57 + 123 = 180. ✓
+
+Answer: 123
+"""
+working_regular = """
+1. Angles on a straight line add up to 180°.
+2. So 57 + x = 180.
+3. Take 57 from both sides: x = 180 - 57 = 123.
+4. Check: 57 + 123 = 180. ✓
+
+Answer: 123
+"""
 difficulty = 0.15
 generated = true
 
@@ -666,6 +850,22 @@ generated = true
 prompt = "Two angles on a straight line are 86° and x°. What is x?"
 type = "short_answer"
 answer = "94"
+working = """
+1. A straight line is a half turn, which is 180°. So angles that sit together on a straight line add up to 180°.
+2. So 86 + x = 180.
+3. Take 86 from both sides: x = 180 - 86 = 94.
+4. Check: 86 + 94 = 180. ✓
+
+Answer: 94
+"""
+working_regular = """
+1. Angles on a straight line add up to 180°.
+2. So 86 + x = 180.
+3. Take 86 from both sides: x = 180 - 86 = 94.
+4. Check: 86 + 94 = 180. ✓
+
+Answer: 94
+"""
 difficulty = 0.22
 generated = true
 
@@ -686,6 +886,22 @@ difficulty = 0.3
 prompt = "Two angles on a straight line are 21° and x°. What is x?"
 type = "short_answer"
 answer = "159"
+working = """
+1. A straight line is a half turn, which is 180°. So angles that sit together on a straight line add up to 180°.
+2. So 21 + x = 180.
+3. Take 21 from both sides: x = 180 - 21 = 159.
+4. Check: 21 + 159 = 180. ✓
+
+Answer: 159
+"""
+working_regular = """
+1. Angles on a straight line add up to 180°.
+2. So 21 + x = 180.
+3. Take 21 from both sides: x = 180 - 21 = 159.
+4. Check: 21 + 159 = 180. ✓
+
+Answer: 159
+"""
 difficulty = 0.3
 generated = true
 
@@ -693,6 +909,17 @@ generated = true
 prompt = "Two straight lines cross. One angle is 46°. What is the angle next to it (not opposite it), in degrees?"
 type = "short_answer"
 answer = "134"
+working = """
+1. Where two lines cross, an angle and the angle next to it sit together on one straight line.
+2. Angles on a straight line add up to 180°. So the angle next to it is 180 - 46 = 134°.
+
+Answer: 134
+"""
+working_regular = """
+1. Angles on a straight line add up to 180°. So the angle next to it is 180 - 46 = 134°.
+
+Answer: 134
+"""
 difficulty = 0.37
 generated = true
 
@@ -707,6 +934,17 @@ difficulty = 0.4
 prompt = "Two straight lines cross. One angle is 105°. What is the angle next to it (not opposite it), in degrees?"
 type = "short_answer"
 answer = "75"
+working = """
+1. Where two lines cross, an angle and the angle next to it sit together on one straight line.
+2. Angles on a straight line add up to 180°. So the angle next to it is 180 - 105 = 75°.
+
+Answer: 75
+"""
+working_regular = """
+1. Angles on a straight line add up to 180°. So the angle next to it is 180 - 105 = 75°.
+
+Answer: 75
+"""
 difficulty = 0.44
 generated = true
 
@@ -714,6 +952,20 @@ generated = true
 prompt = "Four angles meet at a point: 40°, 71°, 80° and y°. What is y?"
 type = "short_answer"
 answer = "169"
+working = """
+1. Angles all the way round a point make a full turn, so they add up to 360°.
+2. Add the angles you know: 40 + 71 + 80 = 191.
+3. The missing angle is what is left: y = 360 - 191 = 169.
+
+Answer: 169
+"""
+working_regular = """
+1. Angles at a point add up to 360°.
+2. Add the angles you know: 40 + 71 + 80 = 191.
+3. The missing angle is what is left: y = 360 - 191 = 169.
+
+Answer: 169
+"""
 difficulty = 0.51
 generated = true
 
@@ -721,6 +973,20 @@ generated = true
 prompt = "Four angles meet at a point: 91°, 74°, 64° and y°. What is y?"
 type = "short_answer"
 answer = "131"
+working = """
+1. Angles all the way round a point make a full turn, so they add up to 360°.
+2. Add the angles you know: 91 + 74 + 64 = 229.
+3. The missing angle is what is left: y = 360 - 229 = 131.
+
+Answer: 131
+"""
+working_regular = """
+1. Angles at a point add up to 360°.
+2. Add the angles you know: 91 + 74 + 64 = 229.
+3. The missing angle is what is left: y = 360 - 229 = 131.
+
+Answer: 131
+"""
 difficulty = 0.59
 generated = true
 
@@ -728,6 +994,14 @@ generated = true
 prompt = "Angles of (2x + 19)° and 79° lie on a straight line. What is x?"
 type = "short_answer"
 answer = "41"
+working = """
+1. Angles on a straight line add up to 180°: (2x + 19) + 79 = 180.
+2. Collect the plain numbers: 2x + 98 = 180. Take 98 from both sides: 2x = 82.
+3. Divide both sides by 2: x = 41.
+4. Check: 2 × 41 + 19 = 101, and 101 + 79 = 180. ✓
+
+Answer: 41
+"""
 difficulty = 0.66
 generated = true
 
@@ -742,6 +1016,14 @@ difficulty = 0.7
 prompt = "Angles of (4x + 7)° and 37° lie on a straight line. What is x?"
 type = "short_answer"
 answer = "34"
+working = """
+1. Angles on a straight line add up to 180°: (4x + 7) + 37 = 180.
+2. Collect the plain numbers: 4x + 44 = 180. Take 44 from both sides: 4x = 136.
+3. Divide both sides by 4: x = 34.
+4. Check: 4 × 34 + 7 = 143, and 143 + 37 = 180. ✓
+
+Answer: 34
+"""
 difficulty = 0.73
 generated = true
 
@@ -749,6 +1031,24 @@ generated = true
 prompt = "Two straight lines cross. Vertically opposite angles are (3x + 1)° and (2x + 39)°. What is x?"
 type = "short_answer"
 answer = "38"
+working = """
+1. When two straight lines cross, the angles opposite each other (vertically opposite angles) are equal.
+2. So the two expressions are equal: 3x + 1 = 2x + 39.
+3. Take 2x from both sides: x + 1 = 39. Take 1 from both sides: x = 38.
+4. x = 38.
+5. Check: 3 × 38 + 1 = 115 and 2 × 38 + 39 = 115. ✓
+
+Answer: 38
+"""
+working_regular = """
+1. Vertically opposite angles are equal.
+2. So the two expressions are equal: 3x + 1 = 2x + 39.
+3. Take 2x from both sides: x + 1 = 39. Take 1 from both sides: x = 38.
+4. x = 38.
+5. Check: 3 × 38 + 1 = 115 and 2 × 38 + 39 = 115. ✓
+
+Answer: 38
+"""
 difficulty = 0.8
 generated = true
 
@@ -756,6 +1056,24 @@ generated = true
 prompt = "Two straight lines cross. Vertically opposite angles are (4x + 30)° and (3x + 57)°. What is x?"
 type = "short_answer"
 answer = "27"
+working = """
+1. When two straight lines cross, the angles opposite each other (vertically opposite angles) are equal.
+2. So the two expressions are equal: 4x + 30 = 3x + 57.
+3. Take 3x from both sides: x + 30 = 57. Take 30 from both sides: x = 27.
+4. x = 27.
+5. Check: 4 × 27 + 30 = 138 and 3 × 27 + 57 = 138. ✓
+
+Answer: 27
+"""
+working_regular = """
+1. Vertically opposite angles are equal.
+2. So the two expressions are equal: 4x + 30 = 3x + 57.
+3. Take 3x from both sides: x + 30 = 57. Take 30 from both sides: x = 27.
+4. x = 27.
+5. Check: 4 × 27 + 30 = 138 and 3 × 27 + 57 = 138. ✓
+
+Answer: 27
+"""
 difficulty = 0.88
 generated = true
 
@@ -763,6 +1081,24 @@ generated = true
 prompt = "Two straight lines cross. Vertically opposite angles are (3x + 30)° and (2x + 49)°. What is x?"
 type = "short_answer"
 answer = "19"
+working = """
+1. When two straight lines cross, the angles opposite each other (vertically opposite angles) are equal.
+2. So the two expressions are equal: 3x + 30 = 2x + 49.
+3. Take 2x from both sides: x + 30 = 49. Take 30 from both sides: x = 19.
+4. x = 19.
+5. Check: 3 × 19 + 30 = 87 and 2 × 19 + 49 = 87. ✓
+
+Answer: 19
+"""
+working_regular = """
+1. Vertically opposite angles are equal.
+2. So the two expressions are equal: 3x + 30 = 2x + 49.
+3. Take 2x from both sides: x + 30 = 49. Take 30 from both sides: x = 19.
+4. x = 19.
+5. Check: 3 × 19 + 30 = 87 and 2 × 19 + 49 = 87. ✓
+
+Answer: 19
+"""
 difficulty = 0.95
 generated = true
 
@@ -1008,6 +1344,18 @@ prompt = "In parallelogram WXYZ, which side is parallel to YZ?"
 type = "multiple_choice"
 options = ["WX", "YW", "XY", "ZW"]
 answer = "WX"
+working = """
+1. The letters name the corners in order going round: W, X, Y, Z. So the sides are WX, XY, YZ and ZW.
+2. In a parallelogram, opposite sides are parallel. The side opposite YZ is WX.
+
+Answer: WX
+"""
+working_regular = """
+1. The sides are WX, XY, YZ and ZW.
+2. In a parallelogram, opposite sides are parallel. The side opposite YZ is WX.
+
+Answer: WX
+"""
 difficulty = 0.15
 generated = true
 
@@ -1027,6 +1375,17 @@ difficulty = 0.2
 prompt = "True or false: a trapezium has two pairs of parallel sides."
 type = "true_false"
 answer = "False"
+working = """
+1. Parallel lines never meet and stay the same distance apart. Perpendicular lines meet at a right angle (90°).
+2. A trapezium has exactly one pair of parallel sides.
+
+Answer: False
+"""
+working_regular = """
+1. A trapezium has exactly one pair of parallel sides.
+
+Answer: False
+"""
 difficulty = 0.22
 generated = true
 
@@ -1035,6 +1394,18 @@ prompt = "In rectangle ABCD, which side is parallel to BC?"
 type = "multiple_choice"
 options = ["AB", "CD", "DA", "BD"]
 answer = "DA"
+working = """
+1. The letters name the corners in order going round: A, B, C, D. So the sides are AB, BC, CD and DA.
+2. In a rectangle, opposite sides are parallel. The side opposite BC is DA.
+
+Answer: DA
+"""
+working_regular = """
+1. The sides are AB, BC, CD and DA.
+2. In a rectangle, opposite sides are parallel. The side opposite BC is DA.
+
+Answer: DA
+"""
 difficulty = 0.3
 generated = true
 
@@ -1042,6 +1413,19 @@ generated = true
 prompt = "OA and OB are perpendicular. A line OC lies between them, with angle AOC = 73°. What is angle COB, in degrees?"
 type = "short_answer"
 answer = "17"
+working = """
+1. Perpendicular lines meet at a right angle, 90°. So the whole angle AOB is 90°.
+2. OC splits that right angle into two parts: AOC and COB. The two parts add up to 90°.
+3. So angle COB = 90 - 73 = 17°.
+
+Answer: 17
+"""
+working_regular = """
+1. Perpendicular means angle AOB = 90°, and AOC + COB = 90°.
+2. So angle COB = 90 - 73 = 17°.
+
+Answer: 17
+"""
 difficulty = 0.37
 generated = true
 
@@ -1049,6 +1433,19 @@ generated = true
 prompt = "OA and OB are perpendicular. A line OC lies between them, with angle AOC = 34°. What is angle COB, in degrees?"
 type = "short_answer"
 answer = "56"
+working = """
+1. Perpendicular lines meet at a right angle, 90°. So the whole angle AOB is 90°.
+2. OC splits that right angle into two parts: AOC and COB. The two parts add up to 90°.
+3. So angle COB = 90 - 34 = 56°.
+
+Answer: 56
+"""
+working_regular = """
+1. Perpendicular means angle AOB = 90°, and AOC + COB = 90°.
+2. So angle COB = 90 - 34 = 56°.
+
+Answer: 56
+"""
 difficulty = 0.44
 generated = true
 
@@ -1064,6 +1461,18 @@ prompt = "In square PQRS, which side is parallel to RS?"
 type = "multiple_choice"
 options = ["QP", "QR", "RP", "SP"]
 answer = "QP"
+working = """
+1. The letters name the corners in order going round: P, Q, R, S. So the sides are PQ, QR, RS and SP.
+2. In a square, opposite sides are parallel. The side opposite RS is QP.
+
+Answer: QP
+"""
+working_regular = """
+1. The sides are PQ, QR, RS and SP.
+2. In a square, opposite sides are parallel. The side opposite RS is QP.
+
+Answer: QP
+"""
 difficulty = 0.51
 generated = true
 
@@ -1071,6 +1480,19 @@ generated = true
 prompt = "OA and OB are perpendicular. A line OC lies between them, with angle AOC = 21°. What is angle COB, in degrees?"
 type = "short_answer"
 answer = "69"
+working = """
+1. Perpendicular lines meet at a right angle, 90°. So the whole angle AOB is 90°.
+2. OC splits that right angle into two parts: AOC and COB. The two parts add up to 90°.
+3. So angle COB = 90 - 21 = 69°.
+
+Answer: 69
+"""
+working_regular = """
+1. Perpendicular means angle AOB = 90°, and AOC + COB = 90°.
+2. So angle COB = 90 - 21 = 69°.
+
+Answer: 69
+"""
 difficulty = 0.59
 generated = true
 
@@ -1078,6 +1500,19 @@ generated = true
 prompt = "OA and OB are perpendicular. A line OC lies between them, with angle AOC = 82°. What is angle COB, in degrees?"
 type = "short_answer"
 answer = "8"
+working = """
+1. Perpendicular lines meet at a right angle, 90°. So the whole angle AOB is 90°.
+2. OC splits that right angle into two parts: AOC and COB. The two parts add up to 90°.
+3. So angle COB = 90 - 82 = 8°.
+
+Answer: 8
+"""
+working_regular = """
+1. Perpendicular means angle AOB = 90°, and AOC + COB = 90°.
+2. So angle COB = 90 - 82 = 8°.
+
+Answer: 8
+"""
 difficulty = 0.66
 generated = true
 
@@ -1086,6 +1521,18 @@ prompt = "In square ABCD, which side is parallel to CD?"
 type = "multiple_choice"
 options = ["CA", "BC", "DA", "AB"]
 answer = "AB"
+working = """
+1. The letters name the corners in order going round: A, B, C, D. So the sides are AB, BC, CD and DA.
+2. In a square, opposite sides are parallel. The side opposite CD is AB.
+
+Answer: AB
+"""
+working_regular = """
+1. The sides are AB, BC, CD and DA.
+2. In a square, opposite sides are parallel. The side opposite CD is AB.
+
+Answer: AB
+"""
 difficulty = 0.73
 generated = true
 
@@ -1100,6 +1547,19 @@ difficulty = 0.8
 prompt = "OA and OB are perpendicular. A line OC lies between them, with angle AOC = 13°. What is angle COB, in degrees?"
 type = "short_answer"
 answer = "77"
+working = """
+1. Perpendicular lines meet at a right angle, 90°. So the whole angle AOB is 90°.
+2. OC splits that right angle into two parts: AOC and COB. The two parts add up to 90°.
+3. So angle COB = 90 - 13 = 77°.
+
+Answer: 77
+"""
+working_regular = """
+1. Perpendicular means angle AOB = 90°, and AOC + COB = 90°.
+2. So angle COB = 90 - 13 = 77°.
+
+Answer: 77
+"""
 difficulty = 0.8
 generated = true
 
@@ -1107,6 +1567,19 @@ generated = true
 prompt = "OA and OB are perpendicular. A line OC lies between them, with angle AOC = 60°. What is angle COB, in degrees?"
 type = "short_answer"
 answer = "30"
+working = """
+1. Perpendicular lines meet at a right angle, 90°. So the whole angle AOB is 90°.
+2. OC splits that right angle into two parts: AOC and COB. The two parts add up to 90°.
+3. So angle COB = 90 - 60 = 30°.
+
+Answer: 30
+"""
+working_regular = """
+1. Perpendicular means angle AOB = 90°, and AOC + COB = 90°.
+2. So angle COB = 90 - 60 = 30°.
+
+Answer: 30
+"""
 difficulty = 0.88
 generated = true
 
@@ -1114,6 +1587,19 @@ generated = true
 prompt = "OA and OB are perpendicular. A line OC lies between them, with angle AOC = 79°. What is angle COB, in degrees?"
 type = "short_answer"
 answer = "11"
+working = """
+1. Perpendicular lines meet at a right angle, 90°. So the whole angle AOB is 90°.
+2. OC splits that right angle into two parts: AOC and COB. The two parts add up to 90°.
+3. So angle COB = 90 - 79 = 11°.
+
+Answer: 11
+"""
+working_regular = """
+1. Perpendicular means angle AOB = 90°, and AOC + COB = 90°.
+2. So angle COB = 90 - 79 = 11°.
+
+Answer: 11
+"""
 difficulty = 0.95
 generated = true
 
@@ -1348,6 +1834,19 @@ difficulty = 0.95
 prompt = "A transversal crosses two parallel lines. One of a pair of alternate angles is 50°. What is the other, in degrees?"
 type = "short_answer"
 answer = "50"
+working = """
+1. A transversal is a line that crosses the parallel lines. Because the lines are parallel, it crosses each one at the same slant.
+2. Alternate angles are between the parallel lines, on opposite sides of the transversal (a Z shape). They are equal.
+3. So the other angle is also 50°.
+
+Answer: 50
+"""
+working_regular = """
+1. Alternate angles are between the parallel lines, on opposite sides of the transversal (a Z shape). They are equal.
+2. So the other angle is also 50°.
+
+Answer: 50
+"""
 difficulty = 0.15
 generated = true
 
@@ -1355,6 +1854,19 @@ generated = true
 prompt = "A transversal crosses two parallel lines. One of a pair of corresponding angles is 56°. What is the other, in degrees?"
 type = "short_answer"
 answer = "56"
+working = """
+1. A transversal is a line that crosses the parallel lines. Because the lines are parallel, it crosses each one at the same slant.
+2. Corresponding angles are in the same position at each crossing (an F shape). They are equal.
+3. So the other angle is also 56°.
+
+Answer: 56
+"""
+working_regular = """
+1. Corresponding angles are in the same position at each crossing (an F shape). They are equal.
+2. So the other angle is also 56°.
+
+Answer: 56
+"""
 difficulty = 0.22
 generated = true
 
@@ -1376,6 +1888,19 @@ difficulty = 0.3
 prompt = "A transversal crosses two parallel lines. One of a pair of alternate angles is 148°. What is the other, in degrees?"
 type = "short_answer"
 answer = "148"
+working = """
+1. A transversal is a line that crosses the parallel lines. Because the lines are parallel, it crosses each one at the same slant.
+2. Alternate angles are between the parallel lines, on opposite sides of the transversal (a Z shape). They are equal.
+3. So the other angle is also 148°.
+
+Answer: 148
+"""
+working_regular = """
+1. Alternate angles are between the parallel lines, on opposite sides of the transversal (a Z shape). They are equal.
+2. So the other angle is also 148°.
+
+Answer: 148
+"""
 difficulty = 0.3
 generated = true
 
@@ -1383,6 +1908,18 @@ generated = true
 prompt = "A co-interior angle between two parallel lines is 95°. What is the other co-interior angle, in degrees?"
 type = "short_answer"
 answer = "85"
+working = """
+1. Co-interior angles are between the parallel lines, on the same side of the transversal (a C or U shape). They add up to 180°.
+2. So the other angle is 180 - 95 = 85°.
+
+Answer: 85
+"""
+working_regular = """
+1. Co-interior angles add up to 180°.
+2. So the other angle is 180 - 95 = 85°.
+
+Answer: 85
+"""
 difficulty = 0.37
 generated = true
 
@@ -1390,6 +1927,18 @@ generated = true
 prompt = "A co-interior angle between two parallel lines is 141°. What is the other co-interior angle, in degrees?"
 type = "short_answer"
 answer = "39"
+working = """
+1. Co-interior angles are between the parallel lines, on the same side of the transversal (a C or U shape). They add up to 180°.
+2. So the other angle is 180 - 141 = 39°.
+
+Answer: 39
+"""
+working_regular = """
+1. Co-interior angles add up to 180°.
+2. So the other angle is 180 - 141 = 39°.
+
+Answer: 39
+"""
 difficulty = 0.44
 generated = true
 
@@ -1404,6 +1953,18 @@ difficulty = 0.5
 prompt = "A transversal crosses two parallel lines, making an angle of 53° at the top line. What is the angle vertically opposite its corresponding angle at the bottom line, in degrees?"
 type = "short_answer"
 answer = "53"
+working = """
+1. Corresponding angles are in the same position at each crossing, and they are equal. So the corresponding angle at the bottom line is 53°.
+2. Vertically opposite angles (across the crossing point) are also equal. So that angle is 53° too.
+
+Answer: 53
+"""
+working_regular = """
+1. Corresponding angles are equal: 53°.
+2. Vertically opposite angles are equal: 53°.
+
+Answer: 53
+"""
 difficulty = 0.51
 generated = true
 
@@ -1411,6 +1972,18 @@ generated = true
 prompt = "A transversal crosses two parallel lines, making an angle of 30° at the top line. What is the angle vertically opposite its corresponding angle at the bottom line, in degrees?"
 type = "short_answer"
 answer = "30"
+working = """
+1. Corresponding angles are in the same position at each crossing, and they are equal. So the corresponding angle at the bottom line is 30°.
+2. Vertically opposite angles (across the crossing point) are also equal. So that angle is 30° too.
+
+Answer: 30
+"""
+working_regular = """
+1. Corresponding angles are equal: 30°.
+2. Vertically opposite angles are equal: 30°.
+
+Answer: 30
+"""
 difficulty = 0.59
 generated = true
 
@@ -1425,6 +1998,13 @@ difficulty = 0.6
 prompt = "Alternate angles between parallel lines are (3y + 6)° and 81°. What is y?"
 type = "short_answer"
 answer = "25"
+working = """
+1. Alternate angles between parallel lines are equal. So 3y + 6 = 81.
+2. Take 6 from both sides: 3y = 75. Divide both sides by 3: y = 25.
+3. Check: 3 × 25 + 6 = 81. ✓
+
+Answer: 25
+"""
 difficulty = 0.66
 generated = true
 
@@ -1432,6 +2012,13 @@ generated = true
 prompt = "Alternate angles between parallel lines are (4y + 5)° and 161°. What is y?"
 type = "short_answer"
 answer = "39"
+working = """
+1. Alternate angles between parallel lines are equal. So 4y + 5 = 161.
+2. Take 5 from both sides: 4y = 156. Divide both sides by 4: y = 39.
+3. Check: 4 × 39 + 5 = 161. ✓
+
+Answer: 39
+"""
 difficulty = 0.73
 generated = true
 
@@ -1439,6 +2026,13 @@ generated = true
 prompt = "Co-interior angles between parallel lines are (3y + 29)° and 115°. What is y?"
 type = "short_answer"
 answer = "12"
+working = """
+1. Co-interior angles add up to 180°. So 3y + 29 + 115 = 180.
+2. Collect the plain numbers: 3y + 144 = 180. Take 144 from both sides: 3y = 36.
+3. Divide both sides by 3: y = 12.
+
+Answer: 12
+"""
 difficulty = 0.8
 generated = true
 
@@ -1446,6 +2040,13 @@ generated = true
 prompt = "Co-interior angles between parallel lines are (4y + 14)° and 62°. What is y?"
 type = "short_answer"
 answer = "26"
+working = """
+1. Co-interior angles add up to 180°. So 4y + 14 + 62 = 180.
+2. Collect the plain numbers: 4y + 76 = 180. Take 76 from both sides: 4y = 104.
+3. Divide both sides by 4: y = 26.
+
+Answer: 26
+"""
 difficulty = 0.88
 generated = true
 
@@ -1453,6 +2054,13 @@ generated = true
 prompt = "Co-interior angles between parallel lines are (2y + 5)° and 125°. What is y?"
 type = "short_answer"
 answer = "25"
+working = """
+1. Co-interior angles add up to 180°. So 2y + 5 + 125 = 180.
+2. Collect the plain numbers: 2y + 130 = 180. Take 130 from both sides: 2y = 50.
+3. Divide both sides by 2: y = 25.
+
+Answer: 25
+"""
 difficulty = 0.95
 generated = true
 
@@ -1678,6 +2286,14 @@ generated = true
 prompt = "Two angles of a triangle are 38° and 20°. What is the third angle, in degrees?"
 type = "short_answer"
 answer = "122"
+working = """
+1. The three angles inside any triangle always add up to 180°.
+2. Add the two angles you know: 38 + 20 = 58°.
+3. The third angle is what is left: 180 - 58 = 122°.
+4. Check: 38 + 20 + 122 = 180. ✓
+
+Answer: 122
+"""
 difficulty = 0.15
 generated = true
 
@@ -1685,6 +2301,14 @@ generated = true
 prompt = "Two angles of a triangle are 51° and 64°. What is the third angle, in degrees?"
 type = "short_answer"
 answer = "65"
+working = """
+1. The three angles inside any triangle always add up to 180°.
+2. Add the two angles you know: 51 + 64 = 115°.
+3. The third angle is what is left: 180 - 115 = 65°.
+4. Check: 51 + 64 + 65 = 180. ✓
+
+Answer: 65
+"""
 difficulty = 0.22
 generated = true
 
@@ -1706,6 +2330,20 @@ difficulty = 0.3
 prompt = "The base angles of an isosceles triangle are each 37°. What is the third angle, in degrees?"
 type = "short_answer"
 answer = "106"
+working = """
+1. An isosceles triangle has two equal sides, and the two base angles are equal. So both base angles are 37°.
+2. Together they make 2 × 37 = 74°.
+3. The three angles add up to 180°, so the third angle is 180 - 74 = 106°.
+
+Answer: 106
+"""
+working_regular = """
+1. The base angles are equal: both 37°.
+2. Together they make 2 × 37 = 74°.
+3. The three angles add up to 180°, so the third angle is 180 - 74 = 106°.
+
+Answer: 106
+"""
 difficulty = 0.3
 generated = true
 
@@ -1713,6 +2351,20 @@ generated = true
 prompt = "The base angles of an isosceles triangle are each 47°. What is the third angle, in degrees?"
 type = "short_answer"
 answer = "86"
+working = """
+1. An isosceles triangle has two equal sides, and the two base angles are equal. So both base angles are 47°.
+2. Together they make 2 × 47 = 94°.
+3. The three angles add up to 180°, so the third angle is 180 - 94 = 86°.
+
+Answer: 86
+"""
+working_regular = """
+1. The base angles are equal: both 47°.
+2. Together they make 2 × 47 = 94°.
+3. The three angles add up to 180°, so the third angle is 180 - 94 = 86°.
+
+Answer: 86
+"""
 difficulty = 0.37
 generated = true
 
@@ -1720,6 +2372,20 @@ generated = true
 prompt = "The angle between the two equal sides of an isosceles triangle is 122°. What is each base angle, in degrees?"
 type = "short_answer"
 answer = "29"
+working = """
+1. The three angles of a triangle add up to 180°.
+2. Take away the top angle: 180 - 122 = 58°. That is what the two base angles share.
+3. In an isosceles triangle the two base angles are equal, so share equally: 58 ÷ 2 = 29°.
+
+Answer: 29
+"""
+working_regular = """
+1. The three angles of a triangle add up to 180°.
+2. Take away the top angle: 180 - 122 = 58°. That is what the two base angles share.
+3. The base angles are equal: 58 ÷ 2 = 29°.
+
+Answer: 29
+"""
 difficulty = 0.44
 generated = true
 
@@ -1734,6 +2400,20 @@ difficulty = 0.5
 prompt = "The angle between the two equal sides of an isosceles triangle is 136°. What is each base angle, in degrees?"
 type = "short_answer"
 answer = "22"
+working = """
+1. The three angles of a triangle add up to 180°.
+2. Take away the top angle: 180 - 136 = 44°. That is what the two base angles share.
+3. In an isosceles triangle the two base angles are equal, so share equally: 44 ÷ 2 = 22°.
+
+Answer: 22
+"""
+working_regular = """
+1. The three angles of a triangle add up to 180°.
+2. Take away the top angle: 180 - 136 = 44°. That is what the two base angles share.
+3. The base angles are equal: 44 ÷ 2 = 22°.
+
+Answer: 22
+"""
 difficulty = 0.51
 generated = true
 
@@ -1741,6 +2421,19 @@ generated = true
 prompt = "Two interior angles of a triangle are 35° and 76°. What is the exterior angle at the third corner, in degrees?"
 type = "short_answer"
 answer = "111"
+working = """
+1. An exterior angle is outside the triangle. You make it by extending one side past a corner.
+2. The third interior angle is 180 - 35 - 76 = 69°. The exterior angle sits next to it on a straight line, so it is 180 - 69 = 111°.
+3. Shortcut: the exterior angle always equals the two opposite interior angles added: 35 + 76 = 111°.
+
+Answer: 111
+"""
+working_regular = """
+1. The third interior angle is 180 - 35 - 76 = 69°. The exterior angle sits next to it on a straight line, so it is 180 - 69 = 111°.
+2. Shortcut: the exterior angle always equals the two opposite interior angles added: 35 + 76 = 111°.
+
+Answer: 111
+"""
 difficulty = 0.59
 generated = true
 
@@ -1755,6 +2448,19 @@ difficulty = 0.6
 prompt = "Two interior angles of a triangle are 62° and 47°. What is the exterior angle at the third corner, in degrees?"
 type = "short_answer"
 answer = "109"
+working = """
+1. An exterior angle is outside the triangle. You make it by extending one side past a corner.
+2. The third interior angle is 180 - 62 - 47 = 71°. The exterior angle sits next to it on a straight line, so it is 180 - 71 = 109°.
+3. Shortcut: the exterior angle always equals the two opposite interior angles added: 62 + 47 = 109°.
+
+Answer: 109
+"""
+working_regular = """
+1. The third interior angle is 180 - 62 - 47 = 71°. The exterior angle sits next to it on a straight line, so it is 180 - 71 = 109°.
+2. Shortcut: the exterior angle always equals the two opposite interior angles added: 62 + 47 = 109°.
+
+Answer: 109
+"""
 difficulty = 0.66
 generated = true
 
@@ -1762,6 +2468,13 @@ generated = true
 prompt = "The angles of a triangle are 3x°, 4x° and 5x°. What is x?"
 type = "short_answer"
 answer = "15"
+working = """
+1. The three angles add up to 180°: 3x + 4x + 5x = 180.
+2. Collect like terms: 12x = 180.
+3. Divide both sides by 12: x = 180 ÷ 12 = 15.
+
+Answer: 15
+"""
 difficulty = 0.73
 generated = true
 
@@ -1769,6 +2482,13 @@ generated = true
 prompt = "The angles of a triangle are 2x°, 3x° and 4x°. What is x?"
 type = "short_answer"
 answer = "20"
+working = """
+1. The three angles add up to 180°: 2x + 3x + 4x = 180.
+2. Collect like terms: 9x = 180.
+3. Divide both sides by 9: x = 180 ÷ 9 = 20.
+
+Answer: 20
+"""
 difficulty = 0.8
 generated = true
 
@@ -1776,6 +2496,14 @@ generated = true
 prompt = "The angles of a triangle are 38°, (2x + 10)° and 66°. What is x?"
 type = "short_answer"
 answer = "33"
+working = """
+1. The three angles add up to 180°: 38 + (2x + 10) + 66 = 180.
+2. Collect the plain numbers: 38 + 10 + 66 = 114. So 2x + 114 = 180.
+3. Take 114 from both sides: 2x = 66. Divide by 2: x = 33.
+4. Check: 2 × 33 + 10 = 76, and 38 + 76 + 66 = 180. ✓
+
+Answer: 33
+"""
 difficulty = 0.88
 generated = true
 
@@ -1783,5 +2511,13 @@ generated = true
 prompt = "The angles of a triangle are 20°, (2x + 10)° and 112°. What is x?"
 type = "short_answer"
 answer = "19"
+working = """
+1. The three angles add up to 180°: 20 + (2x + 10) + 112 = 180.
+2. Collect the plain numbers: 20 + 10 + 112 = 142. So 2x + 142 = 180.
+3. Take 142 from both sides: 2x = 38. Divide by 2: x = 19.
+4. Check: 2 × 19 + 10 = 48, and 20 + 48 + 112 = 180. ✓
+
+Answer: 19
+"""
 difficulty = 0.95
 generated = true

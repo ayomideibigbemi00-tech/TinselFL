@@ -67,6 +67,59 @@ def _group_readings(groups: list[str]) -> list[str]:
     return lines
 
 
+def _figures_working(n: int) -> list[str]:
+    """Working for writing a number given in words as figures."""
+
+    groups = commas(n).split(",")
+    names = [GROUP_NAMES[len(groups) - 1 - index] for index in range(len(groups))]
+    parts = []
+
+    for name, group in zip(names, groups, strict=True):
+        value = int(group)
+        label = f"{name}s" if name else "units"
+        said = words(value) if value else "nothing"
+        parts.append(f"{label}: {said} = {group}")
+
+    return [
+        both(
+            "Big numbers are said in groups of three digits. Find each group in "
+            "the words, from the biggest: " + "; ".join(parts) + ".",
+            "Read off each group: " + "; ".join(parts) + ".",
+        ),
+        both(
+            "Every group after the first must have exactly three digits, so "
+            "fill gaps with zeros. Put the groups side by side: "
+            + " | ".join(groups)
+            + ".",
+            "Write the groups side by side, three digits each after the first: "
+            + " | ".join(groups)
+            + ".",
+        ),
+        f"Without the separators, that is {n}.",
+    ]
+
+
+def _place_working(text: str, position: int) -> list[str]:
+    """Working for naming the place of one digit in a number."""
+
+    digit = text[position]
+    place = len(text) - 1 - position
+    after = text[position + 1 :]
+    return [
+        both(
+            "Places are named from the right: ones, tens, hundreds, thousands, "
+            "ten thousands, hundred thousands, millions, and so on.",
+            "Count places from the right, starting at ones.",
+        ),
+        (
+            f"The {digit} has {len(after)} digit{'s' if len(after) != 1 else ''} "
+            f"after it ({after or 'none'}), so it is in place {place + 1}, counting "
+            f"from the right (place 1 is the ones)."
+        ),
+        f"Place {place + 1} from the right is the {PLACE_NAMES[place]} place.",
+    ]
+
+
 def _named_digit(text: str, position: int, low: int, high: int) -> tuple[str, int]:
     """Make the digit at (or near) ``position`` one a question can name.
 
@@ -176,6 +229,7 @@ def large_numbers(rng: random.Random) -> Extra:
             f"Write '{words(n)}' in figures. Give the number without commas.",
             n,
             qd[index],
+            _figures_working(n),
         )
 
     # Place names.
@@ -197,6 +251,7 @@ def large_numbers(rng: random.Random) -> Extra:
             wrong,
             qd[3 + index],
             rng,
+            _place_working(text, position),
         )
 
     # Comparing.
@@ -207,12 +262,29 @@ def large_numbers(rng: random.Random) -> Extra:
         text[spot] = str((int(text[spot]) + rng.randint(1, 8)) % 10)
         b = int("".join(text))
         bigger = max(a, b)
+        first_diff = next(i for i, (p, q) in enumerate(zip(str(a), str(b))) if p != q)
         x.choice(
             f"Which is greater: {commas(a)} or {commas(b)}?",
             commas(bigger),
             [commas(min(a, b))],
             qd[6 + index],
             rng,
+            [
+                both(
+                    "Both numbers have the same number of digits, so compare "
+                    "them digit by digit from the left.",
+                    "Same number of digits: compare from the left.",
+                ),
+                (
+                    f"The first {first_diff} digits are the same. Digit number "
+                    f"{first_diff + 1} is {str(a)[first_diff]} in {commas(a)} and "
+                    f"{str(b)[first_diff]} in {commas(b)}."
+                ),
+                (
+                    f"{max(str(a)[first_diff], str(b)[first_diff])} is bigger, so "
+                    f"{commas(bigger)} is the greater number."
+                ),
+            ],
         )
 
     # Values of digits, with commas.
@@ -233,6 +305,14 @@ def large_numbers(rng: random.Random) -> Extra:
             "Write it in figures, with commas.",
             commas(value),
             qd[9 + index],
+            [
+                *_place_working(text, position),
+                (
+                    f"So the {text[position]} stands for {text[position]} "
+                    f"{PLACE_NAMES[place]}: {text[position]} × {commas(10**place)} "
+                    f"= {commas(value)}."
+                ),
+            ],
         )
 
     return x

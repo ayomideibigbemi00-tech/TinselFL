@@ -413,3 +413,50 @@ def test_refresh_content_refuses_to_move_a_question(database):
     assert QuestionRepository(database).get(first.question_id).prompt == first.prompt
     stored = LearningContentRepository(database).get(changed.content_id)
     assert stored.body == curriculum.content[0].body
+
+
+def test_refresh_content_updates_question_working(database):
+    from tinsel_edu.repositories import QuestionRepository
+    from tinsel_edu.seed import refresh_content
+
+    curriculum = build_demo_curriculum()
+    seed_institution(database, curriculum)
+    first = curriculum.questions[0]
+    explained = dataclasses.replace(
+        first, working="1. Step one.\n\nAnswer: 400", working_regular="1. Short."
+    )
+
+    summary = refresh_content(
+        database, _with_questions(curriculum, (explained, *curriculum.questions[1:]))
+    )
+
+    assert summary.questions_updated == 1
+    stored = QuestionRepository(database).get(first.question_id)
+    assert (stored.working, stored.working_regular) == (
+        "1. Step one.\n\nAnswer: 400",
+        "1. Short.",
+    )
+    # Lists of questions leave the working out; only ``get`` reads it.
+    listed = QuestionRepository(database).get_by_concept(first.concept_id)
+    assert all(item.working == "" for item in listed)
+
+
+def test_older_databases_gain_the_working_columns(tmp_path):
+    import sqlite3
+
+    from tinsel_edu.database import Database
+
+    path = tmp_path / "old_school.db"
+    with sqlite3.connect(path) as connection:
+        connection.execute(
+            "CREATE TABLE questions (question_id TEXT PRIMARY KEY, concept_id TEXT, "
+            "prompt TEXT, difficulty REAL, question_type TEXT, options TEXT, "
+            "correct_answer TEXT)"
+        )
+
+    Database("old_school", tmp_path).initialize()
+
+    with sqlite3.connect(path) as connection:
+        columns = {row[1] for row in connection.execute("PRAGMA table_info(questions)")}
+
+    assert {"working", "working_regular"} <= columns

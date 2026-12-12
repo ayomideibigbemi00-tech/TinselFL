@@ -38,7 +38,13 @@ class Extra:
         item["generated"] = True
         self.examples.append(item)
 
-    def short(self, prompt: str, answer: object, difficulty: float) -> None:
+    def short(
+        self,
+        prompt: str,
+        answer: object,
+        difficulty: float,
+        working: Sequence[str] = (),
+    ) -> None:
         text = answer if isinstance(answer, str) else fmt(answer)
 
         if (
@@ -54,6 +60,7 @@ class Extra:
                 "prompt": prompt,
                 "type": "short_answer",
                 "answer": text,
+                **_working(working, text),
                 "difficulty": round(difficulty, 2),
                 "generated": True,
             }
@@ -66,6 +73,7 @@ class Extra:
         distractors: Iterable[str],
         difficulty: float,
         rng: random.Random,
+        working: Sequence[str] = (),
     ) -> None:
         options = [answer]
 
@@ -84,21 +92,53 @@ class Extra:
                 "type": "multiple_choice",
                 "options": options,
                 "answer": answer,
+                **_working(working, answer),
                 "difficulty": round(difficulty, 2),
                 "generated": True,
             }
         )
 
-    def truth(self, prompt: str, answer: bool, difficulty: float) -> None:
+    def truth(
+        self,
+        prompt: str,
+        answer: bool,
+        difficulty: float,
+        working: Sequence[str] = (),
+    ) -> None:
+        text = "True" if answer else "False"
         self.questions.append(
             {
                 "prompt": prompt,
                 "type": "true_false",
-                "answer": "True" if answer else "False",
+                "answer": text,
+                **_working(working, text),
                 "difficulty": round(difficulty, 2),
                 "generated": True,
             }
         )
+
+
+def _steps_text(steps: Sequence[str], answer: str) -> str:
+    lines = [f"{number}. {step}" for number, step in enumerate(steps, start=1)]
+    return "\n".join([*lines, "", f"Answer: {answer}"])
+
+
+def _working(steps: Sequence[str], answer: str) -> dict[str, str]:
+    """A question's working: its numbered steps and answer, shown to the
+    learner after they answer. Steps made with ``simple`` or ``both`` give a
+    different Regular text too."""
+
+    if not steps:
+        return {}
+
+    simplified = _steps_text([str(step) for step in steps], answer)
+    regular = _steps_text(regular_steps(steps), answer)
+    item = {"working": simplified + "\n"}
+
+    if regular != simplified:
+        item["working_regular"] = regular + "\n"
+
+    return item
 
 
 Generator = Callable[[random.Random], Extra]
@@ -546,7 +586,7 @@ def build(
         problem = fresh(level)
 
         if problem.truth is not None:
-            extra.truth(problem.prompt, problem.truth, difficulty)
+            extra.truth(problem.prompt, problem.truth, difficulty, problem.steps)
         elif problem.distractors is not None:
             extra.choice(
                 problem.prompt,
@@ -554,8 +594,9 @@ def build(
                 [_text(item) for item in problem.distractors],
                 difficulty,
                 rng,
+                problem.steps,
             )
         else:
-            extra.short(problem.prompt, problem.answer, difficulty)
+            extra.short(problem.prompt, problem.answer, difficulty, problem.steps)
 
     return extra
