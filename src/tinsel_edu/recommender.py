@@ -152,6 +152,7 @@ def recommend_next_concept(
 
     rows = list(interactions)
     concepts = sorted(set(all_concepts))
+    requested = set(concepts)
 
     if not concepts:
         raise ValueError("At least one concept must be provided")
@@ -276,9 +277,11 @@ def recommend_next_concept(
     if not attempted:
         recommendation = unattempted[0]
 
-        if learner_rows:
-            # The learner has history, but every concept they practised is
+        if any(row.concept_id in requested for row in learner_rows):
+            # The learner has history here, but every concept they practised is
             # unavailable now (for example, no unanswered questions are left).
+            # Practice outside the requested concepts (another class, say)
+            # does not count.
             reason = (
                 "The concepts you have practised have no new questions right "
                 "now. Start this concept next."

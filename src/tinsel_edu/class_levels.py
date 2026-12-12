@@ -3,9 +3,11 @@
 A learner chooses the class they are in. Recommendations then start at that
 class instead of at the first concept of JSS1, while staying prerequisite-aware:
 
-- The pool of concepts to recommend is the learner's class, plus any concept
-  from an earlier class that the learner has already practised, plus the direct
-  prerequisites of any concept they are struggling with.
+- The pool of concepts to recommend is the learner's class, plus earlier-class
+  concepts on the class's own prerequisite chains: those the learner has
+  already practised, and the prerequisites of any concept in the pool they are
+  struggling with. Practice on other earlier concepts never pulls the learner
+  out of their class.
 - A prerequisite from an earlier class that the learner has never attempted is
   *presumed* known, because they have already been taught it. Once they attempt
   it, their real mastery counts, with the usual 0.70 threshold.
@@ -129,28 +131,57 @@ def class_scope(
         if level_of(concept) in CLASS_LEVELS and class_rank(level_of(concept)) < rank
     }
 
-    struggling = {
-        concept_id
-        for concept_id, count in attempts.items()
-        if count >= STRUGGLING_MIN_ATTEMPTS
-        and mastery.get(concept_id, 0.0) < LOW_MASTERY_THRESHOLD
-    }
+    by_id = {concept.concept_id: concept for concept in records}
 
-    # The foundations of a concept the learner is struggling with must be shown,
-    # not assumed.
-    exposed = {
-        prerequisite_id
-        for concept in records
-        if concept.concept_id in struggling
-        for prerequisite_id in concept.prerequisites
-        if prerequisite_id in earlier
-    }
+    def earlier_prerequisites(concept_ids: Iterable[str]) -> set[str]:
+        return {
+            prerequisite_id
+            for concept_id in concept_ids
+            if concept_id in by_id
+            for prerequisite_id in by_id[concept_id].prerequisites
+            if prerequisite_id in earlier
+        }
 
-    practised_earlier = {
-        concept_id for concept_id in earlier if attempts.get(concept_id, 0) > 0
-    }
+    def is_struggling(concept_id: str) -> bool:
+        return (
+            attempts.get(concept_id, 0) >= STRUGGLING_MIN_ATTEMPTS
+            and mastery.get(concept_id, 0.0) < LOW_MASTERY_THRESHOLD
+        )
 
-    pool = in_class | practised_earlier | exposed
+    # Earlier concepts join the pool only along this class's own prerequisite
+    # chains, starting from the class:
+    # - a foundation the learner has already practised, because its real
+    #   mastery now counts and a weak score there is a gap in today's work;
+    # - a foundation of a concept they are struggling with, which must be
+    #   shown, not assumed. The walk back goes one step further each time a
+    #   foundation is also weak.
+    # Practice elsewhere in earlier classes (a JSS1 topic tried out of
+    # interest, say) never takes over an SS1 learner's next step.
+    practised_foundations: set[str] = set()
+    exposed: set[str] = set()
+    reached = set(in_class)
+
+    while True:
+        more_practised = {
+            concept_id
+            for concept_id in earlier_prerequisites(reached)
+            if attempts.get(concept_id, 0) > 0
+        } - practised_foundations
+        more_exposed = (
+            earlier_prerequisites(
+                concept_id for concept_id in reached if is_struggling(concept_id)
+            )
+            - exposed
+        )
+
+        if not more_practised and not more_exposed:
+            break
+
+        practised_foundations |= more_practised
+        exposed |= more_exposed
+        reached |= more_practised | more_exposed
+
+    pool = in_class | practised_foundations | exposed
 
     return ClassScope(
         class_level=class_level,

@@ -3119,3 +3119,9 @@ a.stat:hover {
     flex-basis: 100%;
   }
 }
+
+.lesson-link {
+  align-self: flex-start;
+  margin: 2px 0 0;
+  font-size: 14px;
+}

@@ -92,6 +92,74 @@ describe("ConceptPage", () => {
     ).toBe("/api/v1/learners/ada/next-activity?path=lessons_first&concept_id=long_division");
   });
 
+  const parts = [
+    { ...lesson.content!, content_id: "ld_lesson_1", title: "What dividing means", body: "Part one.", position: 1 },
+    { ...lesson.content!, content_id: "ld_lesson_2", title: "The long division method", body: "Part two.", position: 2 },
+  ];
+  const example: NextActivity = {
+    ...lesson,
+    activity_type: "worked_example",
+    content: {
+      ...lesson.content!,
+      content_id: "ld_example_1",
+      kind: "worked_example",
+      title: "Example 1: 672 / 12",
+      body: "Working.",
+      position: 3,
+    },
+  };
+
+  it("opens Lessons first at the lesson even after it was read, with Back and Next", async () => {
+    const calls = open({
+      // The lesson was read before, so the path itself is at the worked examples.
+      "GET /api/v1/learners/ada/next-activity": example,
+      "GET /api/v1/concepts/long_division/content": [example.content, parts[1], parts[0]],
+      "POST /api/v1/learners/ada/content/ld_lesson_1/complete": {},
+      "POST /api/v1/learners/ada/content/ld_lesson_2/complete": {},
+    });
+
+    await userEvent.click(await screen.findByRole("button", { name: "Start with the lesson" }));
+
+    expect(await screen.findByRole("heading", { name: "What dividing means" })).toBeInTheDocument();
+    expect(screen.getByText("Lesson · part 1 of 2")).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("button", { name: "Next part" }));
+    expect(await screen.findByRole("heading", { name: "The long division method" })).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("button", { name: "‹ Back" }));
+    expect(await screen.findByRole("heading", { name: "What dividing means" })).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("button", { name: "Next part" }));
+    await userEvent.click(await screen.findByRole("button", { name: "Done, next" }));
+
+    expect(await screen.findByRole("heading", { name: "Example 1: 672 / 12" })).toBeInTheDocument();
+    expect(
+      calls.filter((call) => call.path.endsWith("/complete")).map((call) => call.path),
+    ).toEqual([
+      "/api/v1/learners/ada/content/ld_lesson_1/complete",
+      "/api/v1/learners/ada/content/ld_lesson_1/complete",
+      "/api/v1/learners/ada/content/ld_lesson_2/complete",
+    ]);
+
+    // From a worked example the learner can go back to the lesson and return.
+    await userEvent.click(screen.getByRole("button", { name: "‹ Back to the lesson" }));
+    expect(await screen.findByRole("heading", { name: "The long division method" })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Done, back to where I was" }));
+    expect(await screen.findByRole("heading", { name: "Example 1: 672 / 12" })).toBeInTheDocument();
+  });
+
+  it("goes back to the path choice from the lesson's first part", async () => {
+    open({
+      "GET /api/v1/learners/ada/next-activity": example,
+      "GET /api/v1/concepts/long_division/content": parts,
+    });
+
+    await userEvent.click(await screen.findByRole("button", { name: "Start with the lesson" }));
+    await userEvent.click(await screen.findByRole("button", { name: "‹ Back" }));
+
+    expect(await screen.findByRole("heading", { name: "How do you want to start?" })).toBeInTheDocument();
+  });
+
   it("switches between Simplified and Regular explanations and remembers the choice", async () => {
     localStorage.removeItem("tinsel.explanations");
     open({
