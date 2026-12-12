@@ -8,8 +8,13 @@ the training-data log.
 Maths rules, because a wrong answer must never reach a learner:
 
 * a numeric answer needs a ``check`` expression, which is evaluated exactly
-  in code and must equal the answer;
-* a true/false question needs a ``check`` of the form ``A == B``;
+  in code and must equal the answer. The check must work the answer out from
+  the question's own numbers (plus 1, 10, 100 or 1000): a check that just
+  repeats the answer proves nothing, and models write those;
+* a true/false question needs a ``check`` claim (``A == B``, ``A < B``, ...)
+  whose truth matches the answer;
+* a multiple-choice ``check`` is either the answer's value, or a claim that
+  holds for the answer and fails for every other option;
 * a short answer that is not a number is refused, since it cannot be checked
   (use multiple choice instead);
 * fractions must be in lowest terms, since fractions are graded as text;
@@ -32,7 +37,7 @@ from tinsel_edu.curriculum_files import (
 from tools.curriculum.qlib import prompt_key
 
 QUESTION_TYPES = ("multiple_choice", "short_answer", "true_false")
-MIN_OPTIONS, MAX_OPTIONS = 3, 5
+MIN_OPTIONS, MAX_OPTIONS = 2, 5  # 2 for "Which is larger: a or b?"
 # Longest sentence allowed, in words. Simplified text is for learners who
 # struggle, so it is held to a tighter limit than Regular text.
 SIMPLIFIED_SENTENCE_WORDS = 25
@@ -69,10 +74,25 @@ class Verdict:
 
 
 def _text(value: object) -> str:
+    """Text from a draft field. Models sometimes send numbers as JSON
+    numbers, so those are accepted too."""
+
+    if isinstance(value, bool):
+        return ""
+
+    if isinstance(value, int | float):
+        return str(value)
+
     return value.strip() if isinstance(value, str) else ""
 
 
 def _difficulty(value: object) -> float | None:
+    if isinstance(value, str):
+        try:
+            value = float(value)
+        except ValueError:
+            return None
+
     if isinstance(value, bool) or not isinstance(value, int | float):
         return None
 
@@ -91,6 +111,64 @@ def _evaluate(expression: str) -> Fraction | None:
         return None
 
 
+_NUMBERS = re.compile(r"\d+(?:\.\d+)?")
+# Constants a check may use that the question need not mention, such as the
+# 100 in "0.25 as a percentage".
+_FREE_CONSTANTS = {"1", "10", "100", "1000"}
+
+
+def _foreign_numbers(check: str, prompt: str) -> list[str]:
+    """Numbers in ``check`` that the prompt does not contain. A decimal in
+    the prompt also gives its digits, so 0.25 allows the 25 in 25/100."""
+
+    given = set(_FREE_CONSTANTS)
+
+    for number in _NUMBERS.findall(prompt.replace(",", "")):
+        given.add(number)
+
+        if "." in number:
+            whole, decimals = number.split(".")
+            given.add(decimals)
+            given.add(str(int(whole + decimals)))
+            given.add("1" + "0" * len(decimals))
+
+    return [n for n in _NUMBERS.findall(check) if n not in given]
+
+
+_COMPARISON = re.compile(r"(<=|>=|==|!=|<|>)")
+_COMPARE = {
+    "<": lambda a, b: a < b,
+    ">": lambda a, b: a > b,
+    "<=": lambda a, b: a <= b,
+    ">=": lambda a, b: a >= b,
+    "==": lambda a, b: a == b,
+    "!=": lambda a, b: a != b,
+}
+
+
+def claim_parts(check: str) -> tuple[str, str, str] | None:
+    """Split a claim such as ``3/4 > 2/3`` into its two sides and operator.
+    Returns None when ``check`` holds no comparison or more than one."""
+
+    parts = _COMPARISON.split(check)
+
+    if len(parts) != 3:
+        return None
+
+    return parts[0].strip(), parts[1], parts[2].strip()
+
+
+def claim_holds(left: str, operator_: str, right: str) -> bool | None:
+    """Whether the claim is true, or None if a side cannot be evaluated."""
+
+    a, b = _evaluate(left), _evaluate(right)
+
+    if a is None or b is None:
+        return None
+
+    return _COMPARE[operator_](a, b)
+
+
 def _lowest_terms_problem(answer: str) -> str | None:
     match = re.fullmatch(r"-?(\d+)/(\d+)", answer.strip())
 
@@ -106,7 +184,7 @@ def _lowest_terms_problem(answer: str) -> str | None:
 _NUMBER = r"\d+(?:\.\d+)?"
 _CLAIM = re.compile(
     rf"(?<![\d.,/])({_NUMBER})\s*([+\-−×*÷/])\s*({_NUMBER})\s*=\s*({_NUMBER})"
-    r"(?![\d/,]|\.\d)"
+    r"(?![\d/,]|\.\d|\s*[*×÷/+\-−^(]|\s*(?:r\b|rem))"
 )
 _OPERATORS = "+-−×*÷/^)("
 
@@ -174,12 +252,60 @@ def _check_prose(verdict: Verdict, body: str, regular: str) -> None:
 # Lessons and worked examples
 
 
-def _answer_line(body: str) -> str:
-    """The last line that starts with 'Answer', or '' if there is none."""
+def _example_question(body: str) -> str:
+    """The question a worked example opens with: its first line, plus any
+    option lines under it, up to a blank line, a 'Step' or a working line."""
 
-    lines = [line.strip() for line in body.splitlines()]
-    answers = [line for line in lines if line.casefold().startswith("answer")]
-    return answers[-1] if answers else ""
+    lines = body.strip().splitlines()
+    question = lines[:1]
+
+    for line in lines[1:]:
+        text = line.strip()
+
+        if not text or text.casefold().startswith("step") or "=" in text:
+            break
+
+        question.append(text)
+
+    return "\n".join(question)
+
+
+def _check_example_claim(
+    verdict: Verdict,
+    answer: str,
+    claim: tuple[str, str, str],
+    check: str,
+    question: str,
+) -> None:
+    """A worked example whose check is a claim (``1/3 > 1/5``): the claim
+    must use the question's numbers, and its truth must match a True/False
+    answer, or it must hold and start with a numeric answer."""
+
+    foreign = _foreign_numbers(check, question)
+    holds = claim_holds(*claim)
+
+    if foreign:
+        verdict.fail("answer", f"check {check!r} uses {foreign}, not in the question")
+    elif holds is None:
+        verdict.fail("answer", f"check {check!r} cannot be evaluated")
+    elif answer.casefold() in ("true", "false"):
+        if holds != (answer.casefold() == "true"):
+            verdict.fail("answer", f"answer {answer} but {check} is {holds}")
+        else:
+            verdict.passed("answer")
+    elif not _numbers_equal(claim[0], answer):
+        verdict.fail("answer", f"claim {check!r} must start with the answer")
+    elif not holds:
+        verdict.fail("answer", f"claim {check!r} is not true")
+    else:
+        verdict.passed("answer")
+
+
+def _answer_line(body: str) -> str:
+    """The text after the last 'Answer:' in the body, or '' if there is none."""
+
+    position = body.casefold().rfind("answer:")
+    return body[position + len("answer:") :].strip() if position != -1 else ""
 
 
 def verify_lesson(draft: dict) -> Verdict:
@@ -215,6 +341,8 @@ def verify_example(draft: dict) -> Verdict:
     )
     answer, check = _text(draft.get("answer")), _text(draft.get("check"))
     difficulty = _difficulty(draft.get("difficulty"))
+    # A missing answer field is read from the body's own "Answer:" line.
+    answer = answer or _answer_line(body).rstrip(".")
 
     if not title or not body or not answer or difficulty is None:
         verdict.fail(
@@ -223,13 +351,28 @@ def verify_example(draft: dict) -> Verdict:
         )
         return verdict
 
-    verdict.passed("schema")
+    if re.match(r"(?i)\s*(step\b|\d+[.)])", body):
+        verdict.fail("schema", "a worked example must open with its question")
+        return verdict
 
-    if parse_number(answer) is not None:
+    verdict.passed("schema")
+    claim = claim_parts(check)
+
+    if claim is not None:
+        _check_example_claim(verdict, answer, claim, check, _example_question(body))
+    elif parse_number(answer) is not None:
         value = _evaluate(check) if check else None
+
+        foreign = _foreign_numbers(check, _example_question(body))
 
         if value is None:
             verdict.fail("answer", "numeric answer has no valid check expression")
+        elif foreign:
+            verdict.fail(
+                "answer",
+                f"check {check!r} uses {foreign}, which are not in the "
+                "example's question",
+            )
         elif value != parse_number(answer):
             verdict.fail("answer", f"answer {answer} but {check} = {value}")
         else:
@@ -291,12 +434,12 @@ def verify_question(draft: dict, seen: set[str]) -> Verdict:
     stored_check = None
 
     if kind == "true_false":
-        _check_true_false(verdict, answer, check)
+        _check_true_false(verdict, answer, check, prompt)
         answer = answer.capitalize()
     elif kind == "multiple_choice":
-        stored_check = _check_choice(verdict, answer, options, check)
+        stored_check = _check_choice(verdict, answer, options, check, prompt)
     else:
-        stored_check = _check_short(verdict, answer, check)
+        stored_check = _check_short(verdict, answer, check, prompt)
 
     key = question_key(prompt, options if kind == "multiple_choice" else ())
 
@@ -324,11 +467,23 @@ def verify_question(draft: dict, seen: set[str]) -> Verdict:
     return verdict
 
 
-def _check_numeric(verdict: Verdict, answer: str, check: str) -> str | None:
+def _check_numeric(
+    verdict: Verdict, answer: str, check: str, prompt: str
+) -> str | None:
     """Verify a numeric answer against its check. Returns the check to store."""
 
     if not check:
         verdict.fail("answer", f"numeric answer {answer} has no check expression")
+        return None
+
+    foreign = _foreign_numbers(check, prompt)
+
+    if foreign:
+        verdict.fail(
+            "answer",
+            f"check {check!r} uses {foreign}, which are not in the question; "
+            "work the answer out from the question's numbers",
+        )
         return None
 
     value = _evaluate(check)
@@ -345,7 +500,7 @@ def _check_numeric(verdict: Verdict, answer: str, check: str) -> str | None:
     return check
 
 
-def _check_short(verdict: Verdict, answer: str, check: str) -> str | None:
+def _check_short(verdict: Verdict, answer: str, check: str, prompt: str) -> str | None:
     if parse_number(answer) is None:
         verdict.fail(
             "answer",
@@ -361,11 +516,11 @@ def _check_short(verdict: Verdict, answer: str, check: str) -> str | None:
         verdict.fail("answer", problem)
         return None
 
-    return _check_numeric(verdict, answer, check)
+    return _check_numeric(verdict, answer, check, prompt)
 
 
 def _check_choice(
-    verdict: Verdict, answer: str, options: list[str], check: str
+    verdict: Verdict, answer: str, options: list[str], check: str, prompt: str
 ) -> str | None:
     if not MIN_OPTIONS <= len(options) <= MAX_OPTIONS or not all(options):
         verdict.fail("options", f"needs {MIN_OPTIONS} to {MAX_OPTIONS} options")
@@ -392,29 +547,62 @@ def _check_choice(
         verdict.fail("options", f"options {equal} have the same value as the answer")
         return None
 
-    verdict.passed("options")
-    return _check_numeric(verdict, answer, check)
+    given = prompt + " " + " ".join(options)
+    claim = claim_parts(check)
+
+    if claim is None:
+        verdict.passed("options")
+        return _check_numeric(verdict, answer, check, given)
+
+    # A claim about the answer, e.g. "Which is larger?" with check
+    # "3/4 > 2/3": it must hold for the answer and fail for every other option.
+    left, operator_, right = claim
+    foreign = _foreign_numbers(check, given)
+
+    if foreign:
+        verdict.fail("answer", f"check {check!r} uses {foreign}, not in the question")
+    elif not _numbers_equal(left, answer):
+        verdict.fail("answer", f"claim {check!r} must start with the answer")
+    elif claim_holds(answer, operator_, right) is not True:
+        verdict.fail("answer", f"claim {check!r} is not true for the answer")
+    elif any(
+        claim_holds(option, operator_, right) is not False
+        for option in options
+        if option != answer
+    ):
+        verdict.fail("options", f"claim {check!r} also holds for another option")
+    else:
+        verdict.passed("options")
+        verdict.passed("answer")
+
+    return None
 
 
-def _check_true_false(verdict: Verdict, answer: str, check: str) -> None:
+def _check_true_false(verdict: Verdict, answer: str, check: str, prompt: str) -> None:
     if answer.casefold() not in ("true", "false"):
         verdict.fail("answer", "a true/false answer must be True or False")
         return
 
-    sides = check.split("==")
+    claim = claim_parts(check)
 
-    if len(sides) != 2:
-        verdict.fail("answer", "a true/false question needs a check 'A == B'")
+    if claim is None:
+        verdict.fail("answer", "a true/false question needs a claim such as 'A < B'")
         return
 
-    left, right = (_evaluate(side.strip()) for side in sides)
+    foreign = _foreign_numbers(check, prompt)
 
-    if left is None or right is None:
+    if foreign:
+        verdict.fail("answer", f"check {check!r} uses {foreign}, not in the question")
+        return
+
+    holds = claim_holds(*claim)
+
+    if holds is None:
         verdict.fail("answer", f"check {check!r} cannot be evaluated")
         return
 
-    if (left == right) != (answer.casefold() == "true"):
-        verdict.fail("answer", f"answer {answer} but {check} is {left == right}")
+    if holds != (answer.casefold() == "true"):
+        verdict.fail("answer", f"answer {answer} but {check} is {holds}")
         return
 
     verdict.passed("answer")

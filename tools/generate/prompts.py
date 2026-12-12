@@ -6,7 +6,7 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass
 
-PROMPT_VERSION = "m1-2026-12-11"
+PROMPT_VERSION = "m1-2026-12-12c"
 
 SYSTEM = """You write maths teaching material for Tinsel, a learning app for \
 Nigerian secondary school students. Many learners struggle with maths and \
@@ -26,16 +26,26 @@ learners.
 
 Maths rules (your answers are checked by a computer, and wrong items are thrown \
 away):
-- Every numeric answer needs "check": an arithmetic expression that computes \
-the answer. Use only numbers, + - * / ** and brackets. Example: answer "3/4", \
-check "36/48".
+- Every numeric answer needs "check": an arithmetic expression that works \
+the answer out from the numbers in the question. Use only numbers, + - * / ** \
+and brackets. Never just repeat the answer. Examples: "Reduce 36/48" has \
+answer "3/4" and check "36/48"; "2/3 = ?/12" has answer "8" and check \
+"2*12/3"; "₦500 shared by 4" has answer "125" and check "500/4".
 - Write answers as plain numbers: 12, -3, 0.25, or a fraction like 3/4 in \
 lowest terms. No units, no words, no commas in the answer.
 - short_answer questions must have a numeric answer.
+- The check must equal the whole answer: "2 1/4 as an improper fraction" has \
+answer "9/4" and check "(2*4+1)/4"; "11/4 as a mixed number" has answer \
+"2 3/4" and check "11/4". Never build the check from the answer.
+- Percentages: ask for "the number only, without the % sign"; answer "60".
 - multiple_choice questions have 4 options. Exactly one option is correct. \
-The answer must be copied exactly from the options and must be a number.
-- true_false questions have answer "True" or "False" and a check of the form \
-"expression == expression", e.g. "3/4 == 0.75".
+The answer must be copied exactly from the options and must be a number. \
+For "which is larger / smallest / proper" questions, the check is a claim \
+that starts with the answer and is true only for the answer, e.g. "3/4 > 2/3" \
+or "2/9 < 1".
+- true_false questions have answer "True" or "False" and a check that is the \
+claim the question asks about, e.g. "3/4 == 0.75" or "4/7 < 1".
+- Never ask for a list or an order as the answer.
 - Every sum you write in text as "a op b = c" must be correct.
 
 Reply with one JSON object only. No other text."""

@@ -10,6 +10,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from tinsel_edu.curriculum_files import CurriculumFileError, load_curriculum
+from tools.curriculum.qlib import prompt_key
 from tools.curriculum.tomlio import dump_topic
 
 from .datalog import GenerationLog
@@ -48,6 +49,7 @@ class ConceptResult:
     rounds: int = 0
     usage: Usage = field(default_factory=Usage)
     seconds: float = 0.0
+    neurons: float = 0.0
     model: str = ""
 
     def complete(self, targets: Targets) -> bool:
@@ -67,6 +69,25 @@ def _items(reply: dict, key: str) -> list[dict]:
     )
 
 
+def _drop_repeated_examples(verdicts: list[Verdict], kept: list[dict]) -> None:
+    """Two worked examples with the same opening question are one too many."""
+
+    seen = {prompt_key(e["body"].splitlines()[0]) for e in kept}
+
+    for verdict in verdicts:
+        if verdict.kind != "example" or not verdict.kept:
+            continue
+
+        key = prompt_key(verdict.stored["body"].splitlines()[0])
+
+        if key in seen:
+            verdict.stored = None
+            verdict.fail("duplicate", "another worked example asks the same question")
+        else:
+            seen.add(key)
+            verdict.passed("duplicate")
+
+
 def generate_concept(
     runner: ModelRunner,
     log: GenerationLog,
@@ -76,7 +97,7 @@ def generate_concept(
     targets: Targets = Targets(),
     avoid: list[str] | None = None,
     max_rounds: int = 3,
-    max_tokens: int = 8192,
+    max_tokens: int = 16384,
 ) -> ConceptResult:
     """Ask the model for a concept's content, keep only what passes every
     check, and ask again for any shortfall, up to ``max_rounds`` times."""
@@ -115,6 +136,11 @@ def generate_concept(
         result.usage = result.usage + completion.usage
         result.seconds += completion.seconds
         result.model = completion.model
+        result.neurons += (
+            completion.neurons
+            if completion.neurons is not None
+            else estimate_neurons(completion.model, completion.usage)
+        )
 
         try:
             reply = extract_json(completion.text)
@@ -129,6 +155,7 @@ def generate_concept(
         verdicts: list[Verdict] = []
         verdicts += [verify_lesson(d) for d in _items(reply, "lessons")[:need_lessons]]
         verdicts += [verify_example(d) for d in _items(reply, "examples")]
+        _drop_repeated_examples(verdicts, result.examples)
         verdicts += [verify_question(d, seen) for d in _items(reply, "questions")]
         log.record_verdicts(
             draft_id,
@@ -332,7 +359,7 @@ def generate_topic(
         targets=targets,
         run_id=run_id,
         error=error,
-        neurons=sum(estimate_neurons(r.model, r.usage) for r in results.values()),
+        neurons=sum(r.neurons for r in results.values()),
     )
     target.with_suffix(".report.md").write_text(report, encoding="utf-8")
     return target, report

@@ -39,7 +39,7 @@ def topic_report(
         (
             f"Tokens: {usage_in:,} in, {usage_out:,} out. "
             f"Model time: {seconds / 60:.1f} min. "
-            f"Estimated Workers AI neurons: {neurons:,.0f} "
+            f"Workers AI neurons: {neurons:,.0f} "
             f"(free allowance {FREE_NEURONS_PER_DAY:,} a day)."
         ),
         "",

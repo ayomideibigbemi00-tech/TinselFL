@@ -74,7 +74,8 @@ def test_cloudflare_runner_reads_both_reply_formats() -> None:
     assert reply.text == "hi"
     assert reply.usage == Usage(5, 7)
     url, body, headers = calls[0]
-    assert url.endswith("/accounts/acct/ai/run/@cf/qwen/qwen3-30b-a3b-fp8")
+    assert url.endswith("/accounts/acct/ai/run/@cf/google/gemma-4-26b-a4b-it")
+    assert body["chat_template_kwargs"] == {"enable_thinking": False}
     assert body["max_tokens"] == 50
     assert headers["Authorization"] == "Bearer secret"
 
@@ -169,6 +170,8 @@ def question(**fields) -> dict:
         ({"check": "import os"}, "answer"),
         ({"answer": "6/8", "check": "3/4"}, "answer"),
         ({"answer": "forty-two", "check": ""}, "answer"),
+        ({"check": "42"}, "answer"),  # repeats the answer, proves nothing
+        ({"check": "6 * 7 + 0 * 5"}, "answer"),  # 5 is not in the question
         ({"difficulty": 1.5}, "schema"),
         ({"type": "essay"}, "schema"),
     ],
@@ -226,17 +229,20 @@ def test_true_false_needs_a_checkable_claim() -> None:
 
 
 def test_examples_and_lessons() -> None:
-    example = {"title": "Lowest terms", "body": "36 ÷ 12 = 3 and 48 ÷ 12 = 4.\n"
-               "Answer: 3/4", "answer": "3/4", "check": "36/48",
+    example = {"title": "Lowest terms", "body": "Reduce 36/48.\n"
+               "36 ÷ 12 = 3 and 48 ÷ 12 = 4.\nAnswer: 3/4", "answer": "3/4", "check": "36/48",
                "difficulty": 0.2}  # fmt: skip
     verdict = verify_example(example)
     assert verdict.kept and verdict.stored["generated"] is True
     assert "answer" not in verdict.stored and "check" not in verdict.stored
 
     assert not verify_example(example | {"check": "36/40"}).kept
-    assert not verify_example(example | {"body": "36 ÷ 12 = 4. Answer: 3/4"}).kept
+    assert not verify_example(example | {"check": "3/4"}).kept  # not worked out
+    assert not verify_example(
+        example | {"body": "Reduce 36/48. 36 ÷ 12 = 4.\nAnswer: 3/4"}
+    ).kept
     assert not verify_example(example | {"body": "No answer stated."}).kept
-    states_it_early = "Answer: 3/4 is wrong.\n36 ÷ 12 = 3.\nAnswer: 4/5"
+    states_it_early = "Reduce 36/48.\nAnswer: 3/4 is wrong. Answer: 4/5"
     assert not verify_example(example | {"body": states_it_early}).kept
 
     lesson = {"title": "Halves", "body": "Cut an orange in two. Each part is 1/2."}
@@ -354,6 +360,28 @@ def test_generate_topic_asks_again_for_a_shortfall(tmp_path: Path) -> None:
     assert "loads with every curriculum check passing" in report, report
 
 
+def test_repeated_worked_examples_are_dropped(tmp_path: Path) -> None:
+    reply = json.loads(_good_reply())
+    reply["examples"][1] = dict(reply["examples"][0], title="Again")
+    runner = ScriptedRunner([json.dumps(reply), _good_reply()])
+    generate_topic(
+        runner,
+        GenerationLog(tmp_path / "log"),
+        bundle=JSS1,
+        topic_id="jss1_fractions",
+        concept_ids=["jss1_equivalent_fractions"],
+        source_text="",
+        source={},
+        out_dir=tmp_path / "out",
+    )
+    verdicts = [
+        json.loads(line)
+        for line in (tmp_path / "log" / "verdicts.jsonl").read_text().splitlines()
+    ]
+    reasons = [r for v in verdicts for i in v["items"] for r in i["reasons"]]
+    assert "another worked example asks the same question" in reasons
+
+
 def test_generate_topic_reports_an_unfinished_concept(tmp_path: Path) -> None:
     runner = ScriptedRunner(["not json"] * 3)
     _, report = generate_topic(
@@ -396,3 +424,64 @@ def test_check_outline_catches_unknown_prerequisites_and_cycles() -> None:
         {"id": "jss1_b", "name": "B", "prerequisites": ["jss1_a"]},
     ]
     assert check_outline(reply, {"jss1_hcf"}, "jss1_mathematics").problems == []
+
+
+def test_claims_for_comparison_questions() -> None:
+    larger = {"prompt": "Which is larger: 1/2 or 1/5?", "type": "multiple_choice",
+              "options": ["1/2", "1/5", "1/9"], "answer": "1/2",
+              "check": "1/2 > 1/5", "difficulty": 0.2}  # fmt: skip
+    assert verify_question(larger, set()).kept
+    # 2/5 > 1/5 too, so the claim does not single out the answer.
+    loose = larger | {"options": ["1/2", "1/5", "2/5"]}
+    assert verify_question(loose, set()).checks["options"] is False
+    proper = {"prompt": "Which of these is a proper fraction?",
+              "type": "multiple_choice", "options": ["5/2", "2/9", "9/4"],
+              "answer": "2/9", "check": "2/9 < 1", "difficulty": 0.2}  # fmt: skip
+    assert verify_question(proper, set()).kept
+
+    tf = {"prompt": "Is 4/7 a proper fraction?", "type": "true_false",
+          "answer": "True", "check": "4/7 < 1", "difficulty": 0.1}  # fmt: skip
+    assert verify_question(tf, set()).kept
+    assert not verify_question(tf | {"answer": "False"}, set()).kept
+
+
+def test_numbers_sent_as_json_numbers_and_decimal_digits() -> None:
+    q = {"prompt": "Convert 0.25 to a fraction in its simplest form.",
+         "type": "short_answer", "answer": "1/4", "check": "25/100",
+         "difficulty": 0.3}  # fmt: skip
+    assert verify_question(q, set()).kept
+    example = {"title": "Halves", "body": "Convert 1/2 to a decimal.\n"
+               "1 ÷ 2 = 0.5\nAnswer: 0.5", "answer": 0.5, "check": "1/2",
+               "difficulty": 0.1}  # fmt: skip
+    assert verify_example(example).kept
+    one_line = example | {"body": "Convert 1/2 to a decimal. Answer: 0.5"}
+    assert verify_example(one_line | {"difficulty": "0.1"}).kept
+    no_answer_field = {k: v for k, v in example.items() if k != "answer"}
+    assert verify_example(no_answer_field).kept
+
+
+def test_examples_with_claims() -> None:
+    base = {"title": "Compare", "body": "Which is larger: 1/3 or 1/5?\n"
+            "1/3 = 5/15 and 1/5 = 3/15.\nAnswer: 1/3", "answer": "1/3",
+            "check": "1/3 > 1/5", "difficulty": 0.3}  # fmt: skip
+    assert verify_example(base).kept
+    assert not verify_example(base | {"check": "1/5 > 1/3"}).kept
+    truth = base | {"body": "Is 1/3 larger than 1/5?\nYes.\nAnswer: True",
+                    "answer": "True"}  # fmt: skip
+    assert verify_example(truth).kept
+    assert not verify_example(truth | {"answer": "False",
+                              "body": "Is 1/3 larger than 1/5?\nAnswer: False"}).kept  # fmt: skip
+
+
+def test_examples_must_open_with_their_question() -> None:
+    base = {"title": "T", "body": "Reduce 4/8.\nAnswer: 1/2", "answer": "1/2",
+            "check": "4/8", "difficulty": 0.1}  # fmt: skip
+    assert verify_example(base).kept
+    for opening in ("1. Look at 4/8.", "Step 1: Reduce 4/8."):
+        assert not verify_example(base | {"body": f"{opening}\nAnswer: 1/2"}).kept
+
+
+def test_false_sums_skips_continued_working() -> None:
+    assert false_sums("7/4 = 7*3 / 4*3 = 21/12") == []
+    assert false_sums("5 ÷ 2 = 2 remainder 1") == []
+    assert false_sums("5 ÷ 2 = 2.") == ["5 ÷ 2 = 2"]
