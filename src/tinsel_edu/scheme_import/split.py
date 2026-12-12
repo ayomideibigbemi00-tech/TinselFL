@@ -133,10 +133,13 @@ class SchemeSection:
 
     @property
     def label(self) -> str:
-        cls = CLASS_LABELS.get(self.class_level, "Class not known")
         subject = self.subject or "Subject not known"
         term = f", term {self.term}" if self.term else ""
-        return f"{cls} {subject}{term}"
+
+        if self.class_level in CLASS_LABELS:
+            return f"{CLASS_LABELS[self.class_level]} {subject}{term}"
+
+        return f"{subject}{term} (class not known)"
 
 
 @dataclass
@@ -726,7 +729,7 @@ def split_scheme(lines: list[str] | tuple[str, ...]) -> SchemeSplit:
 
     sections = [section for section in sections if section.topics]
     issues = list(splitter.issues)
-    issues.extend(_check(sections))
+    issues.extend(section_issues(sections))
 
     if not sections:
         issues.append(
@@ -742,7 +745,9 @@ def split_scheme(lines: list[str] | tuple[str, ...]) -> SchemeSplit:
     return SchemeSplit(sections=sections, issues=issues, skipped=splitter.skipped)
 
 
-def _check(sections: list[SchemeSection]) -> list[Issue]:
+def section_issues(sections: list[SchemeSection]) -> list[Issue]:
+    """Subject, week and term problems of each section."""
+
     issues: list[Issue] = []
     termed = {
         (section.block, section.class_level, section.subject)

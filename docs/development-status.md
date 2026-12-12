@@ -45,9 +45,10 @@ question responses.
 - The student web app (`apps/web`) covers sign-in, dashboard, choosing a
   concept, learning paths and joining a school. Teacher and school admin
   screens do not exist yet.
-- Curriculum upload: reading and splitting a scheme of work into classes is
-  built (`tinsel_edu.scheme_import`, see `docs/curriculum-upload.md`); the
-  upload screen, storage and generation from uploads are not.
+- Curriculum upload: reading and splitting a scheme of work into classes,
+  and the school admin's upload, correction and confirm screen with storage
+  in the school's own database, are built (see `docs/curriculum-upload.md`);
+  generation from confirmed uploads is not.
 - Federated-learning clients, coordinator, aggregation, and privacy evaluation
   are future work.
 - Versioned database migrations have not yet been introduced.

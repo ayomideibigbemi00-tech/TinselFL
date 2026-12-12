@@ -1,7 +1,8 @@
 # Curriculum upload
 
-Status: **stage 1 of 3 built** (reading and splitting). Nothing is uploaded
-through the API or the web app yet, and nothing is written to any database.
+Status: **stages 1 and 2 of 3 built** (reading and splitting; upload,
+correction and confirmation by a school admin). Nothing is generated from an
+upload yet.
 
 A school admin uploads the school's scheme of work. Tinsel splits it into
 class, subject, term, week and topic. The admin confirms the split, Tinsel
@@ -10,13 +11,8 @@ and everything is stored in that school's own database.
 
 ## Stages
 
-1. **Read and split** (`src/tinsel_edu/scheme_import/`, this stage).
-2. **Upload and confirm** (planned). An upload endpoint for school admins
-   (institution from the caller's active membership, never from the request),
-   a screen showing the split with its flags, corrections (class, subject,
-   term, rename, drop), and Confirm. The confirmed outline goes into the
-   school's own database only. The training-data opt-in is a tickbox on the
-   upload, off unless ticked.
+1. **Read and split** (`src/tinsel_edu/scheme_import/`, built).
+2. **Upload and confirm** (built, see below).
 3. **Reuse and generate** (planned). Topics that match Tinsel's NERDC content
    reuse it. The rest go through `tools/generate` (outline, then lessons,
    worked examples and questions, code checks and the review model). Where
@@ -114,6 +110,35 @@ least 3 topics, a score of at least 0.12, and a lead of 1.25 times over the
 next class; otherwise the admin chooses. Only Mathematics has a reference
 today, so other subjects with no class label always ask. Each new subject
 bundle adds a reference for free.
+
+## What stage 2 does
+
+- **API** (`apps/api/tinsel_api/curriculum_uploads.py`), school admins only;
+  the school is the caller's active membership, never a school named in the
+  request:
+  - `POST /api/v1/school/curriculum/uploads`: `{filename, content_base64}`
+    for a file or `{text}` for pasted text, plus `training_allowed`. Reads
+    and splits at once (no model) and returns the split.
+  - `GET /api/v1/school/curriculum/uploads` and `.../uploads/{id}`.
+  - `POST .../uploads/{id}/edits`: `{edits: [{section, class_level, subject,
+    term, drop, drop_topics, rename_topics}]}`. Section numbers refer to the
+    split before the request. Every section's issues are worked out again
+    afterwards (`reference.review`), so a fixed problem disappears and a new
+    duplicate shows up.
+  - `POST .../uploads/{id}/confirm`: refused (409) while anything is marked
+    "must fix". A confirmed upload can't change; upload again instead.
+  - Each topic carries `reuse_topic_id`/`reuse_topic_name` when Tinsel's own
+    NERDC topic matches it (stage 3 will reuse those instead of generating).
+- **Storage**: table `scheme_uploads` in the school's own database
+  (`tinsel_edu.scheme_uploads`): extracted text lines, the split as JSON,
+  who uploaded and confirmed, and the training opt-in (off unless ticked).
+  The file itself is not kept. Older school databases get the table
+  automatically (`CREATE TABLE IF NOT EXISTS`).
+- **Web app**: School admin > Curriculum (`/school-admin/curriculum`). Upload
+  a file or paste text, then check the split: one card per class, subject and
+  term, open when it has something to fix or check, with class, term and
+  subject controls and Remove for sections and topics. Confirm is enabled
+  once nothing is marked "must fix".
 
 ## Free-tier limits (checked 12 December 2026)
 

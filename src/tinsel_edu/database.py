@@ -273,6 +273,26 @@ class Database:
                         ON DELETE RESTRICT
                 );
 
+                -- A school's uploaded schemes of work and their split into
+                -- classes, kept in the school's own database only. The file
+                -- itself is not kept, only its extracted text.
+                CREATE TABLE IF NOT EXISTS scheme_uploads (
+                    upload_id TEXT PRIMARY KEY,
+                    filename TEXT NOT NULL DEFAULT '',
+                    file_kind TEXT NOT NULL
+                        CHECK (file_kind IN ('docx', 'pdf', 'text')),
+                    uploaded_by TEXT NOT NULL,
+                    uploaded_at INTEGER NOT NULL CHECK (uploaded_at >= 0),
+                    status TEXT NOT NULL DEFAULT 'draft'
+                        CHECK (status IN ('draft', 'confirmed')),
+                    training_allowed INTEGER NOT NULL DEFAULT 0
+                        CHECK (training_allowed IN (0, 1)),
+                    text_lines TEXT NOT NULL,
+                    split TEXT NOT NULL,
+                    confirmed_by TEXT NOT NULL DEFAULT '',
+                    confirmed_at INTEGER NOT NULL DEFAULT 0
+                );
+
                 CREATE INDEX IF NOT EXISTS idx_subjects_field
                     ON subjects(field_id);
 

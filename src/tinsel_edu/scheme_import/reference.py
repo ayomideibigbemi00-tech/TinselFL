@@ -32,6 +32,7 @@ from .split import (
     SchemeSection,
     SchemeSplit,
     check_duplicates,
+    section_issues,
 )
 
 # A guess is made only when the best class scores at least this much and
@@ -317,9 +318,9 @@ def _guess(
 
 
 def check_classes(split: SchemeSplit, reference: ClassReference | None) -> SchemeSplit:
-    """Fill in missing classes where the reference makes it clear, flag the
-    rest, and question labelled classes that look wrong. Changes ``split``
-    in place and returns it."""
+    """Fill in missing classes where the reference makes it clear, then work
+    out every section's issues (``review``). Changes ``split`` in place and
+    returns it."""
 
     sections = split.sections
     groups: dict[tuple[int, str], list[int]] = {}
@@ -354,17 +355,6 @@ def check_classes(split: SchemeSplit, reference: ClassReference | None) -> Schem
                 section.class_level = level
                 section.class_source = "guessed"
                 section.class_note = note
-
-            split.issues.append(
-                Issue(
-                    CHECK,
-                    "class_guessed",
-                    f"{members[0].label} (from line {members[0].line}): {note} "
-                    "Check it.",
-                    indexes[0],
-                    members[0].line,
-                )
-            )
         else:
             reason = (
                 "Tinsel has no reference for this subject yet"
@@ -373,38 +363,83 @@ def check_classes(split: SchemeSplit, reference: ClassReference | None) -> Schem
                 if topic_count < MIN_TOPICS_TO_GUESS
                 else "its topics don't clearly match one class"
             )
+
             for section in members:
                 section.class_source = "missing"
+                section.class_note = (
+                    f"The scheme doesn't say which class this is, and {reason}."
+                )
 
-            split.issues.append(
+    return review(split, reference)
+
+
+def review(split: SchemeSplit, reference: ClassReference | None) -> SchemeSplit:
+    """Recompute the issues of every section from its current state.
+
+    Issues about the whole document (``section`` is None) are kept. Run after
+    any change, such as a school admin's corrections.
+    """
+
+    sections = split.sections
+    issues = [issue for issue in split.issues if issue.section is None]
+    unsure: dict[tuple[int, str, str], list[int]] = {}
+
+    for index, section in enumerate(sections):
+        if section.class_source in ("missing", "guessed") or not section.class_level:
+            source = section.class_source if section.class_level else "missing"
+            key = (section.block, section.subject, source)
+            unsure.setdefault(key, []).append(index)
+
+    for (_, subject, source), indexes in unsure.items():
+        first = sections[indexes[0]]
+        note = first.class_note or "The scheme doesn't say which class this is."
+
+        if source == "guessed":
+            issues.append(
+                Issue(
+                    CHECK,
+                    "class_guessed",
+                    f"{first.label} (from line {first.line}): {note} Check it.",
+                    indexes[0],
+                    first.line,
+                )
+            )
+        else:
+            issues.append(
                 Issue(
                     MUST_FIX,
                     "no_class",
-                    f"{subject or 'The topics'} from line {members[0].line}: the "
-                    f"scheme doesn't say which class this is, and {reason}. "
+                    f"{subject or 'The topics'} from line {first.line}: {note} "
                     "Choose the class.",
                     indexes[0],
-                    members[0].line,
+                    first.line,
                 )
             )
 
     if reference is not None:
-        _question_labels(split, reference)
+        issues.extend(_question_labels(sections, reference))
 
-    split.issues.extend(check_duplicates(sections))
+    issues.extend(section_issues(sections))
+    issues.extend(check_duplicates(sections))
+    split.issues = issues
     return split
 
 
-def _question_labels(split: SchemeSplit, reference: ClassReference) -> None:
+def _question_labels(
+    sections: list[SchemeSection], reference: ClassReference
+) -> list[Issue]:
+    """Labelled classes whose topics look much more like another class."""
+
+    issues: list[Issue] = []
     groups: dict[tuple[str, str], list[int]] = {}
 
-    for index, section in enumerate(split.sections):
+    for index, section in enumerate(sections):
         if section.class_source == "label":
             key = (section.class_level, section.subject)
             groups.setdefault(key, []).append(index)
 
     for (level, subject), indexes in groups.items():
-        members = [split.sections[index] for index in indexes]
+        members = [sections[index] for index in indexes]
         key = _subject_key(members[0])
 
         if key not in reference.subjects:
@@ -423,7 +458,7 @@ def _question_labels(split: SchemeSplit, reference: ClassReference) -> None:
             and best >= MIN_SCORE
             and best >= MISMATCH_LEAD * scores.get(level, 0.0)
         ):
-            split.issues.append(
+            issues.append(
                 Issue(
                     CHECK,
                     "class_mismatch",
@@ -434,6 +469,8 @@ def _question_labels(split: SchemeSplit, reference: ClassReference) -> None:
                     members[0].line,
                 )
             )
+
+    return issues
 
 
 @dataclass(frozen=True)
