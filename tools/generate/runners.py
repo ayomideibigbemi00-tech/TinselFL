@@ -1,0 +1,275 @@
+"""Model runners: one small interface, several places to run the same model.
+
+The generator never talks to a provider directly. It asks a ``ModelRunner``
+for a completion, so the same open-weight model can run on Cloudflare Workers
+AI, on a local Ollama process, or anywhere else later, without changing the
+pipeline. ``FallbackRunner`` tries runners in order, so one runner going down
+only means the next one is used.
+
+Only the standard library is used, so the tool runs on any machine with
+Python and no extra installs.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import time
+import urllib.error
+import urllib.request
+from collections.abc import Callable, Sequence
+from dataclasses import dataclass, field
+from typing import Protocol
+
+# Qwen3 30B-A3B, Apache 2.0. The same weights are published for local use, so
+# Tinsel never depends on one provider to keep running it.
+DEFAULT_CLOUDFLARE_MODEL = "@cf/qwen/qwen3-30b-a3b-fp8"
+DEFAULT_OLLAMA_MODEL = "qwen3:30b"
+DEFAULT_OLLAMA_HOST = "http://localhost:11434"
+
+# Cloudflare bills Workers AI in "neurons". Per million (input, output) tokens,
+# from https://developers.cloudflare.com/workers-ai/platform/pricing/
+# (checked 2026-12-11). Used only to report quota use; unknown models report 0.
+NEURONS_PER_MILLION_TOKENS: dict[str, tuple[int, int]] = {
+    "@cf/qwen/qwen3-30b-a3b-fp8": (4_625, 30_475),
+    "@cf/google/gemma-4-26b-a4b-it": (9_091, 27_273),
+    "@cf/openai/gpt-oss-120b": (31_818, 68_182),
+}
+FREE_NEURONS_PER_DAY = 10_000
+
+
+class RunnerError(RuntimeError):
+    """A runner could not produce a completion."""
+
+
+@dataclass(frozen=True)
+class Usage:
+    input_tokens: int = 0
+    output_tokens: int = 0
+
+    def __add__(self, other: Usage) -> Usage:
+        return Usage(
+            self.input_tokens + other.input_tokens,
+            self.output_tokens + other.output_tokens,
+        )
+
+
+@dataclass(frozen=True)
+class Completion:
+    text: str
+    runner: str
+    model: str
+    usage: Usage = field(default_factory=Usage)
+    seconds: float = 0.0
+
+
+class ModelRunner(Protocol):
+    name: str
+    model: str
+
+    def complete(self, system: str, prompt: str, *, max_tokens: int) -> Completion:
+        """Return the model's reply to one system + user message."""
+
+
+def estimate_neurons(model: str, usage: Usage) -> float:
+    rates = NEURONS_PER_MILLION_TOKENS.get(model)
+
+    if rates is None:
+        return 0.0
+
+    return (usage.input_tokens * rates[0] + usage.output_tokens * rates[1]) / 1e6
+
+
+# Posts JSON and returns the decoded JSON reply. Swapped out in tests.
+Transport = Callable[[str, dict, dict[str, str], float], dict]
+
+
+def http_post_json(
+    url: str, body: dict, headers: dict[str, str], timeout: float
+) -> dict:
+    request = urllib.request.Request(
+        url,
+        data=json.dumps(body).encode(),
+        headers={"Content-Type": "application/json", **headers},
+        method="POST",
+    )
+
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            return json.loads(response.read().decode())
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode(errors="replace")[:500]
+        raise RunnerError(f"{url} answered HTTP {exc.code}: {detail}") from exc
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        raise RunnerError(f"Could not reach {url}: {exc}") from exc
+    except json.JSONDecodeError as exc:
+        raise RunnerError(f"{url} did not answer with JSON") from exc
+
+
+def _messages(system: str, prompt: str) -> list[dict[str, str]]:
+    return [
+        {"role": "system", "content": system},
+        {"role": "user", "content": prompt},
+    ]
+
+
+@dataclass
+class CloudflareRunner:
+    """Workers AI over its REST API. Needs an account ID and an API token
+    with Workers AI permission (free plan: 10,000 neurons a day, no card)."""
+
+    account_id: str
+    api_token: str
+    model: str = DEFAULT_CLOUDFLARE_MODEL
+    timeout: float = 300.0
+    transport: Transport = http_post_json
+    name: str = "cloudflare"
+
+    @classmethod
+    def from_environment(cls, model: str | None = None) -> CloudflareRunner:
+        account_id = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "").strip()
+        api_token = os.environ.get("CLOUDFLARE_API_TOKEN", "").strip()
+
+        if not account_id or not api_token:
+            raise RunnerError(
+                "Set CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN to use "
+                "Cloudflare Workers AI"
+            )
+
+        return cls(account_id, api_token, model or DEFAULT_CLOUDFLARE_MODEL)
+
+    def complete(self, system: str, prompt: str, *, max_tokens: int) -> Completion:
+        url = (
+            "https://api.cloudflare.com/client/v4/accounts/"
+            f"{self.account_id}/ai/run/{self.model}"
+        )
+        started = time.monotonic()
+        reply = self.transport(
+            url,
+            {"messages": _messages(system, prompt), "max_tokens": max_tokens},
+            {"Authorization": f"Bearer {self.api_token}"},
+            self.timeout,
+        )
+
+        if not reply.get("success", False):
+            raise RunnerError(f"Workers AI refused the request: {reply.get('errors')}")
+
+        result = reply.get("result") or {}
+        text = result.get("response")
+
+        # Some models answer in the OpenAI chat format instead.
+        if text is None and result.get("choices"):
+            text = result["choices"][0].get("message", {}).get("content")
+
+        if not isinstance(text, str) or not text.strip():
+            raise RunnerError("Workers AI returned an empty reply")
+
+        usage = result.get("usage") or {}
+        return Completion(
+            text=text,
+            runner=self.name,
+            model=self.model,
+            usage=Usage(
+                int(usage.get("prompt_tokens", 0)),
+                int(usage.get("completion_tokens", 0)),
+            ),
+            seconds=time.monotonic() - started,
+        )
+
+
+@dataclass
+class OllamaRunner:
+    """A model running on this machine (or one on the local network) through
+    Ollama. Same open weights, no account and no internet needed once the
+    model is downloaded."""
+
+    model: str = DEFAULT_OLLAMA_MODEL
+    host: str = DEFAULT_OLLAMA_HOST
+    timeout: float = 1800.0
+    transport: Transport = http_post_json
+    name: str = "ollama"
+
+    @classmethod
+    def from_environment(cls, model: str | None = None) -> OllamaRunner:
+        host = os.environ.get("OLLAMA_HOST", DEFAULT_OLLAMA_HOST).strip()
+
+        if not host.startswith(("http://", "https://")):
+            host = f"http://{host}"
+
+        return cls(model or DEFAULT_OLLAMA_MODEL, host.rstrip("/"))
+
+    def complete(self, system: str, prompt: str, *, max_tokens: int) -> Completion:
+        started = time.monotonic()
+        reply = self.transport(
+            f"{self.host}/api/chat",
+            {
+                "model": self.model,
+                "messages": _messages(system, prompt),
+                "stream": False,
+                "options": {"num_predict": max_tokens},
+            },
+            {},
+            self.timeout,
+        )
+        text = (reply.get("message") or {}).get("content")
+
+        if not isinstance(text, str) or not text.strip():
+            raise RunnerError("Ollama returned an empty reply")
+
+        return Completion(
+            text=text,
+            runner=self.name,
+            model=self.model,
+            usage=Usage(
+                int(reply.get("prompt_eval_count", 0)),
+                int(reply.get("eval_count", 0)),
+            ),
+            seconds=time.monotonic() - started,
+        )
+
+
+@dataclass
+class FallbackRunner:
+    """Try each runner in turn; the first that answers wins."""
+
+    runners: Sequence[ModelRunner]
+    name: str = "fallback"
+
+    @property
+    def model(self) -> str:
+        return " | ".join(runner.model for runner in self.runners)
+
+    def complete(self, system: str, prompt: str, *, max_tokens: int) -> Completion:
+        failures = []
+
+        for runner in self.runners:
+            try:
+                return runner.complete(system, prompt, max_tokens=max_tokens)
+            except RunnerError as exc:
+                failures.append(f"{runner.name}: {exc}")
+
+        raise RunnerError("Every runner failed. " + " / ".join(failures))
+
+
+def runner_from_name(name: str, model: str | None = None) -> ModelRunner:
+    """``cloudflare``, ``ollama`` or ``auto`` (Cloudflare when its settings are
+    present, then the local Ollama copy)."""
+
+    if name == "cloudflare":
+        return CloudflareRunner.from_environment(model)
+
+    if name == "ollama":
+        return OllamaRunner.from_environment(model)
+
+    if name == "auto":
+        runners: list[ModelRunner] = []
+
+        try:
+            runners.append(CloudflareRunner.from_environment())
+        except RunnerError:
+            pass
+
+        runners.append(OllamaRunner.from_environment())
+        return FallbackRunner(runners)
+
+    raise RunnerError(f"Unknown runner {name!r}; use cloudflare, ollama or auto")
