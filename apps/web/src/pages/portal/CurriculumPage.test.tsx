@@ -213,10 +213,44 @@ describe("curriculum upload", () => {
     });
   });
 
-  it("is only for school admins", async () => {
-    fakeFetch({ "GET /api/v1/me": adminMe("teacher") });
+  it("lets teachers read confirmed uploads but not change them", async () => {
+    fakeFetch({
+      "GET /api/v1/me": adminMe("teacher"),
+      "GET /api/v1/school/curriculum/uploads/up1": {
+        ...UPLOAD,
+        status: "confirmed",
+        can_confirm: false,
+        confirmed_at: 1_765_500_000,
+      },
+    });
+    renderAs(<CurriculumUploadPage />, {
+      route: "/school-admin/curriculum/up1",
+      path: "/school-admin/curriculum/:uploadId",
+    });
+
+    expect(await screen.findByText(/Confirmed by a school admin/)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Confirm this split" })).toBeNull();
+    expect(screen.queryByRole("button", { name: /Remove/ })).toBeNull();
+    expect(screen.queryByLabelText(/^Class \(/)).toBeNull();
+  });
+
+  it("hides the upload form from teachers", async () => {
+    fakeFetch({
+      "GET /api/v1/me": adminMe("teacher"),
+      "GET /api/v1/school/curriculum/uploads": [],
+    });
     renderAs(<CurriculumPage />);
 
-    expect(await screen.findByText(/where you are a school admin/)).toBeInTheDocument();
+    expect(await screen.findByText(/Nothing confirmed yet/)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Upload and split" })).toBeNull();
+  });
+
+  it("is not for students", async () => {
+    const me = adminMe();
+    me.memberships = me.memberships.map((item) => ({ ...item, role: "student" }));
+    fakeFetch({ "GET /api/v1/me": me });
+    renderAs(<CurriculumPage />);
+
+    expect(await screen.findByText(/teacher or school admin/)).toBeInTheDocument();
   });
 });

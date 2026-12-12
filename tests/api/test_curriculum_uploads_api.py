@@ -210,17 +210,58 @@ def test_list_uploads(client, head):
     assert {item["must_fix"] for item in listed} == {0, 1}
 
 
-def test_only_school_admins(client, directory):
+def test_only_school_admins_change_uploads(client, directory, head):
     staff(directory, "teacher", TEACHER)
     directory.sign_in("development", "pupil", account_id="pupil")
     directory.add_member("pupil", DEMO_SCHOOL_ID, STUDENT)
+    upload_id = client.post(
+        UPLOADS, headers=head, json={"text": UNLABELLED_SCIENCE}
+    ).json()["upload_id"]
+    one = f"{UPLOADS}/{upload_id}"
 
     for name in ("teacher", "pupil"):
-        response = client.post(
-            UPLOADS, headers=as_user(name), json={"text": UNLABELLED_SCIENCE}
+        user = as_user(name)
+        assert client.post(UPLOADS, headers=user, json={"text": "x"}).status_code == 403
+        assert (
+            client.post(
+                f"{one}/edits",
+                headers=user,
+                json={"edits": [{"section": 0, "class_level": "jss1"}]},
+            ).status_code
+            == 403
         )
-        assert response.status_code == 403
-        assert client.get(UPLOADS, headers=as_user(name)).status_code == 403
+        assert client.post(f"{one}/confirm", headers=user).status_code == 403
+
+    pupil = as_user("pupil")
+    assert client.get(UPLOADS, headers=pupil).status_code == 403
+    assert client.get(one, headers=pupil).status_code == 403
+
+
+def test_teachers_read_confirmed_uploads_only(client, directory, head):
+    staff(directory, "teacher", TEACHER)
+    teacher = as_user("teacher")
+    upload_id = client.post(
+        UPLOADS, headers=head, json={"text": UNLABELLED_SCIENCE}
+    ).json()["upload_id"]
+    one = f"{UPLOADS}/{upload_id}"
+
+    # A draft is the admin's work in progress.
+    assert client.get(UPLOADS, headers=teacher).json() == []
+    assert client.get(one, headers=teacher).status_code == 404
+
+    client.post(
+        f"{one}/edits",
+        headers=head,
+        json={"edits": [{"section": 0, "class_level": "jss1"}]},
+    )
+    assert client.post(f"{one}/confirm", headers=head).status_code == 200
+
+    assert [
+        item["upload_id"] for item in client.get(UPLOADS, headers=teacher).json()
+    ] == [upload_id]
+    body = client.get(one, headers=teacher).json()
+    assert body["status"] == "confirmed"
+    assert body["section_list"][0]["class_level"] == "jss1"
 
 
 def test_uploads_stay_in_their_own_school(client, directory, head):

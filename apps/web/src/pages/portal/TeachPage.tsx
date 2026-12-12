@@ -26,6 +26,11 @@ export function TeachPage() {
           What each class knows, shown as mastery bands. Open a class to see who is
           stuck and which earlier foundations are missing.
         </p>
+        <p>
+          <Link to="/school-admin/curriculum">
+            {role === "school_admin" ? "Curriculum uploads" : "Your school's curriculum"}
+          </Link>
+        </p>
       </div>
 
       {error && (

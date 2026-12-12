@@ -1,7 +1,8 @@
 """School admins upload their scheme of work and confirm how it was split.
 
 Every route acts on the school of the caller's own active membership (never a
-school named in the request) and needs the school admin role. Uploads are
+school named in the request). School admins upload, correct and confirm;
+teachers can only read confirmed uploads. Uploads are
 stored in that school's database only. Nothing here calls a model.
 """
 
@@ -18,7 +19,7 @@ from pydantic import Field, field_validator
 from tinsel_api.dependencies import CurrentContext, get_database
 from tinsel_api.schemas import APIModel, ClassLevel, ClassLevelOrNone
 from tinsel_edu.class_levels import CLASS_LABELS
-from tinsel_edu.directory import SCHOOL_ADMIN
+from tinsel_edu.directory import SCHOOL_ADMIN, TEACHER
 from tinsel_edu.scheme_import import (
     ClassReference,
     SchemeFileError,
@@ -29,6 +30,7 @@ from tinsel_edu.scheme_import import (
 from tinsel_edu.scheme_import.edits import SchemeEditError, SectionEdit, apply_edits
 from tinsel_edu.scheme_import.extract import MAX_UPLOAD_BYTES
 from tinsel_edu.scheme_uploads import (
+    CONFIRMED,
     SchemeUpload,
     SchemeUploadError,
     SchemeUploadRepository,
@@ -159,6 +161,21 @@ def _require_school_admin(context) -> None:
             status_code=403,
             detail="Only a school admin of this school can do this",
         )
+
+
+def _require_staff(context) -> bool:
+    """School admins and teachers may read. Returns True for a school admin."""
+
+    if context.membership.role == SCHOOL_ADMIN:
+        return True
+
+    if context.membership.role == TEACHER:
+        return False
+
+    raise HTTPException(
+        status_code=403,
+        detail="Only teachers and school admins of this school can see this",
+    )
 
 
 def _uploads(context) -> SchemeUploadRepository:
@@ -303,14 +320,24 @@ def upload_scheme(request: SchemeUploadRequest, context: CurrentContext):
 
 @router.get("/uploads", response_model=list[SchemeUploadSummary])
 def list_uploads(context: CurrentContext):
-    _require_school_admin(context)
-    return [_summary(upload) for upload in _uploads(context).list()]
+    admin = _require_staff(context)
+    return [
+        _summary(upload)
+        for upload in _uploads(context).list()
+        if admin or upload.status == CONFIRMED
+    ]
 
 
 @router.get("/uploads/{upload_id}", response_model=SchemeUploadResponse)
 def get_upload(upload_id: UploadId, context: CurrentContext):
-    _require_school_admin(context)
-    return _response(_get(_uploads(context), upload_id))
+    admin = _require_staff(context)
+    upload = _get(_uploads(context), upload_id)
+
+    # Teachers see only what the school admin has confirmed.
+    if not admin and upload.status != CONFIRMED:
+        raise HTTPException(status_code=404, detail="Not found")
+
+    return _response(upload)
 
 
 @router.post("/uploads/{upload_id}/edits", response_model=SchemeUploadResponse)
