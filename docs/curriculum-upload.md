@@ -179,6 +179,13 @@ server: loads the topic with the seed's own loader inside a copy of Tinsel's
   checked by a claim are verified by the worker's checks, not again on the
   server (only numeric `check` expressions travel in the topic file).
 
+## Tinsel Independent's own schemes
+
+`curricula/schemes/` holds one scheme of work per subject per class (JSS1 to
+SS3, 105 files) in the same plain-text layout, so Tinsel Independent's
+curriculum goes through this upload like any school's. See
+[curricula/schemes/README.md](../curricula/schemes/README.md).
+
 ## Free-tier limits (checked 12 December 2026)
 
 - Reading and splitting cost nothing and run on the API server.

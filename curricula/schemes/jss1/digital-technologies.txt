@@ -1,0 +1,37 @@
+JSS 1 DIGITAL TECHNOLOGIES
+
+FIRST TERM
+Week 1: Introduction to digital technology; digital devices around us
+Week 2: Historical development of computing devices; from abacus to smartphones
+Week 3: Careers in information technology
+Week 4: Computer hardware I; input, output and processing devices
+Week 5: Computer hardware II; storage devices
+Week 6: Software; system software and application software
+Week 7: Booting and shutting down a computer correctly
+Week 8: Introduction to word processing; Microsoft Word basics
+Week 9: Revision
+Week 10: Examination
+
+SECOND TERM
+Week 1: Presentation software; making simple slides
+Week 2: 3D modelling with Paint 3D
+Week 3: Data processing; data and information; stages of processing
+Week 4: Basic computer communication
+Week 5: Computer networks; types and uses
+Week 6: The internet; basic concepts and services
+Week 7: Online safety rules
+Week 8: Online privacy and security; passwords and personal information
+Week 9: Revision
+Week 10: Examination
+
+THIRD TERM
+Week 1: Communicating on the internet; email and messaging etiquette
+Week 2: Spam and online threats; viruses and phishing
+Week 3: Intellectual property; copyright and plagiarism
+Week 4: Safety and security features of devices
+Week 5: Introduction to graphic design
+Week 6: Designing with Canva
+Week 7: Digital media; images, audio and video
+Week 8: Managing computer waste (e-waste)
+Week 9: Revision
+Week 10: Examination

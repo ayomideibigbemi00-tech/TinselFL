@@ -1,0 +1,37 @@
+JSS 1 MATHEMATICS
+
+FIRST TERM
+Week 1: Whole numbers; place value up to billions; reading and writing large numbers
+Week 2: Lowest common multiple; multiples; finding the LCM
+Week 3: Highest common factor; factors and prime factors; finding the HCF
+Week 4: Counting in base 2; binary place values
+Week 5: Converting numbers; base 10 to base 2 and back
+Week 6: Fractions I; types of fractions; equivalent fractions
+Week 7: Fractions II; ordering fractions; fractions, decimals and percentages
+Week 8: Basic operations on whole numbers; addition, subtraction, multiplication and division
+Week 9: Revision
+Week 10: Examination
+
+SECOND TERM
+Week 1: Adding and subtracting fractions; like and unlike denominators; mixed numbers
+Week 2: Multiplying and dividing fractions; word problems
+Week 3: Estimation and approximation; rounding; significant figures; decimal places
+Week 4: Addition in base 2
+Week 5: Subtraction in base 2
+Week 6: Multiplication in base 2
+Week 7: Algebraic processes I; using letters for numbers; algebraic expressions
+Week 8: Simplifying algebraic expressions; like terms; brackets
+Week 9: Revision
+Week 10: Examination
+
+THIRD TERM
+Week 1: Simple equations; solving equations in one unknown; word problems
+Week 2: Plane shapes; properties of triangles, quadrilaterals and circles; perimeter and area
+Week 3: Three-dimensional figures; cubes, cuboids, cylinders, cones and pyramids; faces, edges and vertices
+Week 4: Constructions; using ruler and compasses; bisecting lines and angles
+Week 5: Angles; types of angles; angles on a line and at a point
+Week 6: Everyday statistics I; collecting and recording data; frequency tables
+Week 7: Everyday statistics II; pictograms and bar charts
+Week 8: Everyday statistics III; reading and interpreting charts
+Week 9: Revision
+Week 10: Examination

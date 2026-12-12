@@ -1,0 +1,37 @@
+JSS 2 DIGITAL TECHNOLOGIES
+
+FIRST TERM
+Week 1: Review of JSS1 digital technologies
+Week 2: Computer communication networks
+Week 3: Components of a computer network
+Week 4: Network topologies; bus, star and ring
+Week 5: Internet and web services
+Week 6: Cloud computing; storing and sharing online
+Week 7: Cybersecurity awareness
+Week 8: Data protection; personal data and the law
+Week 9: Revision
+Week 10: Examination
+
+SECOND TERM
+Week 1: Introduction to programming
+Week 2: Algorithms; step-by-step instructions and flowcharts
+Week 3: Block coding
+Week 4: Variables in programming
+Week 5: Conditions; if and else
+Week 6: Loops; repeating instructions
+Week 7: Making a simple game with visual programming
+Week 8: Debugging; finding and fixing errors
+Week 9: Revision
+Week 10: Examination
+
+THIRD TERM
+Week 1: Introduction to robotics
+Week 2: Parts of a robot and their functions
+Week 3: Basic robot movements
+Week 4: Artificial intelligence; meaning and examples
+Week 5: AI and robotics compared
+Week 6: Real-life uses of AI
+Week 7: Careers in robotics and AI
+Week 8: Project: building a simple robot in a simulator
+Week 9: Revision
+Week 10: Examination
