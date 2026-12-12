@@ -1,0 +1,37 @@
+SS 2 DIGITAL TECHNOLOGIES
+
+FIRST TERM
+Week 1: Review of SS1 digital technologies
+Week 2: Advanced word processing
+Week 3: Spreadsheets: formulas, functions and cell references
+Week 4: Spreadsheets: charts, filters and data analysis
+Week 5: Advanced presentations
+Week 6: Web design: HTML structure and tags
+Week 7: Web design: styling pages with CSS
+Week 8: Publishing and hosting a website
+Week 9: Revision
+Week 10: Examination
+
+SECOND TERM
+Week 1: Programming: languages and how programs run
+Week 2: Programming: writing first programs
+Week 3: Programming basics; variables, data types and operators
+Week 4: Control structures; selection and loops
+Week 5: Data science basics
+Week 6: Big data and analytics
+Week 7: Artificial intelligence
+Week 8: Machine learning basics
+Week 9: Revision
+Week 10: Examination
+
+THIRD TERM
+Week 1: Mobile app development: planning and design
+Week 2: Mobile app development: building a simple app
+Week 3: Cloud computing services
+Week 4: Blockchain
+Week 5: Cybersecurity; advanced threats and defences
+Week 6: Cyber laws and digital rights
+Week 7: Digital entrepreneurship
+Week 8: Project work
+Week 9: Revision
+Week 10: Examination

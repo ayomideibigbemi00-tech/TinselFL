@@ -1,0 +1,37 @@
+SS 1 PHYSICS
+
+FIRST TERM
+Week 1: Fundamental and derived quantities and units
+Week 2: Measuring mass, weight, length and time
+Week 3: Position, distance and displacement
+Week 4: Scalars and vectors
+Week 5: Speed, velocity and acceleration
+Week 6: Types of motion
+Week 7: Equations of uniformly accelerated motion
+Week 8: Distance-time and velocity-time graphs
+Week 9: Revision
+Week 10: Examination
+
+SECOND TERM
+Week 1: Linear momentum and Newton's laws of motion
+Week 2: Work, energy and power
+Week 3: Simple machines; mechanical advantage, velocity ratio and efficiency
+Week 4: Heat energy: temperature and its measurement
+Week 5: Heat energy: expansion of solids, liquids and gases
+Week 6: Heat capacity and specific heat capacity
+Week 7: Latent heat; melting, boiling and evaporation
+Week 8: The particulate nature of matter; kinetic theory and vapour pressure
+Week 9: Revision
+Week 10: Examination
+
+THIRD TERM
+Week 1: Fluids; pressure in liquids
+Week 2: Gas laws
+Week 3: Simple harmonic motion
+Week 4: Projectiles
+Week 5: Types of waves
+Week 6: Properties of waves
+Week 7: Wave equation and calculations
+Week 8: Applications of waves
+Week 9: Revision
+Week 10: Examination

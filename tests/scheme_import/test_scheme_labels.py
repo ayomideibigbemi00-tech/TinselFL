@@ -171,6 +171,7 @@ def test_teaching_weeks(text):
     ("text", "subject"),
     [
         ("MATHEMATICS", "Mathematics"),
+        ("Citizenship & Heritage Studies", "Citizenship and Heritage Studies"),
         ("General Maths", "Mathematics"),
         ("Further Mathematics", "Further Mathematics"),
         ("English Studies", "English Language"),
