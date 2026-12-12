@@ -1,0 +1,40 @@
+SS 1 CHEMISTRY
+
+FIRST TERM
+Week 1: Introduction to chemistry; scientific method; careers
+Week 2: Laboratory apparatus and safety
+Week 3: The nature of matter; physical and chemical changes
+Week 4: Separation techniques
+Week 5: Atomic structure; protons, neutrons and electrons
+Week 6: The periodic table; groups and periods
+Week 7: Chemical combination; valency
+Week 8: Symbols, formulae and equations
+Week 9: Acids, bases and salts
+Week 10: Revision
+Week 11: Examination
+
+SECOND TERM
+Week 1: Qualitative and quantitative analysis
+Week 2: The mole concept
+Week 3: Percentage composition and empirical formula
+Week 4: The gas laws
+Week 5: Electronic configuration
+Week 6: Ionic and covalent bonding
+Week 7: Oxidation and reduction
+Week 8: Water and solutions
+Week 9: Solubility and crystallisation
+Week 10: Revision
+Week 11: Examination
+
+THIRD TERM
+Week 1: Organic chemistry; hydrocarbons
+Week 2: Alkanes, alkenes and alkynes
+Week 3: Isomerism
+Week 4: Petroleum and petrochemicals
+Week 5: Types of chemical reaction
+Week 6: Energy changes in reactions
+Week 7: Rates of reaction
+Week 8: Reversible reactions and equilibrium
+Week 9: Metals and non-metals
+Week 10: Revision
+Week 11: Examination

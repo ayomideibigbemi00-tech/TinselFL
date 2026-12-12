@@ -11,7 +11,7 @@ import pytest
 from tinsel_edu.scheme_import import read_scheme
 
 ROOT = Path(__file__).resolve().parents[2] / "curricula" / "schemes"
-CLASSES = ("jss1", "jss2", "jss3", "sss1", "sss2", "sss3")
+CLASSES = ("jss1", "jss2", "jss3", "ss1", "ss2", "ss3")
 FILES = sorted(ROOT.glob("*/*.txt"))
 MIN_TOPICS_PER_TERM = 6
 
@@ -35,7 +35,7 @@ def test_scheme_splits_cleanly(path: Path) -> None:
 
     terms = [section.term for section in split.sections]
     # SS3 third term is taken up by the WASSCE and NECO examinations.
-    expected = [1, 2] if path.parent.name == "sss3" else [1, 2, 3]
+    expected = [1, 2] if path.parent.name == "ss3" else [1, 2, 3]
     assert terms[: len(expected)] == expected
     assert len(terms) in (len(expected), 3)
 

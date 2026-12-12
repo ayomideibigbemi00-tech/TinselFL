@@ -341,6 +341,12 @@ SUBJECTS: dict[str, tuple[str, ...]] = {
         "social & citizenship studies",
     ),
     "Civic Education": ("civic education", "civics"),
+    # The 2025 NERDC senior secondary subject that replaces Civic Education.
+    "Citizenship and Heritage Studies": (
+        "citizenship and heritage studies",
+        "citizenship & heritage studies",
+        "citizenship and heritage",
+    ),
     "Security Education": ("security education",),
     "Christian Religious Studies": (
         "christian religious studies",
