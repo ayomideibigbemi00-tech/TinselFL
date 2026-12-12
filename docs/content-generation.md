@@ -75,14 +75,54 @@ To run without Cloudflare, install [Ollama](https://ollama.com), run
 `--runner ollama`. Thinking mode is switched off on both runners: it used up
 the output budget before any JSON was written.
 
+## Second-model review
+
+The checks above prove that answers are right. They cannot tell whether a
+question is on topic, clearly worded or fair, so a second open-weight model
+from a different family reviews every generated question and worked example:
+`@cf/openai/gpt-oss-120b` (Apache 2.0) on Workers AI, or `gpt-oss:20b` on
+Ollama (not yet tried).
+
+```bash
+python -m tools.generate review --bundle curricula/nerdc/jss1-mathematics \
+    --generated build/generated/jss1-mathematics/topics/03-fractions.toml \
+    --source tools/generate/sources/nerdc-jss1-mathematics.md \
+    [--concept jss1_fraction_types] [--no-top-up]
+```
+
+- The reviewer sees the class, the concept, the topic's **other** concepts
+  (so it can tell what belongs elsewhere) and each item with its answer. It
+  answers keep, fix or drop per item, with issue labels: `off_topic`,
+  `wording`, `ambiguous`, `answer_form`, `level`, `repeat`.
+- **It is never trusted with maths.** A fix may only reword a question: the
+  rewrite must hold exactly the same numbers, keeps the answer and options,
+  and must pass every check again; otherwise the question is dropped. Answer
+  form instructions ("Give the number only.", the mixed number format) are
+  written by code from a fixed list, never by the model, because in testing
+  the reviewer wrote the answer into its own format examples. Worked examples
+  can only be kept or dropped.
+- Code also adds the missing answer form to every mixed number and
+  percentage question, whatever the reviewer said.
+- Drops that leave a concept short are topped up by the drafting model (up to
+  twice), and the new items are reviewed in turn.
+- Every decision is logged as a quality label for training Tinsel's own model.
+- Output goes to `build/generated/reviewed/` with a `.review.md` report.
+  Running the review a second time on its own output is worthwhile: it
+  catches problems in the top-up items. One review of a four-concept topic
+  costs about 1,100 to 1,300 neurons.
+
 **Back up the log.** `data/` is not committed. Run `export` after every
 generation session and keep the zip somewhere other than the machine that
 made it.
 
 ## Known limits
 
-- Maths only. Other subjects need different checks (a second-model review
+- Maths only. Other subjects need different checks (the second-model review
   and live item statistics), since their answers cannot be computed.
+- The reviewer is a model too: it is not consistent from run to run (one run
+  kept fraction-versus-decimal comparisons that the next dropped as off
+  topic), and it misses near-repeats. Teacher review stays useful, but
+  optional.
 - A multiple-choice `check` proves the answer's value, not that the question
   asks for that value. The live item statistics planned for later are the
   backstop.
