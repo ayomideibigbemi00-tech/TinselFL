@@ -295,6 +295,12 @@ prompt = "a * b = 2a + b. What is 3 * 4?"
 type = "short_answer"
 answer = "10"
 check = "2 * 3 + 4"
+working = """
+1. Put a = 3 and b = 4 into 2a + b.
+2. 2 × 3 + 4 = 6 + 4 = 10.
+
+Answer: 10
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -362,6 +368,12 @@ prompt = "a ∘ b = a² - b. What is (-2) ∘ 3?"
 type = "short_answer"
 answer = "1"
 check = "(-2)**2 - 3"
+working = """
+1. Put a = -2 and b = 3 into a² - b.
+2. (-2)² - 3 = 4 - 3 = 1.
+
+Answer: 1
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -388,6 +400,12 @@ generated = true
 prompt = "a Δ b = ab - a. Find x if x Δ 4 = 15."
 type = "short_answer"
 answer = "5"
+working = """
+1. x Δ 4 = 4x - x = 3x.
+2. 3x = 15, so x = 5.
+
+Answer: 5
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -454,6 +472,12 @@ generated = true
 prompt = "a * b = a + b - ab. What is (2 * 3) * 4?"
 type = "short_answer"
 answer = "7"
+working = """
+1. Do the bracket first: 2 * 3 = 2 + 3 - 6 = -1.
+2. Then (-1) * 4 = -1 + 4 - (-1)(4) = 3 + 4 = 7.
+
+Answer: 7
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
@@ -890,12 +914,26 @@ prompt = "Which of these operations on real numbers is commutative?"
 type = "multiple_choice"
 options = ["a * b = a + b + ab", "a * b = a - b", "a * b = 2a + b", "a * b = a²b"]
 answer = "a * b = a + b + ab"
+working = """
+1. Commutative means a * b = b * a for all a and b.
+2. a + b + ab: swapping gives b + a + ba, which is the same ✓.
+3. a - b, 2a + b and a²b all change when a and b are swapped (for example 2 - 1 ≠ 1 - 2).
+
+Answer: a * b = a + b + ab
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
 prompt = "True or false: subtraction is closed on the set of whole numbers {0, 1, 2, 3, ...}."
 type = "true_false"
 answer = "False"
+working = """
+1. Closed means the answer is always in the same set.
+2. 3 - 5 = -2, which is not a whole number.
+3. So subtraction is not closed on the whole numbers. The statement is false.
+
+Answer: False
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -922,6 +960,12 @@ generated = true
 prompt = "a * b = a + b + 2 on the real numbers. What is the identity element?"
 type = "short_answer"
 answer = "-2"
+working = """
+1. The identity e satisfies a * e = a for every a.
+2. a + e + 2 = a, so e + 2 = 0 and e = -2.
+
+Answer: -2
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -968,6 +1012,12 @@ generated = true
 prompt = "a * b = a + b + 2 on the real numbers, with identity -2. What is the inverse of 3?"
 type = "short_answer"
 answer = "-7"
+working = """
+1. The inverse b of 3 satisfies 3 * b = the identity, -2.
+2. 3 + b + 2 = -2, so b + 5 = -2 and b = -7.
+
+Answer: -7
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -1350,6 +1400,12 @@ prompt = "f(x) = 2x + 3. What is f(4)?"
 type = "short_answer"
 answer = "11"
 check = "2 * 4 + 3"
+working = """
+1. Put x = 4 into 2x + 3.
+2. 2 × 4 + 3 = 8 + 3 = 11.
+
+Answer: 11
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -1420,12 +1476,26 @@ prompt = "f(x) = x² - 1 with domain {-1, 0, 1, 2}. What is the range?"
 type = "multiple_choice"
 options = ["{-1, 0, 3}", "{-1, 0, 1, 3}", "{-1, 0, 1, 2}", "{0, 1, 3}"]
 answer = "{-1, 0, 3}"
+working = """
+1. The range is the set of outputs. Work out f for each input.
+2. f(-1) = 0, f(0) = -1, f(1) = 0, f(2) = 3.
+3. List each output once: {-1, 0, 3}.
+
+Answer: {-1, 0, 3}
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
 prompt = "h(x) = 4 - 3x. For what value of x is h(x) = -11?"
 type = "short_answer"
 answer = "5"
+working = """
+1. Set 4 - 3x = -11.
+2. Take 4 from both sides: -3x = -15. Divide by -3: x = 5.
+3. Check: 4 - 15 = -11 ✓.
+
+Answer: 5
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -1456,6 +1526,13 @@ prompt = "Which mapping on the real numbers is one-to-one?"
 type = "multiple_choice"
 options = ["x → 3x - 1", "x → x²", "x → |x|", "x → 5"]
 answer = "x → 3x - 1"
+working = """
+1. One-to-one means different inputs always give different outputs.
+2. x² and |x| send 2 and -2 to the same output. x → 5 sends everything to 5.
+3. 3x - 1 gives a different output for every input, so it is one-to-one.
+
+Answer: x → 3x - 1
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -1909,6 +1986,12 @@ prompt = "f(x) = 2x + 1 and g(x) = x². What is f(g(3))?"
 type = "short_answer"
 answer = "19"
 check = "2 * 3**2 + 1"
+working = """
+1. Work from the inside: g(3) = 3² = 9.
+2. Then f(9) = 2 × 9 + 1 = 19.
+
+Answer: 19
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -1956,6 +2039,12 @@ prompt = "f(x) = 2x + 1 and g(x) = x². What is g(f(3))?"
 type = "short_answer"
 answer = "49"
 check = "(2 * 3 + 1)**2"
+working = """
+1. Work from the inside: f(3) = 2 × 3 + 1 = 7.
+2. Then g(7) = 7² = 49.
+
+Answer: 49
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -1983,6 +2072,12 @@ prompt = "f(x) = 4x - 3. Which is f⁻¹(x)?"
 type = "multiple_choice"
 options = ["(x + 3)/4", "(x - 3)/4", "4x + 3", "1/(4x - 3)"]
 answer = "(x + 3)/4"
+working = """
+1. Write y = 4x - 3 and make x the subject: y + 3 = 4x, so x = (y + 3)/4.
+2. Swap the letters to write the inverse in x: f⁻¹(x) = (x + 3)/4.
+
+Answer: (x + 3)/4
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -2030,6 +2125,13 @@ generated = true
 prompt = "f(x) = (x + 5)/2. What is f⁻¹(6)?"
 type = "short_answer"
 answer = "7"
+working = """
+1. f⁻¹(6) is the input that f sends to 6. Solve (x + 5)/2 = 6.
+2. x + 5 = 12, so x = 7.
+3. Check: (7 + 5)/2 = 6 ✓.
+
+Answer: 7
+"""
 difficulty = 0.6
 
 [[concepts.questions]]

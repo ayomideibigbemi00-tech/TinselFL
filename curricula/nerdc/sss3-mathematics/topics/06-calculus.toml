@@ -292,6 +292,12 @@ generated = true
 prompt = "What is lim(x → 3) (2x + 1)?"
 type = "short_answer"
 answer = "7"
+working = """
+1. 2x + 1 has no problem at x = 3, so substitute directly.
+2. 2 × 3 + 1 = 7.
+
+Answer: 7
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -378,12 +384,26 @@ generated = true
 prompt = "What is lim(x → 2) (x² - 4)/(x - 2)?"
 type = "short_answer"
 answer = "4"
+working = """
+1. Putting x = 2 straight in gives 0/0, so simplify first.
+2. x² - 4 = (x + 2)(x - 2), so the fraction is x + 2 (for x ≠ 2).
+3. As x → 2, x + 2 → 4.
+
+Answer: 4
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
 prompt = "From first principles, what is the derivative of y = 5x?"
 type = "short_answer"
 answer = "5"
+working = """
+1. dy/dx = lim(h → 0) [f(x + h) - f(x)]/h.
+2. [5(x + h) - 5x]/h = 5h/h = 5.
+3. The limit is 5.
+
+Answer: 5
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -432,6 +452,13 @@ prompt = "For f(x) = 3x², [f(x + h) - f(x)]/h simplifies to which expression?"
 type = "multiple_choice"
 options = ["6x + 3h", "6x", "3x + h", "6x + h²"]
 answer = "6x + 3h"
+working = """
+1. f(x + h) = 3(x + h)² = 3x² + 6xh + 3h².
+2. f(x + h) - f(x) = 6xh + 3h².
+3. Divide by h: 6x + 3h.
+
+Answer: 6x + 3h
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -831,6 +858,12 @@ prompt = "Differentiate y = 4x³."
 type = "multiple_choice"
 options = ["12x²", "4x²", "12x³", "x⁴"]
 answer = "12x²"
+working = """
+1. Rule: d/dx(axⁿ) = naxⁿ⁻¹. Multiply by the power, then lower the power by 1.
+2. 3 × 4x² = 12x².
+
+Answer: 12x²
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -859,6 +892,12 @@ prompt = "Differentiate y = 5x² - 3x + 7."
 type = "multiple_choice"
 options = ["10x - 3", "10x - 3 + 7", "5x - 3", "10x² - 3x"]
 answer = "10x - 3"
+working = """
+1. Differentiate term by term: 5x² → 10x; -3x → -3; a constant (7) → 0.
+2. dy/dx = 10x - 3.
+
+Answer: 10x - 3
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -929,6 +968,12 @@ prompt = "Differentiate y = (x + 1)(x - 2)."
 type = "multiple_choice"
 options = ["2x - 1", "1", "2x + 1", "x - 1"]
 answer = "2x - 1"
+working = """
+1. Expand first: y = x² - 2x + x - 2 = x² - x - 2.
+2. Differentiate: dy/dx = 2x - 1.
+
+Answer: 2x - 1
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -978,6 +1023,12 @@ prompt = "Differentiate y = 1/x²."
 type = "multiple_choice"
 options = ["-2/x³", "2/x³", "-1/x", "-2/x"]
 answer = "-2/x³"
+working = """
+1. Write it as a power: y = x⁻².
+2. Multiply by the power and lower it by 1: -2x⁻³ = -2/x³.
+
+Answer: -2/x³
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -1438,12 +1489,24 @@ prompt = "What is the gradient of y = x³ - 2x at x = 2?"
 type = "short_answer"
 answer = "10"
 check = "3 * 2**2 - 2"
+working = """
+1. dy/dx = 3x² - 2.
+2. At x = 2: 3 × 4 - 2 = 10.
+
+Answer: 10
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
 prompt = "At what value of x does y = x² - 6x + 4 have a turning point?"
 type = "short_answer"
 answer = "3"
+working = """
+1. At a turning point the gradient is 0. dy/dx = 2x - 6.
+2. 2x - 6 = 0, so x = 3.
+
+Answer: 3
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -1471,6 +1534,12 @@ prompt = "A particle moves so that s = t³ - 2t metres after t seconds. What is 
 type = "short_answer"
 answer = "10"
 check = "3 * 2**2 - 2"
+working = """
+1. Velocity is the rate of change of distance: v = ds/dt = 3t² - 2.
+2. At t = 2: 3 × 4 - 2 = 10 m/s.
+
+Answer: 10
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -1518,6 +1587,13 @@ prompt = "A trader's profit is P = 40x - 2x² thousand naira for x items. For wh
 type = "short_answer"
 answer = "10"
 check = "40 / 4"
+working = """
+1. At the greatest profit, dP/dx = 0. dP/dx = 40 - 4x.
+2. 40 - 4x = 0, so x = 10.
+3. d²P/dx² = -4 < 0, so it is a maximum.
+
+Answer: 10
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -1545,6 +1621,13 @@ prompt = "The point (1, -2) is a turning point of y = x³ - 3x. Is it a maximum 
 type = "multiple_choice"
 options = ["Minimum", "Maximum"]
 answer = "Minimum"
+working = """
+1. dy/dx = 3x² - 3, which is 0 at x = 1 ✓. d²y/dx² = 6x.
+2. At x = 1, d²y/dx² = 6, which is positive.
+3. Positive second derivative means a minimum.
+
+Answer: Minimum
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
@@ -1944,6 +2027,13 @@ prompt = "Find ∫ 6x² dx."
 type = "multiple_choice"
 options = ["2x³ + c", "12x + c", "6x³ + c", "3x³ + c"]
 answer = "2x³ + c"
+working = """
+1. Rule: ∫ xⁿ dx = xⁿ⁺¹/(n + 1) + c. Raise the power by 1, then divide by the new power.
+2. 6 × x³/3 = 2x³.
+3. Add the constant: 2x³ + c.
+
+Answer: 2x³ + c
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -1993,6 +2083,12 @@ prompt = "Find ∫ (4x + 3) dx."
 type = "multiple_choice"
 options = ["2x² + 3x + c", "4x² + 3x + c", "2x² + c", "4 + c"]
 answer = "2x² + 3x + c"
+working = """
+1. Integrate each term: 4x → 4x²/2 = 2x²; 3 → 3x.
+2. Add the constant: 2x² + 3x + c.
+
+Answer: 2x² + 3x + c
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -2020,6 +2116,12 @@ generated = true
 prompt = "dy/dx = 2x and the curve passes through (1, 5). What is the constant c in y = x² + c?"
 type = "short_answer"
 answer = "4"
+working = """
+1. Integrating 2x gives y = x² + c.
+2. Put in (1, 5): 5 = 1 + c, so c = 4.
+
+Answer: 4
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -2088,6 +2190,13 @@ prompt = "dy/dx = 3x² - 2 and y = 10 when x = 2. What is y when x = 0?"
 type = "short_answer"
 answer = "6"
 check = "10 - (2**3 - 2 * 2)"
+working = """
+1. Integrate: y = x³ - 2x + c.
+2. Use y = 10 at x = 2: 10 = 8 - 4 + c, so c = 6.
+3. At x = 0: y = 0 - 0 + 6 = 6.
+
+Answer: 6
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
@@ -2525,6 +2634,12 @@ prompt = "Evaluate ∫ from 0 to 2 of 3x² dx."
 type = "short_answer"
 answer = "8"
 check = "2**3 - 0"
+working = """
+1. Integrate: ∫ 3x² dx = x³.
+2. Top limit minus bottom limit: 2³ - 0³ = 8.
+
+Answer: 8
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -2552,6 +2667,13 @@ prompt = "Evaluate ∫ from 0 to 1 of (x + 1) dx."
 type = "short_answer"
 answer = "1.5"
 check = "(1 / 2 + 1) - 0"
+working = """
+1. Integrate: x²/2 + x.
+2. At 1: 1/2 + 1 = 1.5. At 0: 0.
+3. 1.5 - 0 = 1.5.
+
+Answer: 1.5
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -2559,6 +2681,12 @@ prompt = "Find the area under y = x² from x = 0 to x = 3, in square units."
 type = "short_answer"
 answer = "9"
 check = "3**3 / 3"
+working = """
+1. Area = ∫ from 0 to 3 of x² dx = [x³/3] from 0 to 3.
+2. 27/3 - 0 = 9.
+
+Answer: 9
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -2626,6 +2754,13 @@ prompt = "Evaluate ∫ from 1 to 2 of (4x³ - 2x) dx."
 type = "short_answer"
 answer = "12"
 check = "(2**4 - 2**2) - (1**4 - 1**2)"
+working = """
+1. Integrate: x⁴ - x².
+2. At 2: 16 - 4 = 12. At 1: 1 - 1 = 0.
+3. 12 - 0 = 12.
+
+Answer: 12
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
