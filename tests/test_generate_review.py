@@ -366,3 +366,33 @@ def test_review_topic_only_reviews_the_concepts_asked_for(tmp_path: Path) -> Non
 
     assert reviewer.prompts == []
     assert "Usable." in report
+
+
+def test_compare_models_scores_each_candidate(tmp_path: Path) -> None:
+    from tools.generate.compare import compare_models
+
+    good = ScriptedRunner([_draft_reply(1)], model="@cf/test/good")
+    broken = ScriptedRunner([], model="@cf/test/broken")
+    judge = ScriptedRunner(
+        [json.dumps(reply({"id": "Q1", "decision": "drop", "issues": ["off_topic"]}))]
+    )
+    scores, report = compare_models(
+        [good, broken],
+        judge,
+        GenerationLog(tmp_path / "log"),
+        bundle=JSS1,
+        topic_id="jss1_fractions",
+        concept_ids=["jss1_equivalent_fractions"],
+        source_text="Fractions.",
+        source={},
+        out_dir=tmp_path / "compare",
+    )
+
+    first, second = scores
+    assert first.concepts == 1 and first.check_rate == 1.0
+    assert first.review["drop"] == 1 and first.issues["off_topic"] == 1
+    assert first.usable["questions"] == 17 and first.usable["examples"] == 10
+    assert second.concepts == 0 and second.errors
+    assert "| @cf/test/good | 100% | 27 / 0 / 1 | 10 | 17 |" in report
+    assert (tmp_path / "compare" / "good" / "03-fractions.toml").exists()
+    assert (tmp_path / "compare" / "comparison.md").exists()
