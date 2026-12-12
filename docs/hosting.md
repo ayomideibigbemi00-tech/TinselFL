@@ -74,6 +74,9 @@ The step-by-step guide for E is in the project thread. In short:
    TINSEL_CLERK_ISSUER=https://actual-bee-7744.clerk.accounts.dev
    TINSEL_CORS_ORIGINS=https://tinsel-edu.<subdomain>.workers.dev
    TINSEL_CLERK_AUTHORIZED_PARTIES=https://tinsel-edu.<subdomain>.workers.dev
+   # Optional: the content worker (docs/content-generation.md, "Worker")
+   TINSEL_WORKER_TOKEN=<long random token, also a GitHub secret>
+   TINSEL_GITHUB_TOKEN=<fine-grained token, Actions read and write>
    ```
 3. Web tab: add a web app with **Manual configuration**, choose the virtualenv,
    and replace the WSGI file's contents with the three lines in

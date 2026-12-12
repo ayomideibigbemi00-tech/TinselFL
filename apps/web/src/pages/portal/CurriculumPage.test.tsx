@@ -56,6 +56,7 @@ const UPLOAD: SchemeUpload = {
           line: 3,
           reuse_topic_id: "jss1_number_bases",
           reuse_topic_name: "Number bases",
+          content_status: "",
         },
         {
           title: "Our school garden",
@@ -64,6 +65,7 @@ const UPLOAD: SchemeUpload = {
           line: 4,
           reuse_topic_id: "",
           reuse_topic_name: "",
+          content_status: "",
         },
       ],
       breaks: [{ text: "Midterm Break", weeks: [8] }],
@@ -87,6 +89,7 @@ const UPLOAD: SchemeUpload = {
           line: 10,
           reuse_topic_id: "",
           reuse_topic_name: "",
+          content_status: "",
         },
       ],
       breaks: [],

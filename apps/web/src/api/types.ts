@@ -302,6 +302,8 @@ export interface SchemeTopic {
   /** Tinsel already has content for this topic ("" if not). */
   reuse_topic_id: string;
   reuse_topic_name: string;
+  // After confirming: what happens to the topic's lessons and questions.
+  content_status: ContentStatus | "";
 }
 
 export interface SchemeSection {
@@ -363,4 +365,24 @@ export interface SectionEdit {
   drop?: boolean;
   drop_topics?: number[];
   rename_topics?: Record<number, string>;
+}
+
+export type ContentStatus =
+  | "reused"
+  | "queued"
+  | "running"
+  | "done"
+  | "failed"
+  | "unsupported"
+  | "superseded";
+
+export interface SchoolContentCounts {
+  institution_id: string;
+  name: string;
+  counts: Record<ContentStatus, number>;
+}
+
+export interface ContentJobsOverview {
+  schools: SchoolContentCounts[];
+  run_now_available: boolean;
 }

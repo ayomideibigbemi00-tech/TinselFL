@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import base64
 import binascii
+import logging
 from functools import lru_cache
 from typing import Annotated, Literal
 
@@ -19,6 +20,7 @@ from pydantic import Field, field_validator
 from tinsel_api.dependencies import CurrentContext, get_database
 from tinsel_api.schemas import APIModel, ClassLevel, ClassLevelOrNone
 from tinsel_edu.class_levels import CLASS_LABELS
+from tinsel_edu.content_jobs import ContentJobRepository
 from tinsel_edu.directory import SCHOOL_ADMIN, TEACHER
 from tinsel_edu.scheme_import import (
     ClassReference,
@@ -35,6 +37,10 @@ from tinsel_edu.scheme_uploads import (
     SchemeUploadError,
     SchemeUploadRepository,
 )
+from tinsel_edu.school_content import nerdc_curriculum, plan_upload
+from tinsel_edu.seed import Curriculum
+
+LOGGER = logging.getLogger(__name__)
 
 # Base64 makes a file about a third larger.
 MAX_BASE64_CHARACTERS = MAX_UPLOAD_BYTES * 4 // 3 + 8
@@ -50,6 +56,13 @@ def get_reference() -> ClassReference:
     """Tinsel's NERDC topics, read once per process."""
 
     return default_reference()
+
+
+@lru_cache(maxsize=1)
+def get_curriculum() -> Curriculum:
+    """Tinsel's own NERDC content, to copy matching topics into a school."""
+
+    return nerdc_curriculum()
 
 
 # --------------------------------------------------------------------------
@@ -73,6 +86,8 @@ class SchemeTopicOut(APIModel):
     # Tinsel's own topic with the same content, if there is one to reuse.
     reuse_topic_id: str = ""
     reuse_topic_name: str = ""
+    # After confirming: reused, queued, running, done, failed or unsupported.
+    content_status: str = ""
 
 
 class SchemeBreakOut(APIModel):
@@ -208,8 +223,14 @@ def _summary(upload: SchemeUpload) -> SchemeUploadSummary:
     return SchemeUploadSummary(**_summary_fields(upload))
 
 
-def _response(upload: SchemeUpload) -> SchemeUploadResponse:
+def _response(upload: SchemeUpload, context) -> SchemeUploadResponse:
     split = upload.split
+    statuses = {
+        (job.section_index, job.topic_index): job.status
+        for job in ContentJobRepository(
+            get_database(context.institution_id)
+        ).for_upload(upload.upload_id)
+    }
     reuse = {
         (match.section, match.topic): match.reference
         for match in match_topics(split, get_reference())
@@ -246,6 +267,7 @@ def _response(upload: SchemeUpload) -> SchemeUploadResponse:
                         reuse_topic_name=reuse[(index, position)].name
                         if (index, position) in reuse
                         else "",
+                        content_status=statuses.get((index, position), ""),
                     )
                     for position, topic in enumerate(section.topics)
                 ],
@@ -315,7 +337,7 @@ def upload_scheme(request: SchemeUploadRequest, context: CurrentContext):
         lines=extracted.lines,
         split=split,
     )
-    return _response(upload)
+    return _response(upload, context)
 
 
 @router.get("/uploads", response_model=list[SchemeUploadSummary])
@@ -337,7 +359,7 @@ def get_upload(upload_id: UploadId, context: CurrentContext):
     if not admin and upload.status != CONFIRMED:
         raise HTTPException(status_code=404, detail="Not found")
 
-    return _response(upload)
+    return _response(upload, context)
 
 
 @router.post("/uploads/{upload_id}/edits", response_model=SchemeUploadResponse)
@@ -366,7 +388,7 @@ def edit_upload(
     except SchemeUploadError as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from exc
 
-    return _response(upload)
+    return _response(upload, context)
 
 
 @router.post("/uploads/{upload_id}/confirm", response_model=SchemeUploadResponse)
@@ -383,4 +405,17 @@ def confirm_upload(upload_id: UploadId, context: CurrentContext):
     except SchemeUploadError as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from exc
 
-    return _response(upload)
+    # Copy in the topics Tinsel already teaches and queue the rest for the
+    # worker. If this stops half way, the worker's next claim finishes it.
+    try:
+        plan_upload(
+            get_database(context.institution_id),
+            upload,
+            get_reference(),
+            get_curriculum(),
+        )
+    except Exception:
+        # The upload stays confirmed; the worker's next claim plans it again.
+        LOGGER.exception("Planning a confirmed upload failed")
+
+    return _response(upload, context)

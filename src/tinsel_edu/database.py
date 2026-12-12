@@ -293,6 +293,49 @@ class Database:
                     confirmed_at INTEGER NOT NULL DEFAULT 0
                 );
 
+                -- What happens to each topic of a confirmed scheme of work:
+                -- reused from Tinsel's own content, queued for the generation
+                -- worker, written by it, or not possible yet (unsupported).
+                CREATE TABLE IF NOT EXISTS content_jobs (
+                    job_id TEXT PRIMARY KEY,
+                    upload_id TEXT NOT NULL,
+                    section_index INTEGER NOT NULL,
+                    topic_index INTEGER NOT NULL,
+                    class_level TEXT NOT NULL,
+                    subject TEXT NOT NULL,
+                    term INTEGER NOT NULL DEFAULT 0,
+                    title TEXT NOT NULL,
+                    brief TEXT NOT NULL DEFAULT '{}',
+                    status TEXT NOT NULL CHECK (status IN (
+                        'reused', 'queued', 'running', 'done', 'failed',
+                        'unsupported', 'superseded'
+                    )),
+                    attempts INTEGER NOT NULL DEFAULT 0,
+                    last_error TEXT NOT NULL DEFAULT '',
+                    topic_id TEXT NOT NULL DEFAULT '',
+                    training_allowed INTEGER NOT NULL DEFAULT 0
+                        CHECK (training_allowed IN (0, 1)),
+                    created_at INTEGER NOT NULL,
+                    claimed_at INTEGER NOT NULL DEFAULT 0,
+                    finished_at INTEGER NOT NULL DEFAULT 0,
+
+                    UNIQUE (upload_id, section_index, topic_index)
+                );
+
+                CREATE INDEX IF NOT EXISTS idx_content_jobs_status
+                    ON content_jobs(status);
+
+                -- Every draft, check result and review decision the worker
+                -- made for a job (training data for Tinsel's own model; used
+                -- for training only when the upload allowed it).
+                CREATE TABLE IF NOT EXISTS content_job_logs (
+                    log_id TEXT PRIMARY KEY,
+                    job_id TEXT NOT NULL,
+                    attempt INTEGER NOT NULL,
+                    records TEXT NOT NULL,
+                    created_at INTEGER NOT NULL
+                );
+
                 CREATE INDEX IF NOT EXISTS idx_subjects_field
                     ON subjects(field_id);
 

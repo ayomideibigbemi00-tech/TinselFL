@@ -1,4 +1,5 @@
 import type {
+  ContentJobsOverview,
   AcademicField,
   Account,
   AnswerResult,
@@ -162,6 +163,11 @@ export function createApi(
       post<SchemeUpload>(`/api/v1/school/curriculum/uploads/${enc(uploadId)}/confirm`),
 
     // Tinsel admin portal.
+    contentJobs: () => request<ContentJobsOverview>("/api/v1/platform/content-jobs"),
+    runContentWorker: () =>
+      post<{ started: boolean; message: string }>("/api/v1/platform/content-jobs/run"),
+    requeueFailedContent: () =>
+      post<{ requeued: number }>("/api/v1/platform/content-jobs/requeue-failed"),
     institutions: () => request<InstitutionSummary[]>("/api/v1/platform/institutions"),
     setInstitutionStatus: (institutionId: string, status: "active" | "suspended") =>
       post<Institution>(`/api/v1/platform/institutions/${enc(institutionId)}/status`, {

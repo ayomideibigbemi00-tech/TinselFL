@@ -18,6 +18,11 @@ the API: learners never wait on a model.
     # Check that a runner answers
     python -m tools.generate ping --runner cloudflare
 
+    # Write the topics schools are waiting for (GitHub Actions or a PC).
+    # Needs TINSEL_API_URL and TINSEL_WORKER_TOKEN. Model lists are tried in
+    # order: "cloudflare:@cf/google/gemma-4-26b-a4b-it,ollama:gemma4:26b"
+    python -m tools.generate worker --max-jobs 2 --draft auto --review auto
+
     # Back up the training-data log as a versioned zip
     python -m tools.generate export --out backups/generation-2026-12-11.zip
 
@@ -29,6 +34,7 @@ localhost:11434) or ``auto`` (Cloudflare, then Ollama).
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 from pathlib import Path
 
@@ -104,6 +110,16 @@ def main(argv: list[str] | None = None) -> int:
     ping = commands.add_parser("ping", help="check that a runner answers")
     runner_options(ping)
 
+    worker = commands.add_parser("worker", help="write topics schools are waiting for")
+    worker.add_argument("--api", default=os.environ.get("TINSEL_API_URL", ""))
+    worker.add_argument("--max-jobs", type=int, default=2)
+    worker.add_argument(
+        "--draft", default=os.environ.get("TINSEL_DRAFT_MODELS", "auto")
+    )
+    worker.add_argument(
+        "--review", default=os.environ.get("TINSEL_REVIEW_MODELS", "auto")
+    )
+
     export = commands.add_parser("export", help="back up the training-data log")
     export.add_argument("--out", type=Path, required=True)
 
@@ -114,6 +130,9 @@ def main(argv: list[str] | None = None) -> int:
         manifest = log.export(args.out)
         print(f"Wrote {args.out}: {manifest['files']}")
         return 0
+
+    if args.command == "worker":
+        return _worker(args)
 
     try:
         runner = runner_from_name(args.runner, args.model)
@@ -186,6 +205,55 @@ def main(argv: list[str] | None = None) -> int:
     except RunnerError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
+
+
+def models_from_spec(spec: str, *, review: bool = False):
+    """A comma-separated list tried in order. Each entry is ``auto``,
+    ``cloudflare`` or ``ollama``, optionally with a model after a colon."""
+
+    from .review import reviewer_from_name
+    from .runners import FallbackRunner
+
+    make = reviewer_from_name if review else runner_from_name
+    runners = []
+
+    for entry in (part.strip() for part in spec.split(",")):
+        if not entry:
+            continue
+
+        kind, _, model = entry.partition(":")
+        runners.append(make(kind.strip(), model.strip() or None))
+
+    if not runners:
+        raise RunnerError("No models given")
+
+    return runners[0] if len(runners) == 1 else FallbackRunner(runners)
+
+
+def _worker(args: argparse.Namespace) -> int:
+    from .worker import WorkerClient, run
+
+    token = os.environ.get("TINSEL_WORKER_TOKEN", "").strip()
+
+    if not args.api or not token:
+        print("error: set TINSEL_API_URL and TINSEL_WORKER_TOKEN", file=sys.stderr)
+        return 2
+
+    try:
+        drafter = models_from_spec(args.draft)
+        reviewer = models_from_spec(args.review, review=True)
+    except RunnerError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+
+    summary = run(
+        WorkerClient(args.api, token), drafter, reviewer, max_jobs=args.max_jobs
+    )
+    print(
+        f"Claimed {summary.claimed}, done {summary.done}, failed {summary.failed}, "
+        f"handed back {summary.handed_back}. Stopped: {summary.stopped or 'job limit'}."
+    )
+    return 0
 
 
 if __name__ == "__main__":

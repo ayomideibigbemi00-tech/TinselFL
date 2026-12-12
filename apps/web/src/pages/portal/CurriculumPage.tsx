@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from "react-router";
 
 import type {
   ClassLevel,
+  ContentStatus,
   SchemeIssue,
   SchemeSection,
   SchemeUpload,
@@ -19,6 +20,16 @@ const ISSUE_HEADINGS: Record<SchemeIssue["level"], string> = {
   must_fix: "Must fix before confirming",
   check: "Please check",
   note: "For your information",
+};
+
+const CONTENT_STATUS: Record<ContentStatus, string> = {
+  reused: "Ready: Tinsel's own lessons and questions",
+  queued: "Waiting for Tinsel to write lessons and questions",
+  running: "Tinsel is writing lessons and questions now",
+  done: "Ready: lessons and questions written for your school",
+  failed: "Tinsel couldn't write this yet; Tinsel staff can see it and try again",
+  unsupported: "Not possible yet: only Mathematics lessons can be written so far",
+  superseded: "Replaced by a newer upload of the same topic",
 };
 
 const SOURCE_TAG: Record<SchemeSection["class_source"], string> = {
@@ -549,6 +560,12 @@ function SectionCard({
                     Tinsel already teaches this: {topic.reuse_topic_name}
                   </span>
                 )}
+                {topic.content_status &&
+                  !(topic.content_status === "reused" && topic.reuse_topic_id) && (
+                    <span className="muted small">
+                      {CONTENT_STATUS[topic.content_status]}
+                    </span>
+                  )}
               </span>
               {editable && (
                 <button
