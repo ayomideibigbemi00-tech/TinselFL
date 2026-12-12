@@ -142,6 +142,13 @@ bundle adds a reference for free.
   subject controls and Remove for sections and topics. Confirm is enabled
   once nothing is marked "must fix".
 
+## Tinsel Independent's own schemes
+
+`curricula/schemes/` holds one scheme of work per subject per class (JSS1 to
+SS3, 105 files) in the same plain-text layout, so Tinsel Independent's
+curriculum goes through this upload like any school's. See
+[curricula/schemes/README.md](../curricula/schemes/README.md).
+
 ## Free-tier limits (checked 12 December 2026)
 
 - Reading and splitting cost nothing and run on the API server.

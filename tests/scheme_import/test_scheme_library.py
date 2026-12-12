@@ -22,9 +22,11 @@ def test_library_has_every_class() -> None:
     assert "jss1" in folders
 
 
-@pytest.mark.parametrize("path", FILES, ids=lambda path: f"{path.parent.name}/{path.stem}")
+@pytest.mark.parametrize(
+    "path", FILES, ids=lambda path: f"{path.parent.name}/{path.stem}"
+)
 def test_scheme_splits_cleanly(path: Path) -> None:
-    extracted, split = read_scheme(path.read_bytes(), path.name)
+    _, split = read_scheme(path.read_bytes(), path.name)
 
     assert split.issues == []
     assert split.skipped == []
@@ -52,4 +54,6 @@ def test_every_class_folder_lists_its_sources() -> None:
         assert sources.exists(), folder.name
         text = sources.read_text()
         for path in folder.glob("*.txt"):
-            assert f"`{path.name}`" in text, f"{folder.name}/{path.name} not in SOURCES.md"
+            assert f"`{path.name}`" in text, (
+                f"{folder.name}/{path.name} not in SOURCES.md"
+            )

@@ -18,9 +18,9 @@ Week 2: Work, energy and power
 Week 3: Simple machines; mechanical advantage, velocity ratio and efficiency
 Week 4: Heat energy: temperature and its measurement
 Week 5: Heat energy: expansion of solids, liquids and gases
-Week 6: The particulate nature of matter
-Week 7: Kinetic theory and states of matter
-Week 8: Heat transfer
+Week 6: Heat capacity and specific heat capacity
+Week 7: Latent heat; melting, boiling and evaporation
+Week 8: The particulate nature of matter; kinetic theory and vapour pressure
 Week 9: Revision
 Week 10: Examination
 
