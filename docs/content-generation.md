@@ -6,8 +6,10 @@ or the live database yet. Decision record:
 
 ## Decisions (E, 11 December 2026)
 
-- Tinsel uses an **open-weight model it keeps a copy of** (Qwen3, Apache 2.0),
-  not a hosted API. Hosted models are left out because their terms limit
+- Tinsel uses an **open-weight model it keeps a copy of**, not a hosted API.
+  Default: Gemma 4 26B-A4B (Apache 2.0). Qwen3 30B-A3B was the first choice,
+  but Cloudflare retired it on 20 November 2026; switching took one setting,
+  which is the point of owning open weights. Hosted models are left out because their terms limit
   using outputs to build competing models, which would put future training
   data at risk.
 - Tinsel will train **its own model** later. Every draft is logged from day
@@ -30,10 +32,14 @@ source text ──> model drafts ──> Tinsel's checks ──> topic file in b
 2. `tools/generate/prompts.py`: versioned prompts (`PROMPT_VERSION`).
 3. `tools/generate/verify.py`: the model drafts, this code decides.
    Numeric answers need a `check` expression that is evaluated exactly
-   (the same evaluator the curriculum loader uses). Non-numeric maths short
+   (the same evaluator the curriculum loader uses) and that works the answer
+   out from the question's own numbers: models write checks that just repeat
+   the answer, which prove nothing. A multiple-choice check may instead be a
+   claim (`3/4 > 2/3`) that holds for the answer and fails for every other
+   option. Non-numeric maths short
    answers are refused. Typed fractions must be in lowest terms. Multiple
    choice must have exactly one option equal to the answer. True/false needs a
-   checkable `A == B`. Every `a op b = c` sum in lessons and worked examples
+   claim (`4/7 < 1`) whose truth matches the answer. Every `a op b = c` sum in lessons and worked examples
    must be true. Simplified sentences are at most 25 words, Regular 35.
    Duplicates are dropped.
 4. `tools/generate/pipeline.py`: asks again for any shortfall (up to three
@@ -65,8 +71,9 @@ and a side-by-side sample against the current topic. Nothing is written to
 `curricula/`; a person decides whether generated content replaces anything.
 
 To run without Cloudflare, install [Ollama](https://ollama.com), run
-`ollama pull qwen3:30b` (or a smaller `qwen3:8b` on a weaker machine), then use
-`--runner ollama`.
+`ollama pull gemma4:26b` (check the exact tag in Ollama's library), then use
+`--runner ollama`. Thinking mode is switched off on both runners: it used up
+the output budget before any JSON was written.
 
 **Back up the log.** `data/` is not committed. Run `export` after every
 generation session and keep the zip somewhere other than the machine that

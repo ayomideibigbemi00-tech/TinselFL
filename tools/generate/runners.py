@@ -21,17 +21,22 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from typing import Protocol
 
-# Qwen3 30B-A3B, Apache 2.0. The same weights are published for local use, so
-# Tinsel never depends on one provider to keep running it.
-DEFAULT_CLOUDFLARE_MODEL = "@cf/qwen/qwen3-30b-a3b-fp8"
-DEFAULT_OLLAMA_MODEL = "qwen3:30b"
+# Gemma 4 26B-A4B, Apache 2.0. The same weights are published for local use,
+# so Tinsel never depends on one provider to keep running it. (Qwen3 30B-A3B
+# was the first choice; Cloudflare retired it on 2026-11-20, which is exactly
+# why the runner and model are settings, not code.)
+DEFAULT_CLOUDFLARE_MODEL = "@cf/google/gemma-4-26b-a4b-it"
+DEFAULT_OLLAMA_MODEL = "gemma4:26b"
+# Thinking aloud spends the output budget before any JSON is written, and
+# Tinsel's own checks do the verifying, so it is switched off by default.
+DEFAULT_CLOUDFLARE_OPTIONS: dict = {"chat_template_kwargs": {"enable_thinking": False}}
 DEFAULT_OLLAMA_HOST = "http://localhost:11434"
 
 # Cloudflare bills Workers AI in "neurons". Per million (input, output) tokens,
 # from https://developers.cloudflare.com/workers-ai/platform/pricing/
 # (checked 2026-12-11). Used only to report quota use; unknown models report 0.
 NEURONS_PER_MILLION_TOKENS: dict[str, tuple[int, int]] = {
-    "@cf/qwen/qwen3-30b-a3b-fp8": (4_625, 30_475),
+    "@cf/qwen/qwen3-30b-a3b-fp8": (4_625, 30_475),  # retired 2026-11-20
     "@cf/google/gemma-4-26b-a4b-it": (9_091, 27_273),
     "@cf/openai/gpt-oss-120b": (31_818, 68_182),
 }
@@ -61,6 +66,8 @@ class Completion:
     model: str
     usage: Usage = field(default_factory=Usage)
     seconds: float = 0.0
+    # Neurons the provider reported, when it reports them (Workers AI does).
+    neurons: float | None = None
 
 
 class ModelRunner(Protocol):
@@ -72,6 +79,9 @@ class ModelRunner(Protocol):
 
 
 def estimate_neurons(model: str, usage: Usage) -> float:
+    """Neurons from the published price list, for runs whose provider did
+    not report them."""
+
     rates = NEURONS_PER_MILLION_TOKENS.get(model)
 
     if rates is None:
@@ -121,8 +131,9 @@ class CloudflareRunner:
     account_id: str
     api_token: str
     model: str = DEFAULT_CLOUDFLARE_MODEL
-    timeout: float = 300.0
+    timeout: float = 600.0
     transport: Transport = http_post_json
+    options: dict = field(default_factory=lambda: dict(DEFAULT_CLOUDFLARE_OPTIONS))
     name: str = "cloudflare"
 
     @classmethod
@@ -146,7 +157,11 @@ class CloudflareRunner:
         started = time.monotonic()
         reply = self.transport(
             url,
-            {"messages": _messages(system, prompt), "max_tokens": max_tokens},
+            {
+                "messages": _messages(system, prompt),
+                "max_tokens": max_tokens,
+                **self.options,
+            },
             {"Authorization": f"Bearer {self.api_token}"},
             self.timeout,
         )
@@ -156,15 +171,20 @@ class CloudflareRunner:
 
         result = reply.get("result") or {}
         text = result.get("response")
+        finish = ""
 
-        # Some models answer in the OpenAI chat format instead.
+        # Newer models answer in the OpenAI chat format instead.
         if text is None and result.get("choices"):
-            text = result["choices"][0].get("message", {}).get("content")
+            choice = result["choices"][0]
+            text = (choice.get("message") or {}).get("content")
+            finish = choice.get("finish_reason") or ""
 
         if not isinstance(text, str) or not text.strip():
-            raise RunnerError("Workers AI returned an empty reply")
+            hint = " (the output limit ran out first)" if finish == "length" else ""
+            raise RunnerError(f"Workers AI returned an empty reply{hint}")
 
         usage = result.get("usage") or {}
+        neurons = usage.get("neurons")
         return Completion(
             text=text,
             runner=self.name,
@@ -174,6 +194,7 @@ class CloudflareRunner:
                 int(usage.get("completion_tokens", 0)),
             ),
             seconds=time.monotonic() - started,
+            neurons=float(neurons) if isinstance(neurons, int | float) else None,
         )
 
 
@@ -206,6 +227,7 @@ class OllamaRunner:
                 "model": self.model,
                 "messages": _messages(system, prompt),
                 "stream": False,
+                "think": False,
                 "options": {"num_predict": max_tokens},
             },
             {},
