@@ -186,6 +186,27 @@ and extra spaces. So:
 - Use `multiple_choice` when the answer can be phrased several ways: most
   English, science and social studies questions.
 - Use `check` on numeric answers wherever the answer can be recomputed.
+- Give every question a `working`: numbered steps that get to the answer,
+  ending with `Answer: <the stored answer>`. Learners see it only after they
+  answer. `working_regular` is an optional shorter version for the Regular
+  explanation level. Generated questions get theirs from the same steps their
+  generator writes for worked examples. `tests/test_question_working.py` checks
+  that each working ends with its question's answer, and lists the classes
+  whose questions must all have one.
+
+```toml
+[[concepts.questions]]
+prompt = "What is 3/4 of 20?"
+type = "short_answer"
+answer = "15"
+working = """
+1. Find 1/4 of 20 by dividing by 4: 20 ÷ 4 = 5.
+2. 3/4 is three of those quarters: 3 × 5 = 15.
+
+Answer: 15
+"""
+difficulty = 0.3
+```
 
 ## Content rules
 

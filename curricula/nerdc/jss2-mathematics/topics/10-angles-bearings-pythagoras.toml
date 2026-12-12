@@ -275,6 +275,17 @@ generated = true
 prompt = "What is the sum of the interior angles of a pentagon (5 sides), in degrees?"
 type = "short_answer"
 answer = "540"
+working = """
+1. From one corner, a polygon with n sides splits into (n - 2) triangles. A pentagon has 5 sides, so it makes 3 triangles, each with 180°.
+2. Sum = (n - 2) × 180° = (5 - 2) × 180 = 540°.
+
+Answer: 540
+"""
+working_regular = """
+1. Sum = (n - 2) × 180° = (5 - 2) × 180 = 540°.
+
+Answer: 540
+"""
 difficulty = 0.15
 generated = true
 
@@ -282,6 +293,17 @@ generated = true
 prompt = "What is the sum of the interior angles of a dodecagon (12 sides), in degrees? Give the number without commas."
 type = "short_answer"
 answer = "1800"
+working = """
+1. From one corner, a polygon with n sides splits into (n - 2) triangles. A dodecagon has 12 sides, so it makes 10 triangles, each with 180°.
+2. Sum = (n - 2) × 180° = (12 - 2) × 180 = 1,800°.
+
+Answer: 1800
+"""
+working_regular = """
+1. Sum = (n - 2) × 180° = (12 - 2) × 180 = 1,800°.
+
+Answer: 1800
+"""
 difficulty = 0.22
 generated = true
 
@@ -296,6 +318,17 @@ difficulty = 0.3
 prompt = "What is the sum of the interior angles of a nonagon (9 sides), in degrees? Give the number without commas."
 type = "short_answer"
 answer = "1260"
+working = """
+1. From one corner, a polygon with n sides splits into (n - 2) triangles. A nonagon has 9 sides, so it makes 7 triangles, each with 180°.
+2. Sum = (n - 2) × 180° = (9 - 2) × 180 = 1,260°.
+
+Answer: 1260
+"""
+working_regular = """
+1. Sum = (n - 2) × 180° = (9 - 2) × 180 = 1,260°.
+
+Answer: 1260
+"""
 difficulty = 0.3
 generated = true
 
@@ -303,6 +336,18 @@ generated = true
 prompt = "What is each interior angle of a regular polygon with 8 sides, in degrees?"
 type = "short_answer"
 answer = "135"
+working = """
+1. The exterior angles of any polygon add up to 360°. In a regular polygon they are all equal, so each exterior angle = 360 ÷ 8 = 45°.
+2. At each corner, interior + exterior = 180° (a straight line). So each interior angle = 180 - 45 = 135°.
+
+Answer: 135
+"""
+working_regular = """
+1. Each exterior angle = 360 ÷ 8 = 45°.
+2. Each interior angle = 180 - 45 = 135°.
+
+Answer: 135
+"""
 difficulty = 0.37
 generated = true
 
@@ -310,6 +355,18 @@ generated = true
 prompt = "What is each interior angle of a regular polygon with 10 sides, in degrees?"
 type = "short_answer"
 answer = "144"
+working = """
+1. The exterior angles of any polygon add up to 360°. In a regular polygon they are all equal, so each exterior angle = 360 ÷ 10 = 36°.
+2. At each corner, interior + exterior = 180° (a straight line). So each interior angle = 180 - 36 = 144°.
+
+Answer: 144
+"""
+working_regular = """
+1. Each exterior angle = 360 ÷ 10 = 36°.
+2. Each interior angle = 180 - 36 = 144°.
+
+Answer: 144
+"""
 difficulty = 0.44
 generated = true
 
@@ -331,6 +388,19 @@ difficulty = 0.5
 prompt = "Each exterior angle of a regular polygon is 72°. How many sides does it have?"
 type = "short_answer"
 answer = "5"
+working = """
+1. The exterior angles add up to 360°.
+2. Each one is 72°, so count how many 72s make 360: 360 ÷ 72 = 5 sides.
+3. Check: 5 × 72° = 360°. ✓
+
+Answer: 5
+"""
+working_regular = """
+1. The exterior angles add up to 360°.
+2. 360 ÷ 72 = 5 sides.
+
+Answer: 5
+"""
 difficulty = 0.51
 generated = true
 
@@ -338,6 +408,19 @@ generated = true
 prompt = "Each exterior angle of a regular polygon is 20°. How many sides does it have?"
 type = "short_answer"
 answer = "18"
+working = """
+1. The exterior angles add up to 360°.
+2. Each one is 20°, so count how many 20s make 360: 360 ÷ 20 = 18 sides.
+3. Check: 18 × 20° = 360°. ✓
+
+Answer: 18
+"""
+working_regular = """
+1. The exterior angles add up to 360°.
+2. 360 ÷ 20 = 18 sides.
+
+Answer: 18
+"""
 difficulty = 0.59
 generated = true
 
@@ -352,6 +435,18 @@ difficulty = 0.6
 prompt = "Each interior angle of a regular polygon is 140°. How many sides does it have?"
 type = "short_answer"
 answer = "9"
+working = """
+1. Interior + exterior = 180° at each corner. So each exterior angle = 180 - 140 = 40°.
+2. The exterior angles add up to 360°. Number of sides = 360 ÷ 40 = 9.
+
+Answer: 9
+"""
+working_regular = """
+1. Each exterior angle = 180 - 140 = 40°.
+2. Number of sides = 360 ÷ 40 = 9.
+
+Answer: 9
+"""
 difficulty = 0.66
 generated = true
 
@@ -359,6 +454,18 @@ generated = true
 prompt = "Each interior angle of a regular polygon is 144°. How many sides does it have?"
 type = "short_answer"
 answer = "10"
+working = """
+1. Interior + exterior = 180° at each corner. So each exterior angle = 180 - 144 = 36°.
+2. The exterior angles add up to 360°. Number of sides = 360 ÷ 36 = 10.
+
+Answer: 10
+"""
+working_regular = """
+1. Each exterior angle = 180 - 144 = 36°.
+2. Number of sides = 360 ÷ 36 = 10.
+
+Answer: 10
+"""
 difficulty = 0.73
 generated = true
 
@@ -366,6 +473,19 @@ generated = true
 prompt = "Five angles of a hexagon are 110°, 111°, 111°, 119° and 102°. What is the last angle, in degrees?"
 type = "short_answer"
 answer = "167"
+working = """
+1. The angles of a hexagon add to (6 - 2) × 180 = 720°.
+2. Add the angles we know: 110 + 111 + 111 + 119 + 102 = 553.
+3. The last angle is what is left: 720 - 553 = 167°.
+
+Answer: 167
+"""
+working_regular = """
+1. The angles of a hexagon add to (6 - 2) × 180 = 720°.
+2. 720 - 553 = 167°.
+
+Answer: 167
+"""
 difficulty = 0.8
 generated = true
 
@@ -373,6 +493,19 @@ generated = true
 prompt = "Four angles of a pentagon are 104°, 99°, 114° and 121°. What is the last angle, in degrees?"
 type = "short_answer"
 answer = "102"
+working = """
+1. The angles of a pentagon add to (5 - 2) × 180 = 540°.
+2. Add the angles we know: 104 + 99 + 114 + 121 = 438.
+3. The last angle is what is left: 540 - 438 = 102°.
+
+Answer: 102
+"""
+working_regular = """
+1. The angles of a pentagon add to (5 - 2) × 180 = 540°.
+2. 540 - 438 = 102°.
+
+Answer: 102
+"""
 difficulty = 0.88
 generated = true
 
@@ -380,6 +513,19 @@ generated = true
 prompt = "Five angles of a hexagon are 126°, 118°, 96°, 138° and 97°. What is the last angle, in degrees?"
 type = "short_answer"
 answer = "145"
+working = """
+1. The angles of a hexagon add to (6 - 2) × 180 = 720°.
+2. Add the angles we know: 126 + 118 + 96 + 138 + 97 = 575.
+3. The last angle is what is left: 720 - 575 = 145°.
+
+Answer: 145
+"""
+working_regular = """
+1. The angles of a hexagon add to (6 - 2) × 180 = 720°.
+2. 720 - 575 = 145°.
+
+Answer: 145
+"""
 difficulty = 0.95
 generated = true
 
@@ -646,6 +792,17 @@ prompt = "A boy on the ground looks up at the top of a tree. The angle between t
 type = "multiple_choice"
 options = ["Reflex angle", "Angle of depression", "Bearing", "Angle of elevation"]
 answer = "Angle of elevation"
+working = """
+1. Both angles are measured from the horizontal: elevation when looking up, depression when looking down.
+2. Here the person is looking up, so it is the angle of elevation.
+
+Answer: Angle of elevation
+"""
+working_regular = """
+1. Both angles are measured from the horizontal: elevation when looking up, depression when looking down.
+
+Answer: Angle of elevation
+"""
 difficulty = 0.15
 generated = true
 
@@ -661,6 +818,17 @@ prompt = "A woman on a cliff looks down at a boat. The angle between the horizon
 type = "multiple_choice"
 options = ["Bearing", "Reflex angle", "Angle of elevation", "Angle of depression"]
 answer = "Angle of depression"
+working = """
+1. Both angles are measured from the horizontal: elevation when looking up, depression when looking down.
+2. Here the person is looking down, so it is the angle of depression.
+
+Answer: Angle of depression
+"""
+working_regular = """
+1. Both angles are measured from the horizontal: elevation when looking up, depression when looking down.
+
+Answer: Angle of depression
+"""
 difficulty = 0.22
 generated = true
 
@@ -675,6 +843,17 @@ prompt = "A woman on a cliff looks down at a boat. The angle between the horizon
 type = "multiple_choice"
 options = ["Bearing", "Reflex angle", "Angle of depression", "Angle of elevation"]
 answer = "Angle of depression"
+working = """
+1. Both angles are measured from the horizontal: elevation when looking up, depression when looking down.
+2. Here the person is looking down, so it is the angle of depression.
+
+Answer: Angle of depression
+"""
+working_regular = """
+1. Both angles are measured from the horizontal: elevation when looking up, depression when looking down.
+
+Answer: Angle of depression
+"""
 difficulty = 0.3
 generated = true
 
@@ -682,6 +861,19 @@ generated = true
 prompt = "The angle of elevation of a kite from Amaka is 61°. What is the angle of depression of Amaka from the kite, in degrees?"
 type = "short_answer"
 answer = "61"
+working = """
+1. Picture a flat (horizontal) line at Amaka's eyes and another at the kite. The line of sight joins them.
+2. The two horizontal lines are parallel, so the angles are alternate angles.
+3. Alternate angles are equal, so the angle of depression is 61°.
+
+Answer: 61
+"""
+working_regular = """
+1. The two horizontal lines are parallel, so the angles are alternate angles.
+2. They are equal: 61°.
+
+Answer: 61
+"""
 difficulty = 0.37
 generated = true
 
@@ -695,6 +887,19 @@ difficulty = 0.4
 prompt = "The angle of elevation of a kite from Uche is 40°. What is the angle of depression of Uche from the kite, in degrees?"
 type = "short_answer"
 answer = "40"
+working = """
+1. Picture a flat (horizontal) line at Uche's eyes and another at the kite. The line of sight joins them.
+2. The two horizontal lines are parallel, so the angles are alternate angles.
+3. Alternate angles are equal, so the angle of depression is 40°.
+
+Answer: 40
+"""
+working_regular = """
+1. The two horizontal lines are parallel, so the angles are alternate angles.
+2. They are equal: 40°.
+
+Answer: 40
+"""
 difficulty = 0.44
 generated = true
 
@@ -702,6 +907,18 @@ generated = true
 prompt = "From the top of a tower, the line of sight to a car makes 30° with the vertical. What is the angle of depression of the car, in degrees?"
 type = "short_answer"
 answer = "60"
+working = """
+1. An angle of depression is measured from the horizontal, not the vertical. The horizontal and the vertical are at 90° to each other.
+2. So the angle from the horizontal is what is left of 90°: 90 - 30 = 60°.
+
+Answer: 60
+"""
+working_regular = """
+1. The horizontal and the vertical are at 90°.
+2. Angle of depression = 90 - 30 = 60°.
+
+Answer: 60
+"""
 difficulty = 0.51
 generated = true
 
@@ -709,6 +926,18 @@ generated = true
 prompt = "From the top of a tower, the line of sight to a car makes 77° with the vertical. What is the angle of depression of the car, in degrees?"
 type = "short_answer"
 answer = "13"
+working = """
+1. An angle of depression is measured from the horizontal, not the vertical. The horizontal and the vertical are at 90° to each other.
+2. So the angle from the horizontal is what is left of 90°: 90 - 77 = 13°.
+
+Answer: 13
+"""
+working_regular = """
+1. The horizontal and the vertical are at 90°.
+2. Angle of depression = 90 - 77 = 13°.
+
+Answer: 13
+"""
 difficulty = 0.59
 generated = true
 
@@ -722,6 +951,19 @@ difficulty = 0.6
 prompt = "From a point 27 m from the foot of a pole, the angle of elevation of its top is 45°. How tall is the pole, in metres?"
 type = "short_answer"
 answer = "27"
+working = """
+1. The pole, the ground and the line of sight make a right-angled triangle. Its angles are 90°, 45° and 180 - 90 - 45 = 45°.
+2. With a 45° angle, the right-angled triangle has two equal angles, so it is isosceles.
+3. In an isosceles triangle, the sides opposite the equal angles are equal. So the height equals the distance along the ground: 27 m.
+
+Answer: 27
+"""
+working_regular = """
+1. With a 45° angle, the right-angled triangle has two equal angles, so it is isosceles.
+2. The height equals the distance along the ground: 27 m.
+
+Answer: 27
+"""
 difficulty = 0.66
 generated = true
 
@@ -729,6 +971,19 @@ generated = true
 prompt = "From a point 45 m from the foot of a pole, the angle of elevation of its top is 45°. How tall is the pole, in metres?"
 type = "short_answer"
 answer = "45"
+working = """
+1. The pole, the ground and the line of sight make a right-angled triangle. Its angles are 90°, 45° and 180 - 90 - 45 = 45°.
+2. With a 45° angle, the right-angled triangle has two equal angles, so it is isosceles.
+3. In an isosceles triangle, the sides opposite the equal angles are equal. So the height equals the distance along the ground: 45 m.
+
+Answer: 45
+"""
+working_regular = """
+1. With a 45° angle, the right-angled triangle has two equal angles, so it is isosceles.
+2. The height equals the distance along the ground: 45 m.
+
+Answer: 45
+"""
 difficulty = 0.73
 generated = true
 
@@ -736,6 +991,19 @@ generated = true
 prompt = "A girl whose eyes are 1.5 m above the ground stands 8 m from a building. The angle of elevation of the top of the building from her eyes is 45°. How tall is the building, in metres?"
 type = "short_answer"
 answer = "9.5"
+working = """
+1. The 45° angle is measured from her eyes, not from the ground. So the triangle starts at eye level.
+2. From eye level, the 45° triangle rises 8 m (equal to the distance).
+3. The building also has the part below her eye level. Add her eye height: 8 + 1.5 = 9.5 m.
+
+Answer: 9.5
+"""
+working_regular = """
+1. From eye level, the 45° triangle rises 8 m (equal to the distance).
+2. Add her eye height: 8 + 1.5 = 9.5 m.
+
+Answer: 9.5
+"""
 difficulty = 0.8
 generated = true
 
@@ -743,6 +1011,19 @@ generated = true
 prompt = "A girl whose eyes are 1.5 m above the ground stands 44 m from a building. The angle of elevation of the top of the building from her eyes is 45°. How tall is the building, in metres?"
 type = "short_answer"
 answer = "45.5"
+working = """
+1. The 45° angle is measured from her eyes, not from the ground. So the triangle starts at eye level.
+2. From eye level, the 45° triangle rises 44 m (equal to the distance).
+3. The building also has the part below her eye level. Add her eye height: 44 + 1.5 = 45.5 m.
+
+Answer: 45.5
+"""
+working_regular = """
+1. From eye level, the 45° triangle rises 44 m (equal to the distance).
+2. Add her eye height: 44 + 1.5 = 45.5 m.
+
+Answer: 45.5
+"""
 difficulty = 0.88
 generated = true
 
@@ -750,6 +1031,19 @@ generated = true
 prompt = "A girl whose eyes are 1.8 m above the ground stands 17 m from a building. The angle of elevation of the top of the building from her eyes is 45°. How tall is the building, in metres?"
 type = "short_answer"
 answer = "18.8"
+working = """
+1. The 45° angle is measured from her eyes, not from the ground. So the triangle starts at eye level.
+2. From eye level, the 45° triangle rises 17 m (equal to the distance).
+3. The building also has the part below her eye level. Add her eye height: 17 + 1.8 = 18.8 m.
+
+Answer: 18.8
+"""
+working_regular = """
+1. From eye level, the 45° triangle rises 17 m (equal to the distance).
+2. Add her eye height: 17 + 1.8 = 18.8 m.
+
+Answer: 18.8
+"""
 difficulty = 0.95
 generated = true
 
@@ -1021,6 +1315,19 @@ prompt = "What is the three-figure bearing of due south?"
 type = "multiple_choice"
 options = ["225°", "090°", "135°", "180°"]
 answer = "180°"
+working = """
+1. Bearings are measured clockwise from north, with three figures.
+2. Going clockwise from north: east is 090°, south is 180°, west is 270°. The in-between points (NE, SE, SW, NW) are 45° more than the point before them.
+3. Due south is 180°.
+
+Answer: 180°
+"""
+working_regular = """
+1. Bearings are measured clockwise from north, with three figures.
+2. Due south is 180°.
+
+Answer: 180°
+"""
 difficulty = 0.15
 generated = true
 
@@ -1036,6 +1343,19 @@ prompt = "What is the three-figure bearing of due east?"
 type = "multiple_choice"
 options = ["270°", "135°", "090°", "225°"]
 answer = "090°"
+working = """
+1. Bearings are measured clockwise from north, with three figures.
+2. Going clockwise from north: east is 090°, south is 180°, west is 270°. The in-between points (NE, SE, SW, NW) are 45° more than the point before them.
+3. Due east is 090°.
+
+Answer: 090°
+"""
+working_regular = """
+1. Bearings are measured clockwise from north, with three figures.
+2. Due east is 090°.
+
+Answer: 090°
+"""
 difficulty = 0.22
 generated = true
 
@@ -1044,6 +1364,19 @@ prompt = "What is the three-figure bearing of north-east?"
 type = "multiple_choice"
 options = ["045°", "180°", "000°", "090°"]
 answer = "045°"
+working = """
+1. Bearings are measured clockwise from north, with three figures.
+2. Going clockwise from north: east is 090°, south is 180°, west is 270°. The in-between points (NE, SE, SW, NW) are 45° more than the point before them.
+3. North-east is 045°.
+
+Answer: 045°
+"""
+working_regular = """
+1. Bearings are measured clockwise from north, with three figures.
+2. North-east is 045°.
+
+Answer: 045°
+"""
 difficulty = 0.3
 generated = true
 
@@ -1051,6 +1384,18 @@ generated = true
 prompt = "The bearing of Q from P is 036°. What is the bearing of P from Q? Give the three digits only."
 type = "short_answer"
 answer = "216"
+working = """
+1. The bearing of P from Q points the opposite way, so it differs by 180°. Add 180° if the bearing is less than 180°; otherwise take 180° away.
+2. 36 + 180 = 216, so the bearing is 216°.
+
+Answer: 216
+"""
+working_regular = """
+1. The back bearing differs by 180°.
+2. 36 + 180 = 216, so the bearing is 216°.
+
+Answer: 216
+"""
 difficulty = 0.37
 generated = true
 
@@ -1058,6 +1403,18 @@ generated = true
 prompt = "The bearing of Q from P is 146°. What is the bearing of P from Q? Give the three digits only."
 type = "short_answer"
 answer = "326"
+working = """
+1. The bearing of P from Q points the opposite way, so it differs by 180°. Add 180° if the bearing is less than 180°; otherwise take 180° away.
+2. 146 + 180 = 326, so the bearing is 326°.
+
+Answer: 326
+"""
+working_regular = """
+1. The back bearing differs by 180°.
+2. 146 + 180 = 326, so the bearing is 326°.
+
+Answer: 326
+"""
 difficulty = 0.44
 generated = true
 
@@ -1079,6 +1436,18 @@ difficulty = 0.5
 prompt = "The bearing of Q from P is 292°. What is the bearing of P from Q? Give the three digits only."
 type = "short_answer"
 answer = "112"
+working = """
+1. The bearing of P from Q points the opposite way, so it differs by 180°. Add 180° if the bearing is less than 180°; otherwise take 180° away.
+2. 292 - 180 = 112, so the bearing is 112°.
+
+Answer: 112
+"""
+working_regular = """
+1. The back bearing differs by 180°.
+2. 292 - 180 = 112, so the bearing is 112°.
+
+Answer: 112
+"""
 difficulty = 0.51
 generated = true
 
@@ -1086,6 +1455,18 @@ generated = true
 prompt = "The bearing of Q from P is 270°. What is the bearing of P from Q? Give the three digits only."
 type = "short_answer"
 answer = "090"
+working = """
+1. The bearing of P from Q points the opposite way, so it differs by 180°. Add 180° if the bearing is less than 180°; otherwise take 180° away.
+2. 270 - 180 = 90, so the bearing is 090°.
+
+Answer: 090
+"""
+working_regular = """
+1. The back bearing differs by 180°.
+2. 270 - 180 = 90, so the bearing is 090°.
+
+Answer: 090
+"""
 difficulty = 0.59
 generated = true
 
@@ -1094,6 +1475,18 @@ prompt = "Which three-figure bearing is the same as N 48° W?"
 type = "multiple_choice"
 options = ["228°", "312°", "048°", "132°"]
 answer = "312°"
+working = """
+1. Start facing north and turn 48° towards the west.
+2. Measured clockwise from north, that is 360° - 48° = 312° (back from north towards west).
+
+Answer: 312°
+"""
+working_regular = """
+1. Start facing north and turn 48° towards the west.
+2. Measured clockwise from north, that is 312°.
+
+Answer: 312°
+"""
 difficulty = 0.66
 generated = true
 
@@ -1109,6 +1502,18 @@ prompt = "Which three-figure bearing is the same as N 27° W?"
 type = "multiple_choice"
 options = ["027°", "207°", "153°", "333°"]
 answer = "333°"
+working = """
+1. Start facing north and turn 27° towards the west.
+2. Measured clockwise from north, that is 360° - 27° = 333° (back from north towards west).
+
+Answer: 333°
+"""
+working_regular = """
+1. Start facing north and turn 27° towards the west.
+2. Measured clockwise from north, that is 333°.
+
+Answer: 333°
+"""
 difficulty = 0.73
 generated = true
 
@@ -1116,6 +1521,18 @@ generated = true
 prompt = "From a school, the bearing of a market is 125° and the bearing of a church is 305°. What is the angle between the two directions, in degrees?"
 type = "short_answer"
 answer = "180"
+working = """
+1. Both bearings are measured from the same north line, so the angle between them is the difference: 305 - 125 = 180°.
+2. The smaller angle between them is 180°.
+
+Answer: 180
+"""
+working_regular = """
+1. 305 - 125 = 180°.
+2. The smaller angle between them is 180°.
+
+Answer: 180
+"""
 difficulty = 0.8
 generated = true
 
@@ -1123,6 +1540,18 @@ generated = true
 prompt = "From a school, the bearing of a market is 270° and the bearing of a church is 315°. What is the angle between the two directions, in degrees?"
 type = "short_answer"
 answer = "45"
+working = """
+1. Both bearings are measured from the same north line, so the angle between them is the difference: 315 - 270 = 45°.
+2. The smaller angle between them is 45°.
+
+Answer: 45
+"""
+working_regular = """
+1. 315 - 270 = 45°.
+2. The smaller angle between them is 45°.
+
+Answer: 45
+"""
 difficulty = 0.88
 generated = true
 
@@ -1130,6 +1559,18 @@ generated = true
 prompt = "From a school, the bearing of a market is 065° and the bearing of a church is 300°. What is the angle between the two directions, in degrees?"
 type = "short_answer"
 answer = "125"
+working = """
+1. Both bearings are measured from the same north line, so the angle between them is the difference: 300 - 65 = 235°.
+2. That is more than 180°, so the smaller angle is 360 - 235 = 125°.
+
+Answer: 125
+"""
+working_regular = """
+1. 300 - 65 = 235°.
+2. That is more than 180°, so the smaller angle is 360 - 235 = 125°.
+
+Answer: 125
+"""
 difficulty = 0.95
 generated = true
 
@@ -1382,6 +1823,19 @@ generated = true
 prompt = "The two shorter sides of a right-angled triangle are 3 cm and 4 cm. How long is the hypotenuse, in cm?"
 type = "short_answer"
 answer = "5"
+working = """
+1. The hypotenuse is the longest side, opposite the right angle. Pythagoras: c² = a² + b².
+2. c² = 3² + 4² = 9 + 16 = 25.
+3. Take the square root: c = √25 = 5 cm, because 5 × 5 = 25.
+
+Answer: 5
+"""
+working_regular = """
+1. c² = 3² + 4² = 9 + 16 = 25.
+2. c = √25 = 5 cm.
+
+Answer: 5
+"""
 difficulty = 0.15
 generated = true
 
@@ -1389,6 +1843,19 @@ generated = true
 prompt = "The two shorter sides of a right-angled triangle are 12 cm and 16 cm. How long is the hypotenuse, in cm?"
 type = "short_answer"
 answer = "20"
+working = """
+1. The hypotenuse is the longest side, opposite the right angle. Pythagoras: c² = a² + b².
+2. c² = 12² + 16² = 144 + 256 = 400.
+3. Take the square root: c = √400 = 20 cm, because 20 × 20 = 400.
+
+Answer: 20
+"""
+working_regular = """
+1. c² = 12² + 16² = 144 + 256 = 400.
+2. c = √400 = 20 cm.
+
+Answer: 20
+"""
 difficulty = 0.22
 generated = true
 
@@ -1402,6 +1869,19 @@ difficulty = 0.3
 prompt = "The two shorter sides of a right-angled triangle are 20 cm and 48 cm. How long is the hypotenuse, in cm?"
 type = "short_answer"
 answer = "52"
+working = """
+1. The hypotenuse is the longest side, opposite the right angle. Pythagoras: c² = a² + b².
+2. c² = 20² + 48² = 400 + 2,304 = 2,704.
+3. Take the square root: c = √2,704 = 52 cm, because 52 × 52 = 2,704.
+
+Answer: 52
+"""
+working_regular = """
+1. c² = 20² + 48² = 400 + 2,304 = 2,704.
+2. c = √2,704 = 52 cm.
+
+Answer: 52
+"""
 difficulty = 0.3
 generated = true
 
@@ -1409,6 +1889,19 @@ generated = true
 prompt = "A right-angled triangle has hypotenuse 17 m and one side 8 m. How long is the other side, in m?"
 type = "short_answer"
 answer = "15"
+working = """
+1. We know the hypotenuse and want a shorter side, so subtract: b² = c² - a².
+2. b² = 17² - 8² = 289 - 64 = 225.
+3. Take the square root: b = √225 = 15 m, because 15 × 15 = 225.
+
+Answer: 15
+"""
+working_regular = """
+1. b² = 17² - 8² = 289 - 64 = 225.
+2. b = √225 = 15 m.
+
+Answer: 15
+"""
 difficulty = 0.37
 generated = true
 
@@ -1422,6 +1915,19 @@ difficulty = 0.4
 prompt = "A right-angled triangle has hypotenuse 26 m and one side 10 m. How long is the other side, in m?"
 type = "short_answer"
 answer = "24"
+working = """
+1. We know the hypotenuse and want a shorter side, so subtract: b² = c² - a².
+2. b² = 26² - 10² = 676 - 100 = 576.
+3. Take the square root: b = √576 = 24 m, because 24 × 24 = 576.
+
+Answer: 24
+"""
+working_regular = """
+1. b² = 26² - 10² = 676 - 100 = 576.
+2. b = √576 = 24 m.
+
+Answer: 24
+"""
 difficulty = 0.44
 generated = true
 
@@ -1429,6 +1935,12 @@ generated = true
 prompt = "True or false: a triangle with sides 5 cm, 12 cm and 14 cm has a right angle."
 type = "true_false"
 answer = "False"
+working = """
+1. Check whether the squares of the two shorter sides add up to the square of the longest side.
+2. 5² + 12² = 169 and 14² = 196, so they are not equal: no right angle.
+
+Answer: False
+"""
 difficulty = 0.51
 generated = true
 
@@ -1436,6 +1948,12 @@ generated = true
 prompt = "True or false: a triangle with sides 24 cm, 45 cm and 51 cm has a right angle."
 type = "true_false"
 answer = "True"
+working = """
+1. Check whether the squares of the two shorter sides add up to the square of the longest side.
+2. 24² + 45² = 2,601 and 51² = 2,601, so they are equal: it has a right angle.
+
+Answer: True
+"""
 difficulty = 0.59
 generated = true
 
@@ -1456,6 +1974,18 @@ difficulty = 0.6
 prompt = "A rectangular field is 60 m long and 32 m wide. How long is the path straight across it from corner to corner, in metres?"
 type = "short_answer"
 answer = "68"
+working = """
+1. The corners of a rectangle are right angles. The diagonal cuts the field into two right-angled triangles, and the diagonal is the hypotenuse.
+2. Diagonal² = 60² + 32² = 3,600 + 1,024 = 4,624. Diagonal = √4,624 = 68 m.
+
+Answer: 68
+"""
+working_regular = """
+1. The diagonal is the hypotenuse of a right-angled triangle.
+2. √(60² + 32²) = √4,624 = 68 m.
+
+Answer: 68
+"""
 difficulty = 0.66
 generated = true
 
@@ -1463,6 +1993,18 @@ generated = true
 prompt = "A rectangular field is 4 m long and 3 m wide. How long is the path straight across it from corner to corner, in metres?"
 type = "short_answer"
 answer = "5"
+working = """
+1. The corners of a rectangle are right angles. The diagonal cuts the field into two right-angled triangles, and the diagonal is the hypotenuse.
+2. Diagonal² = 4² + 3² = 16 + 9 = 25. Diagonal = √25 = 5 m.
+
+Answer: 5
+"""
+working_regular = """
+1. The diagonal is the hypotenuse of a right-angled triangle.
+2. √(4² + 3²) = √25 = 5 m.
+
+Answer: 5
+"""
 difficulty = 0.73
 generated = true
 
@@ -1470,6 +2012,13 @@ generated = true
 prompt = "A ladder 6 m long leans against a wall and reaches 4.8 m up the wall. How far is its foot from the wall, in metres?"
 type = "short_answer"
 answer = "3.6"
+working = """
+1. The ladder is the hypotenuse; the wall and the ground make the right angle.
+2. Distance² = 6² - 4.8² = 36 - 23.04 = 12.96.
+3. Distance = √12.96 = 3.6 m.
+
+Answer: 3.6
+"""
 difficulty = 0.8
 generated = true
 
@@ -1477,6 +2026,13 @@ generated = true
 prompt = "A ladder 3 m long leans against a wall. Its foot is 1.8 m from the wall. How high up the wall does it reach, in metres?"
 type = "short_answer"
 answer = "2.4"
+working = """
+1. The ladder is the hypotenuse; the wall and the ground make the right angle.
+2. Height² = 3² - 1.8² = 9 - 3.24 = 5.76.
+3. Height = √5.76 = 2.4 m.
+
+Answer: 2.4
+"""
 difficulty = 0.88
 generated = true
 
@@ -1484,5 +2040,12 @@ generated = true
 prompt = "A ladder 7.8 m long leans against a wall. Its foot is 3 m from the wall. How high up the wall does it reach, in metres?"
 type = "short_answer"
 answer = "7.2"
+working = """
+1. The ladder is the hypotenuse; the wall and the ground make the right angle.
+2. Height² = 7.8² - 3² = 60.84 - 9 = 51.84.
+3. Height = √51.84 = 7.2 m.
+
+Answer: 7.2
+"""
 difficulty = 0.95
 generated = true

@@ -160,6 +160,9 @@ export interface AnswerResult {
   is_correct: boolean;
   /** Only after a wrong answer. */
   correct_answer?: string | null;
+  /** How to work it out, step by step ("" until written). */
+  working?: string;
+  working_regular?: string;
 }
 
 // Teacher, school admin and Tinsel admin portals (apps/api schemas).

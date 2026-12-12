@@ -289,6 +289,19 @@ generated = true
 prompt = "Change 102 (base three) to base ten."
 type = "short_answer"
 answer = "11"
+working = """
+1. In base three, each place is worth 3 times the place on its right. From the right the place values are 1, 3, 9.
+2. Multiply each digit by its place value and add: 102 (base three) = 1 × 9 + 0 × 3 + 2 × 1.
+3. = 11.
+
+Answer: 11
+"""
+working_regular = """
+1. 102 (base three) = 1 × 9 + 0 × 3 + 2 × 1.
+2. = 11.
+
+Answer: 11
+"""
 difficulty = 0.15
 generated = true
 
@@ -296,6 +309,19 @@ generated = true
 prompt = "Change 141 (base five) to base ten."
 type = "short_answer"
 answer = "46"
+working = """
+1. In base five, each place is worth 5 times the place on its right. From the right the place values are 1, 5, 25.
+2. Multiply each digit by its place value and add: 141 (base five) = 1 × 25 + 4 × 5 + 1 × 1.
+3. = 46.
+
+Answer: 46
+"""
+working_regular = """
+1. 141 (base five) = 1 × 25 + 4 × 5 + 1 × 1.
+2. = 46.
+
+Answer: 46
+"""
 difficulty = 0.22
 generated = true
 
@@ -310,6 +336,19 @@ difficulty = 0.3
 prompt = "Change 104 (base nine) to base ten."
 type = "short_answer"
 answer = "85"
+working = """
+1. In base nine, each place is worth 9 times the place on its right. From the right the place values are 1, 9, 81.
+2. Multiply each digit by its place value and add: 104 (base nine) = 1 × 81 + 0 × 9 + 4 × 1.
+3. = 85.
+
+Answer: 85
+"""
+working_regular = """
+1. 104 (base nine) = 1 × 81 + 0 × 9 + 4 × 1.
+2. = 85.
+
+Answer: 85
+"""
 difficulty = 0.3
 generated = true
 
@@ -317,6 +356,19 @@ generated = true
 prompt = "Change 327 (base ten) to base eight. Type the digits only."
 type = "short_answer"
 answer = "507"
+working = """
+1. Divide by 8 again and again, writing down each remainder (r), until the answer is 0: 327 ÷ 8 = 40 r 7; 40 ÷ 8 = 5 r 0; 5 ÷ 8 = 0 r 5.
+2. Read the remainders from the last to the first: 507.
+3. Check: 5 × 64 + 0 × 8 + 7 × 1 = 327. ✓
+
+Answer: 507
+"""
+working_regular = """
+1. Divide by 8 again and again: 327 ÷ 8 = 40 r 7; 40 ÷ 8 = 5 r 0; 5 ÷ 8 = 0 r 5.
+2. Read the remainders from the last to the first: 507.
+
+Answer: 507
+"""
 difficulty = 0.37
 generated = true
 
@@ -331,6 +383,19 @@ difficulty = 0.4
 prompt = "Change 635 (base ten) to base nine. Type the digits only."
 type = "short_answer"
 answer = "775"
+working = """
+1. Divide by 9 again and again, writing down each remainder (r), until the answer is 0: 635 ÷ 9 = 70 r 5; 70 ÷ 9 = 7 r 7; 7 ÷ 9 = 0 r 7.
+2. Read the remainders from the last to the first: 775.
+3. Check: 7 × 81 + 7 × 9 + 5 × 1 = 635. ✓
+
+Answer: 775
+"""
+working_regular = """
+1. Divide by 9 again and again: 635 ÷ 9 = 70 r 5; 70 ÷ 9 = 7 r 7; 7 ÷ 9 = 0 r 7.
+2. Read the remainders from the last to the first: 775.
+
+Answer: 775
+"""
 difficulty = 0.44
 generated = true
 
@@ -351,6 +416,18 @@ difficulty = 0.5
 prompt = "True or false: 934 could be a number written in base six."
 type = "true_false"
 answer = "False"
+working = """
+1. A base has as many digits as its number, starting at 0. So base six uses only the digits 0 to 5. A digit of 6 or more is not allowed.
+2. The largest digit in 934 is 9, so it cannot.
+
+Answer: False
+"""
+working_regular = """
+1. Base six uses only the digits 0 to 5.
+2. The largest digit in 934 is 9, so it cannot.
+
+Answer: False
+"""
 difficulty = 0.51
 generated = true
 
@@ -358,6 +435,18 @@ generated = true
 prompt = "True or false: 1210 could be a number written in base three."
 type = "true_false"
 answer = "True"
+working = """
+1. A base has as many digits as its number, starting at 0. So base three uses only the digits 0 to 2. A digit of 3 or more is not allowed.
+2. The largest digit in 1210 is 2, so it can be a base three number.
+
+Answer: True
+"""
+working_regular = """
+1. Base three uses only the digits 0 to 2.
+2. The largest digit in 1210 is 2, so it can be a base three number.
+
+Answer: True
+"""
 difficulty = 0.59
 generated = true
 
@@ -365,6 +454,22 @@ generated = true
 prompt = "Change 50 (base seven) to base six. Type the digits only."
 type = "short_answer"
 answer = "55"
+working = """
+1. There is no direct way, so go through base ten: first change to base ten, then change from base ten to the new base.
+2. 50 (base seven) = 5 × 7 + 0 × 1 = 35.
+3. Now 35 ÷ 6 = 5 r 5; 5 ÷ 6 = 0 r 5.
+4. Reading the remainders upwards: 55 (base six).
+
+Answer: 55
+"""
+working_regular = """
+1. Go through base ten.
+2. 50 (base seven) = 5 × 7 + 0 × 1 = 35.
+3. Now 35 ÷ 6 = 5 r 5; 5 ÷ 6 = 0 r 5.
+4. Reading the remainders upwards: 55 (base six).
+
+Answer: 55
+"""
 difficulty = 0.66
 generated = true
 
@@ -372,6 +477,22 @@ generated = true
 prompt = "Change 32 (base seven) to base two. Type the digits only."
 type = "short_answer"
 answer = "10111"
+working = """
+1. There is no direct way, so go through base ten: first change to base ten, then change from base ten to the new base.
+2. 32 (base seven) = 3 × 7 + 2 × 1 = 23.
+3. Now 23 ÷ 2 = 11 r 1; 11 ÷ 2 = 5 r 1; 5 ÷ 2 = 2 r 1; 2 ÷ 2 = 1 r 0; 1 ÷ 2 = 0 r 1.
+4. Reading the remainders upwards: 10111 (base two).
+
+Answer: 10111
+"""
+working_regular = """
+1. Go through base ten.
+2. 32 (base seven) = 3 × 7 + 2 × 1 = 23.
+3. Now 23 ÷ 2 = 11 r 1; 11 ÷ 2 = 5 r 1; 5 ÷ 2 = 2 r 1; 2 ÷ 2 = 1 r 0; 1 ÷ 2 = 0 r 1.
+4. Reading the remainders upwards: 10111 (base two).
+
+Answer: 10111
+"""
 difficulty = 0.73
 generated = true
 
@@ -379,6 +500,19 @@ generated = true
 prompt = "The number 22 in an unknown base b equals 8 in base ten. What is b?"
 type = "short_answer"
 answer = "3"
+working = """
+1. In base b, the left digit is in the b's place and the right digit is in the units place. So 22 (base b) = 2 × b + 2.
+2. Make an equation: 2b + 2 = 8. Take 2 from both sides: 2b = 6. Divide by 2: b = 3.
+3. Check: 2 × 3 + 2 = 8. ✓
+
+Answer: 3
+"""
+working_regular = """
+1. 22 (base b) = 2 × b + 2.
+2. 2b + 2 = 8, so 2b = 6 and b = 3.
+
+Answer: 3
+"""
 difficulty = 0.8
 generated = true
 
@@ -386,6 +520,19 @@ generated = true
 prompt = "The number 31 in an unknown base b equals 28 in base ten. What is b?"
 type = "short_answer"
 answer = "9"
+working = """
+1. In base b, the left digit is in the b's place and the right digit is in the units place. So 31 (base b) = 3 × b + 1.
+2. Make an equation: 3b + 1 = 28. Take 1 from both sides: 3b = 27. Divide by 3: b = 9.
+3. Check: 3 × 9 + 1 = 28. ✓
+
+Answer: 9
+"""
+working_regular = """
+1. 31 (base b) = 3 × b + 1.
+2. 3b + 1 = 28, so 3b = 27 and b = 9.
+
+Answer: 9
+"""
 difficulty = 0.88
 generated = true
 
@@ -393,6 +540,19 @@ generated = true
 prompt = "The number 14 in an unknown base b equals 11 in base ten. What is b?"
 type = "short_answer"
 answer = "7"
+working = """
+1. In base b, the left digit is in the b's place and the right digit is in the units place. So 14 (base b) = 1 × b + 4.
+2. Make an equation: 1b + 4 = 11. Take 4 from both sides: 1b = 7. Divide by 1: b = 7.
+3. Check: 1 × 7 + 4 = 11. ✓
+
+Answer: 7
+"""
+working_regular = """
+1. 14 (base b) = 1 × b + 4.
+2. 1b + 4 = 11, so 1b = 7 and b = 7.
+
+Answer: 7
+"""
 difficulty = 0.95
 generated = true
 
@@ -673,6 +833,20 @@ generated = true
 prompt = "Work out 40 + 30 in base five. Type the digits only."
 type = "short_answer"
 answer = "120"
+working = """
+1. One safe way: change both numbers to base ten. 40 (base five) = 4 × 5 + 0 × 1 = 20, and 30 (base five) = 3 × 5 + 0 × 1 = 15.
+2. Add in base ten: 20 + 15 = 35. Change back to base five: 35 ÷ 5 = 7 r 0; 7 ÷ 5 = 1 r 2; 1 ÷ 5 = 0 r 1. Reading the remainders upwards gives 120.
+3. (Adding column by column, carry 1 each time a column reaches 5.)
+
+Answer: 120
+"""
+working_regular = """
+1. In base ten: 40 (base five) = 20 and 30 (base five) = 15.
+2. 20 + 15 = 35, which is 120 in base five.
+3. (Adding column by column, carry 1 each time a column reaches 5.)
+
+Answer: 120
+"""
 difficulty = 0.15
 generated = true
 
@@ -680,6 +854,20 @@ generated = true
 prompt = "Work out 32 + 10 in base four. Type the digits only."
 type = "short_answer"
 answer = "102"
+working = """
+1. One safe way: change both numbers to base ten. 32 (base four) = 3 × 4 + 2 × 1 = 14, and 10 (base four) = 1 × 4 + 0 × 1 = 4.
+2. Add in base ten: 14 + 4 = 18. Change back to base four: 18 ÷ 4 = 4 r 2; 4 ÷ 4 = 1 r 0; 1 ÷ 4 = 0 r 1. Reading the remainders upwards gives 102.
+3. (Adding column by column, carry 1 each time a column reaches 4.)
+
+Answer: 102
+"""
+working_regular = """
+1. In base ten: 32 (base four) = 14 and 10 (base four) = 4.
+2. 14 + 4 = 18, which is 102 in base four.
+3. (Adding column by column, carry 1 each time a column reaches 4.)
+
+Answer: 102
+"""
 difficulty = 0.22
 generated = true
 
@@ -687,6 +875,20 @@ generated = true
 prompt = "Work out 41 + 25 in base eight. Type the digits only."
 type = "short_answer"
 answer = "66"
+working = """
+1. One safe way: change both numbers to base ten. 41 (base eight) = 4 × 8 + 1 × 1 = 33, and 25 (base eight) = 2 × 8 + 5 × 1 = 21.
+2. Add in base ten: 33 + 21 = 54. Change back to base eight: 54 ÷ 8 = 6 r 6; 6 ÷ 8 = 0 r 6. Reading the remainders upwards gives 66.
+3. (Adding column by column, carry 1 each time a column reaches 8.)
+
+Answer: 66
+"""
+working_regular = """
+1. In base ten: 41 (base eight) = 33 and 25 (base eight) = 21.
+2. 33 + 21 = 54, which is 66 in base eight.
+3. (Adding column by column, carry 1 each time a column reaches 8.)
+
+Answer: 66
+"""
 difficulty = 0.3
 generated = true
 
@@ -694,6 +896,20 @@ generated = true
 prompt = "Work out 85 + 54 in base nine. Type the digits only."
 type = "short_answer"
 answer = "150"
+working = """
+1. One safe way: change both numbers to base ten. 85 (base nine) = 8 × 9 + 5 × 1 = 77, and 54 (base nine) = 5 × 9 + 4 × 1 = 49.
+2. Add in base ten: 77 + 49 = 126. Change back to base nine: 126 ÷ 9 = 14 r 0; 14 ÷ 9 = 1 r 5; 1 ÷ 9 = 0 r 1. Reading the remainders upwards gives 150.
+3. (Adding column by column, carry 1 each time a column reaches 9.)
+
+Answer: 150
+"""
+working_regular = """
+1. In base ten: 85 (base nine) = 77 and 54 (base nine) = 49.
+2. 77 + 49 = 126, which is 150 in base nine.
+3. (Adding column by column, carry 1 each time a column reaches 9.)
+
+Answer: 150
+"""
 difficulty = 0.37
 generated = true
 
@@ -707,6 +923,20 @@ difficulty = 0.4
 prompt = "Work out 14 + 13 in base five. Type the digits only."
 type = "short_answer"
 answer = "32"
+working = """
+1. One safe way: change both numbers to base ten. 14 (base five) = 1 × 5 + 4 × 1 = 9, and 13 (base five) = 1 × 5 + 3 × 1 = 8.
+2. Add in base ten: 9 + 8 = 17. Change back to base five: 17 ÷ 5 = 3 r 2; 3 ÷ 5 = 0 r 3. Reading the remainders upwards gives 32.
+3. (Adding column by column, carry 1 each time a column reaches 5.)
+
+Answer: 32
+"""
+working_regular = """
+1. In base ten: 14 (base five) = 9 and 13 (base five) = 8.
+2. 9 + 8 = 17, which is 32 in base five.
+3. (Adding column by column, carry 1 each time a column reaches 5.)
+
+Answer: 32
+"""
 difficulty = 0.44
 generated = true
 
@@ -720,6 +950,20 @@ difficulty = 0.5
 prompt = "Work out 221 - 200 in base five. Type the digits only."
 type = "short_answer"
 answer = "21"
+working = """
+1. Change both numbers to base ten. 221 (base five) = 2 × 25 + 2 × 5 + 1 × 1 = 61, and 200 (base five) = 2 × 25 + 0 × 5 + 0 × 1 = 50.
+2. Subtract in base ten: 61 - 50 = 11. Change back to base five: 11 ÷ 5 = 2 r 1; 2 ÷ 5 = 0 r 2. Reading the remainders upwards gives 21.
+3. (When you borrow, you borrow 5, not 10.)
+
+Answer: 21
+"""
+working_regular = """
+1. In base ten: 221 (base five) = 61 and 200 (base five) = 50.
+2. 61 - 50 = 11, which is 21 in base five.
+3. (When you borrow, you borrow 5, not 10.)
+
+Answer: 21
+"""
 difficulty = 0.51
 generated = true
 
@@ -727,6 +971,20 @@ generated = true
 prompt = "Work out 215 - 27 in base nine. Type the digits only."
 type = "short_answer"
 answer = "177"
+working = """
+1. Change both numbers to base ten. 215 (base nine) = 2 × 81 + 1 × 9 + 5 × 1 = 176, and 27 (base nine) = 2 × 9 + 7 × 1 = 25.
+2. Subtract in base ten: 176 - 25 = 151. Change back to base nine: 151 ÷ 9 = 16 r 7; 16 ÷ 9 = 1 r 7; 1 ÷ 9 = 0 r 1. Reading the remainders upwards gives 177.
+3. (When you borrow, you borrow 9, not 10.)
+
+Answer: 177
+"""
+working_regular = """
+1. In base ten: 215 (base nine) = 176 and 27 (base nine) = 25.
+2. 176 - 25 = 151, which is 177 in base nine.
+3. (When you borrow, you borrow 9, not 10.)
+
+Answer: 177
+"""
 difficulty = 0.59
 generated = true
 
@@ -740,6 +998,18 @@ difficulty = 0.6
 prompt = "Work out 20 × 2 in base three. Type the digits only."
 type = "short_answer"
 answer = "110"
+working = """
+1. Change both numbers to base ten. 20 (base three) = 2 × 3 + 0 × 1 = 6, and 2 (base three) = 2.
+2. Multiply in base ten: 6 × 2 = 12. Change back to base three: 12 ÷ 3 = 4 r 0; 4 ÷ 3 = 1 r 1; 1 ÷ 3 = 0 r 1. Reading the remainders upwards gives 110.
+
+Answer: 110
+"""
+working_regular = """
+1. In base ten: 20 (base three) = 6 and 2 (base three) = 2.
+2. 6 × 2 = 12, which is 110 in base three.
+
+Answer: 110
+"""
 difficulty = 0.66
 generated = true
 
@@ -753,6 +1023,18 @@ difficulty = 0.7
 prompt = "Work out 33 × 4 in base six. Type the digits only."
 type = "short_answer"
 answer = "220"
+working = """
+1. Change both numbers to base ten. 33 (base six) = 3 × 6 + 3 × 1 = 21, and 4 (base six) = 4.
+2. Multiply in base ten: 21 × 4 = 84. Change back to base six: 84 ÷ 6 = 14 r 0; 14 ÷ 6 = 2 r 2; 2 ÷ 6 = 0 r 2. Reading the remainders upwards gives 220.
+
+Answer: 220
+"""
+working_regular = """
+1. In base ten: 33 (base six) = 21 and 4 (base six) = 4.
+2. 21 × 4 = 84, which is 220 in base six.
+
+Answer: 220
+"""
 difficulty = 0.73
 generated = true
 
@@ -760,6 +1042,20 @@ generated = true
 prompt = "Work out 40 × 26 in base eight. Type the digits only."
 type = "short_answer"
 answer = "1300"
+working = """
+1. Change both numbers to base ten. 40 (base eight) = 4 × 8 + 0 × 1 = 32, and 26 (base eight) = 2 × 8 + 6 × 1 = 22.
+2. 32 × 22 = 704.
+3. Change back to base eight by dividing by 8 again and again: 704 ÷ 8 = 88 r 0; 88 ÷ 8 = 11 r 0; 11 ÷ 8 = 1 r 3; 1 ÷ 8 = 0 r 1. Reading the remainders upwards, the answer is 1300.
+
+Answer: 1300
+"""
+working_regular = """
+1. In base ten: 40 (base eight) = 32 and 26 (base eight) = 22.
+2. 32 × 22 = 704.
+3. Change back: 704 ÷ 8 = 88 r 0; 88 ÷ 8 = 11 r 0; 11 ÷ 8 = 1 r 3; 1 ÷ 8 = 0 r 1, so the answer is 1300.
+
+Answer: 1300
+"""
 difficulty = 0.8
 generated = true
 
@@ -767,6 +1063,20 @@ generated = true
 prompt = "Work out 33 × 20 in base six. Type the digits only."
 type = "short_answer"
 answer = "1100"
+working = """
+1. Change both numbers to base ten. 33 (base six) = 3 × 6 + 3 × 1 = 21, and 20 (base six) = 2 × 6 + 0 × 1 = 12.
+2. 21 × 12 = 252.
+3. Change back to base six by dividing by 6 again and again: 252 ÷ 6 = 42 r 0; 42 ÷ 6 = 7 r 0; 7 ÷ 6 = 1 r 1; 1 ÷ 6 = 0 r 1. Reading the remainders upwards, the answer is 1100.
+
+Answer: 1100
+"""
+working_regular = """
+1. In base ten: 33 (base six) = 21 and 20 (base six) = 12.
+2. 21 × 12 = 252.
+3. Change back: 252 ÷ 6 = 42 r 0; 42 ÷ 6 = 7 r 0; 7 ÷ 6 = 1 r 1; 1 ÷ 6 = 0 r 1, so the answer is 1100.
+
+Answer: 1100
+"""
 difficulty = 0.88
 generated = true
 
@@ -774,6 +1084,20 @@ generated = true
 prompt = "Work out 13 × 52 in base six. Type the digits only."
 type = "short_answer"
 answer = "1200"
+working = """
+1. Change both numbers to base ten. 13 (base six) = 1 × 6 + 3 × 1 = 9, and 52 (base six) = 5 × 6 + 2 × 1 = 32.
+2. 9 × 32 = 288.
+3. Change back to base six by dividing by 6 again and again: 288 ÷ 6 = 48 r 0; 48 ÷ 6 = 8 r 0; 8 ÷ 6 = 1 r 2; 1 ÷ 6 = 0 r 1. Reading the remainders upwards, the answer is 1200.
+
+Answer: 1200
+"""
+working_regular = """
+1. In base ten: 13 (base six) = 9 and 52 (base six) = 32.
+2. 9 × 32 = 288.
+3. Change back: 288 ÷ 6 = 48 r 0; 48 ÷ 6 = 8 r 0; 8 ÷ 6 = 1 r 2; 1 ÷ 6 = 0 r 1, so the answer is 1200.
+
+Answer: 1200
+"""
 difficulty = 0.95
 generated = true
 
@@ -1058,6 +1382,22 @@ generated = true
 prompt = "Work out 100 ÷ 10 in base two. Type the digits only."
 type = "short_answer"
 answer = "10"
+working = """
+1. Change both numbers to base ten (place values 1, 2, 4, 8, 16, ... from the right): 100 = 4 and 10 = 2.
+2. 4 ÷ 2 = 2.
+3. Change 2 back to base two: 2 ÷ 2 = 1 r 0; 1 ÷ 2 = 0 r 1. Reading the remainders upwards gives 10.
+4. (Dividing by 10 just removes 1 zero from the end.)
+
+Answer: 10
+"""
+working_regular = """
+1. In base ten: 100 = 4 and 10 = 2.
+2. 4 ÷ 2 = 2.
+3. 2 in base two is 10.
+4. (Dividing by 10 just removes 1 zero from the end.)
+
+Answer: 10
+"""
 difficulty = 0.15
 generated = true
 
@@ -1065,6 +1405,20 @@ generated = true
 prompt = "Work out 10010 ÷ 11 in base two. Type the digits only."
 type = "short_answer"
 answer = "110"
+working = """
+1. Change both numbers to base ten (place values 1, 2, 4, 8, 16, ... from the right): 10010 = 18 and 11 = 3.
+2. 18 ÷ 3 = 6.
+3. Change 6 back to base two: 6 ÷ 2 = 3 r 0; 3 ÷ 2 = 1 r 1; 1 ÷ 2 = 0 r 1. Reading the remainders upwards gives 110.
+
+Answer: 110
+"""
+working_regular = """
+1. In base ten: 10010 = 18 and 11 = 3.
+2. 18 ÷ 3 = 6.
+3. 6 in base two is 110.
+
+Answer: 110
+"""
 difficulty = 0.22
 generated = true
 
@@ -1078,6 +1432,22 @@ difficulty = 0.3
 prompt = "Work out 10100 ÷ 100 in base two. Type the digits only."
 type = "short_answer"
 answer = "101"
+working = """
+1. Change both numbers to base ten (place values 1, 2, 4, 8, 16, ... from the right): 10100 = 20 and 100 = 4.
+2. 20 ÷ 4 = 5.
+3. Change 5 back to base two: 5 ÷ 2 = 2 r 1; 2 ÷ 2 = 1 r 0; 1 ÷ 2 = 0 r 1. Reading the remainders upwards gives 101.
+4. (Dividing by 100 just removes 2 zeros from the end.)
+
+Answer: 101
+"""
+working_regular = """
+1. In base ten: 10100 = 20 and 100 = 4.
+2. 20 ÷ 4 = 5.
+3. 5 in base two is 101.
+4. (Dividing by 100 just removes 2 zeros from the end.)
+
+Answer: 101
+"""
 difficulty = 0.3
 generated = true
 
@@ -1085,6 +1455,22 @@ generated = true
 prompt = "Work out 1110 ÷ 10 in base two. Type the digits only."
 type = "short_answer"
 answer = "111"
+working = """
+1. Change both numbers to base ten (place values 1, 2, 4, 8, 16, ... from the right): 1110 = 14 and 10 = 2.
+2. 14 ÷ 2 = 7.
+3. Change 7 back to base two: 7 ÷ 2 = 3 r 1; 3 ÷ 2 = 1 r 1; 1 ÷ 2 = 0 r 1. Reading the remainders upwards gives 111.
+4. (Dividing by 10 just removes 1 zero from the end.)
+
+Answer: 111
+"""
+working_regular = """
+1. In base ten: 1110 = 14 and 10 = 2.
+2. 14 ÷ 2 = 7.
+3. 7 in base two is 111.
+4. (Dividing by 10 just removes 1 zero from the end.)
+
+Answer: 111
+"""
 difficulty = 0.37
 generated = true
 
@@ -1092,6 +1478,20 @@ generated = true
 prompt = "Work out 110010 ÷ 101 in base two. Type the digits only."
 type = "short_answer"
 answer = "1010"
+working = """
+1. Change both numbers to base ten (place values 1, 2, 4, 8, 16, ... from the right): 110010 = 50 and 101 = 5.
+2. 50 ÷ 5 = 10.
+3. Change 10 back to base two: 10 ÷ 2 = 5 r 0; 5 ÷ 2 = 2 r 1; 2 ÷ 2 = 1 r 0; 1 ÷ 2 = 0 r 1. Reading the remainders upwards gives 1010.
+
+Answer: 1010
+"""
+working_regular = """
+1. In base ten: 110010 = 50 and 101 = 5.
+2. 50 ÷ 5 = 10.
+3. 10 in base two is 1010.
+
+Answer: 1010
+"""
 difficulty = 0.44
 generated = true
 
@@ -1105,6 +1505,22 @@ difficulty = 0.5
 prompt = "Work out 10100 ÷ 10 in base two. Type the digits only."
 type = "short_answer"
 answer = "1010"
+working = """
+1. Change both numbers to base ten (place values 1, 2, 4, 8, 16, ... from the right): 10100 = 20 and 10 = 2.
+2. 20 ÷ 2 = 10.
+3. Change 10 back to base two: 10 ÷ 2 = 5 r 0; 5 ÷ 2 = 2 r 1; 2 ÷ 2 = 1 r 0; 1 ÷ 2 = 0 r 1. Reading the remainders upwards gives 1010.
+4. (Dividing by 10 just removes 1 zero from the end.)
+
+Answer: 1010
+"""
+working_regular = """
+1. In base ten: 10100 = 20 and 10 = 2.
+2. 20 ÷ 2 = 10.
+3. 10 in base two is 1010.
+4. (Dividing by 10 just removes 1 zero from the end.)
+
+Answer: 1010
+"""
 difficulty = 0.51
 generated = true
 
@@ -1112,6 +1528,22 @@ generated = true
 prompt = "Work out 1011000 ÷ 1000 in base two. Type the digits only."
 type = "short_answer"
 answer = "1011"
+working = """
+1. Change both numbers to base ten (place values 1, 2, 4, 8, 16, ... from the right): 1011000 = 88 and 1000 = 8.
+2. 88 ÷ 8 = 11.
+3. Change 11 back to base two: 11 ÷ 2 = 5 r 1; 5 ÷ 2 = 2 r 1; 2 ÷ 2 = 1 r 0; 1 ÷ 2 = 0 r 1. Reading the remainders upwards gives 1011.
+4. (Dividing by 1000 just removes 3 zeros from the end.)
+
+Answer: 1011
+"""
+working_regular = """
+1. In base ten: 1011000 = 88 and 1000 = 8.
+2. 88 ÷ 8 = 11.
+3. 11 in base two is 1011.
+4. (Dividing by 1000 just removes 3 zeros from the end.)
+
+Answer: 1011
+"""
 difficulty = 0.59
 generated = true
 
@@ -1125,6 +1557,20 @@ difficulty = 0.6
 prompt = "Work out 1000001 ÷ 101 in base two. Type the digits only."
 type = "short_answer"
 answer = "1101"
+working = """
+1. Change both numbers to base ten (place values 1, 2, 4, 8, 16, ... from the right): 1000001 = 65 and 101 = 5.
+2. 65 ÷ 5 = 13.
+3. Change 13 back to base two: 13 ÷ 2 = 6 r 1; 6 ÷ 2 = 3 r 0; 3 ÷ 2 = 1 r 1; 1 ÷ 2 = 0 r 1. Reading the remainders upwards gives 1101.
+
+Answer: 1101
+"""
+working_regular = """
+1. In base ten: 1000001 = 65 and 101 = 5.
+2. 65 ÷ 5 = 13.
+3. 13 in base two is 1101.
+
+Answer: 1101
+"""
 difficulty = 0.66
 generated = true
 
@@ -1138,6 +1584,22 @@ difficulty = 0.7
 prompt = "Work out 101110 ÷ 10 in base two. Type the digits only."
 type = "short_answer"
 answer = "10111"
+working = """
+1. Change both numbers to base ten (place values 1, 2, 4, 8, 16, ... from the right): 101110 = 46 and 10 = 2.
+2. 46 ÷ 2 = 23.
+3. Change 23 back to base two: 23 ÷ 2 = 11 r 1; 11 ÷ 2 = 5 r 1; 5 ÷ 2 = 2 r 1; 2 ÷ 2 = 1 r 0; 1 ÷ 2 = 0 r 1. Reading the remainders upwards gives 10111.
+4. (Dividing by 10 just removes 1 zero from the end.)
+
+Answer: 10111
+"""
+working_regular = """
+1. In base ten: 101110 = 46 and 10 = 2.
+2. 46 ÷ 2 = 23.
+3. 23 in base two is 10111.
+4. (Dividing by 10 just removes 1 zero from the end.)
+
+Answer: 10111
+"""
 difficulty = 0.73
 generated = true
 
@@ -1145,6 +1607,20 @@ generated = true
 prompt = "Work out 101010 ÷ 110 in base two. Type the digits only."
 type = "short_answer"
 answer = "111"
+working = """
+1. Change both numbers to base ten (place values 1, 2, 4, 8, 16, ... from the right): 101010 = 42 and 110 = 6.
+2. 42 ÷ 6 = 7.
+3. Change 7 back to base two: 7 ÷ 2 = 3 r 1; 3 ÷ 2 = 1 r 1; 1 ÷ 2 = 0 r 1. Reading the remainders upwards gives 111.
+
+Answer: 111
+"""
+working_regular = """
+1. In base ten: 101010 = 42 and 110 = 6.
+2. 42 ÷ 6 = 7.
+3. 7 in base two is 111.
+
+Answer: 111
+"""
 difficulty = 0.8
 generated = true
 
@@ -1152,6 +1628,20 @@ generated = true
 prompt = "Work out 1110000 ÷ 111 in base two. Type the digits only."
 type = "short_answer"
 answer = "10000"
+working = """
+1. Change both numbers to base ten (place values 1, 2, 4, 8, 16, ... from the right): 1110000 = 112 and 111 = 7.
+2. 112 ÷ 7 = 16.
+3. Change 16 back to base two: 16 ÷ 2 = 8 r 0; 8 ÷ 2 = 4 r 0; 4 ÷ 2 = 2 r 0; 2 ÷ 2 = 1 r 0; 1 ÷ 2 = 0 r 1. Reading the remainders upwards gives 10000.
+
+Answer: 10000
+"""
+working_regular = """
+1. In base ten: 1110000 = 112 and 111 = 7.
+2. 112 ÷ 7 = 16.
+3. 16 in base two is 10000.
+
+Answer: 10000
+"""
 difficulty = 0.88
 generated = true
 
@@ -1159,6 +1649,20 @@ generated = true
 prompt = "Work out 101101000 ÷ 1100 in base two. Type the digits only."
 type = "short_answer"
 answer = "11110"
+working = """
+1. Change both numbers to base ten (place values 1, 2, 4, 8, 16, ... from the right): 101101000 = 360 and 1100 = 12.
+2. 360 ÷ 12 = 30.
+3. Change 30 back to base two: 30 ÷ 2 = 15 r 0; 15 ÷ 2 = 7 r 1; 7 ÷ 2 = 3 r 1; 3 ÷ 2 = 1 r 1; 1 ÷ 2 = 0 r 1. Reading the remainders upwards gives 11110.
+
+Answer: 11110
+"""
+working_regular = """
+1. In base ten: 101101000 = 360 and 1100 = 12.
+2. 360 ÷ 12 = 30.
+3. 30 in base two is 11110.
+
+Answer: 11110
+"""
 difficulty = 0.95
 generated = true
 
@@ -1438,6 +1942,19 @@ generated = true
 prompt = "With the 5-bit code A = 00001, B = 00010, ..., Z = 11010 (A = 1 to Z = 26), what is the code for I? Type the 5 digits only."
 type = "short_answer"
 answer = "01001"
+working = """
+1. Each letter's code is its place in the alphabet, written in base two with exactly 5 bits. The 5 place values are 16, 8, 4, 2, 1.
+2. I is letter number 9 of the alphabet.
+3. 9 in base two is 1001; pad it to 5 bits: 01001.
+
+Answer: 01001
+"""
+working_regular = """
+1. I is letter number 9 of the alphabet.
+2. 9 in base two is 1001; pad it to 5 bits: 01001.
+
+Answer: 01001
+"""
 difficulty = 0.15
 generated = true
 
@@ -1445,6 +1962,19 @@ generated = true
 prompt = "With the 5-bit code A = 00001, B = 00010, ..., Z = 11010 (A = 1 to Z = 26), what is the code for R? Type the 5 digits only."
 type = "short_answer"
 answer = "10010"
+working = """
+1. Each letter's code is its place in the alphabet, written in base two with exactly 5 bits. The 5 place values are 16, 8, 4, 2, 1.
+2. R is letter number 18 of the alphabet.
+3. 18 in base two is 10010; pad it to 5 bits: 10010.
+
+Answer: 10010
+"""
+working_regular = """
+1. R is letter number 18 of the alphabet.
+2. 18 in base two is 10010; pad it to 5 bits: 10010.
+
+Answer: 10010
+"""
 difficulty = 0.22
 generated = true
 
@@ -1452,6 +1982,19 @@ generated = true
 prompt = "With the 5-bit code A = 00001, B = 00010, ..., Z = 11010 (A = 1 to Z = 26), what is the code for L? Type the 5 digits only."
 type = "short_answer"
 answer = "01100"
+working = """
+1. Each letter's code is its place in the alphabet, written in base two with exactly 5 bits. The 5 place values are 16, 8, 4, 2, 1.
+2. L is letter number 12 of the alphabet.
+3. 12 in base two is 1100; pad it to 5 bits: 01100.
+
+Answer: 01100
+"""
+working_regular = """
+1. L is letter number 12 of the alphabet.
+2. 12 in base two is 1100; pad it to 5 bits: 01100.
+
+Answer: 01100
+"""
 difficulty = 0.3
 generated = true
 
@@ -1459,6 +2002,18 @@ generated = true
 prompt = "With the 5-bit code A = 00001, B = 00010, ..., Z = 11010 (A = 1 to Z = 26), which letter has the code 10101?"
 type = "short_answer"
 answer = "U"
+working = """
+1. The 5 place values are 16, 8, 4, 2, 1. Add the place values where there is a 1: 10101 = 16 + 4 + 1 = 21.
+2. Letter number 21 is U.
+
+Answer: U
+"""
+working_regular = """
+1. 10101 in base ten is 21.
+2. Letter number 21 is U.
+
+Answer: U
+"""
 difficulty = 0.37
 generated = true
 
@@ -1479,6 +2034,18 @@ difficulty = 0.4
 prompt = "With the 5-bit code A = 00001, B = 00010, ..., Z = 11010 (A = 1 to Z = 26), which letter has the code 10100?"
 type = "short_answer"
 answer = "T"
+working = """
+1. The 5 place values are 16, 8, 4, 2, 1. Add the place values where there is a 1: 10100 = 16 + 4 = 20.
+2. Letter number 20 is T.
+
+Answer: T
+"""
+working_regular = """
+1. 10100 in base ten is 20.
+2. Letter number 20 is T.
+
+Answer: T
+"""
 difficulty = 0.44
 generated = true
 
@@ -1500,6 +2067,19 @@ difficulty = 0.5
 prompt = "How many different codes can be made with 8 bits?"
 type = "short_answer"
 answer = "256"
+working = """
+1. Each bit can be 0 or 1, so each extra bit doubles the number of codes.
+2. So 8 bits give 2 × 2 × ... × 2 (8 twos) = 2^8 codes.
+3. 2^8 = 256.
+
+Answer: 256
+"""
+working_regular = """
+1. Each bit can be 0 or 1, so each extra bit doubles the number of codes.
+2. 2^8 = 256.
+
+Answer: 256
+"""
 difficulty = 0.51
 generated = true
 
@@ -1507,6 +2087,19 @@ generated = true
 prompt = "How many different codes can be made with 12 bits? Give the number without commas."
 type = "short_answer"
 answer = "4096"
+working = """
+1. Each bit can be 0 or 1, so each extra bit doubles the number of codes.
+2. So 12 bits give 2 × 2 × ... × 2 (12 twos) = 2^12 codes.
+3. 2^12 = 4,096.
+
+Answer: 4096
+"""
+working_regular = """
+1. Each bit can be 0 or 1, so each extra bit doubles the number of codes.
+2. 2^12 = 4,096.
+
+Answer: 4096
+"""
 difficulty = 0.59
 generated = true
 
@@ -1514,6 +2107,19 @@ generated = true
 prompt = "A school wants a different binary code for each of its 647 pupils. What is the smallest number of bits each code needs?"
 type = "short_answer"
 answer = "10"
+working = """
+1. With n bits there are 2^n codes. We need at least 647 codes. Find the smallest power of 2 that is that big.
+2. 9 bits give 2^9 = 512 codes, which is not enough.
+3. 10 bits give 2^10 = 1,024 codes, which is enough.
+
+Answer: 10
+"""
+working_regular = """
+1. 9 bits give 2^9 = 512 codes, which is not enough.
+2. 10 bits give 2^10 = 1,024 codes, which is enough.
+
+Answer: 10
+"""
 difficulty = 0.66
 generated = true
 
@@ -1521,6 +2127,19 @@ generated = true
 prompt = "A school wants a different binary code for each of its 131 pupils. What is the smallest number of bits each code needs?"
 type = "short_answer"
 answer = "8"
+working = """
+1. With n bits there are 2^n codes. We need at least 131 codes. Find the smallest power of 2 that is that big.
+2. 7 bits give 2^7 = 128 codes, which is not enough.
+3. 8 bits give 2^8 = 256 codes, which is enough.
+
+Answer: 8
+"""
+working_regular = """
+1. 7 bits give 2^7 = 128 codes, which is not enough.
+2. 8 bits give 2^8 = 256 codes, which is enough.
+
+Answer: 8
+"""
 difficulty = 0.73
 generated = true
 
@@ -1528,6 +2147,19 @@ generated = true
 prompt = "With the 5-bit code A = 00001, B = 00010, ..., Z = 11010 (A = 1 to Z = 26), decode the word 01100 01001 00100. Type the word in capital letters."
 type = "short_answer"
 answer = "LID"
+working = """
+1. Change each 5-bit group to base ten, using the place values 16, 8, 4, 2, 1: 12, 9, 4.
+2. Now find each letter by its place in the alphabet (A = 1, B = 2, ...): 12 = L, 9 = I, 4 = D.
+3. Those letters spell LID.
+
+Answer: LID
+"""
+working_regular = """
+1. Change each 5-bit group to base ten: 12, 9, 4.
+2. Those letters spell LID.
+
+Answer: LID
+"""
 difficulty = 0.8
 generated = true
 
@@ -1535,6 +2167,19 @@ generated = true
 prompt = "With the 5-bit code A = 00001, B = 00010, ..., Z = 11010 (A = 1 to Z = 26), decode the word 10100 10010 00101 00101. Type the word in capital letters."
 type = "short_answer"
 answer = "TREE"
+working = """
+1. Change each 5-bit group to base ten, using the place values 16, 8, 4, 2, 1: 20, 18, 5, 5.
+2. Now find each letter by its place in the alphabet (A = 1, B = 2, ...): 20 = T, 18 = R, 5 = E, 5 = E.
+3. Those letters spell TREE.
+
+Answer: TREE
+"""
+working_regular = """
+1. Change each 5-bit group to base ten: 20, 18, 5, 5.
+2. Those letters spell TREE.
+
+Answer: TREE
+"""
 difficulty = 0.88
 generated = true
 
@@ -1542,5 +2187,18 @@ generated = true
 prompt = "With the 5-bit code A = 00001, B = 00010, ..., Z = 11010 (A = 1 to Z = 26), decode the word 01011 00101 00111. Type the word in capital letters."
 type = "short_answer"
 answer = "KEG"
+working = """
+1. Change each 5-bit group to base ten, using the place values 16, 8, 4, 2, 1: 11, 5, 7.
+2. Now find each letter by its place in the alphabet (A = 1, B = 2, ...): 11 = K, 5 = E, 7 = G.
+3. Those letters spell KEG.
+
+Answer: KEG
+"""
+working_regular = """
+1. Change each 5-bit group to base ten: 11, 5, 7.
+2. Those letters spell KEG.
+
+Answer: KEG
+"""
 difficulty = 0.95
 generated = true

@@ -646,9 +646,11 @@ class QuestionRepository:
                 difficulty,
                 question_type,
                 options,
-                correct_answer
+                correct_answer,
+                working,
+                working_regular
             )
-            VALUES (?, ?, ?, ?, ?, ?, ?)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 question.question_id,
@@ -658,11 +660,15 @@ class QuestionRepository:
                 question.question_type,
                 json.dumps(question.options),
                 question.correct_answer,
+                question.working,
+                question.working_regular,
             ),
         )
 
     def _build_question(self, row) -> Question:
         """Convert a database row into a Question object."""
+
+        columns = set(row.keys())
 
         return Question(
             question_id=row["question_id"],
@@ -672,6 +678,12 @@ class QuestionRepository:
             question_type=row["question_type"],
             options=tuple(json.loads(row["options"])),
             correct_answer=row["correct_answer"],
+            # Only ``get`` reads the working; lists of questions leave it out.
+            # (``in`` on a sqlite3.Row tests values, so look at its column names.)
+            working=row["working"] if "working" in columns else "",
+            working_regular=row["working_regular"]
+            if "working_regular" in columns
+            else "",
         )
 
     def get(self, question_id: str) -> Question:
@@ -687,7 +699,9 @@ class QuestionRepository:
                     difficulty,
                     question_type,
                     options,
-                    correct_answer
+                    correct_answer,
+                    working,
+                    working_regular
                 FROM questions
                 WHERE question_id = ?
                 """,

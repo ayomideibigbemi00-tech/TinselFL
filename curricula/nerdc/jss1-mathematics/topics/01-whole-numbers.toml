@@ -329,6 +329,20 @@ generated = true
 prompt = "Write 'eight million, four hundred and twelve thousand, two hundred and six' in figures. Give the number without commas."
 type = "short_answer"
 answer = "8412206"
+working = """
+1. Big numbers are said in groups of three digits. Find each group in the words, from the biggest: millions: eight = 8; thousands: four hundred and twelve = 412; units: two hundred and six = 206.
+2. Every group after the first must have exactly three digits, so fill gaps with zeros. Put the groups side by side: 8 | 412 | 206.
+3. Without the separators, that is 8412206.
+
+Answer: 8412206
+"""
+working_regular = """
+1. Read off each group: millions: eight = 8; thousands: four hundred and twelve = 412; units: two hundred and six = 206.
+2. Write the groups side by side, three digits each after the first: 8 | 412 | 206.
+3. Without the separators, that is 8412206.
+
+Answer: 8412206
+"""
 difficulty = 0.15
 generated = true
 
@@ -336,12 +350,33 @@ generated = true
 prompt = "How many zeros are there in one billion written in figures?"
 type = "short_answer"
 answer = "9"
+working = """
+1. One thousand is 1,000 (3 zeros). One million is a thousand thousands: 1,000,000 (6 zeros).
+2. One billion is a thousand millions: 1,000,000,000.
+3. Count the zeros: three groups of three zeros, so 3 + 3 + 3 = 9.
+
+Answer: 9
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
 prompt = "Write 'eight hundred and eighty-seven million, five hundred and thirty-four thousand, four hundred and fifty' in figures. Give the number without commas."
 type = "short_answer"
 answer = "887534450"
+working = """
+1. Big numbers are said in groups of three digits. Find each group in the words, from the biggest: millions: eight hundred and eighty-seven = 887; thousands: five hundred and thirty-four = 534; units: four hundred and fifty = 450.
+2. Every group after the first must have exactly three digits, so fill gaps with zeros. Put the groups side by side: 887 | 534 | 450.
+3. Without the separators, that is 887534450.
+
+Answer: 887534450
+"""
+working_regular = """
+1. Read off each group: millions: eight hundred and eighty-seven = 887; thousands: five hundred and thirty-four = 534; units: four hundred and fifty = 450.
+2. Write the groups side by side, three digits each after the first: 887 | 534 | 450.
+3. Without the separators, that is 887534450.
+
+Answer: 887534450
+"""
 difficulty = 0.22
 generated = true
 
@@ -349,6 +384,20 @@ generated = true
 prompt = "Write 'fifty-nine billion, three hundred and one million, four hundred and nineteen thousand, seven hundred and fifty-nine' in figures. Give the number without commas."
 type = "short_answer"
 answer = "59301419759"
+working = """
+1. Big numbers are said in groups of three digits. Find each group in the words, from the biggest: billions: fifty-nine = 59; millions: three hundred and one = 301; thousands: four hundred and nineteen = 419; units: seven hundred and fifty-nine = 759.
+2. Every group after the first must have exactly three digits, so fill gaps with zeros. Put the groups side by side: 59 | 301 | 419 | 759.
+3. Without the separators, that is 59301419759.
+
+Answer: 59301419759
+"""
+working_regular = """
+1. Read off each group: billions: fifty-nine = 59; millions: three hundred and one = 301; thousands: four hundred and nineteen = 419; units: seven hundred and fifty-nine = 759.
+2. Write the groups side by side, three digits each after the first: 59 | 301 | 419 | 759.
+3. Without the separators, that is 59301419759.
+
+Answer: 59301419759
+"""
 difficulty = 0.29
 generated = true
 
@@ -356,6 +405,13 @@ generated = true
 prompt = "True or false: 909,999,999 is greater than 1,000,000,000."
 type = "true_false"
 answer = "False"
+working = """
+1. To compare whole numbers, first count the digits. The number with more digits is bigger.
+2. 909,999,999 has 9 digits. 1,000,000,000 has 10 digits.
+3. So 1,000,000,000 is bigger, and the statement is false.
+
+Answer: False
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -363,6 +419,20 @@ prompt = "In 823,949,749, which place is the digit 7 in?"
 type = "multiple_choice"
 options = ["hundreds", "thousands", "tens", "hundred thousands"]
 answer = "hundreds"
+working = """
+1. Places are named from the right: ones, tens, hundreds, thousands, ten thousands, hundred thousands, millions, and so on.
+2. The 7 has 2 digits after it (49), so it is in place 3, counting from the right (place 1 is the ones).
+3. Place 3 from the right is the hundreds place.
+
+Answer: hundreds
+"""
+working_regular = """
+1. Count places from the right, starting at ones.
+2. The 7 has 2 digits after it (49), so it is in place 3, counting from the right (place 1 is the ones).
+3. Place 3 from the right is the hundreds place.
+
+Answer: hundreds
+"""
 difficulty = 0.35
 generated = true
 
@@ -371,6 +441,13 @@ prompt = "Which number is 'two million, six thousand and fifty'?"
 type = "multiple_choice"
 options = ["2,600,050", "2,006,050", "2,060,050", "2,006,500"]
 answer = "2,006,050"
+working = """
+1. Big numbers are said in groups of three digits: millions, thousands, then units.
+2. Millions: two = 2. Thousands: six = 006 (every group after the first has three digits). Units: fifty = 050.
+3. Put the groups side by side: 2 | 006 | 050, which is 2,006,050.
+
+Answer: 2,006,050
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -378,6 +455,20 @@ prompt = "In 7,376,555,811, which place is the digit 8 in?"
 type = "multiple_choice"
 options = ["tens", "thousands", "hundreds", "hundred thousands"]
 answer = "hundreds"
+working = """
+1. Places are named from the right: ones, tens, hundreds, thousands, ten thousands, hundred thousands, millions, and so on.
+2. The 8 has 2 digits after it (11), so it is in place 3, counting from the right (place 1 is the ones).
+3. Place 3 from the right is the hundreds place.
+
+Answer: hundreds
+"""
+working_regular = """
+1. Count places from the right, starting at ones.
+2. The 8 has 2 digits after it (11), so it is in place 3, counting from the right (place 1 is the ones).
+3. Place 3 from the right is the hundreds place.
+
+Answer: hundreds
+"""
 difficulty = 0.42
 generated = true
 
@@ -386,6 +477,20 @@ prompt = "In 37,765,316,577, which place is the digit 1 in?"
 type = "multiple_choice"
 options = ["ten thousands", "thousands", "ten millions", "hundred thousands"]
 answer = "ten thousands"
+working = """
+1. Places are named from the right: ones, tens, hundreds, thousands, ten thousands, hundred thousands, millions, and so on.
+2. The 1 has 4 digits after it (6577), so it is in place 5, counting from the right (place 1 is the ones).
+3. Place 5 from the right is the ten thousands place.
+
+Answer: ten thousands
+"""
+working_regular = """
+1. Count places from the right, starting at ones.
+2. The 1 has 4 digits after it (6577), so it is in place 5, counting from the right (place 1 is the ones).
+3. Place 5 from the right is the ten thousands place.
+
+Answer: ten thousands
+"""
 difficulty = 0.49
 generated = true
 
@@ -394,6 +499,20 @@ prompt = "Which is greater: 240,751,421 or 240,751,423?"
 type = "multiple_choice"
 options = ["240,751,421", "240,751,423"]
 answer = "240,751,423"
+working = """
+1. Both numbers have the same number of digits, so compare them digit by digit from the left.
+2. The first 8 digits are the same. Digit number 9 is 1 in 240,751,421 and 3 in 240,751,423.
+3. 3 is bigger, so 240,751,423 is the greater number.
+
+Answer: 240,751,423
+"""
+working_regular = """
+1. Same number of digits: compare from the left.
+2. The first 8 digits are the same. Digit number 9 is 1 in 240,751,421 and 3 in 240,751,423.
+3. 3 is bigger, so 240,751,423 is the greater number.
+
+Answer: 240,751,423
+"""
 difficulty = 0.56
 generated = true
 
@@ -402,6 +521,13 @@ prompt = "What is the value of the digit 4 in 5,421,370,000? Write it in figures
 type = "short_answer"
 answer = "400,000,000"
 check = "4 * 10**8"
+working = """
+1. The value of a digit is the digit times its place. Read the places from the left: 5 is in the billions place, then 4 is in the hundred-millions place.
+2. One hundred million is 100,000,000.
+3. So the 4 is worth 4 × 100,000,000 = 400,000,000.
+
+Answer: 400,000,000
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -409,6 +535,20 @@ prompt = "Which is greater: 1,618,062,944 or 1,618,062,948?"
 type = "multiple_choice"
 options = ["1,618,062,948", "1,618,062,944"]
 answer = "1,618,062,948"
+working = """
+1. Both numbers have the same number of digits, so compare them digit by digit from the left.
+2. The first 9 digits are the same. Digit number 10 is 4 in 1,618,062,944 and 8 in 1,618,062,948.
+3. 8 is bigger, so 1,618,062,948 is the greater number.
+
+Answer: 1,618,062,948
+"""
+working_regular = """
+1. Same number of digits: compare from the left.
+2. The first 9 digits are the same. Digit number 10 is 4 in 1,618,062,944 and 8 in 1,618,062,948.
+3. 8 is bigger, so 1,618,062,948 is the greater number.
+
+Answer: 1,618,062,948
+"""
 difficulty = 0.63
 generated = true
 
@@ -417,6 +557,20 @@ prompt = "Which is greater: 18,695,510,556 or 18,695,510,536?"
 type = "multiple_choice"
 options = ["18,695,510,536", "18,695,510,556"]
 answer = "18,695,510,556"
+working = """
+1. Both numbers have the same number of digits, so compare them digit by digit from the left.
+2. The first 9 digits are the same. Digit number 10 is 5 in 18,695,510,556 and 3 in 18,695,510,536.
+3. 5 is bigger, so 18,695,510,556 is the greater number.
+
+Answer: 18,695,510,556
+"""
+working_regular = """
+1. Same number of digits: compare from the left.
+2. The first 9 digits are the same. Digit number 10 is 5 in 18,695,510,556 and 3 in 18,695,510,536.
+3. 5 is bigger, so 18,695,510,556 is the greater number.
+
+Answer: 18,695,510,556
+"""
 difficulty = 0.7
 generated = true
 
@@ -424,6 +578,22 @@ generated = true
 prompt = "In 6,251,677,166, what is the value of the digit 5? Write it in figures, with commas."
 type = "short_answer"
 answer = "50,000,000"
+working = """
+1. Places are named from the right: ones, tens, hundreds, thousands, ten thousands, hundred thousands, millions, and so on.
+2. The 5 has 7 digits after it (1677166), so it is in place 8, counting from the right (place 1 is the ones).
+3. Place 8 from the right is the ten millions place.
+4. So the 5 stands for 5 ten millions: 5 × 10,000,000 = 50,000,000.
+
+Answer: 50,000,000
+"""
+working_regular = """
+1. Count places from the right, starting at ones.
+2. The 5 has 7 digits after it (1677166), so it is in place 8, counting from the right (place 1 is the ones).
+3. Place 8 from the right is the ten millions place.
+4. So the 5 stands for 5 ten millions: 5 × 10,000,000 = 50,000,000.
+
+Answer: 50,000,000
+"""
 difficulty = 0.76
 generated = true
 
@@ -431,6 +601,22 @@ generated = true
 prompt = "In 69,022,737,680, what is the value of the digit 9? Write it in figures, with commas."
 type = "short_answer"
 answer = "9,000,000,000"
+working = """
+1. Places are named from the right: ones, tens, hundreds, thousands, ten thousands, hundred thousands, millions, and so on.
+2. The 9 has 9 digits after it (022737680), so it is in place 10, counting from the right (place 1 is the ones).
+3. Place 10 from the right is the billions place.
+4. So the 9 stands for 9 billions: 9 × 1,000,000,000 = 9,000,000,000.
+
+Answer: 9,000,000,000
+"""
+working_regular = """
+1. Count places from the right, starting at ones.
+2. The 9 has 9 digits after it (022737680), so it is in place 10, counting from the right (place 1 is the ones).
+3. Place 10 from the right is the billions place.
+4. So the 9 stands for 9 billions: 9 × 1,000,000,000 = 9,000,000,000.
+
+Answer: 9,000,000,000
+"""
 difficulty = 0.83
 generated = true
 
@@ -438,5 +624,21 @@ generated = true
 prompt = "In 652,705,277,058, what is the value of the digit 6? Write it in figures, with commas."
 type = "short_answer"
 answer = "600,000,000,000"
+working = """
+1. Places are named from the right: ones, tens, hundreds, thousands, ten thousands, hundred thousands, millions, and so on.
+2. The 6 has 11 digits after it (52705277058), so it is in place 12, counting from the right (place 1 is the ones).
+3. Place 12 from the right is the hundred billions place.
+4. So the 6 stands for 6 hundred billions: 6 × 100,000,000,000 = 600,000,000,000.
+
+Answer: 600,000,000,000
+"""
+working_regular = """
+1. Count places from the right, starting at ones.
+2. The 6 has 11 digits after it (52705277058), so it is in place 12, counting from the right (place 1 is the ones).
+3. Place 12 from the right is the hundred billions place.
+4. So the 6 stands for 6 hundred billions: 6 × 100,000,000,000 = 600,000,000,000.
+
+Answer: 600,000,000,000
+"""
 difficulty = 0.9
 generated = true

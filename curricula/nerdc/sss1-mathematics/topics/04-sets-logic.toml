@@ -274,6 +274,19 @@ generated = true
 prompt = "A = {x : x is a factor of 45}. What is n(A)?"
 type = "short_answer"
 answer = "6"
+working = """
+1. Read the rule after the colon. It tells you which numbers belong. List them, then count them.
+2. List the members: A = {1, 3, 5, 9, 15, 45}.
+3. Count them: n(A) = 6.
+
+Answer: 6
+"""
+working_regular = """
+1. List the members: A = {1, 3, 5, 9, 15, 45}.
+2. Count them: n(A) = 6.
+
+Answer: 6
+"""
 difficulty = 0.15
 generated = true
 
@@ -281,6 +294,19 @@ generated = true
 prompt = "A = {x : x is a prime number, 14 ≤ x ≤ 29}. What is n(A)?"
 type = "short_answer"
 answer = "4"
+working = """
+1. Read the rule after the colon. It tells you which numbers belong. List them, then count them.
+2. List the members: A = {17, 19, 23, 29}.
+3. Count them: n(A) = 4.
+
+Answer: 4
+"""
+working_regular = """
+1. List the members: A = {17, 19, 23, 29}.
+2. Count them: n(A) = 4.
+
+Answer: 4
+"""
 difficulty = 0.22
 generated = true
 
@@ -300,6 +326,19 @@ difficulty = 0.3
 prompt = "A = {x : x is a prime number, 15 ≤ x ≤ 31}. What is n(A)?"
 type = "short_answer"
 answer = "5"
+working = """
+1. Read the rule after the colon. It tells you which numbers belong. List them, then count them.
+2. List the members: A = {17, 19, 23, 29, 31}.
+3. Count them: n(A) = 5.
+
+Answer: 5
+"""
+working_regular = """
+1. List the members: A = {17, 19, 23, 29, 31}.
+2. Count them: n(A) = 5.
+
+Answer: 5
+"""
 difficulty = 0.3
 generated = true
 
@@ -307,6 +346,19 @@ generated = true
 prompt = "How many proper subsets does {4, 7, 11, 24, 28, 39} have?"
 type = "short_answer"
 answer = "63"
+working = """
+1. For each member you choose 'in' or 'out' of the subset: 2 choices each time. So n members give 2 × 2 × ... = 2ⁿ subsets, including ∅ and the set itself. A proper subset is any subset except the set itself.
+2. The set has 6 elements, so it has 2⁶ = 64 subsets.
+3. Leave out the set itself: 64 - 1 = 63 proper subsets.
+
+Answer: 63
+"""
+working_regular = """
+1. The set has 6 elements, so it has 2⁶ = 64 subsets.
+2. Leave out the set itself: 64 - 1 = 63 proper subsets.
+
+Answer: 63
+"""
 difficulty = 0.37
 generated = true
 
@@ -321,6 +373,17 @@ difficulty = 0.4
 prompt = "How many subsets does {20, 24} have?"
 type = "short_answer"
 answer = "4"
+working = """
+1. For each member you choose 'in' or 'out' of the subset: 2 choices each time. So n members give 2 × 2 × ... = 2ⁿ subsets, including ∅ and the set itself. A proper subset is any subset except the set itself.
+2. The set has 2 elements, so it has 2² = 4 subsets.
+
+Answer: 4
+"""
+working_regular = """
+1. The set has 2 elements, so it has 2² = 4 subsets.
+
+Answer: 4
+"""
 difficulty = 0.44
 generated = true
 
@@ -335,6 +398,17 @@ difficulty = 0.5
 prompt = "How many subsets does {18, 19, 27, 30} have?"
 type = "short_answer"
 answer = "16"
+working = """
+1. For each member you choose 'in' or 'out' of the subset: 2 choices each time. So n members give 2 × 2 × ... = 2ⁿ subsets, including ∅ and the set itself. A proper subset is any subset except the set itself.
+2. The set has 4 elements, so it has 2⁴ = 16 subsets.
+
+Answer: 16
+"""
+working_regular = """
+1. The set has 4 elements, so it has 2⁴ = 16 subsets.
+
+Answer: 16
+"""
 difficulty = 0.51
 generated = true
 
@@ -342,6 +416,19 @@ generated = true
 prompt = "F = {x : x is a factor of 24}. {3, 12, 21} ⊆ F."
 type = "true_false"
 answer = "False"
+working = """
+1. A ⊆ F means every member of A is also in F. List F, then check each member.
+2. F = {1, 2, 3, 4, 6, 8, 12, 24}.
+3. 21 is not a factor of 24, so {3, 12, 21} is not a subset of F.
+
+Answer: False
+"""
+working_regular = """
+1. F = {1, 2, 3, 4, 6, 8, 12, 24}.
+2. 21 is not a factor of 24, so {3, 12, 21} is not a subset of F.
+
+Answer: False
+"""
 difficulty = 0.59
 generated = true
 
@@ -349,6 +436,19 @@ generated = true
 prompt = "F = {x : x is a factor of 72}. {6, 11} ⊆ F."
 type = "true_false"
 answer = "False"
+working = """
+1. A ⊆ F means every member of A is also in F. List F, then check each member.
+2. F = {1, 2, 3, 4, 6, 8, 9, 12, 18, 24, 36, 72}.
+3. 11 is not a factor of 72, so {6, 11} is not a subset of F.
+
+Answer: False
+"""
+working_regular = """
+1. F = {1, 2, 3, 4, 6, 8, 9, 12, 18, 24, 36, 72}.
+2. 11 is not a factor of 72, so {6, 11} is not a subset of F.
+
+Answer: False
+"""
 difficulty = 0.66
 generated = true
 
@@ -356,6 +456,19 @@ generated = true
 prompt = "F = {x : x is a factor of 40}. {5, 10} ⊆ F."
 type = "true_false"
 answer = "True"
+working = """
+1. A ⊆ F means every member of A is also in F. List F, then check each member.
+2. F = {1, 2, 4, 5, 8, 10, 20, 40}.
+3. Every member of {5, 10} is in F, so it is a subset.
+
+Answer: True
+"""
+working_regular = """
+1. F = {1, 2, 4, 5, 8, 10, 20, 40}.
+2. Every member of {5, 10} is in F, so it is a subset.
+
+Answer: True
+"""
 difficulty = 0.73
 generated = true
 
@@ -364,6 +477,19 @@ prompt = "P = {12, 1, 10, 7} and Q = {7, 29, 5, 22, 6}. How are P and Q related?
 type = "multiple_choice"
 options = ["Equivalent but not equal", "Neither equal nor equivalent", "Equal", "Disjoint and equal"]
 answer = "Neither equal nor equivalent"
+working = """
+1. Equal sets have exactly the same members. Equivalent sets have the same number of members. Count first, then compare the members.
+2. n(P) = 4, n(Q) = 5.
+3. n(P) = 4 and n(Q) = 5, so they are neither.
+
+Answer: Neither equal nor equivalent
+"""
+working_regular = """
+1. n(P) = 4, n(Q) = 5.
+2. n(P) = 4 and n(Q) = 5, so they are neither.
+
+Answer: Neither equal nor equivalent
+"""
 difficulty = 0.8
 generated = true
 
@@ -372,6 +498,19 @@ prompt = "P = {9, 11, 13} and Q = {1, 12, 2}. How are P and Q related?"
 type = "multiple_choice"
 options = ["Equal", "Neither equal nor equivalent", "Equivalent but not equal", "Disjoint and equal"]
 answer = "Equivalent but not equal"
+working = """
+1. Equal sets have exactly the same members. Equivalent sets have the same number of members. Count first, then compare the members.
+2. n(P) = 3, n(Q) = 3.
+3. Both have 3 members, but the members differ, so they are only equivalent.
+
+Answer: Equivalent but not equal
+"""
+working_regular = """
+1. n(P) = 3, n(Q) = 3.
+2. Both have 3 members, but the members differ, so they are only equivalent.
+
+Answer: Equivalent but not equal
+"""
 difficulty = 0.88
 generated = true
 
@@ -380,6 +519,19 @@ prompt = "P = {6, 13, 23, 20} and Q = {28, 20, 10}. How are P and Q related?"
 type = "multiple_choice"
 options = ["Disjoint and equal", "Equivalent but not equal", "Neither equal nor equivalent", "Equal"]
 answer = "Neither equal nor equivalent"
+working = """
+1. Equal sets have exactly the same members. Equivalent sets have the same number of members. Count first, then compare the members.
+2. n(P) = 4, n(Q) = 3.
+3. n(P) = 4 and n(Q) = 3, so they are neither.
+
+Answer: Neither equal nor equivalent
+"""
+working_regular = """
+1. n(P) = 4, n(Q) = 3.
+2. n(P) = 4 and n(Q) = 3, so they are neither.
+
+Answer: Neither equal nor equivalent
+"""
 difficulty = 0.95
 generated = true
 
@@ -637,6 +789,19 @@ generated = true
 prompt = "n(A) = 24, n(B) = 23 and n(A ∪ B) = 31. What is n(A ∩ B)?"
 type = "short_answer"
 answer = "16"
+working = """
+1. Use n(A ∪ B) = n(A) + n(B) - n(A ∩ B), and rearrange it to find the overlap.
+2. n(A ∩ B) = n(A) + n(B) - n(A ∪ B).
+3. = 24 + 23 - 31 = 16.
+
+Answer: 16
+"""
+working_regular = """
+1. n(A ∩ B) = n(A) + n(B) - n(A ∪ B).
+2. = 24 + 23 - 31 = 16.
+
+Answer: 16
+"""
 difficulty = 0.15
 generated = true
 
@@ -651,6 +816,19 @@ difficulty = 0.2
 prompt = "n(A) = 25, n(B) = 39 and n(A ∩ B) = 5. What is n(A ∪ B)?"
 type = "short_answer"
 answer = "59"
+working = """
+1. Adding n(A) and n(B) counts the members in both sets twice. Take the overlap away once.
+2. n(A ∪ B) = n(A) + n(B) - n(A ∩ B).
+3. = 25 + 39 - 5 = 59.
+
+Answer: 59
+"""
+working_regular = """
+1. n(A ∪ B) = n(A) + n(B) - n(A ∩ B).
+2. = 25 + 39 - 5 = 59.
+
+Answer: 59
+"""
 difficulty = 0.22
 generated = true
 
@@ -664,6 +842,19 @@ difficulty = 0.3
 prompt = "n(A) = 19, n(B) = 21 and n(A ∪ B) = 34. What is n(A ∩ B)?"
 type = "short_answer"
 answer = "6"
+working = """
+1. Use n(A ∪ B) = n(A) + n(B) - n(A ∩ B), and rearrange it to find the overlap.
+2. n(A ∩ B) = n(A) + n(B) - n(A ∪ B).
+3. = 19 + 21 - 34 = 6.
+
+Answer: 6
+"""
+working_regular = """
+1. n(A ∩ B) = n(A) + n(B) - n(A ∪ B).
+2. = 19 + 21 - 34 = 6.
+
+Answer: 6
+"""
 difficulty = 0.3
 generated = true
 
@@ -671,6 +862,19 @@ generated = true
 prompt = "U = {1, 2, 3, ..., 12}, A = {2, 4, 6, 9, 10} and B = {1, 3, 4, 6, 8, 11}. What is n(A ∪ B)?"
 type = "short_answer"
 answer = "9"
+working = """
+1. ∪ (union) means everything in A or B or both. Write each member only once.
+2. A ∪ B = {1, 2, 3, 4, 6, 8, 9, 10, 11} (each member listed once).
+3. n(A ∪ B) = 9.
+
+Answer: 9
+"""
+working_regular = """
+1. A ∪ B = {1, 2, 3, 4, 6, 8, 9, 10, 11} (each member listed once).
+2. n(A ∪ B) = 9.
+
+Answer: 9
+"""
 difficulty = 0.37
 generated = true
 
@@ -685,6 +889,19 @@ difficulty = 0.4
 prompt = "U = {1, 2, 3, ..., 15}, A = {8, 9, 10, 11, 15} and B = {2, 3, 11, 14}. What is n(A ∪ B)?"
 type = "short_answer"
 answer = "8"
+working = """
+1. ∪ (union) means everything in A or B or both. Write each member only once.
+2. A ∪ B = {2, 3, 8, 9, 10, 11, 14, 15} (each member listed once).
+3. n(A ∪ B) = 8.
+
+Answer: 8
+"""
+working_regular = """
+1. A ∪ B = {2, 3, 8, 9, 10, 11, 14, 15} (each member listed once).
+2. n(A ∪ B) = 8.
+
+Answer: 8
+"""
 difficulty = 0.44
 generated = true
 
@@ -692,6 +909,19 @@ generated = true
 prompt = "U = {1, 2, 3, ..., 12}, A = {3, 4, 5, 11} and B = {1, 3, 6, 7, 8, 11}. What is n(A ∪ B)?"
 type = "short_answer"
 answer = "8"
+working = """
+1. ∪ (union) means everything in A or B or both. Write each member only once.
+2. A ∪ B = {1, 3, 4, 5, 6, 7, 8, 11} (each member listed once).
+3. n(A ∪ B) = 8.
+
+Answer: 8
+"""
+working_regular = """
+1. A ∪ B = {1, 3, 4, 5, 6, 7, 8, 11} (each member listed once).
+2. n(A ∪ B) = 8.
+
+Answer: 8
+"""
 difficulty = 0.51
 generated = true
 
@@ -699,6 +929,19 @@ generated = true
 prompt = "U = {1, 2, 3, ..., 12}, A = {5, 7, 8, 9, 11} and B = {6, 8, 9, 11}. What is n((A ∪ B)')?"
 type = "short_answer"
 answer = "6"
+working = """
+1. Work out the bracket first. The ' means 'not in': everything in U outside the bracket.
+2. A ∪ B = {5, 6, 7, 8, 9, 11}, which has 6 members.
+3. n((A ∪ B)') = 12 - 6 = 6.
+
+Answer: 6
+"""
+working_regular = """
+1. A ∪ B = {5, 6, 7, 8, 9, 11}, which has 6 members.
+2. n((A ∪ B)') = 12 - 6 = 6.
+
+Answer: 6
+"""
 difficulty = 0.59
 generated = true
 
@@ -714,6 +957,19 @@ prompt = "U = {1, 2, 3, ..., 11}, A = {1, 4, 6, 9, 10} and B = {3, 5, 6, 11}. Wh
 type = "multiple_choice"
 options = ["{3, 5, 11}", "{2, 3, 5, 7, 8, 11}", "{1, 2, 4, 7, 8, 9, 10}", "{2, 3, 5, 7, 8}"]
 answer = "{2, 3, 5, 7, 8, 11}"
+working = """
+1. U is everything we are talking about. Go through U and cross out every member of A.
+2. A' holds the members of U that are not in A.
+3. A' = {2, 3, 5, 7, 8, 11}.
+
+Answer: {2, 3, 5, 7, 8, 11}
+"""
+working_regular = """
+1. A' holds the members of U that are not in A.
+2. A' = {2, 3, 5, 7, 8, 11}.
+
+Answer: {2, 3, 5, 7, 8, 11}
+"""
 difficulty = 0.66
 generated = true
 
@@ -721,6 +977,19 @@ generated = true
 prompt = "U = {1, 2, 3, ..., 10}, A = {2, 3, 4, 9} and B = {2, 4, 5, 9, 10}. What is n((A ∪ B)')?"
 type = "short_answer"
 answer = "4"
+working = """
+1. Work out the bracket first. The ' means 'not in': everything in U outside the bracket.
+2. A ∪ B = {2, 3, 4, 5, 9, 10}, which has 6 members.
+3. n((A ∪ B)') = 10 - 6 = 4.
+
+Answer: 4
+"""
+working_regular = """
+1. A ∪ B = {2, 3, 4, 5, 9, 10}, which has 6 members.
+2. n((A ∪ B)') = 10 - 6 = 4.
+
+Answer: 4
+"""
 difficulty = 0.73
 generated = true
 
@@ -728,6 +997,21 @@ generated = true
 prompt = "U = {1, 2, 3, ..., 11}, A = {1, 4, 5, 7, 8, 9} and B = {3, 5, 7, 8, 9, 10}. What is n(A ∩ B')?"
 type = "short_answer"
 answer = "2"
+working = """
+1. B' means not in B. A ∩ B' means in A and also not in B.
+2. B' = {1, 2, 4, 6, 11}.
+3. A ∩ B' = members of A that are not in B = {1, 4}.
+4. n(A ∩ B') = 2.
+
+Answer: 2
+"""
+working_regular = """
+1. B' = {1, 2, 4, 6, 11}.
+2. A ∩ B' = members of A that are not in B = {1, 4}.
+3. n(A ∩ B') = 2.
+
+Answer: 2
+"""
 difficulty = 0.8
 generated = true
 
@@ -735,6 +1019,19 @@ generated = true
 prompt = "U = {1, 2, 3, ..., 13}, A = {3, 4, 8, 10, 11, 13} and B = {1, 2, 10, 11, 13}. What is n((A ∩ B)')?"
 type = "short_answer"
 answer = "10"
+working = """
+1. Work out the bracket first. The ' means 'not in': everything in U outside the bracket.
+2. A ∩ B = {10, 11, 13}, which has 3 members.
+3. n((A ∩ B)') = 13 - 3 = 10.
+
+Answer: 10
+"""
+working_regular = """
+1. A ∩ B = {10, 11, 13}, which has 3 members.
+2. n((A ∩ B)') = 13 - 3 = 10.
+
+Answer: 10
+"""
 difficulty = 0.88
 generated = true
 
@@ -742,6 +1039,19 @@ generated = true
 prompt = "U = {1, 2, 3, ..., 14}, A = {2, 5, 10, 11, 13, 14} and B = {3, 4, 8, 11}. What is n((A ∩ B)')?"
 type = "short_answer"
 answer = "13"
+working = """
+1. Work out the bracket first. The ' means 'not in': everything in U outside the bracket.
+2. A ∩ B = {11}, which has 1 members.
+3. n((A ∩ B)') = 14 - 1 = 13.
+
+Answer: 13
+"""
+working_regular = """
+1. A ∩ B = {11}, which has 1 members.
+2. n((A ∩ B)') = 14 - 1 = 13.
+
+Answer: 13
+"""
 difficulty = 0.95
 generated = true
 
@@ -1010,6 +1320,21 @@ generated = true
 prompt = "Of 31 customers, 24 bought bread, 18 bought milk, and 12 do both. How many do neither?"
 type = "short_answer"
 answer = "1"
+working = """
+1. Fill the overlap first. Each total includes the people in both, so take the overlap away to get 'only'.
+2. Only the first: 24 - 12 = 12. Only the second: 18 - 12 = 6.
+3. At least one: 12 + 12 + 6 = 30.
+4. Neither: 31 - 30 = 1.
+
+Answer: 1
+"""
+working_regular = """
+1. Only the first: 24 - 12 = 12. Only the second: 18 - 12 = 6.
+2. At least one: 12 + 12 + 6 = 30.
+3. Neither: 31 - 30 = 1.
+
+Answer: 1
+"""
 difficulty = 0.15
 generated = true
 
@@ -1017,6 +1342,21 @@ generated = true
 prompt = "Of 62 pupils, 35 study Biology, 28 study Chemistry, and 6 do both. How many do neither?"
 type = "short_answer"
 answer = "5"
+working = """
+1. Fill the overlap first. Each total includes the people in both, so take the overlap away to get 'only'.
+2. Only the first: 35 - 6 = 29. Only the second: 28 - 6 = 22.
+3. At least one: 29 + 6 + 22 = 57.
+4. Neither: 62 - 57 = 5.
+
+Answer: 5
+"""
+working_regular = """
+1. Only the first: 35 - 6 = 29. Only the second: 28 - 6 = 22.
+2. At least one: 29 + 6 + 22 = 57.
+3. Neither: 62 - 57 = 5.
+
+Answer: 5
+"""
 difficulty = 0.22
 generated = true
 
@@ -1030,6 +1370,21 @@ difficulty = 0.3
 prompt = "Of 45 teachers, 12 speak Yoruba, 29 speak Hausa, and 3 do both. How many do neither?"
 type = "short_answer"
 answer = "7"
+working = """
+1. Fill the overlap first. Each total includes the people in both, so take the overlap away to get 'only'.
+2. Only the first: 12 - 3 = 9. Only the second: 29 - 3 = 26.
+3. At least one: 9 + 3 + 26 = 38.
+4. Neither: 45 - 38 = 7.
+
+Answer: 7
+"""
+working_regular = """
+1. Only the first: 12 - 3 = 9. Only the second: 29 - 3 = 26.
+2. At least one: 9 + 3 + 26 = 38.
+3. Neither: 45 - 38 = 7.
+
+Answer: 7
+"""
 difficulty = 0.3
 generated = true
 
@@ -1037,6 +1392,17 @@ generated = true
 prompt = "Of 76 pupils, 39 like mathematics, 41 like English, and 12 do both. How many like mathematics only?"
 type = "short_answer"
 answer = "27"
+working = """
+1. The first total includes the people who do both. Take those away.
+2. Take the overlap out of the first circle: 39 - 12 = 27.
+
+Answer: 27
+"""
+working_regular = """
+1. Take the overlap out of the first circle: 39 - 12 = 27.
+
+Answer: 27
+"""
 difficulty = 0.37
 generated = true
 
@@ -1051,6 +1417,17 @@ difficulty = 0.4
 prompt = "Of 34 pupils, 14 like mathematics, 11 like English, and 3 do both. How many like mathematics only?"
 type = "short_answer"
 answer = "11"
+working = """
+1. The first total includes the people who do both. Take those away.
+2. Take the overlap out of the first circle: 14 - 3 = 11.
+
+Answer: 11
+"""
+working_regular = """
+1. Take the overlap out of the first circle: 14 - 3 = 11.
+
+Answer: 11
+"""
 difficulty = 0.44
 generated = true
 
@@ -1058,6 +1435,17 @@ generated = true
 prompt = "Of 61 pupils, 31 study Biology, 30 study Chemistry, and 11 do both. How many study Biology only?"
 type = "short_answer"
 answer = "20"
+working = """
+1. The first total includes the people who do both. Take those away.
+2. Take the overlap out of the first circle: 31 - 11 = 20.
+
+Answer: 20
+"""
+working_regular = """
+1. Take the overlap out of the first circle: 31 - 11 = 20.
+
+Answer: 20
+"""
 difficulty = 0.51
 generated = true
 
@@ -1065,6 +1453,19 @@ generated = true
 prompt = "Of 18 traders, 12 sell rice and 8 sell beans. Every one of them does at least one. How many do both?"
 type = "short_answer"
 answer = "2"
+working = """
+1. We do not know the overlap, so call it x. Every region must add up to the total. Nobody is outside both circles.
+2. Let x do both. Then (12 - x) + x + (8 - x) = 18.
+3. 20 - x = 18, so x = 2.
+
+Answer: 2
+"""
+working_regular = """
+1. Let x do both. Then (12 - x) + x + (8 - x) = 18.
+2. 20 - x = 18, so x = 2.
+
+Answer: 2
+"""
 difficulty = 0.59
 generated = true
 
@@ -1086,6 +1487,19 @@ difficulty = 0.6
 prompt = "Of 39 pupils, 21 like mathematics and 20 like English. Every one of them does at least one. How many do both?"
 type = "short_answer"
 answer = "2"
+working = """
+1. We do not know the overlap, so call it x. Every region must add up to the total. Nobody is outside both circles.
+2. Let x do both. Then (21 - x) + x + (20 - x) = 39.
+3. 41 - x = 39, so x = 2.
+
+Answer: 2
+"""
+working_regular = """
+1. Let x do both. Then (21 - x) + x + (20 - x) = 39.
+2. 41 - x = 39, so x = 2.
+
+Answer: 2
+"""
 difficulty = 0.66
 generated = true
 
@@ -1093,6 +1507,19 @@ generated = true
 prompt = "Of 55 people, 25 read the morning paper and 45 read the evening paper. Every one of them does at least one. How many do both?"
 type = "short_answer"
 answer = "15"
+working = """
+1. We do not know the overlap, so call it x. Every region must add up to the total. Nobody is outside both circles.
+2. Let x do both. Then (25 - x) + x + (45 - x) = 55.
+3. 70 - x = 55, so x = 15.
+
+Answer: 15
+"""
+working_regular = """
+1. Let x do both. Then (25 - x) + x + (45 - x) = 55.
+2. 70 - x = 55, so x = 15.
+
+Answer: 15
+"""
 difficulty = 0.73
 generated = true
 
@@ -1100,6 +1527,19 @@ generated = true
 prompt = "Of 69 traders, 33 sell rice, 42 sell beans, and 6 do neither. How many do exactly one of the two?"
 type = "short_answer"
 answer = "51"
+working = """
+1. First find the overlap with the counting rule, then take it out of each circle.
+2. Both: 33 + 42 - (69 - 6) = 12.
+3. Exactly one: (33 - 12) + (42 - 12) = 21 + 30 = 51.
+
+Answer: 51
+"""
+working_regular = """
+1. Both: 33 + 42 - (69 - 6) = 12.
+2. Exactly one: (33 - 12) + (42 - 12) = 21 + 30 = 51.
+
+Answer: 51
+"""
 difficulty = 0.8
 generated = true
 
@@ -1107,6 +1547,19 @@ generated = true
 prompt = "Of 31 farmers, 12 grow maize, 15 grow cassava, and 11 do neither. How many do exactly one of the two?"
 type = "short_answer"
 answer = "13"
+working = """
+1. First find the overlap with the counting rule, then take it out of each circle.
+2. Both: 12 + 15 - (31 - 11) = 7.
+3. Exactly one: (12 - 7) + (15 - 7) = 5 + 8 = 13.
+
+Answer: 13
+"""
+working_regular = """
+1. Both: 12 + 15 - (31 - 11) = 7.
+2. Exactly one: (12 - 7) + (15 - 7) = 5 + 8 = 13.
+
+Answer: 13
+"""
 difficulty = 0.88
 generated = true
 
@@ -1114,6 +1567,19 @@ generated = true
 prompt = "Of 30 farmers, 12 grow maize, 21 grow cassava, and 2 do neither. How many do exactly one of the two?"
 type = "short_answer"
 answer = "23"
+working = """
+1. First find the overlap with the counting rule, then take it out of each circle.
+2. Both: 12 + 21 - (30 - 2) = 5.
+3. Exactly one: (12 - 5) + (21 - 5) = 7 + 16 = 23.
+
+Answer: 23
+"""
+working_regular = """
+1. Both: 12 + 21 - (30 - 2) = 5.
+2. Exactly one: (12 - 5) + (21 - 5) = 7 + 16 = 23.
+
+Answer: 23
+"""
 difficulty = 0.95
 generated = true
 
@@ -1394,6 +1860,17 @@ generated = true
 prompt = "n(P) = 15. Inside circle P, the regions 'P and Q only', 'P and R only' and 'all three' hold 2, 4 and 3. How many are in P only?"
 type = "short_answer"
 answer = "6"
+working = """
+1. The circle's total includes the three inner regions. Take them all away to get the 'only' region.
+2. P only = 15 - 2 - 4 - 3 = 6.
+
+Answer: 6
+"""
+working_regular = """
+1. P only = 15 - 2 - 4 - 3 = 6.
+
+Answer: 6
+"""
 difficulty = 0.15
 generated = true
 
@@ -1401,6 +1878,17 @@ generated = true
 prompt = "n(Y) = 36. Inside circle Y, the regions 'Y and G only', 'Y and R only' and 'all three' hold 3, 5 and 7. How many are in Y only?"
 type = "short_answer"
 answer = "21"
+working = """
+1. The circle's total includes the three inner regions. Take them all away to get the 'only' region.
+2. Y only = 36 - 3 - 5 - 7 = 21.
+
+Answer: 21
+"""
+working_regular = """
+1. Y only = 36 - 3 - 5 - 7 = 21.
+
+Answer: 21
+"""
 difficulty = 0.22
 generated = true
 
@@ -1408,6 +1896,17 @@ generated = true
 prompt = "n(P) = 18. Inside circle P, the regions 'P and Q only', 'P and R only' and 'all three' hold 4, 5 and 6. How many are in P only?"
 type = "short_answer"
 answer = "3"
+working = """
+1. The circle's total includes the three inner regions. Take them all away to get the 'only' region.
+2. P only = 18 - 4 - 5 - 6 = 3.
+
+Answer: 3
+"""
+working_regular = """
+1. P only = 18 - 4 - 5 - 6 = 3.
+
+Answer: 3
+"""
 difficulty = 0.3
 generated = true
 
@@ -1415,6 +1914,21 @@ generated = true
 prompt = "Of 69 pupils, 39 play football (F), 26 play volleyball (V) and 18 play tennis (T); 7 play F and V, 8 play V and T, 10 play F and T, and 3 play all three. How many play football (F) only?"
 type = "short_answer"
 answer = "25"
+working = """
+1. Work from the centre outwards. Each pair total includes the centre, so take the centre away to get 'exactly two'. Each set total includes three inner regions, so take those away to get 'only that set'.
+2. Centre: 3.
+3. F and V only: 7 - 3 = 4. F and T only: 10 - 3 = 7.
+4. F only: 39 - 4 - 7 - 3 = 25.
+
+Answer: 25
+"""
+working_regular = """
+1. Centre: 3.
+2. F and V only: 7 - 3 = 4. F and T only: 10 - 3 = 7.
+3. F only: 39 - 4 - 7 - 3 = 25.
+
+Answer: 25
+"""
 difficulty = 0.37
 generated = true
 
@@ -1434,6 +1948,21 @@ difficulty = 0.4
 prompt = "Of 70 pupils, 31 play football (F), 31 play volleyball (V) and 28 play tennis (T); 16 play F and V, 11 play V and T, 9 play F and T, and 8 play all three. How many play football (F) only?"
 type = "short_answer"
 answer = "14"
+working = """
+1. Work from the centre outwards. Each pair total includes the centre, so take the centre away to get 'exactly two'. Each set total includes three inner regions, so take those away to get 'only that set'.
+2. Centre: 8.
+3. F and V only: 16 - 8 = 8. F and T only: 9 - 8 = 1.
+4. F only: 31 - 8 - 1 - 8 = 14.
+
+Answer: 14
+"""
+working_regular = """
+1. Centre: 8.
+2. F and V only: 16 - 8 = 8. F and T only: 9 - 8 = 1.
+3. F only: 31 - 8 - 1 - 8 = 14.
+
+Answer: 14
+"""
 difficulty = 0.44
 generated = true
 
@@ -1448,6 +1977,23 @@ difficulty = 0.5
 prompt = "Of 72 people, 18 read paper P, 32 read paper Q and 31 read paper R; 3 read P and Q, 9 read Q and R, 6 read P and R, and 1 read all three. How many read exactly one of the three?"
 type = "short_answer"
 answer = "48"
+working = """
+1. Work from the centre outwards. Each pair total includes the centre, so take the centre away to get 'exactly two'. Each set total includes three inner regions, so take those away to get 'only that set'.
+2. Centre: 1.
+3. P and Q only: 3 - 1 = 2. Q and R only: 9 - 1 = 8. P and R only: 6 - 1 = 5.
+4. P only: 18 - 2 - 5 - 1 = 10. Q only: 32 - 2 - 8 - 1 = 21. R only: 31 - 8 - 5 - 1 = 17.
+5. Exactly one: 10 + 21 + 17 = 48.
+
+Answer: 48
+"""
+working_regular = """
+1. Centre: 1.
+2. P and Q only: 3 - 1 = 2. Q and R only: 9 - 1 = 8. P and R only: 6 - 1 = 5.
+3. P only: 18 - 2 - 5 - 1 = 10. Q only: 32 - 2 - 8 - 1 = 21. R only: 31 - 8 - 5 - 1 = 17.
+4. Exactly one: 10 + 21 + 17 = 48.
+
+Answer: 48
+"""
 difficulty = 0.51
 generated = true
 
@@ -1455,6 +2001,23 @@ generated = true
 prompt = "Of 75 people, 24 read paper P, 37 read paper Q and 36 read paper R; 14 read P and Q, 10 read Q and R, 10 read P and R, and 7 read all three. How many read exactly one of the three?"
 type = "short_answer"
 answer = "50"
+working = """
+1. Work from the centre outwards. Each pair total includes the centre, so take the centre away to get 'exactly two'. Each set total includes three inner regions, so take those away to get 'only that set'.
+2. Centre: 7.
+3. P and Q only: 14 - 7 = 7. Q and R only: 10 - 7 = 3. P and R only: 10 - 7 = 3.
+4. P only: 24 - 7 - 3 - 7 = 7. Q only: 37 - 7 - 3 - 7 = 20. R only: 36 - 3 - 3 - 7 = 23.
+5. Exactly one: 7 + 20 + 23 = 50.
+
+Answer: 50
+"""
+working_regular = """
+1. Centre: 7.
+2. P and Q only: 14 - 7 = 7. Q and R only: 10 - 7 = 3. P and R only: 10 - 7 = 3.
+3. P only: 24 - 7 - 3 - 7 = 7. Q only: 37 - 7 - 3 - 7 = 20. R only: 36 - 3 - 3 - 7 = 23.
+4. Exactly one: 7 + 20 + 23 = 50.
+
+Answer: 50
+"""
 difficulty = 0.59
 generated = true
 
@@ -1462,6 +2025,25 @@ generated = true
 prompt = "Of 75 households, 27 own a radio (R), 31 own a television (T) and 29 own a computer (C); 11 own R and T, 7 own T and C, 11 own R and C, and 5 own all three. How many own none of the three?"
 type = "short_answer"
 answer = "12"
+working = """
+1. Work from the centre outwards. Each pair total includes the centre, so take the centre away to get 'exactly two'. Each set total includes three inner regions, so take those away to get 'only that set'.
+2. Centre: 5.
+3. R and T only: 11 - 5 = 6. T and C only: 7 - 5 = 2. R and C only: 11 - 5 = 6.
+4. R only: 27 - 6 - 6 - 5 = 10. T only: 31 - 6 - 2 - 5 = 18. C only: 29 - 2 - 6 - 5 = 16.
+5. At least one: 10 + 18 + 16 + 6 + 2 + 6 + 5 = 63.
+6. None: 75 - 63 = 12.
+
+Answer: 12
+"""
+working_regular = """
+1. Centre: 5.
+2. R and T only: 11 - 5 = 6. T and C only: 7 - 5 = 2. R and C only: 11 - 5 = 6.
+3. R only: 27 - 6 - 6 - 5 = 10. T only: 31 - 6 - 2 - 5 = 18. C only: 29 - 2 - 6 - 5 = 16.
+4. At least one: 10 + 18 + 16 + 6 + 2 + 6 + 5 = 63.
+5. None: 75 - 63 = 12.
+
+Answer: 12
+"""
 difficulty = 0.66
 generated = true
 
@@ -1469,6 +2051,25 @@ generated = true
 prompt = "Of 51 pupils, 29 play football (F), 27 play volleyball (V) and 17 play tennis (T); 9 play F and V, 9 play V and T, 10 play F and T, and 5 play all three. How many play none of the three?"
 type = "short_answer"
 answer = "1"
+working = """
+1. Work from the centre outwards. Each pair total includes the centre, so take the centre away to get 'exactly two'. Each set total includes three inner regions, so take those away to get 'only that set'.
+2. Centre: 5.
+3. F and V only: 9 - 5 = 4. V and T only: 9 - 5 = 4. F and T only: 10 - 5 = 5.
+4. F only: 29 - 4 - 5 - 5 = 15. V only: 27 - 4 - 4 - 5 = 14. T only: 17 - 4 - 5 - 5 = 3.
+5. At least one: 15 + 14 + 3 + 4 + 4 + 5 + 5 = 50.
+6. None: 51 - 50 = 1.
+
+Answer: 1
+"""
+working_regular = """
+1. Centre: 5.
+2. F and V only: 9 - 5 = 4. V and T only: 9 - 5 = 4. F and T only: 10 - 5 = 5.
+3. F only: 29 - 4 - 5 - 5 = 15. V only: 27 - 4 - 4 - 5 = 14. T only: 17 - 4 - 5 - 5 = 3.
+4. At least one: 15 + 14 + 3 + 4 + 4 + 5 + 5 = 50.
+5. None: 51 - 50 = 1.
+
+Answer: 1
+"""
 difficulty = 0.73
 generated = true
 
@@ -1483,6 +2084,21 @@ difficulty = 0.8
 prompt = "Of 75 people, 34 read paper P, 22 read paper Q and 38 read paper R; 7 read P and Q, 14 read Q and R, 15 read P and R, and 11 read none of them. How many read all three?"
 type = "short_answer"
 answer = "6"
+working = """
+1. Call the centre x. Adding the three set totals counts the pair regions twice and the centre three times. Taking away the pair totals fixes the pairs but removes the centre completely, so add x back.
+2. n(U) - none = n(A) + n(B) + n(C) - (sum of the pair totals) + x, where x is the centre.
+3. 75 - 11 = 34 + 22 + 38 - (7 + 14 + 15) + x.
+4. 64 = 94 - 36 + x = 58 + x, so x = 6.
+
+Answer: 6
+"""
+working_regular = """
+1. n(U) - none = n(A) + n(B) + n(C) - (sum of the pair totals) + x, where x is the centre.
+2. 75 - 11 = 34 + 22 + 38 - (7 + 14 + 15) + x.
+3. 64 = 94 - 36 + x = 58 + x, so x = 6.
+
+Answer: 6
+"""
 difficulty = 0.8
 generated = true
 
@@ -1490,6 +2106,21 @@ generated = true
 prompt = "Of 82 traders, 33 sell yams (Y), 37 sell garri (G) and 22 sell rice (R); 4 sell Y and G, 10 sell G and R, 8 sell Y and R, and 11 sell none of them. How many sell all three?"
 type = "short_answer"
 answer = "1"
+working = """
+1. Call the centre x. Adding the three set totals counts the pair regions twice and the centre three times. Taking away the pair totals fixes the pairs but removes the centre completely, so add x back.
+2. n(U) - none = n(A) + n(B) + n(C) - (sum of the pair totals) + x, where x is the centre.
+3. 82 - 11 = 33 + 37 + 22 - (4 + 10 + 8) + x.
+4. 71 = 92 - 22 + x = 70 + x, so x = 1.
+
+Answer: 1
+"""
+working_regular = """
+1. n(U) - none = n(A) + n(B) + n(C) - (sum of the pair totals) + x, where x is the centre.
+2. 82 - 11 = 33 + 37 + 22 - (4 + 10 + 8) + x.
+3. 71 = 92 - 22 + x = 70 + x, so x = 1.
+
+Answer: 1
+"""
 difficulty = 0.88
 generated = true
 
@@ -1497,6 +2128,21 @@ generated = true
 prompt = "Of 97 traders, 36 sell yams (Y), 36 sell garri (G) and 37 sell rice (R); 10 sell Y and G, 7 sell G and R, 13 sell Y and R, and 12 sell none of them. How many sell all three?"
 type = "short_answer"
 answer = "6"
+working = """
+1. Call the centre x. Adding the three set totals counts the pair regions twice and the centre three times. Taking away the pair totals fixes the pairs but removes the centre completely, so add x back.
+2. n(U) - none = n(A) + n(B) + n(C) - (sum of the pair totals) + x, where x is the centre.
+3. 97 - 12 = 36 + 36 + 37 - (10 + 7 + 13) + x.
+4. 85 = 109 - 30 + x = 79 + x, so x = 6.
+
+Answer: 6
+"""
+working_regular = """
+1. n(U) - none = n(A) + n(B) + n(C) - (sum of the pair totals) + x, where x is the centre.
+2. 97 - 12 = 36 + 36 + 37 - (10 + 7 + 13) + x.
+3. 85 = 109 - 30 + x = 79 + x, so x = 6.
+
+Answer: 6
+"""
 difficulty = 0.95
 generated = true
 
@@ -1763,6 +2409,19 @@ prompt = "Is the sentence '2 × 2 = 6.' a statement? If so, what is its truth va
 type = "multiple_choice"
 options = ["Yes, a false statement", "Yes, a true statement", "No, it is a question"]
 answer = "Yes, a false statement"
+working = """
+1. A statement is a sentence that is either true or false. First decide whether it is true or false.
+2. 2 × 2 = 4.
+3. It is either true or false, so it is a statement: a false statement.
+
+Answer: Yes, a false statement
+"""
+working_regular = """
+1. 2 × 2 = 4.
+2. It is either true or false, so it is a statement: a false statement.
+
+Answer: Yes, a false statement
+"""
 difficulty = 0.15
 generated = true
 
@@ -1778,6 +2437,19 @@ prompt = "Is the sentence '135 is a multiple of 8.' a statement? If so, what is 
 type = "multiple_choice"
 options = ["Yes, a false statement", "Yes, a true statement", "No, it is a question"]
 answer = "Yes, a false statement"
+working = """
+1. A statement is a sentence that is either true or false. First decide whether it is true or false.
+2. 135 ÷ 8 leaves remainder 7.
+3. It is either true or false, so it is a statement: a false statement.
+
+Answer: Yes, a false statement
+"""
+working_regular = """
+1. 135 ÷ 8 leaves remainder 7.
+2. It is either true or false, so it is a statement: a false statement.
+
+Answer: Yes, a false statement
+"""
 difficulty = 0.22
 generated = true
 
@@ -1786,6 +2458,19 @@ prompt = "Is the sentence '66 is an even number.' a statement? If so, what is it
 type = "multiple_choice"
 options = ["Yes, a true statement", "No, it is a question", "Yes, a false statement"]
 answer = "Yes, a true statement"
+working = """
+1. A statement is a sentence that is either true or false. First decide whether it is true or false.
+2. 66 ends in 6, so it is even.
+3. It is either true or false, so it is a statement: a true statement.
+
+Answer: Yes, a true statement
+"""
+working_regular = """
+1. 66 ends in 6, so it is even.
+2. It is either true or false, so it is a statement: a true statement.
+
+Answer: Yes, a true statement
+"""
 difficulty = 0.3
 generated = true
 
@@ -1794,6 +2479,19 @@ prompt = "p: 42 is a prime number. Which is ~p?"
 type = "multiple_choice"
 options = ["43 is not a prime number", "42 is not a prime number", "42 is a prime number", "42 is an even number"]
 answer = "42 is not a prime number"
+working = """
+1. ~p is read 'not p'. It must be true exactly when p is false.
+2. ~p says the opposite of p.
+3. ~p: 42 is not a prime number.
+
+Answer: 42 is not a prime number
+"""
+working_regular = """
+1. ~p says the opposite of p.
+2. ~p: 42 is not a prime number.
+
+Answer: 42 is not a prime number
+"""
 difficulty = 0.37
 generated = true
 
@@ -1809,6 +2507,19 @@ prompt = "p: 16 is a perfect square. Which is ~p?"
 type = "multiple_choice"
 options = ["16 is a perfect cube", "17 is not a perfect square", "16 is a perfect square", "16 is not a perfect square"]
 answer = "16 is not a perfect square"
+working = """
+1. ~p is read 'not p'. It must be true exactly when p is false.
+2. ~p says the opposite of p.
+3. ~p: 16 is not a perfect square.
+
+Answer: 16 is not a perfect square
+"""
+working_regular = """
+1. ~p says the opposite of p.
+2. ~p: 16 is not a perfect square.
+
+Answer: 16 is not a perfect square
+"""
 difficulty = 0.44
 generated = true
 
@@ -1823,6 +2534,19 @@ prompt = "p: 55 is an even number. Which is ~p?"
 type = "multiple_choice"
 options = ["55 is an even number greater than 10", "55 is not an even number", "55 is an even number", "56 is not an even number"]
 answer = "55 is not an even number"
+working = """
+1. ~p is read 'not p'. It must be true exactly when p is false.
+2. ~p says the opposite of p.
+3. ~p: 55 is not an even number.
+
+Answer: 55 is not an even number
+"""
+working_regular = """
+1. ~p says the opposite of p.
+2. ~p: 55 is not an even number.
+
+Answer: 55 is not an even number
+"""
 difficulty = 0.51
 generated = true
 
@@ -1831,6 +2555,19 @@ prompt = "p: 60 is a multiple of 4. What is the truth value of ~p?"
 type = "multiple_choice"
 options = ["False", "True"]
 answer = "False"
+working = """
+1. ~p (not p) always has the opposite truth value to p. So first decide whether p is true.
+2. 60 = 4 × 15.
+3. So p is true, and ~p is false.
+
+Answer: False
+"""
+working_regular = """
+1. 60 = 4 × 15.
+2. So p is true, and ~p is false.
+
+Answer: False
+"""
 difficulty = 0.59
 generated = true
 
@@ -1846,6 +2583,19 @@ prompt = "p: 225 is a perfect square. What is the truth value of ~p?"
 type = "multiple_choice"
 options = ["True", "False"]
 answer = "False"
+working = """
+1. ~p (not p) always has the opposite truth value to p. So first decide whether p is true.
+2. 15² = 225.
+3. So p is true, and ~p is false.
+
+Answer: False
+"""
+working_regular = """
+1. 15² = 225.
+2. So p is true, and ~p is false.
+
+Answer: False
+"""
 difficulty = 0.66
 generated = true
 
@@ -1854,6 +2604,19 @@ prompt = "p: 112 is a multiple of 9. What is the truth value of ~p?"
 type = "multiple_choice"
 options = ["False", "True"]
 answer = "True"
+working = """
+1. ~p (not p) always has the opposite truth value to p. So first decide whether p is true.
+2. 112 ÷ 9 leaves remainder 4.
+3. So p is false, and ~p is true.
+
+Answer: True
+"""
+working_regular = """
+1. 112 ÷ 9 leaves remainder 4.
+2. So p is false, and ~p is true.
+
+Answer: True
+"""
 difficulty = 0.73
 generated = true
 
@@ -1862,6 +2625,19 @@ prompt = "What is the negation of 'Every one of the 37 buses arrived on time.'?"
 type = "multiple_choice"
 options = ["None of the 37 buses arrived on time.", "Some of the 37 buses arrived on time.", "At least one of the 37 buses did not arrive on time.", "Every one of the 37 buses arrived late."]
 answer = "At least one of the 37 buses did not arrive on time."
+working = """
+1. The negation must be true exactly when the original is false. 'All are' is false as soon as one is not, so its negation is 'at least one is not'. It is not 'none are'.
+2. 'All' is denied by 'at least one ... not'; 'some' is denied by 'none'.
+3. Negation: At least one of the 37 buses did not arrive on time.
+
+Answer: At least one of the 37 buses did not arrive on time.
+"""
+working_regular = """
+1. 'All' is denied by 'at least one ... not'; 'some' is denied by 'none'.
+2. Negation: At least one of the 37 buses did not arrive on time.
+
+Answer: At least one of the 37 buses did not arrive on time.
+"""
 difficulty = 0.8
 generated = true
 
@@ -1870,6 +2646,19 @@ prompt = "What is the negation of 'Some of the 12 mangoes are ripe.'?"
 type = "multiple_choice"
 options = ["At least one of the 12 mangoes is ripe.", "Some of the 12 mangoes are not ripe.", "All the 12 mangoes are ripe.", "None of the 12 mangoes is ripe."]
 answer = "None of the 12 mangoes is ripe."
+working = """
+1. The negation must be true exactly when the original is false. 'All are' is false as soon as one is not, so its negation is 'at least one is not'. It is not 'none are'.
+2. 'All' is denied by 'at least one ... not'; 'some' is denied by 'none'.
+3. Negation: None of the 12 mangoes is ripe.
+
+Answer: None of the 12 mangoes is ripe.
+"""
+working_regular = """
+1. 'All' is denied by 'at least one ... not'; 'some' is denied by 'none'.
+2. Negation: None of the 12 mangoes is ripe.
+
+Answer: None of the 12 mangoes is ripe.
+"""
 difficulty = 0.88
 generated = true
 
@@ -1878,6 +2667,19 @@ prompt = "What is the negation of 'All 22 lamps in the hall are working.'?"
 type = "multiple_choice"
 options = ["At least one of the 22 lamps in the hall is not working.", "None of the 22 lamps in the hall is working.", "Some of the 22 lamps in the hall are working.", "All 22 lamps in the hall are broken."]
 answer = "At least one of the 22 lamps in the hall is not working."
+working = """
+1. The negation must be true exactly when the original is false. 'All are' is false as soon as one is not, so its negation is 'at least one is not'. It is not 'none are'.
+2. 'All' is denied by 'at least one ... not'; 'some' is denied by 'none'.
+3. Negation: At least one of the 22 lamps in the hall is not working.
+
+Answer: At least one of the 22 lamps in the hall is not working.
+"""
+working_regular = """
+1. 'All' is denied by 'at least one ... not'; 'some' is denied by 'none'.
+2. Negation: At least one of the 22 lamps in the hall is not working.
+
+Answer: At least one of the 22 lamps in the hall is not working.
+"""
 difficulty = 0.95
 generated = true
 
@@ -2164,6 +2966,21 @@ prompt = "p: 4 is greater than 28. q: 96 is a prime number. What is the truth va
 type = "multiple_choice"
 options = ["False", "True"]
 answer = "False"
+working = """
+1. p is false: 4 is not greater than 28.
+2. q is false: 96 = 2 × 48.
+3. Now use the rule for 'or'.
+4. p ∨ q (or) is false only when both parts are false, so it is false.
+
+Answer: False
+"""
+working_regular = """
+1. p is false: 4 is not greater than 28.
+2. q is false: 96 = 2 × 48.
+3. p ∨ q (or) is false only when both parts are false, so it is false.
+
+Answer: False
+"""
 difficulty = 0.15
 generated = true
 
@@ -2172,6 +2989,21 @@ prompt = "p: 131 is a perfect square. q: 4 is greater than 50. What is the truth
 type = "multiple_choice"
 options = ["False", "True"]
 answer = "False"
+working = """
+1. p is false: 11² = 121 and 12² = 144.
+2. q is false: 4 is not greater than 50.
+3. Now use the rule for 'and'.
+4. p ∧ q (and) is true only when both parts are true, so it is false.
+
+Answer: False
+"""
+working_regular = """
+1. p is false: 11² = 121 and 12² = 144.
+2. q is false: 4 is not greater than 50.
+3. p ∧ q (and) is true only when both parts are true, so it is false.
+
+Answer: False
+"""
 difficulty = 0.22
 generated = true
 
@@ -2187,6 +3019,21 @@ prompt = "p: 36 is a multiple of 7. q: 26 is a prime number. What is the truth v
 type = "multiple_choice"
 options = ["True", "False"]
 answer = "False"
+working = """
+1. p is false: 36 ÷ 7 leaves remainder 1.
+2. q is false: 26 = 2 × 13.
+3. Now use the rule for 'or'.
+4. p ∨ q (or) is false only when both parts are false, so it is false.
+
+Answer: False
+"""
+working_regular = """
+1. p is false: 36 ÷ 7 leaves remainder 1.
+2. q is false: 26 = 2 × 13.
+3. p ∨ q (or) is false only when both parts are false, so it is false.
+
+Answer: False
+"""
 difficulty = 0.3
 generated = true
 
@@ -2195,6 +3042,21 @@ prompt = "p: 7² is greater than 14. q: 26 is an even number. What is the truth 
 type = "multiple_choice"
 options = ["True", "False"]
 answer = "True"
+working = """
+1. p is true: 7² = 49, which is greater than 14.
+2. q is true: 26 ends in 6, so it is even.
+3. Now use the rule for 'if ... then'.
+4. p ⇒ q (if ... then) is false only when p is true and q is false, so it is true.
+
+Answer: True
+"""
+working_regular = """
+1. p is true: 7² = 49, which is greater than 14.
+2. q is true: 26 ends in 6, so it is even.
+3. p ⇒ q (if ... then) is false only when p is true and q is false, so it is true.
+
+Answer: True
+"""
 difficulty = 0.37
 generated = true
 
@@ -2209,6 +3071,21 @@ prompt = "p: 3 × 4 = 12. q: 38 is an even number. What is the truth value of p 
 type = "multiple_choice"
 options = ["True", "False"]
 answer = "True"
+working = """
+1. p is true: 3 × 4 = 12.
+2. q is true: 38 ends in 8, so it is even.
+3. Now use the rule for 'if and only if'.
+4. p ⇔ q (if and only if) is true when p and q have the same truth value, so it is true.
+
+Answer: True
+"""
+working_regular = """
+1. p is true: 3 × 4 = 12.
+2. q is true: 38 ends in 8, so it is even.
+3. p ⇔ q (if and only if) is true when p and q have the same truth value, so it is true.
+
+Answer: True
+"""
 difficulty = 0.44
 generated = true
 
@@ -2217,6 +3094,21 @@ prompt = "p: 4² is greater than 19. q: 17 is an even number. What is the truth 
 type = "multiple_choice"
 options = ["False", "True"]
 answer = "True"
+working = """
+1. p is false: 4² = 16, which is not greater than 19.
+2. q is false: 17 ends in 7, so it is odd.
+3. Now use the rule for 'if ... then'.
+4. p ⇒ q (if ... then) is false only when p is true and q is false, so it is true.
+
+Answer: True
+"""
+working_regular = """
+1. p is false: 4² = 16, which is not greater than 19.
+2. q is false: 17 ends in 7, so it is odd.
+3. p ⇒ q (if ... then) is false only when p is true and q is false, so it is true.
+
+Answer: True
+"""
 difficulty = 0.51
 generated = true
 
@@ -2225,6 +3117,21 @@ prompt = "p: 12 × 2 = 25. q: 35 is a prime number. What is the truth value of ~
 type = "multiple_choice"
 options = ["False", "True"]
 answer = "True"
+working = """
+1. p is false: 12 × 2 = 24.
+2. q is false: 35 = 5 × 7.
+3. ~ flips true to false and false to true. Work out the part with ~ or the bracket first, then combine.
+4. p ∧ q is false, so ~(p ∧ q) is true.
+
+Answer: True
+"""
+working_regular = """
+1. p is false: 12 × 2 = 24.
+2. q is false: 35 = 5 × 7.
+3. p ∧ q is false, so ~(p ∧ q) is true.
+
+Answer: True
+"""
 difficulty = 0.59
 generated = true
 
@@ -2247,6 +3154,21 @@ prompt = "p: 8² is greater than 52. q: 90 is a multiple of 6. What is the truth
 type = "multiple_choice"
 options = ["False", "True"]
 answer = "True"
+working = """
+1. p is true: 8² = 64, which is greater than 52.
+2. q is true: 90 = 6 × 15.
+3. ~ flips true to false and false to true. Work out the part with ~ or the bracket first, then combine.
+4. p is true and ~q is false, so p ∨ ~q is true.
+
+Answer: True
+"""
+working_regular = """
+1. p is true: 8² = 64, which is greater than 52.
+2. q is true: 90 = 6 × 15.
+3. p is true and ~q is false, so p ∨ ~q is true.
+
+Answer: True
+"""
 difficulty = 0.66
 generated = true
 
@@ -2255,6 +3177,21 @@ prompt = "p: 106 is a multiple of 3. q: 100 is a perfect square. What is the tru
 type = "multiple_choice"
 options = ["False", "True"]
 answer = "True"
+working = """
+1. p is false: 106 ÷ 3 leaves remainder 1.
+2. q is true: 10² = 100.
+3. ~ flips true to false and false to true. Work out the part with ~ or the bracket first, then combine.
+4. p ∧ q is false, so ~(p ∧ q) is true.
+
+Answer: True
+"""
+working_regular = """
+1. p is false: 106 ÷ 3 leaves remainder 1.
+2. q is true: 10² = 100.
+3. p ∧ q is false, so ~(p ∧ q) is true.
+
+Answer: True
+"""
 difficulty = 0.73
 generated = true
 
@@ -2263,6 +3200,19 @@ prompt = "What is the contrapositive of 'If x = 4, then x² = 16.'?"
 type = "multiple_choice"
 options = ["If x = 4, then x² = 16.", "If x² ≠ 16, then x ≠ 4.", "If x ≠ 4, then x² ≠ 16.", "If x² = 16, then x = 4."]
 answer = "If x² ≠ 16, then x ≠ 4."
+working = """
+1. Here p is 'x = 4' and q is 'x² = 16'. The converse swaps p and q. The contrapositive swaps them and puts 'not' on both.
+2. Converse of p ⇒ q: q ⇒ p. Contrapositive: ~q ⇒ ~p.
+3. The contrapositive is 'If x² ≠ 16, then x ≠ 4.'
+
+Answer: If x² ≠ 16, then x ≠ 4.
+"""
+working_regular = """
+1. Converse of p ⇒ q: q ⇒ p. Contrapositive: ~q ⇒ ~p.
+2. The contrapositive is 'If x² ≠ 16, then x ≠ 4.'
+
+Answer: If x² ≠ 16, then x ≠ 4.
+"""
 difficulty = 0.8
 generated = true
 
@@ -2271,6 +3221,19 @@ prompt = "What is the converse of 'If n ends in 5, then n is divisible by 5.'?"
 type = "multiple_choice"
 options = ["If n does not end in 5, then n is not divisible by 5.", "If n is divisible by 5, then n ends in 5.", "If n is not divisible by 5, then n does not end in 5.", "If n ends in 5, then n is divisible by 5."]
 answer = "If n is divisible by 5, then n ends in 5."
+working = """
+1. Here p is 'n ends in 5' and q is 'n is divisible by 5'. The converse swaps p and q. The contrapositive swaps them and puts 'not' on both.
+2. Converse of p ⇒ q: q ⇒ p. Contrapositive: ~q ⇒ ~p.
+3. The converse is 'If n is divisible by 5, then n ends in 5.'
+
+Answer: If n is divisible by 5, then n ends in 5.
+"""
+working_regular = """
+1. Converse of p ⇒ q: q ⇒ p. Contrapositive: ~q ⇒ ~p.
+2. The converse is 'If n is divisible by 5, then n ends in 5.'
+
+Answer: If n is divisible by 5, then n ends in 5.
+"""
 difficulty = 0.88
 generated = true
 
@@ -2279,5 +3242,18 @@ prompt = "What is the converse of 'If x = 10, then x² = 100.'?"
 type = "multiple_choice"
 options = ["If x = 10, then x² = 100.", "If x² = 100, then x = 10.", "If x ≠ 10, then x² ≠ 100.", "If x² ≠ 100, then x ≠ 10."]
 answer = "If x² = 100, then x = 10."
+working = """
+1. Here p is 'x = 10' and q is 'x² = 100'. The converse swaps p and q. The contrapositive swaps them and puts 'not' on both.
+2. Converse of p ⇒ q: q ⇒ p. Contrapositive: ~q ⇒ ~p.
+3. The converse is 'If x² = 100, then x = 10.'
+
+Answer: If x² = 100, then x = 10.
+"""
+working_regular = """
+1. Converse of p ⇒ q: q ⇒ p. Contrapositive: ~q ⇒ ~p.
+2. The converse is 'If x² = 100, then x = 10.'
+
+Answer: If x² = 100, then x = 10.
+"""
 difficulty = 0.95
 generated = true

@@ -189,6 +189,10 @@ class AnswerSubmissionResponse(APIModel):
     timestamp: int
     # Set only after a wrong answer, so the learner can see what was expected.
     correct_answer: str | None = None
+    # How to work it out, step by step, after any answer ("" if not written
+    # yet). ``working_regular`` is the Regular-level text, "" if the same.
+    working: str = ""
+    working_regular: str = ""
 
 
 class ContentCompletionResponse(APIModel):

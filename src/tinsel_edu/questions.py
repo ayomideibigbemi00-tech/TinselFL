@@ -14,6 +14,11 @@ class Question:
     question_type: str = "multiple_choice"
     options: tuple[str, ...] = ()
     correct_answer: str = ""
+    # How to get the answer, step by step, shown only after the learner has
+    # answered. ``working_regular`` is the shorter Regular-level text, or ""
+    # when it is the same.
+    working: str = ""
+    working_regular: str = ""
 
     def __post_init__(self) -> None:
         """Validate question information."""

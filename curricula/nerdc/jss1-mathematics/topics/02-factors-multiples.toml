@@ -300,6 +300,22 @@ generated = true
 prompt = "How many factors does 15 have?"
 type = "short_answer"
 answer = "4"
+working = """
+1. Factors come in pairs that multiply to give the number. Try 1, 2, 3, and so on, and keep the ones that divide 15 exactly.
+2. The pairs are: 1 × 15, 3 × 5.
+3. So the factors are 1, 3, 5, 15.
+4. Count them: there are 4.
+
+Answer: 4
+"""
+working_regular = """
+1. Find the factor pairs of 15.
+2. The pairs are: 1 × 15, 3 × 5.
+3. So the factors are 1, 3, 5, 15.
+4. Count them: there are 4.
+
+Answer: 4
+"""
 difficulty = 0.15
 generated = true
 
@@ -307,6 +323,22 @@ generated = true
 prompt = "How many factors does 18 have?"
 type = "short_answer"
 answer = "6"
+working = """
+1. Factors come in pairs that multiply to give the number. Try 1, 2, 3, and so on, and keep the ones that divide 18 exactly.
+2. The pairs are: 1 × 18, 2 × 9, 3 × 6.
+3. So the factors are 1, 2, 3, 6, 9, 18.
+4. Count them: there are 6.
+
+Answer: 6
+"""
+working_regular = """
+1. Find the factor pairs of 18.
+2. The pairs are: 1 × 18, 2 × 9, 3 × 6.
+3. So the factors are 1, 2, 3, 6, 9, 18.
+4. Count them: there are 6.
+
+Answer: 6
+"""
 difficulty = 0.21
 generated = true
 
@@ -314,6 +346,22 @@ generated = true
 prompt = "How many factors does 35 have?"
 type = "short_answer"
 answer = "4"
+working = """
+1. Factors come in pairs that multiply to give the number. Try 1, 2, 3, and so on, and keep the ones that divide 35 exactly.
+2. The pairs are: 1 × 35, 5 × 7.
+3. So the factors are 1, 5, 7, 35.
+4. Count them: there are 4.
+
+Answer: 4
+"""
+working_regular = """
+1. Find the factor pairs of 35.
+2. The pairs are: 1 × 35, 5 × 7.
+3. So the factors are 1, 5, 7, 35.
+4. Count them: there are 4.
+
+Answer: 4
+"""
 difficulty = 0.28
 generated = true
 
@@ -321,6 +369,14 @@ generated = true
 prompt = "How many factors does 20 have?"
 type = "short_answer"
 answer = "6"
+working = """
+1. A factor of 20 divides 20 exactly, with no remainder. Factors come in pairs that multiply to 20.
+2. The pairs are: 1 × 20, 2 × 10, 4 × 5. (3 does not divide 20 exactly.)
+3. So the factors are 1, 2, 4, 5, 10, 20.
+4. Count them: there are 6.
+
+Answer: 6
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -328,12 +384,36 @@ prompt = "Which of these is NOT a factor of 48?"
 type = "multiple_choice"
 options = ["6", "8", "9", "12"]
 answer = "9"
+working = """
+1. A factor of 48 divides 48 exactly, with no remainder.
+2. Test each option: 48 ÷ 6 = 8, 48 ÷ 8 = 6, 48 ÷ 12 = 4. These all divide exactly.
+3. 48 ÷ 9 = 5 remainder 3, because 9 × 5 = 45. That is not exact.
+4. So 9 is not a factor of 48.
+
+Answer: 9
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
 prompt = "How many factors does 36 have?"
 type = "short_answer"
 answer = "9"
+working = """
+1. Factors come in pairs that multiply to give the number. Try 1, 2, 3, and so on, and keep the ones that divide 36 exactly.
+2. The pairs are: 1 × 36, 2 × 18, 3 × 12, 4 × 9, 6 × 6.
+3. So the factors are 1, 2, 3, 4, 6, 9, 12, 18, 36.
+4. Count them: there are 9. (6 × 6 counts only once.)
+
+Answer: 9
+"""
+working_regular = """
+1. Find the factor pairs of 36.
+2. The pairs are: 1 × 36, 2 × 18, 3 × 12, 4 × 9, 6 × 6.
+3. So the factors are 1, 2, 3, 4, 6, 9, 12, 18, 36.
+4. Count them: there are 9. (6 × 6 counts only once.)
+
+Answer: 9
+"""
 difficulty = 0.34
 generated = true
 
@@ -341,12 +421,30 @@ generated = true
 prompt = "True or false: 84 is a multiple of 7."
 type = "true_false"
 answer = "True"
+working = """
+1. 84 is a multiple of 7 if 7 divides 84 exactly.
+2. 84 ÷ 7 = 12, because 7 × 12 = 84. There is no remainder.
+3. So 84 is a multiple of 7. The statement is true.
+
+Answer: True
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
 prompt = "What is the 6th multiple of 3?"
 type = "short_answer"
 answer = "18"
+working = """
+1. The multiples of 3 are 3 × 1, 3 × 2, 3 × 3, and so on. The 6th one is 3 × 6.
+2. 3 × 6 = 18.
+
+Answer: 18
+"""
+working_regular = """
+1. 3 × 6 = 18.
+
+Answer: 18
+"""
 difficulty = 0.4
 generated = true
 
@@ -354,6 +452,17 @@ generated = true
 prompt = "What is the 6th multiple of 8?"
 type = "short_answer"
 answer = "48"
+working = """
+1. The multiples of 8 are 8 × 1, 8 × 2, 8 × 3, and so on. The 6th one is 8 × 6.
+2. 8 × 6 = 48.
+
+Answer: 48
+"""
+working_regular = """
+1. 8 × 6 = 48.
+
+Answer: 48
+"""
 difficulty = 0.47
 generated = true
 
@@ -362,12 +471,29 @@ prompt = "What is the 9th multiple of 13?"
 type = "short_answer"
 answer = "117"
 check = "9 * 13"
+working = """
+1. The multiples of 13 are 13 × 1, 13 × 2, 13 × 3, and so on. The 9th multiple is 13 × 9.
+2. 13 × 9 = 10 × 9 + 3 × 9 = 90 + 27 = 117.
+
+Answer: 117
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
 prompt = "What is the 10th multiple of 15?"
 type = "short_answer"
 answer = "150"
+working = """
+1. The multiples of 15 are 15 × 1, 15 × 2, 15 × 3, and so on. The 10th one is 15 × 10.
+2. 15 × 10 = 150.
+
+Answer: 150
+"""
+working_regular = """
+1. 15 × 10 = 150.
+
+Answer: 150
+"""
 difficulty = 0.53
 generated = true
 
@@ -375,6 +501,17 @@ generated = true
 prompt = "What is the 12th multiple of 16?"
 type = "short_answer"
 answer = "192"
+working = """
+1. The multiples of 16 are 16 × 1, 16 × 2, 16 × 3, and so on. The 12th one is 16 × 12.
+2. 16 × 12 = 192.
+
+Answer: 192
+"""
+working_regular = """
+1. 16 × 12 = 192.
+
+Answer: 192
+"""
 difficulty = 0.6
 generated = true
 
@@ -383,6 +520,26 @@ prompt = "Which of these is a multiple of 12?"
 type = "multiple_choice"
 options = ["74", "157", "96", "231"]
 answer = "96"
+working = """
+1. A multiple of 12 divides by 12 with nothing left over. Divide each number by 12.
+2. 74 ÷ 12 = 6 remainder 2.
+3. 96 ÷ 12 = 8 exactly.
+4. 157 ÷ 12 = 13 remainder 1.
+5. 231 ÷ 12 = 19 remainder 3.
+6. Only 96 leaves nothing over, so it is the multiple of 12.
+
+Answer: 96
+"""
+working_regular = """
+1. Divide each by 12 and look for no remainder.
+2. 74 ÷ 12 = 6 remainder 2.
+3. 96 ÷ 12 = 8 exactly.
+4. 157 ÷ 12 = 13 remainder 1.
+5. 231 ÷ 12 = 19 remainder 3.
+6. Only 96 leaves nothing over, so it is the multiple of 12.
+
+Answer: 96
+"""
 difficulty = 0.66
 generated = true
 
@@ -391,6 +548,26 @@ prompt = "Which of these is a multiple of 9?"
 type = "multiple_choice"
 options = ["108", "172", "155", "147"]
 answer = "108"
+working = """
+1. A multiple of 9 divides by 9 with nothing left over. Divide each number by 9.
+2. 108 ÷ 9 = 12 exactly.
+3. 147 ÷ 9 = 16 remainder 3.
+4. 155 ÷ 9 = 17 remainder 2.
+5. 172 ÷ 9 = 19 remainder 1.
+6. Only 108 leaves nothing over, so it is the multiple of 9.
+
+Answer: 108
+"""
+working_regular = """
+1. Divide each by 9 and look for no remainder.
+2. 108 ÷ 9 = 12 exactly.
+3. 147 ÷ 9 = 16 remainder 3.
+4. 155 ÷ 9 = 17 remainder 2.
+5. 172 ÷ 9 = 19 remainder 1.
+6. Only 108 leaves nothing over, so it is the multiple of 9.
+
+Answer: 108
+"""
 difficulty = 0.72
 generated = true
 
@@ -399,6 +576,26 @@ prompt = "Which of these is a multiple of 4?"
 type = "multiple_choice"
 options = ["46", "35", "60", "21"]
 answer = "60"
+working = """
+1. A multiple of 4 divides by 4 with nothing left over. Divide each number by 4.
+2. 21 ÷ 4 = 5 remainder 1.
+3. 35 ÷ 4 = 8 remainder 3.
+4. 46 ÷ 4 = 11 remainder 2.
+5. 60 ÷ 4 = 15 exactly.
+6. Only 60 leaves nothing over, so it is the multiple of 4.
+
+Answer: 60
+"""
+working_regular = """
+1. Divide each by 4 and look for no remainder.
+2. 21 ÷ 4 = 5 remainder 1.
+3. 35 ÷ 4 = 8 remainder 3.
+4. 46 ÷ 4 = 11 remainder 2.
+5. 60 ÷ 4 = 15 exactly.
+6. Only 60 leaves nothing over, so it is the multiple of 4.
+
+Answer: 60
+"""
 difficulty = 0.79
 generated = true
 
@@ -407,6 +604,26 @@ prompt = "Which of these is a multiple of 7?"
 type = "multiple_choice"
 options = ["127", "44", "133", "45"]
 answer = "133"
+working = """
+1. A multiple of 7 divides by 7 with nothing left over. Divide each number by 7.
+2. 44 ÷ 7 = 6 remainder 2.
+3. 45 ÷ 7 = 6 remainder 3.
+4. 127 ÷ 7 = 18 remainder 1.
+5. 133 ÷ 7 = 19 exactly.
+6. Only 133 leaves nothing over, so it is the multiple of 7.
+
+Answer: 133
+"""
+working_regular = """
+1. Divide each by 7 and look for no remainder.
+2. 44 ÷ 7 = 6 remainder 2.
+3. 45 ÷ 7 = 6 remainder 3.
+4. 127 ÷ 7 = 18 remainder 1.
+5. 133 ÷ 7 = 19 exactly.
+6. Only 133 leaves nothing over, so it is the multiple of 7.
+
+Answer: 133
+"""
 difficulty = 0.85
 generated = true
 
@@ -716,6 +933,23 @@ prompt = "Which of these numbers is prime?"
 type = "multiple_choice"
 options = ["13", "87", "21", "16"]
 answer = "13"
+working = """
+1. A prime number has exactly two factors: 1 and itself. If a number can be written as a smaller number times another, it is not prime.
+2. 16 = 2 × 8, so 16 is not prime.
+3. 21 = 3 × 7, so 21 is not prime.
+4. 87 = 3 × 29, so 87 is not prime.
+5. 13 does not divide exactly by 2, 3 (the primes up to the one whose square passes 13), so its only factors are 1 and 13. It is prime.
+
+Answer: 13
+"""
+working_regular = """
+1. 16 = 2 × 8, so 16 is not prime.
+2. 21 = 3 × 7, so 21 is not prime.
+3. 87 = 3 × 29, so 87 is not prime.
+4. 13 does not divide exactly by 2, 3 (the primes up to the one whose square passes 13), so its only factors are 1 and 13. It is prime.
+
+Answer: 13
+"""
 difficulty = 0.15
 generated = true
 
@@ -724,6 +958,23 @@ prompt = "Which of these numbers is prime?"
 type = "multiple_choice"
 options = ["63", "97", "57", "39"]
 answer = "97"
+working = """
+1. A prime number has exactly two factors: 1 and itself. If a number can be written as a smaller number times another, it is not prime.
+2. 39 = 3 × 13, so 39 is not prime.
+3. 57 = 3 × 19, so 57 is not prime.
+4. 63 = 3 × 21, so 63 is not prime.
+5. 97 does not divide exactly by 2, 3, 5, 7 (the primes up to the one whose square passes 97), so its only factors are 1 and 97. It is prime.
+
+Answer: 97
+"""
+working_regular = """
+1. 39 = 3 × 13, so 39 is not prime.
+2. 57 = 3 × 19, so 57 is not prime.
+3. 63 = 3 × 21, so 63 is not prime.
+4. 97 does not divide exactly by 2, 3, 5, 7 (the primes up to the one whose square passes 97), so its only factors are 1 and 97. It is prime.
+
+Answer: 97
+"""
 difficulty = 0.21
 generated = true
 
@@ -732,6 +983,23 @@ prompt = "Which of these numbers is prime?"
 type = "multiple_choice"
 options = ["39", "27", "53", "51"]
 answer = "53"
+working = """
+1. A prime number has exactly two factors: 1 and itself. If a number can be written as a smaller number times another, it is not prime.
+2. 27 = 3 × 9, so 27 is not prime.
+3. 39 = 3 × 13, so 39 is not prime.
+4. 51 = 3 × 17, so 51 is not prime.
+5. 53 does not divide exactly by 2, 3, 5, 7 (the primes up to the one whose square passes 53), so its only factors are 1 and 53. It is prime.
+
+Answer: 53
+"""
+working_regular = """
+1. 27 = 3 × 9, so 27 is not prime.
+2. 39 = 3 × 13, so 39 is not prime.
+3. 51 = 3 × 17, so 51 is not prime.
+4. 53 does not divide exactly by 2, 3, 5, 7 (the primes up to the one whose square passes 53), so its only factors are 1 and 53. It is prime.
+
+Answer: 53
+"""
 difficulty = 0.28
 generated = true
 
@@ -740,12 +1008,27 @@ prompt = "Which of these numbers is prime?"
 type = "multiple_choice"
 options = ["21", "27", "29", "33"]
 answer = "29"
+working = """
+1. A prime number has exactly two factors: 1 and itself.
+2. 21 = 3 × 7, 27 = 3 × 9 and 33 = 3 × 11, so they each have more than two factors. They are not prime.
+3. 29: try 2, 3 and 5 (5 × 5 = 25 and 6 × 6 = 36 is past 29, so we can stop there). None divides 29 exactly.
+4. So 29 is prime.
+
+Answer: 29
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
 prompt = "True or false: 1 is a prime number."
 type = "true_false"
 answer = "False"
+working = """
+1. A prime number has exactly two different factors: 1 and itself.
+2. 1 has only one factor, which is 1.
+3. So 1 is not prime. The statement is false.
+
+Answer: False
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -753,6 +1036,23 @@ prompt = "Which of these numbers is prime?"
 type = "multiple_choice"
 options = ["51", "49", "87", "59"]
 answer = "59"
+working = """
+1. A prime number has exactly two factors: 1 and itself. If a number can be written as a smaller number times another, it is not prime.
+2. 49 = 7 × 7, so 49 is not prime.
+3. 51 = 3 × 17, so 51 is not prime.
+4. 87 = 3 × 29, so 87 is not prime.
+5. 59 does not divide exactly by 2, 3, 5, 7 (the primes up to the one whose square passes 59), so its only factors are 1 and 59. It is prime.
+
+Answer: 59
+"""
+working_regular = """
+1. 49 = 7 × 7, so 49 is not prime.
+2. 51 = 3 × 17, so 51 is not prime.
+3. 87 = 3 × 29, so 87 is not prime.
+4. 59 does not divide exactly by 2, 3, 5, 7 (the primes up to the one whose square passes 59), so its only factors are 1 and 59. It is prime.
+
+Answer: 59
+"""
 difficulty = 0.34
 generated = true
 
@@ -760,6 +1060,21 @@ generated = true
 prompt = "What is the largest prime factor of 36?"
 type = "short_answer"
 answer = "3"
+working = """
+1. Break the number into primes: divide by the smallest prime that goes in exactly, again and again, until you reach 1.
+2. 36 ÷ 2 = 18, 18 ÷ 2 = 9, 9 ÷ 3 = 3, 3 ÷ 3 = 1.
+3. So 36 = 2 × 2 × 3 × 3.
+4. The largest of these primes is 3.
+
+Answer: 3
+"""
+working_regular = """
+1. 36 ÷ 2 = 18, 18 ÷ 2 = 9, 9 ÷ 3 = 3, 3 ÷ 3 = 1.
+2. So 36 = 2 × 2 × 3 × 3.
+3. The largest of these primes is 3.
+
+Answer: 3
+"""
 difficulty = 0.4
 generated = true
 
@@ -767,6 +1082,21 @@ generated = true
 prompt = "What is the largest prime factor of 63?"
 type = "short_answer"
 answer = "7"
+working = """
+1. Break the number into primes: divide by the smallest prime that goes in exactly, again and again, until you reach 1.
+2. 63 ÷ 3 = 21, 21 ÷ 3 = 7, 7 ÷ 7 = 1.
+3. So 63 = 3 × 3 × 7.
+4. The largest of these primes is 7.
+
+Answer: 7
+"""
+working_regular = """
+1. 63 ÷ 3 = 21, 21 ÷ 3 = 7, 7 ÷ 7 = 1.
+2. So 63 = 3 × 3 × 7.
+3. The largest of these primes is 7.
+
+Answer: 7
+"""
 difficulty = 0.47
 generated = true
 
@@ -775,12 +1105,35 @@ prompt = "Which is the prime factorisation of 72?"
 type = "multiple_choice"
 options = ["2^3 × 3^2", "2^2 × 3^3", "2^3 × 9", "8 × 9"]
 answer = "2^3 × 3^2"
+working = """
+1. Prime factorisation means writing the number as a product of prime numbers only.
+2. Keep dividing by the smallest prime: 72 ÷ 2 = 36; 36 ÷ 2 = 18; 18 ÷ 2 = 9; 9 ÷ 3 = 3; 3 ÷ 3 = 1.
+3. So 72 = 2 × 2 × 2 × 3 × 3. That is 2 three times and 3 twice.
+4. In index form: 2^3 × 3^2. (2^3 × 9 and 8 × 9 are wrong because 9 and 8 are not prime.)
+
+Answer: 2^3 × 3^2
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
 prompt = "What is the largest prime factor of 110?"
 type = "short_answer"
 answer = "11"
+working = """
+1. Break the number into primes: divide by the smallest prime that goes in exactly, again and again, until you reach 1.
+2. 110 ÷ 2 = 55, 55 ÷ 5 = 11, 11 ÷ 11 = 1.
+3. So 110 = 2 × 5 × 11.
+4. The largest of these primes is 11.
+
+Answer: 11
+"""
+working_regular = """
+1. 110 ÷ 2 = 55, 55 ÷ 5 = 11, 11 ÷ 11 = 1.
+2. So 110 = 2 × 5 × 11.
+3. The largest of these primes is 11.
+
+Answer: 11
+"""
 difficulty = 0.53
 generated = true
 
@@ -788,6 +1141,21 @@ generated = true
 prompt = "What is the largest prime factor of 225?"
 type = "short_answer"
 answer = "5"
+working = """
+1. Break the number into primes: divide by the smallest prime that goes in exactly, again and again, until you reach 1.
+2. 225 ÷ 3 = 75, 75 ÷ 3 = 25, 25 ÷ 5 = 5, 5 ÷ 5 = 1.
+3. So 225 = 3 × 3 × 5 × 5.
+4. The largest of these primes is 5.
+
+Answer: 5
+"""
+working_regular = """
+1. 225 ÷ 3 = 75, 75 ÷ 3 = 25, 25 ÷ 5 = 5, 5 ÷ 5 = 1.
+2. So 225 = 3 × 3 × 5 × 5.
+3. The largest of these primes is 5.
+
+Answer: 5
+"""
 difficulty = 0.6
 generated = true
 
@@ -796,6 +1164,21 @@ prompt = "Which is 234 written as a product of primes in index form?"
 type = "multiple_choice"
 options = ["2 × 3² × 14", "2² × 3² × 13", "2 × 3² × 13", "2 × 3 × 13 × 1"]
 answer = "2 × 3² × 13"
+working = """
+1. Divide by the smallest prime that goes in exactly, again and again, until you reach 1.
+2. 234 ÷ 2 = 117, 117 ÷ 3 = 39, 39 ÷ 3 = 13, 13 ÷ 13 = 1.
+3. So 234 = 2 × 3 × 3 × 13.
+4. Write repeated primes as powers: 2 appears once, so write 2; 3 appears 2 times, so write 3²; 13 appears once, so write 13.
+
+Answer: 2 × 3² × 13
+"""
+working_regular = """
+1. 234 ÷ 2 = 117, 117 ÷ 3 = 39, 39 ÷ 3 = 13, 13 ÷ 13 = 1.
+2. So 234 = 2 × 3 × 3 × 13.
+3. Write repeated primes as powers: 2 appears once, so write 2; 3 appears 2 times, so write 3²; 13 appears once, so write 13.
+
+Answer: 2 × 3² × 13
+"""
 difficulty = 0.66
 generated = true
 
@@ -803,6 +1186,14 @@ generated = true
 prompt = "What is the largest prime factor of 330?"
 type = "short_answer"
 answer = "11"
+working = """
+1. Break 330 into primes. Keep dividing by the smallest prime that goes in.
+2. 330 ÷ 2 = 165; 165 ÷ 3 = 55; 55 ÷ 5 = 11; 11 ÷ 11 = 1.
+3. So 330 = 2 × 3 × 5 × 11.
+4. The largest of these primes is 11.
+
+Answer: 11
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
@@ -810,6 +1201,21 @@ prompt = "Which is 286 written as a product of primes in index form?"
 type = "multiple_choice"
 options = ["2 × 11 × 14", "2 × 11 × 13 × 1", "2 × 11 × 13", "2² × 11 × 13"]
 answer = "2 × 11 × 13"
+working = """
+1. Divide by the smallest prime that goes in exactly, again and again, until you reach 1.
+2. 286 ÷ 2 = 143, 143 ÷ 11 = 13, 13 ÷ 13 = 1.
+3. So 286 = 2 × 11 × 13.
+4. No prime repeats, so no powers are needed.
+
+Answer: 2 × 11 × 13
+"""
+working_regular = """
+1. 286 ÷ 2 = 143, 143 ÷ 11 = 13, 13 ÷ 13 = 1.
+2. So 286 = 2 × 11 × 13.
+3. No prime repeats, so no powers are needed.
+
+Answer: 2 × 11 × 13
+"""
 difficulty = 0.72
 generated = true
 
@@ -818,6 +1224,21 @@ prompt = "Which is 360 written as a product of primes in index form?"
 type = "multiple_choice"
 options = ["2³ × 3² × 5", "2³ × 3² × 6", "2⁴ × 3² × 5", "2 × 3 × 5 × 1"]
 answer = "2³ × 3² × 5"
+working = """
+1. Divide by the smallest prime that goes in exactly, again and again, until you reach 1.
+2. 360 ÷ 2 = 180, 180 ÷ 2 = 90, 90 ÷ 2 = 45, 45 ÷ 3 = 15, 15 ÷ 3 = 5, 5 ÷ 5 = 1.
+3. So 360 = 2 × 2 × 2 × 3 × 3 × 5.
+4. Write repeated primes as powers: 2 appears 3 times, so write 2³; 3 appears 2 times, so write 3²; 5 appears once, so write 5.
+
+Answer: 2³ × 3² × 5
+"""
+working_regular = """
+1. 360 ÷ 2 = 180, 180 ÷ 2 = 90, 90 ÷ 2 = 45, 45 ÷ 3 = 15, 15 ÷ 3 = 5, 5 ÷ 5 = 1.
+2. So 360 = 2 × 2 × 2 × 3 × 3 × 5.
+3. Write repeated primes as powers: 2 appears 3 times, so write 2³; 3 appears 2 times, so write 3²; 5 appears once, so write 5.
+
+Answer: 2³ × 3² × 5
+"""
 difficulty = 0.79
 generated = true
 
@@ -826,6 +1247,21 @@ prompt = "Which is 440 written as a product of primes in index form?"
 type = "multiple_choice"
 options = ["2³ × 5 × 12", "2³ × 5 × 11", "2⁴ × 5 × 11", "2 × 5 × 11 × 1"]
 answer = "2³ × 5 × 11"
+working = """
+1. Divide by the smallest prime that goes in exactly, again and again, until you reach 1.
+2. 440 ÷ 2 = 220, 220 ÷ 2 = 110, 110 ÷ 2 = 55, 55 ÷ 5 = 11, 11 ÷ 11 = 1.
+3. So 440 = 2 × 2 × 2 × 5 × 11.
+4. Write repeated primes as powers: 2 appears 3 times, so write 2³; 5 appears once, so write 5; 11 appears once, so write 11.
+
+Answer: 2³ × 5 × 11
+"""
+working_regular = """
+1. 440 ÷ 2 = 220, 220 ÷ 2 = 110, 110 ÷ 2 = 55, 55 ÷ 5 = 11, 11 ÷ 11 = 1.
+2. So 440 = 2 × 2 × 2 × 5 × 11.
+3. Write repeated primes as powers: 2 appears 3 times, so write 2³; 5 appears once, so write 5; 11 appears once, so write 11.
+
+Answer: 2³ × 5 × 11
+"""
 difficulty = 0.85
 generated = true
 
@@ -1194,6 +1630,20 @@ difficulty = 0.9
 prompt = "What is the HCF of 6 and 8?"
 type = "short_answer"
 answer = "2"
+working = """
+1. Break each number into primes (keep dividing by the smallest prime that goes in): 6 = 2 × 3; 8 = 2 × 2 × 2.
+2. The HCF is made of the primes that are in every list, as many times as every list has them: 2.
+3. Check: 6 ÷ 2 = 3, 8 ÷ 2 = 4. Each divides exactly, so the HCF of 6 and 8 is 2.
+
+Answer: 2
+"""
+working_regular = """
+1. 6 = 2 × 3; 8 = 2 × 2 × 2.
+2. Primes in every list: 2.
+3. Check: 6 ÷ 2 = 3, 8 ÷ 2 = 4. Each divides exactly, so the HCF of 6 and 8 is 2.
+
+Answer: 2
+"""
 difficulty = 0.2
 generated = true
 
@@ -1201,6 +1651,20 @@ generated = true
 prompt = "What is the HCF of 21 and 28?"
 type = "short_answer"
 answer = "7"
+working = """
+1. Break each number into primes (keep dividing by the smallest prime that goes in): 21 = 3 × 7; 28 = 2 × 2 × 7.
+2. The HCF is made of the primes that are in every list, as many times as every list has them: 7.
+3. Check: 21 ÷ 7 = 3, 28 ÷ 7 = 4. Each divides exactly, so the HCF of 21 and 28 is 7.
+
+Answer: 7
+"""
+working_regular = """
+1. 21 = 3 × 7; 28 = 2 × 2 × 7.
+2. Primes in every list: 7.
+3. Check: 21 ÷ 7 = 3, 28 ÷ 7 = 4. Each divides exactly, so the HCF of 21 and 28 is 7.
+
+Answer: 7
+"""
 difficulty = 0.26
 generated = true
 
@@ -1208,12 +1672,36 @@ generated = true
 prompt = "What is the HCF of 18 and 24?"
 type = "short_answer"
 answer = "6"
+working = """
+1. The HCF (highest common factor) is the biggest number that divides both numbers exactly.
+2. Break each into primes: 18 = 2 × 3 × 3; 24 = 2 × 2 × 2 × 3.
+3. The primes in both lists are one 2 and one 3. So the HCF is 2 × 3 = 6.
+4. Check: 18 ÷ 6 = 3 and 24 ÷ 6 = 4. Both are exact.
+
+Answer: 6
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
 prompt = "What is the HCF of 18 and 30?"
 type = "short_answer"
 answer = "6"
+working = """
+1. Break each number into primes (keep dividing by the smallest prime that goes in): 18 = 2 × 3 × 3; 30 = 2 × 3 × 5.
+2. The HCF is made of the primes that are in every list, as many times as every list has them: 2, 3.
+3. 2 × 3 = 6.
+4. Check: 18 ÷ 6 = 3, 30 ÷ 6 = 5. Each divides exactly, so the HCF of 18 and 30 is 6.
+
+Answer: 6
+"""
+working_regular = """
+1. 18 = 2 × 3 × 3; 30 = 2 × 3 × 5.
+2. Primes in every list: 2, 3.
+3. 2 × 3 = 6.
+4. Check: 18 ÷ 6 = 3, 30 ÷ 6 = 5. Each divides exactly, so the HCF of 18 and 30 is 6.
+
+Answer: 6
+"""
 difficulty = 0.33
 generated = true
 
@@ -1221,6 +1709,20 @@ generated = true
 prompt = "What is the HCF of 35 and 21?"
 type = "short_answer"
 answer = "7"
+working = """
+1. Break each number into primes (keep dividing by the smallest prime that goes in): 35 = 5 × 7; 21 = 3 × 7.
+2. The HCF is made of the primes that are in every list, as many times as every list has them: 7.
+3. Check: 35 ÷ 7 = 5, 21 ÷ 7 = 3. Each divides exactly, so the HCF of 35 and 21 is 7.
+
+Answer: 7
+"""
+working_regular = """
+1. 35 = 5 × 7; 21 = 3 × 7.
+2. Primes in every list: 7.
+3. Check: 35 ÷ 7 = 5, 21 ÷ 7 = 3. Each divides exactly, so the HCF of 35 and 21 is 7.
+
+Answer: 7
+"""
 difficulty = 0.39
 generated = true
 
@@ -1228,12 +1730,35 @@ generated = true
 prompt = "True or false: the HCF of 14 and 15 is 1."
 type = "true_false"
 answer = "True"
+working = """
+1. The HCF is the biggest number that divides both numbers exactly.
+2. Factors of 14: 1, 2, 7, 14. Factors of 15: 1, 3, 5, 15.
+3. The only factor they share is 1. So the HCF is 1, and the statement is true.
+
+Answer: True
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
 prompt = "What is the HCF of 70 and 60?"
 type = "short_answer"
 answer = "10"
+working = """
+1. Break each number into primes (keep dividing by the smallest prime that goes in): 70 = 2 × 5 × 7; 60 = 2 × 2 × 3 × 5.
+2. The HCF is made of the primes that are in every list, as many times as every list has them: 2, 5.
+3. 2 × 5 = 10.
+4. Check: 70 ÷ 10 = 7, 60 ÷ 10 = 6. Each divides exactly, so the HCF of 70 and 60 is 10.
+
+Answer: 10
+"""
+working_regular = """
+1. 70 = 2 × 5 × 7; 60 = 2 × 2 × 3 × 5.
+2. Primes in every list: 2, 5.
+3. 2 × 5 = 10.
+4. Check: 70 ÷ 10 = 7, 60 ÷ 10 = 6. Each divides exactly, so the HCF of 70 and 60 is 10.
+
+Answer: 10
+"""
 difficulty = 0.45
 generated = true
 
@@ -1241,6 +1766,20 @@ generated = true
 prompt = "What is the HCF of 78 and 91?"
 type = "short_answer"
 answer = "13"
+working = """
+1. Break each number into primes (keep dividing by the smallest prime that goes in): 78 = 2 × 3 × 13; 91 = 7 × 13.
+2. The HCF is made of the primes that are in every list, as many times as every list has them: 13.
+3. Check: 78 ÷ 13 = 6, 91 ÷ 13 = 7. Each divides exactly, so the HCF of 78 and 91 is 13.
+
+Answer: 13
+"""
+working_regular = """
+1. 78 = 2 × 3 × 13; 91 = 7 × 13.
+2. Primes in every list: 13.
+3. Check: 78 ÷ 13 = 6, 91 ÷ 13 = 7. Each divides exactly, so the HCF of 78 and 91 is 13.
+
+Answer: 13
+"""
 difficulty = 0.52
 generated = true
 
@@ -1248,6 +1787,20 @@ generated = true
 prompt = "What is the HCF of 66 and 77?"
 type = "short_answer"
 answer = "11"
+working = """
+1. Break each number into primes (keep dividing by the smallest prime that goes in): 66 = 2 × 3 × 11; 77 = 7 × 11.
+2. The HCF is made of the primes that are in every list, as many times as every list has them: 11.
+3. Check: 66 ÷ 11 = 6, 77 ÷ 11 = 7. Each divides exactly, so the HCF of 66 and 77 is 11.
+
+Answer: 11
+"""
+working_regular = """
+1. 66 = 2 × 3 × 11; 77 = 7 × 11.
+2. Primes in every list: 11.
+3. Check: 66 ÷ 11 = 6, 77 ÷ 11 = 7. Each divides exactly, so the HCF of 66 and 77 is 11.
+
+Answer: 11
+"""
 difficulty = 0.58
 generated = true
 
@@ -1255,12 +1808,34 @@ generated = true
 prompt = "What is the HCF of 45, 75 and 105?"
 type = "short_answer"
 answer = "15"
+working = """
+1. The HCF is the biggest number that divides all three numbers exactly.
+2. Break each into primes: 45 = 3 × 3 × 5; 75 = 3 × 5 × 5; 105 = 3 × 5 × 7.
+3. The primes in every list are one 3 and one 5. So the HCF is 3 × 5 = 15.
+4. Check: 45 ÷ 15 = 3, 75 ÷ 15 = 5, 105 ÷ 15 = 7. All are exact.
+
+Answer: 15
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
 prompt = "What is the HCF of 55 and 77?"
 type = "short_answer"
 answer = "11"
+working = """
+1. Break each number into primes (keep dividing by the smallest prime that goes in): 55 = 5 × 11; 77 = 7 × 11.
+2. The HCF is made of the primes that are in every list, as many times as every list has them: 11.
+3. Check: 55 ÷ 11 = 5, 77 ÷ 11 = 7. Each divides exactly, so the HCF of 55 and 77 is 11.
+
+Answer: 11
+"""
+working_regular = """
+1. 55 = 5 × 11; 77 = 7 × 11.
+2. Primes in every list: 11.
+3. Check: 55 ÷ 11 = 5, 77 ÷ 11 = 7. Each divides exactly, so the HCF of 55 and 77 is 11.
+
+Answer: 11
+"""
 difficulty = 0.65
 generated = true
 
@@ -1268,12 +1843,36 @@ generated = true
 prompt = "Ropes of 56 m and 98 m are cut into equal pieces, as long as possible, with nothing wasted. How long is each piece, in metres?"
 type = "short_answer"
 answer = "14"
+working = """
+1. Each piece must divide both 56 and 98 exactly (nothing wasted) and be as long as possible. That is the HCF of 56 and 98.
+2. Break each into primes: 56 = 2 × 2 × 2 × 7; 98 = 2 × 7 × 7.
+3. The primes in both lists are one 2 and one 7. So the HCF is 2 × 7 = 14.
+4. Check: 56 ÷ 14 = 4 pieces and 98 ÷ 14 = 7 pieces, with nothing left over.
+
+Answer: 14
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
 prompt = "What is the HCF of 54, 18 and 24?"
 type = "short_answer"
 answer = "6"
+working = """
+1. Break each number into primes (keep dividing by the smallest prime that goes in): 54 = 2 × 3 × 3 × 3; 18 = 2 × 3 × 3; 24 = 2 × 2 × 2 × 3.
+2. The HCF is made of the primes that are in every list, as many times as every list has them: 2, 3.
+3. 2 × 3 = 6.
+4. Check: 54 ÷ 6 = 9, 18 ÷ 6 = 3, 24 ÷ 6 = 4. Each divides exactly, so the HCF of 54, 18 and 24 is 6.
+
+Answer: 6
+"""
+working_regular = """
+1. 54 = 2 × 3 × 3 × 3; 18 = 2 × 3 × 3; 24 = 2 × 2 × 2 × 3.
+2. Primes in every list: 2, 3.
+3. 2 × 3 = 6.
+4. Check: 54 ÷ 6 = 9, 18 ÷ 6 = 3, 24 ÷ 6 = 4. Each divides exactly, so the HCF of 54, 18 and 24 is 6.
+
+Answer: 6
+"""
 difficulty = 0.71
 generated = true
 
@@ -1281,6 +1880,22 @@ generated = true
 prompt = "What is the HCF of 44, 32 and 40?"
 type = "short_answer"
 answer = "4"
+working = """
+1. Break each number into primes (keep dividing by the smallest prime that goes in): 44 = 2 × 2 × 11; 32 = 2 × 2 × 2 × 2 × 2; 40 = 2 × 2 × 2 × 5.
+2. The HCF is made of the primes that are in every list, as many times as every list has them: 2, 2.
+3. 2 × 2 = 4.
+4. Check: 44 ÷ 4 = 11, 32 ÷ 4 = 8, 40 ÷ 4 = 10. Each divides exactly, so the HCF of 44, 32 and 40 is 4.
+
+Answer: 4
+"""
+working_regular = """
+1. 44 = 2 × 2 × 11; 32 = 2 × 2 × 2 × 2 × 2; 40 = 2 × 2 × 2 × 5.
+2. Primes in every list: 2, 2.
+3. 2 × 2 = 4.
+4. Check: 44 ÷ 4 = 11, 32 ÷ 4 = 8, 40 ÷ 4 = 10. Each divides exactly, so the HCF of 44, 32 and 40 is 4.
+
+Answer: 4
+"""
 difficulty = 0.77
 generated = true
 
@@ -1288,6 +1903,23 @@ generated = true
 prompt = "Two ropes are 56 m and 32 m long. They are cut into pieces of equal length, as long as possible, with nothing left over. How long is each piece, in m?"
 type = "short_answer"
 answer = "8"
+working = """
+1. Each piece must divide both lengths exactly, and be as long as possible. That is the HCF of 56 and 32.
+2. Break each number into primes (keep dividing by the smallest prime that goes in): 56 = 2 × 2 × 2 × 7; 32 = 2 × 2 × 2 × 2 × 2.
+3. The HCF is made of the primes that are in every list, as many times as every list has them: 2, 2, 2.
+4. 2 × 2 × 2 = 8.
+5. Check: 56 ÷ 8 = 7, 32 ÷ 8 = 4. Each divides exactly, so the HCF of 56 and 32 is 8.
+
+Answer: 8
+"""
+working_regular = """
+1. 56 = 2 × 2 × 2 × 7; 32 = 2 × 2 × 2 × 2 × 2.
+2. Primes in every list: 2, 2, 2.
+3. 2 × 2 × 2 = 8.
+4. Check: 56 ÷ 8 = 7, 32 ÷ 8 = 4. Each divides exactly, so the HCF of 56 and 32 is 8.
+
+Answer: 8
+"""
 difficulty = 0.84
 generated = true
 
@@ -1295,6 +1927,23 @@ generated = true
 prompt = "A teacher shares 108 pencils and 90 rulers equally among as many pupils as possible, with none left over. How many pupils get them?"
 type = "short_answer"
 answer = "18"
+working = """
+1. The number of pupils must divide both 108 and 90 exactly, and be as big as possible. That is the HCF.
+2. Break each number into primes (keep dividing by the smallest prime that goes in): 108 = 2 × 2 × 3 × 3 × 3; 90 = 2 × 3 × 3 × 5.
+3. The HCF is made of the primes that are in every list, as many times as every list has them: 2, 3, 3.
+4. 2 × 3 × 3 = 18.
+5. Check: 108 ÷ 18 = 6, 90 ÷ 18 = 5. Each divides exactly, so the HCF of 108 and 90 is 18.
+
+Answer: 18
+"""
+working_regular = """
+1. 108 = 2 × 2 × 3 × 3 × 3; 90 = 2 × 3 × 3 × 5.
+2. Primes in every list: 2, 3, 3.
+3. 2 × 3 × 3 = 18.
+4. Check: 108 ÷ 18 = 6, 90 ÷ 18 = 5. Each divides exactly, so the HCF of 108 and 90 is 18.
+
+Answer: 18
+"""
 difficulty = 0.9
 generated = true
 
@@ -1633,6 +2282,22 @@ difficulty = 0.9
 prompt = "What is the LCM of 3 and 6?"
 type = "short_answer"
 answer = "6"
+working = """
+1. Break each number into primes: 3 = 3; 6 = 2 × 3.
+2. The LCM needs every prime, as many times as the number that has it most: 2 (once), 3 (once).
+3. 2 × 3 = 6.
+4. Check: 6 ÷ 3 = 2, 6 ÷ 6 = 1. It divides by each, so the LCM of 3 and 6 is 6.
+
+Answer: 6
+"""
+working_regular = """
+1. 3 = 3; 6 = 2 × 3.
+2. Take each prime the most times it appears: 2 (once), 3 (once).
+3. 2 × 3 = 6.
+4. Check: 6 ÷ 3 = 2, 6 ÷ 6 = 1. It divides by each, so the LCM of 3 and 6 is 6.
+
+Answer: 6
+"""
 difficulty = 0.2
 generated = true
 
@@ -1640,6 +2305,22 @@ generated = true
 prompt = "What is the LCM of 3 and 5?"
 type = "short_answer"
 answer = "15"
+working = """
+1. Break each number into primes: 3 = 3; 5 = 5.
+2. The LCM needs every prime, as many times as the number that has it most: 3 (once), 5 (once).
+3. 3 × 5 = 15.
+4. Check: 15 ÷ 3 = 5, 15 ÷ 5 = 3. It divides by each, so the LCM of 3 and 5 is 15.
+
+Answer: 15
+"""
+working_regular = """
+1. 3 = 3; 5 = 5.
+2. Take each prime the most times it appears: 3 (once), 5 (once).
+3. 3 × 5 = 15.
+4. Check: 15 ÷ 3 = 5, 15 ÷ 5 = 3. It divides by each, so the LCM of 3 and 5 is 15.
+
+Answer: 15
+"""
 difficulty = 0.26
 generated = true
 
@@ -1647,12 +2328,35 @@ generated = true
 prompt = "What is the LCM of 4 and 6?"
 type = "short_answer"
 answer = "12"
+working = """
+1. The LCM (lowest common multiple) is the smallest number that both numbers divide into exactly.
+2. Multiples of 4: 4, 8, 12, 16. Multiples of 6: 6, 12, 18.
+3. The first number in both lists is 12.
+
+Answer: 12
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
 prompt = "What is the LCM of 8 and 7?"
 type = "short_answer"
 answer = "56"
+working = """
+1. Break each number into primes: 8 = 2 × 2 × 2; 7 = 7.
+2. The LCM needs every prime, as many times as the number that has it most: 2 (3 times), 7 (once).
+3. 2 × 2 × 2 × 7 = 56.
+4. Check: 56 ÷ 8 = 7, 56 ÷ 7 = 8. It divides by each, so the LCM of 8 and 7 is 56.
+
+Answer: 56
+"""
+working_regular = """
+1. 8 = 2 × 2 × 2; 7 = 7.
+2. Take each prime the most times it appears: 2 (3 times), 7 (once).
+3. 2 × 2 × 2 × 7 = 56.
+4. Check: 56 ÷ 8 = 7, 56 ÷ 7 = 8. It divides by each, so the LCM of 8 and 7 is 56.
+
+Answer: 56
+"""
 difficulty = 0.33
 generated = true
 
@@ -1660,6 +2364,22 @@ generated = true
 prompt = "What is the LCM of 11 and 10?"
 type = "short_answer"
 answer = "110"
+working = """
+1. Break each number into primes: 11 = 11; 10 = 2 × 5.
+2. The LCM needs every prime, as many times as the number that has it most: 2 (once), 5 (once), 11 (once).
+3. 2 × 5 × 11 = 110.
+4. Check: 110 ÷ 11 = 10, 110 ÷ 10 = 11. It divides by each, so the LCM of 11 and 10 is 110.
+
+Answer: 110
+"""
+working_regular = """
+1. 11 = 11; 10 = 2 × 5.
+2. Take each prime the most times it appears: 2 (once), 5 (once), 11 (once).
+3. 2 × 5 × 11 = 110.
+4. Check: 110 ÷ 11 = 10, 110 ÷ 10 = 11. It divides by each, so the LCM of 11 and 10 is 110.
+
+Answer: 110
+"""
 difficulty = 0.39
 generated = true
 
@@ -1668,12 +2388,36 @@ prompt = "Which number is the LCM of 9 and 15?"
 type = "multiple_choice"
 options = ["3", "45", "90", "135"]
 answer = "45"
+working = """
+1. The LCM is the smallest number that both 9 and 15 divide into exactly.
+2. Break each into primes: 9 = 3 × 3; 15 = 3 × 5.
+3. Take each prime the most times it appears in either list: 3 twice and 5 once. 3 × 3 × 5 = 45.
+4. Check: 45 ÷ 9 = 5 and 45 ÷ 15 = 3. (90 and 135 are common multiples too, but not the lowest. 3 is a factor, not a multiple.)
+
+Answer: 45
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
 prompt = "What is the LCM of 11 and 8?"
 type = "short_answer"
 answer = "88"
+working = """
+1. Break each number into primes: 11 = 11; 8 = 2 × 2 × 2.
+2. The LCM needs every prime, as many times as the number that has it most: 2 (3 times), 11 (once).
+3. 2 × 2 × 2 × 11 = 88.
+4. Check: 88 ÷ 11 = 8, 88 ÷ 8 = 11. It divides by each, so the LCM of 11 and 8 is 88.
+
+Answer: 88
+"""
+working_regular = """
+1. 11 = 11; 8 = 2 × 2 × 2.
+2. Take each prime the most times it appears: 2 (3 times), 11 (once).
+3. 2 × 2 × 2 × 11 = 88.
+4. Check: 88 ÷ 11 = 8, 88 ÷ 8 = 11. It divides by each, so the LCM of 11 and 8 is 88.
+
+Answer: 88
+"""
 difficulty = 0.45
 generated = true
 
@@ -1681,6 +2425,22 @@ generated = true
 prompt = "What is the LCM of 12 and 13?"
 type = "short_answer"
 answer = "156"
+working = """
+1. Break each number into primes: 12 = 2 × 2 × 3; 13 = 13.
+2. The LCM needs every prime, as many times as the number that has it most: 2 (twice), 3 (once), 13 (once).
+3. 2 × 2 × 3 × 13 = 156.
+4. Check: 156 ÷ 12 = 13, 156 ÷ 13 = 12. It divides by each, so the LCM of 12 and 13 is 156.
+
+Answer: 156
+"""
+working_regular = """
+1. 12 = 2 × 2 × 3; 13 = 13.
+2. Take each prime the most times it appears: 2 (twice), 3 (once), 13 (once).
+3. 2 × 2 × 3 × 13 = 156.
+4. Check: 156 ÷ 12 = 13, 156 ÷ 13 = 12. It divides by each, so the LCM of 12 and 13 is 156.
+
+Answer: 156
+"""
 difficulty = 0.52
 generated = true
 
@@ -1688,6 +2448,22 @@ generated = true
 prompt = "What is the LCM of 13 and 7?"
 type = "short_answer"
 answer = "91"
+working = """
+1. Break each number into primes: 13 = 13; 7 = 7.
+2. The LCM needs every prime, as many times as the number that has it most: 7 (once), 13 (once).
+3. 7 × 13 = 91.
+4. Check: 91 ÷ 13 = 7, 91 ÷ 7 = 13. It divides by each, so the LCM of 13 and 7 is 91.
+
+Answer: 91
+"""
+working_regular = """
+1. 13 = 13; 7 = 7.
+2. Take each prime the most times it appears: 7 (once), 13 (once).
+3. 7 × 13 = 91.
+4. Check: 91 ÷ 13 = 7, 91 ÷ 7 = 13. It divides by each, so the LCM of 13 and 7 is 91.
+
+Answer: 91
+"""
 difficulty = 0.58
 generated = true
 
@@ -1695,12 +2471,37 @@ generated = true
 prompt = "What is the LCM of 8, 12 and 15?"
 type = "short_answer"
 answer = "120"
+working = """
+1. The LCM is the smallest number that 8, 12 and 15 all divide into exactly.
+2. Break each into primes: 8 = 2 × 2 × 2; 12 = 2 × 2 × 3; 15 = 3 × 5.
+3. Take each prime the most times it appears in any list: 2 three times, 3 once, 5 once.
+4. 2 × 2 × 2 × 3 × 5 = 120.
+5. Check: 120 ÷ 8 = 15, 120 ÷ 12 = 10, 120 ÷ 15 = 8. All are exact.
+
+Answer: 120
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
 prompt = "What is the LCM of 10 and 14?"
 type = "short_answer"
 answer = "70"
+working = """
+1. Break each number into primes: 10 = 2 × 5; 14 = 2 × 7.
+2. The LCM needs every prime, as many times as the number that has it most: 2 (once), 5 (once), 7 (once).
+3. 2 × 5 × 7 = 70.
+4. Check: 70 ÷ 10 = 7, 70 ÷ 14 = 5. It divides by each, so the LCM of 10 and 14 is 70.
+
+Answer: 70
+"""
+working_regular = """
+1. 10 = 2 × 5; 14 = 2 × 7.
+2. Take each prime the most times it appears: 2 (once), 5 (once), 7 (once).
+3. 2 × 5 × 7 = 70.
+4. Check: 70 ÷ 10 = 7, 70 ÷ 14 = 5. It divides by each, so the LCM of 10 and 14 is 70.
+
+Answer: 70
+"""
 difficulty = 0.65
 generated = true
 
@@ -1708,12 +2509,36 @@ generated = true
 prompt = "Two buses leave a park together. One returns every 20 minutes and the other every 25 minutes. After how many minutes are they first back at the park together?"
 type = "short_answer"
 answer = "100"
+working = """
+1. The first bus is back at 20, 40, 60, … minutes (multiples of 20). The second at 25, 50, 75, … (multiples of 25). They meet at the first time in both lists: the LCM of 20 and 25.
+2. Break each into primes: 20 = 2 × 2 × 5; 25 = 5 × 5.
+3. Take each prime the most times it appears: 2 twice and 5 twice. 2 × 2 × 5 × 5 = 100.
+4. Check: 100 ÷ 20 = 5 trips and 100 ÷ 25 = 4 trips.
+
+Answer: 100
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
 prompt = "What is the LCM of 9, 2 and 3?"
 type = "short_answer"
 answer = "18"
+working = """
+1. Break each number into primes: 9 = 3 × 3; 2 = 2; 3 = 3.
+2. The LCM needs every prime, as many times as the number that has it most: 2 (once), 3 (twice).
+3. 2 × 3 × 3 = 18.
+4. Check: 18 ÷ 9 = 2, 18 ÷ 2 = 9, 18 ÷ 3 = 6. It divides by each, so the LCM of 9, 2 and 3 is 18.
+
+Answer: 18
+"""
+working_regular = """
+1. 9 = 3 × 3; 2 = 2; 3 = 3.
+2. Take each prime the most times it appears: 2 (once), 3 (twice).
+3. 2 × 3 × 3 = 18.
+4. Check: 18 ÷ 9 = 2, 18 ÷ 2 = 9, 18 ÷ 3 = 6. It divides by each, so the LCM of 9, 2 and 3 is 18.
+
+Answer: 18
+"""
 difficulty = 0.71
 generated = true
 
@@ -1721,6 +2546,22 @@ generated = true
 prompt = "What is the LCM of 9, 2 and 10?"
 type = "short_answer"
 answer = "90"
+working = """
+1. Break each number into primes: 9 = 3 × 3; 2 = 2; 10 = 2 × 5.
+2. The LCM needs every prime, as many times as the number that has it most: 2 (once), 3 (twice), 5 (once).
+3. 2 × 3 × 3 × 5 = 90.
+4. Check: 90 ÷ 9 = 10, 90 ÷ 2 = 45, 90 ÷ 10 = 9. It divides by each, so the LCM of 9, 2 and 10 is 90.
+
+Answer: 90
+"""
+working_regular = """
+1. 9 = 3 × 3; 2 = 2; 10 = 2 × 5.
+2. Take each prime the most times it appears: 2 (once), 3 (twice), 5 (once).
+3. 2 × 3 × 3 × 5 = 90.
+4. Check: 90 ÷ 9 = 10, 90 ÷ 2 = 45, 90 ÷ 10 = 9. It divides by each, so the LCM of 9, 2 and 10 is 90.
+
+Answer: 90
+"""
 difficulty = 0.77
 generated = true
 
@@ -1728,6 +2569,23 @@ generated = true
 prompt = "One bell rings every 8 minutes and another every 15 minutes. They ring together at 8:00 a.m. After how many minutes do they next ring together?"
 type = "short_answer"
 answer = "120"
+working = """
+1. They ring together again after a time that is a multiple of both 8 and 15. The first such time is the LCM.
+2. Break each number into primes: 8 = 2 × 2 × 2; 15 = 3 × 5.
+3. The LCM needs every prime, as many times as the number that has it most: 2 (3 times), 3 (once), 5 (once).
+4. 2 × 2 × 2 × 3 × 5 = 120.
+5. Check: 120 ÷ 8 = 15, 120 ÷ 15 = 8. It divides by each, so the LCM of 8 and 15 is 120.
+
+Answer: 120
+"""
+working_regular = """
+1. 8 = 2 × 2 × 2; 15 = 3 × 5.
+2. Take each prime the most times it appears: 2 (3 times), 3 (once), 5 (once).
+3. 2 × 2 × 2 × 3 × 5 = 120.
+4. Check: 120 ÷ 8 = 15, 120 ÷ 15 = 8. It divides by each, so the LCM of 8 and 15 is 120.
+
+Answer: 120
+"""
 difficulty = 0.84
 generated = true
 
@@ -1735,5 +2593,22 @@ generated = true
 prompt = "Buns come in packs of 8 and sausages in packs of 5. What is the smallest number of each you can buy to have equal numbers?"
 type = "short_answer"
 answer = "40"
+working = """
+1. Buns come 8 at a time and sausages 5 at a time, so the number must be a multiple of both. The smallest is the LCM.
+2. Break each number into primes: 8 = 2 × 2 × 2; 5 = 5.
+3. The LCM needs every prime, as many times as the number that has it most: 2 (3 times), 5 (once).
+4. 2 × 2 × 2 × 5 = 40.
+5. Check: 40 ÷ 8 = 5, 40 ÷ 5 = 8. It divides by each, so the LCM of 8 and 5 is 40.
+
+Answer: 40
+"""
+working_regular = """
+1. 8 = 2 × 2 × 2; 5 = 5.
+2. Take each prime the most times it appears: 2 (3 times), 5 (once).
+3. 2 × 2 × 2 × 5 = 40.
+4. Check: 40 ÷ 8 = 5, 40 ÷ 5 = 8. It divides by each, so the LCM of 8 and 5 is 40.
+
+Answer: 40
+"""
 difficulty = 0.9
 generated = true

@@ -296,4 +296,52 @@ describe("ConceptPage", () => {
     );
     expect(screen.queryByText(/correct answer is/)).toBeNull();
   });
+
+  it("shows how to work it out after an answer, open after a wrong one", async () => {
+    localStorage.setItem("tinsel.explanations", "regular");
+    open({
+      "GET /api/v1/learners/ada/next-activity": question,
+      "POST /api/v1/learners/ada/answers": {
+        response_id: "r1",
+        question_id: "ld_q1",
+        submitted_answer: "55",
+        is_correct: false,
+        correct_answer: "56",
+        working: "1. Divide 672 by 12, every step written out.\n\nAnswer: 56",
+        working_regular: "1. 672 ÷ 12 = 56.\n\nAnswer: 56",
+      },
+    });
+
+    await userEvent.click(await screen.findByRole("button", { name: "Start with the lesson" }));
+    await userEvent.type(await screen.findByLabelText("Your answer"), "55");
+    await userEvent.click(screen.getByRole("button", { name: "Check answer" }));
+
+    const working = (await screen.findByText("How to work it out")).closest("details");
+    expect(working).toHaveAttribute("open");
+    // The learner reads Regular explanations, so the Regular working shows.
+    expect(screen.getByText(/672 ÷ 12 = 56/)).toBeInTheDocument();
+    expect(screen.getByText(/See how to work it out below/)).toBeInTheDocument();
+  });
+
+  it("keeps the working closed after a right answer", async () => {
+    open({
+      "GET /api/v1/learners/ada/next-activity": question,
+      "POST /api/v1/learners/ada/answers": {
+        response_id: "r1",
+        question_id: "ld_q1",
+        submitted_answer: "56",
+        is_correct: true,
+        correct_answer: null,
+        working: "1. Divide 672 by 12.\n\nAnswer: 56",
+        working_regular: "",
+      },
+    });
+
+    await userEvent.click(await screen.findByRole("button", { name: "Start with the lesson" }));
+    await userEvent.type(await screen.findByLabelText("Your answer"), "56");
+    await userEvent.click(screen.getByRole("button", { name: "Check answer" }));
+
+    const working = (await screen.findByText("How to work it out")).closest("details");
+    expect(working).not.toHaveAttribute("open");
+  });
 });

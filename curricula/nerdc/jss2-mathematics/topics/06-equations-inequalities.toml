@@ -293,6 +293,18 @@ generated = true
 prompt = "Solve m/6 = 7. Give the value of m."
 type = "short_answer"
 answer = "42"
+working = """
+1. m/6 means m divided by 6. To undo dividing by 6, multiply by 6.
+2. Multiply both sides by 6: m = 7 × 6 = 42.
+3. Check: 42 ÷ 6 = 7. ✓
+
+Answer: 42
+"""
+working_regular = """
+1. Multiply both sides by 6: m = 7 × 6 = 42.
+
+Answer: 42
+"""
 difficulty = 0.15
 generated = true
 
@@ -307,6 +319,18 @@ difficulty = 0.2
 prompt = "Solve y/4 = 1. Give the value of y."
 type = "short_answer"
 answer = "4"
+working = """
+1. y/4 means y divided by 4. To undo dividing by 4, multiply by 4.
+2. Multiply both sides by 4: y = 1 × 4 = 4.
+3. Check: 4 ÷ 4 = 1. ✓
+
+Answer: 4
+"""
+working_regular = """
+1. Multiply both sides by 4: y = 1 × 4 = 4.
+
+Answer: 4
+"""
 difficulty = 0.22
 generated = true
 
@@ -314,6 +338,18 @@ generated = true
 prompt = "Solve p/8 = -4. Give the value of p."
 type = "short_answer"
 answer = "-32"
+working = """
+1. p/8 means p divided by 8. To undo dividing by 8, multiply by 8.
+2. Multiply both sides by 8: p = -4 × 8 = -32.
+3. Check: -32 ÷ 8 = -4. ✓
+
+Answer: -32
+"""
+working_regular = """
+1. Multiply both sides by 8: p = -4 × 8 = -32.
+
+Answer: -32
+"""
 difficulty = 0.3
 generated = true
 
@@ -321,6 +357,20 @@ generated = true
 prompt = "Solve 3(p - 6) = p - 26. Give the value of p."
 type = "short_answer"
 answer = "-4"
+working = """
+1. Expand the bracket: multiply p and 6 by 3. 3p - 18 = p - 26.
+2. Collect the p terms on the left and the numbers on the right. Take p from both sides and add 18 to both sides: 2p = -8.
+3. Divide both sides by 2: p = -8 ÷ 2 = -4.
+
+Answer: -4
+"""
+working_regular = """
+1. Remove the bracket: 3p - 18 = p - 26.
+2. Collect terms: 2p = -8.
+3. p = -4.
+
+Answer: -4
+"""
 difficulty = 0.37
 generated = true
 
@@ -335,6 +385,20 @@ difficulty = 0.4
 prompt = "Solve 5(y - 6) = y - 10. Give the value of y."
 type = "short_answer"
 answer = "5"
+working = """
+1. Expand the bracket: multiply y and 6 by 5. 5y - 30 = y - 10.
+2. Collect the y terms on the left and the numbers on the right. Take y from both sides and add 30 to both sides: 4y = 20.
+3. Divide both sides by 4: y = 20 ÷ 4 = 5.
+
+Answer: 5
+"""
+working_regular = """
+1. Remove the bracket: 5y - 30 = y - 10.
+2. Collect terms: 4y = 20.
+3. y = 5.
+
+Answer: 5
+"""
 difficulty = 0.44
 generated = true
 
@@ -342,6 +406,20 @@ generated = true
 prompt = "Solve 5(p - 1) = 3p - 13. Give the value of p."
 type = "short_answer"
 answer = "-4"
+working = """
+1. Expand the bracket: multiply p and 1 by 5. 5p - 5 = 3p - 13.
+2. Collect the p terms on the left and the numbers on the right. Take 3p from both sides and add 5 to both sides: 2p = -8.
+3. Divide both sides by 2: p = -8 ÷ 2 = -4.
+
+Answer: -4
+"""
+working_regular = """
+1. Remove the bracket: 5p - 5 = 3p - 13.
+2. Collect terms: 2p = -8.
+3. p = -4.
+
+Answer: -4
+"""
 difficulty = 0.51
 generated = true
 
@@ -349,6 +427,20 @@ generated = true
 prompt = "Solve k/2 - k/5 = 12. Give the value of k."
 type = "short_answer"
 answer = "40"
+working = """
+1. Clear the fractions first. The LCM of 2 and 5 is 10, so multiply every term by 10.
+2. Multiply every term by the LCM, 10: 5k - 2k = 120.
+3. Collect: 5k - 2k = 3k. So 3k = 120, and dividing by 3 gives k = 40.
+4. Check: 40/2 - 40/5 = 20 - 8 = 12. ✓
+
+Answer: 40
+"""
+working_regular = """
+1. Multiply every term by the LCM, 10: 5k - 2k = 120.
+2. 3k = 120, so k = 40.
+
+Answer: 40
+"""
 difficulty = 0.59
 generated = true
 
@@ -363,6 +455,20 @@ difficulty = 0.6
 prompt = "Solve m/5 - m/6 = 1. Give the value of m."
 type = "short_answer"
 answer = "30"
+working = """
+1. Clear the fractions first. The LCM of 5 and 6 is 30, so multiply every term by 30.
+2. Multiply every term by the LCM, 30: 6m - 5m = 30.
+3. Collect: 6m - 5m = m. So m = 30.
+4. Check: 30/5 - 30/6 = 6 - 5 = 1. ✓
+
+Answer: 30
+"""
+working_regular = """
+1. Multiply every term by the LCM, 30: 6m - 5m = 30.
+2. m = 30, so m = 30.
+
+Answer: 30
+"""
 difficulty = 0.66
 generated = true
 
@@ -377,6 +483,20 @@ difficulty = 0.7
 prompt = "Solve y/2 - y/3 = 4. Give the value of y."
 type = "short_answer"
 answer = "24"
+working = """
+1. Clear the fractions first. The LCM of 2 and 3 is 6, so multiply every term by 6.
+2. Multiply every term by the LCM, 6: 3y - 2y = 24.
+3. Collect: 3y - 2y = y. So y = 24.
+4. Check: 24/2 - 24/3 = 12 - 8 = 4. ✓
+
+Answer: 24
+"""
+working_regular = """
+1. Multiply every term by the LCM, 6: 3y - 2y = 24.
+2. y = 24, so y = 24.
+
+Answer: 24
+"""
 difficulty = 0.73
 generated = true
 
@@ -384,6 +504,21 @@ generated = true
 prompt = "Solve (k + 1)/5 = (k + 4)/2. Give the value of k."
 type = "short_answer"
 answer = "-6"
+working = """
+1. Cross-multiply: multiply both sides by 5 and by 2. The left top is multiplied by 2 and the right top by 5: 2(k + 1) = 5(k + 4).
+2. Expand the brackets: 2k + 2 = 5k + 20.
+3. Move the k terms to the left and the numbers to the right: -3k = 18, so k = -6.
+4. Check by putting your answer back into both sides of the original equation: they should be equal.
+
+Answer: -6
+"""
+working_regular = """
+1. Cross-multiply: 2(k + 1) = 5(k + 4).
+2. 2k + 2 = 5k + 20.
+3. -3k = 18, so k = -6.
+
+Answer: -6
+"""
 difficulty = 0.8
 generated = true
 
@@ -391,6 +526,21 @@ generated = true
 prompt = "Solve (3p + 6)/4 = (2p + 1)/2. Give the value of p."
 type = "short_answer"
 answer = "4"
+working = """
+1. Cross-multiply: multiply both sides by 4 and by 2. The left top is multiplied by 2 and the right top by 4: 2(3p + 6) = 4(2p + 1).
+2. Expand the brackets: 6p + 12 = 8p + 4.
+3. Move the p terms to the left and the numbers to the right: -2p = -8, so p = 4.
+4. Check by putting your answer back into both sides of the original equation: they should be equal.
+
+Answer: 4
+"""
+working_regular = """
+1. Cross-multiply: 2(3p + 6) = 4(2p + 1).
+2. 6p + 12 = 8p + 4.
+3. -2p = -8, so p = 4.
+
+Answer: 4
+"""
 difficulty = 0.88
 generated = true
 
@@ -398,6 +548,21 @@ generated = true
 prompt = "Solve (2y + 8)/4 = (2y + 9)/3. Give the value of y."
 type = "short_answer"
 answer = "-6"
+working = """
+1. Cross-multiply: multiply both sides by 4 and by 3. The left top is multiplied by 3 and the right top by 4: 3(2y + 8) = 4(2y + 9).
+2. Expand the brackets: 6y + 24 = 8y + 36.
+3. Move the y terms to the left and the numbers to the right: -2y = 12, so y = -6.
+4. Check by putting your answer back into both sides of the original equation: they should be equal.
+
+Answer: -6
+"""
+working_regular = """
+1. Cross-multiply: 3(2y + 8) = 4(2y + 9).
+2. 6y + 24 = 8y + 36.
+3. -2y = 12, so y = -6.
+
+Answer: -6
+"""
 difficulty = 0.95
 generated = true
 
@@ -674,6 +839,17 @@ prompt = "Solve y + 13 < 27."
 type = "multiple_choice"
 options = ["y < 14", "y < 40", "y ≤ 14", "y > 14"]
 answer = "y < 14"
+working = """
+1. Solve it like an equation: do the same thing to both sides.
+2. Subtract 13 from both sides: y < 27 - 13 = 14.
+
+Answer: y < 14
+"""
+working_regular = """
+1. Subtract 13 from both sides: y < 27 - 13 = 14.
+
+Answer: y < 14
+"""
 difficulty = 0.15
 generated = true
 
@@ -689,6 +865,17 @@ prompt = "Solve y + 13 < 11."
 type = "multiple_choice"
 options = ["y > -2", "y < -2", "y ≤ -2", "y < 24"]
 answer = "y < -2"
+working = """
+1. Solve it like an equation: do the same thing to both sides.
+2. Subtract 13 from both sides: y < 11 - 13 = -2.
+
+Answer: y < -2
+"""
+working_regular = """
+1. Subtract 13 from both sides: y < 11 - 13 = -2.
+
+Answer: y < -2
+"""
 difficulty = 0.22
 generated = true
 
@@ -697,6 +884,17 @@ prompt = "Solve x + 14 < 20."
 type = "multiple_choice"
 options = ["x ≤ 6", "x < 34", "x > 6", "x < 6"]
 answer = "x < 6"
+working = """
+1. Solve it like an equation: do the same thing to both sides.
+2. Subtract 14 from both sides: x < 20 - 14 = 6.
+
+Answer: x < 6
+"""
+working_regular = """
+1. Subtract 14 from both sides: x < 20 - 14 = 6.
+
+Answer: x < 6
+"""
 difficulty = 0.3
 generated = true
 
@@ -705,6 +903,18 @@ prompt = "Solve 7x - 6 < -6."
 type = "multiple_choice"
 options = ["x > 0", "x < -12/7", "x ≤ 0", "x < 0"]
 answer = "x < 0"
+working = """
+1. Get the x term alone first. Add 6 to both sides: 7x < 0.
+2. Divide both sides by 7. 7 is positive, so the sign stays the same: x < 0.
+
+Answer: x < 0
+"""
+working_regular = """
+1. Add 6 to both sides: 7x < 0.
+2. Divide by 7 (positive, so the sign stays): x < 0.
+
+Answer: x < 0
+"""
 difficulty = 0.37
 generated = true
 
@@ -720,6 +930,18 @@ prompt = "Solve 8k - 20 ≥ -28."
 type = "multiple_choice"
 options = ["k ≥ -6", "k ≥ -1", "k ≤ -1", "k > -1"]
 answer = "k ≥ -1"
+working = """
+1. Get the k term alone first. Add 20 to both sides: 8k ≥ -8.
+2. Divide both sides by 8. 8 is positive, so the sign stays the same: k ≥ -1.
+
+Answer: k ≥ -1
+"""
+working_regular = """
+1. Add 20 to both sides: 8k ≥ -8.
+2. Divide by 8 (positive, so the sign stays): k ≥ -1.
+
+Answer: k ≥ -1
+"""
 difficulty = 0.44
 generated = true
 
@@ -734,6 +956,18 @@ prompt = "Solve 3y - 17 < 10."
 type = "multiple_choice"
 options = ["y > 9", "y ≤ 9", "y < -7/3", "y < 9"]
 answer = "y < 9"
+working = """
+1. Get the y term alone first. Add 17 to both sides: 3y < 27.
+2. Divide both sides by 3. 3 is positive, so the sign stays the same: y < 9.
+
+Answer: y < 9
+"""
+working_regular = """
+1. Add 17 to both sides: 3y < 27.
+2. Divide by 3 (positive, so the sign stays): y < 9.
+
+Answer: y < 9
+"""
 difficulty = 0.51
 generated = true
 
@@ -742,6 +976,19 @@ prompt = "Solve -9y ≤ -36."
 type = "multiple_choice"
 options = ["y ≥ -4", "y ≥ 4", "y ≤ -4", "y ≤ 4"]
 answer = "y ≥ 4"
+working = """
+1. To get y alone, divide both sides by -9: -36 ÷ (-9) = 4.
+2. Dividing by a negative number reverses the sign: y ≥ 4.
+3. So ≤ turns round to become ≥.
+
+Answer: y ≥ 4
+"""
+working_regular = """
+1. Divide both sides by -9.
+2. Dividing by a negative number reverses the sign: y ≥ 4.
+
+Answer: y ≥ 4
+"""
 difficulty = 0.59
 generated = true
 
@@ -757,6 +1004,19 @@ prompt = "Solve -9k > -63."
 type = "multiple_choice"
 options = ["k > -7", "k > 7", "k < -7", "k < 7"]
 answer = "k < 7"
+working = """
+1. To get k alone, divide both sides by -9: -63 ÷ (-9) = 7.
+2. Dividing by a negative number reverses the sign: k < 7.
+3. So > turns round to become <.
+
+Answer: k < 7
+"""
+working_regular = """
+1. Divide both sides by -9.
+2. Dividing by a negative number reverses the sign: k < 7.
+
+Answer: k < 7
+"""
 difficulty = 0.66
 generated = true
 
@@ -765,6 +1025,19 @@ prompt = "Solve -4k ≥ 4."
 type = "multiple_choice"
 options = ["k ≥ -1", "k ≥ 1", "k ≤ 1", "k ≤ -1"]
 answer = "k ≤ -1"
+working = """
+1. To get k alone, divide both sides by -4: 4 ÷ (-4) = -1.
+2. Dividing by a negative number reverses the sign: k ≤ -1.
+3. So ≥ turns round to become ≤.
+
+Answer: k ≤ -1
+"""
+working_regular = """
+1. Divide both sides by -4.
+2. Dividing by a negative number reverses the sign: k ≤ -1.
+
+Answer: k ≤ -1
+"""
 difficulty = 0.73
 generated = true
 
@@ -772,6 +1045,19 @@ generated = true
 prompt = "What is the largest whole number n for which 6n + 13 ≤ 36 is true?"
 type = "short_answer"
 answer = "3"
+working = """
+1. Solve the inequality first. Take 13 from both sides: 6n ≤ 23. Divide by 6: n ≤ 23/6.
+2. The largest whole number that fits is 3.
+3. Check: 6 × 3 + 13 = 31, which is ≤ 36. ✓
+
+Answer: 3
+"""
+working_regular = """
+1. 6n ≤ 23, so n ≤ 23/6.
+2. The largest whole number that fits is 3.
+
+Answer: 3
+"""
 difficulty = 0.8
 generated = true
 
@@ -779,6 +1065,19 @@ generated = true
 prompt = "What is the largest whole number x for which 4x + 4 ≤ 55 is true?"
 type = "short_answer"
 answer = "12"
+working = """
+1. Solve the inequality first. Take 4 from both sides: 4x ≤ 51. Divide by 4: x ≤ 12.75.
+2. The largest whole number that fits is 12.
+3. Check: 4 × 12 + 4 = 52, which is ≤ 55. ✓
+
+Answer: 12
+"""
+working_regular = """
+1. 4x ≤ 51, so x ≤ 12.75.
+2. The largest whole number that fits is 12.
+
+Answer: 12
+"""
 difficulty = 0.88
 generated = true
 
@@ -786,6 +1085,19 @@ generated = true
 prompt = "What is the largest whole number y for which 4y + 8 ≤ 33 is true?"
 type = "short_answer"
 answer = "6"
+working = """
+1. Solve the inequality first. Take 8 from both sides: 4y ≤ 25. Divide by 4: y ≤ 6.25.
+2. The largest whole number that fits is 6.
+3. Check: 4 × 6 + 8 = 32, which is ≤ 33. ✓
+
+Answer: 6
+"""
+working_regular = """
+1. 4y ≤ 25, so y ≤ 6.25.
+2. The largest whole number that fits is 6.
+
+Answer: 6
+"""
 difficulty = 0.95
 generated = true
 
@@ -1059,6 +1371,19 @@ prompt = "On a number line, which inequality is shown by a filled circle at 1 wi
 type = "multiple_choice"
 options = ["x > 1", "x < 1", "x ≥ 1", "x ≤ 1"]
 answer = "x ≤ 1"
+working = """
+1. A filled circle means the number is included (≥ or ≤); an open circle means it is not (> or <).
+2. An arrow to the left means less than.
+3. Here the circle is filled, so 1 is included, and the arrow points left. Together: x ≤ 1.
+
+Answer: x ≤ 1
+"""
+working_regular = """
+1. A filled circle means the number is included (≥ or ≤); an open circle means it is not (> or <).
+2. An arrow to the left means less than.
+
+Answer: x ≤ 1
+"""
 difficulty = 0.15
 generated = true
 
@@ -1074,6 +1399,19 @@ prompt = "On a number line, which inequality is shown by a filled circle at -9 w
 type = "multiple_choice"
 options = ["x ≥ -9", "x > -9", "x ≤ -9", "x < -9"]
 answer = "x ≥ -9"
+working = """
+1. A filled circle means the number is included (≥ or ≤); an open circle means it is not (> or <).
+2. An arrow to the right means greater than.
+3. Here the circle is filled, so -9 is included, and the arrow points right. Together: x ≥ -9.
+
+Answer: x ≥ -9
+"""
+working_regular = """
+1. A filled circle means the number is included (≥ or ≤); an open circle means it is not (> or <).
+2. An arrow to the right means greater than.
+
+Answer: x ≥ -9
+"""
 difficulty = 0.22
 generated = true
 
@@ -1089,6 +1427,19 @@ prompt = "On a number line, which inequality is shown by an open circle at 1 wit
 type = "multiple_choice"
 options = ["x ≤ 1", "x ≥ 1", "x < 1", "x > 1"]
 answer = "x > 1"
+working = """
+1. A filled circle means the number is included (≥ or ≤); an open circle means it is not (> or <).
+2. An arrow to the right means greater than.
+3. Here the circle is open, so 1 is not included, and the arrow points right. Together: x > 1.
+
+Answer: x > 1
+"""
+working_regular = """
+1. A filled circle means the number is included (≥ or ≤); an open circle means it is not (> or <).
+2. An arrow to the right means greater than.
+
+Answer: x > 1
+"""
 difficulty = 0.3
 generated = true
 
@@ -1097,6 +1448,19 @@ prompt = "On a number line, which inequality is shown by a filled circle at -5 w
 type = "multiple_choice"
 options = ["x < -5", "x > -5", "x ≤ -5", "x ≥ -5"]
 answer = "x ≤ -5"
+working = """
+1. A filled circle means the number is included (≥ or ≤); an open circle means it is not (> or <).
+2. An arrow to the left means less than.
+3. Here the circle is filled, so -5 is included, and the arrow points left. Together: x ≤ -5.
+
+Answer: x ≤ -5
+"""
+working_regular = """
+1. A filled circle means the number is included (≥ or ≤); an open circle means it is not (> or <).
+2. An arrow to the left means less than.
+
+Answer: x ≤ -5
+"""
 difficulty = 0.37
 generated = true
 
@@ -1104,6 +1468,19 @@ generated = true
 prompt = "How many integers satisfy -1 < x < 5?"
 type = "short_answer"
 answer = "5"
+working = """
+1. Integers are whole numbers: they can be negative, zero or positive.
+2. The sign < leaves its number out and ≤ lets it in. So -1 is not included and 5 is not included.
+3. List them, counting up: 0, 1, 2, 3, 4. That is 5 integers.
+
+Answer: 5
+"""
+working_regular = """
+1. -1 is not included and 5 is not included.
+2. The integers are 0, 1, 2, 3, 4: 5 of them.
+
+Answer: 5
+"""
 difficulty = 0.44
 generated = true
 
@@ -1117,6 +1494,19 @@ difficulty = 0.5
 prompt = "How many integers satisfy -4 < x ≤ 5?"
 type = "short_answer"
 answer = "9"
+working = """
+1. Integers are whole numbers: they can be negative, zero or positive.
+2. The sign < leaves its number out and ≤ lets it in. So -4 is not included and 5 is included.
+3. List them, counting up: -3, -2, -1, 0, 1, 2, 3, 4, 5. That is 9 integers.
+
+Answer: 9
+"""
+working_regular = """
+1. -4 is not included and 5 is included.
+2. The integers are -3, -2, -1, 0, 1, 2, 3, 4, 5: 9 of them.
+
+Answer: 9
+"""
 difficulty = 0.51
 generated = true
 
@@ -1124,6 +1514,19 @@ generated = true
 prompt = "How many integers satisfy -8 ≤ x < 6?"
 type = "short_answer"
 answer = "14"
+working = """
+1. Integers are whole numbers: they can be negative, zero or positive.
+2. The sign < leaves its number out and ≤ lets it in. So -8 is included and 6 is not included.
+3. List them, counting up: -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5. That is 14 integers.
+
+Answer: 14
+"""
+working_regular = """
+1. -8 is included and 6 is not included.
+2. The integers are -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5: 14 of them.
+
+Answer: 14
+"""
 difficulty = 0.59
 generated = true
 
@@ -1137,6 +1540,19 @@ difficulty = 0.6
 prompt = "What is the smallest integer that satisfies 3x - 7 > 8?"
 type = "short_answer"
 answer = "6"
+working = """
+1. Solve it like an equation. Add 7 to both sides: 3x > 15. Divide by 3: x > 5.
+2. x must be more than 5, and > does not include 5 itself. The first integer above it is 6.
+3. Check: 3 × 6 - 7 = 11, which is more than 8. ✓
+
+Answer: 6
+"""
+working_regular = """
+1. 3x > 15, so x > 5.
+2. x must be more than that, so the smallest integer is 6.
+
+Answer: 6
+"""
 difficulty = 0.66
 generated = true
 
@@ -1144,6 +1560,19 @@ generated = true
 prompt = "What is the smallest integer that satisfies 5x - 5 > 24?"
 type = "short_answer"
 answer = "6"
+working = """
+1. Solve it like an equation. Add 5 to both sides: 5x > 29. Divide by 5: x > 5.8.
+2. x must be more than 5.8. The first integer above it is 6.
+3. Check: 5 × 6 - 5 = 25, which is more than 24. ✓
+
+Answer: 6
+"""
+working_regular = """
+1. 5x > 29, so x > 5.8.
+2. x must be more than that, so the smallest integer is 6.
+
+Answer: 6
+"""
 difficulty = 0.73
 generated = true
 
@@ -1151,6 +1580,19 @@ generated = true
 prompt = "How many integers x satisfy -5 < 4x ≤ 21?"
 type = "short_answer"
 answer = "7"
+working = """
+1. A double inequality has three parts. Whatever you do, do it to all three parts.
+2. Take 0 from each part, then divide by 4: -1.25 < x ≤ 5.25.
+3. List the whole numbers in that range: -1, 0, 1, 2, 3, 4, 5. That is 7 integers.
+
+Answer: 7
+"""
+working_regular = """
+1. Take 0 from each part, then divide by 4: -1.25 < x ≤ 5.25.
+2. The integers are -1, 0, 1, 2, 3, 4, 5: 7 of them.
+
+Answer: 7
+"""
 difficulty = 0.8
 generated = true
 
@@ -1158,6 +1600,19 @@ generated = true
 prompt = "How many integers x satisfy -11 < 2x - 1 ≤ 19?"
 type = "short_answer"
 answer = "15"
+working = """
+1. A double inequality has three parts. Whatever you do, do it to all three parts.
+2. Take -1 from each part, then divide by 2: -5 < x ≤ 10.
+3. List the whole numbers in that range: -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10. That is 15 integers.
+
+Answer: 15
+"""
+working_regular = """
+1. Take -1 from each part, then divide by 2: -5 < x ≤ 10.
+2. The integers are -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10: 15 of them.
+
+Answer: 15
+"""
 difficulty = 0.88
 generated = true
 
@@ -1165,5 +1620,18 @@ generated = true
 prompt = "How many integers x satisfy -13 < 3x + 2 ≤ 16?"
 type = "short_answer"
 answer = "9"
+working = """
+1. A double inequality has three parts. Whatever you do, do it to all three parts.
+2. Take 2 from each part, then divide by 3: -5 < x ≤ 14/3.
+3. List the whole numbers in that range: -4, -3, -2, -1, 0, 1, 2, 3, 4. That is 9 integers.
+
+Answer: 9
+"""
+working_regular = """
+1. Take 2 from each part, then divide by 3: -5 < x ≤ 14/3.
+2. The integers are -4, -3, -2, -1, 0, 1, 2, 3, 4: 9 of them.
+
+Answer: 9
+"""
 difficulty = 0.95
 generated = true

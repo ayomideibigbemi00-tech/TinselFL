@@ -292,6 +292,19 @@ generated = true
 prompt = "Evaluate 4⁶ ÷ 4². Give a number."
 type = "short_answer"
 answer = "256"
+working = """
+1. When you divide powers of the same base, take away the indices. Why? 4⁶ is 6 copies of 4 multiplied together, and dividing by 4² cancels 2 of those copies.
+2. Subtract the powers: 4⁶ ÷ 4² = 4⁴.
+3. = 256.
+
+Answer: 256
+"""
+working_regular = """
+1. Subtract the powers: 4⁶ ÷ 4² = 4⁴.
+2. = 256.
+
+Answer: 256
+"""
 difficulty = 0.15
 generated = true
 
@@ -306,6 +319,19 @@ difficulty = 0.2
 prompt = "Evaluate 3⁵ ÷ 3¹. Give a number."
 type = "short_answer"
 answer = "81"
+working = """
+1. When you divide powers of the same base, take away the indices. Why? 3⁵ is 5 copies of 3 multiplied together, and dividing by 3¹ cancels 1 of those copies.
+2. Subtract the powers: 3⁵ ÷ 3¹ = 3⁴.
+3. = 81.
+
+Answer: 81
+"""
+working_regular = """
+1. Subtract the powers: 3⁵ ÷ 3¹ = 3⁴.
+2. = 81.
+
+Answer: 81
+"""
 difficulty = 0.22
 generated = true
 
@@ -313,6 +339,19 @@ generated = true
 prompt = "Evaluate 5⁷ ÷ 5³. Give a number."
 type = "short_answer"
 answer = "625"
+working = """
+1. When you divide powers of the same base, take away the indices. Why? 5⁷ is 7 copies of 5 multiplied together, and dividing by 5³ cancels 3 of those copies.
+2. Subtract the powers: 5⁷ ÷ 5³ = 5⁴.
+3. = 625.
+
+Answer: 625
+"""
+working_regular = """
+1. Subtract the powers: 5⁷ ÷ 5³ = 5⁴.
+2. = 625.
+
+Answer: 625
+"""
 difficulty = 0.3
 generated = true
 
@@ -320,6 +359,19 @@ generated = true
 prompt = "Evaluate 4⁻³. Give a fraction, for example 1/8."
 type = "short_answer"
 answer = "1/64"
+working = """
+1. A negative index does not make the number negative. It means 'one over': flip it into a fraction and make the index positive.
+2. A negative power means 1 over the positive power: 1/4³.
+3. = 1/64.
+
+Answer: 1/64
+"""
+working_regular = """
+1. A negative power means 1 over the positive power: 1/4³.
+2. = 1/64.
+
+Answer: 1/64
+"""
 difficulty = 0.37
 generated = true
 
@@ -341,6 +393,19 @@ difficulty = 0.4
 prompt = "Evaluate 5⁻³. Give a fraction, for example 1/8."
 type = "short_answer"
 answer = "1/125"
+working = """
+1. A negative index does not make the number negative. It means 'one over': flip it into a fraction and make the index positive.
+2. A negative power means 1 over the positive power: 1/5³.
+3. = 1/125.
+
+Answer: 1/125
+"""
+working_regular = """
+1. A negative power means 1 over the positive power: 1/5³.
+2. = 1/125.
+
+Answer: 1/125
+"""
 difficulty = 0.44
 generated = true
 
@@ -355,6 +420,19 @@ difficulty = 0.5
 prompt = "Evaluate 4^(3/2)."
 type = "short_answer"
 answer = "8"
+working = """
+1. In a fraction index, the bottom number is a root and the top number is a power. Take the root first, so the numbers stay small.
+2. The square root of 4 is 2.
+3. 2³ = 8.
+
+Answer: 8
+"""
+working_regular = """
+1. The square root of 4 is 2.
+2. 2³ = 8.
+
+Answer: 8
+"""
 difficulty = 0.51
 generated = true
 
@@ -362,6 +440,19 @@ generated = true
 prompt = "Evaluate 16^(3/2)."
 type = "short_answer"
 answer = "64"
+working = """
+1. In a fraction index, the bottom number is a root and the top number is a power. Take the root first, so the numbers stay small.
+2. The square root of 16 is 4.
+3. 4³ = 64.
+
+Answer: 64
+"""
+working_regular = """
+1. The square root of 16 is 4.
+2. 4³ = 64.
+
+Answer: 64
+"""
 difficulty = 0.59
 generated = true
 
@@ -369,6 +460,21 @@ generated = true
 prompt = "Evaluate 9^(1/2) × 3⁻². Give a fraction in lowest terms, for example 3/4."
 type = "short_answer"
 answer = "1/3"
+working = """
+1. Do each part on its own: a power of 1/2 is a square root, and a negative index means 1 over the positive power. Then multiply.
+2. 9^(1/2) = √9 = 3.
+3. 3⁻² = 1/9.
+4. 3 × 1/9 = 1/3.
+
+Answer: 1/3
+"""
+working_regular = """
+1. 9^(1/2) = √9 = 3.
+2. 3⁻² = 1/9.
+3. 3 × 1/9 = 1/3.
+
+Answer: 1/3
+"""
 difficulty = 0.66
 generated = true
 
@@ -376,6 +482,21 @@ generated = true
 prompt = "Evaluate 16^(1/2) × 2⁻³. Give a fraction in lowest terms, for example 3/4."
 type = "short_answer"
 answer = "1/2"
+working = """
+1. Do each part on its own: a power of 1/2 is a square root, and a negative index means 1 over the positive power. Then multiply.
+2. 16^(1/2) = √16 = 4.
+3. 2⁻³ = 1/8.
+4. 4 × 1/8 = 1/2.
+
+Answer: 1/2
+"""
+working_regular = """
+1. 16^(1/2) = √16 = 4.
+2. 2⁻³ = 1/8.
+3. 4 × 1/8 = 1/2.
+
+Answer: 1/2
+"""
 difficulty = 0.73
 generated = true
 
@@ -384,6 +505,19 @@ prompt = "Simplify (p³)² ÷ p¹."
 type = "multiple_choice"
 options = ["p⁴", "p⁵", "p⁶", "p⁷"]
 answer = "p⁵"
+working = """
+1. Power of a power: multiply the indices. Dividing powers of the same letter: take away the indices.
+2. Power of a power: multiply, 3 × 2 = 6.
+3. Divide: subtract, 6 - 1 = 5.
+
+Answer: p⁵
+"""
+working_regular = """
+1. Power of a power: multiply, 3 × 2 = 6.
+2. Divide: subtract, 6 - 1 = 5.
+
+Answer: p⁵
+"""
 difficulty = 0.8
 generated = true
 
@@ -392,6 +526,19 @@ prompt = "Simplify (p⁵)² ÷ p⁷."
 type = "multiple_choice"
 options = ["p¹⁷", "p³", "p⁶", "p⁷⁰"]
 answer = "p³"
+working = """
+1. Power of a power: multiply the indices. Dividing powers of the same letter: take away the indices.
+2. Power of a power: multiply, 5 × 2 = 10.
+3. Divide: subtract, 10 - 7 = 3.
+
+Answer: p³
+"""
+working_regular = """
+1. Power of a power: multiply, 5 × 2 = 10.
+2. Divide: subtract, 10 - 7 = 3.
+
+Answer: p³
+"""
 difficulty = 0.88
 generated = true
 
@@ -400,6 +547,19 @@ prompt = "Simplify (x⁴)⁴ ÷ x³."
 type = "multiple_choice"
 options = ["x⁵", "x⁴⁸", "x¹³", "x¹⁹"]
 answer = "x¹³"
+working = """
+1. Power of a power: multiply the indices. Dividing powers of the same letter: take away the indices.
+2. Power of a power: multiply, 4 × 4 = 16.
+3. Divide: subtract, 16 - 3 = 13.
+
+Answer: x¹³
+"""
+working_regular = """
+1. Power of a power: multiply, 4 × 4 = 16.
+2. Divide: subtract, 16 - 3 = 13.
+
+Answer: x¹³
+"""
 difficulty = 0.95
 generated = true
 
@@ -678,6 +838,19 @@ generated = true
 prompt = "Solve 3ˣ = 729. Give the value of x."
 type = "short_answer"
 answer = "6"
+working = """
+1. Write the number as a power of 3. Then the indices must be equal.
+2. 729 = 3⁶.
+3. So x = 6.
+
+Answer: 6
+"""
+working_regular = """
+1. 729 = 3⁶.
+2. So x = 6.
+
+Answer: 6
+"""
 difficulty = 0.15
 generated = true
 
@@ -691,6 +864,19 @@ difficulty = 0.2
 prompt = "Solve 4ˣ = 256. Give the value of x."
 type = "short_answer"
 answer = "4"
+working = """
+1. Write the number as a power of 4. Then the indices must be equal.
+2. 256 = 4⁴.
+3. So x = 4.
+
+Answer: 4
+"""
+working_regular = """
+1. 256 = 4⁴.
+2. So x = 4.
+
+Answer: 4
+"""
 difficulty = 0.22
 generated = true
 
@@ -698,6 +884,19 @@ generated = true
 prompt = "Solve 5ˣ = 125. Give the value of x."
 type = "short_answer"
 answer = "3"
+working = """
+1. Write the number as a power of 5. Then the indices must be equal.
+2. 125 = 5³.
+3. So x = 3.
+
+Answer: 3
+"""
+working_regular = """
+1. 125 = 5³.
+2. So x = 3.
+
+Answer: 3
+"""
 difficulty = 0.3
 generated = true
 
@@ -705,6 +904,19 @@ generated = true
 prompt = "Solve 2^(x + 4) = 128. Give the value of x."
 type = "short_answer"
 answer = "3"
+working = """
+1. Write the right side as a power of 2. If two powers of the same base are equal, their indices are equal.
+2. 128 = 2⁷.
+3. x + 4 = 7, so x = 3.
+
+Answer: 3
+"""
+working_regular = """
+1. 128 = 2⁷.
+2. x + 4 = 7, so x = 3.
+
+Answer: 3
+"""
 difficulty = 0.37
 generated = true
 
@@ -718,6 +930,19 @@ difficulty = 0.4
 prompt = "Solve 3^(x + 2) = 729. Give the value of x."
 type = "short_answer"
 answer = "4"
+working = """
+1. Write the right side as a power of 3. If two powers of the same base are equal, their indices are equal.
+2. 729 = 3⁶.
+3. x + 2 = 6, so x = 4.
+
+Answer: 4
+"""
+working_regular = """
+1. 729 = 3⁶.
+2. x + 2 = 6, so x = 4.
+
+Answer: 4
+"""
 difficulty = 0.44
 generated = true
 
@@ -725,6 +950,19 @@ generated = true
 prompt = "Solve 5ˣ = 625. Give x as a fraction or whole number, for example 2/3."
 type = "short_answer"
 answer = "4"
+working = """
+1. 5 and 625 are both powers of 5. Write both sides as powers of 5, then make the indices equal.
+2. Write both sides as powers of 5: (5¹)ˣ = 5⁴.
+3. 1x = 4, so x = 4.
+
+Answer: 4
+"""
+working_regular = """
+1. Write both sides as powers of 5: (5¹)ˣ = 5⁴.
+2. 1x = 4, so x = 4.
+
+Answer: 4
+"""
 difficulty = 0.51
 generated = true
 
@@ -732,6 +970,19 @@ generated = true
 prompt = "Solve 27ˣ = 81. Give x as a fraction or whole number, for example 2/3."
 type = "short_answer"
 answer = "4/3"
+working = """
+1. 27 and 81 are both powers of 3. Write both sides as powers of 3, then make the indices equal.
+2. Write both sides as powers of 3: (3³)ˣ = 3⁴.
+3. 3x = 4, so x = 4/3.
+
+Answer: 4/3
+"""
+working_regular = """
+1. Write both sides as powers of 3: (3³)ˣ = 3⁴.
+2. 3x = 4, so x = 4/3.
+
+Answer: 4/3
+"""
 difficulty = 0.59
 generated = true
 
@@ -745,6 +996,19 @@ difficulty = 0.6
 prompt = "Solve 10^(2x - 3) = 0.001. Give the value of x."
 type = "short_answer"
 answer = "0"
+working = """
+1. Write the right side as a power of 10. Then the two indices must be equal.
+2. 0.001 = 10⁻³.
+3. 2x - 3 = -3, so x = 0.
+
+Answer: 0
+"""
+working_regular = """
+1. 0.001 = 10⁻³.
+2. 2x - 3 = -3, so x = 0.
+
+Answer: 0
+"""
 difficulty = 0.66
 generated = true
 
@@ -758,6 +1022,19 @@ difficulty = 0.7
 prompt = "Solve 10^(3x + 1) = 0.01. Give the value of x."
 type = "short_answer"
 answer = "-1"
+working = """
+1. Write the right side as a power of 10. Then the two indices must be equal.
+2. 0.01 = 10⁻².
+3. 3x + 1 = -2, so x = -1.
+
+Answer: -1
+"""
+working_regular = """
+1. 0.01 = 10⁻².
+2. 3x + 1 = -2, so x = -1.
+
+Answer: -1
+"""
 difficulty = 0.73
 generated = true
 
@@ -765,6 +1042,19 @@ generated = true
 prompt = "Solve 2ˣ + 2^(x + 1) = 6. Give the value of x."
 type = "short_answer"
 answer = "1"
+working = """
+1. 2^(x + 1) is 2ˣ multiplied by one more 2. So both terms contain 2ˣ, and you can take it out as a common factor.
+2. 2^(x + 1) = 2 × 2ˣ, so 2ˣ(1 + 2) = 6.
+3. 2ˣ = 6 ÷ 3 = 2 = 2¹, so x = 1.
+
+Answer: 1
+"""
+working_regular = """
+1. 2^(x + 1) = 2 × 2ˣ, so 2ˣ(1 + 2) = 6.
+2. 2ˣ = 6 ÷ 3 = 2 = 2¹, so x = 1.
+
+Answer: 1
+"""
 difficulty = 0.8
 generated = true
 
@@ -772,6 +1062,19 @@ generated = true
 prompt = "Solve 3ˣ + 3^(x + 1) = 108. Give the value of x."
 type = "short_answer"
 answer = "3"
+working = """
+1. 3^(x + 1) is 3ˣ multiplied by one more 3. So both terms contain 3ˣ, and you can take it out as a common factor.
+2. 3^(x + 1) = 3 × 3ˣ, so 3ˣ(1 + 3) = 108.
+3. 3ˣ = 108 ÷ 4 = 27 = 3³, so x = 3.
+
+Answer: 3
+"""
+working_regular = """
+1. 3^(x + 1) = 3 × 3ˣ, so 3ˣ(1 + 3) = 108.
+2. 3ˣ = 108 ÷ 4 = 27 = 3³, so x = 3.
+
+Answer: 3
+"""
 difficulty = 0.88
 generated = true
 
@@ -779,6 +1082,19 @@ generated = true
 prompt = "Solve 3ˣ + 3^(x + 1) = 12. Give the value of x."
 type = "short_answer"
 answer = "1"
+working = """
+1. 3^(x + 1) is 3ˣ multiplied by one more 3. So both terms contain 3ˣ, and you can take it out as a common factor.
+2. 3^(x + 1) = 3 × 3ˣ, so 3ˣ(1 + 3) = 12.
+3. 3ˣ = 12 ÷ 4 = 3 = 3¹, so x = 1.
+
+Answer: 1
+"""
+working_regular = """
+1. 3^(x + 1) = 3 × 3ˣ, so 3ˣ(1 + 3) = 12.
+2. 3ˣ = 12 ÷ 4 = 3 = 3¹, so x = 1.
+
+Answer: 1
+"""
 difficulty = 0.95
 generated = true
 
@@ -1054,6 +1370,19 @@ generated = true
 prompt = "Find log₄ 16."
 type = "short_answer"
 answer = "2"
+working = """
+1. A logarithm is a power. Ask: 4 to what power gives 16?
+2. 16 = 4².
+3. So log₄ 16 = 2.
+
+Answer: 2
+"""
+working_regular = """
+1. 16 = 4².
+2. So log₄ 16 = 2.
+
+Answer: 2
+"""
 difficulty = 0.15
 generated = true
 
@@ -1067,6 +1396,19 @@ difficulty = 0.2
 prompt = "Find log₄ 1,024."
 type = "short_answer"
 answer = "5"
+working = """
+1. A logarithm is a power. Ask: 4 to what power gives 1,024?
+2. 1,024 = 4⁵.
+3. So log₄ 1,024 = 5.
+
+Answer: 5
+"""
+working_regular = """
+1. 1,024 = 4⁵.
+2. So log₄ 1,024 = 5.
+
+Answer: 5
+"""
 difficulty = 0.22
 generated = true
 
@@ -1074,6 +1416,19 @@ generated = true
 prompt = "Find log₁₀ 1,000."
 type = "short_answer"
 answer = "3"
+working = """
+1. A logarithm is a power. Ask: 10 to what power gives 1,000?
+2. 1,000 = 10³.
+3. So log₁₀ 1,000 = 3.
+
+Answer: 3
+"""
+working_regular = """
+1. 1,000 = 10³.
+2. So log₁₀ 1,000 = 3.
+
+Answer: 3
+"""
 difficulty = 0.3
 generated = true
 
@@ -1081,6 +1436,19 @@ generated = true
 prompt = "Find log₁₀ 0.1."
 type = "short_answer"
 answer = "-1"
+working = """
+1. Ask: 10 to what power gives this number? A number less than 1 needs a negative power: 10⁻¹ = 0.1, 10⁻² = 0.01, and so on.
+2. 0.1 = 10⁻¹.
+3. So the log is -1.
+
+Answer: -1
+"""
+working_regular = """
+1. 0.1 = 10⁻¹.
+2. So the log is -1.
+
+Answer: -1
+"""
 difficulty = 0.37
 generated = true
 
@@ -1094,6 +1462,19 @@ difficulty = 0.4
 prompt = "Find log₁₀ 0.01."
 type = "short_answer"
 answer = "-2"
+working = """
+1. Ask: 10 to what power gives this number? A number less than 1 needs a negative power: 10⁻¹ = 0.1, 10⁻² = 0.01, and so on.
+2. 0.01 = 10⁻².
+3. So the log is -2.
+
+Answer: -2
+"""
+working_regular = """
+1. 0.01 = 10⁻².
+2. So the log is -2.
+
+Answer: -2
+"""
 difficulty = 0.44
 generated = true
 
@@ -1107,6 +1488,19 @@ difficulty = 0.5
 prompt = "Find x if logₓ 125 = 3."
 type = "short_answer"
 answer = "5"
+working = """
+1. Change the logarithm into index form: logₐ N = k means aᵏ = N.
+2. logₓ 125 = 3 means x³ = 125.
+3. x = 5.
+
+Answer: 5
+"""
+working_regular = """
+1. logₓ 125 = 3 means x³ = 125.
+2. x = 5.
+
+Answer: 5
+"""
 difficulty = 0.51
 generated = true
 
@@ -1114,6 +1508,19 @@ generated = true
 prompt = "Find x if logₓ 216 = 3."
 type = "short_answer"
 answer = "6"
+working = """
+1. Change the logarithm into index form: logₐ N = k means aᵏ = N.
+2. logₓ 216 = 3 means x³ = 216.
+3. x = 6.
+
+Answer: 6
+"""
+working_regular = """
+1. logₓ 216 = 3 means x³ = 216.
+2. x = 6.
+
+Answer: 6
+"""
 difficulty = 0.59
 generated = true
 
@@ -1122,6 +1529,19 @@ prompt = "Find log₁₆ 4."
 type = "multiple_choice"
 options = ["1/2", "3/2", "2", "1/4"]
 answer = "1/2"
+working = """
+1. 16 is not a whole-number power of 4 or the other way round, but both are powers of 2. Call the answer y and write both as powers of 2.
+2. Let log₁₆ 4 = y, so 16ʸ = 4.
+3. (2⁴)ʸ = 2², so 4y = 2 and y = 1/2.
+
+Answer: 1/2
+"""
+working_regular = """
+1. Let log₁₆ 4 = y, so 16ʸ = 4.
+2. (2⁴)ʸ = 2², so 4y = 2 and y = 1/2.
+
+Answer: 1/2
+"""
 difficulty = 0.66
 generated = true
 
@@ -1137,6 +1557,19 @@ prompt = "Find log₈₁ 27."
 type = "multiple_choice"
 options = ["7/4", "3/4", "4/3", "1/3"]
 answer = "3/4"
+working = """
+1. 81 is not a whole-number power of 27 or the other way round, but both are powers of 3. Call the answer y and write both as powers of 3.
+2. Let log₈₁ 27 = y, so 81ʸ = 27.
+3. (3⁴)ʸ = 3³, so 4y = 3 and y = 3/4.
+
+Answer: 3/4
+"""
+working_regular = """
+1. Let log₈₁ 27 = y, so 81ʸ = 27.
+2. (3⁴)ʸ = 3³, so 4y = 3 and y = 3/4.
+
+Answer: 3/4
+"""
 difficulty = 0.73
 generated = true
 
@@ -1144,6 +1577,19 @@ generated = true
 prompt = "Solve log₃ (x - 3) = 4."
 type = "short_answer"
 answer = "84"
+working = """
+1. Change to index form: log₃ (x - 3) = 4 means 3⁴ = x - 3.
+2. x - 3 = 3⁴ = 81.
+3. x = 84.
+
+Answer: 84
+"""
+working_regular = """
+1. x - 3 = 3⁴ = 81.
+2. x = 84.
+
+Answer: 84
+"""
 difficulty = 0.8
 generated = true
 
@@ -1151,6 +1597,19 @@ generated = true
 prompt = "Solve log₂ (x - 1) = 2."
 type = "short_answer"
 answer = "5"
+working = """
+1. Change to index form: log₂ (x - 1) = 2 means 2² = x - 1.
+2. x - 1 = 2² = 4.
+3. x = 5.
+
+Answer: 5
+"""
+working_regular = """
+1. x - 1 = 2² = 4.
+2. x = 5.
+
+Answer: 5
+"""
 difficulty = 0.88
 generated = true
 
@@ -1158,6 +1617,19 @@ generated = true
 prompt = "Solve log₅ (x - 5) = 2."
 type = "short_answer"
 answer = "30"
+working = """
+1. Change to index form: log₅ (x - 5) = 2 means 5² = x - 5.
+2. x - 5 = 5² = 25.
+3. x = 30.
+
+Answer: 30
+"""
+working_regular = """
+1. x - 5 = 5² = 25.
+2. x = 30.
+
+Answer: 30
+"""
 difficulty = 0.95
 generated = true
 
@@ -1430,6 +1902,19 @@ generated = true
 prompt = "Simplify log₅ 75 - log₅ 3."
 type = "short_answer"
 answer = "2"
+working = """
+1. Product law: log M + log N = log (M × N). Quotient law: log M - log N = log (M ÷ N). Combine everything into one log, then ask 'what power?'.
+2. Adding logs multiplies the numbers; subtracting divides them.
+3. The numbers combine to 25 = 5², so the answer is 2.
+
+Answer: 2
+"""
+working_regular = """
+1. Adding logs multiplies the numbers; subtracting divides them.
+2. The numbers combine to 25 = 5², so the answer is 2.
+
+Answer: 2
+"""
 difficulty = 0.15
 generated = true
 
@@ -1437,6 +1922,19 @@ generated = true
 prompt = "Simplify log₂ 40 - log₂ 5."
 type = "short_answer"
 answer = "3"
+working = """
+1. Product law: log M + log N = log (M × N). Quotient law: log M - log N = log (M ÷ N). Combine everything into one log, then ask 'what power?'.
+2. Adding logs multiplies the numbers; subtracting divides them.
+3. The numbers combine to 8 = 2³, so the answer is 3.
+
+Answer: 3
+"""
+working_regular = """
+1. Adding logs multiplies the numbers; subtracting divides them.
+2. The numbers combine to 8 = 2³, so the answer is 3.
+
+Answer: 3
+"""
 difficulty = 0.22
 generated = true
 
@@ -1450,6 +1948,19 @@ difficulty = 0.3
 prompt = "Simplify log₃ 162 - log₃ 2."
 type = "short_answer"
 answer = "4"
+working = """
+1. Product law: log M + log N = log (M × N). Quotient law: log M - log N = log (M ÷ N). Combine everything into one log, then ask 'what power?'.
+2. Adding logs multiplies the numbers; subtracting divides them.
+3. The numbers combine to 81 = 3⁴, so the answer is 4.
+
+Answer: 4
+"""
+working_regular = """
+1. Adding logs multiplies the numbers; subtracting divides them.
+2. The numbers combine to 81 = 3⁴, so the answer is 4.
+
+Answer: 4
+"""
 difficulty = 0.3
 generated = true
 
@@ -1457,6 +1968,19 @@ generated = true
 prompt = "Simplify log₅ 250 + log₅ 3 - log₅ 6."
 type = "short_answer"
 answer = "3"
+working = """
+1. Product law: log M + log N = log (M × N). Quotient law: log M - log N = log (M ÷ N). Combine everything into one log, then ask 'what power?'.
+2. Adding logs multiplies the numbers; subtracting divides them.
+3. The numbers combine to 125 = 5³, so the answer is 3.
+
+Answer: 3
+"""
+working_regular = """
+1. Adding logs multiplies the numbers; subtracting divides them.
+2. The numbers combine to 125 = 5³, so the answer is 3.
+
+Answer: 3
+"""
 difficulty = 0.37
 generated = true
 
@@ -1470,6 +1994,19 @@ difficulty = 0.4
 prompt = "Simplify log₅ 3125 + log₅ 3 - log₅ 15."
 type = "short_answer"
 answer = "4"
+working = """
+1. Product law: log M + log N = log (M × N). Quotient law: log M - log N = log (M ÷ N). Combine everything into one log, then ask 'what power?'.
+2. Adding logs multiplies the numbers; subtracting divides them.
+3. The numbers combine to 625 = 5⁴, so the answer is 4.
+
+Answer: 4
+"""
+working_regular = """
+1. Adding logs multiplies the numbers; subtracting divides them.
+2. The numbers combine to 625 = 5⁴, so the answer is 4.
+
+Answer: 4
+"""
 difficulty = 0.44
 generated = true
 
@@ -1484,6 +2021,19 @@ difficulty = 0.5
 prompt = "Given log 2 = 0.3010 and log 7 = 0.8451, find log 14."
 type = "short_answer"
 answer = "1.1461"
+working = """
+1. Break the number into factors whose logs you know. Multiplying numbers means adding their logs. Remember log 10 = 1.
+2. 14 = 7 × 2.
+3. log 14 = 0.8451 + 0.3010 = 1.1461.
+
+Answer: 1.1461
+"""
+working_regular = """
+1. 14 = 7 × 2.
+2. log 14 = 0.8451 + 0.3010 = 1.1461.
+
+Answer: 1.1461
+"""
 difficulty = 0.51
 generated = true
 
@@ -1491,6 +2041,19 @@ generated = true
 prompt = "Given log 2 = 0.3010 and log 7 = 0.8451, find log 98."
 type = "short_answer"
 answer = "1.9912"
+working = """
+1. Break the number into factors whose logs you know. Multiplying numbers means adding their logs. Remember log 10 = 1.
+2. 98 = 2 × 7 × 7.
+3. log 98 = 0.3010 + 0.8451 + 0.8451 = 1.9912.
+
+Answer: 1.9912
+"""
+working_regular = """
+1. 98 = 2 × 7 × 7.
+2. log 98 = 0.3010 + 0.8451 + 0.8451 = 1.9912.
+
+Answer: 1.9912
+"""
 difficulty = 0.59
 generated = true
 
@@ -1504,6 +2067,19 @@ difficulty = 0.6
 prompt = "Given log 2 = 0.3010 and log 7 = 0.8451, find log 980."
 type = "short_answer"
 answer = "2.9912"
+working = """
+1. Break the number into factors whose logs you know. Multiplying numbers means adding their logs. Remember log 10 = 1.
+2. 980 = 7 × 2 × 7 × 10.
+3. log 980 = 0.8451 + 0.3010 + 0.8451 + 1 = 2.9912.
+
+Answer: 2.9912
+"""
+working_regular = """
+1. 980 = 7 × 2 × 7 × 10.
+2. log 980 = 0.8451 + 0.3010 + 0.8451 + 1 = 2.9912.
+
+Answer: 2.9912
+"""
 difficulty = 0.66
 generated = true
 
@@ -1511,6 +2087,19 @@ generated = true
 prompt = "Given log 3 = 0.4771 and log 5 = 0.6990, find log 150."
 type = "short_answer"
 answer = "2.1761"
+working = """
+1. Break the number into factors whose logs you know. Multiplying numbers means adding their logs. Remember log 10 = 1.
+2. 150 = 5 × 3 × 10.
+3. log 150 = 0.6990 + 0.4771 + 1 = 2.1761.
+
+Answer: 2.1761
+"""
+working_regular = """
+1. 150 = 5 × 3 × 10.
+2. log 150 = 0.6990 + 0.4771 + 1 = 2.1761.
+
+Answer: 2.1761
+"""
 difficulty = 0.73
 generated = true
 
@@ -1518,6 +2107,21 @@ generated = true
 prompt = "Simplify 2 log 5 + log 4 - log 10."
 type = "short_answer"
 answer = "1"
+working = """
+1. Power law: a number in front of a log becomes a power inside it. Then combine: adding logs multiplies, taking away logs divides.
+2. 2 log 5 = log 25.
+3. log 25 + log 4 - log 10 = log (25 × 4 ÷ 10) = log 10.
+4. = 1.
+
+Answer: 1
+"""
+working_regular = """
+1. 2 log 5 = log 25.
+2. log 25 + log 4 - log 10 = log (25 × 4 ÷ 10) = log 10.
+3. = 1.
+
+Answer: 1
+"""
 difficulty = 0.8
 generated = true
 
@@ -1525,6 +2129,21 @@ generated = true
 prompt = "Simplify 2 log 2 + log 250 - log 10."
 type = "short_answer"
 answer = "2"
+working = """
+1. Power law: a number in front of a log becomes a power inside it. Then combine: adding logs multiplies, taking away logs divides.
+2. 2 log 2 = log 4.
+3. log 4 + log 250 - log 10 = log (4 × 250 ÷ 10) = log 100.
+4. = 2.
+
+Answer: 2
+"""
+working_regular = """
+1. 2 log 2 = log 4.
+2. log 4 + log 250 - log 10 = log (4 × 250 ÷ 10) = log 100.
+3. = 2.
+
+Answer: 2
+"""
 difficulty = 0.88
 generated = true
 
@@ -1532,6 +2151,21 @@ generated = true
 prompt = "Simplify 2 log 2 + log 25 - log 10."
 type = "short_answer"
 answer = "1"
+working = """
+1. Power law: a number in front of a log becomes a power inside it. Then combine: adding logs multiplies, taking away logs divides.
+2. 2 log 2 = log 4.
+3. log 4 + log 25 - log 10 = log (4 × 25 ÷ 10) = log 10.
+4. = 1.
+
+Answer: 1
+"""
+working_regular = """
+1. 2 log 2 = log 4.
+2. log 4 + log 25 - log 10 = log (4 × 25 ÷ 10) = log 10.
+3. = 1.
+
+Answer: 1
+"""
 difficulty = 0.95
 generated = true
 
@@ -1816,6 +2450,19 @@ generated = true
 prompt = "What is the characteristic of log 71?"
 type = "short_answer"
 answer = "1"
+working = """
+1. The characteristic is the whole-number part of a log. For a number of 1 or more, it is one less than the number of digits before the point, because 10 has 2 digits and log 10 = 1.
+2. 71 has 2 digits before the point.
+3. Characteristic = 2 - 1 = 1.
+
+Answer: 1
+"""
+working_regular = """
+1. 71 has 2 digits before the point.
+2. Characteristic = 2 - 1 = 1.
+
+Answer: 1
+"""
 difficulty = 0.15
 generated = true
 
@@ -1823,6 +2470,19 @@ generated = true
 prompt = "What is the characteristic of log 199,287?"
 type = "short_answer"
 answer = "5"
+working = """
+1. The characteristic is the whole-number part of a log. For a number of 1 or more, it is one less than the number of digits before the point, because 10 has 2 digits and log 10 = 1.
+2. 199,287 has 6 digits before the point.
+3. Characteristic = 6 - 1 = 5.
+
+Answer: 5
+"""
+working_regular = """
+1. 199,287 has 6 digits before the point.
+2. Characteristic = 6 - 1 = 5.
+
+Answer: 5
+"""
 difficulty = 0.22
 generated = true
 
@@ -1836,6 +2496,19 @@ difficulty = 0.3
 prompt = "What is the characteristic of log 776?"
 type = "short_answer"
 answer = "2"
+working = """
+1. The characteristic is the whole-number part of a log. For a number of 1 or more, it is one less than the number of digits before the point, because 10 has 2 digits and log 10 = 1.
+2. 776 has 3 digits before the point.
+3. Characteristic = 3 - 1 = 2.
+
+Answer: 2
+"""
+working_regular = """
+1. 776 has 3 digits before the point.
+2. Characteristic = 3 - 1 = 2.
+
+Answer: 2
+"""
 difficulty = 0.3
 generated = true
 
@@ -1843,6 +2516,19 @@ generated = true
 prompt = "log 9 = 0.9542. What is log 900?"
 type = "short_answer"
 answer = "2.9542"
+working = """
+1. Write the number as (a number from 1 to 10) × a power of 10. The power is the characteristic, and the log from the table is the mantissa (the decimal part). Add them.
+2. 900 = 9 × 10².
+3. log 900 = 2 + 0.9542 = 2.9542.
+
+Answer: 2.9542
+"""
+working_regular = """
+1. 900 = 9 × 10².
+2. log 900 = 2 + 0.9542 = 2.9542.
+
+Answer: 2.9542
+"""
 difficulty = 0.37
 generated = true
 
@@ -1857,6 +2543,19 @@ difficulty = 0.4
 prompt = "log 9 = 0.9542. What is log 90?"
 type = "short_answer"
 answer = "1.9542"
+working = """
+1. Write the number as (a number from 1 to 10) × a power of 10. The power is the characteristic, and the log from the table is the mantissa (the decimal part). Add them.
+2. 90 = 9 × 10¹.
+3. log 90 = 1 + 0.9542 = 1.9542.
+
+Answer: 1.9542
+"""
+working_regular = """
+1. 90 = 9 × 10¹.
+2. log 90 = 1 + 0.9542 = 1.9542.
+
+Answer: 1.9542
+"""
 difficulty = 0.44
 generated = true
 
@@ -1870,6 +2569,19 @@ difficulty = 0.5
 prompt = "The logarithm of a number is 2.5441. The antilog of 0.5441 is 3.5. What is the number? Give it without commas."
 type = "short_answer"
 answer = "350"
+working = """
+1. The antilog undoes a log. The decimal part (mantissa) gives the digits, and the characteristic tells you how far to move the point.
+2. The characteristic 2 means multiply by 10².
+3. 3.5 × 100 = 350.
+
+Answer: 350
+"""
+working_regular = """
+1. The characteristic 2 means multiply by 10².
+2. 3.5 × 100 = 350.
+
+Answer: 350
+"""
 difficulty = 0.51
 generated = true
 
@@ -1877,6 +2589,19 @@ generated = true
 prompt = "The logarithm of a number is 3.6532. The antilog of 0.6532 is 4.5. What is the number? Give it without commas."
 type = "short_answer"
 answer = "4500"
+working = """
+1. The antilog undoes a log. The decimal part (mantissa) gives the digits, and the characteristic tells you how far to move the point.
+2. The characteristic 3 means multiply by 10³.
+3. 4.5 × 1,000 = 4,500.
+
+Answer: 4500
+"""
+working_regular = """
+1. The characteristic 3 means multiply by 10³.
+2. 4.5 × 1,000 = 4,500.
+
+Answer: 4500
+"""
 difficulty = 0.59
 generated = true
 
@@ -1885,6 +2610,19 @@ prompt = "Which number has logarithm 2̄.9031 (that is, -2 + 0.9031)? (log 8 = 0
 type = "multiple_choice"
 options = ["0.08", "0.008", "0.8", "800"]
 answer = "0.08"
+working = """
+1. A bar over the characteristic means it is negative. A negative characteristic means the number is less than 1, so divide by a power of 10.
+2. The characteristic -2 means divide by 10².
+3. 8 ÷ 100 = 0.08.
+
+Answer: 0.08
+"""
+working_regular = """
+1. The characteristic -2 means divide by 10².
+2. 8 ÷ 100 = 0.08.
+
+Answer: 0.08
+"""
 difficulty = 0.66
 generated = true
 
@@ -1900,6 +2638,19 @@ prompt = "Which number has logarithm 1̄.4771 (that is, -1 + 0.4771)? (log 3 = 0
 type = "multiple_choice"
 options = ["0.3", "30", "3", "0.03"]
 answer = "0.3"
+working = """
+1. A bar over the characteristic means it is negative. A negative characteristic means the number is less than 1, so divide by a power of 10.
+2. The characteristic -1 means divide by 10¹.
+3. 3 ÷ 10 = 0.3.
+
+Answer: 0.3
+"""
+working_regular = """
+1. The characteristic -1 means divide by 10¹.
+2. 3 ÷ 10 = 0.3.
+
+Answer: 0.3
+"""
 difficulty = 0.73
 generated = true
 
@@ -1907,6 +2658,21 @@ generated = true
 prompt = "log 9 = 0.9542 and log 4.5 = 0.6532. Use them to find log (9 × 4.5). Give 4 decimal places."
 type = "short_answer"
 answer = "1.6074"
+working = """
+1. Multiplying two numbers means adding their logs (the product law).
+2. log (9 × 4.5) = log 9 + log 4.5.
+3. = 0.9542 + 0.6532 = 1.6074.
+4. (This is log 40.5.)
+
+Answer: 1.6074
+"""
+working_regular = """
+1. log (9 × 4.5) = log 9 + log 4.5.
+2. = 0.9542 + 0.6532 = 1.6074.
+3. (This is log 40.5.)
+
+Answer: 1.6074
+"""
 difficulty = 0.8
 generated = true
 
@@ -1914,6 +2680,21 @@ generated = true
 prompt = "log 4.5 = 0.6532 and log 8 = 0.9031. Use them to find log (4.5 × 8). Give 4 decimal places."
 type = "short_answer"
 answer = "1.5563"
+working = """
+1. Multiplying two numbers means adding their logs (the product law).
+2. log (4.5 × 8) = log 4.5 + log 8.
+3. = 0.6532 + 0.9031 = 1.5563.
+4. (This is log 36.)
+
+Answer: 1.5563
+"""
+working_regular = """
+1. log (4.5 × 8) = log 4.5 + log 8.
+2. = 0.6532 + 0.9031 = 1.5563.
+3. (This is log 36.)
+
+Answer: 1.5563
+"""
 difficulty = 0.88
 generated = true
 
@@ -1921,5 +2702,20 @@ generated = true
 prompt = "log 4.5 = 0.6532 and log 3.5 = 0.5441. Use them to find log (4.5 × 3.5). Give 4 decimal places."
 type = "short_answer"
 answer = "1.1973"
+working = """
+1. Multiplying two numbers means adding their logs (the product law).
+2. log (4.5 × 3.5) = log 4.5 + log 3.5.
+3. = 0.6532 + 0.5441 = 1.1973.
+4. (This is log 15.75.)
+
+Answer: 1.1973
+"""
+working_regular = """
+1. log (4.5 × 3.5) = log 4.5 + log 3.5.
+2. = 0.6532 + 0.5441 = 1.1973.
+3. (This is log 15.75.)
+
+Answer: 1.1973
+"""
 difficulty = 0.95
 generated = true

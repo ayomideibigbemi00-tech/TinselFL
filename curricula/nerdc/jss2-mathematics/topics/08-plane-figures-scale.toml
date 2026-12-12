@@ -271,6 +271,18 @@ generated = true
 prompt = "One angle of a parallelogram is 106°. What is the size of the opposite angle, in degrees?"
 type = "short_answer"
 answer = "106"
+working = """
+1. In a parallelogram, neighbouring angles add to 180° and opposite angles are equal.
+2. We want the opposite angle, so it is the same: 106°.
+
+Answer: 106
+"""
+working_regular = """
+1. In a parallelogram, neighbouring angles add to 180° and opposite angles are equal.
+2. So the answer is 106°.
+
+Answer: 106
+"""
 difficulty = 0.15
 generated = true
 
@@ -278,6 +290,18 @@ generated = true
 prompt = "One angle of a parallelogram is 121°. What is the size of a neighbouring angle, in degrees?"
 type = "short_answer"
 answer = "59"
+working = """
+1. In a parallelogram, neighbouring angles add to 180° and opposite angles are equal.
+2. We want the neighbouring angle, so take 121° from 180°: 180 - 121 = 59°.
+
+Answer: 59
+"""
+working_regular = """
+1. In a parallelogram, neighbouring angles add to 180° and opposite angles are equal.
+2. So the answer is 59°.
+
+Answer: 59
+"""
 difficulty = 0.22
 generated = true
 
@@ -292,6 +316,18 @@ difficulty = 0.3
 prompt = "One angle of a parallelogram is 47°. What is the size of the opposite angle, in degrees?"
 type = "short_answer"
 answer = "47"
+working = """
+1. In a parallelogram, neighbouring angles add to 180° and opposite angles are equal.
+2. We want the opposite angle, so it is the same: 47°.
+
+Answer: 47
+"""
+working_regular = """
+1. In a parallelogram, neighbouring angles add to 180° and opposite angles are equal.
+2. So the answer is 47°.
+
+Answer: 47
+"""
 difficulty = 0.3
 generated = true
 
@@ -300,6 +336,17 @@ prompt = "In which quadrilateral is only one diagonal a line of symmetry?"
 type = "multiple_choice"
 options = ["Square", "Kite", "Parallelogram", "Rectangle"]
 answer = "Kite"
+working = """
+1. Recall the properties of the special quadrilaterals.
+2. Think about the sides (equal? parallel?), the angles, and the diagonals (equal? crossing at right angles? cut in half?). Check each choice against the question.
+
+Answer: Kite
+"""
+working_regular = """
+1. Recall the properties of the special quadrilaterals.
+
+Answer: Kite
+"""
 difficulty = 0.37
 generated = true
 
@@ -321,6 +368,17 @@ prompt = "Which shape has diagonals that cross at right angles and bisect each o
 type = "multiple_choice"
 options = ["Trapezium", "Rhombus", "Kite", "Rectangle"]
 answer = "Rhombus"
+working = """
+1. Recall the properties of the special quadrilaterals.
+2. Think about the sides (equal? parallel?), the angles, and the diagonals (equal? crossing at right angles? cut in half?). Check each choice against the question.
+
+Answer: Rhombus
+"""
+working_regular = """
+1. Recall the properties of the special quadrilaterals.
+
+Answer: Rhombus
+"""
 difficulty = 0.44
 generated = true
 
@@ -335,6 +393,19 @@ difficulty = 0.5
 prompt = "Three angles of a quadrilateral are 64°, 70° and 65°. What is the fourth angle, in degrees?"
 type = "short_answer"
 answer = "161"
+working = """
+1. The angles of a quadrilateral add up to 360°.
+2. Add the three angles we know: 64 + 70 + 65 = 199.
+3. The fourth angle is what is left of 360°: 360 - 199 = 161°.
+
+Answer: 161
+"""
+working_regular = """
+1. The angles of a quadrilateral add up to 360°.
+2. 360 - 199 = 161°.
+
+Answer: 161
+"""
 difficulty = 0.51
 generated = true
 
@@ -342,6 +413,19 @@ generated = true
 prompt = "Three angles of a quadrilateral are 67°, 103° and 101°. What is the fourth angle, in degrees?"
 type = "short_answer"
 answer = "89"
+working = """
+1. The angles of a quadrilateral add up to 360°.
+2. Add the three angles we know: 67 + 103 + 101 = 271.
+3. The fourth angle is what is left of 360°: 360 - 271 = 89°.
+
+Answer: 89
+"""
+working_regular = """
+1. The angles of a quadrilateral add up to 360°.
+2. 360 - 271 = 89°.
+
+Answer: 89
+"""
 difficulty = 0.59
 generated = true
 
@@ -349,6 +433,18 @@ generated = true
 prompt = "One angle of a rhombus is 70°. A diagonal cuts this angle in half. What is each half, in degrees?"
 type = "short_answer"
 answer = "35"
+working = """
+1. The diagonals of a rhombus bisect its angles. Bisect means cut into two equal halves.
+2. 70 ÷ 2 = 35°.
+
+Answer: 35
+"""
+working_regular = """
+1. The diagonals of a rhombus bisect its angles.
+2. 70 ÷ 2 = 35°.
+
+Answer: 35
+"""
 difficulty = 0.66
 generated = true
 
@@ -356,6 +452,18 @@ generated = true
 prompt = "One angle of a rhombus is 130°. A diagonal cuts this angle in half. What is each half, in degrees?"
 type = "short_answer"
 answer = "65"
+working = """
+1. The diagonals of a rhombus bisect its angles. Bisect means cut into two equal halves.
+2. 130 ÷ 2 = 65°.
+
+Answer: 65
+"""
+working_regular = """
+1. The diagonals of a rhombus bisect its angles.
+2. 130 ÷ 2 = 65°.
+
+Answer: 65
+"""
 difficulty = 0.73
 generated = true
 
@@ -363,6 +471,19 @@ generated = true
 prompt = "The angles of a quadrilateral are x°, x°, 2x° and 2x°. What is x?"
 type = "short_answer"
 answer = "60"
+working = """
+1. The four angles of a quadrilateral add up to 360°, so x + x + 2x + 2x = 360. Collect the x terms: 6x = 360.
+2. Divide both sides by 6: x = 360 ÷ 6 = 60.
+3. Check: the angles are 60°, 60°, 120°, 120°, which add up to 360°. ✓
+
+Answer: 60
+"""
+working_regular = """
+1. x + x + 2x + 2x = 360, so 6x = 360.
+2. x = 60.
+
+Answer: 60
+"""
 difficulty = 0.8
 generated = true
 
@@ -370,6 +491,19 @@ generated = true
 prompt = "The angles of a quadrilateral are x°, 2x°, 3x° and 4x°. What is x?"
 type = "short_answer"
 answer = "36"
+working = """
+1. The four angles of a quadrilateral add up to 360°, so x + 2x + 3x + 4x = 360. Collect the x terms: 10x = 360.
+2. Divide both sides by 10: x = 360 ÷ 10 = 36.
+3. Check: the angles are 36°, 72°, 108°, 144°, which add up to 360°. ✓
+
+Answer: 36
+"""
+working_regular = """
+1. x + 2x + 3x + 4x = 360, so 10x = 360.
+2. x = 36.
+
+Answer: 36
+"""
 difficulty = 0.88
 generated = true
 
@@ -377,6 +511,19 @@ generated = true
 prompt = "The angles of a quadrilateral are 3x°, 4x°, 5x° and 6x°. What is x?"
 type = "short_answer"
 answer = "20"
+working = """
+1. The four angles of a quadrilateral add up to 360°, so 3x + 4x + 5x + 6x = 360. Collect the x terms: 18x = 360.
+2. Divide both sides by 18: x = 360 ÷ 18 = 20.
+3. Check: the angles are 60°, 80°, 100°, 120°, which add up to 360°. ✓
+
+Answer: 20
+"""
+working_regular = """
+1. 3x + 4x + 5x + 6x = 360, so 18x = 360.
+2. x = 20.
+
+Answer: 20
+"""
 difficulty = 0.95
 generated = true
 
@@ -642,6 +789,17 @@ generated = true
 prompt = "A scale says 1 cm represents 18 m. A path is 8 cm long on the drawing. How long is the real path, in metres?"
 type = "short_answer"
 answer = "144"
+working = """
+1. Drawing to real life: the real thing is bigger, so multiply.
+2. Each cm stands for 18 m, so 8 cm stands for 8 × 18 = 144 m.
+
+Answer: 144
+"""
+working_regular = """
+1. Each cm stands for 18 m, so 8 cm stands for 8 × 18 = 144 m.
+
+Answer: 144
+"""
 difficulty = 0.15
 generated = true
 
@@ -656,6 +814,17 @@ difficulty = 0.2
 prompt = "A scale says 1 cm represents 6 m. A path is 8 cm long on the drawing. How long is the real path, in metres?"
 type = "short_answer"
 answer = "48"
+working = """
+1. Drawing to real life: the real thing is bigger, so multiply.
+2. Each cm stands for 6 m, so 8 cm stands for 8 × 6 = 48 m.
+
+Answer: 48
+"""
+working_regular = """
+1. Each cm stands for 6 m, so 8 cm stands for 8 × 6 = 48 m.
+
+Answer: 48
+"""
 difficulty = 0.22
 generated = true
 
@@ -663,6 +832,17 @@ generated = true
 prompt = "A scale says 1 cm represents 16 m. A path is 12 cm long on the drawing. How long is the real path, in metres?"
 type = "short_answer"
 answer = "192"
+working = """
+1. Drawing to real life: the real thing is bigger, so multiply.
+2. Each cm stands for 16 m, so 12 cm stands for 12 × 16 = 192 m.
+
+Answer: 192
+"""
+working_regular = """
+1. Each cm stands for 16 m, so 12 cm stands for 12 × 16 = 192 m.
+
+Answer: 192
+"""
 difficulty = 0.3
 generated = true
 
@@ -671,6 +851,19 @@ prompt = "Write the scale '1 cm represents 50 m' as a ratio."
 type = "multiple_choice"
 options = ["1 : 50,000", "1 : 50", "1 : 500", "1 : 5,000"]
 answer = "1 : 5,000"
+working = """
+1. A ratio scale has no units, so both sides must be in the same unit. Change everything to cm.
+2. 1 m = 100 cm, so 50 m = 50 × 100 = 5,000 cm.
+3. So the ratio is 1 : 5,000.
+
+Answer: 1 : 5,000
+"""
+working_regular = """
+1. 50 m = 5,000 cm.
+2. So the ratio is 1 : 5,000.
+
+Answer: 1 : 5,000
+"""
 difficulty = 0.37
 generated = true
 
@@ -686,6 +879,19 @@ prompt = "Write the scale '1 cm represents 10 km' as a ratio."
 type = "multiple_choice"
 options = ["1 : 1,000,000", "1 : 100,000", "1 : 10", "1 : 10,000,000"]
 answer = "1 : 1,000,000"
+working = """
+1. A ratio scale has no units, so both sides must be in the same unit. Change everything to cm.
+2. 1 km = 1,000 m = 100,000 cm, so 10 km = 10 × 100,000 = 1,000,000 cm.
+3. So the ratio is 1 : 1,000,000.
+
+Answer: 1 : 1,000,000
+"""
+working_regular = """
+1. 10 km = 1,000,000 cm.
+2. So the ratio is 1 : 1,000,000.
+
+Answer: 1 : 1,000,000
+"""
 difficulty = 0.44
 generated = true
 
@@ -693,6 +899,18 @@ generated = true
 prompt = "On a map of scale 1 : 50,000, a road is 9 cm long. What is its real length, in km?"
 type = "short_answer"
 answer = "4.5"
+working = """
+1. 1 : 50,000 means 1 cm on the map is 50,000 cm in real life. Real length = 9 × 50,000 = 450,000 cm.
+2. Change cm to km. 1 km = 100,000 cm, so divide by 100,000: 450,000 ÷ 100,000 = 4.5 km.
+
+Answer: 4.5
+"""
+working_regular = """
+1. Real length = 9 × 50,000 = 450,000 cm.
+2. 450,000 cm ÷ 100,000 = 4.5 km.
+
+Answer: 4.5
+"""
 difficulty = 0.51
 generated = true
 
@@ -700,6 +918,18 @@ generated = true
 prompt = "On a map of scale 1 : 100,000, a road is 4 cm long. What is its real length, in km?"
 type = "short_answer"
 answer = "4"
+working = """
+1. 1 : 100,000 means 1 cm on the map is 100,000 cm in real life. Real length = 4 × 100,000 = 400,000 cm.
+2. Change cm to km. 1 km = 100,000 cm, so divide by 100,000: 400,000 ÷ 100,000 = 4 km.
+
+Answer: 4
+"""
+working_regular = """
+1. Real length = 4 × 100,000 = 400,000 cm.
+2. 400,000 cm ÷ 100,000 = 4 km.
+
+Answer: 4
+"""
 difficulty = 0.59
 generated = true
 
@@ -721,6 +951,18 @@ difficulty = 0.6
 prompt = "A field 15 m long is drawn with a scale of 1 : 250. How long is it on the drawing, in cm?"
 type = "short_answer"
 answer = "6"
+working = """
+1. Use the same unit as the drawing: 1 m = 100 cm, so 15 m = 1,500 cm.
+2. Real life to drawing: the drawing is smaller, so divide by 250. Drawing length = 1,500 ÷ 250 = 6 cm.
+
+Answer: 6
+"""
+working_regular = """
+1. 15 m = 1,500 cm.
+2. Drawing length = 1,500 ÷ 250 = 6 cm.
+
+Answer: 6
+"""
 difficulty = 0.66
 generated = true
 
@@ -728,6 +970,18 @@ generated = true
 prompt = "A field 108 m long is drawn with a scale of 1 : 250. How long is it on the drawing, in cm?"
 type = "short_answer"
 answer = "43.2"
+working = """
+1. Use the same unit as the drawing: 1 m = 100 cm, so 108 m = 10,800 cm.
+2. Real life to drawing: the drawing is smaller, so divide by 250. Drawing length = 10,800 ÷ 250 = 43.2 cm.
+
+Answer: 43.2
+"""
+working_regular = """
+1. 108 m = 10,800 cm.
+2. Drawing length = 10,800 ÷ 250 = 43.2 cm.
+
+Answer: 43.2
+"""
 difficulty = 0.73
 generated = true
 
@@ -735,6 +989,19 @@ generated = true
 prompt = "On a plan of scale 1 : 50, a room is 8 cm by 2 cm. What is the real floor area of the room, in m²?"
 type = "short_answer"
 answer = "4"
+working = """
+1. Change each length to real size first, then find the area. (Do not use the scale on the area itself.)
+2. Real lengths: 8 × 50 = 400 cm = 4 m, and 2 × 50 = 100 cm = 1 m.
+3. Area of a rectangle = length × width = 4 × 1 = 4 m².
+
+Answer: 4
+"""
+working_regular = """
+1. Real lengths: 8 × 50 = 400 cm = 4 m, and 2 × 50 = 100 cm = 1 m.
+2. Area = 4 × 1 = 4 m².
+
+Answer: 4
+"""
 difficulty = 0.8
 generated = true
 
@@ -742,6 +1009,19 @@ generated = true
 prompt = "On a plan of scale 1 : 100, a room is 5 cm by 2 cm. What is the real floor area of the room, in m²?"
 type = "short_answer"
 answer = "10"
+working = """
+1. Change each length to real size first, then find the area. (Do not use the scale on the area itself.)
+2. Real lengths: 5 × 100 = 500 cm = 5 m, and 2 × 100 = 200 cm = 2 m.
+3. Area of a rectangle = length × width = 5 × 2 = 10 m².
+
+Answer: 10
+"""
+working_regular = """
+1. Real lengths: 5 × 100 = 500 cm = 5 m, and 2 × 100 = 200 cm = 2 m.
+2. Area = 5 × 2 = 10 m².
+
+Answer: 10
+"""
 difficulty = 0.88
 generated = true
 
@@ -749,5 +1029,18 @@ generated = true
 prompt = "On a plan of scale 1 : 100, a room is 3 cm by 2 cm. What is the real floor area of the room, in m²?"
 type = "short_answer"
 answer = "6"
+working = """
+1. Change each length to real size first, then find the area. (Do not use the scale on the area itself.)
+2. Real lengths: 3 × 100 = 300 cm = 3 m, and 2 × 100 = 200 cm = 2 m.
+3. Area of a rectangle = length × width = 3 × 2 = 6 m².
+
+Answer: 6
+"""
+working_regular = """
+1. Real lengths: 3 × 100 = 300 cm = 3 m, and 2 × 100 = 200 cm = 2 m.
+2. Area = 3 × 2 = 6 m².
+
+Answer: 6
+"""
 difficulty = 0.95
 generated = true

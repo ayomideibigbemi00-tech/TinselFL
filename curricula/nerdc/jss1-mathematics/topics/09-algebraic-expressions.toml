@@ -273,6 +273,19 @@ prompt = "A pen costs c naira. Which expression gives the cost of 6 pens, in nai
 type = "multiple_choice"
 options = ["c/6", "c + 6", "6 - c", "6c"]
 answer = "6c"
+working = """
+1. Read the words slowly and turn each part into maths.
+2. 6 pens cost 6 lots of c.
+3. So the expression is 6c.
+
+Answer: 6c
+"""
+working_regular = """
+1. 6 pens cost 6 lots of c.
+2. So the expression is 6c.
+
+Answer: 6c
+"""
 difficulty = 0.15
 generated = true
 
@@ -281,6 +294,12 @@ prompt = "A bus has n rows of 4 seats. Which expression gives the number of seat
 type = "multiple_choice"
 options = ["n + 4", "4n", "n/4", "4 - n"]
 answer = "4n"
+working = """
+1. Each row has 4 seats, and there are n rows. So we have n lots of 4.
+2. n lots of 4 is 4 × n, which we write 4n (the number goes in front and the × sign is left out).
+
+Answer: 4n
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -288,6 +307,19 @@ prompt = "Which expression means '11 more than p'?"
 type = "multiple_choice"
 options = ["p + 11", "p - 11", "11 - p", "11p"]
 answer = "p + 11"
+working = """
+1. Read the words slowly and turn each part into maths.
+2. 'More than' means add.
+3. So the expression is p + 11.
+
+Answer: p + 11
+"""
+working_regular = """
+1. 'More than' means add.
+2. So the expression is p + 11.
+
+Answer: p + 11
+"""
 difficulty = 0.22
 generated = true
 
@@ -296,12 +328,24 @@ prompt = "Which expression means '8 less than y'?"
 type = "multiple_choice"
 options = ["8 - y", "y - 8", "8y", "y/8"]
 answer = "y - 8"
+working = """
+1. '8 less than y' means start with y and take away 8.
+2. So it is y - 8. (8 - y would mean y less than 8, which is different.)
+
+Answer: y - 8
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
 prompt = "True or false: 'm shared equally among 5 people' can be written m/5."
 type = "true_false"
 answer = "True"
+working = """
+1. Sharing equally among 5 people means dividing by 5.
+2. m ÷ 5 is written m/5. So the statement is true.
+
+Answer: True
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -309,6 +353,19 @@ prompt = "A pen costs b naira. Which expression gives the cost of 2 pens, in nai
 type = "multiple_choice"
 options = ["b/2", "2 - b", "2b", "b + 2"]
 answer = "2b"
+working = """
+1. Read the words slowly and turn each part into maths.
+2. 2 pens cost 2 lots of b.
+3. So the expression is 2b.
+
+Answer: 2b
+"""
+working_regular = """
+1. 2 pens cost 2 lots of b.
+2. So the expression is 2b.
+
+Answer: 2b
+"""
 difficulty = 0.3
 generated = true
 
@@ -317,6 +374,19 @@ prompt = "Which expression means 'k multiplied by 2'?"
 type = "multiple_choice"
 options = ["k + 2", "k2", "2k", "k/2"]
 answer = "2k"
+working = """
+1. Read the words slowly and turn each part into maths.
+2. A number times a letter is written number first, with no × sign.
+3. So the expression is 2k.
+
+Answer: 2k
+"""
+working_regular = """
+1. A number times a letter is written number first, with no × sign.
+2. So the expression is 2k.
+
+Answer: 2k
+"""
 difficulty = 0.37
 generated = true
 
@@ -325,6 +395,13 @@ prompt = "Which expression means 'twice k, then add 9'?"
 type = "multiple_choice"
 options = ["2(k + 9)", "2k + 9", "k + 2 + 9", "9k + 2"]
 answer = "2k + 9"
+working = """
+1. 'Twice k' means 2 × k, written 2k.
+2. 'Then add 9' means add 9 after: 2k + 9.
+3. (2(k + 9) would mean add 9 first, then double.)
+
+Answer: 2k + 9
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -332,6 +409,19 @@ prompt = "Tunde is a years old. Which expression gives his age in 9 years' time?
 type = "multiple_choice"
 options = ["a + 9", "a - 9", "a/9", "9a"]
 answer = "a + 9"
+working = """
+1. Read the words slowly and turn each part into maths.
+2. In 9 years he will be 9 years older.
+3. So the expression is a + 9.
+
+Answer: a + 9
+"""
+working_regular = """
+1. In 9 years he will be 9 years older.
+2. So the expression is a + 9.
+
+Answer: a + 9
+"""
 difficulty = 0.44
 generated = true
 
@@ -340,6 +430,19 @@ prompt = "Which expression means 'd shared equally among 6 people'?"
 type = "multiple_choice"
 options = ["6d", "d/6", "d - 6", "6/d"]
 answer = "d/6"
+working = """
+1. Read the words slowly and turn each part into maths.
+2. Sharing equally means dividing.
+3. So the expression is d/6.
+
+Answer: d/6
+"""
+working_regular = """
+1. Sharing equally means dividing.
+2. So the expression is d/6.
+
+Answer: d/6
+"""
 difficulty = 0.51
 generated = true
 
@@ -348,6 +451,19 @@ prompt = "A rope x m long is cut into 8 equal pieces. Which expression gives the
 type = "multiple_choice"
 options = ["8/x", "x/8", "x - 8", "8x"]
 answer = "x/8"
+working = """
+1. Read the words slowly and turn each part into maths.
+2. Cutting into equal pieces is division.
+3. So the expression is x/8.
+
+Answer: x/8
+"""
+working_regular = """
+1. Cutting into equal pieces is division.
+2. So the expression is x/8.
+
+Answer: x/8
+"""
 difficulty = 0.59
 generated = true
 
@@ -356,6 +472,19 @@ prompt = "A bus has r rows of 2 seats and 4 extra seats at the back. Which expre
 type = "multiple_choice"
 options = ["2r + 4", "4r + 2", "2(r + 4)", "r + 2 + 4"]
 answer = "2r + 4"
+working = """
+1. Read the words slowly and turn each part into maths.
+2. r rows of 2 make 2r seats; add the 4 extra seats.
+3. So the expression is 2r + 4.
+
+Answer: 2r + 4
+"""
+working_regular = """
+1. r rows of 2 make 2r seats; add the 4 extra seats.
+2. So the expression is 2r + 4.
+
+Answer: 2r + 4
+"""
 difficulty = 0.66
 generated = true
 
@@ -364,6 +493,19 @@ prompt = "A bus has d rows of 3 seats and 9 extra seats at the back. Which expre
 type = "multiple_choice"
 options = ["d + 3 + 9", "3d + 9", "3(d + 9)", "9d + 3"]
 answer = "3d + 9"
+working = """
+1. Read the words slowly and turn each part into maths.
+2. d rows of 3 make 3d seats; add the 9 extra seats.
+3. So the expression is 3d + 9.
+
+Answer: 3d + 9
+"""
+working_regular = """
+1. d rows of 3 make 3d seats; add the 9 extra seats.
+2. So the expression is 3d + 9.
+
+Answer: 3d + 9
+"""
 difficulty = 0.73
 generated = true
 
@@ -372,6 +514,19 @@ prompt = "Which expression means '2 times the sum of p and 6'?"
 type = "multiple_choice"
 options = ["2(p + 6)", "2p + 6", "2p6", "2 + p + 6"]
 answer = "2(p + 6)"
+working = """
+1. Read the words slowly and turn each part into maths.
+2. Brackets show the sum is worked out first, then multiplied.
+3. So the expression is 2(p + 6).
+
+Answer: 2(p + 6)
+"""
+working_regular = """
+1. Brackets show the sum is worked out first, then multiplied.
+2. So the expression is 2(p + 6).
+
+Answer: 2(p + 6)
+"""
 difficulty = 0.8
 generated = true
 
@@ -380,6 +535,19 @@ prompt = "Ngozi had n naira. She bought 5 oranges at 9 naira each. Which express
 type = "multiple_choice"
 options = ["45 - n", "n - 45", "n - 5 - 9", "n + 45"]
 answer = "n - 45"
+working = """
+1. Read the words slowly and turn each part into maths.
+2. The oranges cost 5 × 9 = 45 naira, taken from n.
+3. So the expression is n - 45.
+
+Answer: n - 45
+"""
+working_regular = """
+1. The oranges cost 5 × 9 = 45 naira, taken from n.
+2. So the expression is n - 45.
+
+Answer: n - 45
+"""
 difficulty = 0.88
 generated = true
 
@@ -388,6 +556,19 @@ prompt = "Which expression means 'half of x, minus 3'?"
 type = "multiple_choice"
 options = ["(x - 3)/2", "2x - 3", "3 - x/2", "x/2 - 3"]
 answer = "x/2 - 3"
+working = """
+1. Read the words slowly and turn each part into maths.
+2. Halve x first, then subtract 3.
+3. So the expression is x/2 - 3.
+
+Answer: x/2 - 3
+"""
+working_regular = """
+1. Halve x first, then subtract 3.
+2. So the expression is x/2 - 3.
+
+Answer: x/2 - 3
+"""
 difficulty = 0.95
 generated = true
 
@@ -594,6 +775,13 @@ generated = true
 prompt = "Find the value of 2y + 5 when y = 2."
 type = "short_answer"
 answer = "9"
+working = """
+1. 2y means 2 × y. Replace y with 2: 2 × 2 + 5.
+2. Multiply before adding: 2 × 2 = 4.
+3. Then add: 4 + 5 = 9.
+
+Answer: 9
+"""
 difficulty = 0.15
 generated = true
 
@@ -602,12 +790,26 @@ prompt = "Find 7p + 3 when p = 6."
 type = "short_answer"
 answer = "45"
 check = "7 * 6 + 3"
+working = """
+1. Substitute means put the number in place of the letter. 7p means 7 × p.
+2. 7 × 6 = 42.
+3. Then add 3: 42 + 3 = 45.
+
+Answer: 45
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
 prompt = "Find the value of 4y + 7 when y = 11."
 type = "short_answer"
 answer = "51"
+working = """
+1. 4y means 4 × y. Replace y with 11: 4 × 11 + 7.
+2. Multiply before adding: 4 × 11 = 44.
+3. Then add: 44 + 7 = 51.
+
+Answer: 51
+"""
 difficulty = 0.22
 generated = true
 
@@ -615,6 +817,13 @@ generated = true
 prompt = "Find the value of 4q + 2 when q = 7."
 type = "short_answer"
 answer = "30"
+working = """
+1. 4q means 4 × q. Replace q with 7: 4 × 7 + 2.
+2. Multiply before adding: 4 × 7 = 28.
+3. Then add: 28 + 2 = 30.
+
+Answer: 30
+"""
 difficulty = 0.3
 generated = true
 
@@ -622,6 +831,13 @@ generated = true
 prompt = "Find the value of 4q - 8y when q = 9 and y = 9."
 type = "short_answer"
 answer = "-36"
+working = """
+1. 4q means 4 × q, and 8y means 8 × y. Replace each letter with its number: 4 × 9 - 8 × 9.
+2. Do both multiplications first: 4 × 9 = 36 and 8 × 9 = 72.
+3. Then take away: 36 - 72 = -36.
+
+Answer: -36
+"""
 difficulty = 0.37
 generated = true
 
@@ -630,12 +846,26 @@ prompt = "Find 4a - 3b when a = 5 and b = 2."
 type = "short_answer"
 answer = "14"
 check = "4 * 5 - 3 * 2"
+working = """
+1. Put 5 in place of a and 2 in place of b. 4a means 4 × a and 3b means 3 × b.
+2. 4 × 5 = 20 and 3 × 2 = 6.
+3. 20 - 6 = 14.
+
+Answer: 14
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
 prompt = "Find the value of 2y - 6t when y = 2 and t = 1."
 type = "short_answer"
 answer = "-2"
+working = """
+1. 2y means 2 × y, and 6t means 6 × t. Replace each letter with its number: 2 × 2 - 6 × 1.
+2. Do both multiplications first: 2 × 2 = 4 and 6 × 1 = 6.
+3. Then take away: 4 - 6 = -2.
+
+Answer: -2
+"""
 difficulty = 0.44
 generated = true
 
@@ -644,6 +874,12 @@ prompt = "Find 2n + 9 when n = -7."
 type = "short_answer"
 answer = "-5"
 check = "2 * (-7) + 9"
+working = """
+1. Put -7 in place of n: 2n = 2 × (-7) = -14 (a positive times a negative is negative).
+2. Then add 9: -14 + 9 = -5.
+
+Answer: -5
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -651,12 +887,33 @@ prompt = "A taxi charges ₦300 plus ₦150 for each kilometre, so the fare for 
 type = "short_answer"
 answer = "2100"
 check = "300 + 150 * 12"
+working = """
+1. Put 12 in place of k: 300 + 150 × 12.
+2. Multiply first (BODMAS): 150 × 12 = 1,800.
+3. Then add: 300 + 1,800 = 2,100. The fare is ₦2100.
+
+Answer: 2100
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
 prompt = "Find the value of 8p + 19 when p = -3."
 type = "short_answer"
 answer = "-5"
+working = """
+1. Replace p with -3. Put the negative number in brackets so the signs do not get mixed up: 8 × (-3) + 19.
+2. Multiply first. A positive times a negative is negative: 8 × (-3) = -24.
+3. Then add: -24 + 19 = -5.
+
+Answer: -5
+"""
+working_regular = """
+1. Substitute p = -3: 8 × (-3) + 19.
+2. Multiply first: 8 × (-3) = -24.
+3. Then add: -24 + 19 = -5.
+
+Answer: -5
+"""
 difficulty = 0.51
 generated = true
 
@@ -664,6 +921,20 @@ generated = true
 prompt = "Find the value of 5m + 1 when m = -6."
 type = "short_answer"
 answer = "-29"
+working = """
+1. Replace m with -6. Put the negative number in brackets so the signs do not get mixed up: 5 × (-6) + 1.
+2. Multiply first. A positive times a negative is negative: 5 × (-6) = -30.
+3. Then add: -30 + 1 = -29.
+
+Answer: -29
+"""
+working_regular = """
+1. Substitute m = -6: 5 × (-6) + 1.
+2. Multiply first: 5 × (-6) = -30.
+3. Then add: -30 + 1 = -29.
+
+Answer: -29
+"""
 difficulty = 0.59
 generated = true
 
@@ -671,6 +942,14 @@ generated = true
 prompt = "Find the value of 4t² - 8 when t = 4."
 type = "short_answer"
 answer = "56"
+working = """
+1. 4t² means 4 × t × t. Only t is squared, not the 4.
+2. Square first (powers come before ×): t² = 4 × 4 = 16.
+3. Then multiply: 4 × 16 = 64.
+4. Then take away: 64 - 8 = 56.
+
+Answer: 56
+"""
 difficulty = 0.66
 generated = true
 
@@ -678,6 +957,14 @@ generated = true
 prompt = "Find the value of 5n² - 8 when n = -4."
 type = "short_answer"
 answer = "72"
+working = """
+1. 5n² means 5 × n × n. Only n is squared, not the 5.
+2. Square first (powers come before ×): n² = (-4) × (-4) = 16. A negative times a negative is positive.
+3. Then multiply: 5 × 16 = 80.
+4. Then take away: 80 - 8 = 72.
+
+Answer: 72
+"""
 difficulty = 0.73
 generated = true
 
@@ -685,6 +972,14 @@ generated = true
 prompt = "A taxi charges ₦200 plus ₦50 for each kilometre, so the fare for b km is 200 + 50b naira. What is the fare, in naira, for 15 km?"
 type = "short_answer"
 answer = "950"
+working = """
+1. The letter b stands for the number of kilometres. Here b = 15.
+2. Replace b with 15: 200 + 50 × 15.
+3. Multiply first: 50 × 15 = 750.
+4. Then add the fixed charge: 200 + 750 = 950.
+
+Answer: 950
+"""
 difficulty = 0.8
 generated = true
 
@@ -692,6 +987,14 @@ generated = true
 prompt = "A taxi charges ₦300 plus ₦250 for each kilometre, so the fare for q km is 300 + 250q naira. What is the fare, in naira, for 4 km? Give the number without commas."
 type = "short_answer"
 answer = "1300"
+working = """
+1. The letter q stands for the number of kilometres. Here q = 4.
+2. Replace q with 4: 300 + 250 × 4.
+3. Multiply first: 250 × 4 = 1,000.
+4. Then add the fixed charge: 300 + 1,000 = 1,300.
+
+Answer: 1300
+"""
 difficulty = 0.88
 generated = true
 
@@ -699,6 +1002,14 @@ generated = true
 prompt = "A taxi charges ₦800 plus ₦150 for each kilometre, so the fare for k km is 800 + 150k naira. What is the fare, in naira, for 8 km? Give the number without commas."
 type = "short_answer"
 answer = "2000"
+working = """
+1. The letter k stands for the number of kilometres. Here k = 8.
+2. Replace k with 8: 800 + 150 × 8.
+3. Multiply first: 150 × 8 = 1,200.
+4. Then add the fixed charge: 800 + 1,200 = 2,000.
+
+Answer: 2000
+"""
 difficulty = 0.95
 generated = true
 
@@ -957,6 +1268,20 @@ prompt = "Simplify 12p + 5p - 8p."
 type = "multiple_choice"
 options = ["9p²", "9p", "9", "25p"]
 answer = "9p"
+working = """
+1. All the terms have the same letter, p, so they are like terms. Think of p as one mango: 12 mangoes + 5 mangoes - 8 mangoes.
+2. Work with the numbers in front and keep the letter: 12 + 5 - 8 = 9.
+3. So the answer is 9p.
+
+Answer: 9p
+"""
+working_regular = """
+1. All the terms are like terms (they all have p).
+2. Work with the numbers in front and keep the letter: 12 + 5 - 8 = 9.
+3. So the answer is 9p.
+
+Answer: 9p
+"""
 difficulty = 0.15
 generated = true
 
@@ -965,6 +1290,13 @@ prompt = "Simplify 8k + 5k - 3k."
 type = "multiple_choice"
 options = ["10k", "16k", "10", "6k"]
 answer = "10k"
+working = """
+1. Like terms have the same letter. All three are k terms, so we can combine them by working with the numbers in front.
+2. 8 + 5 - 3 = 10.
+3. So 8k + 5k - 3k = 10k.
+
+Answer: 10k
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -972,6 +1304,20 @@ prompt = "Simplify 9d + 11d - 9d."
 type = "multiple_choice"
 options = ["11", "29d", "11d", "11d²"]
 answer = "11d"
+working = """
+1. All the terms have the same letter, d, so they are like terms. Think of d as one mango: 9 mangoes + 11 mangoes - 9 mangoes.
+2. Work with the numbers in front and keep the letter: 9 + 11 - 9 = 11.
+3. So the answer is 11d.
+
+Answer: 11d
+"""
+working_regular = """
+1. All the terms are like terms (they all have d).
+2. Work with the numbers in front and keep the letter: 9 + 11 - 9 = 11.
+3. So the answer is 11d.
+
+Answer: 11d
+"""
 difficulty = 0.22
 generated = true
 
@@ -979,6 +1325,13 @@ generated = true
 prompt = "True or false: 4x + 3y simplifies to 7xy."
 type = "true_false"
 answer = "False"
+working = """
+1. Only like terms (same letter) can be added together. 4x and 3y have different letters.
+2. So 4x + 3y cannot be simplified. (Think: 4 mangoes + 3 yams is not 7 'mango-yams'.)
+3. The statement is false.
+
+Answer: False
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -986,6 +1339,20 @@ prompt = "Simplify 12y + 2y - 7y."
 type = "multiple_choice"
 options = ["21y", "7y²", "7y", "7"]
 answer = "7y"
+working = """
+1. All the terms have the same letter, y, so they are like terms. Think of y as one mango: 12 mangoes + 2 mangoes - 7 mangoes.
+2. Work with the numbers in front and keep the letter: 12 + 2 - 7 = 7.
+3. So the answer is 7y.
+
+Answer: 7y
+"""
+working_regular = """
+1. All the terms are like terms (they all have y).
+2. Work with the numbers in front and keep the letter: 12 + 2 - 7 = 7.
+3. So the answer is 7y.
+
+Answer: 7y
+"""
 difficulty = 0.3
 generated = true
 
@@ -994,6 +1361,21 @@ prompt = "Simplify 10n + 9d + 6n - 4d."
 type = "multiple_choice"
 options = ["16n + 5d", "16n + 13d", "21nd", "4n + 5d"]
 answer = "16n + 5d"
+working = """
+1. Like terms have the same letter. Each term takes the sign in front of it. Group the n terms together and the d terms together.
+2. Collect the n terms: 10 + 6 = 16, giving 16n.
+3. Collect the d terms: 9 + (-4) = 5, giving 5d.
+4. n and d are different letters (like mangoes and oranges), so they cannot be joined. The answer is 16n + 5d.
+
+Answer: 16n + 5d
+"""
+working_regular = """
+1. Collect the n terms: 10 + 6 = 16, giving 16n.
+2. Collect the d terms: 9 + (-4) = 5, giving 5d.
+3. n and d are different letters (like mangoes and oranges), so they cannot be joined. The answer is 16n + 5d.
+
+Answer: 16n + 5d
+"""
 difficulty = 0.37
 generated = true
 
@@ -1002,6 +1384,14 @@ prompt = "Simplify 7a + 2b - 4a + 6b."
 type = "multiple_choice"
 options = ["3a + 8b", "11a + 8b", "3a - 4b", "11ab"]
 answer = "3a + 8b"
+working = """
+1. Group the like terms: the a terms are 7a and -4a; the b terms are 2b and 6b.
+2. a terms: 7a - 4a = 3a.
+3. b terms: 2b + 6b = 8b.
+4. So the answer is 3a + 8b.
+
+Answer: 3a + 8b
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -1009,6 +1399,21 @@ prompt = "Simplify 2k + 9a + 2k + 5a."
 type = "multiple_choice"
 options = ["4k + 14a", "14a", "18ka", "4k + 4a"]
 answer = "4k + 14a"
+working = """
+1. Like terms have the same letter. Each term takes the sign in front of it. Group the k terms together and the a terms together.
+2. Collect the k terms: 2 + 2 = 4, giving 4k.
+3. Collect the a terms: 9 + 5 = 14, giving 14a.
+4. k and a are different letters (like mangoes and oranges), so they cannot be joined. The answer is 4k + 14a.
+
+Answer: 4k + 14a
+"""
+working_regular = """
+1. Collect the k terms: 2 + 2 = 4, giving 4k.
+2. Collect the a terms: 9 + 5 = 14, giving 14a.
+3. k and a are different letters (like mangoes and oranges), so they cannot be joined. The answer is 4k + 14a.
+
+Answer: 4k + 14a
+"""
 difficulty = 0.44
 generated = true
 
@@ -1017,6 +1422,21 @@ prompt = "Simplify 8r + 2b + 9r - 3b."
 type = "multiple_choice"
 options = ["17r + 5b", "-r - b", "16rb", "17r - b"]
 answer = "17r - b"
+working = """
+1. Like terms have the same letter. Each term takes the sign in front of it. Group the r terms together and the b terms together.
+2. Collect the r terms: 8 + 9 = 17, giving 17r.
+3. Collect the b terms: 2 + (-3) = -1, giving -b.
+4. r and b are different letters (like mangoes and oranges), so they cannot be joined. The answer is 17r - b.
+
+Answer: 17r - b
+"""
+working_regular = """
+1. Collect the r terms: 8 + 9 = 17, giving 17r.
+2. Collect the b terms: 2 + (-3) = -1, giving -b.
+3. r and b are different letters (like mangoes and oranges), so they cannot be joined. The answer is 17r - b.
+
+Answer: 17r - b
+"""
 difficulty = 0.51
 generated = true
 
@@ -1025,6 +1445,21 @@ prompt = "Simplify 6n - 7r + 6n + 3r."
 type = "multiple_choice"
 options = ["12n - 4r", "12n - 10r", "-4r", "8nr"]
 answer = "12n - 4r"
+working = """
+1. Like terms have the same letter. Each term takes the sign in front of it. Group the n terms together and the r terms together.
+2. Collect the n terms: 6 + 6 = 12, giving 12n.
+3. Collect the r terms: -7 + 3 = -4, giving -4r.
+4. n and r are different letters (like mangoes and oranges), so they cannot be joined. The answer is 12n - 4r.
+
+Answer: 12n - 4r
+"""
+working_regular = """
+1. Collect the n terms: 6 + 6 = 12, giving 12n.
+2. Collect the r terms: -7 + 3 = -4, giving -4r.
+3. n and r are different letters (like mangoes and oranges), so they cannot be joined. The answer is 12n - 4r.
+
+Answer: 12n - 4r
+"""
 difficulty = 0.59
 generated = true
 
@@ -1033,6 +1468,14 @@ prompt = "Simplify 2p - 9q - 5p + 4q."
 type = "multiple_choice"
 options = ["-3p - 5q", "3p - 5q", "-3p - 13q", "7p - 5q"]
 answer = "-3p - 5q"
+working = """
+1. Group the like terms, keeping the sign in front of each: p terms 2p and -5p; q terms -9q and +4q.
+2. p terms: 2p - 5p = -3p.
+3. q terms: -9q + 4q = -5q.
+4. So the answer is -3p - 5q.
+
+Answer: -3p - 5q
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -1040,6 +1483,21 @@ prompt = "Simplify 5p - 3n + 9p - 5n."
 type = "multiple_choice"
 options = ["14p - 8n", "14p + 2n", "6pn", "-4p - 8n"]
 answer = "14p - 8n"
+working = """
+1. Like terms have the same letter. Each term takes the sign in front of it. Group the p terms together and the n terms together.
+2. Collect the p terms: 5 + 9 = 14, giving 14p.
+3. Collect the n terms: -3 + (-5) = -8, giving -8n.
+4. p and n are different letters (like mangoes and oranges), so they cannot be joined. The answer is 14p - 8n.
+
+Answer: 14p - 8n
+"""
+working_regular = """
+1. Collect the p terms: 5 + 9 = 14, giving 14p.
+2. Collect the n terms: -3 + (-5) = -8, giving -8n.
+3. p and n are different letters (like mangoes and oranges), so they cannot be joined. The answer is 14p - 8n.
+
+Answer: 14p - 8n
+"""
 difficulty = 0.66
 generated = true
 
@@ -1048,6 +1506,21 @@ prompt = "Simplify 7r + 2t + 4r + 8t."
 type = "multiple_choice"
 options = ["11r - 6t", "21rt", "3r + 10t", "11r + 10t"]
 answer = "11r + 10t"
+working = """
+1. Like terms have the same letter. Each term takes the sign in front of it. Group the r terms together and the t terms together.
+2. Collect the r terms: 7 + 4 = 11, giving 11r.
+3. Collect the t terms: 2 + 8 = 10, giving 10t.
+4. r and t are different letters (like mangoes and oranges), so they cannot be joined. The answer is 11r + 10t.
+
+Answer: 11r + 10t
+"""
+working_regular = """
+1. Collect the r terms: 7 + 4 = 11, giving 11r.
+2. Collect the t terms: 2 + 8 = 10, giving 10t.
+3. r and t are different letters (like mangoes and oranges), so they cannot be joined. The answer is 11r + 10t.
+
+Answer: 11r + 10t
+"""
 difficulty = 0.73
 generated = true
 
@@ -1056,6 +1529,14 @@ prompt = "Simplify -a² - 7a + 6a² - a - 5."
 type = "multiple_choice"
 options = ["5a² - 6a - 5", "-8a", "-3a² - 5", "5a² - 8a - 5"]
 answer = "5a² - 8a - 5"
+working = """
+1. a² and a are not like terms. a² means a × a, which is a different thing from a. So collect them separately.
+2. The a² terms: -1 + 6 = 5.
+3. The a terms: -7 + (-1) = -8.
+4. The plain number -5 has no like term, so it stays as it is. Write the a² term first, then the a term, then the number: 5a² - 8a - 5.
+
+Answer: 5a² - 8a - 5
+"""
 difficulty = 0.8
 generated = true
 
@@ -1064,6 +1545,14 @@ prompt = "Simplify 5y² + y - 4y² - 6y + 7."
 type = "multiple_choice"
 options = ["-4y² + 7", "3y", "y² + 7y + 7", "y² - 5y + 7"]
 answer = "y² - 5y + 7"
+working = """
+1. y² and y are not like terms. y² means y × y, which is a different thing from y. So collect them separately.
+2. The y² terms: 5 + (-4) = 1.
+3. The y terms: 1 + (-6) = -5.
+4. The plain number 7 has no like term, so it stays as it is. Write the y² term first, then the y term, then the number: y² - 5y + 7.
+
+Answer: y² - 5y + 7
+"""
 difficulty = 0.88
 generated = true
 
@@ -1072,6 +1561,14 @@ prompt = "Simplify 8d² + 5d + 3d² + 7d + 5."
 type = "multiple_choice"
 options = ["28d", "11d² - 2d + 5", "23d² + 5", "11d² + 12d + 5"]
 answer = "11d² + 12d + 5"
+working = """
+1. d² and d are not like terms. d² means d × d, which is a different thing from d. So collect them separately.
+2. The d² terms: 8 + 3 = 11.
+3. The d terms: 5 + 7 = 12.
+4. The plain number 5 has no like term, so it stays as it is. Write the d² term first, then the d term, then the number: 11d² + 12d + 5.
+
+Answer: 11d² + 12d + 5
+"""
 difficulty = 0.95
 generated = true
 
@@ -1358,6 +1855,21 @@ prompt = "Expand 9(5a + 12)."
 type = "multiple_choice"
 options = ["5a + 108", "45a - 108", "45a + 12", "45a + 108"]
 answer = "45a + 108"
+working = """
+1. 9(5a + 12) means 9 times everything inside the bracket. Think of 9 bags, each holding 5a + 12.
+2. Multiply the first term by 9: 9 × 5a = 45a.
+3. Multiply the second term by 9, keeping its sign: 9 × 12 = 108.
+4. Put them together: 45a + 108.
+
+Answer: 45a + 108
+"""
+working_regular = """
+1. Multiply the first term by 9: 9 × 5a = 45a.
+2. Multiply the second term by 9, keeping its sign: 9 × 12 = 108.
+3. Put them together: 45a + 108.
+
+Answer: 45a + 108
+"""
 difficulty = 0.15
 generated = true
 
@@ -1366,6 +1878,21 @@ prompt = "Expand 4(2y + 9)."
 type = "multiple_choice"
 options = ["8y + 9", "8y + 36", "2y + 36", "8y - 36"]
 answer = "8y + 36"
+working = """
+1. 4(2y + 9) means 4 times everything inside the bracket. Think of 4 bags, each holding 2y + 9.
+2. Multiply the first term by 4: 4 × 2y = 8y.
+3. Multiply the second term by 4, keeping its sign: 4 × 9 = 36.
+4. Put them together: 8y + 36.
+
+Answer: 8y + 36
+"""
+working_regular = """
+1. Multiply the first term by 4: 4 × 2y = 8y.
+2. Multiply the second term by 4, keeping its sign: 4 × 9 = 36.
+3. Put them together: 8y + 36.
+
+Answer: 8y + 36
+"""
 difficulty = 0.22
 generated = true
 
@@ -1374,6 +1901,13 @@ prompt = "Expand 6(m - 2)."
 type = "multiple_choice"
 options = ["6m - 2", "6m - 12", "6m + 12", "m - 12"]
 answer = "6m - 12"
+working = """
+1. Expand means multiply everything inside the brackets by the number outside.
+2. 6 × m = 6m and 6 × (-2) = -12.
+3. So 6(m - 2) = 6m - 12.
+
+Answer: 6m - 12
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -1381,6 +1915,21 @@ prompt = "Expand 5(6y - 5)."
 type = "multiple_choice"
 options = ["6y - 25", "30y + 25", "30y - 25", "30y - 5"]
 answer = "30y - 25"
+working = """
+1. 5(6y - 5) means 5 times everything inside the bracket. Think of 5 bags, each holding 6y - 5.
+2. Multiply the first term by 5: 5 × 6y = 30y.
+3. Multiply the second term by 5, keeping its sign: 5 × (-5) = -25.
+4. Put them together: 30y - 25.
+
+Answer: 30y - 25
+"""
+working_regular = """
+1. Multiply the first term by 5: 5 × 6y = 30y.
+2. Multiply the second term by 5, keeping its sign: 5 × (-5) = -25.
+3. Put them together: 30y - 25.
+
+Answer: 30y - 25
+"""
 difficulty = 0.3
 generated = true
 
@@ -1389,6 +1938,21 @@ prompt = "Expand 4(6r + 7)."
 type = "multiple_choice"
 options = ["24r + 28", "6r + 28", "24r - 28", "24r + 7"]
 answer = "24r + 28"
+working = """
+1. 4(6r + 7) means 4 times everything inside the bracket. Think of 4 bags, each holding 6r + 7.
+2. Multiply the first term by 4: 4 × 6r = 24r.
+3. Multiply the second term by 4, keeping its sign: 4 × 7 = 28.
+4. Put them together: 24r + 28.
+
+Answer: 24r + 28
+"""
+working_regular = """
+1. Multiply the first term by 4: 4 × 6r = 24r.
+2. Multiply the second term by 4, keeping its sign: 4 × 7 = 28.
+3. Put them together: 24r + 28.
+
+Answer: 24r + 28
+"""
 difficulty = 0.37
 generated = true
 
@@ -1397,6 +1961,22 @@ prompt = "Expand -6(5k + 9)."
 type = "multiple_choice"
 options = ["-30k + 9", "-30k - 54", "-30k + 54", "30k - 54"]
 answer = "-30k - 54"
+working = """
+1. Multiply every term inside by -6. Remember the sign rules: negative × positive = negative, and negative × negative = positive.
+2. First term: -6 × 5k = -30k.
+3. Second term: -6 × 9 = -54. A negative times a positive is negative.
+4. Put them together: -30k - 54.
+
+Answer: -30k - 54
+"""
+working_regular = """
+1. Multiply every term by -6, minding the signs.
+2. First term: -6 × 5k = -30k.
+3. Second term: -6 × 9 = -54. A negative times a positive is negative.
+4. Put them together: -30k - 54.
+
+Answer: -30k - 54
+"""
 difficulty = 0.44
 generated = true
 
@@ -1405,6 +1985,14 @@ prompt = "Expand -4(x - 3)."
 type = "multiple_choice"
 options = ["-4x - 12", "-4x + 12", "4x - 12", "-4x - 3"]
 answer = "-4x + 12"
+working = """
+1. Multiply every term inside by -4. Remember: negative × negative = positive.
+2. -4 × x = -4x.
+3. -4 × (-3) = +12.
+4. So -4(x - 3) = -4x + 12.
+
+Answer: -4x + 12
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -1412,6 +2000,22 @@ prompt = "Expand -2(4m - 12)."
 type = "multiple_choice"
 options = ["-8m - 12", "-8m + 24", "8m + 24", "-8m - 24"]
 answer = "-8m + 24"
+working = """
+1. Multiply every term inside by -2. Remember the sign rules: negative × positive = negative, and negative × negative = positive.
+2. First term: -2 × 4m = -8m.
+3. Second term: -2 × (-12) = 24. Two negatives make a positive.
+4. Put them together: -8m + 24.
+
+Answer: -8m + 24
+"""
+working_regular = """
+1. Multiply every term by -2, minding the signs.
+2. First term: -2 × 4m = -8m.
+3. Second term: -2 × (-12) = 24. Two negatives make a positive.
+4. Put them together: -8m + 24.
+
+Answer: -8m + 24
+"""
 difficulty = 0.51
 generated = true
 
@@ -1420,6 +2024,22 @@ prompt = "Expand -9(2b + 2)."
 type = "multiple_choice"
 options = ["-18b + 18", "18b - 18", "-18b - 18", "-18b + 2"]
 answer = "-18b - 18"
+working = """
+1. Multiply every term inside by -9. Remember the sign rules: negative × positive = negative, and negative × negative = positive.
+2. First term: -9 × 2b = -18b.
+3. Second term: -9 × 2 = -18. A negative times a positive is negative.
+4. Put them together: -18b - 18.
+
+Answer: -18b - 18
+"""
+working_regular = """
+1. Multiply every term by -9, minding the signs.
+2. First term: -9 × 2b = -18b.
+3. Second term: -9 × 2 = -18. A negative times a positive is negative.
+4. Put them together: -18b - 18.
+
+Answer: -18b - 18
+"""
 difficulty = 0.59
 generated = true
 
@@ -1428,6 +2048,14 @@ prompt = "Simplify 2(3y + 1) + 4(y - 2)."
 type = "multiple_choice"
 options = ["10y - 6", "10y + 6", "7y - 1", "10y - 10"]
 answer = "10y - 6"
+working = """
+1. Expand each bracket: 2(3y + 1) = 6y + 2 and 4(y - 2) = 4y - 8.
+2. Put them together: 6y + 2 + 4y - 8.
+3. Collect like terms: 6y + 4y = 10y and 2 - 8 = -6.
+4. So the answer is 10y - 6.
+
+Answer: 10y - 6
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -1435,6 +2063,23 @@ prompt = "Simplify 3(2c - 7) + 5(3c - 2)."
 type = "multiple_choice"
 options = ["5c - 9", "21c - 31", "21c - 11", "-9c - 31"]
 answer = "21c - 31"
+working = """
+1. Remove each bracket by multiplying everything inside by the number in front of it.
+2. First bracket: 3 × 2c = 6c and 3 × (-7) = -21, giving 6c - 21.
+3. Second bracket: the number in front is 5. 5 × 3c = 15c and 5 × (-2) = -10, giving 15c - 10.
+4. Collect like terms. The c terms: 6 + 15 = 21. The numbers: -21 + (-10) = -31.
+5. So the answer is 21c - 31.
+
+Answer: 21c - 31
+"""
+working_regular = """
+1. First bracket: 3 × 2c = 6c and 3 × (-7) = -21, giving 6c - 21.
+2. Second bracket: the number in front is 5. 5 × 3c = 15c and 5 × (-2) = -10, giving 15c - 10.
+3. Collect like terms. The c terms: 6 + 15 = 21. The numbers: -21 + (-10) = -31.
+4. So the answer is 21c - 31.
+
+Answer: 21c - 31
+"""
 difficulty = 0.66
 generated = true
 
@@ -1443,6 +2088,14 @@ prompt = "Simplify 7(n + 1) - 2(n + 5)."
 type = "multiple_choice"
 options = ["5n - 3", "5n + 17", "5n - 9", "9n - 3"]
 answer = "5n - 3"
+working = """
+1. Expand each bracket. 7(n + 1) = 7n + 7. For -2(n + 5), multiply both terms by -2: -2n - 10.
+2. Put them together: 7n + 7 - 2n - 10.
+3. Collect like terms: 7n - 2n = 5n and 7 - 10 = -3.
+4. So the answer is 5n - 3.
+
+Answer: 5n - 3
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
@@ -1450,6 +2103,23 @@ prompt = "Simplify 6(5t - 4) + 6(5t - 8)."
 type = "multiple_choice"
 options = ["10t - 12", "60t - 72", "60t + 24", "-72"]
 answer = "60t - 72"
+working = """
+1. Remove each bracket by multiplying everything inside by the number in front of it.
+2. First bracket: 6 × 5t = 30t and 6 × (-4) = -24, giving 30t - 24.
+3. Second bracket: the number in front is 6. 6 × 5t = 30t and 6 × (-8) = -48, giving 30t - 48.
+4. Collect like terms. The t terms: 30 + 30 = 60. The numbers: -24 + (-48) = -72.
+5. So the answer is 60t - 72.
+
+Answer: 60t - 72
+"""
+working_regular = """
+1. First bracket: 6 × 5t = 30t and 6 × (-4) = -24, giving 30t - 24.
+2. Second bracket: the number in front is 6. 6 × 5t = 30t and 6 × (-8) = -48, giving 30t - 48.
+3. Collect like terms. The t terms: 30 + 30 = 60. The numbers: -24 + (-48) = -72.
+4. So the answer is 60t - 72.
+
+Answer: 60t - 72
+"""
 difficulty = 0.73
 generated = true
 
@@ -1458,6 +2128,23 @@ prompt = "Simplify 3(a + 2) - 2(5a + 7)."
 type = "multiple_choice"
 options = ["13a - 8", "-7a - 8", "-7a + 20", "6a + 9"]
 answer = "-7a - 8"
+working = """
+1. Remove each bracket by multiplying everything inside by the number in front of it.
+2. First bracket: 3 × a = 3a and 3 × 2 = 6, giving 3a + 6.
+3. Second bracket: the number in front is -2 (the minus sign belongs to it). -2 × 5a = -10a and -2 × 7 = -14, giving -10a - 14.
+4. Collect like terms. The a terms: 3 + (-10) = -7. The numbers: 6 + (-14) = -8.
+5. So the answer is -7a - 8.
+
+Answer: -7a - 8
+"""
+working_regular = """
+1. First bracket: 3 × a = 3a and 3 × 2 = 6, giving 3a + 6.
+2. Second bracket: the number in front is -2 (the minus sign belongs to it). -2 × 5a = -10a and -2 × 7 = -14, giving -10a - 14.
+3. Collect like terms. The a terms: 3 + (-10) = -7. The numbers: 6 + (-14) = -8.
+4. So the answer is -7a - 8.
+
+Answer: -7a - 8
+"""
 difficulty = 0.8
 generated = true
 
@@ -1466,6 +2153,23 @@ prompt = "Simplify 4(3n + 1) - 5(3n - 2)."
 type = "multiple_choice"
 options = ["27n + 14", "6n - 1", "-3n - 6", "-3n + 14"]
 answer = "-3n + 14"
+working = """
+1. Remove each bracket by multiplying everything inside by the number in front of it.
+2. First bracket: 4 × 3n = 12n and 4 × 1 = 4, giving 12n + 4.
+3. Second bracket: the number in front is -5 (the minus sign belongs to it). -5 × 3n = -15n and -5 × (-2) = 10, giving -15n + 10.
+4. Collect like terms. The n terms: 12 + (-15) = -3. The numbers: 4 + 10 = 14.
+5. So the answer is -3n + 14.
+
+Answer: -3n + 14
+"""
+working_regular = """
+1. First bracket: 4 × 3n = 12n and 4 × 1 = 4, giving 12n + 4.
+2. Second bracket: the number in front is -5 (the minus sign belongs to it). -5 × 3n = -15n and -5 × (-2) = 10, giving -15n + 10.
+3. Collect like terms. The n terms: 12 + (-15) = -3. The numbers: 4 + 10 = 14.
+4. So the answer is -3n + 14.
+
+Answer: -3n + 14
+"""
 difficulty = 0.88
 generated = true
 
@@ -1474,6 +2178,23 @@ prompt = "Simplify 6(a + 8) - 5(2a + 6)."
 type = "multiple_choice"
 options = ["16a + 18", "-4a + 18", "-4a + 78", "3a + 14"]
 answer = "-4a + 18"
+working = """
+1. Remove each bracket by multiplying everything inside by the number in front of it.
+2. First bracket: 6 × a = 6a and 6 × 8 = 48, giving 6a + 48.
+3. Second bracket: the number in front is -5 (the minus sign belongs to it). -5 × 2a = -10a and -5 × 6 = -30, giving -10a - 30.
+4. Collect like terms. The a terms: 6 + (-10) = -4. The numbers: 48 + (-30) = 18.
+5. So the answer is -4a + 18.
+
+Answer: -4a + 18
+"""
+working_regular = """
+1. First bracket: 6 × a = 6a and 6 × 8 = 48, giving 6a + 48.
+2. Second bracket: the number in front is -5 (the minus sign belongs to it). -5 × 2a = -10a and -5 × 6 = -30, giving -10a - 30.
+3. Collect like terms. The a terms: 6 + (-10) = -4. The numbers: 48 + (-30) = 18.
+4. So the answer is -4a + 18.
+
+Answer: -4a + 18
+"""
 difficulty = 0.95
 generated = true
 
@@ -1738,6 +2459,19 @@ generated = true
 prompt = "Find the missing number: □ + 28 = 34."
 type = "short_answer"
 answer = "6"
+working = """
+1. Ask: what number, added to 28, makes 34?
+2. Taking away undoes adding. So take 28 away from 34: 34 - 28 = 6.
+3. Check: 6 + 28 = 34. ✓
+
+Answer: 6
+"""
+working_regular = """
+1. 34 - 28 = 6.
+2. Check: 6 + 28 = 34. ✓
+
+Answer: 6
+"""
 difficulty = 0.15
 generated = true
 
@@ -1746,12 +2480,32 @@ prompt = "Find the missing number: □ + 19 = 50."
 type = "short_answer"
 answer = "31"
 check = "50 - 19"
+working = """
+1. Something plus 19 makes 50. To undo adding 19, take 19 away from 50.
+2. 50 - 19 = 31.
+3. Check: 31 + 19 = 50.
+
+Answer: 31
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
 prompt = "Find the missing number: □ + 56 = 65."
 type = "short_answer"
 answer = "9"
+working = """
+1. Ask: what number, added to 56, makes 65?
+2. Taking away undoes adding. So take 56 away from 65: 65 - 56 = 9.
+3. Check: 9 + 56 = 65. ✓
+
+Answer: 9
+"""
+working_regular = """
+1. 65 - 56 = 9.
+2. Check: 9 + 56 = 65. ✓
+
+Answer: 9
+"""
 difficulty = 0.22
 generated = true
 
@@ -1759,12 +2513,31 @@ generated = true
 prompt = "True or false: the open sentence □ - 6 = 6 is made true by 0."
 type = "true_false"
 answer = "False"
+working = """
+1. Put 0 in the box: 0 - 6 = -6, not 6.
+2. So 0 does not make it true. The statement is false. (The number that works is 12, because 12 - 6 = 6.)
+
+Answer: False
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
 prompt = "Find the missing number: □ + 29 = 37."
 type = "short_answer"
 answer = "8"
+working = """
+1. Ask: what number, added to 29, makes 37?
+2. Taking away undoes adding. So take 29 away from 37: 37 - 29 = 8.
+3. Check: 8 + 29 = 37. ✓
+
+Answer: 8
+"""
+working_regular = """
+1. 37 - 29 = 8.
+2. Check: 8 + 29 = 37. ✓
+
+Answer: 8
+"""
 difficulty = 0.3
 generated = true
 
@@ -1772,6 +2545,19 @@ generated = true
 prompt = "Find the missing number: 110 ÷ □ = 11."
 type = "short_answer"
 answer = "10"
+working = """
+1. Ask: 110 divided by what number gives 11?
+2. If 110 shared into some groups gives 11 in each, the number of groups is 110 ÷ 11 = 10.
+3. Check: 110 ÷ 10 = 11. ✓
+
+Answer: 10
+"""
+working_regular = """
+1. 110 ÷ 11 = 10.
+2. Check: 110 ÷ 10 = 11. ✓
+
+Answer: 10
+"""
 difficulty = 0.37
 generated = true
 
@@ -1780,12 +2566,32 @@ prompt = "Find the missing number: 96 ÷ □ = 8."
 type = "short_answer"
 answer = "12"
 check = "96 / 8"
+working = """
+1. 96 divided by something gives 8. So that something is 96 ÷ 8.
+2. 96 ÷ 8 = 12.
+3. Check: 96 ÷ 12 = 8.
+
+Answer: 12
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
 prompt = "Find the missing number: 54 ÷ □ = 3."
 type = "short_answer"
 answer = "18"
+working = """
+1. Ask: 54 divided by what number gives 3?
+2. If 54 shared into some groups gives 3 in each, the number of groups is 54 ÷ 3 = 18.
+3. Check: 54 ÷ 18 = 3. ✓
+
+Answer: 18
+"""
+working_regular = """
+1. 54 ÷ 3 = 18.
+2. Check: 54 ÷ 18 = 3. ✓
+
+Answer: 18
+"""
 difficulty = 0.44
 generated = true
 
@@ -1794,12 +2600,35 @@ prompt = "Which number makes the open sentence 3 × □ + 4 = 25 true?"
 type = "multiple_choice"
 options = ["5", "7", "8", "29"]
 answer = "7"
+working = """
+1. Undo the steps in reverse order. First undo + 4: 25 - 4 = 21. So 3 × □ = 21.
+2. Then undo × 3: 21 ÷ 3 = 7.
+3. Check: 3 × 7 + 4 = 21 + 4 = 25.
+
+Answer: 7
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
 prompt = "Find the missing number: 3 × □ + 10 = 52."
 type = "short_answer"
 answer = "14"
+working = """
+1. Two things happened to the box: it was multiplied by 3, then 10 was added. Undo them in reverse order.
+2. Undo the + 10 by taking away 10: 52 - 10 = 42. So 3 × □ = 42.
+3. Undo the × 3 by dividing: 42 ÷ 3 = 14.
+4. Check: 3 × 14 + 10 = 42 + 10 = 52. ✓
+
+Answer: 14
+"""
+working_regular = """
+1. Undo the steps in reverse order.
+2. Undo the + 10 by taking away 10: 52 - 10 = 42. So 3 × □ = 42.
+3. Undo the × 3 by dividing: 42 ÷ 3 = 14.
+4. Check: 3 × 14 + 10 = 42 + 10 = 52. ✓
+
+Answer: 14
+"""
 difficulty = 0.51
 generated = true
 
@@ -1807,6 +2636,22 @@ generated = true
 prompt = "Find the missing number: 6 × □ + 16 = 28."
 type = "short_answer"
 answer = "2"
+working = """
+1. Two things happened to the box: it was multiplied by 6, then 16 was added. Undo them in reverse order.
+2. Undo the + 16 by taking away 16: 28 - 16 = 12. So 6 × □ = 12.
+3. Undo the × 6 by dividing: 12 ÷ 6 = 2.
+4. Check: 6 × 2 + 16 = 12 + 16 = 28. ✓
+
+Answer: 2
+"""
+working_regular = """
+1. Undo the steps in reverse order.
+2. Undo the + 16 by taking away 16: 28 - 16 = 12. So 6 × □ = 12.
+3. Undo the × 6 by dividing: 12 ÷ 6 = 2.
+4. Check: 6 × 2 + 16 = 12 + 16 = 28. ✓
+
+Answer: 2
+"""
 difficulty = 0.59
 generated = true
 
@@ -1814,6 +2659,22 @@ generated = true
 prompt = "Find the missing number: 2 × □ + 5 = 61."
 type = "short_answer"
 answer = "28"
+working = """
+1. Two things happened to the box: it was multiplied by 2, then 5 was added. Undo them in reverse order.
+2. Undo the + 5 by taking away 5: 61 - 5 = 56. So 2 × □ = 56.
+3. Undo the × 2 by dividing: 56 ÷ 2 = 28.
+4. Check: 2 × 28 + 5 = 56 + 5 = 61. ✓
+
+Answer: 28
+"""
+working_regular = """
+1. Undo the steps in reverse order.
+2. Undo the + 5 by taking away 5: 61 - 5 = 56. So 2 × □ = 56.
+3. Undo the × 2 by dividing: 56 ÷ 2 = 28.
+4. Check: 2 × 28 + 5 = 56 + 5 = 61. ✓
+
+Answer: 28
+"""
 difficulty = 0.66
 generated = true
 
@@ -1821,6 +2682,22 @@ generated = true
 prompt = "Find the missing number: □ ÷ 3 - 4 = -1."
 type = "short_answer"
 answer = "9"
+working = """
+1. Two things happened to the box: it was divided by 3, then 4 was taken away. Undo them in reverse order.
+2. Undo the - 4 by adding 4: -1 + 4 = 3. So □ ÷ 3 = 3.
+3. Undo the ÷ 3 by multiplying: 3 × 3 = 9.
+4. Check: 9 ÷ 3 = 3, and 3 - 4 = -1. ✓
+
+Answer: 9
+"""
+working_regular = """
+1. Undo the steps in reverse order.
+2. Undo the - 4 by adding 4: -1 + 4 = 3. So □ ÷ 3 = 3.
+3. Undo the ÷ 3 by multiplying: 3 × 3 = 9.
+4. Check: 9 ÷ 3 = 3, and 3 - 4 = -1. ✓
+
+Answer: 9
+"""
 difficulty = 0.73
 generated = true
 
@@ -1828,6 +2705,22 @@ generated = true
 prompt = "Find the missing number: □ ÷ 6 - 1 = 22."
 type = "short_answer"
 answer = "138"
+working = """
+1. Two things happened to the box: it was divided by 6, then 1 was taken away. Undo them in reverse order.
+2. Undo the - 1 by adding 1: 22 + 1 = 23. So □ ÷ 6 = 23.
+3. Undo the ÷ 6 by multiplying: 23 × 6 = 138.
+4. Check: 138 ÷ 6 = 23, and 23 - 1 = 22. ✓
+
+Answer: 138
+"""
+working_regular = """
+1. Undo the steps in reverse order.
+2. Undo the - 1 by adding 1: 22 + 1 = 23. So □ ÷ 6 = 23.
+3. Undo the ÷ 6 by multiplying: 23 × 6 = 138.
+4. Check: 138 ÷ 6 = 23, and 23 - 1 = 22. ✓
+
+Answer: 138
+"""
 difficulty = 0.8
 generated = true
 
@@ -1835,6 +2728,22 @@ generated = true
 prompt = "Find the missing number: □ ÷ 2 - 2 = 17."
 type = "short_answer"
 answer = "38"
+working = """
+1. Two things happened to the box: it was divided by 2, then 2 was taken away. Undo them in reverse order.
+2. Undo the - 2 by adding 2: 17 + 2 = 19. So □ ÷ 2 = 19.
+3. Undo the ÷ 2 by multiplying: 19 × 2 = 38.
+4. Check: 38 ÷ 2 = 19, and 19 - 2 = 17. ✓
+
+Answer: 38
+"""
+working_regular = """
+1. Undo the steps in reverse order.
+2. Undo the - 2 by adding 2: 17 + 2 = 19. So □ ÷ 2 = 19.
+3. Undo the ÷ 2 by multiplying: 19 × 2 = 38.
+4. Check: 38 ÷ 2 = 19, and 19 - 2 = 17. ✓
+
+Answer: 38
+"""
 difficulty = 0.88
 generated = true
 
@@ -1842,5 +2751,21 @@ generated = true
 prompt = "Find the missing number: □ ÷ 5 - 4 = 38."
 type = "short_answer"
 answer = "210"
+working = """
+1. Two things happened to the box: it was divided by 5, then 4 was taken away. Undo them in reverse order.
+2. Undo the - 4 by adding 4: 38 + 4 = 42. So □ ÷ 5 = 42.
+3. Undo the ÷ 5 by multiplying: 42 × 5 = 210.
+4. Check: 210 ÷ 5 = 42, and 42 - 4 = 38. ✓
+
+Answer: 210
+"""
+working_regular = """
+1. Undo the steps in reverse order.
+2. Undo the - 4 by adding 4: 38 + 4 = 42. So □ ÷ 5 = 42.
+3. Undo the ÷ 5 by multiplying: 42 × 5 = 210.
+4. Check: 210 ÷ 5 = 42, and 42 - 4 = 38. ✓
+
+Answer: 210
+"""
 difficulty = 0.95
 generated = true

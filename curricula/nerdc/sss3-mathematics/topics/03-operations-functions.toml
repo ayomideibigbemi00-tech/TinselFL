@@ -274,6 +274,19 @@ generated = true
 prompt = "a ∘ b = 4a - b. What is 1 ∘ 9?"
 type = "short_answer"
 answer = "-5"
+working = """
+1. Put the first number in place of a and the second in place of b, then work it out.
+2. Put a = 1 and b = 9 into 4a - b.
+3. 1 ∘ 9 = -5.
+
+Answer: -5
+"""
+working_regular = """
+1. Put a = 1 and b = 9 into 4a - b.
+2. 1 ∘ 9 = -5.
+
+Answer: -5
+"""
 difficulty = 0.15
 generated = true
 
@@ -288,6 +301,19 @@ difficulty = 0.2
 prompt = "a * b = a + b + ab. What is 1 * 5?"
 type = "short_answer"
 answer = "11"
+working = """
+1. Put the first number in place of a and the second in place of b, then work it out.
+2. Put a = 1 and b = 5 into a + b + ab.
+3. 1 * 5 = 11.
+
+Answer: 11
+"""
+working_regular = """
+1. Put a = 1 and b = 5 into a + b + ab.
+2. 1 * 5 = 11.
+
+Answer: 11
+"""
 difficulty = 0.22
 generated = true
 
@@ -295,6 +321,19 @@ generated = true
 prompt = "a ⊕ b = a² - b². What is 4 ⊕ 1?"
 type = "short_answer"
 answer = "15"
+working = """
+1. Put the first number in place of a and the second in place of b, then work it out.
+2. Put a = 4 and b = 1 into a² - b².
+3. 4 ⊕ 1 = 15.
+
+Answer: 15
+"""
+working_regular = """
+1. Put a = 4 and b = 1 into a² - b².
+2. 4 ⊕ 1 = 15.
+
+Answer: 15
+"""
 difficulty = 0.3
 generated = true
 
@@ -302,6 +341,19 @@ generated = true
 prompt = "a ∘ b = a² - b. What is (-6) ∘ (-1)?"
 type = "short_answer"
 answer = "37"
+working = """
+1. Put the first number in place of a and the second in place of b, then work it out.
+2. Put a = -6 and b = -1 into a² - b.
+3. (-6) ∘ (-1) = 37.
+
+Answer: 37
+"""
+working_regular = """
+1. Put a = -6 and b = -1 into a² - b.
+2. (-6) ∘ (-1) = 37.
+
+Answer: 37
+"""
 difficulty = 0.37
 generated = true
 
@@ -316,6 +368,19 @@ difficulty = 0.4
 prompt = "a ∘ b = a² - b. What is (-4) ∘ 5?"
 type = "short_answer"
 answer = "11"
+working = """
+1. Put the first number in place of a and the second in place of b, then work it out.
+2. Put a = -4 and b = 5 into a² - b.
+3. (-4) ∘ 5 = 11.
+
+Answer: 11
+"""
+working_regular = """
+1. Put a = -4 and b = 5 into a² - b.
+2. (-4) ∘ 5 = 11.
+
+Answer: 11
+"""
 difficulty = 0.44
 generated = true
 
@@ -329,6 +394,19 @@ difficulty = 0.5
 prompt = "a ∘ b = 4a - b. What is (-5) ∘ (-4)?"
 type = "short_answer"
 answer = "-16"
+working = """
+1. Put the first number in place of a and the second in place of b, then work it out.
+2. Put a = -5 and b = -4 into 4a - b.
+3. (-5) ∘ (-4) = -16.
+
+Answer: -16
+"""
+working_regular = """
+1. Put a = -5 and b = -4 into 4a - b.
+2. (-5) ∘ (-4) = -16.
+
+Answer: -16
+"""
 difficulty = 0.51
 generated = true
 
@@ -336,6 +414,19 @@ generated = true
 prompt = "a Δ b = ab - a. Find x if x Δ 2 = 6."
 type = "short_answer"
 answer = "6"
+working = """
+1. Use the rule with x as the first number, then solve the equation.
+2. x Δ 2 = x.
+3. x = 6, so x = 6.
+
+Answer: 6
+"""
+working_regular = """
+1. x Δ 2 = x.
+2. x = 6, so x = 6.
+
+Answer: 6
+"""
 difficulty = 0.59
 generated = true
 
@@ -343,6 +434,19 @@ generated = true
 prompt = "a ⊗ b = 2ab. Find x if x ⊗ (-2) = 12."
 type = "short_answer"
 answer = "-3"
+working = """
+1. Use the rule with x as the first number, then solve the equation.
+2. x ⊗ (-2) = -4x.
+3. -4x = 12, so x = -3.
+
+Answer: -3
+"""
+working_regular = """
+1. x ⊗ (-2) = -4x.
+2. -4x = 12, so x = -3.
+
+Answer: -3
+"""
 difficulty = 0.66
 generated = true
 
@@ -356,6 +460,19 @@ difficulty = 0.7
 prompt = "a * b = 2a + b. Find x if x * 6 = 18."
 type = "short_answer"
 answer = "6"
+working = """
+1. Use the rule with x as the first number, then solve the equation.
+2. x * 6 = 2x + 6.
+3. 2x + 6 = 18, so x = 6.
+
+Answer: 6
+"""
+working_regular = """
+1. x * 6 = 2x + 6.
+2. 2x + 6 = 18, so x = 6.
+
+Answer: 6
+"""
 difficulty = 0.73
 generated = true
 
@@ -363,6 +480,19 @@ generated = true
 prompt = "a ∘ b = a² - b. What is ((-2) ∘ (-1)) ∘ (-1)?"
 type = "short_answer"
 answer = "26"
+working = """
+1. Work out the brackets first, then use that answer in the next operation.
+2. Brackets first: (-2) ∘ (-1) = 5.
+3. Then 5 ∘ (-1) = 26.
+
+Answer: 26
+"""
+working_regular = """
+1. Brackets first: (-2) ∘ (-1) = 5.
+2. Then 5 ∘ (-1) = 26.
+
+Answer: 26
+"""
 difficulty = 0.8
 generated = true
 
@@ -370,6 +500,19 @@ generated = true
 prompt = "a ∘ b = ab + a + b. What is ((-2) ∘ 5) ∘ 4?"
 type = "short_answer"
 answer = "-31"
+working = """
+1. Work out the brackets first, then use that answer in the next operation.
+2. Brackets first: (-2) ∘ 5 = -7.
+3. Then (-7) ∘ 4 = -31.
+
+Answer: -31
+"""
+working_regular = """
+1. Brackets first: (-2) ∘ 5 = -7.
+2. Then (-7) ∘ 4 = -31.
+
+Answer: -31
+"""
 difficulty = 0.88
 generated = true
 
@@ -377,6 +520,19 @@ generated = true
 prompt = "a * b = a + b + ab. What is (3 * 4) * (-1)?"
 type = "short_answer"
 answer = "-1"
+working = """
+1. Work out the brackets first, then use that answer in the next operation.
+2. Brackets first: 3 * 4 = 19.
+3. Then 19 * (-1) = -1.
+
+Answer: -1
+"""
+working_regular = """
+1. Brackets first: 3 * 4 = 19.
+2. Then 19 * (-1) = -1.
+
+Answer: -1
+"""
 difficulty = 0.95
 generated = true
 
@@ -653,6 +809,19 @@ generated = true
 prompt = "a ⊕ b = a + b + 5 on the real numbers. What is the identity element?"
 type = "short_answer"
 answer = "-5"
+working = """
+1. The identity e changes nothing: a combined with e gives a back. Solve for e.
+2. The identity e satisfies a ⊕ e = a: a + e + 5 = a.
+3. So e = -5.
+
+Answer: -5
+"""
+working_regular = """
+1. The identity e satisfies a ⊕ e = a: a + e + 5 = a.
+2. So e = -5.
+
+Answer: -5
+"""
 difficulty = 0.15
 generated = true
 
@@ -660,6 +829,19 @@ generated = true
 prompt = "a * b = a + b - 8 on the real numbers. What is the identity element?"
 type = "short_answer"
 answer = "8"
+working = """
+1. The identity e changes nothing: a combined with e gives a back. Solve for e.
+2. The identity e satisfies a * e = a: a + e - 8 = a.
+3. So e = 8.
+
+Answer: 8
+"""
+working_regular = """
+1. The identity e satisfies a * e = a: a + e - 8 = a.
+2. So e = 8.
+
+Answer: 8
+"""
 difficulty = 0.22
 generated = true
 
@@ -667,6 +849,19 @@ generated = true
 prompt = "a ∘ b = a + b - 3 on the real numbers. What is the identity element?"
 type = "short_answer"
 answer = "3"
+working = """
+1. The identity e changes nothing: a combined with e gives a back. Solve for e.
+2. The identity e satisfies a ∘ e = a: a + e - 3 = a.
+3. So e = 3.
+
+Answer: 3
+"""
+working_regular = """
+1. The identity e satisfies a ∘ e = a: a + e - 3 = a.
+2. So e = 3.
+
+Answer: 3
+"""
 difficulty = 0.3
 generated = true
 
@@ -674,6 +869,19 @@ generated = true
 prompt = "a Δ b = a + b - 9 on the real numbers, with identity 9. What is the inverse of -6?"
 type = "short_answer"
 answer = "24"
+working = """
+1. The inverse of a number combines with it to give the identity.
+2. The inverse q satisfies (-6) Δ q = 9: -6 + q - 9 = 9.
+3. So q = 24.
+
+Answer: 24
+"""
+working_regular = """
+1. The inverse q satisfies (-6) Δ q = 9: -6 + q - 9 = 9.
+2. So q = 24.
+
+Answer: 24
+"""
 difficulty = 0.37
 generated = true
 
@@ -694,6 +902,19 @@ difficulty = 0.4
 prompt = "a Δ b = a + b + 2 on the real numbers, with identity -2. What is the inverse of -1?"
 type = "short_answer"
 answer = "-3"
+working = """
+1. The inverse of a number combines with it to give the identity.
+2. The inverse q satisfies (-1) Δ q = -2: -1 + q + 2 = -2.
+3. So q = -3.
+
+Answer: -3
+"""
+working_regular = """
+1. The inverse q satisfies (-1) Δ q = -2: -1 + q + 2 = -2.
+2. So q = -3.
+
+Answer: -3
+"""
 difficulty = 0.44
 generated = true
 
@@ -707,6 +928,19 @@ difficulty = 0.5
 prompt = "a ⊕ b = a + b - 8 on the real numbers, with identity 8. What is the inverse of 5?"
 type = "short_answer"
 answer = "11"
+working = """
+1. The inverse of a number combines with it to give the identity.
+2. The inverse q satisfies 5 ⊕ q = 8: 5 + q - 8 = 8.
+3. So q = 11.
+
+Answer: 11
+"""
+working_regular = """
+1. The inverse q satisfies 5 ⊕ q = 8: 5 + q - 8 = 8.
+2. So q = 11.
+
+Answer: 11
+"""
 difficulty = 0.51
 generated = true
 
@@ -714,6 +948,19 @@ generated = true
 prompt = "The operation a ∘ b = a² + b² on the real numbers is commutative."
 type = "true_false"
 answer = "True"
+working = """
+1. Commutative means the order does not matter. Swap a and b in the rule and see if it is the same.
+2. Commutative means a ∘ b = b ∘ a for all a and b: swap a and b and compare.
+3. Swapping gives the same expression, so it is commutative.
+
+Answer: True
+"""
+working_regular = """
+1. Commutative means a ∘ b = b ∘ a for all a and b: swap a and b and compare.
+2. Swapping gives the same expression, so it is commutative.
+
+Answer: True
+"""
 difficulty = 0.59
 generated = true
 
@@ -727,6 +974,19 @@ difficulty = 0.6
 prompt = "The operation a Δ b = 3ab on the real numbers is commutative."
 type = "true_false"
 answer = "True"
+working = """
+1. Commutative means the order does not matter. Swap a and b in the rule and see if it is the same.
+2. Commutative means a Δ b = b Δ a for all a and b: swap a and b and compare.
+3. Swapping gives the same expression, so it is commutative.
+
+Answer: True
+"""
+working_regular = """
+1. Commutative means a Δ b = b Δ a for all a and b: swap a and b and compare.
+2. Swapping gives the same expression, so it is commutative.
+
+Answer: True
+"""
 difficulty = 0.66
 generated = true
 
@@ -734,6 +994,19 @@ generated = true
 prompt = "The operation a * b = a + b - 5 on the real numbers is commutative."
 type = "true_false"
 answer = "True"
+working = """
+1. Commutative means the order does not matter. Swap a and b in the rule and see if it is the same.
+2. Commutative means a * b = b * a for all a and b: swap a and b and compare.
+3. Swapping gives the same expression, so it is commutative.
+
+Answer: True
+"""
+working_regular = """
+1. Commutative means a * b = b * a for all a and b: swap a and b and compare.
+2. Swapping gives the same expression, so it is commutative.
+
+Answer: True
+"""
 difficulty = 0.73
 generated = true
 
@@ -741,6 +1014,19 @@ generated = true
 prompt = "Addition is closed on the set of even numbers."
 type = "true_false"
 answer = "True"
+working = """
+1. Closed means every answer is still inside the set. One example outside the set is enough to say no.
+2. Closed means the result is always in the set.
+3. Even + even is always even.
+
+Answer: True
+"""
+working_regular = """
+1. Closed means the result is always in the set.
+2. Even + even is always even.
+
+Answer: True
+"""
 difficulty = 0.8
 generated = true
 
@@ -748,6 +1034,19 @@ generated = true
 prompt = "Multiplication is closed on the set of natural numbers {1, 2, 3, ...}."
 type = "true_false"
 answer = "True"
+working = """
+1. Closed means every answer is still inside the set. One example outside the set is enough to say no.
+2. Closed means the result is always in the set.
+3. The product of two natural numbers is a natural number.
+
+Answer: True
+"""
+working_regular = """
+1. Closed means the result is always in the set.
+2. The product of two natural numbers is a natural number.
+
+Answer: True
+"""
 difficulty = 0.88
 generated = true
 
@@ -755,6 +1054,19 @@ generated = true
 prompt = "Multiplication is closed on the set {1, -1}."
 type = "true_false"
 answer = "True"
+working = """
+1. Closed means every answer is still inside the set. One example outside the set is enough to say no.
+2. Closed means the result is always in the set.
+3. 1 × 1, 1 × (-1) and (-1) × (-1) are all 1 or -1.
+
+Answer: True
+"""
+working_regular = """
+1. Closed means the result is always in the set.
+2. 1 × 1, 1 × (-1) and (-1) × (-1) are all 1 or -1.
+
+Answer: True
+"""
 difficulty = 0.95
 generated = true
 
@@ -1017,6 +1329,19 @@ generated = true
 prompt = "f(x) = -x + 1. What is f(2)?"
 type = "short_answer"
 answer = "-1"
+working = """
+1. f(k) means: put k in place of x in the rule.
+2. Replace x with 2.
+3. f(2) = -1 × 2 + 1 = -1.
+
+Answer: -1
+"""
+working_regular = """
+1. Replace x with 2.
+2. f(2) = -1 × 2 + 1 = -1.
+
+Answer: -1
+"""
 difficulty = 0.15
 generated = true
 
@@ -1031,6 +1356,19 @@ difficulty = 0.2
 prompt = "f(x) = 7x + 6. What is f(-1)?"
 type = "short_answer"
 answer = "-1"
+working = """
+1. f(k) means: put k in place of x in the rule.
+2. Replace x with -1.
+3. f(-1) = 7 × (-1) + 6 = -1.
+
+Answer: -1
+"""
+working_regular = """
+1. Replace x with -1.
+2. f(-1) = 7 × (-1) + 6 = -1.
+
+Answer: -1
+"""
 difficulty = 0.22
 generated = true
 
@@ -1038,6 +1376,19 @@ generated = true
 prompt = "h(x) = -4x - 4. What is h(6)?"
 type = "short_answer"
 answer = "-28"
+working = """
+1. f(k) means: put k in place of x in the rule.
+2. Replace x with 6.
+3. h(6) = -4 × 6 - 4 = -28.
+
+Answer: -28
+"""
+working_regular = """
+1. Replace x with 6.
+2. h(6) = -4 × 6 - 4 = -28.
+
+Answer: -28
+"""
 difficulty = 0.3
 generated = true
 
@@ -1046,6 +1397,21 @@ prompt = "g(x) = x² - 2 with domain {-2, -1, 0, 3}. What is the range?"
 type = "multiple_choice"
 options = ["{-1, 0, 3, 8}", "{-2, -1, 0, 3}", "{-2, -1, 2, 7}", "{-1, 2, 7}"]
 answer = "{-2, -1, 2, 7}"
+working = """
+1. The range is the set of outputs. Put each input into the rule.
+2. Work out the image of each value in the domain.
+3. g(-2) = 2, g(-1) = -1, g(0) = -2, g(3) = 7.
+4. The range is {-2, -1, 2, 7}.
+
+Answer: {-2, -1, 2, 7}
+"""
+working_regular = """
+1. Work out the image of each value in the domain.
+2. g(-2) = 2, g(-1) = -1, g(0) = -2, g(3) = 7.
+3. The range is {-2, -1, 2, 7}.
+
+Answer: {-2, -1, 2, 7}
+"""
 difficulty = 0.37
 generated = true
 
@@ -1067,6 +1433,21 @@ prompt = "g(x) = x² + 2 with domain {-2, 1, 2, 3}. What is the range?"
 type = "multiple_choice"
 options = ["{4, 7, 12}", "{3, 6, 11}", "{-2, 1, 2, 3}", "{6, 11}"]
 answer = "{3, 6, 11}"
+working = """
+1. The range is the set of outputs. Put each input into the rule.
+2. Work out the image of each value in the domain.
+3. g(-2) = 6, g(1) = 3, g(2) = 6, g(3) = 11.
+4. The range is {3, 6, 11}.
+
+Answer: {3, 6, 11}
+"""
+working_regular = """
+1. Work out the image of each value in the domain.
+2. g(-2) = 6, g(1) = 3, g(2) = 6, g(3) = 11.
+3. The range is {3, 6, 11}.
+
+Answer: {3, 6, 11}
+"""
 difficulty = 0.44
 generated = true
 
@@ -1082,6 +1463,21 @@ prompt = "h(x) = x² + 3x - 2 with domain {-3, -1, 0, 3}. What is the range?"
 type = "multiple_choice"
 options = ["{-2, 16}", "{-4, -2, 16}", "{-2, -1, 7}", "{-3, -1, 0, 3}"]
 answer = "{-4, -2, 16}"
+working = """
+1. The range is the set of outputs. Put each input into the rule.
+2. Work out the image of each value in the domain.
+3. h(-3) = -2, h(-1) = -4, h(0) = -2, h(3) = 16.
+4. The range is {-4, -2, 16}.
+
+Answer: {-4, -2, 16}
+"""
+working_regular = """
+1. Work out the image of each value in the domain.
+2. h(-3) = -2, h(-1) = -4, h(0) = -2, h(3) = 16.
+3. The range is {-4, -2, 16}.
+
+Answer: {-4, -2, 16}
+"""
 difficulty = 0.51
 generated = true
 
@@ -1089,6 +1485,19 @@ generated = true
 prompt = "g(x) = 9 + 4x. For what value of x is g(x) = -7?"
 type = "short_answer"
 answer = "-4"
+working = """
+1. f(x) = k means the output is k. Set the rule equal to k and solve for x.
+2. 9 + 4x = -7.
+3. 4x = -16, so x = -4.
+
+Answer: -4
+"""
+working_regular = """
+1. 9 + 4x = -7.
+2. 4x = -16, so x = -4.
+
+Answer: -4
+"""
 difficulty = 0.59
 generated = true
 
@@ -1096,6 +1505,19 @@ generated = true
 prompt = "g(x) = -9 + 3x. For what value of x is g(x) = 3?"
 type = "short_answer"
 answer = "4"
+working = """
+1. f(x) = k means the output is k. Set the rule equal to k and solve for x.
+2. -9 + 3x = 3.
+3. 3x = 12, so x = 4.
+
+Answer: 4
+"""
+working_regular = """
+1. -9 + 3x = 3.
+2. 3x = 12, so x = 4.
+
+Answer: 4
+"""
 difficulty = 0.66
 generated = true
 
@@ -1103,6 +1525,17 @@ generated = true
 prompt = "f(x) = 2x. For what value of x is f(x) = 12?"
 type = "short_answer"
 answer = "6"
+working = """
+1. f(x) = k means the output is k. Set the rule equal to k and solve for x.
+2. 2x = 12, so x = 12 ÷ 2 = 6.
+
+Answer: 6
+"""
+working_regular = """
+1. 2x = 12, so x = 12 ÷ 2 = 6.
+
+Answer: 6
+"""
 difficulty = 0.73
 generated = true
 
@@ -1110,6 +1543,19 @@ generated = true
 prompt = "f(x) = x² - 2x + 3. What is f(3) + f(-4)?"
 type = "short_answer"
 answer = "33"
+working = """
+1. Work out each value of the function first, then combine them.
+2. f(3) = 6 and f(-4) = 27.
+3. 6 + 27 = 33.
+
+Answer: 33
+"""
+working_regular = """
+1. f(3) = 6 and f(-4) = 27.
+2. 6 + 27 = 33.
+
+Answer: 33
+"""
 difficulty = 0.8
 generated = true
 
@@ -1117,6 +1563,19 @@ generated = true
 prompt = "f(x) = x² + 4x + 6. What is f(1) - f(3)?"
 type = "short_answer"
 answer = "-16"
+working = """
+1. Work out each value of the function first, then combine them.
+2. f(1) = 11 and f(3) = 27.
+3. 11 - 27 = -16.
+
+Answer: -16
+"""
+working_regular = """
+1. f(1) = 11 and f(3) = 27.
+2. 11 - 27 = -16.
+
+Answer: -16
+"""
 difficulty = 0.88
 generated = true
 
@@ -1124,6 +1583,19 @@ generated = true
 prompt = "g(x) = 2x² + 3x + 1. What is g(0) - g(1)?"
 type = "short_answer"
 answer = "-5"
+working = """
+1. Work out each value of the function first, then combine them.
+2. g(0) = 1 and g(1) = 6.
+3. 1 - 6 = -5.
+
+Answer: -5
+"""
+working_regular = """
+1. g(0) = 1 and g(1) = 6.
+2. 1 - 6 = -5.
+
+Answer: -5
+"""
 difficulty = 0.95
 generated = true
 
@@ -1396,6 +1868,19 @@ generated = true
 prompt = "f(x) = -3x - 3 and g(x) = x² - 1. What is f(g(3))?"
 type = "short_answer"
 answer = "-27"
+working = """
+1. fg(x) means do g first, then f. Work from the inside out.
+2. g(3) = 3² - 1 = 8.
+3. f(8) = -3 × 8 - 3 = -27.
+
+Answer: -27
+"""
+working_regular = """
+1. g(3) = 3² - 1 = 8.
+2. f(8) = -3 × 8 - 3 = -27.
+
+Answer: -27
+"""
 difficulty = 0.15
 generated = true
 
@@ -1403,6 +1888,19 @@ generated = true
 prompt = "f(x) = -2x - 3 and g(x) = x² - 2. What is f(g(0))?"
 type = "short_answer"
 answer = "1"
+working = """
+1. fg(x) means do g first, then f. Work from the inside out.
+2. g(0) = 0² - 2 = -2.
+3. f(-2) = -2 × (-2) - 3 = 1.
+
+Answer: 1
+"""
+working_regular = """
+1. g(0) = 0² - 2 = -2.
+2. f(-2) = -2 × (-2) - 3 = 1.
+
+Answer: 1
+"""
 difficulty = 0.22
 generated = true
 
@@ -1417,6 +1915,19 @@ difficulty = 0.3
 prompt = "f(x) = 3x + 3 and g(x) = x² - 3. What is f(g(-3))?"
 type = "short_answer"
 answer = "21"
+working = """
+1. fg(x) means do g first, then f. Work from the inside out.
+2. g(-3) = (-3)² - 3 = 6.
+3. f(6) = 3 × 6 + 3 = 21.
+
+Answer: 21
+"""
+working_regular = """
+1. g(-3) = (-3)² - 3 = 6.
+2. f(6) = 3 × 6 + 3 = 21.
+
+Answer: 21
+"""
 difficulty = 0.3
 generated = true
 
@@ -1424,6 +1935,19 @@ generated = true
 prompt = "f(x) = -2x - 6 and g(x) = x² - 3. What is g(f(1))?"
 type = "short_answer"
 answer = "61"
+working = """
+1. fg(x) means do g first, then f. Work from the inside out.
+2. f(1) = -8.
+3. g(-8) = (-8)² - 3 = 61.
+
+Answer: 61
+"""
+working_regular = """
+1. f(1) = -8.
+2. g(-8) = (-8)² - 3 = 61.
+
+Answer: 61
+"""
 difficulty = 0.37
 generated = true
 
@@ -1438,6 +1962,19 @@ difficulty = 0.4
 prompt = "f(x) = 2x - 7 and g(x) = x² - 2. What is g(f(5))?"
 type = "short_answer"
 answer = "7"
+working = """
+1. fg(x) means do g first, then f. Work from the inside out.
+2. f(5) = 3.
+3. g(3) = 3² - 2 = 7.
+
+Answer: 7
+"""
+working_regular = """
+1. f(5) = 3.
+2. g(3) = 3² - 2 = 7.
+
+Answer: 7
+"""
 difficulty = 0.44
 generated = true
 
@@ -1452,6 +1989,19 @@ difficulty = 0.5
 prompt = "f(x) = -3x - 3 and g(x) = x² + 1. What is g(f(5))?"
 type = "short_answer"
 answer = "325"
+working = """
+1. fg(x) means do g first, then f. Work from the inside out.
+2. f(5) = -18.
+3. g(-18) = (-18)² + 1 = 325.
+
+Answer: 325
+"""
+working_regular = """
+1. f(5) = -18.
+2. g(-18) = (-18)² + 1 = 325.
+
+Answer: 325
+"""
 difficulty = 0.51
 generated = true
 
@@ -1460,6 +2010,19 @@ prompt = "f(x) = -3x + 6. Which is f⁻¹(x)?"
 type = "multiple_choice"
 options = ["(x + 6)/3", "(-x - 6)/3", "(-x + 6)/3", "x - 6/(-3)"]
 answer = "(-x + 6)/3"
+working = """
+1. The inverse undoes the function. Make x the subject, then swap the letters.
+2. Write y = -3x + 6 and make x the subject: x = (-y + 6)/3.
+3. So f⁻¹(x) = (-x + 6)/3.
+
+Answer: (-x + 6)/3
+"""
+working_regular = """
+1. Write y = -3x + 6 and make x the subject: x = (-y + 6)/3.
+2. So f⁻¹(x) = (-x + 6)/3.
+
+Answer: (-x + 6)/3
+"""
 difficulty = 0.59
 generated = true
 
@@ -1474,6 +2037,19 @@ prompt = "f(x) = 3x - 5. Which is f⁻¹(x)?"
 type = "multiple_choice"
 options = ["1/(3x - 5)", "(x - 5)/3", "(x + 5)/3", "x + 5/3"]
 answer = "(x + 5)/3"
+working = """
+1. The inverse undoes the function. Make x the subject, then swap the letters.
+2. Write y = 3x - 5 and make x the subject: x = (y + 5)/3.
+3. So f⁻¹(x) = (x + 5)/3.
+
+Answer: (x + 5)/3
+"""
+working_regular = """
+1. Write y = 3x - 5 and make x the subject: x = (y + 5)/3.
+2. So f⁻¹(x) = (x + 5)/3.
+
+Answer: (x + 5)/3
+"""
 difficulty = 0.66
 generated = true
 
@@ -1482,6 +2058,19 @@ prompt = "f(x) = 2x + 7. Which is f⁻¹(x)?"
 type = "multiple_choice"
 options = ["1/(2x + 7)", "x - 7/2", "(x + 7)/2", "(x - 7)/2"]
 answer = "(x - 7)/2"
+working = """
+1. The inverse undoes the function. Make x the subject, then swap the letters.
+2. Write y = 2x + 7 and make x the subject: x = (y - 7)/2.
+3. So f⁻¹(x) = (x - 7)/2.
+
+Answer: (x - 7)/2
+"""
+working_regular = """
+1. Write y = 2x + 7 and make x the subject: x = (y - 7)/2.
+2. So f⁻¹(x) = (x - 7)/2.
+
+Answer: (x - 7)/2
+"""
 difficulty = 0.73
 generated = true
 
@@ -1489,6 +2078,19 @@ generated = true
 prompt = "f(x) = (x + 1)/5. What is f⁻¹(1)?"
 type = "short_answer"
 answer = "4"
+working = """
+1. f⁻¹(k) is the input that gives the output k. Set f(x) = k and solve.
+2. f⁻¹(1) is the x with f(x) = 1: (x + 1)/5 = 1.
+3. x + 1 = 5, so x = 4.
+
+Answer: 4
+"""
+working_regular = """
+1. f⁻¹(1) is the x with f(x) = 1: (x + 1)/5 = 1.
+2. x + 1 = 5, so x = 4.
+
+Answer: 4
+"""
 difficulty = 0.8
 generated = true
 
@@ -1496,6 +2098,19 @@ generated = true
 prompt = "f(x) = (x - 6)/2. What is f⁻¹(-3)?"
 type = "short_answer"
 answer = "0"
+working = """
+1. f⁻¹(k) is the input that gives the output k. Set f(x) = k and solve.
+2. f⁻¹(-3) is the x with f(x) = -3: (x - 6)/2 = -3.
+3. x - 6 = -6, so x = 0.
+
+Answer: 0
+"""
+working_regular = """
+1. f⁻¹(-3) is the x with f(x) = -3: (x - 6)/2 = -3.
+2. x - 6 = -6, so x = 0.
+
+Answer: 0
+"""
 difficulty = 0.88
 generated = true
 
@@ -1503,5 +2118,18 @@ generated = true
 prompt = "f(x) = (x - 1)/2. What is f⁻¹(9)?"
 type = "short_answer"
 answer = "19"
+working = """
+1. f⁻¹(k) is the input that gives the output k. Set f(x) = k and solve.
+2. f⁻¹(9) is the x with f(x) = 9: (x - 1)/2 = 9.
+3. x - 1 = 18, so x = 19.
+
+Answer: 19
+"""
+working_regular = """
+1. f⁻¹(9) is the x with f(x) = 9: (x - 1)/2 = 9.
+2. x - 1 = 18, so x = 19.
+
+Answer: 19
+"""
 difficulty = 0.95
 generated = true

@@ -345,23 +345,7 @@ function StudySession({
         <>
           <h2>{activity.content.title}</h2>
           <ExplanationToggle level={level} onChange={setLevel} />
-          <div className="content-body">
-            {contentParagraphs(explanationText(activity.content, level)).map((paragraph, index) => (
-              <p key={index}>
-                {paragraphSegments(paragraph).map((segment, part) =>
-                  segment.kind === "figure" ? (
-                    <span key={part} className="content-figure">
-                      {segment.text}
-                    </span>
-                  ) : (
-                    <span key={part} className="content-text">
-                      {segment.text}
-                    </span>
-                  ),
-                )}
-              </p>
-            ))}
-          </div>
+          <ContentBody text={explanationText(activity.content, level)} />
           <div className="actions">
             <button
               className="button"
@@ -384,6 +368,29 @@ function StudySession({
         />
       )}
     </article>
+  );
+}
+
+/** Lesson, worked-example or working text, with figures kept on one line. */
+function ContentBody({ text }: { text: string }) {
+  return (
+    <div className="content-body">
+      {contentParagraphs(text).map((paragraph, index) => (
+        <p key={index}>
+          {paragraphSegments(paragraph).map((segment, part) =>
+            segment.kind === "figure" ? (
+              <span key={part} className="content-figure">
+                {segment.text}
+              </span>
+            ) : (
+              <span key={part} className="content-text">
+                {segment.text}
+              </span>
+            ),
+          )}
+        </p>
+      ))}
+    </div>
   );
 }
 
@@ -421,6 +428,7 @@ function QuestionCard({
   const { api, learnerId } = useLearner();
   const [answer, setAnswer] = useState("");
   const [result, setResult] = useState<AnswerResult | null>(null);
+  const [explanationLevel] = useExplanationLevel();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const choices = answerChoices(question);
@@ -515,13 +523,27 @@ function QuestionCard({
                   ) : null}
                 </p>
                 <p>
-                  {evaluating
-                    ? "Carry on with the evaluation. After it, the lesson and worked examples show how to get answers like this one."
-                    : "Look back at the worked examples to see how to get it. You can answer this question again after you finish them."}
+                  {result.working
+                    ? "See how to work it out below."
+                    : evaluating
+                      ? "Carry on with the evaluation. After it, the lesson and worked examples show how to get answers like this one."
+                      : "Look back at the worked examples to see how to get it. You can answer this question again after you finish them."}
                 </p>
               </>
             )}
           </div>
+          {result.working && (
+            <details className="working" open={!result.is_correct}>
+              <summary>How to work it out</summary>
+              <ContentBody
+                text={
+                  explanationLevel === "regular" && result.working_regular
+                    ? result.working_regular
+                    : result.working
+                }
+              />
+            </details>
+          )}
           <div className="actions">
             <button type="button" className="button" onClick={onNext}>
               Next

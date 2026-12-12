@@ -308,6 +308,17 @@ generated = true
 prompt = "What is the range of the data 38, 36, 21, 10, 18, 26, 17, 22?"
 type = "short_answer"
 answer = "28"
+working = """
+1. The range shows how spread out the data is. Find the largest and the smallest values.
+2. Range = largest - smallest = 38 - 10 = 28.
+
+Answer: 28
+"""
+working_regular = """
+1. Range = largest - smallest = 38 - 10 = 28.
+
+Answer: 28
+"""
 difficulty = 0.15
 generated = true
 
@@ -321,6 +332,17 @@ difficulty = 0.2
 prompt = "What is the range of the data 5, 27, 34, 2, 11, 15, 12, 39?"
 type = "short_answer"
 answer = "37"
+working = """
+1. The range shows how spread out the data is. Find the largest and the smallest values.
+2. Range = largest - smallest = 39 - 2 = 37.
+
+Answer: 37
+"""
+working_regular = """
+1. Range = largest - smallest = 39 - 2 = 37.
+
+Answer: 37
+"""
 difficulty = 0.22
 generated = true
 
@@ -335,6 +357,17 @@ difficulty = 0.3
 prompt = "What is the range of the data 26, 30, 1, 26, 2, 29, 24?"
 type = "short_answer"
 answer = "29"
+working = """
+1. The range shows how spread out the data is. Find the largest and the smallest values.
+2. Range = largest - smallest = 30 - 1 = 29.
+
+Answer: 29
+"""
+working_regular = """
+1. Range = largest - smallest = 30 - 1 = 29.
+
+Answer: 29
+"""
 difficulty = 0.3
 generated = true
 
@@ -342,6 +375,18 @@ generated = true
 prompt = "Shoe sizes of a class: size 37: 8 pupils; size 38: 7 pupils; size 39: 2 pupils; size 40: 2 pupils. What is the modal size?"
 type = "short_answer"
 answer = "37"
+working = """
+1. The mode is the value with the highest frequency (the one that happens most often). Look for the biggest number of pupils.
+2. Size 37 has the most pupils (8).
+
+Answer: 37
+"""
+working_regular = """
+1. The mode is the value with the highest frequency.
+2. Size 37 has the most pupils (8).
+
+Answer: 37
+"""
 difficulty = 0.37
 generated = true
 
@@ -349,6 +394,18 @@ generated = true
 prompt = "Shoe sizes of a class: size 39: 2 pupils; size 40: 5 pupils; size 41: 9 pupils; size 42: 2 pupils. What is the modal size?"
 type = "short_answer"
 answer = "41"
+working = """
+1. The mode is the value with the highest frequency (the one that happens most often). Look for the biggest number of pupils.
+2. Size 41 has the most pupils (9).
+
+Answer: 41
+"""
+working_regular = """
+1. The mode is the value with the highest frequency.
+2. Size 41 has the most pupils (9).
+
+Answer: 41
+"""
 difficulty = 0.44
 generated = true
 
@@ -363,6 +420,20 @@ difficulty = 0.5
 prompt = "Goals scored by a team in 30 matches: 1 goal in 2 matches; 2 goals in 7 matches; 3 goals in 5 matches; 4 goals in 9 matches; 5 goals in 7 matches. What is the mean number of goals per match?"
 type = "short_answer"
 answer = "3.4"
+working = """
+1. Find the total number of goals. For each row, multiply the goals by the number of matches, then add: Σfx = 1 × 2 + 2 × 7 + 3 × 5 + 4 × 9 + 5 × 7 = 102.
+2. Add the matches to get the total number of matches: Σf = 30.
+3. Mean = total goals ÷ number of matches = 102 ÷ 30 = 3.4.
+
+Answer: 3.4
+"""
+working_regular = """
+1. Total goals = Σfx = 1 × 2 + 2 × 7 + 3 × 5 + 4 × 9 + 5 × 7 = 102.
+2. Number of matches = Σf = 30.
+3. Mean = 102 ÷ 30 = 3.4.
+
+Answer: 3.4
+"""
 difficulty = 0.51
 generated = true
 
@@ -370,6 +441,20 @@ generated = true
 prompt = "Goals scored by a team in 15 matches: 2 goals in 2 matches; 3 goals in 1 match; 4 goals in 1 match; 5 goals in 5 matches; 6 goals in 6 matches. What is the mean number of goals per match?"
 type = "short_answer"
 answer = "4.8"
+working = """
+1. Find the total number of goals. For each row, multiply the goals by the number of matches, then add: Σfx = 2 × 2 + 3 × 1 + 4 × 1 + 5 × 5 + 6 × 6 = 72.
+2. Add the matches to get the total number of matches: Σf = 15.
+3. Mean = total goals ÷ number of matches = 72 ÷ 15 = 4.8.
+
+Answer: 4.8
+"""
+working_regular = """
+1. Total goals = Σfx = 2 × 2 + 3 × 1 + 4 × 1 + 5 × 5 + 6 × 6 = 72.
+2. Number of matches = Σf = 15.
+3. Mean = 72 ÷ 15 = 4.8.
+
+Answer: 4.8
+"""
 difficulty = 0.59
 generated = true
 
@@ -383,6 +468,21 @@ difficulty = 0.6
 prompt = "Test marks out of 10: mark 5: 2 pupils; mark 6: 8 pupils; mark 7: 5 pupils; mark 8: 8 pupils; mark 9: 8 pupils. What is the median mark?"
 type = "short_answer"
 answer = "8"
+working = """
+1. The median is the middle value when all the marks are put in order.
+2. There are 31 pupils, so the median is the 16th mark in order.
+3. Add up the frequencies as you go down the table (running totals): 2, 10, 15, 23, 31. These tell you how far through the ordered list each mark goes.
+4. Find the first running total that reaches the middle position. That row's mark is the median: 8.
+
+Answer: 8
+"""
+working_regular = """
+1. There are 31 pupils, so the median is the 16th mark in order.
+2. Running totals of the frequencies: 2, 10, 15, 23, 31.
+3. Reading off the table, the median is 8.
+
+Answer: 8
+"""
 difficulty = 0.66
 generated = true
 
@@ -390,6 +490,21 @@ generated = true
 prompt = "Test marks out of 10: mark 1: 4 pupils; mark 2: 5 pupils; mark 3: 7 pupils; mark 4: 4 pupils. What is the median mark?"
 type = "short_answer"
 answer = "3"
+working = """
+1. The median is the middle value when all the marks are put in order.
+2. There are 20 pupils, so the median is the mean of the 10th and 11th marks in order.
+3. Add up the frequencies as you go down the table (running totals): 4, 9, 16, 20. These tell you how far through the ordered list each mark goes.
+4. Find the first running total that reaches the middle position. That row's mark is the median: 3.
+
+Answer: 3
+"""
+working_regular = """
+1. There are 20 pupils, so the median is the mean of the 10th and 11th marks in order.
+2. Running totals of the frequencies: 4, 9, 16, 20.
+3. Reading off the table, the median is 3.
+
+Answer: 3
+"""
 difficulty = 0.73
 generated = true
 
@@ -397,6 +512,20 @@ generated = true
 prompt = "The mean of five numbers is 10. Four of them are 9, 3, 15 and 10. What is the fifth number?"
 type = "short_answer"
 answer = "13"
+working = """
+1. Mean = total ÷ how many, so total = mean × how many. Total of all five = 5 × 10 = 50.
+2. The four we know add up to 9 + 3 + 15 + 10 = 37.
+3. Fifth = 50 - 37 = 13.
+4. Check: (37 + 13) ÷ 5 = 50 ÷ 5 = 10. ✓
+
+Answer: 13
+"""
+working_regular = """
+1. Total of all five = 5 × 10 = 50.
+2. Fifth = 50 - 37 = 13.
+
+Answer: 13
+"""
 difficulty = 0.8
 generated = true
 
@@ -404,6 +533,20 @@ generated = true
 prompt = "The mean of five numbers is 9. Four of them are 3, 10, 8 and 12. What is the fifth number?"
 type = "short_answer"
 answer = "12"
+working = """
+1. Mean = total ÷ how many, so total = mean × how many. Total of all five = 5 × 9 = 45.
+2. The four we know add up to 3 + 10 + 8 + 12 = 33.
+3. Fifth = 45 - 33 = 12.
+4. Check: (33 + 12) ÷ 5 = 45 ÷ 5 = 9. ✓
+
+Answer: 12
+"""
+working_regular = """
+1. Total of all five = 5 × 9 = 45.
+2. Fifth = 45 - 33 = 12.
+
+Answer: 12
+"""
 difficulty = 0.88
 generated = true
 
@@ -411,6 +554,20 @@ generated = true
 prompt = "The mean of five numbers is 9. Four of them are 2, 15, 6 and 10. What is the fifth number?"
 type = "short_answer"
 answer = "12"
+working = """
+1. Mean = total ÷ how many, so total = mean × how many. Total of all five = 5 × 9 = 45.
+2. The four we know add up to 2 + 15 + 6 + 10 = 33.
+3. Fifth = 45 - 33 = 12.
+4. Check: (33 + 12) ÷ 5 = 45 ÷ 5 = 9. ✓
+
+Answer: 12
+"""
+working_regular = """
+1. Total of all five = 5 × 9 = 45.
+2. Fifth = 45 - 33 = 12.
+
+Answer: 12
+"""
 difficulty = 0.95
 generated = true
 
@@ -655,6 +812,17 @@ generated = true
 prompt = "A coin is tossed 30 times and lands heads 10 times. What is the experimental probability of heads? Give a fraction in lowest terms, for example 2/5."
 type = "short_answer"
 answer = "1/3"
+working = """
+1. Experimental probability = number of times it happened ÷ number of trials.
+2. Heads happened 10 times in 30 tosses: 10/30. In lowest terms that is 1/3.
+
+Answer: 1/3
+"""
+working_regular = """
+1. Experimental probability = 10/30 = 1/3.
+
+Answer: 1/3
+"""
 difficulty = 0.15
 generated = true
 
@@ -662,6 +830,17 @@ generated = true
 prompt = "A coin is tossed 20 times and lands heads 10 times. What is the experimental probability of heads? Give a fraction in lowest terms, for example 2/5."
 type = "short_answer"
 answer = "1/2"
+working = """
+1. Experimental probability = number of times it happened ÷ number of trials.
+2. Heads happened 10 times in 20 tosses: 10/20. In lowest terms that is 1/2.
+
+Answer: 1/2
+"""
+working_regular = """
+1. Experimental probability = 10/20 = 1/2.
+
+Answer: 1/2
+"""
 difficulty = 0.22
 generated = true
 
@@ -682,6 +861,17 @@ difficulty = 0.3
 prompt = "A coin is tossed 50 times and lands heads 17 times. What is the experimental probability of heads? Give a fraction in lowest terms, for example 2/5."
 type = "short_answer"
 answer = "17/50"
+working = """
+1. Experimental probability = number of times it happened ÷ number of trials.
+2. Heads happened 17 times in 50 tosses: 17/50. This is already in lowest terms.
+
+Answer: 17/50
+"""
+working_regular = """
+1. Experimental probability = 17/50 = 17/50.
+
+Answer: 17/50
+"""
 difficulty = 0.3
 generated = true
 
@@ -689,6 +879,18 @@ generated = true
 prompt = "Records show that 75 out of 100 seeds germinate. If you plant 160 seeds, how many would you expect to germinate?"
 type = "short_answer"
 answer = "120"
+working = """
+1. 75 out of 100 is 75/100 = 3/4. This is the probability that a seed germinates.
+2. Expected number = probability × number planted = 3/4 × 160 = 120.
+
+Answer: 120
+"""
+working_regular = """
+1. The germination rate is 3/4.
+2. Expected = 3/4 × 160 = 120.
+
+Answer: 120
+"""
 difficulty = 0.37
 generated = true
 
@@ -703,6 +905,18 @@ difficulty = 0.4
 prompt = "Records show that 85 out of 100 seeds germinate. If you plant 80 seeds, how many would you expect to germinate?"
 type = "short_answer"
 answer = "68"
+working = """
+1. 85 out of 100 is 85/100 = 17/20. This is the probability that a seed germinates.
+2. Expected number = probability × number planted = 17/20 × 80 = 68.
+
+Answer: 68
+"""
+working_regular = """
+1. The germination rate is 17/20.
+2. Expected = 17/20 × 80 = 68.
+
+Answer: 68
+"""
 difficulty = 0.44
 generated = true
 
@@ -718,6 +932,17 @@ prompt = "A spinner is spun 240 times and lands on red 60 times. What is the bes
 type = "multiple_choice"
 options = ["7/20", "1/4", "1/60", "3/4"]
 answer = "1/4"
+working = """
+1. The best estimate is the experimental probability: times it landed on red ÷ number of spins.
+2. 60/240. Simplify: 60/240 = 1/4.
+
+Answer: 1/4
+"""
+working_regular = """
+1. Estimate = 60/240 = 1/4.
+
+Answer: 1/4
+"""
 difficulty = 0.51
 generated = true
 
@@ -726,6 +951,17 @@ prompt = "A spinner is spun 100 times and lands on red 30 times. What is the bes
 type = "multiple_choice"
 options = ["1/30", "2/5", "7/10", "3/10"]
 answer = "3/10"
+working = """
+1. The best estimate is the experimental probability: times it landed on red ÷ number of spins.
+2. 30/100. Simplify: 30/100 = 3/10.
+
+Answer: 3/10
+"""
+working_regular = """
+1. Estimate = 30/100 = 3/10.
+
+Answer: 3/10
+"""
 difficulty = 0.59
 generated = true
 
@@ -733,6 +969,17 @@ generated = true
 prompt = "A basketball player scores with 3/10 of her shots. About how many of her next 500 shots would you expect her to score?"
 type = "short_answer"
 answer = "150"
+working = """
+1. Expected number = probability × number of tries.
+2. 3/10 × 500 = 150.
+
+Answer: 150
+"""
+working_regular = """
+1. 3/10 × 500 = 150.
+
+Answer: 150
+"""
 difficulty = 0.66
 generated = true
 
@@ -740,6 +987,17 @@ generated = true
 prompt = "A basketball player scores with 1/5 of her shots. About how many of her next 300 shots would you expect her to score?"
 type = "short_answer"
 answer = "60"
+working = """
+1. Expected number = probability × number of tries.
+2. 1/5 × 300 = 60.
+
+Answer: 60
+"""
+working_regular = """
+1. 1/5 × 300 = 60.
+
+Answer: 60
+"""
 difficulty = 0.73
 generated = true
 
@@ -747,6 +1005,11 @@ generated = true
 prompt = "True or false: if a coin lands heads 5 times in a row, tails is more likely next time."
 type = "true_false"
 answer = "False"
+working = """
+1. Each toss is independent; the coin has no memory.
+
+Answer: False
+"""
 difficulty = 0.8
 generated = true
 
@@ -754,6 +1017,11 @@ generated = true
 prompt = "True or false: an experimental probability can be different from the theoretical probability."
 type = "true_false"
 answer = "True"
+working = """
+1. It is based on what actually happened in the trials.
+
+Answer: True
+"""
 difficulty = 0.88
 generated = true
 
@@ -761,5 +1029,10 @@ generated = true
 prompt = "True or false: a die rolled 60 times must show a six exactly 10 times."
 type = "true_false"
 answer = "False"
+working = """
+1. 10 sixes is what we expect on average, but the actual count varies.
+
+Answer: False
+"""
 difficulty = 0.95
 generated = true

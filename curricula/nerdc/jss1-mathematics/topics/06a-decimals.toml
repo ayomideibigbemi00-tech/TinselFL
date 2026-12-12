@@ -262,6 +262,17 @@ generated = true
 prompt = "Work out 3.7 + 16.5."
 type = "short_answer"
 answer = "20.2"
+working = """
+1. Write the numbers one above the other with the decimal points exactly in line. Then ones are under ones and tenths are under tenths. Fill empty places with zeros so both have 1 decimal place:
+       3.7
+    + 16.5
+    ------
+      20.2
+2. Add column by column from the right, just as with whole numbers, carrying when a column adds up to 10 or more. Put the point in the answer straight below the other points.
+3. So 3.7 + 16.5 = 20.2.
+
+Answer: 20.2
+"""
 difficulty = 0.15
 generated = true
 
@@ -269,6 +280,17 @@ generated = true
 prompt = "Work out 1.5 + 10.3."
 type = "short_answer"
 answer = "11.8"
+working = """
+1. Write the numbers one above the other with the decimal points exactly in line. Then ones are under ones and tenths are under tenths. Fill empty places with zeros so both have 1 decimal place:
+       1.5
+    + 10.3
+    ------
+      11.8
+2. Add column by column from the right, just as with whole numbers, carrying when a column adds up to 10 or more. Put the point in the answer straight below the other points.
+3. So 1.5 + 10.3 = 11.8.
+
+Answer: 11.8
+"""
 difficulty = 0.22
 generated = true
 
@@ -277,12 +299,30 @@ prompt = "Work out 4.6 + 2.35."
 type = "short_answer"
 answer = "6.95"
 check = "4.6 + 2.35"
+working = """
+1. Line up the decimal points. Give 4.6 a zero so both have 2 decimal places: 4.60 + 2.35.
+2. Add column by column from the right: hundredths 0 + 5 = 5; tenths 6 + 3 = 9; ones 4 + 2 = 6.
+3. Put the point straight below the other points: 6.95.
+
+Answer: 6.95
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
 prompt = "Work out 5.1 + 9.5."
 type = "short_answer"
 answer = "14.6"
+working = """
+1. Write the numbers one above the other with the decimal points exactly in line. Then ones are under ones and tenths are under tenths. Fill empty places with zeros so both have 1 decimal place:
+       5.1
+    +  9.5
+    ------
+      14.6
+2. Add column by column from the right, just as with whole numbers, carrying when a column adds up to 10 or more. Put the point in the answer straight below the other points.
+3. So 5.1 + 9.5 = 14.6.
+
+Answer: 14.6
+"""
 difficulty = 0.3
 generated = true
 
@@ -290,6 +330,17 @@ generated = true
 prompt = "Work out 12.4 + 4.7."
 type = "short_answer"
 answer = "17.1"
+working = """
+1. Write the numbers one above the other with the decimal points exactly in line. Then ones are under ones and tenths are under tenths. Fill empty places with zeros so both have 1 decimal place:
+      12.4
+    +  4.7
+    ------
+      17.1
+2. Add column by column from the right, just as with whole numbers, carrying when a column adds up to 10 or more. Put the point in the answer straight below the other points.
+3. So 12.4 + 4.7 = 17.1.
+
+Answer: 17.1
+"""
 difficulty = 0.37
 generated = true
 
@@ -298,12 +349,30 @@ prompt = "Work out 10 - 6.28."
 type = "short_answer"
 answer = "3.72"
 check = "10 - 6.28"
+working = """
+1. Line up the points. Write 10 as 10.00 so both have 2 decimal places: 10.00 - 6.28.
+2. Subtract from the right, borrowing when the top digit is too small: 10.00 - 6.28 = 3.72.
+3. Check: 3.72 + 6.28 = 10.00.
+
+Answer: 3.72
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
 prompt = "Work out 20.7 - 5.51."
 type = "short_answer"
 answer = "15.19"
+working = """
+1. Write the numbers one above the other with the decimal points exactly in line. Then tenths are under tenths and hundredths under hundredths. Fill empty places with zeros so both have 2 decimal places:
+      20.70
+    -  5.51
+    -------
+      15.19
+2. Take away column by column from the right, just as with whole numbers, borrowing when the top digit is too small. Put the point in the answer straight below the other points.
+3. So 20.7 - 5.51 = 15.19.
+
+Answer: 15.19
+"""
 difficulty = 0.44
 generated = true
 
@@ -312,12 +381,30 @@ prompt = "Work out 12.07 - 4.9."
 type = "short_answer"
 answer = "7.17"
 check = "12.07 - 4.9"
+working = """
+1. Line up the points. Write 4.9 as 4.90 so both have 2 decimal places: 12.07 - 4.90.
+2. Subtract from the right, borrowing when the top digit is too small: 12.07 - 4.90 = 7.17.
+3. Check: 7.17 + 4.90 = 12.07.
+
+Answer: 7.17
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
 prompt = "Work out 18.27 - 15.3."
 type = "short_answer"
 answer = "2.97"
+working = """
+1. Write the numbers one above the other with the decimal points exactly in line. Then tenths are under tenths and hundredths under hundredths. Fill empty places with zeros so both have 2 decimal places:
+      18.27
+    - 15.30
+    -------
+       2.97
+2. Take away column by column from the right, just as with whole numbers, borrowing when the top digit is too small. Put the point in the answer straight below the other points.
+3. So 18.27 - 15.3 = 2.97.
+
+Answer: 2.97
+"""
 difficulty = 0.51
 generated = true
 
@@ -325,6 +412,17 @@ generated = true
 prompt = "Work out 38 - 11.18."
 type = "short_answer"
 answer = "26.82"
+working = """
+1. Write the numbers one above the other with the decimal points exactly in line. Then tenths are under tenths and hundredths under hundredths. Fill empty places with zeros so both have 2 decimal places:
+      38.00
+    - 11.18
+    -------
+      26.82
+2. Take away column by column from the right, just as with whole numbers, borrowing when the top digit is too small. Put the point in the answer straight below the other points.
+3. So 38 - 11.18 = 26.82.
+
+Answer: 26.82
+"""
 difficulty = 0.59
 generated = true
 
@@ -333,12 +431,30 @@ prompt = "A tailor has 5 m of cloth. She uses 1.75 m for a skirt and 2.4 m for a
 type = "short_answer"
 answer = "0.85"
 check = "5 - 1.75 - 2.4"
+working = """
+1. First find how much she uses: 1.75 + 2.40 = 4.15 m.
+2. Then take it from what she had: 5.00 - 4.15 = 0.85 m.
+3. Check: 0.85 + 4.15 = 5.00.
+
+Answer: 0.85
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
 prompt = "Work out 13 - 10.75."
 type = "short_answer"
 answer = "2.25"
+working = """
+1. Write the numbers one above the other with the decimal points exactly in line. Then tenths are under tenths and hundredths under hundredths. Fill empty places with zeros so both have 2 decimal places:
+      13.00
+    - 10.75
+    -------
+       2.25
+2. Take away column by column from the right, just as with whole numbers, borrowing when the top digit is too small. Put the point in the answer straight below the other points.
+3. So 13 - 10.75 = 2.25.
+
+Answer: 2.25
+"""
 difficulty = 0.66
 generated = true
 
@@ -346,6 +462,17 @@ generated = true
 prompt = "Work out 11 - 3.68."
 type = "short_answer"
 answer = "7.32"
+working = """
+1. Write the numbers one above the other with the decimal points exactly in line. Then tenths are under tenths and hundredths under hundredths. Fill empty places with zeros so both have 2 decimal places:
+      11.00
+    -  3.68
+    -------
+       7.32
+2. Take away column by column from the right, just as with whole numbers, borrowing when the top digit is too small. Put the point in the answer straight below the other points.
+3. So 11 - 3.68 = 7.32.
+
+Answer: 7.32
+"""
 difficulty = 0.73
 generated = true
 
@@ -353,6 +480,21 @@ generated = true
 prompt = "A tailor has 7 m of cloth. She uses 1.88 m for a dress and 1.8 m for a pair of trousers. How many metres of cloth are left?"
 type = "short_answer"
 answer = "3.32"
+working = """
+1. First find how much cloth she used. Add the two lengths, with the decimal points in line:
+      1.88
+    + 1.80
+    ------
+      3.68
+2. Then take that away from what she had. Write 7 as 7.00 so both numbers have 2 decimal places:
+      7.00
+    - 3.68
+    ------
+      3.32
+3. So 3.32 m of cloth is left.
+
+Answer: 3.32
+"""
 difficulty = 0.8
 generated = true
 
@@ -360,6 +502,21 @@ generated = true
 prompt = "A tailor has 11 m of cloth. She uses 1.38 m for a dress and 2.4 m for a pair of trousers. How many metres of cloth are left?"
 type = "short_answer"
 answer = "7.22"
+working = """
+1. First find how much cloth she used. Add the two lengths, with the decimal points in line:
+      1.38
+    + 2.40
+    ------
+      3.78
+2. Then take that away from what she had. Write 11 as 11.00 so both numbers have 2 decimal places:
+      11.00
+    -  3.78
+    -------
+       7.22
+3. So 7.22 m of cloth is left.
+
+Answer: 7.22
+"""
 difficulty = 0.88
 generated = true
 
@@ -367,5 +524,20 @@ generated = true
 prompt = "A tailor has 6 m of cloth. She uses 1.89 m for a dress and 1.6 m for a pair of trousers. How many metres of cloth are left?"
 type = "short_answer"
 answer = "2.51"
+working = """
+1. First find how much cloth she used. Add the two lengths, with the decimal points in line:
+      1.89
+    + 1.60
+    ------
+      3.49
+2. Then take that away from what she had. Write 6 as 6.00 so both numbers have 2 decimal places:
+      6.00
+    - 3.49
+    ------
+      2.51
+3. So 2.51 m of cloth is left.
+
+Answer: 2.51
+"""
 difficulty = 0.95
 generated = true

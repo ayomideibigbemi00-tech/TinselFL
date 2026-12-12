@@ -269,6 +269,20 @@ generated = true
 prompt = "Fill the gap: 1/2 = ?/6. Type the missing number."
 type = "short_answer"
 answer = "3"
+working = """
+1. Look at the bottom numbers (denominators) first. What was 2 multiplied by to get 6? 6 ÷ 2 = 3, so it was multiplied by 3.
+2. To keep the fraction the same size, do the same to the top number (numerator): 1 × 3 = 3.
+3. Check: divide the top and bottom of 3/6 by 3 and you get back 1/2.
+
+Answer: 3
+"""
+working_regular = """
+1. The denominator was multiplied by 6 ÷ 2 = 3.
+2. Multiply the numerator by 3 too: 1 × 3 = 3.
+3. Check: divide the top and bottom of 3/6 by 3 and you get back 1/2.
+
+Answer: 3
+"""
 difficulty = 0.15
 generated = true
 
@@ -276,6 +290,21 @@ generated = true
 prompt = "Write 9/12 in its lowest terms. Give a fraction like 2/3."
 type = "short_answer"
 answer = "3/4"
+working = """
+1. A fraction is in its lowest terms when no number except 1 divides both the top and the bottom.
+2. Find the biggest number that divides both 9 and 12. That is their HCF, which is 3.
+3. Divide the top and the bottom by 3: 9 ÷ 3 = 3 and 12 ÷ 3 = 4.
+4. Check: no number except 1 divides both 3 and 4, so 9/12 = 3/4.
+
+Answer: 3/4
+"""
+working_regular = """
+1. The HCF of 9 and 12 is 3.
+2. Divide the top and the bottom by 3: 9 ÷ 3 = 3 and 12 ÷ 3 = 4.
+3. Check: no number except 1 divides both 3 and 4, so 9/12 = 3/4.
+
+Answer: 3/4
+"""
 difficulty = 0.21
 generated = true
 
@@ -283,6 +312,20 @@ generated = true
 prompt = "Fill the gap: 2/3 = ?/30. Type the missing number."
 type = "short_answer"
 answer = "20"
+working = """
+1. Look at the bottom numbers (denominators) first. What was 3 multiplied by to get 30? 30 ÷ 3 = 10, so it was multiplied by 10.
+2. To keep the fraction the same size, do the same to the top number (numerator): 2 × 10 = 20.
+3. Check: divide the top and bottom of 20/30 by 10 and you get back 2/3.
+
+Answer: 20
+"""
+working_regular = """
+1. The denominator was multiplied by 30 ÷ 3 = 10.
+2. Multiply the numerator by 10 too: 2 × 10 = 20.
+3. Check: divide the top and bottom of 20/30 by 10 and you get back 2/3.
+
+Answer: 20
+"""
 difficulty = 0.28
 generated = true
 
@@ -291,6 +334,14 @@ prompt = "Write 18/24 in its lowest terms (for example 2/5)."
 type = "short_answer"
 answer = "3/4"
 check = "18/24"
+working = """
+1. A fraction is in its lowest terms when no number except 1 divides both the top and the bottom.
+2. The biggest number that divides both 18 and 24 is their HCF, 6.
+3. Divide the top and the bottom by 6: 18 ÷ 6 = 3 and 24 ÷ 6 = 4.
+4. So 18/24 = 3/4.
+
+Answer: 3/4
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -298,12 +349,35 @@ prompt = "Which fraction is NOT equivalent to 2/3?"
 type = "multiple_choice"
 options = ["4/6", "10/15", "12/18", "6/8"]
 answer = "6/8"
+working = """
+1. Equivalent fractions are the same size. You get one by multiplying (or dividing) the top and bottom of 2/3 by the same number.
+2. 4/6 is 2/3 with top and bottom × 2. 10/15 is × 5, and 12/18 is × 6. These are all equivalent.
+3. 6/8: to get 6 on top, 2/3 is multiplied by 3, which would give 6/9 at the bottom, not 6/8. In lowest terms 6/8 = 3/4.
+4. So 6/8 is not equivalent to 2/3.
+
+Answer: 6/8
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
 prompt = "Write 5/10 in its lowest terms. Give a fraction like 2/3."
 type = "short_answer"
 answer = "1/2"
+working = """
+1. A fraction is in its lowest terms when no number except 1 divides both the top and the bottom.
+2. Find the biggest number that divides both 5 and 10. That is their HCF, which is 5.
+3. Divide the top and the bottom by 5: 5 ÷ 5 = 1 and 10 ÷ 5 = 2.
+4. Check: no number except 1 divides both 1 and 2, so 5/10 = 1/2.
+
+Answer: 1/2
+"""
+working_regular = """
+1. The HCF of 5 and 10 is 5.
+2. Divide the top and the bottom by 5: 5 ÷ 5 = 1 and 10 ÷ 5 = 2.
+3. Check: no number except 1 divides both 1 and 2, so 5/10 = 1/2.
+
+Answer: 1/2
+"""
 difficulty = 0.34
 generated = true
 
@@ -312,12 +386,33 @@ prompt = "2/7 = ?/56. What is the missing numerator?"
 type = "short_answer"
 answer = "16"
 check = "2 * 56 / 7"
+working = """
+1. The numerator is the top number. Look at the bottom numbers first: 56 ÷ 7 = 8, so the bottom was multiplied by 8.
+2. Do the same to the top to keep the fraction the same size: 2 × 8 = 16.
+3. Check: 16/56 divided by 8 on top and bottom gives 2/7.
+
+Answer: 16
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
 prompt = "Fill the gap: 1/4 = ?/24. Type the missing number."
 type = "short_answer"
 answer = "6"
+working = """
+1. Look at the bottom numbers (denominators) first. What was 4 multiplied by to get 24? 24 ÷ 4 = 6, so it was multiplied by 6.
+2. To keep the fraction the same size, do the same to the top number (numerator): 1 × 6 = 6.
+3. Check: divide the top and bottom of 6/24 by 6 and you get back 1/4.
+
+Answer: 6
+"""
+working_regular = """
+1. The denominator was multiplied by 24 ÷ 4 = 6.
+2. Multiply the numerator by 6 too: 1 × 6 = 6.
+3. Check: divide the top and bottom of 6/24 by 6 and you get back 1/4.
+
+Answer: 6
+"""
 difficulty = 0.4
 generated = true
 
@@ -325,6 +420,21 @@ generated = true
 prompt = "Write 7/21 in its lowest terms. Give a fraction like 2/3."
 type = "short_answer"
 answer = "1/3"
+working = """
+1. A fraction is in its lowest terms when no number except 1 divides both the top and the bottom.
+2. Find the biggest number that divides both 7 and 21. That is their HCF, which is 7.
+3. Divide the top and the bottom by 7: 7 ÷ 7 = 1 and 21 ÷ 7 = 3.
+4. Check: no number except 1 divides both 1 and 3, so 7/21 = 1/3.
+
+Answer: 1/3
+"""
+working_regular = """
+1. The HCF of 7 and 21 is 7.
+2. Divide the top and the bottom by 7: 7 ÷ 7 = 1 and 21 ÷ 7 = 3.
+3. Check: no number except 1 divides both 1 and 3, so 7/21 = 1/3.
+
+Answer: 1/3
+"""
 difficulty = 0.47
 generated = true
 
@@ -332,6 +442,20 @@ generated = true
 prompt = "Fill the gap: 3/7 = ?/42. Type the missing number."
 type = "short_answer"
 answer = "18"
+working = """
+1. Look at the bottom numbers (denominators) first. What was 7 multiplied by to get 42? 42 ÷ 7 = 6, so it was multiplied by 6.
+2. To keep the fraction the same size, do the same to the top number (numerator): 3 × 6 = 18.
+3. Check: divide the top and bottom of 18/42 by 6 and you get back 3/7.
+
+Answer: 18
+"""
+working_regular = """
+1. The denominator was multiplied by 42 ÷ 7 = 6.
+2. Multiply the numerator by 6 too: 3 × 6 = 18.
+3. Check: divide the top and bottom of 18/42 by 6 and you get back 3/7.
+
+Answer: 18
+"""
 difficulty = 0.53
 generated = true
 
@@ -340,12 +464,35 @@ prompt = "Write 84/126 in its lowest terms (for example 2/5)."
 type = "short_answer"
 answer = "2/3"
 check = "84/126"
+working = """
+1. A fraction is in its lowest terms when no number except 1 divides both the top and the bottom.
+2. Find the HCF of 84 and 126: 84 = 2 × 2 × 3 × 7 and 126 = 2 × 3 × 3 × 7. Shared primes: 2, 3, 7, so the HCF is 2 × 3 × 7 = 42.
+3. Divide the top and the bottom by 42: 84 ÷ 42 = 2 and 126 ÷ 42 = 3.
+4. So 84/126 = 2/3.
+
+Answer: 2/3
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
 prompt = "Write 18/27 in its lowest terms. Give a fraction like 2/3."
 type = "short_answer"
 answer = "2/3"
+working = """
+1. A fraction is in its lowest terms when no number except 1 divides both the top and the bottom.
+2. Find the biggest number that divides both 18 and 27. That is their HCF, which is 9.
+3. Divide the top and the bottom by 9: 18 ÷ 9 = 2 and 27 ÷ 9 = 3.
+4. Check: no number except 1 divides both 2 and 3, so 18/27 = 2/3.
+
+Answer: 2/3
+"""
+working_regular = """
+1. The HCF of 18 and 27 is 9.
+2. Divide the top and the bottom by 9: 18 ÷ 9 = 2 and 27 ÷ 9 = 3.
+3. Check: no number except 1 divides both 2 and 3, so 18/27 = 2/3.
+
+Answer: 2/3
+"""
 difficulty = 0.6
 generated = true
 
@@ -353,6 +500,20 @@ generated = true
 prompt = "Fill the gap: 1/2 = ?/14. Type the missing number."
 type = "short_answer"
 answer = "7"
+working = """
+1. Look at the bottom numbers (denominators) first. What was 2 multiplied by to get 14? 14 ÷ 2 = 7, so it was multiplied by 7.
+2. To keep the fraction the same size, do the same to the top number (numerator): 1 × 7 = 7.
+3. Check: divide the top and bottom of 7/14 by 7 and you get back 1/2.
+
+Answer: 7
+"""
+working_regular = """
+1. The denominator was multiplied by 14 ÷ 2 = 7.
+2. Multiply the numerator by 7 too: 1 × 7 = 7.
+3. Check: divide the top and bottom of 7/14 by 7 and you get back 1/2.
+
+Answer: 7
+"""
 difficulty = 0.66
 generated = true
 
@@ -360,6 +521,21 @@ generated = true
 prompt = "Write 32/72 in its lowest terms. Give a fraction like 2/3."
 type = "short_answer"
 answer = "4/9"
+working = """
+1. A fraction is in its lowest terms when no number except 1 divides both the top and the bottom.
+2. Find the biggest number that divides both 32 and 72. That is their HCF, which is 8.
+3. Divide the top and the bottom by 8: 32 ÷ 8 = 4 and 72 ÷ 8 = 9.
+4. Check: no number except 1 divides both 4 and 9, so 32/72 = 4/9.
+
+Answer: 4/9
+"""
+working_regular = """
+1. The HCF of 32 and 72 is 8.
+2. Divide the top and the bottom by 8: 32 ÷ 8 = 4 and 72 ÷ 8 = 9.
+3. Check: no number except 1 divides both 4 and 9, so 32/72 = 4/9.
+
+Answer: 4/9
+"""
 difficulty = 0.72
 generated = true
 
@@ -367,6 +543,20 @@ generated = true
 prompt = "Fill the gap: 1/9 = ?/90. Type the missing number."
 type = "short_answer"
 answer = "10"
+working = """
+1. Look at the bottom numbers (denominators) first. What was 9 multiplied by to get 90? 90 ÷ 9 = 10, so it was multiplied by 10.
+2. To keep the fraction the same size, do the same to the top number (numerator): 1 × 10 = 10.
+3. Check: divide the top and bottom of 10/90 by 10 and you get back 1/9.
+
+Answer: 10
+"""
+working_regular = """
+1. The denominator was multiplied by 90 ÷ 9 = 10.
+2. Multiply the numerator by 10 too: 1 × 10 = 10.
+3. Check: divide the top and bottom of 10/90 by 10 and you get back 1/9.
+
+Answer: 10
+"""
 difficulty = 0.79
 generated = true
 
@@ -374,6 +564,21 @@ generated = true
 prompt = "Write 56/64 in its lowest terms. Give a fraction like 2/3."
 type = "short_answer"
 answer = "7/8"
+working = """
+1. A fraction is in its lowest terms when no number except 1 divides both the top and the bottom.
+2. Find the biggest number that divides both 56 and 64. That is their HCF, which is 8.
+3. Divide the top and the bottom by 8: 56 ÷ 8 = 7 and 64 ÷ 8 = 8.
+4. Check: no number except 1 divides both 7 and 8, so 56/64 = 7/8.
+
+Answer: 7/8
+"""
+working_regular = """
+1. The HCF of 56 and 64 is 8.
+2. Divide the top and the bottom by 8: 56 ÷ 8 = 7 and 64 ÷ 8 = 8.
+3. Check: no number except 1 divides both 7 and 8, so 56/64 = 7/8.
+
+Answer: 7/8
+"""
 difficulty = 0.85
 generated = true
 
@@ -668,6 +873,18 @@ prompt = "Which is larger: 1/5 or 4/5?"
 type = "multiple_choice"
 options = ["1/5", "4/5"]
 answer = "4/5"
+working = """
+1. The bottom numbers are all 5, so the pieces are the same size. The fraction with more pieces (the bigger top number) is bigger.
+2. Now compare the top numbers, smallest first: 1 (for 1/5), 4 (for 4/5).
+
+Answer: 4/5
+"""
+working_regular = """
+1. Same denominator (5): compare the numerators.
+2. Numerators in order: 1 (for 1/5), 4 (for 4/5).
+
+Answer: 4/5
+"""
 difficulty = 0.2
 generated = true
 
@@ -676,6 +893,23 @@ prompt = "Which is larger: 1/2 or 3/4?"
 type = "multiple_choice"
 options = ["3/4", "1/2"]
 answer = "3/4"
+working = """
+1. The bottom numbers are different, so the pieces are different sizes. We cannot compare them yet. First make the bottom numbers the same.
+2. Use the LCM of 2 and 4, which is 4, as the new bottom number.
+3. For 1/2: 2 × 2 = 4, so multiply the top and bottom by 2. 1/2 = 2/4.
+4. 3/4 already has 4 at the bottom, so it stays 3/4.
+5. Now compare the top numbers, smallest first: 2 (for 1/2), 3 (for 3/4).
+
+Answer: 3/4
+"""
+working_regular = """
+1. Write each over the LCM of 2 and 4, which is 4.
+2. For 1/2: 2 × 2 = 4, so multiply the top and bottom by 2. 1/2 = 2/4.
+3. 3/4 already has 4 at the bottom, so it stays 3/4.
+4. Numerators in order: 2 (for 1/2), 3 (for 3/4).
+
+Answer: 3/4
+"""
 difficulty = 0.26
 generated = true
 
@@ -683,6 +917,13 @@ generated = true
 prompt = "What is the lowest common denominator of 5/6 and 3/8?"
 type = "short_answer"
 answer = "24"
+working = """
+1. The lowest common denominator is the smallest number that both bottom numbers divide into exactly. It is the LCM of 6 and 8.
+2. Multiples of 8: 8, 16, 24. Which is also a multiple of 6? 24 (6 × 4 = 24).
+3. So the lowest common denominator is 24.
+
+Answer: 24
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -690,6 +931,18 @@ prompt = "Which is larger: 7/8 or 1/8?"
 type = "multiple_choice"
 options = ["7/8", "1/8"]
 answer = "7/8"
+working = """
+1. The bottom numbers are all 8, so the pieces are the same size. The fraction with more pieces (the bigger top number) is bigger.
+2. Now compare the top numbers, smallest first: 1 (for 1/8), 7 (for 7/8).
+
+Answer: 7/8
+"""
+working_regular = """
+1. Same denominator (8): compare the numerators.
+2. Numerators in order: 1 (for 1/8), 7 (for 7/8).
+
+Answer: 7/8
+"""
 difficulty = 0.33
 generated = true
 
@@ -698,6 +951,23 @@ prompt = "Which is larger: 3/10 or 3/4?"
 type = "multiple_choice"
 options = ["3/10", "3/4"]
 answer = "3/4"
+working = """
+1. The bottom numbers are different, so the pieces are different sizes. We cannot compare them yet. First make the bottom numbers the same.
+2. Use the LCM of 4 and 10, which is 20, as the new bottom number.
+3. For 3/10: 10 × 2 = 20, so multiply the top and bottom by 2. 3/10 = 6/20.
+4. For 3/4: 4 × 5 = 20, so multiply the top and bottom by 5. 3/4 = 15/20.
+5. Now compare the top numbers, smallest first: 6 (for 3/10), 15 (for 3/4).
+
+Answer: 3/4
+"""
+working_regular = """
+1. Write each over the LCM of 4 and 10, which is 20.
+2. For 3/10: 10 × 2 = 20, so multiply the top and bottom by 2. 3/10 = 6/20.
+3. For 3/4: 4 × 5 = 20, so multiply the top and bottom by 5. 3/4 = 15/20.
+4. Numerators in order: 6 (for 3/10), 15 (for 3/4).
+
+Answer: 3/4
+"""
 difficulty = 0.39
 generated = true
 
@@ -706,6 +976,14 @@ prompt = "Which is the largest fraction?"
 type = "multiple_choice"
 options = ["3/4", "2/3", "5/8", "7/12"]
 answer = "3/4"
+working = """
+1. The bottom numbers are different, so first make them the same. The LCM of 4, 3, 8 and 12 is 24.
+2. 3/4 = 18/24; 2/3 = 16/24; 5/8 = 15/24; 7/12 = 14/24.
+3. Now the pieces are the same size, so the biggest top number wins: 18.
+4. So 3/4 is the largest.
+
+Answer: 3/4
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -713,6 +991,23 @@ prompt = "Which is larger: 10/11 or 5/7?"
 type = "multiple_choice"
 options = ["10/11", "5/7"]
 answer = "10/11"
+working = """
+1. The bottom numbers are different, so the pieces are different sizes. We cannot compare them yet. First make the bottom numbers the same.
+2. Use the LCM of 7 and 11, which is 77, as the new bottom number.
+3. For 10/11: 11 × 7 = 77, so multiply the top and bottom by 7. 10/11 = 70/77.
+4. For 5/7: 7 × 11 = 77, so multiply the top and bottom by 11. 5/7 = 55/77.
+5. Now compare the top numbers, smallest first: 55 (for 5/7), 70 (for 10/11).
+
+Answer: 10/11
+"""
+working_regular = """
+1. Write each over the LCM of 7 and 11, which is 77.
+2. For 10/11: 11 × 7 = 77, so multiply the top and bottom by 7. 10/11 = 70/77.
+3. For 5/7: 7 × 11 = 77, so multiply the top and bottom by 11. 5/7 = 55/77.
+4. Numerators in order: 55 (for 5/7), 70 (for 10/11).
+
+Answer: 10/11
+"""
 difficulty = 0.45
 generated = true
 
@@ -720,6 +1015,13 @@ generated = true
 prompt = "True or false: 4/9 is greater than 3/7."
 type = "true_false"
 answer = "True"
+working = """
+1. Make the bottom numbers the same. The LCM of 9 and 7 is 63.
+2. 4/9 = 28/63 (multiply top and bottom by 7). 3/7 = 27/63 (multiply top and bottom by 9).
+3. 28 is more than 27, so 4/9 is greater. The statement is true.
+
+Answer: True
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -727,6 +1029,18 @@ prompt = "Which is larger: 4/13 or 2/13?"
 type = "multiple_choice"
 options = ["2/13", "4/13"]
 answer = "4/13"
+working = """
+1. The bottom numbers are all 13, so the pieces are the same size. The fraction with more pieces (the bigger top number) is bigger.
+2. Now compare the top numbers, smallest first: 2 (for 2/13), 4 (for 4/13).
+
+Answer: 4/13
+"""
+working_regular = """
+1. Same denominator (13): compare the numerators.
+2. Numerators in order: 2 (for 2/13), 4 (for 4/13).
+
+Answer: 4/13
+"""
 difficulty = 0.52
 generated = true
 
@@ -735,6 +1049,23 @@ prompt = "Which is larger: 1/6 or 5/12?"
 type = "multiple_choice"
 options = ["5/12", "1/6"]
 answer = "5/12"
+working = """
+1. The bottom numbers are different, so the pieces are different sizes. We cannot compare them yet. First make the bottom numbers the same.
+2. Use the LCM of 6 and 12, which is 12, as the new bottom number.
+3. For 1/6: 6 × 2 = 12, so multiply the top and bottom by 2. 1/6 = 2/12.
+4. 5/12 already has 12 at the bottom, so it stays 5/12.
+5. Now compare the top numbers, smallest first: 2 (for 1/6), 5 (for 5/12).
+
+Answer: 5/12
+"""
+working_regular = """
+1. Write each over the LCM of 6 and 12, which is 12.
+2. For 1/6: 6 × 2 = 12, so multiply the top and bottom by 2. 1/6 = 2/12.
+3. 5/12 already has 12 at the bottom, so it stays 5/12.
+4. Numerators in order: 2 (for 1/6), 5 (for 5/12).
+
+Answer: 5/12
+"""
 difficulty = 0.58
 generated = true
 
@@ -743,6 +1074,23 @@ prompt = "Which is larger: 2/3 or 3/4?"
 type = "multiple_choice"
 options = ["3/4", "2/3"]
 answer = "3/4"
+working = """
+1. The bottom numbers are different, so the pieces are different sizes. We cannot compare them yet. First make the bottom numbers the same.
+2. Use the LCM of 3 and 4, which is 12, as the new bottom number.
+3. For 2/3: 3 × 4 = 12, so multiply the top and bottom by 4. 2/3 = 8/12.
+4. For 3/4: 4 × 3 = 12, so multiply the top and bottom by 3. 3/4 = 9/12.
+5. Now compare the top numbers, smallest first: 8 (for 2/3), 9 (for 3/4).
+
+Answer: 3/4
+"""
+working_regular = """
+1. Write each over the LCM of 3 and 4, which is 12.
+2. For 2/3: 3 × 4 = 12, so multiply the top and bottom by 4. 2/3 = 8/12.
+3. For 3/4: 4 × 3 = 12, so multiply the top and bottom by 3. 3/4 = 9/12.
+4. Numerators in order: 8 (for 2/3), 9 (for 3/4).
+
+Answer: 3/4
+"""
 difficulty = 0.65
 generated = true
 
@@ -751,6 +1099,14 @@ prompt = "Which list is in order from smallest to largest?"
 type = "multiple_choice"
 options = ["1/2, 4/7, 5/9", "1/2, 5/9, 4/7", "5/9, 4/7, 1/2", "4/7, 1/2, 5/9"]
 answer = "1/2, 5/9, 4/7"
+working = """
+1. Make the bottom numbers the same. The LCM of 2, 9 and 7 is 126.
+2. 1/2 = 63/126; 5/9 = 70/126; 4/7 = 72/126.
+3. Order the tops, smallest first: 63, 70, 72.
+4. So the order is 1/2, 5/9, 4/7.
+
+Answer: 1/2, 5/9, 4/7
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
@@ -758,6 +1114,25 @@ prompt = "Put these fractions in order, smallest first: 1/7, 1/9, 7/11."
 type = "multiple_choice"
 options = ["1/9, 1/7, 7/11", "1/7, 1/9, 7/11", "7/11, 1/7, 1/9"]
 answer = "1/9, 1/7, 7/11"
+working = """
+1. The bottom numbers are different, so the pieces are different sizes. We cannot compare them yet. First make the bottom numbers the same.
+2. Use the LCM of 7, 9 and 11, which is 693, as the new bottom number.
+3. For 1/7: 7 × 99 = 693, so multiply the top and bottom by 99. 1/7 = 99/693.
+4. For 1/9: 9 × 77 = 693, so multiply the top and bottom by 77. 1/9 = 77/693.
+5. For 7/11: 11 × 63 = 693, so multiply the top and bottom by 63. 7/11 = 441/693.
+6. Now compare the top numbers, smallest first: 77 (for 1/9), 99 (for 1/7), 441 (for 7/11).
+
+Answer: 1/9, 1/7, 7/11
+"""
+working_regular = """
+1. Write each over the LCM of 7, 9 and 11, which is 693.
+2. For 1/7: 7 × 99 = 693, so multiply the top and bottom by 99. 1/7 = 99/693.
+3. For 1/9: 9 × 77 = 693, so multiply the top and bottom by 77. 1/9 = 77/693.
+4. For 7/11: 11 × 63 = 693, so multiply the top and bottom by 63. 7/11 = 441/693.
+5. Numerators in order: 77 (for 1/9), 99 (for 1/7), 441 (for 7/11).
+
+Answer: 1/9, 1/7, 7/11
+"""
 difficulty = 0.71
 generated = true
 
@@ -766,6 +1141,25 @@ prompt = "Put these fractions in order, smallest first: 5/12, 2/5, 1/11."
 type = "multiple_choice"
 options = ["5/12, 2/5, 1/11", "1/11, 2/5, 5/12", "2/5, 1/11, 5/12"]
 answer = "1/11, 2/5, 5/12"
+working = """
+1. The bottom numbers are different, so the pieces are different sizes. We cannot compare them yet. First make the bottom numbers the same.
+2. Use the LCM of 5, 11 and 12, which is 660, as the new bottom number.
+3. For 5/12: 12 × 55 = 660, so multiply the top and bottom by 55. 5/12 = 275/660.
+4. For 2/5: 5 × 132 = 660, so multiply the top and bottom by 132. 2/5 = 264/660.
+5. For 1/11: 11 × 60 = 660, so multiply the top and bottom by 60. 1/11 = 60/660.
+6. Now compare the top numbers, smallest first: 60 (for 1/11), 264 (for 2/5), 275 (for 5/12).
+
+Answer: 1/11, 2/5, 5/12
+"""
+working_regular = """
+1. Write each over the LCM of 5, 11 and 12, which is 660.
+2. For 5/12: 12 × 55 = 660, so multiply the top and bottom by 55. 5/12 = 275/660.
+3. For 2/5: 5 × 132 = 660, so multiply the top and bottom by 132. 2/5 = 264/660.
+4. For 1/11: 11 × 60 = 660, so multiply the top and bottom by 60. 1/11 = 60/660.
+5. Numerators in order: 60 (for 1/11), 264 (for 2/5), 275 (for 5/12).
+
+Answer: 1/11, 2/5, 5/12
+"""
 difficulty = 0.77
 generated = true
 
@@ -774,6 +1168,25 @@ prompt = "Put these fractions in order, smallest first: 5/6, 3/4, 4/7."
 type = "multiple_choice"
 options = ["3/4, 4/7, 5/6", "3/4, 5/6, 4/7", "5/6, 3/4, 4/7", "4/7, 3/4, 5/6"]
 answer = "4/7, 3/4, 5/6"
+working = """
+1. The bottom numbers are different, so the pieces are different sizes. We cannot compare them yet. First make the bottom numbers the same.
+2. Use the LCM of 4, 6 and 7, which is 84, as the new bottom number.
+3. For 5/6: 6 × 14 = 84, so multiply the top and bottom by 14. 5/6 = 70/84.
+4. For 3/4: 4 × 21 = 84, so multiply the top and bottom by 21. 3/4 = 63/84.
+5. For 4/7: 7 × 12 = 84, so multiply the top and bottom by 12. 4/7 = 48/84.
+6. Now compare the top numbers, smallest first: 48 (for 4/7), 63 (for 3/4), 70 (for 5/6).
+
+Answer: 4/7, 3/4, 5/6
+"""
+working_regular = """
+1. Write each over the LCM of 4, 6 and 7, which is 84.
+2. For 5/6: 6 × 14 = 84, so multiply the top and bottom by 14. 5/6 = 70/84.
+3. For 3/4: 4 × 21 = 84, so multiply the top and bottom by 21. 3/4 = 63/84.
+4. For 4/7: 7 × 12 = 84, so multiply the top and bottom by 12. 4/7 = 48/84.
+5. Numerators in order: 48 (for 4/7), 63 (for 3/4), 70 (for 5/6).
+
+Answer: 4/7, 3/4, 5/6
+"""
 difficulty = 0.84
 generated = true
 
@@ -782,6 +1195,25 @@ prompt = "Put these fractions in order, smallest first: 1/6, 3/4, 1/2."
 type = "multiple_choice"
 options = ["1/2, 3/4, 1/6", "1/2, 1/6, 3/4", "3/4, 1/2, 1/6", "1/6, 1/2, 3/4"]
 answer = "1/6, 1/2, 3/4"
+working = """
+1. The bottom numbers are different, so the pieces are different sizes. We cannot compare them yet. First make the bottom numbers the same.
+2. Use the LCM of 2, 4 and 6, which is 12, as the new bottom number.
+3. For 1/6: 6 × 2 = 12, so multiply the top and bottom by 2. 1/6 = 2/12.
+4. For 3/4: 4 × 3 = 12, so multiply the top and bottom by 3. 3/4 = 9/12.
+5. For 1/2: 2 × 6 = 12, so multiply the top and bottom by 6. 1/2 = 6/12.
+6. Now compare the top numbers, smallest first: 2 (for 1/6), 6 (for 1/2), 9 (for 3/4).
+
+Answer: 1/6, 1/2, 3/4
+"""
+working_regular = """
+1. Write each over the LCM of 2, 4 and 6, which is 12.
+2. For 1/6: 6 × 2 = 12, so multiply the top and bottom by 2. 1/6 = 2/12.
+3. For 3/4: 4 × 3 = 12, so multiply the top and bottom by 3. 3/4 = 9/12.
+4. For 1/2: 2 × 6 = 12, so multiply the top and bottom by 6. 1/2 = 6/12.
+5. Numerators in order: 2 (for 1/6), 6 (for 1/2), 9 (for 3/4).
+
+Answer: 1/6, 1/2, 3/4
+"""
 difficulty = 0.9
 generated = true
 
@@ -1056,6 +1488,18 @@ generated = true
 prompt = "Write 3/4 as a decimal."
 type = "short_answer"
 answer = "0.75"
+working = """
+1. A fraction is a division: the top number divided by the bottom number. So 3/4 = 3 ÷ 4.
+2. An easy way: make the bottom 100. 4 × 25 = 100, so multiply the top and bottom by 25: 3/4 = 75/100. 75 hundredths is written 0.75.
+
+Answer: 0.75
+"""
+working_regular = """
+1. 3/4 = 3 ÷ 4.
+2. An easy way: make the bottom 100. 4 × 25 = 100, so multiply the top and bottom by 25: 3/4 = 75/100. 75 hundredths is written 0.75.
+
+Answer: 0.75
+"""
 difficulty = 0.15
 generated = true
 
@@ -1063,6 +1507,19 @@ generated = true
 prompt = "Write 3/5 as a percentage. Give the number only, without the % sign."
 type = "short_answer"
 answer = "60"
+working = """
+1. First change 3/5 to a decimal.
+2. An easy way: make the bottom 10. 5 × 2 = 10, so multiply the top and bottom by 2: 3/5 = 6/10. 6 tenths is written 0.6.
+3. Per cent means out of 100, so to change a decimal to a percentage, multiply by 100: 0.6 × 100 = 60%.
+
+Answer: 60
+"""
+working_regular = """
+1. An easy way: make the bottom 10. 5 × 2 = 10, so multiply the top and bottom by 2: 3/5 = 6/10. 6 tenths is written 0.6.
+2. Multiply by 100: 0.6 × 100 = 60%.
+
+Answer: 60
+"""
 difficulty = 0.21
 generated = true
 
@@ -1070,6 +1527,18 @@ generated = true
 prompt = "Write 80% as a fraction in its lowest terms."
 type = "short_answer"
 answer = "4/5"
+working = """
+1. Per cent means out of 100. So 80% means 80 out of 100, which is 80/100.
+2. Simplify. The HCF of 80 and 100 is 20. Divide the top and bottom by 20: 80 ÷ 20 = 4 and 100 ÷ 20 = 5. So 80/100 = 4/5.
+
+Answer: 4/5
+"""
+working_regular = """
+1. 80% = 80/100.
+2. Simplify. The HCF of 80 and 100 is 20. Divide the top and bottom by 20: 80 ÷ 20 = 4 and 100 ÷ 20 = 5. So 80/100 = 4/5.
+
+Answer: 4/5
+"""
 difficulty = 0.28
 generated = true
 
@@ -1078,12 +1547,31 @@ prompt = "Write 3/5 as a decimal."
 type = "short_answer"
 answer = "0.6"
 check = "3/5"
+working = """
+1. A fraction is a division: 3/5 = 3 ÷ 5.
+2. An easy way: make the bottom 10. 5 × 2 = 10, so multiply the top and bottom by 2: 3/5 = 6/10.
+3. 6 tenths is written 0.6.
+
+Answer: 0.6
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
 prompt = "Write 7/10 as a decimal."
 type = "short_answer"
 answer = "0.7"
+working = """
+1. A fraction is a division: the top number divided by the bottom number. So 7/10 = 7 ÷ 10.
+2. The bottom is already 10. 7/10 = 0.7, because 7 tenths is 0.7.
+
+Answer: 0.7
+"""
+working_regular = """
+1. 7/10 = 7 ÷ 10.
+2. The bottom is already 10. 7/10 = 0.7, because 7 tenths is 0.7.
+
+Answer: 0.7
+"""
 difficulty = 0.34
 generated = true
 
@@ -1092,12 +1580,32 @@ prompt = "Which is equal to 0.45?"
 type = "multiple_choice"
 options = ["9/20", "4/5", "4.5%", "9/2"]
 answer = "9/20"
+working = """
+1. 0.45 has two digits after the point, so it means 45 hundredths: 45/100.
+2. Simplify. The HCF of 45 and 100 is 5. 45 ÷ 5 = 9 and 100 ÷ 5 = 20. So 0.45 = 9/20.
+3. Check the others: 4/5 = 0.8, 4.5% = 0.045 and 9/2 = 4.5. None is 0.45.
+
+Answer: 9/20
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
 prompt = "Write 9/10 as a percentage. Give the number only, without the % sign."
 type = "short_answer"
 answer = "90"
+working = """
+1. First change 9/10 to a decimal.
+2. The bottom is already 10. 9/10 = 0.9, because 9 tenths is 0.9.
+3. Per cent means out of 100, so to change a decimal to a percentage, multiply by 100: 0.9 × 100 = 90%.
+
+Answer: 90
+"""
+working_regular = """
+1. The bottom is already 10. 9/10 = 0.9, because 9 tenths is 0.9.
+2. Multiply by 100: 0.9 × 100 = 90%.
+
+Answer: 90
+"""
 difficulty = 0.4
 generated = true
 
@@ -1105,6 +1613,18 @@ generated = true
 prompt = "Write 30% as a fraction in its lowest terms."
 type = "short_answer"
 answer = "3/10"
+working = """
+1. Per cent means out of 100. So 30% means 30 out of 100, which is 30/100.
+2. Simplify. The HCF of 30 and 100 is 10. Divide the top and bottom by 10: 30 ÷ 10 = 3 and 100 ÷ 10 = 10. So 30/100 = 3/10.
+
+Answer: 3/10
+"""
+working_regular = """
+1. 30% = 30/100.
+2. Simplify. The HCF of 30 and 100 is 10. Divide the top and bottom by 10: 30 ÷ 10 = 3 and 100 ÷ 10 = 10. So 30/100 = 3/10.
+
+Answer: 3/10
+"""
 difficulty = 0.47
 generated = true
 
@@ -1113,12 +1633,31 @@ prompt = "Write 24% as a fraction in its lowest terms (for example 2/5)."
 type = "short_answer"
 answer = "6/25"
 check = "24/100"
+working = """
+1. Per cent means out of 100. So 24% = 24/100.
+2. Simplify. The HCF of 24 and 100 is 4. 24 ÷ 4 = 6 and 100 ÷ 4 = 25.
+3. So 24% = 6/25.
+
+Answer: 6/25
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
 prompt = "Write 7/20 as a decimal."
 type = "short_answer"
 answer = "0.35"
+working = """
+1. A fraction is a division: the top number divided by the bottom number. So 7/20 = 7 ÷ 20.
+2. An easy way: make the bottom 100. 20 × 5 = 100, so multiply the top and bottom by 5: 7/20 = 35/100. 35 hundredths is written 0.35.
+
+Answer: 0.35
+"""
+working_regular = """
+1. 7/20 = 7 ÷ 20.
+2. An easy way: make the bottom 100. 20 × 5 = 100, so multiply the top and bottom by 5: 7/20 = 35/100. 35 hundredths is written 0.35.
+
+Answer: 0.35
+"""
 difficulty = 0.53
 generated = true
 
@@ -1127,12 +1666,32 @@ prompt = "Write 5/8 as a decimal."
 type = "short_answer"
 answer = "0.625"
 check = "5/8"
+working = """
+1. A fraction is a division: 5/8 = 5 ÷ 8.
+2. Make the bottom 1000: 8 × 125 = 1000, so multiply the top and bottom by 125. 5/8 = 625/1000.
+3. 625 thousandths is written 0.625.
+
+Answer: 0.625
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
 prompt = "Write 16/25 as a percentage. Give the number only, without the % sign."
 type = "short_answer"
 answer = "64"
+working = """
+1. First change 16/25 to a decimal.
+2. An easy way: make the bottom 100. 25 × 4 = 100, so multiply the top and bottom by 4: 16/25 = 64/100. 64 hundredths is written 0.64.
+3. Per cent means out of 100, so to change a decimal to a percentage, multiply by 100: 0.64 × 100 = 64%.
+
+Answer: 64
+"""
+working_regular = """
+1. An easy way: make the bottom 100. 25 × 4 = 100, so multiply the top and bottom by 4: 16/25 = 64/100. 64 hundredths is written 0.64.
+2. Multiply by 100: 0.64 × 100 = 64%.
+
+Answer: 64
+"""
 difficulty = 0.6
 generated = true
 
@@ -1140,6 +1699,18 @@ generated = true
 prompt = "Write 92% as a fraction in its lowest terms."
 type = "short_answer"
 answer = "23/25"
+working = """
+1. Per cent means out of 100. So 92% means 92 out of 100, which is 92/100.
+2. Simplify. The HCF of 92 and 100 is 4. Divide the top and bottom by 4: 92 ÷ 4 = 23 and 100 ÷ 4 = 25. So 92/100 = 23/25.
+
+Answer: 23/25
+"""
+working_regular = """
+1. 92% = 92/100.
+2. Simplify. The HCF of 92 and 100 is 4. Divide the top and bottom by 4: 92 ÷ 4 = 23 and 100 ÷ 4 = 25. So 92/100 = 23/25.
+
+Answer: 23/25
+"""
 difficulty = 0.66
 generated = true
 
@@ -1147,6 +1718,18 @@ generated = true
 prompt = "Write 12/25 as a decimal."
 type = "short_answer"
 answer = "0.48"
+working = """
+1. A fraction is a division: the top number divided by the bottom number. So 12/25 = 12 ÷ 25.
+2. An easy way: make the bottom 100. 25 × 4 = 100, so multiply the top and bottom by 4: 12/25 = 48/100. 48 hundredths is written 0.48.
+
+Answer: 0.48
+"""
+working_regular = """
+1. 12/25 = 12 ÷ 25.
+2. An easy way: make the bottom 100. 25 × 4 = 100, so multiply the top and bottom by 4: 12/25 = 48/100. 48 hundredths is written 0.48.
+
+Answer: 0.48
+"""
 difficulty = 0.72
 generated = true
 
@@ -1154,6 +1737,19 @@ generated = true
 prompt = "Write 1/50 as a percentage. Give the number only, without the % sign."
 type = "short_answer"
 answer = "2"
+working = """
+1. First change 1/50 to a decimal.
+2. An easy way: make the bottom 100. 50 × 2 = 100, so multiply the top and bottom by 2: 1/50 = 2/100. 2 hundredths is written 0.02.
+3. Per cent means out of 100, so to change a decimal to a percentage, multiply by 100: 0.02 × 100 = 2%.
+
+Answer: 2
+"""
+working_regular = """
+1. An easy way: make the bottom 100. 50 × 2 = 100, so multiply the top and bottom by 2: 1/50 = 2/100. 2 hundredths is written 0.02.
+2. Multiply by 100: 0.02 × 100 = 2%.
+
+Answer: 2
+"""
 difficulty = 0.79
 generated = true
 
@@ -1161,6 +1757,18 @@ generated = true
 prompt = "Write 82% as a fraction in its lowest terms."
 type = "short_answer"
 answer = "41/50"
+working = """
+1. Per cent means out of 100. So 82% means 82 out of 100, which is 82/100.
+2. Simplify. The HCF of 82 and 100 is 2. Divide the top and bottom by 2: 82 ÷ 2 = 41 and 100 ÷ 2 = 50. So 82/100 = 41/50.
+
+Answer: 41/50
+"""
+working_regular = """
+1. 82% = 82/100.
+2. Simplify. The HCF of 82 and 100 is 2. Divide the top and bottom by 2: 82 ÷ 2 = 41 and 100 ÷ 2 = 50. So 82/100 = 41/50.
+
+Answer: 41/50
+"""
 difficulty = 0.85
 generated = true
 
@@ -1439,6 +2047,19 @@ prompt = "What kind of fraction is 5/8?"
 type = "multiple_choice"
 options = ["improper fraction", "proper fraction", "mixed number"]
 answer = "proper fraction"
+working = """
+1. A proper fraction has a smaller top than bottom (like 3/4). An improper fraction has a bigger top than bottom (like 7/4). A mixed number is a whole number and a fraction (like 1 3/4).
+2. Look at 5/8. The top number is smaller than the bottom number, so it is less than one whole.
+3. So it is a proper fraction.
+
+Answer: proper fraction
+"""
+working_regular = """
+1. Look at 5/8. The top number is smaller than the bottom number, so it is less than one whole.
+2. So it is a proper fraction.
+
+Answer: proper fraction
+"""
 difficulty = 0.15
 generated = true
 
@@ -1447,6 +2068,13 @@ prompt = "Which of these is an improper fraction?"
 type = "multiple_choice"
 options = ["3/7", "7/3", "1 2/3", "2/9"]
 answer = "7/3"
+working = """
+1. An improper fraction has a top number bigger than (or equal to) its bottom number.
+2. 3/7 and 2/9 have smaller tops, so they are proper fractions. 1 2/3 is a mixed number.
+3. 7/3 has 7 on top and 3 at the bottom, and 7 is bigger. So 7/3 is improper.
+
+Answer: 7/3
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -1454,6 +2082,19 @@ prompt = "What kind of fraction is 11/9?"
 type = "multiple_choice"
 options = ["mixed number", "proper fraction", "improper fraction"]
 answer = "improper fraction"
+working = """
+1. A proper fraction has a smaller top than bottom (like 3/4). An improper fraction has a bigger top than bottom (like 7/4). A mixed number is a whole number and a fraction (like 1 3/4).
+2. Look at 11/9. The top number is bigger than the bottom number, so it is more than one whole.
+3. So it is an improper fraction.
+
+Answer: improper fraction
+"""
+working_regular = """
+1. Look at 11/9. The top number is bigger than the bottom number, so it is more than one whole.
+2. So it is an improper fraction.
+
+Answer: improper fraction
+"""
 difficulty = 0.21
 generated = true
 
@@ -1462,6 +2103,19 @@ prompt = "What kind of fraction is 8 1/5?"
 type = "multiple_choice"
 options = ["improper fraction", "proper fraction", "mixed number"]
 answer = "mixed number"
+working = """
+1. A proper fraction has a smaller top than bottom (like 3/4). An improper fraction has a bigger top than bottom (like 7/4). A mixed number is a whole number and a fraction (like 1 3/4).
+2. Look at 8 1/5. It has a whole number written in front of a fraction.
+3. So it is a mixed number.
+
+Answer: mixed number
+"""
+working_regular = """
+1. Look at 8 1/5. It has a whole number written in front of a fraction.
+2. So it is a mixed number.
+
+Answer: mixed number
+"""
 difficulty = 0.28
 generated = true
 
@@ -1470,6 +2124,13 @@ prompt = "Write 2 3/4 as an improper fraction (for example 9/2)."
 type = "short_answer"
 answer = "11/4"
 check = "2 + 3/4"
+working = """
+1. Each whole is 4/4, so 2 wholes = 2 × 4 = 8 quarters.
+2. Add the 3 extra quarters: 8 + 3 = 11 quarters.
+3. Keep the bottom number 4. So 2 3/4 = 11/4.
+
+Answer: 11/4
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -1477,6 +2138,19 @@ prompt = "What kind of fraction is 7/9?"
 type = "multiple_choice"
 options = ["mixed number", "improper fraction", "proper fraction"]
 answer = "proper fraction"
+working = """
+1. A proper fraction has a smaller top than bottom (like 3/4). An improper fraction has a bigger top than bottom (like 7/4). A mixed number is a whole number and a fraction (like 1 3/4).
+2. Look at 7/9. The top number is smaller than the bottom number, so it is less than one whole.
+3. So it is a proper fraction.
+
+Answer: proper fraction
+"""
+working_regular = """
+1. Look at 7/9. The top number is smaller than the bottom number, so it is less than one whole.
+2. So it is a proper fraction.
+
+Answer: proper fraction
+"""
 difficulty = 0.34
 generated = true
 
@@ -1485,12 +2159,31 @@ prompt = "Write 29/5 as a mixed number."
 type = "multiple_choice"
 options = ["5 4/5", "4 9/5", "5 9/5", "6 1/5"]
 answer = "5 4/5"
+working = """
+1. Find how many wholes: 29 ÷ 5 = 5 remainder 4, because 5 × 5 = 25 and 29 - 25 = 4.
+2. So there are 5 wholes and 4 fifths left over.
+3. 29/5 = 5 4/5.
+
+Answer: 5 4/5
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
 prompt = "Write 33/4 as a mixed number, with a space, for example 2 1/3."
 type = "short_answer"
 answer = "8 1/4"
+working = """
+1. Find how many wholes: divide 33 by 4. 33 ÷ 4 = 8 remainder 1, because 8 × 4 = 32 and 33 - 32 = 1.
+2. So there are 8 wholes and 1 piece left over. The left-over pieces make the fraction 1/4.
+
+Answer: 8 1/4
+"""
+working_regular = """
+1. 33 ÷ 4 = 8 remainder 1.
+2. The remainder goes over 4: 8 1/4.
+
+Answer: 8 1/4
+"""
 difficulty = 0.4
 generated = true
 
@@ -1498,6 +2191,19 @@ generated = true
 prompt = "Write 10 9/10 as an improper fraction."
 type = "short_answer"
 answer = "109/10"
+working = """
+1. Each whole is 10/10, so 10 wholes = 10 × 10 = 100 pieces (each piece is 1/10).
+2. Add the 9 extra pieces: 100 + 9 = 109 pieces.
+3. Keep the same bottom number, 10.
+
+Answer: 109/10
+"""
+working_regular = """
+1. Wholes to pieces: 10 × 10 = 100.
+2. Add the numerator: 100 + 9 = 109.
+
+Answer: 109/10
+"""
 difficulty = 0.47
 generated = true
 
@@ -1505,6 +2211,18 @@ generated = true
 prompt = "Write 55/6 as a mixed number, with a space, for example 2 1/3."
 type = "short_answer"
 answer = "9 1/6"
+working = """
+1. Find how many wholes: divide 55 by 6. 55 ÷ 6 = 9 remainder 1, because 9 × 6 = 54 and 55 - 54 = 1.
+2. So there are 9 wholes and 1 piece left over. The left-over pieces make the fraction 1/6.
+
+Answer: 9 1/6
+"""
+working_regular = """
+1. 55 ÷ 6 = 9 remainder 1.
+2. The remainder goes over 6: 9 1/6.
+
+Answer: 9 1/6
+"""
 difficulty = 0.53
 generated = true
 
@@ -1513,12 +2231,33 @@ prompt = "A mother cuts each of 3 loaves into 4 equal pieces. Her children eat 1
 type = "short_answer"
 answer = "5/2"
 check = "10/4"
+working = """
+1. Each loaf is cut into 4 pieces, so one piece is 1/4 of a loaf.
+2. 10 pieces = 10/4 of a loaf.
+3. Simplify: the HCF of 10 and 4 is 2. 10 ÷ 2 = 5 and 4 ÷ 2 = 2. So 10/4 = 5/2.
+4. Check: 5/2 = 2 1/2 loaves, and 2 1/2 × 4 = 10 pieces.
+
+Answer: 5/2
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
 prompt = "Write 9 1/2 as an improper fraction."
 type = "short_answer"
 answer = "19/2"
+working = """
+1. Each whole is 2/2, so 9 wholes = 9 × 2 = 18 pieces (each piece is 1/2).
+2. Add the 1 extra piece: 18 + 1 = 19 pieces.
+3. Keep the same bottom number, 2.
+
+Answer: 19/2
+"""
+working_regular = """
+1. Wholes to pieces: 9 × 2 = 18.
+2. Add the numerator: 18 + 1 = 19.
+
+Answer: 19/2
+"""
 difficulty = 0.6
 generated = true
 
@@ -1526,6 +2265,18 @@ generated = true
 prompt = "Write 93/11 as a mixed number, with a space, for example 2 1/3."
 type = "short_answer"
 answer = "8 5/11"
+working = """
+1. Find how many wholes: divide 93 by 11. 93 ÷ 11 = 8 remainder 5, because 8 × 11 = 88 and 93 - 88 = 5.
+2. So there are 8 wholes and 5 pieces left over. The left-over pieces make the fraction 5/11.
+
+Answer: 8 5/11
+"""
+working_regular = """
+1. 93 ÷ 11 = 8 remainder 5.
+2. The remainder goes over 11: 8 5/11.
+
+Answer: 8 5/11
+"""
 difficulty = 0.66
 generated = true
 
@@ -1533,6 +2284,19 @@ generated = true
 prompt = "Write 4 2/9 as an improper fraction."
 type = "short_answer"
 answer = "38/9"
+working = """
+1. Each whole is 9/9, so 4 wholes = 4 × 9 = 36 pieces (each piece is 1/9).
+2. Add the 2 extra pieces: 36 + 2 = 38 pieces.
+3. Keep the same bottom number, 9.
+
+Answer: 38/9
+"""
+working_regular = """
+1. Wholes to pieces: 4 × 9 = 36.
+2. Add the numerator: 36 + 2 = 38.
+
+Answer: 38/9
+"""
 difficulty = 0.72
 generated = true
 
@@ -1540,6 +2304,18 @@ generated = true
 prompt = "Write 21/2 as a mixed number, with a space, for example 2 1/3."
 type = "short_answer"
 answer = "10 1/2"
+working = """
+1. Find how many wholes: divide 21 by 2. 21 ÷ 2 = 10 remainder 1, because 10 × 2 = 20 and 21 - 20 = 1.
+2. So there are 10 wholes and 1 piece left over. The left-over pieces make the fraction 1/2.
+
+Answer: 10 1/2
+"""
+working_regular = """
+1. 21 ÷ 2 = 10 remainder 1.
+2. The remainder goes over 2: 10 1/2.
+
+Answer: 10 1/2
+"""
 difficulty = 0.79
 generated = true
 
@@ -1547,5 +2323,18 @@ generated = true
 prompt = "Write 1 2/11 as an improper fraction."
 type = "short_answer"
 answer = "13/11"
+working = """
+1. Each whole is 11/11, so 1 whole = 1 × 11 = 11 pieces (each piece is 1/11).
+2. Add the 2 extra pieces: 11 + 2 = 13 pieces.
+3. Keep the same bottom number, 11.
+
+Answer: 13/11
+"""
+working_regular = """
+1. Wholes to pieces: 1 × 11 = 11.
+2. Add the numerator: 11 + 2 = 13.
+
+Answer: 13/11
+"""
 difficulty = 0.85
 generated = true

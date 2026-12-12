@@ -283,6 +283,19 @@ generated = true
 prompt = "In triangle ABC, A = 85°, B = 80° and a = 22 cm. Find b, in cm. Give your answer correct to 1 decimal place. (sin 85° = 0.9962, sin 80° = 0.9848)"
 type = "short_answer"
 answer = "21.7"
+working = """
+1. We know a side with its opposite angle, and the angle opposite the side we want, so use the sine rule.
+2. Sine rule: b/sin B = a/sin A, so b = a sin B / sin A.
+3. b = 22 × 0.9848 ÷ 0.9962 = 21.7482… ≈ 21.7 cm.
+
+Answer: 21.7
+"""
+working_regular = """
+1. Sine rule: b/sin B = a/sin A, so b = a sin B / sin A.
+2. b = 22 × 0.9848 ÷ 0.9962 = 21.7482… ≈ 21.7 cm.
+
+Answer: 21.7
+"""
 difficulty = 0.15
 generated = true
 
@@ -290,6 +303,19 @@ generated = true
 prompt = "In triangle ABC, A = 45°, B = 42° and a = 28 cm. Find b, in cm. Give your answer correct to 1 decimal place. (sin 45° = 0.7071, sin 42° = 0.6691)"
 type = "short_answer"
 answer = "26.5"
+working = """
+1. We know a side with its opposite angle, and the angle opposite the side we want, so use the sine rule.
+2. Sine rule: b/sin B = a/sin A, so b = a sin B / sin A.
+3. b = 28 × 0.6691 ÷ 0.7071 = 26.4953… ≈ 26.5 cm.
+
+Answer: 26.5
+"""
+working_regular = """
+1. Sine rule: b/sin B = a/sin A, so b = a sin B / sin A.
+2. b = 28 × 0.6691 ÷ 0.7071 = 26.4953… ≈ 26.5 cm.
+
+Answer: 26.5
+"""
 difficulty = 0.22
 generated = true
 
@@ -304,6 +330,19 @@ difficulty = 0.3
 prompt = "In triangle ABC, A = 64°, B = 45° and a = 26 cm. Find b, in cm. Give your answer correct to 1 decimal place. (sin 64° = 0.8988, sin 45° = 0.7071)"
 type = "short_answer"
 answer = "20.5"
+working = """
+1. We know a side with its opposite angle, and the angle opposite the side we want, so use the sine rule.
+2. Sine rule: b/sin B = a/sin A, so b = a sin B / sin A.
+3. b = 26 × 0.7071 ÷ 0.8988 = 20.4546… ≈ 20.5 cm.
+
+Answer: 20.5
+"""
+working_regular = """
+1. Sine rule: b/sin B = a/sin A, so b = a sin B / sin A.
+2. b = 26 × 0.7071 ÷ 0.8988 = 20.4546… ≈ 20.5 cm.
+
+Answer: 20.5
+"""
 difficulty = 0.3
 generated = true
 
@@ -311,6 +350,19 @@ generated = true
 prompt = "In triangle XYZ, x = 11 cm, y = 17 cm and X = 30°. What is sin Y? Give a fraction in lowest terms. (sin 30° = 0.5)"
 type = "short_answer"
 answer = "17/22"
+working = """
+1. To find an angle, use the sine rule upside down: sin of each angle ÷ its opposite side.
+2. Sine rule: sin Y / y = sin X / x.
+3. sin Y = 17 × 0.5 ÷ 11 = 17/22.
+
+Answer: 17/22
+"""
+working_regular = """
+1. Sine rule: sin Y / y = sin X / x.
+2. sin Y = 17 × 0.5 ÷ 11 = 17/22.
+
+Answer: 17/22
+"""
 difficulty = 0.37
 generated = true
 
@@ -325,6 +377,19 @@ difficulty = 0.4
 prompt = "In triangle PQR, angle P = 90°, p = 25 cm and q = 24 cm. What is sin Q? Give a fraction in lowest terms."
 type = "short_answer"
 answer = "24/25"
+working = """
+1. To find an angle, use the sine rule upside down: sin of each angle ÷ its opposite side.
+2. Sine rule: sin Q / q = sin P / p, and sin 90° = 1.
+3. sin Q = 24 × 1 ÷ 25 = 24/25.
+
+Answer: 24/25
+"""
+working_regular = """
+1. Sine rule: sin Q / q = sin P / p, and sin 90° = 1.
+2. sin Q = 24 × 1 ÷ 25 = 24/25.
+
+Answer: 24/25
+"""
 difficulty = 0.44
 generated = true
 
@@ -338,6 +403,19 @@ difficulty = 0.5
 prompt = "In triangle XYZ, x = 10 cm, y = 4 cm and X = 30°. What is sin Y? Give a fraction in lowest terms. (sin 30° = 0.5)"
 type = "short_answer"
 answer = "1/5"
+working = """
+1. To find an angle, use the sine rule upside down: sin of each angle ÷ its opposite side.
+2. Sine rule: sin Y / y = sin X / x.
+3. sin Y = 4 × 0.5 ÷ 10 = 1/5.
+
+Answer: 1/5
+"""
+working_regular = """
+1. Sine rule: sin Y / y = sin X / x.
+2. sin Y = 4 × 0.5 ÷ 10 = 1/5.
+
+Answer: 1/5
+"""
 difficulty = 0.51
 generated = true
 
@@ -345,6 +423,19 @@ generated = true
 prompt = "In triangle ABC, A = 80°, C = 85° and a = 28 cm. Find b, in cm. Give your answer correct to 1 decimal place. (sin 80° = 0.9848, sin 15° = 0.2588)"
 type = "short_answer"
 answer = "7.4"
+working = """
+1. The sine rule needs the angle opposite each side. The three angles add up to 180°, so find the missing one first.
+2. First find B: 180 - 80 - 85 = 15°.
+3. b = a sin B / sin A = 28 × 0.2588 ÷ 0.9848 = 7.3582… ≈ 7.4 cm.
+
+Answer: 7.4
+"""
+working_regular = """
+1. First find B: 180 - 80 - 85 = 15°.
+2. b = a sin B / sin A = 28 × 0.2588 ÷ 0.9848 = 7.3582… ≈ 7.4 cm.
+
+Answer: 7.4
+"""
 difficulty = 0.59
 generated = true
 
@@ -359,6 +450,19 @@ difficulty = 0.6
 prompt = "In triangle ABC, A = 42°, C = 72° and a = 7 cm. Find b, in cm. Give your answer correct to 1 decimal place. (sin 42° = 0.6691, sin 66° = 0.9135)"
 type = "short_answer"
 answer = "9.6"
+working = """
+1. The sine rule needs the angle opposite each side. The three angles add up to 180°, so find the missing one first.
+2. First find B: 180 - 42 - 72 = 66°.
+3. b = a sin B / sin A = 7 × 0.9135 ÷ 0.6691 = 9.5569… ≈ 9.6 cm.
+
+Answer: 9.6
+"""
+working_regular = """
+1. First find B: 180 - 42 - 72 = 66°.
+2. b = a sin B / sin A = 7 × 0.9135 ÷ 0.6691 = 9.5569… ≈ 9.6 cm.
+
+Answer: 9.6
+"""
 difficulty = 0.66
 generated = true
 
@@ -366,6 +470,19 @@ generated = true
 prompt = "In triangle ABC, A = 70°, C = 50° and a = 19 cm. Find b, in cm. Give your answer correct to 1 decimal place. (sin 70° = 0.9397, sin 60° = 0.866)"
 type = "short_answer"
 answer = "17.5"
+working = """
+1. The sine rule needs the angle opposite each side. The three angles add up to 180°, so find the missing one first.
+2. First find B: 180 - 70 - 50 = 60°.
+3. b = a sin B / sin A = 19 × 0.866 ÷ 0.9397 = 17.5098… ≈ 17.5 cm.
+
+Answer: 17.5
+"""
+working_regular = """
+1. First find B: 180 - 70 - 50 = 60°.
+2. b = a sin B / sin A = 19 × 0.866 ÷ 0.9397 = 17.5098… ≈ 17.5 cm.
+
+Answer: 17.5
+"""
 difficulty = 0.73
 generated = true
 
@@ -373,6 +490,19 @@ generated = true
 prompt = "In triangle ABC, a = 10 cm and A = 72°. Find the radius of the circle through A, B and C, in cm. Give your answer correct to 1 decimal place. (sin 72° = 0.9511)"
 type = "short_answer"
 answer = "5.3"
+working = """
+1. The circumradius R is the radius of the circle through all three corners of the triangle.
+2. The sine rule extends to a/sin A = 2R, where R is the circumradius.
+3. R = 10 ÷ (2 × 0.9511) = 5.2571… ≈ 5.3 cm.
+
+Answer: 5.3
+"""
+working_regular = """
+1. The sine rule extends to a/sin A = 2R, where R is the circumradius.
+2. R = 10 ÷ (2 × 0.9511) = 5.2571… ≈ 5.3 cm.
+
+Answer: 5.3
+"""
 difficulty = 0.8
 generated = true
 
@@ -380,6 +510,19 @@ generated = true
 prompt = "In triangle ABC, a = 11 cm and A = 60°. Find the radius of the circle through A, B and C, in cm. Give your answer correct to 1 decimal place. (sin 60° = 0.866)"
 type = "short_answer"
 answer = "6.4"
+working = """
+1. The circumradius R is the radius of the circle through all three corners of the triangle.
+2. The sine rule extends to a/sin A = 2R, where R is the circumradius.
+3. R = 11 ÷ (2 × 0.866) = 6.3510… ≈ 6.4 cm.
+
+Answer: 6.4
+"""
+working_regular = """
+1. The sine rule extends to a/sin A = 2R, where R is the circumradius.
+2. R = 11 ÷ (2 × 0.866) = 6.3510… ≈ 6.4 cm.
+
+Answer: 6.4
+"""
 difficulty = 0.88
 generated = true
 
@@ -387,6 +530,19 @@ generated = true
 prompt = "In triangle ABC, a = 7 cm and A = 150°. Find the radius of the circle through A, B and C, in cm. (sin 150° = 0.5)"
 type = "short_answer"
 answer = "7"
+working = """
+1. The circumradius R is the radius of the circle through all three corners of the triangle.
+2. The sine rule extends to a/sin A = 2R, where R is the circumradius.
+3. R = 7 ÷ (2 × 0.5) = 7 cm.
+
+Answer: 7
+"""
+working_regular = """
+1. The sine rule extends to a/sin A = 2R, where R is the circumradius.
+2. R = 7 ÷ (2 × 0.5) = 7 cm.
+
+Answer: 7
+"""
 difficulty = 0.95
 generated = true
 
@@ -668,6 +824,21 @@ generated = true
 prompt = "In triangle ABC, b = 14 cm, c = 8 cm and A = 120°. Find a, in cm. Give your answer correct to 1 decimal place. (cos 120° = -0.5)"
 type = "short_answer"
 answer = "19.3"
+working = """
+1. We know two sides and the angle between them, so use the cosine rule.
+2. Cosine rule: a² = b² + c² - 2bc cos A.
+3. a² = 196 + 64 - 2 × 14 × 8 × (-0.5) = 372.
+4. a = √372 ≈ 19.3 cm.
+
+Answer: 19.3
+"""
+working_regular = """
+1. Cosine rule: a² = b² + c² - 2bc cos A.
+2. a² = 196 + 64 - 2 × 14 × 8 × (-0.5) = 372.
+3. a = √372 ≈ 19.3 cm.
+
+Answer: 19.3
+"""
 difficulty = 0.15
 generated = true
 
@@ -675,6 +846,21 @@ generated = true
 prompt = "In triangle ABC, b = 6 cm, c = 11 cm and A = 120°. Find a, in cm. Give your answer correct to 1 decimal place. (cos 120° = -0.5)"
 type = "short_answer"
 answer = "14.9"
+working = """
+1. We know two sides and the angle between them, so use the cosine rule.
+2. Cosine rule: a² = b² + c² - 2bc cos A.
+3. a² = 36 + 121 - 2 × 6 × 11 × (-0.5) = 223.
+4. a = √223 ≈ 14.9 cm.
+
+Answer: 14.9
+"""
+working_regular = """
+1. Cosine rule: a² = b² + c² - 2bc cos A.
+2. a² = 36 + 121 - 2 × 6 × 11 × (-0.5) = 223.
+3. a = √223 ≈ 14.9 cm.
+
+Answer: 14.9
+"""
 difficulty = 0.22
 generated = true
 
@@ -689,6 +875,21 @@ difficulty = 0.3
 prompt = "In triangle ABC, b = 10 cm, c = 14 cm and A = 120°. Find a, in cm. Give your answer correct to 1 decimal place. (cos 120° = -0.5)"
 type = "short_answer"
 answer = "20.9"
+working = """
+1. We know two sides and the angle between them, so use the cosine rule.
+2. Cosine rule: a² = b² + c² - 2bc cos A.
+3. a² = 100 + 196 - 2 × 10 × 14 × (-0.5) = 436.
+4. a = √436 ≈ 20.9 cm.
+
+Answer: 20.9
+"""
+working_regular = """
+1. Cosine rule: a² = b² + c² - 2bc cos A.
+2. a² = 100 + 196 - 2 × 10 × 14 × (-0.5) = 436.
+3. a = √436 ≈ 20.9 cm.
+
+Answer: 20.9
+"""
 difficulty = 0.3
 generated = true
 
@@ -696,6 +897,19 @@ generated = true
 prompt = "A triangle has sides 3 cm, 8 cm and 9 cm. What is the cosine of the angle opposite the 9 cm side? Give a fraction in lowest terms."
 type = "short_answer"
 answer = "-1/6"
+working = """
+1. We know all three sides, so use the cosine rule turned round to find the angle.
+2. cos C = (a² + b² - c²) / 2ab with c = 9.
+3. cos C = (9 + 64 - 81) / (2 × 3 × 8) = -8/48 = -1/6.
+
+Answer: -1/6
+"""
+working_regular = """
+1. cos C = (a² + b² - c²) / 2ab with c = 9.
+2. cos C = (9 + 64 - 81) / (2 × 3 × 8) = -8/48 = -1/6.
+
+Answer: -1/6
+"""
 difficulty = 0.37
 generated = true
 
@@ -709,6 +923,19 @@ difficulty = 0.4
 prompt = "A triangle has sides 10 cm, 14 cm and 15 cm. What is the cosine of the angle opposite the 15 cm side? Give a fraction in lowest terms."
 type = "short_answer"
 answer = "71/280"
+working = """
+1. We know all three sides, so use the cosine rule turned round to find the angle.
+2. cos C = (a² + b² - c²) / 2ab with c = 15.
+3. cos C = (100 + 196 - 225) / (2 × 10 × 14) = 71/280.
+
+Answer: 71/280
+"""
+working_regular = """
+1. cos C = (a² + b² - c²) / 2ab with c = 15.
+2. cos C = (100 + 196 - 225) / (2 × 10 × 14) = 71/280.
+
+Answer: 71/280
+"""
 difficulty = 0.44
 generated = true
 
@@ -723,6 +950,19 @@ difficulty = 0.5
 prompt = "A triangle has sides 8 cm, 12 cm and 13 cm. What is the cosine of the angle opposite the 13 cm side? Give a fraction in lowest terms."
 type = "short_answer"
 answer = "13/64"
+working = """
+1. We know all three sides, so use the cosine rule turned round to find the angle.
+2. cos C = (a² + b² - c²) / 2ab with c = 13.
+3. cos C = (64 + 144 - 169) / (2 × 8 × 12) = 39/192 = 13/64.
+
+Answer: 13/64
+"""
+working_regular = """
+1. cos C = (a² + b² - c²) / 2ab with c = 13.
+2. cos C = (64 + 144 - 169) / (2 × 8 × 12) = 39/192 = 13/64.
+
+Answer: 13/64
+"""
 difficulty = 0.51
 generated = true
 
@@ -730,6 +970,19 @@ generated = true
 prompt = "A triangle has sides 15 cm, 48 cm and 57 cm. What is the largest angle, in degrees?"
 type = "short_answer"
 answer = "120"
+working = """
+1. We know all three sides, so use the cosine rule turned round. A negative cosine means an obtuse angle.
+2. cos θ = (15² + 48² - 57²) / (2 × 15 × 48) = -720/1440 = -1/2.
+3. cos θ = -1/2, so θ = 120°.
+
+Answer: 120
+"""
+working_regular = """
+1. cos θ = (15² + 48² - 57²) / (2 × 15 × 48) = -720/1440 = -1/2.
+2. cos θ = -1/2, so θ = 120°.
+
+Answer: 120
+"""
 difficulty = 0.59
 generated = true
 
@@ -737,6 +990,19 @@ generated = true
 prompt = "A triangle has sides 5 cm, 16 cm and 19 cm. What is the largest angle, in degrees?"
 type = "short_answer"
 answer = "120"
+working = """
+1. We know all three sides, so use the cosine rule turned round. A negative cosine means an obtuse angle.
+2. cos θ = (5² + 16² - 19²) / (2 × 5 × 16) = -80/160 = -1/2.
+3. cos θ = -1/2, so θ = 120°.
+
+Answer: 120
+"""
+working_regular = """
+1. cos θ = (5² + 16² - 19²) / (2 × 5 × 16) = -80/160 = -1/2.
+2. cos θ = -1/2, so θ = 120°.
+
+Answer: 120
+"""
 difficulty = 0.66
 generated = true
 
@@ -750,6 +1016,19 @@ difficulty = 0.7
 prompt = "A triangle has sides 21 cm, 24 cm and 39 cm. What is the largest angle, in degrees?"
 type = "short_answer"
 answer = "120"
+working = """
+1. We know all three sides, so use the cosine rule turned round. A negative cosine means an obtuse angle.
+2. cos θ = (21² + 24² - 39²) / (2 × 21 × 24) = -504/1008 = -1/2.
+3. cos θ = -1/2, so θ = 120°.
+
+Answer: 120
+"""
+working_regular = """
+1. cos θ = (21² + 24² - 39²) / (2 × 21 × 24) = -504/1008 = -1/2.
+2. cos θ = -1/2, so θ = 120°.
+
+Answer: 120
+"""
 difficulty = 0.73
 generated = true
 
@@ -757,6 +1036,21 @@ generated = true
 prompt = "In triangle ABC, b = 22 cm, c = 6 cm and A = 110°. Find a, in cm. Give your answer correct to 1 decimal place. (cos 110° = -0.342)"
 type = "short_answer"
 answer = "24.7"
+working = """
+1. We know two sides and the angle between them, so use the cosine rule.
+2. Cosine rule: a² = b² + c² - 2bc cos A.
+3. a² = 484 + 36 - 2 × 22 × 6 × (-0.342) = 610.288.
+4. a = √610.288 ≈ 24.7 cm.
+
+Answer: 24.7
+"""
+working_regular = """
+1. Cosine rule: a² = b² + c² - 2bc cos A.
+2. a² = 484 + 36 - 2 × 22 × 6 × (-0.342) = 610.288.
+3. a = √610.288 ≈ 24.7 cm.
+
+Answer: 24.7
+"""
 difficulty = 0.8
 generated = true
 
@@ -764,6 +1058,21 @@ generated = true
 prompt = "In triangle ABC, b = 20 cm, c = 5 cm and A = 50°. Find a, in cm. Give your answer correct to 1 decimal place. (cos 50° = 0.6428)"
 type = "short_answer"
 answer = "17.2"
+working = """
+1. We know two sides and the angle between them, so use the cosine rule.
+2. Cosine rule: a² = b² + c² - 2bc cos A.
+3. a² = 400 + 25 - 2 × 20 × 5 × 0.6428 = 296.44.
+4. a = √296.44 ≈ 17.2 cm.
+
+Answer: 17.2
+"""
+working_regular = """
+1. Cosine rule: a² = b² + c² - 2bc cos A.
+2. a² = 400 + 25 - 2 × 20 × 5 × 0.6428 = 296.44.
+3. a = √296.44 ≈ 17.2 cm.
+
+Answer: 17.2
+"""
 difficulty = 0.88
 generated = true
 
@@ -771,6 +1080,21 @@ generated = true
 prompt = "In triangle ABC, b = 18 cm, c = 6 cm and A = 70°. Find a, in cm. Give your answer correct to 1 decimal place. (cos 70° = 0.342)"
 type = "short_answer"
 answer = "16.9"
+working = """
+1. We know two sides and the angle between them, so use the cosine rule.
+2. Cosine rule: a² = b² + c² - 2bc cos A.
+3. a² = 324 + 36 - 2 × 18 × 6 × 0.342 = 286.128.
+4. a = √286.128 ≈ 16.9 cm.
+
+Answer: 16.9
+"""
+working_regular = """
+1. Cosine rule: a² = b² + c² - 2bc cos A.
+2. a² = 324 + 36 - 2 × 18 × 6 × 0.342 = 286.128.
+3. a = √286.128 ≈ 16.9 cm.
+
+Answer: 16.9
+"""
 difficulty = 0.95
 generated = true
 
@@ -1046,6 +1370,19 @@ generated = true
 prompt = "Find the area of a triangle with sides 4 cm and 17 cm and an included angle of 30°, in cm². (sin 30° = 0.5)"
 type = "short_answer"
 answer = "17"
+working = """
+1. We know two sides and the angle between them, so use area = ½ab sin C.
+2. Area = ½ab sin C.
+3. Area = ½ × 4 × 17 × 0.5 = 17 cm².
+
+Answer: 17
+"""
+working_regular = """
+1. Area = ½ab sin C.
+2. Area = ½ × 4 × 17 × 0.5 = 17 cm².
+
+Answer: 17
+"""
 difficulty = 0.15
 generated = true
 
@@ -1053,6 +1390,19 @@ generated = true
 prompt = "Find the area of a triangle with sides 6 cm and 16 cm and an included angle of 150°, in cm². (sin 150° = 0.5)"
 type = "short_answer"
 answer = "24"
+working = """
+1. We know two sides and the angle between them, so use area = ½ab sin C.
+2. Area = ½ab sin C.
+3. Area = ½ × 6 × 16 × 0.5 = 24 cm².
+
+Answer: 24
+"""
+working_regular = """
+1. Area = ½ab sin C.
+2. Area = ½ × 6 × 16 × 0.5 = 24 cm².
+
+Answer: 24
+"""
 difficulty = 0.22
 generated = true
 
@@ -1067,6 +1417,19 @@ difficulty = 0.3
 prompt = "Find the area of a triangle with sides 19 cm and 4 cm and an included angle of 90°, in cm². (sin 90° = 1)"
 type = "short_answer"
 answer = "38"
+working = """
+1. We know two sides and the angle between them, so use area = ½ab sin C.
+2. Area = ½ab sin C.
+3. Area = ½ × 19 × 4 × 1 = 38 cm².
+
+Answer: 38
+"""
+working_regular = """
+1. Area = ½ab sin C.
+2. Area = ½ × 19 × 4 × 1 = 38 cm².
+
+Answer: 38
+"""
 difficulty = 0.3
 generated = true
 
@@ -1074,6 +1437,19 @@ generated = true
 prompt = "Find the area of a triangle with sides 4 cm and 10 cm and an included angle of 65°, in cm². Give your answer correct to 1 decimal place. (sin 65° = 0.9063)"
 type = "short_answer"
 answer = "18.1"
+working = """
+1. We know two sides and the angle between them, so use area = ½ab sin C.
+2. Area = ½ab sin C.
+3. Area = ½ × 4 × 10 × 0.9063 = 18.126 ≈ 18.1 cm².
+
+Answer: 18.1
+"""
+working_regular = """
+1. Area = ½ab sin C.
+2. Area = ½ × 4 × 10 × 0.9063 = 18.126 ≈ 18.1 cm².
+
+Answer: 18.1
+"""
 difficulty = 0.37
 generated = true
 
@@ -1081,6 +1457,19 @@ generated = true
 prompt = "Find the area of a triangle with sides 17 cm and 12 cm and an included angle of 75°, in cm². Give your answer correct to 1 decimal place. (sin 75° = 0.9659)"
 type = "short_answer"
 answer = "98.5"
+working = """
+1. We know two sides and the angle between them, so use area = ½ab sin C.
+2. Area = ½ab sin C.
+3. Area = ½ × 17 × 12 × 0.9659 = 98.5218 ≈ 98.5 cm².
+
+Answer: 98.5
+"""
+working_regular = """
+1. Area = ½ab sin C.
+2. Area = ½ × 17 × 12 × 0.9659 = 98.5218 ≈ 98.5 cm².
+
+Answer: 98.5
+"""
 difficulty = 0.44
 generated = true
 
@@ -1095,6 +1484,19 @@ difficulty = 0.5
 prompt = "Find the area of a triangle with sides 8 cm and 20 cm and an included angle of 40°, in cm². Give your answer correct to 1 decimal place. (sin 40° = 0.6428)"
 type = "short_answer"
 answer = "51.4"
+working = """
+1. We know two sides and the angle between them, so use area = ½ab sin C.
+2. Area = ½ab sin C.
+3. Area = ½ × 8 × 20 × 0.6428 = 51.424 ≈ 51.4 cm².
+
+Answer: 51.4
+"""
+working_regular = """
+1. Area = ½ab sin C.
+2. Area = ½ × 8 × 20 × 0.6428 = 51.424 ≈ 51.4 cm².
+
+Answer: 51.4
+"""
 difficulty = 0.51
 generated = true
 
@@ -1102,6 +1504,21 @@ generated = true
 prompt = "Two straight roads leave a junction at 60° to each other. Town P is 7 km along one road and town Q is 6 km along the other. How far apart are the towns, in km? Give your answer correct to 1 decimal place. (cos 60° = 0.5)"
 type = "short_answer"
 answer = "6.6"
+working = """
+1. Draw the two paths from the start. We know two sides and the angle between them, so use the cosine rule.
+2. Cosine rule: PQ² = p² + q² - 2pq cos θ.
+3. PQ² = 49 + 36 - 2 × 7 × 6 × 0.5 = 43.
+4. PQ = √43 ≈ 6.6 km.
+
+Answer: 6.6
+"""
+working_regular = """
+1. Cosine rule: PQ² = p² + q² - 2pq cos θ.
+2. PQ² = 49 + 36 - 2 × 7 × 6 × 0.5 = 43.
+3. PQ = √43 ≈ 6.6 km.
+
+Answer: 6.6
+"""
 difficulty = 0.59
 generated = true
 
@@ -1115,6 +1532,21 @@ difficulty = 0.6
 prompt = "Two straight roads leave a junction at 120° to each other. Town P is 10 km along one road and town Q is 4 km along the other. How far apart are the towns, in km? Give your answer correct to 1 decimal place. (cos 120° = -0.5)"
 type = "short_answer"
 answer = "12.5"
+working = """
+1. Draw the two paths from the start. We know two sides and the angle between them, so use the cosine rule.
+2. Cosine rule: PQ² = p² + q² - 2pq cos θ.
+3. PQ² = 100 + 16 - 2 × 10 × 4 × (-0.5) = 156.
+4. PQ = √156 ≈ 12.5 km.
+
+Answer: 12.5
+"""
+working_regular = """
+1. Cosine rule: PQ² = p² + q² - 2pq cos θ.
+2. PQ² = 100 + 16 - 2 × 10 × 4 × (-0.5) = 156.
+3. PQ = √156 ≈ 12.5 km.
+
+Answer: 12.5
+"""
 difficulty = 0.66
 generated = true
 
@@ -1128,6 +1560,21 @@ difficulty = 0.7
 prompt = "Two straight roads leave a junction at 120° to each other. Town P is 4 km along one road and town Q is 9 km along the other. How far apart are the towns, in km? Give your answer correct to 1 decimal place. (cos 120° = -0.5)"
 type = "short_answer"
 answer = "11.5"
+working = """
+1. Draw the two paths from the start. We know two sides and the angle between them, so use the cosine rule.
+2. Cosine rule: PQ² = p² + q² - 2pq cos θ.
+3. PQ² = 16 + 81 - 2 × 4 × 9 × (-0.5) = 133.
+4. PQ = √133 ≈ 11.5 km.
+
+Answer: 11.5
+"""
+working_regular = """
+1. Cosine rule: PQ² = p² + q² - 2pq cos θ.
+2. PQ² = 16 + 81 - 2 × 4 × 9 × (-0.5) = 133.
+3. PQ = √133 ≈ 11.5 km.
+
+Answer: 11.5
+"""
 difficulty = 0.73
 generated = true
 
@@ -1135,6 +1582,19 @@ generated = true
 prompt = "A triangle has area 52 cm², with sides 13 cm and 16 cm around an acute angle C. What is angle C, in degrees? (sin 30° = sin 150° = 0.5)"
 type = "short_answer"
 answer = "30"
+working = """
+1. Put the numbers into area = ½ab sin C, then solve for sin C.
+2. ½ × 13 × 16 × sin C = 52, so sin C = 52 ÷ 104 = 0.5.
+3. sin C = 0.5 gives C = 30° or 150°; C is acute, so C = 30°.
+
+Answer: 30
+"""
+working_regular = """
+1. ½ × 13 × 16 × sin C = 52, so sin C = 52 ÷ 104 = 0.5.
+2. sin C = 0.5 gives C = 30° or 150°; C is acute, so C = 30°.
+
+Answer: 30
+"""
 difficulty = 0.8
 generated = true
 
@@ -1142,6 +1602,19 @@ generated = true
 prompt = "A triangle has area 13 cm², with sides 4 cm and 13 cm around an obtuse angle C. What is angle C, in degrees? (sin 30° = sin 150° = 0.5)"
 type = "short_answer"
 answer = "150"
+working = """
+1. Put the numbers into area = ½ab sin C, then solve for sin C.
+2. ½ × 4 × 13 × sin C = 13, so sin C = 13 ÷ 26 = 0.5.
+3. sin C = 0.5 gives C = 30° or 150°; C is obtuse, so C = 150°.
+
+Answer: 150
+"""
+working_regular = """
+1. ½ × 4 × 13 × sin C = 13, so sin C = 13 ÷ 26 = 0.5.
+2. sin C = 0.5 gives C = 30° or 150°; C is obtuse, so C = 150°.
+
+Answer: 150
+"""
 difficulty = 0.88
 generated = true
 
@@ -1149,6 +1622,19 @@ generated = true
 prompt = "A triangle has area 65 cm², with sides 13 cm and 20 cm around an acute angle C. What is angle C, in degrees? (sin 30° = sin 150° = 0.5)"
 type = "short_answer"
 answer = "30"
+working = """
+1. Put the numbers into area = ½ab sin C, then solve for sin C.
+2. ½ × 13 × 20 × sin C = 65, so sin C = 65 ÷ 130 = 0.5.
+3. sin C = 0.5 gives C = 30° or 150°; C is acute, so C = 30°.
+
+Answer: 30
+"""
+working_regular = """
+1. ½ × 13 × 20 × sin C = 65, so sin C = 65 ÷ 130 = 0.5.
+2. sin C = 0.5 gives C = 30° or 150°; C is acute, so C = 30°.
+
+Answer: 30
+"""
 difficulty = 0.95
 generated = true
 
@@ -1432,6 +1918,19 @@ generated = true
 prompt = "The angle of elevation of the top of a 12 m tree from a point on level ground is 45°. How far is the point from the foot of the tree, in m?"
 type = "short_answer"
 answer = "12"
+working = """
+1. In the right-angled triangle, tan (angle) = height ÷ distance along the ground.
+2. tan 45° = height ÷ distance = 1.
+3. So the distance equals the height: 12 m.
+
+Answer: 12
+"""
+working_regular = """
+1. tan 45° = height ÷ distance = 1.
+2. So the distance equals the height: 12 m.
+
+Answer: 12
+"""
 difficulty = 0.15
 generated = true
 
@@ -1439,6 +1938,19 @@ generated = true
 prompt = "The angle of elevation of the top of an 82 m building from a point on level ground is 45°. How far is the point from the foot of the building, in m?"
 type = "short_answer"
 answer = "82"
+working = """
+1. In the right-angled triangle, tan (angle) = height ÷ distance along the ground.
+2. tan 45° = height ÷ distance = 1.
+3. So the distance equals the height: 82 m.
+
+Answer: 82
+"""
+working_regular = """
+1. tan 45° = height ÷ distance = 1.
+2. So the distance equals the height: 82 m.
+
+Answer: 82
+"""
 difficulty = 0.22
 generated = true
 
@@ -1452,6 +1964,19 @@ difficulty = 0.3
 prompt = "The angle of elevation of the top of an 18 m mast from a point on level ground is 45°. How far is the point from the foot of the mast, in m?"
 type = "short_answer"
 answer = "18"
+working = """
+1. In the right-angled triangle, tan (angle) = height ÷ distance along the ground.
+2. tan 45° = height ÷ distance = 1.
+3. So the distance equals the height: 18 m.
+
+Answer: 18
+"""
+working_regular = """
+1. tan 45° = height ÷ distance = 1.
+2. So the distance equals the height: 18 m.
+
+Answer: 18
+"""
 difficulty = 0.3
 generated = true
 
@@ -1459,6 +1984,19 @@ generated = true
 prompt = "A boy's eyes are 1.8 m above level ground. He stands 36 m from a mast and sees its top at an angle of elevation of 28°. How tall is the mast, in m? Give your answer correct to 1 decimal place. (tan 28° = 0.5317)"
 type = "short_answer"
 answer = "20.9"
+working = """
+1. The angle is measured from eye level, so find the height above the eyes, then add the eye height.
+2. Above eye level: 36 × 0.5317 = 19.1412 m.
+3. Height = 19.1412 + 1.8 = 20.9412 ≈ 20.9 m.
+
+Answer: 20.9
+"""
+working_regular = """
+1. Above eye level: 36 × 0.5317 = 19.1412 m.
+2. Height = 19.1412 + 1.8 = 20.9412 ≈ 20.9 m.
+
+Answer: 20.9
+"""
 difficulty = 0.37
 generated = true
 
@@ -1466,6 +2004,19 @@ generated = true
 prompt = "A boy's eyes are 1.7 m above level ground. He stands 49 m from a tower and sees its top at an angle of elevation of 42°. How tall is the tower, in m? Give your answer correct to 1 decimal place. (tan 42° = 0.9004)"
 type = "short_answer"
 answer = "45.8"
+working = """
+1. The angle is measured from eye level, so find the height above the eyes, then add the eye height.
+2. Above eye level: 49 × 0.9004 = 44.1196 m.
+3. Height = 44.1196 + 1.7 = 45.8196 ≈ 45.8 m.
+
+Answer: 45.8
+"""
+working_regular = """
+1. Above eye level: 49 × 0.9004 = 44.1196 m.
+2. Height = 44.1196 + 1.7 = 45.8196 ≈ 45.8 m.
+
+Answer: 45.8
+"""
 difficulty = 0.44
 generated = true
 
@@ -1480,6 +2031,19 @@ difficulty = 0.5
 prompt = "A girl's eyes are 1.4 m above level ground. She stands 35 m from a tree and sees its top at an angle of elevation of 45°. How tall is the tree, in m?"
 type = "short_answer"
 answer = "36.4"
+working = """
+1. The angle is measured from eye level, so find the height above the eyes, then add the eye height.
+2. Above her eye level, the tree rises 35 × tan 45° = 35 m.
+3. Height = 35 + 1.4 = 36.4 m.
+
+Answer: 36.4
+"""
+working_regular = """
+1. Above her eye level, the tree rises 35 × tan 45° = 35 m.
+2. Height = 35 + 1.4 = 36.4 m.
+
+Answer: 36.4
+"""
 difficulty = 0.51
 generated = true
 
@@ -1487,6 +2051,21 @@ generated = true
 prompt = "From a point on level ground, the angle of elevation of the top of a tower is 30°. After walking 66 m towards it, the angle becomes 60°. What is the height of the tower, in m? Give your answer correct to 2 decimal places. Use √3 = 1.732."
 type = "short_answer"
 answer = "57.16"
+working = """
+1. Two right-angled triangles share the same height. Write each ground distance using h, then use the gap between them.
+2. Let the height be h. From the far point the distance is h√3; from the near point it is h/√3.
+3. h√3 - h/√3 = 66, so 2h/√3 = 66 and h = 66√3/2.
+4. h = 66 × 1.732 ÷ 2 = 57.156 ≈ 57.16 m.
+
+Answer: 57.16
+"""
+working_regular = """
+1. Let the height be h. From the far point the distance is h√3; from the near point it is h/√3.
+2. h√3 - h/√3 = 66, so 2h/√3 = 66 and h = 66√3/2.
+3. h = 66 × 1.732 ÷ 2 = 57.156 ≈ 57.16 m.
+
+Answer: 57.16
+"""
 difficulty = 0.59
 generated = true
 
@@ -1494,6 +2073,21 @@ generated = true
 prompt = "From a point on level ground, the angle of elevation of the top of a tree is 30°. After walking 116 m towards it, the angle becomes 60°. What is the height of the tree, in m? Give your answer correct to 2 decimal places. Use √3 = 1.732."
 type = "short_answer"
 answer = "100.46"
+working = """
+1. Two right-angled triangles share the same height. Write each ground distance using h, then use the gap between them.
+2. Let the height be h. From the far point the distance is h√3; from the near point it is h/√3.
+3. h√3 - h/√3 = 116, so 2h/√3 = 116 and h = 116√3/2.
+4. h = 116 × 1.732 ÷ 2 = 100.456 ≈ 100.46 m.
+
+Answer: 100.46
+"""
+working_regular = """
+1. Let the height be h. From the far point the distance is h√3; from the near point it is h/√3.
+2. h√3 - h/√3 = 116, so 2h/√3 = 116 and h = 116√3/2.
+3. h = 116 × 1.732 ÷ 2 = 100.456 ≈ 100.46 m.
+
+Answer: 100.46
+"""
 difficulty = 0.66
 generated = true
 
@@ -1508,6 +2102,21 @@ difficulty = 0.7
 prompt = "From a point on level ground, the angle of elevation of the top of a mast is 30°. After walking 48 m towards it, the angle becomes 60°. What is the height of the mast, in m? Give your answer correct to 2 decimal places. Use √3 = 1.732."
 type = "short_answer"
 answer = "41.57"
+working = """
+1. Two right-angled triangles share the same height. Write each ground distance using h, then use the gap between them.
+2. Let the height be h. From the far point the distance is h√3; from the near point it is h/√3.
+3. h√3 - h/√3 = 48, so 2h/√3 = 48 and h = 48√3/2.
+4. h = 48 × 1.732 ÷ 2 = 41.568 ≈ 41.57 m.
+
+Answer: 41.57
+"""
+working_regular = """
+1. Let the height be h. From the far point the distance is h√3; from the near point it is h/√3.
+2. h√3 - h/√3 = 48, so 2h/√3 = 48 and h = 48√3/2.
+3. h = 48 × 1.732 ÷ 2 = 41.568 ≈ 41.57 m.
+
+Answer: 41.57
+"""
 difficulty = 0.73
 generated = true
 
@@ -1522,6 +2131,21 @@ difficulty = 0.8
 prompt = "From the top of a 59 m cliff, the angles of depression of two boats are 45° and 30°. The boats are on opposite sides of the cliff, in line with its foot. How far apart are the boats, in m? Give your answer correct to 1 decimal place. Use √3 = 1.732."
 type = "short_answer"
 answer = "161.2"
+working = """
+1. The angle of depression from the top equals the angle of elevation from the ground.
+2. Distance from the foot = height ÷ tan(angle of depression).
+3. Distances: 59 m (at 45°) and 59√3 m (at 30°).
+4. With √3 = 1.732, the gap = 102.188 + 59 = 161.188 ≈ 161.2 m.
+
+Answer: 161.2
+"""
+working_regular = """
+1. Distance from the foot = height ÷ tan(angle of depression).
+2. Distances: 59 m (at 45°) and 59√3 m (at 30°).
+3. With √3 = 1.732, the gap = 102.188 + 59 = 161.188 ≈ 161.2 m.
+
+Answer: 161.2
+"""
 difficulty = 0.8
 generated = true
 
@@ -1529,6 +2153,21 @@ generated = true
 prompt = "From the top of a 139 m cliff, the angles of depression of two boats are 45° and 30°. The boats are on opposite sides of the cliff, in line with its foot. How far apart are the boats, in m? Give your answer correct to 1 decimal place. Use √3 = 1.732."
 type = "short_answer"
 answer = "379.7"
+working = """
+1. The angle of depression from the top equals the angle of elevation from the ground.
+2. Distance from the foot = height ÷ tan(angle of depression).
+3. Distances: 139 m (at 45°) and 139√3 m (at 30°).
+4. With √3 = 1.732, the gap = 240.748 + 139 = 379.748 ≈ 379.7 m.
+
+Answer: 379.7
+"""
+working_regular = """
+1. Distance from the foot = height ÷ tan(angle of depression).
+2. Distances: 139 m (at 45°) and 139√3 m (at 30°).
+3. With √3 = 1.732, the gap = 240.748 + 139 = 379.748 ≈ 379.7 m.
+
+Answer: 379.7
+"""
 difficulty = 0.88
 generated = true
 
@@ -1536,6 +2175,21 @@ generated = true
 prompt = "From the top of a 33 m cliff, the angles of depression of two boats are 60° and 30°. The boats are on the same side of the cliff, in line with its foot. How far apart are the boats, in m? Give your answer correct to 1 decimal place. Use √3 = 1.732."
 type = "short_answer"
 answer = "38.1"
+working = """
+1. The angle of depression from the top equals the angle of elevation from the ground.
+2. Distance from the foot = height ÷ tan(angle of depression).
+3. Distances: 33/√3 = 33√3/3 m (at 60°) and 33√3 m (at 30°).
+4. With √3 = 1.732, the gap = 57.156 - 19.052 = 38.104 ≈ 38.1 m.
+
+Answer: 38.1
+"""
+working_regular = """
+1. Distance from the foot = height ÷ tan(angle of depression).
+2. Distances: 33/√3 = 33√3/3 m (at 60°) and 33√3 m (at 30°).
+3. With √3 = 1.732, the gap = 57.156 - 19.052 = 38.104 ≈ 38.1 m.
+
+Answer: 38.1
+"""
 difficulty = 0.95
 generated = true
 
@@ -1805,6 +2459,19 @@ prompt = "What is the three-figure bearing of NNE?"
 type = "multiple_choice"
 options = ["022.5°", "337.5°", "067.5°", "112.5°"]
 answer = "022.5°"
+working = """
+1. Bearings are measured clockwise from north. Each step round the 16 points is 22.5°.
+2. The 16 compass points are 22.5° apart, measured clockwise from N.
+3. NNE is 1 × 22.5° = 22.5°, written 022.5°.
+
+Answer: 022.5°
+"""
+working_regular = """
+1. The 16 compass points are 22.5° apart, measured clockwise from N.
+2. NNE is 1 × 22.5° = 22.5°, written 022.5°.
+
+Answer: 022.5°
+"""
 difficulty = 0.15
 generated = true
 
@@ -1813,6 +2480,19 @@ prompt = "What is the three-figure bearing of NNW?"
 type = "multiple_choice"
 options = ["022.5°", "315°", "067.5°", "337.5°"]
 answer = "337.5°"
+working = """
+1. Bearings are measured clockwise from north. Each step round the 16 points is 22.5°.
+2. The 16 compass points are 22.5° apart, measured clockwise from N.
+3. NNW is 15 × 22.5° = 337.5°.
+
+Answer: 337.5°
+"""
+working_regular = """
+1. The 16 compass points are 22.5° apart, measured clockwise from N.
+2. NNW is 15 × 22.5° = 337.5°.
+
+Answer: 337.5°
+"""
 difficulty = 0.22
 generated = true
 
@@ -1821,6 +2501,19 @@ prompt = "What is the three-figure bearing of SSE?"
 type = "multiple_choice"
 options = ["202.5°", "157.5°", "135°", "247.5°"]
 answer = "157.5°"
+working = """
+1. Bearings are measured clockwise from north. Each step round the 16 points is 22.5°.
+2. The 16 compass points are 22.5° apart, measured clockwise from N.
+3. SSE is 7 × 22.5° = 157.5°.
+
+Answer: 157.5°
+"""
+working_regular = """
+1. The 16 compass points are 22.5° apart, measured clockwise from N.
+2. SSE is 7 × 22.5° = 157.5°.
+
+Answer: 157.5°
+"""
 difficulty = 0.3
 generated = true
 
@@ -1829,6 +2522,19 @@ prompt = "Which compass bearing is the same as 258°?"
 type = "multiple_choice"
 options = ["N78°E", "N78°W", "S78°E", "S78°W"]
 answer = "S78°W"
+working = """
+1. A compass bearing starts from N or S, whichever is nearer, and turns towards E or W.
+2. Find the quadrant, then measure the angle from N or S.
+3. 258° is S78°W.
+
+Answer: S78°W
+"""
+working_regular = """
+1. Find the quadrant, then measure the angle from N or S.
+2. 258° is S78°W.
+
+Answer: S78°W
+"""
 difficulty = 0.37
 generated = true
 
@@ -1851,6 +2557,19 @@ prompt = "Which compass bearing is the same as 326°?"
 type = "multiple_choice"
 options = ["N34°E", "S34°E", "N34°W", "S34°W"]
 answer = "N34°W"
+working = """
+1. A compass bearing starts from N or S, whichever is nearer, and turns towards E or W.
+2. Find the quadrant, then measure the angle from N or S.
+3. 326° is N34°W.
+
+Answer: N34°W
+"""
+working_regular = """
+1. Find the quadrant, then measure the angle from N or S.
+2. 326° is N34°W.
+
+Answer: N34°W
+"""
 difficulty = 0.44
 generated = true
 
@@ -1872,6 +2591,19 @@ prompt = "Write S80°E as a three-figure bearing."
 type = "multiple_choice"
 options = ["190°", "100°", "280°", "260°"]
 answer = "100°"
+working = """
+1. A compass bearing starts at N or S and turns towards E or W. Change it to an angle measured clockwise from N.
+2. S80°E means start facing S and turn 80° towards E.
+3. Measured clockwise from N, that is 100°.
+
+Answer: 100°
+"""
+working_regular = """
+1. S80°E means start facing S and turn 80° towards E.
+2. Measured clockwise from N, that is 100°.
+
+Answer: 100°
+"""
 difficulty = 0.51
 generated = true
 
@@ -1879,6 +2611,19 @@ generated = true
 prompt = "What is the smaller angle between the directions NNE and SE, in degrees?"
 type = "short_answer"
 answer = "112.5"
+working = """
+1. Change both directions to three-figure bearings, then find the difference.
+2. NNE is 022.5° and SE is 135°.
+3. The difference is 112.5°; the smaller angle is 112.5°.
+
+Answer: 112.5
+"""
+working_regular = """
+1. NNE is 022.5° and SE is 135°.
+2. The difference is 112.5°; the smaller angle is 112.5°.
+
+Answer: 112.5
+"""
 difficulty = 0.59
 generated = true
 
@@ -1886,6 +2631,19 @@ generated = true
 prompt = "What is the smaller angle between the directions S and ENE, in degrees?"
 type = "short_answer"
 answer = "112.5"
+working = """
+1. Change both directions to three-figure bearings, then find the difference.
+2. S is 180° and ENE is 067.5°.
+3. The difference is 112.5°; the smaller angle is 112.5°.
+
+Answer: 112.5
+"""
+working_regular = """
+1. S is 180° and ENE is 067.5°.
+2. The difference is 112.5°; the smaller angle is 112.5°.
+
+Answer: 112.5
+"""
 difficulty = 0.66
 generated = true
 
@@ -1893,6 +2651,19 @@ generated = true
 prompt = "What is the smaller angle between the directions ESE and NE, in degrees?"
 type = "short_answer"
 answer = "67.5"
+working = """
+1. Change both directions to three-figure bearings, then find the difference.
+2. ESE is 112.5° and NE is 045°.
+3. The difference is 67.5°; the smaller angle is 67.5°.
+
+Answer: 67.5
+"""
+working_regular = """
+1. ESE is 112.5° and NE is 045°.
+2. The difference is 67.5°; the smaller angle is 67.5°.
+
+Answer: 67.5
+"""
 difficulty = 0.73
 generated = true
 
@@ -1901,6 +2672,19 @@ prompt = "The bearing of V from Z is N29°E. What is the bearing of Z from V, as
 type = "multiple_choice"
 options = ["N29°E", "S29°E", "S29°W", "N29°W"]
 answer = "S29°W"
+working = """
+1. A back bearing is the way back: the opposite direction, 180° round.
+2. The back bearing points the opposite way: swap N with S and E with W, keeping the angle.
+3. So it is S29°W.
+
+Answer: S29°W
+"""
+working_regular = """
+1. The back bearing points the opposite way: swap N with S and E with W, keeping the angle.
+2. So it is S29°W.
+
+Answer: S29°W
+"""
 difficulty = 0.8
 generated = true
 
@@ -1909,6 +2693,19 @@ prompt = "The bearing of D from B is S9°E. What is the bearing of B from D, as 
 type = "multiple_choice"
 options = ["N9°W", "S9°W", "N9°E", "S9°E"]
 answer = "N9°W"
+working = """
+1. A back bearing is the way back: the opposite direction, 180° round.
+2. The back bearing points the opposite way: swap N with S and E with W, keeping the angle.
+3. So it is N9°W.
+
+Answer: N9°W
+"""
+working_regular = """
+1. The back bearing points the opposite way: swap N with S and E with W, keeping the angle.
+2. So it is N9°W.
+
+Answer: N9°W
+"""
 difficulty = 0.88
 generated = true
 
@@ -1917,5 +2714,18 @@ prompt = "The bearing of T from Z is N28°W. What is the bearing of Z from T, as
 type = "multiple_choice"
 options = ["S28°E", "N28°W", "S28°W", "N28°E"]
 answer = "S28°E"
+working = """
+1. A back bearing is the way back: the opposite direction, 180° round.
+2. The back bearing points the opposite way: swap N with S and E with W, keeping the angle.
+3. So it is S28°E.
+
+Answer: S28°E
+"""
+working_regular = """
+1. The back bearing points the opposite way: swap N with S and E with W, keeping the angle.
+2. So it is S28°E.
+
+Answer: S28°E
+"""
 difficulty = 0.95
 generated = true

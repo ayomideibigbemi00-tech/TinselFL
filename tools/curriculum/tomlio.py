@@ -16,6 +16,8 @@ QUESTION_KEYS = (
     "options",
     "answer",
     "check",
+    "working",
+    "working_regular",
     "difficulty",
     "generated",
 )

@@ -442,6 +442,34 @@ generated = true
 prompt = "Work out 10 + 10 in base two. Type the digits only."
 type = "short_answer"
 answer = "100"
+working = """
+1. Set the numbers out in columns, lined up on the right:
+       10
+    +  10
+    -----
+      100
+2. Add column by column from the right. Remember: in base two there is no digit 2. 1 + 1 = 2, which is written 10₂ (write 0, carry 1). 1 + 1 + 1 = 3, which is 11₂ (write 1, carry 1).
+3. 1s column: 0 + 0 = 0 = 0₂, write 0.
+4. 2s column: 1 + 1 = 2 = 10₂, write 0, carry 1.
+5. 4s column: 0 + 0 + 1 (carried) = 1 = 1₂, write 1.
+6. Check in base ten: 2 + 2 = 4, and 4 = 100₂.
+
+Answer: 100
+"""
+working_regular = """
+1. Set the numbers out in columns, lined up on the right:
+       10
+    +  10
+    -----
+      100
+2. Add from the right: 1 + 1 = 10₂ (write 0, carry 1); 1 + 1 + 1 = 11₂ (write 1, carry 1).
+3. 1s column: 0 + 0 = 0 = 0₂, write 0.
+4. 2s column: 1 + 1 = 2 = 10₂, write 0, carry 1.
+5. 4s column: 0 + 0 + 1 (carried) = 1 = 1₂, write 1.
+6. Check in base ten: 2 + 2 = 4, and 4 = 100₂.
+
+Answer: 100
+"""
 difficulty = 0.15
 generated = true
 
@@ -449,6 +477,32 @@ generated = true
 prompt = "Work out 10 + 1 in base two. Type the digits only."
 type = "short_answer"
 answer = "11"
+working = """
+1. Set the numbers out in columns, lined up on the right:
+      10
+    +  1
+    ----
+      11
+2. Add column by column from the right. Remember: in base two there is no digit 2. 1 + 1 = 2, which is written 10₂ (write 0, carry 1). 1 + 1 + 1 = 3, which is 11₂ (write 1, carry 1).
+3. 1s column: 0 + 1 = 1 = 1₂, write 1.
+4. 2s column: 1 + 0 = 1 = 1₂, write 1.
+5. Check in base ten: 2 + 1 = 3, and 3 = 11₂.
+
+Answer: 11
+"""
+working_regular = """
+1. Set the numbers out in columns, lined up on the right:
+      10
+    +  1
+    ----
+      11
+2. Add from the right: 1 + 1 = 10₂ (write 0, carry 1); 1 + 1 + 1 = 11₂ (write 1, carry 1).
+3. 1s column: 0 + 1 = 1 = 1₂, write 1.
+4. 2s column: 1 + 0 = 1 = 1₂, write 1.
+5. Check in base ten: 2 + 1 = 3, and 3 = 11₂.
+
+Answer: 11
+"""
 difficulty = 0.22
 generated = true
 
@@ -456,12 +510,51 @@ generated = true
 prompt = "Work out 101 + 11 in base two. Type the digits only."
 type = "short_answer"
 answer = "1000"
+working = """
+1. Line the numbers up on the right: 101 + 011. In base two, 1 + 1 = 10 (write 0, carry 1).
+2. 1s column: 1 + 1 = 10, write 0, carry 1.
+3. 2s column: 0 + 1 + 1 (carried) = 10, write 0, carry 1.
+4. 4s column: 1 + 0 + 1 (carried) = 10, write 0, carry 1 into a new 8s column.
+5. Reading the columns: 1000. Check in base ten: 5 + 3 = 8, and 8 = 1000 in base two.
+
+Answer: 1000
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
 prompt = "Work out 111 + 11 in base two. Type the digits only."
 type = "short_answer"
 answer = "1010"
+working = """
+1. Set the numbers out in columns, lined up on the right:
+       111
+    +   11
+    ------
+      1010
+2. Add column by column from the right. Remember: in base two there is no digit 2. 1 + 1 = 2, which is written 10₂ (write 0, carry 1). 1 + 1 + 1 = 3, which is 11₂ (write 1, carry 1).
+3. 1s column: 1 + 1 = 2 = 10₂, write 0, carry 1.
+4. 2s column: 1 + 1 + 1 (carried) = 3 = 11₂, write 1, carry 1.
+5. 4s column: 1 + 0 + 1 (carried) = 2 = 10₂, write 0, carry 1.
+6. 8s column: 0 + 0 + 1 (carried) = 1 = 1₂, write 1.
+7. Check in base ten: 7 + 3 = 10, and 10 = 1010₂.
+
+Answer: 1010
+"""
+working_regular = """
+1. Set the numbers out in columns, lined up on the right:
+       111
+    +   11
+    ------
+      1010
+2. Add from the right: 1 + 1 = 10₂ (write 0, carry 1); 1 + 1 + 1 = 11₂ (write 1, carry 1).
+3. 1s column: 1 + 1 = 2 = 10₂, write 0, carry 1.
+4. 2s column: 1 + 1 + 1 (carried) = 3 = 11₂, write 1, carry 1.
+5. 4s column: 1 + 0 + 1 (carried) = 2 = 10₂, write 0, carry 1.
+6. 8s column: 0 + 0 + 1 (carried) = 1 = 1₂, write 1.
+7. Check in base ten: 7 + 3 = 10, and 10 = 1010₂.
+
+Answer: 1010
+"""
 difficulty = 0.3
 generated = true
 
@@ -469,6 +562,36 @@ generated = true
 prompt = "Work out 100 + 110 in base two. Type the digits only."
 type = "short_answer"
 answer = "1010"
+working = """
+1. Set the numbers out in columns, lined up on the right:
+       100
+    +  110
+    ------
+      1010
+2. Add column by column from the right. Remember: in base two there is no digit 2. 1 + 1 = 2, which is written 10₂ (write 0, carry 1). 1 + 1 + 1 = 3, which is 11₂ (write 1, carry 1).
+3. 1s column: 0 + 0 = 0 = 0₂, write 0.
+4. 2s column: 0 + 1 = 1 = 1₂, write 1.
+5. 4s column: 1 + 1 = 2 = 10₂, write 0, carry 1.
+6. 8s column: 0 + 0 + 1 (carried) = 1 = 1₂, write 1.
+7. Check in base ten: 4 + 6 = 10, and 10 = 1010₂.
+
+Answer: 1010
+"""
+working_regular = """
+1. Set the numbers out in columns, lined up on the right:
+       100
+    +  110
+    ------
+      1010
+2. Add from the right: 1 + 1 = 10₂ (write 0, carry 1); 1 + 1 + 1 = 11₂ (write 1, carry 1).
+3. 1s column: 0 + 0 = 0 = 0₂, write 0.
+4. 2s column: 0 + 1 = 1 = 1₂, write 1.
+5. 4s column: 1 + 1 = 2 = 10₂, write 0, carry 1.
+6. 8s column: 0 + 0 + 1 (carried) = 1 = 1₂, write 1.
+7. Check in base ten: 4 + 6 = 10, and 10 = 1010₂.
+
+Answer: 1010
+"""
 difficulty = 0.37
 generated = true
 
@@ -476,6 +599,36 @@ generated = true
 prompt = "Work out 110 + 110 in base two. Type the digits only."
 type = "short_answer"
 answer = "1100"
+working = """
+1. Set the numbers out in columns, lined up on the right:
+       110
+    +  110
+    ------
+      1100
+2. Add column by column from the right. Remember: in base two there is no digit 2. 1 + 1 = 2, which is written 10₂ (write 0, carry 1). 1 + 1 + 1 = 3, which is 11₂ (write 1, carry 1).
+3. 1s column: 0 + 0 = 0 = 0₂, write 0.
+4. 2s column: 1 + 1 = 2 = 10₂, write 0, carry 1.
+5. 4s column: 1 + 1 + 1 (carried) = 3 = 11₂, write 1, carry 1.
+6. 8s column: 0 + 0 + 1 (carried) = 1 = 1₂, write 1.
+7. Check in base ten: 6 + 6 = 12, and 12 = 1100₂.
+
+Answer: 1100
+"""
+working_regular = """
+1. Set the numbers out in columns, lined up on the right:
+       110
+    +  110
+    ------
+      1100
+2. Add from the right: 1 + 1 = 10₂ (write 0, carry 1); 1 + 1 + 1 = 11₂ (write 1, carry 1).
+3. 1s column: 0 + 0 = 0 = 0₂, write 0.
+4. 2s column: 1 + 1 = 2 = 10₂, write 0, carry 1.
+5. 4s column: 1 + 1 + 1 (carried) = 3 = 11₂, write 1, carry 1.
+6. 8s column: 0 + 0 + 1 (carried) = 1 = 1₂, write 1.
+7. Check in base ten: 6 + 6 = 12, and 12 = 1100₂.
+
+Answer: 1100
+"""
 difficulty = 0.44
 generated = true
 
@@ -483,18 +636,66 @@ generated = true
 prompt = "Work out 1101 + 1011 in base two. Type the digits only."
 type = "short_answer"
 answer = "11000"
+working = """
+1. Line the numbers up on the right. In base two, 1 + 1 = 10 (write 0, carry 1) and 1 + 1 + 1 = 11 (write 1, carry 1).
+2. 1s: 1 + 1 = 10, write 0, carry 1. 2s: 0 + 1 + 1 = 10, write 0, carry 1.
+3. 4s: 1 + 0 + 1 = 10, write 0, carry 1. 8s: 1 + 1 + 1 = 11, write 1, carry 1 into a new 16s column.
+4. Reading the columns: 11000. Check in base ten: 13 + 11 = 24 = 16 + 8.
+
+Answer: 11000
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
 prompt = "Work out 1010 - 11 in base two. Type the digits only."
 type = "short_answer"
 answer = "111"
+working = """
+1. Line up on the right: 1010 - 0011. In base two, borrowing 1 from the next column gives 10 (which is 2).
+2. 1s: 0 - 1 cannot be done. Borrow from the 2s, making it 10 - 1 = 1. The 2s column becomes 0.
+3. 2s: 0 - 1 cannot be done. Borrow from the 8s (the 4s is 0, so it becomes 1 on the way): 10 - 1 = 1. 4s: 1 - 0 = 1. 8s: 0.
+4. The result is 111. Check in base ten: 10 - 3 = 7 = 4 + 2 + 1.
+
+Answer: 111
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
 prompt = "Work out 1110 + 1001 in base two. Type the digits only."
 type = "short_answer"
 answer = "10111"
+working = """
+1. Set the numbers out in columns, lined up on the right:
+       1110
+    +  1001
+    -------
+      10111
+2. Add column by column from the right. Remember: in base two there is no digit 2. 1 + 1 = 2, which is written 10₂ (write 0, carry 1). 1 + 1 + 1 = 3, which is 11₂ (write 1, carry 1).
+3. 1s column: 0 + 1 = 1 = 1₂, write 1.
+4. 2s column: 1 + 0 = 1 = 1₂, write 1.
+5. 4s column: 1 + 0 = 1 = 1₂, write 1.
+6. 8s column: 1 + 1 = 2 = 10₂, write 0, carry 1.
+7. 16s column: 0 + 0 + 1 (carried) = 1 = 1₂, write 1.
+8. Check in base ten: 14 + 9 = 23, and 23 = 10111₂.
+
+Answer: 10111
+"""
+working_regular = """
+1. Set the numbers out in columns, lined up on the right:
+       1110
+    +  1001
+    -------
+      10111
+2. Add from the right: 1 + 1 = 10₂ (write 0, carry 1); 1 + 1 + 1 = 11₂ (write 1, carry 1).
+3. 1s column: 0 + 1 = 1 = 1₂, write 1.
+4. 2s column: 1 + 0 = 1 = 1₂, write 1.
+5. 4s column: 1 + 0 = 1 = 1₂, write 1.
+6. 8s column: 1 + 1 = 2 = 10₂, write 0, carry 1.
+7. 16s column: 0 + 0 + 1 (carried) = 1 = 1₂, write 1.
+8. Check in base ten: 14 + 9 = 23, and 23 = 10111₂.
+
+Answer: 10111
+"""
 difficulty = 0.51
 generated = true
 
@@ -502,6 +703,38 @@ generated = true
 prompt = "Work out 1100 - 1010 in base two. Type the digits only."
 type = "short_answer"
 answer = "10"
+working = """
+1. Set the numbers out in columns, lined up on the right:
+      1100
+    - 1010
+    ------
+        10
+2. Take away column by column from the right. When the top digit is too small, borrow 1 from the next column on the left. In base two, a borrowed 1 is worth 2 (not 10).
+3. 1s column: 0 - 0 = 0. Write 0.
+4. 2s column: 0 - 1 cannot be done, so borrow 1 from the next column on the left. In this column it is worth 2: 0 + 2 = 2, and 2 - 1 = 1. Write 1.
+5. 4s column: The top digit was 1, but it lent 1 to the column on its right, so it is now 0. 0 - 0 = 0. Write 0.
+6. 8s column: 1 - 1 = 0. Write 0.
+7. Drop any 0s at the front of the answer: 10.
+8. Check in base ten: 1100₂ = 12 and 1010₂ = 10. 12 - 10 = 2, and 10₂ = 2. ✓
+
+Answer: 10
+"""
+working_regular = """
+1. Set the numbers out in columns, lined up on the right:
+      1100
+    - 1010
+    ------
+        10
+2. Take away from the right. A borrowed 1 is worth 2 in base two.
+3. 1s column: 0 - 0 = 0. Write 0.
+4. 2s column: 0 - 1 cannot be done, so borrow 1 from the next column on the left. In this column it is worth 2: 0 + 2 = 2, and 2 - 1 = 1. Write 1.
+5. 4s column: The top digit was 1, but it lent 1 to the column on its right, so it is now 0. 0 - 0 = 0. Write 0.
+6. 8s column: 1 - 1 = 0. Write 0.
+7. Drop any 0s at the front of the answer: 10.
+8. Check in base ten: 1100₂ = 12 and 1010₂ = 10. 12 - 10 = 2, and 10₂ = 2. ✓
+
+Answer: 10
+"""
 difficulty = 0.59
 generated = true
 
@@ -510,12 +743,53 @@ prompt = "What is 10000 - 1 in base two?"
 type = "multiple_choice"
 options = ["1111", "9999", "11111", "10001"]
 answer = "1111"
+working = """
+1. 10000 in base two is 16 in base ten. So 10000 - 1 = 16 - 1 = 15.
+2. 15 = 8 + 4 + 2 + 1, which is 1111 in base two.
+3. (It is like 10000 - 1 = 9999 in base ten: every place becomes the biggest digit, which is 1 in base two.)
+
+Answer: 1111
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
 prompt = "Work out 11100 - 1111 in base two. Type the digits only."
 type = "short_answer"
 answer = "1101"
+working = """
+1. Set the numbers out in columns, lined up on the right:
+      11100
+    -  1111
+    -------
+       1101
+2. Take away column by column from the right. When the top digit is too small, borrow 1 from the next column on the left. In base two, a borrowed 1 is worth 2 (not 10).
+3. 1s column: 0 - 1 cannot be done, so borrow 1 from the next column on the left. In this column it is worth 2: 0 + 2 = 2, and 2 - 1 = 1. Write 1.
+4. 2s column: the top digit is 0, but this column lent 1 to its right. To do that it borrowed from the column on its left too: 0 + 2 = 2, and after lending 1 it has 1 left. 1 - 1 = 0. Write 0.
+5. 4s column: The top digit was 1, but it lent 1 to the column on its right, so it is now 0. 0 - 1 cannot be done, so borrow 1 from the next column on the left. In this column it is worth 2: 0 + 2 = 2, and 2 - 1 = 1. Write 1.
+6. 8s column: The top digit was 1, but it lent 1 to the column on its right, so it is now 0. 0 - 1 cannot be done, so borrow 1 from the next column on the left. In this column it is worth 2: 0 + 2 = 2, and 2 - 1 = 1. Write 1.
+7. 16s column: The top digit was 1, but it lent 1 to the column on its right, so it is now 0. 0 - 0 = 0. Write 0.
+8. Drop any 0s at the front of the answer: 1101.
+9. Check in base ten: 11100₂ = 28 and 1111₂ = 15. 28 - 15 = 13, and 1101₂ = 13. ✓
+
+Answer: 1101
+"""
+working_regular = """
+1. Set the numbers out in columns, lined up on the right:
+      11100
+    -  1111
+    -------
+       1101
+2. Take away from the right. A borrowed 1 is worth 2 in base two.
+3. 1s column: 0 - 1 cannot be done, so borrow 1 from the next column on the left. In this column it is worth 2: 0 + 2 = 2, and 2 - 1 = 1. Write 1.
+4. 2s column: the top digit is 0, but this column lent 1 to its right. To do that it borrowed from the column on its left too: 0 + 2 = 2, and after lending 1 it has 1 left. 1 - 1 = 0. Write 0.
+5. 4s column: The top digit was 1, but it lent 1 to the column on its right, so it is now 0. 0 - 1 cannot be done, so borrow 1 from the next column on the left. In this column it is worth 2: 0 + 2 = 2, and 2 - 1 = 1. Write 1.
+6. 8s column: The top digit was 1, but it lent 1 to the column on its right, so it is now 0. 0 - 1 cannot be done, so borrow 1 from the next column on the left. In this column it is worth 2: 0 + 2 = 2, and 2 - 1 = 1. Write 1.
+7. 16s column: The top digit was 1, but it lent 1 to the column on its right, so it is now 0. 0 - 0 = 0. Write 0.
+8. Drop any 0s at the front of the answer: 1101.
+9. Check in base ten: 11100₂ = 28 and 1111₂ = 15. 28 - 15 = 13, and 1101₂ = 13. ✓
+
+Answer: 1101
+"""
 difficulty = 0.66
 generated = true
 
@@ -523,6 +797,40 @@ generated = true
 prompt = "Work out 11011 - 10111 in base two. Type the digits only."
 type = "short_answer"
 answer = "100"
+working = """
+1. Set the numbers out in columns, lined up on the right:
+      11011
+    - 10111
+    -------
+        100
+2. Take away column by column from the right. When the top digit is too small, borrow 1 from the next column on the left. In base two, a borrowed 1 is worth 2 (not 10).
+3. 1s column: 1 - 1 = 0. Write 0.
+4. 2s column: 1 - 1 = 0. Write 0.
+5. 4s column: 0 - 1 cannot be done, so borrow 1 from the next column on the left. In this column it is worth 2: 0 + 2 = 2, and 2 - 1 = 1. Write 1.
+6. 8s column: The top digit was 1, but it lent 1 to the column on its right, so it is now 0. 0 - 0 = 0. Write 0.
+7. 16s column: 1 - 1 = 0. Write 0.
+8. Drop any 0s at the front of the answer: 100.
+9. Check in base ten: 11011₂ = 27 and 10111₂ = 23. 27 - 23 = 4, and 100₂ = 4. ✓
+
+Answer: 100
+"""
+working_regular = """
+1. Set the numbers out in columns, lined up on the right:
+      11011
+    - 10111
+    -------
+        100
+2. Take away from the right. A borrowed 1 is worth 2 in base two.
+3. 1s column: 1 - 1 = 0. Write 0.
+4. 2s column: 1 - 1 = 0. Write 0.
+5. 4s column: 0 - 1 cannot be done, so borrow 1 from the next column on the left. In this column it is worth 2: 0 + 2 = 2, and 2 - 1 = 1. Write 1.
+6. 8s column: The top digit was 1, but it lent 1 to the column on its right, so it is now 0. 0 - 0 = 0. Write 0.
+7. 16s column: 1 - 1 = 0. Write 0.
+8. Drop any 0s at the front of the answer: 100.
+9. Check in base ten: 11011₂ = 27 and 10111₂ = 23. 27 - 23 = 4, and 100₂ = 4. ✓
+
+Answer: 100
+"""
 difficulty = 0.73
 generated = true
 
@@ -530,6 +838,40 @@ generated = true
 prompt = "Work out 11111 - 11100 in base two. Type the digits only."
 type = "short_answer"
 answer = "11"
+working = """
+1. Set the numbers out in columns, lined up on the right:
+      11111
+    - 11100
+    -------
+         11
+2. Take away column by column from the right. When the top digit is too small, borrow 1 from the next column on the left. In base two, a borrowed 1 is worth 2 (not 10).
+3. 1s column: 1 - 0 = 1. Write 1.
+4. 2s column: 1 - 0 = 1. Write 1.
+5. 4s column: 1 - 1 = 0. Write 0.
+6. 8s column: 1 - 1 = 0. Write 0.
+7. 16s column: 1 - 1 = 0. Write 0.
+8. Drop any 0s at the front of the answer: 11.
+9. Check in base ten: 11111₂ = 31 and 11100₂ = 28. 31 - 28 = 3, and 11₂ = 3. ✓
+
+Answer: 11
+"""
+working_regular = """
+1. Set the numbers out in columns, lined up on the right:
+      11111
+    - 11100
+    -------
+         11
+2. Take away from the right. A borrowed 1 is worth 2 in base two.
+3. 1s column: 1 - 0 = 1. Write 1.
+4. 2s column: 1 - 0 = 1. Write 1.
+5. 4s column: 1 - 1 = 0. Write 0.
+6. 8s column: 1 - 1 = 0. Write 0.
+7. 16s column: 1 - 1 = 0. Write 0.
+8. Drop any 0s at the front of the answer: 11.
+9. Check in base ten: 11111₂ = 31 and 11100₂ = 28. 31 - 28 = 3, and 11₂ = 3. ✓
+
+Answer: 11
+"""
 difficulty = 0.8
 generated = true
 
@@ -537,6 +879,21 @@ generated = true
 prompt = "Work out 110100 + 101000 - 10001 in base two. Type the digits only."
 type = "short_answer"
 answer = "1001011"
+working = """
+1. Work from left to right: add first, then take away. Add the first two numbers in columns:
+       110100
+    +  101000
+    ---------
+      1011100
+2. Now take away 10001 from 1011100, borrowing when a top digit is too small:
+      1011100
+    -   10001
+    ---------
+      1001011
+3. Check in base ten: 110100₂ = 52, 101000₂ = 40 and 10001₂ = 17. 52 + 40 - 17 = 75, and 1001011₂ = 75. ✓
+
+Answer: 1001011
+"""
 difficulty = 0.88
 generated = true
 
@@ -544,6 +901,42 @@ generated = true
 prompt = "Work out 111100 - 110111 in base two. Type the digits only."
 type = "short_answer"
 answer = "101"
+working = """
+1. Set the numbers out in columns, lined up on the right:
+      111100
+    - 110111
+    --------
+         101
+2. Take away column by column from the right. When the top digit is too small, borrow 1 from the next column on the left. In base two, a borrowed 1 is worth 2 (not 10).
+3. 1s column: 0 - 1 cannot be done, so borrow 1 from the next column on the left. In this column it is worth 2: 0 + 2 = 2, and 2 - 1 = 1. Write 1.
+4. 2s column: the top digit is 0, but this column lent 1 to its right. To do that it borrowed from the column on its left too: 0 + 2 = 2, and after lending 1 it has 1 left. 1 - 1 = 0. Write 0.
+5. 4s column: The top digit was 1, but it lent 1 to the column on its right, so it is now 0. 0 - 1 cannot be done, so borrow 1 from the next column on the left. In this column it is worth 2: 0 + 2 = 2, and 2 - 1 = 1. Write 1.
+6. 8s column: The top digit was 1, but it lent 1 to the column on its right, so it is now 0. 0 - 0 = 0. Write 0.
+7. 16s column: 1 - 1 = 0. Write 0.
+8. 32s column: 1 - 1 = 0. Write 0.
+9. Drop any 0s at the front of the answer: 101.
+10. Check in base ten: 111100₂ = 60 and 110111₂ = 55. 60 - 55 = 5, and 101₂ = 5. ✓
+
+Answer: 101
+"""
+working_regular = """
+1. Set the numbers out in columns, lined up on the right:
+      111100
+    - 110111
+    --------
+         101
+2. Take away from the right. A borrowed 1 is worth 2 in base two.
+3. 1s column: 0 - 1 cannot be done, so borrow 1 from the next column on the left. In this column it is worth 2: 0 + 2 = 2, and 2 - 1 = 1. Write 1.
+4. 2s column: the top digit is 0, but this column lent 1 to its right. To do that it borrowed from the column on its left too: 0 + 2 = 2, and after lending 1 it has 1 left. 1 - 1 = 0. Write 0.
+5. 4s column: The top digit was 1, but it lent 1 to the column on its right, so it is now 0. 0 - 1 cannot be done, so borrow 1 from the next column on the left. In this column it is worth 2: 0 + 2 = 2, and 2 - 1 = 1. Write 1.
+6. 8s column: The top digit was 1, but it lent 1 to the column on its right, so it is now 0. 0 - 0 = 0. Write 0.
+7. 16s column: 1 - 1 = 0. Write 0.
+8. 32s column: 1 - 1 = 0. Write 0.
+9. Drop any 0s at the front of the answer: 101.
+10. Check in base ten: 111100₂ = 60 and 110111₂ = 55. 60 - 55 = 5, and 101₂ = 5. ✓
+
+Answer: 101
+"""
 difficulty = 0.95
 generated = true
 
@@ -792,6 +1185,19 @@ generated = true
 prompt = "Work out 11011 × 10 in base two. Type the digits only."
 type = "short_answer"
 answer = "110110"
+working = """
+1. In base ten, × 10 puts one 0 on the end, and × 100 puts two. Base two works the same way with 10₂, 100₂ and 1000₂.
+2. 10 has 1 zero, so write 1 zero on the end of 11011: 110110.
+3. Check in base ten: 11011₂ = 27 and 10₂ = 2. 27 × 2 = 54, and 110110₂ = 54. ✓
+
+Answer: 110110
+"""
+working_regular = """
+1. 10 has 1 zero, so write 1 zero on the end of 11011: 110110.
+2. Check in base ten: 11011₂ = 27 and 10₂ = 2. 27 × 2 = 54, and 110110₂ = 54. ✓
+
+Answer: 110110
+"""
 difficulty = 0.15
 generated = true
 
@@ -799,6 +1205,19 @@ generated = true
 prompt = "Work out 10011 × 1000 in base two. Type the digits only."
 type = "short_answer"
 answer = "10011000"
+working = """
+1. In base ten, × 10 puts one 0 on the end, and × 100 puts two. Base two works the same way with 10₂, 100₂ and 1000₂.
+2. 1000 has 3 zeros, so write 3 zeros on the end of 10011: 10011000.
+3. Check in base ten: 10011₂ = 19 and 1000₂ = 8. 19 × 8 = 152, and 10011000₂ = 152. ✓
+
+Answer: 10011000
+"""
+working_regular = """
+1. 1000 has 3 zeros, so write 3 zeros on the end of 10011: 10011000.
+2. Check in base ten: 10011₂ = 19 and 1000₂ = 8. 19 × 8 = 152, and 10011000₂ = 152. ✓
+
+Answer: 10011000
+"""
 difficulty = 0.22
 generated = true
 
@@ -806,12 +1225,32 @@ generated = true
 prompt = "Work out 1011 × 10 in base two. Type the digits only."
 type = "short_answer"
 answer = "10110"
+working = """
+1. 10 in base two is 2. Multiplying by 10 in base two moves every digit one place left, just as × 10 does in base ten.
+2. So add a 0 on the end: 1011 × 10 = 10110.
+3. Check in base ten: 11 × 2 = 22 = 16 + 4 + 2.
+
+Answer: 10110
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
 prompt = "Work out 1001 × 100 in base two. Type the digits only."
 type = "short_answer"
 answer = "100100"
+working = """
+1. In base ten, × 10 puts one 0 on the end, and × 100 puts two. Base two works the same way with 10₂, 100₂ and 1000₂.
+2. 100 has 2 zeros, so write 2 zeros on the end of 1001: 100100.
+3. Check in base ten: 1001₂ = 9 and 100₂ = 4. 9 × 4 = 36, and 100100₂ = 36. ✓
+
+Answer: 100100
+"""
+working_regular = """
+1. 100 has 2 zeros, so write 2 zeros on the end of 1001: 100100.
+2. Check in base ten: 1001₂ = 9 and 100₂ = 4. 9 × 4 = 36, and 100100₂ = 36. ✓
+
+Answer: 100100
+"""
 difficulty = 0.3
 generated = true
 
@@ -819,6 +1258,20 @@ generated = true
 prompt = "Work out 1001 × 111 in base two. Type the digits only."
 type = "short_answer"
 answer = "111111"
+working = """
+1. Use long multiplication. Take the digits of 111 one at a time, from the right.
+2. A digit 1 copies 1001. A digit 0 gives nothing. Each new row moves one more place to the left, so add a 0 on the end for each place it moves.
+3. The 1s digit is 1, so the row is 1001; the 2s digit is 1, so the row is 10010; the 4s digit is 1, so the row is 100100.
+4. Add the rows in base two, carrying as usual:
+        1001
+       10010
+    + 100100
+    --------
+      111111
+5. Check in base ten: 1001₂ = 9 and 111₂ = 7. 9 × 7 = 63, and 111111₂ = 63. ✓
+
+Answer: 111111
+"""
 difficulty = 0.37
 generated = true
 
@@ -826,12 +1279,33 @@ generated = true
 prompt = "Work out 11 × 11 in base two. Type the digits only."
 type = "short_answer"
 answer = "1001"
+working = """
+1. Multiply like long multiplication. 11 × 1 = 11. 11 × 10 = 110.
+2. Add them: 11 + 110 = 1001 in base two.
+3. Check in base ten: 3 × 3 = 9 = 8 + 1.
+
+Answer: 1001
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
 prompt = "Work out 111 × 111 in base two. Type the digits only."
 type = "short_answer"
 answer = "110001"
+working = """
+1. Use long multiplication. Take the digits of 111 one at a time, from the right.
+2. A digit 1 copies 111. A digit 0 gives nothing. Each new row moves one more place to the left, so add a 0 on the end for each place it moves.
+3. The 1s digit is 1, so the row is 111; the 2s digit is 1, so the row is 1110; the 4s digit is 1, so the row is 11100.
+4. Add the rows in base two, carrying as usual:
+         111
+        1110
+    +  11100
+    --------
+      110001
+5. Check in base ten: 111₂ = 7 and 111₂ = 7. 7 × 7 = 49, and 110001₂ = 49. ✓
+
+Answer: 110001
+"""
 difficulty = 0.44
 generated = true
 
@@ -839,6 +1313,20 @@ generated = true
 prompt = "Work out 1110 × 111 in base two. Type the digits only."
 type = "short_answer"
 answer = "1100010"
+working = """
+1. Use long multiplication. Take the digits of 111 one at a time, from the right.
+2. A digit 1 copies 1110. A digit 0 gives nothing. Each new row moves one more place to the left, so add a 0 on the end for each place it moves.
+3. The 1s digit is 1, so the row is 1110; the 2s digit is 1, so the row is 11100; the 4s digit is 1, so the row is 111000.
+4. Add the rows in base two, carrying as usual:
+         1110
+        11100
+    +  111000
+    ---------
+      1100010
+5. Check in base ten: 1110₂ = 14 and 111₂ = 7. 14 × 7 = 98, and 1100010₂ = 98. ✓
+
+Answer: 1100010
+"""
 difficulty = 0.51
 generated = true
 
@@ -846,6 +1334,19 @@ generated = true
 prompt = "Work out 1110 × 11 in base two. Type the digits only."
 type = "short_answer"
 answer = "101010"
+working = """
+1. Use long multiplication. Take the digits of 11 one at a time, from the right.
+2. A digit 1 copies 1110. A digit 0 gives nothing. Each new row moves one more place to the left, so add a 0 on the end for each place it moves.
+3. The 1s digit is 1, so the row is 1110; the 2s digit is 1, so the row is 11100.
+4. Add the rows in base two, carrying as usual:
+        1110
+    +  11100
+    --------
+      101010
+5. Check in base ten: 1110₂ = 14 and 11₂ = 3. 14 × 3 = 42, and 101010₂ = 42. ✓
+
+Answer: 101010
+"""
 difficulty = 0.59
 generated = true
 
@@ -853,12 +1354,33 @@ generated = true
 prompt = "Work out 110 × 101 in base two. Type the digits only."
 type = "short_answer"
 answer = "11110"
+working = """
+1. 101 has a 1 in the 1s place and in the 4s place. So 110 × 101 = 110 × 1 + 110 × 100.
+2. 110 × 1 = 110. 110 × 100 = 11000 (two places left).
+3. Add: 11000 + 110 = 11110.
+4. Check in base ten: 6 × 5 = 30 = 16 + 8 + 4 + 2.
+
+Answer: 11110
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
 prompt = "Work out 10011 × 101 in base two. Type the digits only."
 type = "short_answer"
 answer = "1011111"
+working = """
+1. Use long multiplication. Take the digits of 101 one at a time, from the right.
+2. A digit 1 copies 10011. A digit 0 gives nothing. Each new row moves one more place to the left, so add a 0 on the end for each place it moves.
+3. The 1s digit is 1, so the row is 10011; the 2s digit is 0, so there is no row; the 4s digit is 1, so the row is 1001100.
+4. Add the rows in base two, carrying as usual:
+        10011
+    + 1001100
+    ---------
+      1011111
+5. Check in base ten: 10011₂ = 19 and 101₂ = 5. 19 × 5 = 95, and 1011111₂ = 95. ✓
+
+Answer: 1011111
+"""
 difficulty = 0.66
 generated = true
 
@@ -866,12 +1388,32 @@ generated = true
 prompt = "True or false: in base two, 111 × 111 = 110001."
 type = "true_false"
 answer = "True"
+working = """
+1. Change to base ten: 111 = 4 + 2 + 1 = 7. So 111 × 111 is 7 × 7 = 49.
+2. 110001 = 32 + 16 + 1 = 49.
+3. Both are 49, so the statement is true.
+
+Answer: True
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
 prompt = "Work out 11100 × 110 in base two. Type the digits only."
 type = "short_answer"
 answer = "10101000"
+working = """
+1. Use long multiplication. Take the digits of 110 one at a time, from the right.
+2. A digit 1 copies 11100. A digit 0 gives nothing. Each new row moves one more place to the left, so add a 0 on the end for each place it moves.
+3. The 1s digit is 0, so there is no row; the 2s digit is 1, so the row is 111000; the 4s digit is 1, so the row is 1110000.
+4. Add the rows in base two, carrying as usual:
+        111000
+    +  1110000
+    ----------
+      10101000
+5. Check in base ten: 11100₂ = 28 and 110₂ = 6. 28 × 6 = 168, and 10101000₂ = 168. ✓
+
+Answer: 10101000
+"""
 difficulty = 0.73
 generated = true
 
@@ -879,6 +1421,19 @@ generated = true
 prompt = "Work out 11001 × 110 in base two. Type the digits only."
 type = "short_answer"
 answer = "10010110"
+working = """
+1. Use long multiplication. Take the digits of 110 one at a time, from the right.
+2. A digit 1 copies 11001. A digit 0 gives nothing. Each new row moves one more place to the left, so add a 0 on the end for each place it moves.
+3. The 1s digit is 0, so there is no row; the 2s digit is 1, so the row is 110010; the 4s digit is 1, so the row is 1100100.
+4. Add the rows in base two, carrying as usual:
+        110010
+    +  1100100
+    ----------
+      10010110
+5. Check in base ten: 11001₂ = 25 and 110₂ = 6. 25 × 6 = 150, and 10010110₂ = 150. ✓
+
+Answer: 10010110
+"""
 difficulty = 0.8
 generated = true
 
@@ -886,6 +1441,20 @@ generated = true
 prompt = "Work out 101111 × 111 in base two. Type the digits only."
 type = "short_answer"
 answer = "101001001"
+working = """
+1. Use long multiplication. Take the digits of 111 one at a time, from the right.
+2. A digit 1 copies 101111. A digit 0 gives nothing. Each new row moves one more place to the left, so add a 0 on the end for each place it moves.
+3. The 1s digit is 1, so the row is 101111; the 2s digit is 1, so the row is 1011110; the 4s digit is 1, so the row is 10111100.
+4. Add the rows in base two, carrying as usual:
+         101111
+        1011110
+    +  10111100
+    -----------
+      101001001
+5. Check in base ten: 101111₂ = 47 and 111₂ = 7. 47 × 7 = 329, and 101001001₂ = 329. ✓
+
+Answer: 101001001
+"""
 difficulty = 0.88
 generated = true
 
@@ -893,5 +1462,19 @@ generated = true
 prompt = "Work out 101110 × 1110 in base two. Type the digits only."
 type = "short_answer"
 answer = "1010000100"
+working = """
+1. Use long multiplication. Take the digits of 1110 one at a time, from the right.
+2. A digit 1 copies 101110. A digit 0 gives nothing. Each new row moves one more place to the left, so add a 0 on the end for each place it moves.
+3. The 1s digit is 0, so there is no row; the 2s digit is 1, so the row is 1011100; the 4s digit is 1, so the row is 10111000; the 8s digit is 1, so the row is 101110000.
+4. Add the rows in base two, carrying as usual:
+         1011100
+        10111000
+    +  101110000
+    ------------
+      1010000100
+5. Check in base ten: 101110₂ = 46 and 1110₂ = 14. 46 × 14 = 644, and 1010000100₂ = 644. ✓
+
+Answer: 1010000100
+"""
 difficulty = 0.95
 generated = true

@@ -323,6 +323,19 @@ generated = true
 prompt = "What is the characteristic of log 0.43? Write it as a negative whole number, for example -2."
 type = "short_answer"
 answer = "-1"
+working = """
+1. The characteristic is the power of 10 when the number is written as (a number from 1 to 10) × 10 to a power.
+2. 0.43 = 4.3 ÷ 10, which is between 10^-1 and 10^0.
+3. The characteristic is the power of ten: -1.
+
+Answer: -1
+"""
+working_regular = """
+1. 0.43 = 4.3 ÷ 10, which is between 10^-1 and 10^0.
+2. The characteristic is the power of ten: -1.
+
+Answer: -1
+"""
 difficulty = 0.15
 generated = true
 
@@ -330,6 +343,19 @@ generated = true
 prompt = "What is the characteristic of log 0.369? Write it as a negative whole number, for example -2."
 type = "short_answer"
 answer = "-1"
+working = """
+1. The characteristic is the power of 10 when the number is written as (a number from 1 to 10) × 10 to a power.
+2. 0.369 = 3.69 ÷ 10, which is between 10^-1 and 10^0.
+3. The characteristic is the power of ten: -1.
+
+Answer: -1
+"""
+working_regular = """
+1. 0.369 = 3.69 ÷ 10, which is between 10^-1 and 10^0.
+2. The characteristic is the power of ten: -1.
+
+Answer: -1
+"""
 difficulty = 0.22
 generated = true
 
@@ -343,6 +369,19 @@ difficulty = 0.3
 prompt = "What is the characteristic of log 0.0191? Write it as a negative whole number, for example -2."
 type = "short_answer"
 answer = "-2"
+working = """
+1. The characteristic is the power of 10 when the number is written as (a number from 1 to 10) × 10 to a power.
+2. 0.0191 = 1.91 ÷ 100, which is between 10^-2 and 10^-1.
+3. The characteristic is the power of ten: -2.
+
+Answer: -2
+"""
+working_regular = """
+1. 0.0191 = 1.91 ÷ 100, which is between 10^-2 and 10^-1.
+2. The characteristic is the power of ten: -2.
+
+Answer: -2
+"""
 difficulty = 0.3
 generated = true
 
@@ -351,6 +390,19 @@ prompt = "log 5 = 0.6990. Which is log 0.0005?"
 type = "multiple_choice"
 options = ["3̄.6990", "-4.6990", "4̄.6990", "5̄.6990"]
 answer = "4̄.6990"
+working = """
+1. The log of a small number = a negative whole number (the bar part) + the log of its digits (the decimal part).
+2. 0.0005 = 5 ÷ 10,000.
+3. log 0.0005 = -4 + 0.6990 = 4̄.6990.
+
+Answer: 4̄.6990
+"""
+working_regular = """
+1. 0.0005 = 5 ÷ 10,000.
+2. log 0.0005 = -4 + 0.6990 = 4̄.6990.
+
+Answer: 4̄.6990
+"""
 difficulty = 0.37
 generated = true
 
@@ -372,6 +424,19 @@ prompt = "log 7 = 0.8451. Which is log 0.0007?"
 type = "multiple_choice"
 options = ["-4.8451", "3̄.8451", "4̄.8451", "5̄.8451"]
 answer = "4̄.8451"
+working = """
+1. The log of a small number = a negative whole number (the bar part) + the log of its digits (the decimal part).
+2. 0.0007 = 7 ÷ 10,000.
+3. log 0.0007 = -4 + 0.8451 = 4̄.8451.
+
+Answer: 4̄.8451
+"""
+working_regular = """
+1. 0.0007 = 7 ÷ 10,000.
+2. log 0.0007 = -4 + 0.8451 = 4̄.8451.
+
+Answer: 4̄.8451
+"""
 difficulty = 0.44
 generated = true
 
@@ -380,6 +445,19 @@ prompt = "log 6 = 0.7782. Which is log 0.0006?"
 type = "multiple_choice"
 options = ["4̄.7782", "-4.7782", "3̄.7782", "5̄.7782"]
 answer = "4̄.7782"
+working = """
+1. The log of a small number = a negative whole number (the bar part) + the log of its digits (the decimal part).
+2. 0.0006 = 6 ÷ 10,000.
+3. log 0.0006 = -4 + 0.7782 = 4̄.7782.
+
+Answer: 4̄.7782
+"""
+working_regular = """
+1. 0.0006 = 6 ÷ 10,000.
+2. log 0.0006 = -4 + 0.7782 = 4̄.7782.
+
+Answer: 4̄.7782
+"""
 difficulty = 0.51
 generated = true
 
@@ -388,6 +466,19 @@ prompt = "Work out 3̄.4260 + 2̄.8205 in bar notation."
 type = "multiple_choice"
 options = ["5̄.2465", "3̄.2465", "4̄.2465", "2̄.6055"]
 answer = "4̄.2465"
+working = """
+1. The bar part is negative and the decimal part is positive. Add the decimal parts first, then the bar parts, with any carry.
+2. Add the decimal parts: 0.4260 + 0.8205 = 1.2465.
+3. Add the characteristics, including any carry: the total is 4̄.2465.
+
+Answer: 4̄.2465
+"""
+working_regular = """
+1. Add the decimal parts: 0.4260 + 0.8205 = 1.2465.
+2. Add the characteristics, including any carry: the total is 4̄.2465.
+
+Answer: 4̄.2465
+"""
 difficulty = 0.59
 generated = true
 
@@ -403,6 +494,19 @@ prompt = "Work out 1̄.4641 + 3̄.1214 in bar notation."
 type = "multiple_choice"
 options = ["5̄.5855", "4̄.5855", "2.3427", "3̄.5855"]
 answer = "4̄.5855"
+working = """
+1. The bar part is negative and the decimal part is positive. Add the decimal parts first, then the bar parts, with any carry.
+2. Add the decimal parts: 0.4641 + 0.1214 = 0.5855.
+3. Add the characteristics, including any carry: the total is 4̄.5855.
+
+Answer: 4̄.5855
+"""
+working_regular = """
+1. Add the decimal parts: 0.4641 + 0.1214 = 0.5855.
+2. Add the characteristics, including any carry: the total is 4̄.5855.
+
+Answer: 4̄.5855
+"""
 difficulty = 0.66
 generated = true
 
@@ -411,6 +515,19 @@ prompt = "Work out 4̄.3954 - 1̄.5203."
 type = "multiple_choice"
 options = ["4̄.8751", "5̄.8751", "5̄.9157", "3̄.8751"]
 answer = "4̄.8751"
+working = """
+1. The easiest way: change each bar number to an ordinary signed number, subtract, then change back.
+2. As signed numbers: -3.6046 - (-0.4797) = -3.1249.
+3. In bar notation: 4̄.8751.
+
+Answer: 4̄.8751
+"""
+working_regular = """
+1. As signed numbers: -3.6046 - (-0.4797) = -3.1249.
+2. In bar notation: 4̄.8751.
+
+Answer: 4̄.8751
+"""
 difficulty = 0.73
 generated = true
 
@@ -426,6 +543,19 @@ prompt = "Work out 1̄.9900 ÷ 2 in bar notation."
 type = "multiple_choice"
 options = ["2̄.9950", "1̄.9900", "0.9950", "1̄.9950"]
 answer = "1̄.9950"
+working = """
+1. Change the bar number to an ordinary signed number, divide, then change back to bar form.
+2. As a signed number, 1̄.9900 = -0.01.
+3. -0.01 ÷ 2 = -0.005, which is 1̄.9950.
+
+Answer: 1̄.9950
+"""
+working_regular = """
+1. As a signed number, 1̄.9900 = -0.01.
+2. -0.01 ÷ 2 = -0.005, which is 1̄.9950.
+
+Answer: 1̄.9950
+"""
 difficulty = 0.8
 generated = true
 
@@ -434,6 +564,19 @@ prompt = "Work out 1̄.7600 ÷ 4 in bar notation."
 type = "multiple_choice"
 options = ["0.9400", "2̄.9400", "1̄.9400", "1̄.7600"]
 answer = "1̄.9400"
+working = """
+1. Change the bar number to an ordinary signed number, divide, then change back to bar form.
+2. As a signed number, 1̄.7600 = -0.24.
+3. -0.24 ÷ 4 = -0.06, which is 1̄.9400.
+
+Answer: 1̄.9400
+"""
+working_regular = """
+1. As a signed number, 1̄.7600 = -0.24.
+2. -0.24 ÷ 4 = -0.06, which is 1̄.9400.
+
+Answer: 1̄.9400
+"""
 difficulty = 0.88
 generated = true
 
@@ -442,6 +585,19 @@ prompt = "Work out 4̄.4600 ÷ 5 in bar notation."
 type = "multiple_choice"
 options = ["4̄.4600", "2̄.2920", "1̄.2920", "0.2920"]
 answer = "1̄.2920"
+working = """
+1. Change the bar number to an ordinary signed number, divide, then change back to bar form.
+2. As a signed number, 4̄.4600 = -3.54.
+3. -3.54 ÷ 5 = -0.708, which is 1̄.2920.
+
+Answer: 1̄.2920
+"""
+working_regular = """
+1. As a signed number, 4̄.4600 = -3.54.
+2. -3.54 ÷ 5 = -0.708, which is 1̄.2920.
+
+Answer: 1̄.2920
+"""
 difficulty = 0.95
 generated = true
 
@@ -727,6 +883,19 @@ generated = true
 prompt = "A quantity is measured as 59.8 m to the nearest 0.1 m. What is the greatest possible error, in m?"
 type = "short_answer"
 answer = "0.05"
+working = """
+1. A measurement rounded to a unit could be wrong by up to half of that unit, either way.
+2. The greatest possible error is half the unit of measurement.
+3. 0.1 ÷ 2 = 0.05 m.
+
+Answer: 0.05
+"""
+working_regular = """
+1. The greatest possible error is half the unit of measurement.
+2. 0.1 ÷ 2 = 0.05 m.
+
+Answer: 0.05
+"""
 difficulty = 0.15
 generated = true
 
@@ -734,6 +903,19 @@ generated = true
 prompt = "A quantity is measured as 11.1 litres to the nearest 0.1 litres. What is the greatest possible error, in litres?"
 type = "short_answer"
 answer = "0.05"
+working = """
+1. A measurement rounded to a unit could be wrong by up to half of that unit, either way.
+2. The greatest possible error is half the unit of measurement.
+3. 0.1 ÷ 2 = 0.05 litres.
+
+Answer: 0.05
+"""
+working_regular = """
+1. The greatest possible error is half the unit of measurement.
+2. 0.1 ÷ 2 = 0.05 litres.
+
+Answer: 0.05
+"""
 difficulty = 0.22
 generated = true
 
@@ -747,6 +929,19 @@ difficulty = 0.3
 prompt = "A quantity is measured as 40 m to the nearest 1 m. What is the greatest possible error, in m?"
 type = "short_answer"
 answer = "0.5"
+working = """
+1. A measurement rounded to a unit could be wrong by up to half of that unit, either way.
+2. The greatest possible error is half the unit of measurement.
+3. 1 ÷ 2 = 0.5 m.
+
+Answer: 0.5
+"""
+working_regular = """
+1. The greatest possible error is half the unit of measurement.
+2. 1 ÷ 2 = 0.5 m.
+
+Answer: 0.5
+"""
 difficulty = 0.3
 generated = true
 
@@ -755,6 +950,19 @@ prompt = "A quantity is given as 29 cm to the nearest 0.5 cm. Which are its lowe
 type = "multiple_choice"
 options = ["28.5 cm and 29.5 cm", "28.75 cm and 29.25 cm", "28.975 cm and 29.025 cm", "29 cm and 29.5 cm"]
 answer = "28.75 cm and 29.25 cm"
+working = """
+1. The true value could be up to half a unit below or above the measurement. Those are the lower and upper limits.
+2. Half of 0.5 is 0.25.
+3. Limits: 29 - 0.25 = 28.75 and 29 + 0.25 = 29.25.
+
+Answer: 28.75 cm and 29.25 cm
+"""
+working_regular = """
+1. Half of 0.5 is 0.25.
+2. Limits: 29 - 0.25 = 28.75 and 29 + 0.25 = 29.25.
+
+Answer: 28.75 cm and 29.25 cm
+"""
 difficulty = 0.37
 generated = true
 
@@ -770,6 +978,19 @@ prompt = "A quantity is given as 45 m to the nearest 5 m. Which are its lower an
 type = "multiple_choice"
 options = ["40 m and 50 m", "44.75 m and 45.25 m", "45 m and 50 m", "42.5 m and 47.5 m"]
 answer = "42.5 m and 47.5 m"
+working = """
+1. The true value could be up to half a unit below or above the measurement. Those are the lower and upper limits.
+2. Half of 5 is 2.5.
+3. Limits: 45 - 2.5 = 42.5 and 45 + 2.5 = 47.5.
+
+Answer: 42.5 m and 47.5 m
+"""
+working_regular = """
+1. Half of 5 is 2.5.
+2. Limits: 45 - 2.5 = 42.5 and 45 + 2.5 = 47.5.
+
+Answer: 42.5 m and 47.5 m
+"""
 difficulty = 0.44
 generated = true
 
@@ -785,6 +1006,19 @@ prompt = "A quantity is given as 210 m to the nearest 10 m. Which are its lower 
 type = "multiple_choice"
 options = ["210 m and 220 m", "200 m and 220 m", "205 m and 215 m", "209.5 m and 210.5 m"]
 answer = "205 m and 215 m"
+working = """
+1. The true value could be up to half a unit below or above the measurement. Those are the lower and upper limits.
+2. Half of 10 is 5.
+3. Limits: 210 - 5 = 205 and 210 + 5 = 215.
+
+Answer: 205 m and 215 m
+"""
+working_regular = """
+1. Half of 10 is 5.
+2. Limits: 210 - 5 = 205 and 210 + 5 = 215.
+
+Answer: 205 m and 215 m
+"""
 difficulty = 0.51
 generated = true
 
@@ -792,6 +1026,19 @@ generated = true
 prompt = "Someone estimates a pupil's height as 171 cm. The true value is 198 cm. What is the percentage error correct to 2 decimal places? Give the number only."
 type = "short_answer"
 answer = "13.64"
+working = """
+1. Error = how far the measured value is from the true value. Percentage error = error ÷ true value × 100%.
+2. Error = |171 - 198| = 27 cm.
+3. Percentage error = 27 ÷ 198 × 100 = 150/11 ≈ 13.64%.
+
+Answer: 13.64
+"""
+working_regular = """
+1. Error = |171 - 198| = 27 cm.
+2. Percentage error = 27 ÷ 198 × 100 = 150/11 ≈ 13.64%.
+
+Answer: 13.64
+"""
 difficulty = 0.59
 generated = true
 
@@ -805,6 +1052,19 @@ difficulty = 0.6
 prompt = "Someone estimates a pupil's height as 97 cm. The true value is 85 cm. What is the percentage error correct to 2 decimal places? Give the number only."
 type = "short_answer"
 answer = "14.12"
+working = """
+1. Error = how far the measured value is from the true value. Percentage error = error ÷ true value × 100%.
+2. Error = |97 - 85| = 12 cm.
+3. Percentage error = 12 ÷ 85 × 100 = 240/17 ≈ 14.12%.
+
+Answer: 14.12
+"""
+working_regular = """
+1. Error = |97 - 85| = 12 cm.
+2. Percentage error = 12 ÷ 85 × 100 = 240/17 ≈ 14.12%.
+
+Answer: 14.12
+"""
 difficulty = 0.66
 generated = true
 
@@ -812,6 +1072,19 @@ generated = true
 prompt = "Someone estimates the length of a table as 192 cm. The true value is 196 cm. What is the percentage error correct to 2 decimal places? Give the number only."
 type = "short_answer"
 answer = "2.04"
+working = """
+1. Error = how far the measured value is from the true value. Percentage error = error ÷ true value × 100%.
+2. Error = |192 - 196| = 4 cm.
+3. Percentage error = 4 ÷ 196 × 100 = 100/49 ≈ 2.04%.
+
+Answer: 2.04
+"""
+working_regular = """
+1. Error = |192 - 196| = 4 cm.
+2. Percentage error = 4 ÷ 196 × 100 = 100/49 ≈ 2.04%.
+
+Answer: 2.04
+"""
 difficulty = 0.73
 generated = true
 
@@ -819,6 +1092,19 @@ generated = true
 prompt = "A quantity is measured as 11.9 g to the nearest 0.1 g. What is the percentage error correct to 2 decimal places? Give the number only."
 type = "short_answer"
 answer = "0.42"
+working = """
+1. We do not know the true value, so use the greatest possible error and divide by the measured value.
+2. Greatest possible error = 0.1 ÷ 2 = 0.05 g.
+3. Percentage error = 0.05 ÷ 11.9 × 100 = 50/119 ≈ 0.42%.
+
+Answer: 0.42
+"""
+working_regular = """
+1. Greatest possible error = 0.1 ÷ 2 = 0.05 g.
+2. Percentage error = 0.05 ÷ 11.9 × 100 = 50/119 ≈ 0.42%.
+
+Answer: 0.42
+"""
 difficulty = 0.8
 generated = true
 
@@ -826,6 +1112,19 @@ generated = true
 prompt = "A quantity is measured as 17 litres to the nearest 0.5 litres. What is the percentage error correct to 2 decimal places? Give the number only."
 type = "short_answer"
 answer = "1.47"
+working = """
+1. We do not know the true value, so use the greatest possible error and divide by the measured value.
+2. Greatest possible error = 0.5 ÷ 2 = 0.25 litres.
+3. Percentage error = 0.25 ÷ 17 × 100 = 25/17 ≈ 1.47%.
+
+Answer: 1.47
+"""
+working_regular = """
+1. Greatest possible error = 0.5 ÷ 2 = 0.25 litres.
+2. Percentage error = 0.25 ÷ 17 × 100 = 25/17 ≈ 1.47%.
+
+Answer: 1.47
+"""
 difficulty = 0.88
 generated = true
 
@@ -833,5 +1132,18 @@ generated = true
 prompt = "A quantity is measured as 129 s to the nearest 1 s. What is the percentage error correct to 2 decimal places? Give the number only."
 type = "short_answer"
 answer = "0.39"
+working = """
+1. We do not know the true value, so use the greatest possible error and divide by the measured value.
+2. Greatest possible error = 1 ÷ 2 = 0.5 s.
+3. Percentage error = 0.5 ÷ 129 × 100 = 50/129 ≈ 0.39%.
+
+Answer: 0.39
+"""
+working_regular = """
+1. Greatest possible error = 1 ÷ 2 = 0.5 s.
+2. Percentage error = 0.5 ÷ 129 × 100 = 50/129 ≈ 0.39%.
+
+Answer: 0.39
+"""
 difficulty = 0.95
 generated = true

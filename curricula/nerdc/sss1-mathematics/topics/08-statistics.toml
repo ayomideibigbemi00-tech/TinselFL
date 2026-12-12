@@ -268,6 +268,19 @@ generated = true
 prompt = "What is the class mark (mid-point) of the class 140-159?"
 type = "short_answer"
 answer = "149.5"
+working = """
+1. The class mark is the middle of the class.
+2. Class mark = (lower limit + upper limit) ÷ 2.
+3. (140 + 159) ÷ 2 = 149.5.
+
+Answer: 149.5
+"""
+working_regular = """
+1. Class mark = (lower limit + upper limit) ÷ 2.
+2. (140 + 159) ÷ 2 = 149.5.
+
+Answer: 149.5
+"""
 difficulty = 0.15
 generated = true
 
@@ -275,6 +288,19 @@ generated = true
 prompt = "What is the class mark (mid-point) of the class 120-129?"
 type = "short_answer"
 answer = "124.5"
+working = """
+1. The class mark is the middle of the class.
+2. Class mark = (lower limit + upper limit) ÷ 2.
+3. (120 + 129) ÷ 2 = 124.5.
+
+Answer: 124.5
+"""
+working_regular = """
+1. Class mark = (lower limit + upper limit) ÷ 2.
+2. (120 + 129) ÷ 2 = 124.5.
+
+Answer: 124.5
+"""
 difficulty = 0.22
 generated = true
 
@@ -289,6 +315,19 @@ difficulty = 0.3
 prompt = "What is the class mark (mid-point) of the class 60-79?"
 type = "short_answer"
 answer = "69.5"
+working = """
+1. The class mark is the middle of the class.
+2. Class mark = (lower limit + upper limit) ÷ 2.
+3. (60 + 79) ÷ 2 = 69.5.
+
+Answer: 69.5
+"""
+working_regular = """
+1. Class mark = (lower limit + upper limit) ÷ 2.
+2. (60 + 79) ÷ 2 = 69.5.
+
+Answer: 69.5
+"""
 difficulty = 0.3
 generated = true
 
@@ -297,6 +336,19 @@ prompt = "Marks are recorded as whole numbers. What are the class boundaries of 
 type = "multiple_choice"
 options = ["12 and 15", "12 and 14", "11.5 and 14.5", "11 and 15"]
 answer = "11.5 and 14.5"
+working = """
+1. Class boundaries close the gaps between classes, halfway between one class and the next.
+2. Boundaries lie halfway between neighbouring classes.
+3. 12 - 0.5 and 14 + 0.5.
+
+Answer: 11.5 and 14.5
+"""
+working_regular = """
+1. Boundaries lie halfway between neighbouring classes.
+2. 12 - 0.5 and 14 + 0.5.
+
+Answer: 11.5 and 14.5
+"""
 difficulty = 0.37
 generated = true
 
@@ -326,6 +378,19 @@ prompt = "Marks are recorded as whole numbers. What are the class boundaries of 
 type = "multiple_choice"
 options = ["99.5 and 119.5", "99 and 120", "100 and 120", "100 and 119"]
 answer = "99.5 and 119.5"
+working = """
+1. Class boundaries close the gaps between classes, halfway between one class and the next.
+2. Boundaries lie halfway between neighbouring classes.
+3. 100 - 0.5 and 119 + 0.5.
+
+Answer: 99.5 and 119.5
+"""
+working_regular = """
+1. Boundaries lie halfway between neighbouring classes.
+2. 100 - 0.5 and 119 + 0.5.
+
+Answer: 99.5 and 119.5
+"""
 difficulty = 0.44
 generated = true
 
@@ -333,6 +398,19 @@ generated = true
 prompt = "Results (kg, recorded to the nearest whole number): 80-89 (3), 90-99 (19), 100-109 (11), 110-119 (9). How many are 100 kg or more?"
 type = "short_answer"
 answer = "20"
+working = """
+1. Read the question carefully to see which classes count, then add their frequencies.
+2. Add the frequencies of the classes from 100-109 upwards.
+3. 11 + 9 = 20.
+
+Answer: 20
+"""
+working_regular = """
+1. Add the frequencies of the classes from 100-109 upwards.
+2. 11 + 9 = 20.
+
+Answer: 20
+"""
 difficulty = 0.51
 generated = true
 
@@ -340,6 +418,19 @@ generated = true
 prompt = "Results (kg, recorded to the nearest whole number): 30-39 (3), 40-49 (18), 50-59 (14), 60-69 (13). How many are 40 kg or more?"
 type = "short_answer"
 answer = "45"
+working = """
+1. Read the question carefully to see which classes count, then add their frequencies.
+2. Add the frequencies of the classes from 40-49 upwards.
+3. 18 + 14 + 13 = 45.
+
+Answer: 45
+"""
+working_regular = """
+1. Add the frequencies of the classes from 40-49 upwards.
+2. 18 + 14 + 13 = 45.
+
+Answer: 45
+"""
 difficulty = 0.59
 generated = true
 
@@ -355,6 +446,19 @@ prompt = "Marks: 24-26 (19), 27-29 (15), 30-32 (8), 33-35 (20), 36-38 (13), 39-4
 type = "multiple_choice"
 options = ["27-29", "30-32", "24-26", "33-35"]
 answer = "33-35"
+working = """
+1. Frequency means how many. The modal class is the class with the most.
+2. The modal class has the highest frequency.
+3. The highest frequency is 20, in class 33-35.
+
+Answer: 33-35
+"""
+working_regular = """
+1. The modal class has the highest frequency.
+2. The highest frequency is 20, in class 33-35.
+
+Answer: 33-35
+"""
 difficulty = 0.66
 generated = true
 
@@ -362,6 +466,17 @@ generated = true
 prompt = "Marks: 40-49 (20), 50-59 (5), 60-69 (17), 70-79 (3), 80-89 (2). What is the total frequency?"
 type = "short_answer"
 answer = "47"
+working = """
+1. The total frequency is how many values there are altogether. Add up the frequency column.
+2. 20 + 5 + 17 + 3 + 2 = 47.
+
+Answer: 47
+"""
+working_regular = """
+1. 20 + 5 + 17 + 3 + 2 = 47.
+
+Answer: 47
+"""
 difficulty = 0.73
 generated = true
 
@@ -369,6 +484,19 @@ generated = true
 prompt = "In a histogram with unequal class widths, the bar for a class of width 4 has height (frequency density) 2. What is the frequency of that class?"
 type = "short_answer"
 answer = "8"
+working = """
+1. In a histogram, the area of a bar shows the frequency: area = height × width.
+2. Frequency = frequency density × class width.
+3. 2 × 4 = 8.
+
+Answer: 8
+"""
+working_regular = """
+1. Frequency = frequency density × class width.
+2. 2 × 4 = 8.
+
+Answer: 8
+"""
 difficulty = 0.8
 generated = true
 
@@ -376,6 +504,19 @@ generated = true
 prompt = "In a histogram with unequal class widths, a class of width 15 has frequency 15. What is the height of its bar (frequency density)?"
 type = "short_answer"
 answer = "1"
+working = """
+1. When class widths are different, bar heights show frequency density, so that the area of each bar shows the frequency.
+2. Frequency density = frequency ÷ class width.
+3. 15 ÷ 15 = 1.
+
+Answer: 1
+"""
+working_regular = """
+1. Frequency density = frequency ÷ class width.
+2. 15 ÷ 15 = 1.
+
+Answer: 1
+"""
 difficulty = 0.88
 generated = true
 
@@ -383,5 +524,18 @@ generated = true
 prompt = "In a histogram with unequal class widths, the bar for a class of width 20 has height (frequency density) 9. What is the frequency of that class?"
 type = "short_answer"
 answer = "180"
+working = """
+1. In a histogram, the area of a bar shows the frequency: area = height × width.
+2. Frequency = frequency density × class width.
+3. 9 × 20 = 180.
+
+Answer: 180
+"""
+working_regular = """
+1. Frequency = frequency density × class width.
+2. 9 × 20 = 180.
+
+Answer: 180
+"""
 difficulty = 0.95
 generated = true

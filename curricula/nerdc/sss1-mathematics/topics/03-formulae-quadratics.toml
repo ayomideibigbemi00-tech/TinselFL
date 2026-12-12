@@ -285,6 +285,19 @@ prompt = "Make x the subject of y = (x + 2)/(x - 1)."
 type = "multiple_choice"
 options = ["x = (y - 2)/(y + 1)", "x = (y + 2)/(1 - y)", "x = (2y + 1)/(y - 1)", "x = (y + 2)/(y - 1)"]
 answer = "x = (y + 2)/(y - 1)"
+working = """
+1. The subject is the letter on its own. Steps: Multiply both sides by (x - 1): y(x - 1) = x + 2. Expand: xy - y = x + 2. Collect the x terms: xy - x = y + 2. Factorise: x(y - 1) = y + 2. Divide by (y - 1).
+2. Clear fractions and roots first (multiply out, square both sides), then collect the terms containing x on one side.
+3. Factorise if x appears more than once, then divide: x = (y + 2)/(y - 1).
+
+Answer: x = (y + 2)/(y - 1)
+"""
+working_regular = """
+1. Clear fractions and roots first (multiply out, square both sides), then collect the terms containing x on one side.
+2. Factorise if x appears more than once, then divide: x = (y + 2)/(y - 1).
+
+Answer: x = (y + 2)/(y - 1)
+"""
 difficulty = 0.15
 generated = true
 
@@ -293,6 +306,19 @@ prompt = "Make b the subject of a = (b - c)/(b + c)."
 type = "multiple_choice"
 options = ["b = c(1 + a)/(1 - a)", "b = c(1 - a)/(1 + a)", "b = (a + c)/(1 - a)", "b = c(a - 1)/(a + 1)"]
 answer = "b = c(1 + a)/(1 - a)"
+working = """
+1. The subject is the letter on its own. Steps: Multiply both sides by (b + c): a(b + c) = b - c. Expand: ab + ac = b - c. Collect the b terms on one side: ac + c = b - ab. Factorise: c(1 + a) = b(1 - a). Divide by (1 - a).
+2. Clear fractions and roots first (multiply out, square both sides), then collect the terms containing b on one side.
+3. Factorise if b appears more than once, then divide: b = c(1 + a)/(1 - a).
+
+Answer: b = c(1 + a)/(1 - a)
+"""
+working_regular = """
+1. Clear fractions and roots first (multiply out, square both sides), then collect the terms containing b on one side.
+2. Factorise if b appears more than once, then divide: b = c(1 + a)/(1 - a).
+
+Answer: b = c(1 + a)/(1 - a)
+"""
 difficulty = 0.22
 generated = true
 
@@ -301,6 +327,19 @@ prompt = "Make u the subject of 1/f = 1/u + 1/v."
 type = "multiple_choice"
 options = ["u = (v - f)/(vf)", "u = vf/(v - f)", "u = v - f", "u = vf/(f - v)"]
 answer = "u = vf/(v - f)"
+working = """
+1. The subject is the letter on its own. Steps: Take away 1/v from both sides: 1/f - 1/v = 1/u. Combine the fractions: (v - f)/(vf) = 1/u. Then flip both sides.
+2. Clear fractions and roots first (multiply out, square both sides), then collect the terms containing u on one side.
+3. Factorise if u appears more than once, then divide: u = vf/(v - f).
+
+Answer: u = vf/(v - f)
+"""
+working_regular = """
+1. Clear fractions and roots first (multiply out, square both sides), then collect the terms containing u on one side.
+2. Factorise if u appears more than once, then divide: u = vf/(v - f).
+
+Answer: u = vf/(v - f)
+"""
 difficulty = 0.3
 generated = true
 
@@ -309,6 +348,19 @@ prompt = "Make x the subject of y = (3x + 5)/(x - 8)."
 type = "multiple_choice"
 options = ["x = (8y - 5)/(y - 3)", "x = (8y + 5)/(3 - y)", "x = (5y + 8)/(y - 3)", "x = (8y + 5)/(y - 3)"]
 answer = "x = (8y + 5)/(y - 3)"
+working = """
+1. The subject is the letter on its own. Steps: Multiply both sides by (x - 8): y(x - 8) = 3x + 5. Expand: xy - 8y = 3x + 5. Collect the x terms: xy - 3x = 8y + 5. Factorise: x(y - 3) = 8y + 5. Divide by (y - 3).
+2. Clear fractions and roots first (multiply out, square both sides), then collect the terms containing x on one side.
+3. Factorise if x appears more than once, then divide: x = (8y + 5)/(y - 3).
+
+Answer: x = (8y + 5)/(y - 3)
+"""
+working_regular = """
+1. Clear fractions and roots first (multiply out, square both sides), then collect the terms containing x on one side.
+2. Factorise if x appears more than once, then divide: x = (8y + 5)/(y - 3).
+
+Answer: x = (8y + 5)/(y - 3)
+"""
 difficulty = 0.37
 generated = true
 
@@ -324,6 +376,19 @@ prompt = "Make g the subject of T = 2π√(l/g)."
 type = "multiple_choice"
 options = ["g = T²/(4π²l)", "g = 2πl/T", "g = 4π²l/T²", "g = lT²/(4π²)"]
 answer = "g = 4π²l/T²"
+working = """
+1. The subject is the letter on its own. Steps: Divide both sides by 2π and square: T²/(4π²) = l/g. Flip both sides: 4π²/T² = g/l. Then multiply both sides by l: 4π²l/T² = g.
+2. Clear fractions and roots first (multiply out, square both sides), then collect the terms containing g on one side.
+3. Factorise if g appears more than once, then divide: g = 4π²l/T².
+
+Answer: g = 4π²l/T²
+"""
+working_regular = """
+1. Clear fractions and roots first (multiply out, square both sides), then collect the terms containing g on one side.
+2. Factorise if g appears more than once, then divide: g = 4π²l/T².
+
+Answer: g = 4π²l/T²
+"""
 difficulty = 0.44
 generated = true
 
@@ -338,6 +403,19 @@ prompt = "Make x the subject of y = (6x + 3)/(x - 8)."
 type = "multiple_choice"
 options = ["x = (8y + 3)/(6 - y)", "x = (8y - 3)/(y - 6)", "x = (8y + 3)/(y - 6)", "x = (3y + 8)/(y - 6)"]
 answer = "x = (8y + 3)/(y - 6)"
+working = """
+1. The subject is the letter on its own. Steps: Multiply both sides by (x - 8): y(x - 8) = 6x + 3. Expand: xy - 8y = 6x + 3. Collect the x terms: xy - 6x = 8y + 3. Factorise: x(y - 6) = 8y + 3. Divide by (y - 6).
+2. Clear fractions and roots first (multiply out, square both sides), then collect the terms containing x on one side.
+3. Factorise if x appears more than once, then divide: x = (8y + 3)/(y - 6).
+
+Answer: x = (8y + 3)/(y - 6)
+"""
+working_regular = """
+1. Clear fractions and roots first (multiply out, square both sides), then collect the terms containing x on one side.
+2. Factorise if x appears more than once, then divide: x = (8y + 3)/(y - 6).
+
+Answer: x = (8y + 3)/(y - 6)
+"""
 difficulty = 0.51
 generated = true
 
@@ -346,6 +424,19 @@ prompt = "Make r the subject of A = P(1 + r/100)."
 type = "multiple_choice"
 options = ["r = 100(A + P)/P", "r = 100A/P - P", "r = 100(A - P)/P", "r = (A - P)/(100P)"]
 answer = "r = 100(A - P)/P"
+working = """
+1. The subject is the letter on its own. Steps: Divide both sides by P: A/P = 1 + r/100. Take away 1: (A - P)/P = r/100. Then multiply both sides by 100.
+2. Clear fractions and roots first (multiply out, square both sides), then collect the terms containing r on one side.
+3. Factorise if r appears more than once, then divide: r = 100(A - P)/P.
+
+Answer: r = 100(A - P)/P
+"""
+working_regular = """
+1. Clear fractions and roots first (multiply out, square both sides), then collect the terms containing r on one side.
+2. Factorise if r appears more than once, then divide: r = 100(A - P)/P.
+
+Answer: r = 100(A - P)/P
+"""
 difficulty = 0.59
 generated = true
 
@@ -361,6 +452,19 @@ prompt = "Make x the subject of y = (x + 3)/(x - 2)."
 type = "multiple_choice"
 options = ["x = (2y + 3)/(y - 1)", "x = (3y + 2)/(y - 1)", "x = (2y + 3)/(1 - y)", "x = (2y - 3)/(y - 1)"]
 answer = "x = (2y + 3)/(y - 1)"
+working = """
+1. The subject is the letter on its own. Steps: Multiply both sides by (x - 2): y(x - 2) = x + 3. Expand: xy - 2y = x + 3. Collect the x terms: xy - x = 2y + 3. Factorise: x(y - 1) = 2y + 3. Divide by (y - 1).
+2. Clear fractions and roots first (multiply out, square both sides), then collect the terms containing x on one side.
+3. Factorise if x appears more than once, then divide: x = (2y + 3)/(y - 1).
+
+Answer: x = (2y + 3)/(y - 1)
+"""
+working_regular = """
+1. Clear fractions and roots first (multiply out, square both sides), then collect the terms containing x on one side.
+2. Factorise if x appears more than once, then divide: x = (2y + 3)/(y - 1).
+
+Answer: x = (2y + 3)/(y - 1)
+"""
 difficulty = 0.66
 generated = true
 
@@ -375,6 +479,19 @@ difficulty = 0.7
 prompt = "Using v² = u² + 2as, find s when v = 9, u = 5 and a = 2."
 type = "short_answer"
 answer = "14"
+working = """
+1. First rearrange to get s on its own: take away u² from both sides, then divide by 2a. Then put the numbers in.
+2. s = (v² - u²)/(2a).
+3. s = (81 - 25) ÷ 4 = 14.
+
+Answer: 14
+"""
+working_regular = """
+1. s = (v² - u²)/(2a).
+2. s = (81 - 25) ÷ 4 = 14.
+
+Answer: 14
+"""
 difficulty = 0.73
 generated = true
 
@@ -382,6 +499,19 @@ generated = true
 prompt = "Using 1/f = 1/u + 1/v, find v when f = 6 and u = 8."
 type = "short_answer"
 answer = "24"
+working = """
+1. First rearrange to get v on its own: take away 1/u, combine the fractions, then flip both sides. Then put the numbers in.
+2. v = uf/(u - f).
+3. v = 8 × 6 ÷ (8 - 6) = 48 ÷ 2 = 24.
+
+Answer: 24
+"""
+working_regular = """
+1. v = uf/(u - f).
+2. v = 8 × 6 ÷ (8 - 6) = 48 ÷ 2 = 24.
+
+Answer: 24
+"""
 difficulty = 0.8
 generated = true
 
@@ -389,6 +519,19 @@ generated = true
 prompt = "Using v² = u² + 2as, find s when v = 7, u = 3 and a = 2."
 type = "short_answer"
 answer = "10"
+working = """
+1. First rearrange to get s on its own: take away u² from both sides, then divide by 2a. Then put the numbers in.
+2. s = (v² - u²)/(2a).
+3. s = (49 - 9) ÷ 4 = 10.
+
+Answer: 10
+"""
+working_regular = """
+1. s = (v² - u²)/(2a).
+2. s = (49 - 9) ÷ 4 = 10.
+
+Answer: 10
+"""
 difficulty = 0.88
 generated = true
 
@@ -396,6 +539,19 @@ generated = true
 prompt = "Using E = ½mv², find v when E = 900 and m = 18. (v is positive.)"
 type = "short_answer"
 answer = "10"
+working = """
+1. First rearrange to get v on its own: multiply by 2, divide by m, then take the square root. Then put the numbers in.
+2. v = √(2E/m).
+3. v = √(2 × 900 ÷ 18) = √100 = 10.
+
+Answer: 10
+"""
+working_regular = """
+1. v = √(2E/m).
+2. v = √(2 × 900 ÷ 18) = √100 = 10.
+
+Answer: 10
+"""
 difficulty = 0.95
 generated = true
 
@@ -677,6 +833,21 @@ prompt = "Solve x² - 3x + 2 = 0. What are the roots?"
 type = "multiple_choice"
 options = ["-1 and 2", "-2 and 1", "1 and 2", "-2 and -1"]
 answer = "1 and 2"
+working = """
+1. If two brackets multiply to 0, one of them must be 0. So factorise, then set each bracket equal to 0.
+2. Two numbers that multiply to 2 and add to -3: -1 and -2.
+3. (x - 1)(x - 2) = 0.
+4. x = 1 or x = 2.
+
+Answer: 1 and 2
+"""
+working_regular = """
+1. Two numbers that multiply to 2 and add to -3: -1 and -2.
+2. (x - 1)(x - 2) = 0.
+3. x = 1 or x = 2.
+
+Answer: 1 and 2
+"""
 difficulty = 0.15
 generated = true
 
@@ -685,6 +856,21 @@ prompt = "Solve x² - 11x + 30 = 0. What are the roots?"
 type = "multiple_choice"
 options = ["-6 and -5", "-6 and 5", "-5 and 6", "5 and 6"]
 answer = "5 and 6"
+working = """
+1. If two brackets multiply to 0, one of them must be 0. So factorise, then set each bracket equal to 0.
+2. Two numbers that multiply to 30 and add to -11: -5 and -6.
+3. (x - 5)(x - 6) = 0.
+4. x = 5 or x = 6.
+
+Answer: 5 and 6
+"""
+working_regular = """
+1. Two numbers that multiply to 30 and add to -11: -5 and -6.
+2. (x - 5)(x - 6) = 0.
+3. x = 5 or x = 6.
+
+Answer: 5 and 6
+"""
 difficulty = 0.22
 generated = true
 
@@ -700,6 +886,21 @@ prompt = "Solve x² - 9x + 20 = 0. What are the roots?"
 type = "multiple_choice"
 options = ["-5 and -4", "-5 and 4", "-4 and 5", "4 and 5"]
 answer = "4 and 5"
+working = """
+1. If two brackets multiply to 0, one of them must be 0. So factorise, then set each bracket equal to 0.
+2. Two numbers that multiply to 20 and add to -9: -4 and -5.
+3. (x - 4)(x - 5) = 0.
+4. x = 4 or x = 5.
+
+Answer: 4 and 5
+"""
+working_regular = """
+1. Two numbers that multiply to 20 and add to -9: -4 and -5.
+2. (x - 4)(x - 5) = 0.
+3. x = 4 or x = 5.
+
+Answer: 4 and 5
+"""
 difficulty = 0.3
 generated = true
 
@@ -708,6 +909,21 @@ prompt = "Solve x² + 8x + 12 = 0. What are the roots?"
 type = "multiple_choice"
 options = ["-6 and 2", "-2 and 6", "-6 and -2", "2 and 6"]
 answer = "-6 and -2"
+working = """
+1. If two brackets multiply to 0, one of them must be 0. So factorise, then set each bracket equal to 0.
+2. Two numbers that multiply to 12 and add to 8: 6 and 2.
+3. (x + 6)(x + 2) = 0.
+4. x = -6 or x = -2.
+
+Answer: -6 and -2
+"""
+working_regular = """
+1. Two numbers that multiply to 12 and add to 8: 6 and 2.
+2. (x + 6)(x + 2) = 0.
+3. x = -6 or x = -2.
+
+Answer: -6 and -2
+"""
 difficulty = 0.37
 generated = true
 
@@ -723,6 +939,21 @@ prompt = "Solve x² + 2x - 3 = 0. What are the roots?"
 type = "multiple_choice"
 options = ["-3 and 1", "1 and 3", "-1 and 3", "-3 and -1"]
 answer = "-3 and 1"
+working = """
+1. If two brackets multiply to 0, one of them must be 0. So factorise, then set each bracket equal to 0.
+2. Two numbers that multiply to -3 and add to 2: 3 and -1.
+3. (x + 3)(x - 1) = 0.
+4. x = -3 or x = 1.
+
+Answer: -3 and 1
+"""
+working_regular = """
+1. Two numbers that multiply to -3 and add to 2: 3 and -1.
+2. (x + 3)(x - 1) = 0.
+3. x = -3 or x = 1.
+
+Answer: -3 and 1
+"""
 difficulty = 0.44
 generated = true
 
@@ -738,6 +969,21 @@ prompt = "Solve x² - 81 = 0. What are the roots?"
 type = "multiple_choice"
 options = ["-18 and 9", "-9 and 9", "-8 and 9", "-9 and 10"]
 answer = "-9 and 9"
+working = """
+1. If two brackets multiply to 0, one of them must be 0. So factorise, then set each bracket equal to 0.
+2. Two numbers that multiply to -81 and add to 0: 9 and -9.
+3. (x + 9)(x - 9) = 0.
+4. x = -9 or x = 9.
+
+Answer: -9 and 9
+"""
+working_regular = """
+1. Two numbers that multiply to -81 and add to 0: 9 and -9.
+2. (x + 9)(x - 9) = 0.
+3. x = -9 or x = 9.
+
+Answer: -9 and 9
+"""
 difficulty = 0.51
 generated = true
 
@@ -746,6 +992,21 @@ prompt = "Solve 4x² = 20x. What are the roots?"
 type = "multiple_choice"
 options = ["0 and 5/4", "-5 and 0", "0 and 5", "5 only"]
 answer = "0 and 5"
+working = """
+1. Make one side 0, then factorise. Both terms contain x, so x is a common factor.
+2. Bring everything to one side: 4x² - 20x = 0.
+3. Factorise: 4x(x - 5) = 0.
+4. x = 0 or x = 5. (Never divide by x: you would lose x = 0.)
+
+Answer: 0 and 5
+"""
+working_regular = """
+1. Bring everything to one side: 4x² - 20x = 0.
+2. Factorise: 4x(x - 5) = 0.
+3. x = 0 or x = 5. (Never divide by x: you would lose x = 0.)
+
+Answer: 0 and 5
+"""
 difficulty = 0.59
 generated = true
 
@@ -754,6 +1015,21 @@ prompt = "Solve 6x² = -36x. What are the roots?"
 type = "multiple_choice"
 options = ["0 and 6", "-1 and 0", "-6 only", "-6 and 0"]
 answer = "-6 and 0"
+working = """
+1. Make one side 0, then factorise. Both terms contain x, so x is a common factor.
+2. Bring everything to one side: 6x² + 36x = 0.
+3. Factorise: 6x(x + 6) = 0.
+4. x = 0 or x = -6. (Never divide by x: you would lose x = 0.)
+
+Answer: -6 and 0
+"""
+working_regular = """
+1. Bring everything to one side: 6x² + 36x = 0.
+2. Factorise: 6x(x + 6) = 0.
+3. x = 0 or x = -6. (Never divide by x: you would lose x = 0.)
+
+Answer: -6 and 0
+"""
 difficulty = 0.66
 generated = true
 
@@ -769,6 +1045,21 @@ prompt = "Solve 4x² = 32x. What are the roots?"
 type = "multiple_choice"
 options = ["0 and 8", "-8 and 0", "0 and 2", "8 only"]
 answer = "0 and 8"
+working = """
+1. Make one side 0, then factorise. Both terms contain x, so x is a common factor.
+2. Bring everything to one side: 4x² - 32x = 0.
+3. Factorise: 4x(x - 8) = 0.
+4. x = 0 or x = 8. (Never divide by x: you would lose x = 0.)
+
+Answer: 0 and 8
+"""
+working_regular = """
+1. Bring everything to one side: 4x² - 32x = 0.
+2. Factorise: 4x(x - 8) = 0.
+3. x = 0 or x = 8. (Never divide by x: you would lose x = 0.)
+
+Answer: 0 and 8
+"""
 difficulty = 0.73
 generated = true
 
@@ -777,6 +1068,19 @@ prompt = "Solve 2x² - 5x + 3 = 0. What are the roots?"
 type = "multiple_choice"
 options = ["1 and 3/2", "-3/2 and 1", "-1 and 3/2", "-3/2 and -1"]
 answer = "1 and 3/2"
+working = """
+1. Factorise with the a × c method: a × c = 2 × 3 = 6. Find two numbers that multiply to 6 and add to -5: -2 and -3. Split the middle term and group.
+2. Factorise: (2x - 3)(x - 1) = 0.
+3. x = 3/2 or x = 1.
+
+Answer: 1 and 3/2
+"""
+working_regular = """
+1. Factorise: (2x - 3)(x - 1) = 0.
+2. x = 3/2 or x = 1.
+
+Answer: 1 and 3/2
+"""
 difficulty = 0.8
 generated = true
 
@@ -785,6 +1089,19 @@ prompt = "Solve 2x² - x - 10 = 0. What are the roots?"
 type = "multiple_choice"
 options = ["2 and 5/2", "-2 and 5/2", "-5/2 and -2", "-5/2 and 2"]
 answer = "-2 and 5/2"
+working = """
+1. Factorise with the a × c method: a × c = 2 × (-10) = -20. Find two numbers that multiply to -20 and add to -1: 4 and -5. Split the middle term and group.
+2. Factorise: (2x - 5)(x + 2) = 0.
+3. x = 5/2 or x = -2.
+
+Answer: -2 and 5/2
+"""
+working_regular = """
+1. Factorise: (2x - 5)(x + 2) = 0.
+2. x = 5/2 or x = -2.
+
+Answer: -2 and 5/2
+"""
 difficulty = 0.88
 generated = true
 
@@ -793,6 +1110,19 @@ prompt = "Solve 3x² + 8x - 16 = 0. What are the roots?"
 type = "multiple_choice"
 options = ["-4 and 4/3", "-4 and -4/3", "-4/3 and 4", "4/3 and 4"]
 answer = "-4 and 4/3"
+working = """
+1. Factorise with the a × c method: a × c = 3 × (-16) = -48. Find two numbers that multiply to -48 and add to 8: 12 and -4. Split the middle term and group.
+2. Factorise: (3x - 4)(x + 4) = 0.
+3. x = 4/3 or x = -4.
+
+Answer: -4 and 4/3
+"""
+working_regular = """
+1. Factorise: (3x - 4)(x + 4) = 0.
+2. x = 4/3 or x = -4.
+
+Answer: -4 and 4/3
+"""
 difficulty = 0.95
 generated = true
 
@@ -1081,6 +1411,19 @@ generated = true
 prompt = "What number must be added to both sides of x² + 18x = -9 to complete the square?"
 type = "short_answer"
 answer = "81"
+working = """
+1. x² + 2hx + h² = (x + h)², a perfect square. So the number to add is (half the number in front of x)².
+2. Half of 18 is 9.
+3. Add 9² = 81.
+
+Answer: 81
+"""
+working_regular = """
+1. Half of 18 is 9.
+2. Add 9² = 81.
+
+Answer: 81
+"""
 difficulty = 0.15
 generated = true
 
@@ -1088,6 +1431,19 @@ generated = true
 prompt = "What number must be added to both sides of x² + 2x = -8 to complete the square?"
 type = "short_answer"
 answer = "1"
+working = """
+1. x² + 2hx + h² = (x + h)², a perfect square. So the number to add is (half the number in front of x)².
+2. Half of 2 is 1.
+3. Add 1² = 1.
+
+Answer: 1
+"""
+working_regular = """
+1. Half of 2 is 1.
+2. Add 1² = 1.
+
+Answer: 1
+"""
 difficulty = 0.22
 generated = true
 
@@ -1102,6 +1458,19 @@ difficulty = 0.3
 prompt = "What number must be added to both sides of x² - 8x = 7 to complete the square?"
 type = "short_answer"
 answer = "16"
+working = """
+1. x² + 2hx + h² = (x + h)², a perfect square. So the number to add is (half the number in front of x)².
+2. Half of 8 is 4.
+3. Add 4² = 16.
+
+Answer: 16
+"""
+working_regular = """
+1. Half of 8 is 4.
+2. Add 4² = 16.
+
+Answer: 16
+"""
 difficulty = 0.3
 generated = true
 
@@ -1109,6 +1478,21 @@ generated = true
 prompt = "x² + 8x + 9 = 0 is rewritten as (x + 4)² = k. What is k?"
 type = "short_answer"
 answer = "7"
+working = """
+1. Expand the bracket to see what it gives, then adjust the number term so both sides match.
+2. (x + 4)² = x² + 8x + 16.
+3. So x² + 8x + 9 = (x + 4)² - 16 + 9.
+4. (x + 4)² = 16 - 9 = 7.
+
+Answer: 7
+"""
+working_regular = """
+1. (x + 4)² = x² + 8x + 16.
+2. So x² + 8x + 9 = (x + 4)² - 16 + 9.
+3. (x + 4)² = 16 - 9 = 7.
+
+Answer: 7
+"""
 difficulty = 0.37
 generated = true
 
@@ -1123,6 +1507,21 @@ difficulty = 0.4
 prompt = "x² - 6x + 14 = 0 is rewritten as (x - 3)² = k. What is k?"
 type = "short_answer"
 answer = "-5"
+working = """
+1. Expand the bracket to see what it gives, then adjust the number term so both sides match.
+2. (x - 3)² = x² - 6x + 9.
+3. So x² - 6x + 14 = (x - 3)² - 9 + 14.
+4. (x - 3)² = 9 - 14 = -5.
+
+Answer: -5
+"""
+working_regular = """
+1. (x - 3)² = x² - 6x + 9.
+2. So x² - 6x + 14 = (x - 3)² - 9 + 14.
+3. (x - 3)² = 9 - 14 = -5.
+
+Answer: -5
+"""
 difficulty = 0.44
 generated = true
 
@@ -1138,6 +1537,19 @@ prompt = "Solve (x - 1)² = 25. What are the roots?"
 type = "multiple_choice"
 options = ["-6 and -4", "4 and 6", "-6 and 4", "-4 and 6"]
 answer = "-4 and 6"
+working = """
+1. A number has two square roots, one positive and one negative: 5² = 25 and (-5)² = 25. So use ±.
+2. Take square roots: x - 1 = ±5.
+3. x = 1 + 5 = 6 or x = 1 - 5 = -4.
+
+Answer: -4 and 6
+"""
+working_regular = """
+1. Take square roots: x - 1 = ±5.
+2. x = 1 + 5 = 6 or x = 1 - 5 = -4.
+
+Answer: -4 and 6
+"""
 difficulty = 0.51
 generated = true
 
@@ -1146,6 +1558,19 @@ prompt = "Solve (x + 4)² = 16. What are the roots?"
 type = "multiple_choice"
 options = ["-9 and 1", "0 and 8", "-8 and 0", "-6 and 0"]
 answer = "-8 and 0"
+working = """
+1. A number has two square roots, one positive and one negative: 4² = 16 and (-4)² = 16. So use ±.
+2. Take square roots: x + 4 = ±4.
+3. x = -4 + 4 = 0 or x = -4 - 4 = -8.
+
+Answer: -8 and 0
+"""
+working_regular = """
+1. Take square roots: x + 4 = ±4.
+2. x = -4 + 4 = 0 or x = -4 - 4 = -8.
+
+Answer: -8 and 0
+"""
 difficulty = 0.59
 generated = true
 
@@ -1154,6 +1579,21 @@ prompt = "Solve x² + 8x + 10 = 0 by completing the square."
 type = "multiple_choice"
 options = ["x = -4 ± 6", "x = -4 ± √38", "x = -4 ± √6", "x = 4 ± √6"]
 answer = "x = -4 ± √6"
+working = """
+1. Completing the square: move the number term to the right, add (half the x number)² to both sides, write the left as a bracket squared, then square-root both sides with ±.
+2. x² + 8x = -10.
+3. Add 16: (x + 4)² = -10 + 16 = 6.
+4. x + 4 = ±√6, so x = -4 ± √6.
+
+Answer: x = -4 ± √6
+"""
+working_regular = """
+1. x² + 8x = -10.
+2. Add 16: (x + 4)² = -10 + 16 = 6.
+3. x + 4 = ±√6, so x = -4 ± √6.
+
+Answer: x = -4 ± √6
+"""
 difficulty = 0.66
 generated = true
 
@@ -1169,6 +1609,21 @@ prompt = "Solve x² + 2x - 6 = 0 by completing the square."
 type = "multiple_choice"
 options = ["x = 1 ± √7", "x = -1 ± √7", "x = -1 ± 7", "x = -1 ± √9"]
 answer = "x = -1 ± √7"
+working = """
+1. Completing the square: move the number term to the right, add (half the x number)² to both sides, write the left as a bracket squared, then square-root both sides with ±.
+2. x² + 2x = 6.
+3. Add 1: (x + 1)² = 6 + 1 = 7.
+4. x + 1 = ±√7, so x = -1 ± √7.
+
+Answer: x = -1 ± √7
+"""
+working_regular = """
+1. x² + 2x = 6.
+2. Add 1: (x + 1)² = 6 + 1 = 7.
+3. x + 1 = ±√7, so x = -1 ± √7.
+
+Answer: x = -1 ± √7
+"""
 difficulty = 0.73
 generated = true
 
@@ -1177,6 +1632,21 @@ prompt = "Solve x² + 12x + 29 = 0 by completing the square."
 type = "multiple_choice"
 options = ["x = -6 ± √7", "x = 6 ± √7", "x = -6 ± √79", "x = -6 ± 7"]
 answer = "x = -6 ± √7"
+working = """
+1. Completing the square: move the number term to the right, add (half the x number)² to both sides, write the left as a bracket squared, then square-root both sides with ±.
+2. x² + 12x = -29.
+3. Add 36: (x + 6)² = -29 + 36 = 7.
+4. x + 6 = ±√7, so x = -6 ± √7.
+
+Answer: x = -6 ± √7
+"""
+working_regular = """
+1. x² + 12x = -29.
+2. Add 36: (x + 6)² = -29 + 36 = 7.
+3. x + 6 = ±√7, so x = -6 ± √7.
+
+Answer: x = -6 ± √7
+"""
 difficulty = 0.8
 generated = true
 
@@ -1185,6 +1655,21 @@ prompt = "Solve x² + 2x - 10 = 0 by completing the square."
 type = "multiple_choice"
 options = ["x = 1 ± √11", "x = -1 ± √13", "x = -1 ± √11", "x = -1 ± 11"]
 answer = "x = -1 ± √11"
+working = """
+1. Completing the square: move the number term to the right, add (half the x number)² to both sides, write the left as a bracket squared, then square-root both sides with ±.
+2. x² + 2x = 10.
+3. Add 1: (x + 1)² = 10 + 1 = 11.
+4. x + 1 = ±√11, so x = -1 ± √11.
+
+Answer: x = -1 ± √11
+"""
+working_regular = """
+1. x² + 2x = 10.
+2. Add 1: (x + 1)² = 10 + 1 = 11.
+3. x + 1 = ±√11, so x = -1 ± √11.
+
+Answer: x = -1 ± √11
+"""
 difficulty = 0.88
 generated = true
 
@@ -1193,6 +1678,21 @@ prompt = "Solve x² + 6x - 2 = 0 by completing the square."
 type = "multiple_choice"
 options = ["x = -3 ± √29", "x = -3 ± 11", "x = -3 ± √11", "x = 3 ± √11"]
 answer = "x = -3 ± √11"
+working = """
+1. Completing the square: move the number term to the right, add (half the x number)² to both sides, write the left as a bracket squared, then square-root both sides with ±.
+2. x² + 6x = 2.
+3. Add 9: (x + 3)² = 2 + 9 = 11.
+4. x + 3 = ±√11, so x = -3 ± √11.
+
+Answer: x = -3 ± √11
+"""
+working_regular = """
+1. x² + 6x = 2.
+2. Add 9: (x + 3)² = 2 + 9 = 11.
+3. x + 3 = ±√11, so x = -3 ± √11.
+
+Answer: x = -3 ± √11
+"""
 difficulty = 0.95
 generated = true
 
@@ -1471,6 +1971,19 @@ generated = true
 prompt = "For 3x² + 3x - 3 = 0, what is the value of b² - 4ac?"
 type = "short_answer"
 answer = "45"
+working = """
+1. Read off a (the number in front of x²), b (in front of x) and c (on its own), keeping their signs. Use brackets around negative numbers.
+2. a = 3, b = 3, c = -3.
+3. b² - 4ac = 9 - 4 × 3 × (-3) = 45.
+
+Answer: 45
+"""
+working_regular = """
+1. a = 3, b = 3, c = -3.
+2. b² - 4ac = 9 - 4 × 3 × (-3) = 45.
+
+Answer: 45
+"""
 difficulty = 0.15
 generated = true
 
@@ -1478,6 +1991,19 @@ generated = true
 prompt = "For 5x² + 5x + 2 = 0, what is the value of b² - 4ac?"
 type = "short_answer"
 answer = "-15"
+working = """
+1. Read off a (the number in front of x²), b (in front of x) and c (on its own), keeping their signs. Use brackets around negative numbers.
+2. a = 5, b = 5, c = 2.
+3. b² - 4ac = 25 - 4 × 5 × 2 = -15.
+
+Answer: -15
+"""
+working_regular = """
+1. a = 5, b = 5, c = 2.
+2. b² - 4ac = 25 - 4 × 5 × 2 = -15.
+
+Answer: -15
+"""
 difficulty = 0.22
 generated = true
 
@@ -1485,6 +2011,19 @@ generated = true
 prompt = "For 4x² - 5x - 9 = 0, what is the value of b² - 4ac?"
 type = "short_answer"
 answer = "169"
+working = """
+1. Read off a (the number in front of x²), b (in front of x) and c (on its own), keeping their signs. Use brackets around negative numbers.
+2. a = 4, b = -5, c = -9.
+3. b² - 4ac = 25 - 4 × 4 × (-9) = 169.
+
+Answer: 169
+"""
+working_regular = """
+1. a = 4, b = -5, c = -9.
+2. b² - 4ac = 25 - 4 × 4 × (-9) = 169.
+
+Answer: 169
+"""
 difficulty = 0.3
 generated = true
 
@@ -1492,6 +2031,19 @@ generated = true
 prompt = "How many real roots does 2x² - 4x + 7 = 0 have?"
 type = "short_answer"
 answer = "0"
+working = """
+1. The discriminant b² - 4ac tells you how many roots: positive means 2, zero means 1 (repeated), negative means none.
+2. b² - 4ac = 16 - 56 = -40.
+3. It is negative, so there are no real roots.
+
+Answer: 0
+"""
+working_regular = """
+1. b² - 4ac = 16 - 56 = -40.
+2. It is negative, so there are no real roots.
+
+Answer: 0
+"""
 difficulty = 0.37
 generated = true
 
@@ -1506,6 +2058,19 @@ difficulty = 0.4
 prompt = "How many real roots does 4x² - 8x + 5 = 0 have?"
 type = "short_answer"
 answer = "0"
+working = """
+1. The discriminant b² - 4ac tells you how many roots: positive means 2, zero means 1 (repeated), negative means none.
+2. b² - 4ac = 64 - 80 = -16.
+3. It is negative, so there are no real roots.
+
+Answer: 0
+"""
+working_regular = """
+1. b² - 4ac = 64 - 80 = -16.
+2. It is negative, so there are no real roots.
+
+Answer: 0
+"""
 difficulty = 0.44
 generated = true
 
@@ -1520,6 +2085,21 @@ prompt = "Use the formula to solve x² + 4x - 1 = 0."
 type = "multiple_choice"
 options = ["x = 2 ± √5", "x = -2 ± 2√5", "x = -2 ± √5", "x = -2 ± 5"]
 answer = "x = -2 ± √5"
+working = """
+1. The quadratic formula: x = (-b ± √(b² - 4ac)) / (2a). Work out b² - 4ac first.
+2. a = 1, b = 4, c = -1.
+3. b² - 4ac = 16 - 4 × (-1) = 20 = 4 × 5.
+4. x = (-4 ± 2√5) ÷ 2 = -2 ± √5.
+
+Answer: x = -2 ± √5
+"""
+working_regular = """
+1. a = 1, b = 4, c = -1.
+2. b² - 4ac = 16 - 4 × (-1) = 20 = 4 × 5.
+3. x = (-4 ± 2√5) ÷ 2 = -2 ± √5.
+
+Answer: x = -2 ± √5
+"""
 difficulty = 0.51
 generated = true
 
@@ -1528,6 +2108,21 @@ prompt = "Use the formula to solve x² - 8x + 13 = 0."
 type = "multiple_choice"
 options = ["x = -4 ± √3", "x = 4 ± √3", "x = 4 ± 3", "x = 4 ± 2√3"]
 answer = "x = 4 ± √3"
+working = """
+1. The quadratic formula: x = (-b ± √(b² - 4ac)) / (2a). Work out b² - 4ac first.
+2. a = 1, b = -8, c = 13.
+3. b² - 4ac = 64 - 4 × 13 = 12 = 4 × 3.
+4. x = (8 ± 2√3) ÷ 2 = 4 ± √3.
+
+Answer: x = 4 ± √3
+"""
+working_regular = """
+1. a = 1, b = -8, c = 13.
+2. b² - 4ac = 64 - 4 × 13 = 12 = 4 × 3.
+3. x = (8 ± 2√3) ÷ 2 = 4 ± √3.
+
+Answer: x = 4 ± √3
+"""
 difficulty = 0.59
 generated = true
 
@@ -1543,6 +2138,21 @@ prompt = "Use the formula to solve x² - 4x - 6 = 0."
 type = "multiple_choice"
 options = ["x = 2 ± √10", "x = 2 ± 2√10", "x = -2 ± √10", "x = 2 ± 10"]
 answer = "x = 2 ± √10"
+working = """
+1. The quadratic formula: x = (-b ± √(b² - 4ac)) / (2a). Work out b² - 4ac first.
+2. a = 1, b = -4, c = -6.
+3. b² - 4ac = 16 - 4 × (-6) = 40 = 4 × 10.
+4. x = (4 ± 2√10) ÷ 2 = 2 ± √10.
+
+Answer: x = 2 ± √10
+"""
+working_regular = """
+1. a = 1, b = -4, c = -6.
+2. b² - 4ac = 16 - 4 × (-6) = 40 = 4 × 10.
+3. x = (4 ± 2√10) ÷ 2 = 2 ± √10.
+
+Answer: x = 2 ± √10
+"""
 difficulty = 0.66
 generated = true
 
@@ -1557,6 +2167,21 @@ prompt = "Use the formula to solve x² - 8x + 6 = 0."
 type = "multiple_choice"
 options = ["x = 4 ± √10", "x = -4 ± √10", "x = 4 ± 10", "x = 4 ± 2√10"]
 answer = "x = 4 ± √10"
+working = """
+1. The quadratic formula: x = (-b ± √(b² - 4ac)) / (2a). Work out b² - 4ac first.
+2. a = 1, b = -8, c = 6.
+3. b² - 4ac = 64 - 4 × 6 = 40 = 4 × 10.
+4. x = (8 ± 2√10) ÷ 2 = 4 ± √10.
+
+Answer: x = 4 ± √10
+"""
+working_regular = """
+1. a = 1, b = -8, c = 6.
+2. b² - 4ac = 64 - 4 × 6 = 40 = 4 × 10.
+3. x = (8 ± 2√10) ÷ 2 = 4 ± √10.
+
+Answer: x = 4 ± √10
+"""
 difficulty = 0.73
 generated = true
 
@@ -1564,6 +2189,19 @@ generated = true
 prompt = "Find the positive value of k for which 16x² + kx + 36 = 0 has equal roots."
 type = "short_answer"
 answer = "48"
+working = """
+1. Equal roots happen when the part under the square root in the formula is 0.
+2. Equal roots: b² - 4ac = 0.
+3. k² = 4 × 16 × 36 = 2304, so k = 48.
+
+Answer: 48
+"""
+working_regular = """
+1. Equal roots: b² - 4ac = 0.
+2. k² = 4 × 16 × 36 = 2304, so k = 48.
+
+Answer: 48
+"""
 difficulty = 0.8
 generated = true
 
@@ -1571,6 +2209,19 @@ generated = true
 prompt = "Find the positive value of k for which 25x² + kx + 4 = 0 has equal roots."
 type = "short_answer"
 answer = "20"
+working = """
+1. Equal roots happen when the part under the square root in the formula is 0.
+2. Equal roots: b² - 4ac = 0.
+3. k² = 4 × 25 × 4 = 400, so k = 20.
+
+Answer: 20
+"""
+working_regular = """
+1. Equal roots: b² - 4ac = 0.
+2. k² = 4 × 25 × 4 = 400, so k = 20.
+
+Answer: 20
+"""
 difficulty = 0.88
 generated = true
 
@@ -1578,6 +2229,19 @@ generated = true
 prompt = "Find the positive value of k for which 4x² + kx + 36 = 0 has equal roots."
 type = "short_answer"
 answer = "24"
+working = """
+1. Equal roots happen when the part under the square root in the formula is 0.
+2. Equal roots: b² - 4ac = 0.
+3. k² = 4 × 4 × 36 = 576, so k = 24.
+
+Answer: 24
+"""
+working_regular = """
+1. Equal roots: b² - 4ac = 0.
+2. k² = 4 × 4 × 36 = 576, so k = 24.
+
+Answer: 24
+"""
 difficulty = 0.95
 generated = true
 
@@ -1846,6 +2510,19 @@ prompt = "Which equation has roots 2 and 8?"
 type = "multiple_choice"
 options = ["x² + 10x - 16 = 0", "x² - 10x + 16 = 0", "x² - 10x - 16 = 0", "x² + 10x + 16 = 0"]
 answer = "x² - 10x + 16 = 0"
+working = """
+1. Roots 2 and 8 come from (x - 2)(x - 8) = 0. Expanding always gives this pattern:
+2. x² - (sum of roots)x + (product of roots) = 0.
+3. Sum = 10, product = 16: x² - 10x + 16 = 0.
+
+Answer: x² - 10x + 16 = 0
+"""
+working_regular = """
+1. x² - (sum of roots)x + (product of roots) = 0.
+2. Sum = 10, product = 16: x² - 10x + 16 = 0.
+
+Answer: x² - 10x + 16 = 0
+"""
 difficulty = 0.15
 generated = true
 
@@ -1854,6 +2531,19 @@ prompt = "Which equation has roots 1 and 4?"
 type = "multiple_choice"
 options = ["x² - 5x - 4 = 0", "x² - 5x + 4 = 0", "x² + 5x - 4 = 0", "x² + 5x + 4 = 0"]
 answer = "x² - 5x + 4 = 0"
+working = """
+1. Roots 1 and 4 come from (x - 1)(x - 4) = 0. Expanding always gives this pattern:
+2. x² - (sum of roots)x + (product of roots) = 0.
+3. Sum = 5, product = 4: x² - 5x + 4 = 0.
+
+Answer: x² - 5x + 4 = 0
+"""
+working_regular = """
+1. x² - (sum of roots)x + (product of roots) = 0.
+2. Sum = 5, product = 4: x² - 5x + 4 = 0.
+
+Answer: x² - 5x + 4 = 0
+"""
 difficulty = 0.22
 generated = true
 
@@ -1869,6 +2559,19 @@ prompt = "Which equation has roots 4 and 5?"
 type = "multiple_choice"
 options = ["x² + 9x - 20 = 0", "x² - 9x + 20 = 0", "x² + 9x + 20 = 0", "x² - 9x - 20 = 0"]
 answer = "x² - 9x + 20 = 0"
+working = """
+1. Roots 4 and 5 come from (x - 4)(x - 5) = 0. Expanding always gives this pattern:
+2. x² - (sum of roots)x + (product of roots) = 0.
+3. Sum = 9, product = 20: x² - 9x + 20 = 0.
+
+Answer: x² - 9x + 20 = 0
+"""
+working_regular = """
+1. x² - (sum of roots)x + (product of roots) = 0.
+2. Sum = 9, product = 20: x² - 9x + 20 = 0.
+
+Answer: x² - 9x + 20 = 0
+"""
 difficulty = 0.3
 generated = true
 
@@ -1877,6 +2580,19 @@ prompt = "Which equation has roots -9 and -8?"
 type = "multiple_choice"
 options = ["x² + 17x - 72 = 0", "x² - 17x - 72 = 0", "x² - 17x + 72 = 0", "x² + 17x + 72 = 0"]
 answer = "x² + 17x + 72 = 0"
+working = """
+1. Roots -9 and -8 come from (x - (-9))(x - (-8)) = 0. Expanding always gives this pattern:
+2. x² - (sum of roots)x + (product of roots) = 0.
+3. Sum = -17, product = 72: x² + 17x + 72 = 0.
+
+Answer: x² + 17x + 72 = 0
+"""
+working_regular = """
+1. x² - (sum of roots)x + (product of roots) = 0.
+2. Sum = -17, product = 72: x² + 17x + 72 = 0.
+
+Answer: x² + 17x + 72 = 0
+"""
 difficulty = 0.37
 generated = true
 
@@ -1892,6 +2608,19 @@ prompt = "Which equation has roots 7 and 5?"
 type = "multiple_choice"
 options = ["x² - 12x + 35 = 0", "x² - 12x - 35 = 0", "x² + 12x + 35 = 0", "x² + 12x - 35 = 0"]
 answer = "x² - 12x + 35 = 0"
+working = """
+1. Roots 7 and 5 come from (x - 7)(x - 5) = 0. Expanding always gives this pattern:
+2. x² - (sum of roots)x + (product of roots) = 0.
+3. Sum = 12, product = 35: x² - 12x + 35 = 0.
+
+Answer: x² - 12x + 35 = 0
+"""
+working_regular = """
+1. x² - (sum of roots)x + (product of roots) = 0.
+2. Sum = 12, product = 35: x² - 12x + 35 = 0.
+
+Answer: x² - 12x + 35 = 0
+"""
 difficulty = 0.44
 generated = true
 
@@ -1907,6 +2636,19 @@ prompt = "Which equation has roots 1 and 8?"
 type = "multiple_choice"
 options = ["x² - 9x - 8 = 0", "x² + 9x - 8 = 0", "x² + 9x + 8 = 0", "x² - 9x + 8 = 0"]
 answer = "x² - 9x + 8 = 0"
+working = """
+1. Roots 1 and 8 come from (x - 1)(x - 8) = 0. Expanding always gives this pattern:
+2. x² - (sum of roots)x + (product of roots) = 0.
+3. Sum = 9, product = 8: x² - 9x + 8 = 0.
+
+Answer: x² - 9x + 8 = 0
+"""
+working_regular = """
+1. x² - (sum of roots)x + (product of roots) = 0.
+2. Sum = 9, product = 8: x² - 9x + 8 = 0.
+
+Answer: x² - 9x + 8 = 0
+"""
 difficulty = 0.51
 generated = true
 
@@ -1914,6 +2656,19 @@ generated = true
 prompt = "What is the sum of the roots of 6x² - 9x + 5 = 0? Give a fraction or whole number."
 type = "short_answer"
 answer = "3/2"
+working = """
+1. Read off a = 6, b = -9, c = 5. Then use the rules below.
+2. Sum of roots = -b/a; product of roots = c/a.
+3. Sum = 3/2.
+
+Answer: 3/2
+"""
+working_regular = """
+1. Sum of roots = -b/a; product of roots = c/a.
+2. Sum = 3/2.
+
+Answer: 3/2
+"""
 difficulty = 0.59
 generated = true
 
@@ -1921,6 +2676,19 @@ generated = true
 prompt = "What is the product of the roots of 2x² - 8x - 5 = 0? Give a fraction or whole number."
 type = "short_answer"
 answer = "-5/2"
+working = """
+1. Read off a = 2, b = -8, c = -5. Then use the rules below.
+2. Sum of roots = -b/a; product of roots = c/a.
+3. Product = -5/2.
+
+Answer: -5/2
+"""
+working_regular = """
+1. Sum of roots = -b/a; product of roots = c/a.
+2. Product = -5/2.
+
+Answer: -5/2
+"""
 difficulty = 0.66
 generated = true
 
@@ -1935,6 +2703,19 @@ difficulty = 0.7
 prompt = "What is the product of the roots of 6x² + 4x + 4 = 0? Give a fraction or whole number."
 type = "short_answer"
 answer = "2/3"
+working = """
+1. Read off a = 6, b = 4, c = 4. Then use the rules below.
+2. Sum of roots = -b/a; product of roots = c/a.
+3. Product = 2/3.
+
+Answer: 2/3
+"""
+working_regular = """
+1. Sum of roots = -b/a; product of roots = c/a.
+2. Product = 2/3.
+
+Answer: 2/3
+"""
 difficulty = 0.73
 generated = true
 
@@ -1943,6 +2724,19 @@ prompt = "Which equation has roots 1/4 and 1?"
 type = "multiple_choice"
 options = ["4x² - 5x + 1 = 0", "4x² + 5x + 1 = 0", "4x² - 5x - 1 = 0", "4x² + 5x - 1 = 0"]
 answer = "4x² - 5x + 1 = 0"
+working = """
+1. Each root r gives a bracket (x - r). Multiplying through clears the fraction.
+2. (x - 1/4)(x - 1) = 0; multiply by 4 to clear the fraction.
+3. (4x - 1)(x - 1) = 0, which is 4x² - 5x + 1 = 0.
+
+Answer: 4x² - 5x + 1 = 0
+"""
+working_regular = """
+1. (x - 1/4)(x - 1) = 0; multiply by 4 to clear the fraction.
+2. (4x - 1)(x - 1) = 0, which is 4x² - 5x + 1 = 0.
+
+Answer: 4x² - 5x + 1 = 0
+"""
 difficulty = 0.8
 generated = true
 
@@ -1951,6 +2745,19 @@ prompt = "Which equation has roots -3/4 and 5?"
 type = "multiple_choice"
 options = ["4x² - 17x + 15 = 0", "4x² - 17x - 15 = 0", "4x² + 17x + 15 = 0", "4x² + 17x - 15 = 0"]
 answer = "4x² - 17x - 15 = 0"
+working = """
+1. Each root r gives a bracket (x - r). Multiplying through clears the fraction.
+2. (x - (-3/4))(x - 5) = 0; multiply by 4 to clear the fraction.
+3. (4x + 3)(x - 5) = 0, which is 4x² - 17x - 15 = 0.
+
+Answer: 4x² - 17x - 15 = 0
+"""
+working_regular = """
+1. (x - (-3/4))(x - 5) = 0; multiply by 4 to clear the fraction.
+2. (4x + 3)(x - 5) = 0, which is 4x² - 17x - 15 = 0.
+
+Answer: 4x² - 17x - 15 = 0
+"""
 difficulty = 0.88
 generated = true
 
@@ -1959,6 +2766,19 @@ prompt = "Which equation has roots -1/3 and 4?"
 type = "multiple_choice"
 options = ["3x² + 11x - 4 = 0", "3x² - 11x + 4 = 0", "3x² + 11x + 4 = 0", "3x² - 11x - 4 = 0"]
 answer = "3x² - 11x - 4 = 0"
+working = """
+1. Each root r gives a bracket (x - r). Multiplying through clears the fraction.
+2. (x - (-1/3))(x - 4) = 0; multiply by 3 to clear the fraction.
+3. (3x + 1)(x - 4) = 0, which is 3x² - 11x - 4 = 0.
+
+Answer: 3x² - 11x - 4 = 0
+"""
+working_regular = """
+1. (x - (-1/3))(x - 4) = 0; multiply by 3 to clear the fraction.
+2. (3x + 1)(x - 4) = 0, which is 3x² - 11x - 4 = 0.
+
+Answer: 3x² - 11x - 4 = 0
+"""
 difficulty = 0.95
 generated = true
 
@@ -2224,6 +3044,19 @@ prompt = "Where does the graph of y = x² - 25 cross the x-axis?"
 type = "multiple_choice"
 options = ["x = 5 only", "x = 5 and x = -5", "x = 0 and x = 5", "x = 25 and x = -25"]
 answer = "x = 5 and x = -5"
+working = """
+1. The graph crosses the x-axis where y = 0. Put y = 0 and solve.
+2. Set y = 0: x² = 25.
+3. x = ±5.
+
+Answer: x = 5 and x = -5
+"""
+working_regular = """
+1. Set y = 0: x² = 25.
+2. x = ±5.
+
+Answer: x = 5 and x = -5
+"""
 difficulty = 0.15
 generated = true
 
@@ -2232,6 +3065,19 @@ prompt = "Where does the graph of y = x² - 64 cross the x-axis?"
 type = "multiple_choice"
 options = ["x = 8 and x = -8", "x = 8 only", "x = 64 and x = -64", "x = 0 and x = 8"]
 answer = "x = 8 and x = -8"
+working = """
+1. The graph crosses the x-axis where y = 0. Put y = 0 and solve.
+2. Set y = 0: x² = 64.
+3. x = ±8.
+
+Answer: x = 8 and x = -8
+"""
+working_regular = """
+1. Set y = 0: x² = 64.
+2. x = ±8.
+
+Answer: x = 8 and x = -8
+"""
 difficulty = 0.22
 generated = true
 
@@ -2254,6 +3100,19 @@ prompt = "Where does the graph of y = x² - 16 cross the x-axis?"
 type = "multiple_choice"
 options = ["x = 16 and x = -16", "x = 4 and x = -4", "x = 0 and x = 4", "x = 4 only"]
 answer = "x = 4 and x = -4"
+working = """
+1. The graph crosses the x-axis where y = 0. Put y = 0 and solve.
+2. Set y = 0: x² = 16.
+3. x = ±4.
+
+Answer: x = 4 and x = -4
+"""
+working_regular = """
+1. Set y = 0: x² = 16.
+2. x = ±4.
+
+Answer: x = 4 and x = -4
+"""
 difficulty = 0.3
 generated = true
 
@@ -2262,6 +3121,19 @@ prompt = "What is the equation of the line of symmetry of y = 2x² - 8x + 7?"
 type = "multiple_choice"
 options = ["x = -8", "x = 2", "y = 2", "x = -2"]
 answer = "x = 2"
+working = """
+1. The parabola is the same on both sides of a vertical line. Read off a = 2 and b = -8.
+2. The line of symmetry is x = -b/(2a).
+3. x = -(-8) ÷ 4 = 2.
+
+Answer: x = 2
+"""
+working_regular = """
+1. The line of symmetry is x = -b/(2a).
+2. x = -(-8) ÷ 4 = 2.
+
+Answer: x = 2
+"""
 difficulty = 0.37
 generated = true
 
@@ -2270,6 +3142,19 @@ prompt = "What is the equation of the line of symmetry of y = 3x² - 12x - 1?"
 type = "multiple_choice"
 options = ["x = 2", "y = 2", "x = -12", "x = -2"]
 answer = "x = 2"
+working = """
+1. The parabola is the same on both sides of a vertical line. Read off a = 3 and b = -12.
+2. The line of symmetry is x = -b/(2a).
+3. x = -(-12) ÷ 6 = 2.
+
+Answer: x = 2
+"""
+working_regular = """
+1. The line of symmetry is x = -b/(2a).
+2. x = -(-12) ÷ 6 = 2.
+
+Answer: x = 2
+"""
 difficulty = 0.44
 generated = true
 
@@ -2284,6 +3169,19 @@ difficulty = 0.5
 prompt = "What is the minimum value of y = x² - 4x - 5?"
 type = "short_answer"
 answer = "-9"
+working = """
+1. The lowest point is on the line of symmetry, x = -b/(2a). Find that x, then put it into the equation to get y.
+2. The minimum is at x = -b/(2a) = 2.
+3. y = (2)² - 4 × 2 - 5 = -9.
+
+Answer: -9
+"""
+working_regular = """
+1. The minimum is at x = -b/(2a) = 2.
+2. y = (2)² - 4 × 2 - 5 = -9.
+
+Answer: -9
+"""
 difficulty = 0.51
 generated = true
 
@@ -2291,6 +3189,19 @@ generated = true
 prompt = "What is the minimum value of y = x² - 2x + 6?"
 type = "short_answer"
 answer = "5"
+working = """
+1. The lowest point is on the line of symmetry, x = -b/(2a). Find that x, then put it into the equation to get y.
+2. The minimum is at x = -b/(2a) = 1.
+3. y = (1)² - 2 × 1 + 6 = 5.
+
+Answer: 5
+"""
+working_regular = """
+1. The minimum is at x = -b/(2a) = 1.
+2. y = (1)² - 2 × 1 + 6 = 5.
+
+Answer: 5
+"""
 difficulty = 0.59
 generated = true
 
@@ -2305,6 +3216,19 @@ difficulty = 0.6
 prompt = "What is the minimum value of y = 2x² + 12x + 13?"
 type = "short_answer"
 answer = "-5"
+working = """
+1. The lowest point is on the line of symmetry, x = -b/(2a). Find that x, then put it into the equation to get y.
+2. The minimum is at x = -b/(2a) = -3.
+3. y = 2(-3)² + 12 × (-3) + 13 = -5.
+
+Answer: -5
+"""
+working_regular = """
+1. The minimum is at x = -b/(2a) = -3.
+2. y = 2(-3)² + 12 × (-3) + 13 = -5.
+
+Answer: -5
+"""
 difficulty = 0.66
 generated = true
 
@@ -2312,6 +3236,19 @@ generated = true
 prompt = "What is the minimum value of y = 3x² - 1?"
 type = "short_answer"
 answer = "-1"
+working = """
+1. The lowest point is on the line of symmetry, x = -b/(2a). Find that x, then put it into the equation to get y.
+2. The minimum is at x = -b/(2a) = 0.
+3. y = 3(0)² - 1 = -1.
+
+Answer: -1
+"""
+working_regular = """
+1. The minimum is at x = -b/(2a) = 0.
+2. y = 3(0)² - 1 = -1.
+
+Answer: -1
+"""
 difficulty = 0.73
 generated = true
 
@@ -2320,6 +3257,19 @@ prompt = "Does the graph of y = -x² - 6x - 1 have a maximum or a minimum point?
 type = "multiple_choice"
 options = ["Maximum", "Neither", "Minimum", "Both"]
 answer = "Maximum"
+working = """
+1. Look at the number in front of x². Positive: U-shape with a lowest point. Negative: upside-down U with a highest point.
+2. The coefficient of x² is -1.
+3. Negative: the curve opens downwards, so it has a maximum.
+
+Answer: Maximum
+"""
+working_regular = """
+1. The coefficient of x² is -1.
+2. Negative: the curve opens downwards, so it has a maximum.
+
+Answer: Maximum
+"""
 difficulty = 0.8
 generated = true
 
@@ -2328,6 +3278,19 @@ prompt = "Does the graph of y = -2x² + 3x - 7 have a maximum or a minimum point
 type = "multiple_choice"
 options = ["Minimum", "Both", "Neither", "Maximum"]
 answer = "Maximum"
+working = """
+1. Look at the number in front of x². Positive: U-shape with a lowest point. Negative: upside-down U with a highest point.
+2. The coefficient of x² is -2.
+3. Negative: the curve opens downwards, so it has a maximum.
+
+Answer: Maximum
+"""
+working_regular = """
+1. The coefficient of x² is -2.
+2. Negative: the curve opens downwards, so it has a maximum.
+
+Answer: Maximum
+"""
 difficulty = 0.88
 generated = true
 
@@ -2336,6 +3299,19 @@ prompt = "Does the graph of y = 2x² - 6x + 2 have a maximum or a minimum point?
 type = "multiple_choice"
 options = ["Maximum", "Both", "Minimum", "Neither"]
 answer = "Minimum"
+working = """
+1. Look at the number in front of x². Positive: U-shape with a lowest point. Negative: upside-down U with a highest point.
+2. The coefficient of x² is 2.
+3. Positive: the curve opens upwards, so it has a minimum.
+
+Answer: Minimum
+"""
+working_regular = """
+1. The coefficient of x² is 2.
+2. Positive: the curve opens upwards, so it has a minimum.
+
+Answer: Minimum
+"""
 difficulty = 0.95
 generated = true
 
@@ -2598,6 +3574,19 @@ generated = true
 prompt = "A square's side is increased by 3 cm, and its area becomes 100 cm². What was the original side, in cm?"
 type = "short_answer"
 answer = "7"
+working = """
+1. Let the original side be s. The new side is s + 3, and area = side × side.
+2. (s + 3)² = 100, so s + 3 = 10.
+3. s = 7 cm.
+
+Answer: 7
+"""
+working_regular = """
+1. (s + 3)² = 100, so s + 3 = 10.
+2. s = 7 cm.
+
+Answer: 7
+"""
 difficulty = 0.15
 generated = true
 
@@ -2605,6 +3594,19 @@ generated = true
 prompt = "A square's side is increased by 3 cm, and its area becomes 225 cm². What was the original side, in cm?"
 type = "short_answer"
 answer = "12"
+working = """
+1. Let the original side be s. The new side is s + 3, and area = side × side.
+2. (s + 3)² = 225, so s + 3 = 15.
+3. s = 12 cm.
+
+Answer: 12
+"""
+working_regular = """
+1. (s + 3)² = 225, so s + 3 = 15.
+2. s = 12 cm.
+
+Answer: 12
+"""
 difficulty = 0.22
 generated = true
 
@@ -2612,6 +3614,19 @@ generated = true
 prompt = "A square's side is increased by 5 cm, and its area becomes 169 cm². What was the original side, in cm?"
 type = "short_answer"
 answer = "8"
+working = """
+1. Let the original side be s. The new side is s + 5, and area = side × side.
+2. (s + 5)² = 169, so s + 5 = 13.
+3. s = 8 cm.
+
+Answer: 8
+"""
+working_regular = """
+1. (s + 5)² = 169, so s + 5 = 13.
+2. s = 8 cm.
+
+Answer: 8
+"""
 difficulty = 0.3
 generated = true
 
@@ -2619,6 +3634,19 @@ generated = true
 prompt = "A rectangle has length 1 m more than its width and area 210 m². What is its width, in m?"
 type = "short_answer"
 answer = "14"
+working = """
+1. Let the width be w. The length is w + 1, and area = length × width. A width cannot be negative.
+2. w(w + 1) = 210, so w² + 1w - 210 = 0.
+3. (w - 14)(w + 15) = 0, and the width must be positive: w = 14.
+
+Answer: 14
+"""
+working_regular = """
+1. w(w + 1) = 210, so w² + 1w - 210 = 0.
+2. (w - 14)(w + 15) = 0, and the width must be positive: w = 14.
+
+Answer: 14
+"""
 difficulty = 0.37
 generated = true
 
@@ -2632,6 +3660,19 @@ difficulty = 0.4
 prompt = "A rectangle has length 2 m more than its width and area 24 m². What is its width, in m?"
 type = "short_answer"
 answer = "4"
+working = """
+1. Let the width be w. The length is w + 2, and area = length × width. A width cannot be negative.
+2. w(w + 2) = 24, so w² + 2w - 24 = 0.
+3. (w - 4)(w + 6) = 0, and the width must be positive: w = 4.
+
+Answer: 4
+"""
+working_regular = """
+1. w(w + 2) = 24, so w² + 2w - 24 = 0.
+2. (w - 4)(w + 6) = 0, and the width must be positive: w = 4.
+
+Answer: 4
+"""
 difficulty = 0.44
 generated = true
 
@@ -2651,6 +3692,19 @@ difficulty = 0.5
 prompt = "The sum of a positive number and its square is 182. What is the number?"
 type = "short_answer"
 answer = "13"
+working = """
+1. Let the number be n. Its square is n². Write the sum as an equation and make one side 0.
+2. n² + n - 182 = 0.
+3. (n - 13)(n + 14) = 0, and n is positive, so n = 13.
+
+Answer: 13
+"""
+working_regular = """
+1. n² + n - 182 = 0.
+2. (n - 13)(n + 14) = 0, and n is positive, so n = 13.
+
+Answer: 13
+"""
 difficulty = 0.51
 generated = true
 
@@ -2658,6 +3712,19 @@ generated = true
 prompt = "The sum of a positive number and its square is 132. What is the number?"
 type = "short_answer"
 answer = "11"
+working = """
+1. Let the number be n. Its square is n². Write the sum as an equation and make one side 0.
+2. n² + n - 132 = 0.
+3. (n - 11)(n + 12) = 0, and n is positive, so n = 11.
+
+Answer: 11
+"""
+working_regular = """
+1. n² + n - 132 = 0.
+2. (n - 11)(n + 12) = 0, and n is positive, so n = 11.
+
+Answer: 11
+"""
 difficulty = 0.59
 generated = true
 
@@ -2665,6 +3732,19 @@ generated = true
 prompt = "A ball's height is h = 40t - 5t² metres after t seconds. After how many seconds does it land (h = 0, t > 0)?"
 type = "short_answer"
 answer = "8"
+working = """
+1. The ball is on the ground when h = 0. Both terms contain t, so take out 5t as a common factor. t = 0 is when it was thrown.
+2. 5t(8 - t) = 0 → t = 0 or t = 8.
+3. It lands after 8 s.
+
+Answer: 8
+"""
+working_regular = """
+1. 5t(8 - t) = 0 → t = 0 or t = 8.
+2. It lands after 8 s.
+
+Answer: 8
+"""
 difficulty = 0.66
 generated = true
 
@@ -2678,6 +3758,19 @@ difficulty = 0.7
 prompt = "A ball's height is h = 30t - 5t² metres after t seconds. After how many seconds does it land (h = 0, t > 0)?"
 type = "short_answer"
 answer = "6"
+working = """
+1. The ball is on the ground when h = 0. Both terms contain t, so take out 5t as a common factor. t = 0 is when it was thrown.
+2. 5t(6 - t) = 0 → t = 0 or t = 6.
+3. It lands after 6 s.
+
+Answer: 6
+"""
+working_regular = """
+1. 5t(6 - t) = 0 → t = 0 or t = 6.
+2. It lands after 6 s.
+
+Answer: 6
+"""
 difficulty = 0.73
 generated = true
 
@@ -2685,6 +3778,21 @@ generated = true
 prompt = "Two positive numbers differ by 4, and their product is 21. What is the larger number?"
 type = "short_answer"
 answer = "7"
+working = """
+1. If the smaller number is n, the larger is n + 4. Multiply them, make one side 0 and solve. The numbers are positive.
+2. Let the smaller be n: n(n + 4) = 21.
+3. n² + 4n - 21 = 0 → (n - 3)(n + 7) = 0.
+4. n = 3, so the larger is 7.
+
+Answer: 7
+"""
+working_regular = """
+1. Let the smaller be n: n(n + 4) = 21.
+2. n² + 4n - 21 = 0 → (n - 3)(n + 7) = 0.
+3. n = 3, so the larger is 7.
+
+Answer: 7
+"""
 difficulty = 0.8
 generated = true
 
@@ -2692,6 +3800,21 @@ generated = true
 prompt = "Two positive numbers differ by 3, and their product is 88. What is the larger number?"
 type = "short_answer"
 answer = "11"
+working = """
+1. If the smaller number is n, the larger is n + 3. Multiply them, make one side 0 and solve. The numbers are positive.
+2. Let the smaller be n: n(n + 3) = 88.
+3. n² + 3n - 88 = 0 → (n - 8)(n + 11) = 0.
+4. n = 8, so the larger is 11.
+
+Answer: 11
+"""
+working_regular = """
+1. Let the smaller be n: n(n + 3) = 88.
+2. n² + 3n - 88 = 0 → (n - 8)(n + 11) = 0.
+3. n = 8, so the larger is 11.
+
+Answer: 11
+"""
 difficulty = 0.88
 generated = true
 
@@ -2699,5 +3822,20 @@ generated = true
 prompt = "Two positive numbers differ by 2, and their product is 63. What is the larger number?"
 type = "short_answer"
 answer = "9"
+working = """
+1. If the smaller number is n, the larger is n + 2. Multiply them, make one side 0 and solve. The numbers are positive.
+2. Let the smaller be n: n(n + 2) = 63.
+3. n² + 2n - 63 = 0 → (n - 7)(n + 9) = 0.
+4. n = 7, so the larger is 9.
+
+Answer: 9
+"""
+working_regular = """
+1. Let the smaller be n: n(n + 2) = 63.
+2. n² + 2n - 63 = 0 → (n - 7)(n + 9) = 0.
+3. n = 7, so the larger is 9.
+
+Answer: 9
+"""
 difficulty = 0.95
 generated = true

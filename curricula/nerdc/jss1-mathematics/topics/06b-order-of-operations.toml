@@ -283,6 +283,20 @@ difficulty = 0.95
 prompt = "Work out 20 + 6 × 9."
 type = "short_answer"
 answer = "74"
+working = """
+1. There is a + and a ×. In BODMAS, M (multiply) comes before A (add), so do the × first, even though it is on the right.
+2. Multiply: 6 × 9 = 54. Now we have 20 + 54.
+3. Then add: 20 + 54 = 74.
+
+Answer: 74
+"""
+working_regular = """
+1. × comes before +.
+2. Multiply: 6 × 9 = 54. Now we have 20 + 54.
+3. Then add: 20 + 54 = 74.
+
+Answer: 74
+"""
 difficulty = 0.15
 generated = true
 
@@ -291,12 +305,33 @@ prompt = "Work out 5 + 6 × 2."
 type = "short_answer"
 answer = "17"
 check = "5 + 6 * 2"
+working = """
+1. BODMAS says multiply before adding, even though the + comes first.
+2. Multiply: 6 × 2 = 12. Now we have 5 + 12.
+3. Add: 5 + 12 = 17.
+
+Answer: 17
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
 prompt = "Work out 16 + 4 × 7."
 type = "short_answer"
 answer = "44"
+working = """
+1. There is a + and a ×. In BODMAS, M (multiply) comes before A (add), so do the × first, even though it is on the right.
+2. Multiply: 4 × 7 = 28. Now we have 16 + 28.
+3. Then add: 16 + 28 = 44.
+
+Answer: 44
+"""
+working_regular = """
+1. × comes before +.
+2. Multiply: 4 × 7 = 28. Now we have 16 + 28.
+3. Then add: 16 + 28 = 44.
+
+Answer: 44
+"""
 difficulty = 0.22
 generated = true
 
@@ -304,6 +339,20 @@ generated = true
 prompt = "Work out 9 + 2 × 8."
 type = "short_answer"
 answer = "25"
+working = """
+1. There is a + and a ×. In BODMAS, M (multiply) comes before A (add), so do the × first, even though it is on the right.
+2. Multiply: 2 × 8 = 16. Now we have 9 + 16.
+3. Then add: 9 + 16 = 25.
+
+Answer: 25
+"""
+working_regular = """
+1. × comes before +.
+2. Multiply: 2 × 8 = 16. Now we have 9 + 16.
+3. Then add: 9 + 16 = 25.
+
+Answer: 25
+"""
 difficulty = 0.3
 generated = true
 
@@ -311,6 +360,22 @@ generated = true
 prompt = "Work out 42 - 9 × 2 + 5."
 type = "short_answer"
 answer = "29"
+working = """
+1. Multiplication comes before adding and taking away, so do the × first.
+2. Multiply: 9 × 2 = 18. Now we have 42 - 18 + 5.
+3. Only - and + are left. They are equal in rank, so work from left to right: 42 - 18 = 24.
+4. Then 24 + 5 = 29.
+
+Answer: 29
+"""
+working_regular = """
+1. × first.
+2. Multiply: 9 × 2 = 18. Now we have 42 - 18 + 5.
+3. Left to right: 42 - 18 = 24.
+4. Then 24 + 5 = 29.
+
+Answer: 29
+"""
 difficulty = 0.37
 generated = true
 
@@ -319,12 +384,35 @@ prompt = "Work out 48 ÷ 6 ÷ 2."
 type = "short_answer"
 answer = "4"
 check = "48 / 6 / 2"
+working = """
+1. When there are only ÷ signs (or only × and ÷), work from left to right.
+2. 48 ÷ 6 = 8.
+3. 8 ÷ 2 = 4.
+
+Answer: 4
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
 prompt = "Work out 22 - 2 × 2 + 4."
 type = "short_answer"
 answer = "22"
+working = """
+1. Multiplication comes before adding and taking away, so do the × first.
+2. Multiply: 2 × 2 = 4. Now we have 22 - 4 + 4.
+3. Only - and + are left. They are equal in rank, so work from left to right: 22 - 4 = 18.
+4. Then 18 + 4 = 22.
+
+Answer: 22
+"""
+working_regular = """
+1. × first.
+2. Multiply: 2 × 2 = 4. Now we have 22 - 4 + 4.
+3. Left to right: 22 - 4 = 18.
+4. Then 18 + 4 = 22.
+
+Answer: 22
+"""
 difficulty = 0.44
 generated = true
 
@@ -333,12 +421,33 @@ prompt = "Work out 3 × (7 - 9) + 10."
 type = "short_answer"
 answer = "4"
 check = "3 * (7 - 9) + 10"
+working = """
+1. BODMAS: Brackets first. 7 - 9 = -2.
+2. Then multiply: 3 × (-2) = -6.
+3. Then add: -6 + 10 = 4.
+
+Answer: 4
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
 prompt = "Work out 8 × (14 + 1) - 4."
 type = "short_answer"
 answer = "116"
+working = """
+1. B in BODMAS is brackets. Always work out the brackets first: 14 + 1 = 15. Now we have 8 × 15 - 4.
+2. Multiplication comes before taking away: 8 × 15 = 120. Now we have 120 - 4.
+3. Take away: 120 - 4 = 116.
+
+Answer: 116
+"""
+working_regular = """
+1. Brackets first: 14 + 1 = 15. Now 8 × 15 - 4.
+2. Then ×: 8 × 15 = 120.
+3. Take away: 120 - 4 = 116.
+
+Answer: 116
+"""
 difficulty = 0.51
 generated = true
 
@@ -346,6 +455,20 @@ generated = true
 prompt = "Work out 4 × (7 + 7) - 2."
 type = "short_answer"
 answer = "54"
+working = """
+1. B in BODMAS is brackets. Always work out the brackets first: 7 + 7 = 14. Now we have 4 × 14 - 2.
+2. Multiplication comes before taking away: 4 × 14 = 56. Now we have 56 - 2.
+3. Take away: 56 - 2 = 54.
+
+Answer: 54
+"""
+working_regular = """
+1. Brackets first: 7 + 7 = 14. Now 4 × 14 - 2.
+2. Then ×: 4 × 14 = 56.
+3. Take away: 56 - 2 = 54.
+
+Answer: 54
+"""
 difficulty = 0.59
 generated = true
 
@@ -353,6 +476,19 @@ generated = true
 prompt = "Work out 35 ÷ 7 + 8 × 5 - 3."
 type = "short_answer"
 answer = "42"
+working = """
+1. There are no brackets or powers. Division and multiplication (D and M) come next, before adding and taking away.
+2. Divide: 35 ÷ 7 = 5. Multiply: 8 × 5 = 40. Now we have 5 + 40 - 3.
+3. Adding and taking away are equal in rank, so work from left to right: 5 + 40 = 45, then 45 - 3 = 42.
+
+Answer: 42
+"""
+working_regular = """
+1. Divide: 35 ÷ 7 = 5. Multiply: 8 × 5 = 40. Now we have 5 + 40 - 3.
+2. Left to right: 5 + 40 = 45, then 45 - 3 = 42.
+
+Answer: 42
+"""
 difficulty = 0.66
 generated = true
 
@@ -361,12 +497,33 @@ prompt = "Work out 2/3 - 1/3 ÷ 2. Give a fraction in lowest terms."
 type = "short_answer"
 answer = "1/2"
 check = "2/3 - (1/3) / 2"
+working = """
+1. BODMAS: divide before subtracting. 1/3 ÷ 2 = 1/3 × 1/2 = 1/6.
+2. Now 2/3 - 1/6. Make the bottoms the same: 2/3 = 4/6.
+3. 4/6 - 1/6 = 3/6.
+4. Simplify: 3/6 = 1/2.
+
+Answer: 1/2
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
 prompt = "Work out 14 ÷ 2 + 4 × 3 - 6."
 type = "short_answer"
 answer = "13"
+working = """
+1. There are no brackets or powers. Division and multiplication (D and M) come next, before adding and taking away.
+2. Divide: 14 ÷ 2 = 7. Multiply: 4 × 3 = 12. Now we have 7 + 12 - 6.
+3. Adding and taking away are equal in rank, so work from left to right: 7 + 12 = 19, then 19 - 6 = 13.
+
+Answer: 13
+"""
+working_regular = """
+1. Divide: 14 ÷ 2 = 7. Multiply: 4 × 3 = 12. Now we have 7 + 12 - 6.
+2. Left to right: 7 + 12 = 19, then 19 - 6 = 13.
+
+Answer: 13
+"""
 difficulty = 0.73
 generated = true
 
@@ -374,6 +531,22 @@ generated = true
 prompt = "Work out 4 × (5 - 12) + 4²."
 type = "short_answer"
 answer = "-12"
+working = """
+1. Brackets first: 5 - 12 = -7. (Taking a bigger number from a smaller one gives a negative answer.)
+2. O in BODMAS includes powers. 4² means 4 × 4 = 16. Now we have 4 × (-7) + 16.
+3. Multiply next: 4 × (-7) = -28. A positive times a negative is negative.
+4. Add last: -28 + 16 = -12.
+
+Answer: -12
+"""
+working_regular = """
+1. Brackets first: 5 - 12 = -7.
+2. Power: 4² = 16.
+3. Multiply: 4 × (-7) = -28.
+4. Add last: -28 + 16 = -12.
+
+Answer: -12
+"""
 difficulty = 0.8
 generated = true
 
@@ -381,6 +554,22 @@ generated = true
 prompt = "Work out 2 × (6 - 11) + 2²."
 type = "short_answer"
 answer = "-6"
+working = """
+1. Brackets first: 6 - 11 = -5. (Taking a bigger number from a smaller one gives a negative answer.)
+2. O in BODMAS includes powers. 2² means 2 × 2 = 4. Now we have 2 × (-5) + 4.
+3. Multiply next: 2 × (-5) = -10. A positive times a negative is negative.
+4. Add last: -10 + 4 = -6.
+
+Answer: -6
+"""
+working_regular = """
+1. Brackets first: 6 - 11 = -5.
+2. Power: 2² = 4.
+3. Multiply: 2 × (-5) = -10.
+4. Add last: -10 + 4 = -6.
+
+Answer: -6
+"""
 difficulty = 0.88
 generated = true
 
@@ -388,5 +577,21 @@ generated = true
 prompt = "Work out 4 × (2 - 12) + 3²."
 type = "short_answer"
 answer = "-31"
+working = """
+1. Brackets first: 2 - 12 = -10. (Taking a bigger number from a smaller one gives a negative answer.)
+2. O in BODMAS includes powers. 3² means 3 × 3 = 9. Now we have 4 × (-10) + 9.
+3. Multiply next: 4 × (-10) = -40. A positive times a negative is negative.
+4. Add last: -40 + 9 = -31.
+
+Answer: -31
+"""
+working_regular = """
+1. Brackets first: 2 - 12 = -10.
+2. Power: 3² = 9.
+3. Multiply: 4 × (-10) = -40.
+4. Add last: -40 + 9 = -31.
+
+Answer: -31
+"""
 difficulty = 0.95
 generated = true

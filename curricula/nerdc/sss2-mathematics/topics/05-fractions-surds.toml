@@ -290,6 +290,19 @@ prompt = "Simplify (x² - 12x + 35)/(x² - 3x - 28)."
 type = "multiple_choice"
 options = ["(x - 5)/(x - 7)", "(x - 7)/(x + 4)", "(x + 5)/(x - 4)", "(x - 5)/(x + 4)"]
 answer = "(x - 5)/(x + 4)"
+working = """
+1. Factorise the top and the bottom first. Then cancel any bracket that is on both.
+2. Factorise: ((x - 7)(x - 5))/((x - 7)(x + 4)).
+3. Cancel (x - 7): (x - 5)/(x + 4).
+
+Answer: (x - 5)/(x + 4)
+"""
+working_regular = """
+1. Factorise: ((x - 7)(x - 5))/((x - 7)(x + 4)).
+2. Cancel (x - 7): (x - 5)/(x + 4).
+
+Answer: (x - 5)/(x + 4)
+"""
 difficulty = 0.15
 generated = true
 
@@ -298,6 +311,19 @@ prompt = "Simplify (x² + 2x - 24)/(x² - x - 12)."
 type = "multiple_choice"
 options = ["(x + 6)/(x - 4)", "(x - 6)/(x - 3)", "(x - 4)/(x + 3)", "(x + 6)/(x + 3)"]
 answer = "(x + 6)/(x + 3)"
+working = """
+1. Factorise the top and the bottom first. Then cancel any bracket that is on both.
+2. Factorise: ((x - 4)(x + 6))/((x - 4)(x + 3)).
+3. Cancel (x - 4): (x + 6)/(x + 3).
+
+Answer: (x + 6)/(x + 3)
+"""
+working_regular = """
+1. Factorise: ((x - 4)(x + 6))/((x - 4)(x + 3)).
+2. Cancel (x - 4): (x + 6)/(x + 3).
+
+Answer: (x + 6)/(x + 3)
+"""
 difficulty = 0.22
 generated = true
 
@@ -306,6 +332,19 @@ prompt = "Simplify (x² - 11x + 28)/(x² - 8x + 7)."
 type = "multiple_choice"
 options = ["(x - 4)/(x - 7)", "(x + 4)/(x + 1)", "(x - 4)/(x - 1)", "(x - 7)/(x - 1)"]
 answer = "(x - 4)/(x - 1)"
+working = """
+1. Factorise the top and the bottom first. Then cancel any bracket that is on both.
+2. Factorise: ((x - 7)(x - 4))/((x - 7)(x - 1)).
+3. Cancel (x - 7): (x - 4)/(x - 1).
+
+Answer: (x - 4)/(x - 1)
+"""
+working_regular = """
+1. Factorise: ((x - 7)(x - 4))/((x - 7)(x - 1)).
+2. Cancel (x - 7): (x - 4)/(x - 1).
+
+Answer: (x - 4)/(x - 1)
+"""
 difficulty = 0.3
 generated = true
 
@@ -314,6 +353,19 @@ prompt = "Simplify (x² + x)/(x² - 1)."
 type = "multiple_choice"
 options = ["1/(x - 1)", "x/(x + 1)", "x/(x - 1)", "7x/(x - 1)"]
 answer = "x/(x - 1)"
+working = """
+1. a² - b² = (a - b)(a + b). Use it to factorise, then cancel the common bracket.
+2. Numerator: x(x + 1). Denominator: (x + 1)(x - 1).
+3. Cancel (x + 1): x/(x - 1).
+
+Answer: x/(x - 1)
+"""
+working_regular = """
+1. Numerator: x(x + 1). Denominator: (x + 1)(x - 1).
+2. Cancel (x + 1): x/(x - 1).
+
+Answer: x/(x - 1)
+"""
 difficulty = 0.37
 generated = true
 
@@ -329,6 +381,19 @@ prompt = "Simplify (6x - 24)/(x² - 16)."
 type = "multiple_choice"
 options = ["6/(x - 4)", "6x/(x + 4)", "1/(x + 4)", "6/(x + 4)"]
 answer = "6/(x + 4)"
+working = """
+1. a² - b² = (a - b)(a + b). Use it to factorise, then cancel the common bracket.
+2. Numerator: 6(x - 4). Denominator: (x - 4)(x + 4).
+3. Cancel (x - 4): 6/(x + 4).
+
+Answer: 6/(x + 4)
+"""
+working_regular = """
+1. Numerator: 6(x - 4). Denominator: (x - 4)(x + 4).
+2. Cancel (x - 4): 6/(x + 4).
+
+Answer: 6/(x + 4)
+"""
 difficulty = 0.44
 generated = true
 
@@ -351,6 +416,19 @@ prompt = "Simplify (5x - 35)/(x² - 49)."
 type = "multiple_choice"
 options = ["5/(x - 7)", "1/(x + 7)", "5x/(x + 7)", "5/(x + 7)"]
 answer = "5/(x + 7)"
+working = """
+1. a² - b² = (a - b)(a + b). Use it to factorise, then cancel the common bracket.
+2. Numerator: 5(x - 7). Denominator: (x - 7)(x + 7).
+3. Cancel (x - 7): 5/(x + 7).
+
+Answer: 5/(x + 7)
+"""
+working_regular = """
+1. Numerator: 5(x - 7). Denominator: (x - 7)(x + 7).
+2. Cancel (x - 7): 5/(x + 7).
+
+Answer: 5/(x + 7)
+"""
 difficulty = 0.51
 generated = true
 
@@ -359,6 +437,19 @@ prompt = "Simplify 1/(x + 7) - 2/(x - 6)."
 type = "multiple_choice"
 options = ["(-x - 20)/(x² + x - 42)", "(-x + 19)/(x² + x - 42)", "-1/(x² + x - 42)", "(-x - 20)/(2x + 1)"]
 answer = "(-x - 20)/(x² + x - 42)"
+working = """
+1. To add or take away fractions, first give them the same bottom (denominator).
+2. Common denominator (x + 7)(x - 6) = x² + x - 42.
+3. Numerator: 1(x - 6) - 2(x + 7) = -x - 20.
+
+Answer: (-x - 20)/(x² + x - 42)
+"""
+working_regular = """
+1. Common denominator (x + 7)(x - 6) = x² + x - 42.
+2. Numerator: 1(x - 6) - 2(x + 7) = -x - 20.
+
+Answer: (-x - 20)/(x² + x - 42)
+"""
 difficulty = 0.59
 generated = true
 
@@ -367,6 +458,19 @@ prompt = "Simplify 5/(x + 3) + 5/(x + 4)."
 type = "multiple_choice"
 options = ["10/(x² + 7x + 12)", "(10x + 35)/(x² + 7x + 12)", "(10x + 35)/(x² + 7x - 12)", "(10x + 35)/(2x + 7)"]
 answer = "(10x + 35)/(x² + 7x + 12)"
+working = """
+1. To add or take away fractions, first give them the same bottom (denominator).
+2. Common denominator (x + 3)(x + 4) = x² + 7x + 12.
+3. Numerator: 5(x + 4) + 5(x + 3) = 10x + 35.
+
+Answer: (10x + 35)/(x² + 7x + 12)
+"""
+working_regular = """
+1. Common denominator (x + 3)(x + 4) = x² + 7x + 12.
+2. Numerator: 5(x + 4) + 5(x + 3) = 10x + 35.
+
+Answer: (10x + 35)/(x² + 7x + 12)
+"""
 difficulty = 0.66
 generated = true
 
@@ -382,6 +486,19 @@ prompt = "Simplify 4/(x - 5) + 2/(x + 3)."
 type = "multiple_choice"
 options = ["6/(x² - 2x - 15)", "(6x - 14)/(x² - 2x - 15)", "(6x + 2)/(2x - 2)", "(6x + 2)/(x² - 2x - 15)"]
 answer = "(6x + 2)/(x² - 2x - 15)"
+working = """
+1. To add or take away fractions, first give them the same bottom (denominator).
+2. Common denominator (x - 5)(x + 3) = x² - 2x - 15.
+3. Numerator: 4(x + 3) + 2(x - 5) = 6x + 2.
+
+Answer: (6x + 2)/(x² - 2x - 15)
+"""
+working_regular = """
+1. Common denominator (x - 5)(x + 3) = x² - 2x - 15.
+2. Numerator: 4(x + 3) + 2(x - 5) = 6x + 2.
+
+Answer: (6x + 2)/(x² - 2x - 15)
+"""
 difficulty = 0.73
 generated = true
 
@@ -390,6 +507,19 @@ prompt = "Simplify (3x + 21)/(x² - 4) ÷ (x + 7)/(x - 2)."
 type = "multiple_choice"
 options = ["3/(x - 2)", "3/(x + 2)", "(x + 2)/3", "3(x + 7)/(x + 2)"]
 answer = "3/(x + 2)"
+working = """
+1. Dividing by a fraction is the same as multiplying by it turned upside down.
+2. Turn the division into multiplication by (x - 2)/(x + 7).
+3. 3(x + 7)/((x - 2)(x + 2)) × (x - 2)/(x + 7) = 3/(x + 2).
+
+Answer: 3/(x + 2)
+"""
+working_regular = """
+1. Turn the division into multiplication by (x - 2)/(x + 7).
+2. 3(x + 7)/((x - 2)(x + 2)) × (x - 2)/(x + 7) = 3/(x + 2).
+
+Answer: 3/(x + 2)
+"""
 difficulty = 0.8
 generated = true
 
@@ -398,6 +528,19 @@ prompt = "Simplify (3x - 12)/(x² - 49) ÷ (x - 4)/(x + 7)."
 type = "multiple_choice"
 options = ["3/(x + 7)", "3/(x - 7)", "3(x - 4)/(x - 7)", "(x - 7)/3"]
 answer = "3/(x - 7)"
+working = """
+1. Dividing by a fraction is the same as multiplying by it turned upside down.
+2. Turn the division into multiplication by (x + 7)/(x - 4).
+3. 3(x - 4)/((x + 7)(x - 7)) × (x + 7)/(x - 4) = 3/(x - 7).
+
+Answer: 3/(x - 7)
+"""
+working_regular = """
+1. Turn the division into multiplication by (x + 7)/(x - 4).
+2. 3(x - 4)/((x + 7)(x - 7)) × (x + 7)/(x - 4) = 3/(x - 7).
+
+Answer: 3/(x - 7)
+"""
 difficulty = 0.88
 generated = true
 
@@ -406,6 +549,19 @@ prompt = "Simplify (5x + 10)/(x² - 36) ÷ (x + 2)/(x + 6)."
 type = "multiple_choice"
 options = ["5(x + 2)/(x - 6)", "(x - 6)/5", "5/(x - 6)", "5/(x + 6)"]
 answer = "5/(x - 6)"
+working = """
+1. Dividing by a fraction is the same as multiplying by it turned upside down.
+2. Turn the division into multiplication by (x + 6)/(x + 2).
+3. 5(x + 2)/((x + 6)(x - 6)) × (x + 6)/(x + 2) = 5/(x - 6).
+
+Answer: 5/(x - 6)
+"""
+working_regular = """
+1. Turn the division into multiplication by (x + 6)/(x + 2).
+2. 5(x + 2)/((x + 6)(x - 6)) × (x + 6)/(x + 2) = 5/(x - 6).
+
+Answer: 5/(x - 6)
+"""
 difficulty = 0.95
 generated = true
 
@@ -689,6 +845,19 @@ prompt = "For which values of x is 5/(x² + 3x - 4) undefined?"
 type = "multiple_choice"
 options = ["x = 5", "x = -4 or x = 1", "x = -1 or x = 4", "x = -4"]
 answer = "x = -4 or x = 1"
+working = """
+1. You cannot divide by 0, so a fraction has no value when its bottom is 0.
+2. Set the denominator to 0: (x - 1)(x + 4) = 0.
+3. So x = -4 or x = 1.
+
+Answer: x = -4 or x = 1
+"""
+working_regular = """
+1. Set the denominator to 0: (x - 1)(x + 4) = 0.
+2. So x = -4 or x = 1.
+
+Answer: x = -4 or x = 1
+"""
 difficulty = 0.15
 generated = true
 
@@ -697,6 +866,19 @@ prompt = "For which values of x is (x - 2)/(x² - 36) undefined?"
 type = "multiple_choice"
 options = ["x = 36", "x = 2", "x = 6 or x = -6", "x = 6 only"]
 answer = "x = 6 or x = -6"
+working = """
+1. You cannot divide by 0, so a fraction has no value when its bottom is 0.
+2. A fraction is undefined when its denominator is 0: x² - 36 = 0.
+3. x² = 36, so x = 6 or x = -6.
+
+Answer: x = 6 or x = -6
+"""
+working_regular = """
+1. A fraction is undefined when its denominator is 0: x² - 36 = 0.
+2. x² = 36, so x = 6 or x = -6.
+
+Answer: x = 6 or x = -6
+"""
 difficulty = 0.22
 generated = true
 
@@ -712,6 +894,19 @@ prompt = "For which values of x is 5/(x² + 4x - 21) undefined?"
 type = "multiple_choice"
 options = ["x = -7 or x = 3", "x = -3 or x = 7", "x = -21", "x = 5"]
 answer = "x = -7 or x = 3"
+working = """
+1. You cannot divide by 0, so a fraction has no value when its bottom is 0.
+2. Set the denominator to 0: (x + 7)(x - 3) = 0.
+3. So x = -7 or x = 3.
+
+Answer: x = -7 or x = 3
+"""
+working_regular = """
+1. Set the denominator to 0: (x + 7)(x - 3) = 0.
+2. So x = -7 or x = 3.
+
+Answer: x = -7 or x = 3
+"""
 difficulty = 0.3
 generated = true
 
@@ -719,6 +914,19 @@ generated = true
 prompt = "Find the value of (x² - 4)/(x - 3) when x = -1. Give a fraction or whole number."
 type = "short_answer"
 answer = "3/4"
+working = """
+1. Put the number in place of x, using brackets, in the top and in the bottom. Then divide.
+2. Numerator: (-1)² - 4 = -3. Denominator: -1 - 3 = -4.
+3. -3 ÷ (-4) = 3/4.
+
+Answer: 3/4
+"""
+working_regular = """
+1. Numerator: (-1)² - 4 = -3. Denominator: -1 - 3 = -4.
+2. -3 ÷ (-4) = 3/4.
+
+Answer: 3/4
+"""
 difficulty = 0.37
 generated = true
 
@@ -739,6 +947,19 @@ difficulty = 0.4
 prompt = "Find the value of (x² - 3)/(x + 2) when x = -1. Give a fraction or whole number."
 type = "short_answer"
 answer = "-2"
+working = """
+1. Put the number in place of x, using brackets, in the top and in the bottom. Then divide.
+2. Numerator: (-1)² - 3 = -2. Denominator: -1 + 2 = 1.
+3. -2 ÷ 1 = -2.
+
+Answer: -2
+"""
+working_regular = """
+1. Numerator: (-1)² - 3 = -2. Denominator: -1 + 2 = 1.
+2. -2 ÷ 1 = -2.
+
+Answer: -2
+"""
 difficulty = 0.44
 generated = true
 
@@ -746,6 +967,19 @@ generated = true
 prompt = "Find the value of (x² - 1)/(x + 5) when x = 2. Give a fraction or whole number."
 type = "short_answer"
 answer = "3/7"
+working = """
+1. Put the number in place of x, using brackets, in the top and in the bottom. Then divide.
+2. Numerator: 2² - 1 = 3. Denominator: 2 + 5 = 7.
+3. 3 ÷ 7 = 3/7.
+
+Answer: 3/7
+"""
+working_regular = """
+1. Numerator: 2² - 1 = 3. Denominator: 2 + 5 = 7.
+2. 3 ÷ 7 = 3/7.
+
+Answer: 3/7
+"""
 difficulty = 0.51
 generated = true
 
@@ -753,6 +987,19 @@ generated = true
 prompt = "Solve 3/(x - 6) = 4/(x - 1)."
 type = "short_answer"
 answer = "21"
+working = """
+1. When one fraction equals another, cross-multiply to clear the fractions, then solve.
+2. Cross-multiply: 3(x - 1) = 4(x - 6).
+3. 3x - 3 = 4x - 24, so -x = -21 and x = 21.
+
+Answer: 21
+"""
+working_regular = """
+1. Cross-multiply: 3(x - 1) = 4(x - 6).
+2. 3x - 3 = 4x - 24, so -x = -21 and x = 21.
+
+Answer: 21
+"""
 difficulty = 0.59
 generated = true
 
@@ -766,6 +1013,19 @@ difficulty = 0.6
 prompt = "Solve 4/(x - 3) = 5/(x - 5)."
 type = "short_answer"
 answer = "-5"
+working = """
+1. When one fraction equals another, cross-multiply to clear the fractions, then solve.
+2. Cross-multiply: 4(x - 5) = 5(x - 3).
+3. 4x - 20 = 5x - 15, so -x = 5 and x = -5.
+
+Answer: -5
+"""
+working_regular = """
+1. Cross-multiply: 4(x - 5) = 5(x - 3).
+2. 4x - 20 = 5x - 15, so -x = 5 and x = -5.
+
+Answer: -5
+"""
 difficulty = 0.66
 generated = true
 
@@ -773,6 +1033,19 @@ generated = true
 prompt = "Solve 4/(x - 6) = 5/(x - 3)."
 type = "short_answer"
 answer = "18"
+working = """
+1. When one fraction equals another, cross-multiply to clear the fractions, then solve.
+2. Cross-multiply: 4(x - 3) = 5(x - 6).
+3. 4x - 12 = 5x - 30, so -x = -18 and x = 18.
+
+Answer: 18
+"""
+working_regular = """
+1. Cross-multiply: 4(x - 3) = 5(x - 6).
+2. 4x - 12 = 5x - 30, so -x = -18 and x = 18.
+
+Answer: 18
+"""
 difficulty = 0.73
 generated = true
 
@@ -786,6 +1059,17 @@ difficulty = 0.8
 prompt = "Solve x/4 + y/2 = 6 and x/4 - y/2 = -2. What is y?"
 type = "short_answer"
 answer = "8"
+working = """
+1. The fractions match, so adding (or subtracting) the equations gets rid of one letter.
+2. Subtract the equations: 2y/2 = 8, so y = 8.
+
+Answer: 8
+"""
+working_regular = """
+1. Subtract the equations: 2y/2 = 8, so y = 8.
+
+Answer: 8
+"""
 difficulty = 0.8
 generated = true
 
@@ -793,6 +1077,17 @@ generated = true
 prompt = "Solve x/2 + y/5 = 8 and x/2 - y/5 = -2. What is x?"
 type = "short_answer"
 answer = "6"
+working = """
+1. The fractions match, so adding (or subtracting) the equations gets rid of one letter.
+2. Add the equations: 2x/2 = 6, so x = 6.
+
+Answer: 6
+"""
+working_regular = """
+1. Add the equations: 2x/2 = 6, so x = 6.
+
+Answer: 6
+"""
 difficulty = 0.88
 generated = true
 
@@ -800,6 +1095,17 @@ generated = true
 prompt = "Solve x/3 + y/5 = 3 and x/3 - y/5 = 1. What is x?"
 type = "short_answer"
 answer = "6"
+working = """
+1. The fractions match, so adding (or subtracting) the equations gets rid of one letter.
+2. Add the equations: 2x/3 = 4, so x = 6.
+
+Answer: 6
+"""
+working_regular = """
+1. Add the equations: 2x/3 = 4, so x = 6.
+
+Answer: 6
+"""
 difficulty = 0.95
 generated = true
 
@@ -1080,6 +1386,19 @@ prompt = "Write √99 in its simplest form."
 type = "multiple_choice"
 options = ["11√9", "9√11", "3√11", "4√11"]
 answer = "3√11"
+working = """
+1. Find the biggest perfect square (4, 9, 16, 25, ...) that divides the number, and take its root out.
+2. 99 = 9 × 11, and 9 is a perfect square.
+3. √99 = √9 × √11 = 3√11.
+
+Answer: 3√11
+"""
+working_regular = """
+1. 99 = 9 × 11, and 9 is a perfect square.
+2. √99 = √9 × √11 = 3√11.
+
+Answer: 3√11
+"""
 difficulty = 0.15
 generated = true
 
@@ -1095,6 +1414,19 @@ prompt = "Write √162 in its simplest form."
 type = "multiple_choice"
 options = ["2√81", "10√2", "81√2", "9√2"]
 answer = "9√2"
+working = """
+1. Find the biggest perfect square (4, 9, 16, 25, ...) that divides the number, and take its root out.
+2. 162 = 81 × 2, and 81 is a perfect square.
+3. √162 = √81 × √2 = 9√2.
+
+Answer: 9√2
+"""
+working_regular = """
+1. 162 = 81 × 2, and 81 is a perfect square.
+2. √162 = √81 × √2 = 9√2.
+
+Answer: 9√2
+"""
 difficulty = 0.22
 generated = true
 
@@ -1103,6 +1435,19 @@ prompt = "Write √96 in its simplest form."
 type = "multiple_choice"
 options = ["6√16", "5√6", "16√6", "4√6"]
 answer = "4√6"
+working = """
+1. Find the biggest perfect square (4, 9, 16, 25, ...) that divides the number, and take its root out.
+2. 96 = 16 × 6, and 16 is a perfect square.
+3. √96 = √16 × √6 = 4√6.
+
+Answer: 4√6
+"""
+working_regular = """
+1. 96 = 16 × 6, and 16 is a perfect square.
+2. √96 = √16 × √6 = 4√6.
+
+Answer: 4√6
+"""
 difficulty = 0.3
 generated = true
 
@@ -1111,6 +1456,19 @@ prompt = "Write √242 in its simplest form."
 type = "multiple_choice"
 options = ["121√2", "11√2", "12√2", "2√121"]
 answer = "11√2"
+working = """
+1. Find the biggest perfect square (4, 9, 16, 25, ...) that divides the number, and take its root out.
+2. 242 = 121 × 2, and 121 is a perfect square.
+3. √242 = √121 × √2 = 11√2.
+
+Answer: 11√2
+"""
+working_regular = """
+1. 242 = 121 × 2, and 121 is a perfect square.
+2. √242 = √121 × √2 = 11√2.
+
+Answer: 11√2
+"""
 difficulty = 0.37
 generated = true
 
@@ -1126,6 +1484,19 @@ prompt = "Write √80 in its simplest form."
 type = "multiple_choice"
 options = ["16√5", "3√5", "4√5", "5√16"]
 answer = "4√5"
+working = """
+1. Find the biggest perfect square (4, 9, 16, 25, ...) that divides the number, and take its root out.
+2. 80 = 16 × 5, and 16 is a perfect square.
+3. √80 = √16 × √5 = 4√5.
+
+Answer: 4√5
+"""
+working_regular = """
+1. 80 = 16 × 5, and 16 is a perfect square.
+2. √80 = √16 × √5 = 4√5.
+
+Answer: 4√5
+"""
 difficulty = 0.44
 generated = true
 
@@ -1141,6 +1512,19 @@ prompt = "Write √832 in its simplest form."
 type = "multiple_choice"
 options = ["9√13", "64√13", "13√64", "8√13"]
 answer = "8√13"
+working = """
+1. Find the biggest perfect square (4, 9, 16, 25, ...) that divides the number, and take its root out.
+2. 832 = 64 × 13, and 64 is a perfect square.
+3. √832 = √64 × √13 = 8√13.
+
+Answer: 8√13
+"""
+working_regular = """
+1. 832 = 64 × 13, and 64 is a perfect square.
+2. √832 = √64 × √13 = 8√13.
+
+Answer: 8√13
+"""
 difficulty = 0.51
 generated = true
 
@@ -1149,6 +1533,19 @@ prompt = "Simplify 3√12 - √48."
 type = "multiple_choice"
 options = ["3√3", "5√3", "2√3", "4√3"]
 answer = "2√3"
+working = """
+1. You can only add or take away like surds (the same number under the root). Simplify each one first.
+2. Write each term as a multiple of √3: 3√12 = 3 × 2√3 = 6√3; √48 = 4√3.
+3. Collect like surds: 2√3.
+
+Answer: 2√3
+"""
+working_regular = """
+1. Write each term as a multiple of √3: 3√12 = 3 × 2√3 = 6√3; √48 = 4√3.
+2. Collect like surds: 2√3.
+
+Answer: 2√3
+"""
 difficulty = 0.59
 generated = true
 
@@ -1157,6 +1554,19 @@ prompt = "Simplify 2√54 + 3√6."
 type = "multiple_choice"
 options = ["11√6", "√60", "10√6", "9√6"]
 answer = "9√6"
+working = """
+1. You can only add or take away like surds (the same number under the root). Simplify each one first.
+2. Write each term as a multiple of √6: 2√54 = 2 × 3√6 = 6√6.
+3. Collect like surds: 9√6.
+
+Answer: 9√6
+"""
+working_regular = """
+1. Write each term as a multiple of √6: 2√54 = 2 × 3√6 = 6√6.
+2. Collect like surds: 9√6.
+
+Answer: 9√6
+"""
 difficulty = 0.66
 generated = true
 
@@ -1172,6 +1582,19 @@ prompt = "Simplify √112 + √63."
 type = "multiple_choice"
 options = ["√175", "7√7", "9√7", "8√7"]
 answer = "7√7"
+working = """
+1. You can only add or take away like surds (the same number under the root). Simplify each one first.
+2. Write each term as a multiple of √7: √112 = 4√7; √63 = 3√7.
+3. Collect like surds: 7√7.
+
+Answer: 7√7
+"""
+working_regular = """
+1. Write each term as a multiple of √7: √112 = 4√7; √63 = 3√7.
+2. Collect like surds: 7√7.
+
+Answer: 7√7
+"""
 difficulty = 0.73
 generated = true
 
@@ -1180,6 +1603,19 @@ prompt = "Simplify √80 + 3√20 + √45."
 type = "multiple_choice"
 options = ["√145", "13√5", "14√5", "15√5"]
 answer = "13√5"
+working = """
+1. You can only add or take away like surds (the same number under the root). Simplify each one first.
+2. Write each term as a multiple of √5: √80 = 4√5; 3√20 = 3 × 2√5 = 6√5; √45 = 3√5.
+3. Collect like surds: 13√5.
+
+Answer: 13√5
+"""
+working_regular = """
+1. Write each term as a multiple of √5: √80 = 4√5; 3√20 = 3 × 2√5 = 6√5; √45 = 3√5.
+2. Collect like surds: 13√5.
+
+Answer: 13√5
+"""
 difficulty = 0.8
 generated = true
 
@@ -1188,6 +1624,19 @@ prompt = "Simplify √150 - √6 + √24."
 type = "multiple_choice"
 options = ["7√6", "6√6", "√168", "8√6"]
 answer = "6√6"
+working = """
+1. You can only add or take away like surds (the same number under the root). Simplify each one first.
+2. Write each term as a multiple of √6: √150 = 5√6; √24 = 2√6.
+3. Collect like surds: 6√6.
+
+Answer: 6√6
+"""
+working_regular = """
+1. Write each term as a multiple of √6: √150 = 5√6; √24 = 2√6.
+2. Collect like surds: 6√6.
+
+Answer: 6√6
+"""
 difficulty = 0.88
 generated = true
 
@@ -1196,6 +1645,19 @@ prompt = "Simplify √112 + √63 + √7."
 type = "multiple_choice"
 options = ["√182", "10√7", "9√7", "8√7"]
 answer = "8√7"
+working = """
+1. You can only add or take away like surds (the same number under the root). Simplify each one first.
+2. Write each term as a multiple of √7: √112 = 4√7; √63 = 3√7.
+3. Collect like surds: 8√7.
+
+Answer: 8√7
+"""
+working_regular = """
+1. Write each term as a multiple of √7: √112 = 4√7; √63 = 3√7.
+2. Collect like surds: 8√7.
+
+Answer: 8√7
+"""
 difficulty = 0.95
 generated = true
 
@@ -1471,6 +1933,19 @@ generated = true
 prompt = "What is √90 × √40?"
 type = "short_answer"
 answer = "60"
+working = """
+1. √a × √b = √(a × b). Multiply the numbers under the roots.
+2. √90 × √40 = √3600.
+3. 3600 = 60², so √3600 = 60.
+
+Answer: 60
+"""
+working_regular = """
+1. √90 × √40 = √3600.
+2. 3600 = 60², so √3600 = 60.
+
+Answer: 60
+"""
 difficulty = 0.15
 generated = true
 
@@ -1484,6 +1959,19 @@ difficulty = 0.2
 prompt = "What is √80 × √5?"
 type = "short_answer"
 answer = "20"
+working = """
+1. √a × √b = √(a × b). Multiply the numbers under the roots.
+2. √80 × √5 = √400.
+3. 400 = 20², so √400 = 20.
+
+Answer: 20
+"""
+working_regular = """
+1. √80 × √5 = √400.
+2. 400 = 20², so √400 = 20.
+
+Answer: 20
+"""
 difficulty = 0.22
 generated = true
 
@@ -1491,6 +1979,19 @@ generated = true
 prompt = "What is √90 × √10?"
 type = "short_answer"
 answer = "30"
+working = """
+1. √a × √b = √(a × b). Multiply the numbers under the roots.
+2. √90 × √10 = √900.
+3. 900 = 30², so √900 = 30.
+
+Answer: 30
+"""
+working_regular = """
+1. √90 × √10 = √900.
+2. 900 = 30², so √900 = 30.
+
+Answer: 30
+"""
 difficulty = 0.3
 generated = true
 
@@ -1499,6 +2000,19 @@ prompt = "Rationalise 7/√7."
 type = "multiple_choice"
 options = ["√7", "√7/7", "2√7", "7√7"]
 answer = "√7"
+working = """
+1. To get the root out of the bottom, multiply the top and the bottom by that root.
+2. Multiply top and bottom by √7: 7√7/7.
+3. = √7.
+
+Answer: √7
+"""
+working_regular = """
+1. Multiply top and bottom by √7: 7√7/7.
+2. = √7.
+
+Answer: √7
+"""
 difficulty = 0.37
 generated = true
 
@@ -1520,6 +2034,19 @@ prompt = "Rationalise 10/√2."
 type = "multiple_choice"
 options = ["5√2", "6√2", "√2/5", "10√2"]
 answer = "5√2"
+working = """
+1. To get the root out of the bottom, multiply the top and the bottom by that root.
+2. Multiply top and bottom by √2: 10√2/2.
+3. = 5√2.
+
+Answer: 5√2
+"""
+working_regular = """
+1. Multiply top and bottom by √2: 10√2/2.
+2. = 5√2.
+
+Answer: 5√2
+"""
 difficulty = 0.44
 generated = true
 
@@ -1534,6 +2061,19 @@ difficulty = 0.5
 prompt = "What is (√6 + 8)(√6 - 8)?"
 type = "short_answer"
 answer = "-58"
+working = """
+1. (p + q)(p - q) = p² - q². The middle terms cancel, so the surd disappears.
+2. (p + q)(p - q) = p² - q².
+3. 6 - 64 = -58.
+
+Answer: -58
+"""
+working_regular = """
+1. (p + q)(p - q) = p² - q².
+2. 6 - 64 = -58.
+
+Answer: -58
+"""
 difficulty = 0.51
 generated = true
 
@@ -1541,6 +2081,19 @@ generated = true
 prompt = "What is (√10 + 4)(√10 - 4)?"
 type = "short_answer"
 answer = "-6"
+working = """
+1. (p + q)(p - q) = p² - q². The middle terms cancel, so the surd disappears.
+2. (p + q)(p - q) = p² - q².
+3. (√10)² - 4² = 10 - 16 = -6.
+
+Answer: -6
+"""
+working_regular = """
+1. (p + q)(p - q) = p² - q².
+2. (√10)² - 4² = 10 - 16 = -6.
+
+Answer: -6
+"""
 difficulty = 0.59
 generated = true
 
@@ -1549,6 +2102,19 @@ prompt = "Expand (5 + √5)²."
 type = "multiple_choice"
 options = ["30", "30 + 10√5", "28 + 10√5", "30 + 5√5"]
 answer = "30 + 10√5"
+working = """
+1. Square the bracket like (a + b)² = a² + 2ab + b², remembering √m × √m = m.
+2. (5 + √5)² = 5² + 2 × 5 × √5 + (√5)².
+3. = 25 + 10√5 + 5 = 30 + 10√5.
+
+Answer: 30 + 10√5
+"""
+working_regular = """
+1. (5 + √5)² = 5² + 2 × 5 × √5 + (√5)².
+2. = 25 + 10√5 + 5 = 30 + 10√5.
+
+Answer: 30 + 10√5
+"""
 difficulty = 0.66
 generated = true
 
@@ -1564,6 +2130,19 @@ prompt = "Expand (4 + √7)²."
 type = "multiple_choice"
 options = ["21 + 8√7", "23 + 8√7", "23", "23 + 4√7"]
 answer = "23 + 8√7"
+working = """
+1. Square the bracket like (a + b)² = a² + 2ab + b², remembering √m × √m = m.
+2. (4 + √7)² = 4² + 2 × 4 × √7 + (√7)².
+3. = 16 + 8√7 + 7 = 23 + 8√7.
+
+Answer: 23 + 8√7
+"""
+working_regular = """
+1. (4 + √7)² = 4² + 2 × 4 × √7 + (√7)².
+2. = 16 + 8√7 + 7 = 23 + 8√7.
+
+Answer: 23 + 8√7
+"""
 difficulty = 0.73
 generated = true
 
@@ -1572,6 +2151,19 @@ prompt = "Rationalise 1/(2 + √5)."
 type = "multiple_choice"
 options = ["-2 + √5", "(2 - √5)/9", "-2 - √5", "2 + √5"]
 answer = "-2 + √5"
+working = """
+1. Multiply the top and the bottom by the conjugate (the same two numbers with the opposite sign in the middle).
+2. Multiply top and bottom by the conjugate 2 - √5.
+3. Denominator: 2² - 5 = -1. So the result is -2 + √5.
+
+Answer: -2 + √5
+"""
+working_regular = """
+1. Multiply top and bottom by the conjugate 2 - √5.
+2. Denominator: 2² - 5 = -1. So the result is -2 + √5.
+
+Answer: -2 + √5
+"""
 difficulty = 0.8
 generated = true
 
@@ -1580,6 +2172,19 @@ prompt = "Rationalise 1/(6 + √6)."
 type = "multiple_choice"
 options = ["(6 - √6)/42", "6 - √6", "(6 + √6)/30", "(6 - √6)/30"]
 answer = "(6 - √6)/30"
+working = """
+1. Multiply the top and the bottom by the conjugate (the same two numbers with the opposite sign in the middle).
+2. Multiply top and bottom by the conjugate 6 - √6.
+3. Denominator: 6² - 6 = 30. So the result is (6 - √6)/30.
+
+Answer: (6 - √6)/30
+"""
+working_regular = """
+1. Multiply top and bottom by the conjugate 6 - √6.
+2. Denominator: 6² - 6 = 30. So the result is (6 - √6)/30.
+
+Answer: (6 - √6)/30
+"""
 difficulty = 0.88
 generated = true
 
@@ -1588,5 +2193,18 @@ prompt = "Rationalise 1/(5 - √5)."
 type = "multiple_choice"
 options = ["5 + √5", "(5 - √5)/20", "(5 + √5)/30", "(5 + √5)/20"]
 answer = "(5 + √5)/20"
+working = """
+1. Multiply the top and the bottom by the conjugate (the same two numbers with the opposite sign in the middle).
+2. Multiply top and bottom by the conjugate 5 + √5.
+3. Denominator: 5² - 5 = 20. So the result is (5 + √5)/20.
+
+Answer: (5 + √5)/20
+"""
+working_regular = """
+1. Multiply top and bottom by the conjugate 5 + √5.
+2. Denominator: 5² - 5 = 20. So the result is (5 + √5)/20.
+
+Answer: (5 + √5)/20
+"""
 difficulty = 0.95
 generated = true

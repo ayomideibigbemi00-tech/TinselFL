@@ -275,6 +275,19 @@ generated = true
 prompt = "What is the magnitude of the vector (-6; 8)?"
 type = "short_answer"
 answer = "10"
+working = """
+1. The magnitude is the length of the arrow. The two components make a right-angled triangle, so use Pythagoras.
+2. |(x; y)| = √(x² + y²).
+3. √((-6)² + 8²) = √100 = 10.
+
+Answer: 10
+"""
+working_regular = """
+1. |(x; y)| = √(x² + y²).
+2. √((-6)² + 8²) = √100 = 10.
+
+Answer: 10
+"""
 difficulty = 0.15
 generated = true
 
@@ -289,6 +302,19 @@ difficulty = 0.2
 prompt = "What is the magnitude of the vector (8; -15)?"
 type = "short_answer"
 answer = "17"
+working = """
+1. The magnitude is the length of the arrow. The two components make a right-angled triangle, so use Pythagoras.
+2. |(x; y)| = √(x² + y²).
+3. √(8² + (-15)²) = √289 = 17.
+
+Answer: 17
+"""
+working_regular = """
+1. |(x; y)| = √(x² + y²).
+2. √(8² + (-15)²) = √289 = 17.
+
+Answer: 17
+"""
 difficulty = 0.22
 generated = true
 
@@ -302,6 +328,19 @@ difficulty = 0.3
 prompt = "What is the magnitude of the vector (-4; -3)?"
 type = "short_answer"
 answer = "5"
+working = """
+1. The magnitude is the length of the arrow. The two components make a right-angled triangle, so use Pythagoras.
+2. |(x; y)| = √(x² + y²).
+3. √((-4)² + (-3)²) = √25 = 5.
+
+Answer: 5
+"""
+working_regular = """
+1. |(x; y)| = √(x² + y²).
+2. √((-4)² + (-3)²) = √25 = 5.
+
+Answer: 5
+"""
 difficulty = 0.3
 generated = true
 
@@ -310,6 +349,19 @@ prompt = "P is (-3, 4) and Q is (8, 0). What is the vector PQ?"
 type = "multiple_choice"
 options = ["(-11; 4)", "(11; -4)", "(-4; 11)", "(5; 4)"]
 answer = "(11; -4)"
+working = """
+1. The vector from P to Q is where you finish minus where you start.
+2. PQ = q - p: subtract the coordinates of P from those of Q.
+3. PQ = (8 - (-3); 0 - 4) = (11; -4).
+
+Answer: (11; -4)
+"""
+working_regular = """
+1. PQ = q - p: subtract the coordinates of P from those of Q.
+2. PQ = (8 - (-3); 0 - 4) = (11; -4).
+
+Answer: (11; -4)
+"""
 difficulty = 0.37
 generated = true
 
@@ -325,6 +377,19 @@ prompt = "P is (-8, 8) and Q is (-4, 0). What is the vector PQ?"
 type = "multiple_choice"
 options = ["(-8; 4)", "(-4; 8)", "(4; -8)", "(-12; 8)"]
 answer = "(4; -8)"
+working = """
+1. The vector from P to Q is where you finish minus where you start.
+2. PQ = q - p: subtract the coordinates of P from those of Q.
+3. PQ = (-4 - (-8); 0 - 8) = (4; -8).
+
+Answer: (4; -8)
+"""
+working_regular = """
+1. PQ = q - p: subtract the coordinates of P from those of Q.
+2. PQ = (-4 - (-8); 0 - 8) = (4; -8).
+
+Answer: (4; -8)
+"""
 difficulty = 0.44
 generated = true
 
@@ -333,6 +398,19 @@ prompt = "P is (-7, 4) and Q is (8, 2). What is the vector PQ?"
 type = "multiple_choice"
 options = ["(-2; 15)", "(15; -2)", "(-15; 2)", "(1; 6)"]
 answer = "(15; -2)"
+working = """
+1. The vector from P to Q is where you finish minus where you start.
+2. PQ = q - p: subtract the coordinates of P from those of Q.
+3. PQ = (8 - (-7); 2 - 4) = (15; -2).
+
+Answer: (15; -2)
+"""
+working_regular = """
+1. PQ = q - p: subtract the coordinates of P from those of Q.
+2. PQ = (8 - (-7); 2 - 4) = (15; -2).
+
+Answer: (15; -2)
+"""
 difficulty = 0.51
 generated = true
 
@@ -341,6 +419,19 @@ prompt = "AB = (5; 1) and A is (-7, -8). What is B?"
 type = "multiple_choice"
 options = ["(-6, -3)", "(-12, -9)", "(12, 9)", "(-2, -7)"]
 answer = "(-2, -7)"
+working = """
+1. AB tells you how to get from A to B. Start at A and add AB to reach B.
+2. AB = b - a, so b = a + AB.
+3. B = (-7 + 5, -8 + 1) = (-2, -7).
+
+Answer: (-2, -7)
+"""
+working_regular = """
+1. AB = b - a, so b = a + AB.
+2. B = (-7 + 5, -8 + 1) = (-2, -7).
+
+Answer: (-2, -7)
+"""
 difficulty = 0.59
 generated = true
 
@@ -356,6 +447,19 @@ prompt = "AB = (4; 1) and A is (-6, 2). What is B?"
 type = "multiple_choice"
 options = ["(-5, 6)", "(-10, 1)", "(10, -1)", "(-2, 3)"]
 answer = "(-2, 3)"
+working = """
+1. AB tells you how to get from A to B. Start at A and add AB to reach B.
+2. AB = b - a, so b = a + AB.
+3. B = (-6 + 4, 2 + 1) = (-2, 3).
+
+Answer: (-2, 3)
+"""
+working_regular = """
+1. AB = b - a, so b = a + AB.
+2. B = (-6 + 4, 2 + 1) = (-2, 3).
+
+Answer: (-2, 3)
+"""
 difficulty = 0.66
 generated = true
 
@@ -364,6 +468,19 @@ prompt = "AB = (6; 13) and B is (7, 5). What is A?"
 type = "multiple_choice"
 options = ["(-6, -1)", "(13, 18)", "(1, -8)", "(-1, 8)"]
 answer = "(1, -8)"
+working = """
+1. AB tells you how to get from A to B. Go backwards from B to find A.
+2. AB = b - a, so a = b - AB.
+3. A = (7 - 6, 5 - 13) = (1, -8).
+
+Answer: (1, -8)
+"""
+working_regular = """
+1. AB = b - a, so a = b - AB.
+2. A = (7 - 6, 5 - 13) = (1, -8).
+
+Answer: (1, -8)
+"""
 difficulty = 0.73
 generated = true
 
@@ -371,6 +488,19 @@ generated = true
 prompt = "The position vectors of A and B are (-5; -1) and (-20; 7). What is |AB|?"
 type = "short_answer"
 answer = "17"
+working = """
+1. Find the vector AB first (finish minus start), then its length with Pythagoras.
+2. AB = b - a = (-20 - (-5); 7 - (-1)) = (-15; 8).
+3. |AB| = √((-15)² + 8²) = √289 = 17.
+
+Answer: 17
+"""
+working_regular = """
+1. AB = b - a = (-20 - (-5); 7 - (-1)) = (-15; 8).
+2. |AB| = √((-15)² + 8²) = √289 = 17.
+
+Answer: 17
+"""
 difficulty = 0.8
 generated = true
 
@@ -378,6 +508,19 @@ generated = true
 prompt = "The position vectors of A and B are (-6; 2) and (-2; 5). What is |AB|?"
 type = "short_answer"
 answer = "5"
+working = """
+1. Find the vector AB first (finish minus start), then its length with Pythagoras.
+2. AB = b - a = (-2 - (-6); 5 - 2) = (4; 3).
+3. |AB| = √(4² + 3²) = √25 = 5.
+
+Answer: 5
+"""
+working_regular = """
+1. AB = b - a = (-2 - (-6); 5 - 2) = (4; 3).
+2. |AB| = √(4² + 3²) = √25 = 5.
+
+Answer: 5
+"""
 difficulty = 0.88
 generated = true
 
@@ -385,6 +528,19 @@ generated = true
 prompt = "The position vectors of A and B are (2; 3) and (-1; 7). What is |AB|?"
 type = "short_answer"
 answer = "5"
+working = """
+1. Find the vector AB first (finish minus start), then its length with Pythagoras.
+2. AB = b - a = (-1 - 2; 7 - 3) = (-3; 4).
+3. |AB| = √((-3)² + 4²) = √25 = 5.
+
+Answer: 5
+"""
+working_regular = """
+1. AB = b - a = (-1 - 2; 7 - 3) = (-3; 4).
+2. |AB| = √((-3)² + 4²) = √25 = 5.
+
+Answer: 5
+"""
 difficulty = 0.95
 generated = true
 
@@ -660,6 +816,19 @@ prompt = "a = (-1; -3) and b = (-2; -2). What is a - b?"
 type = "multiple_choice"
 options = ["(1; 1)", "(1; -1)", "(-1; 1)", "(-3; -5)"]
 answer = "(1; -1)"
+working = """
+1. Take away the top numbers, and take away the bottom numbers.
+2. Subtract the matching components.
+3. (-1 - (-2); -3 - (-2)) = (1; -1).
+
+Answer: (1; -1)
+"""
+working_regular = """
+1. Subtract the matching components.
+2. (-1 - (-2); -3 - (-2)) = (1; -1).
+
+Answer: (1; -1)
+"""
 difficulty = 0.15
 generated = true
 
@@ -675,6 +844,19 @@ prompt = "a = (-2; 5) and b = (-1; -1). What is a - b?"
 type = "multiple_choice"
 options = ["(-1; -6)", "(1; -6)", "(-3; 4)", "(-1; 6)"]
 answer = "(-1; 6)"
+working = """
+1. Take away the top numbers, and take away the bottom numbers.
+2. Subtract the matching components.
+3. (-2 - (-1); 5 - (-1)) = (-1; 6).
+
+Answer: (-1; 6)
+"""
+working_regular = """
+1. Subtract the matching components.
+2. (-2 - (-1); 5 - (-1)) = (-1; 6).
+
+Answer: (-1; 6)
+"""
 difficulty = 0.22
 generated = true
 
@@ -683,6 +865,19 @@ prompt = "a = (4; 2) and b = (3; 3). What is a - b?"
 type = "multiple_choice"
 options = ["(7; 5)", "(-1; 1)", "(1; 1)", "(1; -1)"]
 answer = "(1; -1)"
+working = """
+1. Take away the top numbers, and take away the bottom numbers.
+2. Subtract the matching components.
+3. (4 - 3; 2 - 3) = (1; -1).
+
+Answer: (1; -1)
+"""
+working_regular = """
+1. Subtract the matching components.
+2. (4 - 3; 2 - 3) = (1; -1).
+
+Answer: (1; -1)
+"""
 difficulty = 0.3
 generated = true
 
@@ -691,6 +886,19 @@ prompt = "p = (4; -5) and q = (-1; -3). What is 2p - q?"
 type = "multiple_choice"
 options = ["(5; -2)", "(9; 7)", "(9; -7)", "(7; -13)"]
 answer = "(9; -7)"
+working = """
+1. Multiply each vector by its number first, then add or take away.
+2. 2p = (8; -10) and -q = (1; 3).
+3. Add the components: (9; -7).
+
+Answer: (9; -7)
+"""
+working_regular = """
+1. 2p = (8; -10) and -q = (1; 3).
+2. Add the components: (9; -7).
+
+Answer: (9; -7)
+"""
 difficulty = 0.37
 generated = true
 
@@ -706,6 +914,19 @@ prompt = "p = (1; 4) and q = (4; 4). What is 4p - 3q?"
 type = "multiple_choice"
 options = ["(16; 28)", "(-11; -8)", "(-8; 4)", "(8; 20)"]
 answer = "(-8; 4)"
+working = """
+1. Multiply each vector by its number first, then add or take away.
+2. 4p = (4; 16) and -3q = (-12; -12).
+3. Add the components: (-8; 4).
+
+Answer: (-8; 4)
+"""
+working_regular = """
+1. 4p = (4; 16) and -3q = (-12; -12).
+2. Add the components: (-8; 4).
+
+Answer: (-8; 4)
+"""
 difficulty = 0.44
 generated = true
 
@@ -720,6 +941,19 @@ prompt = "p = (3; -3) and q = (-6; 5). What is 3p + q?"
 type = "multiple_choice"
 options = ["(3; -4)", "(-3; 2)", "(15; -14)", "(3; 4)"]
 answer = "(3; -4)"
+working = """
+1. Multiply each vector by its number first, then add or take away.
+2. 3p = (9; -9) and q = (-6; 5).
+3. Add the components: (3; -4).
+
+Answer: (3; -4)
+"""
+working_regular = """
+1. 3p = (9; -9) and q = (-6; 5).
+2. Add the components: (3; -4).
+
+Answer: (3; -4)
+"""
 difficulty = 0.51
 generated = true
 
@@ -727,6 +961,19 @@ generated = true
 prompt = "(8; t) is parallel to (2; -4). What is t?"
 type = "short_answer"
 answer = "-16"
+working = """
+1. Parallel vectors point along the same line, so one is a number times the other.
+2. Parallel vectors are multiples: (8; t) = k(2; -4).
+3. k = 8 ÷ 2 = 4, so t = 4 × (-4) = -16.
+
+Answer: -16
+"""
+working_regular = """
+1. Parallel vectors are multiples: (8; t) = k(2; -4).
+2. k = 8 ÷ 2 = 4, so t = 4 × (-4) = -16.
+
+Answer: -16
+"""
 difficulty = 0.59
 generated = true
 
@@ -740,6 +987,19 @@ difficulty = 0.6
 prompt = "(t; 15) is parallel to (-4; 5). What is t?"
 type = "short_answer"
 answer = "-12"
+working = """
+1. Parallel vectors point along the same line, so one is a number times the other.
+2. Parallel vectors are multiples: (t; 15) = k(-4; 5).
+3. k = 15 ÷ 5 = 3, so t = 3 × (-4) = -12.
+
+Answer: -12
+"""
+working_regular = """
+1. Parallel vectors are multiples: (t; 15) = k(-4; 5).
+2. k = 15 ÷ 5 = 3, so t = 3 × (-4) = -12.
+
+Answer: -12
+"""
 difficulty = 0.66
 generated = true
 
@@ -747,6 +1007,19 @@ generated = true
 prompt = "(-2; t) is parallel to (1; -2). What is t?"
 type = "short_answer"
 answer = "4"
+working = """
+1. Parallel vectors point along the same line, so one is a number times the other.
+2. Parallel vectors are multiples: (-2; t) = k(1; -2).
+3. k = -2 ÷ 1 = -2, so t = -2 × (-2) = 4.
+
+Answer: 4
+"""
+working_regular = """
+1. Parallel vectors are multiples: (-2; t) = k(1; -2).
+2. k = -2 ÷ 1 = -2, so t = -2 × (-2) = 4.
+
+Answer: 4
+"""
 difficulty = 0.73
 generated = true
 
@@ -754,6 +1027,19 @@ generated = true
 prompt = "a = (4; -2) and b = (4; 13). What is |2a + b|?"
 type = "short_answer"
 answer = "15"
+working = """
+1. Work out the combined vector first, then its length with Pythagoras.
+2. 2a + b = (8; -4) + (4; 13) = (12; 9).
+3. |(12; 9)| = √(12² + 9²) = √225 = 15.
+
+Answer: 15
+"""
+working_regular = """
+1. 2a + b = (8; -4) + (4; 13) = (12; 9).
+2. |(12; 9)| = √(12² + 9²) = √225 = 15.
+
+Answer: 15
+"""
 difficulty = 0.8
 generated = true
 
@@ -761,6 +1047,19 @@ generated = true
 prompt = "a = (3; -3) and b = (-9; 10). What is |2a + b|?"
 type = "short_answer"
 answer = "5"
+working = """
+1. Work out the combined vector first, then its length with Pythagoras.
+2. 2a + b = (6; -6) + (-9; 10) = (-3; 4).
+3. |(-3; 4)| = √((-3)² + 4²) = √25 = 5.
+
+Answer: 5
+"""
+working_regular = """
+1. 2a + b = (6; -6) + (-9; 10) = (-3; 4).
+2. |(-3; 4)| = √((-3)² + 4²) = √25 = 5.
+
+Answer: 5
+"""
 difficulty = 0.88
 generated = true
 
@@ -768,6 +1067,19 @@ generated = true
 prompt = "a = (1; 4) and b = (14; -20). What is |2a + b|?"
 type = "short_answer"
 answer = "20"
+working = """
+1. Work out the combined vector first, then its length with Pythagoras.
+2. 2a + b = (2; 8) + (14; -20) = (16; -12).
+3. |(16; -12)| = √(16² + (-12)²) = √400 = 20.
+
+Answer: 20
+"""
+working_regular = """
+1. 2a + b = (2; 8) + (14; -20) = (16; -12).
+2. |(16; -12)| = √(16² + (-12)²) = √400 = 20.
+
+Answer: 20
+"""
 difficulty = 0.95
 generated = true
 
@@ -1037,6 +1349,19 @@ prompt = "What is the image of (-2, 1) after reflection in the y-axis?"
 type = "multiple_choice"
 options = ["(1, -2)", "(-1, 2)", "(2, 1)", "(-2, -1)"]
 answer = "(2, 1)"
+working = """
+1. A reflection flips the point over the mirror line. Use the rule for that line.
+2. Reflection in the y-axis: (x, y) → (-x, y).
+3. (-2, 1) → (2, 1).
+
+Answer: (2, 1)
+"""
+working_regular = """
+1. Reflection in the y-axis: (x, y) → (-x, y).
+2. (-2, 1) → (2, 1).
+
+Answer: (2, 1)
+"""
 difficulty = 0.15
 generated = true
 
@@ -1052,6 +1377,19 @@ prompt = "What is the image of (9, -7) after reflection in the x-axis?"
 type = "multiple_choice"
 options = ["(-9, -7)", "(7, -9)", "(-7, 9)", "(9, 7)"]
 answer = "(9, 7)"
+working = """
+1. A reflection flips the point over the mirror line. Use the rule for that line.
+2. Reflection in the x-axis: (x, y) → (x, -y).
+3. (9, -7) → (9, 7).
+
+Answer: (9, 7)
+"""
+working_regular = """
+1. Reflection in the x-axis: (x, y) → (x, -y).
+2. (9, -7) → (9, 7).
+
+Answer: (9, 7)
+"""
 difficulty = 0.22
 generated = true
 
@@ -1067,6 +1405,19 @@ prompt = "What is the image of (-3, 7) after reflection in the x-axis?"
 type = "multiple_choice"
 options = ["(3, 7)", "(-3, -7)", "(7, -3)", "(-7, 3)"]
 answer = "(-3, -7)"
+working = """
+1. A reflection flips the point over the mirror line. Use the rule for that line.
+2. Reflection in the x-axis: (x, y) → (x, -y).
+3. (-3, 7) → (-3, -7).
+
+Answer: (-3, -7)
+"""
+working_regular = """
+1. Reflection in the x-axis: (x, y) → (x, -y).
+2. (-3, 7) → (-3, -7).
+
+Answer: (-3, -7)
+"""
 difficulty = 0.3
 generated = true
 
@@ -1075,6 +1426,19 @@ prompt = "What is the image of (8, -1) after reflection in the line y = x?"
 type = "multiple_choice"
 options = ["(-1, 8)", "(8, 1)", "(1, -8)", "(-8, -1)"]
 answer = "(-1, 8)"
+working = """
+1. A reflection flips the point over the mirror line. Use the rule for that line.
+2. Reflection in the line y = x: (x, y) → (y, x).
+3. (8, -1) → (-1, 8).
+
+Answer: (-1, 8)
+"""
+working_regular = """
+1. Reflection in the line y = x: (x, y) → (y, x).
+2. (8, -1) → (-1, 8).
+
+Answer: (-1, 8)
+"""
 difficulty = 0.37
 generated = true
 
@@ -1083,6 +1447,19 @@ prompt = "What is the image of (-5, -1) after reflection in the line y = -x?"
 type = "multiple_choice"
 options = ["(-1, -5)", "(-5, 1)", "(5, -1)", "(1, 5)"]
 answer = "(1, 5)"
+working = """
+1. A reflection flips the point over the mirror line. Use the rule for that line.
+2. Reflection in the line y = -x: (x, y) → (-y, -x).
+3. (-5, -1) → (1, 5).
+
+Answer: (1, 5)
+"""
+working_regular = """
+1. Reflection in the line y = -x: (x, y) → (-y, -x).
+2. (-5, -1) → (1, 5).
+
+Answer: (1, 5)
+"""
 difficulty = 0.44
 generated = true
 
@@ -1098,6 +1475,19 @@ prompt = "What is the image of (5, 7) after reflection in the line y = -x?"
 type = "multiple_choice"
 options = ["(-7, -5)", "(5, -7)", "(-5, 7)", "(7, 5)"]
 answer = "(-7, -5)"
+working = """
+1. A reflection flips the point over the mirror line. Use the rule for that line.
+2. Reflection in the line y = -x: (x, y) → (-y, -x).
+3. (5, 7) → (-7, -5).
+
+Answer: (-7, -5)
+"""
+working_regular = """
+1. Reflection in the line y = -x: (x, y) → (-y, -x).
+2. (5, 7) → (-7, -5).
+
+Answer: (-7, -5)
+"""
 difficulty = 0.51
 generated = true
 
@@ -1106,6 +1496,19 @@ prompt = "What is the image of (4, 7) after reflection in the line x = -2?"
 type = "multiple_choice"
 options = ["(-4, 7)", "(4, -11)", "(-8, 7)", "(2, 7)"]
 answer = "(-8, 7)"
+working = """
+1. The image is the same distance from the mirror line, on the other side.
+2. The point is 6 units right of x = -2; the image is the same distance on the other side.
+3. x-coordinate = 2 × (-2) - 4 = -8, so the image is (-8, 7).
+
+Answer: (-8, 7)
+"""
+working_regular = """
+1. The point is 6 units right of x = -2; the image is the same distance on the other side.
+2. x-coordinate = 2 × (-2) - 4 = -8, so the image is (-8, 7).
+
+Answer: (-8, 7)
+"""
 difficulty = 0.59
 generated = true
 
@@ -1121,6 +1524,19 @@ prompt = "What is the image of (-8, 3) after reflection in the line x = 4?"
 type = "multiple_choice"
 options = ["(-8, 5)", "(-4, 3)", "(8, 3)", "(16, 3)"]
 answer = "(16, 3)"
+working = """
+1. The image is the same distance from the mirror line, on the other side.
+2. The point is 12 units left of x = 4; the image is the same distance on the other side.
+3. x-coordinate = 2 × 4 - (-8) = 16, so the image is (16, 3).
+
+Answer: (16, 3)
+"""
+working_regular = """
+1. The point is 12 units left of x = 4; the image is the same distance on the other side.
+2. x-coordinate = 2 × 4 - (-8) = 16, so the image is (16, 3).
+
+Answer: (16, 3)
+"""
 difficulty = 0.66
 generated = true
 
@@ -1129,6 +1545,19 @@ prompt = "What is the image of (3, -2) after reflection in the line y = -1?"
 type = "multiple_choice"
 options = ["(-5, -2)", "(3, 2)", "(3, -3)", "(3, 0)"]
 answer = "(3, 0)"
+working = """
+1. The image is the same distance from the mirror line, on the other side.
+2. The point is 1 unit below y = -1; the image is the same distance on the other side.
+3. y-coordinate = 2 × (-1) - (-2) = 0, so the image is (3, 0).
+
+Answer: (3, 0)
+"""
+working_regular = """
+1. The point is 1 unit below y = -1; the image is the same distance on the other side.
+2. y-coordinate = 2 × (-1) - (-2) = 0, so the image is (3, 0).
+
+Answer: (3, 0)
+"""
 difficulty = 0.73
 generated = true
 
@@ -1137,6 +1566,19 @@ prompt = "(7, -1) is reflected in the x-axis, and the image is then reflected in
 type = "multiple_choice"
 options = ["(-7, -1)", "(7, -1)", "(7, 1)", "(-7, 1)"]
 answer = "(-7, 1)"
+working = """
+1. Do the first reflection, then reflect that image in the second line.
+2. Reflection in the x-axis: (7, -1) → (7, 1).
+3. Reflection in the y-axis: (7, 1) → (-7, 1).
+
+Answer: (-7, 1)
+"""
+working_regular = """
+1. Reflection in the x-axis: (7, -1) → (7, 1).
+2. Reflection in the y-axis: (7, 1) → (-7, 1).
+
+Answer: (-7, 1)
+"""
 difficulty = 0.8
 generated = true
 
@@ -1145,6 +1587,19 @@ prompt = "(-7, 1) is reflected in the line y = x, and the image is then reflecte
 type = "multiple_choice"
 options = ["(-1, -7)", "(1, -7)", "(7, 1)", "(1, 7)"]
 answer = "(-1, -7)"
+working = """
+1. Do the first reflection, then reflect that image in the second line.
+2. Reflection in the line y = x: (-7, 1) → (1, -7).
+3. Reflection in the y-axis: (1, -7) → (-1, -7).
+
+Answer: (-1, -7)
+"""
+working_regular = """
+1. Reflection in the line y = x: (-7, 1) → (1, -7).
+2. Reflection in the y-axis: (1, -7) → (-1, -7).
+
+Answer: (-1, -7)
+"""
 difficulty = 0.88
 generated = true
 
@@ -1153,6 +1608,19 @@ prompt = "(-2, 9) is reflected in the x-axis, and the image is then reflected in
 type = "multiple_choice"
 options = ["(-2, -9)", "(-2, 9)", "(2, 9)", "(2, -9)"]
 answer = "(2, -9)"
+working = """
+1. Do the first reflection, then reflect that image in the second line.
+2. Reflection in the x-axis: (-2, 9) → (-2, -9).
+3. Reflection in the y-axis: (-2, -9) → (2, -9).
+
+Answer: (2, -9)
+"""
+working_regular = """
+1. Reflection in the x-axis: (-2, 9) → (-2, -9).
+2. Reflection in the y-axis: (-2, -9) → (2, -9).
+
+Answer: (2, -9)
+"""
 difficulty = 0.95
 generated = true
 
@@ -1424,6 +1892,19 @@ prompt = "What is the image of (7, -5) after a rotation of 180° about the origi
 type = "multiple_choice"
 options = ["(-5, 7)", "(-7, -5)", "(-7, 5)", "(7, 5)"]
 answer = "(-7, 5)"
+working = """
+1. A rotation turns the point about the origin. Use the rule for that angle and direction.
+2. Rotation of 180° about O: (x, y) → (-x, -y).
+3. (7, -5) → (-7, 5).
+
+Answer: (-7, 5)
+"""
+working_regular = """
+1. Rotation of 180° about O: (x, y) → (-x, -y).
+2. (7, -5) → (-7, 5).
+
+Answer: (-7, 5)
+"""
 difficulty = 0.15
 generated = true
 
@@ -1438,6 +1919,19 @@ prompt = "What is the image of (2, -6) after a rotation of 180° about the origi
 type = "multiple_choice"
 options = ["(-6, 2)", "(-2, -6)", "(-2, 6)", "(2, 6)"]
 answer = "(-2, 6)"
+working = """
+1. A rotation turns the point about the origin. Use the rule for that angle and direction.
+2. Rotation of 180° about O: (x, y) → (-x, -y).
+3. (2, -6) → (-2, 6).
+
+Answer: (-2, 6)
+"""
+working_regular = """
+1. Rotation of 180° about O: (x, y) → (-x, -y).
+2. (2, -6) → (-2, 6).
+
+Answer: (-2, 6)
+"""
 difficulty = 0.22
 generated = true
 
@@ -1453,6 +1947,19 @@ prompt = "What is the image of (-3, 6) after a rotation of 180° about the origi
 type = "multiple_choice"
 options = ["(6, -3)", "(-3, -6)", "(3, -6)", "(3, 6)"]
 answer = "(3, -6)"
+working = """
+1. A rotation turns the point about the origin. Use the rule for that angle and direction.
+2. Rotation of 180° about O: (x, y) → (-x, -y).
+3. (-3, 6) → (3, -6).
+
+Answer: (3, -6)
+"""
+working_regular = """
+1. Rotation of 180° about O: (x, y) → (-x, -y).
+2. (-3, 6) → (3, -6).
+
+Answer: (3, -6)
+"""
 difficulty = 0.3
 generated = true
 
@@ -1461,6 +1968,19 @@ prompt = "What is the image of (-1, 3) after a rotation of 90° anticlockwise ab
 type = "multiple_choice"
 options = ["(1, 3)", "(-3, -1)", "(-1, -3)", "(3, -1)"]
 answer = "(-3, -1)"
+working = """
+1. A rotation turns the point about the origin. Use the rule for that angle and direction.
+2. Rotation of 90° anticlockwise about O: (x, y) → (-y, x).
+3. (-1, 3) → (-3, -1).
+
+Answer: (-3, -1)
+"""
+working_regular = """
+1. Rotation of 90° anticlockwise about O: (x, y) → (-y, x).
+2. (-1, 3) → (-3, -1).
+
+Answer: (-3, -1)
+"""
 difficulty = 0.37
 generated = true
 
@@ -1476,6 +1996,19 @@ prompt = "What is the image of (-2, 5) after a rotation of 90° anticlockwise ab
 type = "multiple_choice"
 options = ["(-2, -5)", "(-5, -2)", "(2, 5)", "(5, -2)"]
 answer = "(-5, -2)"
+working = """
+1. A rotation turns the point about the origin. Use the rule for that angle and direction.
+2. Rotation of 90° anticlockwise about O: (x, y) → (-y, x).
+3. (-2, 5) → (-5, -2).
+
+Answer: (-5, -2)
+"""
+working_regular = """
+1. Rotation of 90° anticlockwise about O: (x, y) → (-y, x).
+2. (-2, 5) → (-5, -2).
+
+Answer: (-5, -2)
+"""
 difficulty = 0.44
 generated = true
 
@@ -1484,6 +2017,19 @@ prompt = "What is the image of (7, 4) after a rotation of 90° anticlockwise abo
 type = "multiple_choice"
 options = ["(-7, 4)", "(4, 7)", "(-4, 7)", "(7, -4)"]
 answer = "(-4, 7)"
+working = """
+1. A rotation turns the point about the origin. Use the rule for that angle and direction.
+2. Rotation of 90° anticlockwise about O: (x, y) → (-y, x).
+3. (7, 4) → (-4, 7).
+
+Answer: (-4, 7)
+"""
+working_regular = """
+1. Rotation of 90° anticlockwise about O: (x, y) → (-y, x).
+2. (7, 4) → (-4, 7).
+
+Answer: (-4, 7)
+"""
 difficulty = 0.51
 generated = true
 
@@ -1492,6 +2038,19 @@ prompt = "What is the image of (-1, 5) after a rotation of 90° clockwise about 
 type = "multiple_choice"
 options = ["(5, -1)", "(5, 1)", "(-1, -5)", "(1, 5)"]
 answer = "(5, 1)"
+working = """
+1. A rotation turns the point about the origin. Use the rule for that angle and direction.
+2. Rotation of 90° clockwise about O: (x, y) → (y, -x).
+3. (-1, 5) → (5, 1).
+
+Answer: (5, 1)
+"""
+working_regular = """
+1. Rotation of 90° clockwise about O: (x, y) → (y, -x).
+2. (-1, 5) → (5, 1).
+
+Answer: (5, 1)
+"""
 difficulty = 0.59
 generated = true
 
@@ -1507,6 +2066,19 @@ prompt = "What is the image of (8, -5) after a rotation of 270° anticlockwise a
 type = "multiple_choice"
 options = ["(-8, -5)", "(8, 5)", "(-5, -8)", "(-5, 8)"]
 answer = "(-5, -8)"
+working = """
+1. Turning 270° one way ends in the same place as turning 90° the other way.
+2. 270° anticlockwise is the same as 90° clockwise: (x, y) → (y, -x).
+3. (8, -5) → (-5, -8).
+
+Answer: (-5, -8)
+"""
+working_regular = """
+1. 270° anticlockwise is the same as 90° clockwise: (x, y) → (y, -x).
+2. (8, -5) → (-5, -8).
+
+Answer: (-5, -8)
+"""
 difficulty = 0.66
 generated = true
 
@@ -1515,6 +2087,19 @@ prompt = "What is the image of (2, -9) after a rotation of 90° clockwise about 
 type = "multiple_choice"
 options = ["(-2, -9)", "(-9, 2)", "(-9, -2)", "(2, 9)"]
 answer = "(-9, -2)"
+working = """
+1. A rotation turns the point about the origin. Use the rule for that angle and direction.
+2. Rotation of 90° clockwise about O: (x, y) → (y, -x).
+3. (2, -9) → (-9, -2).
+
+Answer: (-9, -2)
+"""
+working_regular = """
+1. Rotation of 90° clockwise about O: (x, y) → (y, -x).
+2. (2, -9) → (-9, -2).
+
+Answer: (-9, -2)
+"""
 difficulty = 0.73
 generated = true
 
@@ -1523,6 +2108,19 @@ prompt = "What is the image of (-1, 7) after a rotation of 180° about the point
 type = "multiple_choice"
 options = ["(3, -7)", "(-3, -7)", "(-1, -7)", "(1, -7)"]
 answer = "(-3, -7)"
+working = """
+1. Rotating about a point that is not the origin: move everything so the centre is at the origin, rotate, then move back.
+2. Move the centre to the origin: (-1, 7) - (-2, 0) = (1, 7).
+3. Rotate: (1, 7) → (-1, -7). Move back: + (-2, 0) gives (-3, -7).
+
+Answer: (-3, -7)
+"""
+working_regular = """
+1. Move the centre to the origin: (-1, 7) - (-2, 0) = (1, 7).
+2. Rotate: (1, 7) → (-1, -7). Move back: + (-2, 0) gives (-3, -7).
+
+Answer: (-3, -7)
+"""
 difficulty = 0.8
 generated = true
 
@@ -1531,6 +2129,19 @@ prompt = "What is the image of (2, -3) after a rotation of 180° about the point
 type = "multiple_choice"
 options = ["(-5, 5)", "(1, 1)", "(-2, 3)", "(-8, 7)"]
 answer = "(-8, 7)"
+working = """
+1. Rotating about a point that is not the origin: move everything so the centre is at the origin, rotate, then move back.
+2. Move the centre to the origin: (2, -3) - (-3, 2) = (5, -5).
+3. Rotate: (5, -5) → (-5, 5). Move back: + (-3, 2) gives (-8, 7).
+
+Answer: (-8, 7)
+"""
+working_regular = """
+1. Move the centre to the origin: (2, -3) - (-3, 2) = (5, -5).
+2. Rotate: (5, -5) → (-5, 5). Move back: + (-3, 2) gives (-8, 7).
+
+Answer: (-8, 7)
+"""
 difficulty = 0.88
 generated = true
 
@@ -1539,6 +2150,19 @@ prompt = "What is the image of (-5, 4) after a rotation of 90° anticlockwise ab
 type = "multiple_choice"
 options = ["(-7, -3)", "(-4, -5)", "(-2, -2)", "(-5, 0)"]
 answer = "(-5, 0)"
+working = """
+1. Rotating about a point that is not the origin: move everything so the centre is at the origin, rotate, then move back.
+2. Move the centre to the origin: (-5, 4) - (-3, 2) = (-2, 2).
+3. Rotate: (-2, 2) → (-2, -2). Move back: + (-3, 2) gives (-5, 0).
+
+Answer: (-5, 0)
+"""
+working_regular = """
+1. Move the centre to the origin: (-5, 4) - (-3, 2) = (-2, 2).
+2. Rotate: (-2, 2) → (-2, -2). Move back: + (-3, 2) gives (-5, 0).
+
+Answer: (-5, 0)
+"""
 difficulty = 0.95
 generated = true
 
@@ -1800,6 +2424,19 @@ prompt = "What is the image of (-9, 3) after a translation by (2; -4)?"
 type = "multiple_choice"
 options = ["(-13, 5)", "(-18, -12)", "(-7, -1)", "(-11, 7)"]
 answer = "(-7, -1)"
+working = """
+1. A translation slides the point. Add the vector to the coordinates.
+2. Add the translation vector to the point.
+3. (-9 + 2, 3 + (-4)) = (-7, -1).
+
+Answer: (-7, -1)
+"""
+working_regular = """
+1. Add the translation vector to the point.
+2. (-9 + 2, 3 + (-4)) = (-7, -1).
+
+Answer: (-7, -1)
+"""
 difficulty = 0.15
 generated = true
 
@@ -1815,6 +2452,19 @@ prompt = "What is the image of (-7, -1) after a translation by (-3; 6)?"
 type = "multiple_choice"
 options = ["(21, -6)", "(-4, -7)", "(-10, 5)", "(-1, -4)"]
 answer = "(-10, 5)"
+working = """
+1. A translation slides the point. Add the vector to the coordinates.
+2. Add the translation vector to the point.
+3. (-7 + (-3), -1 + 6) = (-10, 5).
+
+Answer: (-10, 5)
+"""
+working_regular = """
+1. Add the translation vector to the point.
+2. (-7 + (-3), -1 + 6) = (-10, 5).
+
+Answer: (-10, 5)
+"""
 difficulty = 0.22
 generated = true
 
@@ -1830,6 +2480,19 @@ prompt = "What is the image of (-1, 4) after a translation by (4; 6)?"
 type = "multiple_choice"
 options = ["(-5, -2)", "(5, 8)", "(3, 10)", "(-4, 24)"]
 answer = "(3, 10)"
+working = """
+1. A translation slides the point. Add the vector to the coordinates.
+2. Add the translation vector to the point.
+3. (-1 + 4, 4 + 6) = (3, 10).
+
+Answer: (3, 10)
+"""
+working_regular = """
+1. Add the translation vector to the point.
+2. (-1 + 4, 4 + 6) = (3, 10).
+
+Answer: (3, 10)
+"""
 difficulty = 0.3
 generated = true
 
@@ -1838,6 +2501,19 @@ prompt = "A translation maps (6, -5) to (4, -7). What is the translation vector?
 type = "multiple_choice"
 options = ["(-2; -2)", "(2; 2)", "(10; -12)", "(-2; 2)"]
 answer = "(-2; -2)"
+working = """
+1. The vector is how far the point moved: image minus object.
+2. Vector = image - object.
+3. (4 - 6; -7 - (-5)) = (-2; -2).
+
+Answer: (-2; -2)
+"""
+working_regular = """
+1. Vector = image - object.
+2. (4 - 6; -7 - (-5)) = (-2; -2).
+
+Answer: (-2; -2)
+"""
 difficulty = 0.37
 generated = true
 
@@ -1853,6 +2529,19 @@ prompt = "A translation maps (-5, 8) to (-11, 15). What is the translation vecto
 type = "multiple_choice"
 options = ["(7; -6)", "(6; -7)", "(-16; 23)", "(-6; 7)"]
 answer = "(-6; 7)"
+working = """
+1. The vector is how far the point moved: image minus object.
+2. Vector = image - object.
+3. (-11 - (-5); 15 - 8) = (-6; 7).
+
+Answer: (-6; 7)
+"""
+working_regular = """
+1. Vector = image - object.
+2. (-11 - (-5); 15 - 8) = (-6; 7).
+
+Answer: (-6; 7)
+"""
 difficulty = 0.44
 generated = true
 
@@ -1861,6 +2550,19 @@ prompt = "A translation maps (-8, -3) to (-7, -4). What is the translation vecto
 type = "multiple_choice"
 options = ["(1; -1)", "(1; 1)", "(-15; -7)", "(-1; 1)"]
 answer = "(1; -1)"
+working = """
+1. The vector is how far the point moved: image minus object.
+2. Vector = image - object.
+3. (-7 - (-8); -4 - (-3)) = (1; -1).
+
+Answer: (1; -1)
+"""
+working_regular = """
+1. Vector = image - object.
+2. (-7 - (-8); -4 - (-3)) = (1; -1).
+
+Answer: (1; -1)
+"""
 difficulty = 0.51
 generated = true
 
@@ -1869,6 +2571,19 @@ prompt = "A translation by (-7; -4) maps P to (0, 0). What are the coordinates o
 type = "multiple_choice"
 options = ["(-7, -4)", "(7, -4)", "(4, 7)", "(7, 4)"]
 answer = "(7, 4)"
+working = """
+1. The object is where the point started. Undo the slide.
+2. Work backwards: subtract the translation vector from the image.
+3. (0 - (-7), 0 - (-4)) = (7, 4).
+
+Answer: (7, 4)
+"""
+working_regular = """
+1. Work backwards: subtract the translation vector from the image.
+2. (0 - (-7), 0 - (-4)) = (7, 4).
+
+Answer: (7, 4)
+"""
 difficulty = 0.59
 generated = true
 
@@ -1884,6 +2599,19 @@ prompt = "A translation by (-6; -3) maps P to (-12, -10). What are the coordinat
 type = "multiple_choice"
 options = ["(-18, -13)", "(-6, -7)", "(-9, -4)", "(6, 7)"]
 answer = "(-6, -7)"
+working = """
+1. The object is where the point started. Undo the slide.
+2. Work backwards: subtract the translation vector from the image.
+3. (-12 - (-6), -10 - (-3)) = (-6, -7).
+
+Answer: (-6, -7)
+"""
+working_regular = """
+1. Work backwards: subtract the translation vector from the image.
+2. (-12 - (-6), -10 - (-3)) = (-6, -7).
+
+Answer: (-6, -7)
+"""
 difficulty = 0.66
 generated = true
 
@@ -1892,6 +2620,19 @@ prompt = "A translation by (6; -4) maps P to (5, 2). What are the coordinates of
 type = "multiple_choice"
 options = ["(9, -4)", "(11, -2)", "(1, -6)", "(-1, 6)"]
 answer = "(-1, 6)"
+working = """
+1. The object is where the point started. Undo the slide.
+2. Work backwards: subtract the translation vector from the image.
+3. (5 - 6, 2 - (-4)) = (-1, 6).
+
+Answer: (-1, 6)
+"""
+working_regular = """
+1. Work backwards: subtract the translation vector from the image.
+2. (5 - 6, 2 - (-4)) = (-1, 6).
+
+Answer: (-1, 6)
+"""
 difficulty = 0.73
 generated = true
 
@@ -1900,6 +2641,19 @@ prompt = "(9, -1) is reflected in the x-axis, and the image is then translated b
 type = "multiple_choice"
 options = ["(9, 1)", "(5, 6)", "(13, 6)", "(13, -4)"]
 answer = "(13, -4)"
+working = """
+1. Do the transformations in the order given. Use each image as the start of the next step.
+2. Reflection in the x-axis: (9, -1) → (9, 1).
+3. Translation: (9 + 4, 1 + (-5)) = (13, -4).
+
+Answer: (13, -4)
+"""
+working_regular = """
+1. Reflection in the x-axis: (9, -1) → (9, 1).
+2. Translation: (9 + 4, 1 + (-5)) = (13, -4).
+
+Answer: (13, -4)
+"""
 difficulty = 0.8
 generated = true
 
@@ -1908,6 +2662,19 @@ prompt = "(4, -5) is reflected in the y-axis, and the image is then translated b
 type = "multiple_choice"
 options = ["(-5, -8)", "(-3, -2)", "(-5, -2)", "(-4, -5)"]
 answer = "(-3, -2)"
+working = """
+1. Do the transformations in the order given. Use each image as the start of the next step.
+2. Reflection in the y-axis: (4, -5) → (-4, -5).
+3. Translation: (-4 + 1, -5 + 3) = (-3, -2).
+
+Answer: (-3, -2)
+"""
+working_regular = """
+1. Reflection in the y-axis: (4, -5) → (-4, -5).
+2. Translation: (-4 + 1, -5 + 3) = (-3, -2).
+
+Answer: (-3, -2)
+"""
 difficulty = 0.88
 generated = true
 
@@ -1916,5 +2683,18 @@ prompt = "(8, -7) is reflected in the y-axis, and the image is then translated b
 type = "multiple_choice"
 options = ["(-9, -6)", "(-8, -7)", "(-7, -8)", "(-7, -6)"]
 answer = "(-9, -6)"
+working = """
+1. Do the transformations in the order given. Use each image as the start of the next step.
+2. Reflection in the y-axis: (8, -7) → (-8, -7).
+3. Translation: (-8 + (-1), -7 + 1) = (-9, -6).
+
+Answer: (-9, -6)
+"""
+working_regular = """
+1. Reflection in the y-axis: (8, -7) → (-8, -7).
+2. Translation: (-8 + (-1), -7 + 1) = (-9, -6).
+
+Answer: (-9, -6)
+"""
 difficulty = 0.95
 generated = true

@@ -275,6 +275,19 @@ generated = true
 prompt = "How many faces does a cube have?"
 type = "short_answer"
 answer = "6"
+working = """
+1. Faces are the flat surfaces. Edges are the lines where two faces meet. Vertices are the corners.
+2. Think of a die (dice). It has 6 faces (top, bottom, front, back, left, right), 12 edges (4 round the top, 4 round the bottom, 4 going up) and 8 vertices (4 at the top, 4 at the bottom).
+3. So a cube has 6 faces.
+
+Answer: 6
+"""
+working_regular = """
+1. It has 6 faces, 12 edges and 8 vertices.
+2. So a cube has 6 faces.
+
+Answer: 6
+"""
 difficulty = 0.15
 generated = true
 
@@ -282,18 +295,45 @@ generated = true
 prompt = "How many edges does a cube have?"
 type = "short_answer"
 answer = "12"
+working = """
+1. An edge is a line where two faces meet.
+2. Count on a die: 4 edges round the top, 4 round the bottom and 4 going up the sides.
+3. 4 + 4 + 4 = 12 edges.
+
+Answer: 12
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
 prompt = "How many vertices does a cuboid have?"
 type = "short_answer"
 answer = "8"
+working = """
+1. A vertex is a corner. A cuboid is box-shaped, like a carton.
+2. It has 4 corners on the top and 4 on the bottom.
+3. 4 + 4 = 8 vertices.
+
+Answer: 8
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
 prompt = "How many vertices does a cube have?"
 type = "short_answer"
 answer = "8"
+working = """
+1. Faces are the flat surfaces. Edges are the lines where two faces meet. Vertices are the corners.
+2. Think of a die (dice). It has 6 faces (top, bottom, front, back, left, right), 12 edges (4 round the top, 4 round the bottom, 4 going up) and 8 vertices (4 at the top, 4 at the bottom).
+3. So a cube has 8 vertices.
+
+Answer: 8
+"""
+working_regular = """
+1. It has 6 faces, 12 edges and 8 vertices.
+2. So a cube has 8 vertices.
+
+Answer: 8
+"""
 difficulty = 0.22
 generated = true
 
@@ -301,6 +341,19 @@ generated = true
 prompt = "How many faces does a triangular prism have?"
 type = "short_answer"
 answer = "5"
+working = """
+1. Faces are flat surfaces, edges are where two faces meet, and vertices are corners.
+2. The end faces have 3 sides. A prism has 2 ends and 3 side faces (5 faces), 3 edges on each end plus 3 joining them (9 edges), and 3 corners at each end (6 vertices).
+3. So it has 5 faces.
+
+Answer: 5
+"""
+working_regular = """
+1. The end faces have 3 sides. A prism has 2 ends and 3 side faces (5 faces), 3 edges on each end plus 3 joining them (9 edges), and 3 corners at each end (6 vertices).
+2. So it has 5 faces.
+
+Answer: 5
+"""
 difficulty = 0.3
 generated = true
 
@@ -308,6 +361,19 @@ generated = true
 prompt = "How many faces does a cuboid have?"
 type = "short_answer"
 answer = "6"
+working = """
+1. Faces are flat surfaces, edges are where two faces meet, and vertices are corners.
+2. The end faces have 4 sides. A prism has 2 ends and 4 side faces (6 faces), 4 edges on each end plus 4 joining them (12 edges), and 4 corners at each end (8 vertices).
+3. So it has 6 faces.
+
+Answer: 6
+"""
+working_regular = """
+1. The end faces have 4 sides. A prism has 2 ends and 4 side faces (6 faces), 4 edges on each end plus 4 joining them (12 edges), and 4 corners at each end (8 vertices).
+2. So it has 6 faces.
+
+Answer: 6
+"""
 difficulty = 0.37
 generated = true
 
@@ -315,12 +381,32 @@ generated = true
 prompt = "True or false: every cube is a cuboid."
 type = "true_false"
 answer = "True"
+working = """
+1. A cuboid is a solid with 6 rectangular faces.
+2. A cube has 6 square faces, and every square is a rectangle.
+3. So every cube is a cuboid. The statement is true.
+
+Answer: True
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
 prompt = "How many vertices does a square-based pyramid have?"
 type = "short_answer"
 answer = "5"
+working = """
+1. Faces are flat surfaces, edges are where two faces meet, and vertices are corners.
+2. The base has 4 sides. A pyramid has the base plus 4 triangular faces (5 faces), 4 base edges and 4 slant edges (8 edges), and 4 base corners plus the apex (5 vertices).
+3. So it has 5 vertices.
+
+Answer: 5
+"""
+working_regular = """
+1. The base has 4 sides. A pyramid has the base plus 4 triangular faces (5 faces), 4 base edges and 4 slant edges (8 edges), and 4 base corners plus the apex (5 vertices).
+2. So it has 5 vertices.
+
+Answer: 5
+"""
 difficulty = 0.44
 generated = true
 
@@ -328,6 +414,19 @@ generated = true
 prompt = "How many vertices does an octagonal prism have?"
 type = "short_answer"
 answer = "16"
+working = """
+1. Faces are flat surfaces, edges are where two faces meet, and vertices are corners.
+2. The end faces have 8 sides. A prism has 2 ends and 8 side faces (10 faces), 8 edges on each end plus 8 joining them (24 edges), and 8 corners at each end (16 vertices).
+3. So it has 16 vertices.
+
+Answer: 16
+"""
+working_regular = """
+1. The end faces have 8 sides. A prism has 2 ends and 8 side faces (10 faces), 8 edges on each end plus 8 joining them (24 edges), and 8 corners at each end (16 vertices).
+2. So it has 16 vertices.
+
+Answer: 16
+"""
 difficulty = 0.51
 generated = true
 
@@ -335,6 +434,19 @@ generated = true
 prompt = "How many faces does an octagonal-based pyramid have?"
 type = "short_answer"
 answer = "9"
+working = """
+1. Faces are flat surfaces, edges are where two faces meet, and vertices are corners.
+2. The base has 8 sides. A pyramid has the base plus 8 triangular faces (9 faces), 8 base edges and 8 slant edges (16 edges), and 8 base corners plus the apex (9 vertices).
+3. So it has 9 faces.
+
+Answer: 9
+"""
+working_regular = """
+1. The base has 8 sides. A pyramid has the base plus 8 triangular faces (9 faces), 8 base edges and 8 slant edges (16 edges), and 8 base corners plus the apex (9 vertices).
+2. So it has 9 faces.
+
+Answer: 9
+"""
 difficulty = 0.59
 generated = true
 
@@ -343,12 +455,32 @@ prompt = "Which solid has 5 faces, 9 edges and 6 vertices?"
 type = "multiple_choice"
 options = ["Cube", "Square-based pyramid", "Triangular prism", "Cylinder"]
 answer = "Triangular prism"
+working = """
+1. Count for each solid. A cube has 6 faces, 12 edges, 8 vertices. A square-based pyramid has 5 faces, 8 edges, 5 vertices. A cylinder has curved surfaces and no corners.
+2. A triangular prism has 2 triangle ends and 3 rectangles (5 faces), 3 + 3 + 3 = 9 edges, and 3 + 3 = 6 vertices.
+3. So it is a triangular prism.
+
+Answer: Triangular prism
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
 prompt = "How many faces does a square-based pyramid have?"
 type = "short_answer"
 answer = "5"
+working = """
+1. Faces are flat surfaces, edges are where two faces meet, and vertices are corners.
+2. The base has 4 sides. A pyramid has the base plus 4 triangular faces (5 faces), 4 base edges and 4 slant edges (8 edges), and 4 base corners plus the apex (5 vertices).
+3. So it has 5 faces.
+
+Answer: 5
+"""
+working_regular = """
+1. The base has 4 sides. A pyramid has the base plus 4 triangular faces (5 faces), 4 base edges and 4 slant edges (8 edges), and 4 base corners plus the apex (5 vertices).
+2. So it has 5 faces.
+
+Answer: 5
+"""
 difficulty = 0.66
 generated = true
 
@@ -356,6 +488,19 @@ generated = true
 prompt = "How many edges does a hexagonal prism have?"
 type = "short_answer"
 answer = "18"
+working = """
+1. Faces are flat surfaces, edges are where two faces meet, and vertices are corners.
+2. The end faces have 6 sides. A prism has 2 ends and 6 side faces (8 faces), 6 edges on each end plus 6 joining them (18 edges), and 6 corners at each end (12 vertices).
+3. So it has 18 edges.
+
+Answer: 18
+"""
+working_regular = """
+1. The end faces have 6 sides. A prism has 2 ends and 6 side faces (8 faces), 6 edges on each end plus 6 joining them (18 edges), and 6 corners at each end (12 vertices).
+2. So it has 18 edges.
+
+Answer: 18
+"""
 difficulty = 0.73
 generated = true
 
@@ -363,6 +508,22 @@ generated = true
 prompt = "A solid has 8 faces and 18 edges. Using Euler's rule F + V - E = 2, how many vertices does it have?"
 type = "short_answer"
 answer = "12"
+working = """
+1. Euler's rule links faces (F), vertices (V) and edges (E) for solids with flat faces: F + V - E = 2.
+2. Put in what we know: 8 + V - 18 = 2.
+3. 8 - 18 = -10, so V + (-10) = 2.
+4. Add 10 to both sides: V = 2 + 10 = 12.
+
+Answer: 12
+"""
+working_regular = """
+1. Euler's rule: F + V - E = 2.
+2. Put in what we know: 8 + V - 18 = 2.
+3. 8 - 18 = -10, so V + (-10) = 2.
+4. Add 10 to both sides: V = 2 + 10 = 12.
+
+Answer: 12
+"""
 difficulty = 0.8
 generated = true
 
@@ -370,6 +531,22 @@ generated = true
 prompt = "A solid has 6 faces and 12 edges. Using Euler's rule F + V - E = 2, how many vertices does it have?"
 type = "short_answer"
 answer = "8"
+working = """
+1. Euler's rule links faces (F), vertices (V) and edges (E) for solids with flat faces: F + V - E = 2.
+2. Put in what we know: 6 + V - 12 = 2.
+3. 6 - 12 = -6, so V + (-6) = 2.
+4. Add 6 to both sides: V = 2 + 6 = 8.
+
+Answer: 8
+"""
+working_regular = """
+1. Euler's rule: F + V - E = 2.
+2. Put in what we know: 6 + V - 12 = 2.
+3. 6 - 12 = -6, so V + (-6) = 2.
+4. Add 6 to both sides: V = 2 + 6 = 8.
+
+Answer: 8
+"""
 difficulty = 0.88
 generated = true
 
@@ -377,6 +554,22 @@ generated = true
 prompt = "A solid has 9 faces and 16 edges. Using Euler's rule F + V - E = 2, how many vertices does it have?"
 type = "short_answer"
 answer = "9"
+working = """
+1. Euler's rule links faces (F), vertices (V) and edges (E) for solids with flat faces: F + V - E = 2.
+2. Put in what we know: 9 + V - 16 = 2.
+3. 9 - 16 = -7, so V + (-7) = 2.
+4. Add 7 to both sides: V = 2 + 7 = 9.
+
+Answer: 9
+"""
+working_regular = """
+1. Euler's rule: F + V - E = 2.
+2. Put in what we know: 9 + V - 16 = 2.
+3. 9 - 16 = -7, so V + (-7) = 2.
+4. Add 7 to both sides: V = 2 + 7 = 9.
+
+Answer: 9
+"""
 difficulty = 0.95
 generated = true
 
@@ -620,6 +813,19 @@ difficulty = 0.95
 prompt = "What is the volume of a cube of side 10 cm, in cm³? Give the number without commas."
 type = "short_answer"
 answer = "1000"
+working = """
+1. Volume is the amount of space inside a solid. We measure it in cubes. 1 cm³ is a cube 1 cm on every side.
+2. All the sides of a cube are equal. Volume = side × side × side = 10 × 10 × 10.
+3. 10 × 10 = 100, and 100 × 10 = 1000 cm³.
+
+Answer: 1000
+"""
+working_regular = """
+1. Volume = side³ = 10 × 10 × 10.
+2. 10 × 10 = 100, and 100 × 10 = 1000 cm³.
+
+Answer: 1000
+"""
 difficulty = 0.15
 generated = true
 
@@ -627,6 +833,19 @@ generated = true
 prompt = "What is the volume of a cube of side 11 cm, in cm³? Give the number without commas."
 type = "short_answer"
 answer = "1331"
+working = """
+1. Volume is the amount of space inside a solid. We measure it in cubes. 1 cm³ is a cube 1 cm on every side.
+2. All the sides of a cube are equal. Volume = side × side × side = 11 × 11 × 11.
+3. 11 × 11 = 121, and 121 × 11 = 1331 cm³.
+
+Answer: 1331
+"""
+working_regular = """
+1. Volume = side³ = 11 × 11 × 11.
+2. 11 × 11 = 121, and 121 × 11 = 1331 cm³.
+
+Answer: 1331
+"""
 difficulty = 0.22
 generated = true
 
@@ -635,6 +854,12 @@ prompt = "What is the volume of a cube of side 4 cm? Give the number of cm³ onl
 type = "short_answer"
 answer = "64"
 check = "4**3"
+working = """
+1. Volume is the space inside a solid, counted in cubes. For a cube, volume = side × side × side.
+2. 4 × 4 × 4 = 16 × 4 = 64 cm³.
+
+Answer: 64
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -642,12 +867,30 @@ prompt = "A cuboid is 10 cm by 6 cm by 3 cm. What is its volume in cm³?"
 type = "short_answer"
 answer = "180"
 check = "10 * 6 * 3"
+working = """
+1. Volume of a cuboid = length × width × height.
+2. 10 × 6 × 3 = 60 × 3 = 180 cm³.
+
+Answer: 180
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
 prompt = "A cuboid is 15 cm by 9 cm by 9 cm. What is its volume, in cm³? Give the number without commas."
 type = "short_answer"
 answer = "1215"
+working = """
+1. Volume = length × width × height. Think of layers: the bottom layer holds 15 × 9 = 135 small cubes.
+2. There are 9 layers, so multiply by the height: 135 × 9 = 1215 cm³.
+
+Answer: 1215
+"""
+working_regular = """
+1. Volume = length × width × height. Base: 15 × 9 = 135.
+2. 135 × 9 = 1215 cm³.
+
+Answer: 1215
+"""
 difficulty = 0.3
 generated = true
 
@@ -655,6 +898,18 @@ generated = true
 prompt = "A cuboid is 9 cm by 12 cm by 3 cm. What is its volume, in cm³?"
 type = "short_answer"
 answer = "324"
+working = """
+1. Volume = length × width × height. Think of layers: the bottom layer holds 9 × 12 = 108 small cubes.
+2. There are 3 layers, so multiply by the height: 108 × 3 = 324 cm³.
+
+Answer: 324
+"""
+working_regular = """
+1. Volume = length × width × height. Base: 9 × 12 = 108.
+2. 108 × 3 = 324 cm³.
+
+Answer: 324
+"""
 difficulty = 0.37
 generated = true
 
@@ -662,6 +917,13 @@ generated = true
 prompt = "A cuboid has volume 768 cm³. Its length is 12 cm and its width is 8 cm. What is its height, in cm?"
 type = "short_answer"
 answer = "8"
+working = """
+1. Volume = length × width × height. First multiply the two lengths we know: 12 × 8 = 96. This is the area of the base.
+2. So 96 × height = 768.
+3. Divide to undo the ×: height = 768 ÷ 96 = 8 cm.
+
+Answer: 8
+"""
 difficulty = 0.44
 generated = true
 
@@ -669,6 +931,13 @@ generated = true
 prompt = "A cuboid has volume 18 cm³. Its length is 3 cm and its width is 2 cm. What is its height, in cm?"
 type = "short_answer"
 answer = "3"
+working = """
+1. Volume = length × width × height. First multiply the two lengths we know: 3 × 2 = 6. This is the area of the base.
+2. So 6 × height = 18.
+3. Divide to undo the ×: height = 18 ÷ 6 = 3 cm.
+
+Answer: 3
+"""
 difficulty = 0.51
 generated = true
 
@@ -676,6 +945,20 @@ generated = true
 prompt = "A water tank measures 70 cm by 60 cm by 30 cm. How many litres does it hold when full?"
 type = "short_answer"
 answer = "126"
+working = """
+1. Find the volume: length × width × height = 70 × 60 × 30 = 126,000 cm³.
+2. 1 litre is the same as 1,000 cm³ (a cube 10 cm on each side). So divide by 1,000 to change cm³ to litres.
+3. 126,000 ÷ 1,000 = 126 litres.
+
+Answer: 126
+"""
+working_regular = """
+1. Find the volume: length × width × height = 70 × 60 × 30 = 126,000 cm³.
+2. 1 litre = 1,000 cm³, so divide by 1,000.
+3. 126,000 ÷ 1,000 = 126 litres.
+
+Answer: 126
+"""
 difficulty = 0.59
 generated = true
 
@@ -684,12 +967,33 @@ prompt = "A cuboid has volume 240 cm³. Its length is 10 cm and width is 6 cm. W
 type = "short_answer"
 answer = "4"
 check = "240 / (10 * 6)"
+working = """
+1. Volume = length × width × height, so 240 = 10 × 6 × height = 60 × height.
+2. Height = 240 ÷ 60 = 4 cm.
+3. Check: 10 × 6 × 4 = 240.
+
+Answer: 4
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
 prompt = "A water tank measures 50 cm by 30 cm by 40 cm. How many litres does it hold when full?"
 type = "short_answer"
 answer = "60"
+working = """
+1. Find the volume: length × width × height = 50 × 30 × 40 = 60,000 cm³.
+2. 1 litre is the same as 1,000 cm³ (a cube 10 cm on each side). So divide by 1,000 to change cm³ to litres.
+3. 60,000 ÷ 1,000 = 60 litres.
+
+Answer: 60
+"""
+working_regular = """
+1. Find the volume: length × width × height = 50 × 30 × 40 = 60,000 cm³.
+2. 1 litre = 1,000 cm³, so divide by 1,000.
+3. 60,000 ÷ 1,000 = 60 litres.
+
+Answer: 60
+"""
 difficulty = 0.66
 generated = true
 
@@ -698,12 +1002,25 @@ prompt = "A fish tank measures 50 cm by 30 cm by 40 cm. How many litres does it 
 type = "short_answer"
 answer = "60"
 check = "50 * 30 * 40 / 1000"
+working = """
+1. Volume = 50 × 30 × 40 = 1,500 × 40 = 60,000 cm³.
+2. 1 litre = 1,000 cm³. So divide by 1,000: 60,000 ÷ 1,000 = 60 litres.
+
+Answer: 60
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
 prompt = "How many cubes of side 2 cm fit exactly into a box 4 cm by 4 cm by 4 cm?"
 type = "short_answer"
 answer = "8"
+working = """
+1. Find how many cubes fit along each edge of the box. Along the length: 4 ÷ 2 = 2. Along the width: 4 ÷ 2 = 2. Up the height: 4 ÷ 2 = 2.
+2. One layer holds 2 × 2 = 4 cubes, and there are 2 layers.
+3. Number of cubes: 4 × 2 = 8.
+
+Answer: 8
+"""
 difficulty = 0.73
 generated = true
 
@@ -711,6 +1028,13 @@ generated = true
 prompt = "How many cubes of side 2 cm fit exactly into a box 12 cm by 4 cm by 6 cm?"
 type = "short_answer"
 answer = "36"
+working = """
+1. Find how many cubes fit along each edge of the box. Along the length: 12 ÷ 2 = 6. Along the width: 4 ÷ 2 = 2. Up the height: 6 ÷ 2 = 3.
+2. One layer holds 6 × 2 = 12 cubes, and there are 3 layers.
+3. Number of cubes: 12 × 3 = 36.
+
+Answer: 36
+"""
 difficulty = 0.8
 generated = true
 
@@ -718,6 +1042,19 @@ generated = true
 prompt = "A swimming pool is 8 m long and 2 m wide, and the water is 1.5 m deep. What volume of water is in it, in m³?"
 type = "short_answer"
 answer = "24"
+working = """
+1. The water is a cuboid shape: the pool's length and width, and the water's depth as the height.
+2. Volume = length × width × depth = 8 × 2 × 1.5.
+3. 8 × 2 = 16, and 16 × 1.5 = 24 m³.
+
+Answer: 24
+"""
+working_regular = """
+1. Volume = length × width × depth = 8 × 2 × 1.5.
+2. 8 × 2 = 16, and 16 × 1.5 = 24 m³.
+
+Answer: 24
+"""
 difficulty = 0.88
 generated = true
 
@@ -725,5 +1062,18 @@ generated = true
 prompt = "A swimming pool is 4 m long and 2 m wide, and the water is 2.5 m deep. What volume of water is in it, in m³?"
 type = "short_answer"
 answer = "20"
+working = """
+1. The water is a cuboid shape: the pool's length and width, and the water's depth as the height.
+2. Volume = length × width × depth = 4 × 2 × 2.5.
+3. 4 × 2 = 8, and 8 × 2.5 = 20 m³.
+
+Answer: 20
+"""
+working_regular = """
+1. Volume = length × width × depth = 4 × 2 × 2.5.
+2. 4 × 2 = 8, and 8 × 2.5 = 20 m³.
+
+Answer: 20
+"""
 difficulty = 0.95
 generated = true

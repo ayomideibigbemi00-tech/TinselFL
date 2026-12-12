@@ -490,6 +490,10 @@ def _load_topic_file(
                     question_type=question_type,
                     options=options,
                     correct_answer=answer,
+                    working=_optional_text(entry, "working", concept_where),
+                    working_regular=_optional_text(
+                        entry, "working_regular", concept_where
+                    ),
                 )
             )
 
@@ -694,6 +698,15 @@ def _text(data: dict[str, Any], key: str, where: str) -> str:
 
 def _body(data: dict[str, Any], where: str) -> str:
     return _text(data, "body", where).strip()
+
+
+def _optional_text(data: dict[str, Any], key: str, where: str) -> str:
+    """Read optional text, such as a question's working; "" when absent."""
+
+    if key not in data:
+        return ""
+
+    return _text(data, key, where).strip()
 
 
 def _regular(data: dict[str, Any], where: str) -> str:

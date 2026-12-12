@@ -271,6 +271,19 @@ generated = true
 prompt = "A car travels 100 km in 4 hours at a steady speed. What is its speed, in km/h?"
 type = "short_answer"
 answer = "25"
+working = """
+1. A rate is how much of one thing for each one unit of another.
+2. Speed = distance ÷ time.
+3. 100 ÷ 4 = 25 km/h.
+
+Answer: 25
+"""
+working_regular = """
+1. Speed = distance ÷ time.
+2. 100 ÷ 4 = 25 km/h.
+
+Answer: 25
+"""
 difficulty = 0.15
 generated = true
 
@@ -278,6 +291,19 @@ generated = true
 prompt = "A block of copper has mass 2136 g and volume 240 cm³. What is its density, in g/cm³?"
 type = "short_answer"
 answer = "8.9"
+working = """
+1. Density is the mass in each unit of volume.
+2. Density = mass ÷ volume.
+3. 2136 ÷ 240 = 8.9 g/cm³.
+
+Answer: 8.9
+"""
+working_regular = """
+1. Density = mass ÷ volume.
+2. 2136 ÷ 240 = 8.9 g/cm³.
+
+Answer: 8.9
+"""
 difficulty = 0.22
 generated = true
 
@@ -299,6 +325,19 @@ difficulty = 0.3
 prompt = "A block of iron has mass 948 g and volume 120 cm³. What is its density, in g/cm³?"
 type = "short_answer"
 answer = "7.9"
+working = """
+1. Density is the mass in each unit of volume.
+2. Density = mass ÷ volume.
+3. 948 ÷ 120 = 7.9 g/cm³.
+
+Answer: 7.9
+"""
+working_regular = """
+1. Density = mass ÷ volume.
+2. 948 ÷ 120 = 7.9 g/cm³.
+
+Answer: 7.9
+"""
 difficulty = 0.3
 generated = true
 
@@ -306,6 +345,19 @@ generated = true
 prompt = "The exchange rate is CFA 1,000 = ₦2,200. How many CFA francs do you get for ₦169,400? Give the number without commas."
 type = "short_answer"
 answer = "77000"
+working = """
+1. To change naira to the foreign money, divide by the rate.
+2. ₦169,400 ÷ 2,200 = 77 lots of CFA 1,000.
+3. 77 × 1,000 = CFA 77,000.
+
+Answer: 77000
+"""
+working_regular = """
+1. ₦169,400 ÷ 2,200 = 77 lots of CFA 1,000.
+2. 77 × 1,000 = CFA 77,000.
+
+Answer: 77000
+"""
 difficulty = 0.37
 generated = true
 
@@ -313,6 +365,19 @@ generated = true
 prompt = "The exchange rate is €1 = ₦1,400. How many naira do you get for €280? Give the number without commas."
 type = "short_answer"
 answer = "392000"
+working = """
+1. The rate tells you what one lot of the foreign money costs in naira, so multiply.
+2. €280 is 280 lots of €1.
+3. 280 × 1,400 = ₦392,000.
+
+Answer: 392000
+"""
+working_regular = """
+1. €280 is 280 lots of €1.
+2. 280 × 1,400 = ₦392,000.
+
+Answer: 392000
+"""
 difficulty = 0.44
 generated = true
 
@@ -327,6 +392,19 @@ difficulty = 0.5
 prompt = "The exchange rate is CFA 1,000 = ₦2,200. How many naira do you get for CFA 43,000? Give the number without commas."
 type = "short_answer"
 answer = "94600"
+working = """
+1. The rate tells you what one lot of the foreign money costs in naira, so multiply.
+2. CFA 43,000 is 43 lots of CFA 1,000.
+3. 43 × 2,200 = ₦94,600.
+
+Answer: 94600
+"""
+working_regular = """
+1. CFA 43,000 is 43 lots of CFA 1,000.
+2. 43 × 2,200 = ₦94,600.
+
+Answer: 94600
+"""
 difficulty = 0.51
 generated = true
 
@@ -334,6 +412,19 @@ generated = true
 prompt = "Ade can paint a hall in 40 days and Emeka in 10 days. How many days do they take working together?"
 type = "short_answer"
 answer = "8"
+working = """
+1. Each worker does a fraction of the job each day. Add the fractions, then turn the total back into days.
+2. In one day they do 1/40 + 1/10 = 1/8 of the job.
+3. Time = 1 ÷ 1/8 = 8 days.
+
+Answer: 8
+"""
+working_regular = """
+1. In one day they do 1/40 + 1/10 = 1/8 of the job.
+2. Time = 1 ÷ 1/8 = 8 days.
+
+Answer: 8
+"""
 difficulty = 0.59
 generated = true
 
@@ -341,6 +432,19 @@ generated = true
 prompt = "Bisi can tile a floor in 5 days and Emeka in 10 days. How many days do they take working together? Give your answer correct to 1 decimal place."
 type = "short_answer"
 answer = "3.3"
+working = """
+1. Each worker does a fraction of the job each day. Add the fractions, then turn the total back into days.
+2. In one day they do 1/5 + 1/10 = 3/10 of the job.
+3. Time = 1 ÷ 3/10 = 3.3333… ≈ 3.3 days.
+
+Answer: 3.3
+"""
+working_regular = """
+1. In one day they do 1/5 + 1/10 = 3/10 of the job.
+2. Time = 1 ÷ 3/10 = 3.3333… ≈ 3.3 days.
+
+Answer: 3.3
+"""
 difficulty = 0.66
 generated = true
 
@@ -355,6 +459,19 @@ difficulty = 0.7
 prompt = "Dayo can paint a hall in 8 days and Emeka in 24 days. How many days do they take working together?"
 type = "short_answer"
 answer = "6"
+working = """
+1. Each worker does a fraction of the job each day. Add the fractions, then turn the total back into days.
+2. In one day they do 1/8 + 1/24 = 1/6 of the job.
+3. Time = 1 ÷ 1/6 = 6 days.
+
+Answer: 6
+"""
+working_regular = """
+1. In one day they do 1/8 + 1/24 = 1/6 of the job.
+2. Time = 1 ÷ 1/6 = 6 days.
+
+Answer: 6
+"""
 difficulty = 0.73
 generated = true
 
@@ -362,6 +479,19 @@ generated = true
 prompt = "Two partners invest ₦100,000 for 12 months and ₦450,000 for 4 months. They share a profit of ₦30,000 by amount × time. How much does the first partner get, in naira? Give the number without commas."
 type = "short_answer"
 answer = "12000"
+working = """
+1. Profit is shared in the ratio of (amount × time) for each partner.
+2. Amount × time: 100,000 × 12 = 1,200,000 and 450,000 × 4 = 1,800,000.
+3. First share = 1,200,000 ÷ 3,000,000 × 30,000 = ₦12,000.
+
+Answer: 12000
+"""
+working_regular = """
+1. Amount × time: 100,000 × 12 = 1,200,000 and 450,000 × 4 = 1,800,000.
+2. First share = 1,200,000 ÷ 3,000,000 × 30,000 = ₦12,000.
+
+Answer: 12000
+"""
 difficulty = 0.8
 generated = true
 
@@ -369,6 +499,19 @@ generated = true
 prompt = "Two partners invest ₦250,000 for 4 months and ₦150,000 for 4 months. They share a profit of ₦180,000 by amount × time. How much does the first partner get, in naira? Give the number without commas."
 type = "short_answer"
 answer = "112500"
+working = """
+1. Profit is shared in the ratio of (amount × time) for each partner.
+2. Amount × time: 250,000 × 4 = 1,000,000 and 150,000 × 4 = 600,000.
+3. First share = 1,000,000 ÷ 1,600,000 × 180,000 = ₦112,500.
+
+Answer: 112500
+"""
+working_regular = """
+1. Amount × time: 250,000 × 4 = 1,000,000 and 150,000 × 4 = 600,000.
+2. First share = 1,000,000 ÷ 1,600,000 × 180,000 = ₦112,500.
+
+Answer: 112500
+"""
 difficulty = 0.88
 generated = true
 
@@ -376,6 +519,19 @@ generated = true
 prompt = "Two partners invest ₦350,000 for 4 months and ₦200,000 for 3 months. They share a profit of ₦180,000 by amount × time. How much does the first partner get, in naira? Give the number without commas."
 type = "short_answer"
 answer = "126000"
+working = """
+1. Profit is shared in the ratio of (amount × time) for each partner.
+2. Amount × time: 350,000 × 4 = 1,400,000 and 200,000 × 3 = 600,000.
+3. First share = 1,400,000 ÷ 2,000,000 × 180,000 = ₦126,000.
+
+Answer: 126000
+"""
+working_regular = """
+1. Amount × time: 350,000 × 4 = 1,400,000 and 200,000 × 3 = 600,000.
+2. First share = 1,400,000 ÷ 2,000,000 × 180,000 = ₦126,000.
+
+Answer: 126000
+"""
 difficulty = 0.95
 generated = true
 
@@ -650,6 +806,19 @@ generated = true
 prompt = "A motorcycle costs ₦270,000 cash. On hire purchase it is a ₦54,000 deposit and 12 monthly payments of ₦23,625. What is the hire purchase price, in naira? Give the number without commas."
 type = "short_answer"
 answer = "337500"
+working = """
+1. On hire purchase you pay a deposit first, then equal instalments.
+2. HP price = deposit + all the instalments.
+3. 54,000 + 12 × 23,625 = 337,500.
+
+Answer: 337500
+"""
+working_regular = """
+1. HP price = deposit + all the instalments.
+2. 54,000 + 12 × 23,625 = 337,500.
+
+Answer: 337500
+"""
 difficulty = 0.15
 generated = true
 
@@ -657,6 +826,19 @@ generated = true
 prompt = "A motorcycle costs ₦450,000 cash. On hire purchase it is a ₦135,000 deposit and 12 monthly payments of ₦30,000. What is the hire purchase price, in naira? Give the number without commas."
 type = "short_answer"
 answer = "495000"
+working = """
+1. On hire purchase you pay a deposit first, then equal instalments.
+2. HP price = deposit + all the instalments.
+3. 135,000 + 12 × 30,000 = 495,000.
+
+Answer: 495000
+"""
+working_regular = """
+1. HP price = deposit + all the instalments.
+2. 135,000 + 12 × 30,000 = 495,000.
+
+Answer: 495000
+"""
 difficulty = 0.22
 generated = true
 
@@ -671,6 +853,19 @@ difficulty = 0.3
 prompt = "A laptop costs ₦540,000 cash. On hire purchase it is a ₦54,000 deposit and 12 monthly payments of ₦51,750. What is the hire purchase price, in naira? Give the number without commas."
 type = "short_answer"
 answer = "675000"
+working = """
+1. On hire purchase you pay a deposit first, then equal instalments.
+2. HP price = deposit + all the instalments.
+3. 54,000 + 12 × 51,750 = 675,000.
+
+Answer: 675000
+"""
+working_regular = """
+1. HP price = deposit + all the instalments.
+2. 54,000 + 12 × 51,750 = 675,000.
+
+Answer: 675000
+"""
 difficulty = 0.3
 generated = true
 
@@ -678,6 +873,19 @@ generated = true
 prompt = "A laptop costs ₦150,000 cash. Its hire purchase price is ₦168,000. What percentage of the cash price is the extra cost? Give the number only."
 type = "short_answer"
 answer = "12"
+working = """
+1. Show the extra as a percentage of the cash price: extra ÷ cash price × 100.
+2. Extra = 168,000 - 150,000 = 18,000.
+3. 18,000 ÷ 150,000 × 100 = 12%.
+
+Answer: 12
+"""
+working_regular = """
+1. Extra = 168,000 - 150,000 = 18,000.
+2. 18,000 ÷ 150,000 × 100 = 12%.
+
+Answer: 12
+"""
 difficulty = 0.37
 generated = true
 
@@ -692,6 +900,19 @@ difficulty = 0.4
 prompt = "A generator costs ₦230,000 cash. On hire purchase it is a ₦92,000 deposit and 6 monthly payments of ₦28,750. How much more than the cash price is paid, in naira? Give the number without commas."
 type = "short_answer"
 answer = "34500"
+working = """
+1. The cost of HP is how much more you pay than the cash price.
+2. HP price = 92,000 + 6 × 28,750 = 264,500.
+3. Extra = 264,500 - 230,000 = 34,500.
+
+Answer: 34500
+"""
+working_regular = """
+1. HP price = 92,000 + 6 × 28,750 = 264,500.
+2. Extra = 264,500 - 230,000 = 34,500.
+
+Answer: 34500
+"""
 difficulty = 0.44
 generated = true
 
@@ -713,6 +934,19 @@ difficulty = 0.5
 prompt = "A television costs ₦330,000 cash. On hire purchase it is a ₦132,000 deposit and 24 monthly payments of ₦9,625. How much more than the cash price is paid, in naira? Give the number without commas."
 type = "short_answer"
 answer = "33000"
+working = """
+1. The cost of HP is how much more you pay than the cash price.
+2. HP price = 132,000 + 24 × 9,625 = 363,000.
+3. Extra = 363,000 - 330,000 = 33,000.
+
+Answer: 33000
+"""
+working_regular = """
+1. HP price = 132,000 + 24 × 9,625 = 363,000.
+2. Extra = 363,000 - 330,000 = 33,000.
+
+Answer: 33000
+"""
 difficulty = 0.51
 generated = true
 
@@ -720,6 +954,19 @@ generated = true
 prompt = "A sewing machine costs ₦770,000 and has a scrap value of ₦350,000 after 8 years. Using the straight-line method, what is its value after 5 years, in naira? Give the number without commas."
 type = "short_answer"
 answer = "507500"
+working = """
+1. Straight-line depreciation loses the same amount every year. Work out that amount first.
+2. Yearly depreciation = (770,000 - 350,000) ÷ 8 = 52,500.
+3. Value = 770,000 - 5 × 52,500 = 507,500.
+
+Answer: 507500
+"""
+working_regular = """
+1. Yearly depreciation = (770,000 - 350,000) ÷ 8 = 52,500.
+2. Value = 770,000 - 5 × 52,500 = 507,500.
+
+Answer: 507500
+"""
 difficulty = 0.59
 generated = true
 
@@ -727,6 +974,19 @@ generated = true
 prompt = "A phone costs ₦470,000 and has a scrap value of ₦120,000 after 4 years. Using the straight-line method, what is its value after 3 years, in naira? Give the number without commas."
 type = "short_answer"
 answer = "207500"
+working = """
+1. Straight-line depreciation loses the same amount every year. Work out that amount first.
+2. Yearly depreciation = (470,000 - 120,000) ÷ 4 = 87,500.
+3. Value = 470,000 - 3 × 87,500 = 207,500.
+
+Answer: 207500
+"""
+working_regular = """
+1. Yearly depreciation = (470,000 - 120,000) ÷ 4 = 87,500.
+2. Value = 470,000 - 3 × 87,500 = 207,500.
+
+Answer: 207500
+"""
 difficulty = 0.66
 generated = true
 
@@ -734,6 +994,19 @@ generated = true
 prompt = "A sewing machine costs ₦620,000 and has a scrap value of ₦290,000 after 10 years. Using the straight-line method, what is its value after 6 years, in naira? Give the number without commas."
 type = "short_answer"
 answer = "422000"
+working = """
+1. Straight-line depreciation loses the same amount every year. Work out that amount first.
+2. Yearly depreciation = (620,000 - 290,000) ÷ 10 = 33,000.
+3. Value = 620,000 - 6 × 33,000 = 422,000.
+
+Answer: 422000
+"""
+working_regular = """
+1. Yearly depreciation = (620,000 - 290,000) ÷ 10 = 33,000.
+2. Value = 620,000 - 6 × 33,000 = 422,000.
+
+Answer: 422000
+"""
 difficulty = 0.73
 generated = true
 
@@ -741,6 +1014,19 @@ generated = true
 prompt = "A sewing machine bought for ₦700,000 depreciates by 20% a year on the reducing balance. What is it worth after 3 years, in naira? Give the number without commas."
 type = "short_answer"
 answer = "358400"
+working = """
+1. Reducing balance loses the same percentage each year, so multiply by the same number each year.
+2. Each year it keeps 80% of its value: multiply by 0.8.
+3. 700,000 × 0.8^3 = 358,400.
+
+Answer: 358400
+"""
+working_regular = """
+1. Each year it keeps 80% of its value: multiply by 0.8.
+2. 700,000 × 0.8^3 = 358,400.
+
+Answer: 358400
+"""
 difficulty = 0.8
 generated = true
 
@@ -748,6 +1034,19 @@ generated = true
 prompt = "A laptop bought for ₦2,200,000 depreciates by 10% a year on the reducing balance. What is it worth after 2 years, in naira? Give the number without commas."
 type = "short_answer"
 answer = "1782000"
+working = """
+1. Reducing balance loses the same percentage each year, so multiply by the same number each year.
+2. Each year it keeps 90% of its value: multiply by 0.9.
+3. 2,200,000 × 0.9^2 = 1,782,000.
+
+Answer: 1782000
+"""
+working_regular = """
+1. Each year it keeps 90% of its value: multiply by 0.9.
+2. 2,200,000 × 0.9^2 = 1,782,000.
+
+Answer: 1782000
+"""
 difficulty = 0.88
 generated = true
 
@@ -755,6 +1054,19 @@ generated = true
 prompt = "A television bought for ₦2,700,000 depreciates by 25% a year on the reducing balance. What is it worth after 2 years, in naira? Give the number without commas."
 type = "short_answer"
 answer = "1518750"
+working = """
+1. Reducing balance loses the same percentage each year, so multiply by the same number each year.
+2. Each year it keeps 75% of its value: multiply by 0.75.
+3. 2,700,000 × 0.75^2 = 1,518,750.
+
+Answer: 1518750
+"""
+working_regular = """
+1. Each year it keeps 75% of its value: multiply by 0.75.
+2. 2,700,000 × 0.75^2 = 1,518,750.
+
+Answer: 1518750
+"""
 difficulty = 0.95
 generated = true
 
@@ -1046,6 +1358,19 @@ generated = true
 prompt = "A loan of ₦540,000 is repaid in 2 yearly payments of ₦297,000. How much interest was paid in total, in naira? Give the number without commas."
 type = "short_answer"
 answer = "54000"
+working = """
+1. Interest is the extra paid: total repaid - amount borrowed.
+2. Total repaid = 2 × 297,000 = 594,000.
+3. Interest = 594,000 - 540,000 = 54,000.
+
+Answer: 54000
+"""
+working_regular = """
+1. Total repaid = 2 × 297,000 = 594,000.
+2. Interest = 594,000 - 540,000 = 54,000.
+
+Answer: 54000
+"""
 difficulty = 0.15
 generated = true
 
@@ -1053,6 +1378,19 @@ generated = true
 prompt = "A loan of ₦510,000 is repaid in 10 yearly payments of ₦56,100. How much interest was paid in total, in naira? Give the number without commas."
 type = "short_answer"
 answer = "51000"
+working = """
+1. Interest is the extra paid: total repaid - amount borrowed.
+2. Total repaid = 10 × 56,100 = 561,000.
+3. Interest = 561,000 - 510,000 = 51,000.
+
+Answer: 51000
+"""
+working_regular = """
+1. Total repaid = 10 × 56,100 = 561,000.
+2. Interest = 561,000 - 510,000 = 51,000.
+
+Answer: 51000
+"""
 difficulty = 0.22
 generated = true
 
@@ -1067,6 +1405,19 @@ difficulty = 0.3
 prompt = "A loan of ₦540,000 is repaid in 3 monthly payments of ₦207,000. How much interest was paid in total, in naira? Give the number without commas."
 type = "short_answer"
 answer = "81000"
+working = """
+1. Interest is the extra paid: total repaid - amount borrowed.
+2. Total repaid = 3 × 207,000 = 621,000.
+3. Interest = 621,000 - 540,000 = 81,000.
+
+Answer: 81000
+"""
+working_regular = """
+1. Total repaid = 3 × 207,000 = 621,000.
+2. Interest = 621,000 - 540,000 = 81,000.
+
+Answer: 81000
+"""
 difficulty = 0.3
 generated = true
 
@@ -1074,6 +1425,21 @@ generated = true
 prompt = "₦14,000 is saved at the end of each year for 2 years at 25% compound interest a year. What is the total at the end of year 2, in naira? Give the number without commas."
 type = "short_answer"
 answer = "31500"
+working = """
+1. An annuity is equal payments at equal times. Each one grows with compound interest until the end.
+2. Each payment earns interest from when it is paid; the last earns none.
+3. Total = 14,000 × 1.25 + 14,000.
+4. = ₦31,500.
+
+Answer: 31500
+"""
+working_regular = """
+1. Each payment earns interest from when it is paid; the last earns none.
+2. Total = 14,000 × 1.25 + 14,000.
+3. = ₦31,500.
+
+Answer: 31500
+"""
 difficulty = 0.37
 generated = true
 
@@ -1095,6 +1461,21 @@ difficulty = 0.4
 prompt = "₦13,000 is saved at the end of each year for 2 years at 20% compound interest a year. What is the total at the end of year 2, in naira? Give the number without commas."
 type = "short_answer"
 answer = "28600"
+working = """
+1. An annuity is equal payments at equal times. Each one grows with compound interest until the end.
+2. Each payment earns interest from when it is paid; the last earns none.
+3. Total = 13,000 × 1.2 + 13,000.
+4. = ₦28,600.
+
+Answer: 28600
+"""
+working_regular = """
+1. Each payment earns interest from when it is paid; the last earns none.
+2. Total = 13,000 × 1.2 + 13,000.
+3. = ₦28,600.
+
+Answer: 28600
+"""
 difficulty = 0.44
 generated = true
 
@@ -1102,6 +1483,21 @@ generated = true
 prompt = "₦9,000 is saved at the end of each year for 2 years at 25% compound interest a year. What is the total at the end of year 2, in naira? Give the number without commas."
 type = "short_answer"
 answer = "20250"
+working = """
+1. An annuity is equal payments at equal times. Each one grows with compound interest until the end.
+2. Each payment earns interest from when it is paid; the last earns none.
+3. Total = 9,000 × 1.25 + 9,000.
+4. = ₦20,250.
+
+Answer: 20250
+"""
+working_regular = """
+1. Each payment earns interest from when it is paid; the last earns none.
+2. Total = 9,000 × 1.25 + 9,000.
+3. = ₦20,250.
+
+Answer: 20250
+"""
 difficulty = 0.51
 generated = true
 
@@ -1109,6 +1505,21 @@ generated = true
 prompt = "₦12,000 is saved at the end of each year for 3 years at 5% compound interest a year. What is the total at the end of year 3, in naira? Give the number without commas."
 type = "short_answer"
 answer = "37830"
+working = """
+1. An annuity is equal payments at equal times. Each one grows with compound interest until the end.
+2. Each payment earns interest from when it is paid; the last earns none.
+3. Total = 12,000 × 1.05^2 + 12,000 × 1.05 + 12,000.
+4. = ₦37,830.
+
+Answer: 37830
+"""
+working_regular = """
+1. Each payment earns interest from when it is paid; the last earns none.
+2. Total = 12,000 × 1.05^2 + 12,000 × 1.05 + 12,000.
+3. = ₦37,830.
+
+Answer: 37830
+"""
 difficulty = 0.59
 generated = true
 
@@ -1123,6 +1534,21 @@ difficulty = 0.6
 prompt = "₦1,000 is saved at the end of each year for 3 years at 20% compound interest a year. What is the total at the end of year 3, in naira? Give the number without commas."
 type = "short_answer"
 answer = "3640"
+working = """
+1. An annuity is equal payments at equal times. Each one grows with compound interest until the end.
+2. Each payment earns interest from when it is paid; the last earns none.
+3. Total = 1,000 × 1.2^2 + 1,000 × 1.2 + 1,000.
+4. = ₦3,640.
+
+Answer: 3640
+"""
+working_regular = """
+1. Each payment earns interest from when it is paid; the last earns none.
+2. Total = 1,000 × 1.2^2 + 1,000 × 1.2 + 1,000.
+3. = ₦3,640.
+
+Answer: 3640
+"""
 difficulty = 0.66
 generated = true
 
@@ -1130,6 +1556,21 @@ generated = true
 prompt = "₦6,000 is saved at the end of each year for 3 years at 20% compound interest a year. What is the total at the end of year 3, in naira? Give the number without commas."
 type = "short_answer"
 answer = "21840"
+working = """
+1. An annuity is equal payments at equal times. Each one grows with compound interest until the end.
+2. Each payment earns interest from when it is paid; the last earns none.
+3. Total = 6,000 × 1.2^2 + 6,000 × 1.2 + 6,000.
+4. = ₦21,840.
+
+Answer: 21840
+"""
+working_regular = """
+1. Each payment earns interest from when it is paid; the last earns none.
+2. Total = 6,000 × 1.2^2 + 6,000 × 1.2 + 6,000.
+3. = ₦21,840.
+
+Answer: 21840
+"""
 difficulty = 0.73
 generated = true
 
@@ -1137,6 +1578,21 @@ generated = true
 prompt = "₦6,000 is saved at the end of each year for 4 years at 5% compound interest a year. What is the total at the end of year 4, in naira?"
 type = "short_answer"
 answer = "25860.75"
+working = """
+1. An annuity is equal payments at equal times. Each one grows with compound interest until the end.
+2. Each payment earns interest from when it is paid; the last earns none.
+3. Total = 6,000 × 1.05^3 + 6,000 × 1.05^2 + 6,000 × 1.05 + 6,000.
+4. = ₦25,860.75.
+
+Answer: 25860.75
+"""
+working_regular = """
+1. Each payment earns interest from when it is paid; the last earns none.
+2. Total = 6,000 × 1.05^3 + 6,000 × 1.05^2 + 6,000 × 1.05 + 6,000.
+3. = ₦25,860.75.
+
+Answer: 25860.75
+"""
 difficulty = 0.8
 generated = true
 
@@ -1144,6 +1600,21 @@ generated = true
 prompt = "₦9,000 is saved at the end of each year for 4 years at 10% compound interest a year. What is the total at the end of year 4, in naira? Give the number without commas."
 type = "short_answer"
 answer = "41769"
+working = """
+1. An annuity is equal payments at equal times. Each one grows with compound interest until the end.
+2. Each payment earns interest from when it is paid; the last earns none.
+3. Total = 9,000 × 1.1^3 + 9,000 × 1.1^2 + 9,000 × 1.1 + 9,000.
+4. = ₦41,769.
+
+Answer: 41769
+"""
+working_regular = """
+1. Each payment earns interest from when it is paid; the last earns none.
+2. Total = 9,000 × 1.1^3 + 9,000 × 1.1^2 + 9,000 × 1.1 + 9,000.
+3. = ₦41,769.
+
+Answer: 41769
+"""
 difficulty = 0.88
 generated = true
 
@@ -1151,6 +1622,21 @@ generated = true
 prompt = "₦18,000 is saved at the end of each year for 4 years at 5% compound interest a year. What is the total at the end of year 4, in naira?"
 type = "short_answer"
 answer = "77582.25"
+working = """
+1. An annuity is equal payments at equal times. Each one grows with compound interest until the end.
+2. Each payment earns interest from when it is paid; the last earns none.
+3. Total = 18,000 × 1.05^3 + 18,000 × 1.05^2 + 18,000 × 1.05 + 18,000.
+4. = ₦77,582.25.
+
+Answer: 77582.25
+"""
+working_regular = """
+1. Each payment earns interest from when it is paid; the last earns none.
+2. Total = 18,000 × 1.05^3 + 18,000 × 1.05^2 + 18,000 × 1.05 + 18,000.
+3. = ₦77,582.25.
+
+Answer: 77582.25
+"""
 difficulty = 0.95
 generated = true
 
@@ -1416,6 +1902,19 @@ generated = true
 prompt = "How much do 4,300 shares cost at a market price of ₦11.10 each, in naira? Give the number without commas."
 type = "short_answer"
 answer = "47730"
+working = """
+1. Multiply the number of shares by the price of one share.
+2. Cost = number of shares × price.
+3. 4,300 × 11.10 = ₦47,730.
+
+Answer: 47730
+"""
+working_regular = """
+1. Cost = number of shares × price.
+2. 4,300 × 11.10 = ₦47,730.
+
+Answer: 47730
+"""
 difficulty = 0.15
 generated = true
 
@@ -1430,6 +1929,19 @@ difficulty = 0.2
 prompt = "How much do 1,000 shares cost at a market price of ₦3.70 each, in naira? Give the number without commas."
 type = "short_answer"
 answer = "3700"
+working = """
+1. Multiply the number of shares by the price of one share.
+2. Cost = number of shares × price.
+3. 1,000 × 3.70 = ₦3,700.
+
+Answer: 3700
+"""
+working_regular = """
+1. Cost = number of shares × price.
+2. 1,000 × 3.70 = ₦3,700.
+
+Answer: 3700
+"""
 difficulty = 0.22
 generated = true
 
@@ -1444,6 +1956,19 @@ difficulty = 0.3
 prompt = "How much do 1,000 shares cost at a market price of ₦10.60 each, in naira? Give the number without commas."
 type = "short_answer"
 answer = "10600"
+working = """
+1. Multiply the number of shares by the price of one share.
+2. Cost = number of shares × price.
+3. 1,000 × 10.60 = ₦10,600.
+
+Answer: 10600
+"""
+working_regular = """
+1. Cost = number of shares × price.
+2. 1,000 × 10.60 = ₦10,600.
+
+Answer: 10600
+"""
 difficulty = 0.3
 generated = true
 
@@ -1451,6 +1976,19 @@ generated = true
 prompt = "A ₦480,000 debenture pays 6% interest a year. How much interest does it pay each year, in naira? Give the number without commas."
 type = "short_answer"
 answer = "28800"
+working = """
+1. A bond pays a fixed percentage of its face value every year.
+2. Interest = rate × face value.
+3. 6% of 480,000 = ₦28,800.
+
+Answer: 28800
+"""
+working_regular = """
+1. Interest = rate × face value.
+2. 6% of 480,000 = ₦28,800.
+
+Answer: 28800
+"""
 difficulty = 0.37
 generated = true
 
@@ -1465,6 +2003,19 @@ difficulty = 0.4
 prompt = "A ₦350,000 debenture pays 9% interest a year. How much interest does it pay each year, in naira? Give the number without commas."
 type = "short_answer"
 answer = "31500"
+working = """
+1. A bond pays a fixed percentage of its face value every year.
+2. Interest = rate × face value.
+3. 9% of 350,000 = ₦31,500.
+
+Answer: 31500
+"""
+working_regular = """
+1. Interest = rate × face value.
+2. 9% of 350,000 = ₦31,500.
+
+Answer: 31500
+"""
 difficulty = 0.44
 generated = true
 
@@ -1479,6 +2030,19 @@ difficulty = 0.5
 prompt = "A ₦10,000 debenture pays 9% interest a year. How much interest does it pay each year, in naira?"
 type = "short_answer"
 answer = "900"
+working = """
+1. A bond pays a fixed percentage of its face value every year.
+2. Interest = rate × face value.
+3. 9% of 10,000 = ₦900.
+
+Answer: 900
+"""
+working_regular = """
+1. Interest = rate × face value.
+2. 9% of 10,000 = ₦900.
+
+Answer: 900
+"""
 difficulty = 0.51
 generated = true
 
@@ -1486,6 +2050,19 @@ generated = true
 prompt = "A share costs ₦21.70 and pays a yearly dividend of ₦0.80. What is the yield, in percent? Give the number only. Give your answer correct to 2 decimal places."
 type = "short_answer"
 answer = "3.69"
+working = """
+1. Yield compares the dividend with the price you paid for the share.
+2. Yield = dividend ÷ price × 100.
+3. 0.80 ÷ 21.70 × 100 = 3.68664… ≈ 3.69%.
+
+Answer: 3.69
+"""
+working_regular = """
+1. Yield = dividend ÷ price × 100.
+2. 0.80 ÷ 21.70 × 100 = 3.68664… ≈ 3.69%.
+
+Answer: 3.69
+"""
 difficulty = 0.59
 generated = true
 
@@ -1493,6 +2070,19 @@ generated = true
 prompt = "A share costs ₦21.70 and pays a yearly dividend of ₦1.05. What is the yield, in percent? Give the number only. Give your answer correct to 2 decimal places."
 type = "short_answer"
 answer = "4.84"
+working = """
+1. Yield compares the dividend with the price you paid for the share.
+2. Yield = dividend ÷ price × 100.
+3. 1.05 ÷ 21.70 × 100 = 4.83871… ≈ 4.84%.
+
+Answer: 4.84
+"""
+working_regular = """
+1. Yield = dividend ÷ price × 100.
+2. 1.05 ÷ 21.70 × 100 = 4.83871… ≈ 4.84%.
+
+Answer: 4.84
+"""
 difficulty = 0.66
 generated = true
 
@@ -1500,6 +2090,19 @@ generated = true
 prompt = "A share costs ₦13.90 and pays a yearly dividend of ₦1.40. What is the yield, in percent? Give the number only. Give your answer correct to 2 decimal places."
 type = "short_answer"
 answer = "10.07"
+working = """
+1. Yield compares the dividend with the price you paid for the share.
+2. Yield = dividend ÷ price × 100.
+3. 1.40 ÷ 13.90 × 100 = 10.07194… ≈ 10.07%.
+
+Answer: 10.07
+"""
+working_regular = """
+1. Yield = dividend ÷ price × 100.
+2. 1.40 ÷ 13.90 × 100 = 10.07194… ≈ 10.07%.
+
+Answer: 10.07
+"""
 difficulty = 0.73
 generated = true
 
@@ -1507,6 +2110,19 @@ generated = true
 prompt = "A trader spends ₦120,000 on ₦1 shares at ₦0.80 each. The company declares a 15% dividend. How much dividend does the trader receive, in naira? Give the number without commas."
 type = "short_answer"
 answer = "22500"
+working = """
+1. First find how many shares the money buys, then the dividend on all of them.
+2. Shares bought = 120,000 ÷ 0.80 = 150,000.
+3. Dividend = 15% of the nominal value: 150,000 × ₦1 × 15/100 = ₦22,500.
+
+Answer: 22500
+"""
+working_regular = """
+1. Shares bought = 120,000 ÷ 0.80 = 150,000.
+2. Dividend = 15% of the nominal value: 150,000 × ₦1 × 15/100 = ₦22,500.
+
+Answer: 22500
+"""
 difficulty = 0.8
 generated = true
 
@@ -1514,6 +2130,19 @@ generated = true
 prompt = "A trader spends ₦60,000 on ₦1 shares at ₦2.50 each. The company declares a 20% dividend. How much dividend does the trader receive, in naira? Give the number without commas."
 type = "short_answer"
 answer = "4800"
+working = """
+1. First find how many shares the money buys, then the dividend on all of them.
+2. Shares bought = 60,000 ÷ 2.50 = 24,000.
+3. Dividend = 20% of the nominal value: 24,000 × ₦1 × 20/100 = ₦4,800.
+
+Answer: 4800
+"""
+working_regular = """
+1. Shares bought = 60,000 ÷ 2.50 = 24,000.
+2. Dividend = 20% of the nominal value: 24,000 × ₦1 × 20/100 = ₦4,800.
+
+Answer: 4800
+"""
 difficulty = 0.88
 generated = true
 
@@ -1521,5 +2150,18 @@ generated = true
 prompt = "A trader spends ₦20,000 on ₦1 shares at ₦1.60 each. The company declares a 5% dividend. How much dividend does the trader receive, in naira?"
 type = "short_answer"
 answer = "625"
+working = """
+1. First find how many shares the money buys, then the dividend on all of them.
+2. Shares bought = 20,000 ÷ 1.60 = 12,500.
+3. Dividend = 5% of the nominal value: 12,500 × ₦1 × 5/100 = ₦625.
+
+Answer: 625
+"""
+working_regular = """
+1. Shares bought = 20,000 ÷ 1.60 = 12,500.
+2. Dividend = 5% of the nominal value: 12,500 × ₦1 × 5/100 = ₦625.
+
+Answer: 625
+"""
 difficulty = 0.95
 generated = true

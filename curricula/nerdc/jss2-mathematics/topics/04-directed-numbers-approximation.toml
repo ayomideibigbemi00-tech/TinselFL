@@ -282,6 +282,19 @@ generated = true
 prompt = "What is (-5) × (-11)?"
 type = "short_answer"
 answer = "55"
+working = """
+1. First ignore the signs and multiply the sizes: 5 × 11 = 55.
+2. Same signs give a positive answer; different signs give a negative answer.
+3. Here the signs are the same, so the answer is positive: 55.
+
+Answer: 55
+"""
+working_regular = """
+1. Same signs give a positive answer; different signs give a negative answer.
+2. 5 × 11 = 55, so the answer is 55.
+
+Answer: 55
+"""
 difficulty = 0.15
 generated = true
 
@@ -296,6 +309,18 @@ difficulty = 0.2
 prompt = "What is (-22) ÷ 11?"
 type = "short_answer"
 answer = "-2"
+working = """
+1. Division follows the same sign rules as multiplication: same signs give a positive answer, different signs give a negative answer.
+2. Ignore the signs and divide: 22 ÷ 11 = 2. The signs are different, so the answer is negative: -2.
+
+Answer: -2
+"""
+working_regular = """
+1. Division follows the same sign rules as multiplication.
+2. 22 ÷ 11 = 2, so the answer is -2.
+
+Answer: -2
+"""
 difficulty = 0.22
 generated = true
 
@@ -310,6 +335,18 @@ difficulty = 0.3
 prompt = "What is (-60) ÷ 12?"
 type = "short_answer"
 answer = "-5"
+working = """
+1. Division follows the same sign rules as multiplication: same signs give a positive answer, different signs give a negative answer.
+2. Ignore the signs and divide: 60 ÷ 12 = 5. The signs are different, so the answer is negative: -5.
+
+Answer: -5
+"""
+working_regular = """
+1. Division follows the same sign rules as multiplication.
+2. 60 ÷ 12 = 5, so the answer is -5.
+
+Answer: -5
+"""
 difficulty = 0.3
 generated = true
 
@@ -317,6 +354,18 @@ generated = true
 prompt = "What is (-56) ÷ 7?"
 type = "short_answer"
 answer = "-8"
+working = """
+1. Division follows the same sign rules as multiplication: same signs give a positive answer, different signs give a negative answer.
+2. Ignore the signs and divide: 56 ÷ 7 = 8. The signs are different, so the answer is negative: -8.
+
+Answer: -8
+"""
+working_regular = """
+1. Division follows the same sign rules as multiplication.
+2. 56 ÷ 7 = 8, so the answer is -8.
+
+Answer: -8
+"""
 difficulty = 0.37
 generated = true
 
@@ -331,6 +380,19 @@ difficulty = 0.4
 prompt = "What is (-3) × 6 × (-5)?"
 type = "short_answer"
 answer = "90"
+working = """
+1. With more than two numbers, count the minus signs. An even number of them gives a positive answer; an odd number gives a negative answer.
+2. There are 2 negative signs: an even number, so positive.
+3. 3 × 6 × 5 = 90, so the answer is 90.
+
+Answer: 90
+"""
+working_regular = """
+1. There are 2 negative signs: an even number, so positive.
+2. 3 × 6 × 5 = 90, so the answer is 90.
+
+Answer: 90
+"""
 difficulty = 0.44
 generated = true
 
@@ -338,6 +400,19 @@ generated = true
 prompt = "What is (-6) × 2 × (-5)?"
 type = "short_answer"
 answer = "60"
+working = """
+1. With more than two numbers, count the minus signs. An even number of them gives a positive answer; an odd number gives a negative answer.
+2. There are 2 negative signs: an even number, so positive.
+3. 6 × 2 × 5 = 60, so the answer is 60.
+
+Answer: 60
+"""
+working_regular = """
+1. There are 2 negative signs: an even number, so positive.
+2. 6 × 2 × 5 = 60, so the answer is 60.
+
+Answer: 60
+"""
 difficulty = 0.51
 generated = true
 
@@ -345,6 +420,19 @@ generated = true
 prompt = "What is 3 × 4 × (-3)?"
 type = "short_answer"
 answer = "-36"
+working = """
+1. With more than two numbers, count the minus signs. An even number of them gives a positive answer; an odd number gives a negative answer.
+2. There is 1 negative sign: an odd number, so negative.
+3. 3 × 4 × 3 = 36, so the answer is -36.
+
+Answer: -36
+"""
+working_regular = """
+1. There is 1 negative sign: an odd number, so negative.
+2. 3 × 4 × 3 = 36, so the answer is -36.
+
+Answer: -36
+"""
 difficulty = 0.59
 generated = true
 
@@ -352,6 +440,20 @@ generated = true
 prompt = "What is (-4)² - 4 × (-4)?"
 type = "short_answer"
 answer = "32"
+working = """
+1. Powers first: (-4)² = (-4) × (-4) = 16. Two negatives make a positive.
+2. Then multiply: 4 × (-4) = -16. Different signs make a negative.
+3. Last, subtract: 16 - (-16). Taking away a negative is the same as adding, so 16 + 16 = 32.
+
+Answer: 32
+"""
+working_regular = """
+1. Powers first: (-4)² = 16.
+2. Then multiply: 4 × (-4) = -16.
+3. 16 - (-16) = 32.
+
+Answer: 32
+"""
 difficulty = 0.66
 generated = true
 
@@ -366,6 +468,20 @@ difficulty = 0.7
 prompt = "What is (-4)² - 3 × (-6)?"
 type = "short_answer"
 answer = "34"
+working = """
+1. Powers first: (-4)² = (-4) × (-4) = 16. Two negatives make a positive.
+2. Then multiply: 3 × (-6) = -18. Different signs make a negative.
+3. Last, subtract: 16 - (-18). Taking away a negative is the same as adding, so 16 + 18 = 34.
+
+Answer: 34
+"""
+working_regular = """
+1. Powers first: (-4)² = 16.
+2. Then multiply: 3 × (-6) = -18.
+3. 16 - (-18) = 34.
+
+Answer: 34
+"""
 difficulty = 0.73
 generated = true
 
@@ -373,6 +489,21 @@ generated = true
 prompt = "What is (-3 × 3) ÷ (-9) + 5 × (-9)?"
 type = "short_answer"
 answer = "-44"
+working = """
+1. Follow the order: brackets first, then divide and multiply, then add.
+2. Brackets: -3 × 3 = -9.
+3. Divide: -9 ÷ (-9) = 1. Multiply: 5 × (-9) = -45.
+4. Add: 1 + (-45) = -44.
+
+Answer: -44
+"""
+working_regular = """
+1. Brackets: -3 × 3 = -9.
+2. Divide: -9 ÷ (-9) = 1. Multiply: 5 × (-9) = -45.
+3. Add: 1 + (-45) = -44.
+
+Answer: -44
+"""
 difficulty = 0.8
 generated = true
 
@@ -380,6 +511,21 @@ generated = true
 prompt = "What is (-2 × 2) ÷ (-2) + 4 × (-2)?"
 type = "short_answer"
 answer = "-6"
+working = """
+1. Follow the order: brackets first, then divide and multiply, then add.
+2. Brackets: -2 × 2 = -4.
+3. Divide: -4 ÷ (-2) = 2. Multiply: 4 × (-2) = -8.
+4. Add: 2 + (-8) = -6.
+
+Answer: -6
+"""
+working_regular = """
+1. Brackets: -2 × 2 = -4.
+2. Divide: -4 ÷ (-2) = 2. Multiply: 4 × (-2) = -8.
+3. Add: 2 + (-8) = -6.
+
+Answer: -6
+"""
 difficulty = 0.88
 generated = true
 
@@ -387,6 +533,21 @@ generated = true
 prompt = "What is (-4 × 3) ÷ (-6) + 5 × (-6)?"
 type = "short_answer"
 answer = "-28"
+working = """
+1. Follow the order: brackets first, then divide and multiply, then add.
+2. Brackets: -4 × 3 = -12.
+3. Divide: -12 ÷ (-6) = 2. Multiply: 5 × (-6) = -30.
+4. Add: 2 + (-30) = -28.
+
+Answer: -28
+"""
+working_regular = """
+1. Brackets: -4 × 3 = -12.
+2. Divide: -12 ÷ (-6) = 2. Multiply: 5 × (-6) = -30.
+3. Add: 2 + (-30) = -28.
+
+Answer: -28
+"""
 difficulty = 0.95
 generated = true
 
@@ -646,6 +807,18 @@ generated = true
 prompt = "Work out 10.9 × 5.7 and give the answer correct to 1 decimal place."
 type = "short_answer"
 answer = "62.1"
+working = """
+1. Work out the full answer first, without rounding: 10.9 × 5.7 = 62.13.
+2. To round to 1 decimal place, look at the second decimal place. If it is 5 or more, round up; if it is 4 or less, keep the first decimal place as it is. So 62.13 becomes 62.1.
+
+Answer: 62.1
+"""
+working_regular = """
+1. 10.9 × 5.7 = 62.13.
+2. Look at the second decimal place to round: 62.1.
+
+Answer: 62.1
+"""
 difficulty = 0.15
 generated = true
 
@@ -653,6 +826,18 @@ generated = true
 prompt = "Work out 71.6 × 6.8 and give the answer correct to 1 decimal place."
 type = "short_answer"
 answer = "486.9"
+working = """
+1. Work out the full answer first, without rounding: 71.6 × 6.8 = 486.88.
+2. To round to 1 decimal place, look at the second decimal place. If it is 5 or more, round up; if it is 4 or less, keep the first decimal place as it is. So 486.88 becomes 486.9.
+
+Answer: 486.9
+"""
+working_regular = """
+1. 71.6 × 6.8 = 486.88.
+2. Look at the second decimal place to round: 486.9.
+
+Answer: 486.9
+"""
 difficulty = 0.22
 generated = true
 
@@ -660,6 +845,18 @@ generated = true
 prompt = "Work out 59.5 × 5.7 and give the answer correct to 1 decimal place."
 type = "short_answer"
 answer = "339.2"
+working = """
+1. Work out the full answer first, without rounding: 59.5 × 5.7 = 339.15.
+2. To round to 1 decimal place, look at the second decimal place. If it is 5 or more, round up; if it is 4 or less, keep the first decimal place as it is. So 339.15 becomes 339.2.
+
+Answer: 339.2
+"""
+working_regular = """
+1. 59.5 × 5.7 = 339.15.
+2. Look at the second decimal place to round: 339.2.
+
+Answer: 339.2
+"""
 difficulty = 0.3
 generated = true
 
@@ -667,6 +864,18 @@ generated = true
 prompt = "Work out 18.3 × 7.9 and give the answer correct to 1 decimal place."
 type = "short_answer"
 answer = "144.6"
+working = """
+1. Work out the full answer first, without rounding: 18.3 × 7.9 = 144.57.
+2. To round to 1 decimal place, look at the second decimal place. If it is 5 or more, round up; if it is 4 or less, keep the first decimal place as it is. So 144.57 becomes 144.6.
+
+Answer: 144.6
+"""
+working_regular = """
+1. 18.3 × 7.9 = 144.57.
+2. Look at the second decimal place to round: 144.6.
+
+Answer: 144.6
+"""
 difficulty = 0.37
 generated = true
 
@@ -686,6 +895,19 @@ difficulty = 0.4
 prompt = "Work out 227 ÷ 9 and give the answer correct to 3 significant figures."
 type = "short_answer"
 answer = "25.2"
+working = """
+1. 227 ÷ 9 = 25.22222... (keep going past the third figure).
+2. Significant figures are counted from the first digit that is not zero.
+3. Keep 3 significant figures. Look at the fourth: if it is 5 or more, round the third figure up. So the answer is 25.2.
+
+Answer: 25.2
+"""
+working_regular = """
+1. 227 ÷ 9 = 25.22222... (keep going past the third figure).
+2. Keep 3 significant figures and round using the fourth: 25.2.
+
+Answer: 25.2
+"""
 difficulty = 0.44
 generated = true
 
@@ -705,6 +927,19 @@ difficulty = 0.5
 prompt = "Work out 499 ÷ 11 and give the answer correct to 3 significant figures."
 type = "short_answer"
 answer = "45.4"
+working = """
+1. 499 ÷ 11 = 45.36364... (keep going past the third figure).
+2. Significant figures are counted from the first digit that is not zero.
+3. Keep 3 significant figures. Look at the fourth: if it is 5 or more, round the third figure up. So the answer is 45.4.
+
+Answer: 45.4
+"""
+working_regular = """
+1. 499 ÷ 11 = 45.36364... (keep going past the third figure).
+2. Keep 3 significant figures and round using the fourth: 45.4.
+
+Answer: 45.4
+"""
 difficulty = 0.51
 generated = true
 
@@ -712,6 +947,19 @@ generated = true
 prompt = "Work out 349 ÷ 7 and give the answer correct to 3 significant figures."
 type = "short_answer"
 answer = "49.9"
+working = """
+1. 349 ÷ 7 = 49.85714... (keep going past the third figure).
+2. Significant figures are counted from the first digit that is not zero.
+3. Keep 3 significant figures. Look at the fourth: if it is 5 or more, round the third figure up. So the answer is 49.9.
+
+Answer: 49.9
+"""
+working_regular = """
+1. 349 ÷ 7 = 49.85714... (keep going past the third figure).
+2. Keep 3 significant figures and round using the fourth: 49.9.
+
+Answer: 49.9
+"""
 difficulty = 0.59
 generated = true
 
@@ -719,6 +967,18 @@ generated = true
 prompt = "A 201-litre tank is filled from 6-litre containers. How many containers of water are needed to fill it completely? (The last one need not be full.)"
 type = "short_answer"
 answer = "34"
+working = """
+1. Divide the tank size by the container size: 201 ÷ 6 = 33.50.
+2. 33 containers hold only 198 litres, which is not enough. We need one more, so round up to 34.
+
+Answer: 34
+"""
+working_regular = """
+1. 201 ÷ 6 = 33.50.
+2. 33 containers are not enough, so round up to 34.
+
+Answer: 34
+"""
 difficulty = 0.66
 generated = true
 
@@ -726,6 +986,18 @@ generated = true
 prompt = "A 220-litre tank is filled from 8-litre containers. How many containers of water are needed to fill it completely? (The last one need not be full.)"
 type = "short_answer"
 answer = "28"
+working = """
+1. Divide the tank size by the container size: 220 ÷ 8 = 27.50.
+2. 27 containers hold only 216 litres, which is not enough. We need one more, so round up to 28.
+
+Answer: 28
+"""
+working_regular = """
+1. 220 ÷ 8 = 27.50.
+2. 27 containers are not enough, so round up to 28.
+
+Answer: 28
+"""
 difficulty = 0.73
 generated = true
 
@@ -733,6 +1005,18 @@ generated = true
 prompt = "Pens cost ₦160 each. How many pens can you buy with ₦4,900?"
 type = "short_answer"
 answer = "30"
+working = """
+1. Divide the money by the price of one pen: 4,900 ÷ 160 = 30.63.
+2. You cannot buy part of a pen, and 31 pens would cost ₦4,960, which is too much. So round down to 30.
+
+Answer: 30
+"""
+working_regular = """
+1. 4,900 ÷ 160 = 30.63.
+2. You cannot buy part of a pen, so round down to 30.
+
+Answer: 30
+"""
 difficulty = 0.8
 generated = true
 
@@ -740,6 +1024,18 @@ generated = true
 prompt = "Pens cost ₦420 each. How many pens can you buy with ₦4,500?"
 type = "short_answer"
 answer = "10"
+working = """
+1. Divide the money by the price of one pen: 4,500 ÷ 420 = 10.71.
+2. You cannot buy part of a pen, and 11 pens would cost ₦4,620, which is too much. So round down to 10.
+
+Answer: 10
+"""
+working_regular = """
+1. 4,500 ÷ 420 = 10.71.
+2. You cannot buy part of a pen, so round down to 10.
+
+Answer: 10
+"""
 difficulty = 0.88
 generated = true
 
@@ -747,5 +1043,17 @@ generated = true
 prompt = "Pens cost ₦140 each. How many pens can you buy with ₦6,200?"
 type = "short_answer"
 answer = "44"
+working = """
+1. Divide the money by the price of one pen: 6,200 ÷ 140 = 44.29.
+2. You cannot buy part of a pen, and 45 pens would cost ₦6,300, which is too much. So round down to 44.
+
+Answer: 44
+"""
+working_regular = """
+1. 6,200 ÷ 140 = 44.29.
+2. You cannot buy part of a pen, so round down to 44.
+
+Answer: 44
+"""
 difficulty = 0.95
 generated = true
