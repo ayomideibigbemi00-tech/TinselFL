@@ -285,6 +285,12 @@ generated = true
 prompt = "What is the y-coordinate of the point (6, -2)?"
 type = "short_answer"
 answer = "-2"
+working = """
+1. A point is written (x, y): the first number is x (across) and the second is y (up or down).
+2. In (6, -2), the second number is -2. So the y-coordinate is -2.
+
+Answer: -2
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -310,6 +316,13 @@ prompt = "Which point lies on the y-axis?"
 type = "multiple_choice"
 options = ["(3, 0)", "(0, -5)", "(2, 2)", "(-1, 4)"]
 answer = "(0, -5)"
+working = """
+1. The y-axis is the up-and-down line where x = 0.
+2. So the point must have 0 as its first number. (3, 0) is on the x-axis instead.
+3. (0, -5) has x = 0, so it is on the y-axis.
+
+Answer: (0, -5)
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -355,6 +368,12 @@ prompt = "In which quadrant is the point (-4, -7)?"
 type = "multiple_choice"
 options = ["Top right", "Top left", "Bottom left", "Bottom right"]
 answer = "Bottom left"
+working = """
+1. Negative x means left of the y-axis. Negative y means below the x-axis.
+2. Both are negative, so the point is left and down: the bottom left quadrant.
+
+Answer: Bottom left
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -382,6 +401,13 @@ prompt = "How many units apart are the points (2, -3) and (2, 5)?"
 type = "short_answer"
 answer = "8"
 check = "5 - (-3)"
+working = """
+1. Both points have x = 2, so they are on the same up-and-down line. Just compare the y values.
+2. From -3 up to 0 is 3 units, and from 0 up to 5 is 5 units.
+3. 3 + 5 = 8 units. (Or 5 - (-3) = 8.)
+
+Answer: 8
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -808,6 +834,12 @@ prompt = "For y = 4x - 3, what is y when x = 2?"
 type = "short_answer"
 answer = "5"
 check = "4 * 2 - 3"
+working = """
+1. Put 2 in place of x: y = 4 × 2 - 3.
+2. 4 × 2 = 8, and 8 - 3 = 5.
+
+Answer: 5
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -871,6 +903,13 @@ prompt = "Where does the line y = 5x + 2 cross the y-axis?"
 type = "multiple_choice"
 options = ["(0, 2)", "(2, 0)", "(0, 5)", "(5, 0)"]
 answer = "(0, 2)"
+working = """
+1. On the y-axis, x = 0.
+2. Put x = 0: y = 5 × 0 + 2 = 2.
+3. So it crosses at (0, 2).
+
+Answer: (0, 2)
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -898,12 +937,25 @@ prompt = "Which point lies on the line y = -2x + 6?"
 type = "multiple_choice"
 options = ["(1, 8)", "(2, 2)", "(3, 1)", "(-1, 4)"]
 answer = "(2, 2)"
+working = """
+1. A point is on the line if its numbers make the equation true. Put each x in and see if you get its y.
+2. (1, 8): -2 + 6 = 4, not 8. (3, 1): -6 + 6 = 0, not 1. (-1, 4): 2 + 6 = 8, not 4.
+3. (2, 2): -4 + 6 = 2 ✓. So (2, 2) is on the line.
+
+Answer: (2, 2)
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
 prompt = "On the line y = 3x + 1, by how much does y increase when x increases by 1?"
 type = "short_answer"
 answer = "3"
+working = """
+1. In y = mx + c, the number m in front of x is the gradient: how much y goes up when x goes up by 1.
+2. Here m = 3. Check: x = 0 gives y = 1, x = 1 gives y = 4. 4 - 1 = 3.
+
+Answer: 3
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -1310,6 +1362,13 @@ prompt = "On a distance–time graph, what does a horizontal (flat) section mean
 type = "multiple_choice"
 options = ["Moving at a steady speed", "Not moving", "Speeding up", "Going back to the start"]
 answer = "Not moving"
+working = """
+1. A distance–time graph shows how far something has gone as time passes.
+2. A flat section means time is passing but the distance is not changing.
+3. So the object is not moving (stopped).
+
+Answer: Not moving
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -1362,6 +1421,13 @@ prompt = "A car covers 150 km in 2.5 hours at a steady speed. What is its speed 
 type = "short_answer"
 answer = "60"
 check = "150 / 2.5"
+working = """
+1. Speed = distance ÷ time.
+2. 150 ÷ 2.5 = 1,500 ÷ 25 = 60 km/h.
+3. Check: 60 × 2.5 = 150.
+
+Answer: 60
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -1369,6 +1435,13 @@ prompt = "A plumber charges a ₦3,000 call-out fee plus ₦2,500 per hour. Usin
 type = "short_answer"
 answer = "13000"
 check = "2500 * 4 + 3000"
+working = """
+1. x is the number of hours, so put x = 4: y = 2,500 × 4 + 3,000.
+2. 2,500 × 4 = 10,000.
+3. 10,000 + 3,000 = 13,000.
+
+Answer: 13000
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -1434,6 +1507,13 @@ prompt = "A conversion graph is a straight line through (0, 0) and (10, 22), cha
 type = "short_answer"
 answer = "11"
 check = "22 / 10 * 5"
+working = """
+1. A straight line through (0, 0) means the amounts go up in proportion. 10 kg = 22 pounds.
+2. 5 kg is half of 10 kg, so it is half of 22 pounds.
+3. 22 ÷ 2 = 11 pounds.
+
+Answer: 11
+"""
 difficulty = 0.6
 
 [[concepts.questions]]

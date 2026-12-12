@@ -310,12 +310,25 @@ prompt = "A pair of shoes is bought for ₦5,000 and sold for ₦6,500. What is 
 type = "short_answer"
 answer = "1500"
 check = "6500 - 5000"
+working = """
+1. Profit = selling price - cost price (what you got minus what you paid).
+2. 6,500 - 5,000 = 1,500.
+
+Answer: 1500
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
 prompt = "True or false: if the selling price is less than the cost price, the trader makes a profit."
 type = "true_false"
 answer = "False"
+working = """
+1. A profit happens when you sell for more than you paid.
+2. If you sell for less than you paid, you lose money. That is a loss.
+3. So the statement is false.
+
+Answer: False
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -383,6 +396,13 @@ prompt = "A radio bought for ₦12,000 is sold for ₦15,000. What is the profit
 type = "short_answer"
 answer = "25"
 check = "(15000 - 12000) / 12000 * 100"
+working = """
+1. Profit = 15,000 - 12,000 = 3,000.
+2. Profit percentage compares the profit with the cost price: 3,000/12,000 × 100.
+3. 3,000/12,000 = 1/4, and 1/4 × 100 = 25%.
+
+Answer: 25
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -448,6 +468,12 @@ prompt = "A table bought for ₦20,000 is sold at a loss of 15%. What is the sel
 type = "short_answer"
 answer = "17000"
 check = "20000 * 0.85"
+working = """
+1. The loss is 15% of the cost price: 15/100 × 20,000 = 3,000.
+2. Selling price = cost price - loss = 20,000 - 3,000 = 17,000.
+
+Answer: 17000
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -866,6 +892,13 @@ prompt = "Find the simple interest on ₦20,000 for 2 years at 5% per annum. Giv
 type = "short_answer"
 answer = "2000"
 check = "20000 * 5 * 2 / 100"
+working = """
+1. Simple interest I = P × R × T ÷ 100, where P is the money borrowed or saved, R is the rate per year (per annum) and T is the time in years.
+2. I = 20,000 × 5 × 2 ÷ 100.
+3. 20,000 ÷ 100 = 200, and 200 × 5 × 2 = 2,000.
+
+Answer: 2000
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -931,6 +964,12 @@ prompt = "₦15,000 is borrowed for 4 years at 10% simple interest per annum. Wh
 type = "short_answer"
 answer = "21000"
 check = "15000 + 15000 * 10 * 4 / 100"
+working = """
+1. Interest I = P × R × T ÷ 100 = 15,000 × 10 × 4 ÷ 100 = 150 × 40 = 6,000.
+2. Amount to repay = what was borrowed + interest = 15,000 + 6,000 = 21,000.
+
+Answer: 21000
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -976,6 +1015,13 @@ prompt = "Find the simple interest on ₦60,000 for 9 months at 12% per annum. G
 type = "short_answer"
 answer = "5400"
 check = "60000 * 12 * (9/12) / 100"
+working = """
+1. The rate is per year, so change 9 months to years: 9/12 = 3/4 of a year.
+2. I = P × R × T ÷ 100 = 60,000 × 12 × 3/4 ÷ 100.
+3. 60,000 ÷ 100 = 600. 600 × 12 = 7,200. 7,200 × 3/4 = 5,400.
+
+Answer: 5400
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -1002,6 +1048,13 @@ prompt = "How many years does it take ₦25,000 to earn ₦9,000 simple interest
 type = "short_answer"
 answer = "6"
 check = "100 * 9000 / (25000 * 6)"
+working = """
+1. Each year earns 6% of 25,000 = 6/100 × 25,000 = 1,500.
+2. Years needed = 9,000 ÷ 1,500 = 6.
+3. Check: 25,000 × 6 × 6 ÷ 100 = 9,000.
+
+Answer: 6
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
@@ -1383,6 +1436,13 @@ prompt = "A shirt is marked ₦8,000. A discount of 15% is given. How much is th
 type = "short_answer"
 answer = "1200"
 check = "0.15 * 8000"
+working = """
+1. A discount is an amount taken off the marked price.
+2. 15% of 8,000: 10% is 800 and 5% is 400.
+3. 800 + 400 = 1,200.
+
+Answer: 1200
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -1428,6 +1488,12 @@ prompt = "A cooker is marked ₦96,000. After a 25% discount, what is the price 
 type = "short_answer"
 answer = "72000"
 check = "96000 * 0.75"
+working = """
+1. 25% is a quarter. The discount is 96,000 ÷ 4 = 24,000.
+2. Price paid = 96,000 - 24,000 = 72,000.
+
+Answer: 72000
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -1455,6 +1521,13 @@ prompt = "An agent earns 3% commission. She sells a car for ₦4,500,000. What i
 type = "short_answer"
 answer = "135000"
 check = "0.03 * 4500000"
+working = """
+1. Commission is a percentage of the sale that the agent keeps.
+2. 1% of 4,500,000 is 45,000.
+3. 3% = 3 × 45,000 = 135,000.
+
+Answer: 135000
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -1518,6 +1591,14 @@ prompt = "After a 20% discount, a bag costs ₦6,400. What was its marked price,
 type = "short_answer"
 answer = "8000"
 check = "6400 / 0.8"
+working = """
+1. After taking off 20%, the customer pays 80% of the marked price. So 80% of the marked price is 6,400.
+2. 1% is 6,400 ÷ 80 = 80.
+3. 100% is 80 × 100 = 8,000.
+4. Check: 20% of 8,000 is 1,600, and 8,000 - 1,600 = 6,400.
+
+Answer: 8000
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
@@ -1877,6 +1958,12 @@ prompt = "A meter reading went from 1,250 to 1,340 units. How many units were us
 type = "short_answer"
 answer = "90"
 check = "1340 - 1250"
+working = """
+1. Units used = new reading - old reading.
+2. 1,340 - 1,250 = 90.
+
+Answer: 90
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -1902,6 +1989,12 @@ prompt = "A family uses 150 units of electricity at ₦70 per unit. What is the 
 type = "short_answer"
 answer = "10500"
 check = "150 * 70"
+working = """
+1. Cost = number of units × price per unit.
+2. 150 × 70 = 10,500.
+
+Answer: 10500
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -1963,6 +2056,13 @@ prompt = "A restaurant bill is ₦8,000 before VAT. VAT is 7.5%. What is the tot
 type = "short_answer"
 answer = "8600"
 check = "8000 * 1.075"
+working = """
+1. VAT is a tax added on top of the price. Find 7.5% of 8,000.
+2. 1% of 8,000 is 80, so 7.5% is 7.5 × 80 = 600.
+3. Total = 8,000 + 600 = 8,600.
+
+Answer: 8600
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -2027,6 +2127,13 @@ prompt = "A woman earns ₦2,400,000 a year with allowances of ₦600,000. Tax i
 type = "short_answer"
 answer = "144000"
 check = "0.08 * (2400000 - 600000)"
+working = """
+1. Allowances are not taxed. Taxable income = income - allowances = 2,400,000 - 600,000 = 1,800,000.
+2. Tax = 8% of 1,800,000. 1% is 18,000.
+3. 8 × 18,000 = 144,000.
+
+Answer: 144000
+"""
 difficulty = 0.7
 
 [[concepts.questions]]

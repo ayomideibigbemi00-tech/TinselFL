@@ -312,6 +312,13 @@ prompt = "What is the sum of the interior angles of a pentagon, in degrees?"
 type = "short_answer"
 answer = "540"
 check = "(5 - 2) * 180"
+working = """
+1. A polygon with n sides can be cut into (n - 2) triangles from one corner. Each triangle has 180°.
+2. A pentagon has 5 sides, so 5 - 2 = 3 triangles.
+3. 3 × 180 = 540°.
+
+Answer: 540
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -375,6 +382,12 @@ prompt = "What is each interior angle of a regular octagon (8 sides), in degrees
 type = "short_answer"
 answer = "135"
 check = "(8 - 2) * 180 / 8"
+working = """
+1. Sum of interior angles = (n - 2) × 180 = (8 - 2) × 180 = 6 × 180 = 1,080°.
+2. Regular means all 8 angles are equal: 1,080 ÷ 8 = 135°.
+
+Answer: 135
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -382,6 +395,12 @@ prompt = "Each exterior angle of a regular polygon is 40°. How many sides does 
 type = "short_answer"
 answer = "9"
 check = "360 / 40"
+working = """
+1. The exterior angles of any polygon add up to 360° (one full turn as you walk round it).
+2. All are 40°, so the number of sides = 360 ÷ 40 = 9.
+
+Answer: 9
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -429,6 +448,13 @@ prompt = "Five angles of a hexagon are 100°, 130°, 120°, 115° and 140°. Wha
 type = "short_answer"
 answer = "115"
 check = "720 - 100 - 130 - 120 - 115 - 140"
+working = """
+1. Sum of a hexagon's angles = (6 - 2) × 180 = 720°.
+2. Add the five we know: 100 + 130 + 120 + 115 + 140 = 605.
+3. Sixth angle = 720 - 605 = 115°.
+
+Answer: 115
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -811,6 +837,12 @@ prompt = "A woman on a cliff looks down at a boat. The angle between the horizon
 type = "multiple_choice"
 options = ["Angle of elevation", "Angle of depression", "Bearing", "Reflex angle"]
 answer = "Angle of depression"
+working = """
+1. Looking up from the horizontal gives an angle of elevation. Looking down from the horizontal gives an angle of depression.
+2. She looks down at the boat, so it is an angle of depression.
+
+Answer: Angle of depression
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -836,6 +868,12 @@ generated = true
 prompt = "True or false: angles of elevation are measured from the vertical."
 type = "true_false"
 answer = "False"
+working = """
+1. Angles of elevation and depression are both measured from the horizontal (the flat, level line), not the vertical.
+2. So the statement is false.
+
+Answer: False
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -881,6 +919,13 @@ generated = true
 prompt = "The angle of elevation of a kite from Tobi is 35°. What is the angle of depression of Tobi from the kite, in degrees?"
 type = "short_answer"
 answer = "35"
+working = """
+1. The horizontal line at Tobi and the horizontal line at the kite are parallel. The line of sight crosses both.
+2. The angle of elevation and the angle of depression are alternate angles (a Z shape), so they are equal.
+3. So the angle of depression is 35°.
+
+Answer: 35
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -945,6 +990,13 @@ generated = true
 prompt = "From a point 20 m from the foot of a pole, the angle of elevation of its top is 45°. How tall is the pole, in metres?"
 type = "short_answer"
 answer = "20"
+working = """
+1. The ground, the pole and the line of sight make a right-angled triangle. The angles are 90° and 45°, so the third is 180 - 90 - 45 = 45°.
+2. Two equal angles mean two equal sides: the height equals the distance along the ground.
+3. So the pole is 20 m tall. (Or: height = 20 × tan 45° = 20 × 1 = 20.)
+
+Answer: 20
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -1336,6 +1388,12 @@ prompt = "What is the three-figure bearing of due west?"
 type = "multiple_choice"
 options = ["090°", "180°", "270°", "360°"]
 answer = "270°"
+working = """
+1. Bearings are measured clockwise from north, with three figures. North is 000°, east 090°, south 180°.
+2. West is three quarter-turns clockwise from north: 3 × 90 = 270°.
+
+Answer: 270°
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -1423,6 +1481,12 @@ prompt = "The bearing of Q from P is 130°. What is the bearing of P from Q? Giv
 type = "short_answer"
 answer = "310"
 check = "130 + 180"
+working = """
+1. The back bearing (going the opposite way) differs by 180°.
+2. The bearing is less than 180°, so add 180: 130 + 180 = 310°.
+
+Answer: 310
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -1430,6 +1494,12 @@ prompt = "The bearing of X from Y is 300°. What is the bearing of Y from X, as 
 type = "short_answer"
 answer = "120"
 check = "300 - 180"
+working = """
+1. The back bearing differs by 180°.
+2. The bearing is more than 180°, so take 180 away: 300 - 180 = 120°.
+
+Answer: 120
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -1495,6 +1565,12 @@ prompt = "Which three-figure bearing is the same as N 70° W?"
 type = "multiple_choice"
 options = ["070°", "110°", "250°", "290°"]
 answer = "290°"
+working = """
+1. N 70° W means face north, then turn 70° towards west (anticlockwise).
+2. Three-figure bearings turn clockwise from north, so this is 360 - 70 = 290°.
+
+Answer: 290°
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
@@ -1863,6 +1939,13 @@ generated = true
 prompt = "The two shorter sides of a right-angled triangle are 6 cm and 8 cm. How long is the hypotenuse, in cm?"
 type = "short_answer"
 answer = "10"
+working = """
+1. Pythagoras: in a right-angled triangle, hypotenuse² = (one short side)² + (other short side)². The hypotenuse is the longest side, opposite the right angle.
+2. 6² + 8² = 36 + 64 = 100.
+3. Hypotenuse = √100 = 10 cm.
+
+Answer: 10
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -1909,6 +1992,13 @@ generated = true
 prompt = "A right-angled triangle has hypotenuse 13 m and one side 5 m. How long is the other side, in m?"
 type = "short_answer"
 answer = "12"
+working = """
+1. Pythagoras: hypotenuse² = a² + b². To find a short side, take away: b² = 13² - 5².
+2. 13² = 169 and 5² = 25. 169 - 25 = 144.
+3. b = √144 = 12 m.
+
+Answer: 12
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -1962,12 +2052,26 @@ prompt = "Which set of sides makes a right-angled triangle?"
 type = "multiple_choice"
 options = ["4, 5, 6", "7, 24, 25", "5, 6, 8", "9, 10, 15"]
 answer = "7, 24, 25"
+working = """
+1. Sides make a right angle when the longest side squared equals the other two squared and added.
+2. 7, 24, 25: 7² + 24² = 49 + 576 = 625, and 25² = 625. ✓
+3. The others fail, for example 4² + 5² = 41 but 6² = 36.
+
+Answer: 7, 24, 25
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
 prompt = "A rectangular field is 40 m long and 30 m wide. How long is the path straight across it from corner to corner, in metres?"
 type = "short_answer"
 answer = "50"
+working = """
+1. The path across is the diagonal. It is the hypotenuse of a right-angled triangle with sides 40 m and 30 m.
+2. 40² + 30² = 1,600 + 900 = 2,500.
+3. Diagonal = √2,500 = 50 m.
+
+Answer: 50
+"""
 difficulty = 0.6
 
 [[concepts.questions]]

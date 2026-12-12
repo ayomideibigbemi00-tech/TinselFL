@@ -363,6 +363,13 @@ prompt = "Which is 52,000 in standard form?"
 type = "multiple_choice"
 options = ["52 × 10^3", "5.2 × 10^4", "5.2 × 10^3", "0.52 × 10^5"]
 answer = "5.2 × 10^4"
+working = """
+1. Standard form is A × 10^n, where A is at least 1 and less than 10.
+2. Put the point after the first digit: 5.2. To get from 5.2 back to 52,000 you move the point 4 places right.
+3. So 52,000 = 5.2 × 10^4. (52 × 10^3 and 0.52 × 10^5 have the right value, but 52 and 0.52 are not between 1 and 10.)
+
+Answer: 5.2 × 10^4
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -416,6 +423,13 @@ prompt = "Write 3.8 × 10^5 as an ordinary number, without commas."
 type = "short_answer"
 answer = "380000"
 check = "3.8 * 10**5"
+working = """
+1. × 10^5 means move the decimal point 5 places to the right.
+2. 3.8 → 38 (1 place), then add four zeros for the other 4 places: 380000.
+3. Check: 3.8 × 100,000 = 380,000.
+
+Answer: 380000
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -446,6 +460,13 @@ prompt = "Which is 0.0047 in standard form?"
 type = "multiple_choice"
 options = ["4.7 × 10^-3", "4.7 × 10^3", "47 × 10^-4", "4.7 × 10^-2"]
 answer = "4.7 × 10^-3"
+working = """
+1. Standard form is A × 10^n with A from 1 up to (not including) 10.
+2. Move the point to just after the first non-zero digit: 4.7. That is 3 places to the right.
+3. Moving right for a small number gives a negative power: 0.0047 = 4.7 × 10^-3.
+
+Answer: 4.7 × 10^-3
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -496,6 +517,12 @@ prompt = "Write 6.1 × 10^-3 as an ordinary decimal."
 type = "short_answer"
 answer = "0.0061"
 check = "6.1 * 10**-3"
+working = """
+1. × 10^-3 means move the decimal point 3 places to the left (divide by 1,000).
+2. 6.1 → 0.61 → 0.061 → 0.0061.
+
+Answer: 0.0061
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -923,6 +950,12 @@ prompt = "What is 13²?"
 type = "short_answer"
 answer = "169"
 check = "13**2"
+working = """
+1. 13² means 13 × 13.
+2. 13 × 13 = 13 × 10 + 13 × 3 = 130 + 39 = 169.
+
+Answer: 169
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -985,12 +1018,26 @@ generated = true
 prompt = "What is √324?"
 type = "short_answer"
 answer = "18"
+working = """
+1. √324 is the number that times itself gives 324.
+2. 18 × 18 = 324 (and 17 × 17 = 289, 19 × 19 = 361 are too small and too big).
+3. So √324 = 18.
+
+Answer: 18
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
 prompt = "What is √(25/64)? Give a fraction, for example 2/3."
 type = "short_answer"
 answer = "5/8"
+working = """
+1. The square root of a fraction is the square root of the top over the square root of the bottom.
+2. √25 = 5 and √64 = 8.
+3. So √(25/64) = 5/8. Check: 5/8 × 5/8 = 25/64.
+
+Answer: 5/8
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -1077,6 +1124,14 @@ generated = true
 prompt = "What is the smallest whole number you can multiply 72 by to make a perfect square?"
 type = "short_answer"
 answer = "2"
+working = """
+1. In a perfect square, every prime appears an even number of times.
+2. 72 = 2 × 2 × 2 × 3 × 3. The 3s come in a pair, but there are three 2s (an odd number).
+3. One more 2 makes the 2s even: 72 × 2 = 144 = 12 × 12.
+4. So the smallest number is 2.
+
+Answer: 2
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
