@@ -324,6 +324,13 @@ prompt = "Which expression means 'subtract 6 from the product of 8 and 4'?"
 type = "multiple_choice"
 options = ["6 - 8 × 4", "8 × 4 - 6", "8 × (4 - 6)", "(8 - 6) × 4"]
 answer = "8 × 4 - 6"
+working = """
+1. The product of 8 and 4 means 8 × 4.
+2. 'Subtract 6 from' it means take 6 away from that product: 8 × 4 - 6.
+3. (6 - 8 × 4 takes the product away from 6, which is the wrong way round.)
+
+Answer: 8 × 4 - 6
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -370,6 +377,12 @@ prompt = "Find two-fifths of the sum of 17 and 28."
 type = "short_answer"
 answer = "18"
 check = "2/5 * (17 + 28)"
+working = """
+1. The sum means add: 17 + 28 = 45.
+2. Two-fifths of 45: one fifth is 45 ÷ 5 = 9, so two fifths is 2 × 9 = 18.
+
+Answer: 18
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -396,6 +409,13 @@ prompt = "Divide the difference between 100 and 64 by the sum of 2 and 4."
 type = "short_answer"
 answer = "6"
 check = "(100 - 64) / (2 + 4)"
+working = """
+1. The difference between 100 and 64 is 100 - 64 = 36.
+2. The sum of 2 and 4 is 6.
+3. 36 ÷ 6 = 6.
+
+Answer: 6
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -447,6 +467,13 @@ prompt = "Ada buys 4 pens at ₦250 each and 3 books at ₦1,200 each. She pays 
 type = "short_answer"
 answer = "400"
 check = "5000 - (4 * 250 + 3 * 1200)"
+working = """
+1. Pens: 4 × 250 = 1,000. Books: 3 × 1,200 = 3,600.
+2. Total cost: 1,000 + 3,600 = 4,600.
+3. Change: 5,000 - 4,600 = 400.
+
+Answer: 400
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -882,6 +909,13 @@ prompt = "5 exercise books cost ₦2,000. How much do 8 cost, in naira? Give the
 type = "short_answer"
 answer = "3200"
 check = "2000 / 5 * 8"
+working = """
+1. Direct proportion: more books cost more. Find the cost of one first.
+2. 1 book = 2,000 ÷ 5 = 400.
+3. 8 books = 8 × 400 = 3,200.
+
+Answer: 3200
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -930,6 +964,13 @@ prompt = "Which of these pairs is in inverse proportion?"
 type = "multiple_choice"
 options = ["Number of loaves bought and total cost", "Speed and time for a fixed journey", "Hours worked and wages at a fixed hourly rate", "Length of cloth and its cost"]
 answer = "Speed and time for a fixed journey"
+working = """
+1. Inverse proportion: when one quantity goes up, the other goes down in the same ratio (double one, halve the other).
+2. Loaves and cost, hours and wages, cloth and cost all go up together: that is direct proportion.
+3. For a fixed journey, going twice as fast takes half the time. So speed and time are in inverse proportion.
+
+Answer: Speed and time for a fixed journey
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -958,6 +999,13 @@ prompt = "6 men can harvest a farm in 10 days. How many days would 15 men take, 
 type = "short_answer"
 answer = "4"
 check = "6 * 10 / 15"
+working = """
+1. More men finish faster, so this is inverse proportion. Find the total work in 'man-days'.
+2. 6 men × 10 days = 60 man-days.
+3. 15 men share it: 60 ÷ 15 = 4 days.
+
+Answer: 4
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -965,6 +1013,12 @@ prompt = "A journey takes 3 hours at 80 km/h. How many hours does it take at 60 
 type = "short_answer"
 answer = "4"
 check = "3 * 80 / 60"
+working = """
+1. Find the distance: 80 × 3 = 240 km.
+2. Time = distance ÷ speed = 240 ÷ 60 = 4 hours.
+
+Answer: 4
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -1417,6 +1471,13 @@ prompt = "y varies directly as x, and y = 15 when x = 5. Find y when x = 9."
 type = "short_answer"
 answer = "27"
 check = "15 / 5 * 9"
+working = """
+1. Varies directly means y = kx for some number k.
+2. Use y = 15 when x = 5: 15 = 5k, so k = 3. The rule is y = 3x.
+3. When x = 9: y = 3 × 9 = 27.
+
+Answer: 27
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -1424,6 +1485,12 @@ prompt = "Which equation shows that m varies inversely as n?"
 type = "multiple_choice"
 options = ["m = kn", "m = k/n", "m = n + k", "m = kn²"]
 answer = "m = k/n"
+working = """
+1. Varies inversely means m = k ÷ n: as n gets bigger, m gets smaller.
+2. So the equation is m = k/n. (m = kn is direct variation.)
+
+Answer: m = k/n
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -1469,6 +1536,13 @@ prompt = "y varies inversely as x, and y = 8 when x = 3. Find y when x = 6."
 type = "short_answer"
 answer = "4"
 check = "8 * 3 / 6"
+working = """
+1. Varies inversely means y = k/x, so k = x × y.
+2. k = 3 × 8 = 24. The rule is y = 24/x.
+3. When x = 6: y = 24 ÷ 6 = 4.
+
+Answer: 4
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -1533,6 +1607,13 @@ prompt = "A varies directly as the square of r, and A = 12 when r = 2. Find A wh
 type = "short_answer"
 answer = "75"
 check = "12 / 2**2 * 5**2"
+working = """
+1. A = kr².
+2. 12 = k × 2² = 4k, so k = 3. The rule is A = 3r².
+3. When r = 5: A = 3 × 25 = 75.
+
+Answer: 75
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -1985,6 +2066,12 @@ prompt = "Which equation shows 'T is partly constant and partly varies as the sq
 type = "multiple_choice"
 options = ["T = kv²", "T = a + bv²", "T = a + bv", "T = k/v²"]
 answer = "T = a + bv²"
+working = """
+1. 'Partly constant' means a fixed number a is added. 'Partly varies as the square of v' means a term bv².
+2. Together: T = a + bv².
+
+Answer: T = a + bv²
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -2011,6 +2098,13 @@ prompt = "P varies jointly as q and r, and P = 24 when q = 2 and r = 3. Find P w
 type = "short_answer"
 answer = "80"
 check = "24 / (2 * 3) * 5 * 4"
+working = """
+1. Varies jointly means P = kqr.
+2. 24 = k × 2 × 3 = 6k, so k = 4. The rule is P = 4qr.
+3. When q = 5 and r = 4: P = 4 × 5 × 4 = 80.
+
+Answer: 80
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -2056,6 +2150,13 @@ prompt = "y varies directly as x and inversely as z. y = 10 when x = 5 and z = 2
 type = "short_answer"
 answer = "6"
 check = "10 * 2 / 5 * 6 / 4"
+working = """
+1. The rule is y = kx/z.
+2. 10 = k × 5/2, so k = 10 × 2 ÷ 5 = 4. The rule is y = 4x/z.
+3. When x = 6 and z = 4: y = 4 × 6 ÷ 4 = 6.
+
+Answer: 6
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -2086,6 +2187,13 @@ prompt = "C is partly constant and partly varies as n. C = 50 when n = 2, and C 
 type = "short_answer"
 answer = "130"
 check = "50 + (80 - 50) / (5 - 2) * (10 - 2)"
+working = """
+1. The rule is C = a + bn. Use both facts: 50 = a + 2b and 80 = a + 5b.
+2. Take the first from the second: 30 = 3b, so b = 10. Then 50 = a + 20, so a = 30.
+3. The rule is C = 30 + 10n. When n = 10: C = 30 + 100 = 130.
+
+Answer: 130
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
@@ -2493,6 +2601,13 @@ prompt = "Which number is irrational?"
 type = "multiple_choice"
 options = ["√25", "0.125", "√7", "-4"]
 answer = "√7"
+working = """
+1. A rational number can be written as a fraction of two whole numbers. An irrational number cannot; its decimal goes on forever without repeating.
+2. √25 = 5, 0.125 = 1/8 and -4 = -4/1 are all rational.
+3. 7 is not a perfect square, so √7 = 2.6457… never ends or repeats. It is irrational.
+
+Answer: √7
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -2500,6 +2615,13 @@ prompt = "Which of these is rational?"
 type = "multiple_choice"
 options = ["√2", "√3", "√36", "π"]
 answer = "√36"
+working = """
+1. A rational number can be written as a fraction of two whole numbers.
+2. √2, √3 and π have decimals that never end or repeat, so they are irrational.
+3. √36 = 6 = 6/1, so it is rational.
+
+Answer: √36
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -2546,6 +2668,13 @@ generated = true
 prompt = "True or false: 22/7 is exactly equal to π."
 type = "true_false"
 answer = "False"
+working = """
+1. 22/7 = 3.142857… and π = 3.141592…
+2. They are close, which is why 22/7 is used as an approximation, but they are not equal. (π is irrational, so no fraction equals it exactly.)
+3. So the statement is false.
+
+Answer: False
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -2612,6 +2741,13 @@ generated = true
 prompt = "Write the recurring decimal 0.444... as a fraction (for example 2/9)."
 type = "short_answer"
 answer = "4/9"
+working = """
+1. Let x = 0.444… Then 10x = 4.444…
+2. Take x from 10x: the repeating parts cancel. 10x - x = 4.444… - 0.444…, so 9x = 4.
+3. x = 4/9.
+
+Answer: 4/9
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -3093,12 +3229,26 @@ prompt = "₦20,000 is saved at 5% compound interest per year. What is the amoun
 type = "short_answer"
 answer = "22050"
 check = "20000 * 1.05**2"
+working = """
+1. Compound interest: each year's interest is added on, and next year's interest is worked out on the new total.
+2. Year 1: 5% of 20,000 = 1,000. Total 21,000.
+3. Year 2: 5% of 21,000 = 1,050. Total 21,000 + 1,050 = 22,050.
+
+Answer: 22050
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
 prompt = "True or false: for the same principal, rate and time (more than one year), compound interest is more than simple interest."
 type = "true_false"
 answer = "True"
+working = """
+1. Simple interest earns interest only on the first amount every year.
+2. Compound interest also earns interest on the interest already added, so from year 2 on it earns more each year.
+3. So the statement is true.
+
+Answer: True
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -3128,6 +3278,13 @@ prompt = "Find the compound interest on ₦8,000 for 2 years at 10% per year, in
 type = "short_answer"
 answer = "1680"
 check = "8000 * 1.1**2 - 8000"
+working = """
+1. Year 1: 10% of 8,000 = 800. Total 8,800.
+2. Year 2: 10% of 8,800 = 880. Total 9,680.
+3. Compound interest = final amount - start = 9,680 - 8,000 = 1,680.
+
+Answer: 1680
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -3181,6 +3338,13 @@ prompt = "₦100,000 is invested at 20% compound interest per year. What is it w
 type = "short_answer"
 answer = "172800"
 check = "100000 * 1.2**3"
+working = """
+1. Each year the amount is multiplied by 1.2 (100% + 20%).
+2. Year 1: 100,000 × 1.2 = 120,000. Year 2: 120,000 × 1.2 = 144,000.
+3. Year 3: 144,000 × 1.2 = 172,800.
+
+Answer: 172800
+"""
 difficulty = 0.6
 
 [[concepts.questions]]

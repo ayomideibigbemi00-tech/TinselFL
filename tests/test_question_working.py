@@ -12,7 +12,7 @@ BUNDLES = ROOT / "curricula" / "nerdc"
 
 # Classes whose every question has its working written. Add each class as it
 # is finished.
-COMPLETE = ["jss1", "jss2"]
+COMPLETE = ["jss1", "jss2", "jss3"]
 
 # Classes whose generated questions all have working (hand-written ones may
 # still be missing).

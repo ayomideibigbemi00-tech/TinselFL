@@ -334,6 +334,13 @@ prompt = "Solve x + y = 12 and x - y = 2. What is x?"
 type = "short_answer"
 answer = "7"
 check = "(12 + 2) / 2"
+working = """
+1. Add the two equations. The y terms cancel: (x + y) + (x - y) = 12 + 2, so 2x = 14.
+2. x = 7.
+3. Check: y = 12 - 7 = 5, and 7 - 5 = 2 ✓.
+
+Answer: 7
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -410,6 +417,13 @@ prompt = "Solve 2a + b = 11 and a + b = 7. What is b?"
 type = "short_answer"
 answer = "3"
 check = "7 - (11 - 7)"
+working = """
+1. Take the second equation from the first. b cancels: (2a + b) - (a + b) = 11 - 7, so a = 4.
+2. Put a = 4 into a + b = 7: b = 3.
+3. Check: 2 × 4 + 3 = 11 ✓.
+
+Answer: 3
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -486,6 +500,13 @@ prompt = "Solve 3x + 2y = 13 and x + 4y = 11. What is y?"
 type = "short_answer"
 answer = "2"
 check = "(3 * 11 - 13) / (3 * 4 - 2)"
+working = """
+1. Make the x terms match: multiply the second equation by 3. 3x + 12y = 33.
+2. Take the first equation away: (3x + 12y) - (3x + 2y) = 33 - 13, so 10y = 20.
+3. y = 2. Check: x = 11 - 8 = 3, and 3 × 3 + 2 × 2 = 13 ✓.
+
+Answer: 2
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -516,6 +537,14 @@ prompt = "Solve 4p - 3q = 2 and 2p + 5q = 14. What is p?"
 type = "short_answer"
 answer = "2"
 check = "(2 * 5 + 14 * 3) / (4 * 5 + 2 * 3)"
+working = """
+1. Make the p terms match: multiply the second equation by 2. 4p + 10q = 28.
+2. Take the first equation away: (4p + 10q) - (4p - 3q) = 28 - 2, so 13q = 26 and q = 2.
+3. Put q = 2 into 2p + 5q = 14: 2p + 10 = 14, so 2p = 4 and p = 2.
+4. Check: 4 × 2 - 3 × 2 = 2 ✓.
+
+Answer: 2
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
@@ -955,6 +984,13 @@ prompt = "Solve y = x + 3 and 2x + y = 18. What is x?"
 type = "short_answer"
 answer = "5"
 check = "(18 - 3) / 3"
+working = """
+1. Substitute: put x + 3 in place of y in the second equation. 2x + (x + 3) = 18.
+2. 3x + 3 = 18, so 3x = 15 and x = 5.
+3. Check: y = 8, and 2 × 5 + 8 = 18 ✓.
+
+Answer: 5
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -1006,6 +1042,13 @@ prompt = "Solve m = 2n and 3m - n = 25. What is m?"
 type = "short_answer"
 answer = "10"
 check = "2 * 25 / 5"
+working = """
+1. Substitute m = 2n into the second equation: 3(2n) - n = 25.
+2. 6n - n = 25, so 5n = 25 and n = 5.
+3. m = 2n = 2 × 5 = 10. Check: 30 - 5 = 25 ✓.
+
+Answer: 10
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -1035,6 +1078,13 @@ prompt = "Solve y = 4 - x and y = 2x - 5. What is y?"
 type = "short_answer"
 answer = "1"
 check = "4 - 3"
+working = """
+1. Both equal y, so set them equal: 4 - x = 2x - 5.
+2. Add x to both sides: 4 = 3x - 5. Add 5: 9 = 3x, so x = 3.
+3. y = 4 - 3 = 1. Check: 2 × 3 - 5 = 1 ✓.
+
+Answer: 1
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -1088,6 +1138,13 @@ prompt = "Solve x + 3y = 10 and 2x - y = 6. What is y?"
 type = "short_answer"
 answer = "2"
 check = "(2 * 10 - 6) / 7"
+working = """
+1. From the second equation, y = 2x - 6. Substitute into the first: x + 3(2x - 6) = 10.
+2. x + 6x - 18 = 10, so 7x = 28 and x = 4.
+3. y = 2 × 4 - 6 = 2. Check: 4 + 3 × 2 = 10 ✓.
+
+Answer: 2
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -1498,6 +1555,12 @@ generated = true
 prompt = "Two lines cross at (-1, 5). What is the value of y in the solution of their equations?"
 type = "short_answer"
 answer = "5"
+working = """
+1. The point where two lines cross is the solution of both equations, written (x, y).
+2. At (-1, 5), x = -1 and y = 5.
+
+Answer: 5
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -1567,6 +1630,13 @@ prompt = "The lines y = 2x and y = x + 3 cross at which point?"
 type = "multiple_choice"
 options = ["(3, 6)", "(2, 4)", "(1, 2)", "(3, 3)"]
 answer = "(3, 6)"
+working = """
+1. Where they cross, the y values are equal: 2x = x + 3.
+2. Take x from both sides: x = 3. Then y = 2 × 3 = 6.
+3. So they cross at (3, 6). Check: 3 + 3 = 6 ✓.
+
+Answer: (3, 6)
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -1595,6 +1665,13 @@ generated = true
 prompt = "True or false: the equations y = 3x + 2 and y = 3x - 4 have no solution."
 type = "true_false"
 answer = "True"
+working = """
+1. Both lines have gradient 3, so they are parallel. They cross the y-axis at different places (2 and -4).
+2. Parallel lines never meet, so there is no point on both.
+3. So there is no solution. The statement is true.
+
+Answer: True
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -1602,6 +1679,13 @@ prompt = "The lines x + y = 6 and y = x - 2 cross at which point?"
 type = "multiple_choice"
 options = ["(4, 2)", "(2, 4)", "(3, 3)", "(6, 0)"]
 answer = "(4, 2)"
+working = """
+1. Substitute y = x - 2 into x + y = 6: x + x - 2 = 6.
+2. 2x = 8, so x = 4. Then y = 4 - 2 = 2.
+3. They cross at (4, 2). Check: 4 + 2 = 6 ✓.
+
+Answer: (4, 2)
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -2087,6 +2171,13 @@ prompt = "The sum of two numbers is 30 and their difference is 8. What is the la
 type = "short_answer"
 answer = "19"
 check = "(30 + 8) / 2"
+working = """
+1. Let the numbers be a (larger) and b. Then a + b = 30 and a - b = 8.
+2. Add the equations: 2a = 38, so a = 19.
+3. Check: b = 11, and 19 - 11 = 8 ✓.
+
+Answer: 19
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -2158,6 +2249,13 @@ prompt = "2 bags of rice and 1 bag of beans cost ₦170,000. 1 bag of rice and 1
 type = "short_answer"
 answer = "70000"
 check = "170000 - 100000"
+working = """
+1. Let rice = r and beans = b. Then 2r + b = 170,000 and r + b = 100,000.
+2. Take the second from the first: the beans cancel, leaving r = 70,000.
+3. Check: beans = 30,000, and 2 × 70,000 + 30,000 = 170,000 ✓.
+
+Answer: 70000
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -2236,6 +2334,14 @@ prompt = "Adult tickets cost ₦500 and child tickets cost ₦200. 40 tickets we
 type = "short_answer"
 answer = "20"
 check = "(14000 - 200 * 40) / (500 - 200)"
+working = """
+1. Let a = adult tickets and c = child tickets. Then a + c = 40 and 500a + 200c = 14,000.
+2. From the first, c = 40 - a. Substitute: 500a + 200(40 - a) = 14,000, so 500a + 8,000 - 200a = 14,000.
+3. 300a = 6,000, so a = 20.
+4. Check: 20 adults (₦10,000) + 20 children (₦4,000) = ₦14,000 ✓.
+
+Answer: 20
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
@@ -2266,6 +2372,14 @@ prompt = "A father is 4 times as old as his son. In 5 years' time, he will be 3 
 type = "short_answer"
 answer = "10"
 check = "(15 - 5) / (4 - 3)"
+working = """
+1. Let the son be s now. The father is 4s.
+2. In 5 years: son s + 5, father 4s + 5. Then 4s + 5 = 3(s + 5) = 3s + 15.
+3. Take 3s from both sides: s + 5 = 15, so s = 10.
+4. Check: father 40 now. In 5 years 45 and 15, and 45 = 3 × 15 ✓.
+
+Answer: 10
+"""
 difficulty = 0.8
 
 [[concepts.questions]]
