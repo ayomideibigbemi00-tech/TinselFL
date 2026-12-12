@@ -317,6 +317,13 @@ prompt = "What is the mid-point of the line joining (2, -3) and (6, 5)?"
 type = "multiple_choice"
 options = ["(4, 1)", "(4, 4)", "(2, 4)", "(8, 2)"]
 answer = "(4, 1)"
+working = """
+1. Mid-point = (average of the x values, average of the y values).
+2. x: (2 + 6)/2 = 4. y: (-3 + 5)/2 = 1.
+3. So (4, 1).
+
+Answer: (4, 1)
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -364,6 +371,13 @@ generated = true
 prompt = "What is the distance between (-1, 3) and (5, -5)?"
 type = "short_answer"
 answer = "10"
+working = """
+1. Distance = √((x₂ - x₁)² + (y₂ - y₁)²).
+2. Change in x: 5 - (-1) = 6. Change in y: -5 - 3 = -8.
+3. √(36 + 64) = √100 = 10.
+
+Answer: 10
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -392,6 +406,13 @@ prompt = "M(0, 2) is the mid-point of PQ and P is (-3, 5). What is Q?"
 type = "multiple_choice"
 options = ["(3, -1)", "(-1.5, 3.5)", "(3, 1)", "(-6, 8)"]
 answer = "(3, -1)"
+working = """
+1. From P to M, x goes up by 3 and y goes down by 3. Q is the same step again from M.
+2. Q = (0 + 3, 2 - 3) = (3, -1).
+3. Check: mid-point of (-3, 5) and (3, -1) is (0, 2) ✓.
+
+Answer: (3, -1)
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -461,6 +482,13 @@ generated = true
 prompt = "The distance from (2, k) to (5, 1) is 5 and k > 1. What is k?"
 type = "short_answer"
 answer = "5"
+working = """
+1. Distance² = (5 - 2)² + (1 - k)² = 25, so 9 + (k - 1)² = 25.
+2. (k - 1)² = 16, so k - 1 = 4 or -4.
+3. k > 1, so k = 5.
+
+Answer: 5
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
@@ -855,6 +883,12 @@ generated = true
 prompt = "What is the y-intercept of 5x + 2y = 10?"
 type = "short_answer"
 answer = "5"
+working = """
+1. The y-intercept is where the line crosses the y-axis, where x = 0.
+2. 2y = 10, so y = 5.
+
+Answer: 5
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -921,6 +955,12 @@ generated = true
 prompt = "What is the gradient of 3x - 4y + 8 = 0? Give a fraction."
 type = "short_answer"
 answer = "3/4"
+working = """
+1. Make y the subject: 4y = 3x + 8, so y = 3/4 x + 2.
+2. The gradient is the number in front of x: 3/4.
+
+Answer: 3/4
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -928,6 +968,13 @@ prompt = "Which is the equation of the line through (2, 1) parallel to y = 3x - 
 type = "multiple_choice"
 options = ["y = 3x - 5", "y = 3x + 1", "y = -x/3 + 5/3", "y = 3x - 1"]
 answer = "y = 3x - 5"
+working = """
+1. Parallel lines have the same gradient: 3.
+2. y = 3x + c through (2, 1): 1 = 6 + c, so c = -5.
+3. y = 3x - 5.
+
+Answer: y = 3x - 5
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -997,6 +1044,12 @@ prompt = "Which line is perpendicular to y = 2x + 1 and passes through (0, 4)?"
 type = "multiple_choice"
 options = ["x + 2y - 8 = 0", "2x - y + 4 = 0", "x - 2y + 8 = 0", "2x + y - 4 = 0"]
 answer = "x + 2y - 8 = 0"
+working = """
+1. Perpendicular gradient = -1 ÷ 2 = -1/2. Through (0, 4), c = 4: y = -x/2 + 4.
+2. Multiply by 2: 2y = -x + 8, so x + 2y - 8 = 0.
+
+Answer: x + 2y - 8 = 0
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
@@ -1366,6 +1419,12 @@ generated = true
 prompt = "Two parallelograms stand on the same base and between the same parallels. One has area 45 cm². What is the area of the other, in cm²?"
 type = "short_answer"
 answer = "45"
+working = """
+1. Parallelograms on the same base and between the same parallels have equal areas (same base, same height).
+2. So the other is also 45 cm².
+
+Answer: 45
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -1392,6 +1451,13 @@ generated = true
 prompt = "ABCD is a parallelogram of area 60 cm². P is a point on DC. What is the area of triangle ABP, in cm²?"
 type = "short_answer"
 answer = "30"
+working = """
+1. Triangle ABP and the parallelogram share the base AB and lie between the same parallels AB and DC.
+2. A triangle is half of a parallelogram on the same base and between the same parallels.
+3. 60 ÷ 2 = 30 cm².
+
+Answer: 30
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -1438,6 +1504,12 @@ generated = true
 prompt = "Triangles PQR and PQS lie on the same base PQ, with RS parallel to PQ. Triangle PQR has area 18 cm². What is the area of triangle PQS, in cm²?"
 type = "short_answer"
 answer = "18"
+working = """
+1. R and S are on a line parallel to PQ, so both triangles have the same height above PQ.
+2. Same base and same height means equal area: 18 cm².
+
+Answer: 18
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -1505,6 +1577,13 @@ prompt = "A triangle and a parallelogram stand on the same 10 cm base between th
 type = "short_answer"
 answer = "7"
 check = "2 * 35 / 10"
+working = """
+1. The distance between the parallels is the triangle's height. Area = 1/2 × base × height.
+2. 35 = 1/2 × 10 × h = 5h.
+3. h = 7 cm.
+
+Answer: 7
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -1972,6 +2051,12 @@ prompt = "What is the exact value of sin 60° × cos 30°? Give a fraction."
 type = "short_answer"
 answer = "3/4"
 check = "3 / 4"
+working = """
+1. sin 60° = √3/2 and cos 30° = √3/2.
+2. √3/2 × √3/2 = 3/4.
+
+Answer: 3/4
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -1979,6 +2064,12 @@ prompt = "Write tan 30° with a rational denominator."
 type = "multiple_choice"
 options = ["√3/3", "1/√3", "√3", "3/√3"]
 answer = "√3/3"
+working = """
+1. tan 30° = 1/√3.
+2. Multiply top and bottom by √3: √3/3.
+
+Answer: √3/3
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -2007,12 +2098,25 @@ prompt = "Solve tan x = 1 for 0° ≤ x ≤ 360°."
 type = "multiple_choice"
 options = ["x = 45° or 225°", "x = 45° or 135°", "x = 45° or 315°", "x = 45° only"]
 answer = "x = 45° or 225°"
+working = """
+1. tan 45° = 1, so one answer is 45°.
+2. Tangent is also positive in the 3rd quadrant: 180 + 45 = 225°.
+3. So x = 45° or 225°.
+
+Answer: x = 45° or 225°
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
 prompt = "What is sin²50° + cos²50°?"
 type = "short_answer"
 answer = "1"
+working = """
+1. For every angle, sin²θ + cos²θ = 1 (Pythagoras in the unit circle).
+2. So the answer is 1.
+
+Answer: 1
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -2062,6 +2166,13 @@ prompt = "Solve 2 cos x + 1 = 0 for 0° ≤ x ≤ 360°."
 type = "multiple_choice"
 options = ["x = 120° or 240°", "x = 60° or 300°", "x = 150° or 210°", "x = 120° or 300°"]
 answer = "x = 120° or 240°"
+working = """
+1. 2 cos x = -1, so cos x = -1/2.
+2. cos 60° = 1/2. Cosine is negative in the 2nd and 3rd quadrants: 180 - 60 = 120° and 180 + 60 = 240°.
+3. So x = 120° or 240°.
+
+Answer: x = 120° or 240°
+"""
 difficulty = 0.6
 
 [[concepts.questions]]

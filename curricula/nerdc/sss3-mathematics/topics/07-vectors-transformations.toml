@@ -296,6 +296,13 @@ prompt = "Which of these is a vector quantity?"
 type = "multiple_choice"
 options = ["Velocity", "Mass", "Time", "Temperature"]
 answer = "Velocity"
+working = """
+1. A vector has both size and direction. A scalar has size only.
+2. Mass, time and temperature have no direction.
+3. Velocity is speed in a given direction, so it is a vector.
+
+Answer: Velocity
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -322,6 +329,12 @@ generated = true
 prompt = "What is the magnitude of the vector (-5; 12)?"
 type = "short_answer"
 answer = "13"
+working = """
+1. Magnitude = √(x² + y²).
+2. √(25 + 144) = √169 = 13.
+
+Answer: 13
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -370,6 +383,13 @@ prompt = "P is (2, -1) and Q is (-3, 4). What is the vector PQ?"
 type = "multiple_choice"
 options = ["(-5; 5)", "(5; -5)", "(-1; 3)", "(1; -3)"]
 answer = "(-5; 5)"
+working = """
+1. PQ = Q - P (end minus start).
+2. x: -3 - 2 = -5. y: 4 - (-1) = 5.
+3. PQ = (-5; 5).
+
+Answer: (-5; 5)
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -440,6 +460,13 @@ prompt = "AB = (-4; 3) and B is (1, 5). What is A?"
 type = "multiple_choice"
 options = ["(5, 2)", "(-3, 8)", "(-5, -2)", "(3, 2)"]
 answer = "(5, 2)"
+working = """
+1. AB = B - A, so A = B - AB.
+2. x: 1 - (-4) = 5. y: 5 - 3 = 2.
+3. A = (5, 2).
+
+Answer: (5, 2)
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -837,6 +864,12 @@ prompt = "a = (2; 3) and b = (-1; 4). What is a + b?"
 type = "multiple_choice"
 options = ["(1; 7)", "(3; -1)", "(1; -1)", "(-2; 12)"]
 answer = "(1; 7)"
+working = """
+1. Add the matching parts: x: 2 + (-1) = 1; y: 3 + 4 = 7.
+2. a + b = (1; 7).
+
+Answer: (1; 7)
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -907,6 +940,12 @@ prompt = "p = (3; -2) and q = (1; 5). What is 2p - q?"
 type = "multiple_choice"
 options = ["(5; -9)", "(5; 1)", "(7; -9)", "(4; 3)"]
 answer = "(5; -9)"
+working = """
+1. 2p = (6; -4).
+2. 2p - q = (6 - 1; -4 - 5) = (5; -9).
+
+Answer: (5; -9)
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -934,6 +973,12 @@ generated = true
 prompt = "(k; 6) is parallel to (2; 3). What is k?"
 type = "short_answer"
 answer = "4"
+working = """
+1. Parallel vectors are multiples of each other. 6 = 2 × 3, so the multiplier is 2.
+2. k = 2 × 2 = 4.
+
+Answer: 4
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -981,6 +1026,12 @@ generated = true
 prompt = "The position vectors of A and B are (1; 4) and (6; -8). What is the magnitude of AB?"
 type = "short_answer"
 answer = "13"
+working = """
+1. AB = B - A = (6 - 1; -8 - 4) = (5; -12).
+2. |AB| = √(25 + 144) = √169 = 13.
+
+Answer: 13
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -1370,6 +1421,12 @@ prompt = "What is the image of (3, -5) after reflection in the x-axis?"
 type = "multiple_choice"
 options = ["(3, 5)", "(-3, -5)", "(-3, 5)", "(-5, 3)"]
 answer = "(3, 5)"
+working = """
+1. Reflecting in the x-axis keeps x and changes the sign of y: (x, y) → (x, -y).
+2. (3, -5) → (3, 5).
+
+Answer: (3, 5)
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -1398,6 +1455,12 @@ prompt = "What is the image of (2, 7) after reflection in the line y = x?"
 type = "multiple_choice"
 options = ["(7, 2)", "(-2, 7)", "(-7, -2)", "(2, -7)"]
 answer = "(7, 2)"
+working = """
+1. Reflecting in y = x swaps the coordinates: (x, y) → (y, x).
+2. (2, 7) → (7, 2).
+
+Answer: (7, 2)
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -1468,6 +1531,13 @@ prompt = "What is the image of (5, 1) after reflection in the line x = 2?"
 type = "multiple_choice"
 options = ["(-1, 1)", "(1, 1)", "(5, 3)", "(-5, 1)"]
 answer = "(-1, 1)"
+working = """
+1. The point is 5 - 2 = 3 units to the right of the line x = 2.
+2. Its image is 3 units to the left: x = 2 - 3 = -1. y stays the same.
+3. (-1, 1).
+
+Answer: (-1, 1)
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -1517,6 +1587,12 @@ prompt = "What is the image of (4, -1) after reflection in the line y = -x?"
 type = "multiple_choice"
 options = ["(1, -4)", "(-4, 1)", "(-1, 4)", "(1, 4)"]
 answer = "(1, -4)"
+working = """
+1. Reflecting in y = -x swaps the coordinates and changes both signs: (x, y) → (-y, -x).
+2. (4, -1) → (1, -4).
+
+Answer: (1, -4)
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -1912,6 +1988,12 @@ generated = true
 prompt = "True or false: a rotation keeps the size and shape of a figure the same."
 type = "true_false"
 answer = "True"
+working = """
+1. A rotation only turns a figure about a point. It does not stretch or shrink it.
+2. So size and shape stay the same. The statement is true.
+
+Answer: True
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -1940,6 +2022,12 @@ prompt = "What is the image of (-2, 5) after a rotation of 180° about the origi
 type = "multiple_choice"
 options = ["(2, -5)", "(-5, 2)", "(5, -2)", "(-2, -5)"]
 answer = "(2, -5)"
+working = """
+1. A 180° rotation about the origin changes both signs: (x, y) → (-x, -y).
+2. (-2, 5) → (2, -5).
+
+Answer: (2, -5)
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -1989,6 +2077,12 @@ prompt = "What is the image of (3, 1) after a rotation of 90° anticlockwise abo
 type = "multiple_choice"
 options = ["(-1, 3)", "(1, -3)", "(-3, -1)", "(3, -1)"]
 answer = "(-1, 3)"
+working = """
+1. 90° anticlockwise about the origin: (x, y) → (-y, x).
+2. (3, 1) → (-1, 3).
+
+Answer: (-1, 3)
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -2059,6 +2153,12 @@ prompt = "What is the image of (4, -3) after a rotation of 90° clockwise about 
 type = "multiple_choice"
 options = ["(-3, -4)", "(3, 4)", "(-4, 3)", "(3, -4)"]
 answer = "(-3, -4)"
+working = """
+1. 90° clockwise about the origin: (x, y) → (y, -x).
+2. (4, -3) → (-3, -4).
+
+Answer: (-3, -4)
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -2445,6 +2545,12 @@ prompt = "What is the image of (2, 3) after a translation by (4; -1)?"
 type = "multiple_choice"
 options = ["(6, 2)", "(-2, 4)", "(8, -3)", "(6, 4)"]
 answer = "(6, 2)"
+working = """
+1. A translation adds the vector: x + 4 and y - 1.
+2. (2 + 4, 3 - 1) = (6, 2).
+
+Answer: (6, 2)
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -2473,6 +2579,12 @@ prompt = "Which transformation always keeps a shape facing the same way (not tur
 type = "multiple_choice"
 options = ["Translation", "Reflection in the x-axis", "Rotation through 90°", "Reflection in y = x"]
 answer = "Translation"
+working = """
+1. Reflections flip a shape, and rotations turn it.
+2. A translation only slides it, so it always faces the same way.
+
+Answer: Translation
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -2522,6 +2634,13 @@ prompt = "A translation maps (1, 5) to (-2, 7). What is the translation vector?"
 type = "multiple_choice"
 options = ["(-3; 2)", "(3; -2)", "(-1; 12)", "(-2; 35)"]
 answer = "(-3; 2)"
+working = """
+1. Vector = image - original.
+2. x: -2 - 1 = -3. y: 7 - 5 = 2.
+3. So the vector is (-3; 2).
+
+Answer: (-3; 2)
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -2592,6 +2711,12 @@ prompt = "(3, -1) is reflected in the y-axis and the image is then translated by
 type = "multiple_choice"
 options = ["(2, 1)", "(8, 1)", "(2, -3)", "(-8, 1)"]
 answer = "(2, 1)"
+working = """
+1. Reflecting in the y-axis changes the sign of x: (3, -1) → (-3, -1).
+2. Translate by (5; 2): (-3 + 5, -1 + 2) = (2, 1).
+
+Answer: (2, 1)
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
