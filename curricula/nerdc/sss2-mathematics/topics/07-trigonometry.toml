@@ -324,6 +324,13 @@ prompt = "When is the sine rule the right tool for a triangle?"
 type = "multiple_choice"
 options = ["When two angles and a side are known", "When only the three sides are known", "When two sides and the angle between them are known", "Only in right-angled triangles"]
 answer = "When two angles and a side are known"
+working = """
+1. The sine rule a/sin A = b/sin B = c/sin C links sides with the angles opposite them.
+2. It works when you know a matching side-and-angle pair: for example two angles and a side.
+3. With three sides, or two sides and the angle between them, use the cosine rule instead.
+
+Answer: When two angles and a side are known
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -371,6 +378,12 @@ prompt = "In triangle ABC, A = 30°, B = 90° and a = 5 cm. Find b, in cm. (sin 
 type = "short_answer"
 answer = "10"
 check = "5 * 1 / 0.5"
+working = """
+1. Sine rule: b/sin B = a/sin A, so b = a × sin B / sin A.
+2. b = 5 × 1 ÷ 0.5 = 10 cm.
+
+Answer: 10
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -397,6 +410,13 @@ generated = true
 prompt = "In triangle ABC, A = 30°, B = 45° and a = 10 cm. Find b in cm, correct to 2 decimal places. (sin 30° = 0.5, sin 45° = 0.7071)"
 type = "short_answer"
 answer = "14.14"
+working = """
+1. Sine rule: b = a × sin B / sin A.
+2. b = 10 × 0.7071 ÷ 0.5 = 7.071 ÷ 0.5 = 14.142.
+3. To 2 decimal places: 14.14 cm.
+
+Answer: 14.14
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -444,6 +464,13 @@ prompt = "In triangle XYZ, x = 9 cm, y = 12 cm and X = 30°. What is sin Y? Give
 type = "short_answer"
 answer = "2/3"
 check = "12 * (1 / 2) / 9"
+working = """
+1. Sine rule: sin Y / y = sin X / x, so sin Y = y × sin X / x.
+2. sin Y = 12 × 0.5 ÷ 9 = 6/9.
+3. Simplify: 2/3.
+
+Answer: 2/3
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -869,6 +896,12 @@ prompt = "What does the cosine rule a² = b² + c² - 2bc cos A become when A = 
 type = "multiple_choice"
 options = ["a² = b² + c²", "a² = b² - c²", "a = b + c", "a² = 2bc"]
 answer = "a² = b² + c²"
+working = """
+1. cos 90° = 0, so the last term 2bc cos A becomes 0.
+2. a² = b² + c². That is Pythagoras' theorem.
+
+Answer: a² = b² + c²
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -917,6 +950,13 @@ generated = true
 prompt = "In triangle ABC, b = 5 cm, c = 8 cm and A = 60°. Find a, in cm. (cos 60° = 0.5)"
 type = "short_answer"
 answer = "7"
+working = """
+1. Cosine rule: a² = b² + c² - 2bc cos A.
+2. a² = 25 + 64 - 2 × 5 × 8 × 0.5 = 89 - 40 = 49.
+3. a = √49 = 7 cm.
+
+Answer: 7
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -944,6 +984,13 @@ prompt = "A triangle has sides 5 cm, 6 cm and 7 cm. What is the cosine of the an
 type = "short_answer"
 answer = "1/5"
 check = "(5**2 + 6**2 - 7**2) / (2 * 5 * 6)"
+working = """
+1. Rearranged cosine rule: cos C = (a² + b² - c²) / (2ab), where c = 7 is opposite C.
+2. cos C = (25 + 36 - 49) / (2 × 5 × 6) = 12/60.
+3. Simplify: 1/5.
+
+Answer: 1/5
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -1010,6 +1057,13 @@ generated = true
 prompt = "A triangle has sides 7 cm, 8 cm and 13 cm. What is the largest angle, in degrees?"
 type = "short_answer"
 answer = "120"
+working = """
+1. The largest angle is opposite the longest side, 13 cm.
+2. cos C = (7² + 8² - 13²) / (2 × 7 × 8) = (49 + 64 - 169)/112 = -56/112 = -1/2.
+3. cos C = -1/2 gives C = 120°.
+
+Answer: 120
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
@@ -1411,6 +1465,12 @@ prompt = "Find the area of a triangle with sides 12 cm and 9 cm and an included 
 type = "short_answer"
 answer = "27"
 check = "0.5 * 12 * 9 * 0.5"
+working = """
+1. Area = 1/2 × a × b × sin C, where C is the angle between sides a and b.
+2. 1/2 × 12 × 9 × 0.5 = 54 × 0.5 = 27 cm².
+
+Answer: 27
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -1478,6 +1538,12 @@ prompt = "A parallelogram has sides 6 cm and 10 cm, with an angle of 30° betwee
 type = "short_answer"
 answer = "30"
 check = "6 * 10 * 0.5"
+working = """
+1. A diagonal splits the parallelogram into two equal triangles, so area = a × b × sin θ.
+2. 6 × 10 × 0.5 = 30 cm².
+
+Answer: 30
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -1526,6 +1592,13 @@ generated = true
 prompt = "Two roads leave a junction at 120° to each other. Town P is 3 km along one road and town Q is 5 km along the other. How far apart are the towns, in km? (cos 120° = -0.5)"
 type = "short_answer"
 answer = "7"
+working = """
+1. Cosine rule: PQ² = 3² + 5² - 2 × 3 × 5 × cos 120°.
+2. = 9 + 25 - 30 × (-0.5) = 34 + 15 = 49.
+3. PQ = √49 = 7 km.
+
+Answer: 7
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -1554,6 +1627,13 @@ generated = true
 prompt = "A triangle has area 24 cm², with sides 8 cm and 12 cm around an acute angle C. What is angle C, in degrees? (sin 30° = 0.5)"
 type = "short_answer"
 answer = "30"
+working = """
+1. Area = 1/2 × 8 × 12 × sin C = 48 sin C.
+2. 48 sin C = 24, so sin C = 0.5.
+3. C is acute, so C = 30°.
+
+Answer: 30
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
@@ -1958,6 +2038,12 @@ generated = true
 prompt = "The angle of elevation of the top of a 30 m building from a point on the ground is 45°. How far is the point from the foot of the building, in m?"
 type = "short_answer"
 answer = "30"
+working = """
+1. tan 45° = height ÷ distance, and tan 45° = 1.
+2. So distance = height = 30 m.
+
+Answer: 30
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -2025,6 +2111,12 @@ prompt = "A boy's eyes are 1.5 m above the ground. He sees the top of a 21.5 m p
 type = "short_answer"
 answer = "20"
 check = "21.5 - 1.5"
+working = """
+1. Measure from eye level: the pole top is 21.5 - 1.5 = 20 m above his eyes.
+2. tan 45° = 20 ÷ distance = 1, so the distance is 20 m.
+
+Answer: 20
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -2096,6 +2188,13 @@ prompt = "From the top of a 100 m cliff, the angles of depression of two boats i
 type = "short_answer"
 answer = "73.2"
 check = "100 * 1.732 - 100"
+working = """
+1. The angle of depression equals the angle of elevation from the boat. Distance from foot = 100 ÷ tan(angle).
+2. Near boat (45°): 100 ÷ 1 = 100 m. Far boat (30°): 100 ÷ (1/√3) = 100√3 = 173.2 m.
+3. Gap = 173.2 - 100 = 73.2 m.
+
+Answer: 73.2
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
@@ -2125,6 +2224,13 @@ prompt = "From a point, the elevation of a tower top is 30°. Walking 60 m towar
 type = "short_answer"
 answer = "51.96"
 check = "30 * 1.732"
+working = """
+1. In the triangle formed by the two viewing points and the top: the angle at the top is 60° - 30° = 30°, which equals the angle at the far point. So it is isosceles: the line from the near point to the top is 60 m.
+2. From the near point, height = 60 × sin 60° = 60 × √3/2 = 30√3.
+3. 30 × 1.732 = 51.96 m.
+
+Answer: 51.96
+"""
 difficulty = 0.8
 
 [[concepts.questions]]
@@ -2543,6 +2649,12 @@ prompt = "Write S30°W as a three-figure bearing, in degrees."
 type = "short_answer"
 answer = "210"
 check = "180 + 30"
+working = """
+1. S30°W means face south (180°), then turn 30° towards west (clockwise).
+2. 180 + 30 = 210°.
+
+Answer: 210
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -2550,6 +2662,12 @@ prompt = "Which compass bearing is the same as 135°?"
 type = "multiple_choice"
 options = ["S45°E", "N45°E", "S45°W", "N135°E"]
 answer = "S45°E"
+working = """
+1. 135° is between east (090°) and south (180°).
+2. From south, turn back towards east: 180 - 135 = 45°. So it is S45°E.
+
+Answer: S45°E
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -2577,6 +2695,12 @@ generated = true
 prompt = "What is the three-figure bearing of NNE, in degrees?"
 type = "short_answer"
 answer = "22.5"
+working = """
+1. NNE is halfway between N (0°) and NE (45°).
+2. 45 ÷ 2 = 22.5°.
+
+Answer: 22.5
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -2584,6 +2708,12 @@ prompt = "What is the smaller angle between the directions NE and S, in degrees?
 type = "short_answer"
 answer = "135"
 check = "180 - 45"
+working = """
+1. NE is 045° and S is 180°.
+2. 180 - 45 = 135°. (The other way round is 225°, which is bigger.)
+
+Answer: 135
+"""
 difficulty = 0.5
 
 [[concepts.questions]]

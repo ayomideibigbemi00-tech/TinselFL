@@ -308,6 +308,12 @@ prompt = "For a grouped distribution, Σfx = 480 and Σf = 40. What is the mean?
 type = "short_answer"
 answer = "12"
 check = "480 / 40"
+working = """
+1. Mean = Σfx ÷ Σf (total of frequency × value, divided by total frequency).
+2. 480 ÷ 40 = 12.
+
+Answer: 12
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -375,6 +381,13 @@ prompt = "Class marks 10, 20 and 30 have frequencies 3, 5 and 2. What is the mea
 type = "short_answer"
 answer = "19"
 check = "(10 * 3 + 20 * 5 + 30 * 2) / 10"
+working = """
+1. Σfx = 10 × 3 + 20 × 5 + 30 × 2 = 30 + 100 + 60 = 190.
+2. Σf = 3 + 5 + 2 = 10.
+3. Mean = 190 ÷ 10 = 19.
+
+Answer: 19
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -402,6 +415,12 @@ prompt = "Using an assumed mean A = 25, a grouped distribution has Σfd = 30 and
 type = "short_answer"
 answer = "25.5"
 check = "25 + 30 / 60"
+working = """
+1. Mean = A + Σfd ÷ Σf, where d is each value minus A.
+2. = 25 + 30 ÷ 60 = 25 + 0.5 = 25.5.
+
+Answer: 25.5
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -449,6 +468,13 @@ prompt = "Classes 0-4, 5-9 and 10-14 have frequencies 4, 10 and 6. What is the m
 type = "short_answer"
 answer = "7.5"
 check = "(2 * 4 + 7 * 10 + 12 * 6) / 20"
+working = """
+1. Class marks: 2, 7, 12.
+2. Σfx = 2 × 4 + 7 × 10 + 12 × 6 = 8 + 70 + 72 = 150. Σf = 20.
+3. Mean = 150 ÷ 20 = 7.5.
+
+Answer: 7.5
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -931,6 +957,13 @@ prompt = "Classes 0-9, 10-19, 20-29, 30-39 have frequencies 5, 10, 15, 10. Which
 type = "multiple_choice"
 options = ["20-29", "10-19", "30-39", "0-9"]
 answer = "20-29"
+working = """
+1. N = 5 + 10 + 15 + 10 = 40. The median is about the 20th value (N/2).
+2. Cumulative frequencies: 5, 15, 30, 40. The 20th value is after 15 and by 30.
+3. So the median class is 20-29.
+
+Answer: 20-29
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -1002,6 +1035,12 @@ prompt = "The modal class is 20-29 with frequency 15. The classes before and aft
 type = "short_answer"
 answer = "24.5"
 check = "19.5 + 5 / (5 + 5) * 10"
+working = """
+1. Mode = L + (d₁/(d₁ + d₂)) × c, where L is the lower boundary (19.5), c the width (10), d₁ = 15 - 10 = 5 and d₂ = 15 - 10 = 5.
+2. Mode = 19.5 + (5/10) × 10 = 19.5 + 5 = 24.5.
+
+Answer: 24.5
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -1009,6 +1048,12 @@ prompt = "For grouped data, N = 50, the median class is 40-49, the frequencies b
 type = "short_answer"
 answer = "44.5"
 check = "39.5 + (25 - 20) / 10 * 10"
+working = """
+1. Median = L + ((N/2 - F)/f) × c, with L = 39.5, N/2 = 25, F = 20, f = 10, c = 10.
+2. = 39.5 + (5/10) × 10 = 39.5 + 5 = 44.5.
+
+Answer: 44.5
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -1037,6 +1082,13 @@ generated = true
 prompt = "Classes 0-9, 10-19, 20-29, 30-39 have frequencies 5, 10, 15, 10. Find the median by formula, correct to 2 decimal places."
 type = "short_answer"
 answer = "22.83"
+working = """
+1. N = 40, so N/2 = 20. The median class is 20-29 (cumulative 5, 15, 30). L = 19.5, F = 15, f = 15, c = 10.
+2. Median = 19.5 + ((20 - 15)/15) × 10 = 19.5 + 3.333…
+3. = 22.83 to 2 decimal places.
+
+Answer: 22.83
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
@@ -1416,6 +1468,12 @@ prompt = "Frequencies are 3, 7, 10 and 5. What is the cumulative frequency of th
 type = "short_answer"
 answer = "20"
 check = "3 + 7 + 10"
+working = """
+1. Cumulative frequency is the running total.
+2. 3 + 7 + 10 = 20.
+
+Answer: 20
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -1442,6 +1500,12 @@ generated = true
 prompt = "An ogive is drawn for 120 values. At what cumulative frequency do you read across to find the median?"
 type = "short_answer"
 answer = "60"
+working = """
+1. The median is halfway through the data.
+2. 120 ÷ 2 = 60.
+
+Answer: 60
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -1489,6 +1553,12 @@ prompt = "On an ogive, each cumulative frequency is plotted against which value?
 type = "multiple_choice"
 options = ["The upper class boundary", "The class mark", "The lower class limit", "The class width"]
 answer = "The upper class boundary"
+working = """
+1. The cumulative frequency counts everything up to the END of the class.
+2. So it is plotted against the upper class boundary.
+
+Answer: The upper class boundary
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -1516,6 +1586,12 @@ prompt = "Cumulative frequencies are 6, 15, 31, 40 for classes 1-10, 11-20, 21-3
 type = "short_answer"
 answer = "16"
 check = "31 - 15"
+working = """
+1. A class's frequency is its cumulative frequency minus the one before.
+2. 31 - 15 = 16.
+
+Answer: 16
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -1974,6 +2050,12 @@ prompt = "From an ogive, Q₁ = 45 and Q₃ = 71. What is the semi-interquartile
 type = "short_answer"
 answer = "13"
 check = "(71 - 45) / 2"
+working = """
+1. Interquartile range = Q₃ - Q₁ = 71 - 45 = 26.
+2. Semi-interquartile range = half of that: 26 ÷ 2 = 13.
+
+Answer: 13
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -2021,6 +2103,12 @@ prompt = "An ogive is drawn for 160 values. At what cumulative frequency do you 
 type = "short_answer"
 answer = "120"
 check = "3 * 160 / 4"
+working = """
+1. The upper quartile is three quarters of the way through the data.
+2. 3/4 × 160 = 120.
+
+Answer: 120
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -2028,6 +2116,12 @@ prompt = "An ogive is drawn for 250 pupils. At what cumulative frequency do you 
 type = "short_answer"
 answer = "150"
 check = "60 / 100 * 250"
+working = """
+1. The 60th percentile is 60% of the way through the data.
+2. 60/100 × 250 = 150.
+
+Answer: 150
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -2054,6 +2148,13 @@ generated = true
 prompt = "Find the interquartile range of 3, 5, 6, 8, 9, 11, 14."
 type = "short_answer"
 answer = "6"
+working = """
+1. The data are in order, with 7 values. The median is the 4th value, 8.
+2. Q₁ is the middle of the lower half (3, 5, 6): 5. Q₃ is the middle of the upper half (9, 11, 14): 11.
+3. IQR = Q₃ - Q₁ = 11 - 5 = 6.
+
+Answer: 6
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -2508,6 +2609,12 @@ prompt = "What is the range of 12, 7, 19, 3, 15?"
 type = "short_answer"
 answer = "16"
 check = "19 - 3"
+working = """
+1. Range = largest - smallest.
+2. 19 - 3 = 16.
+
+Answer: 16
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -2576,6 +2683,13 @@ generated = true
 prompt = "Every value in a data set is 6. What is its standard deviation?"
 type = "short_answer"
 answer = "0"
+working = """
+1. Standard deviation measures how spread out the values are from the mean.
+2. The mean is 6 and every value equals it, so there is no spread.
+3. The standard deviation is 0.
+
+Answer: 0
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -2605,6 +2719,13 @@ prompt = "What is the mean deviation of 2, 4, 6, 8?"
 type = "short_answer"
 answer = "2"
 check = "(3 + 1 + 1 + 3) / 4"
+working = """
+1. Mean = (2 + 4 + 6 + 8) ÷ 4 = 20 ÷ 4 = 5.
+2. Distances from the mean (ignore signs): 3, 1, 1, 3. Total 8.
+3. Mean deviation = 8 ÷ 4 = 2.
+
+Answer: 2
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -2656,6 +2777,13 @@ prompt = "What is the variance of 1, 3, 5, 7, 9?"
 type = "short_answer"
 answer = "8"
 check = "(16 + 4 + 0 + 4 + 16) / 5"
+working = """
+1. Mean = 25 ÷ 5 = 5.
+2. Squared distances from the mean: 16, 4, 0, 4, 16. Total 40.
+3. Variance = 40 ÷ 5 = 8.
+
+Answer: 8
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -3083,12 +3211,24 @@ generated = true
 prompt = "A card is drawn from a pack of 52 playing cards. What is the probability that it is red? Give a fraction."
 type = "short_answer"
 answer = "1/2"
+working = """
+1. Half the cards are red (hearts and diamonds): 26 of 52.
+2. P(red) = 26/52 = 1/2.
+
+Answer: 1/2
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
 prompt = "Two fair dice are thrown. How many outcomes are in the sample space?"
 type = "short_answer"
 answer = "36"
+working = """
+1. Each die has 6 outcomes, and every outcome of one can pair with every outcome of the other.
+2. 6 × 6 = 36.
+
+Answer: 36
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -3135,6 +3275,13 @@ generated = true
 prompt = "Two fair coins are tossed. What is the probability of getting at least one head? Give a fraction."
 type = "short_answer"
 answer = "3/4"
+working = """
+1. The outcomes are HH, HT, TH, TT: 4 equally likely.
+2. Only TT has no head, so 3 have at least one head.
+3. P = 3/4.
+
+Answer: 3/4
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -3162,6 +3309,13 @@ prompt = "Two fair dice are thrown. What is the probability that the total is 10
 type = "short_answer"
 answer = "1/12"
 check = "3 / 36"
+working = """
+1. Ways to make 10: (4, 6), (5, 5), (6, 4). That is 3 ways.
+2. There are 36 outcomes, so P = 3/36.
+3. Simplify: 1/12.
+
+Answer: 1/12
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -3598,6 +3752,12 @@ prompt = "The probability that it rains tomorrow is 0.3. What is the probability
 type = "short_answer"
 answer = "0.7"
 check = "1 - 0.3"
+working = """
+1. An event and its opposite have probabilities that add to 1.
+2. 1 - 0.3 = 0.7.
+
+Answer: 0.7
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -3665,6 +3825,12 @@ prompt = "A die is thrown. What is the probability of a 1 or a number greater th
 type = "short_answer"
 answer = "1/2"
 check = "1 / 6 + 2 / 6"
+working = """
+1. Numbers greater than 4 are 5 and 6. Together with 1, the outcomes we want are 1, 5, 6: 3 outcomes.
+2. P = 3/6 = 1/2.
+
+Answer: 1/2
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -3672,6 +3838,12 @@ prompt = "Which pair of events is mutually exclusive when one die is thrown?"
 type = "multiple_choice"
 options = ["Getting an even number and getting a 3", "Getting an even number and getting a 4", "Getting a number less than 4 and getting a 2", "Getting a prime number and getting a 5"]
 answer = "Getting an even number and getting a 3"
+working = """
+1. Mutually exclusive events cannot happen together.
+2. 3 is odd, so 'even' and 'a 3' cannot both happen. The others can (4 is even; 2 is less than 4; 5 is prime).
+
+Answer: Getting an even number and getting a 3
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -3759,6 +3931,13 @@ prompt = "A card is drawn from a pack of 52. What is the probability that it is 
 type = "short_answer"
 answer = "4/13"
 check = "4 / 52 + 13 / 52 - 1 / 52"
+working = """
+1. Queens: 4. Clubs: 13. The queen of clubs is in both, so count it once: 4 + 13 - 1 = 16.
+2. P = 16/52.
+3. Simplify (divide by 4): 4/13.
+
+Answer: 4/13
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
@@ -4151,6 +4330,13 @@ prompt = "A coin is tossed and a die is thrown. What is the probability of a tai
 type = "short_answer"
 answer = "1/4"
 check = "1 / 2 * 3 / 6"
+working = """
+1. The coin and die do not affect each other (independent), so multiply.
+2. P(tail) = 1/2 and P(even) = 3/6 = 1/2.
+3. 1/2 × 1/2 = 1/4.
+
+Answer: 1/4
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -4198,6 +4384,12 @@ prompt = "A bag has 3 red and 2 blue balls. One is taken, replaced, and another 
 type = "short_answer"
 answer = "9/25"
 check = "3 / 5 * 3 / 5"
+working = """
+1. With replacement, the bag is the same for both picks. P(red) = 3/5 each time.
+2. 3/5 × 3/5 = 9/25.
+
+Answer: 9/25
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -4265,6 +4457,13 @@ prompt = "A bag has 4 green and 6 yellow sweets. Two are taken without replaceme
 type = "short_answer"
 answer = "2/15"
 check = "4 / 10 * 3 / 9"
+working = """
+1. First pick: 4 green out of 10, so 4/10.
+2. Without replacement, 3 green are left out of 9: 3/9.
+3. 4/10 × 3/9 = 12/90 = 2/15.
+
+Answer: 2/15
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -4292,6 +4491,13 @@ prompt = "The probabilities that A and B hit a target are 0.7 and 0.5, independe
 type = "short_answer"
 answer = "0.85"
 check = "1 - 0.3 * 0.5"
+working = """
+1. Easier to find the opposite: both miss. P(A misses) = 0.3 and P(B misses) = 0.5.
+2. P(both miss) = 0.3 × 0.5 = 0.15.
+3. P(at least one hits) = 1 - 0.15 = 0.85.
+
+Answer: 0.85
+"""
 difficulty = 0.7
 
 [[concepts.questions]]

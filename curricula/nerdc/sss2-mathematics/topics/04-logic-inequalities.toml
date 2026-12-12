@@ -376,6 +376,13 @@ prompt = "What is the inverse of 'If it rains, the match is cancelled'?"
 type = "multiple_choice"
 options = ["If it does not rain, the match is not cancelled.", "If the match is cancelled, it rains.", "If the match is not cancelled, it does not rain.", "It rains and the match is cancelled."]
 answer = "If it does not rain, the match is not cancelled."
+working = """
+1. The inverse of 'if p then q' is 'if not p then not q'.
+2. p = 'it rains', q = 'the match is cancelled'.
+3. So: 'If it does not rain, the match is not cancelled.'
+
+Answer: If it does not rain, the match is not cancelled.
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -383,6 +390,13 @@ prompt = "Premises: 'All mangoes in the basket are ripe.' 'This fruit is a mango
 type = "multiple_choice"
 options = ["This fruit is ripe.", "All ripe fruit are mangoes.", "This fruit is not ripe.", "No conclusion can be drawn."]
 answer = "This fruit is ripe."
+working = """
+1. The first premise says every mango in the basket is ripe.
+2. The second says this fruit is one of them.
+3. So it must be ripe: 'This fruit is ripe.'
+
+Answer: This fruit is ripe.
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -411,6 +425,12 @@ prompt = "Which statement always has the same truth value as p ⇒ q?"
 type = "multiple_choice"
 options = ["~q ⇒ ~p", "q ⇒ p", "~p ⇒ ~q", "p ∧ q"]
 answer = "~q ⇒ ~p"
+working = """
+1. The contrapositive ~q ⇒ ~p always has the same truth value as p ⇒ q.
+2. The converse (q ⇒ p) and the inverse (~p ⇒ ~q) do not.
+
+Answer: ~q ⇒ ~p
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -458,6 +478,13 @@ generated = true
 prompt = "True or false: 'If x = 3 then x² = 9. We know x² = 9, so x = 3' is a valid argument."
 type = "true_false"
 answer = "False"
+working = """
+1. The argument uses the converse: from q it concludes p. That is not valid.
+2. Counter-example: x = -3 also gives x² = 9.
+3. So the argument is not valid. The statement is false.
+
+Answer: False
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -924,6 +951,12 @@ prompt = "Solve 3 - 2x < 7."
 type = "multiple_choice"
 options = ["x > -2", "x < -2", "x > 2", "x < 5"]
 answer = "x > -2"
+working = """
+1. Take 3 from both sides: -2x < 4.
+2. Divide by -2. Dividing by a negative number turns the sign round: x > -2.
+
+Answer: x > -2
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -952,6 +985,13 @@ generated = true
 prompt = "What is the largest integer x for which 5x - 3 < 2x + 9?"
 type = "short_answer"
 answer = "3"
+working = """
+1. Take 2x from both sides: 3x - 3 < 9. Add 3: 3x < 12.
+2. Divide by 3: x < 4.
+3. The largest integer less than 4 is 3.
+
+Answer: 3
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -1000,6 +1040,13 @@ generated = true
 prompt = "How many integers satisfy -3 < 2x + 1 ≤ 7?"
 type = "short_answer"
 answer = "5"
+working = """
+1. Take 1 from all three parts: -4 < 2x ≤ 6.
+2. Divide all parts by 2: -2 < x ≤ 3.
+3. The integers are -1, 0, 1, 2, 3. That is 5.
+
+Answer: 5
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -1027,6 +1074,12 @@ prompt = "Solve -1 ≤ (x - 3)/2 < 4."
 type = "multiple_choice"
 options = ["1 ≤ x < 11", "-5 ≤ x < 5", "1 < x ≤ 11", "-1 ≤ x < 8"]
 answer = "1 ≤ x < 11"
+working = """
+1. Multiply all three parts by 2: -2 ≤ x - 3 < 8.
+2. Add 3 to all three parts: 1 ≤ x < 11.
+
+Answer: 1 ≤ x < 11
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
@@ -1417,6 +1470,12 @@ generated = true
 prompt = "True or false: the point (1, 2) satisfies 2x + y < 5."
 type = "true_false"
 answer = "True"
+working = """
+1. Put x = 1 and y = 2 in: 2 × 1 + 2 = 4.
+2. 4 < 5, so the point satisfies the inequality. The statement is true.
+
+Answer: True
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -1424,6 +1483,12 @@ prompt = "When showing y ≥ 2x - 1, how should the boundary line be drawn?"
 type = "multiple_choice"
 options = ["Solid", "Broken (dashed)", "It is not drawn"]
 answer = "Solid"
+working = """
+1. A solid line means points on the line are included (≤ or ≥). A broken line means they are not (< or >).
+2. ≥ includes the line, so draw it solid.
+
+Answer: Solid
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -1472,6 +1537,13 @@ prompt = "Which point lies in the region x ≥ 0, y ≥ 0, x + y ≤ 4?"
 type = "multiple_choice"
 options = ["(1, 2)", "(3, 2)", "(-1, 1)", "(5, 0)"]
 answer = "(1, 2)"
+working = """
+1. Test each point against all three conditions.
+2. (3, 2): 3 + 2 = 5 > 4 ✗. (-1, 1): x < 0 ✗. (5, 0): 5 > 4 ✗.
+3. (1, 2): x ≥ 0, y ≥ 0 and 1 + 2 = 3 ≤ 4 ✓.
+
+Answer: (1, 2)
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -1542,6 +1614,13 @@ prompt = "A region lies below the broken line y = 3 and on or above the solid li
 type = "multiple_choice"
 options = ["y < 3 and y ≥ x", "y ≤ 3 and y > x", "y > 3 and y ≤ x", "y < 3 and y ≤ x"]
 answer = "y < 3 and y ≥ x"
+working = """
+1. Below a broken line means strictly less: y < 3.
+2. On or above a solid line means greater than or equal: y ≥ x.
+3. So: y < 3 and y ≥ x.
+
+Answer: y < 3 and y ≥ x
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -1978,6 +2057,13 @@ prompt = "A school bus can carry at most 40 pupils. There are x boys and y girls
 type = "multiple_choice"
 options = ["x + y ≤ 40", "x + y < 40", "x + y ≥ 40", "xy ≤ 40"]
 answer = "x + y ≤ 40"
+working = """
+1. Total pupils = x + y.
+2. 'At most 40' means 40 or fewer: ≤ 40.
+3. So x + y ≤ 40.
+
+Answer: x + y ≤ 40
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -2049,6 +2135,13 @@ generated = true
 prompt = "The feasible region has vertices (0, 0), (5, 0), (3, 4) and (0, 5). What is the maximum value of x + 3y?"
 type = "short_answer"
 answer = "15"
+working = """
+1. The maximum of a linear expression over the region is at a vertex. Test each one.
+2. (0, 0) → 0. (5, 0) → 5. (3, 4) → 3 + 12 = 15. (0, 5) → 0 + 15 = 15.
+3. The maximum is 15.
+
+Answer: 15
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -2056,6 +2149,13 @@ prompt = "The feasible region has vertices (2, 1), (6, 1), (2, 5). What is the m
 type = "short_answer"
 answer = "13"
 check = "4 * 2 + 5 * 1"
+working = """
+1. Test C = 4x + 5y at each vertex.
+2. (2, 1) → 8 + 5 = 13. (6, 1) → 24 + 5 = 29. (2, 5) → 8 + 25 = 33.
+3. The minimum is 13.
+
+Answer: 13
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -2107,6 +2207,13 @@ prompt = "The feasible region has vertices (0, 0), (6, 0), (4, 3) and (0, 5). Pr
 type = "short_answer"
 answer = "320"
 check = "50 * 4 + 40 * 3"
+working = """
+1. Test P = 50x + 40y at each vertex.
+2. (0, 0) → 0. (6, 0) → 300. (4, 3) → 200 + 120 = 320. (0, 5) → 200.
+3. The maximum profit is ₦320.
+
+Answer: 320
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
