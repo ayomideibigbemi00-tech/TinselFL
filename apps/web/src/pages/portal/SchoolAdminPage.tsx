@@ -117,6 +117,17 @@ export function SchoolAdminPage() {
         </section>
       )}
 
+      <section className="card" aria-labelledby="curriculum-heading">
+        <div className="card-head">
+          <h2 id="curriculum-heading">Curriculum</h2>
+          <Link to="/school-admin/curriculum">Upload your scheme of work</Link>
+        </div>
+        <p className="muted">
+          Tinsel splits your scheme of work into classes, subjects and topics,
+          and you check the split before anything is made from it.
+        </p>
+      </section>
+
       <section className="card" aria-labelledby="staff-heading">
         <h2 id="staff-heading">Teachers and their classes</h2>
         <p className="muted">

@@ -289,3 +289,78 @@ export interface InstitutionSummary {
   school_admins: number;
   pending_requests: number;
 }
+
+// Curriculum upload (school admins). See docs/curriculum-upload.md.
+
+export type IssueLevel = "must_fix" | "check" | "note";
+
+export interface SchemeTopic {
+  title: string;
+  details: string[];
+  weeks: number[];
+  line: number;
+  /** Tinsel already has content for this topic ("" if not). */
+  reuse_topic_id: string;
+  reuse_topic_name: string;
+}
+
+export interface SchemeSection {
+  index: number;
+  label: string;
+  class_level: ClassLevel | "";
+  class_label: string;
+  class_source: "label" | "guessed" | "missing" | "chosen";
+  class_note: string;
+  subject: string;
+  subject_known: boolean;
+  term: number;
+  line: number;
+  topics: SchemeTopic[];
+  breaks: { text: string; weeks: number[] }[];
+}
+
+export interface SchemeIssue {
+  level: IssueLevel;
+  code: string;
+  message: string;
+  section: number | null;
+  line: number | null;
+}
+
+export interface SchemeUploadSummary {
+  upload_id: string;
+  filename: string;
+  file_kind: "docx" | "pdf" | "text";
+  status: "draft" | "confirmed";
+  uploaded_at: number;
+  classes: ClassLevel[];
+  sections: number;
+  topics: number;
+  must_fix: number;
+}
+
+export interface SchemeUpload extends SchemeUploadSummary {
+  training_allowed: boolean;
+  can_confirm: boolean;
+  confirmed_at: number;
+  section_list: SchemeSection[];
+  issues: SchemeIssue[];
+  skipped: { line: number; text: string }[];
+}
+
+export interface SchemeUploadRequest {
+  filename?: string;
+  content_base64?: string;
+  text?: string;
+  training_allowed: boolean;
+}
+
+export interface SectionEdit {
+  section: number;
+  class_level?: ClassLevel;
+  subject?: string;
+  term?: number;
+  drop?: boolean;
+  drop_topics?: number[];
+  rename_topics?: Record<number, string>;
+}

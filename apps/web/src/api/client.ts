@@ -15,7 +15,11 @@ import type {
   Membership,
   NextActivity,
   Recommendation,
+  SchemeUpload,
+  SchemeUploadRequest,
+  SchemeUploadSummary,
   SchoolOverview,
+  SectionEdit,
   StaffMember,
   Student,
   StudentDetail,
@@ -141,6 +145,21 @@ export function createApi(
       post<InviteCode>("/api/v1/invite-codes", { role, valid_days: validDays }),
     revokeInviteCode: (code: string) =>
       post<InviteCode>(`/api/v1/school/invite-codes/${enc(code)}/revoke`),
+
+    // Curriculum upload (school admins): upload a scheme of work, correct
+    // how it was split into classes, then confirm it.
+    schemeUploads: () =>
+      request<SchemeUploadSummary[]>("/api/v1/school/curriculum/uploads"),
+    schemeUpload: (uploadId: string) =>
+      request<SchemeUpload>(`/api/v1/school/curriculum/uploads/${enc(uploadId)}`),
+    uploadScheme: (upload: SchemeUploadRequest) =>
+      post<SchemeUpload>("/api/v1/school/curriculum/uploads", upload),
+    editSchemeUpload: (uploadId: string, edits: SectionEdit[]) =>
+      post<SchemeUpload>(`/api/v1/school/curriculum/uploads/${enc(uploadId)}/edits`, {
+        edits,
+      }),
+    confirmSchemeUpload: (uploadId: string) =>
+      post<SchemeUpload>(`/api/v1/school/curriculum/uploads/${enc(uploadId)}/confirm`),
 
     // Tinsel admin portal.
     institutions: () => request<InstitutionSummary[]>("/api/v1/platform/institutions"),

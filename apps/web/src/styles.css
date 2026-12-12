@@ -2844,7 +2844,7 @@ a:hover {
   padding: 12px 0;
 }
 
-.gap-row:not(.concept-band-row):not(.code-row):not(.answer-row) {
+.gap-row:not(.concept-band-row):not(.code-row):not(.answer-row):not(.scheme-topic-row) {
   flex-direction: column;
   align-items: flex-start;
 }
@@ -3124,4 +3124,54 @@ a.stat:hover {
   align-self: flex-start;
   margin: 2px 0 0;
   font-size: 14px;
+}
+
+/* Curriculum upload: one card per class, subject and term. */
+.scheme-section > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.scheme-section > summary::-webkit-details-marker {
+  display: none;
+}
+
+.scheme-section > summary h2::before {
+  content: "▸";
+  margin-right: 8px;
+  color: var(--muted);
+}
+
+.scheme-section[open] > summary h2::before {
+  content: "▾";
+}
+
+.scheme-section > summary h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.scheme-controls {
+  margin: 16px 0 8px;
+}
+
+.scheme-topic-row {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  padding: 8px 0;
+}
+
+.field textarea {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-small);
+  padding: 10px 14px;
+  font: inherit;
+  font-weight: 400;
+  background: var(--card);
+  color: inherit;
+  resize: vertical;
 }

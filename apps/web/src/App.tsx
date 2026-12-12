@@ -11,6 +11,7 @@ import { PrivacyPage } from "./pages/PrivacyPage";
 import { SchoolPage } from "./pages/SchoolPage";
 import { SignInPage } from "./pages/SignInPage";
 import { ClassReportPage } from "./pages/portal/ClassReportPage";
+import { CurriculumPage, CurriculumUploadPage } from "./pages/portal/CurriculumPage";
 import { PlatformPage } from "./pages/portal/PlatformPage";
 import { SchoolAdminPage } from "./pages/portal/SchoolAdminPage";
 import { StudentDetailPage } from "./pages/portal/StudentDetailPage";
@@ -36,6 +37,11 @@ export function AppRoutes() {
         <Route path="/teach/students/:membershipId" element={<StudentDetailPage />} />
         <Route path="/teach/:classLevel" element={<ClassReportPage />} />
         <Route path="/school-admin" element={<SchoolAdminPage />} />
+        <Route path="/school-admin/curriculum" element={<CurriculumPage />} />
+        <Route
+          path="/school-admin/curriculum/:uploadId"
+          element={<CurriculumUploadPage />}
+        />
         <Route path="/platform" element={<PlatformPage />} />
         <Route path="/learn" element={<LearnPage />} />
         <Route path="/concepts/:conceptId" element={<ConceptPage />} />
