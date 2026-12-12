@@ -36,6 +36,9 @@ class Targets:
     extra: int = 3  # asked for on top of a shortfall, to cover rejections
 
 
+DEFAULT_TARGETS = Targets()
+
+
 @dataclass
 class ConceptResult:
     concept_id: str
@@ -94,16 +97,19 @@ def generate_concept(
     run_id: str,
     brief: ConceptBrief,
     *,
-    targets: Targets = Targets(),
+    targets: Targets = DEFAULT_TARGETS,
     avoid: list[str] | None = None,
     max_rounds: int = 3,
     max_tokens: int = 16384,
+    start: ConceptResult | None = None,
 ) -> ConceptResult:
     """Ask the model for a concept's content, keep only what passes every
-    check, and ask again for any shortfall, up to ``max_rounds`` times."""
+    check, and ask again for any shortfall, up to ``max_rounds`` times.
+    ``start`` tops up content a concept already has."""
 
-    result = ConceptResult(brief.concept_id)
+    result = start or ConceptResult(brief.concept_id)
     seen = {question_key(prompt) for prompt in avoid or []}
+    seen |= {question_key(q["prompt"], q.get("options", ())) for q in result.questions}
     feedback: list[str] = []
 
     for round_number in range(1, max_rounds + 1):
@@ -154,9 +160,14 @@ def generate_concept(
 
         verdicts: list[Verdict] = []
         verdicts += [verify_lesson(d) for d in _items(reply, "lessons")[:need_lessons]]
-        verdicts += [verify_example(d) for d in _items(reply, "examples")]
-        _drop_repeated_examples(verdicts, result.examples)
-        verdicts += [verify_question(d, seen) for d in _items(reply, "questions")]
+        # Only the kinds that were asked for, so a top-up never pushes out
+        # content the concept already has.
+        if need_examples:
+            verdicts += [verify_example(d) for d in _items(reply, "examples")]
+            _drop_repeated_examples(verdicts, result.examples)
+
+        if need_questions:
+            verdicts += [verify_question(d, seen) for d in _items(reply, "questions")]
         log.record_verdicts(
             draft_id,
             concept_id=brief.concept_id,
@@ -317,7 +328,7 @@ def generate_topic(
     source: dict,
     out_dir: Path,
     concept_ids: list[str] | None = None,
-    targets: Targets = Targets(),
+    targets: Targets = DEFAULT_TARGETS,
     max_rounds: int = 3,
 ) -> tuple[Path, str]:
     """Generate a topic into ``out_dir`` (never into ``curricula/``) and

@@ -16,6 +16,7 @@ import json
 import os
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
@@ -94,26 +95,58 @@ def estimate_neurons(model: str, usage: Usage) -> float:
 Transport = Callable[[str, dict, dict[str, str], float], dict]
 
 
+RETRY_DELAYS = (5.0, 20.0)  # seconds before the 2nd and 3rd attempt
+
+
+def _where(url: str) -> str:
+    """The host and model of a URL, without the account ID in its path."""
+
+    parts = urllib.parse.urlsplit(url)
+    model = parts.path.split("/ai/run/")[-1] if "/ai/run/" in parts.path else ""
+    return f"{parts.netloc} {model}".strip()
+
+
 def http_post_json(
-    url: str, body: dict, headers: dict[str, str], timeout: float
+    url: str,
+    body: dict,
+    headers: dict[str, str],
+    timeout: float,
+    delays: tuple[float, ...] = RETRY_DELAYS,
 ) -> dict:
+    """POST JSON and return the JSON reply. A dropped connection, a time-out,
+    HTTP 429 or a 5xx answer is retried after each of ``delays``."""
+
     request = urllib.request.Request(
         url,
         data=json.dumps(body).encode(),
         headers={"Content-Type": "application/json", **headers},
         method="POST",
     )
+    where = _where(url)
 
-    try:
-        with urllib.request.urlopen(request, timeout=timeout) as response:
-            return json.loads(response.read().decode())
-    except urllib.error.HTTPError as exc:
-        detail = exc.read().decode(errors="replace")[:500]
-        raise RunnerError(f"{url} answered HTTP {exc.code}: {detail}") from exc
-    except (urllib.error.URLError, TimeoutError, OSError) as exc:
-        raise RunnerError(f"Could not reach {url}: {exc}") from exc
-    except json.JSONDecodeError as exc:
-        raise RunnerError(f"{url} did not answer with JSON") from exc
+    for attempt in range(len(delays) + 1):
+        last = attempt == len(delays)
+
+        try:
+            with urllib.request.urlopen(request, timeout=timeout) as response:
+                return json.loads(response.read().decode())
+        except urllib.error.HTTPError as exc:
+            if not last and (exc.code == 429 or exc.code >= 500):
+                time.sleep(delays[attempt])
+                continue
+
+            detail = exc.read().decode(errors="replace")[:500]
+            raise RunnerError(f"{where} answered HTTP {exc.code}: {detail}") from exc
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            if not last:
+                time.sleep(delays[attempt])
+                continue
+
+            raise RunnerError(f"Could not reach {where}: {exc}") from exc
+        except json.JSONDecodeError as exc:
+            raise RunnerError(f"{where} did not answer with JSON") from exc
+
+    raise AssertionError("unreachable")
 
 
 def _messages(system: str, prompt: str) -> list[dict[str, str]]:

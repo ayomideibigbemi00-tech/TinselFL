@@ -9,6 +9,12 @@ the API: learners never wait on a model.
     python -m tools.generate outline --subject jss1_mathematics \\
         --source tools/generate/sources/nerdc-jss1-mathematics.md
 
+    # Have a second model review a generated topic (reword or drop only;
+    # drops are topped up by the drafting model and reviewed in turn)
+    python -m tools.generate review --bundle curricula/nerdc/jss1-mathematics \\
+        --generated build/generated/jss1-mathematics/topics/03-fractions.toml \\
+        --source tools/generate/sources/nerdc-jss1-mathematics.md
+
     # Check that a runner answers
     python -m tools.generate ping --runner cloudflare
 
@@ -81,6 +87,20 @@ def main(argv: list[str] | None = None) -> int:
     runner_options(outline)
     source_options(outline)
 
+    review = commands.add_parser("review", help="second-model review of a topic")
+    review.add_argument("--bundle", type=Path, required=True)
+    review.add_argument("--generated", type=Path, required=True)
+    review.add_argument("--out", type=Path, default=DEFAULT_OUT / "reviewed")
+    review.add_argument("--concept", action="append", dest="concepts")
+    review.add_argument("--review-model", default=None)
+    review.add_argument(
+        "--no-top-up",
+        action="store_true",
+        help="leave concepts short instead of drafting replacements",
+    )
+    runner_options(review)
+    source_options(review)
+
     ping = commands.add_parser("ping", help="check that a runner answers")
     runner_options(ping)
 
@@ -106,6 +126,24 @@ def main(argv: list[str] | None = None) -> int:
             return 0
 
         text, source = _source(args)
+
+        if args.command == "review":
+            from .review import review_topic, reviewer_from_name
+
+            target, report = review_topic(
+                reviewer_from_name(args.runner, args.review_model),
+                None if args.no_top_up else runner_from_name(args.runner, args.model),
+                log,
+                bundle=args.bundle,
+                generated=args.generated,
+                source_text=text,
+                source=source,
+                out_dir=args.out,
+                concept_ids=args.concepts,
+            )
+            print(report)
+            print(f"Reviewed topic written to {target} (not into curricula/).")
+            return 0 if "Not usable yet" not in report else 1
 
         if args.command == "outline":
             from .outline import generate_outline
