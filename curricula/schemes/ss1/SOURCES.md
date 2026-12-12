@@ -24,10 +24,10 @@ the published syllabus.
 | `biology.txt` | All terms | syllabus.ng Biology | Same topics in the same order. |
 | `chemistry.txt` | All terms | syllabus.ng Chemistry | Match on matter, formulae, chemical combination, gas laws, separation, acids, water, carbon compounds. A goes further (mole concept, bonding, rates, equilibrium); B only: chemical industries. |
 | `physics.txt` | All terms | syllabus.ng Physics | Match on quantities, motion, vectors, work and energy, heat, fluids, particulate nature of matter. B only: electric charges and fields, gravitational field, solar collector. A adds projectiles, waves and SHM. |
-| `agricultural-science.txt` | All terms | syllabus.ng index lists the subject (page not read) | Gap: second source to read. |
-| `further-mathematics.txt` | All terms (term 1 partly cut off) | syllabus.ng index lists the subject (page not read) | Gap: second source to read. |
-| `food-and-nutrition.txt` | All terms | syllabus.ng index lists the subject (page not read) | Gap: second source to read. |
-| `geography.txt` | All terms | None read | Gap: second source to read. |
+| `agricultural-science.txt` | All terms | syllabus.ng Agricultural Science | Same topics in the same order, up to pasture and forage. A adds plant nutrients, irrigation, drainage and pollution. |
+| `further-mathematics.txt` | All terms (term 1 partly cut off) | syllabus.ng Further Mathematics | Same topics in the same order. |
+| `food-and-nutrition.txt` | All terms | syllabus.ng Food and Nutrition | Same topics in the same order. B's reproductive health week is left out as off-subject. |
+| `geography.txt` | All terms | syllabus.ng Geography | Match on the earth, rocks, relief, Nigeria's setting, climate, population, resources, transport and map reading. B only: communication, manufacturing, commerce, ECOWAS, GIS. Gap: GIS is in the WAEC syllabus; to cover in SS2 or SS3. |
 | `technical-drawing.txt` | Term 1 only | syllabus.ng Technical Drawing, all terms | Term 1 matches; terms 2 and 3 follow B. |
 | `government.txt` | Not on the page read | syllabus.ng Government | Follows B. Matches the WAEC Government syllabus's first part (concepts, forms and organs of government). |
 | `economics.txt` | Not on the page read | syllabus.ng Economics | Follows B. Labour market week split into efficiency, wages and unemployment. |

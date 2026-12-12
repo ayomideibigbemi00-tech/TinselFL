@@ -1,0 +1,37 @@
+SS 2 FURTHER MATHEMATICS
+
+FIRST TERM
+Week 1: Quadratic equations; nature of roots; sum and product of roots
+Week 2: Polynomials: operations and the remainder theorem
+Week 3: Polynomials: the factor theorem
+Week 4: Cubic equations and their factorisation
+Week 5: Logical reasoning; propositions and truth tables
+Week 6: Trigonometric functions and their graphs
+Week 7: Trigonometric identities; inverse trigonometric functions
+Week 8: Tangent and normal to a curve
+Week 9: Revision
+Week 10: Examination
+
+SECOND TERM
+Week 1: Limits and differentiation from first principles
+Week 2: Rules of differentiation; sums, products and quotients
+Week 3: The chain rule
+Week 4: Differentiating trigonometric, logarithmic and exponential functions
+Week 5: Applications of differentiation; rates of change
+Week 6: Maximum and minimum points
+Week 7: The circle; equation of a circle
+Week 8: Conic sections; parabola, ellipse and hyperbola
+Week 9: Revision
+Week 10: Examination
+
+THIRD TERM
+Week 1: Sample space and events
+Week 2: Permutations
+Week 3: Combinations
+Week 4: Dynamics; Newton's laws and motion
+Week 5: Work, power and energy; projectiles
+Week 6: Binomial expansion
+Week 7: Integration; rules and definite integrals
+Week 8: Applications of integration; areas under curves
+Week 9: Revision
+Week 10: Examination

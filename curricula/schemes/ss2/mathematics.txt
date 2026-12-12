@@ -1,0 +1,37 @@
+SS 2 MATHEMATICS
+
+FIRST TERM
+Week 1: Revision of SS1 work
+Week 2: Numbers and approximation; errors and percentage error
+Week 3: Logarithm tables and calculators; numbers less than one
+Week 4: Sequences and series; arithmetic and geometric progressions
+Week 5: Quadratic equations; forming equations from roots and word problems
+Week 6: Quadratic graphs; reading roots from a graph
+Week 7: Simultaneous equations; one linear and one quadratic
+Week 8: Graphical solutions of linear and quadratic equations
+Week 9: Revision
+Week 10: Examination
+
+SECOND TERM
+Week 1: Straight-line graphs; gradient and intercept
+Week 2: Circle geometry: chords and angles in a circle
+Week 3: Circle geometry: cyclic quadrilaterals
+Week 4: Circle geometry: tangents and the alternate segment theorem
+Week 5: Trigonometry: the sine rule
+Week 6: Trigonometry: the cosine rule
+Week 7: Algebraic fractions; simplifying and solving
+Week 8: Applying trigonometry to bearings and heights
+Week 9: Revision
+Week 10: Examination
+
+THIRD TERM
+Week 1: Linear programming: forming inequalities
+Week 2: Linear programming: graphical solutions and optimum values
+Week 3: Bearings and distances
+Week 4: Angles of elevation and depression in three dimensions
+Week 5: Frequency distribution; grouped data
+Week 6: Cumulative frequency; the ogive; quartiles
+Week 7: Measures of spread; range, mean deviation and standard deviation
+Week 8: Probability; combined events
+Week 9: Revision
+Week 10: Examination
