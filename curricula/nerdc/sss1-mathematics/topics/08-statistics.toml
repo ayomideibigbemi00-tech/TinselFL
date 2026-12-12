@@ -309,6 +309,12 @@ prompt = "What is the class mark (mid-point) of the class 20-29?"
 type = "short_answer"
 answer = "24.5"
 check = "(20 + 29) / 2"
+working = """
+1. Class mark = (lowest + highest) ÷ 2.
+2. (20 + 29) ÷ 2 = 49 ÷ 2 = 24.5.
+
+Answer: 24.5
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -357,6 +363,12 @@ prompt = "Marks are recorded as whole numbers. What are the class boundaries of 
 type = "multiple_choice"
 options = ["39.5 and 49.5", "40 and 49", "40 and 50", "39 and 50"]
 answer = "39.5 and 49.5"
+working = """
+1. With whole numbers there is a gap of 1 between classes (39 to 40, 49 to 50). The boundaries sit halfway across each gap.
+2. Lower boundary: 40 - 0.5 = 39.5. Upper boundary: 49 + 0.5 = 49.5.
+
+Answer: 39.5 and 49.5
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -364,6 +376,12 @@ prompt = "A frequency polygon is drawn by plotting each frequency against what?"
 type = "multiple_choice"
 options = ["The class mark", "The lower class boundary", "The upper class boundary", "The class width"]
 answer = "The class mark"
+working = """
+1. A frequency polygon joins points placed at the middle of each class.
+2. So each frequency is plotted against the class mark (mid-point).
+
+Answer: The class mark
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -371,6 +389,12 @@ prompt = "Heights: 150-154 (3 pupils), 155-159 (8), 160-164 (11), 165-169 (6). H
 type = "short_answer"
 answer = "17"
 check = "11 + 6"
+working = """
+1. 160 cm or taller means the classes 160-164 and 165-169.
+2. 11 + 6 = 17 pupils.
+
+Answer: 17
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -439,6 +463,12 @@ prompt = "In a histogram with unequal class widths, a class of width 4 has frequ
 type = "short_answer"
 answer = "3"
 check = "12 / 4"
+working = """
+1. With unequal widths, the bar's area shows the frequency, so height = frequency ÷ class width.
+2. 12 ÷ 4 = 3.
+
+Answer: 3
+"""
 difficulty = 0.6
 
 [[concepts.questions]]

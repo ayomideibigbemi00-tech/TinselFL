@@ -357,6 +357,13 @@ generated = true
 prompt = "A circle has radius 13 cm. A chord is 24 cm long. How far is the chord from the centre, in cm?"
 type = "short_answer"
 answer = "5"
+working = """
+1. The line from the centre at right angles to a chord cuts it in half: 24 ÷ 2 = 12 cm.
+2. This makes a right-angled triangle with hypotenuse 13 (the radius) and side 12.
+3. distance = √(13² - 12²) = √(169 - 144) = √25 = 5 cm.
+
+Answer: 5
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -364,6 +371,13 @@ prompt = "Find the length of the arc of a sector with angle 90° and radius 14 c
 type = "short_answer"
 answer = "22"
 check = "90 / 360 * 2 * 22 / 7 * 14"
+working = """
+1. Arc length = (angle/360) × 2πr.
+2. 2πr = 2 × 22/7 × 14 = 88 cm. 90/360 = 1/4.
+3. Arc = 88 ÷ 4 = 22 cm.
+
+Answer: 22
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -390,6 +404,13 @@ generated = true
 prompt = "A chord is 6 cm from the centre of a circle of radius 10 cm. How long is the chord, in cm?"
 type = "short_answer"
 answer = "16"
+working = """
+1. The perpendicular from the centre cuts the chord in half. Half the chord, the distance 6 and the radius 10 form a right-angled triangle.
+2. half chord = √(10² - 6²) = √(100 - 36) = √64 = 8 cm.
+3. chord = 2 × 8 = 16 cm.
+
+Answer: 16
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -476,6 +497,14 @@ generated = true
 prompt = "A chord subtends 30° at the centre of a circle of radius 14 cm. Find the area of the minor segment, in cm², correct to 2 decimal places. (π = 22/7, sin 30° = 0.5)"
 type = "short_answer"
 answer = "2.33"
+working = """
+1. Segment = sector - triangle.
+2. Sector = 30/360 × 22/7 × 14 × 14 = 1/12 × 616 = 51.333… cm².
+3. Triangle = 1/2 × r × r × sin 30° = 1/2 × 14 × 14 × 0.5 = 49 cm².
+4. Segment = 51.333… - 49 = 2.333…, which is 2.33 cm² to 2 decimal places.
+
+Answer: 2.33
+"""
 difficulty = 0.8
 
 [[concepts.questions]]
@@ -885,6 +914,12 @@ prompt = "What is the curved surface area of a cone with base radius 14 cm and s
 type = "short_answer"
 answer = "880"
 check = "22 / 7 * 14 * 20"
+working = """
+1. Curved surface area of a cone = πrl, where l is the slant height.
+2. 22/7 × 14 × 20 = 44 × 20 = 880 cm².
+
+Answer: 880
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -912,6 +947,13 @@ prompt = "A sector of angle 216° and radius 10 cm is formed into a cone. What i
 type = "short_answer"
 answer = "6"
 check = "216 / 360 * 10"
+working = """
+1. The arc of the sector becomes the circumference of the cone's base.
+2. Arc = 216/360 × 2π × 10 = 0.6 × 20π = 12π.
+3. Base circumference 2πr = 12π, so r = 6 cm.
+
+Answer: 6
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -958,6 +1000,12 @@ generated = true
 prompt = "A sector of angle 216° and radius 10 cm is formed into a cone with base radius 6 cm. What is the vertical height of the cone, in cm?"
 type = "short_answer"
 answer = "8"
+working = """
+1. The sector's radius (10 cm) becomes the slant height. Slant height, base radius and height form a right-angled triangle.
+2. h = √(10² - 6²) = √(100 - 36) = √64 = 8 cm.
+
+Answer: 8
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -965,6 +1013,13 @@ prompt = "A cone has base radius 3 cm and slant height 9 cm. What angle, in degr
 type = "short_answer"
 answer = "120"
 check = "360 * 3 / 9"
+working = """
+1. The sector's radius is the slant height, 9 cm. Its arc must equal the base circumference, 2π × 3 = 6π.
+2. Full circle of radius 9 has circumference 18π. The fraction needed is 6π/18π = 1/3.
+3. 1/3 × 360° = 120°.
+
+Answer: 120
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -1376,6 +1431,13 @@ prompt = "What is the total surface area of a cuboid 5 cm by 4 cm by 3 cm, in cm
 type = "short_answer"
 answer = "94"
 check = "2 * (5 * 4 + 5 * 3 + 4 * 3)"
+working = """
+1. A cuboid has 3 pairs of matching faces: 5 × 4, 5 × 3 and 4 × 3.
+2. One of each: 20 + 15 + 12 = 47 cm².
+3. Two of each: 2 × 47 = 94 cm².
+
+Answer: 94
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -1443,6 +1505,13 @@ prompt = "What is the total surface area of a solid cone with base radius 7 cm a
 type = "short_answer"
 answer = "704"
 check = "22 / 7 * 7 * (7 + 25)"
+working = """
+1. Total surface = curved surface + base = πrl + πr².
+2. Curved: 22/7 × 7 × 25 = 22 × 25 = 550 cm². Base: 22/7 × 7 × 7 = 154 cm².
+3. Total = 550 + 154 = 704 cm².
+
+Answer: 704
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -1490,6 +1559,13 @@ prompt = "A cylindrical tank of radius 7 m and height 5 m is open at the top. Wh
 type = "short_answer"
 answer = "374"
 check = "22 / 7 * 7**2 + 2 * 22 / 7 * 7 * 5"
+working = """
+1. Open at the top means only one circle (the base) plus the curved side.
+2. Base: 22/7 × 7 × 7 = 154 m². Curved side: 2πrh = 2 × 22/7 × 7 × 5 = 220 m².
+3. Total = 154 + 220 = 374 m².
+
+Answer: 374
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -1519,6 +1595,13 @@ prompt = "A triangular prism is 10 cm long. Its cross-section is a right-angled 
 type = "short_answer"
 answer = "132"
 check = "2 * (3 * 4 / 2) + (3 + 4 + 5) * 10"
+working = """
+1. Two triangle ends: each is 1/2 × 3 × 4 = 6 cm², so 12 cm².
+2. Three rectangles, each 10 cm long: (3 + 4 + 5) × 10 = 120 cm².
+3. Total = 12 + 120 = 132 cm².
+
+Answer: 132
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
@@ -1901,6 +1984,13 @@ prompt = "A square-based pyramid has base side 6 cm and height 10 cm. What is it
 type = "short_answer"
 answer = "120"
 check = "6 * 6 * 10 / 3"
+working = """
+1. Volume of a pyramid = 1/3 × base area × height.
+2. Base area = 6 × 6 = 36 cm².
+3. V = 1/3 × 36 × 10 = 12 × 10 = 120 cm³.
+
+Answer: 120
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -1948,6 +2038,13 @@ prompt = "A prism is 10 cm long. Its cross-section is a right-angled triangle wi
 type = "short_answer"
 answer = "60"
 check = "3 * 4 / 2 * 10"
+working = """
+1. Volume of a prism = cross-section area × length.
+2. Cross-section = 1/2 × 3 × 4 = 6 cm².
+3. V = 6 × 10 = 60 cm³.
+
+Answer: 60
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -1955,6 +2052,13 @@ prompt = "What is the volume of a cone with base radius 7 cm and height 12 cm, i
 type = "short_answer"
 answer = "616"
 check = "22 / 7 * 7**2 * 12 / 3"
+working = """
+1. V = 1/3 × πr²h.
+2. πr² = 22/7 × 7 × 7 = 154.
+3. V = 1/3 × 154 × 12 = 154 × 4 = 616 cm³.
+
+Answer: 616
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -2022,6 +2126,13 @@ prompt = "A rectangular-based pyramid has volume 144 cm³ and base 8 cm by 6 cm.
 type = "short_answer"
 answer = "9"
 check = "3 * 144 / (8 * 6)"
+working = """
+1. V = 1/3 × base area × height. Base area = 8 × 6 = 48 cm².
+2. 144 = 1/3 × 48 × h = 16h.
+3. h = 144 ÷ 16 = 9 cm.
+
+Answer: 9
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -2491,6 +2602,12 @@ prompt = "A cone is cut parallel to its base, halfway up. What fraction of the c
 type = "short_answer"
 answer = "1/8"
 check = "(1 / 2)**3"
+working = """
+1. The small cone is similar to the whole cone, with every length halved (scale factor 1/2).
+2. Volumes scale by the cube of the length factor: (1/2)³ = 1/8.
+
+Answer: 1/8
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -2540,6 +2657,13 @@ prompt = "A bucket is a cone frustum with top radius 14 cm, bottom radius 7 cm a
 type = "short_answer"
 answer = "2156"
 check = "22 / 7 * 6 * (14**2 + 14 * 7 + 7**2) / 3"
+working = """
+1. R = 14, r = 7, h = 6. R² + Rr + r² = 196 + 98 + 49 = 343.
+2. V = 1/3 × 22/7 × 6 × 343. 1/3 × 6 = 2 and 343 ÷ 7 = 49.
+3. V = 2 × 22 × 49 = 2,156 cm³.
+
+Answer: 2156
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -2569,6 +2693,13 @@ prompt = "A cone has volume 640 cm³. The top part, of one quarter the height, i
 type = "short_answer"
 answer = "630"
 check = "640 - 640 * (1 / 4)**3"
+working = """
+1. The cut-off top is a similar cone with scale factor 1/4.
+2. Its volume is (1/4)³ = 1/64 of the whole: 640 ÷ 64 = 10 cm³.
+3. Frustum = 640 - 10 = 630 cm³.
+
+Answer: 630
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
@@ -2598,6 +2729,13 @@ prompt = "A square pyramid of base side 10 cm and height 12 cm has its top cut o
 type = "short_answer"
 answer = "350"
 check = "10 * 10 * 12 / 3 - 5 * 5 * 6 / 3"
+working = """
+1. Whole pyramid: 1/3 × 10 × 10 × 12 = 400 cm³.
+2. The cut is halfway up, so the top pyramid has scale factor 1/2: base side 5 cm, height 6 cm. Volume = 1/3 × 25 × 6 = 50 cm³.
+3. Frustum = 400 - 50 = 350 cm³.
+
+Answer: 350
+"""
 difficulty = 0.8
 
 [[concepts.questions]]
@@ -2982,6 +3120,12 @@ prompt = "When two solids are glued face to face, what happens to the glued face
 type = "multiple_choice"
 options = ["They are left out", "They are counted twice", "They are counted once", "They are added as extra faces"]
 answer = "They are left out"
+working = """
+1. The glued faces are pressed together inside the new solid, so you cannot see or touch them.
+2. They are not part of the outside surface, so they are left out.
+
+Answer: They are left out
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -3033,6 +3177,13 @@ prompt = "A cuboid 10 cm by 10 cm by 5 cm has a square pyramid of height 6 cm on
 type = "short_answer"
 answer = "700"
 check = "10 * 10 * 5 + 10 * 10 * 6 / 3"
+working = """
+1. Cuboid: 10 × 10 × 5 = 500 cm³.
+2. Pyramid: 1/3 × 10 × 10 × 6 = 200 cm³.
+3. Total = 500 + 200 = 700 cm³.
+
+Answer: 700
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -3062,6 +3213,13 @@ prompt = "A cone of radius 7 cm and height 9 cm sits on a cylinder of radius 7 c
 type = "short_answer"
 answer = "1848"
 check = "22 / 7 * 49 * 9 + 22 / 7 * 49 * 9 / 3"
+working = """
+1. πr² = 22/7 × 7 × 7 = 154.
+2. Cylinder: 154 × 9 = 1,386 cm³. Cone: 1/3 × 154 × 9 = 462 cm³.
+3. Total = 1,386 + 462 = 1,848 cm³.
+
+Answer: 1848
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -3113,6 +3271,13 @@ prompt = "A cylindrical hole of radius 3.5 cm is drilled right through a 10 cm c
 type = "short_answer"
 answer = "615"
 check = "10**3 - 22 / 7 * 3.5**2 * 10"
+working = """
+1. Cube: 10 × 10 × 10 = 1,000 cm³.
+2. The hole is a cylinder 10 cm long: πr²h = 22/7 × 3.5 × 3.5 × 10 = 11 × 3.5 × 10 = 385 cm³.
+3. Left = 1,000 - 385 = 615 cm³.
+
+Answer: 615
+"""
 difficulty = 0.6
 
 [[concepts.questions]]

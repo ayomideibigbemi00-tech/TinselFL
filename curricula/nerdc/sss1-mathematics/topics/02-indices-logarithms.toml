@@ -313,6 +313,13 @@ prompt = "Evaluate 3⁴ ÷ 3². Give a number."
 type = "short_answer"
 answer = "9"
 check = "3**4 / 3**2"
+working = """
+1. When dividing powers of the same number, subtract the indices: 3⁴ ÷ 3² = 3⁴⁻² = 3².
+2. 3² = 9.
+3. Check: 81 ÷ 9 = 9.
+
+Answer: 9
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -380,6 +387,13 @@ prompt = "Evaluate 25^(1/2) × 2⁻³. Give a fraction in lowest terms, for exam
 type = "short_answer"
 answer = "5/8"
 check = "5 * 2**-3"
+working = """
+1. A power of 1/2 means square root: 25^(1/2) = √25 = 5.
+2. A negative power means 1 over: 2⁻³ = 1/2³ = 1/8.
+3. 5 × 1/8 = 5/8.
+
+Answer: 5/8
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -387,6 +401,12 @@ prompt = "Simplify (x⁴)³ ÷ x⁵."
 type = "multiple_choice"
 options = ["x⁷", "x²", "x¹²", "x⁶⁰"]
 answer = "x⁷"
+working = """
+1. A power of a power: multiply the indices. (x⁴)³ = x¹².
+2. Dividing: subtract the indices. x¹² ÷ x⁵ = x⁷.
+
+Answer: x⁷
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -414,6 +434,13 @@ prompt = "Evaluate 32^(3/5)."
 type = "short_answer"
 answer = "8"
 check = "2**3"
+working = """
+1. 32^(3/5) means take the 5th root, then cube.
+2. The 5th root of 32 is 2, because 2 × 2 × 2 × 2 × 2 = 32.
+3. 2³ = 8.
+
+Answer: 8
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -858,6 +885,12 @@ generated = true
 prompt = "Solve 3ˣ = 81. Give the value of x."
 type = "short_answer"
 answer = "4"
+working = """
+1. Write 81 as a power of 3: 81 = 3 × 3 × 3 × 3 = 3⁴.
+2. So 3ˣ = 3⁴. The bases match, so the powers match: x = 4.
+
+Answer: 4
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -924,6 +957,13 @@ generated = true
 prompt = "Solve 2^(x + 3) = 64. Give the value of x."
 type = "short_answer"
 answer = "3"
+working = """
+1. Write 64 as a power of 2: 64 = 2⁶.
+2. So x + 3 = 6.
+3. x = 3. Check: 2⁶ = 64.
+
+Answer: 3
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -990,6 +1030,13 @@ generated = true
 prompt = "Solve 27ˣ = 9. Give x as a fraction, for example 1/2."
 type = "short_answer"
 answer = "2/3"
+working = """
+1. Write both as powers of 3: 27 = 3³ and 9 = 3².
+2. So (3³)ˣ = 3², which is 3^(3x) = 3².
+3. 3x = 2, so x = 2/3.
+
+Answer: 2/3
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -1016,6 +1063,13 @@ generated = true
 prompt = "Solve 10^(2x - 1) = 0.001. Give the value of x."
 type = "short_answer"
 answer = "-1"
+working = """
+1. Write 0.001 as a power of 10: 0.001 = 1/1000 = 10⁻³.
+2. So 2x - 1 = -3.
+3. 2x = -2, so x = -1.
+
+Answer: -1
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
@@ -1390,6 +1444,13 @@ generated = true
 prompt = "Find log₅ 125."
 type = "short_answer"
 answer = "3"
+working = """
+1. log₅ 125 asks: 5 to what power gives 125?
+2. 5³ = 125.
+3. So log₅ 125 = 3.
+
+Answer: 3
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -1456,6 +1517,13 @@ generated = true
 prompt = "Find log₁₀ 0.001."
 type = "short_answer"
 answer = "-3"
+working = """
+1. log₁₀ 0.001 asks: 10 to what power gives 0.001?
+2. 0.001 = 1/1000 = 10⁻³.
+3. So log₁₀ 0.001 = -3.
+
+Answer: -3
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -1482,6 +1550,12 @@ generated = true
 prompt = "Find x if logₓ 49 = 2."
 type = "short_answer"
 answer = "7"
+working = """
+1. logₓ 49 = 2 means x² = 49.
+2. A base must be positive, so x = 7.
+
+Answer: 7
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -1550,6 +1624,13 @@ prompt = "Find log₄ 8."
 type = "multiple_choice"
 options = ["2", "3/2", "2/3", "1/2"]
 answer = "3/2"
+working = """
+1. Let log₄ 8 = y, so 4ʸ = 8.
+2. Write both as powers of 2: (2²)ʸ = 2³, so 2y = 3.
+3. y = 3/2.
+
+Answer: 3/2
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
@@ -1942,6 +2023,13 @@ generated = true
 prompt = "True or false: log(3 + 7) = log 3 + log 7."
 type = "true_false"
 answer = "False"
+working = """
+1. The law is log a + log b = log(ab): adding logs matches multiplying, not adding.
+2. log 3 + log 7 = log 21. But log(3 + 7) = log 10 = 1.
+3. log 21 is not 1, so the statement is false.
+
+Answer: False
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -1988,6 +2076,13 @@ generated = true
 prompt = "Simplify log₂ 12 + log₂ 2 - log₂ 3."
 type = "short_answer"
 answer = "3"
+working = """
+1. Adding logs means multiply; subtracting means divide: log₂(12 × 2 ÷ 3).
+2. 12 × 2 ÷ 3 = 8. So it is log₂ 8.
+3. 2³ = 8, so log₂ 8 = 3.
+
+Answer: 3
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -2015,6 +2110,13 @@ prompt = "Given log 2 = 0.3010 and log 3 = 0.4771, find log 18."
 type = "short_answer"
 answer = "1.2552"
 check = "0.3010 + 2 * 0.4771"
+working = """
+1. Write 18 using 2 and 3: 18 = 2 × 3 × 3.
+2. So log 18 = log 2 + log 3 + log 3 = 0.3010 + 2 × 0.4771.
+3. 0.3010 + 0.9542 = 1.2552.
+
+Answer: 1.2552
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -2061,6 +2163,13 @@ generated = true
 prompt = "Simplify 2 log 5 + log 40 - log 10."
 type = "short_answer"
 answer = "2"
+working = """
+1. 2 log 5 = log 5² = log 25.
+2. Now log 25 + log 40 - log 10 = log(25 × 40 ÷ 10) = log 100.
+3. 10² = 100, so log 100 = 2.
+
+Answer: 2
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -2490,6 +2599,13 @@ generated = true
 prompt = "What is the characteristic of log 4,520?"
 type = "short_answer"
 answer = "3"
+working = """
+1. The characteristic is the whole-number part of the log. For a number of 1 or more, it is one less than the number of digits before the point.
+2. 4,520 has 4 digits, so the characteristic is 4 - 1 = 3.
+3. (4,520 = 4.52 × 10³.)
+
+Answer: 3
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -2537,6 +2653,13 @@ prompt = "log 2.5 = 0.3979. What is log 250?"
 type = "short_answer"
 answer = "2.3979"
 check = "2 + 0.3979"
+working = """
+1. 250 = 2.5 × 100 = 2.5 × 10².
+2. log 250 = log 2.5 + log 10² = 0.3979 + 2.
+3. = 2.3979.
+
+Answer: 2.3979
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -2563,6 +2686,13 @@ generated = true
 prompt = "The logarithm of a number is 3.6990. The antilog of 0.6990 is 5. What is the number? Give it without commas."
 type = "short_answer"
 answer = "5000"
+working = """
+1. The decimal part 0.6990 gives the digits: antilog 0.6990 = 5.
+2. The characteristic 3 means × 10³.
+3. So the number is 5 × 1000 = 5000.
+
+Answer: 5000
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -2631,6 +2761,13 @@ prompt = "Which number has logarithm 2̄.3010 (that is, -2 + 0.3010)? (log 2 = 0
 type = "multiple_choice"
 options = ["0.02", "0.2", "200", "0.002"]
 answer = "0.02"
+working = """
+1. The decimal part 0.3010 gives the digits: antilog 0.3010 = 2.
+2. The characteristic -2 (bar 2) means × 10⁻² = ÷ 100.
+3. So the number is 2 ÷ 100 = 0.02.
+
+Answer: 0.02
+"""
 difficulty = 0.7
 
 [[concepts.questions]]

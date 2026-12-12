@@ -286,6 +286,12 @@ generated = true
 prompt = "What is the exact value of cos 60°? Give your answer as a fraction."
 type = "short_answer"
 answer = "1/2"
+working = """
+1. Take an equilateral triangle of side 2 and cut it in half. You get a right-angled triangle with hypotenuse 2 and a 60° angle whose adjacent side is 1.
+2. cos 60° = adjacent ÷ hypotenuse = 1/2.
+
+Answer: 1/2
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -355,6 +361,13 @@ prompt = "What is the exact value of tan 60°?"
 type = "multiple_choice"
 options = ["√3", "1/√3", "√3/2", "1"]
 answer = "√3"
+working = """
+1. Use the half-equilateral triangle: hypotenuse 2, short side 1, and by Pythagoras the other side is √(4 - 1) = √3.
+2. At 60°, the opposite side is √3 and the adjacent side is 1.
+3. tan 60° = √3 ÷ 1 = √3.
+
+Answer: √3
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -382,6 +395,12 @@ prompt = "What is the exact value of 2 sin 30° × tan 45°?"
 type = "short_answer"
 answer = "1"
 check = "2 * (1 / 2) * 1"
+working = """
+1. sin 30° = 1/2 and tan 45° = 1.
+2. 2 × 1/2 × 1 = 1.
+
+Answer: 1
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -389,6 +408,12 @@ prompt = "A kite string 20 m long makes an angle of 30° with the level ground. 
 type = "short_answer"
 answer = "10"
 check = "20 * (1 / 2)"
+working = """
+1. The string is the hypotenuse and the height is opposite the 30° angle, so use sin.
+2. height = 20 × sin 30° = 20 × 1/2 = 10 m.
+
+Answer: 10
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -852,6 +877,12 @@ prompt = "In which quadrant are both sine and cosine negative?"
 type = "multiple_choice"
 options = ["Third (180° to 270°)", "Second (90° to 180°)", "Fourth (270° to 360°)", "First (0° to 90°)"]
 answer = "Third (180° to 270°)"
+working = """
+1. Remember 'All Students Take Chemistry': in the 1st quadrant all are positive, in the 2nd only sine, in the 3rd only tangent, in the 4th only cosine.
+2. So sine and cosine are both negative in the third quadrant, from 180° to 270°.
+
+Answer: Third (180° to 270°)
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -900,6 +931,12 @@ generated = true
 prompt = "What is the exact value of sin 150°? Give your answer as a fraction."
 type = "short_answer"
 answer = "1/2"
+working = """
+1. 150° is in the 2nd quadrant, where sine is positive. Its reference angle is 180 - 150 = 30°.
+2. sin 150° = sin 30° = 1/2.
+
+Answer: 1/2
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -927,6 +964,12 @@ generated = true
 prompt = "What is the exact value of tan 135°?"
 type = "short_answer"
 answer = "-1"
+working = """
+1. 135° is in the 2nd quadrant, where tangent is negative. Its reference angle is 180 - 135 = 45°.
+2. tan 135° = -tan 45° = -1.
+
+Answer: -1
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -997,6 +1040,13 @@ prompt = "Solve sin x = √3/2 for 0° ≤ x ≤ 360°."
 type = "multiple_choice"
 options = ["x = 60° or 120°", "x = 60° or 240°", "x = 30° or 150°", "x = 60° or 300°"]
 answer = "x = 60° or 120°"
+working = """
+1. sin 60° = √3/2, so one answer is x = 60°.
+2. Sine is also positive in the 2nd quadrant: 180 - 60 = 120°.
+3. So x = 60° or 120°.
+
+Answer: x = 60° or 120°
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
@@ -1375,12 +1425,24 @@ generated = true
 prompt = "What is the maximum value of y = 4 sin x?"
 type = "short_answer"
 answer = "4"
+working = """
+1. sin x is never more than 1.
+2. So 4 sin x is never more than 4 × 1 = 4. It reaches 4 at x = 90°.
+
+Answer: 4
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
 prompt = "After how many degrees does the graph of y = sin x repeat itself?"
 type = "short_answer"
 answer = "360"
+working = """
+1. Going once round the circle (360°) brings you back to the start.
+2. So the sine graph repeats every 360°.
+
+Answer: 360
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -1431,6 +1493,12 @@ prompt = "At what value of x between 0° and 360° does y = cos x reach its mini
 type = "multiple_choice"
 options = ["180°", "90°", "270°", "360°"]
 answer = "180°"
+working = """
+1. cos x is smallest (-1) when the point on the unit circle is furthest left.
+2. That happens at x = 180°.
+
+Answer: 180°
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -1458,6 +1526,13 @@ generated = true
 prompt = "How many solutions does sin x = 0.5 have for 0° ≤ x ≤ 360°?"
 type = "short_answer"
 answer = "2"
+working = """
+1. sin 30° = 0.5. Sine is also positive in the 2nd quadrant: 180 - 30 = 150°.
+2. In the 3rd and 4th quadrants sine is negative.
+3. So there are 2 solutions: 30° and 150°.
+
+Answer: 2
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -1887,6 +1962,12 @@ prompt = "The bearing of B from A is 070°. What is the bearing of A from B, in 
 type = "short_answer"
 answer = "250"
 check = "70 + 180"
+working = """
+1. The back bearing differs by 180°.
+2. 70 is less than 180, so add: 70 + 180 = 250°.
+
+Answer: 250
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -1935,6 +2016,12 @@ prompt = "A ship sails 10 km on a bearing of 030°. How far east of its start is
 type = "short_answer"
 answer = "5"
 check = "10 * 0.5"
+working = """
+1. The bearing is measured from north. The east distance is opposite the 30° angle, so use sin.
+2. east = 10 × sin 30° = 10 × 0.5 = 5 km.
+
+Answer: 5
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -1962,12 +2049,25 @@ prompt = "A plane flies 200 km on a bearing of 060°. How far north of its start
 type = "short_answer"
 answer = "100"
 check = "200 * 0.5"
+working = """
+1. The bearing is measured from north. The north distance is adjacent to the 60° angle, so use cos.
+2. north = 200 × cos 60° = 200 × 0.5 = 100 km.
+
+Answer: 100
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
 prompt = "A cyclist rides 5 km due south, then 12 km due west. How far is the cyclist from the start, in km?"
 type = "short_answer"
 answer = "13"
+working = """
+1. South and west are at right angles, so the distance from the start is the hypotenuse.
+2. 5² + 12² = 25 + 144 = 169.
+3. √169 = 13 km.
+
+Answer: 13
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
