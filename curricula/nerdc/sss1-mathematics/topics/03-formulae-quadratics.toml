@@ -369,6 +369,12 @@ prompt = "Make u the subject of v² = u² + 2as."
 type = "multiple_choice"
 options = ["u = √(v² - 2as)", "u = v - √(2as)", "u = (v² - 2as)²", "u = v² - 2as"]
 answer = "u = √(v² - 2as)"
+working = """
+1. Take 2as from both sides: v² - 2as = u².
+2. Take the square root of both sides: u = √(v² - 2as).
+
+Answer: u = √(v² - 2as)
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -396,6 +402,13 @@ generated = true
 prompt = "If T = 2π√(l/g), find l when T = 2π and g = 10."
 type = "short_answer"
 answer = "10"
+working = """
+1. Put in the numbers: 2π = 2π√(l/10).
+2. Divide both sides by 2π: 1 = √(l/10).
+3. Square both sides: 1 = l/10, so l = 10.
+
+Answer: 10
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -445,6 +458,13 @@ prompt = "Make l the subject of T = 2π√(l/g)."
 type = "multiple_choice"
 options = ["l = gT²/(4π²)", "l = gT/(2π)", "l = T²/(4π²g)", "l = 4π²g/T²"]
 answer = "l = gT²/(4π²)"
+working = """
+1. Divide both sides by 2π: T/(2π) = √(l/g).
+2. Square both sides: T²/(4π²) = l/g.
+3. Multiply both sides by g: l = gT²/(4π²).
+
+Answer: l = gT²/(4π²)
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -473,6 +493,14 @@ prompt = "Make x the subject of y = (2x + 1)/(x - 3)."
 type = "multiple_choice"
 options = ["x = (3y + 1)/(y - 2)", "x = (3y - 1)/(y + 2)", "x = (y + 1)/(2 - 3y)", "x = (3y + 1)/(y + 2)"]
 answer = "x = (3y + 1)/(y - 2)"
+working = """
+1. Multiply both sides by (x - 3): y(x - 3) = 2x + 1, so xy - 3y = 2x + 1.
+2. Get the x terms on one side: xy - 2x = 3y + 1.
+3. Take out x as a factor: x(y - 2) = 3y + 1.
+4. Divide by (y - 2): x = (3y + 1)/(y - 2).
+
+Answer: x = (3y + 1)/(y - 2)
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
@@ -879,6 +907,13 @@ prompt = "Solve x² - 7x + 12 = 0. What are the roots?"
 type = "multiple_choice"
 options = ["3 and 4", "-3 and -4", "2 and 6", "-2 and -6"]
 answer = "3 and 4"
+working = """
+1. Find two numbers that multiply to 12 and add to -7: -3 and -4.
+2. So (x - 3)(x - 4) = 0.
+3. If two things multiply to 0, one of them is 0: x - 3 = 0 or x - 4 = 0. So x = 3 or x = 4.
+
+Answer: 3 and 4
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -932,6 +967,13 @@ prompt = "Solve x² + 2x - 15 = 0. What are the roots?"
 type = "multiple_choice"
 options = ["-5 and 3", "5 and -3", "-5 and -3", "5 and 3"]
 answer = "-5 and 3"
+working = """
+1. Find two numbers that multiply to -15 and add to 2: 5 and -3.
+2. So (x + 5)(x - 3) = 0.
+3. x + 5 = 0 gives x = -5; x - 3 = 0 gives x = 3.
+
+Answer: -5 and 3
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -962,6 +1004,13 @@ prompt = "Solve 3x² = 12x. What are the roots?"
 type = "multiple_choice"
 options = ["0 and 4", "4 only", "0 and -4", "2 and -2"]
 answer = "0 and 4"
+working = """
+1. Bring everything to one side: 3x² - 12x = 0. (Do not divide by x: that would lose the root x = 0.)
+2. Take out the common factor 3x: 3x(x - 4) = 0.
+3. So 3x = 0, giving x = 0, or x - 4 = 0, giving x = 4.
+
+Answer: 0 and 4
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -1038,6 +1087,13 @@ prompt = "Solve 2x² - x - 6 = 0. What are the roots?"
 type = "multiple_choice"
 options = ["2 and -3/2", "-2 and 3/2", "3 and -2", "1/2 and -6"]
 answer = "2 and -3/2"
+working = """
+1. a × c = 2 × (-6) = -12. Two numbers that multiply to -12 and add to -1: -4 and 3.
+2. Split the middle: 2x² - 4x + 3x - 6 = 2x(x - 2) + 3(x - 2) = (2x + 3)(x - 2).
+3. (2x + 3)(x - 2) = 0, so x = 2 or 2x = -3, giving x = -3/2.
+
+Answer: 2 and -3/2
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
@@ -1452,6 +1508,13 @@ prompt = "What number must be added to both sides of x² + 10x = 3 to complete t
 type = "short_answer"
 answer = "25"
 check = "(10 / 2)**2"
+working = """
+1. To complete the square, add (half the x number)².
+2. Half of 10 is 5, and 5² = 25.
+3. So add 25: x² + 10x + 25 = (x + 5)².
+
+Answer: 25
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -1501,6 +1564,12 @@ prompt = "Solve (x + 1)² = 36. What are the roots?"
 type = "multiple_choice"
 options = ["5 and -7", "-5 and 7", "35 and -37", "6 and -6"]
 answer = "5 and -7"
+working = """
+1. Take the square root of both sides. Remember both signs: x + 1 = 6 or x + 1 = -6.
+2. x + 1 = 6 gives x = 5. x + 1 = -6 gives x = -7.
+
+Answer: 5 and -7
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -1530,6 +1599,13 @@ prompt = "x² - 8x + 5 = 0 is rewritten as (x - 4)² = k. What is k?"
 type = "short_answer"
 answer = "11"
 check = "4**2 - 5"
+working = """
+1. (x - 4)² = x² - 8x + 16.
+2. Move the 5: x² - 8x = -5. Add 16 to both sides: x² - 8x + 16 = 11.
+3. So (x - 4)² = 11, and k = 11.
+
+Answer: 11
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -1602,6 +1678,13 @@ prompt = "Solve x² + 2x - 2 = 0 by completing the square."
 type = "multiple_choice"
 options = ["x = -1 ± √3", "x = 1 ± √3", "x = -1 ± √2", "x = -2 ± √3"]
 answer = "x = -1 ± √3"
+working = """
+1. Move the number: x² + 2x = 2.
+2. Add (half of 2)² = 1 to both sides: x² + 2x + 1 = 3, so (x + 1)² = 3.
+3. Square root: x + 1 = ±√3, so x = -1 ± √3.
+
+Answer: x = -1 ± √3
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
@@ -2052,6 +2135,13 @@ prompt = "For 3x² - 2x - 5 = 0, what is the value of b² - 4ac?"
 type = "short_answer"
 answer = "64"
 check = "(-2)**2 - 4 * 3 * (-5)"
+working = """
+1. Here a = 3, b = -2, c = -5.
+2. b² = (-2)² = 4. 4ac = 4 × 3 × (-5) = -60.
+3. b² - 4ac = 4 - (-60) = 64.
+
+Answer: 64
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -2078,6 +2168,13 @@ generated = true
 prompt = "How many real roots does x² + 4x + 7 = 0 have?"
 type = "short_answer"
 answer = "0"
+working = """
+1. The discriminant b² - 4ac tells us: positive → 2 roots, zero → 1, negative → none.
+2. b² - 4ac = 16 - 4 × 1 × 7 = 16 - 28 = -12.
+3. It is negative, so there are 0 real roots.
+
+Answer: 0
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -2131,6 +2228,13 @@ prompt = "Use the formula to solve x² - 6x + 4 = 0."
 type = "multiple_choice"
 options = ["x = 3 ± √5", "x = -3 ± √5", "x = 3 ± √13", "x = 6 ± √5"]
 answer = "x = 3 ± √5"
+working = """
+1. The formula is x = (-b ± √(b² - 4ac)) / 2a. Here a = 1, b = -6, c = 4.
+2. b² - 4ac = 36 - 16 = 20. √20 = √(4 × 5) = 2√5.
+3. x = (6 ± 2√5) / 2 = 3 ± √5.
+
+Answer: x = 3 ± √5
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -2160,6 +2264,13 @@ generated = true
 prompt = "Find the positive value of k for which 4x² + kx + 1 = 0 has equal roots."
 type = "short_answer"
 answer = "4"
+working = """
+1. Equal roots happen when b² - 4ac = 0.
+2. k² - 4 × 4 × 1 = 0, so k² = 16.
+3. k = ±4. The positive value is 4.
+
+Answer: 4
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
@@ -2552,6 +2663,13 @@ prompt = "Which equation has roots 3 and 5?"
 type = "multiple_choice"
 options = ["x² - 8x + 15 = 0", "x² + 8x + 15 = 0", "x² - 2x - 15 = 0", "x² + 2x - 15 = 0"]
 answer = "x² - 8x + 15 = 0"
+working = """
+1. If the roots are 3 and 5, the equation is (x - 3)(x - 5) = 0.
+2. Expand: x² - 5x - 3x + 15 = x² - 8x + 15.
+3. So x² - 8x + 15 = 0.
+
+Answer: x² - 8x + 15 = 0
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -2601,6 +2719,13 @@ prompt = "Which equation has roots -2 and 6?"
 type = "multiple_choice"
 options = ["x² - 4x - 12 = 0", "x² + 4x - 12 = 0", "x² - 8x + 12 = 0", "x² + 4x + 12 = 0"]
 answer = "x² - 4x - 12 = 0"
+working = """
+1. The equation is (x + 2)(x - 6) = 0.
+2. Expand: x² - 6x + 2x - 12 = x² - 4x - 12.
+3. So x² - 4x - 12 = 0.
+
+Answer: x² - 4x - 12 = 0
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -2629,6 +2754,12 @@ prompt = "What is the product of the roots of 2x² + 7x - 8 = 0?"
 type = "short_answer"
 answer = "-4"
 check = "-8 / 2"
+working = """
+1. For ax² + bx + c = 0, the product of the roots is c/a.
+2. c/a = -8/2 = -4.
+
+Answer: -4
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -2697,6 +2828,13 @@ prompt = "Which equation has roots 2/3 and -1?"
 type = "multiple_choice"
 options = ["3x² + x - 2 = 0", "3x² - x - 2 = 0", "3x² + x + 2 = 0", "2x² + x - 3 = 0"]
 answer = "3x² + x - 2 = 0"
+working = """
+1. Write each root as a bracket: x = 2/3 gives (3x - 2), and x = -1 gives (x + 1).
+2. (3x - 2)(x + 1) = 3x² + 3x - 2x - 2 = 3x² + x - 2.
+3. So 3x² + x - 2 = 0.
+
+Answer: 3x² + x - 2 = 0
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
@@ -3086,6 +3224,12 @@ prompt = "Where does the graph of y = x² - 4 cross the x-axis?"
 type = "multiple_choice"
 options = ["x = 2 and x = -2", "x = 4 only", "x = -4 only", "It does not cross"]
 answer = "x = 2 and x = -2"
+working = """
+1. On the x-axis, y = 0. So x² - 4 = 0.
+2. x² = 4, so x = 2 or x = -2.
+
+Answer: x = 2 and x = -2
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -3093,6 +3237,13 @@ prompt = "Does the graph of y = -2x² + 3x + 1 have a maximum or a minimum point
 type = "multiple_choice"
 options = ["Maximum", "Minimum"]
 answer = "Maximum"
+working = """
+1. Look at the number in front of x². If it is positive, the curve is a U (minimum). If negative, it is an upside-down U (maximum).
+2. Here it is -2, which is negative.
+3. So the curve has a maximum point.
+
+Answer: Maximum
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -3163,6 +3314,13 @@ prompt = "What is the equation of the line of symmetry of y = x² + 6x + 1?"
 type = "multiple_choice"
 options = ["x = -3", "x = 3", "x = -6", "y = 1"]
 answer = "x = -3"
+working = """
+1. For y = ax² + bx + c, the line of symmetry is x = -b/(2a).
+2. x = -6/(2 × 1) = -3.
+3. So the line of symmetry is x = -3.
+
+Answer: x = -3
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -3210,6 +3368,13 @@ prompt = "What is the minimum value of y = x² - 6x + 11?"
 type = "short_answer"
 answer = "2"
 check = "3**2 - 6 * 3 + 11"
+working = """
+1. Complete the square: x² - 6x = (x - 3)² - 9.
+2. So y = (x - 3)² - 9 + 11 = (x - 3)² + 2.
+3. (x - 3)² is never negative, so the smallest y is when it is 0: y = 2.
+
+Answer: 2
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -3654,6 +3819,13 @@ generated = true
 prompt = "A square's side is increased by 2 cm, and its area becomes 49 cm². What was the original side, in cm?"
 type = "short_answer"
 answer = "5"
+working = """
+1. Let the original side be s. The new side is s + 2, so (s + 2)² = 49.
+2. Square root: s + 2 = 7 (a length cannot be negative).
+3. s = 5 cm.
+
+Answer: 5
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -3680,12 +3852,26 @@ generated = true
 prompt = "A rectangle has length 4 m more than its width and area 45 m². What is its width, in m?"
 type = "short_answer"
 answer = "5"
+working = """
+1. Let the width be w. The length is w + 4, so w(w + 4) = 45.
+2. w² + 4w - 45 = 0. Factorise: (w + 9)(w - 5) = 0.
+3. A width cannot be negative, so w = 5 m. Check: 5 × 9 = 45.
+
+Answer: 5
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
 prompt = "The sum of a positive number and its square is 72. What is the number?"
 type = "short_answer"
 answer = "8"
+working = """
+1. Let the number be n. Then n + n² = 72, so n² + n - 72 = 0.
+2. Factorise: (n + 9)(n - 8) = 0.
+3. The number is positive, so n = 8. Check: 8 + 64 = 72.
+
+Answer: 8
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -3752,6 +3938,13 @@ generated = true
 prompt = "A ball's height is h = 20t - 5t² metres after t seconds. After how many seconds does it land (h = 0, t > 0)?"
 type = "short_answer"
 answer = "4"
+working = """
+1. Set h = 0: 20t - 5t² = 0.
+2. Factorise: 5t(4 - t) = 0, so t = 0 or t = 4.
+3. t = 0 is when it is thrown. It lands at t = 4 seconds.
+
+Answer: 4
+"""
 difficulty = 0.7
 
 [[concepts.questions]]

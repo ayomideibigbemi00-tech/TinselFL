@@ -291,6 +291,12 @@ prompt = "What is the locus of points 3 cm from a fixed point O (in a plane)?"
 type = "multiple_choice"
 options = ["A circle, centre O, radius 3 cm", "A straight line 3 cm long", "Two parallel lines", "A square of side 3 cm"]
 answer = "A circle, centre O, radius 3 cm"
+working = """
+1. A locus is the path of all points that obey a rule.
+2. All points exactly 3 cm from O form a circle with centre O and radius 3 cm.
+
+Answer: A circle, centre O, radius 3 cm
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -319,6 +325,12 @@ prompt = "What is the locus of points equidistant from two fixed points A and B?
 type = "multiple_choice"
 options = ["The perpendicular bisector of AB", "The circle with diameter AB", "The line AB itself", "A line parallel to AB"]
 answer = "The perpendicular bisector of AB"
+working = """
+1. Equidistant means the same distance from both.
+2. Those points lie on the line that cuts AB in half at right angles: the perpendicular bisector of AB.
+
+Answer: The perpendicular bisector of AB
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -389,6 +401,12 @@ prompt = "What is the locus of points equidistant from two intersecting straight
 type = "multiple_choice"
 options = ["The bisectors of the angles between the lines", "A circle through the point of intersection", "A line parallel to both lines", "The perpendicular bisector of one line"]
 answer = "The bisectors of the angles between the lines"
+working = """
+1. A point the same distance from both lines sits exactly halfway across the angle between them.
+2. So the locus is the pair of lines that bisect the angles between the two lines.
+
+Answer: The bisectors of the angles between the lines
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -458,6 +476,13 @@ generated = true
 prompt = "Points X and Y are 10 cm apart. How many points are both 4 cm from X and equidistant from X and Y?"
 type = "short_answer"
 answer = "0"
+working = """
+1. Points equidistant from X and Y lie on the perpendicular bisector of XY. That line is 10 ÷ 2 = 5 cm from X at its closest.
+2. Points 4 cm from X lie on a circle of radius 4 cm around X.
+3. The circle (4 cm) cannot reach the line (5 cm away), so there are 0 such points.
+
+Answer: 0
+"""
 difficulty = 0.7
 
 [[concepts.questions]]
@@ -851,6 +876,13 @@ prompt = "An exterior angle of a triangle is 125°. One interior opposite angle 
 type = "short_answer"
 answer = "55"
 check = "125 - 70"
+working = """
+1. An exterior angle of a triangle equals the sum of the two interior opposite angles.
+2. So 125 = 70 + the other angle.
+3. The other angle = 125 - 70 = 55°.
+
+Answer: 55
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -858,6 +890,12 @@ prompt = "In an isosceles triangle, each base angle is 52°. What is the third a
 type = "short_answer"
 answer = "76"
 check = "180 - 2 * 52"
+working = """
+1. The angles in a triangle add up to 180°. The base angles together are 52 + 52 = 104.
+2. Third angle = 180 - 104 = 76°.
+
+Answer: 76
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -925,6 +963,13 @@ prompt = "In proving that the angles of a triangle add up to 180°, a line is dr
 type = "multiple_choice"
 options = ["Alternate angles are equal", "Vertically opposite angles are equal", "Angles in a semicircle are 90°", "Base angles of an isosceles triangle are equal"]
 answer = "Alternate angles are equal"
+working = """
+1. The new line and the opposite side are parallel, and the other two sides of the triangle cross both.
+2. So each base angle equals an angle at the top vertex, because alternate angles are equal.
+3. The three angles at the top lie on a straight line, so they add to 180°.
+
+Answer: Alternate angles are equal
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -932,6 +977,12 @@ prompt = "The angles of a triangle are x°, 2x° and 3x°. What is the largest a
 type = "short_answer"
 answer = "90"
 check = "3 * 180 / 6"
+working = """
+1. x + 2x + 3x = 180, so 6x = 180 and x = 30.
+2. The largest angle is 3x = 3 × 30 = 90°.
+
+Answer: 90
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -1371,6 +1422,13 @@ prompt = "Which condition is NOT enough to prove two triangles congruent?"
 type = "multiple_choice"
 options = ["AAA", "SSS", "SAS", "RHS"]
 answer = "AAA"
+working = """
+1. Congruent means exactly the same shape AND size.
+2. SSS, SAS and RHS all fix the size. AAA (three equal angles) fixes only the shape: a small and a big triangle can have the same angles.
+3. So AAA is not enough.
+
+Answer: AAA
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -1378,6 +1436,11 @@ prompt = "Two right-angled triangles have equal hypotenuses and one other pair o
 type = "multiple_choice"
 options = ["RHS", "SAS", "ASA", "SSS"]
 answer = "RHS"
+working = """
+1. Right angle, Hypotenuse and one Side: that is the RHS condition.
+
+Answer: RHS
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -1434,6 +1497,12 @@ prompt = "Triangle XYZ ≡ triangle LMN. Which side is equal to YZ?"
 type = "multiple_choice"
 options = ["MN", "LM", "LN", "XZ"]
 answer = "MN"
+working = """
+1. The letters match in order: X ↔ L, Y ↔ M, Z ↔ N.
+2. So side YZ matches side MN.
+
+Answer: MN
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -1441,6 +1510,12 @@ prompt = "In triangles PQR and STU, angle P = angle S, angle Q = angle T and PQ 
 type = "multiple_choice"
 options = ["ASA", "SAS", "SSS", "RHS"]
 answer = "ASA"
+working = """
+1. We have two angles and the side between them (PQ joins P and Q).
+2. Angle, Side, Angle: that is ASA.
+
+Answer: ASA
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -1860,6 +1935,12 @@ generated = true
 prompt = "In parallelogram ABCD, angle A = 65°. What is angle C, in degrees?"
 type = "short_answer"
 answer = "65"
+working = """
+1. In a parallelogram, opposite angles are equal. A and C are opposite.
+2. So angle C = 65°.
+
+Answer: 65
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -1886,6 +1967,12 @@ generated = true
 prompt = "In parallelogram ABCD, the diagonals meet at O and AC = 18 cm. What is AO, in cm?"
 type = "short_answer"
 answer = "9"
+working = """
+1. The diagonals of a parallelogram cut each other in half (bisect each other).
+2. So AO = 18 ÷ 2 = 9 cm.
+
+Answer: 9
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -1933,6 +2020,12 @@ prompt = "X and Y are the mid-points of sides PQ and PR of triangle PQR. If XY =
 type = "short_answer"
 answer = "13"
 check = "2 * 6.5"
+working = """
+1. The mid-point theorem: the line joining the mid-points of two sides is parallel to the third side and half its length.
+2. So QR = 2 × 6.5 = 13 cm.
+
+Answer: 13
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -2000,6 +2093,12 @@ prompt = "In triangle ABC, DE is parallel to BC, with D on AB and E on AC. AD = 
 type = "short_answer"
 answer = "6"
 check = "2 * 9 / 3"
+working = """
+1. A line parallel to one side cuts the other two sides in the same ratio: AD/DB = AE/EC.
+2. 3/9 = 2/EC. 3/9 = 1/3, so EC = 3 × 2 = 6 cm.
+
+Answer: 6
+"""
 difficulty = 0.6
 
 [[concepts.questions]]

@@ -314,12 +314,26 @@ generated = true
 prompt = "If A = {x : x is a factor of 12}, what is n(A)?"
 type = "short_answer"
 answer = "6"
+working = """
+1. A is the set of factors of 12: {1, 2, 3, 4, 6, 12}.
+2. n(A) means the number of elements in A.
+3. There are 6.
+
+Answer: 6
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
 prompt = "True or false: {2, 4, 6} and {6, 2, 4} are equal sets."
 type = "true_false"
 answer = "True"
+working = """
+1. Two sets are equal when they have exactly the same elements. Order does not matter.
+2. Both contain 2, 4 and 6.
+3. So they are equal. The statement is true.
+
+Answer: True
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -367,6 +381,12 @@ prompt = "How many subsets does a set with 4 elements have?"
 type = "short_answer"
 answer = "16"
 check = "2**4"
+working = """
+1. For each element, a subset either includes it or does not: 2 choices.
+2. With 4 elements: 2 × 2 × 2 × 2 = 2⁴ = 16 subsets (including the empty set and the set itself).
+
+Answer: 16
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -392,6 +412,13 @@ prompt = "Which of these is an empty set?"
 type = "multiple_choice"
 options = ["{x : x is a whole number and 3 < x < 4}", "{0}", "{x : x is an even prime}", "{x : x² = 9}"]
 answer = "{x : x is a whole number and 3 < x < 4}"
+working = """
+1. An empty set has no elements.
+2. There is no whole number between 3 and 4, so {x : x is a whole number and 3 < x < 4} is empty.
+3. The others are not empty: {0} contains 0, the even prime is 2, and x² = 9 gives 3 and -3.
+
+Answer: {x : x is a whole number and 3 < x < 4}
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -810,6 +837,13 @@ prompt = "A = {1, 3, 5, 7} and B = {3, 4, 5, 6}. What is A ∩ B?"
 type = "multiple_choice"
 options = ["{3, 5}", "{1, 3, 4, 5, 6, 7}", "{1, 7}", "{4, 6}"]
 answer = "{3, 5}"
+working = """
+1. A ∩ B (A intersection B) is the set of elements in both A and B.
+2. 3 and 5 are in both.
+3. So A ∩ B = {3, 5}.
+
+Answer: {3, 5}
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -836,6 +870,13 @@ generated = true
 prompt = "A = {1, 3, 5, 7} and B = {3, 4, 5, 6}. What is n(A ∪ B)?"
 type = "short_answer"
 answer = "6"
+working = """
+1. A ∪ B (A union B) is everything in A or B or both, each listed once.
+2. A ∪ B = {1, 3, 4, 5, 6, 7}.
+3. Count them: n(A ∪ B) = 6.
+
+Answer: 6
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -883,6 +924,13 @@ prompt = "U = {1, 2, 3, 4, 5, 6, 7, 8}, M = {2, 3, 5, 7}. What is M'?"
 type = "multiple_choice"
 options = ["{1, 4, 6, 8}", "{4, 6, 8}", "{1, 2, 4, 6, 8}", "{2, 3, 5, 7}"]
 answer = "{1, 4, 6, 8}"
+working = """
+1. M' (the complement of M) is everything in U that is not in M.
+2. Remove 2, 3, 5 and 7 from U.
+3. M' = {1, 4, 6, 8}.
+
+Answer: {1, 4, 6, 8}
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -950,6 +998,12 @@ prompt = "n(X) = 15, n(Y) = 10 and n(X ∪ Y) = 20. What is n(X ∩ Y)?"
 type = "short_answer"
 answer = "5"
 check = "15 + 10 - 20"
+working = """
+1. n(X ∪ Y) = n(X) + n(Y) - n(X ∩ Y). The overlap is taken off because it was counted twice.
+2. 20 = 15 + 10 - n(X ∩ Y), so n(X ∩ Y) = 25 - 20 = 5.
+
+Answer: 5
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -1364,6 +1418,12 @@ generated = true
 prompt = "In a group of 30, 18 like football, 12 like basketball and 5 like both. How many like football only?"
 type = "short_answer"
 answer = "13"
+working = """
+1. The 18 football fans include the 5 who like both.
+2. Football only = 18 - 5 = 13.
+
+Answer: 13
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -1411,6 +1471,12 @@ prompt = "In a group of 30, 18 like football, 12 like basketball and 5 like both
 type = "short_answer"
 answer = "5"
 check = "30 - (18 + 12 - 5)"
+working = """
+1. Number who like at least one = 18 + 12 - 5 = 25 (take off the 5 counted twice).
+2. Neither = 30 - 25 = 5.
+
+Answer: 5
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -1474,6 +1540,13 @@ prompt = "Of 45 pupils, 28 take French, 22 take Yoruba and 3 take neither. How m
 type = "short_answer"
 answer = "8"
 check = "28 + 22 - (45 - 3)"
+working = """
+1. Pupils who take at least one = 45 - 3 = 42.
+2. 28 + 22 = 50 counts the 'both' pupils twice. 50 - 42 = 8.
+3. So 8 take both.
+
+Answer: 8
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -1481,6 +1554,12 @@ prompt = "In a Venn diagram, the region inside A but outside B is described by w
 type = "multiple_choice"
 options = ["A ∩ B'", "A ∪ B'", "A' ∩ B", "(A ∪ B)'"]
 answer = "A ∩ B'"
+working = """
+1. Inside A means in A. Outside B means in B' (not B).
+2. Both at once means intersection: A ∩ B'.
+
+Answer: A ∩ B'
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -1936,12 +2015,24 @@ generated = true
 prompt = "n(A ∩ B) = 9 and n(A ∩ B ∩ C) = 4. How many elements are in A and B but not C?"
 type = "short_answer"
 answer = "5"
+working = """
+1. A ∩ B has 9 elements. Of these, 4 are also in C.
+2. A and B but not C = 9 - 4 = 5.
+
+Answer: 5
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
 prompt = "In a survey, the seven regions inside the circles of a three-set Venn diagram add to 74. The universal set has 80 members. How many are in none of the sets?"
 type = "short_answer"
 answer = "6"
+working = """
+1. Everyone is either inside a circle or outside all of them.
+2. None = 80 - 74 = 6.
+
+Answer: 6
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -1971,6 +2062,12 @@ prompt = "n(A) = 20. Inside circle A, the regions 'A and B only', 'A and C only'
 type = "short_answer"
 answer = "11"
 check = "20 - 4 - 3 - 2"
+working = """
+1. Circle A is made of four regions: A only, A and B only, A and C only, all three.
+2. A only = 20 - 4 - 3 - 2 = 11.
+
+Answer: 11
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -2078,6 +2175,13 @@ prompt = "Of 60 pupils: 30 play football (F), 25 play volleyball (V), 20 play te
 type = "short_answer"
 answer = "6"
 check = "60 - (30 + 25 + 20 - 10 - 8 - 6 + 3)"
+working = """
+1. Use n(F ∪ V ∪ T) = n(F) + n(V) + n(T) - (the three pairs) + (all three).
+2. = 30 + 25 + 20 - 10 - 8 - 6 + 3 = 54.
+3. None = 60 - 54 = 6.
+
+Answer: 6
+"""
 difficulty = 0.8
 
 [[concepts.questions]]
@@ -2430,6 +2534,13 @@ prompt = "Which of these is a statement in logic?"
 type = "multiple_choice"
 options = ["The sum of the angles in a triangle is 180°.", "Sit down quietly.", "Who won the match?", "What a lovely day!"]
 answer = "The sum of the angles in a triangle is 180°."
+working = """
+1. In logic, a statement is a sentence that is either true or false.
+2. An order ('Sit down quietly'), a question and an exclamation are neither true nor false.
+3. 'The sum of the angles in a triangle is 180°' is true, so it is a statement.
+
+Answer: The sum of the angles in a triangle is 180°.
+"""
 difficulty = 0.2
 
 [[concepts.questions]]
@@ -2500,6 +2611,13 @@ prompt = "p is the statement '12 is a multiple of 5'. What is the truth value of
 type = "multiple_choice"
 options = ["True", "False"]
 answer = "True"
+working = """
+1. 12 ÷ 5 = 2 remainder 2, so 12 is not a multiple of 5. p is false.
+2. ~p (not p) has the opposite truth value.
+3. So ~p is true.
+
+Answer: True
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -2527,6 +2645,13 @@ generated = true
 prompt = "True or false: if p is false, then ~(~p) is false."
 type = "true_false"
 answer = "True"
+working = """
+1. If p is false, then ~p is true.
+2. ~(~p) is the opposite of ~p, so it is false. (Two 'nots' cancel.)
+3. So the statement is true.
+
+Answer: True
+"""
 difficulty = 0.5
 
 [[concepts.questions]]
@@ -2576,6 +2701,13 @@ prompt = "What is the negation of 'All the buses are full'?"
 type = "multiple_choice"
 options = ["Some of the buses are not full.", "None of the buses are full.", "All the buses are empty.", "Some of the buses are full."]
 answer = "Some of the buses are not full."
+working = """
+1. The negation must be true exactly when the original is false.
+2. 'All the buses are full' is false as soon as at least one bus is not full.
+3. So the negation is 'Some of the buses are not full.' ('None are full' goes too far.)
+
+Answer: Some of the buses are not full.
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -3012,6 +3144,13 @@ prompt = "p is true and q is false. What is the truth value of p ∨ q?"
 type = "multiple_choice"
 options = ["True", "False"]
 answer = "True"
+working = """
+1. p ∨ q means 'p or q'. It is true when at least one of them is true.
+2. p is true.
+3. So p ∨ q is true.
+
+Answer: True
+"""
 difficulty = 0.3
 
 [[concepts.questions]]
@@ -3064,6 +3203,13 @@ generated = true
 prompt = "In how many of the four rows of a truth table is p ∧ q true?"
 type = "short_answer"
 answer = "1"
+working = """
+1. p ∧ q means 'p and q'. It is true only when both are true.
+2. The four rows are TT, TF, FT, FF. Only TT has both true.
+3. So it is true in 1 row.
+
+Answer: 1
+"""
 difficulty = 0.4
 
 [[concepts.questions]]
@@ -3140,6 +3286,13 @@ prompt = "p is false and q is false. What is the truth value of p ⇒ q?"
 type = "multiple_choice"
 options = ["True", "False"]
 answer = "True"
+working = """
+1. p ⇒ q ('if p then q') is false only when p is true and q is false.
+2. Here p is false, so the promise is not broken.
+3. So p ⇒ q is true.
+
+Answer: True
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
@@ -3147,6 +3300,13 @@ prompt = "What is the contrapositive of 'If a shape is a square, then it has fou
 type = "multiple_choice"
 options = ["If a shape does not have four sides, then it is not a square.", "If a shape has four sides, then it is a square.", "If a shape is not a square, then it does not have four sides.", "A shape is a square and it has four sides."]
 answer = "If a shape does not have four sides, then it is not a square."
+working = """
+1. The contrapositive of 'if p then q' is 'if not q then not p'. It always has the same truth value.
+2. p = 'a shape is a square', q = 'it has four sides'.
+3. So it is: 'If a shape does not have four sides, then it is not a square.'
+
+Answer: If a shape does not have four sides, then it is not a square.
+"""
 difficulty = 0.6
 
 [[concepts.questions]]
