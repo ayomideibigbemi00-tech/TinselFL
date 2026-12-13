@@ -17,7 +17,9 @@ name: Content worker
 
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    # Every 30 minutes, off the hour and half hour (GitHub delays or drops
+    # scheduled runs at :00 and :30 when it is busy).
+    - cron: "7,37 * * * *"
   workflow_dispatch:
 
 permissions:
