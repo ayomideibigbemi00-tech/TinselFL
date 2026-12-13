@@ -183,6 +183,8 @@ def complete_job(job_ref: JobRef, request: CompleteRequest, _: Worker):
             job.class_level,
             id_prefix(job.class_level, job.job_id),
             request.topic_toml,
+            subject_key=job.brief.get("subject_key") or "mathematics",
+            subject_name=job.subject,
         )
     except GeneratedTopicError as exc:
         failed = jobs.fail(job_id, str(exc))

@@ -6,6 +6,7 @@ import shutil
 import tempfile
 import tomllib
 from collections import Counter
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -37,6 +38,33 @@ class Targets:
 
 
 DEFAULT_TARGETS = Targets()
+
+
+@dataclass(frozen=True)
+class Profile:
+    """How one kind of subject is drafted and checked: the prompts, and the
+    code that decides which drafts are kept. Maths computes its answers;
+    other subjects use ``tools.generate.general``."""
+
+    system: str
+    prompt: Callable[..., str]
+    verify_lesson: Callable[[dict], Verdict]
+    verify_example: Callable[[dict], Verdict]
+    # (draft, keys of questions already kept, the concept's lessons)
+    verify_question: Callable[[dict, set[str], list[dict]], Verdict]
+
+
+def _maths_prompt(brief, *, existing_lessons=None, **kwargs) -> str:
+    return concept_prompt(brief, **kwargs)
+
+
+MATHS = Profile(
+    system=SYSTEM,
+    prompt=_maths_prompt,
+    verify_lesson=verify_lesson,
+    verify_example=verify_example,
+    verify_question=lambda draft, seen, lessons: verify_question(draft, seen),
+)
 
 
 @dataclass
@@ -102,6 +130,7 @@ def generate_concept(
     max_rounds: int = 3,
     max_tokens: int = 16384,
     start: ConceptResult | None = None,
+    profile: Profile = MATHS,
 ) -> ConceptResult:
     """Ask the model for a concept's content, keep only what passes every
     check, and ask again for any shortfall, up to ``max_rounds`` times.
@@ -120,21 +149,22 @@ def generate_concept(
         if not (need_lessons or need_examples or need_questions):
             break
 
-        prompt = concept_prompt(
+        prompt = profile.prompt(
             brief,
             lessons=need_lessons,
             examples=need_examples + targets.extra if need_examples else 0,
             questions=need_questions + targets.extra if need_questions else 0,
             avoid=(avoid or []) + [q["prompt"] for q in result.questions],
             feedback=feedback,
+            existing_lessons=result.lessons,
         )
-        completion = runner.complete(SYSTEM, prompt, max_tokens=max_tokens)
+        completion = runner.complete(profile.system, prompt, max_tokens=max_tokens)
         # Saved before it is even parsed, so no draft is ever lost.
         draft_id = log.record_draft(
             run_id,
             concept_id=brief.concept_id,
             round_number=round_number,
-            system=SYSTEM,
+            system=profile.system,
             prompt=prompt,
             completion=completion,
         )
@@ -158,16 +188,22 @@ def generate_concept(
             )
             continue
 
-        verdicts: list[Verdict] = []
-        verdicts += [verify_lesson(d) for d in _items(reply, "lessons")[:need_lessons]]
+        verdicts: list[Verdict] = [
+            profile.verify_lesson(d) for d in _items(reply, "lessons")[:need_lessons]
+        ]
+        # Questions may quote the lessons, including the ones just written.
+        lessons = result.lessons + [v.stored for v in verdicts if v.kept]
         # Only the kinds that were asked for, so a top-up never pushes out
         # content the concept already has.
         if need_examples:
-            verdicts += [verify_example(d) for d in _items(reply, "examples")]
+            verdicts += [profile.verify_example(d) for d in _items(reply, "examples")]
             _drop_repeated_examples(verdicts, result.examples)
 
         if need_questions:
-            verdicts += [verify_question(d, seen) for d in _items(reply, "questions")]
+            verdicts += [
+                profile.verify_question(d, seen, lessons)
+                for d in _items(reply, "questions")
+            ]
         log.record_verdicts(
             draft_id,
             concept_id=brief.concept_id,

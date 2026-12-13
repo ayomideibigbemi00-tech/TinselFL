@@ -147,11 +147,14 @@ confirm ──> plan_upload (school_content.py), at once, no model:
                                        prerequisite chain behind it)  reused
               other Mathematics    ─> content job                    queued
               other subjects       ─>                                unsupported
+                (queued when a Tinsel admin switches the subject on:
+                 python -m tinsel_edu.scheme_library queue --subject KEY)
 worker (GitHub Actions every 30 min, or "Run now", or a PC with Ollama):
    claim ─> outline ─> draft ─> code checks ─> second-model review ─> send back
 server: loads the topic with the seed's own loader inside a copy of Tinsel's
-        bundles (answer checks, standards, prerequisites), then copies it
-        into the school ─> done
+        bundles (Maths) or a bundle of its own (other subjects: multiple
+        choice and true/false only), checking answers, standards and
+        prerequisites, then copies it into the school ─> done
 ```
 
 - **Jobs** (`tinsel_edu.content_jobs`, table `content_jobs` in the school's

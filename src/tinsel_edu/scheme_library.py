@@ -11,6 +11,12 @@ filename) is skipped, so only new or previously failed files are added.
     python -m tinsel_edu.scheme_library import [--institution tinsel_independent]
         [--data-dir data] [--dry-run]
 
+Subjects other than Mathematics wait until they are switched on, a few at a
+time, because the free model allowance writes only a few topics a day:
+
+    python -m tinsel_edu.scheme_library queue --subject english_language \
+        --class jss1 [--institution tinsel_independent] [--dry-run]
+
 Run it from the repository folder, as the server runs.
 """
 
@@ -171,6 +177,29 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument(
         "--dry-run", action="store_true", help="Read and check only; change nothing."
     )
+    queue = commands.add_parser(
+        "queue", help="Switch on waiting topics of other subjects for writing."
+    )
+    queue.add_argument("--institution", default="tinsel_independent")
+    queue.add_argument("--data-dir", default="data")
+    queue.add_argument(
+        "--subject",
+        action="append",
+        required=True,
+        metavar="KEY",
+        help="Subject key, e.g. english_language; repeat for more.",
+    )
+    queue.add_argument(
+        "--class",
+        dest="classes",
+        action="append",
+        default=[],
+        metavar="LEVEL",
+        help="Only this class (jss1 ... ss3); repeat for more. Default: all.",
+    )
+    queue.add_argument(
+        "--dry-run", action="store_true", help="Count only; change nothing."
+    )
     args = parser.parse_args(argv)
 
     from .directory import Directory
@@ -187,6 +216,10 @@ def main(argv: list[str] | None = None) -> int:
 
     database = directory.institution_database(args.institution)
     database.initialize()
+
+    if args.command == "queue":
+        return _queue(database, args)
+
     summary = import_library(
         database,
         root=Path(args.root),
@@ -208,6 +241,50 @@ def main(argv: list[str] | None = None) -> int:
         f"waiting for later {summary.total('unsupported')}."
     )
     return 1 if summary.count("not_confirmed") else 0
+
+
+def _queue(database: Database, args) -> int:
+    from .content_jobs import ContentJobRepository
+    from .school_content import MATHEMATICS
+
+    subjects = set(args.subject)
+
+    if MATHEMATICS in subjects:
+        print("Mathematics is queued automatically.", file=sys.stderr)
+        return 2
+
+    repository = ContentJobRepository(database)
+    jobs = repository.queue_waiting(
+        subjects, set(args.classes) or None, dry_run=args.dry_run
+    )
+
+    if not jobs:
+        from .content_jobs import UNSUPPORTED
+
+        waiting = sorted(
+            {
+                job.brief.get("subject_key", "")
+                for job in repository.all()
+                if job.status == UNSUPPORTED
+            }
+            - {""}
+        )
+        print("Nothing to queue. Subjects waiting: " + (", ".join(waiting) or "none"))
+        return 0
+
+    counts: dict[tuple[str, str], int] = {}
+
+    for job in jobs:
+        key = (job.class_level, job.brief.get("subject_key", ""))
+        counts[key] = counts.get(key, 0) + 1
+
+    for (class_level, subject), count in sorted(counts.items()):
+        print(f"{class_level} {subject}: {count} topics")
+
+    print(
+        f"{'Would queue' if args.dry_run else 'Queued'} {len(jobs)} topics for writing."
+    )
+    return 0
 
 
 if __name__ == "__main__":

@@ -28,7 +28,8 @@ const CONTENT_STATUS: Record<ContentStatus, string> = {
   running: "Tinsel is writing lessons and questions now",
   done: "Ready: lessons and questions written for your school",
   failed: "Tinsel couldn't write this yet; Tinsel staff can see it and try again",
-  unsupported: "Not possible yet: only Mathematics lessons can be written so far",
+  unsupported:
+    "Waiting: Tinsel will write this subject's lessons in a later batch",
   superseded: "Replaced by a newer upload of the same topic",
 };
 
