@@ -62,6 +62,16 @@ TERM_NAMES = {1: "first term", 2: "second term", 3: "third term"}
 _SLUG = re.compile(r"[^a-z0-9]+")
 
 
+# A school's weekly topic in subjects such as English often joins several
+# strands (a speech sound and a grammar point), and models then teach the
+# same idea in two concepts.
+GENERAL_OUTLINE_GUIDANCE = (
+    "The scheme topic may join several strands (for example a speech sound "
+    "and a grammar point): give each strand its own concepts. Concepts must "
+    "not overlap: never teach the same idea in two concepts."
+)
+
+
 class JobProblem(Exception):
     """The content did not pass Tinsel's checks (counts as an attempt)."""
 
@@ -199,6 +209,7 @@ def outline_topic(
     subject_id: str,
     known: dict[str, str],
     max_tokens: int = 8192,
+    guidance: str = "",
 ) -> dict:
     """One topic of 1 to ``MAX_CONCEPTS`` concepts, with IDs made unique to
     this job. Raises ``JobProblem`` when the model's outline fails the checks."""
@@ -207,6 +218,7 @@ def outline_topic(
         scheme_text(job)
         + "\n\nMake exactly ONE topic for this scheme topic only, with 2 to "
         f"{MAX_CONCEPTS} concepts in teaching order."
+        + (f" {guidance}" if guidance else "")
     )
     prompt = outline_prompt(text, subject_id, known)
     completion = runner.complete(OUTLINE_SYSTEM, prompt, max_tokens=max_tokens)
@@ -473,6 +485,7 @@ def _build_general(job, subject_key, drafter, reviewer, log, workspace, result):
         job,
         subject_id=subject_id(job["class_level"], subject_key),
         known={},
+        guidance=GENERAL_OUTLINE_GUIDANCE,
     )
     text = scheme_text(job)
     names = {c["id"]: c["name"] for c in outline["concepts"]}

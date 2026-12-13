@@ -56,8 +56,8 @@ from .verify import (
     verify_lesson,
 )
 
-GENERAL_PROMPT_VERSION = "g1-2026-12-13"
-GENERAL_REVIEW_VERSION = "gr1-2026-12-13"
+GENERAL_PROMPT_VERSION = "g3-2026-12-13"
+GENERAL_REVIEW_VERSION = "gr2-2026-12-13"
 GENERAL_TYPES = ("multiple_choice", "true_false")
 OPTIONS = 4
 MIN_SOURCE_WORDS = 4
@@ -136,12 +136,17 @@ learners.
 
 Lessons teach everything the questions test. Worked examples show a learner \
 answering a question step by step; the body starts with the question and \
-ends with "Answer: ..." on its own line.
+ends with "Answer: ..." on its own line. The steps reason about the subject \
+itself (what the word does in the sentence, why the sound is long); never \
+write "look at the lesson" or "the lesson says".
+
+Plain text only: no HTML, no Markdown. To point at a word, put it in quotes.
 
 Question rules (a second reviewer answers every question without seeing your \
 answer, and any disagreement throws the question away):
 - Only "multiple_choice" (exactly 4 options) or "true_false" (answer "True" \
-or "False").
+or "False"). A true_false question is a statement, never a question: \
+"'I' is a pronoun.", not "Is 'I' a pronoun?".
 - Exactly one option is right. The answer is copied exactly from the options. \
 No "all of the above", "none of the above" or "both A and B".
 - Wrong options must be believable, about the same length as the answer.
@@ -228,7 +233,12 @@ def general_prompt(
 
     lines += [
         "",
-        "Write " + ", ".join(wanted) + " for this concept only.",
+        "Write " + ", ".join(wanted) + f" about {brief.name} only.",
+        (
+            "A school's weekly topic often joins several strands, and its "
+            "title may name a different one (a speech sound when this concept "
+            "is grammar). Leave the other strands out completely."
+        ),
         (
             "Order worked examples and questions from easiest to hardest. "
             "Difficulty runs from 0.05 (very easy) to 0.95 (hardest), rising."
@@ -290,6 +300,31 @@ def shuffled(options: list[str], prompt: str) -> list[str]:
     return order
 
 
+# HTML tags and Markdown bold. Underscores are left alone: "______" is a
+# fill-in-the-blank gap.
+_MARKUP = re.compile(r"</?[a-zA-Z][^>]*>|\*\*")
+_LESSON_TALK = re.compile(r"\b(the|this|our) lesson\b", re.IGNORECASE)
+
+
+def _check_plain(verdict: Verdict, *texts: str) -> None:
+    """The app shows text as it is, so HTML or Markdown would show as code."""
+
+    if any(_MARKUP.search(text) for text in texts):
+        verdict.fail("format", "plain text only: no HTML or Markdown")
+    else:
+        verdict.passed("format")
+
+
+def verify_general_lesson(draft: dict) -> Verdict:
+    verdict = verify_lesson(draft)
+    _check_plain(verdict, _text(draft.get("body")), _text(draft.get("regular")))
+
+    if verdict.reasons:
+        verdict.stored = None
+
+    return verdict
+
+
 def verify_general_example(draft: dict) -> Verdict:
     verdict = Verdict("example", draft)
     title, body, regular = (
@@ -318,6 +353,16 @@ def verify_general_example(draft: dict) -> Verdict:
     else:
         verdict.passed("answer")
 
+    if _LESSON_TALK.search(body) or _LESSON_TALK.search(regular):
+        verdict.fail(
+            "example_style",
+            "a worked example reasons about the subject; it never points to "
+            "'the lesson'",
+        )
+    else:
+        verdict.passed("example_style")
+
+    _check_plain(verdict, title, body, regular)
     _check_prose(verdict, body, regular)
 
     if not verdict.reasons:
@@ -364,6 +409,10 @@ def verify_general_question(
     if kind == "true_false":
         if answer.casefold() not in ("true", "false"):
             verdict.fail("answer", "a true/false answer must be True or False")
+        elif prompt.rstrip().endswith("?"):
+            verdict.fail(
+                "schema", "a true/false question must be a statement, not a question"
+            )
         else:
             answer = answer.capitalize()
             verdict.passed("answer")
@@ -371,6 +420,8 @@ def verify_general_question(
         _check_general_choice(verdict, prompt, answer, options)
         # The model may differ in case from its own option: use the option.
         answer = next((o for o in options if o.casefold() == answer.casefold()), answer)
+
+    _check_plain(verdict, prompt, explanation, *options)
 
     if not source:
         verdict.fail("grounded", "a question needs the lesson sentence it tests")
@@ -488,7 +539,7 @@ def general_profile(subject: str, subject_key: str) -> Profile:
     return Profile(
         system=general_system(subject, subject_key),
         prompt=general_prompt,
-        verify_lesson=verify_lesson,
+        verify_lesson=verify_general_lesson,
         verify_example=verify_general_example,
         verify_question=verify_general_question,
     )
@@ -712,8 +763,13 @@ def general_review_prompt(
     brief: ConceptBrief, result: ConceptResult, siblings: tuple[str, ...] = ()
 ) -> str:
     lines = [
-        f"Class: {brief.class_level.upper()}. Topic: {brief.topic}.",
+        f"Class: {brief.class_level.upper()}. Subject: {brief.subject}.",
         f"THIS concept: {brief.name}. {brief.description}",
+        (
+            f'(It is part of the school\'s week "{brief.topic}", which may '
+            "join several strands. Judge every item against THIS concept "
+            "only, never against the week's title.)"
+        ),
     ]
 
     if siblings:

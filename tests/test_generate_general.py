@@ -677,3 +677,55 @@ def test_a_scheme_topic_can_be_tried_without_the_server(tmp_path):
 
     with pytest.raises(ValueError):
         job_from_scheme(scheme, 3)
+
+
+def test_markup_lesson_talk_and_question_shaped_statements_are_refused():
+    from tools.generate.general import verify_general_lesson
+
+    html = choice(1, prompt="Which word names thing <u>number 1</u>?")
+    assert verify_general_question(html, set(), [LESSON]).checks["format"] is False
+
+    asked = true_false(1) | {"prompt": "Is Lagos a noun?"}
+    assert verify_general_question(asked, set(), [LESSON]).checks["schema"] is False
+
+    lesson_talk = example(1) | {
+        "body": "Which word is a noun: run or house1?\n1. The lesson says a noun "
+        "names a thing.\nAnswer: house1"
+    }
+    assert verify_general_example(lesson_talk).checks["example_style"] is False
+
+    blank = choice(1, prompt="Thing number 1 is called a ______.")
+    assert verify_general_question(blank, set(), [LESSON]).kept
+
+    bold = LESSON | {"body": "A **noun** is the name of a person, place or thing."}
+    assert not verify_general_lesson(bold).kept
+    assert verify_general_lesson(LESSON).kept
+
+
+def test_general_outlines_ask_for_concepts_that_do_not_overlap():
+    drafter = worker_drafter()
+    build_topic(JOB, drafter, FnRunner(reviewer_for()))
+
+    outline_prompt = next(p for s, p in drafter.calls if "scheme of work" in s)
+    assert "must not overlap" in outline_prompt
+
+
+def test_prompts_keep_to_the_concept_not_the_weeks_title():
+    from tools.generate.general import general_review_prompt
+
+    brief = ConceptBrief(
+        concept_id="jss1_action_verbs",
+        name="Action verbs",
+        description="Doing words.",
+        class_level="jss1",
+        subject="JSS1 English Language",
+        topic="The long vowel /iː/ as in seat",
+        alignment="",
+    )
+    draft = general_prompt(brief, lessons=2, examples=0, questions=0)
+    review = general_review_prompt(brief, ConceptResult("c", lessons=[LESSON]))
+
+    assert "about Action verbs only" in draft
+    assert "Leave the other strands out" in draft
+    assert "never against the week's title" in review
+    assert review.index("THIS concept") < review.index("/iː/")
