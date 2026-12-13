@@ -12,7 +12,7 @@ from fastapi import Depends, FastAPI, HTTPException, Path, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 
-from tinsel_api import content_worker, curriculum_uploads
+from tinsel_api import backups, content_worker, curriculum_uploads
 from tinsel_api.dependencies import (
     CurrentAccount,
     CurrentContext,
@@ -1335,6 +1335,7 @@ def create_app() -> FastAPI:
 
     application.include_router(curriculum_uploads.router)
     application.include_router(content_worker.router)
+    application.include_router(backups.router)
 
     return application
 
