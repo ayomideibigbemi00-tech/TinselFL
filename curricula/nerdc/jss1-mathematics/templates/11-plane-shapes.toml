@@ -1,0 +1,183 @@
+# Question templates for JSS1 Plane shapes.
+
+[[templates]]
+id = "jss1_perimeter_t1"
+concept = "jss1_perimeter"
+difficulty = 0.25
+type = "short_answer"
+prompt = "A rectangle is {l} m long and {w} m wide. What is its perimeter, in metres?"
+answer = "2 * (l + w)"
+format = "int"
+where = ["l > w"]
+working = [
+    "The perimeter is the distance all the way round the edge. A rectangle has two lengths and two widths.",
+    "Perimeter = {l} + {w} + {l} + {w}, or 2 × ({l} + {w}).",
+    "2 × {l + w} = {answer} m.",
+]
+
+[templates.vars]
+l = "randint(5, 40)"
+w = "randint(2, 25)"
+
+[[templates]]
+id = "jss1_perimeter_t2"
+concept = "jss1_perimeter"
+difficulty = 0.5
+type = "short_answer"
+prompt = "A regular {shape} has sides of {s} cm. What is its perimeter, in cm?"
+answer = "sides * s"
+format = "int"
+working = [
+    "Regular means all the sides are the same length. {article} {shape} has {sides} sides.",
+    "Perimeter = {sides} × {s}.",
+    "= {answer} cm.",
+]
+
+[templates.vars]
+pair = "choice(('pentagon', 5, 'A'), ('hexagon', 6, 'A'), ('octagon', 8, 'An'), ('heptagon', 7, 'A'), ('decagon', 10, 'A'))"
+shape = "pair[0]"
+sides = "pair[1]"
+article = "pair[2]"
+s = "randint(3, 25)"
+
+[[templates]]
+id = "jss1_area_rectangles_t1"
+concept = "jss1_area_rectangles"
+difficulty = 0.25
+type = "short_answer"
+prompt = "What is the area of a rectangle {l} cm long and {w} cm wide, in cm²?"
+answer = "l * w"
+format = "int"
+where = ["l > w"]
+working = [
+    "Area is the amount of flat space inside the shape. For a rectangle, area = length × width.",
+    "Area = {l} × {w}.",
+    "= {answer} cm².",
+]
+
+[templates.vars]
+l = "randint(4, 30)"
+w = "randint(2, 20)"
+
+[[templates]]
+id = "jss1_area_rectangles_t2"
+concept = "jss1_area_rectangles"
+difficulty = 0.5
+type = "short_answer"
+prompt = "A rectangle has area {l * w} cm² and length {l} cm. What is its width, in cm?"
+answer = "w"
+format = "int"
+where = ["l > w"]
+working = [
+    "Area = length × width, so width = area ÷ length.",
+    "Width = {l * w} ÷ {l}.",
+    "= {w} cm. Check: {l} × {w} = {l * w}.",
+]
+
+[templates.vars]
+l = "randint(6, 30)"
+w = "randint(2, 20)"
+
+[[templates]]
+id = "jss1_area_rectangles_t3"
+concept = "jss1_area_rectangles"
+difficulty = 0.7
+type = "short_answer"
+prompt = "A wall is {l} m long and {h} m high. One tin of paint covers {c} m². How many whole tins must be bought?"
+answer = "ceil(frac(l * h, c))"
+format = "int"
+where = ["(l * h) % c != 0"]
+working = [
+    "Area of the wall = length × height = {l} × {h} = {l * h} m².",
+    "Tins needed = {l * h} ÷ {c} = {whole(frac(l * h, c))} remainder {(l * h) % c}.",
+    "The remainder still needs paint, and you cannot buy part of a tin, so round up: {answer} tins.",
+]
+
+[templates.vars]
+l = "randint(4, 15)"
+h = "randint(2, 4)"
+c = "choice(4, 5, 6, 8, 10)"
+
+[[templates]]
+id = "jss1_area_triangles_parallelograms_t1"
+concept = "jss1_area_triangles_parallelograms"
+difficulty = 0.3
+type = "short_answer"
+prompt = "A triangle has base {b} cm and height {h} cm. What is its area, in cm²?"
+answer = "frac(b * h, 2)"
+format = "decimal"
+working = [
+    "A triangle is half of a rectangle with the same base and height, so area = 1/2 × base × height.",
+    "Base × height = {b} × {h} = {b * h}.",
+    "Half of {b * h} = {answer:decimal} cm².",
+]
+
+[templates.vars]
+b = "randint(4, 30)"
+h = "randint(3, 20)"
+
+[[templates]]
+id = "jss1_area_triangles_parallelograms_t2"
+concept = "jss1_area_triangles_parallelograms"
+difficulty = 0.4
+type = "short_answer"
+prompt = "A parallelogram has base {b} m and perpendicular height {h} m. Its slanting sides are {slant} m long. What is its area, in m²?"
+answer = "b * h"
+format = "int"
+working = [
+    "Area of a parallelogram = base × perpendicular height. The slanting side is not used.",
+    "Area = {b} × {h}.",
+    "= {answer} m².",
+]
+
+[templates.vars]
+b = "randint(4, 20)"
+h = "randint(3, 15)"
+slant = "h + randint(1, 5)"
+
+[[templates]]
+id = "jss1_area_triangles_parallelograms_t3"
+concept = "jss1_area_triangles_parallelograms"
+difficulty = 0.6
+type = "short_answer"
+prompt = "A triangle has area {b * h // 2} cm² and base {b} cm. What is its height, in cm?"
+answer = "h"
+format = "int"
+where = ["(b * h) % 2 == 0"]
+working = [
+    "Area = 1/2 × base × height, so base × height = 2 × area = 2 × {b * h // 2} = {b * h}.",
+    "Height = {b * h} ÷ {b}.",
+    "= {h} cm.",
+]
+
+[templates.vars]
+b = "randint(4, 30)"
+h = "randint(3, 20)"
+
+[[templates]]
+id = "jss1_plane_shape_properties_t1"
+concept = "jss1_plane_shape_properties"
+difficulty = 0.35
+type = "multiple_choice"
+prompt = "A triangle has sides {a} cm, {b} cm and {c} cm. What kind of triangle is it?"
+answer = "kind"
+options = ["('Isosceles', 'Equilateral', 'Equilateral')[style]", "('Scalene', 'Scalene', 'Isosceles')[style]"]
+format = "text"
+where = ["a + b > c", "b + c > a", "a + c > b", "style != 2 or (a != b and b != c and a != c)"]
+working = [
+    "Equilateral: all three sides equal. Isosceles: exactly two sides equal. Scalene: no sides equal.",
+    "{why}",
+    "So the triangle is {kind}.",
+]
+
+[templates.vars]
+style = "randint(0, 2)"
+x = "randint(3, 15)"
+y = "randint(3, 15)"
+z = "randint(3, 15)"
+sides = "((x, x, x), shuffle(x, x, y if y != x else x + 1), (x, x + 1 + y % 3, x + 3 + y % 4))[style]"
+a = "sides[0]"
+b = "sides[1]"
+c = "sides[2]"
+kind = "('Equilateral', 'Isosceles', 'Scalene')[style]"
+why = "('All three sides are ' + text(x) + ' cm.', 'Two sides are ' + text(x) + ' cm and one is different.', 'All three sides are different lengths.')[style]"

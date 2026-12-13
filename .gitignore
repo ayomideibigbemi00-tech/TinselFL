@@ -47,6 +47,11 @@ node_modules/
 *.tsbuildinfo
 deploy/pythonanywhere.env
 deploy/clerk.pem
+deploy/backup-public-key.pem
+# Backup keys and downloaded backups never belong in this public repository.
+*.tbak
+tinsel-backup-*.zip
+tinsel-backup-private*.pem
 
 # Wrangler (Cloudflare) local state
 .wrangler/

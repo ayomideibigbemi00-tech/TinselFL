@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 
-import type { InstitutionSummary } from "../../api/types";
+import type { ContentStatus, InstitutionSummary } from "../../api/types";
 import { useLearner } from "../../session/learner";
 import { useLoad } from "./useLoad";
 
@@ -53,8 +53,8 @@ export function PlatformPage() {
         <p className="eyebrow">Tinsel admin</p>
         <h1>Schools on Tinsel</h1>
         <p className="muted">
-          Member counts only. Each school's learning records stay in its own
-          database, and Tinsel staff don't see them.
+          Member counts only. Each school's learning records stay in its own database,
+          and Tinsel staff don't see them.
         </p>
       </div>
 
@@ -146,11 +146,135 @@ export function PlatformPage() {
             </table>
           </div>
           <p className="muted small">
-            Suspending a school stops its members acting in it until you
-            reinstate it. Nothing is deleted.
+            Suspending a school stops its members acting in it until you reinstate it.
+            Nothing is deleted.
           </p>
         </section>
       )}
+
+      <ContentWorkerCard />
     </main>
+  );
+}
+
+const CONTENT_COLUMNS: [ContentStatus, string][] = [
+  ["reused", "Reused"],
+  ["queued", "Waiting"],
+  ["running", "Being written"],
+  ["done", "Written"],
+  ["failed", "Failed"],
+  ["unsupported", "Not possible yet"],
+];
+
+/** Topics from schools' confirmed schemes of work, and the worker that
+ * writes them. Counts only. */
+function ContentWorkerCard() {
+  const { api } = useLearner();
+  const load = useCallback(() => api.contentJobs(), [api]);
+  const { data, error, reload } = useLoad(load, true);
+  const [message, setMessage] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  async function act(action: () => Promise<string>) {
+    setBusy(true);
+    setMessage(null);
+    setActionError(null);
+
+    try {
+      setMessage(await action());
+      await reload();
+    } catch (exc) {
+      setActionError(exc instanceof Error ? exc.message : "Something went wrong");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const failed = (data?.schools ?? []).reduce(
+    (sum, item) => sum + item.counts.failed,
+    0,
+  );
+
+  return (
+    <section className="card" aria-labelledby="content-heading">
+      <h2 id="content-heading">Lessons from schools' schemes of work</h2>
+      <p className="muted">
+        Topics Tinsel already teaches are copied in at once. The rest are written by the
+        content worker, which runs every 30 minutes and stops for the day when the free
+        AI allowance runs out.
+      </p>
+      {(error || actionError) && (
+        <div className="notice notice-error" role="alert">
+          {actionError ?? error}
+        </div>
+      )}
+      {message && (
+        <div className="notice" role="status">
+          {message}
+        </div>
+      )}
+      {data === null && !error && <p className="muted">Loading…</p>}
+      {data !== null && data.schools.length === 0 && (
+        <p className="muted">No scheme of work has been confirmed yet.</p>
+      )}
+      {data !== null && data.schools.length > 0 && (
+        <div className="grid-scroll">
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Institution</th>
+                {CONTENT_COLUMNS.map(([key, label]) => (
+                  <th scope="col" key={key}>
+                    {label}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {data.schools.map((item) => (
+                <tr key={item.institution_id}>
+                  <th scope="row">{item.name}</th>
+                  {CONTENT_COLUMNS.map(([key]) => (
+                    <td key={key}>{item.counts[key]}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {data !== null && (
+        <p className="inline-form">
+          <button
+            className="button button-small"
+            disabled={busy || !data.run_now_available}
+            onClick={() => void act(async () => (await api.runContentWorker()).message)}
+          >
+            Run now
+          </button>
+          {failed > 0 && (
+            <button
+              className="button button-secondary button-small"
+              disabled={busy}
+              onClick={() =>
+                void act(async () => {
+                  const { requeued } = await api.requeueFailedContent();
+                  return `${requeued} topics are waiting again.`;
+                })
+              }
+            >
+              Try failed topics again
+            </button>
+          )}
+        </p>
+      )}
+      {data !== null && !data.run_now_available && (
+        <p className="muted small">
+          Run now needs a GitHub key on the server (TINSEL_GITHUB_TOKEN). Until then the
+          worker still runs every 30 minutes.
+        </p>
+      )}
+    </section>
   );
 }

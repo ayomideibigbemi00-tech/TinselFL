@@ -1,0 +1,37 @@
+SS 1 DIGITAL TECHNOLOGIES
+
+FIRST TERM
+Week 1: Introduction to digital technologies
+Week 2: History and evolution of computers; generations of computers
+Week 3: Number systems; binary, octal, decimal and hexadecimal
+Week 4: Computer hardware; system unit, input and output devices
+Week 5: Computer software; system and application software
+Week 6: Operating systems; functions and examples
+Week 7: Computer maintenance and safety
+Week 8: Data representation; bits, bytes and character codes
+Week 9: Revision
+Week 10: Examination
+
+SECOND TERM
+Week 1: Computer networks; types and devices
+Week 2: Internet technologies; protocols and addresses
+Week 3: Email and online communication
+Week 4: Digital storage and the cloud
+Week 5: Cybersecurity: threats and attacks
+Week 6: Cybersecurity: protection and good practice
+Week 7: Data privacy and ethics
+Week 8: Social media technologies
+Week 9: Revision
+Week 10: Examination
+
+THIRD TERM
+Week 1: Word processing; formatting and document tools
+Week 2: Spreadsheets: entering data and simple formulas
+Week 3: Spreadsheets: functions, sorting and charts
+Week 4: Presentation software
+Week 5: Introduction to databases
+Week 6: Managing a database; tables, queries and forms
+Week 7: Emerging technologies: AI, IoT and blockchain
+Week 8: Emerging technologies: virtual reality and drones
+Week 9: Revision
+Week 10: Examination

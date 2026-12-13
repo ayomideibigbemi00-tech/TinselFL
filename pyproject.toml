@@ -15,11 +15,17 @@ dev = [
     "pytest>=8.0",
     "httpx>=0.27",
     "ruff>=0.9",
+    # Reads PDFs in curriculum upload tests.
+    "pypdf>=5",
 ]
 api = [
     "fastapi>=0.115",
     "uvicorn[standard]>=0.30",
     "pyjwt[crypto]>=2.8",
+    # Encrypted database backups (tinsel_edu.backup); pyjwt[crypto] brings it too.
+    "cryptography>=42",
+    # Reads uploaded PDF schemes of work (pure Python).
+    "pypdf>=5",
 ]
 # Hosting on PythonAnywhere's free plan (WSGI); see docs/hosting.md.
 pythonanywhere = [

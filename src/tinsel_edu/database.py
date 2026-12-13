@@ -201,6 +201,25 @@ class Database:
                     correct_answer TEXT NOT NULL DEFAULT '',
                     working TEXT NOT NULL DEFAULT '',
                     working_regular TEXT NOT NULL DEFAULT '',
+                    -- Set for a question made from a template for one learner
+                    -- (stored when it is answered); '' for the fixed bank.
+                    template_id TEXT NOT NULL DEFAULT '',
+
+                    FOREIGN KEY (concept_id)
+                        REFERENCES concepts(concept_id)
+                        ON DELETE RESTRICT
+                );
+
+                -- Question templates: a question pattern whose numbers are
+                -- chosen fresh for each learner; spec is the template as JSON
+                -- (see tinsel_edu.question_templates).
+                CREATE TABLE IF NOT EXISTS question_templates (
+                    template_id TEXT PRIMARY KEY,
+                    concept_id TEXT NOT NULL,
+                    difficulty REAL NOT NULL
+                        CHECK (difficulty BETWEEN 0.0 AND 1.0),
+                    question_type TEXT NOT NULL,
+                    spec TEXT NOT NULL,
 
                     FOREIGN KEY (concept_id)
                         REFERENCES concepts(concept_id)
@@ -273,6 +292,69 @@ class Database:
                         ON DELETE RESTRICT
                 );
 
+                -- A school's uploaded schemes of work and their split into
+                -- classes, kept in the school's own database only. The file
+                -- itself is not kept, only its extracted text.
+                CREATE TABLE IF NOT EXISTS scheme_uploads (
+                    upload_id TEXT PRIMARY KEY,
+                    filename TEXT NOT NULL DEFAULT '',
+                    file_kind TEXT NOT NULL
+                        CHECK (file_kind IN ('docx', 'pdf', 'text')),
+                    uploaded_by TEXT NOT NULL,
+                    uploaded_at INTEGER NOT NULL CHECK (uploaded_at >= 0),
+                    status TEXT NOT NULL DEFAULT 'draft'
+                        CHECK (status IN ('draft', 'confirmed')),
+                    training_allowed INTEGER NOT NULL DEFAULT 0
+                        CHECK (training_allowed IN (0, 1)),
+                    text_lines TEXT NOT NULL,
+                    split TEXT NOT NULL,
+                    confirmed_by TEXT NOT NULL DEFAULT '',
+                    confirmed_at INTEGER NOT NULL DEFAULT 0
+                );
+
+                -- What happens to each topic of a confirmed scheme of work:
+                -- reused from Tinsel's own content, queued for the generation
+                -- worker, written by it, or not possible yet (unsupported).
+                CREATE TABLE IF NOT EXISTS content_jobs (
+                    job_id TEXT PRIMARY KEY,
+                    upload_id TEXT NOT NULL,
+                    section_index INTEGER NOT NULL,
+                    topic_index INTEGER NOT NULL,
+                    class_level TEXT NOT NULL,
+                    subject TEXT NOT NULL,
+                    term INTEGER NOT NULL DEFAULT 0,
+                    title TEXT NOT NULL,
+                    brief TEXT NOT NULL DEFAULT '{}',
+                    status TEXT NOT NULL CHECK (status IN (
+                        'reused', 'queued', 'running', 'done', 'failed',
+                        'unsupported', 'superseded'
+                    )),
+                    attempts INTEGER NOT NULL DEFAULT 0,
+                    last_error TEXT NOT NULL DEFAULT '',
+                    topic_id TEXT NOT NULL DEFAULT '',
+                    training_allowed INTEGER NOT NULL DEFAULT 0
+                        CHECK (training_allowed IN (0, 1)),
+                    created_at INTEGER NOT NULL,
+                    claimed_at INTEGER NOT NULL DEFAULT 0,
+                    finished_at INTEGER NOT NULL DEFAULT 0,
+
+                    UNIQUE (upload_id, section_index, topic_index)
+                );
+
+                CREATE INDEX IF NOT EXISTS idx_content_jobs_status
+                    ON content_jobs(status);
+
+                -- Every draft, check result and review decision the worker
+                -- made for a job (training data for Tinsel's own model; used
+                -- for training only when the upload allowed it).
+                CREATE TABLE IF NOT EXISTS content_job_logs (
+                    log_id TEXT PRIMARY KEY,
+                    job_id TEXT NOT NULL,
+                    attempt INTEGER NOT NULL,
+                    records TEXT NOT NULL,
+                    created_at INTEGER NOT NULL
+                );
+
                 CREATE INDEX IF NOT EXISTS idx_subjects_field
                     ON subjects(field_id);
 
@@ -319,6 +401,17 @@ class Database:
 
             _add_missing_columns(connection)
 
+            with connection:
+                connection.executescript(
+                    """
+                    CREATE INDEX IF NOT EXISTS idx_questions_template
+                        ON questions(template_id);
+
+                    CREATE INDEX IF NOT EXISTS idx_question_templates_concept
+                        ON question_templates(concept_id);
+                    """
+                )
+
         finally:
             connection.close()
 
@@ -346,6 +439,7 @@ _LATER_COLUMNS = {
     "questions": {
         "working": "TEXT NOT NULL DEFAULT ''",
         "working_regular": "TEXT NOT NULL DEFAULT ''",
+        "template_id": "TEXT NOT NULL DEFAULT ''",
     },
 }
 

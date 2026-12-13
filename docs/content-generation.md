@@ -150,6 +150,41 @@ Cloudflare first and falls back to Ollama. Back up the model folder
 (`%USERPROFILE%\.ollama\models` on Windows) to an external drive: the
 weights are Apache 2.0, so the copy is ours to keep.
 
+## Worker (school uploads)
+
+`python -m tools.generate worker` writes the topics schools are waiting for
+(see `docs/curriculum-upload.md`, stage 3). It claims a job from the API,
+outlines the school's topic into 2 to 5 concepts, drafts and checks each
+concept, has the reviewer go over it, and sends the topic file and every
+draft back. It prints counts only, because GitHub Actions logs are public.
+
+- **Where it runs**: `.github/workflows/content-worker.yml`, every 30 minutes
+  and on "Run now". Two topics per run by default (`TINSEL_MAX_JOBS`); about
+  four topics fit in a day's free Workers AI allowance.
+- **Model lists**: `TINSEL_DRAFT_MODELS` and `TINSEL_REVIEW_MODELS` are tried
+  in order, e.g. `cloudflare:@cf/google/gemma-4-26b-a4b-it,ollama:gemma4:26b`.
+  If Cloudflare retires a model, put the replacement first; nothing else
+  changes. If Cloudflare is down for good, run the same command on a PC with
+  Ollama (`--draft ollama --review ollama`).
+- **When models fail**: the job goes back to the queue without using an
+  attempt, and the run stops; learners are never affected because they only
+  ever read stored content.
+
+### Setting it up (once)
+
+1. Make a long random token, e.g. `python -c "import secrets;
+   print(secrets.token_urlsafe(40))"`.
+2. PythonAnywhere: add `TINSEL_WORKER_TOKEN=<token>` to
+   `deploy/pythonanywhere.env`, then Reload.
+3. GitHub: repository Settings > Secrets and variables > Actions > New
+   repository secret: `TINSEL_API_URL` (`https://tinseledu.pythonanywhere.com`),
+   `TINSEL_WORKER_TOKEN` (the same token), `CLOUDFLARE_ACCOUNT_ID` and
+   `CLOUDFLARE_API_TOKEN`.
+4. For **Run now**: GitHub Settings > Developer settings > Fine-grained
+   tokens > Generate: only this repository, permission "Actions: Read and
+   write". Add `TINSEL_GITHUB_TOKEN=<it>` to `deploy/pythonanywhere.env` and
+   Reload. (PythonAnywhere's free allowlist includes `.github.com`, checked 12 December 2026.)
+
 ## Known limits
 
 - Maths only. Other subjects need different checks (the second-model review

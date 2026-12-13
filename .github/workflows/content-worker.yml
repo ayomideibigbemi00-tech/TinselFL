@@ -1,0 +1,58 @@
+name: Content worker
+
+# Writes the topics schools are waiting for (see docs/content-generation.md,
+# "Worker"). Every 30 minutes, and at once from the Tinsel admin page's
+# "Run now" button. Runs with nothing to do finish in seconds.
+#
+# This repository is public, so this log is public: the worker prints counts
+# only, never curriculum text, school names or model replies.
+#
+# Secrets (Settings > Secrets and variables > Actions):
+#   TINSEL_API_URL         e.g. https://tinseledu.pythonanywhere.com
+#   TINSEL_WORKER_TOKEN    the same long random value as on the server
+#   CLOUDFLARE_ACCOUNT_ID  Workers AI
+#   CLOUDFLARE_API_TOKEN   Workers AI
+# Optional variables: TINSEL_DRAFT_MODELS, TINSEL_REVIEW_MODELS (model lists
+# tried in order) and TINSEL_MAX_JOBS (default 2).
+
+on:
+  schedule:
+    # Every 30 minutes, off the hour and half hour (GitHub delays or drops
+    # scheduled runs at :00 and :30 when it is busy).
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One run at a time; a new one waits rather than cancelling a run mid-topic.
+concurrency:
+  group: content-worker
+  cancel-in-progress: false
+
+jobs:
+  worker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: python -m pip install --quiet -e .
+      - name: Write waiting topics
+        env:
+          TINSEL_API_URL: ${{ secrets.TINSEL_API_URL }}
+          TINSEL_WORKER_TOKEN: ${{ secrets.TINSEL_WORKER_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          TINSEL_DRAFT_MODELS: ${{ vars.TINSEL_DRAFT_MODELS || 'cloudflare' }}
+          TINSEL_REVIEW_MODELS: ${{ vars.TINSEL_REVIEW_MODELS || 'cloudflare' }}
+          TINSEL_MAX_JOBS: ${{ vars.TINSEL_MAX_JOBS || '2' }}
+        run: |
+          if [ -z "$TINSEL_API_URL" ] || [ -z "$TINSEL_WORKER_TOKEN" ]; then
+            echo "The worker's secrets are not set yet; nothing to do."
+            exit 0
+          fi
+          python -m tools.generate worker --max-jobs "$TINSEL_MAX_JOBS"

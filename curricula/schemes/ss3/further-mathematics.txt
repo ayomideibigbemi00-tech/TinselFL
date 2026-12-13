@@ -1,0 +1,26 @@
+SS 3 FURTHER MATHEMATICS
+
+FIRST TERM
+Week 1: Inequalities; quadratic and rational inequalities
+Week 2: Matrices; operations up to 3 by 3
+Week 3: Determinants and inverse matrices; linear transformations
+Week 4: Partial fractions
+Week 5: Probability distributions; the binomial distribution
+Week 6: Mean and variance of a distribution
+Week 7: The normal distribution
+Week 8: Correlation and regression
+Week 9: Vectors in three dimensions; dot and cross products
+Week 10: Revision
+Week 11: Examination
+
+SECOND TERM
+Week 1: Integration; substitution and by parts
+Week 2: Applications of integration; volumes of revolution
+Week 3: Conic sections review
+Week 4: Statics; resultant forces, friction and equilibrium
+Week 5: Mathematical modelling; inventory and replacement models
+Week 6: Game theory
+Week 7: WASSCE revision: pure mathematics
+Week 8: WASSCE revision: statistics and mechanics
+Week 9: Revision
+Week 10: Examination

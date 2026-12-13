@@ -1,0 +1,215 @@
+# Question templates for JSS1 Angles.
+
+[[templates]]
+id = "jss1_angle_types_t1"
+concept = "jss1_angle_types"
+difficulty = 0.25
+type = "multiple_choice"
+prompt = "What kind of angle measures {x}°?"
+answer = "kind"
+options = ["('Obtuse', 'Acute', 'Obtuse', 'Obtuse')[style]", "('Reflex', 'Reflex', 'Acute', 'Acute')[style]", "('Right', 'Right', 'Right', 'Reflex')[style]"]
+format = "text"
+working = [
+    "Acute: less than 90°. Right: exactly 90°. Obtuse: between 90° and 180°. Reflex: between 180° and 360°.",
+    "{x}° is {why}.",
+    "So it is {('an acute', 'an obtuse', 'a reflex', 'a right')[style]} angle.",
+]
+
+[templates.vars]
+style = "randint(0, 3)"
+x = "(randint(5, 85), randint(95, 175), randint(185, 355), 90)[style]"
+kind = "('Acute', 'Obtuse', 'Reflex', 'Right')[style]"
+why = "('less than 90°', 'between 90° and 180°', 'between 180° and 360°', 'exactly 90°')[style]"
+
+[[templates]]
+id = "jss1_angle_types_t2"
+concept = "jss1_angle_types"
+difficulty = 0.65
+type = "short_answer"
+prompt = "What is the smaller angle between the hands of a clock at {h} o'clock, in degrees?"
+answer = "min(30 * h, 360 - 30 * h)"
+format = "int"
+where = ["h != 6", "h != 12"]
+working = [
+    "A full turn is 360°. The 12 hour marks split it into 12 equal parts of 360 ÷ 12 = 30° each.",
+    "At {h} o'clock the minute hand points to 12 and the hour hand to {h}: that is {h} spaces, {h} × 30 = {30 * h}°.",
+    { when = "30 * h > 180", text = "That is more than half a turn, so the smaller angle is the other way round: 360 - {30 * h} = {answer}°." },
+    { when = "30 * h <= 180", text = "So the smaller angle is {answer}°." },
+]
+
+[templates.vars]
+h = "randint(1, 11)"
+
+[[templates]]
+id = "jss1_angle_facts_t1"
+concept = "jss1_angle_facts"
+difficulty = 0.2
+type = "short_answer"
+prompt = "Two angles on a straight line are {a}° and x°. What is x?"
+answer = "180 - a"
+format = "int"
+working = [
+    "Angles on a straight line add up to 180°.",
+    "x = 180 - {a}.",
+    "= {answer}.",
+]
+
+[templates.vars]
+a = "randint(15, 165)"
+
+[[templates]]
+id = "jss1_angle_facts_t2"
+concept = "jss1_angle_facts"
+difficulty = 0.45
+type = "short_answer"
+prompt = "Four angles meet at a point: {a}°, {b}°, {c}° and y°. What is y?"
+answer = "360 - a - b - c"
+format = "int"
+where = ["answer_value > 10"]
+working = [
+    "Angles at a point (all the way round) add up to 360°.",
+    "The three angles you know add up to {a} + {b} + {c} = {a + b + c}°.",
+    "y = 360 - {a + b + c} = {answer}.",
+]
+
+[templates.vars]
+a = "randint(30, 120)"
+b = "randint(30, 120)"
+c = "randint(30, 110)"
+answer_value = "360 - a - b - c"
+
+[[templates]]
+id = "jss1_angle_facts_t3"
+concept = "jss1_angle_facts"
+difficulty = 0.7
+type = "short_answer"
+prompt = "Angles of ({k}x + {m})° and {a}° lie on a straight line. What is x?"
+answer = "x"
+format = "int"
+working = [
+    "Angles on a straight line add up to 180°, so {k}x + {m} + {a} = 180.",
+    "{k}x = 180 - {m} - {a} = {k * x}.",
+    "x = {k * x} ÷ {k} = {x}.",
+]
+checks = ["k * x + m + a == 180"]
+
+[templates.vars]
+k = "randint(2, 6)"
+x = "randint(5, 30)"
+m = "randint(1, 20)"
+a = "180 - k * x - m"
+
+[[templates]]
+id = "jss1_parallel_perpendicular_t1"
+concept = "jss1_parallel_perpendicular"
+difficulty = 0.4
+type = "multiple_choice"
+prompt = "In {shape} {join('', letters)}, which side is parallel to {side}?"
+answer = "letters[(i + 3) % 4] + letters[(i + 2) % 4]"
+options = ["letters[(i + 1) % 4] + letters[(i + 2) % 4]", "letters[(i + 3) % 4] + letters[i]", "letters[i] + letters[(i + 2) % 4]"]
+format = "text"
+working = [
+    "In a {shape} the opposite sides are parallel: they point the same way and never meet.",
+    "Go round the shape {join(', ', letters)}. Side {side} is opposite the side joining {letters[(i + 3) % 4]} and {letters[(i + 2) % 4]}.",
+    "So {answer} is parallel to {side}.",
+]
+
+[templates.vars]
+letters = "choice(('A', 'B', 'C', 'D'), ('P', 'Q', 'R', 'S'), ('W', 'X', 'Y', 'Z'), ('K', 'L', 'M', 'N'))"
+shape = "choice('rectangle', 'square', 'parallelogram')"
+i = "randint(0, 3)"
+side = "letters[i] + letters[(i + 1) % 4]"
+
+[[templates]]
+id = "jss1_angles_parallel_lines_t1"
+concept = "jss1_angles_parallel_lines"
+difficulty = 0.3
+type = "short_answer"
+prompt = "A transversal crosses two parallel lines. One of a pair of {kind} angles is {a}°. What is the other, in degrees?"
+answer = "a if kind != 'co-interior' else 180 - a"
+format = "int"
+working = [
+    "{rule}",
+    "So the other angle is {answer}°.",
+]
+
+[templates.vars]
+kind = "choice('alternate', 'corresponding', 'co-interior')"
+a = "randint(25, 155)"
+rule = "'Alternate angles (a Z shape) are equal.' if kind == 'alternate' else ('Corresponding angles (an F shape) are equal.' if kind == 'corresponding' else 'Co-interior angles (a C shape) add up to 180°, so the other is 180 - ' + text(a) + '.')"
+
+[[templates]]
+id = "jss1_angles_parallel_lines_t2"
+concept = "jss1_angles_parallel_lines"
+difficulty = 0.7
+type = "short_answer"
+prompt = "Alternate angles between parallel lines are ({k}y + {m})° and {k * y + m}°. What is y?"
+answer = "y"
+format = "int"
+working = [
+    "Alternate angles are equal, so {k}y + {m} = {k * y + m}.",
+    "{k}y = {k * y + m} - {m} = {k * y}.",
+    "y = {k * y} ÷ {k} = {y}.",
+]
+
+[templates.vars]
+k = "randint(2, 6)"
+y = "randint(5, 35)"
+m = "randint(1, 20)"
+
+[[templates]]
+id = "jss1_angles_in_triangle_t1"
+concept = "jss1_angles_in_triangle"
+difficulty = 0.25
+type = "short_answer"
+prompt = "Two angles of a triangle are {a}° and {b}°. What is the third angle, in degrees?"
+answer = "180 - a - b"
+format = "int"
+where = ["a + b < 170"]
+working = [
+    "The three angles of a triangle add up to 180°.",
+    "{a} + {b} = {a + b}.",
+    "Third angle = 180 - {a + b} = {answer}°.",
+]
+
+[templates.vars]
+a = "randint(20, 110)"
+b = "randint(15, 100)"
+
+[[templates]]
+id = "jss1_angles_in_triangle_t2"
+concept = "jss1_angles_in_triangle"
+difficulty = 0.5
+type = "short_answer"
+prompt = "The angle between the two equal sides of an isosceles triangle is {top}°. What is each base angle, in degrees?"
+answer = "(180 - top) // 2"
+format = "int"
+working = [
+    "An isosceles triangle has two equal base angles, and all three angles add up to 180°.",
+    "The two base angles together are 180 - {top} = {180 - top}°.",
+    "Each one is {180 - top} ÷ 2 = {answer}°.",
+]
+
+[templates.vars]
+top = "2 * randint(10, 80)"
+
+[[templates]]
+id = "jss1_angles_in_triangle_t3"
+concept = "jss1_angles_in_triangle"
+difficulty = 0.7
+type = "short_answer"
+prompt = "The angles of a triangle are {poly(p, 'x')}°, {poly(q, 'x')}° and {poly(r, 'x')}°. What is x?"
+answer = "frac(180, p + q + r)"
+format = "int"
+where = ["180 % (p + q + r) == 0", "p < q", "q < r"]
+working = [
+    "The angles add up to 180°: {poly(p, 'x', q, 'x', r, 'x')} = 180.",
+    "Collect the x terms: {p + q + r}x = 180.",
+    "x = 180 ÷ {p + q + r} = {answer}.",
+]
+
+[templates.vars]
+parts = "choice((1, 2, 3), (1, 3, 5), (2, 3, 4), (3, 4, 5), (1, 4, 5), (2, 3, 7), (1, 2, 6), (4, 5, 6), (2, 4, 6), (1, 5, 6), (3, 5, 7), (2, 5, 8), (4, 6, 8), (1, 3, 8), (5, 6, 7))"
+p = "parts[0]"
+q = "parts[1]"
+r = "parts[2]"

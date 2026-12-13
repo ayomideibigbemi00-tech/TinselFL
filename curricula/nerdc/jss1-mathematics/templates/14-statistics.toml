@@ -1,0 +1,203 @@
+# Question templates for JSS1 Statistics and probability.
+
+[[templates]]
+id = "jss1_data_collection_t1"
+concept = "jss1_data_collection"
+difficulty = 0.2
+type = "short_answer"
+prompt = "A tally shows {bundles} complete bundles of five and then {singles} single stroke{'s' if singles != 1 else ''}. How many items is that?"
+answer = "5 * bundles + singles"
+format = "int"
+working = [
+    "Each complete bundle (four strokes crossed by a fifth) stands for 5 items.",
+    "{bundles} bundles = {bundles} × 5 = {5 * bundles}.",
+    "Add the single strokes: {5 * bundles} + {singles} = {answer}.",
+]
+
+[templates.vars]
+bundles = "randint(2, 12)"
+singles = "randint(1, 4)"
+
+[[templates]]
+id = "jss1_data_collection_t2"
+concept = "jss1_data_collection"
+difficulty = 0.5
+type = "short_answer"
+prompt = "A bar chart of favourite fruits has bars of height {a} for mango, {b} for guava, {c} for pineapple and {d} for banana. How many more pupils chose {first} than {second}?"
+answer = "abs(values[i] - values[j])"
+format = "int"
+where = ["values[i] > values[j]"]
+working = [
+    "Read the two bars: {first} is {values[i]} and {second} is {values[j]}.",
+    "How many more = the bigger take away the smaller: {values[i]} - {values[j]}.",
+    "= {answer}.",
+]
+
+[templates.vars]
+a = "randint(3, 30)"
+b = "randint(3, 30)"
+c = "randint(3, 30)"
+d = "randint(3, 30)"
+values = "(a, b, c, d)"
+pair = "sample(2, 0, 1, 2, 3)"
+i = "pair[0]"
+j = "pair[1]"
+first = "('mango', 'guava', 'pineapple', 'banana')[i]"
+second = "('mango', 'guava', 'pineapple', 'banana')[j]"
+
+[[templates]]
+id = "jss1_mode_median_t1"
+concept = "jss1_mode_median"
+difficulty = 0.3
+type = "short_answer"
+prompt = "What is the mode of {join(', ', data)}?"
+answer = "mode(data)"
+format = "int"
+working = [
+    "The mode is the value that appears most often.",
+    "{answer} appears {count(answer, data)} times. No other value appears that often.",
+    "So the mode is {answer}.",
+]
+
+[templates.vars]
+data = "randlist(randint(7, 10), 1, 12)"
+
+[[templates]]
+id = "jss1_mode_median_t2"
+concept = "jss1_mode_median"
+difficulty = 0.55
+type = "short_answer"
+prompt = "What is the median of {join(', ', data)}?"
+answer = "median(data)"
+format = "decimal"
+where = ["len(data) % 2 == 1 or (sorted(data)[len(data) // 2 - 1] + sorted(data)[len(data) // 2]) % 2 == 0"]
+working = [
+    "The median is the middle value once the numbers are in order.",
+    "In order: {join(', ', sorted(data))}.",
+    { when = "len(data) % 2 == 1", text = "There are {len(data)} numbers, so the middle one is number {len(data) // 2 + 1}: {answer:decimal}." },
+    { when = "len(data) % 2 == 0", text = "There are {len(data)} numbers, so there are two middle ones, {sorted(data)[len(data) // 2 - 1]} and {sorted(data)[len(data) // 2]}. The median is halfway between them: ({sorted(data)[len(data) // 2 - 1]} + {sorted(data)[len(data) // 2]}) ÷ 2 = {answer:decimal}." },
+]
+
+[templates.vars]
+data = "randlist(randint(5, 9), 1, 50)"
+
+[[templates]]
+id = "jss1_mean_t1"
+concept = "jss1_mean"
+difficulty = 0.35
+type = "short_answer"
+prompt = "What is the mean of {join(', ', data)}?"
+answer = "mean(data)"
+format = "int"
+where = ["sum(data) % len(data) == 0"]
+working = [
+    "Mean = total of the values ÷ how many values there are.",
+    "Total: {join(' + ', data)} = {sum(data)}.",
+    "There are {len(data)} values, so the mean is {sum(data)} ÷ {len(data)} = {answer}.",
+]
+
+[templates.vars]
+data = "randlist(randint(4, 7), 2, 40)"
+
+[[templates]]
+id = "jss1_mean_t2"
+concept = "jss1_mean"
+difficulty = 0.7
+type = "short_answer"
+prompt = "The mean of {n} numbers is {m}. {n - 1} of them are {join(', ', known)}. What is the last number?"
+answer = "n * m - sum(known)"
+format = "int"
+where = ["n * m - sum(known) > 0"]
+working = [
+    "Mean = total ÷ how many, so total = mean × how many = {m} × {n} = {n * m}.",
+    "The numbers you know add up to {join(' + ', known)} = {sum(known)}.",
+    "The last number = {n * m} - {sum(known)} = {answer}.",
+]
+checks = ["mean(known + (answer,)) == m"]
+
+[templates.vars]
+n = "randint(4, 6)"
+m = "randint(8, 25)"
+known = "randlist(n - 1, 2, 2 * m)"
+
+[[templates]]
+id = "jss1_simple_probability_t1"
+concept = "jss1_simple_probability"
+difficulty = 0.3
+type = "short_answer"
+prompt = "A bag has {r} red, {b} blue and {g} green balls. One ball is picked without looking. What is the probability that it is {colour}? Give a fraction in lowest terms, for example 2/5."
+answer = "frac(chosen, r + b + g)"
+format = "fraction"
+working = [
+    "Probability = number of ways it can happen ÷ total number of outcomes.",
+    "There are {chosen} {colour} balls out of {r} + {b} + {g} = {r + b + g} balls, so {chosen}/{r + b + g}.",
+    { when = "gcd(chosen, r + b + g) > 1", text = "Simplify: divide the top and bottom by {gcd(chosen, r + b + g)} to get {answer:fraction}." },
+]
+checks = ["0 < answer < 1"]
+
+[templates.vars]
+r = "randint(1, 9)"
+b = "randint(1, 9)"
+g = "randint(1, 9)"
+pick = "randint(0, 2)"
+colour = "('red', 'blue', 'green')[pick]"
+chosen = "(r, b, g)[pick]"
+
+[[templates]]
+id = "jss1_simple_probability_t2"
+concept = "jss1_simple_probability"
+difficulty = 0.5
+type = "short_answer"
+prompt = "The probability that it rains tomorrow is {p:fraction}. What is the probability that it does not rain? Give a fraction in lowest terms."
+answer = "1 - p"
+format = "fraction"
+where = ["p < 1"]
+checks = ["0 < answer < 1", "answer + p == 1"]
+working = [
+    "It either rains or it does not, so the two probabilities add up to 1.",
+    "Probability it does not rain = 1 - {p:fraction} = {den(p)}/{den(p)} - {num(p)}/{den(p)}.",
+    "= {answer:fraction}.",
+]
+
+[templates.vars]
+p = "frac(randint(1, 19), choice(4, 5, 8, 10, 20))"
+
+[[templates]]
+id = "jss1_pie_charts_t1"
+concept = "jss1_pie_charts"
+difficulty = 0.4
+type = "short_answer"
+prompt = "In a pie chart of {total} pupils, {part} chose {food}. What is the angle of the {food} sector, in degrees?"
+answer = "frac(part * 360, total)"
+format = "int"
+where = ["(part * 360) % total == 0"]
+working = [
+    "The whole pie chart is 360°, shared out by the number of pupils.",
+    "Each pupil gets 360 ÷ {total} = {frac(360, total)}°.",
+    "{part} pupils get {part} × {frac(360, total)} = {answer}°.",
+]
+
+[templates.vars]
+total = "choice(24, 30, 36, 40, 45, 60, 72, 90, 120)"
+part = "randint(2, total // 2)"
+food = "choice('rice', 'beans', 'yam', 'jollof', 'moi moi')"
+
+[[templates]]
+id = "jss1_pie_charts_t2"
+concept = "jss1_pie_charts"
+difficulty = 0.6
+type = "short_answer"
+prompt = "A pie chart shows how {total} students travel to school. The {mode_name} sector is {angle}°. How many students go by {mode_name}?"
+answer = "frac(angle * total, 360)"
+format = "int"
+where = ["(angle * total) % 360 == 0"]
+working = [
+    "The whole pie chart, 360°, stands for all {total} students.",
+    "The {mode_name} sector is {angle}° out of 360°, which is {angle}/360 of the students.",
+    "{angle}/360 × {total} = {angle * total:comma} ÷ 360 = {answer} students.",
+]
+
+[templates.vars]
+total = "choice(36, 40, 60, 72, 90, 120, 180)"
+angle = "randint(2, 30) * 10"
+mode_name = "choice('bus', 'bicycle', 'car', 'okada')"

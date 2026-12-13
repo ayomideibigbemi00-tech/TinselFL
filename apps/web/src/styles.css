@@ -1535,6 +1535,54 @@ a:hover {
   color: var(--muted);
 }
 
+/* Demo video */
+
+.lp-video {
+  max-width: 960px;
+  margin: 48px auto 0;
+}
+
+.lp-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--navy-fill);
+  box-shadow: 0 24px 48px rgba(11, 31, 77, 0.14);
+}
+
+.lp-video-note {
+  margin: 14px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.lp-transcript {
+  max-width: 680px;
+  margin: 12px auto 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.lp-transcript summary {
+  cursor: pointer;
+  text-align: center;
+  color: var(--link);
+  font-weight: 600;
+}
+
+.lp-transcript ol {
+  margin: 12px 0 0;
+  padding-left: 22px;
+}
+
+.lp-transcript li + li {
+  margin-top: 6px;
+}
+
 .lp-steps {
   list-style: none;
   display: grid;
@@ -2844,7 +2892,7 @@ a:hover {
   padding: 12px 0;
 }
 
-.gap-row:not(.concept-band-row):not(.code-row):not(.answer-row) {
+.gap-row:not(.concept-band-row):not(.code-row):not(.answer-row):not(.scheme-topic-row) {
   flex-direction: column;
   align-items: flex-start;
 }
@@ -3124,4 +3172,54 @@ a.stat:hover {
   align-self: flex-start;
   margin: 2px 0 0;
   font-size: 14px;
+}
+
+/* Curriculum upload: one card per class, subject and term. */
+.scheme-section > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.scheme-section > summary::-webkit-details-marker {
+  display: none;
+}
+
+.scheme-section > summary h2::before {
+  content: "▸";
+  margin-right: 8px;
+  color: var(--muted);
+}
+
+.scheme-section[open] > summary h2::before {
+  content: "▾";
+}
+
+.scheme-section > summary h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.scheme-controls {
+  margin: 16px 0 8px;
+}
+
+.scheme-topic-row {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  padding: 8px 0;
+}
+
+.field textarea {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-small);
+  padding: 10px 14px;
+  font: inherit;
+  font-weight: 400;
+  background: var(--card);
+  color: inherit;
+  resize: vertical;
 }

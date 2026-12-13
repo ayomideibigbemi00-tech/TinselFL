@@ -1,0 +1,39 @@
+SS 1 MATHEMATICS
+
+FIRST TERM
+Week 1: Number bases; converting between bases; operations in other bases
+Week 2: Modular arithmetic; addition, subtraction and multiplication in modulo n
+Week 3: Indices; laws of indices; zero and negative indices
+Week 4: Logarithms; laws of logarithms; relationship with indices
+Week 5: Using logarithm tables; calculations with logarithms
+Week 6: Simple equations and variation
+Week 7: Quadratic equations by factorisation
+Week 8: Quadratic equations by completing the square and the formula
+Week 9: Logical reasoning: statements, negation and truth tables
+Week 10: Logical reasoning: conditional statements and valid arguments
+Week 11: Revision
+Week 12: Examination
+
+SECOND TERM
+Week 1: Constructions; bisecting lines and angles; constructing angles
+Week 2: Constructing triangles and quadrilaterals; loci
+Week 3: Proofs of theorems on angles and triangles
+Week 4: Riders on geometric theorems
+Week 5: Trigonometric ratios; sine, cosine and tangent
+Week 6: Trigonometric ratios of 30, 45 and 60 degrees
+Week 7: Applying trigonometric ratios; heights and distances
+Week 8: Graphs of sine and cosine
+Week 9: Revision
+Week 10: Examination
+
+THIRD TERM
+Week 1: Mensuration: length of arcs and perimeter of sectors
+Week 2: Mensuration: area of sectors and segments
+Week 3: Surface area of solids; cubes, cylinders, cones and pyramids
+Week 4: Volume of solids
+Week 5: Area and volume of a frustum
+Week 6: Statistics: frequency tables and grouped data
+Week 7: Statistics: histograms, bar charts and pie charts
+Week 8: Statistics: mean, median and mode of grouped data
+Week 9: Revision
+Week 10: Examination

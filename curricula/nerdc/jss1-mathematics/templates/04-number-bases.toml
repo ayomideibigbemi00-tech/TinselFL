@@ -1,0 +1,75 @@
+# Question templates for JSS1 Number bases (base ten and base two).
+
+[[templates]]
+id = "jss1_base_ten_to_base_two_t1"
+concept = "jss1_base_ten_to_base_two"
+difficulty = 0.3
+type = "short_answer"
+prompt = "Write {n} (base ten) in base two. Type the digits only, for example 101."
+answer = "to_base(n, 2)"
+format = "text"
+working = [
+    "Divide by 2 again and again, writing down each remainder, until you reach 0.",
+    "{division_chain(n, 2)}.",
+    "Read the remainders from the last one to the first: {answer}.",
+]
+checks = ["from_base(answer, 2) == n"]
+
+[templates.vars]
+n = "randint(5, 63)"
+
+[[templates]]
+id = "jss1_base_ten_to_base_two_t2"
+concept = "jss1_base_ten_to_base_two"
+difficulty = 0.6
+type = "short_answer"
+prompt = "Write {n} (base ten) in base two. Type the digits only."
+answer = "to_base(n, 2)"
+format = "text"
+working = [
+    "Divide by 2 again and again, writing down each remainder, until you reach 0.",
+    "{division_chain(n, 2)}.",
+    "Read the remainders from the last one to the first: {answer}.",
+]
+checks = ["from_base(answer, 2) == n"]
+
+[templates.vars]
+n = "randint(64, 255)"
+
+[[templates]]
+id = "jss1_base_two_to_base_ten_t1"
+concept = "jss1_base_two_to_base_ten"
+difficulty = 0.3
+type = "short_answer"
+prompt = "Change {bits} (base two) to base ten."
+answer = "n"
+format = "int"
+working = [
+    "In base two the places are worth 1, 2, 4, 8, 16, ... from the right. Each place is worth double the one to its right.",
+    "{bits} = {expand_base(bits, 2)}.",
+    "Add them up: {answer}.",
+]
+checks = ["to_base(answer, 2) == bits"]
+
+[templates.vars]
+n = "randint(5, 63)"
+bits = "to_base(n, 2)"
+
+[[templates]]
+id = "jss1_base_two_to_base_ten_t2"
+concept = "jss1_base_two_to_base_ten"
+difficulty = 0.6
+type = "short_answer"
+prompt = "Change {bits} (base two) to base ten."
+answer = "n"
+format = "int"
+working = [
+    "In base two the places are worth 1, 2, 4, 8, 16, 32, 64, 128, ... from the right.",
+    "{bits} = {expand_base(bits, 2)}.",
+    "Add them up: {answer}.",
+]
+checks = ["to_base(answer, 2) == bits"]
+
+[templates.vars]
+n = "randint(64, 511)"
+bits = "to_base(n, 2)"

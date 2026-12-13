@@ -23,6 +23,8 @@ curricula/nerdc/jss1-mathematics/
     01-whole-numbers.toml  one topic and its concepts
     02-factors-multiples.toml
     ...
+  templates/               optional: question templates (fresh numbers)
+    01-whole-numbers.toml
 ```
 
 Topic files are read in name order. The number prefix only sets that order.
@@ -158,6 +160,13 @@ and the test suite fails if a committed bundle differs from what its generators
 produce. To change a generated item, change its generator and run the tool;
 don't edit the item by hand.
 
+## Question templates
+
+`templates/*.toml` hold question templates: a question pattern whose numbers
+are chosen fresh for every learner, with the answer and working computed by
+code. They sit beside the fixed questions and never replace them. See
+[docs/question-templates.md](../docs/question-templates.md) for the format.
+
 ## What the loader checks
 
 `tinsel_edu.curriculum_files.load_curriculum` refuses a bundle when:
@@ -169,7 +178,9 @@ don't edit the item by hand.
 - a concept has no lesson, no worked example or no question;
 - a question has an unknown type or no numeric difficulty, a multiple-choice
   answer is not one of its options, or a true/false answer is not True/False;
-- a `check` expression does not equal the stated numeric answer.
+- a `check` expression does not equal the stated numeric answer;
+- a template is malformed, names an unknown concept, reuses an ID, or fails
+  `check_template` (60 sample questions).
 
 The test suite also requires every bundled concept to have at least one
 lesson, two worked examples and four questions, and an alignment. A bundle's

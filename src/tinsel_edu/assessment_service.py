@@ -1,18 +1,23 @@
 """Coordinate learner assessments and mastery updates."""
 
+import hashlib
+import logging
 from collections.abc import Iterable
 from contextlib import closing
 
-from .adaptive import (
-    adjust_difficulty,
-    select_adaptive_question,
-)
+from .adaptive import adjust_difficulty
 from .assessment import response_to_interaction
 from .content import WORKED_EXAMPLE
 from .data import Interaction
 from .grader import grade_response
 from .mastery import estimate_mastery
 from .progress import build_progress_report
+from .question_templates import (
+    QuestionTemplate,
+    TemplateError,
+    parse_instance_id,
+    question_key,
+)
 from .questions import Question
 from .recommender import recommend_next_concept
 from .repositories import (
@@ -21,6 +26,7 @@ from .repositories import (
     InteractionRepository,
     LearningContentRepository,
     QuestionRepository,
+    QuestionTemplateRepository,
     ResponseRepository,
 )
 from .responses import LearnerResponse
@@ -38,6 +44,27 @@ class QuestionAlreadyAnsweredError(ValueError):
         )
 
 
+class StaleQuestionError(QuestionAlreadyAnsweredError):
+    """Raised for a template question that is no longer the learner's current
+    one (for example, it was answered in another tab, or the template changed).
+    """
+
+    def __init__(self, question_id: str) -> None:
+        self.question_id = question_id
+        ValueError.__init__(
+            self,
+            f"Question {question_id} is no longer open. Reload the page to get "
+            "your next question.",
+        )
+
+
+logger = logging.getLogger(__name__)
+
+# How many different seeds are tried for a template question the learner has
+# not seen before (by its wording) before one they have seen is allowed.
+_FRESH_TRIES = 25
+
+
 class AssessmentService:
     """Coordinate grading, response storage, and learning recommendations."""
 
@@ -49,6 +76,7 @@ class AssessmentService:
         interactions: InteractionRepository,
         content: LearningContentRepository | None = None,
         completions: ContentCompletionRepository | None = None,
+        templates: QuestionTemplateRepository | None = None,
     ) -> None:
         if not isinstance(school_id, str):
             raise TypeError("school_id must be a string")
@@ -78,7 +106,7 @@ class AssessmentService:
                 f"institution {institution_id!r}"
             )
 
-        for repository in (content, completions):
+        for repository in (content, completions, templates):
             if (
                 repository is not None
                 and repository.database.database_path
@@ -95,23 +123,48 @@ class AssessmentService:
         self.interactions = interactions
         self.content = content
         self.completions = completions
+        self.templates = templates
 
     def closed_question_ids(self, learner_id: str) -> set[str]:
-        """Return the questions this learner cannot answer right now.
+        """Return the questions (and templates) this learner cannot answer now.
 
         A question is closed once answered. It reopens when the learner has
         completed every worked example of the question's concept at or after
         their latest answer to it. Without content repositories, answered
         questions stay closed.
+
+        A question template follows the same rule as one question: once the
+        learner answers a question made from it, the template ID is closed,
+        and when it reopens they get new numbers, not the same question.
         """
 
-        last_answered: dict[str, int] = {}
+        responses = self.responses.get_by_learner(learner_id)
 
-        for response in self.responses.get_by_learner(learner_id):
-            previous = last_answered.get(response.question_id)
+        if not responses:
+            return set()
+
+        return self._closed(learner_id, responses, self.questions.slots_by_question())
+
+    def _closed(
+        self,
+        learner_id: str,
+        responses: list[LearnerResponse],
+        slots: dict[str, tuple[str, str]],
+    ) -> set[str]:
+        last_answered: dict[str, int] = {}
+        concept_of: dict[str, str] = {}
+
+        for response in responses:
+            if response.question_id not in slots:
+                raise KeyError(f"Unknown question: {response.question_id}")
+
+            concept_id, template_id = slots[response.question_id]
+            key = template_id or response.question_id
+            concept_of[key] = concept_id
+            previous = last_answered.get(key)
 
             if previous is None or response.timestamp > previous:
-                last_answered[response.question_id] = response.timestamp
+                last_answered[key] = response.timestamp
 
         if not last_answered or self.content is None or self.completions is None:
             return set(last_answered)
@@ -125,25 +178,228 @@ class AssessmentService:
                 latest_completion[completion.content_id] = completion.timestamp
 
         closed: set[str] = set()
-        # Two queries for the whole curriculum instead of two per answered
+        # One query for the whole curriculum instead of one per answered
         # question: this runs on every recommendation and question request.
-        concept_of = self.questions.concept_ids_by_question()
         examples_by_concept = self.content.content_ids_by_concept(WORKED_EXAMPLE)
 
-        for question_id, answered_at in last_answered.items():
-            if question_id not in concept_of:
-                raise KeyError(f"Unknown question: {question_id}")
-
-            examples = examples_by_concept.get(concept_of[question_id], [])
+        for key, answered_at in last_answered.items():
+            examples = examples_by_concept.get(concept_of[key], [])
             reopened = bool(examples) and all(
                 latest_completion.get(content_id, -1) >= answered_at
                 for content_id in examples
             )
 
             if not reopened:
-                closed.add(question_id)
+                closed.add(key)
 
         return closed
+
+    # Question templates
+
+    def _template_seed(
+        self,
+        learner_id: str,
+        template_id: str,
+        round_number: int,
+        attempt: int,
+    ) -> int:
+        """The seed of a learner's question from a template.
+
+        It depends on the learner, the template and how many questions from
+        the template they have answered, so the same question is shown until
+        it is answered (a reload does not change it), and then a new one.
+        """
+
+        text = f"{learner_id}\x1f{template_id}\x1f{round_number}\x1f{attempt}"
+        digest = hashlib.sha256(text.encode("utf-8")).digest()
+        return int.from_bytes(digest[:4], "big")
+
+    def _current_instance(
+        self,
+        learner_id: str,
+        template: QuestionTemplate,
+        answered: list[Question],
+    ) -> Question | None:
+        """The question this learner gets from ``template`` now.
+
+        ``answered`` lists the questions from this template they have already
+        answered; one with the same wording (and options) is avoided where
+        possible. None if the template is broken (it is logged and skipped,
+        never shown).
+        """
+
+        seen = {question_key(question) for question in answered}
+        seen_ids = {question.question_id for question in answered}
+        first: Question | None = None
+
+        try:
+            for attempt in range(_FRESH_TRIES):
+                question = template.generate(
+                    self._template_seed(
+                        learner_id, template.template_id, len(answered), attempt
+                    )
+                )
+
+                if first is None:
+                    first = question
+
+                if (
+                    question.question_id not in seen_ids
+                    and question_key(question) not in seen
+                ):
+                    return question
+
+        except TemplateError:
+            logger.exception("Question template %s is broken", template.template_id)
+            return None
+
+        if first is not None and first.question_id in seen_ids:
+            return None
+
+        return first
+
+    def _template_questions(
+        self,
+        learner_id: str,
+        concept_id: str,
+        closed: set[str],
+        responses: list[LearnerResponse],
+    ) -> list[Question]:
+        """The learner's current question from each open template of a concept."""
+
+        if self.templates is None:
+            return []
+
+        templates = [
+            template
+            for template in self.templates.get_by_concept(concept_id)
+            if template.template_id not in closed
+        ]
+
+        if not templates:
+            return []
+
+        answered_by_template: dict[str, list[Question]] = {}
+
+        for question in self.answered_template_questions(responses):
+            if question.concept_id == concept_id:
+                answered_by_template.setdefault(question.template_id, []).append(
+                    question
+                )
+
+        questions = []
+
+        for template in templates:
+            question = self._current_instance(
+                learner_id,
+                template,
+                answered_by_template.get(template.template_id, []),
+            )
+
+            if question is not None:
+                questions.append(question)
+
+        return questions
+
+    def answered_template_questions(
+        self,
+        responses: list[LearnerResponse],
+    ) -> list[Question]:
+        """The template questions among a learner's answered questions."""
+
+        instance_ids = {
+            response.question_id
+            for response in responses
+            if parse_instance_id(response.question_id) is not None
+        }
+
+        if not instance_ids:
+            return []
+
+        return [
+            question
+            for question in self.questions.get_many(instance_ids)
+            if question.template_id
+        ]
+
+    def open_questions(
+        self,
+        learner_id: str,
+        concept_id: str,
+        closed: set[str] | None = None,
+    ) -> list[Question]:
+        """Every question the learner can answer now on a concept.
+
+        That is the concept's open fixed questions and, for each open
+        template, the learner's current question from it.
+        """
+
+        responses = self.responses.get_by_learner(learner_id)
+
+        if closed is None:
+            closed = (
+                self._closed(learner_id, responses, self.questions.slots_by_question())
+                if responses
+                else set()
+            )
+
+        fixed = [
+            question
+            for question in self.questions.get_by_concept(concept_id)
+            if question.question_id not in closed
+        ]
+
+        return fixed + self._template_questions(
+            learner_id, concept_id, closed, responses
+        )
+
+    def _resolve_question(
+        self,
+        question_id: str,
+        learner_id: str,
+        require_open: bool,
+    ) -> Question:
+        """Find the question being answered, making a template question from
+        its template when it has not been stored yet."""
+
+        instance = parse_instance_id(question_id)
+
+        if instance is None or self.templates is None:
+            question = self.questions.get(question_id)
+
+            if require_open and question_id in self.closed_question_ids(learner_id):
+                raise QuestionAlreadyAnsweredError(question_id)
+
+            return question
+
+        template = self.templates.get(instance.template_id)
+
+        if require_open:
+            if template.template_id in self.closed_question_ids(learner_id):
+                raise QuestionAlreadyAnsweredError(question_id)
+
+            current = {
+                question.question_id: question
+                for question in self._template_questions(
+                    learner_id,
+                    template.concept_id,
+                    set(),
+                    self.responses.get_by_learner(learner_id),
+                )
+                if question.template_id == template.template_id
+            }
+
+            if question_id not in current:
+                raise StaleQuestionError(question_id)
+
+            return current[question_id]
+
+        try:
+            return self.questions.get(question_id)
+        except KeyError:
+            if instance.fingerprint != template.fingerprint:
+                raise
+            return template.generate(instance.seed)
 
     def submit_answer(
         self,
@@ -157,15 +413,14 @@ class AssessmentService:
         """Grade and persist an answer and interaction atomically.
 
         Deliberate retakes are allowed by default and every attempt is kept.
+        A question made from a template is stored with the answer, so the
+        learner's history always shows the numbers they were given.
         With ``require_open=True`` (the learner-facing API), a question the
         learner has answered is rejected until it reopens; see
         ``closed_question_ids``.
         """
 
-        question = self.questions.get(question_id)
-
-        if require_open and question_id in self.closed_question_ids(learner_id):
-            raise QuestionAlreadyAnsweredError(question_id)
+        question = self._resolve_question(question_id, learner_id, require_open)
 
         response = grade_response(
             question=question,
@@ -185,6 +440,9 @@ class AssessmentService:
             closing(self.responses.database.connect()) as connection,
             connection,
         ):
+            if question.template_id:
+                self.questions.add_instance(question, connection)
+
             self.responses.add(
                 response,
                 connection=connection,
@@ -253,16 +511,26 @@ class AssessmentService:
 
         concepts = list(all_concepts)
 
-        answered_question_ids = self.closed_question_ids(learner_id)
+        responses = self.responses.get_by_learner(learner_id)
+        slots = self.questions.slots_by_question()
+        closed = self._closed(learner_id, responses, slots) if responses else set()
 
         # One query for every question's concept, not one query per concept.
+        # Questions made from templates count through their template.
         open_concepts = {
             concept_id
-            for question_id, concept_id in (
-                self.questions.concept_ids_by_question().items()
-            )
-            if question_id not in answered_question_ids
+            for question_id, (concept_id, template_id) in slots.items()
+            if not template_id and question_id not in closed
         }
+
+        if self.templates is not None:
+            open_concepts |= {
+                concept_id
+                for template_id, concept_id in (
+                    self.templates.concept_ids_by_template().items()
+                )
+                if template_id not in closed
+            }
         available_concepts = {
             concept_id for concept_id in concepts if concept_id in open_concepts
         }
@@ -295,13 +563,18 @@ class AssessmentService:
             starting_difficulty=starting_difficulty,
         )
 
-        answered_question_ids = self.closed_question_ids(learner_id)
+        candidates = self.open_questions(learner_id, concept_id)
 
-        questions = self.questions.get_by_concept(concept_id)
+        if not candidates:
+            return None
 
-        return select_adaptive_question(
-            questions=questions,
-            answered_question_ids=answered_question_ids,
-            target_difficulty=target_difficulty,
-            concept_id=concept_id,
+        # Nearest difficulty first; on a tie a template question (new numbers)
+        # comes before a fixed one.
+        return min(
+            candidates,
+            key=lambda question: (
+                abs(question.difficulty - target_difficulty),
+                0 if question.template_id else 1,
+                question.question_id,
+            ),
         )

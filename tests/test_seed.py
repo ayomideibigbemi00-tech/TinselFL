@@ -65,6 +65,7 @@ def test_seed_writes_every_record(database):
         "concepts": 4,
         "content": len(curriculum.content),
         "questions": len(curriculum.questions),
+        "templates": 0,
     }
     assert len(ConceptRepository(database).get_all()) == 4
     assert len(QuestionRepository(database).get_all()) == len(curriculum.questions)
