@@ -106,6 +106,14 @@ class GenerationLog:
         )
         return draft_id
 
+    def add_records(self, records: list[dict]) -> None:
+        """Copy in records another log produced, as ``read_log`` returns
+        them (``{"file": ..., "record": ...}``)."""
+
+        for entry in records:
+            if entry["file"] in FILES:
+                self._append(entry["file"], entry["record"])
+
     def record_verdicts(
         self,
         draft_id: str,

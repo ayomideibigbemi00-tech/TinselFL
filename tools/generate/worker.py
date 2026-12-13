@@ -31,7 +31,13 @@ from pathlib import Path
 
 from tinsel_edu.content_jobs import id_prefix
 from tinsel_edu.curriculum_files import CurriculumFileError, load_curricula
-from tinsel_edu.school_content import GeneratedTopicError, class_bundle
+from tinsel_edu.school_content import (
+    MATHEMATICS,
+    GeneratedTopicError,
+    class_bundle,
+    subject_bundle,
+    subject_id,
+)
 from tools.curriculum.tomlio import dump_topic
 
 from .datalog import FILES, GenerationLog
@@ -326,6 +332,12 @@ def build_topic(
 
 
 def _build(job, drafter, reviewer, log, workspace, nerdc_root, result) -> None:
+    subject_key = (job.get("brief") or {}).get("subject_key") or MATHEMATICS
+
+    if subject_key != MATHEMATICS:
+        _build_general(job, subject_key, drafter, reviewer, log, workspace, result)
+        return
+
     # A copy of Tinsel's bundles, so the new topic can be checked by the same
     # loader the seed uses, with its prerequisites in place.
     root = workspace / "bundles"
@@ -416,6 +428,95 @@ def _build(job, drafter, reviewer, log, workspace, nerdc_root, result) -> None:
     result.concepts = len(final["concepts"])
     result.examples = sum(len(c.get("examples", [])) for c in final["concepts"])
     result.questions = sum(len(c.get("questions", [])) for c in final["concepts"])
+
+
+def _build_general(job, subject_key, drafter, reviewer, log, workspace, result):
+    """A topic for a subject whose answers cannot be computed: drafted and
+    checked by ``tools.generate.general`` (grounded multiple choice and
+    true/false questions, a fact and fairness review, a blind answer check)."""
+
+    from .general import (
+        GENERAL_PROMPT_VERSION,
+        GENERAL_REVIEW_VERSION,
+        general_profile,
+        write_general_concept,
+    )
+
+    try:
+        bundle = subject_bundle(
+            workspace / "bundles", job["class_level"], subject_key, job["subject"]
+        )
+    except GeneratedTopicError as exc:
+        raise JobProblem(str(exc)) from exc
+
+    subject = f"{CLASS_NAMES.get(job['class_level'], job['class_level'])} " + str(
+        job["subject"]
+    )
+    source = {
+        "owner": "a school (its own scheme of work)",
+        "licence": "school's own",
+        "training_allowed": bool(job.get("training_allowed")),
+        "job_id": job["job_id"],
+    }
+    run_id = log.start_run(
+        command="worker",
+        bundle=bundle.name,
+        runner=drafter.name,
+        model=drafter.model,
+        prompt_version=f"{GENERAL_PROMPT_VERSION}+{GENERAL_REVIEW_VERSION}",
+        source=source,
+    )
+    outline = outline_topic(
+        drafter,
+        log,
+        run_id,
+        job,
+        subject_id=subject_id(job["class_level"], subject_key),
+        known={},
+    )
+    text = scheme_text(job)
+    names = {c["id"]: c["name"] for c in outline["concepts"]}
+    profile = general_profile(str(job["subject"]), subject_key)
+    concepts = []
+
+    for concept in outline["concepts"]:
+        brief = ConceptBrief(
+            concept_id=concept["id"],
+            name=concept["name"],
+            description=concept["description"],
+            class_level=job["class_level"],
+            subject=subject,
+            topic=outline["topic"]["name"],
+            alignment=outline["topic"]["alignment"],
+            prerequisites=tuple(names.get(p, p) for p in concept["prerequisites"]),
+            source_text=text,
+        )
+        siblings = tuple(
+            f"{c['name']} ({c['description']})"
+            for c in outline["concepts"]
+            if c["id"] != concept["id"]
+        )
+        written, _ = write_general_concept(
+            drafter, reviewer, log, run_id, brief, profile, siblings=siblings
+        )
+        concepts.append(
+            {
+                **concept,
+                "lessons": written.lessons,
+                "examples": written.examples,
+                "questions": written.questions,
+            }
+        )
+
+    path = bundle / "topics" / f"99-{outline['topic']['id']}.toml"
+    path.write_text(
+        dump_topic({"topic": outline["topic"], "concepts": concepts}), encoding="utf-8"
+    )
+    check_bundle(bundle, "the written topic")
+    result.topic_toml = path.read_text(encoding="utf-8")
+    result.concepts = len(concepts)
+    result.examples = sum(len(c["examples"]) for c in concepts)
+    result.questions = sum(len(c["questions"]) for c in concepts)
 
 
 def check_bundle(bundle: Path, what: str) -> None:

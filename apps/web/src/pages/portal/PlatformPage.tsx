@@ -163,7 +163,7 @@ const CONTENT_COLUMNS: [ContentStatus, string][] = [
   ["running", "Being written"],
   ["done", "Written"],
   ["failed", "Failed"],
-  ["unsupported", "Not possible yet"],
+  ["unsupported", "Waiting to be switched on"],
 ];
 
 /** Topics from schools' confirmed schemes of work, and the worker that

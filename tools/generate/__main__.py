@@ -23,6 +23,11 @@ the API: learners never wait on a model.
     # order: "cloudflare:@cf/google/gemma-4-26b-a4b-it,ollama:gemma4:26b"
     python -m tools.generate worker --max-jobs 2 --draft auto --review auto
 
+    # Write one topic of a scheme of work here, without the server (the
+    # worker's steps; any subject), to try prompts and measure cost
+    python -m tools.generate scheme-topic \\
+        --scheme curricula/schemes/jss1/english-studies.txt --topic 1
+
     # Back up the training-data log as a versioned zip
     python -m tools.generate export --out backups/generation-2026-12-11.zip
 
@@ -120,6 +125,17 @@ def main(argv: list[str] | None = None) -> int:
         "--review", default=os.environ.get("TINSEL_REVIEW_MODELS", "auto")
     )
 
+    trial = commands.add_parser(
+        "scheme-topic", help="write one topic of a scheme of work, without the server"
+    )
+    trial.add_argument("--scheme", type=Path, required=True)
+    trial.add_argument("--topic", type=int, required=True, help="from 1")
+    trial.add_argument("--out", type=Path, default=DEFAULT_OUT / "schemes")
+    trial.add_argument("--draft", default=os.environ.get("TINSEL_DRAFT_MODELS", "auto"))
+    trial.add_argument(
+        "--review", default=os.environ.get("TINSEL_REVIEW_MODELS", "auto")
+    )
+
     export = commands.add_parser("export", help="back up the training-data log")
     export.add_argument("--out", type=Path, required=True)
 
@@ -133,6 +149,9 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "worker":
         return _worker(args)
+
+    if args.command == "scheme-topic":
+        return _scheme_topic(args, log)
 
     try:
         runner = runner_from_name(args.runner, args.model)
@@ -228,6 +247,24 @@ def models_from_spec(spec: str, *, review: bool = False):
         raise RunnerError("No models given")
 
     return runners[0] if len(runners) == 1 else FallbackRunner(runners)
+
+
+def _scheme_topic(args: argparse.Namespace, log: GenerationLog) -> int:
+    from .trial import run_trial
+
+    try:
+        drafter = models_from_spec(args.draft)
+        reviewer = models_from_spec(args.review, review=True)
+        target, report = run_trial(
+            args.scheme, args.topic, drafter, reviewer, log, args.out
+        )
+    except (RunnerError, ValueError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+
+    print(report)
+    print(f"Written to {target.parent} (not into curricula/).")
+    return 0 if "Written and accepted" in report else 1
 
 
 def _worker(args: argparse.Namespace) -> int:

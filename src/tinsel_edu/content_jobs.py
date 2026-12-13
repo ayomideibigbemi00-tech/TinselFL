@@ -9,7 +9,10 @@ Each topic of a confirmed upload gets one job:
 * ``done``: written, checked and copied in (``topic_id`` says where).
 * ``failed``: the worker tried ``MAX_ATTEMPTS`` times and the content never
   passed Tinsel's checks. A Tinsel admin can put it back in the queue.
-* ``unsupported``: not possible yet (only Mathematics can be checked).
+* ``unsupported``: waiting to be switched on. Mathematics is queued at once;
+  other subjects are queued when a Tinsel admin switches them on
+  (``queue_waiting``), because the free model allowance writes only a few
+  topics a day.
 * ``superseded``: still waiting when a newer upload asked for the same
   topic, so only the newer job is written.
 
@@ -192,7 +195,8 @@ class ContentJobRepository:
             for _ in range(5):
                 row = connection.execute(
                     "SELECT job_id FROM content_jobs WHERE status = ? "
-                    "ORDER BY created_at, job_id LIMIT 1",
+                    "ORDER BY created_at, upload_id, section_index, topic_index, "
+                    "job_id LIMIT 1",
                     (QUEUED,),
                 ).fetchone()
 
@@ -229,6 +233,41 @@ class ContentJobRepository:
         attempts = job.attempts if count_attempt else max(0, job.attempts - 1)
         status = FAILED if count_attempt and attempts >= MAX_ATTEMPTS else QUEUED
         return self._finish(job_id, status, error=error[:500], attempts=attempts)
+
+    def queue_waiting(
+        self,
+        subject_keys: set[str],
+        class_levels: set[str] | None = None,
+        *,
+        dry_run: bool = False,
+    ) -> list[ContentJob]:
+        """Queue the ``unsupported`` jobs of ``subject_keys`` (only
+        ``class_levels`` when given) for the worker. They join the back of
+        the queue, in the scheme's own topic order. Returns the jobs."""
+
+        chosen = [
+            job
+            for job in self.all()
+            if job.status == UNSUPPORTED
+            and job.brief.get("subject_key") in subject_keys
+            and job.class_level
+            and (not class_levels or job.class_level in class_levels)
+        ]
+
+        if dry_run or not chosen:
+            return chosen
+
+        now = int(time.time())
+
+        with closing(self.database.connect()) as connection, connection:
+            for job in chosen:
+                connection.execute(
+                    "UPDATE content_jobs SET status = ?, created_at = ?, "
+                    "finished_at = 0 WHERE job_id = ? AND status = ?",
+                    (QUEUED, now, job.job_id, UNSUPPORTED),
+                )
+
+        return chosen
 
     def requeue_failed(self) -> int:
         """Give every failed job a fresh set of attempts."""

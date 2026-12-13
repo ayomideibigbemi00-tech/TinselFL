@@ -1,7 +1,8 @@
 # Content generation
 
-Status: milestone 1 tooling is built. No generated content is in `curricula/`
-or the live database yet. Decision record:
+Status: milestone 1 tooling is built, and the worker writes school topics
+(Mathematics; other subjects as described under "Other subjects"). No
+generated content is in `curricula/`. Decision record:
 [Tinsel AI content generation: decision proposal](https://claude.ai/artifact/Uur6QQ6iGHGf2Cgq2UczzE).
 
 ## Decisions (E, 11 December 2026)
@@ -150,10 +151,75 @@ draft back. It prints counts only, because GitHub Actions logs are public.
    write". Add `TINSEL_GITHUB_TOKEN=<it>` to `deploy/pythonanywhere.env` and
    Reload. (PythonAnywhere's free allowlist includes `.github.com`, checked 12 December 2026.)
 
+## Other subjects (English, Science, ...)
+
+Status: built (December 2026); first live trial pending. Code:
+`tools/generate/general.py`. Maths answers are computed; other subjects'
+answers cannot be, so trust comes from these instead:
+
+1. **Only answer forms code can grade**: multiple choice (exactly 4
+   options) and true/false. The grader matches exactly, so a typed word or
+   sentence would mark right learners wrong. True/false is held to 40% of a
+   concept's questions, with True and False mixed.
+2. **Grounding**: every question carries `source`, the lesson sentence it
+   tests, and code checks it is really in one of the concept's lessons
+   (case, punctuation and line breaks ignored; at least 4 words). Learners
+   are only tested on what they were taught, and the lessons become the one
+   thing to fact-check. `source` is kept in the topic file; the loader
+   ignores it.
+3. **Code checks**: one right option, no repeated options, no "all/none of
+   the above", the question must not contain the answer's words unless it
+   names every option ("In 'Ada ran home', which word is the noun?" is
+   fine), the right option must not be far longer than the rest, reading
+   level, no repeats, rising difficulty. Options are shuffled (fixed per
+   question) because models put the answer first.
+4. **Fact and fairness review** by gpt-oss-120b of lessons (L items), worked
+   examples (E) and questions (Q). Labels: `factual`, `sensitivity`,
+   `off_topic`, `wording`, `ambiguous`, `level`, `repeat`. Lessons and
+   examples can only be kept or dropped; questions can be reworded (same
+   answer, options and source, checked again). A dropped lesson takes every
+   question that quotes it. If the review reply cannot be read, nothing in
+   it is kept.
+5. **Blind answer check**: the reviewer answers every question from the
+   lessons, without the answer key. A different answer, "unsure" or no
+   answer drops the question. Two model families agreeing is not proof, but
+   it catches most wrong keys and ambiguous questions.
+6. Drops are topped up by the drafter (up to twice) and go through 4 and 5
+   again. The worker's job is refused if a concept ends short of the
+   standards (10 worked examples, 15 questions).
+7. **The server checks again** (`install_generated_topic`): the seed's
+   loader and standards, plus multiple choice/true-false only, with the
+   answer among the options.
+
+Each subject has a few extra writing rules in `SUBJECT_NOTES` (British
+spelling and IPA for English, safe experiments for Science, uncertain dates
+left out for History, respectful description for religious studies).
+
+**Switching a subject on.** Imported and uploaded topics of other subjects
+wait as `unsupported` until a Tinsel admin queues them, a few at a time,
+because the free allowance writes only a few topics a day. On the server:
+
+```bash
+python -m tinsel_edu.scheme_library queue --subject english_language \
+    --class jss1 [--institution tinsel_independent] [--dry-run]
+```
+
+**Trying a topic on this machine** (no server; same steps as the worker;
+report with neurons per step):
+
+```bash
+python -m tools.generate scheme-topic \
+    --scheme curricula/schemes/jss1/english-studies.txt --topic 1
+```
+
 ## Known limits
 
-- Maths only. Other subjects need different checks (the second-model review
-  and live item statistics), since their answers cannot be computed.
+- Other subjects: no prerequisites across topics yet (only between a
+  topic's own concepts), and subjects that need calculations (Physics,
+  Chemistry, Further Mathematics, Financial Accounting) go through the
+  general checks, so their numbers are checked by the blind answer only.
+  Planned backstop: live item statistics (a question most strong learners
+  get wrong is probably wrong).
 - The reviewer is a model too: it is not consistent from run to run (one run
   kept fraction-versus-decimal comparisons that the next dropped as off
   topic), and it misses near-repeats. Teacher review stays useful, but

@@ -18,6 +18,9 @@ QUESTION_KEYS = (
     "check",
     "working",
     "working_regular",
+    # The lesson sentence a generated question tests (other subjects than
+    # Maths); the loader ignores it.
+    "source",
     "difficulty",
     "generated",
 )

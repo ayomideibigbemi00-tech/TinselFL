@@ -366,6 +366,63 @@ def class_bundle(class_level: str, root: Path = NERDC_ROOT) -> Path:
     raise GeneratedTopicError(f"Tinsel has no Mathematics bundle for {class_level}")
 
 
+MATHEMATICS = "mathematics"
+GENERAL_QUESTION_TYPES = ("multiple_choice", "true_false")
+
+
+def subject_id(class_level: str, subject_key: str) -> str:
+    """The ID a generated subject gets: one per class ("jss1_english_studies")."""
+
+    return f"{class_level}_{subject_key}"
+
+
+def subject_bundle(
+    root: Path, class_level: str, subject_key: str, subject_name: str
+) -> Path:
+    """An empty bundle under ``root`` for a subject other than Mathematics,
+    with the same content standards as Tinsel's Maths bundles, so the
+    loader can check a generated topic for it. Returns its directory."""
+
+    import json
+    import re
+
+    if not re.fullmatch(r"[a-z0-9_]+", subject_key) or subject_key == MATHEMATICS:
+        raise GeneratedTopicError(f"Not a subject Tinsel can write: {subject_key!r}")
+
+    if not re.fullmatch(r"(jss|ss)[1-3]", class_level):
+        raise GeneratedTopicError(f"Not a class Tinsel knows: {class_level!r}")
+
+    name = subject_name.strip() or subject_key.replace("_", " ").title()
+    directory = root / f"{class_level}-{subject_key.replace('_', '-')}"
+    (directory / "topics").mkdir(parents=True, exist_ok=True)
+    text = "\n".join(
+        [
+            "[curriculum]",
+            f"id = {json.dumps(f'generated_{class_level}_{subject_key}')}",
+            f"name = {json.dumps(f'{class_level.upper()} {name}')}",
+            'status = "draft"',
+            "",
+            "[standards]",
+            "min_worked_examples = 10",
+            "min_questions = 15",
+            "increasing_difficulty = true",
+            "",
+            "[[fields]]",
+            f"id = {json.dumps(subject_key)}",
+            f"name = {json.dumps(name)}",
+            "",
+            "[[subjects]]",
+            f"id = {json.dumps(subject_id(class_level, subject_key))}",
+            f"name = {json.dumps(f'{class_level.upper()} {name}')}",
+            f"field = {json.dumps(subject_key)}",
+            f"class_level = {json.dumps(class_level)}",
+            "",
+        ]
+    )
+    (directory / "curriculum.toml").write_text(text, encoding="utf-8")
+    return directory
+
+
 def install_generated_topic(
     database: Database,
     class_level: str,
@@ -373,12 +430,16 @@ def install_generated_topic(
     topic_toml: str,
     *,
     root: Path = NERDC_ROOT,
+    subject_key: str = MATHEMATICS,
+    subject_name: str = "",
 ) -> InstallSummary:
     """Check a worker's topic with the same loader the seed uses (answer
     checks, content standards, prerequisites) inside a copy of Tinsel's
-    bundles, then copy it into the school. Every ID it introduces must start
-    with ``id_prefix`` (unique to the job), so it can never replace or merge
-    with anything that exists."""
+    bundles (Mathematics) or a bundle of its own (other subjects), then copy
+    it into the school. Every ID it introduces must start with ``id_prefix``
+    (unique to the job), so it can never replace or merge with anything
+    that exists. Other subjects may only hold multiple choice and true/false
+    questions, since their answers cannot be computed."""
 
     import shutil
     import tempfile
@@ -400,10 +461,18 @@ def install_generated_topic(
     if not concept_ids:
         raise GeneratedTopicError("The topic has no concepts")
 
+    if subject_key != MATHEMATICS:
+        _check_general_questions(data)
+
     with tempfile.TemporaryDirectory() as temporary:
         copy = Path(temporary) / "bundles"
-        shutil.copytree(root, copy)
-        bundle = class_bundle(class_level, copy)
+
+        if subject_key == MATHEMATICS:
+            shutil.copytree(root, copy)
+            bundle = class_bundle(class_level, copy)
+        else:
+            bundle = subject_bundle(copy, class_level, subject_key, subject_name)
+
         (bundle / "topics" / f"99-{topic_id}.toml").write_text(
             topic_toml, encoding="utf-8"
         )
@@ -435,3 +504,25 @@ def install_generated_topic(
         raise GeneratedTopicError("This school already has a topic with these IDs")
 
     return install_topics(database, curriculum, [topic_id])
+
+
+def _check_general_questions(data: dict) -> None:
+    """Questions whose answers cannot be computed must be graded by choice:
+    multiple choice with the answer among the options, or true/false."""
+
+    for concept in data.get("concepts", []):
+        for number, question in enumerate(concept.get("questions", []), start=1):
+            kind = question.get("type")
+            answer = question.get("answer")
+            where = f"{concept.get('id')} question {number}"
+
+            if kind not in GENERAL_QUESTION_TYPES:
+                raise GeneratedTopicError(
+                    f"{where}: only multiple choice and true/false are allowed"
+                )
+
+            if kind == "multiple_choice" and answer not in question.get("options", []):
+                raise GeneratedTopicError(f"{where}: the answer is not an option")
+
+            if kind == "true_false" and answer not in ("True", "False"):
+                raise GeneratedTopicError(f"{where}: the answer must be True or False")
