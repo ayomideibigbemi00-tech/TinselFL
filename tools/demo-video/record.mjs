@@ -5,8 +5,9 @@
 // It seeds a throwaway copy of the Mathematics curriculum, starts the API and
 // the web app in developer sign-in mode, then films the real app in a phone
 // frame with Playwright while a scripted student works through it. Output:
-// tinsel-demo.mp4, tinsel-demo-poster.jpg and tinsel-demo.vtt (the captions,
-// with their times) in --out (default: apps/web/public/media).
+// tinsel-demo.mp4 (with a soft background tune from music.py),
+// tinsel-demo-poster.jpg and tinsel-demo.vtt (the captions, with their times)
+// in --out (default: apps/web/public/media).
 
 import { spawn } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -226,21 +227,30 @@ async function encode(cdp) {
   const listFile = join(frameDir, "frames.ffconcat");
   writeFileSync(listFile, list.join("\n"));
 
+  // The background tune (music.py: made from sine waves, so it is our own),
+  // as long as the film and kept soft under the captions.
+  const seconds = end - filmStart;
+  const music = join(frameDir, "music.wav");
+  await run(PYTHON, [join(HERE, "music.py"), music, seconds.toFixed(2)]);
+
   mkdirSync(outDir, { recursive: true });
   const video = join(outDir, "tinsel-demo.mp4");
   await run(FFMPEG, [
     "-y", "-loglevel", "error",
     "-f", "concat", "-safe", "0", "-i", listFile,
+    "-i", music,
     "-vf", "fps=30,scale=1280:720:flags=lanczos,format=yuv420p",
+    "-af", "volume=-6dB",
     "-c:v", "libx264", "-preset", "slow", "-crf", "26", "-tune", "stillimage",
-    "-movflags", "+faststart", "-an", video,
+    "-c:a", "aac", "-b:a", "64k", "-ac", "1",
+    "-shortest", "-movflags", "+faststart", video,
   ]);
   await run(FFMPEG, [
     "-y", "-loglevel", "error", "-ss", String(posterAt.toFixed(2)), "-i", video,
     "-frames:v", "1", "-q:v", "4", join(outDir, "tinsel-demo-poster.jpg"),
   ]);
   writeFileSync(join(outDir, "tinsel-demo.vtt"), vtt());
-  console.log(`Wrote ${video} (${(end - filmStart).toFixed(1)} s, ${frames.length} frames)`);
+  console.log(`Wrote ${video} (${seconds.toFixed(1)} s, ${frames.length} frames)`);
 }
 
 function vtt() {
@@ -412,11 +422,11 @@ async function film(page) {
   // 1. Landing page.
   await caption(0, "Know exactly what to learn next.", "Tinsel Edu, a personal maths tutor for JSS1 to SS3.");
   await sleep(2600);
-  await tap(app.getByRole("link", { name: "Get started for free" }), 300);
+  await tap(app.locator(".lp-hero").getByRole("link", { name: "Get started" }), 300);
 
   // Sign-up happens on Clerk's page; locally the app uses developer sign-in,
   // so it is covered by a card and done behind it.
-  await card("Sign up free", "With your email or Google account.", { logo: true });
+  await card("Create your account", "With your email or Google account.", { logo: true });
   await app.getByLabel("Your name").fill(STUDENT);
   await app.getByRole("button", { name: "Sign in" }).click();
   await app.getByText("Which class are you in?").waitFor();
@@ -513,20 +523,20 @@ async function film(page) {
       const options = await choices.allInnerTexts();
       const pick = wrongOne ? options.find((text) => text.trim() !== right) : right;
       const exact = new RegExp(`^\\s*${pick.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*$`);
-      await tap(choices.filter({ hasText: exact }), slow ? 700 : 250);
+      await tap(choices.filter({ hasText: exact }), slow ? 700 : 150);
     } else {
       const box = app.locator("form.question input");
       await box.click();
-      await box.pressSequentially(wrongOne ? "7" : right, { delay: slow ? 90 : 30 });
+      await box.pressSequentially(wrongOne ? "7" : right, { delay: slow ? 90 : 20 });
       await sleep(slow ? 500 : 150);
     }
-    await tap(app.getByRole("button", { name: "Check answer" }), slow ? 1400 : 500);
+    await tap(app.getByRole("button", { name: "Check answer" }), slow ? 1400 : 350);
     if (wrongOne) {
       await caption(5, "Got it wrong? See how to work it out.", "Step by step, in simple words.");
       await show(app.locator("details.working"), "start");
       await sleep(3800);
     }
-    await tap(app.getByRole("button", { name: "Next" }), slow ? 1000 : 400);
+    await tap(app.getByRole("button", { name: "Next" }), slow ? 1000 : 250);
     answered += 1;
   }
 
@@ -536,7 +546,7 @@ async function film(page) {
   await show(app.getByRole("button").last(), "end");
   await sleep(2800);
 
-  await card("For the acquisition of infinite knowledge", "Tinsel Edu. Free while in testing.", {
+  await card("For the acquisition of infinite knowledge", "Tinsel Edu. Maths for JSS1 to SS3.", {
     logo: true,
   });
   await sleep(3500);

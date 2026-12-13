@@ -5,9 +5,9 @@ recorded from the real app by a script, so it can be made again in about two
 minutes whenever the screens change. Students only: no teacher, school or
 admin screens (E, 2026-12-13).
 
-## What it shows (about 90 seconds)
+## What it shows (about a minute and a half)
 
-1. The landing page, then "Sign up free" (a title card: see below).
+1. The landing page, then "Create your account" (a title card: see below).
 2. Choosing a class (JSS1) and the first recommendation with its "Why this?".
 3. A lesson, switching between Simplified and Regular wording, then a worked
    example.
@@ -20,8 +20,8 @@ admin screens (E, 2026-12-13).
 The student, Amaka Obi, is example data. Her history in step 4 is written
 through the real API by the script (`practise(...)` in `record.mjs`), so the
 bands and the recommendation are what Tinsel actually computes for those
-answers. Her earlier answers on prime factors count towards the evaluation,
-which is why it starts at question 5 of 10.
+answers. They are sent as practice, so her evaluation of prime factors still
+starts at question 1 of 10.
 
 ## How it works
 
@@ -30,13 +30,16 @@ which is why it starts at question 5 of 10.
 - `record.mjs` seeds the Mathematics curriculum into a throwaway folder,
   starts the API and the web app in developer sign-in mode, drives the app
   with Playwright and films the page with Chrome's screencast. ffmpeg turns
-  the frames into a 1280 x 720 H.264 MP4 (no sound track), a poster image and
-  a WebVTT file of the captions with their times.
+  the frames into a 1280 x 720 H.264 MP4, a poster image and a WebVTT file of
+  the captions with their times.
+- `music.py` writes the background tune: a slow, calm loop in C major made
+  from sine waves in plain Python, so it is Tinsel's own and needs no licence.
+  It is mixed in quietly (AAC, 64 kbit/s, mono).
 - `answer_key.py` gives the answer to the question on screen, including fresh
   number questions from templates, so the "student" answers correctly except
   where the script means to get one wrong.
 - Developer sign-in is never filmed: its strip is hidden, and the sign-in
-  itself happens behind the "Sign up free" card. Real learners sign up on
+  itself happens behind the "Create your account" card. Real learners sign up on
   Clerk's page with email or Google.
 
 ## Run it
@@ -63,12 +66,12 @@ After recording, watch it, then check `DEMO_STEPS` and `DEMO_SIZE` in
 
 The files are static assets of the web app, so Cloudflare serves them for
 free with the rest of the site (Workers static assets allow files up to
-25 MiB; this one is about 2.5 MB). The page sets `preload="none"`: nothing
+25 MiB; this one is about 3.3 MB). The page sets `preload="none"`: nothing
 downloads until a visitor presses play.
 
 ## Not done
 
 - No voiceover. A free open-source voice (for example Piper) could be added
-  later; the captions carry the story for now, since most people watch muted.
+  later; the captions carry the story, with a soft tune underneath.
 - The Clerk sign-up page is not filmed (the recorder can't reach Clerk), so
   sign-up is a title card.

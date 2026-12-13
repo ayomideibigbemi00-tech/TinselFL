@@ -148,8 +148,6 @@ a:hover {
   outline-offset: 2px;
 }
 
-/* On navy and blue backgrounds a blue focus ring would be hard to see. */
-.lp-band :focus-visible,
 .lp-cta :focus-visible,
 .lp-footer :focus-visible,
 .signin-hero :focus-visible {
@@ -1075,27 +1073,6 @@ a:hover {
   padding-bottom: 88px;
 }
 
-.lp-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0;
-  padding: 6px 14px 6px 8px;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  background: var(--card);
-  font-size: 13.5px;
-  font-weight: 600;
-}
-
-.lp-pill b {
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--blue-tint);
-  color: var(--link);
-  font-size: 12px;
-}
-
 .lp-hero h1 {
   margin: 22px 0 20px;
   font-size: clamp(40px, 5vw, 60px);
@@ -1131,11 +1108,21 @@ a:hover {
   color: var(--muted);
 }
 
-.lp-ticks li,
-.lp-list li {
+.lp-ticks li {
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+.lp-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.lp-list .lp-tick {
+  flex: none;
+  margin-top: 2px;
 }
 
 .lp-tick {
@@ -1147,13 +1134,6 @@ a:hover {
 .lp-stage {
   position: relative;
   height: 500px;
-}
-
-.lp-graph {
-  position: absolute;
-  inset: -20px -60px -20px 0;
-  width: calc(100% + 60px);
-  height: calc(100% + 40px);
 }
 
 .lp-laptop {
@@ -1368,131 +1348,6 @@ a:hover {
   line-height: 1.45;
 }
 
-.lp-float {
-  position: absolute;
-  top: 380px;
-  left: -28px;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
-  border: 1px solid var(--rule);
-  border-radius: 12px;
-  background: var(--card);
-  box-shadow: 0 14px 30px -14px rgba(11, 31, 77, 0.35);
-  font-size: 13px;
-}
-
-.lp-float small {
-  display: block;
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.lp-float-icon {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
-  background: var(--blue-tint);
-  color: var(--link);
-}
-
-.lp-float-icon .lp-spark {
-  width: 14px;
-  height: 14px;
-}
-
-/* Who it's for */
-
-.lp-roles {
-  padding-top: 56px;
-  padding-bottom: 24px;
-}
-
-.lp-roles h2 {
-  margin-bottom: 20px;
-  font: 600 15px var(--sans);
-  letter-spacing: 0;
-  text-align: center;
-  color: var(--muted);
-}
-
-.lp-role-grid {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-  margin: 0;
-  padding: 0;
-}
-
-.lp-role {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  height: 100%;
-  padding: 20px;
-  border: 1px solid var(--rule);
-  border-radius: 14px;
-  background: var(--card);
-  color: var(--text);
-  text-decoration: none;
-  transition: border-color 0.15s, box-shadow 0.15s;
-}
-
-.lp-role:hover {
-  border-color: var(--accent-edge);
-  color: var(--text);
-  box-shadow: 0 10px 24px -16px rgba(30, 79, 214, 0.5);
-}
-
-.lp-role-icon {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 52px;
-  height: 52px;
-  border-radius: 12px;
-}
-
-.lp-tone-blue {
-  background: var(--blue-tint);
-  color: var(--link);
-}
-
-.lp-tone-violet {
-  background: var(--purple-tint);
-  color: var(--purple);
-}
-
-.lp-tone-amber {
-  background: var(--warn-bg);
-  color: var(--warn-text);
-}
-
-.lp-role-text {
-  display: flex;
-  flex-direction: column;
-}
-
-.lp-role-text b {
-  font: 700 17px var(--display);
-}
-
-.lp-role-text span {
-  font-size: 14px;
-  color: var(--muted);
-}
-
-.lp-arrow {
-  flex: none;
-  margin-left: auto;
-  color: var(--link);
-}
-
 /* Sections */
 
 .lp-section {
@@ -1532,6 +1387,35 @@ a:hover {
   max-width: 620px;
   margin: 0;
   font-size: 18px;
+  color: var(--muted);
+}
+
+.lp-split .lp-ctas {
+  margin-top: 28px;
+}
+
+/* Curriculum: one quiet ruled list, a class per row */
+
+.lp-classes {
+  margin: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.lp-classes div {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.lp-classes dt {
+  font-family: var(--display);
+  font-weight: 800;
+}
+
+.lp-classes dd {
+  margin: 0;
   color: var(--muted);
 }
 
@@ -1622,68 +1506,6 @@ a:hover {
   color: var(--muted);
 }
 
-.lp-step-art {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 120px;
-  margin-top: auto;
-  padding: 14px;
-  border: 1px solid var(--rule);
-  border-radius: 12px;
-  background: var(--card);
-}
-
-.lp-step p + .lp-step-art {
-  margin-top: 22px;
-}
-
-.lp-step-art-column {
-  flex-direction: column;
-  align-items: stretch;
-}
-
-.lp-chip {
-  padding: 7px 10px;
-  border: 1px solid var(--border-strong);
-  border-radius: 8px;
-  font-size: 12.5px;
-  font-weight: 600;
-}
-
-.lp-chip-on {
-  border-color: var(--ink-fill);
-  background: var(--ink-fill);
-  color: var(--on-ink);
-}
-
-.lp-path {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--link);
-}
-
-.lp-progress {
-  display: block;
-  height: 8px;
-  border-radius: 999px;
-  background: var(--rule);
-}
-
-.lp-progress span {
-  display: block;
-  height: 100%;
-  border-radius: 999px;
-  background: var(--blue);
-}
-
-.lp-caption {
-  font-size: 12px;
-  color: var(--muted);
-}
-
 /* Feature rows: picture beside text */
 
 .lp-split {
@@ -1753,267 +1575,6 @@ a:hover {
   height: 28px;
   margin-left: 28px;
   border-left: 2px dashed #9ab3f5;
-}
-
-.lp-map {
-  width: 100%;
-  padding: 24px;
-  border: 1px solid var(--rule);
-  border-radius: 16px;
-  background: var(--card);
-  box-shadow: 0 20px 40px -28px rgba(11, 31, 77, 0.4);
-}
-
-.lp-map-head {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 6px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.lp-map-head span + span {
-  font-weight: 500;
-  letter-spacing: 0;
-  text-transform: none;
-}
-
-.lp-map-row {
-  display: grid;
-  grid-template-columns: 150px minmax(0, 1fr);
-  gap: 14px;
-  align-items: center;
-  margin: 10px 0;
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.lp-cells {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 5px;
-}
-
-.lp-cells i,
-.lp-legend i {
-  display: block;
-  height: 22px;
-  border: 1px dashed var(--border-strong);
-  border-radius: 5px;
-  background: var(--surface);
-}
-
-.lp i.lp-cell-mastered {
-  border: 0;
-  background: var(--blue);
-}
-
-.lp i.lp-cell-developing {
-  border: 0;
-  background: #9ab3f5;
-}
-
-.lp i.lp-cell-needs {
-  border: 0;
-  background: var(--amber);
-}
-
-.lp-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  margin-top: 16px;
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.lp-legend span {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.lp-legend i {
-  width: 12px;
-  height: 12px;
-  border-radius: 3px;
-}
-
-/* Curriculum band */
-
-.lp-band {
-  margin-top: 72px;
-  padding-top: 96px;
-  padding-bottom: 96px;
-  background: var(--navy-fill);
-  color: var(--on-accent);
-  scroll-margin-top: 72px;
-}
-
-.lp-band .lp-kicker {
-  color: #8fb0ff;
-}
-
-.lp-band .lp-sub {
-  color: #b9c6e6;
-}
-
-.lp-class-grid {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-  margin: 48px 0 0;
-  padding: 0;
-}
-
-.lp-class {
-  padding: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
-  background: #13296a;
-}
-
-.lp-class-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-}
-
-.lp-class-head b {
-  font: 800 26px var(--display);
-}
-
-.lp-class-head span {
-  padding: 3px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 999px;
-  font-size: 12px;
-  color: #b9c6e6;
-}
-
-.lp-class p {
-  margin: 12px 0 0;
-  font-size: 14.5px;
-  color: #c9d6f5;
-}
-
-.lp-soon {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  margin: 28px 0 0;
-  font-size: 14px;
-  color: #b9c6e6;
-}
-
-.lp-soon span {
-  padding: 5px 12px;
-  border: 1px dashed rgba(255, 255, 255, 0.3);
-  border-radius: 999px;
-}
-
-/* Schools */
-
-.lp-schools {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: 64px;
-  align-items: center;
-}
-
-.lp-schools .lp-ctas {
-  margin-top: 28px;
-}
-
-.lp-features {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-  margin: 0;
-  padding: 0;
-}
-
-.lp-feature {
-  display: flex;
-  flex-direction: column;
-  padding: 20px;
-  border: 1px solid var(--rule);
-  border-radius: 14px;
-}
-
-.lp-feature-icon {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  margin-bottom: 14px;
-  border-radius: 10px;
-  background: var(--blue-tint);
-  color: var(--link);
-}
-
-.lp-feature b {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 8px;
-  margin-bottom: 4px;
-  font: 700 16px var(--display);
-}
-
-.lp-feature > span:last-child {
-  font-size: 14px;
-  color: var(--muted);
-}
-
-.lp-soon-tag {
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--warn-bg);
-  color: var(--warn-text);
-  font: 600 12px var(--sans);
-}
-
-/* Values */
-
-.lp-values {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: 48px 0 0;
-  padding: 0;
-  border: 1px solid var(--rule);
-  border-radius: 16px;
-  overflow: hidden;
-}
-
-.lp-values li {
-  display: flex;
-  flex-direction: column;
-  padding: 28px;
-  color: var(--link);
-}
-
-.lp-values li + li {
-  border-left: 1px solid var(--rule);
-}
-
-.lp-values b {
-  margin: 14px 0 6px;
-  font: 700 18px var(--display);
-  color: var(--text);
-}
-
-.lp-values span {
-  font-size: 14.5px;
-  color: var(--muted);
 }
 
 /* FAQ */
@@ -2162,7 +1723,6 @@ a:hover {
 
   .lp-hero-inner,
   .lp-split,
-  .lp-schools,
   .lp-faq {
     grid-template-columns: minmax(0, 1fr);
     gap: 40px;
@@ -2171,26 +1731,6 @@ a:hover {
   .lp-stage {
     max-width: 640px;
     width: 100%;
-  }
-
-  .lp-split-reverse .lp-visual {
-    order: 2;
-  }
-
-  .lp-values {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .lp-values li + li {
-    border-left: 0;
-  }
-
-  .lp-values li:nth-child(even) {
-    border-left: 1px solid var(--rule);
-  }
-
-  .lp-values li:nth-child(n + 3) {
-    border-top: 1px solid var(--rule);
   }
 }
 
@@ -2219,7 +1759,6 @@ a:hover {
     gap: 16px;
   }
 
-
   .lp-hero-inner {
     padding-top: 36px;
     padding-bottom: 48px;
@@ -2246,12 +1785,6 @@ a:hover {
     padding: 8px 0 60px;
   }
 
-  .lp-graph {
-    inset: 0 -20px;
-    width: calc(100% + 40px);
-    height: 100%;
-  }
-
   .lp-laptop {
     display: none;
   }
@@ -2263,26 +1796,8 @@ a:hover {
     width: min(270px, 84%);
   }
 
-  .lp-float {
-    top: auto;
-    bottom: 4px;
-    left: 0;
-  }
-
-  .lp-role-grid,
-  .lp-steps,
-  .lp-class-grid,
-  .lp-features,
-  .lp-values {
+  .lp-steps {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .lp-values li:nth-child(even) {
-    border-left: 0;
-  }
-
-  .lp-values li + li {
-    border-top: 1px solid var(--rule);
   }
 
   .lp-section {
@@ -2307,16 +1822,6 @@ a:hover {
   .lp-visual {
     min-height: 0;
     padding: 22px;
-  }
-
-  .lp-map-row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 6px;
-  }
-
-  .lp-band {
-    padding-top: 64px;
-    padding-bottom: 64px;
   }
 
   .lp-cta {
