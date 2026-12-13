@@ -126,6 +126,7 @@ class SimulatedWorld:
     # Hidden truth on the logit scale; see ``true_difficulty``.
     true_logits: dict[str, float] = field(repr=False)
     schools: tuple[SimulatedSchool, ...]
+    seed: int = 0
 
     @property
     def authored_difficulty(self) -> dict[str, float]:
@@ -183,6 +184,7 @@ def simulate(
         questions=question_list,
         true_logits=true_logits,
         schools=schools,
+        seed=config.seed,
     )
 
 
