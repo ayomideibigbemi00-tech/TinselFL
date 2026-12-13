@@ -6,6 +6,10 @@ schools use, so it goes through the same upload and split as a school's own
 scheme ([docs/curriculum-upload.md](../../docs/curriculum-upload.md)): paste it
 or upload the `.txt` file, check the split, and confirm.
 
+To load them all into Tinsel Independent at once, run
+`python -m tinsel_edu.scheme_library import --skip-subject mathematics` from
+the repository folder (why Mathematics is skipped: see the upload doc).
+
 Status: **draft**. Topic lists, gathered and checked on 12 December 2026, in
 Tinsel's own words. No lessons or questions are in these files; those are
 generated (or reused from the Mathematics bundles) after an upload is

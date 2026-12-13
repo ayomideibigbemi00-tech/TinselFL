@@ -241,3 +241,32 @@ def test_a_planning_failure_is_caught_up_by_the_worker(client, directory, monkey
     # The worker's claim plans it.
     job = client.post(CLAIM, headers=WORKER, json={}).json()["job"]
     assert job["title"] == "Estimation and approximation in market prices"
+
+
+def test_the_worker_also_serves_tinsel_independent(
+    client, directory, tinsel_admin, tmp_path
+):
+    from tinsel_api.dependencies import get_database
+
+    from tinsel_edu.directory import INDEPENDENT_INSTITUTION_ID
+    from tinsel_edu.scheme_library import import_library
+
+    root = tmp_path / "schemes"
+    (root / "jss1").mkdir(parents=True)
+    (root / "jss1" / "mathematics.txt").write_text(SCHEME)
+    summary = import_library(get_database(INDEPENDENT_INSTITUTION_ID), root=root)
+    assert summary.count("imported") == 1
+
+    overview = client.get(OVERVIEW, headers=tinsel_admin).json()
+    [independent] = overview["schools"]
+    assert independent["institution_id"] == INDEPENDENT_INSTITUTION_ID
+    assert independent["counts"]["queued"] == 1
+
+    job = client.post(CLAIM, headers=WORKER, json={}).json()["job"]
+    assert job["job_id"].startswith(f"{INDEPENDENT_INSTITUTION_ID}.job_")
+    response = client.post(
+        f"/api/v1/worker/jobs/{job['job_id']}/fail",
+        headers=WORKER,
+        json={"reason": "offline", "retry": True},
+    )
+    assert response.status_code == 200

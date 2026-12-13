@@ -186,6 +186,31 @@ SS3, 105 files) in the same plain-text layout, so Tinsel Independent's
 curriculum goes through this upload like any school's. See
 [curricula/schemes/README.md](../curricula/schemes/README.md).
 
+To load them, run from the repository folder (where the server keeps
+`data/`):
+
+```
+python -m tinsel_edu.scheme_library import --skip-subject mathematics
+```
+
+Each file is read, split, confirmed (by "tinsel", training use allowed) and
+planned exactly as a school admin's upload would be. Running it again only
+adds files that are new; nothing is copied twice. `--dry-run` checks the
+files and changes nothing; `--institution` picks another institution.
+
+Why `--skip-subject mathematics`: Tinsel Independent already has the full,
+hand-checked NERDC Mathematics bundles. The topic matcher links only about
+two thirds of the Mathematics scheme topics to them (91 of 136; short scheme
+lines score low against whole Tinsel topics), so importing Mathematics would
+queue about 45 topics, most of which Tinsel already teaches, and the worker
+would write duplicates. Matching at concept level was tried and rejected for
+now: it also linked wrong pairs (constructions to angles on a line, grouped
+data to JSS1 averages).
+
+The other 99 subjects are imported and their topics wait ("not possible
+yet") until Tinsel can check content in those subjects. The generation worker
+serves Tinsel Independent as well as schools.
+
 ## Free-tier limits (checked 12 December 2026)
 
 - Reading and splitting cost nothing and run on the API server.
