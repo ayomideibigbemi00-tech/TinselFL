@@ -107,6 +107,20 @@ def main(argv: list[str] | None = None) -> int:
     runner_options(review)
     source_options(review)
 
+    compare = commands.add_parser("compare", help="compare drafting models")
+    compare.add_argument("--bundle", type=Path, required=True)
+    compare.add_argument("--topic", required=True)
+    compare.add_argument("--concept", action="append", dest="concepts", required=True)
+    compare.add_argument(
+        "--candidate", action="append", dest="candidates", required=True
+    )
+    compare.add_argument("--review-model", default=None)
+    compare.add_argument("--rounds", type=int, default=1)
+    compare.add_argument("--out", type=Path, default=DEFAULT_OUT / "compare")
+    compare.add_argument("--runner", default="cloudflare", choices=("cloudflare",))
+    compare.add_argument("--model", default=None, help=argparse.SUPPRESS)
+    source_options(compare)
+
     ping = commands.add_parser("ping", help="check that a runner answers")
     runner_options(ping)
 
@@ -145,6 +159,25 @@ def main(argv: list[str] | None = None) -> int:
             return 0
 
         text, source = _source(args)
+
+        if args.command == "compare":
+            from .compare import cloudflare_candidate, compare_models
+            from .review import reviewer_from_name
+
+            _, report = compare_models(
+                [cloudflare_candidate(m) for m in args.candidates],
+                reviewer_from_name("cloudflare", args.review_model),
+                log,
+                bundle=args.bundle,
+                topic_id=args.topic,
+                concept_ids=args.concepts,
+                source_text=text,
+                source=source,
+                out_dir=args.out,
+                rounds=args.rounds,
+            )
+            print(report)
+            return 0
 
         if args.command == "review":
             from .review import review_topic, reviewer_from_name
