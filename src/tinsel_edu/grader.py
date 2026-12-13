@@ -3,14 +3,19 @@
 import re
 from decimal import Decimal, InvalidOperation
 
+from .notation import powers_as_carets
 from .questions import Question
 from .responses import LearnerResponse
 
 
 def normalize_answer(answer: str) -> str:
-    """Normalize an answer for consistent comparison."""
+    """Normalize an answer for consistent comparison.
 
-    return re.sub(r"\s+", " ", answer.strip()).casefold()
+    Powers compare the same typed with a caret or as superscripts, so
+    "2^3 × 3^2" matches "2³ × 3²".
+    """
+
+    return re.sub(r"\s+", " ", powers_as_carets(answer).strip()).casefold()
 
 
 # A plain number: optional sign, digits (thousands may be grouped in threes

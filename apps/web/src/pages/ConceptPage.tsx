@@ -592,7 +592,14 @@ function QuestionCard({
     setBusy(true);
 
     try {
-      setResult(await api.submitAnswer(learnerId, question.question_id, answer));
+      setResult(
+        await api.submitAnswer(
+          learnerId,
+          question.question_id,
+          answer,
+          evaluating ? "evaluation" : "practice",
+        ),
+      );
       setError(null);
       onAnswered();
     } catch (exc) {

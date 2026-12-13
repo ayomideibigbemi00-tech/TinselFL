@@ -222,6 +222,10 @@ describe("ConceptPage", () => {
       question_id: "ld_q1",
       submitted_answer: "55",
     });
+    // No evaluation in progress (the API sent none), so this is practice.
+    expect(calls.find((call) => call.method === "POST")?.path).toBe(
+      "/api/v1/learners/ada/answers?context=practice",
+    );
     expect(
       calls.some((call) => call.path.includes("path=evaluation_first")),
     ).toBe(true);
@@ -271,7 +275,7 @@ describe("ConceptPage", () => {
       evaluation: { total: 3, answered: 3, correct: 2, items },
     };
     let served = 0;
-    open({
+    const calls = open({
       "GET /api/v1/learners/ada/next-activity": () =>
         served++ === 0 ? inEvaluation : afterIt,
       "POST /api/v1/learners/ada/answers": {
@@ -293,6 +297,10 @@ describe("ConceptPage", () => {
     await userEvent.click(screen.getByRole("button", { name: "Check answer" }));
 
     expect(await screen.findByText(/Carry on with the evaluation/)).toBeInTheDocument();
+    // Marked as an evaluation answer, so practice never fills the evaluation.
+    expect(calls.find((call) => call.method === "POST")?.path).toBe(
+      "/api/v1/learners/ada/answers?context=evaluation",
+    );
 
     await userEvent.click(screen.getByRole("button", { name: "Next" }));
 

@@ -13,6 +13,7 @@ import re
 from fractions import Fraction
 from typing import Any
 
+from ..notation import powers_as_superscripts
 from .expressions import (
     EvaluationFailed,
     decimal_exponent,
@@ -213,7 +214,7 @@ def _mixed(value: int | Fraction) -> str:
 
 
 def _standard_form(value: Any, figures: int) -> str:
-    """Standard form, A × 10^n with 1 <= A < 10, to ``figures`` s.f."""
+    """Standard form, A × 10ⁿ with 1 <= A < 10, to ``figures`` s.f."""
 
     rounded = Fraction(round_sf(value, figures))
 
@@ -222,4 +223,4 @@ def _standard_form(value: Any, figures: int) -> str:
 
     power = decimal_exponent(rounded)
     mantissa = rounded / Fraction(10) ** power
-    return f"{_fixed(mantissa, figures - 1)} × 10^{power}"
+    return powers_as_superscripts(f"{_fixed(mantissa, figures - 1)} × 10^{power}")

@@ -149,7 +149,7 @@ body = """
 What is the characteristic of log 0.33? Write it as a negative whole number, for example -2.
 
 1. The characteristic is the power of 10 when the number is written as (a number from 1 to 10) × 10 to a power.
-2. 0.33 = 3.3 ÷ 10, which is between 10^-1 and 10^0.
+2. 0.33 = 3.3 ÷ 10, which is between 10⁻¹ and 10⁰.
 3. The characteristic is the power of ten: -1.
 
 Answer: -1
@@ -157,7 +157,7 @@ Answer: -1
 regular = """
 What is the characteristic of log 0.33? Write it as a negative whole number, for example -2.
 
-1. 0.33 = 3.3 ÷ 10, which is between 10^-1 and 10^0.
+1. 0.33 = 3.3 ÷ 10, which is between 10⁻¹ and 10⁰.
 2. The characteristic is the power of ten: -1.
 
 Answer: -1
@@ -171,7 +171,7 @@ body = """
 What is the characteristic of log 0.00011? Write it as a negative whole number, for example -2.
 
 1. The characteristic is the power of 10 when the number is written as (a number from 1 to 10) × 10 to a power.
-2. 0.00011 = 1.1 ÷ 10,000, which is between 10^-4 and 10^-3.
+2. 0.00011 = 1.1 ÷ 10,000, which is between 10⁻⁴ and 10⁻³.
 3. The characteristic is the power of ten: -4.
 
 Answer: -4
@@ -179,7 +179,7 @@ Answer: -4
 regular = """
 What is the characteristic of log 0.00011? Write it as a negative whole number, for example -2.
 
-1. 0.00011 = 1.1 ÷ 10,000, which is between 10^-4 and 10^-3.
+1. 0.00011 = 1.1 ÷ 10,000, which is between 10⁻⁴ and 10⁻³.
 2. The characteristic is the power of ten: -4.
 
 Answer: -4
@@ -282,7 +282,7 @@ log 7 = 0.8451. Which number has logarithm 2̄.8451?
 
 1. An antilog goes backwards: from the log to the number. The decimal part gives the digits; the bar part says where the point goes.
 2. The decimal part 0.8451 gives the digits 7.
-3. The characteristic -2 means × 10^-2: 0.07.
+3. The characteristic -2 means × 10⁻²: 0.07.
 
 Answer: 0.07
 """
@@ -290,7 +290,7 @@ regular = """
 log 7 = 0.8451. Which number has logarithm 2̄.8451?
 
 1. The decimal part 0.8451 gives the digits 7.
-2. The characteristic -2 means × 10^-2: 0.07.
+2. The characteristic -2 means × 10⁻²: 0.07.
 
 Answer: 0.07
 """
@@ -304,7 +304,7 @@ log 9 = 0.9542. Which number has logarithm 2̄.9542?
 
 1. An antilog goes backwards: from the log to the number. The decimal part gives the digits; the bar part says where the point goes.
 2. The decimal part 0.9542 gives the digits 9.
-3. The characteristic -2 means × 10^-2: 0.09.
+3. The characteristic -2 means × 10⁻²: 0.09.
 
 Answer: 0.09
 """
@@ -312,7 +312,7 @@ regular = """
 log 9 = 0.9542. Which number has logarithm 2̄.9542?
 
 1. The decimal part 0.9542 gives the digits 9.
-2. The characteristic -2 means × 10^-2: 0.09.
+2. The characteristic -2 means × 10⁻²: 0.09.
 
 Answer: 0.09
 """
@@ -325,13 +325,13 @@ type = "short_answer"
 answer = "-1"
 working = """
 1. The characteristic is the power of 10 when the number is written as (a number from 1 to 10) × 10 to a power.
-2. 0.43 = 4.3 ÷ 10, which is between 10^-1 and 10^0.
+2. 0.43 = 4.3 ÷ 10, which is between 10⁻¹ and 10⁰.
 3. The characteristic is the power of ten: -1.
 
 Answer: -1
 """
 working_regular = """
-1. 0.43 = 4.3 ÷ 10, which is between 10^-1 and 10^0.
+1. 0.43 = 4.3 ÷ 10, which is between 10⁻¹ and 10⁰.
 2. The characteristic is the power of ten: -1.
 
 Answer: -1
@@ -345,13 +345,13 @@ type = "short_answer"
 answer = "-1"
 working = """
 1. The characteristic is the power of 10 when the number is written as (a number from 1 to 10) × 10 to a power.
-2. 0.369 = 3.69 ÷ 10, which is between 10^-1 and 10^0.
+2. 0.369 = 3.69 ÷ 10, which is between 10⁻¹ and 10⁰.
 3. The characteristic is the power of ten: -1.
 
 Answer: -1
 """
 working_regular = """
-1. 0.369 = 3.69 ÷ 10, which is between 10^-1 and 10^0.
+1. 0.369 = 3.69 ÷ 10, which is between 10⁻¹ and 10⁰.
 2. The characteristic is the power of ten: -1.
 
 Answer: -1
@@ -377,13 +377,13 @@ type = "short_answer"
 answer = "-2"
 working = """
 1. The characteristic is the power of 10 when the number is written as (a number from 1 to 10) × 10 to a power.
-2. 0.0191 = 1.91 ÷ 100, which is between 10^-2 and 10^-1.
+2. 0.0191 = 1.91 ÷ 100, which is between 10⁻² and 10⁻¹.
 3. The characteristic is the power of ten: -2.
 
 Answer: -2
 """
 working_regular = """
-1. 0.0191 = 1.91 ÷ 100, which is between 10^-2 and 10^-1.
+1. 0.0191 = 1.91 ÷ 100, which is between 10⁻² and 10⁻¹.
 2. The characteristic is the power of ten: -2.
 
 Answer: -2
