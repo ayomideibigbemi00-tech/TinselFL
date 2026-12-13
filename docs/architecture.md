@@ -304,6 +304,10 @@ and institution boundaries are dependable. Raw learner data should remain local 
 each institution; future federated coordination should exchange model updates or
 aggregates rather than raw learner records.
 
+A first research simulation lives in `src/tinsel_fl`, a separate package that
+the core engine and API never import. It compares question-difficulty
+calibration on simulated schools; see `docs/federated-learning.md`.
+
 ## Student web app (`apps/web`)
 
 A separate React and TypeScript app (Vite) that talks only to the API. It holds
