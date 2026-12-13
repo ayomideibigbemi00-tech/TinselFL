@@ -51,6 +51,9 @@ question responses.
   generation from confirmed uploads is not.
 - Federated-learning clients, coordinator, aggregation, and privacy evaluation
   are future work.
+- Backups: nightly, encrypted per database, stored in a private GitHub
+  repository, with a restore command (see `docs/backups.md`). They need the
+  one-time set-up in that document before they run.
 - Versioned database migrations have not yet been introduced.
 
 Do not use real learner data until consent rules, account deletion and audit

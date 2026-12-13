@@ -22,6 +22,8 @@ api = [
     "fastapi>=0.115",
     "uvicorn[standard]>=0.30",
     "pyjwt[crypto]>=2.8",
+    # Encrypted database backups (tinsel_edu.backup); pyjwt[crypto] brings it too.
+    "cryptography>=42",
     # Reads uploaded PDF schemes of work (pure Python).
     "pypdf>=5",
 ]

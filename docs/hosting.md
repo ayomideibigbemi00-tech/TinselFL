@@ -26,8 +26,9 @@ unreviewed AI draft.
   app.
 - **Manual API updates.** The website rebuilds and redeploys on every push to `main`; the API
   updates only after `git pull` and Reload on PythonAnywhere.
-- **Backups.** Download `data/directory.db` and `data/institutions/*.db` from
-  the Files tab now and then.
+- **Backups.** Nightly and encrypted, to a private GitHub repository; see
+  `docs/backups.md`. Free web apps cannot run scheduled tasks, so GitHub
+  Actions fetches the backup from the API.
 
 ## How many people at once
 

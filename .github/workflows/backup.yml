@@ -1,0 +1,122 @@
+name: Database backup
+
+# Nightly encrypted backup of every Tinsel database (docs/backups.md).
+# 01:00 UTC is 02:00 in Lagos. Also runs from Actions > Database backup >
+# Run workflow ("Back up now").
+#
+# This repository is public, so this log is public. The server encrypts the
+# backup with Tinsel's public key before sending it, so this job only ever
+# handles ciphertext, and it prints counts and sizes only. The file goes to a
+# separate PRIVATE repository as a release; nothing is kept here.
+#
+# Secrets (Settings > Secrets and variables > Actions):
+#   TINSEL_API_URL            e.g. https://tinseledu.pythonanywhere.com
+#   TINSEL_BACKUP_TOKEN       the same long random value as on the server
+#   TINSEL_BACKUP_REPO        the private repository, e.g. owner/tinsel-backups
+#   TINSEL_BACKUP_REPO_TOKEN  fine-grained token: only that repository,
+#                             "Contents: Read and write"
+
+on:
+  schedule:
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: database-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TINSEL_API_URL: ${{ secrets.TINSEL_API_URL }}
+      TINSEL_BACKUP_TOKEN: ${{ secrets.TINSEL_BACKUP_TOKEN }}
+      TINSEL_BACKUP_REPO: ${{ secrets.TINSEL_BACKUP_REPO }}
+      GH_TOKEN: ${{ secrets.TINSEL_BACKUP_REPO_TOKEN }}
+    steps:
+      - name: Check set-up
+        id: setup
+        run: |
+          if [ -z "$TINSEL_API_URL" ] || [ -z "$TINSEL_BACKUP_TOKEN" ] \
+             || [ -z "$TINSEL_BACKUP_REPO" ] || [ -z "$GH_TOKEN" ]; then
+            echo "::warning::Backups are not set up yet (secrets missing); nothing was backed up."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v6
+        if: steps.setup.outputs.ready == 'true'
+
+      - uses: actions/setup-python@v6
+        if: steps.setup.outputs.ready == 'true'
+        with:
+          python-version: "3.12"
+
+      - name: Fetch the encrypted backup
+        if: steps.setup.outputs.ready == 'true'
+        run: |
+          curl --fail --silent --show-error --retry 3 --retry-all-errors \
+            --retry-delay 30 --max-time 300 -X POST \
+            -H "Authorization: Bearer $TINSEL_BACKUP_TOKEN" \
+            -o "$RUNNER_TEMP/backup.zip" \
+            "${TINSEL_API_URL%/}/api/v1/backups"
+
+      - name: Check the backup
+        id: check
+        if: steps.setup.outputs.ready == 'true'
+        run: |
+          python -I -c '
+          import os, sys
+          sys.path.insert(0, "src")
+          from tinsel_edu.backup import read_backup
+          data = open(os.environ["RUNNER_TEMP"] + "/backup.zip", "rb").read()
+          manifest, files = read_backup(data)
+          print(f"{len(files)} encrypted databases, {len(data)} bytes in total")
+          failed = len(manifest.get("failed", []))
+          if not any(f["kind"] == "directory" for f in manifest["files"]):
+              print("The directory database is missing from the backup")
+              failed = max(failed, 1)
+          print(f"{failed} databases could not be read")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write(f"failed={failed}\n")
+          '
+
+      - name: Store it in the private repository
+        if: steps.setup.outputs.ready == 'true'
+        run: |
+          stamp=$(date -u +%Y%m%d-%H%M%S)
+          tag="backup-$stamp"
+          mv "$RUNNER_TEMP/backup.zip" "$RUNNER_TEMP/tinsel-backup-$stamp.zip"
+          gh release create "$tag" "$RUNNER_TEMP/tinsel-backup-$stamp.zip" \
+            --repo "$TINSEL_BACKUP_REPO" --title "$tag" \
+            --notes "Encrypted Tinsel backup taken $stamp UTC. Open it with the private key: python -m tinsel_edu.backup verify (docs/backups.md)." \
+            > /dev/null
+          echo "Stored as $tag"
+
+      - name: Remove old backups (keep 14 daily, 8 weekly, 12 monthly)
+        if: steps.setup.outputs.ready == 'true'
+        run: |
+          gh release list --repo "$TINSEL_BACKUP_REPO" --limit 1000 \
+            --json tagName --jq '.[].tagName' > "$RUNNER_TEMP/tags.txt"
+          python -I tools/backup_retention.py < "$RUNNER_TEMP/tags.txt" \
+            > "$RUNNER_TEMP/old.txt"
+          count=0
+          while read -r tag; do
+            [ -n "$tag" ] || continue
+            gh release delete "$tag" --repo "$TINSEL_BACKUP_REPO" --yes --cleanup-tag < /dev/null
+            count=$((count + 1))
+          done < "$RUNNER_TEMP/old.txt"
+          echo "Removed $count old backups"
+
+      # Last, so the databases that could be read are stored and pruning
+      # still runs; the red run makes GitHub send its failure email.
+      - name: Fail if any database could not be read
+        if: steps.setup.outputs.ready == 'true' && steps.check.outputs.failed != '0'
+        run: |
+          echo "::error::${{ steps.check.outputs.failed }} databases could not be read; see the API's error log on PythonAnywhere."
+          exit 1
