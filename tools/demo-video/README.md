@@ -5,9 +5,9 @@ recorded from the real app by a script, so it can be made again in about two
 minutes whenever the screens change. Students only: no teacher, school or
 admin screens (E, 2026-12-13).
 
-## What it shows (about 90 seconds)
+## What it shows (about a minute and a half)
 
-1. The landing page, then "Sign up free" (a title card: see below).
+1. The landing page, then "Create your account" (a title card: see below).
 2. Choosing a class (JSS1) and the first recommendation with its "Why this?".
 3. A lesson, switching between Simplified and Regular wording, then a worked
    example.
@@ -39,7 +39,7 @@ starts at question 1 of 10.
   number questions from templates, so the "student" answers correctly except
   where the script means to get one wrong.
 - Developer sign-in is never filmed: its strip is hidden, and the sign-in
-  itself happens behind the "Sign up free" card. Real learners sign up on
+  itself happens behind the "Create your account" card. Real learners sign up on
   Clerk's page with email or Google.
 
 ## Run it
@@ -66,7 +66,7 @@ After recording, watch it, then check `DEMO_STEPS` and `DEMO_SIZE` in
 
 The files are static assets of the web app, so Cloudflare serves them for
 free with the rest of the site (Workers static assets allow files up to
-25 MiB; this one is about 2.5 MB). The page sets `preload="none"`: nothing
+25 MiB; this one is about 3.3 MB). The page sets `preload="none"`: nothing
 downloads until a visitor presses play.
 
 ## Not done

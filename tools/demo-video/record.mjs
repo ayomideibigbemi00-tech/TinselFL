@@ -422,11 +422,11 @@ async function film(page) {
   // 1. Landing page.
   await caption(0, "Know exactly what to learn next.", "Tinsel Edu, a personal maths tutor for JSS1 to SS3.");
   await sleep(2600);
-  await tap(app.getByRole("link", { name: "Get started for free" }), 300);
+  await tap(app.locator(".lp-hero").getByRole("link", { name: "Get started" }), 300);
 
   // Sign-up happens on Clerk's page; locally the app uses developer sign-in,
   // so it is covered by a card and done behind it.
-  await card("Sign up free", "With your email or Google account.", { logo: true });
+  await card("Create your account", "With your email or Google account.", { logo: true });
   await app.getByLabel("Your name").fill(STUDENT);
   await app.getByRole("button", { name: "Sign in" }).click();
   await app.getByText("Which class are you in?").waitFor();
@@ -523,20 +523,20 @@ async function film(page) {
       const options = await choices.allInnerTexts();
       const pick = wrongOne ? options.find((text) => text.trim() !== right) : right;
       const exact = new RegExp(`^\\s*${pick.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*$`);
-      await tap(choices.filter({ hasText: exact }), slow ? 700 : 250);
+      await tap(choices.filter({ hasText: exact }), slow ? 700 : 150);
     } else {
       const box = app.locator("form.question input");
       await box.click();
-      await box.pressSequentially(wrongOne ? "7" : right, { delay: slow ? 90 : 30 });
+      await box.pressSequentially(wrongOne ? "7" : right, { delay: slow ? 90 : 20 });
       await sleep(slow ? 500 : 150);
     }
-    await tap(app.getByRole("button", { name: "Check answer" }), slow ? 1400 : 500);
+    await tap(app.getByRole("button", { name: "Check answer" }), slow ? 1400 : 350);
     if (wrongOne) {
       await caption(5, "Got it wrong? See how to work it out.", "Step by step, in simple words.");
       await show(app.locator("details.working"), "start");
       await sleep(3800);
     }
-    await tap(app.getByRole("button", { name: "Next" }), slow ? 1000 : 400);
+    await tap(app.getByRole("button", { name: "Next" }), slow ? 1000 : 250);
     answered += 1;
   }
 
@@ -546,7 +546,7 @@ async function film(page) {
   await show(app.getByRole("button").last(), "end");
   await sleep(2800);
 
-  await card("For the acquisition of infinite knowledge", "Tinsel Edu. Free while in testing.", {
+  await card("For the acquisition of infinite knowledge", "Tinsel Edu. Maths for JSS1 to SS3.", {
     logo: true,
   });
   await sleep(3500);

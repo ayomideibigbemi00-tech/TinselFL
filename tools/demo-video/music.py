@@ -94,8 +94,15 @@ def compose(seconds: float) -> list[float]:
 
             for beat in (0, 2, 4, 6):
                 add_tone(
-                    out, at + beat * BEAT, 2 * BEAT, bass, 0.12, 0.02, 0.4,
-                    (1.0, 0.3), decay=0.9,
+                    out,
+                    at + beat * BEAT,
+                    2 * BEAT,
+                    bass,
+                    0.12,
+                    0.02,
+                    0.4,
+                    (1.0, 0.3),
+                    decay=0.9,
                 )
 
             if loop_number >= 1:
@@ -104,8 +111,15 @@ def compose(seconds: float) -> list[float]:
                 for eighth in range(16):
                     note = arpeggio[eighth % len(arpeggio)] + 12
                     add_tone(
-                        out, at + eighth * BEAT / 2, BEAT / 2, note, 0.035, 0.005,
-                        0.6, (1.0, 0.35, 0.12), decay=3.5,
+                        out,
+                        at + eighth * BEAT / 2,
+                        BEAT / 2,
+                        note,
+                        0.035,
+                        0.005,
+                        0.6,
+                        (1.0, 0.35, 0.12),
+                        decay=3.5,
                     )
 
         start += LOOP

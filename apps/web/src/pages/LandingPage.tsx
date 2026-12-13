@@ -143,7 +143,7 @@ export function LandingPage() {
         </section>
 
         <section className="lp-wrap lp-section lp-demo" id="demo" aria-labelledby="demo-heading">
-          <SectionHead kicker="See it in action" id="demo-heading" title="Ninety seconds with Tinsel" centered>
+          <SectionHead kicker="See it in action" id="demo-heading" title="A quick look at Tinsel" centered>
             A JSS1 student picks a class, reads a lesson, takes a short evaluation
             and sees what to learn next. Recorded from the real app with example
             data.
@@ -377,10 +377,10 @@ function SectionHead({
  */
 const DEMO_VIDEO = "/media/tinsel-demo.mp4";
 const DEMO_POSTER = "/media/tinsel-demo-poster.jpg";
-const DEMO_SIZE = "2.5 MB";
+const DEMO_SIZE = "3.3 MB";
 
 const DEMO_STEPS = [
-  "Sign up free with email or Google, then tell Tinsel your class.",
+  "Create an account with email or Google, then tell Tinsel your class.",
   "Tinsel recommends what to learn next and says why.",
   "Read a short lesson in simple or regular wording, then worked examples.",
   "See every concept as a band. Gaps come first: a weak building block comes before the topics that need it.",
