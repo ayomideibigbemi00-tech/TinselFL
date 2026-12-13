@@ -1396,6 +1396,17 @@ a:hover {
 
 /* Curriculum: one quiet ruled list, a class per row */
 
+.lp-subjects {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.lp-subjects h3 {
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+
 .lp-classes {
   margin: 0;
   border-top: 1px solid var(--rule);

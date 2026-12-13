@@ -22,32 +22,51 @@ import { PRIVACY_PATH, SIGN_IN_PATH, SIGN_UP_PATH } from "../session/paths";
  * there are none yet.
  */
 
-const CLASSES = [
+/*
+ * The subjects learners can study now, each with what every class covers.
+ * The page reads as a finished product (E, 2026-12-13): it names only what is
+ * live and never says "coming soon". To launch a subject, add it here.
+ */
+const SUBJECTS: { name: string; classes: { level: string; topics: string }[] }[] = [
   {
-    level: "JSS1",
-    topics: "Whole numbers, fractions and decimals, base two, simple equations, angles",
-  },
-  {
-    level: "JSS2",
-    topics: "Ratio and percentages, algebraic fractions, straight-line graphs, Pythagoras",
-  },
-  {
-    level: "JSS3",
-    topics: "Variation, simultaneous equations, similar shapes, trigonometry",
-  },
-  {
-    level: "SS1",
-    topics: "Indices and logarithms, quadratic equations, sets, loci, mensuration",
-  },
-  {
-    level: "SS2",
-    topics: "Sequences and series, surds, circle geometry, probability",
-  },
-  {
-    level: "SS3",
-    topics: "Matrices, financial arithmetic, introductory calculus, vectors",
+    name: "Mathematics",
+    classes: [
+      {
+        level: "JSS1",
+        topics: "Whole numbers, fractions and decimals, base two, simple equations, angles",
+      },
+      {
+        level: "JSS2",
+        topics: "Ratio and percentages, algebraic fractions, straight-line graphs, Pythagoras",
+      },
+      {
+        level: "JSS3",
+        topics: "Variation, simultaneous equations, similar shapes, trigonometry",
+      },
+      {
+        level: "SS1",
+        topics: "Indices and logarithms, quadratic equations, sets, loci, mensuration",
+      },
+      {
+        level: "SS2",
+        topics: "Sequences and series, surds, circle geometry, probability",
+      },
+      {
+        level: "SS3",
+        topics: "Matrices, financial arithmetic, introductory calculus, vectors",
+      },
+    ],
   },
 ];
+
+/** "Mathematics", "Mathematics and English Language", "A, B and C". */
+function listOf(names: string[]): string {
+  return names.length < 2
+    ? names.join("")
+    : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
+}
+
+const SUBJECT_LIST = listOf(SUBJECTS.map((subject) => subject.name));
 
 const FAQ: { question: string; answer: string }[] = [
   {
@@ -56,8 +75,7 @@ const FAQ: { question: string; answer: string }[] = [
   },
   {
     question: "Which classes and subjects are covered?",
-    answer:
-      "Mathematics for JSS1, JSS2, JSS3, SS1, SS2 and SS3, written to the NERDC curriculum. English Language is being prepared, and other subjects will follow.",
+    answer: `${SUBJECT_LIST} for every class from JSS1 to SS3, written to the NERDC curriculum.`,
   },
   {
     question: "Do I need to be at a school to use it?",
@@ -130,7 +148,7 @@ export function LandingPage() {
               <ul className="lp-ticks">
                 <li>
                   <Tick />
-                  Maths for JSS1 to SS3
+                  NERDC curriculum, JSS1 to SS3
                 </li>
                 <li>
                   <Tick />
@@ -234,20 +252,26 @@ export function LandingPage() {
           <SectionHead
             kicker="Curriculum"
             id="curriculum-heading"
-            title="Every Maths topic from JSS1 to SS3"
+            title="Every topic from JSS1 to SS3"
           >
             Written to the NERDC curriculum and taught in the order schools teach
-            it, with worked examples and practice for every concept. English
-            Language is next.
+            it, with a lesson, worked examples and practice for every concept.
           </SectionHead>
-          <dl className="lp-classes">
-            {CLASSES.map((item) => (
-              <div key={item.level}>
-                <dt>{item.level}</dt>
-                <dd>{item.topics}</dd>
+          <div className="lp-subjects">
+            {SUBJECTS.map((subject) => (
+              <div key={subject.name}>
+                <h3>{subject.name}</h3>
+                <dl className="lp-classes">
+                  {subject.classes.map((item) => (
+                    <div key={item.level}>
+                      <dt>{item.level}</dt>
+                      <dd>{item.topics}</dd>
+                    </div>
+                  ))}
+                </dl>
               </div>
             ))}
-          </dl>
+          </div>
         </section>
 
         <section className="lp-wrap lp-section lp-split" id="schools" aria-labelledby="schools-heading">
