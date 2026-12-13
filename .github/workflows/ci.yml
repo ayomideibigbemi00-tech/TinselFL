@@ -46,3 +46,6 @@ jobs:
         run: npm test
       - name: Build
         run: npm run build
+      - name: Worker timer tests
+        working-directory: ${{ github.workspace }}
+        run: node --test deploy/worker-timer/index.test.mjs

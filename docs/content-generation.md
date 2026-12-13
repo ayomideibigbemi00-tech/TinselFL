@@ -185,6 +185,30 @@ draft back. It prints counts only, because GitHub Actions logs are public.
    write". Add `TINSEL_GITHUB_TOKEN=<it>` to `deploy/pythonanywhere.env` and
    Reload. (PythonAnywhere's free allowlist includes `.github.com`, checked 12 December 2026.)
 
+### A steadier timer
+
+GitHub's own timer is best-effort on free accounts: after the workflow was
+added it first ran 13 hours later, then skipped hours at a time (December
+2026). `deploy/worker-timer/` is a small Cloudflare Worker (free plan) whose
+cron trigger starts the workflow at :07 and :37 past every hour through
+GitHub's `workflow_dispatch` API. GitHub's timer stays as a backup; the
+workflow's concurrency group stops two runs overlapping, and a run with
+nothing waiting ends in under a minute.
+
+Setup, in the Cloudflare dashboard:
+
+1. Workers & Pages > Create > Worker ("Start with Hello World"), name it
+   `tinsel-worker-timer`, Deploy.
+2. Edit code: replace everything with `deploy/worker-timer/index.js`, Deploy.
+3. Settings > Variables and Secrets > Add: type Secret, name `GITHUB_TOKEN`,
+   value = a fine-grained GitHub token for this repository only with
+   "Actions: Read and write" (the Run now token works).
+4. Settings > Trigger events > Add > Cron triggers: `7,37 * * * *`.
+
+Check: the workflow's run list on GitHub shows runs started by
+`workflow_dispatch` at :07 and :37. The Worker's logs show only
+"ok 204" or "failed <status>", never the token.
+
 ## Known limits
 
 - Maths only. Other subjects need different checks (the second-model review
