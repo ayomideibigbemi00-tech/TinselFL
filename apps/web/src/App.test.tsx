@@ -123,6 +123,18 @@ describe("App", () => {
     window.history.pushState({}, "", "/");
   });
 
+  it("presents the landing page as a finished product, naming each subject", () => {
+    render(
+      <DevelopmentSessionProvider>
+        <App />
+      </DevelopmentSessionProvider>,
+    );
+
+    expect(screen.getByRole("heading", { name: "Every topic from JSS1 to SS3" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 3, name: "Mathematics" })).toBeInTheDocument();
+    expect(document.body.textContent).not.toMatch(/coming soon|being prepared|is next|in testing/i);
+  });
+
   it("asks for sign-in, not the landing page, on any other signed-out page", () => {
     window.history.pushState({}, "", "/learn");
     render(
