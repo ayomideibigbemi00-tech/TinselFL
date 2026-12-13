@@ -104,7 +104,7 @@ describe("App", () => {
       </DevelopmentSessionProvider>,
     );
 
-    await userEvent.click(screen.getByRole("link", { name: "Get started" }));
+    await userEvent.click(screen.getAllByRole("link", { name: "Get started" })[0]);
 
     expect(window.location.pathname).toBe("/sign-up");
     expect(screen.getByLabelText("Your name")).toBeInTheDocument();

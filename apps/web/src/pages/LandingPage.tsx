@@ -5,16 +5,16 @@ import lockupReversed from "../assets/tinsel-edu-lockup-reversed.svg";
 import mark from "../assets/tinsel-mark.svg";
 import markReversed from "../assets/tinsel-mark-reversed.svg";
 import { BandPill } from "../components/BandPill";
-import { ConceptGraph } from "../components/ConceptGraph";
 import { PlainLink } from "../components/PlainLink";
 import { ThemeToggle } from "../components/ThemeToggle";
 import { useTheme } from "../lib/theme";
 import { PRIVACY_PATH, SIGN_IN_PATH, SIGN_UP_PATH } from "../session/paths";
 
 /*
- * The public front page for signed-out visitors, laid out the way established
- * learning sites are (hero with product imagery, who it's for, how it works,
- * coverage, schools, FAQ, closing call to action, footer).
+ * The public front page for signed-out visitors: hero, demo video, how it
+ * works, the gap-finding idea, curriculum, schools, FAQ, call to action,
+ * footer. Kept calm on purpose (E, 2026-12-13): one idea per section, plenty
+ * of space, few boxes and colours, and no "testing" or "development" wording.
  *
  * Everything it says is true of Tinsel today. The product pictures are drawn
  * in HTML from the real screens with example data; the "why" lines are ones
@@ -25,32 +25,26 @@ import { PRIVACY_PATH, SIGN_IN_PATH, SIGN_UP_PATH } from "../session/paths";
 const CLASSES = [
   {
     level: "JSS1",
-    subject: "Mathematics",
     topics: "Whole numbers, fractions and decimals, base two, simple equations, angles",
   },
   {
     level: "JSS2",
-    subject: "Mathematics",
     topics: "Ratio and percentages, algebraic fractions, straight-line graphs, Pythagoras",
   },
   {
     level: "JSS3",
-    subject: "Mathematics",
     topics: "Variation, simultaneous equations, similar shapes, trigonometry",
   },
   {
     level: "SS1",
-    subject: "General Mathematics",
     topics: "Indices and logarithms, quadratic equations, sets, loci, mensuration",
   },
   {
     level: "SS2",
-    subject: "General Mathematics",
     topics: "Sequences and series, surds, circle geometry, probability",
   },
   {
     level: "SS3",
-    subject: "General Mathematics",
     topics: "Matrices, financial arithmetic, introductory calculus, vectors",
   },
 ];
@@ -58,8 +52,7 @@ const CLASSES = [
 const FAQ: { question: string; answer: string }[] = [
   {
     question: "Is Tinsel free?",
-    answer:
-      "Yes. Tinsel is free for students, teachers and schools while it is being tested.",
+    answer: "Yes. Creating an account and learning on Tinsel is free.",
   },
   {
     question: "Which classes and subjects are covered?",
@@ -115,9 +108,6 @@ export function LandingPage() {
         <section className="lp-hero">
           <div className="lp-wrap lp-hero-inner">
             <div className="lp-hero-text">
-              <p className="lp-pill">
-                <b>New</b> Mathematics for JSS1 to SS3
-              </p>
               <h1>
                 Know exactly what to <span>learn next.</span>
               </h1>
@@ -128,7 +118,7 @@ export function LandingPage() {
               </p>
               <div className="lp-ctas">
                 <PlainLink href={SIGN_UP_PATH} className="button button-large">
-                  Get started for free
+                  Get started
                 </PlainLink>
                 <PlainLink
                   href={SIGN_IN_PATH}
@@ -140,71 +130,16 @@ export function LandingPage() {
               <ul className="lp-ticks">
                 <li>
                   <Tick />
-                  NERDC-aligned
+                  Maths for JSS1 to SS3
                 </li>
                 <li>
                   <Tick />
                   Works on any phone
                 </li>
-                <li>
-                  <Tick />
-                  Free while in testing
-                </li>
               </ul>
             </div>
             <HeroStage />
           </div>
-        </section>
-
-        <section className="lp-wrap lp-roles" aria-labelledby="roles-heading">
-          <h2 id="roles-heading">Get started as a</h2>
-          <ul className="lp-role-grid">
-            <li>
-              <PlainLink href={SIGN_UP_PATH} className="lp-role">
-                <span className="lp-role-icon lp-tone-blue" aria-hidden="true">
-                  <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
-                    <path d="M3 9l10-5 10 5-10 5z" />
-                    <path d="M7 11v5c2 2 10 2 12 0v-5" />
-                  </svg>
-                </span>
-                <span className="lp-role-text">
-                  <b>Student</b>
-                  <span>Learn at your own class level</span>
-                </span>
-                <Arrow />
-              </PlainLink>
-            </li>
-            <li>
-              <PlainLink href={SIGN_UP_PATH} className="lp-role">
-                <span className="lp-role-icon lp-tone-violet" aria-hidden="true">
-                  <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
-                    <rect x="3" y="4" width="20" height="13" rx="2" />
-                    <path d="M9 22h8M13 17v5" />
-                  </svg>
-                </span>
-                <span className="lp-role-text">
-                  <b>Teacher</b>
-                  <span>Join with your school's teacher code</span>
-                </span>
-                <Arrow />
-              </PlainLink>
-            </li>
-            <li>
-              <a href="#schools" className="lp-role">
-                <span className="lp-role-icon lp-tone-amber" aria-hidden="true">
-                  <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
-                    <path d="M3 22h20M5 22V10l8-5 8 5v12" />
-                    <path d="M10 22v-6h6v6" />
-                  </svg>
-                </span>
-                <span className="lp-role-text">
-                  <b>School</b>
-                  <span>Bring Tinsel to your students</span>
-                </span>
-                <Arrow />
-              </a>
-            </li>
-          </ul>
         </section>
 
         <section className="lp-wrap lp-section lp-demo" id="demo" aria-labelledby="demo-heading">
@@ -236,12 +171,6 @@ export function LandingPage() {
                 Recommendations start at your level. Earlier work only comes back
                 when your answers show a gap.
               </p>
-              <div className="lp-step-art" aria-hidden="true">
-                <span className="lp-chip">JSS1</span>
-                <span className="lp-chip lp-chip-on">JSS2</span>
-                <span className="lp-chip">JSS3</span>
-                <span className="lp-chip">SS1</span>
-              </div>
             </li>
             <li className="lp-step">
               <span className="lp-step-number" aria-hidden="true">
@@ -252,13 +181,6 @@ export function LandingPage() {
                 Read a short lesson and its worked examples, or go straight to
                 questions that start easy and build up.
               </p>
-              <div className="lp-step-art lp-step-art-column" aria-hidden="true">
-                <span className="lp-path">Lesson › Worked examples › Questions</span>
-                <span className="lp-progress">
-                  <span style={{ width: "60%" }} />
-                </span>
-                <span className="lp-caption">Worked example 6 of 10</span>
-              </div>
             </li>
             <li className="lp-step">
               <span className="lp-step-number" aria-hidden="true">
@@ -269,16 +191,11 @@ export function LandingPage() {
                 Every concept shows a clear band. No points to chase and no streaks
                 to protect.
               </p>
-              <div className="lp-step-art" aria-hidden="true">
-                <BandPill band="needs_work" />
-                <BandPill band="developing" />
-                <BandPill band="mastered" />
-              </div>
             </li>
           </ol>
         </section>
 
-        <section className="lp-wrap lp-split" aria-labelledby="gap-heading">
+        <section className="lp-wrap lp-section lp-split" aria-labelledby="gap-heading">
           <div className="lp-visual" aria-hidden="true">
             <div className="lp-chain">
               <div className="lp-node">
@@ -308,68 +225,32 @@ export function LandingPage() {
             >
               Every concept is linked to the ideas it builds on. If you keep getting
               stuck, Tinsel brings back the earlier concept you need, one step at a
-              time.
+              time, and always says why.
             </SectionHead>
-            <ul className="lp-list">
-              <li>
-                <Tick />
-                Lessons and worked examples for every concept
-              </li>
-              <li>
-                <Tick />A plain reason for every recommendation
-              </li>
-              <li>
-                <Tick />A warning, not a wall, if you jump ahead
-              </li>
-            </ul>
           </div>
         </section>
 
-        <section className="lp-wrap lp-split lp-split-reverse" aria-labelledby="map-heading">
-          <div>
-            <SectionHead
-              kicker="Progress you can read"
-              id="map-heading"
-              title="Your whole subject on one page"
-            >
-              See which concepts you've mastered, which are developing and which
-              need work. Bands, not scores, so you always know what they mean.
-            </SectionHead>
-          </div>
-          <div className="lp-visual" aria-hidden="true">
-            <MasteryMapPicture />
-          </div>
+        <section className="lp-wrap lp-section lp-split" id="curriculum" aria-labelledby="curriculum-heading">
+          <SectionHead
+            kicker="Curriculum"
+            id="curriculum-heading"
+            title="Every Maths topic from JSS1 to SS3"
+          >
+            Written to the NERDC curriculum and taught in the order schools teach
+            it, with worked examples and practice for every concept. English
+            Language is next.
+          </SectionHead>
+          <dl className="lp-classes">
+            {CLASSES.map((item) => (
+              <div key={item.level}>
+                <dt>{item.level}</dt>
+                <dd>{item.topics}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
 
-        <section className="lp-band" id="curriculum" aria-labelledby="curriculum-heading">
-          <div className="lp-wrap">
-            <SectionHead
-              kicker="Curriculum"
-              id="curriculum-heading"
-              title="Every Maths topic from JSS1 to SS3"
-            >
-              Written to the NERDC curriculum and taught in the order schools teach
-              it, with worked examples and practice for every concept.
-            </SectionHead>
-            <ul className="lp-class-grid">
-              {CLASSES.map((item) => (
-                <li key={item.level} className="lp-class">
-                  <div className="lp-class-head">
-                    <b>{item.level}</b>
-                    <span>{item.subject}</span>
-                  </div>
-                  <p>{item.topics}</p>
-                </li>
-              ))}
-            </ul>
-            <p className="lp-soon">
-              Coming next: <span>English Language</span>
-              <span>More subjects</span>
-            </p>
-          </div>
-        </section>
-
-        <section className="lp-wrap lp-section lp-schools" id="schools" aria-labelledby="schools-heading">
+        <section className="lp-wrap lp-section lp-split" id="schools" aria-labelledby="schools-heading">
           <div>
             <SectionHead
               kicker="For schools and teachers"
@@ -377,8 +258,7 @@ export function LandingPage() {
               title="Built for classrooms as well as home study"
             >
               Each school gets its own private learning space. Students join with
-              an invite code, and teachers confirm who is in each class. During
-              testing, Tinsel is setting schools up one at a time.
+              an invite code, and teachers confirm who is in each class.
             </SectionHead>
             <div className="lp-ctas">
               <PlainLink href={SIGN_UP_PATH} className="button button-large">
@@ -386,51 +266,20 @@ export function LandingPage() {
               </PlainLink>
             </div>
           </div>
-          <ul className="lp-features">
-            <Feature title="Your data stays yours" icon={<LockIcon />}>
-              Each school's records are stored separately, never pooled with
-              another school's.
-            </Feature>
-            <Feature title="Invite codes" icon={<GridIcon />}>
-              Students and teachers join in seconds with a code from the school.
-            </Feature>
-            <Feature title="Class lists" icon={<PeopleIcon />}>
-              Teachers see the students in each class, from JSS1 to SS3, and can
-              move them between classes.
-            </Feature>
-            <Feature title="Class mastery views" icon={<BarsIcon />} soon>
-              See where each class is strong and where it needs help.
-            </Feature>
-          </ul>
-        </section>
-
-        <section className="lp-wrap lp-section" aria-labelledby="values-heading">
-          <SectionHead
-            kicker="What we stand for"
-            id="values-heading"
-            title="Learning first. Nothing else."
-            centered
-          />
-          <ul className="lp-values">
+          <ul className="lp-list">
             <li>
-              <Spark />
-              <b>No ads</b>
-              <span>Nothing on Tinsel competes for a learner's attention.</span>
+              <Tick />
+              Each school's records are kept separately, never pooled with another
+              school's.
             </li>
             <li>
-              <Spark />
-              <b>No streaks or points</b>
-              <span>Progress is shown as mastery, not as a game to keep up.</span>
+              <Tick />
+              Teachers see the students in each class and can move them between
+              classes.
             </li>
             <li>
-              <Spark />
-              <b>Private by design</b>
-              <span>Only the cookies needed to keep you signed in.</span>
-            </li>
-            <li>
-              <Spark />
-              <b>Free while testing</b>
-              <span>Every feature, for every learner, during testing.</span>
+              <Tick />
+              No ads, and only the cookies needed to keep you signed in.
             </li>
           </ul>
         </section>
@@ -438,8 +287,8 @@ export function LandingPage() {
         <section className="lp-wrap lp-section lp-faq" id="faq" aria-labelledby="faq-heading">
           <SectionHead kicker="FAQ" id="faq-heading" title="Questions, answered" />
           <div className="lp-faq-list">
-            {FAQ.map((item, index) => (
-              <details key={item.question} className="lp-qa" open={index === 0}>
+            {FAQ.map((item) => (
+              <details key={item.question} className="lp-qa">
                 <summary>{item.question}</summary>
                 <p>{item.answer}</p>
               </details>
@@ -451,10 +300,10 @@ export function LandingPage() {
           <div className="lp-cta">
             <div>
               <h2>Start learning today</h2>
-              <p>Create a free account in under a minute.</p>
+              <p>Create your account in under a minute.</p>
             </div>
             <PlainLink href={SIGN_UP_PATH} className="button button-large button-white">
-              Get started for free
+              Get started
             </PlainLink>
           </div>
         </section>
@@ -522,8 +371,8 @@ function SectionHead({
 /*
  * The demo video, recorded from the real app by tools/demo-video/record.mjs
  * (re-run it when the screens change, then update DEMO_STEPS to match its
- * captions). The captions are part of the picture, because most people watch
- * with the sound off. It downloads only when someone presses play, so a
+ * captions). The captions are part of the picture, because many people watch
+ * with the sound off; the soft tune under them is our own (music.py). It downloads only when someone presses play, so a
  * visitor on mobile data doesn't pay for it.
  */
 const DEMO_VIDEO = "/media/tinsel-demo.mp4";
@@ -554,8 +403,8 @@ function DemoVideo() {
         <source src={DEMO_VIDEO} type="video/mp4" />
       </video>
       <figcaption className="lp-video-note">
-        No sound needed: the steps are written on screen. About {DEMO_SIZE}, and
-        it only downloads when you press play.
+        Soft background music, and every step is written on screen. About{" "}
+        {DEMO_SIZE}, and it only downloads when you press play.
       </figcaption>
       <details className="lp-transcript">
         <summary>What the video shows</summary>
@@ -575,8 +424,6 @@ function HeroStage() {
 
   return (
     <div className="lp-stage" role="img" aria-label="Tinsel on a laptop and a phone, with example data">
-      <ConceptGraph className="lp-graph" />
-
       <div className="lp-laptop" aria-hidden="true">
         <div className="lp-screen-bar">
           <img src={brandMark} alt="" height={16} />
@@ -640,94 +487,7 @@ function HeroStage() {
         </div>
       </div>
 
-      <div className="lp-float" aria-hidden="true">
-        <span className="lp-float-icon">
-          <Spark />
-        </span>
-        <span>
-          <b>Profit and loss</b>
-          <small>Moved up to Developing</small>
-        </span>
-      </div>
     </div>
-  );
-}
-
-const MAP_ROWS: { topic: string; cells: string }[] = [
-  { topic: "Ratio and percentages", cells: "mmdm" },
-  { topic: "Home and office", cells: "mnd" },
-  { topic: "Algebra", cells: "ddn" },
-  { topic: "Graphs", cells: "md" },
-  { topic: "Geometry", cells: "mmmd" },
-];
-
-const CELL_CLASS: Record<string, string> = {
-  m: "lp-cell-mastered",
-  d: "lp-cell-developing",
-  n: "lp-cell-needs",
-};
-
-function MasteryMapPicture() {
-  return (
-    <div className="lp-map">
-      <div className="lp-map-head">
-        <span>JSS2 Mathematics</span>
-        <span>Example</span>
-      </div>
-      {MAP_ROWS.map((row) => (
-        <div key={row.topic} className="lp-map-row">
-          <span>{row.topic}</span>
-          <span className="lp-cells">
-            {Array.from({ length: 7 }, (_, index) => (
-              <i key={index} className={CELL_CLASS[row.cells[index]] ?? ""} />
-            ))}
-          </span>
-        </div>
-      ))}
-      <div className="lp-legend">
-        <span>
-          <i className="lp-cell-mastered" />
-          Mastered
-        </span>
-        <span>
-          <i className="lp-cell-developing" />
-          Developing
-        </span>
-        <span>
-          <i className="lp-cell-needs" />
-          Needs work
-        </span>
-        <span>
-          <i />
-          Not started
-        </span>
-      </div>
-    </div>
-  );
-}
-
-function Feature({
-  title,
-  icon,
-  soon = false,
-  children,
-}: {
-  title: string;
-  icon: ReactNode;
-  soon?: boolean;
-  children: ReactNode;
-}) {
-  return (
-    <li className="lp-feature">
-      <span className="lp-feature-icon" aria-hidden="true">
-        {icon}
-      </span>
-      <b>
-        {title}
-        {soon && <span className="lp-soon-tag">Coming soon</span>}
-      </b>
-      <span>{children}</span>
-    </li>
   );
 }
 
@@ -736,59 +496,6 @@ function Tick() {
     <svg className="lp-tick" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
       <circle cx="10" cy="10" r="10" style={{ fill: "var(--blue-tint)" }} />
       <path d="M6 10.5l2.6 2.6L14 7.6" style={{ stroke: "var(--link)" }} strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-/** The four-pointed spark from the Tinsel mark. */
-function Spark() {
-  return (
-    <svg className="lp-spark" width="24" height="24" viewBox="0 0 10 10" aria-hidden="true">
-      <path d="M5 0Q5.7 4.3 10 5Q5.7 5.7 5 10Q4.3 5.7 0 5Q4.3 4.3 5 0Z" fill="currentColor" />
-    </svg>
-  );
-}
-
-function Arrow() {
-  return (
-    <svg className="lp-arrow" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M4 10h12M11 5l5 5-5 5" />
-    </svg>
-  );
-}
-
-function LockIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2">
-      <rect x="3" y="8" width="14" height="10" rx="2" />
-      <path d="M6 8V6a4 4 0 018 0v2" />
-    </svg>
-  );
-}
-
-function GridIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2">
-      <rect x="3" y="3" width="14" height="14" rx="2" />
-      <path d="M8 3v14M3 8h14" />
-    </svg>
-  );
-}
-
-function PeopleIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-      <circle cx="7" cy="7" r="3" />
-      <circle cx="14" cy="11" r="2.5" />
-      <path d="M2 18c1-3 3-4.5 5-4.5s4 1.5 5 4.5M12 18c.4-1.5 1.2-2.6 2.5-2.6" />
-    </svg>
-  );
-}
-
-function BarsIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-      <path d="M4 17V10M10 17V4M16 17v-6" />
     </svg>
   );
 }

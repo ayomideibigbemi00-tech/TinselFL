@@ -5,8 +5,9 @@
 // It seeds a throwaway copy of the Mathematics curriculum, starts the API and
 // the web app in developer sign-in mode, then films the real app in a phone
 // frame with Playwright while a scripted student works through it. Output:
-// tinsel-demo.mp4, tinsel-demo-poster.jpg and tinsel-demo.vtt (the captions,
-// with their times) in --out (default: apps/web/public/media).
+// tinsel-demo.mp4 (with a soft background tune from music.py),
+// tinsel-demo-poster.jpg and tinsel-demo.vtt (the captions, with their times)
+// in --out (default: apps/web/public/media).
 
 import { spawn } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -226,21 +227,30 @@ async function encode(cdp) {
   const listFile = join(frameDir, "frames.ffconcat");
   writeFileSync(listFile, list.join("\n"));
 
+  // The background tune (music.py: made from sine waves, so it is our own),
+  // as long as the film and kept soft under the captions.
+  const seconds = end - filmStart;
+  const music = join(frameDir, "music.wav");
+  await run(PYTHON, [join(HERE, "music.py"), music, seconds.toFixed(2)]);
+
   mkdirSync(outDir, { recursive: true });
   const video = join(outDir, "tinsel-demo.mp4");
   await run(FFMPEG, [
     "-y", "-loglevel", "error",
     "-f", "concat", "-safe", "0", "-i", listFile,
+    "-i", music,
     "-vf", "fps=30,scale=1280:720:flags=lanczos,format=yuv420p",
+    "-af", "volume=-6dB",
     "-c:v", "libx264", "-preset", "slow", "-crf", "26", "-tune", "stillimage",
-    "-movflags", "+faststart", "-an", video,
+    "-c:a", "aac", "-b:a", "64k", "-ac", "1",
+    "-shortest", "-movflags", "+faststart", video,
   ]);
   await run(FFMPEG, [
     "-y", "-loglevel", "error", "-ss", String(posterAt.toFixed(2)), "-i", video,
     "-frames:v", "1", "-q:v", "4", join(outDir, "tinsel-demo-poster.jpg"),
   ]);
   writeFileSync(join(outDir, "tinsel-demo.vtt"), vtt());
-  console.log(`Wrote ${video} (${(end - filmStart).toFixed(1)} s, ${frames.length} frames)`);
+  console.log(`Wrote ${video} (${seconds.toFixed(1)} s, ${frames.length} frames)`);
 }
 
 function vtt() {

@@ -20,8 +20,8 @@ admin screens (E, 2026-12-13).
 The student, Amaka Obi, is example data. Her history in step 4 is written
 through the real API by the script (`practise(...)` in `record.mjs`), so the
 bands and the recommendation are what Tinsel actually computes for those
-answers. Her earlier answers on prime factors count towards the evaluation,
-which is why it starts at question 5 of 10.
+answers. They are sent as practice, so her evaluation of prime factors still
+starts at question 1 of 10.
 
 ## How it works
 
@@ -30,8 +30,11 @@ which is why it starts at question 5 of 10.
 - `record.mjs` seeds the Mathematics curriculum into a throwaway folder,
   starts the API and the web app in developer sign-in mode, drives the app
   with Playwright and films the page with Chrome's screencast. ffmpeg turns
-  the frames into a 1280 x 720 H.264 MP4 (no sound track), a poster image and
-  a WebVTT file of the captions with their times.
+  the frames into a 1280 x 720 H.264 MP4, a poster image and a WebVTT file of
+  the captions with their times.
+- `music.py` writes the background tune: a slow, calm loop in C major made
+  from sine waves in plain Python, so it is Tinsel's own and needs no licence.
+  It is mixed in quietly (AAC, 64 kbit/s, mono).
 - `answer_key.py` gives the answer to the question on screen, including fresh
   number questions from templates, so the "student" answers correctly except
   where the script means to get one wrong.
@@ -69,6 +72,6 @@ downloads until a visitor presses play.
 ## Not done
 
 - No voiceover. A free open-source voice (for example Piper) could be added
-  later; the captions carry the story for now, since most people watch muted.
+  later; the captions carry the story, with a soft tune underneath.
 - The Clerk sign-up page is not filmed (the recorder can't reach Clerk), so
   sign-up is a title card.
