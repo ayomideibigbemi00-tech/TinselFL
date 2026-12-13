@@ -116,6 +116,41 @@ python -m tools.generate review --bundle curricula/nerdc/jss1-mathematics \
 generation session and keep the zip somewhere other than the machine that
 made it.
 
+## Model choice (comparison of 13 December 2026)
+
+`python -m tools.generate compare` runs candidate models on the same
+concepts with the same checks and reviewer (`--rounds 1` for first-draft
+quality, `--rounds 3` as the real pipeline runs). On JSS1 fraction types:
+
+| Model (Workers AI) | Result |
+| --- | --- |
+| Gemma 4 26B-A4B (Apache 2.0) | Best: finished the concept in 3 rounds (10 examples, 16 questions after review), 68% passed the code checks, about 190 neurons, simplest English. **Keep as the writer.** |
+| gpt-oss-120b (Apache 2.0) | Correct but odd items ("0 7/9", "write 9/3 as a mixed number"), harder English, about 4x the neurons. Keep as the reviewer only. |
+| gpt-oss-20b (Apache 2.0) | Weak writer (23%); as a **reviewer** it caught every known problem in the Fractions topic. The offline reviewer. |
+| Mistral Small 3.1 24B (Apache 2.0) | Never produced a usable worked example. |
+| GLM-4.7-Flash (MIT) | Broken JSON, empty lessons. |
+| Qwen3.8 27B (Apache 2.0) | Timed out on Workers AI; about 10x Gemma's output price. |
+
+A short Basic Science sample (states of matter) from four models was
+readable from all of them, each with small science slips (for example
+"evaporating water turns into steam"), so non-Maths content needs the
+reviewer and spot checks by a teacher.
+
+The Workers AI free allowance behaves as a rolling 24 hours, even though the
+documentation says it resets at 00:00 UTC. Cloudflare retired 16 language
+models on 20 November 2026 with about 15 days' notice, so keep the offline
+copy below working.
+
+## Offline copy (no Cloudflare)
+
+On a PC with 32 GB of RAM (the GPU can be small; Ollama runs the rest from
+RAM): install Ollama, then `ollama pull gemma4:26b` (16 to 19 GB) and
+`ollama pull gpt-oss:20b` (the reviewer), then
+`python -m tools.generate ping --runner ollama`. `--runner auto` tries
+Cloudflare first and falls back to Ollama. Back up the model folder
+(`%USERPROFILE%\.ollama\models` on Windows) to an external drive: the
+weights are Apache 2.0, so the copy is ours to keep.
+
 ## Worker (school uploads)
 
 `python -m tools.generate worker` writes the topics schools are waiting for

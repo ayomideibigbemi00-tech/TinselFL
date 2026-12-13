@@ -49,8 +49,15 @@ question responses.
   and the school admin's upload, correction and confirm screen with storage
   in the school's own database, are built (see `docs/curriculum-upload.md`);
   generation from confirmed uploads is not.
-- Federated-learning clients, coordinator, aggregation, and privacy evaluation
-  are future work.
+- Federated learning: only a simulation exists (`src/tinsel_fl`, see
+  `docs/federated-learning.md`). It compares question-difficulty calibration
+  local-only, centralised and federated (per-question statistics only, a
+  minimum-answers rule and optional noise) on simulated schools. Any use of
+  real school data, a formal privacy guarantee and networking between real
+  schools are not built.
+- Backups: nightly, encrypted per database, stored in a private GitHub
+  repository, with a restore command (see `docs/backups.md`). They need the
+  one-time set-up in that document before they run.
 - Versioned database migrations have not yet been introduced.
 
 Do not use real learner data until consent rules, account deletion and audit
@@ -64,8 +71,9 @@ logging are in place.
    page, teacher screens, hosting.
 4. Implement curriculum ingestion and generation of structured learning content
    and assessments.
-5. Introduce simulated federated schools and evaluate aggregation, privacy,
-   security, and performance.
+5. Started: simulated schools for question-difficulty calibration, with
+   local-only, centralised and federated rounds compared. Next: measure the
+   effect on question picking, then privacy, security and performance work.
 
 Federated learning remains deferred until the non-federated learning experience and
 institution boundaries are dependable.

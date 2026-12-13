@@ -235,6 +235,8 @@ class Database:
                         CHECK (is_correct IN (0, 1)),
                     timestamp INTEGER NOT NULL
                         CHECK (timestamp >= 0),
+                    in_evaluation INTEGER
+                        CHECK (in_evaluation IN (0, 1)),
 
                     FOREIGN KEY (question_id)
                         REFERENCES questions(question_id)
@@ -435,6 +437,10 @@ _LATER_COLUMNS = {
     },
     "learning_content": {
         "regular_body": "TEXT NOT NULL DEFAULT ''",
+    },
+    "responses": {
+        # NULL for answers stored before evaluations were told apart.
+        "in_evaluation": "INTEGER CHECK (in_evaluation IN (0, 1))",
     },
     "questions": {
         "working": "TEXT NOT NULL DEFAULT ''",

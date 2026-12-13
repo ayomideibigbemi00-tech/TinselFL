@@ -430,6 +430,12 @@ class LearningService:
     ) -> dict[str, object]:
         """The learner's evaluation on a concept: their first answers to it.
 
+        Only answers given in the evaluation count, so practice on the
+        lessons-first path never fills it: a learner who practised and then
+        chooses "Evaluation first" starts at question 1. Answers stored before
+        this was recorded (``in_evaluation`` None) still count, so earlier
+        evaluations keep their results.
+
         ``questions`` holds the concept's questions, including those made from
         its templates for learners. ``total`` is the evaluation's length,
         shorter when the concept has fewer fixed questions and templates;
@@ -446,7 +452,7 @@ class LearningService:
             (
                 response
                 for response in self.assessment.responses.get_by_learner(learner_id)
-                if response.question_id in by_id
+                if response.question_id in by_id and response.in_evaluation is not False
             ),
             key=lambda response: (response.timestamp, response.response_id),
         )[:EVALUATION_QUESTION_COUNT]

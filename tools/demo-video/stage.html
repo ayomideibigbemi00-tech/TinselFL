@@ -1,0 +1,212 @@
+<!doctype html>
+<!--
+  The "stage" the demo video is filmed on (see README.md): Tinsel's real web
+  app runs inside a phone frame on the right, and the caption for each step
+  sits on the left. record.mjs drives the app inside the frame and changes the
+  caption with window.stage.caption(...). Nothing here is shown on the website.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Tinsel Edu demo stage</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1560px;
+        height: 878px;
+        overflow: hidden;
+        font-family: "Inter", system-ui, sans-serif;
+        color: #0b1f4d;
+        background:
+          radial-gradient(circle at 85% 20%, #dfe8fd 0, transparent 45%),
+          radial-gradient(circle at 10% 95%, #e8eefc 0, transparent 40%),
+          #f4f7fd;
+        -webkit-font-smoothing: antialiased;
+      }
+      .logo {
+        position: absolute;
+        left: 107px;
+        top: 78px;
+        height: 49px;
+      }
+      .copy {
+        position: absolute;
+        left: 107px;
+        top: 0;
+        bottom: 0;
+        width: 690px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .step {
+        font: 700 18px/1 "Inter", sans-serif;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #1e4fd6;
+        margin-bottom: 22px;
+        min-height: 18px;
+      }
+      .title {
+        font: 800 56px/1.12 "Plus Jakarta Sans", "Inter", sans-serif;
+        letter-spacing: -0.02em;
+        margin: 0;
+      }
+      .sub {
+        font: 400 27px/1.5 "Inter", sans-serif;
+        color: #4a5878;
+        margin: 24px 0 0;
+        min-height: 80px;
+      }
+      .copy > * {
+        transition:
+          opacity 0.35s ease,
+          transform 0.35s ease;
+      }
+      .copy.out > * {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      .dots {
+        position: absolute;
+        left: 107px;
+        bottom: 78px;
+        display: flex;
+        gap: 10px;
+      }
+      .dots span {
+        width: 34px;
+        height: 7px;
+        border-radius: 4px;
+        background: #c9d7f7;
+        transition: background 0.3s ease;
+      }
+      .dots span.on {
+        background: #1e4fd6;
+      }
+      /* A 390 x 844 phone screen at full size (the whole stage is filmed at
+         1560 x 878 and scaled down), in a navy bezel. */
+      .phone {
+        position: absolute;
+        right: 183px;
+        top: 7px;
+        width: 410px;
+        height: 864px;
+        padding: 10px;
+        border-radius: 54px;
+        background: #0b1f4d;
+        box-shadow:
+          0 30px 60px rgba(11, 31, 77, 0.22),
+          0 8px 18px rgba(11, 31, 77, 0.12);
+      }
+      .screen {
+        width: 390px;
+        height: 844px;
+        border-radius: 44px;
+        overflow: hidden;
+        background: #fff;
+        position: relative;
+      }
+      .screen iframe {
+        width: 390px;
+        height: 844px;
+        border: 0;
+      }
+      /* Full-stage cards between scenes and at the end. */
+      .card {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 27px;
+        background: #0b1f4d;
+        color: #fff;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.45s ease;
+        text-align: center;
+      }
+      .card.on {
+        opacity: 1;
+      }
+      .card h2 {
+        font: 800 64px/1.15 "Plus Jakarta Sans", "Inter", sans-serif;
+        letter-spacing: -0.02em;
+        margin: 0;
+        max-width: 1100px;
+      }
+      .card p {
+        font: 400 29px/1.5 "Inter", sans-serif;
+        color: #c9d7f7;
+        margin: 0;
+        max-width: 1000px;
+      }
+      .card img {
+        height: 78px;
+      }
+    </style>
+  </head>
+  <body>
+    <img class="logo" src="../../apps/web/src/assets/tinsel-edu-lockup.svg" alt="" />
+    <div class="copy" id="copy">
+      <div class="step" id="step"></div>
+      <h1 class="title" id="title"></h1>
+      <p class="sub" id="sub"></p>
+    </div>
+    <div class="dots" id="dots"></div>
+    <div class="phone">
+      <div class="screen"><iframe id="app" title="Tinsel Edu"></iframe></div>
+    </div>
+    <div class="card" id="card">
+      <img id="card-logo" src="../../apps/web/src/assets/tinsel-edu-lockup-reversed.svg" alt="" />
+      <h2 id="card-title"></h2>
+      <p id="card-sub"></p>
+    </div>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+      window.stage = {
+        steps(count) {
+          $("dots").innerHTML = "<span></span>".repeat(count);
+        },
+        async caption(step, title, sub) {
+          const copy = $("copy");
+          if ($("title").textContent) {
+            copy.classList.add("out");
+            await wait(350);
+          }
+          $("step").textContent = step ? `Step ${step} of ${$("dots").children.length}` : "";
+          $("title").textContent = title;
+          $("sub").textContent = sub || "";
+          [...$("dots").children].forEach((dot, index) =>
+            dot.classList.toggle("on", step > 0 && index < step),
+          );
+          copy.classList.remove("out");
+          await wait(350);
+        },
+        async card(title, sub, { logo = false } = {}) {
+          $("card-title").textContent = title;
+          $("card-sub").textContent = sub || "";
+          $("card-logo").style.display = logo ? "" : "none";
+          $("card").classList.add("on");
+          await wait(450);
+        },
+        async hideCard() {
+          $("card").classList.remove("on");
+          await wait(450);
+        },
+      };
+    </script>
+  </body>
+</html>

@@ -144,7 +144,7 @@ Constants: `pi` (float), `pi_22_7`, `pi_3_14` (exact). Numbers bigger than
 `auto` (whole numbers, terminating decimals, otherwise fractions), `int`,
 `comma`, `decimal`, `fraction`, `mixed`, `money` (₦1,250.50), `percent`,
 `signed`, `text`, `dp0`–`dp6`, `sf1`–`sf6` (keeps significant trailing zeros),
-`std1`–`std6` (standard form, `3.2 × 10^4`). A value that is not exact (from
+`std1`–`std6` (standard form, `3.2 × 10⁴`). A value that is not exact (from
 `sqrt`, trig or `log`) must use a `dp`/`sf`/`std` format or be rounded first.
 
 The grader is unchanged: plain numbers match by value (`3.50` = `3.5`,

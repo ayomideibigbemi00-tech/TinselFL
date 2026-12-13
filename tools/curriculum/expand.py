@@ -19,6 +19,8 @@ import sys
 import tomllib
 from pathlib import Path
 
+from tinsel_edu.notation import powers_as_superscripts
+
 from .qlib import Extra, prompt_key
 from .tomlio import dump_topic
 
@@ -126,7 +128,9 @@ def expand_bundle(bundle: Path, *, check: bool) -> list[Path]:
 
             expand_concept(concept, generators[concept_id], concept_id)
 
-        output = dump_topic(data)
+        # Powers are written as superscripts everywhere (2³, not 2^3), the
+        # way the rest of the content writes them.
+        output = powers_as_superscripts(dump_topic(data))
 
         if output != original:
             changed.append(path)

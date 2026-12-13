@@ -1295,7 +1295,7 @@ What is the 4th term of the GP 4, 16, 64, ...?
 
 1. In a GP you multiply by r each time. To reach the nth term you multiply by r (n - 1) times: Tₙ = arⁿ⁻¹.
 2. a = 4, r = 4.
-3. T4 = ar^3 = 4 × 4^3 = 256.
+3. T4 = ar³ = 4 × 4³ = 256.
 
 Answer: 256
 """
@@ -1303,7 +1303,7 @@ regular = """
 What is the 4th term of the GP 4, 16, 64, ...?
 
 1. a = 4, r = 4.
-2. T4 = ar^3 = 4 × 4^3 = 256.
+2. T4 = ar³ = 4 × 4³ = 256.
 
 Answer: 256
 """
@@ -1404,7 +1404,7 @@ body = """
 The 3rd term of a GP is 45 and the 6th term is -1,215. What is the common ratio?
 
 1. Write each term as a × r to a power. Dividing one by the other gets rid of a and leaves a power of r.
-2. r^3 = -1,215 ÷ 45 = -27, so r = -3.
+2. r³ = -1,215 ÷ 45 = -27, so r = -3.
 3. The common ratio is -3.
 
 Answer: -3
@@ -1412,7 +1412,7 @@ Answer: -3
 regular = """
 The 3rd term of a GP is 45 and the 6th term is -1,215. What is the common ratio?
 
-1. r^3 = -1,215 ÷ 45 = -27, so r = -3.
+1. r³ = -1,215 ÷ 45 = -27, so r = -3.
 2. The common ratio is -3.
 
 Answer: -3
@@ -1426,7 +1426,7 @@ body = """
 The 2nd term of a GP is 10 and the 4th term is 40. What is the common ratio?
 
 1. Write each term as a × r to a power. Dividing one by the other gets rid of a and leaves a power of r.
-2. r^2 = 40 ÷ 10 = 4, so r = 2.
+2. r² = 40 ÷ 10 = 4, so r = 2.
 3. The common ratio is 2.
 
 Answer: 2
@@ -1434,7 +1434,7 @@ Answer: 2
 regular = """
 The 2nd term of a GP is 10 and the 4th term is 40. What is the common ratio?
 
-1. r^2 = 40 ÷ 10 = 4, so r = 2.
+1. r² = 40 ÷ 10 = 4, so r = 2.
 2. The common ratio is 2.
 
 Answer: 2
@@ -1501,13 +1501,13 @@ answer = "80"
 working = """
 1. In a GP you multiply by r each time. To reach the nth term you multiply by r (n - 1) times: Tₙ = arⁿ⁻¹.
 2. a = 5, r = 2.
-3. T5 = ar^4 = 5 × 2^4 = 80.
+3. T5 = ar⁴ = 5 × 2⁴ = 80.
 
 Answer: 80
 """
 working_regular = """
 1. a = 5, r = 2.
-2. T5 = ar^4 = 5 × 2^4 = 80.
+2. T5 = ar⁴ = 5 × 2⁴ = 80.
 
 Answer: 80
 """
@@ -1690,14 +1690,14 @@ type = "short_answer"
 answer = "5"
 working = """
 1. Write each term as a × r to a power. Dividing one by the other gets rid of a and leaves a power of r.
-2. r^3 = 405 ÷ 15 = 27, so r = 3.
-3. a = 15 ÷ 3^1 = 5.
+2. r³ = 405 ÷ 15 = 27, so r = 3.
+3. a = 15 ÷ 3¹ = 5.
 
 Answer: 5
 """
 working_regular = """
-1. r^3 = 405 ÷ 15 = 27, so r = 3.
-2. a = 15 ÷ 3^1 = 5.
+1. r³ = 405 ÷ 15 = 27, so r = 3.
+2. a = 15 ÷ 3¹ = 5.
 
 Answer: 5
 """
@@ -1710,14 +1710,14 @@ type = "short_answer"
 answer = "6"
 working = """
 1. Write each term as a × r to a power. Dividing one by the other gets rid of a and leaves a power of r.
-2. r^3 = 4,374 ÷ 162 = 27, so r = 3.
-3. a = 162 ÷ 3^3 = 6.
+2. r³ = 4,374 ÷ 162 = 27, so r = 3.
+3. a = 162 ÷ 3³ = 6.
 
 Answer: 6
 """
 working_regular = """
-1. r^3 = 4,374 ÷ 162 = 27, so r = 3.
-2. a = 162 ÷ 3^3 = 6.
+1. r³ = 4,374 ÷ 162 = 27, so r = 3.
+2. a = 162 ÷ 3³ = 6.
 
 Answer: 6
 """
@@ -1730,14 +1730,14 @@ type = "short_answer"
 answer = "3"
 working = """
 1. Write each term as a × r to a power. Dividing one by the other gets rid of a and leaves a power of r.
-2. r^3 = 96 ÷ 12 = 8, so r = 2.
-3. a = 12 ÷ 2^2 = 3.
+2. r³ = 96 ÷ 12 = 8, so r = 2.
+3. a = 12 ÷ 2² = 3.
 
 Answer: 3
 """
 working_regular = """
-1. r^3 = 96 ÷ 12 = 8, so r = 2.
-2. a = 12 ÷ 2^2 = 3.
+1. r³ = 96 ÷ 12 = 8, so r = 2.
+2. a = 12 ÷ 2² = 3.
 
 Answer: 3
 """
@@ -1845,7 +1845,7 @@ What is the sum of the first 5 terms of 4, 8, 16, ...?
 
 1. A geometric series is the terms of a GP added together. Use the sum formula.
 2. Sn = a(rⁿ - 1)/(r - 1).
-3. 4(2^5 - 1)/(2 - 1) = 4 × 31 ÷ 1 = 124.
+3. 4(2⁵ - 1)/(2 - 1) = 4 × 31 ÷ 1 = 124.
 
 Answer: 124
 """
@@ -1853,7 +1853,7 @@ regular = """
 What is the sum of the first 5 terms of 4, 8, 16, ...?
 
 1. Sn = a(rⁿ - 1)/(r - 1).
-2. 4(2^5 - 1)/(2 - 1) = 4 × 31 ÷ 1 = 124.
+2. 4(2⁵ - 1)/(2 - 1) = 4 × 31 ÷ 1 = 124.
 
 Answer: 124
 """
@@ -1867,7 +1867,7 @@ What is the sum of the first 6 terms of 1, 3, 9, ...?
 
 1. A geometric series is the terms of a GP added together. Use the sum formula.
 2. Sn = a(rⁿ - 1)/(r - 1).
-3. 1(3^6 - 1)/(3 - 1) = 1 × 728 ÷ 2 = 364.
+3. 1(3⁶ - 1)/(3 - 1) = 1 × 728 ÷ 2 = 364.
 
 Answer: 364
 """
@@ -1875,7 +1875,7 @@ regular = """
 What is the sum of the first 6 terms of 1, 3, 9, ...?
 
 1. Sn = a(rⁿ - 1)/(r - 1).
-2. 1(3^6 - 1)/(3 - 1) = 1 × 728 ÷ 2 = 364.
+2. 1(3⁶ - 1)/(3 - 1) = 1 × 728 ÷ 2 = 364.
 
 Answer: 364
 """
@@ -2021,13 +2021,13 @@ answer = "126"
 working = """
 1. A geometric series is the terms of a GP added together. Use the sum formula.
 2. Sn = a(rⁿ - 1)/(r - 1).
-3. 2(2^6 - 1)/(2 - 1) = 2 × 63 ÷ 1 = 126.
+3. 2(2⁶ - 1)/(2 - 1) = 2 × 63 ÷ 1 = 126.
 
 Answer: 126
 """
 working_regular = """
 1. Sn = a(rⁿ - 1)/(r - 1).
-2. 2(2^6 - 1)/(2 - 1) = 2 × 63 ÷ 1 = 126.
+2. 2(2⁶ - 1)/(2 - 1) = 2 × 63 ÷ 1 = 126.
 
 Answer: 126
 """
@@ -2041,13 +2041,13 @@ answer = "2728"
 working = """
 1. A geometric series is the terms of a GP added together. Use the sum formula.
 2. Sn = a(rⁿ - 1)/(r - 1).
-3. 8(4^5 - 1)/(4 - 1) = 8 × 1023 ÷ 3 = 2,728.
+3. 8(4⁵ - 1)/(4 - 1) = 8 × 1023 ÷ 3 = 2,728.
 
 Answer: 2728
 """
 working_regular = """
 1. Sn = a(rⁿ - 1)/(r - 1).
-2. 8(4^5 - 1)/(4 - 1) = 8 × 1023 ÷ 3 = 2,728.
+2. 8(4⁵ - 1)/(4 - 1) = 8 × 1023 ÷ 3 = 2,728.
 
 Answer: 2728
 """
@@ -2061,13 +2061,13 @@ answer = "1092"
 working = """
 1. A geometric series is the terms of a GP added together. Use the sum formula.
 2. Sn = a(rⁿ - 1)/(r - 1).
-3. 3(3^6 - 1)/(3 - 1) = 3 × 728 ÷ 2 = 1,092.
+3. 3(3⁶ - 1)/(3 - 1) = 3 × 728 ÷ 2 = 1,092.
 
 Answer: 1092
 """
 working_regular = """
 1. Sn = a(rⁿ - 1)/(r - 1).
-2. 3(3^6 - 1)/(3 - 1) = 3 × 728 ÷ 2 = 1,092.
+2. 3(3⁶ - 1)/(3 - 1) = 3 × 728 ÷ 2 = 1,092.
 
 Answer: 1092
 """
@@ -2512,7 +2512,7 @@ A machine bought for ₦8,000,000 loses 10% of its value each year. What is it w
 
 1. Losing the same percentage each year means multiplying by the same number each year: a GP.
 2. Each year it keeps 90% of its value: a GP with r = 0.9.
-3. 8,000,000 × 0.9^3 = ₦5,832,000.
+3. 8,000,000 × 0.9³ = ₦5,832,000.
 
 Answer: 5832000
 """
@@ -2520,7 +2520,7 @@ regular = """
 A machine bought for ₦8,000,000 loses 10% of its value each year. What is it worth after 3 years, in naira?
 
 1. Each year it keeps 90% of its value: a GP with r = 0.9.
-2. 8,000,000 × 0.9^3 = ₦5,832,000.
+2. 8,000,000 × 0.9³ = ₦5,832,000.
 
 Answer: 5832000
 """
@@ -2534,7 +2534,7 @@ A trader saves ₦12,000 in the first month, and each month's saving doubles the
 
 1. Each month is the month before multiplied by the same number, so the savings make a GP.
 2. GP with a = 12,000, r = 2, n = 5.
-3. S = 12,000(2^5 - 1)/(2 - 1) = ₦372,000.
+3. S = 12,000(2⁵ - 1)/(2 - 1) = ₦372,000.
 
 Answer: 372000
 """
@@ -2542,7 +2542,7 @@ regular = """
 A trader saves ₦12,000 in the first month, and each month's saving doubles the month before. How much has the trader saved altogether after 5 months, in naira?
 
 1. GP with a = 12,000, r = 2, n = 5.
-2. S = 12,000(2^5 - 1)/(2 - 1) = ₦372,000.
+2. S = 12,000(2⁵ - 1)/(2 - 1) = ₦372,000.
 
 Answer: 372000
 """
@@ -2556,7 +2556,7 @@ A trader saves ₦3,000 in the first month, and each month's saving doubles the 
 
 1. Each month is the month before multiplied by the same number, so the savings make a GP.
 2. GP with a = 3,000, r = 2, n = 3.
-3. S = 3,000(2^3 - 1)/(2 - 1) = ₦21,000.
+3. S = 3,000(2³ - 1)/(2 - 1) = ₦21,000.
 
 Answer: 21000
 """
@@ -2564,7 +2564,7 @@ regular = """
 A trader saves ₦3,000 in the first month, and each month's saving doubles the month before. How much has the trader saved altogether after 3 months, in naira?
 
 1. GP with a = 3,000, r = 2, n = 3.
-2. S = 3,000(2^3 - 1)/(2 - 1) = ₦21,000.
+2. S = 3,000(2³ - 1)/(2 - 1) = ₦21,000.
 
 Answer: 21000
 """
@@ -2772,13 +2772,13 @@ answer = "512000"
 working = """
 1. Losing the same percentage each year means multiplying by the same number each year: a GP.
 2. Each year it keeps 80% of its value: a GP with r = 0.8.
-3. 800,000 × 0.8^2 = ₦512,000.
+3. 800,000 × 0.8² = ₦512,000.
 
 Answer: 512000
 """
 working_regular = """
 1. Each year it keeps 80% of its value: a GP with r = 0.8.
-2. 800,000 × 0.8^2 = ₦512,000.
+2. 800,000 × 0.8² = ₦512,000.
 
 Answer: 512000
 """
@@ -2792,13 +2792,13 @@ answer = "1"
 working = """
 1. Each bounce is half the height of the last one, so the heights make a GP.
 2. GP with ratio 1/2.
-3. 16 × (1/2)^4 = 1 m.
+3. 16 × (1/2)⁴ = 1 m.
 
 Answer: 1
 """
 working_regular = """
 1. GP with ratio 1/2.
-2. 16 × (1/2)^4 = 1 m.
+2. 16 × (1/2)⁴ = 1 m.
 
 Answer: 1
 """
@@ -2812,13 +2812,13 @@ answer = "45000"
 working = """
 1. Each month is the month before multiplied by the same number, so the savings make a GP.
 2. GP with a = 3,000, r = 2, n = 4.
-3. S = 3,000(2^4 - 1)/(2 - 1) = ₦45,000.
+3. S = 3,000(2⁴ - 1)/(2 - 1) = ₦45,000.
 
 Answer: 45000
 """
 working_regular = """
 1. GP with a = 3,000, r = 2, n = 4.
-2. S = 3,000(2^4 - 1)/(2 - 1) = ₦45,000.
+2. S = 3,000(2⁴ - 1)/(2 - 1) = ₦45,000.
 
 Answer: 45000
 """
@@ -2832,13 +2832,13 @@ answer = "52000"
 working = """
 1. Each month is the month before multiplied by the same number, so the savings make a GP.
 2. GP with a = 4,000, r = 3, n = 3.
-3. S = 4,000(3^3 - 1)/(3 - 1) = ₦52,000.
+3. S = 4,000(3³ - 1)/(3 - 1) = ₦52,000.
 
 Answer: 52000
 """
 working_regular = """
 1. GP with a = 4,000, r = 3, n = 3.
-2. S = 4,000(3^3 - 1)/(3 - 1) = ₦52,000.
+2. S = 4,000(3³ - 1)/(3 - 1) = ₦52,000.
 
 Answer: 52000
 """
@@ -2852,13 +2852,13 @@ answer = "726000"
 working = """
 1. Each month is the month before multiplied by the same number, so the savings make a GP.
 2. GP with a = 6,000, r = 3, n = 5.
-3. S = 6,000(3^5 - 1)/(3 - 1) = ₦726,000.
+3. S = 6,000(3⁵ - 1)/(3 - 1) = ₦726,000.
 
 Answer: 726000
 """
 working_regular = """
 1. GP with a = 6,000, r = 3, n = 5.
-2. S = 6,000(3^5 - 1)/(3 - 1) = ₦726,000.
+2. S = 6,000(3⁵ - 1)/(3 - 1) = ₦726,000.
 
 Answer: 726000
 """

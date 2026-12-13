@@ -298,6 +298,63 @@ def test_evaluation_progress_is_reported(learning, assessment, clock):
     assert learning.next_activity("ana", LESSONS_FIRST)["evaluation"] is None
 
 
+def test_practice_answers_do_not_fill_the_evaluation(learning, assessment, clock):
+    # Seen while recording the demo video: a learner who practised a concept
+    # and then chose "Evaluation first" started at question 3 of 4.
+    for _ in range(2):
+        question = assessment.get_next_question("ana", "place_value", 0.5)
+        assessment.submit_answer(
+            question_id=question.question_id,
+            response_id=f"r{clock.tick()}",
+            learner_id="ana",
+            submitted_answer="wrong",
+            timestamp=clock.now,
+            require_open=True,
+            in_evaluation=False,
+        )
+
+    result = learning.next_activity("ana", EVALUATION_FIRST, "place_value")
+
+    assert result["activity_type"] == "question"
+    assert result["evaluation"]["answered"] == 0
+    assert result["evaluation"]["items"] == []
+
+    question = result["question"]
+    assessment.submit_answer(
+        question_id=question.question_id,
+        response_id=f"r{clock.tick()}",
+        learner_id="ana",
+        submitted_answer=question.correct_answer,
+        timestamp=clock.now,
+        require_open=True,
+        in_evaluation=True,
+    )
+    evaluation = learning.next_activity("ana", EVALUATION_FIRST, "place_value")[
+        "evaluation"
+    ]
+
+    assert (evaluation["answered"], evaluation["correct"]) == (1, 1)
+    assert [item["question_id"] for item in evaluation["items"]] == [
+        question.question_id
+    ]
+
+
+def test_answers_stored_before_the_flag_still_count_in_the_evaluation(
+    learning, assessment, clock
+):
+    # Older answers have no in_evaluation (None): earlier evaluations keep
+    # their progress and results.
+    question = learning.next_activity("ana", EVALUATION_FIRST)["question"]
+    answer(assessment, clock, question.question_id, question.correct_answer)
+
+    stored = assessment.responses.get_by_learner("ana")
+
+    assert [response.in_evaluation for response in stored] == [None]
+    assert (
+        learning.next_activity("ana", EVALUATION_FIRST)["evaluation"]["answered"] == 1
+    )
+
+
 def test_evaluation_comes_first_even_after_the_lesson_was_read(
     learning, assessment, clock
 ):

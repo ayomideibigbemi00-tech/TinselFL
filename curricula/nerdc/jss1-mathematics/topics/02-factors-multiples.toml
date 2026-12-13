@@ -1103,15 +1103,15 @@ generated = true
 [[concepts.questions]]
 prompt = "Which is the prime factorisation of 72?"
 type = "multiple_choice"
-options = ["2^3 × 3^2", "2^2 × 3^3", "2^3 × 9", "8 × 9"]
-answer = "2^3 × 3^2"
+options = ["2³ × 3²", "2² × 3³", "2³ × 9", "8 × 9"]
+answer = "2³ × 3²"
 working = """
 1. Prime factorisation means writing the number as a product of prime numbers only.
 2. Keep dividing by the smallest prime: 72 ÷ 2 = 36; 36 ÷ 2 = 18; 18 ÷ 2 = 9; 9 ÷ 3 = 3; 3 ÷ 3 = 1.
 3. So 72 = 2 × 2 × 2 × 3 × 3. That is 2 three times and 3 twice.
-4. In index form: 2^3 × 3^2. (2^3 × 9 and 8 × 9 are wrong because 9 and 8 are not prime.)
+4. In index form: 2³ × 3². (2³ × 9 and 8 × 9 are wrong because 9 and 8 are not prime.)
 
-Answer: 2^3 × 3^2
+Answer: 2³ × 3²
 """
 difficulty = 0.5
 
