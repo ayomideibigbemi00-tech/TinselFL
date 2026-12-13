@@ -10,6 +10,7 @@ from tinsel_edu.questions import Question
 from tinsel_fl.evaluation import (
     AUTHORED,
     CENTRALISED,
+    FEDERATED,
     LOCAL,
     evaluate,
     responses_from,
@@ -141,7 +142,7 @@ def test_evaluation_scores_every_approach_for_every_school():
     assert [report.school_id for report in reports] == ["small", "large"]
 
     for report in reports:
-        assert set(report.scores) == {AUTHORED, LOCAL, CENTRALISED}
+        assert set(report.scores) == {AUTHORED, LOCAL, CENTRALISED, FEDERATED}
         assert report.answers > 0
         for score in report.scores.values():
             assert 0.0 <= score.difficulty_error <= 1.0
@@ -184,18 +185,24 @@ def test_experiment_runs_on_the_jss1_maths_curriculum():
         answers_per_learner=8,
     )
 
-    runs = run(JSS1_MATHS, seeds=[1, 2], config=config)
-    report = render(runs, [1, 2])
+    runs = run(JSS1_MATHS, seeds=[1, 2], config=config, min_answers=1)
+    report = render(runs, [1, 2], min_answers=1)
 
     assert len(runs) == 2
     assert "## Difficulty error" in report
     assert "| one | 3 |" in report
     assert "Centralised" in report
+    assert "Federated" in report
+    assert "No raw answers are shared." in report
 
 
-def test_experiment_rejects_zero_seeds():
+@pytest.mark.parametrize(
+    "arguments",
+    [["--seeds", "0"], ["--min-answers", "0"], ["--noise-sd", "-1"]],
+)
+def test_experiment_rejects_bad_arguments(arguments):
     with pytest.raises(SystemExit):
-        main(["--seeds", "0"])
+        main(arguments)
 
 
 def test_core_engine_and_api_never_import_the_fl_layer():

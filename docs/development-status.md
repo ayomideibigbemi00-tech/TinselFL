@@ -51,8 +51,10 @@ question responses.
   generation from confirmed uploads is not.
 - Federated learning: only a simulation exists (`src/tinsel_fl`, see
   `docs/federated-learning.md`). It compares question-difficulty calibration
-  local-only and centralised on simulated schools. Federated rounds, privacy
-  safeguards and any use of real school data are not built.
+  local-only, centralised and federated (per-question statistics only, a
+  minimum-answers rule and optional noise) on simulated schools. Any use of
+  real school data, a formal privacy guarantee and networking between real
+  schools are not built.
 - Backups: nightly, encrypted per database, stored in a private GitHub
   repository, with a restore command (see `docs/backups.md`). They need the
   one-time set-up in that document before they run.
@@ -69,9 +71,9 @@ logging are in place.
    page, teacher screens, hosting.
 4. Implement curriculum ingestion and generation of structured learning content
    and assessments.
-5. Started: simulated schools for question-difficulty calibration (local-only
-   and centralised baselines). Next: federated rounds, then aggregation,
-   privacy, security and performance evaluation.
+5. Started: simulated schools for question-difficulty calibration, with
+   local-only, centralised and federated rounds compared. Next: measure the
+   effect on question picking, then privacy, security and performance work.
 
 Federated learning remains deferred until the non-federated learning experience and
 institution boundaries are dependable.

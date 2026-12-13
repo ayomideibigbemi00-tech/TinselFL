@@ -6,7 +6,9 @@ Three ways of choosing each question's difficulty are compared:
 * ``local``: each school calibrates from its own answers only;
 * ``centralised``: calibrate once from every school's raw answers pooled
   together. This is an upper bound for the experiment only. Pooling raw
-  learner data is never done in the product.
+  learner data is never done in the product;
+* ``federated``: schools share only per-question statistics (see
+  ``federated``), with a minimum number of answers and optional noise.
 
 For each school two things are measured:
 
@@ -34,12 +36,19 @@ from .calibration import (
     Response,
     calibrate_difficulties,
 )
+from .federated import (
+    DEFAULT_MIN_ANSWERS,
+    FederatedResult,
+    SchoolClient,
+    federated_calibration,
+)
 from .simulation import MASTERY_PROBABILITY, SimulatedSchool, SimulatedWorld
 
 AUTHORED = "authored"
 LOCAL = "local"
 CENTRALISED = "centralised"
-APPROACHES = (AUTHORED, LOCAL, CENTRALISED)
+FEDERATED = "federated"
+APPROACHES = (AUTHORED, LOCAL, CENTRALISED, FEDERATED)
 
 # A gap of 0.25 on the 0 to 1 scale is one logit: a clearly wrong label.
 MISLABEL_GAP = 0.25
@@ -110,6 +119,29 @@ def calibrate_centrally(
     )
 
 
+def calibrate_federated(
+    world: SimulatedWorld,
+    prior_sd: float = DEFAULT_PRIOR_SD,
+    min_answers: int = DEFAULT_MIN_ANSWERS,
+    noise_sd: float = 0.0,
+) -> FederatedResult:
+    """Calibrate with federated rounds: no raw answers leave a school."""
+
+    clients = [
+        SchoolClient(school.spec.school_id, responses_from(school.interactions))
+        for school in world.schools
+    ]
+
+    return federated_calibration(
+        clients,
+        world.authored_difficulty,
+        min_answers=min_answers,
+        noise_sd=noise_sd,
+        prior_sd=prior_sd,
+        seed=world.seed,
+    )
+
+
 def difficulties_in_use(
     authored: Mapping[str, float], calibrated: Mapping[str, float]
 ) -> dict[str, float]:
@@ -173,16 +205,41 @@ def score_school(
     )
 
 
+@dataclass(frozen=True)
+class WorldReport:
+    """Every school's scores plus what the federated rounds cost."""
+
+    schools: list[SchoolReport]
+    federated_rounds: int
+    federated_numbers_shared: int
+
+
 def evaluate(
-    world: SimulatedWorld, prior_sd: float = DEFAULT_PRIOR_SD
+    world: SimulatedWorld,
+    prior_sd: float = DEFAULT_PRIOR_SD,
+    min_answers: int = DEFAULT_MIN_ANSWERS,
+    noise_sd: float = 0.0,
 ) -> list[SchoolReport]:
-    """Score authored, local-only and centralised difficulty for every school."""
+    """Score every approach's difficulty for every school."""
+
+    return evaluate_world(world, prior_sd, min_answers, noise_sd).schools
+
+
+def evaluate_world(
+    world: SimulatedWorld,
+    prior_sd: float = DEFAULT_PRIOR_SD,
+    min_answers: int = DEFAULT_MIN_ANSWERS,
+    noise_sd: float = 0.0,
+) -> WorldReport:
+    """Score every approach for every school and record the federated cost."""
 
     authored = world.authored_difficulty
     truth = world.true_difficulty
     central = difficulties_in_use(
         authored, calibrate_centrally(world, prior_sd).difficulties
     )
+    federated_result = calibrate_federated(world, prior_sd, min_answers, noise_sd)
+    federated = difficulties_in_use(authored, federated_result.difficulties)
 
     reports = []
 
@@ -190,7 +247,12 @@ def evaluate(
         local = difficulties_in_use(
             authored, calibrate_locally(school, authored, prior_sd).difficulties
         )
-        options = {AUTHORED: authored, LOCAL: local, CENTRALISED: central}
+        options = {
+            AUTHORED: authored,
+            LOCAL: local,
+            CENTRALISED: central,
+            FEDERATED: federated,
+        }
 
         reports.append(
             SchoolReport(
@@ -205,4 +267,8 @@ def evaluate(
             )
         )
 
-    return reports
+    return WorldReport(
+        schools=reports,
+        federated_rounds=federated_result.rounds,
+        federated_numbers_shared=federated_result.numbers_shared,
+    )
