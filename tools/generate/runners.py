@@ -247,6 +247,8 @@ class OllamaRunner:
     timeout: float = 1800.0
     transport: Transport = http_post_json
     name: str = "ollama"
+    # False for most models; gpt-oss only takes a level ("low" is its least).
+    think: bool | str = False
 
     @classmethod
     def from_environment(cls, model: str | None = None) -> OllamaRunner:
@@ -265,7 +267,7 @@ class OllamaRunner:
                 "model": self.model,
                 "messages": _messages(system, prompt),
                 "stream": False,
-                "think": False,
+                "think": self.think,
                 "options": {"num_predict": max_tokens},
             },
             {},

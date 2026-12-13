@@ -396,3 +396,20 @@ def test_compare_models_scores_each_candidate(tmp_path: Path) -> None:
     assert "| @cf/test/good | 100% | 27 / 0 / 1 | 10 | 17 |" in report
     assert (tmp_path / "compare" / "good" / "03-fractions.toml").exists()
     assert (tmp_path / "compare" / "comparison.md").exists()
+
+
+def test_offline_reviewer_asks_gpt_oss_for_low_thinking(monkeypatch) -> None:
+    from tools.generate.review import reviewer_from_name
+
+    sent = []
+
+    def transport(url, body, headers, timeout):
+        sent.append(body)
+        return {"message": {"content": "{}"}, "prompt_eval_count": 1, "eval_count": 1}
+
+    runner = reviewer_from_name("ollama")
+    runner.transport = transport
+    runner.complete("s", "p", max_tokens=10)
+
+    assert runner.model == "gpt-oss:20b"
+    assert sent[0]["think"] == "low"

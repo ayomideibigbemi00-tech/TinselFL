@@ -116,7 +116,7 @@ class ReviewResult:
 
 
 DEFAULT_REVIEW_MODEL = "@cf/openai/gpt-oss-120b"  # Apache 2.0
-DEFAULT_OLLAMA_REVIEW_MODEL = "gpt-oss:20b"  # fits a 16 GB PC; untested here
+DEFAULT_OLLAMA_REVIEW_MODEL = "gpt-oss:20b"  # same model tested on Workers AI
 REVIEW_OPTIONS = {"reasoning_effort": "medium"}
 
 
@@ -130,7 +130,12 @@ def reviewer_from_name(name: str, model: str | None = None) -> ModelRunner:
         return runner
 
     def ollama() -> ModelRunner:
-        return OllamaRunner.from_environment(model or DEFAULT_OLLAMA_REVIEW_MODEL)
+        runner = OllamaRunner.from_environment(model or DEFAULT_OLLAMA_REVIEW_MODEL)
+
+        if "gpt-oss" in runner.model:
+            runner.think = "low"
+
+        return runner
 
     if name == "cloudflare":
         return cloudflare()

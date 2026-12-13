@@ -1,8 +1,9 @@
 """Compare drafting models on the same concepts, with the same checks and
 the same reviewer, so a model choice rests on evidence.
 
-Each model gets one round per concept (no second chances), so the numbers
-show how much of its first draft is usable. Output for each model is written
+With one round per concept the numbers show how much of a model's first
+draft is usable; with three (as the real pipeline runs) they show what it
+costs to finish a concept. Output for each model is written
 beside the report for a person to read; nothing goes into ``curricula/``.
 """
 
@@ -86,6 +87,7 @@ def compare_models(
     source: dict,
     out_dir: Path,
     targets: Targets = DEFAULT_TARGETS,
+    rounds: int = 1,
 ) -> tuple[list[ModelScore], str]:
     topic = find_topic(bundle, topic_id)
     briefs = concept_briefs(bundle, topic, source_text, concept_ids)
@@ -115,7 +117,7 @@ def compare_models(
         for brief in briefs:
             try:
                 result = generate_concept(
-                    runner, log, run_id, brief, targets=targets, max_rounds=1
+                    runner, log, run_id, brief, targets=targets, max_rounds=rounds
                 )
             except RunnerError as exc:
                 score.errors.append(f"{brief.concept_id}: {exc}")
@@ -163,7 +165,7 @@ def compare_models(
             dump_topic(assemble_topic(topic, results)), encoding="utf-8"
         )
 
-    report = compare_report(scores, judge.model, topic_id, concept_ids, targets)
+    report = compare_report(scores, judge.model, topic_id, concept_ids, targets, rounds)
     (out_dir / "comparison.md").write_text(report, encoding="utf-8")
     return scores, report
 
@@ -174,13 +176,14 @@ def compare_report(
     topic_id: str,
     concept_ids: list[str],
     targets: Targets,
+    rounds: int = 1,
 ) -> str:
     lines = [
         "# Model comparison",
         "",
         (
-            f"Topic `{topic_id}`, concepts: {', '.join(concept_ids)}. One round "
-            f"each, asking for {targets.examples} examples and "
+            f"Topic `{topic_id}`, concepts: {', '.join(concept_ids)}. Up to "
+            f"{rounds} round(s) each, asking for {targets.examples} examples and "
             f"{targets.questions} questions per concept (+{targets.extra} spare). "
             f"Reviewer: `{judge}`."
         ),

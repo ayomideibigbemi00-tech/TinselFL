@@ -109,8 +109,10 @@ def main(argv: list[str] | None = None) -> int:
         "--candidate", action="append", dest="candidates", required=True
     )
     compare.add_argument("--review-model", default=None)
+    compare.add_argument("--rounds", type=int, default=1)
     compare.add_argument("--out", type=Path, default=DEFAULT_OUT / "compare")
     compare.add_argument("--runner", default="cloudflare", choices=("cloudflare",))
+    compare.add_argument("--model", default=None, help=argparse.SUPPRESS)
     source_options(compare)
 
     ping = commands.add_parser("ping", help="check that a runner answers")
@@ -153,6 +155,7 @@ def main(argv: list[str] | None = None) -> int:
                 source_text=text,
                 source=source,
                 out_dir=args.out,
+                rounds=args.rounds,
             )
             print(report)
             return 0
