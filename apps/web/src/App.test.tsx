@@ -30,6 +30,12 @@ describe("App", () => {
       screen.getByRole("heading", { level: 1, name: "Know exactly what to learn next." }),
     ).toBeInTheDocument();
 
+    // The demo video waits for a press of play, so it costs no data until then.
+    const video = document.querySelector("video")!;
+    expect(video).toHaveAttribute("preload", "none");
+    expect(video).toHaveAttribute("poster", "/media/tinsel-demo-poster.jpg");
+    expect(video.querySelector("source")).toHaveAttribute("src", "/media/tinsel-demo.mp4");
+
     await userEvent.click(screen.getAllByRole("link", { name: "Sign in" })[0]);
 
     expect(window.location.pathname).toBe("/sign-in");

@@ -1535,6 +1535,54 @@ a:hover {
   color: var(--muted);
 }
 
+/* Demo video */
+
+.lp-video {
+  max-width: 960px;
+  margin: 48px auto 0;
+}
+
+.lp-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--navy-fill);
+  box-shadow: 0 24px 48px rgba(11, 31, 77, 0.14);
+}
+
+.lp-video-note {
+  margin: 14px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.lp-transcript {
+  max-width: 680px;
+  margin: 12px auto 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.lp-transcript summary {
+  cursor: pointer;
+  text-align: center;
+  color: var(--link);
+  font-weight: 600;
+}
+
+.lp-transcript ol {
+  margin: 12px 0 0;
+  padding-left: 22px;
+}
+
+.lp-transcript li + li {
+  margin-top: 6px;
+}
+
 .lp-steps {
   list-style: none;
   display: grid;

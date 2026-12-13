@@ -207,6 +207,15 @@ export function LandingPage() {
           </ul>
         </section>
 
+        <section className="lp-wrap lp-section lp-demo" id="demo" aria-labelledby="demo-heading">
+          <SectionHead kicker="See it in action" id="demo-heading" title="Ninety seconds with Tinsel" centered>
+            A JSS1 student picks a class, reads a lesson, takes a short evaluation
+            and sees what to learn next. Recorded from the real app with example
+            data.
+          </SectionHead>
+          <DemoVideo />
+        </section>
+
         <section className="lp-wrap lp-section" id="how-it-works" aria-labelledby="how-heading">
           <SectionHead
             kicker="How it works"
@@ -507,6 +516,56 @@ function SectionHead({
       <h2 id={id}>{title}</h2>
       {children && <p className="lp-sub">{children}</p>}
     </div>
+  );
+}
+
+/*
+ * The demo video, recorded from the real app by tools/demo-video/record.mjs
+ * (re-run it when the screens change, then update DEMO_STEPS to match its
+ * captions). The captions are part of the picture, because most people watch
+ * with the sound off. It downloads only when someone presses play, so a
+ * visitor on mobile data doesn't pay for it.
+ */
+const DEMO_VIDEO = "/media/tinsel-demo.mp4";
+const DEMO_POSTER = "/media/tinsel-demo-poster.jpg";
+const DEMO_SIZE = "2.5 MB";
+
+const DEMO_STEPS = [
+  "Sign up free with email or Google, then tell Tinsel your class.",
+  "Tinsel recommends what to learn next and says why.",
+  "Read a short lesson in simple or regular wording, then worked examples.",
+  "See every concept as a band. Gaps come first: a weak building block comes before the topics that need it.",
+  "Take a short evaluation. Each question shows its difficulty, and a wrong answer shows how to work it out.",
+  "See the result as a band, and what to do next.",
+];
+
+function DemoVideo() {
+  return (
+    <figure className="lp-video">
+      <video
+        controls
+        playsInline
+        preload="none"
+        poster={DEMO_POSTER}
+        width={1280}
+        height={720}
+        aria-label="Demo of Tinsel Edu for students"
+      >
+        <source src={DEMO_VIDEO} type="video/mp4" />
+      </video>
+      <figcaption className="lp-video-note">
+        No sound needed: the steps are written on screen. About {DEMO_SIZE}, and
+        it only downloads when you press play.
+      </figcaption>
+      <details className="lp-transcript">
+        <summary>What the video shows</summary>
+        <ol>
+          {DEMO_STEPS.map((step) => (
+            <li key={step}>{step}</li>
+          ))}
+        </ol>
+      </details>
+    </figure>
   );
 }
 
