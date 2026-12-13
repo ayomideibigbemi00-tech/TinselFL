@@ -197,8 +197,16 @@ export function createApi(
       post<unknown>(
         `/api/v1/learners/${enc(learnerId)}/content/${enc(contentId)}/complete`,
       ),
-    submitAnswer: (learnerId: string, questionId: string, answer: string) =>
-      post<AnswerResult>(`/api/v1/learners/${enc(learnerId)}/answers`, {
+    // `context` says whether the answer belongs to the concept's evaluation;
+    // only evaluation answers count towards it. A query parameter, so an API
+    // that predates it ignores it rather than rejecting the body.
+    submitAnswer: (
+      learnerId: string,
+      questionId: string,
+      answer: string,
+      context: "evaluation" | "practice",
+    ) =>
+      post<AnswerResult>(`/api/v1/learners/${enc(learnerId)}/answers?context=${context}`, {
         question_id: questionId,
         submitted_answer: answer,
       }),

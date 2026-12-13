@@ -360,7 +360,8 @@ def test_refresh_content_updates_questions_and_keeps_answers(database):
 
     with database.connect() as connection:
         connection.execute(
-            "INSERT INTO responses VALUES (?, ?, ?, ?, ?, ?)",
+            "INSERT INTO responses (response_id, learner_id, question_id,"
+            " submitted_answer, is_correct, timestamp) VALUES (?, ?, ?, ?, ?, ?)",
             ("answer_1", "learner_1", first.question_id, "x", 0, 1),
         )
 

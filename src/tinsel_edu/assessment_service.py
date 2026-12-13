@@ -1,5 +1,6 @@
 """Coordinate learner assessments and mastery updates."""
 
+import dataclasses
 import hashlib
 import logging
 from collections.abc import Iterable
@@ -409,6 +410,7 @@ class AssessmentService:
         submitted_answer: str,
         timestamp: int,
         require_open: bool = False,
+        in_evaluation: bool | None = None,
     ) -> LearnerResponse:
         """Grade and persist an answer and interaction atomically.
 
@@ -417,7 +419,10 @@ class AssessmentService:
         learner's history always shows the numbers they were given.
         With ``require_open=True`` (the learner-facing API), a question the
         learner has answered is rejected until it reopens; see
-        ``closed_question_ids``.
+        ``closed_question_ids``. ``in_evaluation`` records whether the answer
+        was given in the concept's evaluation (True) or in practice (False);
+        only evaluation answers count towards the evaluation. None means not
+        stated, which counts as before (the learner's first answers).
         """
 
         question = self._resolve_question(question_id, learner_id, require_open)
@@ -429,6 +434,9 @@ class AssessmentService:
             submitted_answer=submitted_answer,
             timestamp=timestamp,
         )
+
+        if in_evaluation is not None:
+            response = dataclasses.replace(response, in_evaluation=in_evaluation)
 
         interaction = response_to_interaction(
             response=response,

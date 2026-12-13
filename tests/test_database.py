@@ -987,3 +987,33 @@ def test_initialize_adds_regular_body_to_older_learning_content(tmp_path):
         ).fetchone()
 
     assert (row["body"], row["regular_body"]) == ("B", "")
+
+
+def test_initialize_adds_in_evaluation_to_older_responses(tmp_path):
+    database = Database("legacy_responses", database_directory=tmp_path)
+    connection = sqlite3.connect(database.database_path)
+    connection.executescript(
+        """
+        CREATE TABLE responses (
+            response_id TEXT PRIMARY KEY,
+            learner_id TEXT NOT NULL,
+            question_id TEXT NOT NULL,
+            submitted_answer TEXT NOT NULL,
+            is_correct INTEGER NOT NULL,
+            timestamp INTEGER NOT NULL
+        );
+        INSERT INTO responses VALUES ('r1', 'ana', 'q1', '5', 1, 10);
+        """
+    )
+    connection.close()
+
+    database.initialize()
+    database.initialize()
+
+    with closing(database.connect()) as connection:
+        row = connection.execute(
+            "SELECT response_id, in_evaluation FROM responses"
+        ).fetchone()
+
+    # Older answers say nothing about where they were given.
+    assert (row["response_id"], row["in_evaluation"]) == ("r1", None)

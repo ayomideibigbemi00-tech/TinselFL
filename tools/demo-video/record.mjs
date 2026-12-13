@@ -141,7 +141,7 @@ async function practise(conceptId, right, wrong) {
 
   for (const [index, correct] of plan.entries()) {
     const question = questions[index];
-    await api(`/api/v1/learners/${learnerId}/answers`, {
+    await api(`/api/v1/learners/${learnerId}/answers?context=practice`, {
       question_id: question.question_id,
       submitted_answer: correct ? question.correct_answer : wrongAnswer(question),
     });

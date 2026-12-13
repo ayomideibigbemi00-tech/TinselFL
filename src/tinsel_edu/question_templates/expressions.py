@@ -28,6 +28,8 @@ from fractions import Fraction
 from functools import lru_cache
 from typing import Any
 
+from ..notation import powers_as_superscripts
+
 # Numbers larger than this (in size) are refused, so a template cannot make the
 # server do enormous arithmetic.
 MAX_MAGNITUDE = 10**30
@@ -488,14 +490,16 @@ def _prime_factors(value: Any) -> tuple:
 
 
 def _power_form(value: Any) -> str:
-    """Prime factors in index form: power_form(72) = "2^3 × 3^2"."""
+    """Prime factors in index form: power_form(72) = "2³ × 3²"."""
 
     factors = _prime_factors(value)
     parts = []
 
     for prime in sorted(set(factors)):
         power = factors.count(prime)
-        parts.append(str(prime) if power == 1 else f"{prime}^{power}")
+        parts.append(
+            str(prime) if power == 1 else powers_as_superscripts(f"{prime}^{power}")
+        )
 
     return " × ".join(parts)
 

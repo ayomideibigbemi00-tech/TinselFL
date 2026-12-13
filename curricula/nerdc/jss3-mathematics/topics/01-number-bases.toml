@@ -1775,12 +1775,12 @@ How many patterns can a few bits make?
 - 1 bit: 0 or 1. That is 2 patterns.
 - 2 bits: 00, 01, 10, 11. That is 4 patterns.
 - 3 bits: 8 patterns.
-Each extra bit doubles the number. With n bits there are 2^n different patterns. 8 bits (called one byte) give 2^8 = 256 patterns.
+Each extra bit doubles the number. With n bits there are 2ⁿ different patterns. 8 bits (called one byte) give 2⁸ = 256 patterns.
 """
 regular = """
 A computer stores everything as patterns of 0s and 1s; each 0 or 1 is a bit. Punched cards used a hole for 1 and no hole for 0.
 
-With n bits you can make 2^n different codes, so 8 bits (one byte) give 256.
+With n bits you can make 2ⁿ different codes, so 8 bits (one byte) give 256.
 """
 
 [[concepts.lessons]]
@@ -1788,7 +1788,7 @@ title = "A code for letters"
 body = """
 To store letters, give each letter a number, then write the number in binary with a fixed number of bits.
 
-There are 26 letters. 4 bits make only 2^4 = 16 patterns, which is too few. 5 bits make 2^5 = 32, which is enough.
+There are 26 letters. 4 bits make only 2⁴ = 16 patterns, which is too few. 5 bits make 2⁵ = 32, which is enough.
 
 A simple code: A = 1, B = 2, C = 3, ..., Z = 26, each written with exactly 5 bits. Put 0s at the front to fill 5 places.
     A = 1 = 00001
@@ -1922,8 +1922,8 @@ body = """
 How many different codes can be made with 7 bits?
 
 1. Each bit can be 0 or 1, so each extra bit doubles the number of codes.
-2. So 7 bits give 2 × 2 × ... × 2 (7 twos) = 2^7 codes.
-3. 2^7 = 128.
+2. So 7 bits give 2 × 2 × ... × 2 (7 twos) = 2⁷ codes.
+3. 2⁷ = 128.
 
 Answer: 128
 """
@@ -1931,7 +1931,7 @@ regular = """
 How many different codes can be made with 7 bits?
 
 1. Each bit can be 0 or 1, so each extra bit doubles the number of codes.
-2. 2^7 = 128.
+2. 2⁷ = 128.
 
 Answer: 128
 """
@@ -1944,8 +1944,8 @@ body = """
 How many different codes can be made with 4 bits?
 
 1. Each bit can be 0 or 1, so each extra bit doubles the number of codes.
-2. So 4 bits give 2 × 2 × ... × 2 (4 twos) = 2^4 codes.
-3. 2^4 = 16.
+2. So 4 bits give 2 × 2 × ... × 2 (4 twos) = 2⁴ codes.
+3. 2⁴ = 16.
 
 Answer: 16
 """
@@ -1953,7 +1953,7 @@ regular = """
 How many different codes can be made with 4 bits?
 
 1. Each bit can be 0 or 1, so each extra bit doubles the number of codes.
-2. 2^4 = 16.
+2. 2⁴ = 16.
 
 Answer: 16
 """
@@ -1965,17 +1965,17 @@ title = "Bits needed"
 body = """
 A school wants a different binary code for each of its 943 pupils. What is the smallest number of bits each code needs?
 
-1. With n bits there are 2^n codes. We need at least 943 codes. Find the smallest power of 2 that is that big.
-2. 9 bits give 2^9 = 512 codes, which is not enough.
-3. 10 bits give 2^10 = 1,024 codes, which is enough.
+1. With n bits there are 2ⁿ codes. We need at least 943 codes. Find the smallest power of 2 that is that big.
+2. 9 bits give 2⁹ = 512 codes, which is not enough.
+3. 10 bits give 2¹⁰ = 1,024 codes, which is enough.
 
 Answer: 10
 """
 regular = """
 A school wants a different binary code for each of its 943 pupils. What is the smallest number of bits each code needs?
 
-1. 9 bits give 2^9 = 512 codes, which is not enough.
-2. 10 bits give 2^10 = 1,024 codes, which is enough.
+1. 9 bits give 2⁹ = 512 codes, which is not enough.
+2. 10 bits give 2¹⁰ = 1,024 codes, which is enough.
 
 Answer: 10
 """
@@ -2158,7 +2158,7 @@ answer = "64"
 check = "2**6"
 working = """
 1. Each bit can be 0 or 1, so each bit doubles the number of codes.
-2. 6 bits: 2 × 2 × 2 × 2 × 2 × 2 = 2^6 = 64.
+2. 6 bits: 2 × 2 × 2 × 2 × 2 × 2 = 2⁶ = 64.
 
 Answer: 64
 """
@@ -2184,14 +2184,14 @@ type = "short_answer"
 answer = "256"
 working = """
 1. Each bit can be 0 or 1, so each extra bit doubles the number of codes.
-2. So 8 bits give 2 × 2 × ... × 2 (8 twos) = 2^8 codes.
-3. 2^8 = 256.
+2. So 8 bits give 2 × 2 × ... × 2 (8 twos) = 2⁸ codes.
+3. 2⁸ = 256.
 
 Answer: 256
 """
 working_regular = """
 1. Each bit can be 0 or 1, so each extra bit doubles the number of codes.
-2. 2^8 = 256.
+2. 2⁸ = 256.
 
 Answer: 256
 """
@@ -2204,14 +2204,14 @@ type = "short_answer"
 answer = "4096"
 working = """
 1. Each bit can be 0 or 1, so each extra bit doubles the number of codes.
-2. So 12 bits give 2 × 2 × ... × 2 (12 twos) = 2^12 codes.
-3. 2^12 = 4,096.
+2. So 12 bits give 2 × 2 × ... × 2 (12 twos) = 2¹² codes.
+3. 2¹² = 4,096.
 
 Answer: 4096
 """
 working_regular = """
 1. Each bit can be 0 or 1, so each extra bit doubles the number of codes.
-2. 2^12 = 4,096.
+2. 2¹² = 4,096.
 
 Answer: 4096
 """
@@ -2223,15 +2223,15 @@ prompt = "A school wants a different binary code for each of its 647 pupils. Wha
 type = "short_answer"
 answer = "10"
 working = """
-1. With n bits there are 2^n codes. We need at least 647 codes. Find the smallest power of 2 that is that big.
-2. 9 bits give 2^9 = 512 codes, which is not enough.
-3. 10 bits give 2^10 = 1,024 codes, which is enough.
+1. With n bits there are 2ⁿ codes. We need at least 647 codes. Find the smallest power of 2 that is that big.
+2. 9 bits give 2⁹ = 512 codes, which is not enough.
+3. 10 bits give 2¹⁰ = 1,024 codes, which is enough.
 
 Answer: 10
 """
 working_regular = """
-1. 9 bits give 2^9 = 512 codes, which is not enough.
-2. 10 bits give 2^10 = 1,024 codes, which is enough.
+1. 9 bits give 2⁹ = 512 codes, which is not enough.
+2. 10 bits give 2¹⁰ = 1,024 codes, which is enough.
 
 Answer: 10
 """
@@ -2243,15 +2243,15 @@ prompt = "A school wants a different binary code for each of its 131 pupils. Wha
 type = "short_answer"
 answer = "8"
 working = """
-1. With n bits there are 2^n codes. We need at least 131 codes. Find the smallest power of 2 that is that big.
-2. 7 bits give 2^7 = 128 codes, which is not enough.
-3. 8 bits give 2^8 = 256 codes, which is enough.
+1. With n bits there are 2ⁿ codes. We need at least 131 codes. Find the smallest power of 2 that is that big.
+2. 7 bits give 2⁷ = 128 codes, which is not enough.
+3. 8 bits give 2⁸ = 256 codes, which is enough.
 
 Answer: 8
 """
 working_regular = """
-1. 7 bits give 2^7 = 128 codes, which is not enough.
-2. 8 bits give 2^8 = 256 codes, which is enough.
+1. 7 bits give 2⁷ = 128 codes, which is not enough.
+2. 8 bits give 2⁸ = 256 codes, which is enough.
 
 Answer: 8
 """

@@ -53,7 +53,7 @@ def test_functions_work_on_exact_numbers():
     assert isinstance(evaluate("sqrt(2)"), float)
     assert evaluate("factors(12)") == (1, 2, 3, 4, 6, 12)
     assert evaluate("prime_factors(360)") == (2, 2, 2, 3, 3, 5)
-    assert evaluate("power_form(72)") == "2^3 × 3^2"
+    assert evaluate("power_form(72)") == "2³ × 3²"
     assert evaluate("to_base(6, 2)") == "110"
     assert evaluate("from_base('110', 2)") == 6
     assert evaluate("poly(3, 'x', -1, 'y', 5, '')") == "3x - y + 5"
@@ -134,8 +134,8 @@ def test_impossible_values_fail_rather_than_crash():
         (Fraction(1, 8), "percent", "0.125%"),
         (-3, "signed", "-3"),
         (3, "signed", "+3"),
-        (32000, "std2", "3.2 × 10^4"),
-        (Fraction(1, 4000), "std1", "3 × 10^-4"),
+        (32000, "std2", "3.2 × 10⁴"),
+        (Fraction(1, 4000), "std1", "3 × 10⁻⁴"),
         (True, "auto", "True"),
     ],
 )

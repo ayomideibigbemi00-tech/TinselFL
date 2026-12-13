@@ -13,6 +13,10 @@ class LearnerResponse:
     submitted_answer: str
     is_correct: bool
     timestamp: int
+    # True for an answer given in a concept's evaluation, False for practice,
+    # None for answers stored before this was recorded (counted as before:
+    # the evaluation is the learner's first answers on the concept).
+    in_evaluation: bool | None = None
 
     def __post_init__(self) -> None:
         """Validate learner response information."""

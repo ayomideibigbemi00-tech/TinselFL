@@ -643,8 +643,18 @@ def create_app() -> FastAPI:
         context: CurrentContext,
         submission: AnswerSubmission,
         assessment: Assessment,
+        answered_in: Literal["evaluation", "practice"] | None = Query(
+            default=None, alias="context"
+        ),
     ):
-        """Grade and persist a learner's answer."""
+        """Grade and persist a learner's answer.
+
+        ``?context=evaluation`` or ``?context=practice`` says where it was
+        answered; only evaluation answers count towards the concept's
+        evaluation. It is a query parameter, not a body field, so a web app
+        that sends it still works with an API that predates it (the body
+        rejects unknown fields). Left out, the answer counts as before.
+        """
 
         _require_self(learner_id, context)
 
@@ -656,6 +666,9 @@ def create_app() -> FastAPI:
                 submitted_answer=submission.submitted_answer,
                 timestamp=int(time.time()),
                 require_open=True,
+                in_evaluation=None
+                if answered_in is None
+                else answered_in == "evaluation",
             )
 
         except KeyError as exc:

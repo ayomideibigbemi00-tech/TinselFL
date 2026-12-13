@@ -791,7 +791,7 @@ A sewing machine bought for ₦700,000 depreciates by 20% a year on the reducing
 
 1. Reducing balance loses the same percentage each year, so multiply by the same number each year.
 2. Each year it keeps 80% of its value: multiply by 0.8.
-3. 700,000 × 0.8^2 = 448,000.
+3. 700,000 × 0.8² = 448,000.
 
 Answer: 448000
 """
@@ -799,7 +799,7 @@ regular = """
 A sewing machine bought for ₦700,000 depreciates by 20% a year on the reducing balance. What is it worth after 2 years, in naira?
 
 1. Each year it keeps 80% of its value: multiply by 0.8.
-2. 700,000 × 0.8^2 = 448,000.
+2. 700,000 × 0.8² = 448,000.
 
 Answer: 448000
 """
@@ -813,7 +813,7 @@ A phone bought for ₦2,000,000 depreciates by 10% a year on the reducing balanc
 
 1. Reducing balance loses the same percentage each year, so multiply by the same number each year.
 2. Each year it keeps 90% of its value: multiply by 0.9.
-3. 2,000,000 × 0.9^3 = 1,458,000.
+3. 2,000,000 × 0.9³ = 1,458,000.
 
 Answer: 1458000
 """
@@ -821,7 +821,7 @@ regular = """
 A phone bought for ₦2,000,000 depreciates by 10% a year on the reducing balance. What is it worth after 3 years, in naira?
 
 1. Each year it keeps 90% of its value: multiply by 0.9.
-2. 2,000,000 × 0.9^3 = 1,458,000.
+2. 2,000,000 × 0.9³ = 1,458,000.
 
 Answer: 1458000
 """
@@ -1069,13 +1069,13 @@ answer = "358400"
 working = """
 1. Reducing balance loses the same percentage each year, so multiply by the same number each year.
 2. Each year it keeps 80% of its value: multiply by 0.8.
-3. 700,000 × 0.8^3 = 358,400.
+3. 700,000 × 0.8³ = 358,400.
 
 Answer: 358400
 """
 working_regular = """
 1. Each year it keeps 80% of its value: multiply by 0.8.
-2. 700,000 × 0.8^3 = 358,400.
+2. 700,000 × 0.8³ = 358,400.
 
 Answer: 358400
 """
@@ -1089,13 +1089,13 @@ answer = "1782000"
 working = """
 1. Reducing balance loses the same percentage each year, so multiply by the same number each year.
 2. Each year it keeps 90% of its value: multiply by 0.9.
-3. 2,200,000 × 0.9^2 = 1,782,000.
+3. 2,200,000 × 0.9² = 1,782,000.
 
 Answer: 1782000
 """
 working_regular = """
 1. Each year it keeps 90% of its value: multiply by 0.9.
-2. 2,200,000 × 0.9^2 = 1,782,000.
+2. 2,200,000 × 0.9² = 1,782,000.
 
 Answer: 1782000
 """
@@ -1109,13 +1109,13 @@ answer = "1518750"
 working = """
 1. Reducing balance loses the same percentage each year, so multiply by the same number each year.
 2. Each year it keeps 75% of its value: multiply by 0.75.
-3. 2,700,000 × 0.75^2 = 1,518,750.
+3. 2,700,000 × 0.75² = 1,518,750.
 
 Answer: 1518750
 """
 working_regular = """
 1. Each year it keeps 75% of its value: multiply by 0.75.
-2. 2,700,000 × 0.75^2 = 1,518,750.
+2. 2,700,000 × 0.75² = 1,518,750.
 
 Answer: 1518750
 """
@@ -1317,7 +1317,7 @@ body = """
 
 1. An annuity is equal payments at equal times. Each one grows with compound interest until the end.
 2. Each payment earns interest from when it is paid; the last earns none.
-3. Total = 3,000 × 1.1^2 + 3,000 × 1.1 + 3,000.
+3. Total = 3,000 × 1.1² + 3,000 × 1.1 + 3,000.
 4. = ₦9,930.
 
 Answer: 9930
@@ -1326,7 +1326,7 @@ regular = """
 ₦3,000 is saved at the end of each year for 3 years at 10% compound interest a year. What is the total at the end of year 3, in naira?
 
 1. Each payment earns interest from when it is paid; the last earns none.
-2. Total = 3,000 × 1.1^2 + 3,000 × 1.1 + 3,000.
+2. Total = 3,000 × 1.1² + 3,000 × 1.1 + 3,000.
 3. = ₦9,930.
 
 Answer: 9930
@@ -1341,7 +1341,7 @@ body = """
 
 1. An annuity is equal payments at equal times. Each one grows with compound interest until the end.
 2. Each payment earns interest from when it is paid; the last earns none.
-3. Total = 18,000 × 1.25^2 + 18,000 × 1.25 + 18,000.
+3. Total = 18,000 × 1.25² + 18,000 × 1.25 + 18,000.
 4. = ₦68,625.
 
 Answer: 68625
@@ -1350,7 +1350,7 @@ regular = """
 ₦18,000 is saved at the end of each year for 3 years at 25% compound interest a year. What is the total at the end of year 3, in naira?
 
 1. Each payment earns interest from when it is paid; the last earns none.
-2. Total = 18,000 × 1.25^2 + 18,000 × 1.25 + 18,000.
+2. Total = 18,000 × 1.25² + 18,000 × 1.25 + 18,000.
 3. = ₦68,625.
 
 Answer: 68625
@@ -1365,7 +1365,7 @@ body = """
 
 1. An annuity is equal payments at equal times. Each one grows with compound interest until the end.
 2. Each payment earns interest from when it is paid; the last earns none.
-3. Total = 10,000 × 1.25^3 + 10,000 × 1.25^2 + 10,000 × 1.25 + 10,000.
+3. Total = 10,000 × 1.25³ + 10,000 × 1.25² + 10,000 × 1.25 + 10,000.
 4. = ₦57,656.25.
 
 Answer: 57656.25
@@ -1374,7 +1374,7 @@ regular = """
 ₦10,000 is saved at the end of each year for 4 years at 25% compound interest a year. What is the total at the end of year 4, in naira?
 
 1. Each payment earns interest from when it is paid; the last earns none.
-2. Total = 10,000 × 1.25^3 + 10,000 × 1.25^2 + 10,000 × 1.25 + 10,000.
+2. Total = 10,000 × 1.25³ + 10,000 × 1.25² + 10,000 × 1.25 + 10,000.
 3. = ₦57,656.25.
 
 Answer: 57656.25
@@ -1389,7 +1389,7 @@ body = """
 
 1. An annuity is equal payments at equal times. Each one grows with compound interest until the end.
 2. Each payment earns interest from when it is paid; the last earns none.
-3. Total = 14,000 × 1.05^3 + 14,000 × 1.05^2 + 14,000 × 1.05 + 14,000.
+3. Total = 14,000 × 1.05³ + 14,000 × 1.05² + 14,000 × 1.05 + 14,000.
 4. = ₦60,341.75.
 
 Answer: 60341.75
@@ -1398,7 +1398,7 @@ regular = """
 ₦14,000 is saved at the end of each year for 4 years at 5% compound interest a year. What is the total at the end of year 4, in naira?
 
 1. Each payment earns interest from when it is paid; the last earns none.
-2. Total = 14,000 × 1.05^3 + 14,000 × 1.05^2 + 14,000 × 1.05 + 14,000.
+2. Total = 14,000 × 1.05³ + 14,000 × 1.05² + 14,000 × 1.05 + 14,000.
 3. = ₦60,341.75.
 
 Answer: 60341.75
@@ -1578,14 +1578,14 @@ answer = "37830"
 working = """
 1. An annuity is equal payments at equal times. Each one grows with compound interest until the end.
 2. Each payment earns interest from when it is paid; the last earns none.
-3. Total = 12,000 × 1.05^2 + 12,000 × 1.05 + 12,000.
+3. Total = 12,000 × 1.05² + 12,000 × 1.05 + 12,000.
 4. = ₦37,830.
 
 Answer: 37830
 """
 working_regular = """
 1. Each payment earns interest from when it is paid; the last earns none.
-2. Total = 12,000 × 1.05^2 + 12,000 × 1.05 + 12,000.
+2. Total = 12,000 × 1.05² + 12,000 × 1.05 + 12,000.
 3. = ₦37,830.
 
 Answer: 37830
@@ -1614,14 +1614,14 @@ answer = "3640"
 working = """
 1. An annuity is equal payments at equal times. Each one grows with compound interest until the end.
 2. Each payment earns interest from when it is paid; the last earns none.
-3. Total = 1,000 × 1.2^2 + 1,000 × 1.2 + 1,000.
+3. Total = 1,000 × 1.2² + 1,000 × 1.2 + 1,000.
 4. = ₦3,640.
 
 Answer: 3640
 """
 working_regular = """
 1. Each payment earns interest from when it is paid; the last earns none.
-2. Total = 1,000 × 1.2^2 + 1,000 × 1.2 + 1,000.
+2. Total = 1,000 × 1.2² + 1,000 × 1.2 + 1,000.
 3. = ₦3,640.
 
 Answer: 3640
@@ -1636,14 +1636,14 @@ answer = "21840"
 working = """
 1. An annuity is equal payments at equal times. Each one grows with compound interest until the end.
 2. Each payment earns interest from when it is paid; the last earns none.
-3. Total = 6,000 × 1.2^2 + 6,000 × 1.2 + 6,000.
+3. Total = 6,000 × 1.2² + 6,000 × 1.2 + 6,000.
 4. = ₦21,840.
 
 Answer: 21840
 """
 working_regular = """
 1. Each payment earns interest from when it is paid; the last earns none.
-2. Total = 6,000 × 1.2^2 + 6,000 × 1.2 + 6,000.
+2. Total = 6,000 × 1.2² + 6,000 × 1.2 + 6,000.
 3. = ₦21,840.
 
 Answer: 21840
@@ -1658,14 +1658,14 @@ answer = "25860.75"
 working = """
 1. An annuity is equal payments at equal times. Each one grows with compound interest until the end.
 2. Each payment earns interest from when it is paid; the last earns none.
-3. Total = 6,000 × 1.05^3 + 6,000 × 1.05^2 + 6,000 × 1.05 + 6,000.
+3. Total = 6,000 × 1.05³ + 6,000 × 1.05² + 6,000 × 1.05 + 6,000.
 4. = ₦25,860.75.
 
 Answer: 25860.75
 """
 working_regular = """
 1. Each payment earns interest from when it is paid; the last earns none.
-2. Total = 6,000 × 1.05^3 + 6,000 × 1.05^2 + 6,000 × 1.05 + 6,000.
+2. Total = 6,000 × 1.05³ + 6,000 × 1.05² + 6,000 × 1.05 + 6,000.
 3. = ₦25,860.75.
 
 Answer: 25860.75
@@ -1680,14 +1680,14 @@ answer = "41769"
 working = """
 1. An annuity is equal payments at equal times. Each one grows with compound interest until the end.
 2. Each payment earns interest from when it is paid; the last earns none.
-3. Total = 9,000 × 1.1^3 + 9,000 × 1.1^2 + 9,000 × 1.1 + 9,000.
+3. Total = 9,000 × 1.1³ + 9,000 × 1.1² + 9,000 × 1.1 + 9,000.
 4. = ₦41,769.
 
 Answer: 41769
 """
 working_regular = """
 1. Each payment earns interest from when it is paid; the last earns none.
-2. Total = 9,000 × 1.1^3 + 9,000 × 1.1^2 + 9,000 × 1.1 + 9,000.
+2. Total = 9,000 × 1.1³ + 9,000 × 1.1² + 9,000 × 1.1 + 9,000.
 3. = ₦41,769.
 
 Answer: 41769
@@ -1702,14 +1702,14 @@ answer = "77582.25"
 working = """
 1. An annuity is equal payments at equal times. Each one grows with compound interest until the end.
 2. Each payment earns interest from when it is paid; the last earns none.
-3. Total = 18,000 × 1.05^3 + 18,000 × 1.05^2 + 18,000 × 1.05 + 18,000.
+3. Total = 18,000 × 1.05³ + 18,000 × 1.05² + 18,000 × 1.05 + 18,000.
 4. = ₦77,582.25.
 
 Answer: 77582.25
 """
 working_regular = """
 1. Each payment earns interest from when it is paid; the last earns none.
-2. Total = 18,000 × 1.05^3 + 18,000 × 1.05^2 + 18,000 × 1.05 + 18,000.
+2. Total = 18,000 × 1.05³ + 18,000 × 1.05² + 18,000 × 1.05 + 18,000.
 3. = ₦77,582.25.
 
 Answer: 77582.25

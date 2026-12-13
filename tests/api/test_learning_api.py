@@ -67,6 +67,41 @@ def test_evaluation_results_list_answers_without_the_answer_key(client):
     ]
 
 
+def test_practice_answers_do_not_count_towards_the_evaluation(client):
+    first = next_activity(client, path="evaluation_first").json()["question"]
+    practice = client.post(
+        "/api/v1/learners/ana/answers",
+        params={"context": "practice"},
+        json={"question_id": first["question_id"], "submitted_answer": "zzz"},
+    )
+
+    assert practice.status_code == 200
+    body = next_activity(client, path="evaluation_first").json()
+    assert body["evaluation"]["answered"] == 0
+
+    second = body["question"]
+    client.post(
+        "/api/v1/learners/ana/answers",
+        params={"context": "evaluation"},
+        json={"question_id": second["question_id"], "submitted_answer": "zzz"},
+    )
+
+    evaluation = next_activity(client, path="evaluation_first").json()["evaluation"]
+    assert evaluation["answered"] == 1
+    assert evaluation["items"][0]["question_id"] == second["question_id"]
+
+
+def test_unknown_answer_context_returns_422(client):
+    first = next_activity(client, path="evaluation_first").json()["question"]
+    response = client.post(
+        "/api/v1/learners/ana/answers",
+        params={"context": "homework"},
+        json={"question_id": first["question_id"], "submitted_answer": "zzz"},
+    )
+
+    assert response.status_code == 422
+
+
 def test_unknown_path_returns_422(client):
     assert next_activity(client, path="videos_first").status_code == 422
 

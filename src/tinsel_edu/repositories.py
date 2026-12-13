@@ -1029,9 +1029,10 @@ class ResponseRepository:
                         question_id,
                         submitted_answer,
                         is_correct,
-                        timestamp
+                        timestamp,
+                        in_evaluation
                     )
-                    VALUES (?, ?, ?, ?, ?, ?)
+                    VALUES (?, ?, ?, ?, ?, ?, ?)
                     """,
                     (
                         response.response_id,
@@ -1040,6 +1041,9 @@ class ResponseRepository:
                         response.submitted_answer,
                         int(response.is_correct),
                         response.timestamp,
+                        None
+                        if response.in_evaluation is None
+                        else int(response.in_evaluation),
                     ),
                 )
 
@@ -1070,6 +1074,9 @@ class ResponseRepository:
             submitted_answer=row["submitted_answer"],
             is_correct=bool(row["is_correct"]),
             timestamp=row["timestamp"],
+            in_evaluation=(
+                None if row["in_evaluation"] is None else bool(row["in_evaluation"])
+            ),
         )
 
     def get(self, response_id: str) -> LearnerResponse:
@@ -1084,7 +1091,8 @@ class ResponseRepository:
                     question_id,
                     submitted_answer,
                     is_correct,
-                    timestamp
+                    timestamp,
+                    in_evaluation
                 FROM responses
                 WHERE response_id = ?
                 """,
@@ -1108,7 +1116,8 @@ class ResponseRepository:
                     question_id,
                     submitted_answer,
                     is_correct,
-                    timestamp
+                    timestamp,
+                    in_evaluation
                 FROM responses
                 ORDER BY timestamp, response_id
                 """
@@ -1128,7 +1137,8 @@ class ResponseRepository:
                     question_id,
                     submitted_answer,
                     is_correct,
-                    timestamp
+                    timestamp,
+                    in_evaluation
                 FROM responses
                 WHERE learner_id = ?
                 ORDER BY timestamp, response_id
@@ -1150,7 +1160,8 @@ class ResponseRepository:
                     question_id,
                     submitted_answer,
                     is_correct,
-                    timestamp
+                    timestamp,
+                    in_evaluation
                 FROM responses
                 WHERE question_id = ?
                 ORDER BY timestamp, response_id
