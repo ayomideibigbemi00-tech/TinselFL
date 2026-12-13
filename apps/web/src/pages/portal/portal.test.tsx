@@ -357,7 +357,7 @@ describe("Tinsel admin portal", () => {
 
     expect(await screen.findByRole("button", { name: "Run now" })).toBeDisabled();
     expect(screen.getByText(/needs a GitHub key on the server/)).toBeInTheDocument();
-    expect(screen.getByText("No school has confirmed a scheme of work yet.")).toBeInTheDocument();
+    expect(screen.getByText("No scheme of work has been confirmed yet.")).toBeInTheDocument();
   });
 
   it("is only for Tinsel staff", async () => {

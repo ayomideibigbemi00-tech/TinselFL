@@ -32,7 +32,7 @@ from tinsel_edu.content_jobs import (
     ContentJobRepository,
     id_prefix,
 )
-from tinsel_edu.directory import ACTIVE, SCHOOL
+from tinsel_edu.directory import ACTIVE, INDEPENDENT, SCHOOL
 from tinsel_edu.school_content import (
     GeneratedTopicError,
     install_generated_topic,
@@ -73,12 +73,21 @@ def require_worker(authorization: Annotated[str, Header()] = "") -> None:
 Worker = Annotated[None, Depends(require_worker)]
 
 
-def _schools() -> list[str]:
+# Schools, and Tinsel Independent (whose own schemes of work go through the
+# same upload path: tinsel_edu.scheme_library).
+_SERVED_KINDS = (SCHOOL, INDEPENDENT)
+
+
+def _served():
     return [
-        item.institution_id
+        item
         for item in get_directory().list_institutions(ACTIVE)
-        if item.kind == SCHOOL
+        if item.kind in _SERVED_KINDS
     ]
+
+
+def _schools() -> list[str]:
+    return [item.institution_id for item in _served()]
 
 
 def _split_ref(ref: str) -> tuple[str, str]:
@@ -252,10 +261,7 @@ def content_jobs_overview(account: CurrentAccount):
     _require_platform_admin(account)
     schools = []
 
-    for item in get_directory().list_institutions(ACTIVE):
-        if item.kind != SCHOOL:
-            continue
-
+    for item in _served():
         counts = ContentJobRepository(get_database(item.institution_id)).counts()
 
         if any(counts.values()):

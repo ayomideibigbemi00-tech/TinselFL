@@ -216,14 +216,14 @@ function ContentWorkerCard() {
       )}
       {data === null && !error && <p className="muted">Loading…</p>}
       {data !== null && data.schools.length === 0 && (
-        <p className="muted">No school has confirmed a scheme of work yet.</p>
+        <p className="muted">No scheme of work has been confirmed yet.</p>
       )}
       {data !== null && data.schools.length > 0 && (
         <div className="grid-scroll">
           <table className="data-table">
             <thead>
               <tr>
-                <th scope="col">School</th>
+                <th scope="col">Institution</th>
                 {CONTENT_COLUMNS.map(([key, label]) => (
                   <th scope="col" key={key}>
                     {label}
