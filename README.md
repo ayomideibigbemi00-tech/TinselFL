@@ -221,4 +221,5 @@ institution-specific curricula.
 
 Curriculum ingestion, the student-facing web application, and federated-learning
 coordination are later development phases. Federated learning is not part of the
-current implementation: the working non-federated learning baseline comes first.
+live product: `src/tinsel_fl` holds a research simulation only (see
+`docs/federated-learning.md`).
