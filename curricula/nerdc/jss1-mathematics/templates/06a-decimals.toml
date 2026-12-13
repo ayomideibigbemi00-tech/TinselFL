@@ -1,0 +1,119 @@
+# Question templates for JSS1 Decimals.
+
+[[templates]]
+id = "jss1_decimal_operations_t1"
+concept = "jss1_decimal_operations"
+difficulty = 0.25
+type = "short_answer"
+prompt = "Work out {x:decimal} + {y:decimal}."
+answer = "x + y"
+format = "decimal"
+working = [
+    "Line up the decimal points, one number under the other.",
+    "Add as with whole numbers, carrying where needed: {x:dp1} + {y:dp1}.",
+    "= {answer:dp1}, with the decimal point in line.",
+]
+checks = ["answer * 10 == x * 10 + y * 10"]
+
+[templates.vars]
+x = "frac(10 * randint(1, 29) + randint(1, 9), 10)"
+y = "frac(10 * randint(1, 29) + randint(1, 9), 10)"
+
+[[templates]]
+id = "jss1_decimal_operations_t2"
+concept = "jss1_decimal_operations"
+difficulty = 0.5
+type = "short_answer"
+prompt = "Work out {x:decimal} - {y:decimal}."
+answer = "x - y"
+format = "decimal"
+where = ["x > y", "x * 10 != whole(x * 10)"]
+working = [
+    "Line up the decimal points. Write both numbers with 2 decimal places: {x:dp2} and {y:dp2}.",
+    "Take away as with whole numbers, borrowing where needed: {x:dp2} - {y:dp2} = {answer:dp2}.",
+    "So the answer is {answer:decimal}.",
+]
+
+[templates.vars]
+x = "frac(randint(101, 3000), 100)"
+y = "frac(randint(11, 2000), choice(10, 100))"
+
+[[templates]]
+id = "jss1_decimal_operations_t3"
+concept = "jss1_decimal_operations"
+difficulty = 0.7
+type = "short_answer"
+prompt = "Work out {x:decimal} × {n}."
+answer = "x * n"
+format = "decimal"
+working = [
+    "Multiply without the decimal point first: {x * 10} × {n} = {x * 10 * n}.",
+    "{x:decimal} has 1 decimal place, so the answer has 1 decimal place too.",
+    "{x * 10 * n} with 1 decimal place is {answer:decimal}.",
+]
+
+[templates.vars]
+x = "frac(randint(11, 99), 10)"
+n = "randint(3, 12)"
+
+[[templates]]
+id = "jss1_bodmas_t1"
+concept = "jss1_bodmas"
+difficulty = 0.25
+type = "short_answer"
+prompt = "Work out {a} + {b} × {c}."
+answer = "a + b * c"
+format = "int"
+working = [
+    "BODMAS: Brackets, Orders (powers), Division and Multiplication, then Addition and Subtraction. Multiply before you add.",
+    "{b} × {c} = {b * c}.",
+    "{a} + {b * c} = {answer}.",
+]
+
+[templates.vars]
+a = "randint(2, 40)"
+b = "randint(2, 12)"
+c = "randint(2, 12)"
+
+[[templates]]
+id = "jss1_bodmas_t2"
+concept = "jss1_bodmas"
+difficulty = 0.5
+type = "short_answer"
+prompt = "Work out {a} × ({b} + {c}) - {d}."
+answer = "a * (b + c) - d"
+format = "int"
+working = [
+    "BODMAS: work out the brackets first.",
+    "{b} + {c} = {b + c}.",
+    "Then multiply: {a} × {b + c} = {a * (b + c)}.",
+    "Then subtract: {a * (b + c)} - {d} = {answer}.",
+]
+
+[templates.vars]
+a = "randint(2, 9)"
+b = "randint(2, 15)"
+c = "randint(1, 10)"
+d = "randint(1, 20)"
+
+[[templates]]
+id = "jss1_bodmas_t3"
+concept = "jss1_bodmas"
+difficulty = 0.7
+type = "short_answer"
+prompt = "Work out {a * b} ÷ {b} + {c} × {d} - {e}."
+answer = "a + c * d - e"
+format = "int"
+where = ["a + c * d - e >= 0"]
+working = [
+    "BODMAS: division and multiplication come before addition and subtraction.",
+    "{a * b} ÷ {b} = {a} and {c} × {d} = {c * d}.",
+    "Now work from left to right: {a} + {c * d} - {e} = {a + c * d} - {e} = {answer}.",
+]
+
+[templates.vars]
+a = "randint(2, 12)"
+b = "randint(2, 9)"
+c = "randint(2, 9)"
+d = "randint(2, 9)"
+e = "randint(1, 15)"

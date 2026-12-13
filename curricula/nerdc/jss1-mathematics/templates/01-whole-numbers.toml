@@ -1,0 +1,67 @@
+# Question templates for JSS1 Whole numbers. Each one gives a learner fresh
+# numbers every time; answers are worked out by code. Format:
+# docs/question-templates.md.
+
+[[templates]]
+id = "jss1_large_numbers_t1"
+concept = "jss1_large_numbers"
+difficulty = 0.25
+type = "multiple_choice"
+prompt = "Which is greater: {first:comma} or {second:comma}?"
+answer = "max(first, second)"
+options = ["min(first, second)"]
+format = "comma"
+working = [
+    "Both numbers have {len(digits(n))} digits, so look at the digits from the left.",
+    "Find the first place where the digits are different. The number with the bigger digit there is the bigger number.",
+    "{answer:comma} is greater than {min(first, second):comma}.",
+]
+checks = ["answer > min(first, second)"]
+
+[templates.vars]
+n = "randint(10_000_000, 899_999_999)"
+place = "randint(1, 6)"
+other = "n + randint(1, 9) * 10 ** place"
+first = "choice(n, other)"
+second = "n + other - first"
+
+[[templates]]
+id = "jss1_large_numbers_t2"
+concept = "jss1_large_numbers"
+difficulty = 0.45
+type = "short_answer"
+prompt = "What is the value of the digit {d} in {n:comma}? Give the number without commas."
+answer = "d * 10 ** (size - 1 - p)"
+format = "int"
+where = ["d != 0", "count(d, ds) == 1"]
+working = [
+    "The value of a digit depends on its place. Count the places from the right: ones, tens, hundreds, thousands, and so on.",
+    "In {n:comma} the digit {d} is in place number {size - p} from the right. That place is worth {10 ** (size - 1 - p):comma}.",
+    "So the digit {d} is worth {d} × {10 ** (size - 1 - p):comma} = {answer:comma}.",
+]
+checks = ["answer < 10 ** size", "answer >= 10 ** (size - 1 - p)"]
+
+[templates.vars]
+n = "randint(1_000_000, 999_999_999)"
+ds = "digits(n)"
+size = "len(ds)"
+p = "randint(0, size - 1)"
+d = "ds[p]"
+
+[[templates]]
+id = "jss1_large_numbers_t3"
+concept = "jss1_large_numbers"
+difficulty = 0.6
+type = "true_false"
+prompt = "True or false: {a:comma} is greater than {b:comma}."
+answer = "a > b"
+where = ["a != b"]
+working = [
+    { when = "len(digits(a)) != len(digits(b))", text = "{a:comma} has {len(digits(a))} digits and {b:comma} has {len(digits(b))} digits. The number with more digits is bigger." },
+    { when = "len(digits(a)) == len(digits(b))", text = "Both numbers have {len(digits(a))} digits. Compare the digits from the left until two are different." },
+    "{max(a, b):comma} is the bigger number, so the statement is {'true' if answer else 'false'}.",
+]
+
+[templates.vars]
+a = "randint(100_000_000, 9_999_999_999)"
+b = "choice(a + randint(-9, 9) * 10 ** randint(0, 7), randint(10_000_000, 999_999_999))"

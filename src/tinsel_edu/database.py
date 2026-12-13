@@ -201,6 +201,25 @@ class Database:
                     correct_answer TEXT NOT NULL DEFAULT '',
                     working TEXT NOT NULL DEFAULT '',
                     working_regular TEXT NOT NULL DEFAULT '',
+                    -- Set for a question made from a template for one learner
+                    -- (stored when it is answered); '' for the fixed bank.
+                    template_id TEXT NOT NULL DEFAULT '',
+
+                    FOREIGN KEY (concept_id)
+                        REFERENCES concepts(concept_id)
+                        ON DELETE RESTRICT
+                );
+
+                -- Question templates: a question pattern whose numbers are
+                -- chosen fresh for each learner; spec is the template as JSON
+                -- (see tinsel_edu.question_templates).
+                CREATE TABLE IF NOT EXISTS question_templates (
+                    template_id TEXT PRIMARY KEY,
+                    concept_id TEXT NOT NULL,
+                    difficulty REAL NOT NULL
+                        CHECK (difficulty BETWEEN 0.0 AND 1.0),
+                    question_type TEXT NOT NULL,
+                    spec TEXT NOT NULL,
 
                     FOREIGN KEY (concept_id)
                         REFERENCES concepts(concept_id)
@@ -382,6 +401,17 @@ class Database:
 
             _add_missing_columns(connection)
 
+            with connection:
+                connection.executescript(
+                    """
+                    CREATE INDEX IF NOT EXISTS idx_questions_template
+                        ON questions(template_id);
+
+                    CREATE INDEX IF NOT EXISTS idx_question_templates_concept
+                        ON question_templates(concept_id);
+                    """
+                )
+
         finally:
             connection.close()
 
@@ -409,6 +439,7 @@ _LATER_COLUMNS = {
     "questions": {
         "working": "TEXT NOT NULL DEFAULT ''",
         "working_regular": "TEXT NOT NULL DEFAULT ''",
+        "template_id": "TEXT NOT NULL DEFAULT ''",
     },
 }
 

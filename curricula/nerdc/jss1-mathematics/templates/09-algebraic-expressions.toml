@@ -1,0 +1,216 @@
+# Question templates for JSS1 Algebraic expressions.
+
+[[templates]]
+id = "jss1_algebraic_symbols_t1"
+concept = "jss1_algebraic_symbols"
+difficulty = 0.3
+type = "multiple_choice"
+prompt = "{item_cap} costs {v} naira. Which expression gives the cost of {k} {items}, in naira?"
+answer = "text(k) + v"
+options = ["v + ' + ' + text(k)", "v + '/' + text(k)", "text(k) + ' - ' + v"]
+format = "text"
+working = [
+    "One {item} costs {v} naira, so {k} {items} cost {k} lots of {v}.",
+    "{k} lots of {v} is {k} × {v}.",
+    "In algebra we leave out the × sign and write the number first: {answer}.",
+]
+
+[templates.vars]
+pair = "choice(('A pen', 'pen', 'pens'), ('An exercise book', 'exercise book', 'exercise books'), ('A loaf of bread', 'loaf of bread', 'loaves of bread'), ('A mango', 'mango', 'mangoes'), ('A ruler', 'ruler', 'rulers'))"
+item_cap = "pair[0]"
+item = "pair[1]"
+items = "pair[2]"
+v = "choice('c', 'p', 'x', 'm', 'n')"
+k = "randint(3, 12)"
+
+[[templates]]
+id = "jss1_algebraic_symbols_t2"
+concept = "jss1_algebraic_symbols"
+difficulty = 0.6
+type = "multiple_choice"
+prompt = "A bus has {v} rows of {k} seats and {extra} extra seats at the back. Which expression gives the number of seats?"
+answer = "poly(k, v, extra, '')"
+options = ["poly(k + extra, v)", "poly(extra, v, k, '')", "poly(k, '', extra, v)"]
+format = "text"
+where = ["k != extra"]
+working = [
+    "{v} rows of {k} seats is {v} × {k} seats. In algebra we write this as {k}{v}.",
+    "Then add the {extra} extra seats.",
+    "Number of seats = {answer}.",
+]
+
+[templates.vars]
+v = "choice('d', 'r', 'n', 'x')"
+k = "randint(2, 6)"
+extra = "randint(2, 12)"
+
+[[templates]]
+id = "jss1_substitution_t1"
+concept = "jss1_substitution"
+difficulty = 0.3
+type = "short_answer"
+prompt = "Find the value of {poly(a, v, b, '')} when {v} = {x}."
+answer = "a * x + b"
+format = "int"
+working = [
+    "Substitute means put the number in place of the letter. {a}{v} means {a} × {v}.",
+    "{a} × {br(x)} = {a * x}.",
+    "{a * x} {'+' if b > 0 else '-'} {abs(b)} = {answer}.",
+]
+
+[templates.vars]
+v = "choice('x', 'y', 'n', 'p', 'k')"
+a = "randint(2, 9)"
+b = "choice(randint(1, 15), -randint(1, 15))"
+x = "randint(1, 12)"
+
+[[templates]]
+id = "jss1_substitution_t2"
+concept = "jss1_substitution"
+difficulty = 0.6
+type = "short_answer"
+prompt = "Find the value of {poly(a, u, -b, w)} when {u} = {p} and {w} = {q}."
+answer = "a * p - b * q"
+format = "int"
+where = ["u != w"]
+working = [
+    "Put the numbers in place of the letters: {a}{u} means {a} × {u} and {b}{w} means {b} × {w}.",
+    "{a} × {p} = {a * p} and {b} × {q} = {b * q}.",
+    "{a * p} - {b * q} = {answer}.",
+]
+
+[templates.vars]
+u = "choice('a', 'p', 'm', 'x')"
+w = "choice('b', 'q', 'n', 'y')"
+a = "randint(2, 9)"
+b = "randint(2, 9)"
+p = "randint(1, 10)"
+q = "randint(1, 10)"
+
+[[templates]]
+id = "jss1_like_terms_t1"
+concept = "jss1_like_terms"
+difficulty = 0.3
+type = "multiple_choice"
+prompt = "Simplify {poly(a, v)} + {poly(b, v)} - {poly(c, v)}."
+answer = "poly(a + b - c, v)"
+options = ["poly(a + b + c, v)", "poly(a - b - c, v) if a - b - c != 0 else poly(a + b - c + 2, v)", "text(a + b - c) + v + '²'"]
+format = "text"
+where = ["a + b - c > 0"]
+working = [
+    "Like terms have the same letter. All three terms are {v} terms, so you can collect them.",
+    "Work with the numbers in front: {a} + {b} - {c} = {a + b - c}.",
+    "So the answer is {answer}.",
+]
+
+[templates.vars]
+v = "choice('p', 'y', 'm', 'x', 'k')"
+a = "randint(2, 15)"
+b = "randint(2, 12)"
+c = "randint(1, 10)"
+
+[[templates]]
+id = "jss1_like_terms_t2"
+concept = "jss1_like_terms"
+difficulty = 0.6
+type = "multiple_choice"
+prompt = "Simplify {poly(a, u, b, w, c, u, -d, w)}."
+answer = "poly(a + c, u, b - d, w)"
+options = ["poly(a + c, u, b + d, w)", "poly(a - c, u, b - d, w)", "poly(a + c + b - d, u)"]
+format = "text"
+where = ["u != w", "b != d", "a != c", "a + c + b - d != 0"]
+working = [
+    "Like terms have the same letter. Collect the {u} terms together and the {w} terms together.",
+    "{u} terms: {a} + {c} = {a + c}, so {poly(a + c, u)}.",
+    "{w} terms: {b} - {d} = {b - d}, so {poly(b - d, w)}.",
+    "Put them together: {answer}.",
+]
+
+[templates.vars]
+u = "choice('r', 'p', 'a', 'x')"
+w = "choice('t', 'b', 'q', 'y')"
+a = "randint(2, 12)"
+b = "randint(2, 10)"
+c = "randint(2, 12)"
+d = "randint(1, 10)"
+
+[[templates]]
+id = "jss1_expanding_brackets_t1"
+concept = "jss1_expanding_brackets"
+difficulty = 0.3
+type = "multiple_choice"
+prompt = "Expand {k}({poly(a, v, b, '')})."
+answer = "poly(k * a, v, k * b, '')"
+options = ["poly(k * a, v, b, '')", "poly(a, v, k * b, '')", "poly(k + a, v, k + b, '')"]
+format = "text"
+where = ["k + a != k * a or k + b != k * b"]
+working = [
+    "Multiply everything inside the bracket by {k}.",
+    "{k} × {a}{v} = {poly(k * a, v)} and {k} × {br(b)} = {k * b}.",
+    "So {k}({poly(a, v, b, '')}) = {answer}.",
+]
+
+[templates.vars]
+v = "choice('a', 'x', 'r', 'n', 'y')"
+k = "randint(2, 9)"
+a = "randint(2, 9)"
+b = "choice(randint(1, 12), -randint(1, 12))"
+
+[[templates]]
+id = "jss1_expanding_brackets_t2"
+concept = "jss1_expanding_brackets"
+difficulty = 0.6
+type = "multiple_choice"
+prompt = "Expand {k}({poly(a, v, b, '')})."
+answer = "poly(k * a, v, k * b, '')"
+options = ["poly(k * a, v, -k * b, '')", "poly(-k * a, v, k * b, '')", "poly(k * a, v, b, '')"]
+format = "text"
+where = ["b != k * b"]
+working = [
+    "Multiply everything inside the bracket by {k}. Watch the signs: a negative times a positive is negative, and a negative times a negative is positive.",
+    "{br(k)} × {a}{v} = {poly(k * a, v)} and {br(k)} × {br(b)} = {k * b}.",
+    "So {k}({poly(a, v, b, '')}) = {answer}.",
+]
+
+[templates.vars]
+v = "choice('b', 'x', 't', 'm')"
+k = "-randint(2, 9)"
+a = "randint(2, 9)"
+b = "choice(randint(1, 12), -randint(1, 12))"
+
+[[templates]]
+id = "jss1_open_sentences_t1"
+concept = "jss1_open_sentences"
+difficulty = 0.2
+type = "short_answer"
+prompt = "Find the missing number: □ + {a} = {a + x}."
+answer = "x"
+format = "int"
+working = [
+    "□ stands for the missing number. Ask: what added to {a} makes {a + x}?",
+    "Take {a} away from {a + x}: {a + x} - {a} = {x}.",
+    "Check: {x} + {a} = {a + x}.",
+]
+
+[templates.vars]
+a = "randint(5, 60)"
+x = "randint(2, 40)"
+
+[[templates]]
+id = "jss1_open_sentences_t2"
+concept = "jss1_open_sentences"
+difficulty = 0.6
+type = "short_answer"
+prompt = "Find the missing number: {a} × □ + {b} = {a * x + b}."
+answer = "x"
+format = "int"
+working = [
+    "Undo the steps in reverse. First take away {b}: {a * x + b} - {b} = {a * x}. So {a} × □ = {a * x}.",
+    "Then divide by {a}: {a * x} ÷ {a} = {x}.",
+    "Check: {a} × {x} + {b} = {a * x} + {b} = {a * x + b}.",
+]
+
+[templates.vars]
+a = "randint(2, 9)"
+b = "randint(1, 20)"
+x = "randint(2, 12)"

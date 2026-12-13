@@ -1,0 +1,122 @@
+# Question templates for JSS1 Approximation and estimation.
+
+[[templates]]
+id = "jss1_rounding_t1"
+concept = "jss1_rounding"
+difficulty = 0.3
+type = "short_answer"
+prompt = "Round {n:comma} to the nearest {place_name}. Give the number without commas."
+answer = "round_sf(n, len(digits(n)) - power)"
+format = "int"
+where = ["n % size != 0"]
+working = [
+    "Look at the {place_name}s digit, then at the digit just to its right (the deciding digit): it is {digits(n)[len(digits(n)) - power]}.",
+    { when = "digits(n)[len(digits(n)) - power] >= 5", text = "The deciding digit is 5 or more, so round up: the {place_name}s digit goes up by 1." },
+    { when = "digits(n)[len(digits(n)) - power] < 5", text = "The deciding digit is less than 5, so round down: the {place_name}s digit stays the same." },
+    "Replace every digit after the {place_name}s with 0: {answer:comma}.",
+]
+checks = ["answer % size == 0", "abs(answer - n) * 2 <= size"]
+
+[templates.vars]
+power = "randint(1, 3)"
+size = "10 ** power"
+place_name = "('ten', 'hundred', 'thousand')[power - 1]"
+n = "randint(1_000, 999_999)"
+
+[[templates]]
+id = "jss1_decimal_places_significant_figures_t1"
+concept = "jss1_decimal_places_significant_figures"
+difficulty = 0.3
+type = "short_answer"
+prompt = "Round {x:decimal} to {p} decimal place{'s' if p > 1 else ''}."
+answer = "text(round_dp(x, p), 'dp1') if p == 1 else text(round_dp(x, p), 'dp2')"
+format = "text"
+where = ["round_dp(x, p) != x"]
+working = [
+    "Keep {p} digit{'s' if p > 1 else ''} after the decimal point. The deciding digit is the next one: {digits(whole(x * 10 ** (p + 1)))[-1]}.",
+    { when = "digits(whole(x * 10 ** (p + 1)))[-1] >= 5", text = "It is 5 or more, so round up the last digit you keep." },
+    { when = "digits(whole(x * 10 ** (p + 1)))[-1] < 5", text = "It is less than 5, so the last digit you keep stays the same." },
+    "So {x:decimal} rounds to {answer}.",
+]
+checks = ["abs(round_dp(x, p) - x) * 2 * 10 ** p <= 1"]
+
+[templates.vars]
+p = "randint(1, 2)"
+x = "frac(randint(10_001, 999_999), 10_000)"
+
+[[templates]]
+id = "jss1_decimal_places_significant_figures_t2"
+concept = "jss1_decimal_places_significant_figures"
+difficulty = 0.6
+type = "short_answer"
+prompt = "Round {n:comma} to {f} significant figure{'s' if f > 1 else ''}. Give the number without commas."
+answer = "round_sf(n, f)"
+format = "int"
+where = ["round_sf(n, f) != n"]
+working = [
+    "Significant figures are counted from the first digit that is not 0. Keep the first {f}: {join('', first_digits)}.",
+    "The deciding digit is the next one: {digits(n)[f]}. {'It is 5 or more, so round up.' if digits(n)[f] >= 5 else 'It is less than 5, so round down.'}",
+    "Fill the other places with 0 to keep the size of the number: {answer:comma}.",
+]
+checks = ["len(digits(answer)) >= len(digits(n))"]
+
+[templates.vars]
+f = "randint(1, 3)"
+n = "randint(10_000, 999_999)"
+first_digits = "(digits(n)[0],) if f == 1 else ((digits(n)[0], digits(n)[1]) if f == 2 else (digits(n)[0], digits(n)[1], digits(n)[2]))"
+
+[[templates]]
+id = "jss1_estimation_t1"
+concept = "jss1_estimation"
+difficulty = 0.4
+type = "short_answer"
+prompt = "Using 1 significant figure for each number, estimate {a:comma} × {b}. Give the number without commas."
+answer = "round_sf(a, 1) * round_sf(b, 1)"
+format = "int"
+where = ["round_sf(a, 1) != a", "round_sf(b, 1) != b"]
+working = [
+    "Round each number to 1 significant figure: {a:comma} is about {round_sf(a, 1):comma} and {b} is about {round_sf(b, 1)}.",
+    "Multiply the rounded numbers: {round_sf(a, 1):comma} × {round_sf(b, 1)} = {answer:comma}.",
+]
+
+[templates.vars]
+a = "randint(12, 9_800)"
+b = "randint(12, 98)"
+
+[[templates]]
+id = "jss1_estimating_measurements_t1"
+concept = "jss1_estimating_measurements"
+difficulty = 0.45
+type = "short_answer"
+prompt = "A pupil's pace is about {pace} cm. About how many paces does it take to walk along a corridor {length} m long?"
+answer = "length * 100 // pace"
+format = "int"
+where = ["length * 100 % pace == 0"]
+working = [
+    "Use the same unit for both. 1 m = 100 cm, so {length} m = {length * 100:comma} cm.",
+    "Number of paces = length ÷ one pace = {length * 100:comma} ÷ {pace}.",
+    "= {answer}.",
+]
+
+[templates.vars]
+pace = "choice(40, 50, 60, 75, 80)"
+length = "randint(6, 60)"
+
+[[templates]]
+id = "jss1_estimating_measurements_t2"
+concept = "jss1_estimating_measurements"
+difficulty = 0.65
+type = "short_answer"
+prompt = "A {container} holds about {small} litres. About how many {container}s of water fill a {big}-litre drum?"
+answer = "big // small"
+format = "int"
+where = ["big % small == 0"]
+working = [
+    "Number of {container}s = size of the drum ÷ size of one {container}.",
+    "{big} ÷ {small} = {answer}.",
+]
+
+[templates.vars]
+container = "choice('bucket', 'jerrycan', 'basin')"
+small = "choice(4, 5, 10, 20, 25)"
+big = "small * randint(6, 40)"

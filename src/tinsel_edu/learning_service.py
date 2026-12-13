@@ -16,6 +16,7 @@ from .learning_paths import (
     ConceptState,
     next_step,
 )
+from .question_templates import QuestionTemplate
 from .questions import Question
 from .recommender import (
     LOW_MASTERY_THRESHOLD,
@@ -363,12 +364,25 @@ class LearningService:
             item for item in examples if item.content_id not in completed_at
         ]
 
-        concept_questions = self.assessment.questions.get_by_concept(concept_id)
-        evaluation = self._evaluation(learner_id, concept_questions)
+        # The concept's fixed questions, plus the template questions this
+        # learner has answered on it (for the evaluation results).
+        concept_questions = self.assessment.questions.get_by_concept(concept_id) + [
+            question
+            for question in self.assessment.answered_template_questions(
+                self.assessment.responses.get_by_learner(learner_id)
+            )
+            if question.concept_id == concept_id
+        ]
+        templates = (
+            self.assessment.templates.get_by_concept(concept_id)
+            if self.assessment.templates is not None
+            else []
+        )
+        evaluation = self._evaluation(learner_id, concept_questions, len(templates))
 
         if path == EVALUATION_FIRST and evaluation["answered"] < evaluation["total"]:
             question = self._evaluation_question(
-                learner_id, concept_questions, evaluation
+                learner_id, concept_id, concept_questions, templates, evaluation
             )
         else:
             question = self.assessment.get_next_question(
@@ -412,16 +426,22 @@ class LearningService:
         self,
         learner_id: str,
         questions: list[Question],
+        template_count: int = 0,
     ) -> dict[str, object]:
         """The learner's evaluation on a concept: their first answers to it.
 
-        ``total`` is the evaluation's length, shorter when the concept has
-        fewer questions; ``answered`` and ``correct`` count those first
-        answers, and ``items`` lists them in order (question, difficulty and
-        whether it was right, never the correct answer) for the results screen.
+        ``questions`` holds the concept's questions, including those made from
+        its templates for learners. ``total`` is the evaluation's length,
+        shorter when the concept has fewer fixed questions and templates;
+        ``answered`` and ``correct`` count those first answers, and ``items``
+        lists them in order (question, difficulty and whether it was right,
+        never the correct answer) for the results screen.
         """
 
         by_id = {question.question_id: question for question in questions}
+        slots = template_count + sum(
+            1 for question in questions if not question.template_id
+        )
         first = sorted(
             (
                 response
@@ -432,7 +452,7 @@ class LearningService:
         )[:EVALUATION_QUESTION_COUNT]
 
         return {
-            "total": min(EVALUATION_QUESTION_COUNT, len(by_id)),
+            "total": min(EVALUATION_QUESTION_COUNT, slots),
             "answered": len(first),
             "correct": sum(1 for response in first if response.is_correct),
             "items": [
@@ -449,26 +469,41 @@ class LearningService:
     def _evaluation_question(
         self,
         learner_id: str,
+        concept_id: str,
         questions: list[Question],
+        templates: list[QuestionTemplate],
         evaluation: dict[str, object],
     ) -> Question | None:
         """The next evaluation question: a ladder from easiest to hardest.
 
-        The concept's questions are ranked by difficulty and the evaluation's
-        questions are spread evenly along that ranking, so question 1 is the
-        easiest and the last is the hardest. If the question at a step is
-        closed (already answered), the nearest open one is used, preferring
-        the harder one.
+        The concept's fixed questions and templates are ranked by difficulty
+        and the evaluation's questions are spread evenly along that ranking,
+        so question 1 is the easiest and the last is the hardest. If the rung
+        at a step is closed (already answered), the nearest open one is used,
+        preferring the harder one.
+
+        Each step covers the stretch of the ladder around its target. A
+        template in that stretch is used before a fixed question, because it
+        gives this learner their own numbers.
         """
 
         ladder = sorted(
-            questions, key=lambda question: (question.difficulty, question.question_id)
+            [
+                *(
+                    (question.difficulty, question.question_id, question.question_id)
+                    for question in questions
+                    if not question.template_id
+                ),
+                *(
+                    (template.difficulty, template.template_id, template.template_id)
+                    for template in templates
+                ),
+            ]
         )
         closed = self.assessment.closed_question_ids(learner_id)
+        template_ids = {template.template_id for template in templates}
         open_steps = [
-            (rank, question)
-            for rank, question in enumerate(ladder)
-            if question.question_id not in closed
+            (rank, key) for rank, (_, _, key) in enumerate(ladder) if key not in closed
         ]
 
         if not open_steps:
@@ -478,7 +513,55 @@ class LearningService:
         last = int(evaluation["total"]) - 1
         target = round(step * (len(ladder) - 1) / last) if last > 0 else 0
 
-        return min(open_steps, key=lambda item: (abs(item[0] - target), -item[0]))[1]
+        def step_of(rank: int) -> int:
+            """The evaluation step whose stretch of the ladder holds a rank.
+
+            Every rank belongs to exactly one step, so no template falls in
+            the gap between two steps' targets and goes unused.
+            """
+
+            return round(rank * last / (len(ladder) - 1)) if len(ladder) > 1 else 0
+
+        def nearest(steps: list[tuple[int, str]]) -> tuple[int, str]:
+            return min(steps, key=lambda item: (abs(item[0] - target), -item[0]))
+
+        if template_ids:
+            near_templates = [
+                item
+                for item in open_steps
+                if item[1] in template_ids and step_of(item[0]) == step
+            ]
+            current = {
+                question.template_id: question
+                for question in self.assessment.open_questions(
+                    learner_id, concept_id, closed
+                )
+                if question.template_id
+            }
+            # A broken template gives no question; never choose it.
+            near_templates = [item for item in near_templates if item[1] in current]
+            open_steps = [
+                item
+                for item in open_steps
+                if item[1] not in template_ids or item[1] in current
+            ]
+
+            if not open_steps:
+                return None
+
+            if near_templates:
+                return current[nearest(near_templates)[1]]
+
+            choice = nearest(open_steps)[1]
+
+            if choice in current:
+                return current[choice]
+        else:
+            choice = nearest(open_steps)[1]
+
+        return next(
+            question for question in questions if question.question_id == choice
+        )
 
     def _least_recent_example(
         self,

@@ -19,6 +19,9 @@ class Question:
     # when it is the same.
     working: str = ""
     working_regular: str = ""
+    # Set when the question was made from a question template (see
+    # ``question_templates``): its numbers were chosen for one learner.
+    template_id: str = ""
 
     def __post_init__(self) -> None:
         """Validate question information."""

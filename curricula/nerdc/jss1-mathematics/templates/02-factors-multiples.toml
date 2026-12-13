@@ -1,0 +1,225 @@
+# Question templates for JSS1 Factors and multiples.
+
+[[templates]]
+id = "jss1_factors_multiples_t1"
+concept = "jss1_factors_multiples"
+difficulty = 0.25
+type = "short_answer"
+prompt = "What is the {ordinal(k)} multiple of {n}?"
+answer = "n * k"
+format = "int"
+working = [
+    "The multiples of {n} are what you get when you multiply {n} by 1, 2, 3, and so on: {join(', ', multiples(n, 4))}, ...",
+    "The {ordinal(k)} multiple is {n} × {k}.",
+    "{n} × {k} = {answer}.",
+]
+
+[templates.vars]
+n = "randint(3, 15)"
+k = "randint(4, 12)"
+
+[[templates]]
+id = "jss1_factors_multiples_t2"
+concept = "jss1_factors_multiples"
+difficulty = 0.4
+type = "multiple_choice"
+prompt = "Which of these is a factor of {n}?"
+answer = "f"
+options = ["w1", "w2", "w3"]
+where = ["n % w1 != 0", "n % w2 != 0", "n % w3 != 0", "f != 1", "f != n"]
+working = [
+    "A factor of {n} divides {n} exactly, with no remainder.",
+    "{n} ÷ {f} = {n // f}, with no remainder, so {f} is a factor.",
+    "The others leave a remainder: {n} ÷ {w1} leaves {n % w1}, {n} ÷ {w2} leaves {n % w2}, {n} ÷ {w3} leaves {n % w3}.",
+]
+checks = ["n % answer == 0"]
+
+[templates.vars]
+n = "choice(24, 30, 36, 40, 42, 45, 48, 56, 60, 63, 72, 84, 90, 96)"
+f = "choice(factors(n))"
+picked = "sample(3, 7, 9, 11, 13, 14, 16, 17, 19, 22, 23, 25, 26, 27, 32, 35)"
+w1 = "picked[0]"
+w2 = "picked[1]"
+w3 = "picked[2]"
+
+[[templates]]
+id = "jss1_factors_multiples_t3"
+concept = "jss1_factors_multiples"
+difficulty = 0.55
+type = "short_answer"
+prompt = "How many factors does {n} have?"
+answer = "len(factors(n))"
+format = "int"
+working = [
+    "A factor divides {n} exactly. Find them in pairs that multiply to make {n}, starting with 1 × {n}.",
+    "The factors of {n} are {join(', ', factors(n))}.",
+    "Count them: there are {answer}.",
+]
+
+[templates.vars]
+n = "randint(12, 100)"
+
+[[templates]]
+id = "jss1_prime_factorisation_t1"
+concept = "jss1_prime_factorisation"
+difficulty = 0.25
+type = "multiple_choice"
+prompt = "Which of these numbers is prime?"
+answer = "p"
+options = ["c1", "c2", "c3"]
+where = [
+    "is_prime(p)",
+    "not is_prime(c1)",
+    "not is_prime(c2)",
+    "not is_prime(c3)",
+    "c1 != c2",
+    "c2 != c3",
+    "c1 != c3",
+]
+working = [
+    "A prime number has exactly two factors: 1 and itself.",
+    "{c1} = {factors(c1)[1]} × {c1 // factors(c1)[1]}, {c2} = {factors(c2)[1]} × {c2 // factors(c2)[1]} and {c3} = {factors(c3)[1]} × {c3 // factors(c3)[1]}, so they are not prime.",
+    "No whole number except 1 and {p} divides {p} exactly, so {p} is prime.",
+]
+checks = ["len(factors(answer)) == 2"]
+
+[templates.vars]
+p = "choice(11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97)"
+odd_composites = "(9, 15, 21, 25, 27, 33, 35, 39, 45, 49, 51, 55, 57, 63, 65, 69, 75, 77, 81, 85, 87, 91, 93, 95, 99)"
+picked = "sample(3, odd_composites)"
+c1 = "picked[0]"
+c2 = "picked[1]"
+c3 = "picked[2]"
+
+[[templates]]
+id = "jss1_prime_factorisation_t2"
+concept = "jss1_prime_factorisation"
+difficulty = 0.5
+type = "multiple_choice"
+prompt = "Which is the prime factorisation of {n}?"
+answer = "power_form(n)"
+options = ["power_form(n * 2)", "power_form(n * 3)", "power_form(n // 2) if n % 4 == 0 else power_form(n * 5)"]
+format = "text"
+where = ["n <= 400", "len(prime_factors(n)) >= 3"]
+working = [
+    "Divide by prime numbers, smallest first, until you reach 1.",
+    "{n} = {join(' × ', prime_factors(n))}.",
+    "Write repeated factors with a power: {answer}.",
+]
+checks = ["answer != power_form(n * 2)"]
+
+[templates.vars]
+n = "choice(2, 4, 8) * choice(3, 9, 5, 15, 7, 21) * choice(1, 1, 5, 7)"
+
+[[templates]]
+id = "jss1_prime_factorisation_t3"
+concept = "jss1_prime_factorisation"
+difficulty = 0.7
+type = "short_answer"
+prompt = "What is the largest prime factor of {n}?"
+answer = "max(prime_factors(n))"
+format = "int"
+where = ["n <= 999", "len(prime_factors(n)) >= 3"]
+working = [
+    "Write {n} as a product of prime numbers, dividing by the smallest prime each time.",
+    "{n} = {join(' × ', prime_factors(n))}.",
+    "The largest prime in the list is {answer}.",
+]
+checks = ["is_prime(answer)", "n % answer == 0"]
+
+[templates.vars]
+n = "choice(2, 3, 5, 6, 10, 15, 30) * choice(7, 11, 13, 17, 19, 23, 29, 31) * choice(1, 2, 3)"
+
+[[templates]]
+id = "jss1_hcf_t1"
+concept = "jss1_hcf"
+difficulty = 0.3
+type = "short_answer"
+prompt = "What is the HCF of {a} and {b}?"
+answer = "gcd(a, b)"
+format = "int"
+where = ["a != b", "gcd(x, y) == 1"]
+working = [
+    "HCF means Highest Common Factor: the biggest number that divides both numbers exactly.",
+    "Factors of {a}: {join(', ', factors(a))}.",
+    "Factors of {b}: {join(', ', factors(b))}.",
+    "The biggest number in both lists is {answer}.",
+]
+checks = ["a % answer == 0", "b % answer == 0"]
+
+[templates.vars]
+g = "randint(2, 12)"
+x = "randint(1, 7)"
+y = "randint(2, 8)"
+a = "g * x"
+b = "g * y"
+
+[[templates]]
+id = "jss1_hcf_t2"
+concept = "jss1_hcf"
+difficulty = 0.65
+type = "short_answer"
+prompt = "What is the HCF of {a}, {b} and {c}?"
+answer = "gcd(a, b, c)"
+format = "int"
+where = ["a != b", "b != c", "a != c", "gcd(x, y, z) == 1", "max(a, b, c) <= 120"]
+working = [
+    "HCF means Highest Common Factor: the biggest number that divides all three numbers exactly.",
+    "Factors of {a}: {join(', ', factors(a))}.",
+    "Factors of {b}: {join(', ', factors(b))}.",
+    "Factors of {c}: {join(', ', factors(c))}.",
+    "The biggest number in all three lists is {answer}.",
+]
+checks = ["a % answer == 0", "b % answer == 0", "c % answer == 0"]
+
+[templates.vars]
+g = "randint(2, 15)"
+x = "randint(1, 9)"
+y = "randint(2, 9)"
+z = "randint(2, 9)"
+a = "g * x"
+b = "g * y"
+c = "g * z"
+
+[[templates]]
+id = "jss1_lcm_t1"
+concept = "jss1_lcm"
+difficulty = 0.3
+type = "short_answer"
+prompt = "What is the LCM of {a} and {b}?"
+answer = "lcm(a, b)"
+format = "int"
+where = ["a < b", "lcm(a, b) // a <= 12"]
+working = [
+    "LCM means Lowest Common Multiple: the smallest number that is in the times table of both numbers.",
+    "Multiples of {b}: {join(', ', multiples(b, answer // b))}.",
+    "Multiples of {a}: {join(', ', multiples(a, answer // a))}.",
+    "The first number in both lists is {answer}.",
+]
+checks = ["answer % a == 0", "answer % b == 0"]
+
+[templates.vars]
+a = "randint(2, 12)"
+b = "randint(3, 15)"
+
+[[templates]]
+id = "jss1_lcm_t2"
+concept = "jss1_lcm"
+difficulty = 0.65
+type = "short_answer"
+prompt = "What is the LCM of {a}, {b} and {c}?"
+answer = "lcm(a, b, c)"
+format = "int"
+where = ["a < b", "b < c", "lcm(a, b, c) // c <= 10", "lcm(a, b, c) != c"]
+working = [
+    "LCM means Lowest Common Multiple: the smallest number in the times tables of all three numbers.",
+    "Go through the multiples of the biggest number, {c}: {join(', ', multiples(c, answer // c))}.",
+    "Check each one until {a} and {b} both divide it exactly: {answer} ÷ {a} = {answer // a} and {answer} ÷ {b} = {answer // b}.",
+    "So the LCM is {answer}.",
+]
+checks = ["answer % a == 0", "answer % b == 0", "answer % c == 0"]
+
+[templates.vars]
+a = "randint(2, 8)"
+b = "randint(3, 10)"
+c = "randint(4, 15)"

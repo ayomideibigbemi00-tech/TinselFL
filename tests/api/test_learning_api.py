@@ -172,3 +172,64 @@ def test_working_comes_only_with_the_answer(sign_in):
 
     assert result["working"] == "1. Every step.\n\nAnswer: x"
     assert result["working_regular"] == "1. Short."
+
+
+def test_template_questions_work_through_the_api(sign_in):
+    from dataclasses import replace
+
+    from tinsel_edu.question_templates import QuestionTemplate
+    from tinsel_edu.seed import build_demo_curriculum
+
+    times_table = QuestionTemplate.from_spec(
+        {
+            "id": "mf_times_t1",
+            "concept": "multiplication_facts",
+            # Easier than every fixed question, so the evaluation opens with it.
+            "difficulty": 0.05,
+            "type": "short_answer",
+            "prompt": "What is {a} × {b}?",
+            "answer": "a * b",
+            "vars": {"a": "randint(2, 12)", "b": "randint(2, 12)"},
+            "working": ["{a} × {b} = {answer}."],
+        }
+    )
+    signed_in = sign_in("template_api_test", "ana")
+    seed_institution(
+        signed_in.repositories["database"],
+        replace(build_demo_curriculum(), templates=(times_table,)),
+    )
+    client = TestClient(create_app(), headers=signed_in.headers)
+
+    def first_question():
+        return next_activity(
+            client, path="evaluation_first", concept_id="multiplication_facts"
+        ).json()["question"]
+
+    question = first_question()
+
+    assert question["question_id"].startswith("mf_times_t1@")
+    assert "correct_answer" not in question
+    assert first_question() == question
+
+    a, b = (int(part) for part in question["prompt"][8:-1].split(" × "))
+    result = client.post(
+        "/api/v1/learners/ana/answers",
+        json={"question_id": question["question_id"], "submitted_answer": str(a * b)},
+    )
+
+    assert result.status_code == 200
+    assert result.json()["is_correct"] is True
+    assert result.json()["working"] == f"1. {a} × {b} = {a * b}.\n\nAnswer: {a * b}"
+
+    again = client.post(
+        "/api/v1/learners/ana/answers",
+        json={"question_id": question["question_id"], "submitted_answer": "1"},
+    )
+
+    assert again.status_code == 409
+    assert first_question()["question_id"] != question["question_id"]
+
+    evaluation = next_activity(
+        client, path="evaluation_first", concept_id="multiplication_facts"
+    ).json()["evaluation"]
+    assert evaluation["items"][0]["prompt"] == question["prompt"]

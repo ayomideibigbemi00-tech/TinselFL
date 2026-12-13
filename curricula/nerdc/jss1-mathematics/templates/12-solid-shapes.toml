@@ -1,0 +1,64 @@
+# Question templates for JSS1 Solid shapes.
+
+[[templates]]
+id = "jss1_cubes_cuboids_t1"
+concept = "jss1_cubes_cuboids"
+difficulty = 0.5
+type = "short_answer"
+prompt = "How many {part} does {article} {name} prism have?"
+answer = "(n + 2, 2 * n, 3 * n)[which]"
+format = "int"
+working = [
+    "A prism has the same shape at both ends, joined by rectangles. Each end of {article} {name} prism is {base_article} {base} with {n} sides, so it has {n} corners and {n} edges.",
+    "{why}",
+    "So the prism has {answer} {part}.",
+]
+
+[templates.vars]
+pair = "choice(('triangular', 3, 'a', 'triangle', 'a'), ('pentagonal', 5, 'a', 'pentagon', 'a'), ('hexagonal', 6, 'a', 'hexagon', 'a'), ('octagonal', 8, 'an', 'octagon', 'an'), ('heptagonal', 7, 'a', 'heptagon', 'a'))"
+name = "pair[0]"
+n = "pair[1]"
+article = "pair[2]"
+base = "pair[3]"
+base_article = "pair[4]"
+which = "randint(0, 2)"
+part = "('faces', 'vertices (corners)', 'edges')[which]"
+why = "('Faces: 2 ends + ' + text(n) + ' rectangles = ' + text(n + 2) + '.', 'Vertices: ' + text(n) + ' corners at each of the 2 ends = ' + text(2 * n) + '.', 'Edges: ' + text(n) + ' round each end, plus ' + text(n) + ' joining the ends = ' + text(3 * n) + '.')[which]"
+
+[[templates]]
+id = "jss1_volume_cuboid_t1"
+concept = "jss1_volume_cuboid"
+difficulty = 0.3
+type = "short_answer"
+prompt = "A cuboid is {l} cm by {w} cm by {h} cm. What is its volume, in cm³? Give the number without commas."
+answer = "l * w * h"
+format = "int"
+working = [
+    "Volume is the space inside a solid. For a cuboid, volume = length × width × height.",
+    "{l} × {w} = {l * w}.",
+    "{l * w} × {h} = {answer:comma} cm³.",
+]
+
+[templates.vars]
+l = "randint(3, 20)"
+w = "randint(2, 15)"
+h = "randint(2, 12)"
+
+[[templates]]
+id = "jss1_volume_cuboid_t2"
+concept = "jss1_volume_cuboid"
+difficulty = 0.6
+type = "short_answer"
+prompt = "A water tank measures {l} cm by {w} cm by {h} cm. How many litres does it hold when full?"
+answer = "frac(l * w * h, 1000)"
+format = "decimal"
+working = [
+    "Volume = length × width × height = {l} × {w} × {h} = {l * w * h:comma} cm³.",
+    "1 litre = 1,000 cm³, so divide by 1,000.",
+    "{l * w * h:comma} ÷ 1,000 = {answer:decimal} litres.",
+]
+
+[templates.vars]
+l = "10 * randint(3, 12)"
+w = "10 * randint(2, 9)"
+h = "10 * randint(2, 8)"
