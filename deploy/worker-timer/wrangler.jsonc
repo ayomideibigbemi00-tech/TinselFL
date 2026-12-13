@@ -1,0 +1,9 @@
+// Cloudflare Worker: starts the GitHub content worker every 30 minutes.
+// Deploy from the dashboard (paste index.js) or with
+// `npx wrangler deploy` in this folder. See docs/content-generation.md.
+{
+  "name": "tinsel-worker-timer",
+  "main": "index.js",
+  "compatibility_date": "2026-12-09",
+  "triggers": { "crons": ["7,37 * * * *"] }
+}

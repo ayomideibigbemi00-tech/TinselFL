@@ -186,6 +186,30 @@ draft back. It prints counts only, because GitHub Actions logs are public.
    write". Add `TINSEL_GITHUB_TOKEN=<it>` to `deploy/pythonanywhere.env` and
    Reload. (PythonAnywhere's free allowlist includes `.github.com`, checked 12 December 2026.)
 
+### A steadier timer
+
+GitHub's own timer is best-effort on free accounts: after the workflow was
+added it first ran 13 hours later, then skipped hours at a time (December
+2026). `deploy/worker-timer/` is a small Cloudflare Worker (free plan) whose
+cron trigger starts the workflow at :07 and :37 past every hour through
+GitHub's `workflow_dispatch` API. GitHub's timer stays as a backup; the
+workflow's concurrency group stops two runs overlapping, and a run with
+nothing waiting ends in under a minute.
+
+Setup, in the Cloudflare dashboard:
+
+1. Workers & Pages > Create > Worker ("Start with Hello World"), name it
+   `tinsel-worker-timer`, Deploy.
+2. Edit code: replace everything with `deploy/worker-timer/index.js`, Deploy.
+3. Settings > Variables and Secrets > Add: type Secret, name `GITHUB_TOKEN`,
+   value = a fine-grained GitHub token for this repository only with
+   "Actions: Read and write" (the Run now token works).
+4. Settings > Trigger events > Add > Cron triggers: `7,37 * * * *`.
+
+Check: the workflow's run list on GitHub shows runs started by
+`workflow_dispatch` at :07 and :37. The Worker's logs show only
+"ok 204" or "failed <status>", never the token.
+
 ## Other subjects (English, Science, ...)
 
 Status: built (December 2026). First live trial, 13 December, JSS1 English
@@ -193,8 +217,10 @@ Status: built (December 2026). First live trial, 13 December, JSS1 English
 concepts, 30 worked examples, 54 questions, about 1,700 neurons and 10
 minutes; answers hand-checked correct. It showed overlapping concepts, HTML
 tags, worked examples that said "the lesson says" and true/false items
-written as questions, which are now refused or prompted against (prompt
-`g2`). Code: `tools/generate/general.py`. Maths answers are computed; other subjects'
+written as questions, which are now refused or prompted against. A second
+trial ("The long vowel /iː/", a week that also teaches verbs) ran out of
+allowance; it showed drafts and reviews following the week's title instead
+of the concept, which the prompts now prevent (`g3`/`gr2`). Code: `tools/generate/general.py`. Maths answers are computed; other subjects'
 answers cannot be, so trust comes from these instead:
 
 1. **Only answer forms code can grade**: multiple choice (exactly 4
