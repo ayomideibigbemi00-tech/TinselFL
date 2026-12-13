@@ -39,6 +39,7 @@ localhost:11434) or ``auto`` (Cloudflare, then Ollama).
 from __future__ import annotations
 
 import argparse
+import datetime
 import os
 import sys
 from pathlib import Path
@@ -138,6 +139,14 @@ def main(argv: list[str] | None = None) -> int:
     worker.add_argument(
         "--review", default=os.environ.get("TINSEL_REVIEW_MODELS", "auto")
     )
+    worker.add_argument(
+        "--until",
+        default=None,
+        metavar="HH:MM",
+        help="keep working until this local time (e.g. 06:30 the next "
+        "morning), waiting when nothing is queued; for a PC left on overnight",
+    )
+    worker.add_argument("--idle-minutes", type=float, default=15.0)
 
     trial = commands.add_parser(
         "scheme-topic", help="write one topic of a scheme of work, without the server"
@@ -300,8 +309,28 @@ def _scheme_topic(args: argparse.Namespace, log: GenerationLog) -> int:
     return 0 if "Written and accepted" in report else 1
 
 
+def local_now() -> datetime.datetime:
+    """The time on this machine's clock, in its own time zone."""
+
+    return datetime.datetime.now().astimezone()
+
+
+def stop_time(text: str, now: datetime.datetime) -> datetime.datetime:
+    """The next time the clock shows ``HH:MM``: today if it is still ahead,
+    otherwise tomorrow (so 06:30 given at 23:00 means the next morning)."""
+
+    try:
+        hours, minutes = (int(part) for part in text.strip().split(":"))
+        clock = datetime.time(hours, minutes)
+    except ValueError:
+        raise ValueError(f"--until wants a time like 06:30, not {text!r}") from None
+
+    until = datetime.datetime.combine(now.date(), clock, tzinfo=now.tzinfo)
+    return until if until > now else until + datetime.timedelta(days=1)
+
+
 def _worker(args: argparse.Namespace) -> int:
-    from .worker import WorkerClient, run
+    from .worker import WorkerClient, run, run_until
 
     token = os.environ.get("TINSEL_WORKER_TOKEN", "").strip()
 
@@ -316,9 +345,27 @@ def _worker(args: argparse.Namespace) -> int:
         print(f"error: {exc}", file=sys.stderr)
         return 2
 
-    summary = run(
-        WorkerClient(args.api, token), drafter, reviewer, max_jobs=args.max_jobs
-    )
+    client = WorkerClient(args.api, token)
+
+    if args.until:
+        try:
+            until = stop_time(args.until, local_now())
+        except ValueError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 2
+
+        print(f"Working until {until:%Y-%m-%d %H:%M}.")
+        summary = run_until(
+            client,
+            drafter,
+            reviewer,
+            until=until,
+            idle_minutes=args.idle_minutes,
+            say=lambda text: print(f"{local_now():%H:%M} {text}"),
+        )
+    else:
+        summary = run(client, drafter, reviewer, max_jobs=args.max_jobs)
+
     print(
         f"Claimed {summary.claimed}, done {summary.done}, failed {summary.failed}, "
         f"handed back {summary.handed_back}. Stopped: {summary.stopped or 'job limit'}."

@@ -55,3 +55,7 @@ tinsel-backup-private*.pem
 
 # Wrangler (Cloudflare) local state
 .wrangler/
+
+# The overnight worker's secrets and logs on a PC (deploy/pc-worker)
+deploy/pc-worker/worker.env
+deploy/pc-worker/logs/
