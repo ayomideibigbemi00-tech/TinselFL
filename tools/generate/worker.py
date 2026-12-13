@@ -19,10 +19,12 @@ text, school names or model replies.
 
 from __future__ import annotations
 
+import datetime
 import json
 import re
 import shutil
 import tempfile
+import time
 import tomllib
 import urllib.error
 import urllib.request
@@ -623,3 +625,52 @@ def run(
             say(f"Job {summary.claimed}: refused by the server's checks")
 
     return summary
+
+
+def run_until(
+    client: WorkerClient,
+    drafter: ModelRunner,
+    reviewer: ModelRunner,
+    *,
+    until: datetime.datetime,
+    idle_minutes: float = 15.0,
+    say=print,
+    now=lambda: datetime.datetime.now().astimezone(),
+    sleep=time.sleep,
+) -> RunSummary:
+    """Keep writing topics until ``until`` (local time), for a PC that works
+    overnight. When nothing is waiting, the models cannot be reached or the
+    server does not answer, wait ``idle_minutes`` and try again. A new topic
+    is never started after ``until``; one already started is finished, so a
+    run can end a little later than ``until``."""
+
+    total = RunSummary()
+
+    while now() < until:
+        try:
+            summary = run(client, drafter, reviewer, max_jobs=1, say=say)
+        except (OSError, RuntimeError, ValueError) as exc:
+            # The server is down or the network dropped: no job was lost
+            # (an unanswered claim goes back to the queue by itself).
+            say(f"The server could not be reached ({type(exc).__name__}); waiting")
+            summary = RunSummary(stopped="server unreachable")
+
+        total.claimed += summary.claimed
+        total.done += summary.done
+        total.failed += summary.failed
+        total.handed_back += summary.handed_back
+
+        if summary.claimed and not summary.handed_back:
+            continue  # straight on to the next topic
+
+        # Nothing waiting, models unreachable or the server down: rest.
+        rest = min(idle_minutes * 60, max(0.0, (until - now()).total_seconds()))
+
+        if rest <= 0:
+            break
+
+        say(f"Waiting {rest / 60:.0f} minutes ({summary.stopped or 'idle'})")
+        sleep(rest)
+
+    total.stopped = "reached the stop time"
+    return total

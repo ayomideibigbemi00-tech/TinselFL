@@ -151,6 +151,18 @@ Cloudflare first and falls back to Ollama. Back up the model folder
 (`%USERPROFILE%\.ollama\models` on Windows) to an external drive: the
 weights are Apache 2.0, so the copy is ours to keep.
 
+Ollama runs are given a 16k-token context (`OLLAMA_NUM_CTX` changes it);
+Ollama's own default would cut off our prompts and long replies.
+
+**Overnight on E's PC** (E's choice, 13 December 2026, until Cloudflare is
+paid for): `deploy/pc-worker/README.md`. A Windows scheduled task runs
+`python -m tools.generate worker --draft ollama --review ollama --until
+06:30` every night from 23:00. `--until` keeps claiming topics until that
+local time, resting 15 minutes when nothing is queued, the models are
+unreachable or the server is down. It shares the queue with GitHub's
+Cloudflare runs. This PC's speed has not been measured yet (the README's
+first-night trial does that).
+
 ## Worker (school uploads)
 
 `python -m tools.generate worker` writes the topics schools are waiting for

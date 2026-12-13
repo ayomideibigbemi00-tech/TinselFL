@@ -32,6 +32,10 @@ DEFAULT_OLLAMA_MODEL = "gemma4:26b"
 # Tinsel's own checks do the verifying, so it is switched off by default.
 DEFAULT_CLOUDFLARE_OPTIONS: dict = {"chat_template_kwargs": {"enable_thinking": False}}
 DEFAULT_OLLAMA_HOST = "http://localhost:11434"
+# Ollama's own default context (a few thousand tokens) would cut off our
+# prompts and long replies; 16k holds a concept's prompt and reply. Set
+# OLLAMA_NUM_CTX to change it (more needs more RAM).
+DEFAULT_OLLAMA_CONTEXT = 16384
 
 # Cloudflare bills Workers AI in "neurons". Per million (input, output) tokens,
 # from https://developers.cloudflare.com/workers-ai/platform/pricing/
@@ -244,11 +248,14 @@ class OllamaRunner:
 
     model: str = DEFAULT_OLLAMA_MODEL
     host: str = DEFAULT_OLLAMA_HOST
-    timeout: float = 1800.0
+    # A PC without a big GPU writes a few tokens a second, so a long reply
+    # can take most of an hour.
+    timeout: float = 3600.0
     transport: Transport = http_post_json
     name: str = "ollama"
     # False for most models; gpt-oss only takes a level ("low" is its least).
     think: bool | str = False
+    context: int = DEFAULT_OLLAMA_CONTEXT
 
     @classmethod
     def from_environment(cls, model: str | None = None) -> OllamaRunner:
@@ -257,10 +264,19 @@ class OllamaRunner:
         if not host.startswith(("http://", "https://")):
             host = f"http://{host}"
 
-        return cls(model or DEFAULT_OLLAMA_MODEL, host.rstrip("/"))
+        context = os.environ.get("OLLAMA_NUM_CTX", "").strip()
+
+        return cls(
+            model or DEFAULT_OLLAMA_MODEL,
+            host.rstrip("/"),
+            context=int(context) if context.isdigit() else DEFAULT_OLLAMA_CONTEXT,
+        )
 
     def complete(self, system: str, prompt: str, *, max_tokens: int) -> Completion:
         started = time.monotonic()
+        # The reply must fit in the context after the prompt (about 3
+        # characters a token), or Ollama would drop the prompt's start.
+        room = self.context - (len(system) + len(prompt)) // 3
         reply = self.transport(
             f"{self.host}/api/chat",
             {
@@ -268,7 +284,10 @@ class OllamaRunner:
                 "messages": _messages(system, prompt),
                 "stream": False,
                 "think": self.think,
-                "options": {"num_predict": max_tokens},
+                "options": {
+                    "num_predict": min(max_tokens, max(1024, room)),
+                    "num_ctx": self.context,
+                },
             },
             {},
             self.timeout,
