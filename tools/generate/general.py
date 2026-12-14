@@ -65,7 +65,16 @@ MIN_SOURCE_WORDS = 4
 MAX_TRUE_FALSE_SHARE = 0.4
 BANNED_OPTIONS = re.compile(
     r"^(all|none|both|neither) (of )?(the )?(above|these|options)\b"
+    r"|^none\.?$"
     r"|^(a|b|c|d) and (a|b|c|d)$",
+    re.IGNORECASE,
+)
+# Rude words a model may put in as a distractor (a live trial offered 'piss'
+# beside 'piece'). Whole words only, so 'scrap', 'cockerel' or the Bible's
+# 'Shittim' pass.
+UNSUITABLE = re.compile(
+    r"\b(piss(es|ed|ing)?|shit(s|ty)?|fuck\w*|bitch(es|y)?|bastards?|crap(py)?"
+    r"|arse(s|hole|holes)?|assholes?|wank(er|ers|ing)?|sluts?|bollocks|twats?)\b",
     re.IGNORECASE,
 )
 
@@ -307,12 +316,19 @@ _LESSON_TALK = re.compile(r"\b(the|this|our) lesson\b", re.IGNORECASE)
 
 
 def _check_plain(verdict: Verdict, *texts: str) -> None:
-    """The app shows text as it is, so HTML or Markdown would show as code."""
+    """The app shows text as it is, so HTML or Markdown would show as code,
+    and it is read by children, so no rude words."""
 
     if any(_MARKUP.search(text) for text in texts):
         verdict.fail("format", "plain text only: no HTML or Markdown")
     else:
         verdict.passed("format")
+
+    # Children read every option, wrong ones included.
+    if any(UNSUITABLE.search(text) for text in texts):
+        verdict.fail("unsuitable", "no rude words, not even as a wrong option")
+    else:
+        verdict.passed("unsuitable")
 
 
 def verify_general_lesson(draft: dict) -> Verdict:

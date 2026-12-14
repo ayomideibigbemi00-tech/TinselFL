@@ -245,10 +245,12 @@ answers cannot be, so trust comes from these instead:
    are only tested on what they were taught, and the lessons become the one
    thing to fact-check. `source` is kept in the topic file; the loader
    ignores it.
-3. **Code checks**: plain text only (no HTML or Markdown), true/false
+3. **Code checks**: plain text only (no HTML or Markdown), no rude words
+   anywhere, wrong options included (a live trial offered "piss" beside
+   "piece"; the list is `UNSUITABLE` in `general.py`), true/false
    items are statements, worked examples reason about the subject rather
    than "the lesson", one right option, no repeated options, no "all/none of
-   the above", the question must not contain the answer's words unless it
+   the above" or a bare "none", the question must not contain the answer's words unless it
    names every option ("In 'Ada ran home', which word is the noun?" is
    fine), the right option must not be far longer than the rest, reading
    level, no repeats, rising difficulty. Options are shuffled (fixed per
