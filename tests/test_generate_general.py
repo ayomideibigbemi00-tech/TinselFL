@@ -143,6 +143,9 @@ def test_the_answer_takes_its_options_case():
         ({"options": ["house1", "run1", "House1", "blue1"]}, "options"),
         ({"options": ["house1", "run1", "None of the above", "blue1"]}, "options"),
         ({"options": ["house1", "run1", "All of these", "blue1"]}, "options"),
+        ({"options": ["house1", "run1", "none", "blue1"]}, "options"),
+        ({"options": ["house1", "run1", "piss", "blue1"]}, "unsuitable"),
+        ({"explanation": "Do not write crap here."}, "unsuitable"),
         ({"answer": "table1"}, "options"),
         ({"prompt": "Is house1 the noun here?"}, "giveaway"),
         (
@@ -198,6 +201,20 @@ def test_a_repeated_question_is_dropped():
     assert (
         verify_general_question(choice(1), seen, [LESSON]).checks["duplicate"] is False
     )
+
+
+def test_clean_words_that_hold_a_rude_one_pass():
+    question = choice(1, options=["house1", "scrap", "cockerel", "Shittim"])
+
+    assert verify_general_question(question, set(), [LESSON]).kept
+
+
+def test_worked_examples_with_rude_words_are_refused():
+    rude = example(1) | {
+        "body": "Which word is a noun: piss or house1?\nAnswer: house1"
+    }
+
+    assert verify_general_example(rude).checks["unsuitable"] is False
 
 
 def test_worked_examples_must_end_with_their_answer():
