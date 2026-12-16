@@ -4,6 +4,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -144,11 +145,18 @@ export function LearnerProvider({
   // If Tinsel has no name yet but the login provider does (the learner typed
   // it at sign-up), save it once so they are never greeted by an ID.
   const providerName = session.providerName?.trim();
+  const syncedProviderName = useRef(false);
 
   useEffect(() => {
-    if (me && !me.account.display_name.trim() && providerName) {
+    if (
+      me &&
+      !me.account.display_name.trim() &&
+      providerName &&
+      !syncedProviderName.current
+    ) {
+      syncedProviderName.current = true;
       accountApi
-        .updateProfile(providerName)
+        .updateProfile(providerName.slice(0, 80))
         .then(() => refreshMe())
         .catch(() => undefined);
     }

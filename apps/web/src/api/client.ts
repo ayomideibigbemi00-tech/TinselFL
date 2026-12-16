@@ -48,6 +48,8 @@ export function createApi(
   institutionId: () => string | null,
   baseUrl: string = import.meta.env.VITE_API_URL ?? "",
 ) {
+  const normalizedBaseUrl = baseUrl.replace(/\/+$/, "");
+
   async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
     const headers: Record<string, string> = {
       ...(await authHeaders()),
@@ -59,14 +61,25 @@ export function createApi(
       headers["X-Tinsel-Institution"] = institution;
     }
 
-    const response = await fetch(`${baseUrl}${path}`, { ...init, headers });
+    const response = await fetch(`${normalizedBaseUrl}${path}`, { ...init, headers });
 
     if (!response.ok) {
-      let detail = response.statusText;
+      let detail = response.statusText || `Request failed (${response.status})`;
 
       try {
         const body = await response.json();
-        detail = typeof body.detail === "string" ? body.detail : detail;
+        if (typeof body.detail === "string" && body.detail.trim()) {
+          detail = body.detail;
+        } else if (Array.isArray(body.detail)) {
+          const messages = body.detail
+            .map((item: { msg?: unknown }) =>
+              typeof item?.msg === "string" ? item.msg : "",
+            )
+            .filter(Boolean);
+          if (messages.length > 0) {
+            detail = messages.join("; ");
+          }
+        }
       } catch {
         // Keep the status text.
       }

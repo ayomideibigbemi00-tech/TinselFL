@@ -33,4 +33,22 @@ describe("createApi", () => {
 
     expect(calls[0].path).toBe("/api/v1/subjects/a%2Fb/topics");
   });
+
+  it("joins FastAPI 422 validation error arrays and strips trailing baseUrl slashes", async () => {
+    const calls = fakeFetch({
+      "GET /api/v1/me": () =>
+        new Response(
+          JSON.stringify({
+            detail: [{ msg: "Field required" }, { msg: "Value too long" }],
+          }),
+          { status: 422 },
+        ),
+    });
+    const api = createApi(async () => ({}), () => null, "https://api.example.com///");
+
+    await expect(api.me()).rejects.toEqual(
+      new ApiError(422, "Field required; Value too long"),
+    );
+    expect(calls[0].path).toBe("/api/v1/me");
+  });
 });

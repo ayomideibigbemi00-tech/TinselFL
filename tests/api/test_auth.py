@@ -81,6 +81,7 @@ def test_missing_or_malformed_header_is_refused(keys, header):
         {"nbf": int(time.time()) + 600},
         {"iss": "https://someone-else.example"},
         {"azp": "https://evil.example"},
+        {"azp": None},
         {"sub": None},
     ],
 )

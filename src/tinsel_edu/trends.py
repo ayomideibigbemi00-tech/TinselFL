@@ -1,5 +1,6 @@
 """Calculate learner performance trends from assessment responses."""
 
+import math
 from collections.abc import Iterable
 
 from .responses import LearnerResponse
@@ -57,9 +58,16 @@ def calculate_performance_trend(
 
     change = recent_accuracy - previous_accuracy
 
-    if change >= threshold:
+    if threshold == 0.0:
+        if change > 0.0:
+            trend = "improving"
+        elif change < 0.0:
+            trend = "declining"
+        else:
+            trend = "stable"
+    elif change >= threshold or math.isclose(change, threshold, abs_tol=1e-12):
         trend = "improving"
-    elif change <= -threshold:
+    elif change <= -threshold or math.isclose(change, -threshold, abs_tol=1e-12):
         trend = "declining"
     else:
         trend = "stable"

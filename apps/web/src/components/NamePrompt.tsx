@@ -17,12 +17,14 @@ export function NamePrompt() {
     }
 
     setBusy(true);
+    setError(null);
 
     try {
       await api.updateProfile(name);
       await refreshMe();
     } catch (exc) {
       setError(exc instanceof Error ? exc.message : "Could not save your name");
+    } finally {
       setBusy(false);
     }
   }

@@ -324,3 +324,72 @@ def test_overlong_provider_name_is_capped_not_rejected(directory):
     assert len(filled.display_name) == 80
     assert fresh.display_name.startswith("Bola B")
     assert len(fresh.display_name) == 80
+
+
+def test_concurrent_first_sign_in_returns_one_account(directory):
+    from concurrent.futures import ThreadPoolExecutor
+
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        futures = [
+            pool.submit(directory.sign_in, "clerk", "race_user", "Ada Obi")
+            for _ in range(6)
+        ]
+        accounts = [future.result() for future in futures]
+
+    assert len({item.account_id for item in accounts}) == 1
+
+
+def test_concurrent_invite_code_redemption_enforces_max_uses(directory):
+    from concurrent.futures import ThreadPoolExecutor
+
+    directory.create_school("greenfield", "Greenfield", ACTIVE)
+    account(directory, "principal")
+    directory.add_member("principal", "greenfield", SCHOOL_ADMIN)
+    learners = [f"learner_{i}" for i in range(6)]
+    for learner in learners:
+        account(directory, learner)
+
+    invite = directory.create_invite_code(
+        "greenfield", TEACHER, "principal", max_uses=1
+    )
+
+    def attempt(learner_id: str) -> bool:
+        try:
+            directory.redeem_invite_code(learner_id, invite.code)
+            return True
+        except DirectoryError:
+            return False
+
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        outcomes = list(pool.map(attempt, learners))
+
+    assert outcomes.count(True) == 1
+    assert outcomes.count(False) == 5
+
+
+def test_rejected_membership_cannot_be_reactivated_by_invite_code(directory):
+    directory.create_school("greenfield", "Greenfield", ACTIVE)
+    for name in ("principal", "ada"):
+        account(directory, name)
+    directory.add_member("principal", "greenfield", SCHOOL_ADMIN)
+    pending = directory.request_to_join("ada", "greenfield")
+    directory.decide_request(
+        pending.membership_id, approve=False, decided_by="principal"
+    )
+    invite = directory.create_invite_code("greenfield", STUDENT, "principal")
+
+    with pytest.raises(DirectoryError, match="declined"):
+        directory.redeem_invite_code("ada", invite.code)
+
+
+def test_teacher_cannot_approve_non_student_membership_request(directory):
+    directory.create_school("greenfield", "Greenfield", ACTIVE)
+    for name in ("teacher", "applicant"):
+        account(directory, name)
+    directory.add_member("teacher", "greenfield", TEACHER)
+    pending_teacher = directory.add_member("applicant", "greenfield", TEACHER, PENDING)
+
+    with pytest.raises(PermissionError, match="school admin"):
+        directory.decide_request(
+            pending_teacher.membership_id, approve=True, decided_by="teacher"
+        )

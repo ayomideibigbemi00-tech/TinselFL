@@ -106,11 +106,7 @@ class ClerkVerifier:
 
         authorized_party = claims.get("azp")
 
-        if (
-            self.authorized_parties
-            and authorized_party is not None
-            and authorized_party not in self.authorized_parties
-        ):
+        if self.authorized_parties and authorized_party not in self.authorized_parties:
             raise AuthenticationError("Token was issued for another site")
 
         return Identity(

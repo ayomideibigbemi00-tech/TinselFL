@@ -218,7 +218,8 @@ CREATE TABLE IF NOT EXISTS invite_codes (
     created_by TEXT NOT NULL REFERENCES accounts(account_id),
     expires_at INTEGER NOT NULL,
     max_uses INTEGER CHECK (max_uses IS NULL OR max_uses > 0),
-    uses INTEGER NOT NULL DEFAULT 0 CHECK (uses >= 0)
+    uses INTEGER NOT NULL DEFAULT 0 CHECK (uses >= 0),
+    CHECK (max_uses IS NULL OR uses <= max_uses)
 );
 
 -- Which classes (CLASS_LEVELS) a teacher teaches. Set by a school admin.
@@ -249,12 +250,15 @@ class Directory:
         connection = sqlite3.connect(self.path)
         connection.row_factory = sqlite3.Row
         connection.execute("PRAGMA foreign_keys = ON")
+        connection.execute("PRAGMA busy_timeout = 5000")
         return connection
 
     def initialize(self) -> None:
         """Create the schema and the built-in Tinsel Independent institution."""
 
         with closing(self.connect()) as connection, connection:
+            connection.execute("PRAGMA journal_mode = WAL")
+            connection.execute("PRAGMA synchronous = NORMAL")
             connection.executescript(SCHEMA)
             _add_missing_columns(connection)
             connection.execute(
@@ -436,22 +440,60 @@ class Directory:
 
         new_id = account_id if account_id is not None else uuid.uuid4().hex
 
-        with closing(self.connect()) as connection, connection:
-            connection.execute(
-                """
-                INSERT INTO accounts
-                    (account_id, provider, subject, display_name, email, created_at)
-                VALUES (?, ?, ?, ?, ?, ?)
-                """,
-                (new_id, provider, subject, display_name, email, _now()),
-            )
-            self._insert_membership(
-                connection,
-                new_id,
-                INDEPENDENT_INSTITUTION_ID,
-                STUDENT,
-                ACTIVE,
-            )
+        try:
+            with closing(self.connect()) as connection, connection:
+                connection.execute("BEGIN IMMEDIATE")
+                row = connection.execute(
+                    "SELECT account_id, provider, subject, display_name, email, "
+                    "is_platform_admin FROM accounts "
+                    "WHERE provider = ? AND subject = ?",
+                    (provider, subject),
+                ).fetchone()
+
+                if row is not None:
+                    existing = Account(
+                        account_id=row["account_id"],
+                        provider=row["provider"],
+                        subject=row["subject"],
+                        display_name=row["display_name"],
+                        email=row["email"],
+                        is_platform_admin=bool(row["is_platform_admin"]),
+                    )
+                    if not existing.display_name and display_name:
+                        connection.execute(
+                            "UPDATE accounts SET display_name = ? WHERE account_id = ?",
+                            (display_name, existing.account_id),
+                        )
+                        return Account(
+                            account_id=existing.account_id,
+                            provider=existing.provider,
+                            subject=existing.subject,
+                            display_name=display_name,
+                            email=existing.email,
+                            is_platform_admin=existing.is_platform_admin,
+                        )
+                    return existing
+
+                connection.execute(
+                    """
+                    INSERT INTO accounts
+                        (account_id, provider, subject, display_name, email, created_at)
+                    VALUES (?, ?, ?, ?, ?, ?)
+                    """,
+                    (new_id, provider, subject, display_name, email, _now()),
+                )
+                self._insert_membership(
+                    connection,
+                    new_id,
+                    INDEPENDENT_INSTITUTION_ID,
+                    STUDENT,
+                    ACTIVE,
+                )
+        except sqlite3.IntegrityError:
+            existing = self._account_by_subject(provider, subject)
+            if existing is not None:
+                return existing
+            raise
 
         return self.get_account(new_id)
 
@@ -669,6 +711,18 @@ class Directory:
         if not self.can_manage(decided_by, membership.institution_id):
             raise PermissionError("Not allowed to decide requests for this school")
 
+        if membership.role != STUDENT:
+            decider_account = self.get_account(decided_by)
+            decider_membership = self.active_membership(
+                decided_by, membership.institution_id
+            )
+            if not decider_account.is_platform_admin and (
+                decider_membership is None or decider_membership.role != SCHOOL_ADMIN
+            ):
+                raise PermissionError(
+                    "Only a school admin may decide staff membership requests"
+                )
+
         with closing(self.connect()) as connection, connection:
             connection.execute(
                 "UPDATE memberships SET status = ?, decided_by = ? "
@@ -739,6 +793,12 @@ class Directory:
 
         if not self.can_manage(decided_by, membership.institution_id):
             raise PermissionError("Not allowed to decide classes for this school")
+
+        if membership.role != STUDENT:
+            raise DirectoryError("Only students have a class")
+
+        if membership.status == REJECTED:
+            raise DirectoryError("This membership was declined")
 
         if membership.status == SUSPENDED or not membership.requested_class_level:
             raise DirectoryError("There is no class change waiting for a decision")
@@ -1173,48 +1233,81 @@ class Directory:
         """Join a school with an invite code."""
 
         normalized = code.strip().upper()
-
-        try:
-            invite = self._invite(normalized)
-        except KeyError as exc:
-            raise DirectoryError("Invite code not recognised") from exc
-
-        if invite.expires_at < _now():
-            raise DirectoryError("Invite code has expired")
-
-        if invite.max_uses is not None and invite.uses >= invite.max_uses:
-            raise DirectoryError("Invite code has no uses left")
-
-        institution = self.get_institution(invite.institution_id)
-
-        if institution.status != ACTIVE:
-            raise DirectoryError("This school is not active")
-
-        existing = [
-            membership
-            for membership in self.memberships(account_id)
-            if membership.institution_id == invite.institution_id
-            and membership.role == invite.role
-        ]
+        now = _now()
 
         with closing(self.connect()) as connection, connection:
-            if existing:
-                if existing[0].status == ACTIVE:
-                    raise DirectoryError("You are already a member of this school")
+            connection.execute("BEGIN IMMEDIATE")
+            invite_row = connection.execute(
+                "SELECT code, institution_id, role, expires_at, "
+                "max_uses, uses FROM invite_codes WHERE code = ?",
+                (normalized,),
+            ).fetchone()
 
-                if existing[0].status == SUSPENDED:
+            if invite_row is None:
+                raise DirectoryError("Invite code not recognised")
+
+            invite = InviteCode(**dict(invite_row))
+
+            if invite.expires_at < now:
+                raise DirectoryError("Invite code has expired")
+
+            if invite.max_uses is not None and invite.uses >= invite.max_uses:
+                raise DirectoryError("Invite code has no uses left")
+
+            inst_row = connection.execute(
+                "SELECT status FROM institutions WHERE institution_id = ?",
+                (invite.institution_id,),
+            ).fetchone()
+
+            if inst_row is None:
+                raise KeyError(f"Unknown institution: {invite.institution_id}")
+
+            if inst_row["status"] != ACTIVE:
+                raise DirectoryError("This school is not active")
+
+            existing_row = connection.execute(
+                f"SELECT {_MEMBERSHIP_COLUMNS} FROM memberships "
+                "WHERE account_id = ? AND institution_id = ? AND role = ?",
+                (account_id, invite.institution_id, invite.role),
+            ).fetchone()
+
+            if existing_row is not None:
+                existing_status = existing_row["status"]
+                if existing_status == ACTIVE:
+                    raise DirectoryError("You are already a member of this school")
+                if existing_status == SUSPENDED:
                     raise DirectoryError(
                         "Your school has suspended your membership. "
                         "Ask your school to reinstate you."
                     )
+                if existing_status == REJECTED:
+                    raise DirectoryError("Your membership for this school was declined")
 
+                cursor = connection.execute(
+                    "UPDATE invite_codes SET uses = uses + 1 "
+                    "WHERE code = ? AND expires_at >= ? "
+                    "AND (max_uses IS NULL OR uses < max_uses)",
+                    (normalized, now),
+                )
+                if cursor.rowcount != 1:
+                    raise DirectoryError("Invite code has no uses left")
+
+                membership_id = existing_row["membership_id"]
                 connection.execute(
                     "UPDATE memberships SET status = 'active', decided_by = NULL "
                     "WHERE membership_id = ?",
-                    (existing[0].membership_id,),
+                    (membership_id,),
                 )
-                membership_id = existing[0].membership_id
             else:
+                cursor = connection.execute(
+                    "UPDATE invite_codes SET uses = uses + 1 "
+                    "WHERE code = ? AND expires_at >= ? "
+                    "AND (max_uses IS NULL OR uses < max_uses)",
+                    (normalized, now),
+                )
+                if cursor.rowcount != 1:
+                    raise DirectoryError("Invite code has no uses left")
+
                 membership_id = self._insert_membership(
                     connection,
                     account_id,
@@ -1222,11 +1315,6 @@ class Directory:
                     invite.role,
                     ACTIVE,
                 )
-
-            connection.execute(
-                "UPDATE invite_codes SET uses = uses + 1 WHERE code = ?",
-                (normalized,),
-            )
 
         return self.get_membership(membership_id)
 

@@ -19,20 +19,38 @@ def normalize_answer(answer: str) -> str:
 
 
 # A plain number: optional sign, digits (thousands may be grouped in threes
-# with commas or spaces) and an optional decimal part. No fractions, exponents
-# or units.
-_PLAIN_NUMBER = re.compile(r"[-+]?(?:\d{1,3}(?:[, ]\d{3})+|\d+)?(?:\.\d+)?")
+# consistently with commas or spaces) and an optional decimal part. No
+# fractions, exponents or units.
+_PLAIN_NUMBER = re.compile(
+    r"[-+]?(?:\d{1,3}(?:,\d{3})+|\d{1,3}(?: \d{3})+|\d+)?(?:\.\d+)?"
+)
+_LEADING_ZERO_CODE = re.compile(r"[-+]?0\d+")
 
 
 def _as_number(answer: str) -> Decimal | None:
     """Read a normalized answer as a plain number, or return None.
 
-    Accepts a leading naira sign, thousands separators (commas or spaces) and
-    a Unicode minus sign, so "₦28,800", "28 800", "28800" and "28800.00" all
-    read as the same number.
+    Accepts a leading naira sign (before or after a sign), thousands separators
+    (commas or spaces) and a Unicode minus sign, so "₦28,800", "28 800",
+    "28800" and "28800.00" all read as the same number. Multi-digit integers
+    with a leading zero (such as 3-figure bearings "090" or binary codes
+    "00111") are not treated as plain numbers so exact formatting is preserved.
     """
 
-    text = answer.replace("\u2212", "-").removeprefix("₦").strip()
+    text = answer.replace("\u2212", "-").strip()
+    sign = ""
+
+    if text[:1] in ("+", "-"):
+        sign = text[0]
+        text = text[1:].lstrip()
+
+    if text.startswith("₦"):
+        text = text[1:].strip()
+        if not sign and text[:1] in ("+", "-"):
+            sign = text[0]
+            text = text[1:].lstrip()
+
+    text = f"{sign}{text}"
 
     if not any(character.isdigit() for character in text):
         return None
@@ -40,8 +58,13 @@ def _as_number(answer: str) -> Decimal | None:
     if _PLAIN_NUMBER.fullmatch(text) is None:
         return None
 
+    compact = text.replace(",", "").replace(" ", "")
+
+    if _LEADING_ZERO_CODE.fullmatch(compact) is not None:
+        return None
+
     try:
-        return Decimal(text.replace(",", "").replace(" ", ""))
+        return Decimal(compact)
     except InvalidOperation:
         return None
 

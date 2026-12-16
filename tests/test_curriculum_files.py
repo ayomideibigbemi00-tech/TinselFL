@@ -669,3 +669,13 @@ def test_rejects_a_blank_regular_explanation(tmp_path: Path) -> None:
 
     with pytest.raises(CurriculumFileError, match="'regular' must be non-empty"):
         load_curriculum(write_curriculum(tmp_path, block))
+
+
+def test_parse_number_and_evaluate_expression_edge_cases() -> None:
+    assert parse_number("2 1/0") is None
+
+    with pytest.raises(CurriculumFileError, match="divides by zero"):
+        evaluate_expression("0 ** -1")
+
+    with pytest.raises(CurriculumFileError, match="unsupported number literal"):
+        evaluate_expression("0x10")

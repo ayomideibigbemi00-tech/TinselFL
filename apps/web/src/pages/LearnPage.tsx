@@ -18,8 +18,15 @@ export function LearnPage() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    let cancelled = false;
+    setError(null);
+
     Promise.all([api.subjects(), api.masteryMap(learnerId)])
       .then(([subjectList, conceptList]) => {
+        if (cancelled) {
+          return;
+        }
+
         setConcepts(conceptList);
         // Only the chosen subject's classes, opening on the learner's class.
         const shown = chosenSubject
@@ -32,16 +39,42 @@ export function LearnPage() {
         setSubjects(list);
         setSubjectId((own ?? list[0])?.subject_id ?? null);
       })
-      .catch((exc: Error) => setError(exc.message));
+      .catch((exc: Error) => {
+        if (!cancelled) {
+          setError(exc.message);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
   }, [api, learnerId, institutionId, classLevel, chosenSubject]);
 
   useEffect(() => {
-    if (subjectId) {
-      api
-        .topics(subjectId)
-        .then(setTopics)
-        .catch((exc: Error) => setError(exc.message));
+    if (!subjectId) {
+      setTopics([]);
+      return;
     }
+
+    let cancelled = false;
+    setError(null);
+
+    api
+      .topics(subjectId)
+      .then((items) => {
+        if (!cancelled) {
+          setTopics(items);
+        }
+      })
+      .catch((exc: Error) => {
+        if (!cancelled) {
+          setError(exc.message);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
   }, [api, subjectId]);
 
   const byTopic = useMemo(() => {

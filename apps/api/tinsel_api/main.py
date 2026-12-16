@@ -843,6 +843,15 @@ def create_app() -> FastAPI:
         """Approve or reject a pending join request."""
 
         directory = get_directory()
+
+        if not _directory_call(
+            lambda: directory.can_manage(account.account_id, institution_id)
+        ):
+            raise HTTPException(
+                status_code=403,
+                detail="Not allowed to decide requests for this school",
+            )
+
         membership = _directory_call(lambda: directory.get_membership(membership_id))
 
         if membership.institution_id != institution_id:
@@ -903,10 +912,22 @@ def create_app() -> FastAPI:
 
         return [vars_safe(item) for item in directory.students(institution_id)]
 
-    def _school_student(institution_id: str, membership_id: str):
-        membership = _directory_call(
-            lambda: get_directory().get_membership(membership_id)
-        )
+    def _school_student(
+        institution_id: str,
+        membership_id: str,
+        account_id: str,
+    ):
+        directory = get_directory()
+
+        if not _directory_call(
+            lambda: directory.can_manage(account_id, institution_id)
+        ):
+            raise HTTPException(
+                status_code=403,
+                detail="Not allowed to manage classes for this school",
+            )
+
+        membership = _directory_call(lambda: directory.get_membership(membership_id))
 
         if membership.institution_id != institution_id:
             raise HTTPException(status_code=404, detail="Not found")
@@ -925,7 +946,7 @@ def create_app() -> FastAPI:
     ):
         """Confirm or decline the class a student asked for."""
 
-        _school_student(institution_id, membership_id)
+        _school_student(institution_id, membership_id, account.account_id)
 
         decided = _directory_call(
             lambda: get_directory().decide_class_request(
@@ -949,7 +970,7 @@ def create_app() -> FastAPI:
     ):
         """Set a student's class directly (teachers and school admins)."""
 
-        _school_student(institution_id, membership_id)
+        _school_student(institution_id, membership_id, account.account_id)
 
         assigned = _directory_call(
             lambda: get_directory().assign_class(

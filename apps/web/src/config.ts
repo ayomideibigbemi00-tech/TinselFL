@@ -7,19 +7,28 @@ export type AuthConfig =
 interface AuthEnv {
   VITE_AUTH_MODE?: string;
   VITE_CLERK_PUBLISHABLE_KEY?: string;
+  PROD?: boolean;
 }
 
 /**
  * Decide how learners sign in. Clerk is the default and needs a publishable
  * key. Developer sign-in happens only when VITE_AUTH_MODE=development is set
- * on purpose: a missing or unreadable key is reported, never silently turned
- * into developer sign-in (which once hid the real sign-in screen).
+ * on purpose in a non-production build: a missing or unreadable key is
+ * reported, never silently turned into developer sign-in (which once hid the
+ * real sign-in screen).
  */
 export function resolveAuth(env: AuthEnv): AuthConfig {
   const mode = (env.VITE_AUTH_MODE ?? "").trim().toLowerCase();
   const publishableKey = (env.VITE_CLERK_PUBLISHABLE_KEY ?? "").trim();
 
   if (mode === "development") {
+    if (env.PROD) {
+      return {
+        ok: false,
+        problem: "Developer sign-in cannot be enabled in a production build.",
+      };
+    }
+
     return { ok: true, mode: "development", publishableKey: "" };
   }
 

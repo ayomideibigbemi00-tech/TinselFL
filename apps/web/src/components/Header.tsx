@@ -15,6 +15,12 @@ const ROLE_LABEL = {
   school_admin: "School admin",
 } as const;
 
+const ROLE_PRIORITY: Record<keyof typeof ROLE_LABEL, number> = {
+  student: 0,
+  teacher: 1,
+  school_admin: 2,
+};
+
 export function Header() {
   const { api, me, institutionId, activeMemberships, setInstitutionId, role } =
     useLearner();
@@ -26,16 +32,39 @@ export function Header() {
   });
 
   useEffect(() => {
+    let cancelled = false;
+
     api
       .schools()
-      .then((schools) =>
-        setNames((current) => ({
-          ...current,
-          ...Object.fromEntries(schools.map((s) => [s.institution_id, s.name])),
-        })),
-      )
+      .then((schools) => {
+        if (!cancelled) {
+          setNames((current) => ({
+            ...current,
+            ...Object.fromEntries(schools.map((s) => [s.institution_id, s.name])),
+          }));
+        }
+      })
       .catch(() => undefined);
+
+    return () => {
+      cancelled = true;
+    };
   }, [api]);
+
+  const uniqueInstitutions = Array.from(
+    activeMemberships
+      .reduce((map, item) => {
+        const existing = map.get(item.institution_id);
+        if (
+          !existing ||
+          ROLE_PRIORITY[item.role] > ROLE_PRIORITY[existing.role]
+        ) {
+          map.set(item.institution_id, item);
+        }
+        return map;
+      }, new Map<string, (typeof activeMemberships)[number]>())
+      .values(),
+  );
 
   const name = learnerName(me);
 
@@ -64,26 +93,19 @@ export function Header() {
           {me.account.is_platform_admin && <NavLink to="/platform">Tinsel admin</NavLink>}
         </nav>
         <div className="header-space">
-          {activeMemberships.length > 1 ? (
+          {uniqueInstitutions.length > 1 ? (
             <label className="institution-switch">
               <span className="visually-hidden">Learning space</span>
               <select
                 value={institutionId}
                 onChange={(event) => setInstitutionId(event.target.value)}
               >
-                {activeMemberships
-                  .filter(
-                    (item, index, all) =>
-                      all.findIndex(
-                        (other) => other.institution_id === item.institution_id,
-                      ) === index,
-                  )
-                  .map((item) => (
-                    <option key={item.membership_id} value={item.institution_id}>
-                      {names[item.institution_id] ?? item.institution_id} ·{" "}
-                      {ROLE_LABEL[item.role]}
-                    </option>
-                  ))}
+                {uniqueInstitutions.map((item) => (
+                  <option key={item.membership_id} value={item.institution_id}>
+                    {names[item.institution_id] ?? item.institution_id} ·{" "}
+                    {ROLE_LABEL[item.role]}
+                  </option>
+                ))}
               </select>
             </label>
           ) : (

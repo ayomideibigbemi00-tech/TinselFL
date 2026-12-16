@@ -72,7 +72,10 @@ export function ConceptPage() {
   const loadMap = useCallback(() => {
     api
       .masteryMap(learnerId)
-      .then(setConcepts)
+      .then((items) => {
+        setConcepts(items);
+        setError(null);
+      })
       .catch((exc: Error) => setError(exc.message));
   }, [api, learnerId]);
 
@@ -93,8 +96,27 @@ export function ConceptPage() {
   }, [institutionId, conceptId]);
 
   useEffect(() => {
-    loadMap();
-  }, [loadMap, institutionId, conceptId]);
+    let cancelled = false;
+    setError(null);
+
+    api
+      .masteryMap(learnerId)
+      .then((items) => {
+        if (!cancelled) {
+          setConcepts(items);
+          setError(null);
+        }
+      })
+      .catch((exc: Error) => {
+        if (!cancelled) {
+          setError(exc.message);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [api, learnerId, institutionId, conceptId]);
 
   function start() {
     localStorage.setItem(PATH_KEY, path);
@@ -296,8 +318,36 @@ function StudySession({
   }, [api, learnerId, conceptId, path]);
 
   useEffect(() => {
-    void load();
-  }, [load]);
+    let cancelled = false;
+    setBusy(true);
+    setError(null);
+    setActivity(null);
+    shown.current = null;
+
+    api
+      .nextActivity(learnerId, conceptId, path)
+      .then((item) => {
+        if (!cancelled) {
+          shown.current = item;
+          setActivity(item);
+          setError(null);
+        }
+      })
+      .catch((exc: unknown) => {
+        if (!cancelled) {
+          setError(exc instanceof Error ? exc.message : "Something went wrong");
+        }
+      })
+      .finally(() => {
+        if (!cancelled) {
+          setBusy(false);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [api, learnerId, conceptId, path]);
 
   async function finishContent(contentId: string) {
     setBusy(true);
@@ -513,6 +563,7 @@ function StudySession({
           evaluating={evaluating}
           onAnswered={onAnswered}
           onNext={() => void load()}
+          nextBusy={busy}
         />
       )}
     </article>
@@ -567,11 +618,13 @@ function QuestionCard({
   evaluating,
   onAnswered,
   onNext,
+  nextBusy,
 }: {
   question: PublicQuestion;
   evaluating: boolean;
   onAnswered: () => void;
   onNext: () => void;
+  nextBusy: boolean;
 }) {
   const { api, learnerId } = useLearner();
   const [answer, setAnswer] = useState("");
@@ -700,7 +753,12 @@ function QuestionCard({
             </details>
           )}
           <div className="actions">
-            <button type="button" className="button" onClick={onNext}>
+            <button
+              type="button"
+              className="button"
+              disabled={nextBusy}
+              onClick={onNext}
+            >
               Next
             </button>
           </div>

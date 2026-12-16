@@ -38,10 +38,34 @@ export function ClassesPage() {
   }, [api, institutionId]);
 
   useEffect(() => {
-    if (managesSchool) {
-      void load();
+    if (!managesSchool) {
+      setStudents(null);
+      setError(null);
+      return;
     }
-  }, [load, managesSchool]);
+
+    let cancelled = false;
+    setStudents(null);
+    setError(null);
+
+    api
+      .students(institutionId)
+      .then((items) => {
+        if (!cancelled) {
+          setStudents(items);
+          setError(null);
+        }
+      })
+      .catch((exc: unknown) => {
+        if (!cancelled) {
+          setError(exc instanceof Error ? exc.message : "Could not load students");
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [api, institutionId, managesSchool]);
 
   useEffect(() => {
     if (managesSchool && role === "teacher") {

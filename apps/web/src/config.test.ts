@@ -30,6 +30,16 @@ describe("resolveAuth", () => {
       .toMatchObject({ ok: true, mode: "development" });
   });
 
+  it("refuses developer sign-in in production builds", () => {
+    const result = resolveAuth({
+      VITE_AUTH_MODE: "development",
+      VITE_CLERK_PUBLISHABLE_KEY: KEY,
+      PROD: true,
+    });
+    expect(result.ok).toBe(false);
+    expect(!result.ok && result.problem).toMatch(/production/);
+  });
+
   it("reports an unknown mode", () => {
     expect(resolveAuth({ VITE_AUTH_MODE: "dev", VITE_CLERK_PUBLISHABLE_KEY: KEY }).ok).toBe(false);
   });

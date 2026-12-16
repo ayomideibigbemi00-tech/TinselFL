@@ -171,7 +171,7 @@ def fmt(value: object) -> str:
 def dec(value: Fraction | float, places: int) -> str:
     """Round half up to ``places`` decimal places, as taught in school."""
 
-    exact = Fraction(value)
+    exact = Fraction(str(value)) if isinstance(value, float) else Fraction(value)
     scale = 10**places
     scaled = exact * scale
     sign = -1 if scaled < 0 else 1

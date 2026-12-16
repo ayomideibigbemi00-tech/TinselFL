@@ -3,6 +3,7 @@
 import dataclasses
 import hashlib
 import logging
+import sqlite3
 from collections.abc import Iterable
 from contextlib import closing
 
@@ -448,6 +449,11 @@ class AssessmentService:
             closing(self.responses.database.connect()) as connection,
             connection,
         ):
+            if require_open:
+                connection.execute("BEGIN IMMEDIATE")
+                if self._is_question_closed(connection, learner_id, question):
+                    raise QuestionAlreadyAnsweredError(question_id)
+
             if question.template_id:
                 self.questions.add_instance(question, connection)
 
@@ -462,6 +468,51 @@ class AssessmentService:
             )
 
         return response
+
+    @staticmethod
+    def _is_question_closed(
+        connection: sqlite3.Connection,
+        learner_id: str,
+        question: Question,
+    ) -> bool:
+        """Check whether a single question is closed within an active transaction."""
+
+        row = connection.execute(
+            "SELECT MAX(timestamp) AS latest FROM responses "
+            "WHERE learner_id = ? AND question_id = ?",
+            (learner_id, question.question_id),
+        ).fetchone()
+
+        if row is None or row["latest"] is None:
+            return False
+
+        answered_at = int(row["latest"])
+        example_rows = connection.execute(
+            "SELECT content_id FROM learning_content WHERE concept_id = ? AND kind = ?",
+            (question.concept_id, WORKED_EXAMPLE),
+        ).fetchall()
+
+        if not example_rows:
+            return True
+
+        example_ids = [example_row["content_id"] for example_row in example_rows]
+        placeholders = ",".join("?" for _ in example_ids)
+        completion_rows = connection.execute(
+            f"SELECT content_id, MAX(timestamp) AS latest "
+            f"FROM content_completions "
+            f"WHERE learner_id = ? AND content_id IN ({placeholders}) "
+            f"GROUP BY content_id",
+            (learner_id, *example_ids),
+        ).fetchall()
+        latest_completion = {
+            comp_row["content_id"]: int(comp_row["latest"])
+            for comp_row in completion_rows
+        }
+        reopened = all(
+            latest_completion.get(content_id, -1) >= answered_at
+            for content_id in example_ids
+        )
+        return not reopened
 
     def get_interactions(
         self,

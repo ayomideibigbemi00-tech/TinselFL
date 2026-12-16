@@ -152,6 +152,42 @@ def test_threshold_boundary_is_improving():
     assert result["trend"] == "improving"
 
 
+def test_float_precision_boundary_is_improving_and_declining():
+    # 0.3 - 0.2 == 0.09999999999999998 in IEEE-754 float, must still match 0.10.
+    improving = [make_response(f"p{i}", "learner1", i < 2, i) for i in range(10)] + [
+        make_response(f"r{i}", "learner1", i < 3, 10 + i) for i in range(10)
+    ]
+    assert (
+        calculate_performance_trend(
+            "learner1", improving, window_size=10, threshold=0.10
+        )["trend"]
+        == "improving"
+    )
+
+    declining = [make_response(f"p{i}", "learner1", i < 3, i) for i in range(10)] + [
+        make_response(f"r{i}", "learner1", i < 2, 10 + i) for i in range(10)
+    ]
+    assert (
+        calculate_performance_trend(
+            "learner1", declining, window_size=10, threshold=0.10
+        )["trend"]
+        == "declining"
+    )
+
+
+def test_zero_threshold_with_zero_change_is_stable():
+    responses = [make_response(f"r{i}", "learner1", i % 5 < 2, i) for i in range(10)]
+
+    result = calculate_performance_trend(
+        "learner1",
+        responses,
+        window_size=5,
+        threshold=0.0,
+    )
+
+    assert result["trend"] == "stable"
+
+
 def test_rejects_invalid_window_size():
     with pytest.raises(ValueError, match="window_size"):
         calculate_performance_trend(

@@ -34,15 +34,27 @@ export function DashboardPage() {
   // Reloads when the class or subject changes: recommendations follow both.
   useEffect(() => {
     let cancelled = false;
+    setError(null);
+    setRecommendationNote(null);
 
     api
       .masteryMap(learnerId)
-      .then((items) => !cancelled && setConcepts(items))
+      .then((items) => {
+        if (!cancelled) {
+          setConcepts(items);
+          setError(null);
+        }
+      })
       .catch((exc: Error) => !cancelled && setError(exc.message));
 
     api
       .recommendation(learnerId, subjectId)
-      .then((item) => !cancelled && setRecommendation(item))
+      .then((item) => {
+        if (!cancelled) {
+          setRecommendation(item);
+          setRecommendationNote(null);
+        }
+      })
       .catch((exc: Error) => {
         if (!cancelled) {
           setRecommendation(null);

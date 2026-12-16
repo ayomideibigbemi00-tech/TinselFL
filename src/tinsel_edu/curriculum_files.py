@@ -617,7 +617,12 @@ def evaluate_expression(expression: str) -> Fraction:
 
         if isinstance(node, ast.Constant) and type(node.value) in (int, float):
             source = ast.get_source_segment(expression, node) or str(node.value)
-            return Fraction(source)
+            try:
+                return Fraction(source)
+            except ValueError as exc:
+                raise CurriculumFileError(
+                    f"Check {expression!r} has an unsupported number literal"
+                ) from exc
 
         if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):
             return -walk(node.operand)
@@ -638,7 +643,12 @@ def evaluate_expression(expression: str) -> Fraction:
                     f"Check {expression!r} needs a small whole-number power"
                 )
 
-            return walk(node.left) ** int(exponent)
+            try:
+                return walk(node.left) ** int(exponent)
+            except ZeroDivisionError as exc:
+                raise CurriculumFileError(
+                    f"Check {expression!r} divides by zero"
+                ) from exc
 
         raise CurriculumFileError(f"Check {expression!r} has an unsupported part")
 
@@ -658,7 +668,10 @@ def parse_number(answer: str) -> Fraction | None:
 
     if match := _MIXED.match(text):
         sign, whole, numerator, denominator = match.groups()
-        value = int(whole) + Fraction(int(numerator), int(denominator))
+        try:
+            value = int(whole) + Fraction(int(numerator), int(denominator))
+        except ZeroDivisionError:
+            return None
         return -value if sign else value
 
     if _FRACTION.match(text) or _DECIMAL.match(text):

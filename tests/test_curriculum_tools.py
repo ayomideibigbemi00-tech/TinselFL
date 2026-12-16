@@ -60,7 +60,14 @@ def test_dstr_refuses_recurring_decimals() -> None:
 
 @pytest.mark.parametrize(
     ("value", "places", "text"),
-    [(Fraction(2045, 1000), 2, "2.05"), (Fraction(25, 10), 0, "3"), (1.25, 1, "1.3")],
+    [
+        (Fraction(2045, 1000), 2, "2.05"),
+        (Fraction(25, 10), 0, "3"),
+        (1.25, 1, "1.3"),
+        (1.15, 1, "1.2"),
+        (1.005, 2, "1.01"),
+        (0.35, 1, "0.4"),
+    ],
 )
 def test_dec_rounds_half_up(value: Fraction | float, places: int, text: str) -> None:
     assert dec(value, places) == text
