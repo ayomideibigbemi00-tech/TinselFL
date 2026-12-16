@@ -68,9 +68,50 @@ function appearance(theme: Theme) {
     fontFamily: "Inter, system-ui, sans-serif",
   };
 
+  const sharedElements = {
+    rootBox: { width: "100%" },
+    cardBox: {
+      width: "100%",
+      borderRadius: "20px",
+      boxShadow:
+        theme === "light"
+          ? "0 1px 2px rgba(11, 31, 77, 0.04), 0 12px 32px rgba(11, 31, 77, 0.06)"
+          : "0 12px 36px rgba(0, 0, 0, 0.45)",
+      border: theme === "light" ? "1px solid #dce3ef" : "1px solid #27375f",
+    },
+    card: {
+      borderRadius: "20px",
+      boxShadow: "none",
+    },
+    headerTitle: {
+      fontFamily: '"Plus Jakarta Sans", Inter, system-ui, sans-serif',
+      fontWeight: "700",
+      letterSpacing: "-0.02em",
+    },
+    formButtonPrimary: {
+      minHeight: "44px",
+      fontWeight: "600",
+      boxShadow: "none",
+    },
+    socialButtonsBlockButton: {
+      minHeight: "44px",
+      fontWeight: "500",
+    },
+    formFieldInput: {
+      minHeight: "44px",
+    },
+  };
+
   if (theme === "light") {
     return {
-      variables: { ...shared, colorForeground: "#0B1F4D" },
+      variables: {
+        ...shared,
+        colorBackground: "#FFFFFF",
+        colorForeground: "#0B1F4D",
+        colorMutedForeground: "#4A5878",
+        colorBorder: "#DCE3EF",
+      },
+      elements: sharedElements,
       captcha: { theme: "light" as const },
     };
   }
@@ -96,6 +137,7 @@ function appearance(theme: Theme) {
     // Clerk colours its links with colorPrimary, which is too dark to read
     // on a dark card; use the same light blue as Tinsel's own links.
     elements: {
+      ...sharedElements,
       footerActionLink: darkLink,
       formFieldAction: darkLink,
       formResendCodeLink: darkLink,

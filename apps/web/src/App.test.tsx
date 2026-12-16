@@ -39,7 +39,7 @@ describe("App", () => {
     await userEvent.click(screen.getAllByRole("link", { name: "Sign in" })[0]);
 
     expect(window.location.pathname).toBe("/sign-in");
-    expect(screen.getByRole("heading", { name: /infinite knowledge/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Sign in" })).toBeInTheDocument();
 
     await userEvent.type(screen.getByLabelText("Your name"), "ada");
     await userEvent.click(screen.getByRole("button", { name: "Sign in" }));
