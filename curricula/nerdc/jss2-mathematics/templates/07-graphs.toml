@@ -1,0 +1,123 @@
+# Question templates for JSS2 Graphs.
+
+[[templates]]
+id = "jss2_cartesian_plane_t1"
+concept = "jss2_cartesian_plane"
+difficulty = 0.35
+type = "multiple_choice"
+prompt = "In which quadrant does the point ({x}, {y}) lie?"
+answer = "names[q]"
+options = [
+    "names[(q + 1) % 4]",
+    "names[(q + 2) % 4]",
+    "names[(q + 3) % 4]",
+]
+format = "text"
+where = ["x != 0", "y != 0"]
+working = [
+    "Check the signs of x = {x} and y = {y}.",
+    "(+, +) is First, (−, +) is Second, (−, −) is Third, (+, −) is Fourth.",
+    "So ({x}, {y}) lies in the {answer}.",
+]
+
+[templates.vars]
+x = "randint(-9, 9)"
+y = "randint(-9, 9)"
+names = "('First quadrant', 'Second quadrant', 'Third quadrant', 'Fourth quadrant')"
+q = "0 if (x > 0 and y > 0) else (1 if (x < 0 and y > 0) else (2 if (x < 0 and y < 0) else 3))"
+
+[[templates]]
+id = "jss2_cartesian_plane_t2"
+concept = "jss2_cartesian_plane"
+difficulty = 0.5
+type = "short_answer"
+prompt = "What is the horizontal distance between the points ({x1}, {y}) and ({x2}, {y})?"
+answer = "abs(x2 - x1)"
+format = "int"
+where = ["x1 != x2"]
+working = [
+    "Both points have the same y-coordinate ({y}), so subtract the x-coordinates.",
+    "|{x2} − ({x1})| = {answer}.",
+]
+checks = ["answer > 0"]
+
+[templates.vars]
+x1 = "randint(-8, 6)"
+x2 = "randint(-6, 10)"
+y = "randint(-5, 5)"
+
+[[templates]]
+id = "jss2_linear_graphs_t1"
+concept = "jss2_linear_graphs"
+difficulty = 0.4
+type = "short_answer"
+prompt = "For the line y = {m}x + {c}, find the value of y when x = {x}."
+answer = "m * x + c"
+format = "int"
+working = [
+    "Substitute x = {x} into y = {m}x + {c}.",
+    "y = {m}({x}) + {c} = {m * x} + {c} = {answer}.",
+]
+checks = ["answer - c == m * x"]
+
+[templates.vars]
+m = "randint(2, 7)"
+c = "randint(-6, 9)"
+x = "randint(-4, 8)"
+
+[[templates]]
+id = "jss2_linear_graphs_t2"
+concept = "jss2_linear_graphs"
+difficulty = 0.6
+type = "short_answer"
+prompt = "A straight line passes through (0, {c}) and ({x}, {y}). What is the gradient of the line?"
+answer = "m"
+format = "int"
+working = [
+    "Gradient = (change in y) ÷ (change in x) = ({y} − {c}) ÷ ({x} − 0).",
+    "({y - c}) ÷ {x} = {m}.",
+]
+checks = ["m * x + c == y"]
+
+[templates.vars]
+m = "randint(1, 7)"
+c = "randint(-5, 8)"
+x = "randint(2, 6)"
+y = "m * x + c"
+
+[[templates]]
+id = "jss2_real_life_graphs_t1"
+concept = "jss2_real_life_graphs"
+difficulty = 0.4
+type = "short_answer"
+prompt = "A car travels at a steady speed of {speed} km/h for {hours} hours. What distance does it cover, in km?"
+answer = "speed * hours"
+format = "int"
+working = [
+    "Distance = speed × time.",
+    "{speed} × {hours} = {answer} km.",
+]
+checks = ["answer // hours == speed"]
+
+[templates.vars]
+speed = "randint(30, 90, 5)"
+hours = "randint(2, 7)"
+
+[[templates]]
+id = "jss2_real_life_graphs_t2"
+concept = "jss2_real_life_graphs"
+difficulty = 0.6
+type = "short_answer"
+prompt = "On a distance-time graph, a cyclist travels {dist} km in {hours} hours at a steady pace. What is the cyclist's speed, in km/h?"
+answer = "speed"
+format = "int"
+working = [
+    "Speed is the gradient of a distance-time graph: distance ÷ time.",
+    "{dist} ÷ {hours} = {speed} km/h.",
+]
+checks = ["speed * hours == dist"]
+
+[templates.vars]
+speed = "randint(10, 32, 2)"
+hours = "randint(2, 6)"
+dist = "speed * hours"

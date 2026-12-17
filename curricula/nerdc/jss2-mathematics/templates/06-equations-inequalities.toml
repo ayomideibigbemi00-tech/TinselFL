@@ -1,0 +1,125 @@
+# Question templates for JSS2 Equations and inequalities.
+
+[[templates]]
+id = "jss2_equations_with_fractions_t1"
+concept = "jss2_equations_with_fractions"
+difficulty = 0.4
+type = "short_answer"
+prompt = "Solve for x: x/{d} + {c} = {rhs}."
+answer = "(rhs - c) * d"
+format = "int"
+working = [
+    "Subtract {c} from both sides: x/{d} = {rhs - c}.",
+    "Multiply both sides by {d}: x = {rhs - c} × {d} = {answer}.",
+]
+checks = ["answer // d + c == rhs"]
+
+[templates.vars]
+d = "randint(2, 9)"
+c = "randint(2, 12)"
+q = "randint(2, 10)"
+rhs = "q + c"
+
+[[templates]]
+id = "jss2_equations_with_fractions_t2"
+concept = "jss2_equations_with_fractions"
+difficulty = 0.65
+type = "short_answer"
+prompt = "Solve for x: (x + {c})/{d} = {q}."
+answer = "q * d - c"
+format = "int"
+working = [
+    "Multiply both sides by {d}: x + {c} = {q * d}.",
+    "Subtract {c} from both sides: x = {q * d} − {c} = {answer}.",
+]
+checks = ["(answer + c) == q * d"]
+
+[templates.vars]
+d = "randint(2, 8)"
+c = "randint(1, 15)"
+q = "randint(2, 10)"
+
+[[templates]]
+id = "jss2_linear_inequalities_t1"
+concept = "jss2_linear_inequalities"
+difficulty = 0.4
+type = "short_answer"
+prompt = "Solve {a}x + {b} < {rhs}. What is the largest whole number x that satisfies this inequality?"
+answer = "bound - 1"
+format = "int"
+working = [
+    "Subtract {b} from both sides: {a}x < {rhs - b}.",
+    "Divide both sides by {a}: x < {bound}.",
+    "The largest whole number strictly less than {bound} is {answer}.",
+]
+checks = ["a * answer + b < rhs", "a * (answer + 1) + b >= rhs"]
+
+[templates.vars]
+a = "randint(2, 7)"
+bound = "randint(3, 14)"
+b = "randint(1, 12)"
+rhs = "a * bound + b"
+
+[[templates]]
+id = "jss2_linear_inequalities_t2"
+concept = "jss2_linear_inequalities"
+difficulty = 0.65
+type = "multiple_choice"
+prompt = "Solve the inequality −{a}x ≤ {rhs}."
+answer = "'x ≥ ' + text(-bound, 'int')"
+options = [
+    "'x ≤ ' + text(-bound, 'int')",
+    "'x ≥ ' + text(bound, 'int')",
+    "'x ≤ ' + text(bound, 'int')",
+]
+format = "text"
+working = [
+    "Divide both sides by −{a}. Dividing by a negative number reverses the inequality sign.",
+    "x ≥ {rhs} ÷ (−{a}) = {-bound}, so {answer}.",
+]
+checks = ["-a * (-bound) == rhs"]
+
+[templates.vars]
+a = "randint(2, 8)"
+bound = "randint(2, 10)"
+rhs = "a * bound"
+
+[[templates]]
+id = "jss2_inequalities_number_line_t1"
+concept = "jss2_inequalities_number_line"
+difficulty = 0.35
+type = "multiple_choice"
+prompt = "On a number line, how is the inequality x > {n} drawn at {n}?"
+answer = "'An open circle at ' + text(n, 'int') + ' with an arrow pointing right'"
+options = [
+    "'A closed circle at ' + text(n, 'int') + ' with an arrow pointing right'",
+    "'An open circle at ' + text(n, 'int') + ' with an arrow pointing left'",
+    "'A closed circle at ' + text(n, 'int') + ' with an arrow pointing left'",
+]
+format = "text"
+working = [
+    "Strict inequality (>) means {n} is not included, so use an open circle.",
+    "Values greater than {n} lie to the right.",
+]
+
+[templates.vars]
+n = "randint(-8, 12)"
+
+[[templates]]
+id = "jss2_inequalities_number_line_t2"
+concept = "jss2_inequalities_number_line"
+difficulty = 0.55
+type = "short_answer"
+prompt = "How many whole-number (integer) values of x satisfy {lo} ≤ x < {hi}?"
+answer = "hi - lo"
+format = "int"
+working = [
+    "x can equal {lo} and every integer up to {hi - 1} (since {hi} is excluded).",
+    "Count: ({hi - 1}) − ({lo}) + 1 = {answer}.",
+]
+checks = ["answer == (hi - 1) - lo + 1"]
+
+[templates.vars]
+lo = "randint(-5, 5)"
+span = "randint(3, 10)"
+hi = "lo + span"

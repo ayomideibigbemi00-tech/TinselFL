@@ -1,0 +1,184 @@
+# Question templates for JSS2 Algebraic expressions.
+
+[[templates]]
+id = "jss2_expanding_binomials_t1"
+concept = "jss2_expanding_binomials"
+difficulty = 0.4
+type = "multiple_choice"
+prompt = "Expand and simplify (x + {a})(x + {b})."
+answer = "poly(1, 'x²', a + b, 'x', a * b, '')"
+options = [
+    "poly(1, 'x²', a * b, 'x', a + b, '')",
+    "poly(1, 'x²', a + b, 'x', a + b, '')",
+    "poly(1, 'x²', a - b, 'x', a * b, '')",
+]
+format = "text"
+where = ["a != b"]
+working = [
+    "Multiply each term in the first bracket by each term in the second: x² + {b}x + {a}x + {a * b}.",
+    "Collect the x terms: {b}x + {a}x = {a + b}x.",
+    "Result: {answer}.",
+]
+checks = ["(1 + a) * (1 + b) == 1 + (a + b) + a * b"]
+
+[templates.vars]
+a = "randint(1, 9)"
+b = "randint(1, 9)"
+
+[[templates]]
+id = "jss2_expanding_binomials_t2"
+concept = "jss2_expanding_binomials"
+difficulty = 0.6
+type = "short_answer"
+prompt = "When (x + {a})(x − {b}) is expanded in the form x² + px + q, what is the value of p?"
+answer = "a - b"
+format = "int"
+where = ["a != b"]
+working = [
+    "Expand (x + {a})(x − {b}) = x² − {b}x + {a}x − {a * b}.",
+    "The coefficient of x is p = {a} − {b} = {answer}.",
+]
+checks = ["answer == a - b"]
+
+[templates.vars]
+a = "randint(1, 12)"
+b = "randint(1, 12)"
+
+[[templates]]
+id = "jss2_factorising_common_factor_t1"
+concept = "jss2_factorising_common_factor"
+difficulty = 0.35
+type = "short_answer"
+prompt = "What is the highest common numerical factor of {k * a}x + {k * b}?"
+answer = "k"
+format = "int"
+where = ["gcd(a, b) == 1"]
+working = [
+    "List the factors of {k * a} and {k * b}.",
+    "Their HCF is {k}, so {k * a}x + {k * b} = {k}({a}x + {b}).",
+]
+checks = ["gcd(k * a, k * b) == k"]
+
+[templates.vars]
+k = "randint(2, 12)"
+a = "randint(2, 9)"
+b = "randint(2, 9)"
+
+[[templates]]
+id = "jss2_factorising_common_factor_t2"
+concept = "jss2_factorising_common_factor"
+difficulty = 0.55
+type = "multiple_choice"
+prompt = "Factorise {k * a}x + {k * b} completely."
+answer = "text(k, 'int') + '(' + poly(a, 'x', b, '') + ')'"
+options = [
+    "text(k, 'int') + '(' + poly(a, 'x', k * b, '') + ')'",
+    "text(a, 'int') + '(' + poly(k, 'x', b, '') + ')'",
+    "text(k, 'int') + '(' + poly(a, 'x', -b, '') + ')'",
+]
+format = "text"
+where = ["gcd(a, b) == 1", "k != a"]
+working = [
+    "The HCF of {k * a} and {k * b} is {k}.",
+    "Divide each term by {k} to write inside the bracket: {answer}.",
+]
+checks = ["gcd(k * a, k * b) == k"]
+
+[templates.vars]
+k = "randint(2, 9)"
+a = "randint(2, 7)"
+b = "randint(1, 7)"
+
+[[templates]]
+id = "jss2_factorising_quadratics_t1"
+concept = "jss2_factorising_quadratics"
+difficulty = 0.45
+type = "multiple_choice"
+prompt = "Factorise {poly(1, 'x²', a + b, 'x', a * b, '')}."
+answer = "'(x + ' + text(lo, 'int') + ')(x + ' + text(hi, 'int') + ')'"
+options = [
+    "'(x + ' + text(lo, 'int') + ')(x - ' + text(hi, 'int') + ')'",
+    "'(x - ' + text(lo, 'int') + ')(x - ' + text(hi, 'int') + ')'",
+    "'(x + ' + text(lo + 1, 'int') + ')(x + ' + text(hi, 'int') + ')'",
+]
+format = "text"
+where = ["a < b"]
+working = [
+    "Find two numbers that multiply to {a * b} and add to {a + b}.",
+    "Those numbers are {lo} and {hi}, since {lo} × {hi} = {a * b} and {lo} + {hi} = {a + b}.",
+    "So {poly(1, 'x²', a + b, 'x', a * b, '')} = {answer}.",
+]
+checks = ["lo * hi == a * b", "lo + hi == a + b"]
+
+[templates.vars]
+a = "randint(1, 8)"
+b = "randint(2, 9)"
+lo = "a"
+hi = "b"
+
+[[templates]]
+id = "jss2_factorising_quadratics_t2"
+concept = "jss2_factorising_quadratics"
+difficulty = 0.65
+type = "multiple_choice"
+prompt = "Factorise x² − {n * n} (difference of two squares)."
+answer = "'(x - ' + text(n, 'int') + ')(x + ' + text(n, 'int') + ')'"
+options = [
+    "'(x - ' + text(n, 'int') + ')(x - ' + text(n, 'int') + ')'",
+    "'(x + ' + text(n, 'int') + ')(x + ' + text(n, 'int') + ')'",
+    "'(x - ' + text(n * n, 'int') + ')(x + 1)'",
+]
+format = "text"
+working = [
+    "Recognise a² − b² = (a − b)(a + b), with a = x and b = {n}.",
+    "So x² − {n * n} = {answer}.",
+]
+checks = ["n * n == n ** 2"]
+
+[templates.vars]
+n = "randint(2, 12)"
+
+[[templates]]
+id = "jss2_algebraic_fractions_t1"
+concept = "jss2_algebraic_fractions"
+difficulty = 0.45
+type = "multiple_choice"
+prompt = "Simplify {a}x/{d} + {b}x/{d}."
+answer = "text(a + b, 'int') + 'x/' + text(d, 'int')"
+options = [
+    "text(a + b, 'int') + 'x/' + text(2 * d, 'int')",
+    "text(a * b, 'int') + 'x/' + text(d, 'int')",
+    "text(a + b, 'int') + '/' + text(d, 'int')",
+]
+format = "text"
+where = ["gcd(a + b, d) == 1"]
+working = [
+    "The denominators are already the same ({d}), so add the numerators.",
+    "{a}x + {b}x = {a + b}x, giving {answer}.",
+]
+checks = ["gcd(a + b, d) == 1"]
+
+[templates.vars]
+d = "randint(3, 11)"
+a = "randint(1, 6)"
+b = "randint(1, 6)"
+
+[[templates]]
+id = "jss2_algebraic_fractions_t2"
+concept = "jss2_algebraic_fractions"
+difficulty = 0.65
+type = "short_answer"
+prompt = "Simplify ({k * a}x) / ({k * b}x) for x ≠ 0. Give a fraction in lowest terms."
+answer = "frac(a, b)"
+format = "fraction"
+where = ["gcd(a, b) == 1", "b > 1"]
+working = [
+    "Cancel x from top and bottom (since x ≠ 0), leaving {k * a}/{k * b}.",
+    "Divide top and bottom by {k}: {answer}.",
+]
+checks = ["answer * b == a"]
+
+[templates.vars]
+k = "randint(2, 9)"
+a = "randint(1, 9)"
+b = "randint(2, 9)"

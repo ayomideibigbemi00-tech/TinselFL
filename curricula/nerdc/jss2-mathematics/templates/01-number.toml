@@ -1,0 +1,81 @@
+# Question templates for JSS2 Number (standard form, squares & square roots).
+
+[[templates]]
+id = "jss2_standard_form_t1"
+concept = "jss2_standard_form"
+difficulty = 0.35
+type = "multiple_choice"
+prompt = "Write {n:comma} in standard form."
+answer = "n"
+options = [
+    "text(a * 10, 'dp1') + ' × 10^' + text(p - 1, 'int')",
+    "text(a, 'dp1') + ' × 10^' + text(p + 1, 'int')",
+    "text(a, 'dp1') + ' × 10^' + text(p - 1, 'int')",
+]
+format = "std2"
+working = [
+    "Move the decimal point left until there is one non-zero digit before it: {a:dp1}.",
+    "The decimal point moved {p} places to the left, so the power of 10 is {p}.",
+    "So {n:comma} = {answer}.",
+]
+checks = ["n == a * 10 ** p"]
+
+[templates.vars]
+tens = "randint(11, 99)"
+a = "frac(tens, 10)"
+p = "randint(3, 6)"
+n = "tens * 10 ** (p - 1)"
+
+[[templates]]
+id = "jss2_standard_form_t2"
+concept = "jss2_standard_form"
+difficulty = 0.55
+type = "short_answer"
+prompt = "Write {a:dp1} × 10^{p} as an ordinary number."
+answer = "a * 10 ** p"
+format = "int"
+working = [
+    "Multiplying by 10^{p} moves the decimal point {p} places to the right.",
+    "Moving the decimal point {p} places right from {a:dp1} gives {answer:comma}.",
+]
+checks = ["answer == tens * 10 ** (p - 1)"]
+
+[templates.vars]
+tens = "randint(11, 99)"
+a = "frac(tens, 10)"
+p = "randint(2, 5)"
+
+[[templates]]
+id = "jss2_squares_square_roots_t1"
+concept = "jss2_squares_square_roots"
+difficulty = 0.3
+type = "short_answer"
+prompt = "Find the square of {n}."
+answer = "n * n"
+format = "int"
+working = [
+    "The square of a number is the number multiplied by itself.",
+    "{n}² = {n} × {n} = {answer}.",
+]
+checks = ["sqrt(answer) == n"]
+
+[templates.vars]
+n = "randint(11, 35)"
+
+[[templates]]
+id = "jss2_squares_square_roots_t2"
+concept = "jss2_squares_square_roots"
+difficulty = 0.55
+type = "short_answer"
+prompt = "Find the square root of {sq:comma}."
+answer = "r"
+format = "int"
+working = [
+    "We need the positive number which multiplies by itself to give {sq:comma}.",
+    "{r} × {r} = {sq:comma}, so √{sq:comma} = {r}.",
+]
+checks = ["answer * answer == sq"]
+
+[templates.vars]
+r = "randint(6, 40)"
+sq = "r * r"

@@ -1,0 +1,113 @@
+# Question templates for JSS2 Circles and solids.
+
+[[templates]]
+id = "jss2_circle_measure_t1"
+concept = "jss2_circle_measure"
+difficulty = 0.4
+type = "short_answer"
+prompt = "Find the circumference of a circle of radius {r} cm. Take π = 22/7. Give your answer in cm."
+answer = "2 * 22 * k"
+format = "int"
+working = [
+    "Circumference C = 2πr.",
+    "C = 2 × (22/7) × {r} = 2 × 22 × {k} = {answer} cm.",
+]
+checks = ["answer * 7 == 2 * 22 * r"]
+
+[templates.vars]
+k = "randint(1, 12)"
+r = "7 * k"
+
+[[templates]]
+id = "jss2_circle_measure_t2"
+concept = "jss2_circle_measure"
+difficulty = 0.6
+type = "short_answer"
+prompt = "Find the area of a circle of radius {r} cm. Take π = 22/7. Give your answer in cm²."
+answer = "22 * k * r"
+format = "int"
+working = [
+    "Area A = πr².",
+    "A = (22/7) × {r} × {r} = 22 × {k} × {r} = {answer} cm².",
+]
+checks = ["answer * 7 == 22 * r * r"]
+
+[templates.vars]
+k = "randint(1, 14)"
+r = "7 * k"
+
+[[templates]]
+id = "jss2_cylinder_t1"
+concept = "jss2_cylinder"
+difficulty = 0.45
+type = "short_answer"
+prompt = "Find the curved surface area of a cylinder of radius {r} cm and height {h} cm. Take π = 22/7. Give your answer in cm²."
+answer = "2 * 22 * k * h"
+format = "int"
+working = [
+    "Curved surface area = 2πrh.",
+    "CSA = 2 × (22/7) × {r} × {h} = 2 × 22 × {k} × {h} = {answer} cm².",
+]
+checks = ["answer * 7 == 2 * 22 * r * h"]
+
+[templates.vars]
+k = "randint(1, 5)"
+r = "7 * k"
+h = "randint(4, 15)"
+
+[[templates]]
+id = "jss2_cylinder_t2"
+concept = "jss2_cylinder"
+difficulty = 0.65
+type = "short_answer"
+prompt = "Find the volume of a cylinder of radius {r} cm and height {h} cm. Take π = 22/7. Give your answer in cm³."
+answer = "22 * k * r * h"
+format = "int"
+working = [
+    "Volume V = πr²h.",
+    "V = (22/7) × {r} × {r} × {h} = 22 × {k} × {r} × {h} = {answer} cm³.",
+]
+checks = ["answer * 7 == 22 * r * r * h"]
+
+[templates.vars]
+k = "randint(1, 4)"
+r = "7 * k"
+h = "randint(3, 12)"
+
+[[templates]]
+id = "jss2_cone_volume_t1"
+concept = "jss2_cone_volume"
+difficulty = 0.5
+type = "short_answer"
+prompt = "Find the volume of a cone of radius {r} cm and height {h} cm. Take π = 22/7. Give your answer in cm³."
+answer = "22 * k * r * m"
+format = "int"
+working = [
+    "Volume of a cone V = (1/3)πr²h.",
+    "V = (1/3) × (22/7) × {r} × {r} × {h} = 22 × {k} × {r} × {m} = {answer} cm³.",
+]
+checks = ["answer * 21 == 22 * r * r * h"]
+
+[templates.vars]
+k = "randint(1, 4)"
+r = "7 * k"
+m = "randint(2, 8)"
+h = "3 * m"
+
+[[templates]]
+id = "jss2_cone_volume_t2"
+concept = "jss2_cone_volume"
+difficulty = 0.65
+type = "short_answer"
+prompt = "A cylinder and a cone have the same base radius and height. If the cylinder's volume is {cyl_vol:comma} cm³, what is the cone's volume, in cm³?"
+answer = "cone_vol"
+format = "int"
+working = [
+    "A cone has one-third the volume of a cylinder with the same base and height.",
+    "{cyl_vol:comma} ÷ 3 = {cone_vol:comma} cm³.",
+]
+checks = ["answer * 3 == cyl_vol"]
+
+[templates.vars]
+cone_vol = "randint(40, 400, 10)"
+cyl_vol = "3 * cone_vol"

@@ -1,0 +1,76 @@
+# Question templates for JSS2 Plane figures and scale drawing.
+
+[[templates]]
+id = "jss2_quadrilateral_properties_t1"
+concept = "jss2_quadrilateral_properties"
+difficulty = 0.35
+type = "short_answer"
+prompt = "Three interior angles of a quadrilateral are {a}°, {b}° and {c}°. Find the fourth angle, in degrees."
+answer = "360 - a - b - c"
+format = "int"
+where = ["a + b + c < 330", "a + b + c > 210"]
+working = [
+    "The interior angles of any quadrilateral add up to 360°.",
+    "Sum of the three given angles = {a}° + {b}° + {c}° = {a + b + c}°.",
+    "Fourth angle = 360° − {a + b + c}° = {answer}°.",
+]
+checks = ["a + b + c + answer == 360", "answer > 0"]
+
+[templates.vars]
+a = "randint(55, 115)"
+b = "randint(55, 115)"
+c = "randint(55, 115)"
+
+[[templates]]
+id = "jss2_quadrilateral_properties_t2"
+concept = "jss2_quadrilateral_properties"
+difficulty = 0.55
+type = "short_answer"
+prompt = "One angle of a parallelogram is {a}°. What is the size of its adjacent angle, in degrees?"
+answer = "180 - a"
+format = "int"
+working = [
+    "Adjacent angles in a parallelogram are co-interior between parallel sides, so they add up to 180°.",
+    "180° − {a}° = {answer}°.",
+]
+checks = ["a + answer == 180"]
+
+[templates.vars]
+a = "randint(40, 140)"
+
+[[templates]]
+id = "jss2_scale_drawing_t1"
+concept = "jss2_scale_drawing"
+difficulty = 0.4
+type = "short_answer"
+prompt = "A plan uses a scale of 1 cm to {scale} m. A room is {draw} cm long on the plan. What is its actual length, in metres?"
+answer = "draw * scale"
+format = "int"
+working = [
+    "Multiply the drawing length by the scale factor: {draw} × {scale} = {answer} m.",
+]
+checks = ["answer // scale == draw"]
+
+[templates.vars]
+scale = "randint(2, 12)"
+draw = "randint(3, 18)"
+
+[[templates]]
+id = "jss2_scale_drawing_t2"
+concept = "jss2_scale_drawing"
+difficulty = 0.6
+type = "short_answer"
+prompt = "On a map with scale 1:{scale:comma}, two towns are {draw} cm apart. What is the actual distance between them, in km?"
+answer = "actual_km"
+format = "int"
+working = [
+    "Actual distance in cm = {draw} × {scale:comma} = {draw * scale:comma} cm.",
+    "Divide by 100,000 to convert cm to km: {answer} km.",
+]
+checks = ["answer * 100000 == draw * scale"]
+
+[templates.vars]
+km_per_cm = "choice(1, 2, 4, 5, 10)"
+scale = "km_per_cm * 100000"
+draw = "randint(2, 15)"
+actual_km = "draw * km_per_cm"

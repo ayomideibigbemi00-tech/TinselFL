@@ -8,9 +8,10 @@ from contextlib import asynccontextmanager, closing
 from dataclasses import asdict
 from typing import Annotated, Literal
 
-from fastapi import Depends, FastAPI, HTTPException, Path, Query
+from fastapi import Depends, FastAPI, HTTPException, Path, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
+from fastapi.responses import JSONResponse
 
 from tinsel_api import backups, content_worker, curriculum_uploads
 from tinsel_api.dependencies import (
@@ -22,6 +23,7 @@ from tinsel_api.dependencies import (
     get_request_repositories,
     get_request_teaching_service,
 )
+from tinsel_api.rate_limit import SlidingWindowRateLimiter, configured_rate_limit
 from tinsel_api.schemas import (
     AcademicFieldResponse,
     AccountResponse,
@@ -257,6 +259,25 @@ def create_app() -> FastAPI:
     # The mastery map lists every concept (about 80 KB for all of Maths);
     # compressed it is a fraction of that on a slow phone connection.
     application.add_middleware(GZipMiddleware, minimum_size=1024)
+
+    limiter = SlidingWindowRateLimiter(max_requests=configured_rate_limit())
+
+    @application.middleware("http")
+    async def rate_limit_posts(request: Request, call_next):
+        if request.method == "POST":
+            caller = (
+                request.headers.get("x-tinsel-dev-user")
+                or request.headers.get("authorization", "")[-24:]
+                or (request.client.host if request.client else "unknown")
+            )
+            retry_after = limiter.check(caller, request.url.path)
+            if retry_after is not None:
+                return JSONResponse(
+                    status_code=429,
+                    content={"detail": "Too many requests. Please try again shortly."},
+                    headers={"Retry-After": str(retry_after)},
+                )
+        return await call_next(request)
 
     origins = _cors_origins()
 

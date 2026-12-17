@@ -56,7 +56,13 @@ export function PrivacyPage() {
 
       <section>
         <h2>Questions</h2>
-        <p>Contact us at [CONTACT EMAIL].</p>
+        <p>
+          Contact us at{" "}
+          <a href="mailto:ayomideibigbemi00@gmail.com">
+            ayomideibigbemi00@gmail.com
+          </a>
+          .
+        </p>
       </section>
     </main>
   );

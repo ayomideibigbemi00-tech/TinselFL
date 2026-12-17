@@ -1,0 +1,146 @@
+# Question templates for JSS2 Angles, bearings and Pythagoras.
+
+[[templates]]
+id = "jss2_polygon_angles_t1"
+concept = "jss2_polygon_angles"
+difficulty = 0.4
+type = "short_answer"
+prompt = "Find the sum of the interior angles of a {n}-sided polygon, in degrees."
+answer = "(n - 2) * 180"
+format = "int"
+working = [
+    "Use the formula (n − 2) × 180° with n = {n}.",
+    "({n} − 2) × 180° = {n - 2} × 180° = {answer}°.",
+]
+checks = ["answer // 180 == n - 2"]
+
+[templates.vars]
+n = "randint(5, 16)"
+
+[[templates]]
+id = "jss2_polygon_angles_t2"
+concept = "jss2_polygon_angles"
+difficulty = 0.6
+type = "short_answer"
+prompt = "Each exterior angle of a regular polygon is {ext}°. How many sides does the polygon have?"
+answer = "n"
+format = "int"
+working = [
+    "The exterior angles of any polygon add up to 360°.",
+    "Number of sides = 360° ÷ {ext}° = {n}.",
+]
+checks = ["n * ext == 360"]
+
+[templates.vars]
+n = "choice(3, 4, 5, 6, 8, 9, 10, 12, 15, 18, 20, 24, 30, 36)"
+ext = "360 // n"
+
+[[templates]]
+id = "jss2_elevation_depression_t1"
+concept = "jss2_elevation_depression"
+difficulty = 0.4
+type = "short_answer"
+prompt = "The angle of elevation of the top of a tower from a point P on the ground is {ang}°. What is the angle of depression of P from the top of the tower, in degrees?"
+answer = "ang"
+format = "int"
+working = [
+    "The horizontal line at the top and the ground are parallel.",
+    "So the angle of depression equals the angle of elevation (alternate angles): {ang}°.",
+]
+checks = ["answer == ang"]
+
+[templates.vars]
+ang = "randint(15, 72)"
+
+[[templates]]
+id = "jss2_elevation_depression_t2"
+concept = "jss2_elevation_depression"
+difficulty = 0.6
+type = "short_answer"
+prompt = "From a point {d} m away from the foot of a vertical pole on level ground, the angle of elevation of the top is 45°. How tall is the pole, in metres?"
+answer = "d"
+format = "int"
+working = [
+    "The pole, ground and line of sight form a right-angled triangle with acute angles 45° and 45°.",
+    "An isosceles right-angled triangle has equal legs, so height = {d} m.",
+]
+checks = ["answer == d"]
+
+[templates.vars]
+d = "randint(8, 65)"
+
+[[templates]]
+id = "jss2_bearings_t1"
+concept = "jss2_bearings"
+difficulty = 0.4
+type = "short_answer"
+prompt = "The bearing of B from A is {b:int}°. What is the bearing of A from B (the back bearing), in degrees?"
+answer = "b + 180"
+format = "int"
+working = [
+    "When the forward bearing is less than 180°, add 180° to get the back bearing.",
+    "{b}° + 180° = {answer}°.",
+]
+checks = ["answer - b == 180"]
+
+[templates.vars]
+b = "randint(100, 175)"
+
+[[templates]]
+id = "jss2_bearings_t2"
+concept = "jss2_bearings"
+difficulty = 0.6
+type = "short_answer"
+prompt = "The bearing of Q from P is {b}°. What is the bearing of P from Q (the back bearing), in degrees?"
+answer = "b - 180"
+format = "int"
+working = [
+    "When the forward bearing is 180° or more, subtract 180° to get the back bearing.",
+    "{b}° − 180° = {answer}°.",
+]
+checks = ["b - answer == 180"]
+
+[templates.vars]
+b = "randint(280, 355)"
+
+[[templates]]
+id = "jss2_pythagoras_t1"
+concept = "jss2_pythagoras"
+difficulty = 0.45
+type = "short_answer"
+prompt = "A right-angled triangle has legs of length {a} cm and {b} cm. Find the length of the hypotenuse, in cm."
+answer = "c"
+format = "int"
+working = [
+    "By Pythagoras' theorem, c² = a² + b² = {a}² + {b}² = {a * a} + {b * b} = {c * c}.",
+    "Take the square root: c = √{c * c} = {c} cm.",
+]
+checks = ["a * a + b * b == answer * answer"]
+
+[templates.vars]
+triple = "choice((3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25))"
+k = "randint(1, 5)"
+a = "triple[0] * k"
+b = "triple[1] * k"
+c = "triple[2] * k"
+
+[[templates]]
+id = "jss2_pythagoras_t2"
+concept = "jss2_pythagoras"
+difficulty = 0.65
+type = "short_answer"
+prompt = "A right-angled triangle has hypotenuse {c} cm and one leg {a} cm. Find the length of the other leg, in cm."
+answer = "b"
+format = "int"
+working = [
+    "By Pythagoras' theorem, b² = c² − a² = {c}² − {a}² = {c * c} − {a * a} = {b * b}.",
+    "Take the square root: b = √{b * b} = {b} cm.",
+]
+checks = ["a * a + answer * answer == c * c"]
+
+[templates.vars]
+triple = "choice((3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25))"
+k = "randint(1, 5)"
+a = "triple[0] * k"
+b = "triple[1] * k"
+c = "triple[2] * k"

@@ -1,0 +1,83 @@
+# Question templates for JSS2 Directed numbers and approximation.
+
+[[templates]]
+id = "jss2_multiply_divide_directed_t1"
+concept = "jss2_multiply_divide_directed"
+difficulty = 0.35
+type = "short_answer"
+prompt = "Work out {a} × {br(b)}."
+answer = "a * b"
+format = "int"
+where = ["a != 0", "b != 0", "a < 0 or b < 0"]
+working = [
+    "Multiply the sizes: {abs(a)} × {abs(b)} = {abs(a) * abs(b)}.",
+    { when = "answer > 0", text = "Both numbers have the same sign, so the product is positive: {answer}." },
+    { when = "answer < 0", text = "The numbers have opposite signs, so the product is negative: {answer}." },
+]
+checks = ["answer // b == a"]
+
+[templates.vars]
+a = "randint(-15, 15)"
+b = "randint(-12, 12)"
+
+[[templates]]
+id = "jss2_multiply_divide_directed_t2"
+concept = "jss2_multiply_divide_directed"
+difficulty = 0.55
+type = "short_answer"
+prompt = "Work out {dividend} ÷ {br(divisor)}."
+answer = "q"
+format = "int"
+where = ["divisor != 0", "q != 0", "dividend < 0 or divisor < 0"]
+working = [
+    "Divide the sizes: {abs(dividend)} ÷ {abs(divisor)} = {abs(q)}.",
+    { when = "q > 0", text = "Same signs give a positive quotient: {q}." },
+    { when = "q < 0", text = "Opposite signs give a negative quotient: {q}." },
+]
+checks = ["answer * divisor == dividend"]
+
+[templates.vars]
+divisor = "randint(-12, 12)"
+q = "randint(-15, 15)"
+dividend = "divisor * q"
+
+[[templates]]
+id = "jss2_approximating_calculations_t1"
+concept = "jss2_approximating_calculations"
+difficulty = 0.4
+type = "short_answer"
+prompt = "Round {n:comma} to 2 significant figures."
+answer = "round_sf(n, 2)"
+format = "int"
+where = ["n % 100 != 0"]
+working = [
+    "The first two significant figures are the first two non-zero digits from the left.",
+    "Look at the third digit to decide whether to round up or keep it the same.",
+    "{n:comma} rounded to 2 significant figures is {answer:comma}.",
+]
+checks = ["abs(answer - n) <= 10 ** (len(digits(n)) - 2)"]
+
+[templates.vars]
+n = "randint(1201, 98999)"
+
+[[templates]]
+id = "jss2_approximating_calculations_t2"
+concept = "jss2_approximating_calculations"
+difficulty = 0.6
+type = "short_answer"
+prompt = "Estimate {a} × {b} by rounding each number to 1 significant figure first."
+answer = "ra * rb"
+format = "int"
+where = ["a % 10 != 0", "b % 10 != 0"]
+working = [
+    "Round {a} to 1 significant figure: {ra}.",
+    "Round {b} to 1 significant figure: {rb}.",
+    "Multiply the rounded numbers: {ra} × {rb} = {answer:comma}.",
+]
+checks = ["ra == round_sf(a, 1)", "rb == round_sf(b, 1)"]
+
+[templates.vars]
+a = "randint(12, 89)"
+b = "randint(12, 89)"
+ra = "round_sf(a, 1)"
+rb = "round_sf(b, 1)"

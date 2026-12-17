@@ -1,0 +1,81 @@
+# Question templates for JSS2 Ratio and percentages.
+
+[[templates]]
+id = "jss2_ratio_t1"
+concept = "jss2_ratio"
+difficulty = 0.35
+type = "short_answer"
+prompt = "Share ₦{total:comma} between Ada and Bola in the ratio {a}:{b}. How much does Ada receive, in naira?"
+answer = "a * unit"
+format = "int"
+where = ["gcd(a, b) == 1"]
+working = [
+    "Total number of parts = {a} + {b} = {a + b}.",
+    "One part is ₦{total:comma} ÷ {a + b} = ₦{unit:comma}.",
+    "Ada gets {a} parts: {a} × ₦{unit:comma} = ₦{answer:comma}.",
+]
+checks = ["answer + b * unit == total"]
+
+[templates.vars]
+a = "randint(2, 7)"
+b = "randint(2, 7)"
+unit = "randint(50, 400, 50)"
+total = "(a + b) * unit"
+
+[[templates]]
+id = "jss2_ratio_t2"
+concept = "jss2_ratio"
+difficulty = 0.55
+type = "short_answer"
+prompt = "Write the ratio {a * k}:{b * k} in its simplest form (for example 2:3)."
+answer = "text(a, 'int') + ':' + text(b, 'int')"
+format = "text"
+where = ["gcd(a, b) == 1", "a != b"]
+working = [
+    "Find the HCF of {a * k} and {b * k}, which is {k}.",
+    "Divide both sides by {k}: {a * k} ÷ {k} = {a} and {b * k} ÷ {k} = {b}.",
+    "The simplest ratio is {answer}.",
+]
+checks = ["gcd(a * k, b * k) == k"]
+
+[templates.vars]
+a = "randint(2, 9)"
+b = "randint(2, 9)"
+k = "randint(3, 12)"
+
+[[templates]]
+id = "jss2_percentages_t1"
+concept = "jss2_percentages"
+difficulty = 0.35
+type = "short_answer"
+prompt = "Increase {base:comma} by {pct}%."
+answer = "base + base * pct // 100"
+format = "int"
+working = [
+    "{pct}% of {base:comma} = ({pct} ÷ 100) × {base:comma} = {base * pct // 100:comma}.",
+    "Add this increase to {base:comma}: {base:comma} + {base * pct // 100:comma} = {answer:comma}.",
+]
+checks = ["answer * 100 == base * (100 + pct)"]
+
+[templates.vars]
+pct = "choice(5, 10, 15, 20, 25, 30, 40, 50)"
+base = "randint(200, 2000, 100)"
+
+[[templates]]
+id = "jss2_percentages_t2"
+concept = "jss2_percentages"
+difficulty = 0.55
+type = "short_answer"
+prompt = "A price drops from ₦{old:comma} to ₦{new:comma}. Find the percentage decrease."
+answer = "pct"
+format = "int"
+working = [
+    "Decrease = ₦{old:comma} − ₦{new:comma} = ₦{old - new:comma}.",
+    "Percentage decrease = ({old - new:comma} ÷ {old:comma}) × 100% = {pct}%.",
+]
+checks = ["old - new == old * pct // 100"]
+
+[templates.vars]
+pct = "choice(5, 10, 15, 20, 25, 30, 40)"
+old = "randint(200, 2000, 100)"
+new = "old - old * pct // 100"
