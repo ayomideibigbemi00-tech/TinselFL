@@ -1,26 +1,21 @@
 # TinselFL-Edu
 
-Tinsel is an intelligent personalised-learning platform. Its learning engine uses
-learner assessment history to estimate concept mastery, recommend learning activities,
-select adaptive questions, and report progress.
+TinselFL-Edu is a **Privacy-Preserving Personalised Learning, Federated Learning, and On-Device Edge AI** platform built for secondary schools (NERDC JSS1–SS3).
 
-The current repository contains the Python learning engine and a FastAPI backend.
-The student-facing web application has not been started yet.
+Each school stores its learners' records in an isolated local SQLite database. The adaptive engine estimates concept mastery, recommends prerequisite-aware next steps, selects adaptive questions, and reports qualitative progress — while the **Federated Learning (`tinsel_fl`)** and **On-Device Edge AI (`tinsel_fl.edge_ai`)** layers let schools collaboratively calibrate question difficulty with formal $(\varepsilon, \delta)$-Differential Privacy and run sub-millisecond quantized knowledge-tracing models completely offline.
 
-## Current implementation
+## Architecture at a glance
 
-- Python 3.12 or newer.
-- SQLite with one database file per institution.
-- Repository and service layers around the educational data.
-- Mastery estimation and prerequisite-aware concept recommendations.
-- Adaptive question selection.
-- Answer grading and atomic persistence of responses and interactions.
-- Learner progress reports and performance trends.
-- FastAPI endpoints for curriculum discovery and learner assessment workflows.
-- Pytest and Ruff checks.
+| Layer | Location | Highlights |
+| --- | --- | --- |
+| **Core Learning Engine** | `src/tinsel_edu/` | Zero runtime dependencies, Python 3.12+, per-institution SQLite (WAL mode), Bayesian mastery estimation, prerequisite-aware recommendations, adaptive question selection, prompt-aware unit-tolerant grading |
+| **FastAPI Backend** | `apps/api/` | Clerk RS256 JWT auth (fail-closed), strict Pydantic schemas, learner/teacher/school-admin/Tinsel-admin portals, curriculum upload & scheme splitting, encrypted nightly backups |
+| **Web Application** | `apps/web/` | React 19 + TypeScript + Vite SPA, light/dark mode, centered sign-in/sign-up, learner Dashboard, Learn, Progress, Concept study paths, and Teacher / School Admin / Platform portals |
+| **NERDC Curricula** | `curricula/` | JSS1–SS3 Mathematics (214 concepts, 3,434 verified questions, 10 worked examples + 16 questions per concept), dynamic question templates, schemes of work & automated content worker |
+| **Federated Learning & DP** | `src/tinsel_fl/` | Rasch difficulty calibration across schools, exact **zCDP** $(\varepsilon, \delta)$-DP composition (`record` & `learner` units), local fallback, paired downstream picking benchmarks, **School-in-a-Box** edge worker + coordinator HTTP API + Docker Compose (`deploy/fl/`) |
+| **On-Device Edge AI** | `src/tinsel_fl/edge_ai/` | Compact 42K-param Causal Self-Attention Knowledge Tracing (`EdgeDKT`) trained in PyTorch on GPU → exported to ONNX FP32 → quantized to **INT8 (63.4 KB, 0.149 ms p50 CPU latency, 0.7776 ROC-AUC)** |
 
-The core educational package has no runtime dependencies. FastAPI and Uvicorn are
-optional API dependencies.
+See [`docs/benchmarks.md`](docs/benchmarks.md) for the full portfolio & research benchmark summary.
 
 ## Development setup
 
@@ -79,10 +74,7 @@ Databases seeded before this order existed still work and list alphabetically;
 to get the teaching order, delete the institution's `.db` file and seed again
 (this also deletes its learners' answers).
 
-Short answers are compared after trimming spaces and ignoring case. Plain numbers
-also match by value, so `28800`, `28,800`, `₦28,800` and `28800.00` are all
-accepted for `28800`. Fractions, units and expressions still have to match the
-stored answer exactly (`2/4` is not accepted for `1/2`).
+Short answers are compared after trimming spaces, normalizing superscripts (`2³` ↔ `2^3`), and ignoring case. Plain numbers also match by value (`28800`, `28,800`, `₦28,800`, `-₦500`, `28800.00`), while fixed-width codes like 3-figure bearings (`090`) and 5-bit binary codes (`00111`) preserve leading zeros. When a question prompt asks for a specific unit (`in metres`, `in degrees`, `in cm²`, `in naira`, etc.), answers carrying that matching unit (`52 m`, `89°`, `14 cm²`) are accepted while mismatched units (`52 cm` for `in metres`) are rejected. Fractions and expressions still match their canonical form (`2/4` is not accepted for `1/2`).
 
 ## Run the API locally
 
@@ -213,13 +205,42 @@ This is still a prototype. Not yet done: account deletion, audit logs, rate limi
 parental-consent rules for minors (see `docs/architecture.md`). Do not use real
 learner records yet.
 
-## Product and architecture direction
+## Federated Learning, School-in-a-Box & On-Device Edge AI
 
-The initial experience is an individual student portal with Tinsel's blue-and-white
-identity. The architecture must continue to support multiple institutions and
-institution-specific curricula.
+`src/tinsel_fl` is a modular layer on top of `tinsel_edu` (the live product API never imports it):
 
-Curriculum ingestion, the student-facing web application, and federated-learning
-coordination are later development phases. Federated learning is not part of the
-live product: `src/tinsel_fl` holds a research simulation only (see
-`docs/federated-learning.md`).
+### 1. Federated Difficulty Calibration & $(\varepsilon, \delta)$-DP ([`docs/federated-learning.md`](docs/federated-learning.md))
+
+```powershell
+# Downstream adaptive question-picking benchmark (paired fresh cohort, local fallback)
+python -m tinsel_fl.experiment --seeds 3 --downstream
+
+# Formal (epsilon, delta)-DP sweep via exact zCDP composition
+python -m tinsel_fl.experiment --seeds 3 --dp-sweep --downstream
+```
+
+- Cuts adaptive picking error (`mean |target d - true d|`) by **14–15%** across all 8 simulated schools (`0.229 → 0.196` on 25-learner schools, matching centralised; `0.197 → 0.167` on 600-learner schools) without sharing raw learner answers.
+- Local fallback for `min_answers` held-back questions reduces large-school difficulty error from `0.090` to `0.084` (vs `0.077` centralised).
+
+### 2. School-in-a-Box Edge Sync (`deploy/fl/`)
+
+Each school container mounts only its own SQLite database read-only and syncs only clipped, DP-noised per-question `(gradient, curvature, answers)` aggregates over HTTP to the coordinator:
+
+```powershell
+python deploy/fl/seed_demo.py
+docker compose -f deploy/fl/docker-compose.fl.yml up --build -d coordinator
+docker compose -f deploy/fl/docker-compose.fl.yml up edge-school-a edge-school-b edge-school-c
+docker compose -f deploy/fl/docker-compose.fl.yml down
+```
+
+### 3. On-Device Edge AI: PyTorch → Quantized ONNX INT8 ([`docs/edge-ai.md`](docs/edge-ai.md))
+
+A compact 1-layer Causal Self-Attention Knowledge Tracing model (`EdgeDKT`, 42,177 parameters) trained on an NVIDIA RTX A2000 (4 GB VRAM) in **3.17s**, exported to ONNX FP32, and dynamically quantized to INT8:
+
+| Runtime | Size (KB) | p50 (ms) | p95 (ms) | ROC-AUC | Accuracy |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| PyTorch FP32 (CPU) | 170.9 | 0.677 | 0.777 | 0.7775 | 70.95% |
+| ONNX Runtime FP32 (CPU) | 173.5 | 0.149 | 0.167 | 0.7775 | 70.95% |
+| **ONNX Runtime INT8 (CPU)** | **63.4 (2.74× smaller)** | **0.149 (4.54× faster)** | **0.172** | **0.7776** | **70.78%** |
+
+Full methodology and reproduction steps live in [`docs/benchmarks.md`](docs/benchmarks.md).
