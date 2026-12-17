@@ -42,7 +42,15 @@ from .federated import (
     SchoolClient,
     federated_calibration,
 )
-from .simulation import MASTERY_PROBABILITY, SimulatedSchool, SimulatedWorld
+from .privacy import PrivacyAccounting, PrivacyBudget
+from .simulation import (
+    MASTERY_PROBABILITY,
+    DownstreamMetrics,
+    SimulatedSchool,
+    SimulatedWorld,
+    SimulationConfig,
+    simulate_downstream,
+)
 
 AUTHORED = "authored"
 LOCAL = "local"
@@ -65,6 +73,7 @@ class ApproachScore:
     mislabel_precision: float | None
     mastery_error: float
     mastered_agreement: float
+    downstream: DownstreamMetrics | None = None
 
 
 @dataclass(frozen=True)
@@ -124,6 +133,8 @@ def calibrate_federated(
     prior_sd: float = DEFAULT_PRIOR_SD,
     min_answers: int = DEFAULT_MIN_ANSWERS,
     noise_sd: float = 0.0,
+    privacy_budget: PrivacyBudget | None = None,
+    max_rounds: int | None = None,
 ) -> FederatedResult:
     """Calibrate with federated rounds: no raw answers leave a school."""
 
@@ -138,7 +149,9 @@ def calibrate_federated(
         min_answers=min_answers,
         noise_sd=noise_sd,
         prior_sd=prior_sd,
+        max_rounds=max_rounds,
         seed=world.seed,
+        privacy_budget=privacy_budget,
     )
 
 
@@ -150,11 +163,22 @@ def difficulties_in_use(
     return {**authored, **calibrated}
 
 
+def difficulties_with_fallback(
+    authored: Mapping[str, float],
+    local: Mapping[str, float],
+    federated: Mapping[str, float],
+) -> dict[str, float]:
+    """Federated ``d`` where shared, falling back to local ``d``, then authored."""
+
+    return {**authored, **local, **federated}
+
+
 def score_school(
     school: SimulatedSchool,
     difficulties: Mapping[str, float],
     true_difficulty: Mapping[str, float],
     authored: Mapping[str, float],
+    downstream: DownstreamMetrics | None = None,
 ) -> ApproachScore:
     """Score one school using the given ``d`` for every question."""
 
@@ -202,6 +226,7 @@ def score_school(
         mislabel_precision=caught / len(flagged) if flagged else None,
         mastery_error=sum(gaps) / len(gaps),
         mastered_agreement=agreements / len(gaps),
+        downstream=downstream,
     )
 
 
@@ -212,6 +237,7 @@ class WorldReport:
     schools: list[SchoolReport]
     federated_rounds: int
     federated_numbers_shared: int
+    privacy: PrivacyAccounting | None = None
 
 
 def evaluate(
@@ -219,10 +245,25 @@ def evaluate(
     prior_sd: float = DEFAULT_PRIOR_SD,
     min_answers: int = DEFAULT_MIN_ANSWERS,
     noise_sd: float = 0.0,
+    local_fallback: bool = True,
+    privacy_budget: PrivacyBudget | None = None,
+    max_rounds: int | None = None,
+    include_downstream: bool = False,
+    downstream_config: SimulationConfig | None = None,
 ) -> list[SchoolReport]:
     """Score every approach's difficulty for every school."""
 
-    return evaluate_world(world, prior_sd, min_answers, noise_sd).schools
+    return evaluate_world(
+        world,
+        prior_sd=prior_sd,
+        min_answers=min_answers,
+        noise_sd=noise_sd,
+        local_fallback=local_fallback,
+        privacy_budget=privacy_budget,
+        max_rounds=max_rounds,
+        include_downstream=include_downstream,
+        downstream_config=downstream_config,
+    ).schools
 
 
 def evaluate_world(
@@ -230,6 +271,11 @@ def evaluate_world(
     prior_sd: float = DEFAULT_PRIOR_SD,
     min_answers: int = DEFAULT_MIN_ANSWERS,
     noise_sd: float = 0.0,
+    local_fallback: bool = True,
+    privacy_budget: PrivacyBudget | None = None,
+    max_rounds: int | None = None,
+    include_downstream: bool = False,
+    downstream_config: SimulationConfig | None = None,
 ) -> WorldReport:
     """Score every approach for every school and record the federated cost."""
 
@@ -238,14 +284,26 @@ def evaluate_world(
     central = difficulties_in_use(
         authored, calibrate_centrally(world, prior_sd).difficulties
     )
-    federated_result = calibrate_federated(world, prior_sd, min_answers, noise_sd)
-    federated = difficulties_in_use(authored, federated_result.difficulties)
+    federated_result = calibrate_federated(
+        world,
+        prior_sd=prior_sd,
+        min_answers=min_answers,
+        noise_sd=noise_sd,
+        privacy_budget=privacy_budget,
+        max_rounds=max_rounds,
+    )
+    federated_shared = federated_result.difficulties
+    federated_no_fallback = difficulties_in_use(authored, federated_shared)
 
     reports = []
 
-    for school in world.schools:
-        local = difficulties_in_use(
-            authored, calibrate_locally(school, authored, prior_sd).difficulties
+    for index, school in enumerate(world.schools):
+        local_calibrated = calibrate_locally(school, authored, prior_sd).difficulties
+        local = difficulties_in_use(authored, local_calibrated)
+        federated = (
+            difficulties_with_fallback(authored, local_calibrated, federated_shared)
+            if local_fallback
+            else federated_no_fallback
         )
         options = {
             AUTHORED: authored,
@@ -253,6 +311,7 @@ def evaluate_world(
             CENTRALISED: central,
             FEDERATED: federated,
         }
+        eval_seed = world.seed * 1009 + index + 1
 
         reports.append(
             SchoolReport(
@@ -261,7 +320,23 @@ def evaluate_world(
                 answers=len(school.interactions),
                 questions_used=len({row.question_id for row in school.interactions}),
                 scores={
-                    name: score_school(school, options[name], truth, authored)
+                    name: score_school(
+                        school,
+                        options[name],
+                        truth,
+                        authored,
+                        downstream=(
+                            simulate_downstream(
+                                world,
+                                school.spec,
+                                options[name],
+                                config=downstream_config,
+                                seed=eval_seed,
+                            )
+                            if include_downstream
+                            else None
+                        ),
+                    )
                     for name in APPROACHES
                 },
             )
@@ -271,4 +346,5 @@ def evaluate_world(
         schools=reports,
         federated_rounds=federated_result.rounds,
         federated_numbers_shared=federated_result.numbers_shared,
+        privacy=federated_result.privacy,
     )

@@ -39,8 +39,16 @@ from .calibration import (
     difficulty_to_logit,
     logit_to_difficulty,
     newton_logit_step,
+    probability_correct,
     question_statistics,
     update_abilities,
+)
+from .privacy import (
+    DEFAULT_DP_ROUNDS,
+    PrivacyAccounting,
+    PrivacyBudget,
+    account_privacy,
+    calibrate_gaussian_mechanism,
 )
 
 DEFAULT_MIN_ANSWERS = 10
@@ -84,6 +92,9 @@ class SchoolClient:
         min_answers: int,
         noise_sd: float,
         rng: random.Random,
+        privacy_budget: PrivacyBudget | None = None,
+        gradient_noise_sd: float | None = None,
+        curvature_noise_sd: float | None = None,
     ) -> dict[str, QuestionStatistics]:
         """Update local abilities, then return the statistics to share."""
 
@@ -93,7 +104,14 @@ class SchoolClient:
         self._abilities = update_abilities(
             self._responses, self._abilities, logits, self._ability_sd
         )
-        local = question_statistics(self._responses, self._abilities, logits)
+
+        if privacy_budget is not None:
+            local = self._clipped_statistics(logits, privacy_budget)
+        else:
+            local = question_statistics(self._responses, self._abilities, logits)
+
+        g_sd = gradient_noise_sd if gradient_noise_sd is not None else noise_sd
+        h_sd = curvature_noise_sd if curvature_noise_sd is not None else noise_sd
         shared = {}
 
         for question_id in sorted(local):
@@ -102,16 +120,75 @@ class SchoolClient:
             if item.answers < min_answers:
                 continue
 
-            if noise_sd > 0:
+            if g_sd > 0 or h_sd > 0:
                 item = QuestionStatistics(
-                    gradient=item.gradient + rng.gauss(0.0, noise_sd),
-                    curvature=max(0.0, item.curvature + rng.gauss(0.0, noise_sd)),
+                    gradient=(
+                        item.gradient + rng.gauss(0.0, g_sd)
+                        if g_sd > 0
+                        else item.gradient
+                    ),
+                    curvature=(
+                        max(0.0, item.curvature + rng.gauss(0.0, h_sd))
+                        if h_sd > 0
+                        else item.curvature
+                    ),
                     answers=item.answers,
                 )
 
             shared[question_id] = item
 
         return shared
+
+    def _clipped_statistics(
+        self,
+        logits: Mapping[str, float],
+        budget: PrivacyBudget,
+    ) -> dict[str, QuestionStatistics]:
+        """Compute bounded per-question sums respecting ``budget``."""
+
+        rows = self._responses
+        if budget.unit == "learner":
+            # Enforce at most one response per (learner, question) and at most
+            # max_answers_per_learner questions per learner so the L2
+            # sensitivity bound sqrt(K) * C holds strictly.
+            per_learner: dict[str, dict[str, Response]] = defaultdict(dict)
+            for row in rows:
+                learner_map = per_learner[row.learner_key]
+                if (
+                    row.question_id in learner_map
+                    or len(learner_map) < budget.max_answers_per_learner
+                ):
+                    learner_map[row.question_id] = row
+            rows = [
+                row
+                for learner_map in per_learner.values()
+                for row in learner_map.values()
+            ]
+
+        gradient: dict[str, float] = defaultdict(float)
+        curvature: dict[str, float] = defaultdict(float)
+        answers: dict[str, int] = defaultdict(int)
+        g_clip = budget.gradient_clip
+        h_clip = budget.curvature_clip
+
+        for row in rows:
+            p = probability_correct(
+                self._abilities[row.learner_key], logits[row.question_id]
+            )
+            g = p - (1.0 if row.correct else 0.0)
+            h = p * (1.0 - p)
+            gradient[row.question_id] += max(-g_clip, min(g_clip, g))
+            curvature[row.question_id] += min(h_clip, h)
+            answers[row.question_id] += 1
+
+        return {
+            question_id: QuestionStatistics(
+                gradient=gradient[question_id],
+                curvature=curvature[question_id],
+                answers=answers[question_id],
+            )
+            for question_id in answers
+        }
 
 
 @dataclass(frozen=True)
@@ -125,6 +202,7 @@ class FederatedResult:
     converged: bool
     # Numbers sent from schools to the coordinator over all rounds.
     numbers_shared: int
+    privacy: PrivacyAccounting | None = None
 
 
 def federated_calibration(
@@ -133,9 +211,10 @@ def federated_calibration(
     min_answers: int = DEFAULT_MIN_ANSWERS,
     noise_sd: float = 0.0,
     prior_sd: float = DEFAULT_PRIOR_SD,
-    max_rounds: int = DEFAULT_MAX_ITERATIONS,
+    max_rounds: int | None = None,
     tolerance: float = DEFAULT_TOLERANCE,
     seed: int = 0,
+    privacy_budget: PrivacyBudget | None = None,
 ) -> FederatedResult:
     """Run federated rounds until the shared difficulties settle."""
 
@@ -150,11 +229,31 @@ def federated_calibration(
     if noise_sd < 0:
         raise ValueError("noise_sd cannot be negative")
 
+    if privacy_budget is not None and noise_sd > 0:
+        raise ValueError("Specify either privacy_budget or noise_sd, not both")
+
     if prior_sd <= 0:
         raise ValueError("prior_sd must be positive")
 
-    if max_rounds < 1:
+    effective_max_rounds = (
+        max_rounds
+        if max_rounds is not None
+        else (
+            DEFAULT_DP_ROUNDS if privacy_budget is not None else DEFAULT_MAX_ITERATIONS
+        )
+    )
+
+    if effective_max_rounds < 1:
         raise ValueError("max_rounds must be at least 1")
+
+    noise_multiplier: float | None = None
+    gradient_noise_sd: float | None = None
+    curvature_noise_sd: float | None = None
+
+    if privacy_budget is not None:
+        noise_multiplier, gradient_noise_sd, curvature_noise_sd = (
+            calibrate_gaussian_mechanism(privacy_budget, effective_max_rounds)
+        )
 
     question_ids = set().union(*(client.question_ids for client in school_list))
     unknown = question_ids - set(prior_difficulties)
@@ -174,13 +273,21 @@ def federated_calibration(
     converged = False
     rounds = 0
 
-    for rounds in range(1, max_rounds + 1):
+    for rounds in range(1, effective_max_rounds + 1):
         gradient: dict[str, float] = defaultdict(float)
         curvature: dict[str, float] = defaultdict(float)
         answers: dict[str, int] = defaultdict(int)
 
         for client in school_list:
-            shared = client.share_statistics(logits, min_answers, noise_sd, rng)
+            shared = client.share_statistics(
+                logits,
+                min_answers,
+                noise_sd,
+                rng,
+                privacy_budget=privacy_budget,
+                gradient_noise_sd=gradient_noise_sd,
+                curvature_noise_sd=curvature_noise_sd,
+            )
             numbers_shared += NUMBERS_PER_QUESTION * len(shared)
 
             for question_id, item in shared.items():
@@ -211,6 +318,12 @@ def federated_calibration(
             converged = True
             break
 
+    privacy = (
+        account_privacy(privacy_budget, noise_multiplier, rounds)
+        if privacy_budget is not None and noise_multiplier is not None
+        else None
+    )
+
     return FederatedResult(
         difficulties={
             question_id: logit_to_difficulty(logits[question_id])
@@ -220,4 +333,5 @@ def federated_calibration(
         rounds=rounds,
         converged=converged,
         numbers_shared=numbers_shared,
+        privacy=privacy,
     )

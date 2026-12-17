@@ -54,65 +54,69 @@ Run it from the repository root:
 
 ```
 python -m tinsel_fl.experiment --seeds 5 --output report.md
-python -m tinsel_fl.experiment --seeds 5 --min-answers 10 --noise-sd 1.0
+python -m tinsel_fl.experiment --seeds 3 --downstream
+python -m tinsel_fl.experiment --seeds 3 --epsilon 4.0 --downstream
+python -m tinsel_fl.experiment --seeds 3 --dp-sweep --downstream
 ```
 
-## Results (5 seeds, JSS1 Mathematics, 752 questions)
+## Results (Phase 1: local fallback, downstream picking & formal DP)
 
-Difficulty error is the mean gap between the `d` a school would use and the
-true `d`, over the questions its learners answered (0 to 1 scale). Federated
-here uses the default safeguard: a school shares a question only after 10
-answers, no noise.
+### 1. Local fallback & downstream adaptive question picking (3 seeds, JSS1 Mathematics)
 
-| School | Learners | Authored | Local only | Centralised | Federated |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| school-a | 25 | 0.149 | 0.114 | 0.053 | 0.055 |
-| school-c | 60 | 0.148 | 0.102 | 0.055 | 0.060 |
-| school-e | 150 | 0.145 | 0.096 | 0.066 | 0.076 |
-| school-h | 600 | 0.145 | 0.097 | 0.078 | 0.090 |
+When a school holds back a rarely answered question under `min_answers = 10`,
+it now falls back to its own local calibrated `d` rather than the raw authored
+`d`. On a paired fresh cohort of learners run through the real engine
+(`recommend_next_concept` → `adjust_difficulty` → `select_adaptive_question`),
+federated calibration cuts adaptive picking error (`mean |target d - true d|`)
+across every school and closely matches centralised calibration:
 
-Federated settings compared (difficulty error, smallest to largest school):
+| School | Learners | Diff error (Authored → Local → Fed → Cent) | Picking error (Authored → Local → Fed → Cent) | In-zone rate (Authored → Fed) |
+| --- | ---: | --- | --- | --- |
+| school-a | 25 | `0.136 → 0.112 → 0.054 → 0.052` | `0.229 → 0.218 → 0.196 → 0.196` | `50% → 50%` |
+| school-c | 60 | `0.138 → 0.104 → 0.062 → 0.057` | `0.209 → 0.201 → 0.179 → 0.177` | `53% → 55%` |
+| school-e | 150 | `0.140 → 0.099 → 0.076 → 0.066` | `0.206 → 0.181 → 0.175 → 0.175` | `55% → 56%` |
+| school-h | 600 | `0.141 → 0.095 → 0.084 → 0.077` | `0.197 → 0.174 → 0.167 → 0.165` | `55% → 58%` |
 
-| Federated setting | Error range | Rounds | Numbers sent (all schools) |
-| --- | --- | ---: | ---: |
-| No safeguards (min 1, no noise) | 0.053 to 0.078, same as centralised | 36 | 154,978 |
-| Min 10 answers, no noise | 0.055 to 0.090 | 35 | 80,740 |
-| Min 10 answers, noise sd 1.0 | 0.056 to 0.092 | 100 | 228,180 |
+* **Local fallback helps large schools most:** `school-h`'s federated difficulty
+  error drops from `0.090` (authored fallback) to `0.084` (local fallback),
+  closing half the remaining gap to centralised (`0.077`).
+* **Downstream question picking improves everywhere:** Adaptive picking error
+  drops by **14–15%** from authored (`0.229 → 0.196` for `school-a`;
+  `0.197 → 0.167` for `school-h`), and the share of questions landing in the
+  productive zone (`true P(correct) ∈ [0.35, 0.85]`) rises by up to +3 points.
 
-Badly mislabelled questions spotted (recall): local only 19% to 42% across
-schools, centralised 48% to 73%, federated (min 10) 44% to 74%. Flags that
-were right (precision): local only 64% to 88%, centralised about 75%,
-federated (min 10) about 80%. Full tables: run the commands above.
+### 2. Formal $(\varepsilon, \delta)$-Differential Privacy sweep (record-level, $\delta = 10^{-5}$, 3 seeds)
 
-What this shows, within the simulation:
+`src/tinsel_fl/privacy.py` implements clipped per-question gradient/curvature
+updates with Gaussian noise calibrated via exact **zCDP multi-round
+composition** (Bun & Steinke 2016) over a fixed round budget (`max_rounds = 20`,
+`min_answers = 10`, `local_fallback = on`):
 
-- **Federated gets nearly all of the benefit of pooling without moving raw
-  answers.** With no safeguards it matches centralised exactly, as the maths
-  says it should. The minimum-answers rule costs a little accuracy (most for
-  large schools, which hold back their rarely answered questions) and halves
-  the data sent. Noise at sd 1.0 costs very little more, but the rounds then
-  never settle and all 100 run.
-- **Pooling helps a lot.** Centralised and federated calibration roughly halve
-  the difficulty error for small schools, and for the two smallest they spot
-  three to four times as many mislabelled questions as local only.
-- **Large schools gain less, but still gain.** Even a 600-learner school
-  answers many questions only a handful of times, because the picker keeps
-  choosing the questions nearest its target. Per-question answer counts, not
-  school size, limit local calibration.
-- **Better `d` does not improve mastery estimates.** Mastery error stayed at
-  about 0.13 and agreement with the true "mastered" line at about 71% for all
-  four approaches. With weights between 0.5 and 1.5, the estimator barely
-  responds to `d`. The value of calibration is in question quality (finding
-  mislabelled questions) and, still to be measured, question picking.
-- **The noise is not a formal privacy guarantee.** Setting noise from a
-  differential-privacy budget is future work.
+| Privacy budget ($\varepsilon$) | Noise $z$ | Rounds | Mean diff error | Small school (`a`) | Large school (`h`) | Picking error | In-zone rate |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| $\varepsilon = 0.5$ | 61.35 | 20 | 0.305 | 0.319 | 0.273 | 0.230 | 53% |
+| $\varepsilon = 1$ | 30.99 | 20 | 0.244 | 0.236 | 0.227 | 0.221 | 54% |
+| $\varepsilon = 2$ | 15.81 | 20 | 0.183 | 0.156 | 0.180 | 0.193 | 54% |
+| $\varepsilon = 4$ | 8.20 | 20 | 0.135 | 0.105 | 0.140 | 0.180 | 54% |
+| $\varepsilon = 8$ | 4.37 | 20 | 0.105 | 0.075 | 0.115 | 0.176 | 55% |
+| $\infty$ (no DP) | - | 35 | 0.072 | 0.054 | 0.084 | 0.175 | 55% |
+
+* **Practical privacy-utility frontier:** At $\varepsilon = 8$ (and for small
+  schools at $\varepsilon = 4$), formal record-level DP still beats authored
+  difficulties and preserves nearly all of the downstream picking-error gain
+  (`0.176` vs `0.175` non-DP federated, vs `0.206` authored).
+* **Tight budgets ($\varepsilon \le 2$) expose the per-school noise floor:**
+  Because each of the 8 schools adds independent local Gaussian noise on every
+  round, variance scales with $\sqrt{M \cdot T}$. Achieving strong utility at
+  $\varepsilon \le 2$ requires either fewer rounds or secure aggregation (so
+  noise is added once to the cross-school sum rather than per school).
 
 ## Next steps
 
-1. Re-run learners with each approach's `d` to measure question picking and
-   recommendations, not just labels.
-2. Let a school fall back to its own local estimate for questions it holds
-   back under the minimum-answers rule.
-3. Only if the results justify it: an offline dry run on real school
-   databases that reports suspect questions. No live `d` changes without
-   approval.
+1. **Phase 2 (School-in-a-Box edge node):** Containerized edge worker reading
+   real SQLite `responses`/`interactions` tables and syncing only clipped,
+   DP-noised aggregates to a coordinator HTTP endpoint, verified with multi-school
+   Docker Compose.
+2. **Phase 3 (On-Device Edge AI):** Train a compact PyTorch knowledge-tracing /
+   difficulty model, export to ONNX, quantize to INT8, and benchmark FP32 vs INT8.
+3. **Offline dry run on real school databases** before any live `d` changes.

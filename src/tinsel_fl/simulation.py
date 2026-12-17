@@ -26,12 +26,13 @@ Nothing here touches a real database.
 
 import random
 from collections import defaultdict
-from collections.abc import Iterable, Sequence
-from dataclasses import dataclass, field
+from collections.abc import Iterable, Mapping, Sequence
+from dataclasses import dataclass, field, replace
 
 from tinsel_edu.adaptive import adjust_difficulty, select_adaptive_question
 from tinsel_edu.concepts import Concept
 from tinsel_edu.data import Interaction
+from tinsel_edu.mastery import estimate_mastery
 from tinsel_edu.questions import Question
 from tinsel_edu.recommender import NoEligibleConceptError, recommend_next_concept
 
@@ -304,4 +305,153 @@ def _simulate_school(
         spec=spec,
         interactions=tuple(interactions),
         true_mastery=true_mastery,
+    )
+
+
+# Productive learning zone: neither trivially easy (> 0.85) nor frustrating (< 0.35).
+IN_ZONE_LOW = 0.35
+IN_ZONE_HIGH = 0.85
+
+
+@dataclass(frozen=True, slots=True)
+class DownstreamMetrics:
+    """Impact of a difficulty map on a fresh cohort's adaptive question picking."""
+
+    picking_error: float
+    in_zone_rate: float
+    mastery_error: float
+    mastered_agreement: float
+
+
+def simulate_downstream(
+    world: SimulatedWorld,
+    spec: SchoolSpec,
+    difficulties: Mapping[str, float],
+    config: SimulationConfig | None = None,
+    seed: int = 0,
+) -> DownstreamMetrics:
+    """Re-run a paired cohort of learners using ``difficulties`` in the engine.
+
+    Every approach evaluated with the same ``(spec, seed)`` faces identical
+    learner initial abilities, isolating the effect of the calibrated ``d``
+    values on adaptive question picking and mastery estimation.
+    """
+
+    config = config or SimulationConfig()
+    relabelled_questions = tuple(
+        replace(question, difficulty=difficulties[question.question_id])
+        for question in world.questions
+    )
+    by_concept: dict[str, list[Question]] = defaultdict(list)
+
+    for question in relabelled_questions:
+        by_concept[question.concept_id].append(question)
+
+    concept_ids = [concept.concept_id for concept in world.concepts]
+    true_diff = world.true_difficulty
+    rng = random.Random(seed)
+
+    interactions: list[Interaction] = []
+    true_mastery: dict[tuple[str, str], float] = {}
+    picking_errors: list[float] = []
+    in_zone_hits = 0
+    timestamp = 0
+
+    for number in range(1, spec.learners + 1):
+        learner_id = f"{spec.school_id}-eval-{number:04d}"
+        learner_offset = rng.gauss(0.0, config.learner_sd)
+        ability = {
+            concept_id: spec.mean_ability
+            + learner_offset
+            + rng.gauss(0.0, config.concept_sd)
+            for concept_id in concept_ids
+        }
+        # Draw independent response noise per learner so ability draws stay paired
+        # even when different approaches pick different numbers of steps.
+        response_rng = random.Random(rng.randrange(1 << 30))
+
+        history: list[Interaction] = []
+        answered: set[str] = set()
+        open_counts = {
+            concept_id: len(by_concept[concept_id]) for concept_id in concept_ids
+        }
+
+        for _ in range(config.answers_per_learner):
+            available = [
+                concept_id for concept_id in concept_ids if open_counts[concept_id]
+            ]
+
+            if not available:
+                break
+
+            try:
+                recommendation = recommend_next_concept(
+                    interactions=history,
+                    learner_id=learner_id,
+                    all_concepts=concept_ids,
+                    available_concepts=available,
+                    concept_records=world.concepts,
+                )
+            except NoEligibleConceptError:
+                break
+
+            concept_id = str(recommendation["recommended_concept"])
+            target = adjust_difficulty(
+                interactions=history,
+                learner_id=learner_id,
+                concept_id=concept_id,
+                starting_difficulty=float(recommendation["recommended_difficulty"]),
+            )
+            question = select_adaptive_question(
+                by_concept[concept_id], answered, target, concept_id
+            )
+
+            if question is None:  # pragma: no cover - open_counts prevents it
+                break
+
+            chance = probability_correct(
+                ability[concept_id], world.true_logits[question.question_id]
+            )
+            picking_errors.append(abs(target - true_diff[question.question_id]))
+            if IN_ZONE_LOW <= chance <= IN_ZONE_HIGH:
+                in_zone_hits += 1
+
+            timestamp += 1
+            row = Interaction(
+                learner_id=learner_id,
+                school_id=spec.school_id,
+                concept_id=concept_id,
+                question_id=question.question_id,
+                difficulty=question.difficulty,
+                correct=response_rng.random() < chance,
+                timestamp=timestamp,
+            )
+            history.append(row)
+            answered.add(question.question_id)
+            open_counts[concept_id] -= 1
+            ability[concept_id] += config.learning_gain
+
+        interactions.extend(history)
+
+        for concept_id in {row.concept_id for row in history}:
+            true_mastery[(learner_id, concept_id)] = mastery_from_ability(
+                ability[concept_id]
+            )
+
+    estimates = estimate_mastery(interactions)
+    gaps: list[float] = []
+    agreements = 0
+
+    for key, truth in true_mastery.items():
+        estimate = estimates[key]
+        gaps.append(abs(estimate - truth))
+        if (estimate >= MASTERY_PROBABILITY) == (truth >= MASTERY_PROBABILITY):
+            agreements += 1
+
+    total_picked = len(picking_errors)
+    return DownstreamMetrics(
+        picking_error=(sum(picking_errors) / total_picked) if total_picked else 0.0,
+        in_zone_rate=(in_zone_hits / total_picked) if total_picked else 0.0,
+        mastery_error=(sum(gaps) / len(gaps)) if gaps else 0.0,
+        mastered_agreement=(agreements / len(gaps)) if gaps else 0.0,
     )
