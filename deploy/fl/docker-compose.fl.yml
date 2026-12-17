@@ -1,0 +1,95 @@
+# Local multi-school "School-in-a-Box" Federated Learning simulation.
+#
+# 1. Seed three synthetic school SQLite databases:
+#      python deploy/fl/seed_demo.py
+# 2. Run the coordinator + 3 isolated edge nodes:
+#      docker compose -f deploy/fl/docker-compose.fl.yml up --build --abort-on-container-exit
+#
+# Each edge container mounts ONLY its own school's SQLite file (read-only) and
+# syncs only clipped, (epsilon, delta)-DP noised per-question aggregates to the
+# coordinator over HTTP. Raw learner data never leaves any school container.
+
+services:
+  coordinator:
+    build:
+      context: ../..
+      dockerfile: deploy/fl/Dockerfile.edge
+    environment:
+      TINSEL_FL_CURRICULUM: curricula/nerdc/jss1-mathematics
+      TINSEL_FL_EXPECTED_SCHOOLS: "3"
+      TINSEL_FL_MIN_ANSWERS: "10"
+      TINSEL_FL_EPSILON: "8.0"
+      TINSEL_FL_DELTA: "1e-5"
+      TINSEL_FL_DP_UNIT: "record"
+      TINSEL_FL_MAX_ROUNDS: "20"
+      TINSEL_FL_TOKEN: "local-demo-token"
+    ports:
+      - "8010:8010"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8010/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  edge-school-a:
+    build:
+      context: ../..
+      dockerfile: deploy/fl/Dockerfile.edge
+    depends_on:
+      coordinator:
+        condition: service_healthy
+    command:
+      [
+        "python", "-m", "tinsel_fl.edge_worker",
+        "--institution", "school_a",
+        "--db-dir", "/app/data/institutions",
+        "--coordinator-url", "http://coordinator:8010",
+        "--token", "local-demo-token",
+        "--seed", "101",
+        "--output", "/app/data/edge/school_a_calibrated.json"
+      ]
+    volumes:
+      - ../../data/fl_demo/institutions/school_a.db:/app/data/institutions/school_a.db:ro
+      - ../../data/fl_demo/edge:/app/data/edge
+
+  edge-school-b:
+    build:
+      context: ../..
+      dockerfile: deploy/fl/Dockerfile.edge
+    depends_on:
+      coordinator:
+        condition: service_healthy
+    command:
+      [
+        "python", "-m", "tinsel_fl.edge_worker",
+        "--institution", "school_b",
+        "--db-dir", "/app/data/institutions",
+        "--coordinator-url", "http://coordinator:8010",
+        "--token", "local-demo-token",
+        "--seed", "102",
+        "--output", "/app/data/edge/school_b_calibrated.json"
+      ]
+    volumes:
+      - ../../data/fl_demo/institutions/school_b.db:/app/data/institutions/school_b.db:ro
+      - ../../data/fl_demo/edge:/app/data/edge
+
+  edge-school-c:
+    build:
+      context: ../..
+      dockerfile: deploy/fl/Dockerfile.edge
+    depends_on:
+      coordinator:
+        condition: service_healthy
+    command:
+      [
+        "python", "-m", "tinsel_fl.edge_worker",
+        "--institution", "school_c",
+        "--db-dir", "/app/data/institutions",
+        "--coordinator-url", "http://coordinator:8010",
+        "--token", "local-demo-token",
+        "--seed", "103",
+        "--output", "/app/data/edge/school_c_calibrated.json"
+      ]
+    volumes:
+      - ../../data/fl_demo/institutions/school_c.db:/app/data/institutions/school_c.db:ro
+      - ../../data/fl_demo/edge:/app/data/edge

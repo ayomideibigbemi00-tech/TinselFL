@@ -111,12 +111,35 @@ composition** (Bun & Steinke 2016) over a fixed round budget (`max_rounds = 20`,
   $\varepsilon \le 2$ requires either fewer rounds or secure aggregation (so
   noise is added once to the cross-school sum rather than per school).
 
+## Phase 2: School-in-a-Box Edge Node & Coordinator
+
+The edge-sync runtime decouples each school's local SQLite database from the
+coordinator over HTTP:
+
+- **`src/tinsel_fl/sqlite_source.py`**: reads fixed-bank `questions` and
+  `interactions` from a school's SQLite database without exporting learner IDs
+  or raw answers.
+- **`src/tinsel_fl/coordinator_api.py`**: standalone FastAPI service
+  (`/fl/v1/round`, `/fl/v1/updates`, `/fl/v1/aggregate`, `/fl/v1/difficulties`)
+  with strict schemas (`extra="forbid"`) and bearer-token auth.
+- **`src/tinsel_fl/edge_worker.py`**: offline-capable school edge worker that
+  computes local Rasch ability updates + clipped, $(\varepsilon, \delta)$-DP
+  noised per-question sums, posts only those aggregates, and writes merged
+  calibrated difficulties (with local fallback) to JSON.
+- **`deploy/fl/Dockerfile.edge` & `deploy/fl/docker-compose.fl.yml`**:
+  1 coordinator + 3 isolated school edge containers, each mounting only its
+  own school's SQLite file read-only:
+
+```powershell
+python deploy/fl/seed_demo.py
+docker compose -f deploy/fl/docker-compose.fl.yml up --build --abort-on-container-exit
+```
+
 ## Next steps
 
-1. **Phase 2 (School-in-a-Box edge node):** Containerized edge worker reading
-   real SQLite `responses`/`interactions` tables and syncing only clipped,
-   DP-noised aggregates to a coordinator HTTP endpoint, verified with multi-school
-   Docker Compose.
-2. **Phase 3 (On-Device Edge AI):** Train a compact PyTorch knowledge-tracing /
-   difficulty model, export to ONNX, quantize to INT8, and benchmark FP32 vs INT8.
+1. **Phase 3 (On-Device Edge AI):** Train a compact PyTorch knowledge-tracing /
+   difficulty model on GPU, export to ONNX, quantize to INT8, and benchmark
+   FP32 vs INT8 size, latency, and accuracy.
+2. **Phase 4 (Portfolio & Production Polish):** Update `README.md` and publish
+   a concise reproducible benchmark summary.
 3. **Offline dry run on real school databases** before any live `d` changes.
