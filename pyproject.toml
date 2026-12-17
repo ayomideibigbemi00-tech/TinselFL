@@ -32,6 +32,13 @@ api = [
 pythonanywhere = [
     "a2wsgi>=1.10",
 ]
+# Optional Phase 3 on-device Edge AI (PyTorch -> ONNX -> INT8 quantization).
+edge-ai = [
+    "torch>=2.5",
+    "onnx>=1.17",
+    "onnxruntime>=1.20",
+    "numpy>=2.0",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -48,6 +55,7 @@ exclude = [
     "tinsel-backup-*",
     ".git",
     ".venv",
+    ".venv-edge",
     "venv",
     "__pycache__",
     ".ruff_cache",
