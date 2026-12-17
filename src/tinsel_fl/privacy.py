@@ -119,8 +119,8 @@ def zcdp_rho_for_dp(epsilon: float, delta: float) -> float:
 def dp_epsilon_from_zcdp(rho: float, delta: float) -> float:
     """Convert ``rho``-zCDP to ``(epsilon, delta)``-DP."""
 
-    if rho < 0.0:
-        raise ValueError("rho cannot be negative")
+    if not math.isfinite(rho) or rho < 0.0:
+        raise ValueError("rho must be finite and non-negative")
 
     if not (0.0 < delta < 1.0):
         raise ValueError("delta must be strictly between 0 and 1")
@@ -157,6 +157,12 @@ def account_privacy(
     rounds_completed: int,
 ) -> PrivacyAccounting:
     """Compute the exact (epsilon, delta) spent after ``rounds_completed``."""
+
+    if not math.isfinite(noise_multiplier) or noise_multiplier <= 0.0:
+        raise ValueError("noise_multiplier must be finite and positive")
+
+    if rounds_completed < 0:
+        raise ValueError("rounds_completed cannot be negative")
 
     rho_spent = rounds_completed / (noise_multiplier * noise_multiplier)
     epsilon_spent = dp_epsilon_from_zcdp(rho_spent, budget.delta)

@@ -226,7 +226,8 @@ def render(
     schools = [report.school_id for report in runs[0].schools]
     rounds = statistics.fmean(run.federated_rounds for run in runs)
     shared = statistics.fmean(run.federated_numbers_shared for run in runs)
-    privacy = runs[0].privacy
+    privacies = [run.privacy for run in runs if run.privacy is not None]
+    privacy = max(privacies, key=lambda p: p.epsilon) if privacies else None
     fallback_note = (
         "local fallback for held-back questions"
         if local_fallback

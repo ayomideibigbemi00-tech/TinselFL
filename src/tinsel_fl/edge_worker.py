@@ -86,20 +86,20 @@ class EdgeWorker:
         response.raise_for_status()
         return response.json()
 
-    def sync_round(self) -> SyncResult | None:
+    def sync_round(self, state: dict[str, Any] | None = None) -> SyncResult | None:
         """Participate in the coordinator's current round if not yet done."""
 
-        state = self.fetch_round()
-        if state["done"]:
+        round_state = state if state is not None else self.fetch_round()
+        if round_state["done"]:
             return None
 
-        round_id = int(state["round_id"])
-        if self.school_id in state["schools_submitted"]:
+        round_id = int(round_state["round_id"])
+        if self.school_id in round_state["schools_submitted"]:
             return None
 
-        logits: dict[str, float] = state["logits"]
-        min_answers = int(state["min_answers"])
-        dp = state["dp"]
+        logits: dict[str, float] = round_state["logits"]
+        min_answers = int(round_state["min_answers"])
+        dp = round_state["dp"]
 
         budget: PrivacyBudget | None = None
         g_sd: float | None = None
@@ -117,15 +117,26 @@ class EdgeWorker:
             g_sd = float(dp["gradient_noise_sd"])
             h_sd = float(dp["curvature_noise_sd"])
 
-        shared = self.client.share_statistics(
-            logits=logits,
-            min_answers=min_answers,
-            noise_sd=0.0,
-            rng=self._rng,
-            privacy_budget=budget,
-            gradient_noise_sd=g_sd,
-            curvature_noise_sd=h_sd,
-        )
+        # Filter to questions known to the coordinator and snapshot local
+        # abilities so a 409 / transient POST failure never double-steps them.
+        known_responses = [
+            row for row in self.client._responses if row.question_id in logits
+        ]
+        saved_abilities = dict(self.client._abilities)
+        saved_responses = self.client._responses
+        try:
+            self.client._responses = known_responses
+            shared = self.client.share_statistics(
+                logits=logits,
+                min_answers=min_answers,
+                noise_sd=0.0,
+                rng=self._rng,
+                privacy_budget=budget,
+                gradient_noise_sd=g_sd,
+                curvature_noise_sd=h_sd,
+            )
+        finally:
+            self.client._responses = saved_responses
 
         payload = {
             "school_id": self.school_id,
@@ -139,12 +150,19 @@ class EdgeWorker:
                 for qid, item in shared.items()
             },
         }
-        response = self._http.post(
-            "/fl/v1/updates",
-            json=payload,
-            headers=self._headers(),
-        )
-        response.raise_for_status()
+        try:
+            response = self._http.post(
+                "/fl/v1/updates",
+                json=payload,
+                headers=self._headers(),
+            )
+            if response.status_code == 409:
+                self.client._abilities = saved_abilities
+                return None
+            response.raise_for_status()
+        except Exception:
+            self.client._abilities = saved_abilities
+            raise
         ack = response.json()
 
         return SyncResult(
@@ -258,7 +276,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 state = worker.fetch_round()
                 if state["done"]:
                     break
-                result = worker.sync_round()
+                result = worker.sync_round(state=state)
                 if result is not None:
                     print(
                         f"[{result.school_id}] round {result.round_id}: "

@@ -5,6 +5,7 @@ module only loads them into memory for local Rasch ability updates and
 clipped/noised per-question aggregate computation.
 """
 
+import sqlite3
 from contextlib import closing
 from dataclasses import dataclass
 from pathlib import Path
@@ -33,20 +34,34 @@ class SchoolDatabaseSnapshot:
     responses: tuple[Response, ...]
 
 
+def _connect_readonly(db_path: Path) -> sqlite3.Connection:
+    """Open a SQLite file read-only, falling back to immutable=1 on :ro mounts."""
+
+    uri = f"file:{db_path.resolve().as_posix()}?mode=ro"
+    try:
+        connection = sqlite3.connect(uri, uri=True)
+        connection.row_factory = sqlite3.Row
+        connection.execute("SELECT 1").fetchone()
+        return connection
+    except sqlite3.OperationalError:
+        immutable_uri = f"{uri}&immutable=1"
+        connection = sqlite3.connect(immutable_uri, uri=True)
+        connection.row_factory = sqlite3.Row
+        return connection
+
+
 def load_school_data(
     institution_id: str,
     database_directory: str | Path = "data/institutions",
 ) -> SchoolDatabaseSnapshot:
     """Load fixed-bank question difficulties and learner interactions from SQLite."""
 
-    database = Database(institution_id, database_directory)
+    db_path = Path(database_directory) / f"{institution_id}.db"
 
-    if not database.database_path.exists():
-        raise FileNotFoundError(
-            f"Institution database not found: {database.database_path}"
-        )
+    if not db_path.exists():
+        raise FileNotFoundError(f"Institution database not found: {db_path}")
 
-    with closing(database.connect()) as connection:
+    with closing(_connect_readonly(db_path)) as connection:
         question_rows = connection.execute(
             "SELECT question_id, difficulty FROM questions "
             "WHERE template_id = '' ORDER BY question_id"
@@ -129,6 +144,12 @@ def seed_simulated_school_dbs(
         with closing(database.connect()) as connection, connection:
             for row in school.interactions:
                 interactions_repo.add(row, connection=connection)
+
+        # Checkpoint and switch to rollback journal so single-file :ro mounts
+        # work cleanly without needing -wal/-shm sidecars.
+        with closing(database.connect()) as connection:
+            connection.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+            connection.execute("PRAGMA journal_mode = DELETE")
 
         paths.append(database.database_path)
 

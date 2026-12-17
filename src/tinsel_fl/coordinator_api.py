@@ -13,9 +13,12 @@ from collections import defaultdict
 from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Annotated
 
 from fastapi import FastAPI, Header, HTTPException
-from pydantic import BaseModel, ConfigDict, Field
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 from tinsel_edu.curriculum_files import load_curriculum
 
@@ -41,7 +44,7 @@ from .privacy import (
 
 
 class _StrictModel(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
 
 
 class QuestionStatPayload(_StrictModel):
@@ -50,8 +53,13 @@ class QuestionStatPayload(_StrictModel):
     answers: int = Field(ge=1)
 
 
+SchoolId = Annotated[
+    str, StringConstraints(strip_whitespace=True, min_length=1, max_length=64)
+]
+
+
 class SchoolUpdateRequest(_StrictModel):
-    school_id: str = Field(min_length=1, max_length=64)
+    school_id: SchoolId
     round_id: int = Field(ge=1)
     statistics: dict[str, QuestionStatPayload]
 
@@ -142,6 +150,8 @@ class CoordinatorState:
                 else DEFAULT_MAX_ITERATIONS
             )
         )
+        if self.max_rounds < 1:
+            raise ValueError("max_rounds must be at least 1")
         self.prior_logits = {
             qid: difficulty_to_logit(diff)
             for qid, diff in config.prior_difficulties.items()
@@ -222,11 +232,32 @@ class CoordinatorState:
                     status_code=409,
                     detail=f"Expected round {self.round_id}, got {payload.round_id}",
                 )
+            if payload.school_id in self._pending:
+                raise HTTPException(
+                    status_code=409,
+                    detail=(
+                        f"School {payload.school_id!r} already submitted "
+                        f"for round {self.round_id}"
+                    ),
+                )
             unknown = set(payload.statistics) - set(self.prior_logits)
             if unknown:
                 raise HTTPException(
                     status_code=400,
                     detail=f"Unknown question IDs: {sorted(unknown)[:5]}",
+                )
+            too_few = [
+                qid
+                for qid, item in payload.statistics.items()
+                if item.answers < self.config.min_answers
+            ]
+            if too_few:
+                raise HTTPException(
+                    status_code=400,
+                    detail=(
+                        f"Questions below min_answers ({self.config.min_answers}): "
+                        f"{sorted(too_few)[:5]}"
+                    ),
                 )
 
             stats = {
@@ -296,7 +327,7 @@ class CoordinatorState:
         self.rounds_completed += 1
         self._pending.clear()
 
-        if largest_step < self.config.tolerance:
+        if answers and largest_step < self.config.tolerance:
             self.converged = True
         else:
             self.round_id += 1
@@ -336,6 +367,20 @@ def create_coordinator_app(config: CoordinatorConfig) -> FastAPI:
         description="Privacy-preserving federated difficulty calibration coordinator.",
         version="0.1.0",
     )
+
+    @application.exception_handler(RequestValidationError)
+    def validation_exception_handler(_, exc: RequestValidationError):
+        # Sanitize validation errors so non-finite floats (NaN/Inf) in input
+        # never crash JSON serialization with a 500.
+        details = [
+            {
+                "loc": list(error.get("loc", ())),
+                "msg": str(error.get("msg", "Invalid input")),
+                "type": str(error.get("type", "value_error")),
+            }
+            for error in exc.errors()
+        ]
+        return JSONResponse(status_code=422, content={"detail": details})
 
     def _check_auth(authorization: str | None) -> None:
         if not config.token:
@@ -387,8 +432,11 @@ def create_app_from_env() -> FastAPI:
     }
 
     epsilon_raw = os.getenv("TINSEL_FL_EPSILON", "").strip()
-    delta = float(os.getenv("TINSEL_FL_DELTA", str(DEFAULT_DELTA)))
-    dp_unit_raw = os.getenv("TINSEL_FL_DP_UNIT", "record").strip()
+    delta_raw = os.getenv("TINSEL_FL_DELTA", "").strip()
+    delta = float(delta_raw) if delta_raw else DEFAULT_DELTA
+    dp_unit_raw = (os.getenv("TINSEL_FL_DP_UNIT", "").strip() or "record").lower()
+    if dp_unit_raw not in ("record", "learner"):
+        raise ValueError(f"Unknown TINSEL_FL_DP_UNIT: {dp_unit_raw!r}")
     dp_unit: PrivacyUnit = "learner" if dp_unit_raw == "learner" else "record"
     budget = (
         PrivacyBudget(epsilon=float(epsilon_raw), delta=delta, unit=dp_unit)
@@ -396,11 +444,13 @@ def create_app_from_env() -> FastAPI:
         else None
     )
     max_rounds_raw = os.getenv("TINSEL_FL_MAX_ROUNDS", "").strip()
+    expected_raw = os.getenv("TINSEL_FL_EXPECTED_SCHOOLS", "").strip()
+    min_answers_raw = os.getenv("TINSEL_FL_MIN_ANSWERS", "").strip()
 
     config = CoordinatorConfig(
         prior_difficulties=priors,
-        expected_schools=int(os.getenv("TINSEL_FL_EXPECTED_SCHOOLS", "3")),
-        min_answers=int(os.getenv("TINSEL_FL_MIN_ANSWERS", str(DEFAULT_MIN_ANSWERS))),
+        expected_schools=int(expected_raw) if expected_raw else 3,
+        min_answers=int(min_answers_raw) if min_answers_raw else DEFAULT_MIN_ANSWERS,
         max_rounds=int(max_rounds_raw) if max_rounds_raw else None,
         privacy_budget=budget,
         token=os.getenv("TINSEL_FL_TOKEN", "").strip(),

@@ -418,16 +418,17 @@ class Directory:
         # Names from the login provider are tidied and capped, never rejected,
         # so an unusual name can't stop someone signing in.
         display_name = " ".join(display_name.split())[:MAX_NAME_LENGTH]
+        email = email.strip()
         existing = self._account_by_subject(provider, subject)
 
         if existing is not None:
             # Accounts made before the provider sent emails get one now, so
             # admin scripts can find people by email.
-            if not existing.email and email.strip():
+            if not existing.email and email:
                 with closing(self.connect()) as connection, connection:
                     connection.execute(
                         "UPDATE accounts SET email = ? WHERE account_id = ?",
-                        (email.strip(), existing.account_id),
+                        (email, existing.account_id),
                     )
                 existing = self.get_account(existing.account_id)
 
@@ -459,20 +460,28 @@ class Directory:
                         email=row["email"],
                         is_platform_admin=bool(row["is_platform_admin"]),
                     )
-                    if not existing.display_name and display_name:
+                    updated_name = existing.display_name
+                    updated_email = existing.email
+                    if not updated_email and email:
+                        connection.execute(
+                            "UPDATE accounts SET email = ? WHERE account_id = ?",
+                            (email, existing.account_id),
+                        )
+                        updated_email = email
+                    if not updated_name and display_name:
                         connection.execute(
                             "UPDATE accounts SET display_name = ? WHERE account_id = ?",
                             (display_name, existing.account_id),
                         )
-                        return Account(
-                            account_id=existing.account_id,
-                            provider=existing.provider,
-                            subject=existing.subject,
-                            display_name=display_name,
-                            email=existing.email,
-                            is_platform_admin=existing.is_platform_admin,
-                        )
-                    return existing
+                        updated_name = display_name
+                    return Account(
+                        account_id=existing.account_id,
+                        provider=existing.provider,
+                        subject=existing.subject,
+                        display_name=updated_name,
+                        email=updated_email,
+                        is_platform_admin=existing.is_platform_admin,
+                    )
 
                 connection.execute(
                     """

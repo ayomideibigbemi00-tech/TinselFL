@@ -8,6 +8,7 @@ import type {
   Subject,
 } from "../api/types";
 import { BandPill } from "../components/BandPill";
+import { SubjectPicker } from "../components/SubjectPicker";
 import { BAND_LABEL } from "../lib/bands";
 import { CLASS_LABEL } from "../lib/classes";
 import { useLearner } from "../session/learner";
@@ -68,10 +69,12 @@ export function ProgressPage() {
   useEffect(() => {
     let cancelled = false;
     setError(null);
+    setConcepts(null);
+    setTrend(null);
 
     Promise.all([
       api.masteryMap(learnerId),
-      api.performanceTrend(learnerId),
+      api.performanceTrend(learnerId).catch(() => null),
       api.subjects(),
     ])
       .then(([conceptList, trendReport, subjectList]) => {
@@ -159,6 +162,7 @@ export function ProgressPage() {
               ` · ${counts.needs_work === 1 ? "1 gap needs" : `${counts.needs_work} gaps need`} work`}
           </p>
         )}
+        <SubjectPicker />
       </div>
 
       {error && (

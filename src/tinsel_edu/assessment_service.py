@@ -469,22 +469,33 @@ class AssessmentService:
 
         return response
 
-    @staticmethod
     def _is_question_closed(
+        self,
         connection: sqlite3.Connection,
         learner_id: str,
         question: Question,
     ) -> bool:
         """Check whether a single question is closed within an active transaction."""
 
-        row = connection.execute(
-            "SELECT MAX(timestamp) AS latest FROM responses "
-            "WHERE learner_id = ? AND question_id = ?",
-            (learner_id, question.question_id),
-        ).fetchone()
+        if question.template_id:
+            row = connection.execute(
+                "SELECT MAX(r.timestamp) AS latest "
+                "FROM responses r JOIN questions q ON q.question_id = r.question_id "
+                "WHERE r.learner_id = ? AND q.template_id = ?",
+                (learner_id, question.template_id),
+            ).fetchone()
+        else:
+            row = connection.execute(
+                "SELECT MAX(timestamp) AS latest FROM responses "
+                "WHERE learner_id = ? AND question_id = ?",
+                (learner_id, question.question_id),
+            ).fetchone()
 
         if row is None or row["latest"] is None:
             return False
+
+        if self.content is None or self.completions is None:
+            return True
 
         answered_at = int(row["latest"])
         example_rows = connection.execute(

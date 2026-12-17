@@ -3,7 +3,9 @@
 # 1. Seed three synthetic school SQLite databases:
 #      python deploy/fl/seed_demo.py
 # 2. Run the coordinator + 3 isolated edge nodes:
-#      docker compose -f deploy/fl/docker-compose.fl.yml up --build --abort-on-container-exit
+#      docker compose -f deploy/fl/docker-compose.fl.yml up --build -d coordinator
+#      docker compose -f deploy/fl/docker-compose.fl.yml up edge-school-a edge-school-b edge-school-c
+#      docker compose -f deploy/fl/docker-compose.fl.yml down
 #
 # Each edge container mounts ONLY its own school's SQLite file (read-only) and
 # syncs only clipped, (epsilon, delta)-DP noised per-question aggregates to the

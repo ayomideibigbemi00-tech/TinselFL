@@ -370,6 +370,7 @@ a:hover {
 .header-nav a {
   display: flex;
   align-items: center;
+  white-space: nowrap;
   color: var(--muted);
   font-size: 15px;
   font-weight: 500;
@@ -1939,7 +1940,8 @@ a:hover {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 8px 16px;
   padding: 0 4px;
 }
 
@@ -2694,21 +2696,22 @@ a.stat:hover {
 
 .progress-seg {
   height: 100%;
+  min-width: 4px;
 }
 
 .progress-seg-mastered,
 .progress-dot-mastered {
-  background: var(--ok-text);
+  background: var(--blue);
 }
 
 .progress-seg-developing,
 .progress-dot-developing {
-  background: var(--blue);
+  background: var(--purple);
 }
 
 .progress-seg-needs_work,
 .progress-dot-needs_work {
-  background: var(--warn-edge);
+  background: var(--amber);
 }
 
 .progress-dot-not_started {
@@ -2802,7 +2805,7 @@ a.stat:hover {
 }
 
 .progress-filter {
-  min-height: 36px;
+  min-height: 44px;
   padding: 6px 14px;
   border-radius: 999px;
   border: 1px solid var(--border);

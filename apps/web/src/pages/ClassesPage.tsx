@@ -68,13 +68,31 @@ export function ClassesPage() {
   }, [api, institutionId, managesSchool]);
 
   useEffect(() => {
-    if (managesSchool && role === "teacher") {
-      api
-        .teachingScope()
-        .then((scope) => setTaught(scope.classes))
-        .catch(() => setTaught([]));
+    if (!managesSchool || role !== "teacher") {
+      setTaught(null);
+      return;
     }
-  }, [api, managesSchool, role]);
+
+    let cancelled = false;
+    setTaught(null);
+
+    api
+      .teachingScope()
+      .then((scope) => {
+        if (!cancelled) {
+          setTaught(scope.classes);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setTaught([]);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [api, institutionId, managesSchool, role]);
 
   async function act(action: () => Promise<unknown>) {
     setBusy(true);

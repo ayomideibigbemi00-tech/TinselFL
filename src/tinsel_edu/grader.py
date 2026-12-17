@@ -106,7 +106,11 @@ _UNIT_FAMILIES: tuple[tuple[re.Pattern[str], tuple[str, ...], tuple[str, ...]], 
         (),
     ),
     (
-        re.compile(r"\bcm(?![\^23])\b|\bcentimet(?:re|er)s?\b"),
+        re.compile(
+            r"(?<!\bsquare\s)(?<!\bcubic\s)(?<!\bsq\s)(?<!\bsq\.\s)"
+            r"(?<!\bcu\s)(?<!\bcu\.\s)"
+            r"(?:\bcm(?![\^23])\b|\bcentimet(?:re|er)s?(?!\s+per\b)\b)"
+        ),
         ("centimetres", "centimetre", "centimeters", "centimeter", "cm"),
         (),
     ),
@@ -141,7 +145,13 @@ _UNIT_FAMILIES: tuple[tuple[re.Pattern[str], tuple[str, ...], tuple[str, ...]], 
         (),
     ),
     (
-        re.compile(r"\bm(?![\^23/])\b|\bmet(?:re|er)s?\b"),
+        re.compile(
+            r"(?<!\bsquare\s)(?<!\bcubic\s)(?<!\bsq\s)(?<!\bsq\.\s)"
+            r"(?<!\bcu\s)(?<!\bcu\.\s)"
+            r"(?:\b(?:in|to|into|nearest)\s+m(?![\^23/])\b"
+            r"|\d\s+m(?![\^23/])\b"
+            r"|\bmet(?:re|er)s?(?!\s+per\b)\b)"
+        ),
         ("metres", "metre", "meters", "meter", "m"),
         (),
     ),
@@ -161,7 +171,11 @@ _UNIT_FAMILIES: tuple[tuple[re.Pattern[str], tuple[str, ...], tuple[str, ...]], 
         (),
     ),
     (
-        re.compile(r"\bkm(?![\^23/])\b|\bkilomet(?:re|er)s?\b"),
+        re.compile(
+            r"(?<!\bsquare\s)(?<!\bcubic\s)(?<!\bsq\s)(?<!\bsq\.\s)"
+            r"(?<!\bcu\s)(?<!\bcu\.\s)"
+            r"(?:\bkm(?![\^23/])\b|\bkilomet(?:re|er)s?(?!\s+per\b)\b)"
+        ),
         ("kilometres", "kilometre", "kilometers", "kilometer", "km"),
         (),
     ),
@@ -226,20 +240,24 @@ _UNIT_FAMILIES: tuple[tuple[re.Pattern[str], tuple[str, ...], tuple[str, ...]], 
         (),
     ),
     (
-        re.compile(r"\bhours?\b"),
+        re.compile(r"(?<!\bper\s)\bhours?\b"),
         ("hours", "hour", "hrs", "hr", "h"),
         (),
     ),
     (
-        re.compile(r"\bminutes?\b"),
+        re.compile(r"(?<!\bper\s)\bminutes?\b"),
         ("minutes", "minute", "mins", "min"),
         (),
     ),
     (
-        re.compile(r"\bseconds?\b"),
+        re.compile(r"(?<!\bper\s)\bseconds?\b"),
         ("seconds", "second", "secs", "sec", "s"),
         (),
     ),
+)
+
+_TARGET_UNIT_CLAUSE = re.compile(
+    r"\b(?:in|to|into|nearest)\s+[^?.!,;]+",
 )
 
 
@@ -250,11 +268,28 @@ def _strip_prompt_unit(submitted: str, prompt: str) -> str | None:
         return None
 
     normalized_prompt = normalize_answer(prompt)
+    clauses = _TARGET_UNIT_CLAUSE.findall(normalized_prompt)
+    # When the prompt contains an explicit target-unit clause (e.g.
+    # "Convert 2 m to cm" or "Find its area in cm²"), prefer units named in
+    # those target clauses so input units are not accepted as the output unit.
+    target_families = [
+        family
+        for family in _UNIT_FAMILIES
+        if any(family[0].search(clause) is not None for clause in clauses)
+    ]
+    families = target_families or [
+        family
+        for family in _UNIT_FAMILIES
+        if family[0].search(normalized_prompt) is not None
+    ]
 
-    for pattern, suffixes, prefixes in _UNIT_FAMILIES:
-        if pattern.search(normalized_prompt) is None:
-            continue
+    sign = ""
+    unsigned = submitted
+    if unsigned[:1] in ("+", "-", "\u2212"):
+        sign = "-" if unsigned[0] == "\u2212" else unsigned[0]
+        unsigned = unsigned[1:].lstrip()
 
+    for _, suffixes, prefixes in families:
         for suffix in suffixes:
             if submitted.endswith(suffix):
                 head = submitted[: -len(suffix)].rstrip()
@@ -262,10 +297,10 @@ def _strip_prompt_unit(submitted: str, prompt: str) -> str | None:
                     return head
 
         for prefix in prefixes:
-            if submitted.startswith(prefix):
-                tail = submitted[len(prefix) :].lstrip()
+            if unsigned.startswith(prefix):
+                tail = unsigned[len(prefix) :].lstrip()
                 if tail and (tail[0].isdigit() or tail[0] in ("+", "-", "\u2212", ".")):
-                    return tail
+                    return f"{sign}{tail}"
 
     return None
 

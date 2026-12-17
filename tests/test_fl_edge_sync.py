@@ -170,3 +170,46 @@ def test_coordinator_rejects_bad_token_and_extra_fields(three_school_dbs):
         headers={"Authorization": "Bearer top-secret"},
     )
     assert resp.status_code == 422
+
+    # NaN / Inf floats must be rejected (422).
+    nan_resp = http.post(
+        "/fl/v1/updates",
+        content=(
+            '{"school_id":"school_a","round_id":1,'
+            '"statistics":{"q0":{"gradient":NaN,"curvature":1.0,"answers":10}}}'
+        ),
+        headers={
+            "Authorization": "Bearer top-secret",
+            "Content-Type": "application/json",
+        },
+    )
+    assert nan_resp.status_code == 422
+
+    # Below min_answers must be rejected (400).
+    low_resp = http.post(
+        "/fl/v1/updates",
+        json={
+            "school_id": "school_a",
+            "round_id": 1,
+            "statistics": {"q0": {"gradient": 0.1, "curvature": 0.2, "answers": 2}},
+        },
+        headers={"Authorization": "Bearer top-secret"},
+    )
+    assert low_resp.status_code == 400
+
+    # Duplicate submission in the same round must be rejected (409).
+    app2 = create_coordinator_app(
+        CoordinatorConfig(
+            prior_difficulties=world.authored_difficulty,
+            expected_schools=2,
+            min_answers=5,
+        )
+    )
+    http2 = TestClient(app2)
+    valid = {
+        "school_id": "school_a",
+        "round_id": 1,
+        "statistics": {"q0": {"gradient": 0.1, "curvature": 0.2, "answers": 5}},
+    }
+    assert http2.post("/fl/v1/updates", json=valid).status_code == 200
+    assert http2.post("/fl/v1/updates", json=valid).status_code == 409
