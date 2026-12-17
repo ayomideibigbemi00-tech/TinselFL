@@ -1,0 +1,145 @@
+# Question templates for SS1 Geometry.
+
+[[templates]]
+id = "sss1_loci_t1"
+concept = "sss1_loci"
+difficulty = 0.4
+type = "short_answer"
+prompt = "The locus of points at a constant distance of {r} cm from a fixed point O is a circle. What is the diameter of this circle, in cm?"
+answer = "2 * r"
+format = "int"
+working = [
+    "Points at distance {r} cm from O form a circle of radius {r} cm.",
+    "Diameter = 2 × {r} = {answer} cm.",
+]
+checks = ["answer == 2 * r"]
+
+[templates.vars]
+r = "randint(3, 25)"
+
+[[templates]]
+id = "sss1_loci_t2"
+concept = "sss1_loci"
+difficulty = 0.55
+type = "short_answer"
+prompt = "The locus of points equidistant from two parallel lines {d} cm apart is a parallel line midway between them. How far is this locus from each line, in cm?"
+answer = "d // 2"
+format = "int"
+working = [
+    "The midway line sits at half the distance between the two parallel lines.",
+    "{d} ÷ 2 = {answer} cm.",
+]
+checks = ["answer * 2 == d"]
+
+[templates.vars]
+d = "randint(6, 50, 2)"
+
+[[templates]]
+id = "sss1_triangle_theorems_t1"
+concept = "sss1_triangle_theorems"
+difficulty = 0.4
+type = "short_answer"
+prompt = "Two interior opposite angles of a triangle are {a}° and {b}°. What is the size of the exterior angle at the third vertex, in degrees?"
+answer = "a + b"
+format = "int"
+where = ["a + b < 165"]
+working = [
+    "An exterior angle of a triangle equals the sum of the two interior opposite angles.",
+    "{a}° + {b}° = {answer}°.",
+]
+checks = ["answer == a + b", "answer < 180"]
+
+[templates.vars]
+a = "randint(25, 85)"
+b = "randint(25, 85)"
+
+[[templates]]
+id = "sss1_triangle_theorems_t2"
+concept = "sss1_triangle_theorems"
+difficulty = 0.6
+type = "short_answer"
+prompt = "In an isosceles triangle, the vertex angle is {v}°. Find the size of each base angle, in degrees."
+answer = "(180 - v) // 2"
+format = "int"
+working = [
+    "Base angles of an isosceles triangle are equal and all three angles sum to 180°.",
+    "Each base angle = (180° − {v}°) ÷ 2 = {180 - v}° ÷ 2 = {answer}°.",
+]
+checks = ["2 * answer + v == 180"]
+
+[templates.vars]
+v = "randint(20, 140, 2)"
+
+[[templates]]
+id = "sss1_congruent_triangles_t1"
+concept = "sss1_congruent_triangles"
+difficulty = 0.4
+type = "short_answer"
+prompt = "Triangles ABC and PQR are congruent (△ABC ≅ △PQR). If AB = {ab} cm, BC = {bc} cm, and CA = {ca} cm, what is the perimeter of △PQR, in cm?"
+answer = "ab + bc + ca"
+format = "int"
+where = ["ab + bc > ca", "ab + ca > bc", "bc + ca > ab"]
+working = [
+    "Congruent triangles have identical side lengths and equal perimeters.",
+    "Perimeter = {ab} + {bc} + {ca} = {answer} cm.",
+]
+checks = ["answer == ab + bc + ca"]
+
+[templates.vars]
+ab = "randint(5, 16)"
+bc = "randint(5, 16)"
+ca = "randint(5, 16)"
+
+[[templates]]
+id = "sss1_congruent_triangles_t2"
+concept = "sss1_congruent_triangles"
+difficulty = 0.55
+type = "short_answer"
+prompt = "△ABC ≅ △DEF. If ∠A = {a}° and ∠B = {b}°, find ∠F, in degrees."
+answer = "180 - a - b"
+format = "int"
+where = ["a + b < 160"]
+working = [
+    "Corresponding angles of congruent triangles are equal, so ∠F = ∠C.",
+    "∠C = 180° − ({a}° + {b}°) = {answer}°.",
+]
+checks = ["a + b + answer == 180"]
+
+[templates.vars]
+a = "randint(30, 80)"
+b = "randint(30, 80)"
+
+[[templates]]
+id = "sss1_parallelograms_intercept_t1"
+concept = "sss1_parallelograms_intercept"
+difficulty = 0.45
+type = "short_answer"
+prompt = "In △ABC, M and N are the midpoints of AB and AC. If BC = {bc} cm, find the length of MN (by the midpoint theorem), in cm."
+answer = "bc // 2"
+format = "int"
+working = [
+    "By the midpoint theorem, the segment joining the midpoints of two sides is half the third side.",
+    "MN = {bc} ÷ 2 = {answer} cm.",
+]
+checks = ["answer * 2 == bc"]
+
+[templates.vars]
+bc = "randint(8, 54, 2)"
+
+[[templates]]
+id = "sss1_parallelograms_intercept_t2"
+concept = "sss1_parallelograms_intercept"
+difficulty = 0.6
+type = "short_answer"
+prompt = "A parallelogram has base {b} cm and perpendicular height {h} cm. What is the area of a triangle on the same base and between the same parallels, in cm²?"
+answer = "b * h // 2"
+format = "int"
+working = [
+    "A triangle on the same base and between the same parallels has half the area of the parallelogram.",
+    "Area = (1/2) × {b} × {h} = {answer} cm².",
+]
+checks = ["answer * 2 == b * h"]
+
+[templates.vars]
+b = "randint(6, 26, 2)"
+h = "randint(4, 18)"

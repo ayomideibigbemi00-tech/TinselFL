@@ -1,0 +1,39 @@
+# Question templates for SS1 Statistics.
+
+[[templates]]
+id = "sss1_frequency_distributions_t1"
+concept = "sss1_frequency_distributions"
+difficulty = 0.4
+type = "short_answer"
+prompt = "A grouped frequency table has class intervals {lo}–{hi}, {lo + step}–{hi + step}, and {lo + 2 * step}–{hi + 2 * step} (for integer scores). What is the class width (using class boundaries)?"
+answer = "step"
+format = "int"
+working = [
+    "The class boundaries for {lo}–{hi} are {lo - 0.5} and {hi + 0.5}.",
+    "Class width = ({hi + 0.5}) − ({lo - 0.5}) = {step}.",
+]
+checks = ["answer == (hi - lo) + 1"]
+
+[templates.vars]
+lo = "randint(10, 40, 5)"
+step = "choice(5, 6, 8, 10, 12, 15, 20)"
+hi = "lo + step - 1"
+
+[[templates]]
+id = "sss1_frequency_distributions_t2"
+concept = "sss1_frequency_distributions"
+difficulty = 0.55
+type = "short_answer"
+prompt = "In a histogram, a class has frequency {freq} and class width {width}. What is its frequency density?"
+answer = "fd"
+format = "int"
+working = [
+    "Frequency density = frequency ÷ class width.",
+    "{freq} ÷ {width} = {fd}.",
+]
+checks = ["answer * width == freq"]
+
+[templates.vars]
+width = "choice(4, 5, 6, 8, 10)"
+fd = "randint(2, 15)"
+freq = "fd * width"

@@ -1,0 +1,195 @@
+# Question templates for SS1 Indices and logarithms.
+
+[[templates]]
+id = "sss1_laws_of_indices_t1"
+concept = "sss1_laws_of_indices"
+difficulty = 0.35
+type = "short_answer"
+prompt = "Simplify {b}^{p} × {b}^{q} ÷ {b}^{r}. Write the index (power) of {b} only."
+answer = "p + q - r"
+format = "int"
+working = [
+    "When multiplying powers of the same base, add indices; when dividing, subtract.",
+    "Index = {p} + {q} − {r} = {answer}.",
+]
+checks = ["answer == p + q - r"]
+
+[templates.vars]
+b = "choice(2, 3, 5, 7, 10)"
+p = "randint(3, 12)"
+q = "randint(2, 10)"
+r = "randint(1, p + q - 1)"
+
+[[templates]]
+id = "sss1_laws_of_indices_t2"
+concept = "sss1_laws_of_indices"
+difficulty = 0.55
+type = "short_answer"
+prompt = "Evaluate ({base ** 2})^(1/2) × {base}^{k} ÷ {base}^{m}."
+answer = "base ** (1 + k - m)"
+format = "int"
+where = ["1 + k - m >= 0", "1 + k - m <= 4"]
+working = [
+    "({base ** 2})^(1/2) = {base}^1.",
+    "Combine indices: 1 + {k} − {m} = {1 + k - m}.",
+    "{base}^{1 + k - m} = {answer}.",
+]
+checks = ["answer == base ** (1 + k - m)"]
+
+[templates.vars]
+base = "choice(2, 3, 4, 5)"
+k = "randint(2, 6)"
+m = "randint(1, 6)"
+
+[[templates]]
+id = "sss1_indicial_equations_t1"
+concept = "sss1_indicial_equations"
+difficulty = 0.45
+type = "short_answer"
+prompt = "Solve for x: {b}^x = {b ** x}."
+answer = "x"
+format = "int"
+working = [
+    "Express {b ** x} as a power of {b}: {b ** x} = {b}^{x}.",
+    "Since the bases are equal, x = {x}.",
+]
+checks = ["b ** answer == b ** x"]
+
+[templates.vars]
+b = "choice(2, 3, 4, 5)"
+x = "randint(2, 6)"
+
+[[templates]]
+id = "sss1_indicial_equations_t2"
+concept = "sss1_indicial_equations"
+difficulty = 0.65
+type = "short_answer"
+prompt = "Solve for x: {b}^(2x − {c}) = {b ** rhs}."
+answer = "x"
+format = "int"
+working = [
+    "Write {b ** rhs} = {b}^{rhs}.",
+    "Equate the indices: 2x − {c} = {rhs} ⇒ 2x = {rhs + c} ⇒ x = {x}.",
+]
+checks = ["2 * answer - c == rhs"]
+
+[templates.vars]
+b = "choice(2, 3, 5)"
+x = "randint(2, 6)"
+c = "randint(1, 5)"
+rhs = "2 * x - c"
+
+[[templates]]
+id = "sss1_logarithms_t1"
+concept = "sss1_logarithms"
+difficulty = 0.4
+type = "short_answer"
+prompt = "Evaluate log_{b}({b ** k})."
+answer = "k"
+format = "int"
+working = [
+    "log_{b}(N) asks: what power of {b} gives N?",
+    "Since {b}^{k} = {b ** k}, log_{b}({b ** k}) = {k}.",
+]
+checks = ["b ** answer == b ** k"]
+
+[templates.vars]
+b = "choice(2, 3, 4, 5, 10)"
+k = "randint(2, 5)"
+
+[[templates]]
+id = "sss1_logarithms_t2"
+concept = "sss1_logarithms"
+difficulty = 0.6
+type = "short_answer"
+prompt = "If log_{b}(x) = {k}, find x."
+answer = "b ** k"
+format = "int"
+working = [
+    "Rewrite log_{b}(x) = {k} in index form: x = {b}^{k}.",
+    "x = {answer:comma}.",
+]
+checks = ["answer == b ** k"]
+
+[templates.vars]
+b = "choice(2, 3, 4, 5, 6)"
+k = "randint(2, 4)"
+
+[[templates]]
+id = "sss1_laws_of_logarithms_t1"
+concept = "sss1_laws_of_logarithms"
+difficulty = 0.45
+type = "short_answer"
+prompt = "Evaluate log_{b}({b ** p}) + log_{b}({b ** q})."
+answer = "p + q"
+format = "int"
+working = [
+    "Use log(A) + log(B) = log(A × B) = log_{b}({b}^{p + q}).",
+    "So the value is {p} + {q} = {answer}.",
+]
+checks = ["answer == p + q"]
+
+[templates.vars]
+b = "choice(2, 3, 5, 10)"
+p = "randint(1, 6)"
+q = "randint(1, 6)"
+
+[[templates]]
+id = "sss1_laws_of_logarithms_t2"
+concept = "sss1_laws_of_logarithms"
+difficulty = 0.65
+type = "short_answer"
+prompt = "Evaluate log_10({a}) + log_10({c}) − log_10({d}) where ({a} × {c}) / {d} = {10 ** k}."
+answer = "k"
+format = "int"
+where = ["(d * (10 ** k)) % a == 0", "c > 1"]
+working = [
+    "Combine using the laws of logarithms: log_10(({a} × {c}) ÷ {d}) = log_10({10 ** k}).",
+    "Since {10 ** k} = 10^{k}, the value is {k}.",
+]
+checks = ["a * c == d * (10 ** answer)"]
+
+[templates.vars]
+k = "randint(1, 3)"
+d = "choice(2, 4, 5, 8, 10)"
+a = "choice(5, 10, 20, 25, 40, 50)"
+c = "d * (10 ** k) // a"
+# ensure exact division
+
+[[templates]]
+id = "sss1_log_calculations_t1"
+concept = "sss1_log_calculations"
+difficulty = 0.45
+type = "short_answer"
+prompt = "What is the characteristic (integer part) of log_10({n:comma})?"
+answer = "len(digits(n)) - 1"
+format = "int"
+working = [
+    "Write {n:comma} in standard form: the power of 10 is {answer}.",
+    "The characteristic of log_10({n:comma}) is {answer}.",
+]
+checks = ["10 ** answer <= n", "n < 10 ** (answer + 1)"]
+
+[templates.vars]
+p = "randint(1, 6)"
+n = "randint(10 ** p, 10 ** (p + 1) - 1)"
+
+[[templates]]
+id = "sss1_log_calculations_t2"
+concept = "sss1_log_calculations"
+difficulty = 0.65
+type = "short_answer"
+prompt = "Given log_10(2) = 0.3010 and log_10(3) = 0.4771, find log_10({val}) to 4 decimal places."
+answer = "a * frac(3010, 10000) + b * frac(4771, 10000)"
+format = "dp4"
+where = ["a + b >= 2"]
+working = [
+    "Factorise {val} = 2^{a} × 3^{b}.",
+    "log_10({val}) = {a} × 0.3010 + {b} × 0.4771 = {answer}.",
+]
+checks = ["2 ** a * 3 ** b == val"]
+
+[templates.vars]
+a = "randint(0, 4)"
+b = "randint(0, 3)"
+val = "(2 ** a) * (3 ** b)"

@@ -1,0 +1,145 @@
+# Question templates for SS1 Trigonometry.
+
+[[templates]]
+id = "sss1_special_angles_t1"
+concept = "sss1_special_angles"
+difficulty = 0.4
+type = "short_answer"
+prompt = "Evaluate {k} sin 30° + {m} cos 60°."
+answer = "(k + m) // 2"
+format = "int"
+where = ["(k + m) % 2 == 0"]
+working = [
+    "Recall sin 30° = 1/2 and cos 60° = 1/2.",
+    "{k}(1/2) + {m}(1/2) = ({k} + {m}) ÷ 2 = {answer}.",
+]
+checks = ["answer * 2 == k + m"]
+
+[templates.vars]
+k = "randint(2, 20)"
+m = "randint(2, 20)"
+
+[[templates]]
+id = "sss1_special_angles_t2"
+concept = "sss1_special_angles"
+difficulty = 0.6
+type = "short_answer"
+prompt = "Evaluate {k} tan² 45° + {m} sin² 30° × 4."
+answer = "k + m"
+format = "int"
+working = [
+    "Recall tan 45° = 1 and sin 30° = 1/2, so sin² 30° = 1/4.",
+    "{k}(1) + {m}(1/4 × 4) = {k} + {m} = {answer}.",
+]
+checks = ["answer == k + m"]
+
+[templates.vars]
+k = "randint(2, 25)"
+m = "randint(2, 25)"
+
+[[templates]]
+id = "sss1_trig_0_to_360_t1"
+concept = "sss1_trig_0_to_360"
+difficulty = 0.45
+type = "short_answer"
+prompt = "Find the acute reference angle for θ = {theta}°, in degrees."
+answer = "180 - theta if theta < 180 else (theta - 180 if theta < 270 else 360 - theta)"
+format = "int"
+working = [
+    "Measure the acute angle between the terminal arm of {theta}° and the x-axis.",
+    "The reference angle is {answer}°.",
+]
+checks = ["answer > 0", "answer < 90"]
+
+[templates.vars]
+theta = "choice(105, 115, 125, 135, 145, 155, 165, 195, 205, 215, 225, 235, 245, 255, 285, 295, 305, 315, 325, 335, 345)"
+
+[[templates]]
+id = "sss1_trig_0_to_360_t2"
+concept = "sss1_trig_0_to_360"
+difficulty = 0.65
+type = "short_answer"
+prompt = "Using sin(180° − θ) = sin θ, find the obtuse angle (between 90° and 180°) that has the same sine as {acute}°, in degrees."
+answer = "180 - acute"
+format = "int"
+working = [
+    "Sine is positive in the second quadrant: sin(180° − {acute}°) = sin {acute}°.",
+    "180° − {acute}° = {answer}°.",
+]
+checks = ["answer + acute == 180", "answer > 90", "answer < 180"]
+
+[templates.vars]
+acute = "randint(12, 82)"
+
+[[templates]]
+id = "sss1_trig_graphs_t1"
+concept = "sss1_trig_graphs"
+difficulty = 0.45
+type = "short_answer"
+prompt = "What is the maximum value of y = {a} sin x + {c}?"
+answer = "a + c"
+format = "int"
+working = [
+    "The maximum value of sin x is 1.",
+    "So the maximum value of y is {a}(1) + {c} = {answer}.",
+]
+checks = ["answer == a + c"]
+
+[templates.vars]
+a = "randint(2, 12)"
+c = "randint(-5, 15)"
+
+[[templates]]
+id = "sss1_trig_graphs_t2"
+concept = "sss1_trig_graphs"
+difficulty = 0.65
+type = "short_answer"
+prompt = "What is the minimum value of y = {a} cos x + {c}?"
+answer = "c - a"
+format = "int"
+working = [
+    "The minimum value of cos x is −1.",
+    "So the minimum value of y is {a}(−1) + {c} = {answer}.",
+]
+checks = ["answer + a == c"]
+
+[templates.vars]
+a = "randint(2, 12)"
+c = "randint(-5, 15)"
+
+[[templates]]
+id = "sss1_bearings_trigonometry_t1"
+concept = "sss1_bearings_trigonometry"
+difficulty = 0.5
+type = "short_answer"
+prompt = "A ship sails {n} km due north and then {e} km due east. How far is it from its starting point, in km?"
+answer = "d"
+format = "int"
+working = [
+    "North and east are perpendicular, so by Pythagoras' theorem d² = {n}² + {e}² = {n * n + e * e}.",
+    "d = √{d * d} = {d} km.",
+]
+checks = ["n * n + e * e == answer * answer"]
+
+[templates.vars]
+triple = "choice((3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25))"
+k = "randint(1, 6)"
+n = "triple[0] * k"
+e = "triple[1] * k"
+d = "triple[2] * k"
+
+[[templates]]
+id = "sss1_bearings_trigonometry_t2"
+concept = "sss1_bearings_trigonometry"
+difficulty = 0.65
+type = "short_answer"
+prompt = "A boat sails {dist} km on a bearing of 060°. How far north of its starting point is it (use cos 60° = 0.5), in km?"
+answer = "dist // 2"
+format = "int"
+working = [
+    "Northing = distance × cos 60° = {dist} × 0.5 = {answer} km.",
+]
+checks = ["answer * 2 == dist"]
+
+[templates.vars]
+dist = "randint(10, 90, 2)"

@@ -1,0 +1,233 @@
+# Question templates for SS1 Sets and logic.
+
+[[templates]]
+id = "sss1_set_notation_t1"
+concept = "sss1_set_notation"
+difficulty = 0.35
+type = "short_answer"
+prompt = "How many subsets does a set with {n} elements have?"
+answer = "2 ** n"
+format = "int"
+working = [
+    "A set with n elements has 2ⁿ subsets.",
+    "2^{n} = {answer}.",
+]
+checks = ["answer == 2 ** n"]
+
+[templates.vars]
+n = "randint(2, 11)"
+
+[[templates]]
+id = "sss1_set_notation_t2"
+concept = "sss1_set_notation"
+difficulty = 0.5
+type = "short_answer"
+prompt = "How many integers x satisfy {lo} ≤ x ≤ {hi} (that is, n(A) for A = {{x ∈ Z : {lo} ≤ x ≤ {hi}}})?"
+answer = "hi - lo + 1"
+format = "int"
+working = [
+    "Count inclusive from {lo} to {hi}: ({hi} − {lo}) + 1 = {answer}.",
+]
+checks = ["answer == hi - lo + 1"]
+
+[templates.vars]
+lo = "randint(1, 12)"
+span = "randint(4, 18)"
+hi = "lo + span"
+
+[[templates]]
+id = "sss1_set_operations_t1"
+concept = "sss1_set_operations"
+difficulty = 0.4
+type = "short_answer"
+prompt = "If n(A) = {na}, n(B) = {nb}, and n(A ∩ B) = {nab}, find n(A ∪ B)."
+answer = "na + nb - nab"
+format = "int"
+where = ["nab <= min(na, nb)"]
+working = [
+    "Use n(A ∪ B) = n(A) + n(B) − n(A ∩ B).",
+    "{na} + {nb} − {nab} = {answer}.",
+]
+checks = ["answer + nab == na + nb"]
+
+[templates.vars]
+nab = "randint(2, 12)"
+na = "nab + randint(3, 18)"
+nb = "nab + randint(3, 18)"
+
+[[templates]]
+id = "sss1_set_operations_t2"
+concept = "sss1_set_operations"
+difficulty = 0.55
+type = "short_answer"
+prompt = "In a universal set U with n(U) = {nu}, a subset A has n(A) = {na}. Find n(A') (the complement of A)."
+answer = "nu - na"
+format = "int"
+working = [
+    "n(A') = n(U) − n(A) = {nu} − {na} = {answer}.",
+]
+checks = ["answer + na == nu"]
+
+[templates.vars]
+na = "randint(5, 35)"
+nu = "na + randint(5, 40)"
+
+[[templates]]
+id = "sss1_venn_two_sets_t1"
+concept = "sss1_venn_two_sets"
+difficulty = 0.45
+type = "short_answer"
+prompt = "In a class of {total} students, {a} study French, {b} study Geography, and every student studies at least one of the two. How many study both?"
+answer = "a + b - total"
+format = "int"
+working = [
+    "n(F ∩ G) = n(F) + n(G) − n(F ∪ G) = {a} + {b} − {total} = {answer}.",
+]
+checks = ["(a - answer) + (b - answer) + answer == total"]
+
+[templates.vars]
+both = "randint(3, 15)"
+only_a = "randint(5, 20)"
+only_b = "randint(5, 20)"
+a = "only_a + both"
+b = "only_b + both"
+total = "only_a + only_b + both"
+
+[[templates]]
+id = "sss1_venn_two_sets_t2"
+concept = "sss1_venn_two_sets"
+difficulty = 0.65
+type = "short_answer"
+prompt = "In a group of {total} learners, {a} play football, {b} play basketball, and {both} play both. How many play neither?"
+answer = "neither"
+format = "int"
+working = [
+    "Learners playing at least one sport = {a} + {b} − {both} = {a + b - both}.",
+    "Learners playing neither = {total} − {a + b - both} = {neither}.",
+]
+checks = ["(a + b - both) + answer == total"]
+
+[templates.vars]
+both = "randint(2, 12)"
+only_a = "randint(4, 18)"
+only_b = "randint(4, 18)"
+neither = "randint(2, 14)"
+a = "only_a + both"
+b = "only_b + both"
+total = "only_a + only_b + both + neither"
+
+[[templates]]
+id = "sss1_venn_three_sets_t1"
+concept = "sss1_venn_three_sets"
+difficulty = 0.55
+type = "short_answer"
+prompt = "In a 3-set Venn diagram, {only_a} learners study only Physics, {ab} study Physics and Chemistry only, {ac} study Physics and Biology only, and {all3} study all three. How many study Physics in total?"
+answer = "only_a + ab + ac + all3"
+format = "int"
+working = [
+    "Add all four disjoint regions inside the Physics circle:",
+    "{only_a} + {ab} + {ac} + {all3} = {answer}.",
+]
+checks = ["answer == only_a + ab + ac + all3"]
+
+[templates.vars]
+only_a = "randint(4, 18)"
+ab = "randint(2, 10)"
+ac = "randint(2, 10)"
+all3 = "randint(1, 8)"
+
+[[templates]]
+id = "sss1_venn_three_sets_t2"
+concept = "sss1_venn_three_sets"
+difficulty = 0.7
+type = "short_answer"
+prompt = "If n(A) = {na}, n(B) = {nb}, n(C) = {nc}, n(A ∩ B) = {ab}, n(A ∩ C) = {ac}, n(B ∩ C) = {bc}, and n(A ∩ B ∩ C) = {abc}, find n(A ∪ B ∪ C)."
+answer = "na + nb + nc - ab - ac - bc + abc"
+format = "int"
+working = [
+    "Use inclusion-exclusion: n(A ∪ B ∪ C) = n(A) + n(B) + n(C) − n(A∩B) − n(A∩C) − n(B∩C) + n(A∩B∩C).",
+    "{na} + {nb} + {nc} − {ab} − {ac} − {bc} + {abc} = {answer}.",
+]
+checks = ["answer == oa + ob + oc + oab + oac + obc + abc"]
+
+[templates.vars]
+abc = "randint(1, 5)"
+oab = "randint(1, 6)"
+oac = "randint(1, 6)"
+obc = "randint(1, 6)"
+oa = "randint(3, 12)"
+ob = "randint(3, 12)"
+oc = "randint(3, 12)"
+na = "oa + oab + oac + abc"
+nb = "ob + oab + obc + abc"
+nc = "oc + oac + obc + abc"
+ab = "oab + abc"
+ac = "oac + abc"
+bc = "obc + abc"
+
+[[templates]]
+id = "sss1_simple_statements_t1"
+concept = "sss1_simple_statements"
+difficulty = 0.35
+type = "true_false"
+prompt = "True or false: the statement '{n} is a prime number' is true."
+answer = "is_prime(n)"
+working = [
+    { when = "answer", text = "{n} has only two factors (1 and {n}), so it is prime — the statement is true." },
+    { when = "not answer", text = "{n} has factors other than 1 and itself, so it is not prime — the statement is false." },
+]
+
+[templates.vars]
+n = "randint(11, 49)"
+
+[[templates]]
+id = "sss1_simple_statements_t2"
+concept = "sss1_simple_statements"
+difficulty = 0.5
+type = "true_false"
+prompt = "True or false: if P is the statement '{a} + {b} = {c}', then its negation ~P is true."
+answer = "a + b != c"
+working = [
+    "{a} + {b} = {a + b}, so P is {'true' if a + b == c else 'false'}.",
+    "The negation ~P has the opposite truth value, so ~P is {'true' if answer else 'false'}.",
+]
+
+[templates.vars]
+a = "randint(5, 25)"
+b = "randint(5, 25)"
+c = "choice(a + b, a + b + 1, a + b - 2)"
+
+[[templates]]
+id = "sss1_compound_statements_t1"
+concept = "sss1_compound_statements"
+difficulty = 0.45
+type = "true_false"
+prompt = "Let P be '{a} > {b}' and Q be '{c} is even'. True or false: the conjunction P ∧ Q is true."
+answer = "a > b and c % 2 == 0"
+working = [
+    "P is {'true' if a > b else 'false'} and Q is {'true' if c % 2 == 0 else 'false'}.",
+    "P ∧ Q is true only when both P and Q are true, so it is {'true' if answer else 'false'}.",
+]
+
+[templates.vars]
+a = "randint(1, 20)"
+b = "randint(1, 20)"
+c = "randint(2, 30)"
+
+[[templates]]
+id = "sss1_compound_statements_t2"
+concept = "sss1_compound_statements"
+difficulty = 0.6
+type = "true_false"
+prompt = "Let P be '{a} > {b}' and Q be '{c} > {d}'. True or false: the implication P ⇒ Q is true."
+answer = "(not (a > b)) or (c > d)"
+working = [
+    "P is {'true' if a > b else 'false'} and Q is {'true' if c > d else 'false'}.",
+    "An implication P ⇒ Q is false only when P is true and Q is false. So P ⇒ Q is {'true' if answer else 'false'}.",
+]
+
+[templates.vars]
+a = "randint(1, 20)"
+b = "randint(1, 20)"
+c = "randint(1, 20)"
+d = "randint(1, 20)"

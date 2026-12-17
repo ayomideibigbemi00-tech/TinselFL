@@ -1,0 +1,228 @@
+# Question templates for SS1 Mensuration.
+
+[[templates]]
+id = "sss1_chords_segments_t1"
+concept = "sss1_chords_segments"
+difficulty = 0.45
+type = "short_answer"
+prompt = "A chord of a circle of radius {r} cm is {d} cm from the centre. Find the length of the chord, in cm."
+answer = "2 * half"
+format = "int"
+working = [
+    "The perpendicular from the centre bisects the chord, forming a right-angled triangle with hypotenuse {r} cm and leg {d} cm.",
+    "Half-chord = √({r}² − {d}²) = {half} cm, so full chord = 2 × {half} = {answer} cm.",
+]
+checks = ["d * d + half * half == r * r", "answer == 2 * half"]
+
+[templates.vars]
+triple = "choice((3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25))"
+k = "randint(1, 5)"
+d = "triple[0] * k"
+half = "triple[1] * k"
+r = "triple[2] * k"
+
+[[templates]]
+id = "sss1_chords_segments_t2"
+concept = "sss1_chords_segments"
+difficulty = 0.65
+type = "short_answer"
+prompt = "A chord of length {2 * half} cm lies in a circle of radius {r} cm. How far is the chord from the centre, in cm?"
+answer = "d"
+format = "int"
+working = [
+    "Half the chord is {half} cm.",
+    "Distance from centre = √({r}² − {half}²) = √{d * d} = {d} cm.",
+]
+checks = ["answer * answer + half * half == r * r"]
+
+[templates.vars]
+triple = "choice((3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25))"
+k = "randint(1, 5)"
+d = "triple[0] * k"
+half = "triple[1] * k"
+r = "triple[2] * k"
+
+[[templates]]
+id = "sss1_sector_to_cone_t1"
+concept = "sss1_sector_to_cone"
+difficulty = 0.5
+type = "short_answer"
+prompt = "A semicircular sheet (180° sector) of radius {radius} cm is rolled to form a cone. What is the base radius of the cone, in cm?"
+answer = "radius // 2"
+format = "int"
+working = [
+    "Base circumference 2πr equals the sector's arc length (180/360) × 2πR = πR.",
+    "So r = R / 2 = {radius} ÷ 2 = {answer} cm.",
+]
+checks = ["answer * 2 == radius"]
+
+[templates.vars]
+radius = "randint(8, 50, 2)"
+
+[[templates]]
+id = "sss1_sector_to_cone_t2"
+concept = "sss1_sector_to_cone"
+difficulty = 0.65
+type = "short_answer"
+prompt = "A 90° sector of radius {radius} cm is folded to make a cone. What is the base radius of the cone, in cm?"
+answer = "radius // 4"
+format = "int"
+working = [
+    "Base radius r = (θ / 360) × R = (90 / 360) × {radius} = {radius} ÷ 4 = {answer} cm.",
+]
+checks = ["answer * 4 == radius"]
+
+[templates.vars]
+radius = "randint(8, 80, 4)"
+
+[[templates]]
+id = "sss1_surface_areas_t1"
+concept = "sss1_surface_areas"
+difficulty = 0.45
+type = "short_answer"
+prompt = "Find the curved surface area of a cone with base radius {r} cm and slant height {l} cm. Take π = 22/7. Give your answer in cm²."
+answer = "22 * k * l"
+format = "int"
+working = [
+    "Curved surface area = πrl = (22/7) × {r} × {l} = 22 × {k} × {l} = {answer} cm².",
+]
+checks = ["answer * 7 == 22 * r * l"]
+
+[templates.vars]
+k = "randint(1, 5)"
+r = "7 * k"
+l = "randint(r + 2, r + 18)"
+
+[[templates]]
+id = "sss1_surface_areas_t2"
+concept = "sss1_surface_areas"
+difficulty = 0.65
+type = "short_answer"
+prompt = "Find the total surface area of a closed cylinder of radius {r} cm and height {h} cm. Take π = 22/7. Give your answer in cm²."
+answer = "2 * 22 * k * (r + h)"
+format = "int"
+working = [
+    "Total surface area = 2πr(r + h) = 2 × (22/7) × {r} × ({r} + {h}).",
+    "44 × {k} × {r + h} = {answer:comma} cm².",
+]
+checks = ["answer * 7 == 2 * 22 * r * (r + h)"]
+
+[templates.vars]
+k = "randint(1, 4)"
+r = "7 * k"
+h = "randint(4, 16)"
+
+[[templates]]
+id = "sss1_volume_prisms_pyramids_t1"
+concept = "sss1_volume_prisms_pyramids"
+difficulty = 0.45
+type = "short_answer"
+prompt = "A prism has cross-sectional area {area} cm² and length {length} cm. Find its volume, in cm³."
+answer = "area * length"
+format = "int"
+working = [
+    "Volume of a prism = cross-sectional area × length.",
+    "{area} × {length} = {answer:comma} cm³.",
+]
+checks = ["answer // length == area"]
+
+[templates.vars]
+area = "randint(12, 85)"
+length = "randint(5, 24)"
+
+[[templates]]
+id = "sss1_volume_prisms_pyramids_t2"
+concept = "sss1_volume_prisms_pyramids"
+difficulty = 0.6
+type = "short_answer"
+prompt = "A square-based pyramid has base side {s} cm and vertical height {h} cm. Find its volume, in cm³."
+answer = "s * s * m"
+format = "int"
+working = [
+    "Volume of a pyramid = (1/3) × base area × height = (1/3) × {s}² × {h}.",
+    "{s * s} × {m} = {answer:comma} cm³.",
+]
+checks = ["answer * 3 == s * s * h"]
+
+[templates.vars]
+s = "randint(4, 15)"
+m = "randint(2, 9)"
+h = "3 * m"
+
+[[templates]]
+id = "sss1_frustums_t1"
+concept = "sss1_frustums"
+difficulty = 0.55
+type = "short_answer"
+prompt = "A cone of volume {big:comma} cm³ has its top smaller cone of volume {small:comma} cm³ cut off parallel to the base. What is the volume of the remaining frustum, in cm³?"
+answer = "big - small"
+format = "int"
+working = [
+    "Volume of frustum = volume of whole cone − volume of removed top cone.",
+    "{big:comma} − {small:comma} = {answer:comma} cm³.",
+]
+checks = ["answer + small == big"]
+
+[templates.vars]
+small = "randint(20, 150, 5)"
+frust = "randint(80, 500, 10)"
+big = "small + frust"
+
+[[templates]]
+id = "sss1_frustums_t2"
+concept = "sss1_frustums"
+difficulty = 0.7
+type = "short_answer"
+prompt = "A cone is cut parallel to its base halfway down its height. If the whole cone's volume is {8 * top_vol:comma} cm³, what is the volume of the frustum at the bottom, in cm³?"
+answer = "7 * top_vol"
+format = "int"
+working = [
+    "The top cone has length scale factor 1/2, so its volume is (1/2)³ = 1/8 of the whole cone: {top_vol:comma} cm³.",
+    "The frustum has the remaining 7/8 of the volume: {8 * top_vol:comma} − {top_vol:comma} = {answer:comma} cm³.",
+]
+checks = ["answer + top_vol == 8 * top_vol"]
+
+[templates.vars]
+top_vol = "randint(15, 140, 5)"
+
+[[templates]]
+id = "sss1_compound_solids_t1"
+concept = "sss1_compound_solids"
+difficulty = 0.5
+type = "short_answer"
+prompt = "A solid is made by placing a pyramid of volume {v1} cm³ on top of a cuboid of dimensions {l} cm by {w} cm by {h} cm. Find the total volume, in cm³."
+answer = "v1 + l * w * h"
+format = "int"
+working = [
+    "Cuboid volume = {l} × {w} × {h} = {l * w * h} cm³.",
+    "Total volume = {l * w * h} + {v1} = {answer:comma} cm³.",
+]
+checks = ["answer - v1 == l * w * h"]
+
+[templates.vars]
+l = "randint(4, 12)"
+w = "randint(3, 10)"
+h = "randint(4, 12)"
+v1 = "randint(30, 180, 10)"
+
+[[templates]]
+id = "sss1_compound_solids_t2"
+concept = "sss1_compound_solids"
+difficulty = 0.65
+type = "short_answer"
+prompt = "A cylindrical tank of radius {r} cm and height {h} cm is topped by a cone of the same radius and height {ch} cm. Taking π = 22/7, find the total volume, in cm³."
+answer = "22 * k * r * (h + m)"
+format = "int"
+working = [
+    "Cylinder volume = πr²h = {22 * k * r * h:comma} cm³.",
+    "Cone volume = (1/3)πr²({ch}) = {22 * k * r * m:comma} cm³.",
+    "Total volume = {answer:comma} cm³.",
+]
+checks = ["answer * 21 == 22 * r * r * (3 * h + ch)"]
+
+[templates.vars]
+k = "randint(1, 3)"
+r = "7 * k"
+h = "randint(5, 14)"
+m = "randint(2, 7)"
+ch = "3 * m"

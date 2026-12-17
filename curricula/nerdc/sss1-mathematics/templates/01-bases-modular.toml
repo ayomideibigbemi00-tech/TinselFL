@@ -1,0 +1,155 @@
+# Question templates for SS1 Number bases and modular arithmetic.
+
+[[templates]]
+id = "sss1_bases_fractions_t1"
+concept = "sss1_bases_fractions"
+difficulty = 0.45
+type = "short_answer"
+prompt = "Convert 0.{d1}{d2}{d3}{d4} (base two) to a decimal in base ten."
+answer = "frac(d1, 2) + frac(d2, 4) + frac(d3, 8) + frac(d4, 16)"
+format = "decimal"
+where = ["d1 + d2 + d3 + d4 > 0"]
+working = [
+    "In base two, the fractional places are 1/2, 1/4, 1/8 and 1/16.",
+    "{d1}/2 + {d2}/4 + {d3}/8 + {d4}/16 = {answer}.",
+]
+checks = ["answer * 16 == 8 * d1 + 4 * d2 + 2 * d3 + d4"]
+
+[templates.vars]
+d1 = "choice(0, 1)"
+d2 = "choice(0, 1)"
+d3 = "choice(0, 1)"
+d4 = "choice(0, 1)"
+
+[[templates]]
+id = "sss1_bases_fractions_t2"
+concept = "sss1_bases_fractions"
+difficulty = 0.6
+type = "short_answer"
+prompt = "Convert {to_base(w, 2)}.{d1}{d2} (base two) to a decimal in base ten."
+answer = "w + frac(d1, 2) + frac(d2, 4)"
+format = "decimal"
+working = [
+    "The integer part {to_base(w, 2)}₂ = {w}.",
+    "The fractional part 0.{d1}{d2}₂ = {d1}/2 + {d2}/4 = {frac(d1, 2) + frac(d2, 4):decimal}.",
+    "Total = {answer}.",
+]
+checks = ["answer * 4 == 4 * w + 2 * d1 + d2"]
+
+[templates.vars]
+w = "randint(2, 20)"
+d1 = "choice(0, 1)"
+d2 = "choice(1, 1)"
+
+[[templates]]
+id = "sss1_unknown_base_t1"
+concept = "sss1_unknown_base"
+difficulty = 0.45
+type = "short_answer"
+prompt = "Find the base x if {d1}{d0} (base x) = {val} (base ten)."
+answer = "base"
+format = "int"
+working = [
+    "Expand {d1}{d0} in base x: {d1}x + {d0} = {val}.",
+    "{d1}x = {val - d0} ⇒ x = {base}.",
+]
+checks = ["d1 * answer + d0 == val", "answer > max(d1, d0)"]
+
+[templates.vars]
+base = "randint(4, 12)"
+d1 = "randint(1, base - 1)"
+d0 = "randint(1, base - 1)"
+val = "d1 * base + d0"
+
+[[templates]]
+id = "sss1_unknown_base_t2"
+concept = "sss1_unknown_base"
+difficulty = 0.65
+type = "short_answer"
+prompt = "Find the base x if 1{d1}{d0} (base x) = {val} (base ten)."
+answer = "base"
+format = "int"
+working = [
+    "Expand 1{d1}{d0} in base x: x² + {d1}x + {d0} = {val}.",
+    "Solving for positive integer x > {max(d1, d0)} gives x = {base}.",
+]
+checks = ["answer * answer + d1 * answer + d0 == val"]
+
+[templates.vars]
+base = "randint(4, 10)"
+d1 = "randint(1, base - 1)"
+d0 = "randint(0, base - 1)"
+val = "base * base + d1 * base + d0"
+
+[[templates]]
+id = "sss1_modular_arithmetic_t1"
+concept = "sss1_modular_arithmetic"
+difficulty = 0.35
+type = "short_answer"
+prompt = "Find the simplest positive (or zero) value of {a} + {b} (mod {m})."
+answer = "(a + b) % m"
+format = "int"
+working = [
+    "Add: {a} + {b} = {a + b}.",
+    "Divide {a + b} by {m}: the remainder is {answer}.",
+]
+checks = ["(a + b - answer) % m == 0", "answer >= 0", "answer < m"]
+
+[templates.vars]
+m = "choice(5, 6, 7, 8, 9, 10, 12)"
+a = "randint(m, 4 * m)"
+b = "randint(m, 4 * m)"
+
+[[templates]]
+id = "sss1_modular_arithmetic_t2"
+concept = "sss1_modular_arithmetic"
+difficulty = 0.55
+type = "short_answer"
+prompt = "Evaluate {a} × {b} (mod {m}). Give the least non-negative residue."
+answer = "(a * b) % m"
+format = "int"
+working = [
+    "Multiply: {a} × {b} = {a * b}.",
+    "Divide {a * b} by {m}: the remainder is {answer}.",
+]
+checks = ["(a * b - answer) % m == 0", "answer >= 0", "answer < m"]
+
+[templates.vars]
+m = "choice(5, 6, 7, 8, 9, 11, 12)"
+a = "randint(4, 25)"
+b = "randint(4, 25)"
+
+[[templates]]
+id = "sss1_modular_applications_t1"
+concept = "sss1_modular_applications"
+difficulty = 0.4
+type = "short_answer"
+prompt = "A 12-hour clock shows {start}:00. What hour (1 to 12) will it show {add} hours later?"
+answer = "((start + add - 1) % 12) + 1"
+format = "int"
+working = [
+    "Work modulo 12: {start} + {add} = {start + add}.",
+    "Remainder on dividing by 12 gives {answer}:00.",
+]
+checks = ["(start + add - answer) % 12 == 0", "answer >= 1", "answer <= 12"]
+
+[templates.vars]
+start = "randint(1, 12)"
+add = "randint(13, 80)"
+
+[[templates]]
+id = "sss1_modular_applications_t2"
+concept = "sss1_modular_applications"
+difficulty = 0.55
+type = "short_answer"
+prompt = "If today is day {d} of a 7-day cycle (numbered 0 to 6), what day number (0 to 6) will it be in {days} days?"
+answer = "(d + days) % 7"
+format = "int"
+working = [
+    "Work modulo 7: ({d} + {days}) mod 7 = {d + days} mod 7 = {answer}.",
+]
+checks = ["(d + days - answer) % 7 == 0", "answer >= 0", "answer < 7"]
+
+[templates.vars]
+d = "randint(0, 6)"
+days = "randint(10, 120)"

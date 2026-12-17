@@ -1,0 +1,260 @@
+# Question templates for SS1 Formulae and quadratic equations.
+
+[[templates]]
+id = "sss1_change_of_subject_advanced_t1"
+concept = "sss1_change_of_subject_advanced"
+difficulty = 0.5
+type = "short_answer"
+prompt = "Given A = {k}r², make r the positive subject and find r when A = {k * r * r}."
+answer = "r"
+format = "int"
+working = [
+    "Divide by {k}: r² = {k * r * r} ÷ {k} = {r * r}.",
+    "Take the positive square root: r = √{r * r} = {r}.",
+]
+checks = ["k * answer * answer == k * r * r"]
+
+[templates.vars]
+k = "randint(2, 9)"
+r = "randint(3, 15)"
+
+[[templates]]
+id = "sss1_change_of_subject_advanced_t2"
+concept = "sss1_change_of_subject_advanced"
+difficulty = 0.65
+type = "short_answer"
+prompt = "Given y = √(x + {c}), find x when y = {y}."
+answer = "y * y - c"
+format = "int"
+where = ["y * y > c"]
+working = [
+    "Square both sides: y² = x + {c} ⇒ x = y² − {c}.",
+    "Substitute y = {y}: x = {y * y} − {c} = {answer}.",
+]
+checks = ["answer + c == y * y"]
+
+[templates.vars]
+y = "randint(4, 15)"
+c = "randint(2, 14)"
+
+[[templates]]
+id = "sss1_quadratic_factorisation_t1"
+concept = "sss1_quadratic_factorisation"
+difficulty = 0.45
+type = "short_answer"
+prompt = "Solve {poly(1, 'x²', -(r1 + r2), 'x', r1 * r2, '')} = 0. What is the larger root?"
+answer = "max(r1, r2)"
+format = "int"
+where = ["r1 != r2"]
+working = [
+    "Factorise as (x − {r1})(x − {r2}) = 0.",
+    "The roots are x = {r1} and x = {r2}; the larger root is {answer}.",
+]
+checks = ["answer * answer - (r1 + r2) * answer + r1 * r2 == 0"]
+
+[templates.vars]
+r1 = "randint(1, 10)"
+r2 = "randint(1, 10)"
+
+[[templates]]
+id = "sss1_quadratic_factorisation_t2"
+concept = "sss1_quadratic_factorisation"
+difficulty = 0.65
+type = "short_answer"
+prompt = "Solve {poly(1, 'x²', r1 - r2, 'x', -r1 * r2, '')} = 0. What is the positive root?"
+answer = "r2"
+format = "int"
+where = ["r1 != r2"]
+working = [
+    "Factorise as (x + {r1})(x − {r2}) = 0.",
+    "The roots are x = −{r1} and x = {r2}, so the positive root is {r2}.",
+]
+checks = ["answer * answer + (r1 - r2) * answer - r1 * r2 == 0"]
+
+[templates.vars]
+r1 = "randint(1, 10)"
+r2 = "randint(1, 10)"
+
+[[templates]]
+id = "sss1_completing_the_square_t1"
+concept = "sss1_completing_the_square"
+difficulty = 0.5
+type = "short_answer"
+prompt = "Write x² + {2 * p}x + {c} in the form (x + p)² + q. What is the value of q?"
+answer = "c - p * p"
+format = "int"
+working = [
+    "Complete the square: x² + {2 * p}x + {c} = (x + {p})² − {p * p} + {c}.",
+    "So q = {c} − {p * p} = {answer}.",
+]
+checks = ["p * p + answer == c"]
+
+[templates.vars]
+p = "randint(2, 10)"
+c = "randint(1, 30)"
+
+[[templates]]
+id = "sss1_completing_the_square_t2"
+concept = "sss1_completing_the_square"
+difficulty = 0.7
+type = "short_answer"
+prompt = "Solve (x − {p})² = {k * k}. What is the larger solution for x?"
+answer = "p + k"
+format = "int"
+working = [
+    "Take the square root of both sides: x − {p} = ±{k}.",
+    "So x = {p} + {k} = {p + k} or x = {p} − {k} = {p - k}. The larger solution is {answer}.",
+]
+checks = ["(answer - p) ** 2 == k * k"]
+
+[templates.vars]
+p = "randint(2, 12)"
+k = "randint(2, 10)"
+
+[[templates]]
+id = "sss1_quadratic_formula_t1"
+concept = "sss1_quadratic_formula"
+difficulty = 0.5
+type = "short_answer"
+prompt = "Find the discriminant b² − 4ac of {a}x² + {b}x + {c} = 0."
+answer = "b * b - 4 * a * c"
+format = "int"
+working = [
+    "Here a = {a}, b = {b}, c = {c}.",
+    "b² − 4ac = {b}² − 4({a})({c}) = {b * b} − {4 * a * c} = {answer}.",
+]
+checks = ["answer == b * b - 4 * a * c"]
+
+[templates.vars]
+a = "randint(1, 5)"
+b = "randint(3, 14)"
+c = "randint(1, 9)"
+
+[[templates]]
+id = "sss1_quadratic_formula_t2"
+concept = "sss1_quadratic_formula"
+difficulty = 0.7
+type = "short_answer"
+prompt = "Using the quadratic formula, find the larger root of {a}x² − {a * (r1 + r2)}x + {a * r1 * r2} = 0."
+answer = "max(r1, r2)"
+format = "int"
+where = ["r1 != r2"]
+working = [
+    "Here a = {a}, b = −{a * (r1 + r2)}, c = {a * r1 * r2}.",
+    "Applying x = (−b ± √(b² − 4ac)) / (2a) gives roots {r1} and {r2}; larger root = {answer}.",
+]
+checks = ["a * answer * answer - a * (r1 + r2) * answer + a * r1 * r2 == 0"]
+
+[templates.vars]
+a = "randint(1, 4)"
+r1 = "randint(1, 8)"
+r2 = "randint(2, 9)"
+
+[[templates]]
+id = "sss1_forming_quadratics_t1"
+concept = "sss1_forming_quadratics"
+difficulty = 0.45
+type = "short_answer"
+prompt = "A quadratic equation x² + bx + c = 0 has roots {r1} and {r2}. What is the value of b?"
+answer = "-(r1 + r2)"
+format = "int"
+where = ["r1 != r2"]
+working = [
+    "From (x − {r1})(x − {r2}) = x² − ({r1} + {r2})x + {r1 * r2} = 0.",
+    "So b = −({r1} + {r2}) = {answer}.",
+]
+checks = ["answer == -(r1 + r2)"]
+
+[templates.vars]
+r1 = "randint(-6, 9)"
+r2 = "randint(-6, 9)"
+
+[[templates]]
+id = "sss1_forming_quadratics_t2"
+concept = "sss1_forming_quadratics"
+difficulty = 0.65
+type = "short_answer"
+prompt = "A quadratic equation x² + bx + c = 0 has roots {r1} and {r2}. What is the value of c?"
+answer = "r1 * r2"
+format = "int"
+where = ["r1 != 0", "r2 != 0"]
+working = [
+    "The constant term c is the product of the roots: {r1} × {r2} = {answer}.",
+]
+checks = ["answer == r1 * r2"]
+
+[templates.vars]
+r1 = "randint(-8, 9)"
+r2 = "randint(-8, 9)"
+
+[[templates]]
+id = "sss1_quadratic_graphs_t1"
+concept = "sss1_quadratic_graphs"
+difficulty = 0.45
+type = "short_answer"
+prompt = "What is the minimum value of y = (x − {h})² + {k}?"
+answer = "k"
+format = "int"
+working = [
+    "Since (x − {h})² ≥ 0, its smallest value is 0 (at x = {h}).",
+    "So the minimum value of y is 0 + {k} = {k}.",
+]
+checks = ["answer == k"]
+
+[templates.vars]
+h = "randint(-6, 8)"
+k = "randint(-10, 15)"
+
+[[templates]]
+id = "sss1_quadratic_graphs_t2"
+concept = "sss1_quadratic_graphs"
+difficulty = 0.65
+type = "short_answer"
+prompt = "Find the x-coordinate of the line of symmetry of y = x² − {2 * h}x + {c}."
+answer = "h"
+format = "int"
+working = [
+    "For y = ax² + bx + c, the axis of symmetry is x = −b / (2a).",
+    "x = {2 * h} ÷ 2 = {h}.",
+]
+checks = ["2 * answer == 2 * h"]
+
+[templates.vars]
+h = "randint(1, 12)"
+c = "randint(-5, 15)"
+
+[[templates]]
+id = "sss1_quadratic_applications_t1"
+concept = "sss1_quadratic_applications"
+difficulty = 0.55
+type = "short_answer"
+prompt = "A rectangle is {diff} cm longer than it is wide, and its area is {w * (w + diff)} cm². Find its width, in cm."
+answer = "w"
+format = "int"
+working = [
+    "Let width = w, length = w + {diff}. Then w(w + {diff}) = {w * (w + diff)}.",
+    "w² + {diff}w − {w * (w + diff)} = 0 ⇒ (w − {w})(w + {w + diff}) = 0.",
+    "Since width is positive, w = {w} cm.",
+]
+checks = ["answer * (answer + diff) == w * (w + diff)"]
+
+[templates.vars]
+w = "randint(3, 14)"
+diff = "randint(2, 9)"
+
+[[templates]]
+id = "sss1_quadratic_applications_t2"
+concept = "sss1_quadratic_applications"
+difficulty = 0.7
+type = "short_answer"
+prompt = "The product of two consecutive positive integers is {n * (n + 1)}. What is the smaller integer?"
+answer = "n"
+format = "int"
+working = [
+    "Let the integers be n and n + 1: n(n + 1) = {n * (n + 1)}.",
+    "{n} × {n + 1} = {n * (n + 1)}, so the smaller integer is {n}.",
+]
+checks = ["answer * (answer + 1) == n * (n + 1)"]
+
+[templates.vars]
+n = "randint(5, 25)"
