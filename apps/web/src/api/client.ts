@@ -15,6 +15,7 @@ import type {
   Me,
   Membership,
   NextActivity,
+  PerformanceTrend,
   Recommendation,
   SchemeUpload,
   SchemeUploadRequest,
@@ -193,6 +194,10 @@ export function createApi(
 
     masteryMap: (learnerId: string) =>
       request<ConceptMastery[]>(`/api/v1/learners/${enc(learnerId)}/mastery-map`),
+    performanceTrend: (learnerId: string) =>
+      request<PerformanceTrend>(
+        `/api/v1/learners/${enc(learnerId)}/performance-trend`,
+      ),
     fields: () => request<AcademicField[]>("/api/v1/fields"),
     recommendation: (learnerId: string, subjectId = "") =>
       request<Recommendation>(

@@ -93,6 +93,16 @@ export interface Recommendation {
   concept_name: string | null;
 }
 
+export interface PerformanceTrend {
+  learner_id: string;
+  trend: "improving" | "declining" | "stable" | "insufficient_data";
+  previous_accuracy: number | null;
+  recent_accuracy: number | null;
+  change: number | null;
+  previous_attempts: number;
+  recent_attempts: number;
+}
+
 export interface LearningContent {
   content_id: string;
   concept_id: string;

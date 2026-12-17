@@ -87,6 +87,7 @@ export function Header() {
                 Home
               </NavLink>
               <NavLink to="/learn">Learn</NavLink>
+              <NavLink to="/progress">Progress</NavLink>
             </>
           )}
           <NavLink to="/school">My school</NavLink>

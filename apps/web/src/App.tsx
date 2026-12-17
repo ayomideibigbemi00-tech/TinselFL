@@ -8,6 +8,7 @@ import { DashboardPage } from "./pages/DashboardPage";
 import { LearnPage } from "./pages/LearnPage";
 import { LandingPage } from "./pages/LandingPage";
 import { PrivacyPage } from "./pages/PrivacyPage";
+import { ProgressPage } from "./pages/ProgressPage";
 import { SchoolPage } from "./pages/SchoolPage";
 import { SignInPage } from "./pages/SignInPage";
 import { ClassReportPage } from "./pages/portal/ClassReportPage";
@@ -44,6 +45,7 @@ export function AppRoutes() {
         />
         <Route path="/platform" element={<PlatformPage />} />
         <Route path="/learn" element={<LearnPage />} />
+        <Route path="/progress" element={<ProgressPage />} />
         <Route path="/concepts/:conceptId" element={<ConceptPage />} />
         <Route path="/school" element={<SchoolPage />} />
         <Route path="/classes" element={<ClassesPage />} />

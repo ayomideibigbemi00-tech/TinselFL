@@ -250,3 +250,59 @@ def test_numeric_short_answer_with_thousands_commas_is_graded_correct():
 
     assert response.is_correct
     assert response.submitted_answer == "₦28,800"
+
+
+@pytest.mark.parametrize(
+    ("prompt", "submitted", "correct"),
+    [
+        ("What is its perimeter, in metres?", "52 m", "52"),
+        ("What is its perimeter, in metres?", "52m", "52"),
+        ("What is its perimeter, in metres?", "52 metres", "52"),
+        ("Find the missing angle in degrees.", "89°", "89"),
+        ("Find the missing angle in degrees.", "89 degrees", "89"),
+        ("Find the area in cm².", "14 cm²", "14"),
+        ("Find the area in cm².", "14 cm^2", "14"),
+        ("Find the area in cm².", "14 sq cm", "14"),
+        ("Find the volume in cm³.", "120 cm^3", "120"),
+        ("What percentage of the class passed?", "25%", "25"),
+        ("What percentage of the class passed?", "25 percent", "25"),
+        ("How much interest, in naira?", "500 naira", "500"),
+        ("How much interest, in naira?", "N500", "500"),
+        ("How much interest, in naira?", "NGN 500", "500"),
+        ("Find the speed in km/h.", "60 km/h", "60"),
+        ("Find the acceleration in m/s².", "4.5 m/s^2", "4.5"),
+        ("Give the 3-figure bearing of B from A.", "090°", "090"),
+    ],
+)
+def test_prompt_aware_units_are_accepted(prompt, submitted, correct):
+    assert answers_match(submitted, correct, prompt=prompt)
+
+
+@pytest.mark.parametrize(
+    ("prompt", "submitted", "correct"),
+    [
+        ("What is its perimeter, in metres?", "52 cm", "52"),
+        ("Find the area in cm².", "14 cm", "14"),
+        ("Find the speed in m/s.", "10 km/h", "10"),
+        ("Give the 3-figure bearing of B from A.", "90°", "090"),
+        ("Solve for x.", "31 cm", "31"),
+    ],
+)
+def test_mismatched_or_unexpected_units_are_rejected(prompt, submitted, correct):
+    assert not answers_match(submitted, correct, prompt=prompt)
+
+
+def test_grade_response_accepts_unit_named_in_question_prompt():
+    question = Question(
+        question_id="q_perim",
+        concept_id="maths.perimeter",
+        prompt="A rectangle is 14 m by 12 m. What is its perimeter, in metres?",
+        difficulty=0.3,
+        question_type="short_answer",
+        correct_answer="52",
+    )
+
+    assert grade_response(question, "r1", "student_001", "52 m", 1761000000).is_correct
+    assert not grade_response(
+        question, "r2", "student_001", "52 cm", 1761000001
+    ).is_correct

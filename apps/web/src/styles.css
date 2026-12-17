@@ -2675,3 +2675,161 @@ a.stat:hover {
   color: inherit;
   resize: vertical;
 }
+
+/* Learner progress page */
+
+.progress-overview {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.progress-bar {
+  display: flex;
+  height: 12px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--rule);
+}
+
+.progress-seg {
+  height: 100%;
+}
+
+.progress-seg-mastered,
+.progress-dot-mastered {
+  background: var(--ok-text);
+}
+
+.progress-seg-developing,
+.progress-dot-developing {
+  background: var(--blue);
+}
+
+.progress-seg-needs_work,
+.progress-dot-needs_work {
+  background: var(--warn-edge);
+}
+
+.progress-dot-not_started {
+  background: var(--border-strong);
+}
+
+.progress-legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.progress-legend-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.progress-legend-item dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.progress-legend-item dd {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.progress-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.progress-trend {
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.progress-trend-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.progress-trend-label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.progress-trend-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.progress-trend-ok {
+  background: var(--ok-bg);
+  color: var(--ok-text);
+}
+
+.progress-trend-neutral {
+  background: var(--blue-tint);
+  color: var(--link);
+}
+
+.progress-trend-warn {
+  background: var(--warn-bg);
+  color: var(--warn-text);
+}
+
+.progress-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.progress-filter {
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.progress-filter:hover {
+  border-color: var(--border-strong);
+  background: var(--surface);
+}
+
+.progress-filter-active,
+.progress-filter-active:hover {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: var(--on-accent);
+}
+
+.progress-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 8px 0;
+}

@@ -27,6 +27,249 @@ _PLAIN_NUMBER = re.compile(
 _LEADING_ZERO_CODE = re.compile(r"[-+]?0\d+")
 
 
+# Unit families for prompt-aware short-answer grading.
+# Each entry is (prompt_pattern, suffixes, prefixes). Prompts are normalized
+# with normalize_answer() first, so superscripts like cm² and m/s² appear as
+# cm^2 and m/s^2. Negative lookaheads prevent "cm^2" or "m/s" from matching
+# plain length units ("cm" or "m").
+_UNIT_FAMILIES: tuple[tuple[re.Pattern[str], tuple[str, ...], tuple[str, ...]], ...] = (
+    (
+        re.compile(r"\bdegrees?\b|°|\bangles?\b|\bbearings?\b"),
+        ("°", "degrees", "degree", "degs", "deg"),
+        (),
+    ),
+    (
+        re.compile(r"\bpercent(?:age)?\b|\bper\s+cent\b|%"),
+        ("%", "percent", "per cent"),
+        (),
+    ),
+    (
+        re.compile(r"\bnaira\b|₦"),
+        ("naira",),
+        ("₦", "ngn", "n"),
+    ),
+    (
+        re.compile(r"\bkobo\b"),
+        ("kobo", "k"),
+        (),
+    ),
+    (
+        re.compile(r"\bm/s\^2\b|\bmet(?:re|er)s?\s+per\s+second\s+squared\b"),
+        ("m/s^2", "m/s2", "m s^-2", "ms^-2"),
+        (),
+    ),
+    (
+        re.compile(r"\bm/s(?![\^2])\b|\bmet(?:re|er)s?\s+per\s+second\b"),
+        ("m/s", "m s^-1", "ms^-1", "metres per second", "meters per second"),
+        (),
+    ),
+    (
+        re.compile(r"\bkm/h(?:r)?\b|\bkph\b|\bkilomet(?:re|er)s?\s+per\s+hour\b"),
+        (
+            "km/hr",
+            "km/h",
+            "kph",
+            "km h^-1",
+            "kilometres per hour",
+            "kilometers per hour",
+        ),
+        (),
+    ),
+    (
+        re.compile(r"\bcm\^3\b|\bcubic\s+centimet(?:re|er)s?\b|\bcu\.?\s*cm\b"),
+        (
+            "cubic centimetres",
+            "cubic centimetre",
+            "cubic centimeters",
+            "cubic centimeter",
+            "cubic cm",
+            "cu. cm",
+            "cu cm",
+            "cm^3",
+            "cm3",
+        ),
+        (),
+    ),
+    (
+        re.compile(r"\bcm\^2\b|\bsquare\s+centimet(?:re|er)s?\b|\bsq\.?\s*cm\b"),
+        (
+            "square centimetres",
+            "square centimetre",
+            "square centimeters",
+            "square centimeter",
+            "square cm",
+            "sq. cm",
+            "sq cm",
+            "cm^2",
+            "cm2",
+        ),
+        (),
+    ),
+    (
+        re.compile(r"\bcm(?![\^23])\b|\bcentimet(?:re|er)s?\b"),
+        ("centimetres", "centimetre", "centimeters", "centimeter", "cm"),
+        (),
+    ),
+    (
+        re.compile(r"\bm\^3\b|\bcubic\s+met(?:re|er)s?\b|\bcu\.?\s*m\b"),
+        (
+            "cubic metres",
+            "cubic metre",
+            "cubic meters",
+            "cubic meter",
+            "cubic m",
+            "cu. m",
+            "cu m",
+            "m^3",
+            "m3",
+        ),
+        (),
+    ),
+    (
+        re.compile(r"\bm\^2\b|\bsquare\s+met(?:re|er)s?\b|\bsq\.?\s*m\b"),
+        (
+            "square metres",
+            "square metre",
+            "square meters",
+            "square meter",
+            "square m",
+            "sq. m",
+            "sq m",
+            "m^2",
+            "m2",
+        ),
+        (),
+    ),
+    (
+        re.compile(r"\bm(?![\^23/])\b|\bmet(?:re|er)s?\b"),
+        ("metres", "metre", "meters", "meter", "m"),
+        (),
+    ),
+    (
+        re.compile(r"\bkm\^2\b|\bsquare\s+kilomet(?:re|er)s?\b|\bsq\.?\s*km\b"),
+        (
+            "square kilometres",
+            "square kilometre",
+            "square kilometers",
+            "square kilometer",
+            "square km",
+            "sq. km",
+            "sq km",
+            "km^2",
+            "km2",
+        ),
+        (),
+    ),
+    (
+        re.compile(r"\bkm(?![\^23/])\b|\bkilomet(?:re|er)s?\b"),
+        ("kilometres", "kilometre", "kilometers", "kilometer", "km"),
+        (),
+    ),
+    (
+        re.compile(r"\bmm(?![\^23])\b|\bmillimet(?:re|er)s?\b"),
+        ("millimetres", "millimetre", "millimeters", "millimeter", "mm"),
+        (),
+    ),
+    (
+        re.compile(r"\bnautical\s+miles?\b|\bnmi\b"),
+        ("nautical miles", "nautical mile", "nmi", "nm"),
+        (),
+    ),
+    (
+        re.compile(r"\bsquare\s+units?\b|\bunits?\^2\b"),
+        ("square units", "square unit", "sq units", "sq. units", "units^2", "unit^2"),
+        (),
+    ),
+    (
+        re.compile(r"\bcubic\s+units?\b|\bunits?\^3\b"),
+        ("cubic units", "cubic unit", "cu units", "cu. units", "units^3", "unit^3"),
+        (),
+    ),
+    (
+        re.compile(r"\bkilogram(?:me)?s?\b|\bkg\b"),
+        ("kilogrammes", "kilogramme", "kilograms", "kilogram", "kg"),
+        (),
+    ),
+    (
+        re.compile(r"\bgram(?:me)?s?\b|\bin\s+g\b"),
+        ("grammes", "gramme", "grams", "gram", "g"),
+        (),
+    ),
+    (
+        re.compile(r"\bmillilit(?:re|er)s?\b|\bml\b"),
+        ("millilitres", "millilitre", "milliliters", "milliliter", "ml"),
+        (),
+    ),
+    (
+        re.compile(r"\blit(?:re|er)s?\b|\bin\s+l\b"),
+        ("litres", "litre", "liters", "liter", "l"),
+        (),
+    ),
+    (
+        re.compile(r"\byears?\b"),
+        ("years", "year", "yrs", "yr"),
+        (),
+    ),
+    (
+        re.compile(r"\bmonths?\b"),
+        ("months", "month"),
+        (),
+    ),
+    (
+        re.compile(r"\bweeks?\b"),
+        ("weeks", "week", "wks", "wk"),
+        (),
+    ),
+    (
+        re.compile(r"\bdays?\b"),
+        ("days", "day"),
+        (),
+    ),
+    (
+        re.compile(r"\bhours?\b"),
+        ("hours", "hour", "hrs", "hr", "h"),
+        (),
+    ),
+    (
+        re.compile(r"\bminutes?\b"),
+        ("minutes", "minute", "mins", "min"),
+        (),
+    ),
+    (
+        re.compile(r"\bseconds?\b"),
+        ("seconds", "second", "secs", "sec", "s"),
+        (),
+    ),
+)
+
+
+def _strip_prompt_unit(submitted: str, prompt: str) -> str | None:
+    """Strip a unit from ``submitted`` if that unit is named in ``prompt``."""
+
+    if not prompt.strip():
+        return None
+
+    normalized_prompt = normalize_answer(prompt)
+
+    for pattern, suffixes, prefixes in _UNIT_FAMILIES:
+        if pattern.search(normalized_prompt) is None:
+            continue
+
+        for suffix in suffixes:
+            if submitted.endswith(suffix):
+                head = submitted[: -len(suffix)].rstrip()
+                if head and (head[-1].isdigit() or head[-1] == "."):
+                    return head
+
+        for prefix in prefixes:
+            if submitted.startswith(prefix):
+                tail = submitted[len(prefix) :].lstrip()
+                if tail and (tail[0].isdigit() or tail[0] in ("+", "-", "\u2212", ".")):
+                    return tail
+
+    return None
+
+
 def _as_number(answer: str) -> Decimal | None:
     """Read a normalized answer as a plain number, or return None.
 
@@ -69,11 +312,17 @@ def _as_number(answer: str) -> Decimal | None:
         return None
 
 
-def answers_match(submitted_answer: str, correct_answer: str) -> bool:
+def answers_match(
+    submitted_answer: str,
+    correct_answer: str,
+    prompt: str = "",
+) -> bool:
     """Compare two answers after normalization.
 
     Two plain numbers match when they are equal in value (so "0.50" matches
-    "0.5" and "1,200" matches "1200"). Everything else, including fractions,
+    "0.5" and "1,200" matches "1200"). When ``prompt`` is supplied and names a
+    unit (e.g. "in metres", "in degrees", "in cm²"), a learner answer carrying
+    that same unit is also accepted. Everything else, including fractions,
     must match as text: "2/4" does not match "1/2".
     """
 
@@ -86,10 +335,27 @@ def answers_match(submitted_answer: str, correct_answer: str) -> bool:
     submitted_number = _as_number(submitted)
     correct_number = _as_number(correct)
 
-    return (
+    if (
         submitted_number is not None
         and correct_number is not None
         and submitted_number == correct_number
+    ):
+        return True
+
+    stripped = _strip_prompt_unit(submitted, prompt)
+
+    if stripped is None:
+        return False
+
+    if stripped == correct:
+        return True
+
+    stripped_number = _as_number(stripped)
+
+    return (
+        stripped_number is not None
+        and correct_number is not None
+        and stripped_number == correct_number
     )
 
 
@@ -108,7 +374,11 @@ def grade_response(
     if not question.correct_answer.strip():
         raise ValueError("Cannot grade a question without a correct answer")
 
-    is_correct = answers_match(submitted_answer, question.correct_answer)
+    is_correct = answers_match(
+        submitted_answer,
+        question.correct_answer,
+        prompt=question.prompt,
+    )
 
     return LearnerResponse(
         response_id=response_id,
