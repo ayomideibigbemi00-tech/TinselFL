@@ -1,0 +1,153 @@
+# Question templates for JSS3 Simultaneous equations.
+
+[[templates]]
+id = "jss3_simultaneous_elimination_t1"
+concept = "jss3_simultaneous_elimination"
+difficulty = 0.45
+type = "short_answer"
+prompt = "Solve simultaneously: x + y = {x + y} and x − y = {x - y}. Find the value of x."
+answer = "x"
+format = "int"
+where = ["x > y"]
+working = [
+    "Add the two equations to eliminate y: 2x = {(x + y) + (x - y)}.",
+    "Divide by 2: x = {x}.",
+]
+checks = ["2 * answer == (x + y) + (x - y)"]
+
+[templates.vars]
+x = "randint(5, 25)"
+y = "randint(1, 20)"
+
+[[templates]]
+id = "jss3_simultaneous_elimination_t2"
+concept = "jss3_simultaneous_elimination"
+difficulty = 0.65
+type = "short_answer"
+prompt = "Solve simultaneously: {a}x + y = {a * x + y} and x + y = {x + y}. Find the value of x."
+answer = "x"
+format = "int"
+working = [
+    "Subtract the second equation from the first to eliminate y: {a - 1}x = {(a - 1) * x}.",
+    "Divide by {a - 1}: x = {x}.",
+]
+checks = ["a * answer + y == a * x + y"]
+
+[templates.vars]
+a = "randint(2, 6)"
+x = "randint(2, 12)"
+y = "randint(1, 12)"
+
+[[templates]]
+id = "jss3_simultaneous_substitution_t1"
+concept = "jss3_simultaneous_substitution"
+difficulty = 0.45
+type = "short_answer"
+prompt = "Solve by substitution: y = {k}x and x + y = {(k + 1) * x}. Find the value of x."
+answer = "x"
+format = "int"
+working = [
+    "Substitute y = {k}x into x + y = {(k + 1) * x}: x + {k}x = {(k + 1) * x}.",
+    "{k + 1}x = {(k + 1) * x} ⇒ x = {x}.",
+]
+checks = ["(k + 1) * answer == (k + 1) * x"]
+
+[templates.vars]
+k = "randint(2, 7)"
+x = "randint(2, 15)"
+
+[[templates]]
+id = "jss3_simultaneous_substitution_t2"
+concept = "jss3_simultaneous_substitution"
+difficulty = 0.65
+type = "short_answer"
+prompt = "Solve by substitution: y = x + {d} and 2x + y = {3 * x + d}. Find the value of y."
+answer = "x + d"
+format = "int"
+working = [
+    "Substitute y = x + {d} into 2x + y = {3 * x + d}: 3x + {d} = {3 * x + d} ⇒ x = {x}.",
+    "Then y = {x} + {d} = {answer}.",
+]
+checks = ["2 * x + answer == 3 * x + d"]
+
+[templates.vars]
+x = "randint(2, 14)"
+d = "randint(2, 12)"
+
+[[templates]]
+id = "jss3_simultaneous_graphical_t1"
+concept = "jss3_simultaneous_graphical"
+difficulty = 0.45
+type = "short_answer"
+prompt = "The lines y = {m1}x + {c1} and y = {m2}x + {c2} intersect at (x, y). What is the x-coordinate of the intersection?"
+answer = "x"
+format = "int"
+where = ["m1 != m2"]
+working = [
+    "At the intersection both y values are equal: {m1}x + {c1} = {m2}x + {c2}.",
+    "({m1 - m2})x = {c2 - c1} ⇒ x = {x}.",
+]
+checks = ["m1 * answer + c1 == m2 * answer + c2"]
+
+[templates.vars]
+m1 = "randint(2, 6)"
+m2 = "randint(1, 5)"
+x = "randint(1, 9)"
+y = "randint(3, 25)"
+c1 = "y - m1 * x"
+c2 = "y - m2 * x"
+
+[[templates]]
+id = "jss3_simultaneous_graphical_t2"
+concept = "jss3_simultaneous_graphical"
+difficulty = 0.6
+type = "true_false"
+prompt = "True or false: the lines y = {m1}x + {c1} and y = {m2}x + {c2} are parallel (so they have no intersection)."
+answer = "m1 == m2 and c1 != c2"
+working = [
+    "Two distinct straight lines are parallel if and only if they have the same gradient.",
+    "The gradients are {m1} and {m2}, so the statement is {'true' if answer else 'false'}.",
+]
+
+[templates.vars]
+m1 = "randint(1, 6)"
+m2 = "choice(m1, m1 + 1, m1 + 2)"
+c1 = "randint(-5, 5)"
+c2 = "c1 + randint(1, 6)"
+
+[[templates]]
+id = "jss3_simultaneous_word_problems_t1"
+concept = "jss3_simultaneous_word_problems"
+difficulty = 0.5
+type = "short_answer"
+prompt = "The sum of two numbers is {x + y} and their difference is {x - y}. What is the larger number?"
+answer = "x"
+format = "int"
+where = ["x > y"]
+working = [
+    "Let the numbers be x and y with x > y. Then x + y = {x + y} and x − y = {x - y}.",
+    "Add the equations: 2x = {2 * x} ⇒ x = {x}.",
+]
+checks = ["answer + y == x + y", "answer - y == x - y"]
+
+[templates.vars]
+x = "randint(10, 40)"
+y = "randint(2, 30)"
+
+[[templates]]
+id = "jss3_simultaneous_word_problems_t2"
+concept = "jss3_simultaneous_word_problems"
+difficulty = 0.7
+type = "short_answer"
+prompt = "2 pens and 1 ruler cost ₦{2 * pen + ruler:comma}. 1 pen and 1 ruler cost ₦{pen + ruler:comma}. How much does 1 pen cost, in naira?"
+answer = "pen"
+format = "int"
+working = [
+    "Subtract the second bill from the first to eliminate the ruler.",
+    "1 pen = ₦{2 * pen + ruler:comma} − ₦{pen + ruler:comma} = ₦{pen:comma}.",
+]
+checks = ["(2 * pen + ruler) - (pen + ruler) == answer"]
+
+[templates.vars]
+pen = "randint(100, 450, 50)"
+ruler = "randint(100, 400, 50)"

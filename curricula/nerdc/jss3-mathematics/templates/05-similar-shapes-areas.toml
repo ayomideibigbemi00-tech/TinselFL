@@ -1,0 +1,196 @@
+# Question templates for JSS3 Similar shapes, areas and sectors.
+
+[[templates]]
+id = "jss3_similar_shapes_t1"
+concept = "jss3_similar_shapes"
+difficulty = 0.4
+type = "short_answer"
+prompt = "Two triangles are similar with length scale factor {k}. If a side of the smaller triangle is {s} cm, what is the corresponding side of the larger triangle, in cm?"
+answer = "k * s"
+format = "int"
+working = [
+    "Multiply the smaller side by the scale factor: {k} × {s} = {answer} cm.",
+]
+checks = ["answer // k == s"]
+
+[templates.vars]
+k = "randint(2, 6)"
+s = "randint(3, 18)"
+
+[[templates]]
+id = "jss3_similar_shapes_t2"
+concept = "jss3_similar_shapes"
+difficulty = 0.6
+type = "short_answer"
+prompt = "Two similar rectangles have corresponding widths {w1} cm and {w2} cm. If the length of the first rectangle is {l1} cm, find the length of the second rectangle, in cm."
+answer = "l2"
+format = "int"
+working = [
+    "Scale factor = {w2} ÷ {w1} = {k}.",
+    "Second length = {l1} × {k} = {l2} cm.",
+]
+checks = ["l2 * w1 == l1 * w2"]
+
+[templates.vars]
+w1 = "randint(2, 7)"
+k = "randint(2, 5)"
+w2 = "w1 * k"
+l1 = "randint(4, 14)"
+l2 = "l1 * k"
+
+[[templates]]
+id = "jss3_similar_areas_volumes_t1"
+concept = "jss3_similar_areas_volumes"
+difficulty = 0.45
+type = "short_answer"
+prompt = "Two similar shapes have length scale factor {k}. If the area of the smaller shape is {a1} cm², find the area of the larger shape, in cm²."
+answer = "a1 * k * k"
+format = "int"
+working = [
+    "Area scale factor = (length scale factor)² = {k}² = {k * k}.",
+    "Larger area = {a1} × {k * k} = {answer:comma} cm².",
+]
+checks = ["answer == a1 * k ** 2"]
+
+[templates.vars]
+k = "randint(2, 5)"
+a1 = "randint(5, 35)"
+
+[[templates]]
+id = "jss3_similar_areas_volumes_t2"
+concept = "jss3_similar_areas_volumes"
+difficulty = 0.65
+type = "short_answer"
+prompt = "Two similar solids have length scale factor {k}. If the volume of the smaller solid is {v1} cm³, find the volume of the larger solid, in cm³."
+answer = "v1 * k * k * k"
+format = "int"
+working = [
+    "Volume scale factor = (length scale factor)³ = {k}³ = {k * k * k}.",
+    "Larger volume = {v1} × {k * k * k} = {answer:comma} cm³.",
+]
+checks = ["answer == v1 * k ** 3"]
+
+[templates.vars]
+k = "randint(2, 4)"
+v1 = "randint(4, 25)"
+
+[[templates]]
+id = "jss3_composite_areas_t1"
+concept = "jss3_composite_areas"
+difficulty = 0.45
+type = "short_answer"
+prompt = "An L-shaped floor is formed by removing a {s} m by {s} m square corner from a {l} m by {w} m rectangle. Find the area of the floor, in m²."
+answer = "l * w - s * s"
+format = "int"
+where = ["s < w", "w < l"]
+working = [
+    "Full rectangle area = {l} × {w} = {l * w} m².",
+    "Removed square area = {s} × {s} = {s * s} m².",
+    "Remaining area = {l * w} − {s * s} = {answer} m².",
+]
+checks = ["answer + s * s == l * w"]
+
+[templates.vars]
+l = "randint(10, 22)"
+w = "randint(6, 16)"
+s = "randint(2, 6)"
+
+[[templates]]
+id = "jss3_composite_areas_t2"
+concept = "jss3_composite_areas"
+difficulty = 0.65
+type = "short_answer"
+prompt = "A rectangular garden {l} m by {w} m has a uniform path {p} m wide all around the outside. What is the area of the path alone, in m²?"
+answer = "(l + 2 * p) * (w + 2 * p) - l * w"
+format = "int"
+working = [
+    "Outer rectangle dimensions = ({l} + {2 * p}) m by ({w} + {2 * p}) m = {l + 2 * p} m by {w + 2 * p} m.",
+    "Outer area = {(l + 2 * p) * (w + 2 * p)} m²; garden area = {l * w} m².",
+    "Path area = {(l + 2 * p) * (w + 2 * p)} − {l * w} = {answer} m².",
+]
+checks = ["answer == 2 * p * (l + w + 2 * p)"]
+
+[templates.vars]
+l = "randint(8, 20)"
+w = "randint(5, 14)"
+p = "randint(1, 3)"
+
+[[templates]]
+id = "jss3_sector_area_arc_t1"
+concept = "jss3_sector_area_arc"
+difficulty = 0.5
+type = "short_answer"
+prompt = "Find the arc length of a sector of radius {r} cm and angle {theta}°. Take π = 22/7. Give your answer in cm."
+answer = "2 * 22 * k * theta // 360"
+format = "int"
+where = ["(2 * 22 * k * theta) % 360 == 0"]
+working = [
+    "Arc length = (θ / 360) × 2πr = ({theta} / 360) × 2 × (22/7) × {r}.",
+    "Simplify to get {answer} cm.",
+]
+checks = ["answer * 360 * 7 == theta * 2 * 22 * r"]
+
+[templates.vars]
+theta = "choice(90, 180, 270)"
+k = "randint(2, 12, 2)"
+r = "7 * k"
+
+[[templates]]
+id = "jss3_sector_area_arc_t2"
+concept = "jss3_sector_area_arc"
+difficulty = 0.65
+type = "short_answer"
+prompt = "Find the area of a sector of radius {r} cm and angle {theta}°. Take π = 22/7. Give your answer in cm²."
+answer = "22 * k * r * theta // 360"
+format = "int"
+where = ["(22 * k * r * theta) % 360 == 0"]
+working = [
+    "Sector area = (θ / 360) × πr² = ({theta} / 360) × (22/7) × {r} × {r}.",
+    "Simplify to get {answer} cm².",
+]
+checks = ["answer * 360 * 7 == theta * 22 * r * r"]
+
+[templates.vars]
+theta = "choice(90, 180, 270)"
+k = "randint(2, 12, 2)"
+r = "7 * k"
+
+[[templates]]
+id = "jss3_segment_area_t1"
+concept = "jss3_segment_area"
+difficulty = 0.55
+type = "short_answer"
+prompt = "A sector of a circle has area {sector_area} cm², and the triangle formed by its two radii and chord has area {tri_area} cm². What is the area of the minor segment, in cm²?"
+answer = "sector_area - tri_area"
+format = "int"
+working = [
+    "Area of minor segment = area of sector − area of triangle.",
+    "{sector_area} − {tri_area} = {answer} cm².",
+]
+checks = ["answer + tri_area == sector_area"]
+
+[templates.vars]
+tri_area = "randint(18, 90)"
+seg_area = "randint(12, 65)"
+sector_area = "tri_area + seg_area"
+
+[[templates]]
+id = "jss3_segment_area_t2"
+concept = "jss3_segment_area"
+difficulty = 0.7
+type = "short_answer"
+prompt = "A quarter-circle (90° sector) has radius {r} cm. Taking π = 22/7, find the area of the minor segment cut off by its chord, in cm²."
+answer = "sector - tri"
+format = "int"
+working = [
+    "Quarter-circle area = (1/4) × (22/7) × {r}² = {sector} cm².",
+    "Right-angled triangle area = (1/2) × {r} × {r} = {tri} cm².",
+    "Segment area = {sector} − {tri} = {answer} cm².",
+]
+checks = ["answer * 28 == 8 * r * r"]
+
+[templates.vars]
+k = "randint(1, 10)"
+r = "14 * k"
+sector = "11 * 14 * k * k"
+tri = "98 * k * k"

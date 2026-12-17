@@ -1,0 +1,84 @@
+# Question templates for JSS3 Statistics.
+
+[[templates]]
+id = "jss3_comparing_data_sets_t1"
+concept = "jss3_comparing_data_sets"
+difficulty = 0.4
+type = "short_answer"
+prompt = "Class A has scores with lowest {lo} and highest {hi}. What is the range of Class A's scores?"
+answer = "hi - lo"
+format = "int"
+working = [
+    "Range = highest value − lowest value.",
+    "{hi} − {lo} = {answer}.",
+]
+checks = ["answer + lo == hi"]
+
+[templates.vars]
+lo = "randint(15, 55)"
+span = "randint(12, 42)"
+hi = "lo + span"
+
+[[templates]]
+id = "jss3_comparing_data_sets_t2"
+concept = "jss3_comparing_data_sets"
+difficulty = 0.55
+type = "multiple_choice"
+prompt = "Class A has mean {m} and range {r1}. Class B has mean {m} and range {r2}. Which class has more consistent scores?"
+answer = "'Class A' if r1 < r2 else 'Class B'"
+options = ["'Class B' if r1 < r2 else 'Class A'"]
+format = "text"
+where = ["r1 != r2"]
+working = [
+    "A smaller range means the scores are closer together and more consistent.",
+    "Since {min(r1, r2)} < {max(r1, r2)}, {answer} is more consistent.",
+]
+
+[templates.vars]
+m = "randint(55, 78)"
+r1 = "randint(8, 35)"
+r2 = "randint(8, 35)"
+
+[[templates]]
+id = "jss3_grouped_data_t1"
+concept = "jss3_grouped_data"
+difficulty = 0.4
+type = "short_answer"
+prompt = "What is the class midpoint (class mark) of the class interval {lo}–{hi}?"
+answer = "(lo + hi) // 2"
+format = "int"
+working = [
+    "Class midpoint = (lower limit + upper limit) ÷ 2.",
+    "({lo} + {hi}) ÷ 2 = {lo + hi} ÷ 2 = {answer}.",
+]
+checks = ["answer * 2 == lo + hi"]
+
+[templates.vars]
+lo = "randint(10, 60, 2)"
+width = "choice(4, 6, 8, 10)"
+hi = "lo + width"
+
+[[templates]]
+id = "jss3_grouped_data_t2"
+concept = "jss3_grouped_data"
+difficulty = 0.6
+type = "short_answer"
+prompt = "In a grouped frequency table, class {lo1}–{hi1} (midpoint {m1}) has frequency {f1}, and class {lo2}–{hi2} (midpoint {m2}) has frequency {f2}. Estimate the mean."
+answer = "frac(m1 * f1 + m2 * f2, f1 + f2)"
+format = "int"
+where = ["(m1 * f1 + m2 * f2) % (f1 + f2) == 0"]
+working = [
+    "Multiply each midpoint by its frequency: {m1} × {f1} = {m1 * f1} and {m2} × {f2} = {m2 * f2}.",
+    "Estimated mean = ({m1 * f1 + m2 * f2}) ÷ ({f1 + f2}) = {answer}.",
+]
+checks = ["answer * (f1 + f2) == m1 * f1 + m2 * f2"]
+
+[templates.vars]
+lo1 = "randint(10, 30, 10)"
+hi1 = "lo1 + 8"
+m1 = "lo1 + 4"
+lo2 = "lo1 + 10"
+hi2 = "lo2 + 8"
+m2 = "lo2 + 4"
+f1 = "randint(2, 10)"
+f2 = "randint(2, 10)"

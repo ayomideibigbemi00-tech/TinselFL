@@ -1,0 +1,249 @@
+# Question templates for JSS3 Factorisation and formulae.
+
+[[templates]]
+id = "jss3_factorising_grouping_t1"
+concept = "jss3_factorising_grouping"
+difficulty = 0.45
+type = "multiple_choice"
+prompt = "Factorise by grouping: {a}x + {a}y + {b}x + {b}y."
+answer = "'(' + text(a + b, 'int') + ')(x + y)'"
+options = [
+    "'(' + text(a, 'int') + ' + ' + text(b, 'int') + ')(x - y)'",
+    "'(' + text(a * b, 'int') + ')(x + y)'",
+    "'(' + text(a + b, 'int') + ')(x + 2y)'",
+]
+format = "text"
+where = ["a != b"]
+working = [
+    "Group in pairs: {a}(x + y) + {b}(x + y).",
+    "Factor out (x + y): ({a} + {b})(x + y) = {answer}.",
+]
+
+[templates.vars]
+a = "randint(2, 9)"
+b = "randint(2, 9)"
+
+[[templates]]
+id = "jss3_factorising_grouping_t2"
+concept = "jss3_factorising_grouping"
+difficulty = 0.65
+type = "multiple_choice"
+prompt = "Factorise by grouping: ax + {b}a + {c}x + {b * c}."
+answer = "'(x + ' + text(b, 'int') + ')(a + ' + text(c, 'int') + ')'"
+options = [
+    "'(x + ' + text(c, 'int') + ')(a + ' + text(b, 'int') + ')'",
+    "'(x - ' + text(b, 'int') + ')(a + ' + text(c, 'int') + ')'",
+    "'(x + ' + text(b, 'int') + ')(a - ' + text(c, 'int') + ')'",
+]
+format = "text"
+where = ["b != c"]
+working = [
+    "Factor each pair: a(x + {b}) + {c}(x + {b}).",
+    "Factor out the common bracket (x + {b}): {answer}.",
+]
+
+[templates.vars]
+b = "randint(2, 9)"
+c = "randint(2, 9)"
+
+[[templates]]
+id = "jss3_difference_of_two_squares_t1"
+concept = "jss3_difference_of_two_squares"
+difficulty = 0.4
+type = "short_answer"
+prompt = "Use the difference of two squares to evaluate {a}² − {b}²."
+answer = "(a - b) * (a + b)"
+format = "int"
+where = ["a > b"]
+working = [
+    "Use a² − b² = (a − b)(a + b).",
+    "({a} − {b})({a} + {b}) = {a - b} × {a + b} = {answer:comma}.",
+]
+checks = ["answer == a * a - b * b"]
+
+[templates.vars]
+a = "randint(21, 95)"
+b = "randint(11, 80)"
+
+[[templates]]
+id = "jss3_difference_of_two_squares_t2"
+concept = "jss3_difference_of_two_squares"
+difficulty = 0.6
+type = "multiple_choice"
+prompt = "Factorise {a * a}x² − {b * b}."
+answer = "'(' + text(a, 'int') + 'x - ' + text(b, 'int') + ')(' + text(a, 'int') + 'x + ' + text(b, 'int') + ')'"
+options = [
+    "'(' + text(a, 'int') + 'x - ' + text(b, 'int') + ')(' + text(a, 'int') + 'x - ' + text(b, 'int') + ')'",
+    "'(' + text(a * a, 'int') + 'x - ' + text(b * b, 'int') + ')(x + 1)'",
+    "'(' + text(a, 'int') + 'x + ' + text(b, 'int') + ')(' + text(a, 'int') + 'x + ' + text(b, 'int') + ')'",
+]
+format = "text"
+where = ["gcd(a, b) == 1"]
+working = [
+    "Write as ({a}x)² − {b}².",
+    "Apply A² − B² = (A − B)(A + B): {answer}.",
+]
+
+[templates.vars]
+a = "randint(2, 7)"
+b = "randint(2, 9)"
+
+[[templates]]
+id = "jss3_perfect_squares_t1"
+concept = "jss3_perfect_squares"
+difficulty = 0.4
+type = "short_answer"
+prompt = "What number must be added to x² + {2 * k}x to make it a perfect square?"
+answer = "k * k"
+format = "int"
+working = [
+    "Half the coefficient of x is {2 * k} ÷ 2 = {k}.",
+    "Square it: {k}² = {answer}. Then x² + {2 * k}x + {answer} = (x + {k})².",
+]
+checks = ["sqrt(answer) == k"]
+
+[templates.vars]
+k = "randint(2, 15)"
+
+[[templates]]
+id = "jss3_perfect_squares_t2"
+concept = "jss3_perfect_squares"
+difficulty = 0.6
+type = "multiple_choice"
+prompt = "Factorise {poly(1, 'x²', -2 * k, 'x', k * k, '')}."
+answer = "'(x - ' + text(k, 'int') + ')²'"
+options = [
+    "'(x + ' + text(k, 'int') + ')²'",
+    "'(x - ' + text(k, 'int') + ')(x + ' + text(k, 'int') + ')'",
+    "'(x - ' + text(2 * k, 'int') + ')²'",
+]
+format = "text"
+working = [
+    "Recognise x² − 2kx + k² = (x − k)² with k = {k}.",
+    "So the expression factorises to {answer}.",
+]
+
+[templates.vars]
+k = "randint(2, 14)"
+
+[[templates]]
+id = "jss3_factorising_general_quadratics_t1"
+concept = "jss3_factorising_general_quadratics"
+difficulty = 0.5
+type = "multiple_choice"
+prompt = "Factorise {poly(a, 'x²', a * q + p, 'x', p * q, '')}."
+answer = "'(' + text(a, 'int') + 'x + ' + text(p, 'int') + ')(x + ' + text(q, 'int') + ')'"
+options = [
+    "'(' + text(a, 'int') + 'x + ' + text(q, 'int') + ')(x + ' + text(p, 'int') + ')'",
+    "'(' + text(a, 'int') + 'x - ' + text(p, 'int') + ')(x + ' + text(q, 'int') + ')'",
+    "'(' + text(a, 'int') + 'x + ' + text(p, 'int') + ')(x - ' + text(q, 'int') + ')'",
+]
+format = "text"
+where = ["p != q", "gcd(a, p) == 1"]
+working = [
+    "Find factors of {a} × {p * q} = {a * p * q} that add to {a * q + p}: they are {a * q} and {p}.",
+    "Split the middle term and group to get {answer}.",
+]
+
+[templates.vars]
+a = "randint(2, 5)"
+p = "randint(1, 7)"
+q = "randint(1, 7)"
+
+[[templates]]
+id = "jss3_factorising_general_quadratics_t2"
+concept = "jss3_factorising_general_quadratics"
+difficulty = 0.7
+type = "short_answer"
+prompt = "If ({a}x + {p})(x + {q}) = {a}x² + bx + {p * q}, what is the value of b?"
+answer = "a * q + p"
+format = "int"
+working = [
+    "Expand ({a}x + {p})(x + {q}) = {a}x² + {a * q}x + {p}x + {p * q}.",
+    "Combine the x terms: b = {a * q} + {p} = {answer}.",
+]
+checks = ["answer == a * q + p"]
+
+[templates.vars]
+a = "randint(2, 6)"
+p = "randint(1, 9)"
+q = "randint(1, 9)"
+
+[[templates]]
+id = "jss3_equations_unknown_denominator_t1"
+concept = "jss3_equations_unknown_denominator"
+difficulty = 0.45
+type = "short_answer"
+prompt = "Solve for x: {a}/x = {b}."
+answer = "x"
+format = "int"
+working = [
+    "Multiply both sides by x: {a} = {b}x.",
+    "Divide both sides by {b}: x = {a} ÷ {b} = {x}.",
+]
+checks = ["b * answer == a"]
+
+[templates.vars]
+b = "randint(2, 12)"
+x = "randint(2, 15)"
+a = "b * x"
+
+[[templates]]
+id = "jss3_equations_unknown_denominator_t2"
+concept = "jss3_equations_unknown_denominator"
+difficulty = 0.65
+type = "short_answer"
+prompt = "Solve for x: {a}/(x + {c}) = {b}."
+answer = "x"
+format = "int"
+working = [
+    "Multiply both sides by (x + {c}): {a} = {b}(x + {c}).",
+    "Divide both sides by {b}: x + {c} = {x + c}.",
+    "Subtract {c}: x = {x}.",
+]
+checks = ["b * (answer + c) == a"]
+
+[templates.vars]
+b = "randint(2, 9)"
+x = "randint(2, 12)"
+c = "randint(1, 8)"
+a = "b * (x + c)"
+
+[[templates]]
+id = "jss3_change_of_subject_t1"
+concept = "jss3_change_of_subject"
+difficulty = 0.45
+type = "short_answer"
+prompt = "Given v = u + at, find t when v = {v}, u = {u} and a = {a}."
+answer = "t"
+format = "int"
+working = [
+    "Make t the subject: t = (v − u) ÷ a.",
+    "Substitute: t = ({v} − {u}) ÷ {a} = {v - u} ÷ {a} = {t}.",
+]
+checks = ["u + a * answer == v"]
+
+[templates.vars]
+u = "randint(4, 25)"
+a = "randint(2, 9)"
+t = "randint(2, 12)"
+v = "u + a * t"
+
+[[templates]]
+id = "jss3_change_of_subject_t2"
+concept = "jss3_change_of_subject"
+difficulty = 0.65
+type = "short_answer"
+prompt = "Given P = 2(l + w), make w the subject and find w when P = {p} and l = {l}."
+answer = "w"
+format = "int"
+working = [
+    "Divide both sides by 2: P/2 = l + w, so w = P/2 − l.",
+    "Substitute: w = {p}/2 − {l} = {p // 2} − {l} = {w}.",
+]
+checks = ["2 * (l + answer) == p"]
+
+[templates.vars]
+l = "randint(6, 25)"
+w = "randint(3, 18)"
+p = "2 * (l + w)"

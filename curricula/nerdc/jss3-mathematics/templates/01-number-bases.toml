@@ -1,0 +1,153 @@
+# Question templates for JSS3 Number bases.
+
+[[templates]]
+id = "jss3_other_bases_t1"
+concept = "jss3_other_bases"
+difficulty = 0.35
+type = "short_answer"
+prompt = "Convert {to_base(n, b)} (base {b}) to base ten."
+answer = "n"
+format = "int"
+working = [
+    "Expand {to_base(n, b)} in powers of {b}: {expand_base(to_base(n, b), b)}.",
+    "This equals {n} in base ten.",
+]
+checks = ["from_base(to_base(n, b), b) == n"]
+
+[templates.vars]
+b = "choice(3, 4, 5, 6, 7, 8)"
+n = "randint(15, 180)"
+
+[[templates]]
+id = "jss3_other_bases_t2"
+concept = "jss3_other_bases"
+difficulty = 0.55
+type = "short_answer"
+prompt = "Convert {n} (base ten) to base {b}. Write the digits only."
+answer = "to_base(n, b)"
+format = "text"
+working = [
+    "Divide {n} repeatedly by {b} and read the remainders from bottom to top:",
+    "{division_chain(n, b)}",
+    "So {n} in base {b} is {answer}.",
+]
+checks = ["from_base(answer, b) == n"]
+
+[templates.vars]
+b = "choice(3, 4, 5, 6, 7, 8)"
+n = "randint(20, 150)"
+
+[[templates]]
+id = "jss3_arithmetic_other_bases_t1"
+concept = "jss3_arithmetic_other_bases"
+difficulty = 0.45
+type = "short_answer"
+prompt = "Add {to_base(a, b)} + {to_base(c, b)} in base {b}. Give your answer in base {b} (digits only)."
+answer = "to_base(a + c, b)"
+format = "text"
+working = [
+    "In base ten: {to_base(a, b)} (base {b}) = {a} and {to_base(c, b)} (base {b}) = {c}.",
+    "Sum in base ten = {a} + {c} = {a + c}.",
+    "Convert {a + c} back to base {b}: {answer}.",
+]
+checks = ["from_base(answer, b) == a + c"]
+
+[templates.vars]
+b = "choice(4, 5, 6, 8)"
+a = "randint(10, 60)"
+c = "randint(10, 60)"
+
+[[templates]]
+id = "jss3_arithmetic_other_bases_t2"
+concept = "jss3_arithmetic_other_bases"
+difficulty = 0.65
+type = "short_answer"
+prompt = "Subtract {to_base(c, b)} from {to_base(a, b)} in base {b}. Give your answer in base {b} (digits only)."
+answer = "to_base(a - c, b)"
+format = "text"
+where = ["a > c + 5"]
+working = [
+    "In base ten: {to_base(a, b)} (base {b}) = {a} and {to_base(c, b)} (base {b}) = {c}.",
+    "Difference in base ten = {a} − {c} = {a - c}.",
+    "Convert {a - c} back to base {b}: {answer}.",
+]
+checks = ["from_base(answer, b) == a - c"]
+
+[templates.vars]
+b = "choice(4, 5, 6, 8)"
+a = "randint(30, 100)"
+c = "randint(8, 60)"
+
+[[templates]]
+id = "jss3_binary_division_t1"
+concept = "jss3_binary_division"
+difficulty = 0.45
+type = "short_answer"
+prompt = "Divide {to_base(dividend, 2)} by {to_base(divisor, 2)} in base two. Give your answer in base two (digits only)."
+answer = "to_base(q, 2)"
+format = "text"
+working = [
+    "In base ten: {to_base(dividend, 2)}₂ = {dividend} and {to_base(divisor, 2)}₂ = {divisor}.",
+    "{dividend} ÷ {divisor} = {q}.",
+    "Convert {q} to base two: {answer}.",
+]
+checks = ["from_base(answer, 2) * divisor == dividend"]
+
+[templates.vars]
+divisor = "randint(2, 7)"
+q = "randint(3, 15)"
+dividend = "divisor * q"
+
+[[templates]]
+id = "jss3_binary_division_t2"
+concept = "jss3_binary_division"
+difficulty = 0.65
+type = "short_answer"
+prompt = "Divide {to_base(dividend, 2)} by {to_base(divisor, 2)} in base two. What is the remainder in base ten?"
+answer = "rem"
+format = "int"
+working = [
+    "In base ten: {to_base(dividend, 2)}₂ = {dividend} and {to_base(divisor, 2)}₂ = {divisor}.",
+    "{dividend} = {q} × {divisor} + {rem}, so the remainder is {rem}.",
+]
+checks = ["q * divisor + answer == dividend", "answer < divisor"]
+
+[templates.vars]
+divisor = "randint(3, 7)"
+q = "randint(3, 12)"
+rem = "randint(1, divisor - 1)"
+dividend = "divisor * q + rem"
+
+[[templates]]
+id = "jss3_binary_codes_t1"
+concept = "jss3_binary_codes"
+difficulty = 0.4
+type = "short_answer"
+prompt = "Using A = 1, B = 2, …, Z = 26, what decimal number represents the {ordinal(pos)} letter of the alphabet, written in base two (no leading zeros)?"
+answer = "to_base(pos, 2)"
+format = "text"
+working = [
+    "The {ordinal(pos)} letter has code number {pos}.",
+    "Convert {pos} to base two: {answer}.",
+]
+checks = ["from_base(answer, 2) == pos"]
+
+[templates.vars]
+pos = "randint(4, 26)"
+
+[[templates]]
+id = "jss3_binary_codes_t2"
+concept = "jss3_binary_codes"
+difficulty = 0.6
+type = "short_answer"
+prompt = "In a 1-to-26 letter code (A = 1, B = 2, …), the binary code {to_base(pos, 2)} stands for which number in base ten?"
+answer = "pos"
+format = "int"
+working = [
+    "Expand {to_base(pos, 2)} in powers of 2: {expand_base(to_base(pos, 2), 2)}.",
+    "That equals {pos}.",
+]
+checks = ["from_base(to_base(pos, 2), 2) == answer"]
+
+[templates.vars]
+pos = "randint(5, 26)"

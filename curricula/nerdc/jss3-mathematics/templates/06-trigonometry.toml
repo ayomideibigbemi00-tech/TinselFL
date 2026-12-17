@@ -1,0 +1,105 @@
+# Question templates for JSS3 Trigonometry.
+
+[[templates]]
+id = "jss3_trig_ratios_t1"
+concept = "jss3_trig_ratios"
+difficulty = 0.4
+type = "short_answer"
+prompt = "In a right-angled triangle, the side opposite angle θ is {opp} cm and the hypotenuse is {hyp} cm. Write sin θ as a fraction in lowest terms."
+answer = "frac(opp, hyp)"
+format = "fraction"
+working = [
+    "sin θ = opposite / hypotenuse = {opp}/{hyp}.",
+    "In lowest terms, sin θ = {answer}.",
+]
+checks = ["answer * hyp == opp"]
+
+[templates.vars]
+triple = "choice((3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25))"
+k = "randint(1, 5)"
+opp = "triple[0] * k"
+hyp = "triple[2] * k"
+
+[[templates]]
+id = "jss3_trig_ratios_t2"
+concept = "jss3_trig_ratios"
+difficulty = 0.55
+type = "short_answer"
+prompt = "In a right-angled triangle, the side opposite angle θ is {opp} cm and the side adjacent to θ is {adj} cm. Write tan θ as a fraction in lowest terms."
+answer = "frac(opp, adj)"
+format = "fraction"
+working = [
+    "tan θ = opposite / adjacent = {opp}/{adj}.",
+    "In lowest terms, tan θ = {answer}.",
+]
+checks = ["answer * adj == opp"]
+
+[templates.vars]
+triple = "choice((3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25))"
+k = "randint(1, 5)"
+opp = "triple[0] * k"
+adj = "triple[1] * k"
+
+[[templates]]
+id = "jss3_trig_sides_angles_t1"
+concept = "jss3_trig_sides_angles"
+difficulty = 0.5
+type = "short_answer"
+prompt = "In a right-angled triangle with hypotenuse {hyp} cm and angle 30°, find the length of the side opposite 30° (use sin 30° = 0.5), in cm."
+answer = "hyp // 2"
+format = "int"
+working = [
+    "opposite = hypotenuse × sin 30° = {hyp} × 0.5 = {answer} cm.",
+]
+checks = ["answer * 2 == hyp"]
+
+[templates.vars]
+hyp = "randint(8, 60, 2)"
+
+[[templates]]
+id = "jss3_trig_sides_angles_t2"
+concept = "jss3_trig_sides_angles"
+difficulty = 0.65
+type = "short_answer"
+prompt = "In a right-angled triangle, the hypotenuse is {hyp} cm and angle θ = 60°. Find the side adjacent to 60° (use cos 60° = 0.5), in cm."
+answer = "hyp // 2"
+format = "int"
+working = [
+    "adjacent = hypotenuse × cos 60° = {hyp} × 0.5 = {answer} cm.",
+]
+checks = ["answer * 2 == hyp"]
+
+[templates.vars]
+hyp = "randint(10, 80, 2)"
+
+[[templates]]
+id = "jss3_trig_elevation_depression_t1"
+concept = "jss3_trig_elevation_depression"
+difficulty = 0.5
+type = "short_answer"
+prompt = "A ladder of length {l} m leans against a vertical wall at an angle of 30° to the ground. How high up the wall does it reach (use sin 30° = 0.5), in metres?"
+answer = "l // 2"
+format = "int"
+working = [
+    "height = ladder length × sin 30° = {l} × 0.5 = {answer} m.",
+]
+checks = ["answer * 2 == l"]
+
+[templates.vars]
+l = "randint(6, 30, 2)"
+
+[[templates]]
+id = "jss3_trig_elevation_depression_t2"
+concept = "jss3_trig_elevation_depression"
+difficulty = 0.65
+type = "short_answer"
+prompt = "From a point {d} m from the foot of a building, the angle of elevation of the roof is 45°. Find the height of the building (use tan 45° = 1), in metres."
+answer = "d"
+format = "int"
+working = [
+    "height = distance × tan 45° = {d} × 1 = {d} m.",
+]
+checks = ["answer == d"]
+
+[templates.vars]
+d = "randint(12, 85)"
