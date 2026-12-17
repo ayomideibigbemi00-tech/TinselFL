@@ -1,0 +1,173 @@
+# Dynamic question templates for SS2 Maths — Topic 04: Logic and Inequalities
+# Covers: sss2_logical_arguments, sss2_combined_inequalities,
+#         sss2_inequalities_two_variables, sss2_linear_programming
+
+[[templates]]
+id = "sss2_logical_arguments_t1"
+concept = "sss2_logical_arguments"
+difficulty = 0.45
+type = "multiple_choice"
+prompt = "Consider the implication: 'If a number is a multiple of {a}, then it is a multiple of {b}.' Which statement is its contrapositive?"
+answer = "'If a number is not a multiple of ' + text(b, 'int') + ', then it is not a multiple of ' + text(a, 'int') + '.'"
+format = "text"
+options = [
+    "'If a number is a multiple of ' + text(b, 'int') + ', then it is a multiple of ' + text(a, 'int') + '.'",
+    "'If a number is not a multiple of ' + text(a, 'int') + ', then it is not a multiple of ' + text(b, 'int') + '.'",
+    "'If a number is a multiple of ' + text(a, 'int') + ', then it is not a multiple of ' + text(b, 'int') + '.'",
+]
+working = [
+    "The contrapositive of 'If P then Q' is 'If not Q then not P'.",
+    "So the contrapositive is: {answer}",
+]
+[templates.vars]
+b = "choice(2, 3, 4, 5)"
+k = "choice(2, 3, 4)"
+a = "b * k"
+
+[[templates]]
+id = "sss2_logical_arguments_t2"
+concept = "sss2_logical_arguments"
+difficulty = 0.6
+type = "multiple_choice"
+prompt = "Given the two true premises: (1) If x > {a}, then x > {b}. (2) x = {v}. Which conclusion follows validly?"
+answer = "'x > ' + text(b, 'int')"
+format = "text"
+options = [
+    "'x < ' + text(b, 'int')",
+    "'x = ' + text(a, 'int')",
+    "'x < ' + text(a, 'int')",
+]
+working = [
+    "Since {v} > {a}, the condition P ('x > {a}') is true.",
+    "By modus ponens, Q ('x > {b}') must be true.",
+]
+[templates.vars]
+b = "randint(2, 12)"
+a = "b + randint(3, 10)"
+v = "a + randint(1, 8)"
+
+[[templates]]
+id = "sss2_combined_inequalities_t1"
+concept = "sss2_combined_inequalities"
+difficulty = 0.45
+type = "short_answer"
+prompt = "How many integers x satisfy the combined inequality {low} < {a}x + {b} ≤ {high}?"
+answer = "hi_x - lo_x"
+format = "int"
+checks = ["a * lo_x + b == low", "a * hi_x + b == high", "answer == hi_x - lo_x"]
+working = [
+    "Subtract {b} from all three parts: {low - b} < {a}x ≤ {high - b}.",
+    "Divide by {a}: {lo_x} < x ≤ {hi_x}.",
+    "The integers strictly greater than {lo_x} and at most {hi_x} count to {hi_x} - {lo_x} = {answer}.",
+]
+where = ["b != 0"]
+[templates.vars]
+a = "randint(2, 5)"
+b = "randint(-6, 7)"
+lo_x = "randint(-4, 3)"
+span = "randint(3, 8)"
+hi_x = "lo_x + span"
+low = "a * lo_x + b"
+high = "a * hi_x + b"
+
+[[templates]]
+id = "sss2_combined_inequalities_t2"
+concept = "sss2_combined_inequalities"
+difficulty = 0.6
+type = "short_answer"
+prompt = "Find the largest integer value of x that satisfies both x + {p} > {q} and {a}x ≤ {rhs}."
+answer = "rhs // a"
+format = "int"
+checks = ["answer * a <= rhs", "(answer + 1) * a > rhs", "answer + p > q"]
+working = [
+    "From x + {p} > {q}, we get x > {q - p}.",
+    "From {a}x ≤ {rhs}, we get x ≤ {rhs}/{a}.",
+    "The largest integer satisfying both is {answer}.",
+]
+[templates.vars]
+a = "randint(2, 6)"
+p = "randint(1, 7)"
+q = "randint(2, 10)"
+max_x = "randint(q - p + 2, q - p + 9)"
+rem = "randint(0, a - 1)"
+rhs = "a * max_x + rem"
+
+[[templates]]
+id = "sss2_inequalities_two_variables_t1"
+concept = "sss2_inequalities_two_variables"
+difficulty = 0.45
+type = "true_false"
+prompt = "The point ({x0}, {y0}) lies in the region defined by {a}x + {b}y ≤ {c}."
+answer = "a * x0 + b * y0 <= c"
+working = [
+    "Substitute x = {x0} and y = {y0}: {a}({x0}) + {b}({y0}) = {a * x0 + b * y0}.",
+    "Compare {a * x0 + b * y0} with {c} to decide whether the inequality holds.",
+]
+where = ["c > 0"]
+[templates.vars]
+a = "randint(2, 6)"
+b = "randint(2, 6)"
+x0 = "randint(1, 7)"
+y0 = "randint(1, 7)"
+delta = "choice(-5, -3, -1, 0, 2, 4, 6)"
+c = "a * x0 + b * y0 + delta"
+
+[[templates]]
+id = "sss2_inequalities_two_variables_t2"
+concept = "sss2_inequalities_two_variables"
+difficulty = 0.6
+type = "short_answer"
+prompt = "Find the y-intercept of the boundary line for the inequality {a}x + {b}y ≤ {c}."
+answer = "c // b"
+format = "int"
+checks = ["answer * b == c"]
+working = [
+    "The boundary line is {a}x + {b}y = {c}.",
+    "Set x = 0: {b}y = {c}, so y = {answer}.",
+]
+[templates.vars]
+a = "randint(2, 7)"
+b = "randint(2, 7)"
+y_int = "randint(2, 12)"
+c = "b * y_int"
+
+[[templates]]
+id = "sss2_linear_programming_t1"
+concept = "sss2_linear_programming"
+difficulty = 0.55
+type = "short_answer"
+prompt = "A feasible region has vertices (0, 0), ({x1}, 0), (0, {y1}) and ({x2}, {y2}). Find the maximum value of the objective function P = {p}x + {q}y."
+answer = "max(p * x1, q * y1, p * x2 + q * y2)"
+format = "int"
+checks = ["answer >= p * x1", "answer >= q * y1", "answer >= p * x2 + q * y2"]
+working = [
+    "Evaluate P = {p}x + {q}y at each vertex: (0,0) → 0, ({x1},0) → {p * x1}, (0,{y1}) → {q * y1}, ({x2},{y2}) → {p * x2 + q * y2}.",
+    "The maximum value is {answer}.",
+]
+where = ["p != q"]
+[templates.vars]
+p = "randint(2, 8)"
+q = "randint(2, 8)"
+x2 = "randint(2, 6)"
+y2 = "randint(2, 6)"
+x1 = "x2 + randint(1, 5)"
+y1 = "y2 + randint(1, 5)"
+
+[[templates]]
+id = "sss2_linear_programming_t2"
+concept = "sss2_linear_programming"
+difficulty = 0.7
+type = "short_answer"
+prompt = "A bakery makes x loaves (profit ₦{p}00 each) and y cakes (profit ₦{q}00 each), subject to x + y ≤ {cap}, x ≥ 0, y ≥ 0. What is the maximum profit (in naira)?"
+answer = "max(p, q) * cap * 100"
+format = "int"
+checks = ["answer == max(p, q) * cap * 100"]
+working = [
+    "The vertices of the feasible region are (0, 0), ({cap}, 0) and (0, {cap}).",
+    "Maximum profit occurs by making {cap} of the higher-profit item: ₦{max(p, q)}00 × {cap} = ₦{answer}.",
+]
+where = ["p != q"]
+[templates.vars]
+p = "randint(3, 12)"
+q = "randint(3, 12)"
+cap = "randint(10, 35)"

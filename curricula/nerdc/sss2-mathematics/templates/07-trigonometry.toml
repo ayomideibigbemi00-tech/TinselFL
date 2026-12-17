@@ -1,0 +1,174 @@
+# Dynamic question templates for SS2 Maths — Topic 07: Trigonometry
+# Covers: sss2_sine_rule, sss2_cosine_rule, sss2_triangle_applications,
+#         sss2_elevation_two_positions, sss2_compass_bearings
+
+[[templates]]
+id = "sss2_sine_rule_t1"
+concept = "sss2_sine_rule"
+difficulty = 0.5
+type = "short_answer"
+prompt = "In △ABC, side a = {a} cm, ∠A = 30° and ∠B = 90°. Using the sine rule, find side b in cm."
+answer = "2 * a"
+format = "int"
+checks = ["answer == 2 * a"]
+working = [
+    "By the sine rule, b / sin 90° = a / sin 30°.",
+    "Since sin 90° = 1 and sin 30° = 0.5, b = {a} / 0.5 = {answer} cm.",
+]
+[templates.vars]
+a = "randint(4, 35)"
+
+[[templates]]
+id = "sss2_sine_rule_t2"
+concept = "sss2_sine_rule"
+difficulty = 0.65
+type = "short_answer"
+prompt = "In △PQR, p = {p} cm, ∠P = {ang_p}° and ∠Q = {ang_q}°. Use the sine rule to find q to 1 decimal place."
+answer = "round_dp(p * sin(ang_q) / sin(ang_p), 1)"
+format = "dp1"
+checks = ["answer > 0"]
+working = [
+    "By the sine rule, q = p × sin({ang_q}°) / sin({ang_p}°).",
+    "q = {p} × sin({ang_q}°) / sin({ang_p}°) ≈ {answer} cm.",
+]
+where = ["ang_p != ang_q", "ang_p + ang_q < 165"]
+[templates.vars]
+p = "randint(6, 24)"
+ang_p = "choice(35, 40, 45, 50, 55, 60, 65)"
+ang_q = "choice(30, 42, 48, 52, 62, 70, 75)"
+
+[[templates]]
+id = "sss2_cosine_rule_t1"
+concept = "sss2_cosine_rule"
+difficulty = 0.55
+type = "short_answer"
+prompt = "In △ABC, b = {b} cm, c = {c} cm and ∠A = 60°. Use the cosine rule (cos 60° = 0.5) to find a²."
+answer = "b * b + c * c - b * c"
+format = "int"
+checks = ["answer == b * b + c * c - b * c"]
+working = [
+    "a² = b² + c² - 2bc cos A.",
+    "Since cos 60° = 0.5, a² = {b}² + {c}² - 2({b})({c})(0.5) = {b * b} + {c * c} - {b * c} = {answer}.",
+]
+[templates.vars]
+b = "randint(4, 15)"
+c = "randint(4, 15)"
+
+[[templates]]
+id = "sss2_cosine_rule_t2"
+concept = "sss2_cosine_rule"
+difficulty = 0.7
+type = "short_answer"
+prompt = "In △ABC, b = {b} cm, c = {c} cm and ∠A = 120°. Use the cosine rule (cos 120° = -0.5) to find a²."
+answer = "b * b + c * c + b * c"
+format = "int"
+checks = ["answer == b * b + c * c + b * c"]
+working = [
+    "a² = b² + c² - 2bc cos 120° = b² + c² + bc.",
+    "a² = {b * b} + {c * c} + {b * c} = {answer}.",
+]
+[templates.vars]
+b = "randint(3, 14)"
+c = "randint(3, 14)"
+
+[[templates]]
+id = "sss2_triangle_applications_t1"
+concept = "sss2_triangle_applications"
+difficulty = 0.45
+type = "short_answer"
+prompt = "Find the area of △ABC where b = {b} cm, c = {c} cm and ∠A = 30° (sin 30° = 0.5). Give your answer in cm²."
+answer = "b * c // 4"
+format = "int"
+checks = ["4 * answer == b * c"]
+working = [
+    "Area = (1/2) × b × c × sin A.",
+    "Area = 0.5 × {b} × {c} × 0.5 = {answer} cm².",
+]
+where = ["(b * c) % 4 == 0"]
+[templates.vars]
+b = "choice(4, 6, 8, 10, 12, 14, 16, 18, 20)"
+c = "choice(4, 6, 8, 10, 12, 14, 16, 18)"
+
+[[templates]]
+id = "sss2_triangle_applications_t2"
+concept = "sss2_triangle_applications"
+difficulty = 0.65
+type = "short_answer"
+prompt = "Find the area of a triangle with sides {a} cm and {b} cm and included angle {ang}°, to 1 decimal place."
+answer = "round_dp(0.5 * a * b * sin(ang), 1)"
+format = "dp1"
+checks = ["answer > 0"]
+working = [
+    "Area = (1/2) × {a} × {b} × sin({ang}°).",
+    "Area ≈ {answer} cm².",
+]
+[templates.vars]
+a = "randint(5, 18)"
+b = "randint(5, 18)"
+ang = "choice(35, 40, 45, 50, 55, 60, 65, 70, 75, 80)"
+
+[[templates]]
+id = "sss2_elevation_two_positions_t1"
+concept = "sss2_elevation_two_positions"
+difficulty = 0.6
+type = "short_answer"
+prompt = "From point A on level ground, the angle of elevation of the top of a tower of height {h} m is 45°. From point B (further back on the same line), the distance to the foot is {h + d} m. How far apart are A and B (in metres)?"
+answer = "d"
+format = "int"
+checks = ["answer == d"]
+working = [
+    "Since tan 45° = 1, the distance from A to the foot of the tower equals the tower height {h} m.",
+    "Distance AB = {h + d} - {h} = {d} m.",
+]
+[templates.vars]
+h = "randint(12, 50)"
+d = "randint(8, 45)"
+
+[[templates]]
+id = "sss2_elevation_two_positions_t2"
+concept = "sss2_elevation_two_positions"
+difficulty = 0.7
+type = "short_answer"
+prompt = "From the top of a vertical cliff {h} m high, two boats on the same side have angles of depression 45° and 30°. Find the distance between the two boats to 1 decimal place (take √3 ≈ 1.732)."
+answer = "round_dp(h * (1.732 - 1), 1)"
+format = "dp1"
+checks = ["answer > 0"]
+working = [
+    "Nearer boat distance = {h} / tan 45° = {h} m.",
+    "Further boat distance = {h} / tan 30° = {h}√3 ≈ {round_dp(h * 1.732, 2)} m.",
+    "Distance between boats = {h}(√3 - 1) ≈ {answer} m.",
+]
+[templates.vars]
+h = "randint(15, 80)"
+
+[[templates]]
+id = "sss2_compass_bearings_t1"
+concept = "sss2_compass_bearings"
+difficulty = 0.45
+type = "short_answer"
+prompt = "The bearing of town B from town A is {brg}°. What is the back bearing (the bearing of A from B) in degrees?"
+answer = "brg + 180"
+format = "int"
+checks = ["answer == brg + 180", "answer < 360"]
+working = [
+    "When the forward bearing is less than 180°, add 180° to get the back bearing.",
+    "Back bearing = {brg}° + 180° = {answer}°.",
+]
+[templates.vars]
+brg = "randint(15, 172)"
+
+[[templates]]
+id = "sss2_compass_bearings_t2"
+concept = "sss2_compass_bearings"
+difficulty = 0.6
+type = "short_answer"
+prompt = "Convert the compass bearing S {ang}° W into a three-figure bearing (in degrees)."
+answer = "180 + ang"
+format = "int"
+checks = ["answer == 180 + ang"]
+working = [
+    "South is 180°, and turning {ang}° towards West adds {ang}° clockwise.",
+    "Three-figure bearing = 180° + {ang}° = {answer}°.",
+]
+[templates.vars]
+ang = "randint(10, 82)"

@@ -1,0 +1,178 @@
+# Dynamic question templates for SS2 Maths — Topic 06: Circle Geometry
+# Covers: sss2_chord_properties, sss2_angle_at_centre,
+#         sss2_same_segment_cyclic, sss2_tangent_properties, sss2_alternate_segment
+
+[[templates]]
+id = "sss2_chord_properties_t1"
+concept = "sss2_chord_properties"
+difficulty = 0.5
+type = "short_answer"
+prompt = "A circle has radius {rad} cm. A chord is at a perpendicular distance of {dist} cm from the centre. Find the length of the chord in cm."
+answer = "2 * half_c"
+format = "int"
+checks = ["half_c * half_c + dist * dist == rad * rad"]
+working = [
+    "The perpendicular from the centre bisects the chord, forming a right triangle with hypotenuse {rad} cm and leg {dist} cm.",
+    "Half-chord = √({rad}² - {dist}²) = {half_c} cm.",
+    "Full chord length = 2 × {half_c} = {answer} cm.",
+]
+[templates.vars]
+pair = "choice((3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25))"
+scale = "randint(1, 4)"
+dist = "pair[0] * scale"
+half_c = "pair[1] * scale"
+rad = "pair[2] * scale"
+
+[[templates]]
+id = "sss2_chord_properties_t2"
+concept = "sss2_chord_properties"
+difficulty = 0.65
+type = "short_answer"
+prompt = "A chord of length {2 * half_c} cm is drawn in a circle of radius {rad} cm. Find the perpendicular distance from the centre of the circle to the chord (in cm)."
+answer = "dist"
+format = "int"
+checks = ["half_c * half_c + dist * dist == rad * rad"]
+working = [
+    "Half the chord length is {half_c} cm.",
+    "Distance from centre = √({rad}² - {half_c}²) = √({rad * rad - half_c * half_c}) = {dist} cm.",
+]
+[templates.vars]
+pair = "choice((3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25))"
+scale = "randint(1, 4)"
+half_c = "pair[0] * scale"
+dist = "pair[1] * scale"
+rad = "pair[2] * scale"
+
+[[templates]]
+id = "sss2_angle_at_centre_t1"
+concept = "sss2_angle_at_centre"
+difficulty = 0.4
+type = "short_answer"
+prompt = "An arc subtends an angle of {circ}° at the circumference of a circle. What angle (in degrees) does the same arc subtend at the centre?"
+answer = "2 * circ"
+format = "int"
+checks = ["answer == 2 * circ", "answer < 360"]
+working = [
+    "The angle at the centre is twice the angle at the circumference on the same arc.",
+    "Angle at centre = 2 × {circ}° = {answer}°.",
+]
+[templates.vars]
+circ = "randint(18, 82)"
+
+[[templates]]
+id = "sss2_angle_at_centre_t2"
+concept = "sss2_angle_at_centre"
+difficulty = 0.55
+type = "short_answer"
+prompt = "AB is a diameter of a circle and C is a point on the circumference. If ∠CAB = {ang}°, find ∠CBA in degrees."
+answer = "90 - ang"
+format = "int"
+checks = ["ang + answer == 90"]
+working = [
+    "The angle in a semicircle is 90°, so ∠ACB = 90°.",
+    "In △ABC, ∠CBA = 180° - 90° - {ang}° = {answer}°.",
+]
+[templates.vars]
+ang = "randint(15, 74)"
+
+[[templates]]
+id = "sss2_same_segment_cyclic_t1"
+concept = "sss2_same_segment_cyclic"
+difficulty = 0.45
+type = "short_answer"
+prompt = "PQRS is a cyclic quadrilateral. If ∠P = {ang_p}°, find ∠R in degrees."
+answer = "180 - ang_p"
+format = "int"
+checks = ["ang_p + answer == 180"]
+working = [
+    "Opposite angles of a cyclic quadrilateral add up to 180°.",
+    "∠R = 180° - {ang_p}° = {answer}°.",
+]
+[templates.vars]
+ang_p = "randint(45, 138)"
+
+[[templates]]
+id = "sss2_same_segment_cyclic_t2"
+concept = "sss2_same_segment_cyclic"
+difficulty = 0.6
+type = "short_answer"
+prompt = "In a cyclic quadrilateral ABCD, side AB is produced to E. If ∠ADC = {ang_d}°, find the exterior angle ∠CBE in degrees."
+answer = "ang_d"
+format = "int"
+checks = ["answer == ang_d"]
+working = [
+    "The exterior angle of a cyclic quadrilateral equals the interior opposite angle.",
+    "Therefore ∠CBE = ∠ADC = {ang_d}°.",
+]
+[templates.vars]
+ang_d = "randint(52, 135)"
+
+[[templates]]
+id = "sss2_tangent_properties_t1"
+concept = "sss2_tangent_properties"
+difficulty = 0.5
+type = "short_answer"
+prompt = "A tangent from an external point T touches a circle of radius {rad} cm at P. If the distance from T to the centre O is {ot} cm, find the length of the tangent TP in cm."
+answer = "tp"
+format = "int"
+checks = ["rad * rad + tp * tp == ot * ot"]
+working = [
+    "The radius OP is perpendicular to the tangent TP, so ∠OPT = 90°.",
+    "By Pythagoras' theorem, TP = √({ot}² - {rad}²) = {tp} cm.",
+]
+[templates.vars]
+pair = "choice((3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25))"
+scale = "randint(1, 4)"
+rad = "pair[0] * scale"
+tp = "pair[1] * scale"
+ot = "pair[2] * scale"
+
+[[templates]]
+id = "sss2_tangent_properties_t2"
+concept = "sss2_tangent_properties"
+difficulty = 0.6
+type = "short_answer"
+prompt = "Two tangents TA and TB are drawn from an external point T to a circle with centre O. If ∠ATB = {ang_t}°, find ∠AOB in degrees."
+answer = "180 - ang_t"
+format = "int"
+checks = ["ang_t + answer == 180"]
+working = [
+    "In quadrilateral OATB, ∠OAT = ∠OBT = 90°.",
+    "So ∠AOB = 360° - 90° - 90° - {ang_t}° = 180° - {ang_t}° = {answer}°.",
+]
+[templates.vars]
+ang_t = "randint(24, 118)"
+
+[[templates]]
+id = "sss2_alternate_segment_t1"
+concept = "sss2_alternate_segment"
+difficulty = 0.5
+type = "short_answer"
+prompt = "A tangent touches a circle at A, and AB is a chord making an angle of {ang}° with the tangent. What is the angle subtended by chord AB in the alternate segment (in degrees)?"
+answer = "ang"
+format = "int"
+checks = ["answer == ang"]
+working = [
+    "By the alternate segment theorem, the angle between a tangent and a chord equals the angle in the alternate segment.",
+    "So the angle is {ang}°.",
+]
+[templates.vars]
+ang = "randint(22, 84)"
+
+[[templates]]
+id = "sss2_alternate_segment_t2"
+concept = "sss2_alternate_segment"
+difficulty = 0.65
+type = "short_answer"
+prompt = "Triangle ABC is inscribed in a circle. The tangent at A makes an angle of {ang1}° with AB on one side and {ang2}° with AC on the other side. Find ∠BAC in degrees."
+answer = "180 - ang1 - ang2"
+format = "int"
+checks = ["answer + ang1 + ang2 == 180", "answer > 10"]
+working = [
+    "The angles along the straight tangent line at A add up to 180°.",
+    "∠BAC = 180° - {ang1}° - {ang2}° = {answer}°.",
+]
+where = ["ang1 + ang2 <= 155"]
+[templates.vars]
+ang1 = "randint(25, 75)"
+ang2 = "randint(25, 75)"

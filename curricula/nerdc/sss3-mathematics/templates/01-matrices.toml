@@ -1,0 +1,173 @@
+# Dynamic question templates for SS3 Maths — Topic 01: Matrices
+# Covers: sss3_matrix_operations, sss3_matrix_multiplication,
+#         sss3_determinants_inverse, sss3_matrix_simultaneous
+
+[[templates]]
+id = "sss3_matrix_operations_t1"
+concept = "sss3_matrix_operations"
+difficulty = 0.4
+type = "short_answer"
+prompt = "If A = [[{a1}, {a2}], [{a3}, {a4}]] and B = [[{b1}, {b2}], [{b3}, {b4}]], find the top-right entry of {k}A + B."
+answer = "k * a2 + b2"
+format = "int"
+checks = ["answer == k * a2 + b2"]
+working = [
+    "Multiply the top-right entry of A by {k}: {k} × {a2} = {k * a2}.",
+    "Add the top-right entry of B: {k * a2} + {b2} = {answer}.",
+]
+[templates.vars]
+k = "randint(2, 5)"
+a1 = "randint(-5, 8)"
+a2 = "randint(-5, 8)"
+a3 = "randint(-5, 8)"
+a4 = "randint(-5, 8)"
+b1 = "randint(-5, 8)"
+b2 = "randint(-5, 8)"
+b3 = "randint(-5, 8)"
+b4 = "randint(-5, 8)"
+
+[[templates]]
+id = "sss3_matrix_operations_t2"
+concept = "sss3_matrix_operations"
+difficulty = 0.55
+type = "short_answer"
+prompt = "A matrix M has {r} rows and {c} columns. How many total entries (elements) does M contain?"
+answer = "r * c"
+format = "int"
+checks = ["answer == r * c"]
+working = [
+    "A matrix of order {r} × {c} has {r} × {c} = {answer} entries.",
+]
+[templates.vars]
+r = "randint(2, 8)"
+c = "randint(2, 8)"
+
+[[templates]]
+id = "sss3_matrix_multiplication_t1"
+concept = "sss3_matrix_multiplication"
+difficulty = 0.5
+type = "short_answer"
+prompt = "Let A = [[{a}, {b}], [{c}, {d}]] and B = [[{p}, {q}], [{r}, {s}]]. Find the top-left entry of the product AB."
+answer = "a * p + b * r"
+format = "int"
+checks = ["answer == a * p + b * r"]
+working = [
+    "Multiply row 1 of A by column 1 of B: ({a} × {p}) + ({b} × {r}).",
+    "{a * p} + {b * r} = {answer}.",
+]
+[templates.vars]
+a = "randint(-4, 7)"
+b = "randint(-4, 7)"
+c = "randint(-4, 7)"
+d = "randint(-4, 7)"
+p = "randint(-4, 7)"
+q = "randint(-4, 7)"
+r = "randint(-4, 7)"
+s = "randint(-4, 7)"
+
+[[templates]]
+id = "sss3_matrix_multiplication_t2"
+concept = "sss3_matrix_multiplication"
+difficulty = 0.6
+type = "short_answer"
+prompt = "Multiply the 2 × 2 matrix [[{a}, {b}], [{c}, {d}]] by the column vector [{x}, {y}]ᵀ. What is the second (bottom) entry of the resulting vector?"
+answer = "c * x + d * y"
+format = "int"
+checks = ["answer == c * x + d * y"]
+working = [
+    "Multiply row 2 by the column vector: ({c} × {x}) + ({d} × {y}).",
+    "{c * x} + {d * y} = {answer}.",
+]
+[templates.vars]
+a = "randint(-4, 6)"
+b = "randint(-4, 6)"
+c = "randint(-5, 7)"
+d = "randint(-5, 7)"
+x = "randint(-4, 7)"
+y = "randint(-4, 7)"
+
+[[templates]]
+id = "sss3_determinants_inverse_t1"
+concept = "sss3_determinants_inverse"
+difficulty = 0.45
+type = "short_answer"
+prompt = "Find the determinant of the 2 × 2 matrix [[{a}, {b}], [{c}, {d}]]."
+answer = "a * d - b * c"
+format = "int"
+checks = ["answer == a * d - b * c"]
+working = [
+    "For [[a, b], [c, d]], det = ad - bc.",
+    "det = ({a} × {d}) - ({b} × {c}) = {a * d} - {b * c} = {answer}.",
+]
+[templates.vars]
+a = "randint(-6, 9)"
+b = "randint(-6, 9)"
+c = "randint(-6, 9)"
+d = "randint(-6, 9)"
+
+[[templates]]
+id = "sss3_determinants_inverse_t2"
+concept = "sss3_determinants_inverse"
+difficulty = 0.65
+type = "short_answer"
+prompt = "For what value of x is the matrix [[{a}, {b}], [x, {d}]] singular (has determinant 0)?"
+answer = "a * d // b"
+format = "int"
+checks = ["a * d - b * answer == 0"]
+working = [
+    "A singular matrix has determinant 0: ({a})({d}) - ({b})x = 0.",
+    "{b}x = {a * d}, so x = {answer}.",
+]
+where = ["(a * d) % b == 0"]
+[templates.vars]
+b = "choice(2, 3, 4, 5, 6)"
+a = "randint(2, 12)"
+d = "randint(2, 12)"
+
+[[templates]]
+id = "sss3_matrix_simultaneous_t1"
+concept = "sss3_matrix_simultaneous"
+difficulty = 0.6
+type = "short_answer"
+prompt = "The matrix equation [[{a}, {b}], [{c}, {d}]][x, y]ᵀ = [{r1}, {r2}]ᵀ represents a simultaneous system. Find the value of x."
+answer = "x0"
+format = "int"
+checks = ["a * x0 + b * y0 == r1", "c * x0 + d * y0 == r2", "a * d - b * c != 0"]
+working = [
+    "Determinant Δ = ({a})({d}) - ({b})({c}) = {a * d - b * c}.",
+    "By Cramer's rule, x = (({r1})({d}) - ({b})({r2})) / Δ = {x0}.",
+]
+where = ["a * d - b * c != 0"]
+[templates.vars]
+a = "randint(1, 5)"
+b = "randint(1, 5)"
+c = "randint(1, 5)"
+d = "randint(1, 5)"
+x0 = "randint(-4, 7)"
+y0 = "randint(-4, 7)"
+r1 = "a * x0 + b * y0"
+r2 = "c * x0 + d * y0"
+
+[[templates]]
+id = "sss3_matrix_simultaneous_t2"
+concept = "sss3_matrix_simultaneous"
+difficulty = 0.7
+type = "short_answer"
+prompt = "Solve [[{a}, {b}], [{c}, {d}]][x, y]ᵀ = [{r1}, {r2}]ᵀ using the inverse matrix method. Find the value of y."
+answer = "y0"
+format = "int"
+checks = ["a * x0 + b * y0 == r1", "c * x0 + d * y0 == r2", "a * d - b * c != 0"]
+working = [
+    "Determinant Δ = ({a})({d}) - ({b})({c}) = {a * d - b * c}.",
+    "By Cramer's rule, y = (({a})({r2}) - ({r1})({c})) / Δ = {y0}.",
+]
+where = ["a * d - b * c != 0"]
+[templates.vars]
+a = "randint(1, 5)"
+b = "randint(-4, 4)"
+c = "randint(1, 5)"
+d = "randint(1, 5)"
+x0 = "randint(-4, 7)"
+y0 = "randint(-4, 7)"
+r1 = "a * x0 + b * y0"
+r2 = "c * x0 + d * y0"

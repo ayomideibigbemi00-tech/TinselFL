@@ -1,0 +1,205 @@
+# Dynamic question templates for SS3 Maths — Topic 04: Sphere and Earth Geometry
+# Covers: sss3_sphere_surface_area, sss3_sphere_volume, sss3_earth_latitude_longitude,
+#         sss3_distance_along_meridian, sss3_distance_along_parallel, sss3_longitude_time
+
+[[templates]]
+id = "sss3_sphere_surface_area_t1"
+concept = "sss3_sphere_surface_area"
+difficulty = 0.45
+type = "short_answer"
+prompt = "Calculate the surface area of a sphere of radius {rad} cm, taking π = 22/7. Give your answer in cm²."
+answer = "4 * 22 * rad * rad // 7"
+format = "int"
+checks = ["answer * 7 == 4 * 22 * rad * rad"]
+working = [
+    "Surface area of a sphere = 4πr².",
+    "A = 4 × (22/7) × {rad}² = {answer} cm².",
+]
+[templates.vars]
+k = "randint(1, 12)"
+rad = "7 * k"
+
+[[templates]]
+id = "sss3_sphere_surface_area_t2"
+concept = "sss3_sphere_surface_area"
+difficulty = 0.6
+type = "short_answer"
+prompt = "Find the total surface area of a solid hemisphere of radius {rad} cm, taking π = 22/7. Give your answer in cm²."
+answer = "3 * 22 * rad * rad // 7"
+format = "int"
+checks = ["answer * 7 == 3 * 22 * rad * rad"]
+working = [
+    "Total surface area of a solid hemisphere = 2πr² + πr² = 3πr².",
+    "A = 3 × (22/7) × {rad}² = {answer} cm².",
+]
+[templates.vars]
+k = "randint(1, 12)"
+rad = "7 * k"
+
+[[templates]]
+id = "sss3_sphere_volume_t1"
+concept = "sss3_sphere_volume"
+difficulty = 0.5
+type = "short_answer"
+prompt = "Calculate the volume of a sphere of radius {rad} cm, taking π = 22/7. Give your answer in cm³."
+answer = "4 * 22 * rad * rad * rad // 21"
+format = "int"
+checks = ["answer * 21 == 4 * 22 * rad * rad * rad"]
+working = [
+    "Volume of a sphere = (4/3)πr³.",
+    "V = (4/3) × (22/7) × {rad}³ = {answer} cm³.",
+]
+[templates.vars]
+k = "randint(1, 10)"
+rad = "21 * k"
+
+[[templates]]
+id = "sss3_sphere_volume_t2"
+concept = "sss3_sphere_volume"
+difficulty = 0.6
+type = "short_answer"
+prompt = "Calculate the volume of a hemisphere of radius {rad} cm, taking π = 22/7. Give your answer in cm³."
+answer = "2 * 22 * rad * rad * rad // 21"
+format = "int"
+checks = ["answer * 21 == 2 * 22 * rad * rad * rad"]
+working = [
+    "Volume of a hemisphere = (2/3)πr³.",
+    "V = (2/3) × (22/7) × {rad}³ = {answer} cm³.",
+]
+[templates.vars]
+k = "randint(1, 10)"
+rad = "21 * k"
+
+[[templates]]
+id = "sss3_earth_latitude_longitude_t1"
+concept = "sss3_earth_latitude_longitude"
+difficulty = 0.4
+type = "short_answer"
+prompt = "Town A is at latitude {lat1}° N and town B is on the same meridian at latitude {lat2}° S. Find the angular difference (in degrees) between A and B."
+answer = "lat1 + lat2"
+format = "int"
+checks = ["answer == lat1 + lat2"]
+working = [
+    "When one point is North and the other is South of the Equator, add the latitudes.",
+    "Angular difference = {lat1}° + {lat2}° = {answer}°.",
+]
+[templates.vars]
+lat1 = "randint(5, 65)"
+lat2 = "randint(5, 65)"
+
+[[templates]]
+id = "sss3_earth_latitude_longitude_t2"
+concept = "sss3_earth_latitude_longitude"
+difficulty = 0.5
+type = "short_answer"
+prompt = "Two cities on the same parallel of latitude have longitudes {lon1}° E and {lon2}° E. What is their longitude difference in degrees?"
+answer = "abs(lon1 - lon2)"
+format = "int"
+checks = ["answer == abs(lon1 - lon2)", "answer > 0"]
+working = [
+    "Since both cities are East of the Prime Meridian, subtract the longitudes.",
+    "Difference = |{lon1}° - {lon2}°| = {answer}°.",
+]
+where = ["lon1 != lon2"]
+[templates.vars]
+lon1 = "randint(10, 140)"
+lon2 = "randint(10, 140)"
+
+[[templates]]
+id = "sss3_distance_along_meridian_t1"
+concept = "sss3_distance_along_meridian"
+difficulty = 0.55
+type = "short_answer"
+prompt = "Two towns on the same meridian have a latitude difference of {theta}°. Taking the Earth's radius as R = 6300 km and π = 22/7, find the distance between them along the meridian (in km)."
+answer = "theta * 2 * 22 * 6300 // (360 * 7)"
+format = "int"
+checks = ["answer * 360 * 7 == theta * 2 * 22 * 6300"]
+working = [
+    "Distance along a great circle = (θ / 360) × 2πR.",
+    "d = ({theta} / 360) × 2 × (22/7) × 6300 = {theta} × 110 = {answer} km.",
+]
+[templates.vars]
+theta = "randint(5, 85)"
+
+[[templates]]
+id = "sss3_distance_along_meridian_t2"
+concept = "sss3_distance_along_meridian"
+difficulty = 0.65
+type = "short_answer"
+prompt = "Point P is at ({lat1}° N, 10° E) and point Q is at ({lat2}° S, 10° E). Taking R = 6300 km and π = 22/7, find the distance PQ along the meridian (in km)."
+answer = "(lat1 + lat2) * 110"
+format = "int"
+checks = ["answer * 360 * 7 == (lat1 + lat2) * 2 * 22 * 6300"]
+working = [
+    "Angular difference θ = {lat1}° + {lat2}° = {lat1 + lat2}°.",
+    "Distance = ({lat1 + lat2} / 360) × 2 × (22/7) × 6300 = {answer} km.",
+]
+[templates.vars]
+lat1 = "randint(6, 55)"
+lat2 = "randint(6, 55)"
+
+[[templates]]
+id = "sss3_distance_along_parallel_t1"
+concept = "sss3_distance_along_parallel"
+difficulty = 0.6
+type = "short_answer"
+prompt = "Find the radius r (in km) of the parallel of latitude 60° N on a sphere of radius R = {big_r} km (cos 60° = 0.5)."
+answer = "big_r // 2"
+format = "int"
+checks = ["2 * answer == big_r"]
+working = [
+    "The radius of a parallel of latitude α is r = R cos α.",
+    "r = {big_r} × cos 60° = {big_r} × 0.5 = {answer} km.",
+]
+[templates.vars]
+big_r = "choice(6000, 6200, 6300, 6360, 6370, 6400, 6500, 6600, 6800, 7000)"
+
+[[templates]]
+id = "sss3_distance_along_parallel_t2"
+concept = "sss3_distance_along_parallel"
+difficulty = 0.7
+type = "short_answer"
+prompt = "Two towns lie on latitude 60° N with a longitude difference of {theta}°. Taking R = 6300 km, π = 22/7 and cos 60° = 0.5, find the distance between them along the parallel (in km)."
+answer = "theta * 55"
+format = "int"
+checks = ["answer * 360 * 7 == theta * 2 * 22 * 3150"]
+working = [
+    "Radius of parallel 60° N is r = 6300 × 0.5 = 3150 km.",
+    "Distance = ({theta} / 360) × 2 × (22/7) × 3150 = {theta} × 55 = {answer} km.",
+]
+[templates.vars]
+theta = "randint(6, 90)"
+
+[[templates]]
+id = "sss3_longitude_time_t1"
+concept = "sss3_longitude_time"
+difficulty = 0.45
+type = "short_answer"
+prompt = "The Earth rotates 15° of longitude per hour. What is the time difference (in hours) between two towns whose longitudes differ by {diff}°?"
+answer = "diff // 15"
+format = "int"
+checks = ["answer * 15 == diff"]
+working = [
+    "Divide the longitude difference by 15°/hour: {diff}° ÷ 15° = {answer} hours.",
+]
+[templates.vars]
+hrs = "randint(1, 11)"
+diff = "hrs * 15"
+
+[[templates]]
+id = "sss3_longitude_time_t2"
+concept = "sss3_longitude_time"
+difficulty = 0.6
+type = "short_answer"
+prompt = "City A is at longitude 0° (GMT) and City B is at {hrs * 15}° E. If the local time in City A is {t_a}:00 (24-hour clock), what hour (0–23) is it in City B?"
+answer = "t_a + hrs"
+format = "int"
+checks = ["answer == t_a + hrs", "answer < 24"]
+working = [
+    "City B is East of GMT, so its time is ahead by {hrs * 15} ÷ 15 = {hrs} hours.",
+    "Local time in City B = {t_a}:00 + {hrs} hours = {answer}:00.",
+]
+where = ["t_a + hrs < 24"]
+[templates.vars]
+hrs = "randint(1, 8)"
+t_a = "randint(2, 14)"

@@ -1,0 +1,298 @@
+# Dynamic question templates for SS2 Maths — Topic 08: Statistics and Probability
+# Covers: sss2_grouped_mean, sss2_grouped_median_mode, sss2_cumulative_frequency,
+#         sss2_quartiles_percentiles, sss2_dispersion, sss2_theoretical_probability,
+#         sss2_addition_rule, sss2_multiplication_rule
+
+[[templates]]
+id = "sss2_grouped_mean_t1"
+concept = "sss2_grouped_mean"
+difficulty = 0.5
+type = "short_answer"
+prompt = "A grouped frequency table has class midpoints 10, 20 and 30 with frequencies {f1}, {f2} and {f3} respectively. Find the mean to 1 decimal place."
+answer = "round_dp((10 * f1 + 20 * f2 + 30 * f3) / (f1 + f2 + f3), 1)"
+format = "dp1"
+checks = ["answer >= 10", "answer <= 30"]
+working = [
+    "Σfx = 10({f1}) + 20({f2}) + 30({f3}) = {10 * f1 + 20 * f2 + 30 * f3}.",
+    "Σf = {f1} + {f2} + {f3} = {f1 + f2 + f3}.",
+    "Mean = {10 * f1 + 20 * f2 + 30 * f3} ÷ {f1 + f2 + f3} ≈ {answer}.",
+]
+[templates.vars]
+f1 = "randint(2, 10)"
+f2 = "randint(3, 12)"
+f3 = "randint(2, 10)"
+
+[[templates]]
+id = "sss2_grouped_mean_t2"
+concept = "sss2_grouped_mean"
+difficulty = 0.6
+type = "short_answer"
+prompt = "Using assumed mean A = {a_mean}, a grouped distribution has Σfd = {sfd} and total frequency Σf = {n}. Find the actual mean."
+answer = "a_mean + sfd // n"
+format = "int"
+checks = ["(answer - a_mean) * n == sfd"]
+working = [
+    "Mean = A + (Σfd / Σf).",
+    "Mean = {a_mean} + ({sfd} / {n}) = {a_mean} + {sfd // n} = {answer}.",
+]
+[templates.vars]
+a_mean = "choice(25, 35, 45, 55, 65)"
+n = "choice(20, 25, 40, 50)"
+shift = "choice(-4, -3, -2, -1, 1, 2, 3, 4)"
+sfd = "shift * n"
+
+[[templates]]
+id = "sss2_grouped_median_mode_t1"
+concept = "sss2_grouped_median_mode"
+difficulty = 0.5
+type = "short_answer"
+prompt = "In a grouped distribution of {n} students, the median class is {low}–{low + w} with lower class boundary {low}, cumulative frequency before it {cf_prev}, and class frequency {fm}. Estimate the median."
+answer = "low + (n // 2 - cf_prev) * w // fm"
+format = "int"
+checks = ["(n // 2 - cf_prev) * w % fm == 0"]
+working = [
+    "Median = L + ((N/2 - F) / fₘ) × c.",
+    "Median = {low} + (({n // 2} - {cf_prev}) / {fm}) × {w} = {answer}.",
+]
+where = ["(step * w) % fm == 0"]
+[templates.vars]
+low = "choice(20, 30, 40, 50)"
+w = "choice(10, 20)"
+fm = "choice(4, 5, 10)"
+step = "randint(1, fm - 1)"
+cf_prev = "randint(6, 18)"
+half_n = "cf_prev + step"
+n = "2 * half_n"
+
+[[templates]]
+id = "sss2_grouped_median_mode_t2"
+concept = "sss2_grouped_median_mode"
+difficulty = 0.65
+type = "short_answer"
+prompt = "A modal class has lower boundary {low}, class width 10, frequency {fm}, previous class frequency {f_prev} and next class frequency {f_next}. Estimate the mode."
+answer = "low + (fm - f_prev) * 10 // (2 * fm - f_prev - f_next)"
+format = "int"
+checks = ["((fm - f_prev) * 10) % (2 * fm - f_prev - f_next) == 0"]
+working = [
+    "d₁ = {fm} - {f_prev} = {fm - f_prev}, d₂ = {fm} - {f_next} = {fm - f_next}.",
+    "Mode = {low} + (d₁ / (d₁ + d₂)) × 10 = {answer}.",
+]
+where = ["(d1 * 10) % (d1 + d2) == 0"]
+[templates.vars]
+low = "choice(20, 30, 40, 50, 60)"
+d1 = "randint(1, 9)"
+d2 = "randint(1, 9)"
+fm = "max(d1, d2) + randint(4, 12)"
+f_prev = "fm - d1"
+f_next = "fm - d2"
+
+[[templates]]
+id = "sss2_cumulative_frequency_t1"
+concept = "sss2_cumulative_frequency"
+difficulty = 0.4
+type = "short_answer"
+prompt = "Four classes have frequencies {f1}, {f2}, {f3} and {f4}. What is the cumulative frequency at the end of the 3rd class?"
+answer = "f1 + f2 + f3"
+format = "int"
+checks = ["answer == f1 + f2 + f3"]
+working = [
+    "Add the frequencies up to the 3rd class: {f1} + {f2} + {f3} = {answer}.",
+]
+[templates.vars]
+f1 = "randint(3, 14)"
+f2 = "randint(4, 16)"
+f3 = "randint(4, 18)"
+f4 = "randint(2, 12)"
+
+[[templates]]
+id = "sss2_cumulative_frequency_t2"
+concept = "sss2_cumulative_frequency"
+difficulty = 0.55
+type = "short_answer"
+prompt = "From a cumulative frequency curve for {n} candidates, {below} candidates scored less than 50 marks. How many candidates scored 50 marks or more?"
+answer = "n - below"
+format = "int"
+checks = ["answer + below == n", "answer > 0"]
+working = [
+    "Number scoring 50 or more = Total candidates - number scoring less than 50.",
+    "{n} - {below} = {answer}.",
+]
+[templates.vars]
+n = "choice(60, 80, 100, 120, 150, 200)"
+below = "randint(15, n - 12)"
+
+[[templates]]
+id = "sss2_quartiles_percentiles_t1"
+concept = "sss2_quartiles_percentiles"
+difficulty = 0.45
+type = "short_answer"
+prompt = "A dataset has lower quartile Q₁ = {q1} and upper quartile Q₃ = {q3}. Find the semi-interquartile range."
+answer = "(q3 - q1) // 2"
+format = "int"
+checks = ["2 * answer == q3 - q1"]
+working = [
+    "Interquartile range IQR = Q₃ - Q₁ = {q3} - {q1} = {q3 - q1}.",
+    "Semi-interquartile range = IQR / 2 = {q3 - q1} / 2 = {answer}.",
+]
+[templates.vars]
+q1 = "randint(18, 46)"
+iqr = "2 * randint(6, 20)"
+q3 = "q1 + iqr"
+
+[[templates]]
+id = "sss2_quartiles_percentiles_t2"
+concept = "sss2_quartiles_percentiles"
+difficulty = 0.6
+type = "short_answer"
+prompt = "In a cumulative frequency distribution of {n} items, at what cumulative frequency position do you read the {p}th percentile?"
+answer = "n * p // 100"
+format = "int"
+checks = ["answer * 100 == n * p"]
+working = [
+    "The {p}th percentile position is ({p} / 100) × {n} = {answer}.",
+]
+where = ["(n * p) % 100 == 0"]
+[templates.vars]
+n = "choice(40, 60, 80, 100, 120, 160, 200)"
+p = "choice(10, 20, 25, 30, 40, 60, 70, 75, 80, 90)"
+
+[[templates]]
+id = "sss2_dispersion_t1"
+concept = "sss2_dispersion"
+difficulty = 0.5
+type = "short_answer"
+prompt = "Find the variance of the three numbers {m - d}, {m}, {m + d}."
+answer = "frac(2 * d * d, 3)"
+format = "fraction"
+checks = ["answer * 3 == 2 * d * d"]
+working = [
+    "The mean is {m}. Deviations from the mean are -{d}, 0 and +{d}.",
+    "Variance = ((-{d})² + 0² + {d}²) / 3 = {2 * d * d} / 3 = {answer}.",
+]
+[templates.vars]
+m = "randint(5, 25)"
+d = "randint(2, 10)"
+
+[[templates]]
+id = "sss2_dispersion_t2"
+concept = "sss2_dispersion"
+difficulty = 0.6
+type = "short_answer"
+prompt = "A distribution has mean {m} and variance {sd * sd}. What is its standard deviation?"
+answer = "sd"
+format = "int"
+checks = ["sd * sd == answer * answer"]
+working = [
+    "Standard deviation is the positive square root of the variance.",
+    "σ = √{sd * sd} = {sd}.",
+]
+[templates.vars]
+m = "randint(20, 75)"
+sd = "randint(2, 15)"
+
+[[templates]]
+id = "sss2_theoretical_probability_t1"
+concept = "sss2_theoretical_probability"
+difficulty = 0.4
+type = "short_answer"
+prompt = "A bag contains {r} red balls and {b} blue balls. One ball is picked at random. Find the probability that it is red, as a fraction in lowest terms."
+answer = "frac(r, r + b)"
+format = "fraction"
+checks = ["answer * (r + b) == r"]
+working = [
+    "Total number of balls = {r} + {b} = {r + b}.",
+    "P(red) = {r} / {r + b} = {answer}.",
+]
+[templates.vars]
+r = "randint(2, 12)"
+b = "randint(2, 12)"
+
+[[templates]]
+id = "sss2_theoretical_probability_t2"
+concept = "sss2_theoretical_probability"
+difficulty = 0.55
+type = "short_answer"
+prompt = "A number is chosen at random from the integers 1 to {n}. Find the probability that it is a multiple of {k}, as a fraction in lowest terms."
+answer = "frac(n // k, n)"
+format = "fraction"
+checks = ["answer * n == n // k"]
+working = [
+    "There are {n // k} multiples of {k} between 1 and {n}.",
+    "P(multiple of {k}) = {n // k} / {n} = {answer}.",
+]
+[templates.vars]
+n = "choice(20, 24, 30, 36, 40, 50, 60)"
+k = "choice(3, 4, 5, 6, 7)"
+
+[[templates]]
+id = "sss2_addition_rule_t1"
+concept = "sss2_addition_rule"
+difficulty = 0.45
+type = "short_answer"
+prompt = "The probability that it rains today is {a}/{d}. What is the probability that it does NOT rain today? Give a fraction in lowest terms."
+answer = "frac(d - a, d)"
+format = "fraction"
+checks = ["answer * d == d - a"]
+working = [
+    "For complementary events, P(not A) = 1 - P(A).",
+    "P(no rain) = 1 - {a}/{d} = {d - a}/{d} = {answer}.",
+]
+where = ["gcd(a, d) == 1"]
+[templates.vars]
+d = "choice(5, 6, 7, 8, 9, 10, 12)"
+a = "randint(1, d - 1)"
+
+[[templates]]
+id = "sss2_addition_rule_t2"
+concept = "sss2_addition_rule"
+difficulty = 0.6
+type = "short_answer"
+prompt = "A box holds {r} red, {g} green and {b} blue pens. One pen is chosen at random. Find the probability that it is either red or green, as a fraction in lowest terms."
+answer = "frac(r + g, r + g + b)"
+format = "fraction"
+checks = ["answer * (r + g + b) == r + g"]
+working = [
+    "Red and green are mutually exclusive, so P(red or green) = P(red) + P(green).",
+    "P = ({r} + {g}) / ({r} + {g} + {b}) = {r + g} / {r + g + b} = {answer}.",
+]
+[templates.vars]
+r = "randint(2, 9)"
+g = "randint(2, 9)"
+b = "randint(2, 9)"
+
+[[templates]]
+id = "sss2_multiplication_rule_t1"
+concept = "sss2_multiplication_rule"
+difficulty = 0.5
+type = "short_answer"
+prompt = "The probability that Ada passes Maths is {a}/{d1} and the probability that she passes Physics independently is {b}/{d2}. Find the probability that she passes both, as a fraction in lowest terms."
+answer = "frac(a * b, d1 * d2)"
+format = "fraction"
+checks = ["answer * d1 * d2 == a * b"]
+working = [
+    "For independent events, P(A and B) = P(A) × P(B).",
+    "P(both) = ({a}/{d1}) × ({b}/{d2}) = {a * b}/{d1 * d2} = {answer}.",
+]
+where = ["gcd(a, d1) == 1", "gcd(b, d2) == 1"]
+[templates.vars]
+d1 = "choice(3, 4, 5, 6)"
+d2 = "choice(3, 4, 5, 7)"
+a = "randint(1, d1 - 1)"
+b = "randint(1, d2 - 1)"
+
+[[templates]]
+id = "sss2_multiplication_rule_t2"
+concept = "sss2_multiplication_rule"
+difficulty = 0.65
+type = "short_answer"
+prompt = "A bag has {r} red and {b} blue marbles. Two marbles are drawn one after another WITHOUT replacement. Find the probability that both are red, as a fraction in lowest terms."
+answer = "frac(r * (r - 1), (r + b) * (r + b - 1))"
+format = "fraction"
+checks = ["answer * (r + b) * (r + b - 1) == r * (r - 1)"]
+working = [
+    "P(1st red) = {r}/{r + b}. After removing one red, P(2nd red) = {r - 1}/{r + b - 1}.",
+    "P(both red) = ({r}/{r + b}) × ({r - 1}/{r + b - 1}) = {answer}.",
+]
+[templates.vars]
+r = "randint(3, 8)"
+b = "randint(2, 7)"

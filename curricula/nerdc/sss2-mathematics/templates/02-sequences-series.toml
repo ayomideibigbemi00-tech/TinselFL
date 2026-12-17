@@ -1,0 +1,187 @@
+# Dynamic question templates for SS2 Maths — Topic 02: Sequences and Series
+# Covers: sss2_arithmetic_sequences, sss2_arithmetic_series,
+#         sss2_geometric_sequences, sss2_geometric_series, sss2_sequence_word_problems
+
+[[templates]]
+id = "sss2_arithmetic_sequences_t1"
+concept = "sss2_arithmetic_sequences"
+difficulty = 0.4
+type = "short_answer"
+prompt = "An arithmetic progression has first term {a} and common difference {d}. Find the {n}th term."
+answer = "a + (n - 1) * d"
+format = "int"
+checks = ["answer == a + (n - 1) * d"]
+working = [
+    "Use Tₙ = a + (n - 1)d with a = {a}, d = {d} and n = {n}.",
+    "T_{n} = {a} + ({n} - 1) × {d} = {a} + {(n - 1) * d} = {answer}.",
+]
+[templates.vars]
+a = "randint(-8, 15)"
+d = "choice(-6, -5, -4, -3, -2, 2, 3, 4, 5, 6, 7)"
+n = "randint(6, 20)"
+
+[[templates]]
+id = "sss2_arithmetic_sequences_t2"
+concept = "sss2_arithmetic_sequences"
+difficulty = 0.65
+type = "short_answer"
+prompt = "In an arithmetic progression, the {m}th term is {tm} and the {n}th term is {tn}. Find the common difference."
+answer = "d"
+format = "int"
+checks = ["a + (m - 1) * d == tm", "a + (n - 1) * d == tn"]
+working = [
+    "T_{n} - T_{m} = ({n} - {m})d.",
+    "So ({tn} - {tm}) = {n - m}d, giving d = {tn - tm} ÷ {n - m} = {d}.",
+]
+[templates.vars]
+a = "randint(1, 15)"
+d = "choice(-7, -6, -5, -4, -3, -2, 2, 3, 4, 5, 6, 7)"
+m = "randint(2, 6)"
+gap = "randint(3, 8)"
+n = "m + gap"
+tm = "a + (m - 1) * d"
+tn = "a + (n - 1) * d"
+
+[[templates]]
+id = "sss2_arithmetic_series_t1"
+concept = "sss2_arithmetic_series"
+difficulty = 0.45
+type = "short_answer"
+prompt = "Find the sum of the first {n} terms of the arithmetic series {a} + {a + d} + {a + 2 * d} + ..."
+answer = "n * (2 * a + (n - 1) * d) // 2"
+format = "int"
+checks = ["2 * answer == n * (2 * a + (n - 1) * d)"]
+working = [
+    "Here a = {a}, d = {d} and n = {n}.",
+    "Sₙ = (n / 2)[2a + (n - 1)d] = ({n} / 2)[{2 * a} + {(n - 1) * d}] = {answer}.",
+]
+[templates.vars]
+a = "randint(1, 12)"
+d = "randint(2, 8)"
+n = "randint(6, 18)"
+
+[[templates]]
+id = "sss2_arithmetic_series_t2"
+concept = "sss2_arithmetic_series"
+difficulty = 0.6
+type = "short_answer"
+prompt = "The first term of an AP is {a} and the {n}th term is {last_t}. Find the sum of the first {n} terms."
+answer = "n * (a + last_t) // 2"
+format = "int"
+checks = ["2 * answer == n * (a + last_t)"]
+working = [
+    "Use Sₙ = (n / 2)(a + l) with a = {a}, l = {last_t} and n = {n}.",
+    "S_{n} = ({n} / 2) × ({a} + {last_t}) = {answer}.",
+]
+[templates.vars]
+a = "randint(2, 15)"
+d = "randint(2, 7)"
+n = "randint(6, 16)"
+last_t = "a + (n - 1) * d"
+
+[[templates]]
+id = "sss2_geometric_sequences_t1"
+concept = "sss2_geometric_sequences"
+difficulty = 0.45
+type = "short_answer"
+prompt = "A geometric progression has first term {a} and common ratio {r}. Find the {n}th term."
+answer = "a * (r ** (n - 1))"
+format = "int"
+checks = ["answer == a * (r ** (n - 1))"]
+working = [
+    "Use Tₙ = ar^(n - 1) with a = {a}, r = {r} and n = {n}.",
+    "T_{n} = {a} × {r}^{n - 1} = {a} × {r ** (n - 1)} = {answer}.",
+]
+[templates.vars]
+a = "randint(1, 7)"
+r = "choice(2, 3, 4)"
+n = "randint(4, 6)"
+
+[[templates]]
+id = "sss2_geometric_sequences_t2"
+concept = "sss2_geometric_sequences"
+difficulty = 0.65
+type = "short_answer"
+prompt = "The 2nd term of a geometric progression is {t2} and the 5th term is {t5}. Find the common ratio."
+answer = "r"
+format = "int"
+checks = ["a * r == t2", "a * (r ** 4) == t5"]
+working = [
+    "T₅ / T₂ = ar⁴ / ar = r³.",
+    "So r³ = {t5} / {t2} = {r ** 3}, giving r = {r}.",
+]
+[templates.vars]
+a = "randint(1, 6)"
+r = "choice(-3, -2, 2, 3, 4)"
+t2 = "a * r"
+t5 = "a * (r ** 4)"
+
+[[templates]]
+id = "sss2_geometric_series_t1"
+concept = "sss2_geometric_series"
+difficulty = 0.5
+type = "short_answer"
+prompt = "Find the sum of the first {n} terms of the geometric series {a} + {a * r} + {a * r * r} + ..."
+answer = "a * (r ** n - 1) // (r - 1)"
+format = "int"
+checks = ["answer * (r - 1) == a * (r ** n - 1)"]
+working = [
+    "Here a = {a}, r = {r} and n = {n}.",
+    "Sₙ = a(rⁿ - 1) / (r - 1) = {a}({r}^{n} - 1) / {r - 1} = {answer}.",
+]
+[templates.vars]
+a = "randint(1, 6)"
+r = "choice(2, 3)"
+n = "randint(4, 6)"
+
+[[templates]]
+id = "sss2_geometric_series_t2"
+concept = "sss2_geometric_series"
+difficulty = 0.65
+type = "short_answer"
+prompt = "Find the sum to infinity of the geometric progression with first term {a} and common ratio 1/{q}."
+answer = "frac(a * q, q - 1)"
+format = "fraction"
+checks = ["answer * (q - 1) == a * q"]
+working = [
+    "Since |r| = 1/{q} < 1, S∞ = a / (1 - r).",
+    "S∞ = {a} / (1 - 1/{q}) = {a} ÷ ({q - 1}/{q}) = {answer}.",
+]
+[templates.vars]
+a = "randint(2, 18)"
+q = "choice(2, 3, 4, 5, 6)"
+
+[[templates]]
+id = "sss2_sequence_word_problems_t1"
+concept = "sss2_sequence_word_problems"
+difficulty = 0.55
+type = "short_answer"
+prompt = "A trader saves ₦{a}00 in week 1 and increases her savings by ₦{d}00 each week. How much (in naira) does she save in total over {n} weeks?"
+answer = "n * (2 * a * 100 + (n - 1) * d * 100) // 2"
+format = "int"
+checks = ["2 * answer == n * (2 * a * 100 + (n - 1) * d * 100)"]
+working = [
+    "This is an AP with a = ₦{a}00, d = ₦{d}00 and n = {n}.",
+    "Total savings = ({n} / 2)[2({a}00) + ({n} - 1)({d}00)] = ₦{answer}.",
+]
+[templates.vars]
+a = "randint(5, 20)"
+d = "randint(2, 8)"
+n = "randint(5, 12)"
+
+[[templates]]
+id = "sss2_sequence_word_problems_t2"
+concept = "sss2_sequence_word_problems"
+difficulty = 0.65
+type = "short_answer"
+prompt = "A culture starts with {a} bacteria and doubles every hour. How many bacteria are present after {h} hours?"
+answer = "a * (2 ** h)"
+format = "int"
+checks = ["answer == a * (2 ** h)"]
+working = [
+    "After h hours, the count is a × 2^h.",
+    "After {h} hours: {a} × 2^{h} = {a} × {2 ** h} = {answer}.",
+]
+[templates.vars]
+a = "randint(3, 25)"
+h = "randint(3, 7)"

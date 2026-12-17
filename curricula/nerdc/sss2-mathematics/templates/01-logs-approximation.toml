@@ -1,0 +1,76 @@
+# Dynamic question templates for SS2 Maths — Topic 01: Logarithms < 1 and Approximation
+# Covers: sss2_logs_less_than_one, sss2_percentage_error
+
+[[templates]]
+id = "sss2_logs_less_than_one_t1"
+concept = "sss2_logs_less_than_one"
+difficulty = 0.4
+type = "short_answer"
+prompt = "Express 0.{zeros}{d} in standard form a × 10^n, then state the characteristic (integer part) of log₁₀(0.{zeros}{d})."
+answer = "-k"
+format = "int"
+checks = ["answer == -k"]
+working = [
+    "Move the decimal point {k} places to the right to get {d} × 10^(-{k}).",
+    "The characteristic of log₁₀(0.{zeros}{d}) is the power of 10, which is -{k} (written bar-{k}).",
+]
+[templates.vars]
+d = "randint(1, 9)"
+k = "randint(1, 5)"
+zeros = "('', '0', '00', '000', '0000')[k - 1]"
+
+[[templates]]
+id = "sss2_logs_less_than_one_t2"
+concept = "sss2_logs_less_than_one"
+difficulty = 0.65
+type = "short_answer"
+prompt = "Given that log₁₀({n}) ≈ {mant}, find the value of log₁₀({n} × 10^(-{k})) as a single negative decimal."
+answer = "round_dp(mant - k, 4)"
+format = "dp4"
+checks = ["abs(answer - (mant - k)) < 0.0002"]
+working = [
+    "log₁₀({n} × 10^(-{k})) = log₁₀({n}) + log₁₀(10^(-{k})) = {mant} - {k}.",
+    "Subtracting gives {answer}.",
+]
+[templates.vars]
+pair = "choice((2, 0.3010), (3, 0.4771), (4, 0.6021), (5, 0.6990), (6, 0.7782), (7, 0.8451), (8, 0.9031), (9, 0.9542))"
+n = "pair[0]"
+mant = "pair[1]"
+k = "randint(1, 4)"
+
+[[templates]]
+id = "sss2_percentage_error_t1"
+concept = "sss2_percentage_error"
+difficulty = 0.45
+type = "short_answer"
+prompt = "A student measures a length as {meas} cm instead of the true length of {true_len} cm. Calculate the percentage error."
+answer = "err_pct"
+format = "dp2"
+checks = ["abs(answer - abs(meas - true_len) * 100 / true_len) < 0.01"]
+working = [
+    "Absolute error = |{meas} - {true_len}| = {abs_err} cm.",
+    "Percentage error = ({abs_err} / {true_len}) × 100% = {answer}%.",
+]
+where = ["meas > 0"]
+[templates.vars]
+true_len = "choice(20, 25, 40, 50, 80, 100, 125, 200)"
+abs_err = "randint(1, 9)"
+sign = "choice(-1, 1)"
+meas = "true_len + sign * abs_err"
+err_pct = "round_dp(abs_err * 100 / true_len, 2)"
+
+[[templates]]
+id = "sss2_percentage_error_t2"
+concept = "sss2_percentage_error"
+difficulty = 0.65
+type = "short_answer"
+prompt = "A rod is measured as {meas} cm to the nearest centimetre. What is the maximum possible percentage error? Give your answer to 2 decimal places."
+answer = "round_dp(0.5 * 100 / meas, 2)"
+format = "dp2"
+checks = ["abs(answer - 50 / meas) < 0.01"]
+working = [
+    "Measured to the nearest 1 cm, the maximum absolute error is 0.5 cm.",
+    "Maximum percentage error = (0.5 / {meas}) × 100% = {answer}%.",
+]
+[templates.vars]
+meas = "randint(10, 60)"

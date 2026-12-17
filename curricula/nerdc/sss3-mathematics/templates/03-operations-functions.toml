@@ -1,0 +1,149 @@
+# Dynamic question templates for SS3 Maths — Topic 03: Binary Operations and Functions
+# Covers: sss3_binary_operations, sss3_binary_operation_properties,
+#         sss3_functions_mappings, sss3_composite_inverse_functions
+
+[[templates]]
+id = "sss3_binary_operations_t1"
+concept = "sss3_binary_operations"
+difficulty = 0.45
+type = "short_answer"
+prompt = "A binary operation * is defined on real numbers by a * b = {p}a + {q}b - ab. Evaluate {x} * {y}."
+answer = "p * x + q * y - x * y"
+format = "int"
+checks = ["answer == p * x + q * y - x * y"]
+working = [
+    "Substitute a = {x} and b = {y} into {p}a + {q}b - ab.",
+    "{p}({x}) + {q}({y}) - ({x})({y}) = {p * x} + {q * y} - {x * y} = {answer}.",
+]
+[templates.vars]
+p = "randint(2, 6)"
+q = "randint(2, 6)"
+x = "randint(1, 8)"
+y = "randint(1, 8)"
+
+[[templates]]
+id = "sss3_binary_operations_t2"
+concept = "sss3_binary_operations"
+difficulty = 0.6
+type = "short_answer"
+prompt = "A binary operation ⊕ is defined by a ⊕ b = a + b + {c}. Find the identity element e under ⊕."
+answer = "-c"
+format = "int"
+checks = ["5 + answer + c == 5"]
+working = [
+    "For the identity element e, a ⊕ e = a, so a + e + {c} = a.",
+    "Subtracting a from both sides gives e + {c} = 0, so e = -{c}.",
+]
+[templates.vars]
+c = "choice(-9, -8, -7, -6, -5, -4, -3, -2, 2, 3, 4, 5, 6, 7, 8, 9)"
+
+[[templates]]
+id = "sss3_binary_operation_properties_t1"
+concept = "sss3_binary_operation_properties"
+difficulty = 0.5
+type = "true_false"
+prompt = "The binary operation a * b = {p}a + {q}b on the set of real numbers is commutative."
+answer = "p == q"
+working = [
+    "An operation is commutative if a * b = b * a for all a, b.",
+    "Here a * b = {p}a + {q}b and b * a = {p}b + {q}a, which are equal for all a, b only when {p} = {q}.",
+]
+where = ["q > 0"]
+[templates.vars]
+p = "randint(2, 8)"
+same = "choice(0, 1)"
+q = "p if same == 1 else p + choice(-1, 1, 2)"
+
+[[templates]]
+id = "sss3_binary_operation_properties_t2"
+concept = "sss3_binary_operation_properties"
+difficulty = 0.65
+type = "short_answer"
+prompt = "Under the binary operation a ⊕ b = a + b + {c} (whose identity element is -{c}), find the inverse of {a}."
+answer = "-2 * c - a"
+format = "int"
+checks = ["a + answer + c == -c"]
+working = [
+    "The inverse a⁻¹ satisfies a ⊕ a⁻¹ = e = -{c}.",
+    "So {a} + a⁻¹ + {c} = -{c}, giving a⁻¹ = -2({c}) - {a} = {answer}.",
+]
+[templates.vars]
+c = "choice(-5, -4, -3, -2, 2, 3, 4, 5)"
+a = "randint(-6, 9)"
+
+[[templates]]
+id = "sss3_functions_mappings_t1"
+concept = "sss3_functions_mappings"
+difficulty = 0.4
+type = "short_answer"
+prompt = "Given the function f(x) = {a}x² - {b}x + {c}, evaluate f({x0})."
+answer = "a * x0 * x0 - b * x0 + c"
+format = "int"
+checks = ["answer == a * x0 * x0 - b * x0 + c"]
+working = [
+    "Substitute x = {x0}: f({x0}) = {a}({x0})² - {b}({x0}) + {c}.",
+    "= {a * x0 * x0} - {b * x0} + {c} = {answer}.",
+]
+[templates.vars]
+a = "randint(1, 4)"
+b = "randint(1, 6)"
+c = "randint(-5, 9)"
+x0 = "randint(-3, 5)"
+
+[[templates]]
+id = "sss3_functions_mappings_t2"
+concept = "sss3_functions_mappings"
+difficulty = 0.55
+type = "short_answer"
+prompt = "For what value of x is the function f(x) = {k} / ({a}x - {b}) not defined?"
+answer = "frac(b, a)"
+format = "fraction"
+checks = ["answer * a == b"]
+working = [
+    "f(x) is undefined when the denominator is 0: {a}x - {b} = 0.",
+    "Therefore x = {b}/{a} = {answer}.",
+]
+[templates.vars]
+k = "randint(2, 12)"
+a = "randint(2, 8)"
+b = "randint(1, 15)"
+
+[[templates]]
+id = "sss3_composite_inverse_functions_t1"
+concept = "sss3_composite_inverse_functions"
+difficulty = 0.55
+type = "short_answer"
+prompt = "Given f(x) = {a}x + {b} and g(x) = {c}x - {d}, find the value of fg({x0})."
+answer = "a * (c * x0 - d) + b"
+format = "int"
+checks = ["answer == a * (c * x0 - d) + b"]
+working = [
+    "First find g({x0}) = {c}({x0}) - {d} = {c * x0 - d}.",
+    "Then f({c * x0 - d}) = {a}({c * x0 - d}) + {b} = {answer}.",
+]
+[templates.vars]
+a = "randint(2, 6)"
+b = "randint(1, 8)"
+c = "randint(2, 6)"
+d = "randint(1, 8)"
+x0 = "randint(1, 7)"
+
+[[templates]]
+id = "sss3_composite_inverse_functions_t2"
+concept = "sss3_composite_inverse_functions"
+difficulty = 0.65
+type = "short_answer"
+prompt = "If f(x) = {a}x + {b}, find f⁻¹({y0})."
+answer = "x0"
+format = "int"
+checks = ["a * x0 + b == y0"]
+working = [
+    "Write y = {a}x + {b}, so x = (y - {b}) / {a}, meaning f⁻¹(y) = (y - {b}) / {a}.",
+    "f⁻¹({y0}) = ({y0} - {b}) / {a} = {x0}.",
+]
+where = ["b != 0"]
+[templates.vars]
+a = "randint(2, 7)"
+b = "randint(-8, 9)"
+x0 = "randint(-5, 9)"
+y0 = "a * x0 + b"

@@ -1,0 +1,192 @@
+# Dynamic question templates for SS3 Maths — Topic 07: Vectors and Transformations
+# Covers: sss3_vectors_components, sss3_vector_operations,
+#         sss3_reflection, sss3_rotation, sss3_translation
+
+[[templates]]
+id = "sss3_vectors_components_t1"
+concept = "sss3_vectors_components"
+difficulty = 0.45
+type = "short_answer"
+prompt = "Find the magnitude (modulus) of the vector v = {vx}i + {vy}j."
+answer = "mag"
+format = "int"
+checks = ["vx * vx + vy * vy == mag * mag"]
+working = [
+    "|v| = √(x² + y²) = √({vx}² + {vy}²) = √({vx * vx + vy * vy}) = {mag}.",
+]
+[templates.vars]
+pair = "choice((3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25))"
+scale = "randint(1, 4)"
+sx = "choice(-1, 1)"
+sy = "choice(-1, 1)"
+vx = "sx * pair[0] * scale"
+vy = "sy * pair[1] * scale"
+mag = "pair[2] * scale"
+
+[[templates]]
+id = "sss3_vectors_components_t2"
+concept = "sss3_vectors_components"
+difficulty = 0.55
+type = "short_answer"
+prompt = "Points A({x1}, {y1}) and B({x2}, {y2}) are in the Cartesian plane. Find the x-component of the vector AB."
+answer = "x2 - x1"
+format = "int"
+checks = ["answer == x2 - x1"]
+working = [
+    "Vector AB = OB - OA = ({x2} - {x1}, {y2} - {y1}).",
+    "The x-component is {x2} - {x1} = {answer}.",
+]
+[templates.vars]
+x1 = "randint(-8, 8)"
+y1 = "randint(-8, 8)"
+x2 = "randint(-8, 8)"
+y2 = "randint(-8, 8)"
+
+[[templates]]
+id = "sss3_vector_operations_t1"
+concept = "sss3_vector_operations"
+difficulty = 0.45
+type = "short_answer"
+prompt = "If u = ({ux}, {uy}) and v = ({vx}, {vy}), find the x-component of {k}u + v."
+answer = "k * ux + vx"
+format = "int"
+checks = ["answer == k * ux + vx"]
+working = [
+    "{k}u + v = ({k}×{ux} + {vx}, {k}×{uy} + {vy}).",
+    "The x-component is {k * ux} + {vx} = {answer}.",
+]
+[templates.vars]
+k = "randint(2, 5)"
+ux = "randint(-6, 8)"
+uy = "randint(-6, 8)"
+vx = "randint(-6, 8)"
+vy = "randint(-6, 8)"
+
+[[templates]]
+id = "sss3_vector_operations_t2"
+concept = "sss3_vector_operations"
+difficulty = 0.6
+type = "short_answer"
+prompt = "Find the dot (scalar) product of a = {ax}i + {ay}j and b = {bx}i + {by}j."
+answer = "ax * bx + ay * by"
+format = "int"
+checks = ["answer == ax * bx + ay * by"]
+working = [
+    "a · b = ({ax})({bx}) + ({ay})({by}) = {ax * bx} + {ay * by} = {answer}.",
+]
+[templates.vars]
+ax = "randint(-6, 8)"
+ay = "randint(-6, 8)"
+bx = "randint(-6, 8)"
+by = "randint(-6, 8)"
+
+[[templates]]
+id = "sss3_reflection_t1"
+concept = "sss3_reflection"
+difficulty = 0.4
+type = "short_answer"
+prompt = "Point P({x0}, {y0}) is reflected in the x-axis to give P'. What is the y-coordinate of P'?"
+answer = "-y0"
+format = "int"
+checks = ["answer == -y0"]
+working = [
+    "Reflection in the x-axis maps (x, y) → (x, -y).",
+    "So ({x0}, {y0}) → ({x0}, -{y0}), and the y-coordinate is {answer}.",
+]
+where = ["y0 != 0"]
+[templates.vars]
+x0 = "randint(-9, 9)"
+y0 = "randint(-9, 9)"
+
+[[templates]]
+id = "sss3_reflection_t2"
+concept = "sss3_reflection"
+difficulty = 0.55
+type = "short_answer"
+prompt = "Point Q({x0}, {y0}) is reflected in the line x = {k} to give Q'. What is the x-coordinate of Q'?"
+answer = "2 * k - x0"
+format = "int"
+checks = ["answer + x0 == 2 * k"]
+working = [
+    "Reflection in the vertical line x = {k} maps x → 2({k}) - x.",
+    "So x' = 2({k}) - {x0} = {answer}.",
+]
+where = ["x0 != k"]
+[templates.vars]
+k = "randint(-4, 6)"
+x0 = "randint(-8, 9)"
+y0 = "randint(-8, 8)"
+
+[[templates]]
+id = "sss3_rotation_t1"
+concept = "sss3_rotation"
+difficulty = 0.5
+type = "short_answer"
+prompt = "Point P({x0}, {y0}) is rotated 90° anticlockwise about the origin to give P'. What is the x-coordinate of P'?"
+answer = "-y0"
+format = "int"
+checks = ["answer == -y0"]
+working = [
+    "A 90° anticlockwise rotation about the origin maps (x, y) → (-y, x).",
+    "So P' = (-{y0}, {x0}), and its x-coordinate is {answer}.",
+]
+where = ["y0 != 0"]
+[templates.vars]
+x0 = "randint(-9, 9)"
+y0 = "randint(-9, 9)"
+
+[[templates]]
+id = "sss3_rotation_t2"
+concept = "sss3_rotation"
+difficulty = 0.6
+type = "short_answer"
+prompt = "Point A({x0}, {y0}) is rotated 180° about the origin to give A'. What is the sum of the coordinates (x' + y') of A'?"
+answer = "-x0 - y0"
+format = "int"
+checks = ["answer == -(x0 + y0)"]
+working = [
+    "A 180° rotation about the origin maps (x, y) → (-x, -y).",
+    "So A' = ({-x0}, {-y0}), and x' + y' = {-x0} + ({-y0}) = {answer}.",
+]
+[templates.vars]
+x0 = "randint(-9, 9)"
+y0 = "randint(-9, 9)"
+
+[[templates]]
+id = "sss3_translation_t1"
+concept = "sss3_translation"
+difficulty = 0.4
+type = "short_answer"
+prompt = "Point P({x0}, {y0}) is translated by the vector ({dx}, {dy}) to give P'. What is the x-coordinate of P'?"
+answer = "x0 + dx"
+format = "int"
+checks = ["answer == x0 + dx"]
+working = [
+    "Under translation by ({dx}, {dy}), (x, y) → (x + {dx}, y + {dy}).",
+    "So x' = {x0} + {dx} = {answer}.",
+]
+[templates.vars]
+x0 = "randint(-8, 9)"
+y0 = "randint(-8, 9)"
+dx = "choice(-7, -6, -5, -4, -3, -2, 2, 3, 4, 5, 6, 7)"
+dy = "choice(-7, -6, -5, -4, -3, -2, 2, 3, 4, 5, 6, 7)"
+
+[[templates]]
+id = "sss3_translation_t2"
+concept = "sss3_translation"
+difficulty = 0.6
+type = "short_answer"
+prompt = "Point A({x0}, {y0}) is first translated by ({dx}, {dy}) and then reflected in the y-axis to give A''. What is the x-coordinate of A''?"
+answer = "-(x0 + dx)"
+format = "int"
+checks = ["answer == -x0 - dx"]
+working = [
+    "After translation: x₁ = {x0} + {dx} = {x0 + dx}.",
+    "Reflecting in the y-axis negates the x-coordinate: x'' = -({x0 + dx}) = {answer}.",
+]
+where = ["x0 + dx != 0"]
+[templates.vars]
+x0 = "randint(-7, 8)"
+y0 = "randint(-7, 8)"
+dx = "choice(-6, -5, -4, -3, -2, 2, 3, 4, 5, 6)"
+dy = "choice(-6, -5, -4, -3, -2, 2, 3, 4, 5, 6)"

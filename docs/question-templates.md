@@ -18,15 +18,16 @@ and how the format grows to Further Maths, Physics and Chemistry.
   start-up).
 - Selection: practice, the 10-question evaluation and the recommender all see
   templates alongside the fixed questions.
-- Content: 106 templates covering all 47 JSS1 Maths concepts in
-  `curricula/nerdc/jss1-mathematics/templates/`, 62 templates covering all
-  31 JSS2 Maths concepts in `curricula/nerdc/jss2-mathematics/templates/`,
-  60 templates covering all 30 JSS3 Maths concepts in
-  `curricula/nerdc/jss3-mathematics/templates/`, and 74 templates covering all
-  37 SS1 Maths concepts in `curricula/nerdc/sss1-mathematics/templates/`.
+- Content: **440 templates covering all 214 NERDC Mathematics concepts (JSS1–SS3)** —
+  106 templates for all 47 JSS1 concepts (`curricula/nerdc/jss1-mathematics/templates/`),
+  62 templates for all 31 JSS2 concepts (`curricula/nerdc/jss2-mathematics/templates/`),
+  60 templates for all 30 JSS3 concepts (`curricula/nerdc/jss3-mathematics/templates/`),
+  74 templates for all 37 SS1 concepts (`curricula/nerdc/sss1-mathematics/templates/`),
+  74 templates for all 37 SS2 concepts (`curricula/nerdc/sss2-mathematics/templates/`),
+  and 64 templates for all 32 SS3 concepts (`curricula/nerdc/sss3-mathematics/templates/`).
   The 3,434 fixed questions are unchanged and still used.
 
-Planned, not built: templates for SS2 to SS3, the AI writing templates
+Planned, not built: the AI writing templates
 (`tools/generate`), and the grading extensions listed at the end.
 
 ## How learners meet template questions

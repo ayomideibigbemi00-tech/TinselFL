@@ -1,0 +1,152 @@
+# Dynamic question templates for SS3 Maths — Topic 02: Financial Arithmetic
+# Covers: sss3_rates_exchange, sss3_hire_purchase_depreciation,
+#         sss3_annuities_amortisation, sss3_capital_market
+
+[[templates]]
+id = "sss3_rates_exchange_t1"
+concept = "sss3_rates_exchange"
+difficulty = 0.45
+type = "short_answer"
+prompt = "If the exchange rate is $1 = ₦{rate}, how many naira will you receive for ${usd}?"
+answer = "rate * usd"
+format = "int"
+checks = ["answer == rate * usd"]
+working = [
+    "Multiply the dollar amount by the exchange rate: {usd} × ₦{rate} = ₦{answer}.",
+]
+[templates.vars]
+rate = "choice(1450, 1500, 1550, 1600, 1650)"
+usd = "randint(12, 85)"
+
+[[templates]]
+id = "sss3_rates_exchange_t2"
+concept = "sss3_rates_exchange"
+difficulty = 0.6
+type = "short_answer"
+prompt = "Two partners share a profit of ₦{profit} in the ratio {r1}:{r2}. How much (in naira) does the partner with the larger share receive?"
+answer = "max(r1, r2) * unit"
+format = "int"
+checks = ["(r1 + r2) * unit == profit"]
+working = [
+    "Total ratio parts = {r1} + {r2} = {r1 + r2}.",
+    "One part = ₦{profit} ÷ {r1 + r2} = ₦{unit}.",
+    "Larger share = {max(r1, r2)} × ₦{unit} = ₦{answer}.",
+]
+where = ["r1 != r2"]
+[templates.vars]
+r1 = "randint(2, 7)"
+r2 = "randint(2, 7)"
+unit = "randint(5, 25) * 1000"
+profit = "(r1 + r2) * unit"
+
+[[templates]]
+id = "sss3_hire_purchase_depreciation_t1"
+concept = "sss3_hire_purchase_depreciation"
+difficulty = 0.5
+type = "short_answer"
+prompt = "A laptop has a cash price of ₦{cash}. On hire purchase, a buyer pays a deposit of ₦{dep} followed by {m} monthly instalments of ₦{inst}. How much extra (in naira) does the hire-purchase buyer pay above the cash price?"
+answer = "dep + m * inst - cash"
+format = "int"
+checks = ["answer > 0"]
+working = [
+    "Total hire-purchase price = ₦{dep} + ({m} × ₦{inst}) = ₦{dep + m * inst}.",
+    "Extra cost = ₦{dep + m * inst} - ₦{cash} = ₦{answer}.",
+]
+where = ["dep + m * inst > cash"]
+[templates.vars]
+dep = "randint(3, 8) * 10000"
+m = "choice(6, 10, 12)"
+inst = "randint(15, 35) * 1000"
+extra = "randint(1, 6) * 5000"
+cash = "dep + m * inst - extra"
+
+[[templates]]
+id = "sss3_hire_purchase_depreciation_t2"
+concept = "sss3_hire_purchase_depreciation"
+difficulty = 0.65
+type = "short_answer"
+prompt = "A machine bought for ₦{cost} depreciates by {rate}% each year on the reducing balance. Find its value (in naira) after 2 years."
+answer = "cost * (100 - rate) * (100 - rate) // 10000"
+format = "int"
+checks = ["answer * 10000 == cost * (100 - rate) * (100 - rate)"]
+working = [
+    "After 2 years, V = P(1 - r/100)² = {cost} × ({100 - rate}/100)².",
+    "V = ₦{answer}.",
+]
+[templates.vars]
+base = "randint(2, 9)"
+cost = "base * 100000"
+rate = "choice(10, 15, 20, 25)"
+
+[[templates]]
+id = "sss3_annuities_amortisation_t1"
+concept = "sss3_annuities_amortisation"
+difficulty = 0.55
+type = "short_answer"
+prompt = "A borrower takes a loan of ₦{loan} and repays it in {n} equal monthly payments of ₦{pmt}. What is the total interest paid (in naira) over the life of the loan?"
+answer = "n * pmt - loan"
+format = "int"
+checks = ["answer > 0"]
+working = [
+    "Total repaid = {n} × ₦{pmt} = ₦{n * pmt}.",
+    "Total interest = ₦{n * pmt} - ₦{loan} = ₦{answer}.",
+]
+[templates.vars]
+n = "choice(6, 12, 18, 24)"
+pmt = "randint(12, 40) * 1000"
+interest = "randint(2, 12) * 5000"
+loan = "n * pmt - interest"
+
+[[templates]]
+id = "sss3_annuities_amortisation_t2"
+concept = "sss3_annuities_amortisation"
+difficulty = 0.65
+type = "short_answer"
+prompt = "An annuity pays ₦{pmt} at the end of each year for 2 years at {rate}% compound interest per annum. Find the future value of the annuity (in naira): A = P(1 + r) + P."
+answer = "pmt * (100 + rate) // 100 + pmt"
+format = "int"
+checks = ["(answer - pmt) * 100 == pmt * (100 + rate)"]
+working = [
+    "The first payment earns 1 year of interest: ₦{pmt} × {100 + rate}/100 = ₦{pmt * (100 + rate) // 100}.",
+    "Add the second payment of ₦{pmt}: total future value = ₦{answer}.",
+]
+[templates.vars]
+pmt = "randint(2, 15) * 10000"
+rate = "choice(5, 8, 10, 12, 15)"
+
+[[templates]]
+id = "sss3_capital_market_t1"
+concept = "sss3_capital_market"
+difficulty = 0.45
+type = "short_answer"
+prompt = "An investor buys {shares} shares at ₦{price} per share. If the company declares a dividend of ₦{div} per share, what total dividend (in naira) does the investor receive?"
+answer = "shares * div"
+format = "int"
+checks = ["answer == shares * div"]
+working = [
+    "Total dividend = number of shares × dividend per share.",
+    "{shares} × ₦{div} = ₦{answer}.",
+]
+[templates.vars]
+shares = "randint(5, 40) * 100"
+price = "randint(15, 80)"
+div = "randint(2, 9)"
+
+[[templates]]
+id = "sss3_capital_market_t2"
+concept = "sss3_capital_market"
+difficulty = 0.6
+type = "short_answer"
+prompt = "An investor buys {shares} shares at ₦{buy} each and later sells them all at ₦{sell} each. Calculate the total capital gain (in naira)."
+answer = "shares * (sell - buy)"
+format = "int"
+checks = ["answer > 0"]
+working = [
+    "Gain per share = ₦{sell} - ₦{buy} = ₦{sell - buy}.",
+    "Total capital gain = {shares} × ₦{sell - buy} = ₦{answer}.",
+]
+[templates.vars]
+shares = "randint(4, 30) * 100"
+buy = "randint(15, 60)"
+gain = "randint(3, 25)"
+sell = "buy + gain"

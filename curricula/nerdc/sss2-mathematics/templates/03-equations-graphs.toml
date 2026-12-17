@@ -1,0 +1,171 @@
+# Dynamic question templates for SS2 Maths — Topic 03: Equations and Graphs
+# Covers: sss2_simultaneous_linear_quadratic, sss2_simultaneous_graphs,
+#         sss2_gradient_straight_line, sss2_gradient_of_curve
+
+[[templates]]
+id = "sss2_simultaneous_linear_quadratic_t1"
+concept = "sss2_simultaneous_linear_quadratic"
+difficulty = 0.55
+type = "short_answer"
+prompt = "The line y = {m}x + {c} meets the curve y = x² at two points. Find the larger x-coordinate of intersection."
+answer = "x2"
+format = "int"
+checks = ["x1 * x1 == m * x1 + c", "x2 * x2 == m * x2 + c", "x2 > x1"]
+working = [
+    "Set x² = {m}x + {c}, so {poly(1, 'x²', -m, 'x', -c, '')} = 0.",
+    "Factorising gives (x - {x1})(x - {x2}) = 0, so x = {x1} or x = {x2}.",
+    "The larger x-coordinate is {x2}.",
+]
+where = ["m != 0", "c != 0"]
+[templates.vars]
+x1 = "randint(-5, 3)"
+gap = "randint(2, 6)"
+x2 = "x1 + gap"
+m = "x1 + x2"
+c = "-x1 * x2"
+
+[[templates]]
+id = "sss2_simultaneous_linear_quadratic_t2"
+concept = "sss2_simultaneous_linear_quadratic"
+difficulty = 0.7
+type = "short_answer"
+prompt = "Solve simultaneously: x + y = {s} and xy = {p}. What is the positive difference |x - y| between the two numbers?"
+answer = "y_val - x_val"
+format = "int"
+checks = ["x_val + y_val == s", "x_val * y_val == p", "answer > 0"]
+working = [
+    "Substitute y = {s} - x into xy = {p} to get x² - {s}x + {p} = 0.",
+    "The solutions are ({x_val}, {y_val}) and ({y_val}, {x_val}).",
+    "The positive difference is |{y_val} - {x_val}| = {answer}.",
+]
+[templates.vars]
+x_val = "randint(1, 8)"
+diff = "randint(2, 7)"
+y_val = "x_val + diff"
+s = "x_val + y_val"
+p = "x_val * y_val"
+
+[[templates]]
+id = "sss2_simultaneous_graphs_t1"
+concept = "sss2_simultaneous_graphs"
+difficulty = 0.45
+type = "short_answer"
+prompt = "The graphs of y = {m1}x + {c1} and y = {m2}x + {c2} intersect at a point. Find the x-coordinate of the point of intersection."
+answer = "x0"
+format = "int"
+checks = ["m1 * x0 + c1 == m2 * x0 + c2"]
+working = [
+    "At the point of intersection, {m1}x + {c1} = {m2}x + {c2}.",
+    "Rearranging gives {m1 - m2}x = {c2 - c1}, so x = {x0}.",
+]
+where = ["m1 != m2", "c1 != 0", "c2 != 0"]
+[templates.vars]
+x0 = "randint(-6, 6)"
+y0 = "randint(-8, 12)"
+m1 = "randint(2, 6)"
+m2 = "randint(-4, 1)"
+c1 = "y0 - m1 * x0"
+c2 = "y0 - m2 * x0"
+
+[[templates]]
+id = "sss2_simultaneous_graphs_t2"
+concept = "sss2_simultaneous_graphs"
+difficulty = 0.65
+type = "multiple_choice"
+prompt = "You have drawn the graph of y = {poly(1, 'x²', b, 'x', c, '')}. Which straight line should you draw on the same axes to solve {poly(1, 'x²', b - m, 'x', c - k, '')} = 0?"
+answer = "'y = ' + poly(m, 'x', k, '')"
+format = "text"
+options = [
+    "'y = ' + poly(-m, 'x', -k, '')",
+    "'y = ' + poly(m, 'x', -k, '')",
+    "'y = ' + poly(-m, 'x', k, '')",
+]
+working = [
+    "Rearrange {poly(1, 'x²', b - m, 'x', c - k, '')} = 0 to isolate {poly(1, 'x²', b, 'x', c, '')}.",
+    "Add {poly(m, 'x', k, '')} to both sides: draw {answer}.",
+]
+where = ["b != 0", "c != 0", "b != m", "c != k"]
+[templates.vars]
+b = "randint(-4, 5)"
+c = "randint(-5, 6)"
+m = "randint(1, 5)"
+k = "randint(1, 6)"
+
+[[templates]]
+id = "sss2_gradient_straight_line_t1"
+concept = "sss2_gradient_straight_line"
+difficulty = 0.4
+type = "short_answer"
+prompt = "Find the gradient of the straight line passing through A({x1}, {y1}) and B({x2}, {y2})."
+answer = "frac(y2 - y1, x2 - x1)"
+format = "fraction"
+checks = ["answer * (x2 - x1) == y2 - y1"]
+working = [
+    "Gradient m = (y₂ - y₁) / (x₂ - x₁).",
+    "m = ({y2} - {y1}) / ({x2} - {x1}) = {y2 - y1} / {x2 - x1} = {answer}.",
+]
+[templates.vars]
+x1 = "randint(-6, 4)"
+dx = "randint(2, 8)"
+x2 = "x1 + dx"
+y1 = "randint(-8, 8)"
+dy = "choice(-9, -8, -6, -5, -4, -3, -2, 2, 3, 4, 5, 6, 8, 9)"
+y2 = "y1 + dy"
+
+[[templates]]
+id = "sss2_gradient_straight_line_t2"
+concept = "sss2_gradient_straight_line"
+difficulty = 0.6
+type = "short_answer"
+prompt = "A straight line has gradient {m} and passes through ({x0}, {y0}). Find its y-intercept c in y = mx + c."
+answer = "y0 - m * x0"
+format = "int"
+checks = ["m * x0 + answer == y0"]
+working = [
+    "Substitute x = {x0}, y = {y0} and m = {m} into y = mx + c.",
+    "{y0} = {m}({x0}) + c, so c = {y0} - {m * x0} = {answer}.",
+]
+where = ["x0 != 0"]
+[templates.vars]
+m = "choice(-5, -4, -3, -2, 2, 3, 4, 5)"
+x0 = "randint(-5, 5)"
+y0 = "randint(-10, 12)"
+
+[[templates]]
+id = "sss2_gradient_of_curve_t1"
+concept = "sss2_gradient_of_curve"
+difficulty = 0.5
+type = "short_answer"
+prompt = "Estimate the gradient of the curve y = x² + {b}x at x = {x0} by finding the gradient of the chord from x = {x0 - 1} to x = {x0 + 1}."
+answer = "2 * x0 + b"
+format = "int"
+checks = ["answer == ((x0 + 1) ** 2 + b * (x0 + 1) - ((x0 - 1) ** 2 + b * (x0 - 1))) // 2"]
+working = [
+    "At x = {x0 - 1}, y = {(x0 - 1) ** 2 + b * (x0 - 1)}. At x = {x0 + 1}, y = {(x0 + 1) ** 2 + b * (x0 + 1)}.",
+    "Chord gradient = ({(x0 + 1) ** 2 + b * (x0 + 1)} - {(x0 - 1) ** 2 + b * (x0 - 1)}) / ({x0 + 1} - {x0 - 1}) = {answer}.",
+]
+where = ["b != 0"]
+[templates.vars]
+b = "randint(-5, 6)"
+x0 = "randint(-3, 6)"
+
+[[templates]]
+id = "sss2_gradient_of_curve_t2"
+concept = "sss2_gradient_of_curve"
+difficulty = 0.65
+type = "short_answer"
+prompt = "A tangent to a curve passes through ({x1}, {y1}) and ({x2}, {y2}). What is the gradient of the curve at the point of tangency?"
+answer = "m"
+format = "int"
+checks = ["m * (x2 - x1) == y2 - y1"]
+working = [
+    "The gradient of a curve at a point equals the gradient of its tangent there.",
+    "m = ({y2} - {y1}) / ({x2} - {x1}) = {y2 - y1} / {x2 - x1} = {m}.",
+]
+[templates.vars]
+x1 = "randint(-4, 4)"
+dx = "randint(2, 6)"
+x2 = "x1 + dx"
+m = "choice(-5, -4, -3, -2, -1, 1, 2, 3, 4, 5)"
+y1 = "randint(-6, 8)"
+y2 = "y1 + m * dx"

@@ -1,0 +1,154 @@
+# Dynamic question templates for SS2 Maths — Topic 05: Algebraic Fractions and Surds
+# Covers: sss2_algebraic_fraction_operations, sss2_algebraic_fraction_equations,
+#         sss2_surds_simplify, sss2_surds_rationalise
+
+[[templates]]
+id = "sss2_algebraic_fraction_operations_t1"
+concept = "sss2_algebraic_fraction_operations"
+difficulty = 0.45
+type = "short_answer"
+prompt = "Express {a}/x + {b}/({k}x) as a single fraction c/({k}x). What is the value of c?"
+answer = "a * k + b"
+format = "int"
+checks = ["answer == a * k + b"]
+working = [
+    "The common denominator is {k}x.",
+    "{a}/x = {a * k}/({k}x), so {a * k}/({k}x) + {b}/({k}x) = {answer}/({k}x).",
+]
+where = ["gcd(a * k + b, k) == 1"]
+[templates.vars]
+a = "randint(2, 9)"
+b = "randint(1, 9)"
+k = "randint(2, 6)"
+
+[[templates]]
+id = "sss2_algebraic_fraction_operations_t2"
+concept = "sss2_algebraic_fraction_operations"
+difficulty = 0.6
+type = "short_answer"
+prompt = "Simplify ({a}x² - {a * r * r}) / (x - {r}) and evaluate the simplified expression when x = {x0}."
+answer = "a * (x0 + r)"
+format = "int"
+checks = ["answer * (x0 - r) == a * x0 * x0 - a * r * r"]
+working = [
+    "Factorise the numerator: {a}(x² - {r * r}) = {a}(x - {r})(x + {r}).",
+    "Cancel (x - {r}) to get {a}(x + {r}).",
+    "At x = {x0}: {a}({x0} + {r}) = {answer}.",
+]
+where = ["x0 != r"]
+[templates.vars]
+a = "randint(2, 7)"
+r = "randint(2, 8)"
+x0 = "randint(2, 10)"
+
+[[templates]]
+id = "sss2_algebraic_fraction_equations_t1"
+concept = "sss2_algebraic_fraction_equations"
+difficulty = 0.5
+type = "short_answer"
+prompt = "Solve for x: {top} / (x + {b}) = {rhs}."
+answer = "x0"
+format = "int"
+checks = ["rhs * (x0 + b) == top"]
+working = [
+    "Multiply both sides by (x + {b}): {top} = {rhs}(x + {b}).",
+    "Divide by {rhs}: x + {b} = {x0 + b}, so x = {x0}.",
+]
+[templates.vars]
+x0 = "randint(2, 12)"
+b = "randint(1, 9)"
+rhs = "randint(2, 7)"
+top = "rhs * (x0 + b)"
+
+[[templates]]
+id = "sss2_algebraic_fraction_equations_t2"
+concept = "sss2_algebraic_fraction_equations"
+difficulty = 0.65
+type = "short_answer"
+prompt = "For what value of x is the algebraic fraction ({p}x + {q}) / ({a}x - {b}) undefined?"
+answer = "frac(b, a)"
+format = "fraction"
+checks = ["answer * a == b"]
+working = [
+    "An algebraic fraction is undefined when its denominator equals 0.",
+    "Set {a}x - {b} = 0, giving x = {b}/{a} = {answer}.",
+]
+[templates.vars]
+p = "randint(1, 6)"
+q = "randint(1, 9)"
+a = "randint(2, 8)"
+b = "randint(1, 15)"
+
+[[templates]]
+id = "sss2_surds_simplify_t1"
+concept = "sss2_surds_simplify"
+difficulty = 0.45
+type = "short_answer"
+prompt = "Simplify √{rad} into the form a√{s} (in simplest surd form). What is the value of a?"
+answer = "k"
+format = "int"
+checks = ["k * k * s == rad"]
+working = [
+    "Write {rad} as {k * k} × {s} = {k}² × {s}.",
+    "So √{rad} = {k}√{s}, giving a = {k}.",
+]
+[templates.vars]
+k = "randint(2, 10)"
+s = "choice(2, 3, 5, 6, 7)"
+rad = "k * k * s"
+
+[[templates]]
+id = "sss2_surds_simplify_t2"
+concept = "sss2_surds_simplify"
+difficulty = 0.6
+type = "short_answer"
+prompt = "Simplify √{r1} + √{r2} into the form m√{s}. What is the value of m?"
+answer = "k1 + k2"
+format = "int"
+checks = ["k1 * k1 * s == r1", "k2 * k2 * s == r2"]
+working = [
+    "√{r1} = {k1}√{s} and √{r2} = {k2}√{s}.",
+    "Adding like surds: ({k1} + {k2})√{s} = {answer}√{s}, so m = {answer}.",
+]
+where = ["k1 != k2"]
+[templates.vars]
+s = "choice(2, 3, 5, 7)"
+k1 = "randint(2, 7)"
+k2 = "randint(2, 8)"
+r1 = "k1 * k1 * s"
+r2 = "k2 * k2 * s"
+
+[[templates]]
+id = "sss2_surds_rationalise_t1"
+concept = "sss2_surds_rationalise"
+difficulty = 0.5
+type = "short_answer"
+prompt = "Rationalise the denominator of {top} / √{s}. Your answer is k√{s}. What is k?"
+answer = "k"
+format = "int"
+checks = ["k * s == top"]
+working = [
+    "Multiply numerator and denominator by √{s}: ({top}√{s}) / {s}.",
+    "Since {top} ÷ {s} = {k}, the simplified result is {k}√{s}, so k = {k}.",
+]
+[templates.vars]
+s = "choice(2, 3, 5, 7)"
+k = "randint(2, 12)"
+top = "k * s"
+
+[[templates]]
+id = "sss2_surds_rationalise_t2"
+concept = "sss2_surds_rationalise"
+difficulty = 0.7
+type = "short_answer"
+prompt = "Expand and simplify ({a} + √{s})({a} - √{s})."
+answer = "a * a - s"
+format = "int"
+checks = ["answer == a * a - s"]
+working = [
+    "Use the difference of two squares: (a + √b)(a - √b) = a² - b.",
+    "({a} + √{s})({a} - √{s}) = {a}² - {s} = {a * a} - {s} = {answer}.",
+]
+[templates.vars]
+a = "randint(3, 12)"
+s = "choice(2, 3, 5, 6, 7)"
