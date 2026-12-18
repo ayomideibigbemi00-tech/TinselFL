@@ -63,3 +63,7 @@ included.
 - **Mock and BECE examinations** are assessment events, not concepts.
 - **Drawing histograms and bar charts** in the app needs image support.
   `jss3_grouped_data` teaches reading grouped data from tables.
+
+
+## Added NERDC alignment concepts
+- `jss3_angle_triangle_constructions`: Constructing special angles (60°, 30°, 90°, 45°) and triangles with ruler and compasses (Term 3, Week 1).

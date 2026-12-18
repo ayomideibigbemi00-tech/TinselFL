@@ -58,3 +58,7 @@ topics, but differ slightly in order and in some sub-topics.
   that runs through each week, is not a separate concept.
 - **Group projects** (such as making a prime number chart) are classroom
   activities and are out of scope.
+
+
+## Added NERDC alignment concepts
+- `jss1_basic_constructions`: Geometric constructions — bisecting line segments and angles with ruler and compasses (Term 3, Week 4).

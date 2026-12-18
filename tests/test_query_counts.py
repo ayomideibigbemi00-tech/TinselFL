@@ -116,7 +116,7 @@ def test_concept_list_matches_one_at_a_time_lookups(maths):
     concepts = ConceptRepository(maths)
     every = concepts.get_all()
 
-    assert len(every) == 214
+    assert len(every) == 218
     assert any(concept.prerequisites for concept in every)
     assert every == [concepts.get(concept.concept_id) for concept in every]
 
@@ -210,7 +210,7 @@ def test_counts_are_per_concept(maths):
     concept_of = QuestionRepository(maths).concept_ids_by_question()
     per_concept = Counter(concept_of.values())
 
-    assert len(per_concept) == 214
+    assert len(per_concept) == 218
     assert min(per_concept.values()) >= 15
 
 

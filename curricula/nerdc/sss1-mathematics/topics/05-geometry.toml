@@ -2200,3 +2200,363 @@ Answer: 22
 """
 difficulty = 0.95
 generated = true
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "sss1_geometric_constructions"
+name = "Constructing triangles, quadrilaterals and angles"
+description = "Construct compound angles (75°, 105°, 120°, 135°), triangles, parallelograms and trapeziums with ruler and compasses, and verify geometric constraints."
+prerequisites = ["jss3_angle_triangle_constructions", "sss1_loci"]
+
+[[concepts.lessons]]
+title = "Constructing compound angles with ruler and compasses"
+body = """
+By combining and bisecting 60° and 90°:
+- 120° = 60° + 60°
+- 75° = midpoint of 60° and 90°
+- 105° = midpoint of 90° and 120°
+- 135° = 90° + 45°
+- 150° = 180° - 30°
+"""
+regular = """
+Compound compass angles come from adding or bisecting 60° and 90°: 120° = 60°+60°, 75° = midpoint of 60° and 90°, 105° = midpoint of 90° and 120°, 135° = 90°+45°.
+"""
+
+[[concepts.lessons]]
+title = "Constructing quadrilaterals and checking measurements"
+body = """
+To construct a parallelogram ABCD given AB, AD and ∠BAD:
+1. Draw base AB.
+2. Construct ∠BAD at A and mark off AD.
+3. Intersect an arc of radius AB from D with an arc of radius AD from B to locate C.
+4. Join BC and DC. Verify that ∠ABC = 180° - ∠BAD.
+"""
+regular = """
+Construct a parallelogram from AB, AD and ∠BAD by drawing AB, constructing ∠BAD to locate D, then intersecting arcs of radius AB from D and radius AD from B to locate C.
+"""
+
+[[concepts.examples]]
+title = "Bisecting between 60° and 90°"
+body = """
+Find the angle obtained by bisecting between 60° and 90°.
+
+1. Midpoint = (60° + 90°) ÷ 2 = 75°.
+
+Answer: 75°.
+"""
+regular = """
+(60° + 90°) ÷ 2 = 75°.
+
+Answer: 75°.
+"""
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Bisecting between 90° and 120°"
+body = """
+Find the angle obtained by bisecting between 90° and 120°.
+
+1. Midpoint = (90° + 120°) ÷ 2 = 105°.
+
+Answer: 105°.
+"""
+regular = """
+(90° + 120°) ÷ 2 = 105°.
+
+Answer: 105°.
+"""
+difficulty = 0.22
+
+[[concepts.examples]]
+title = "Bisecting between 120° and 150°"
+body = """
+Find the angle obtained by bisecting between 120° and 150°.
+
+1. Midpoint = (120° + 150°) ÷ 2 = 135°.
+
+Answer: 135°.
+"""
+regular = """
+(120° + 150°) ÷ 2 = 135°.
+
+Answer: 135°.
+"""
+difficulty = 0.29
+
+[[concepts.examples]]
+title = "Bisecting between 30° and 60°"
+body = """
+Find the angle obtained by bisecting between 30° and 60°.
+
+1. Midpoint = (30° + 60°) ÷ 2 = 45°.
+
+Answer: 45°.
+"""
+regular = """
+(30° + 60°) ÷ 2 = 45°.
+
+Answer: 45°.
+"""
+difficulty = 0.36
+
+[[concepts.examples]]
+title = "Bisecting between 90° and 180°"
+body = """
+Find the angle obtained by bisecting between 90° and 180°.
+
+1. Midpoint = (90° + 180°) ÷ 2 = 135°.
+
+Answer: 135°.
+"""
+regular = """
+(90° + 180°) ÷ 2 = 135°.
+
+Answer: 135°.
+"""
+difficulty = 0.43
+
+[[concepts.examples]]
+title = "Parallelogram with ∠A = 60°"
+body = """
+Parallelogram ABCD has AB = 8 cm, AD = 5 cm and ∠BAD = 60°. Find ∠ABC.
+
+1. Adjacent angles add to 180°: ∠ABC = 180° - 60° = 120°.
+
+Answer: 120°.
+"""
+regular = """
+180° - 60° = 120°.
+
+Answer: 120°.
+"""
+difficulty = 0.5
+
+[[concepts.examples]]
+title = "Parallelogram with ∠A = 75°"
+body = """
+Parallelogram ABCD has AB = 9 cm, AD = 6 cm and ∠BAD = 75°. Find ∠ABC.
+
+1. Adjacent angles add to 180°: ∠ABC = 180° - 75° = 105°.
+
+Answer: 105°.
+"""
+regular = """
+180° - 75° = 105°.
+
+Answer: 105°.
+"""
+difficulty = 0.57
+
+[[concepts.examples]]
+title = "Parallelogram with ∠A = 45°"
+body = """
+Parallelogram ABCD has AB = 10 cm, AD = 4 cm and ∠BAD = 45°. Find ∠ABC.
+
+1. Adjacent angles add to 180°: ∠ABC = 180° - 45° = 135°.
+
+Answer: 135°.
+"""
+regular = """
+180° - 45° = 135°.
+
+Answer: 135°.
+"""
+difficulty = 0.64
+
+[[concepts.examples]]
+title = "Parallelogram with ∠A = 105°"
+body = """
+Parallelogram ABCD has AB = 7 cm, AD = 5 cm and ∠BAD = 105°. Find ∠ABC.
+
+1. Adjacent angles add to 180°: ∠ABC = 180° - 105° = 75°.
+
+Answer: 75°.
+"""
+regular = """
+180° - 105° = 75°.
+
+Answer: 75°.
+"""
+difficulty = 0.71
+
+[[concepts.examples]]
+title = "Parallelogram with ∠A = 120°"
+body = """
+Parallelogram ABCD has AB = 12 cm, AD = 7 cm and ∠BAD = 120°. Find ∠ABC.
+
+1. Adjacent angles add to 180°: ∠ABC = 180° - 120° = 60°.
+
+Answer: 60°.
+"""
+regular = """
+180° - 120° = 60°.
+
+Answer: 60°.
+"""
+difficulty = 0.78
+
+[[concepts.questions]]
+prompt = "What angle (in degrees) is obtained by bisecting the angle between 60° and 90°?"
+type = "short_answer"
+answer = "75"
+working = """
+1. (60° + 90°) ÷ 2 = 75°.
+
+Answer: 75
+"""
+difficulty = 0.15
+
+[[concepts.questions]]
+prompt = "What angle (in degrees) is obtained by bisecting the angle between 90° and 120°?"
+type = "short_answer"
+answer = "105"
+working = """
+1. (90° + 120°) ÷ 2 = 105°.
+
+Answer: 105
+"""
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "What angle (in degrees) is obtained by bisecting the angle between 120° and 180°?"
+type = "short_answer"
+answer = "150"
+working = """
+1. (120° + 180°) ÷ 2 = 150°.
+
+Answer: 150
+"""
+difficulty = 0.25
+
+[[concepts.questions]]
+prompt = "Parallelogram ABCD has ∠BAD = 60°. Find ∠ABC in degrees."
+type = "short_answer"
+answer = "120"
+working = """
+1. 180° - 60° = 120°.
+
+Answer: 120
+"""
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Parallelogram ABCD has ∠BAD = 75°. Find ∠ABC in degrees."
+type = "short_answer"
+answer = "105"
+working = """
+1. 180° - 75° = 105°.
+
+Answer: 105
+"""
+difficulty = 0.35
+
+[[concepts.questions]]
+prompt = "Parallelogram PQRS is constructed with PQ = 8 cm and PS = 5 cm. Find its perimeter in cm."
+type = "short_answer"
+answer = "26"
+working = """
+1. 2(8 + 5) = 26 cm.
+
+Answer: 26
+"""
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "To construct parallelogram ABCD from AB = 7 cm, AD = 4 cm and ∠BAD = 60°, what compass radius (in cm) is used from D to locate C?"
+type = "short_answer"
+answer = "7"
+working = """
+1. DC = AB = 7 cm.
+
+Answer: 7
+"""
+difficulty = 0.45
+
+[[concepts.questions]]
+prompt = "To construct parallelogram ABCD from AB = 9 cm, AD = 5 cm and ∠BAD = 75°, what compass radius (in cm) is used from B to locate C?"
+type = "short_answer"
+answer = "5"
+working = """
+1. BC = AD = 5 cm.
+
+Answer: 5
+"""
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "An isosceles triangle PQR has base PQ = 8 cm and PR = QR = 10 cm. Its perpendicular bisector meets PQ at M. Find PM in cm."
+type = "short_answer"
+answer = "4"
+working = """
+1. PM = 8 ÷ 2 = 4 cm.
+
+Answer: 4
+"""
+difficulty = 0.55
+
+[[concepts.questions]]
+prompt = "A triangle has two sides of lengths 6 cm and 9 cm. What is the largest whole-number length (in cm) possible for the third side?"
+type = "short_answer"
+answer = "14"
+working = """
+1. Third side < 6 + 9 = 15, so largest whole number is 14 cm.
+
+Answer: 14
+"""
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "A triangle has two sides of lengths 7 cm and 11 cm. What is the largest whole-number length (in cm) possible for the third side?"
+type = "short_answer"
+answer = "17"
+working = """
+1. Third side < 7 + 11 = 18, so largest whole number is 17 cm.
+
+Answer: 17
+"""
+difficulty = 0.65
+
+[[concepts.questions]]
+prompt = "A rhombus ABCD is constructed with side 6 cm and ∠BAD = 60°. What is the length of the shorter diagonal BD in cm?"
+type = "short_answer"
+answer = "6"
+working = """
+1. △ABD is equilateral since AB = AD = 6 cm and ∠BAD = 60°, so BD = 6 cm.
+
+Answer: 6
+"""
+difficulty = 0.7
+
+[[concepts.questions]]
+prompt = "What angle (in degrees) is obtained by bisecting between 30° and 45°? Give a decimal."
+type = "short_answer"
+answer = "37.5"
+working = """
+1. (30° + 45°) ÷ 2 = 37.5°.
+
+Answer: 37.5
+"""
+difficulty = 0.75
+
+[[concepts.questions]]
+prompt = "A rectangle is constructed with length 12 cm and width 5 cm. What is the length of each diagonal in cm?"
+type = "short_answer"
+answer = "13"
+working = """
+1. By Pythagoras, √(12² + 5²) = √169 = 13 cm.
+
+Answer: 13
+"""
+difficulty = 0.8
+
+[[concepts.questions]]
+prompt = "A triangle has two sides 8 cm and 13 cm. How many whole-number lengths are possible for the third side?"
+type = "short_answer"
+answer = "15"
+working = """
+1. 5 < c < 21, so c can be 6, 7, ..., 20: 20 - 6 + 1 = 15 values.
+
+Answer: 15
+"""
+difficulty = 0.85

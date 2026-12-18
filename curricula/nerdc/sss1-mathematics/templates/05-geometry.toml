@@ -143,3 +143,38 @@ checks = ["answer * 2 == b * h"]
 [templates.vars]
 b = "randint(6, 26, 2)"
 h = "randint(4, 18)"
+
+[[templates]]
+id = "sss1_geometric_constructions_t1"
+concept = "sss1_geometric_constructions"
+difficulty = 0.5
+type = "short_answer"
+prompt = "A triangle has two sides of lengths {a} cm and {b} cm. What is the largest whole-number length (in cm) possible for the third side?"
+answer = "a + b - 1"
+format = "int"
+checks = ["a + b > answer", "a + b == answer + 1"]
+working = [
+    "By the triangle inequality, the third side must be strictly less than {a} + {b} = {a + b} cm.",
+    "The largest whole number less than {a + b} is {answer} cm.",
+]
+[templates.vars]
+a = "randint(4, 15)"
+b = "randint(4, 15)"
+
+[[templates]]
+id = "sss1_geometric_constructions_t2"
+concept = "sss1_geometric_constructions"
+difficulty = 0.55
+type = "short_answer"
+prompt = "Parallelogram ABCD is constructed with AB = {ab} cm, AD = {ad} cm and ∠BAD = {ang}°. Find the size of ∠ABC in degrees."
+answer = "180 - ang"
+format = "int"
+checks = ["answer + ang == 180"]
+working = [
+    "Adjacent angles in a parallelogram are supplementary (sum to 180°).",
+    "∠ABC = 180° - {ang}° = {answer}°.",
+]
+[templates.vars]
+ab = "randint(5, 14)"
+ad = "randint(4, 12)"
+ang = "choice(30, 45, 60, 75, 105, 120, 135)"

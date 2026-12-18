@@ -61,6 +61,6 @@ not in the Lagos one, so they are included.
 - **Measuring angles of elevation with an instrument** is a practical activity.
 - **Using four-figure tables and calculators** is not a separate concept.
   Square roots are taught by prime factors and by estimation.
-- **"Quantitative reasoning/aptitude"** puzzles are not separate concepts.
+- **Quantitative aptitude and number patterns** is now covered by `jss2_number_patterns` (Term 2, Week 8).
 - **Circle measurement** was not in the JSS1 bundle, so it is taught here,
   before cylinders and cones.

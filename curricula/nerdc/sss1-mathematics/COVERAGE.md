@@ -68,9 +68,7 @@ topic to the class bundle that teaches it.
 
 ## Known gaps
 
-- **Constructions** (angles of 30°, 45°, 60°, 90°, 120° and 150°; copying an
-  angle; triangles and quadrilaterals from given data) need ruler and compasses.
-  The app can't mark them.
+- **Constructions** (angles of 30°, 45°, 60°, 90°, 120° and 150°; triangles and quadrilaterals from given data) are now covered conceptually and computationally by `sss1_geometric_constructions` (Term 2, Weeks 1–2), though physical drawing still requires paper, ruler, and compasses.
 - **Formal written proofs** of theorems can't be marked automatically. The
   concepts teach each theorem and test it with calculations and with questions
   about which reasons apply.

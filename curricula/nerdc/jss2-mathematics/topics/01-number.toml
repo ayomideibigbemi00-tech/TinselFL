@@ -1221,3 +1221,377 @@ Answer: 3
 """
 difficulty = 0.95
 generated = true
+
+# ---------------------------------------------------------------------------
+
+[[concepts]]
+id = "jss2_number_patterns"
+name = "Quantitative aptitude and number patterns"
+description = "Identify rules in number sequences, find missing terms, and solve quantitative reasoning puzzles."
+prerequisites = ["jss1_bodmas", "jss2_squares_square_roots"]
+
+[[concepts.lessons]]
+title = "Finding the rule of a number pattern"
+body = """
+A number pattern (sequence) follows a rule from one term to the next.
+
+Common rules to check:
+1. Constant difference (add or subtract the same number each time): e.g. 5, 9, 13, 17, ... (add 4).
+2. Constant ratio (multiply or divide by the same number each time): e.g. 3, 6, 12, 24, ... (multiply by 2).
+3. Changing differences: e.g. 2, 5, 10, 17, 26, ... (differences are +3, +5, +7, +9).
+4. Square or triangular numbers: 1, 4, 9, 16, 25, ... (1², 2², 3², 4², 5²).
+
+Always test your rule on at least three terms before using it to find a missing number.
+"""
+regular = """
+Check whether a pattern adds a fixed number, multiplies by a fixed number, uses growing differences, or uses squares. Verify the rule on at least three terms before predicting the next.
+"""
+
+[[concepts.lessons]]
+title = "Quantitative reasoning puzzles"
+body = """
+Quantitative aptitude questions often show two or three worked number diagrams that all obey the same hidden arithmetic rule.
+
+To solve them:
+1. Look at the first example and test simple operations (+, -, ×, ÷, squares) connecting the inputs to the output.
+2. Check that the exact same rule works on the second example.
+3. Apply the confirmed rule to find the missing number.
+"""
+regular = """
+In quantitative reasoning puzzles, deduce the arithmetic rule from the first sample, verify it on the second sample, then apply it to find the unknown value.
+"""
+
+[[concepts.examples]]
+title = "Constant difference +4"
+body = """
+Find the next term: 3, 7, 11, 15, ...
+
+1. Each term increases by 4.
+2. Next term = 15 + 4 = 19.
+
+Answer: 19.
+"""
+regular = """
+Add 4: 15 + 4 = 19.
+
+Answer: 19.
+"""
+difficulty = 0.15
+
+[[concepts.examples]]
+title = "Constant difference +7"
+body = """
+Find the next term: 5, 12, 19, 26, ...
+
+1. Each term increases by 7.
+2. Next term = 26 + 7 = 33.
+
+Answer: 33.
+"""
+regular = """
+Add 7: 26 + 7 = 33.
+
+Answer: 33.
+"""
+difficulty = 0.22
+
+[[concepts.examples]]
+title = "Constant difference +6"
+body = """
+Find the next term: 10, 16, 22, 28, ...
+
+1. Each term increases by 6.
+2. Next term = 28 + 6 = 34.
+
+Answer: 34.
+"""
+regular = """
+Add 6: 28 + 6 = 34.
+
+Answer: 34.
+"""
+difficulty = 0.29
+
+[[concepts.examples]]
+title = "Constant difference +9"
+body = """
+Find the next term: 8, 17, 26, 35, ...
+
+1. Each term increases by 9.
+2. Next term = 35 + 9 = 44.
+
+Answer: 44.
+"""
+regular = """
+Add 9: 35 + 9 = 44.
+
+Answer: 44.
+"""
+difficulty = 0.36
+
+[[concepts.examples]]
+title = "Constant difference +11"
+body = """
+Find the next term: 12, 23, 34, 45, ...
+
+1. Each term increases by 11.
+2. Next term = 45 + 11 = 56.
+
+Answer: 56.
+"""
+regular = """
+Add 11: 45 + 11 = 56.
+
+Answer: 56.
+"""
+difficulty = 0.43
+
+[[concepts.examples]]
+title = "Hidden rule ×2"
+body = """
+If (2, 3) → 10 and (4, 5) → 18, find (6, 7).
+
+1. Rule: add the two numbers and multiply by 2.
+2. 2 × (6 + 7) = 26.
+
+Answer: 26.
+"""
+regular = """
+Rule: 2(a + b). So 2(6 + 7) = 26.
+
+Answer: 26.
+"""
+difficulty = 0.5
+
+[[concepts.examples]]
+title = "Hidden rule ×3"
+body = """
+If (2, 3) → 15 and (4, 5) → 27, find (6, 7).
+
+1. Rule: add the two numbers and multiply by 3.
+2. 3 × (6 + 7) = 39.
+
+Answer: 39.
+"""
+regular = """
+Rule: 3(a + b). So 3(6 + 7) = 39.
+
+Answer: 39.
+"""
+difficulty = 0.57
+
+[[concepts.examples]]
+title = "Hidden rule ×4"
+body = """
+If (2, 3) → 20 and (4, 5) → 36, find (6, 7).
+
+1. Rule: add the two numbers and multiply by 4.
+2. 4 × (6 + 7) = 52.
+
+Answer: 52.
+"""
+regular = """
+Rule: 4(a + b). So 4(6 + 7) = 52.
+
+Answer: 52.
+"""
+difficulty = 0.64
+
+[[concepts.examples]]
+title = "Hidden rule ×5"
+body = """
+If (2, 3) → 25 and (4, 5) → 45, find (6, 7).
+
+1. Rule: add the two numbers and multiply by 5.
+2. 5 × (6 + 7) = 65.
+
+Answer: 65.
+"""
+regular = """
+Rule: 5(a + b). So 5(6 + 7) = 65.
+
+Answer: 65.
+"""
+difficulty = 0.71
+
+[[concepts.examples]]
+title = "Hidden rule ×6"
+body = """
+If (2, 3) → 30 and (4, 5) → 54, find (6, 7).
+
+1. Rule: add the two numbers and multiply by 6.
+2. 6 × (6 + 7) = 78.
+
+Answer: 78.
+"""
+regular = """
+Rule: 6(a + b). So 6(6 + 7) = 78.
+
+Answer: 78.
+"""
+difficulty = 0.78
+
+[[concepts.questions]]
+prompt = "Find the next number in the sequence: 4, 9, 14, 19, ..."
+type = "short_answer"
+answer = "24"
+working = """
+1. Add 5 each time: 19 + 5 = 24.
+
+Answer: 24
+"""
+difficulty = 0.15
+
+[[concepts.questions]]
+prompt = "Find the next number in the sequence: 7, 13, 19, 25, ..."
+type = "short_answer"
+answer = "31"
+working = """
+1. Add 6 each time: 25 + 6 = 31.
+
+Answer: 31
+"""
+difficulty = 0.2
+
+[[concepts.questions]]
+prompt = "Find the next number in the decreasing sequence: 50, 43, 36, 29, ..."
+type = "short_answer"
+answer = "22"
+working = """
+1. Subtract 7 each time: 29 - 7 = 22.
+
+Answer: 22
+"""
+difficulty = 0.25
+
+[[concepts.questions]]
+prompt = "What is the next square number in the sequence: 9, 16, 25, 36, 49, ...?"
+type = "short_answer"
+answer = "64"
+working = """
+1. The terms are 3², 4², 5², 6², 7²; next is 8² = 64.
+
+Answer: 64
+"""
+difficulty = 0.3
+
+[[concepts.questions]]
+prompt = "Find the missing number in the sequence: 2, 6, 18, ___, 162."
+type = "short_answer"
+answer = "54"
+working = """
+1. Multiply by 3 each time: 18 × 3 = 54.
+
+Answer: 54
+"""
+difficulty = 0.35
+
+[[concepts.questions]]
+prompt = "Find the next term in the sequence: 1, 1, 2, 3, 5, 8, 13, ..."
+type = "short_answer"
+answer = "21"
+working = """
+1. Add the previous two terms: 8 + 13 = 21.
+
+Answer: 21
+"""
+difficulty = 0.4
+
+[[concepts.questions]]
+prompt = "Find the next term in the sequence: 3, 6, 11, 18, 27, ..."
+type = "short_answer"
+answer = "38"
+working = """
+1. Differences are +3, +5, +7, +9; next is +11, so 27 + 11 = 38.
+
+Answer: 38
+"""
+difficulty = 0.45
+
+[[concepts.questions]]
+prompt = "Find the next term in the triangular number pattern: 1, 3, 6, 10, 15, ..."
+type = "short_answer"
+answer = "21"
+working = """
+1. Differences are +2, +3, +4, +5; next is +6, so 15 + 6 = 21.
+
+Answer: 21
+"""
+difficulty = 0.5
+
+[[concepts.questions]]
+prompt = "In a reasoning puzzle, (2, 5) → 14 and (3, 7) → 20. Using the same rule, find (4, 9)."
+type = "short_answer"
+answer = "26"
+working = """
+1. Rule is 2(a + b). 2(4 + 9) = 26.
+
+Answer: 26
+"""
+difficulty = 0.55
+
+[[concepts.questions]]
+prompt = "In a reasoning puzzle, (3, 4) → 13 and (5, 2) → 11. Using the same rule (a × b + 1), find (6, 4)."
+type = "short_answer"
+answer = "25"
+working = """
+1. (6 × 4) + 1 = 25.
+
+Answer: 25
+"""
+difficulty = 0.6
+
+[[concepts.questions]]
+prompt = "In a reasoning puzzle, (3, 5) → 17 and (4, 6) → 26. Using the same rule, find (5, 7)."
+type = "short_answer"
+answer = "37"
+working = """
+1. Rule is a × b + 2. (5 × 7) + 2 = 37.
+
+Answer: 37
+"""
+difficulty = 0.65
+
+[[concepts.questions]]
+prompt = "Find the 6th term of the pattern: 2, 5, 10, 17, 26, ..."
+type = "short_answer"
+answer = "37"
+working = """
+1. Rule is n² + 1: 6² + 1 = 37.
+
+Answer: 37
+"""
+difficulty = 0.7
+
+[[concepts.questions]]
+prompt = "In a code, 4 * 3 = 16 and 5 * 2 = 14. Using the rule 2(a + b) + 2, find 6 * 5."
+type = "short_answer"
+answer = "24"
+working = """
+1. 2(6 + 5) + 2 = 24.
+
+Answer: 24
+"""
+difficulty = 0.75
+
+[[concepts.questions]]
+prompt = "Find the missing number: 100, 81, 64, ___, 36, 25."
+type = "short_answer"
+answer = "49"
+working = """
+1. Descending squares: 10², 9², 8², 7² = 49.
+
+Answer: 49
+"""
+difficulty = 0.8
+
+[[concepts.questions]]
+prompt = "A pattern follows the rule: double the previous term and add 1. Starting from 2 (2, 5, 11, 23, ...), what is the 5th term?"
+type = "short_answer"
+answer = "47"
+working = """
+1. 2 × 23 + 1 = 47.
+
+Answer: 47
+"""
+difficulty = 0.85

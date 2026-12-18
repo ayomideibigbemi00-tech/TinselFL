@@ -213,3 +213,37 @@ parts = "choice((1, 2, 3), (1, 3, 5), (2, 3, 4), (3, 4, 5), (1, 4, 5), (2, 3, 7)
 p = "parts[0]"
 q = "parts[1]"
 r = "parts[2]"
+
+[[templates]]
+id = "jss1_basic_constructions_t1"
+concept = "jss1_basic_constructions"
+difficulty = 0.35
+type = "short_answer"
+prompt = "The perpendicular bisector of a line segment AB of length {length} cm meets AB at M. What is the length of AM in cm?"
+answer = "length // 2"
+format = "int"
+checks = ["2 * answer == length"]
+working = [
+    "A perpendicular bisector cuts the line segment into two equal halves.",
+    "AM = {length} ÷ 2 = {answer} cm.",
+]
+[templates.vars]
+half_l = "randint(3, 25)"
+length = "2 * half_l"
+
+[[templates]]
+id = "jss1_basic_constructions_t2"
+concept = "jss1_basic_constructions"
+difficulty = 0.45
+type = "short_answer"
+prompt = "Angle ABC = {ang}°. Ray BD is constructed as the bisector of angle ABC. Find angle ABD in degrees."
+answer = "ang // 2"
+format = "int"
+checks = ["2 * answer == ang"]
+working = [
+    "An angle bisector divides the angle into two equal halves.",
+    "∠ABD = {ang}° ÷ 2 = {answer}°.",
+]
+[templates.vars]
+half_a = "randint(12, 84)"
+ang = "2 * half_a"

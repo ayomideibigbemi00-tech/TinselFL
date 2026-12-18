@@ -194,3 +194,38 @@ k = "randint(1, 10)"
 r = "14 * k"
 sector = "11 * 14 * k * k"
 tri = "98 * k * k"
+
+[[templates]]
+id = "jss3_angle_triangle_constructions_t1"
+concept = "jss3_angle_triangle_constructions"
+difficulty = 0.45
+type = "true_false"
+prompt = "A triangle can be constructed with side lengths {a} cm, {b} cm and {c} cm."
+answer = "a + b > c"
+working = [
+    "Check the triangle inequality: the sum of the two shorter sides ({a} + {b} = {a + b} cm) must be strictly greater than the longest side ({c} cm).",
+]
+where = ["a <= b", "b <= c"]
+[templates.vars]
+a = "randint(3, 10)"
+b = "randint(a, 12)"
+delta = "choice(-3, -2, -1, 0, 1, 2, 3)"
+c = "a + b + delta"
+
+[[templates]]
+id = "jss3_angle_triangle_constructions_t2"
+concept = "jss3_angle_triangle_constructions"
+difficulty = 0.55
+type = "short_answer"
+prompt = "To construct △ABC, you draw base AB and construct ∠CAB = {ang1}° and ∠CBA = {ang2}°. When the two rays meet at C, what is the size of ∠ACB in degrees?"
+answer = "180 - ang1 - ang2"
+format = "int"
+checks = ["answer + ang1 + ang2 == 180", "answer > 10"]
+working = [
+    "Angles in a triangle add up to 180°.",
+    "∠ACB = 180° - {ang1}° - {ang2}° = {answer}°.",
+]
+where = ["ang1 + ang2 <= 150"]
+[templates.vars]
+ang1 = "choice(30, 45, 60, 75, 90)"
+ang2 = "choice(30, 45, 60, 75)"

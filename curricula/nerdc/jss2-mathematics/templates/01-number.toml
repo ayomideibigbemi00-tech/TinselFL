@@ -79,3 +79,43 @@ checks = ["answer * answer == sq"]
 [templates.vars]
 r = "randint(6, 40)"
 sq = "r * r"
+
+[[templates]]
+id = "jss2_number_patterns_t1"
+concept = "jss2_number_patterns"
+difficulty = 0.35
+type = "short_answer"
+prompt = "Find the next number in the sequence: {a}, {a + d}, {a + 2 * d}, {a + 3 * d}, ..."
+answer = "a + 4 * d"
+format = "int"
+checks = ["answer == a + 4 * d"]
+working = [
+    "Each term increases by {d}.",
+    "Next term = {a + 3 * d} + {d} = {answer}.",
+]
+[templates.vars]
+a = "randint(2, 20)"
+d = "randint(3, 12)"
+
+[[templates]]
+id = "jss2_number_patterns_t2"
+concept = "jss2_number_patterns"
+difficulty = 0.55
+type = "short_answer"
+prompt = "In a quantitative reasoning rule, ({x1}, {y1}) → {k * (x1 + y1)} and ({x2}, {y2}) → {k * (x2 + y2)}. Using the same rule, find the output for ({x3}, {y3})."
+answer = "k * (x3 + y3)"
+format = "int"
+checks = ["answer == k * (x3 + y3)"]
+working = [
+    "The rule adds the two numbers and multiplies the sum by {k}.",
+    "For ({x3}, {y3}): {k} × ({x3} + {y3}) = {k} × {x3 + y3} = {answer}.",
+]
+where = ["x1 != x2", "x2 != x3"]
+[templates.vars]
+k = "randint(2, 6)"
+x1 = "randint(2, 7)"
+y1 = "randint(3, 8)"
+x2 = "randint(2, 8)"
+y2 = "randint(3, 9)"
+x3 = "randint(4, 11)"
+y3 = "randint(4, 11)"

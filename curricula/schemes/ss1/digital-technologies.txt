@@ -33,5 +33,6 @@ Week 5: Introduction to databases
 Week 6: Managing a database; tables, queries and forms
 Week 7: Emerging technologies: AI, IoT and blockchain
 Week 8: Emerging technologies: virtual reality and drones
-Week 9: Revision
-Week 10: Examination
+Week 9: Introduction to programming; algorithms, flowcharts and Python basics
+Week 10: Revision
+Week 11: Examination
