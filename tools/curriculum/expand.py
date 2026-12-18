@@ -124,6 +124,25 @@ def expand_bundle(bundle: Path, *, check: bool) -> list[Path]:
             seen.add(concept_id)
 
             if concept_id not in generators:
+                examples = [
+                    item
+                    for item in concept.get("examples", [])
+                    if not item.get("generated")
+                ]
+                questions = [
+                    item
+                    for item in concept.get("questions", [])
+                    if not item.get("generated")
+                ]
+                if len(examples) >= MIN_EXAMPLES and len(questions) >= MIN_QUESTIONS:
+                    _rank_handwritten(examples)
+                    concept["examples"] = sorted(
+                        examples, key=lambda item: item["difficulty"]
+                    )
+                    concept["questions"] = sorted(
+                        questions, key=lambda item: item["difficulty"]
+                    )
+                    continue
                 raise ValueError(f"No generator for {concept_id}")
 
             expand_concept(concept, generators[concept_id], concept_id)
