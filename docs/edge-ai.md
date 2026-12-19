@@ -1,8 +1,24 @@
 # On-Device Edge AI: Quantized Deep Knowledge Tracing (Edge-DKT)
 
-Status: **benchmarked & verified locally.** Runs completely offline on CPU via
-ONNX Runtime (`src/tinsel_fl/edge_ai/inference.py`, zero PyTorch dependency at
-inference time) alongside the Phase 2 School-in-a-Box edge node.
+Status: **prototype, trained and tested on simulated learners only.** It runs
+offline on CPU via ONNX Runtime (`src/tinsel_fl/edge_ai/inference.py`, no
+PyTorch needed at inference time).
+
+What this does and does not show:
+
+- **Simulated data.** Every learner and answer comes from
+  `tinsel_fl.simulation`, which generates answers from a simple ability-minus-
+  difficulty model. The ROC-AUC below measures how well the network recovers
+  that simulator, not how well it predicts real Nigerian learners.
+- **No baseline yet.** It has not been compared with Tinsel's current mastery
+  estimator or with a plain Rasch/logistic model on the same split, so there
+  is no evidence yet that it is better than what the product already does.
+  The mastery estimator stays unchanged until such a comparison is done.
+- **Not wired in.** Nothing in the product, the API or the School-in-a-Box
+  edge worker uses this model yet.
+- **Not checked by CI.** CI does not install PyTorch, so
+  `tests/test_fl_edge_ai.py` is skipped there. The numbers below were measured
+  on the author's laptop and have not been re-run independently.
 
 ## Architecture
 
@@ -43,7 +59,9 @@ py -3.14 -m venv .venv-edge
   mean probability drift `0.00625` (max `0.02690`) and virtually identical
   ROC-AUC (`0.7775 → 0.7776`).
 - **Single-learner CPU latency:** **0.149 ms p50** (`0.172 ms` p95) on 1 CPU
-  thread — **4.54× faster** than PyTorch CPU (`0.677 ms`).
+  thread, 4.54× faster than PyTorch CPU (`0.677 ms`). The speed-up comes from
+  ONNX Runtime, not from INT8: the FP32 ONNX model is just as fast. INT8's
+  gain is size.
 
 | Runtime | Size (KB) | p50 (ms) | p95 (ms) | Batch-64 (learners/s) | ROC-AUC | Accuracy | Brier |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |

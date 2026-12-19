@@ -18,10 +18,12 @@ Raw answers and learner abilities never leave a school. With
 ``min_answers=1`` and no noise, the result matches centralised calibration of
 the pooled answers, because the sums add up exactly.
 
-Privacy note: the minimum-answers rule stops a school sharing statistics that
-describe one or two learners. The noise makes each shared number less exact.
-Neither is a formal differential-privacy guarantee; that would need a noise
-level set from a privacy budget, which is future work.
+Privacy note: with only ``noise_sd`` (no privacy budget) the minimum-answers
+rule and the noise are heuristics, not a formal guarantee: answer counts are
+exact and the threshold uses them. With a ``PrivacyBudget`` the school instead
+releases Gaussian-noised gradient, curvature and count sums for every question
+it was asked about, and applies ``min_answers`` to the noisy count, which gives
+the (epsilon, delta)-DP guarantee described in ``privacy``.
 """
 
 import random
@@ -95,8 +97,20 @@ class SchoolClient:
         privacy_budget: PrivacyBudget | None = None,
         gradient_noise_sd: float | None = None,
         curvature_noise_sd: float | None = None,
+        count_noise_sd: float | None = None,
     ) -> dict[str, QuestionStatistics]:
         """Update local abilities, then return the statistics to share."""
+
+        if privacy_budget is not None:
+            return self._share_private_statistics(
+                logits,
+                min_answers,
+                rng,
+                privacy_budget,
+                gradient_noise_sd,
+                curvature_noise_sd,
+                count_noise_sd,
+            )
 
         if not self._responses:
             return {}
@@ -104,12 +118,7 @@ class SchoolClient:
         self._abilities = update_abilities(
             self._responses, self._abilities, logits, self._ability_sd
         )
-
-        if privacy_budget is not None:
-            local = self._clipped_statistics(logits, privacy_budget)
-        else:
-            local = question_statistics(self._responses, self._abilities, logits)
-
+        local = question_statistics(self._responses, self._abilities, logits)
         g_sd = gradient_noise_sd if gradient_noise_sd is not None else noise_sd
         h_sd = curvature_noise_sd if curvature_noise_sd is not None else noise_sd
         shared = {}
@@ -136,6 +145,64 @@ class SchoolClient:
                 )
 
             shared[question_id] = item
+
+        return shared
+
+    def _share_private_statistics(
+        self,
+        logits: Mapping[str, float],
+        min_answers: int,
+        rng: random.Random,
+        budget: PrivacyBudget,
+        gradient_noise_sd: float | None,
+        curvature_noise_sd: float | None,
+        count_noise_sd: float | None,
+    ) -> dict[str, QuestionStatistics]:
+        """Release noised sums for every question in ``logits``.
+
+        Every question the coordinator asked about gets noise, including ones
+        this school has no answers for, and the ``min_answers`` rule is applied
+        to the noisy count. So neither the numbers nor which questions are
+        shared reveal an exact count.
+        """
+
+        if gradient_noise_sd is None or curvature_noise_sd is None:
+            raise ValueError("A privacy budget needs gradient and curvature noise")
+
+        if count_noise_sd is None:
+            raise ValueError("A privacy budget needs answer-count noise")
+
+        if self._responses:
+            self._abilities = update_abilities(
+                self._responses, self._abilities, logits, self._ability_sd
+            )
+
+        local = self._clipped_statistics(logits, budget)
+        shared = {}
+
+        for question_id in sorted(logits):
+            item = local.get(question_id)
+            gradient = item.gradient if item is not None else 0.0
+            curvature = item.curvature if item is not None else 0.0
+            count = float(item.answers) if item is not None else 0.0
+
+            if count_noise_sd > 0:
+                count += rng.gauss(0.0, count_noise_sd)
+
+            if gradient_noise_sd > 0:
+                gradient += rng.gauss(0.0, gradient_noise_sd)
+
+            if curvature_noise_sd > 0:
+                curvature += rng.gauss(0.0, curvature_noise_sd)
+
+            if count < min_answers:
+                continue
+
+            shared[question_id] = QuestionStatistics(
+                gradient=gradient,
+                curvature=max(0.0, curvature),
+                answers=max(min_answers, round(count)),
+            )
 
         return shared
 
@@ -216,7 +283,12 @@ def federated_calibration(
     seed: int = 0,
     privacy_budget: PrivacyBudget | None = None,
 ) -> FederatedResult:
-    """Run federated rounds until the shared difficulties settle."""
+    """Run federated rounds until the shared difficulties settle.
+
+    Simulation only: the noise comes from ``random.Random(seed)`` so results
+    can be reproduced, which also means anyone with the seed could remove it.
+    Real schools use ``edge_worker``, which draws noise from ``secure_rng``.
+    """
 
     school_list = list(clients)
 
@@ -249,11 +321,13 @@ def federated_calibration(
     noise_multiplier: float | None = None
     gradient_noise_sd: float | None = None
     curvature_noise_sd: float | None = None
+    count_noise_sd: float | None = None
 
     if privacy_budget is not None:
         noise_multiplier, gradient_noise_sd, curvature_noise_sd = (
             calibrate_gaussian_mechanism(privacy_budget, effective_max_rounds)
         )
+        count_noise_sd = noise_multiplier * privacy_budget.count_sensitivity
 
     question_ids = set().union(*(client.question_ids for client in school_list))
     unknown = question_ids - set(prior_difficulties)
@@ -287,6 +361,7 @@ def federated_calibration(
                 privacy_budget=privacy_budget,
                 gradient_noise_sd=gradient_noise_sd,
                 curvature_noise_sd=curvature_noise_sd,
+                count_noise_sd=count_noise_sd,
             )
             numbers_shared += NUMBERS_PER_QUESTION * len(shared)
 

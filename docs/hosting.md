@@ -2,8 +2,8 @@
 
 Status: **chosen for the tester round (E, 2026-12-09): free tools only, no
 payment card.** It covers a small round of testers (tens of learners), not a
-launch. The API has no rate limiting and all curriculum content is an
-unreviewed AI draft.
+launch. The API's rate limit is in memory, per signed-in account, which only works
+with one server process. All curriculum content is an unreviewed AI draft.
 
 | Part | Host | Why |
 |---|---|---|
