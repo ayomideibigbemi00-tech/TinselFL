@@ -5,6 +5,7 @@ import sqlite3
 from pathlib import Path
 
 from .class_levels import infer_class_level
+from .upgrade_snapshots import snapshot_before_upgrade
 
 
 class Database:
@@ -404,7 +405,7 @@ class Database:
                 """
             )
 
-            _add_missing_columns(connection)
+            _add_missing_columns(connection, self.database_path)
 
             with connection:
                 connection.executescript(
@@ -453,23 +454,36 @@ _LATER_COLUMNS = {
 }
 
 
-def _add_missing_columns(connection: sqlite3.Connection) -> None:
-    """Add columns that databases created by older versions do not have."""
+def _add_missing_columns(connection: sqlite3.Connection, database_path: Path) -> None:
+    """Add columns that databases created by older versions do not have.
+
+    The database is copied aside first (``upgrade_snapshots``), but only when
+    a column is actually missing.
+    """
+
+    missing = []
+
+    for table, columns in _LATER_COLUMNS.items():
+        existing = {
+            row["name"] for row in connection.execute(f"PRAGMA table_info({table})")
+        }
+        missing.extend(
+            (table, name, definition)
+            for name, definition in columns.items()
+            if name not in existing
+        )
+
+    if not missing:
+        return
+
+    snapshot_before_upgrade(database_path)
 
     with connection:
-        for table, columns in _LATER_COLUMNS.items():
-            existing = {
-                row["name"] for row in connection.execute(f"PRAGMA table_info({table})")
-            }
+        for table, name, definition in missing:
+            connection.execute(f"ALTER TABLE {table} ADD COLUMN {name} {definition}")
 
-            for name, definition in columns.items():
-                if name not in existing:
-                    connection.execute(
-                        f"ALTER TABLE {table} ADD COLUMN {name} {definition}"
-                    )
-
-                    if (table, name) == ("subjects", "class_level"):
-                        _backfill_class_levels(connection)
+            if (table, name) == ("subjects", "class_level"):
+                _backfill_class_levels(connection)
 
 
 def _backfill_class_levels(connection: sqlite3.Connection) -> None:

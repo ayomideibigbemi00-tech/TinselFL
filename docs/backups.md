@@ -134,6 +134,25 @@ time of the backup; anything since is in the set-aside file. Restoring only
 the directory can leave memberships pointing at a school's newer data, or the
 other way round, so after a full loss restore both (`--all`).
 
+## Copies before upgrades
+
+Separate from the encrypted backups: when a new version of Tinsel starts and
+finds an older database that needs a change (a new column, or the one-off
+memberships rebuild), it first copies that database to
+`<its folder>/.upgrade-snapshots/<name>-<UTC time>.db`, using SQLite's backup
+API. Databases that are new or already up to date are never copied, and only
+the newest 2 copies per database are kept. Each copy is as big as its
+database, so after an upgrade check disk use on PythonAnywhere's Files tab
+(the free plan has 512 MB). If a copy cannot be made, the upgrade does not
+run and the error is in the log. A warning naming the copy goes to
+the API's log (on PythonAnywhere, the error log on the Web tab).
+
+To undo a bad upgrade: stop the web app, move the current `<name>.db` (and any
+`<name>.db-wal` and `<name>.db-shm`) aside, copy the snapshot back as
+`<name>.db`, go back to the older code (`git checkout <older commit>`), and
+Reload. These copies are plain, unencrypted files on the same disk: a safety
+net for upgrades, not a replacement for backups. Code: `tinsel_edu.upgrade_snapshots`.
+
 ## Not covered yet
 
 - A "Back up now" button on the Tinsel admin page (today: the workflow's
