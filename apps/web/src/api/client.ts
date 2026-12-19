@@ -18,6 +18,10 @@ import type {
   NextActivity,
   PerformanceTrend,
   Recommendation,
+  CurriculumTopic,
+  LessonNote,
+  LessonNoteRequest,
+  LessonNoteSummary,
   SchemeUpload,
   SchemeUploadRequest,
   SchemeUploadSummary,
@@ -176,6 +180,21 @@ export function createApi(
       }),
     confirmSchemeUpload: (uploadId: string) =>
       post<SchemeUpload>(`/api/v1/school/curriculum/uploads/${enc(uploadId)}/confirm`),
+
+    // Teachers' lesson notes: upload a note, then use it for a topic.
+    lessonNotes: () => request<LessonNoteSummary[]>("/api/v1/school/lesson-notes"),
+    lessonNote: (noteId: string) =>
+      request<LessonNote>(`/api/v1/school/lesson-notes/${enc(noteId)}`),
+    lessonNoteTopics: () =>
+      request<CurriculumTopic[]>("/api/v1/school/lesson-notes/topics"),
+    uploadLessonNote: (note: LessonNoteRequest) =>
+      post<LessonNote>("/api/v1/school/lesson-notes", note),
+    useLessonNote: (noteId: string, jobId: string) =>
+      post<LessonNote>(`/api/v1/school/lesson-notes/${enc(noteId)}/use`, {
+        job_id: jobId,
+      }),
+    withdrawLessonNote: (noteId: string) =>
+      post<LessonNote>(`/api/v1/school/lesson-notes/${enc(noteId)}/withdraw`),
 
     // Tinsel admin portal.
     contentJobs: () => request<ContentJobsOverview>("/api/v1/platform/content-jobs"),

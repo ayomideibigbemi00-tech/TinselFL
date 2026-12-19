@@ -49,6 +49,10 @@ question responses.
   and the school admin's upload, correction and confirm screen with storage
   in the school's own database, are built (see `docs/curriculum-upload.md`);
   generation from confirmed uploads is not.
+- Teachers' lesson notes: a teacher uploads a typed note (Word, text PDF or
+  pasted text) for a curriculum topic; it becomes the topic's lesson and the
+  worker writes only the missing worked examples and questions (see
+  `docs/lesson-notes.md`). Photos and handwritten notes are not read yet.
 - Federated learning: only a simulation exists (`src/tinsel_fl`, see
   `docs/federated-learning.md`). It compares question-difficulty calibration
   local-only, centralised and federated (per-question statistics only, a

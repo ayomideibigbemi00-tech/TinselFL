@@ -28,11 +28,12 @@ import time
 import tomllib
 import urllib.error
 import urllib.request
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 from tinsel_edu.content_jobs import id_prefix
 from tinsel_edu.curriculum_files import CurriculumFileError, load_curricula
+from tinsel_edu.lesson_notes import assign_paragraphs, note_lessons
 from tinsel_edu.school_content import (
     MATHEMATICS,
     GeneratedTopicError,
@@ -45,7 +46,7 @@ from tools.curriculum.tomlio import dump_topic
 from .datalog import FILES, GenerationLog
 from .outline import check_outline
 from .parse import ParseError, extract_json
-from .pipeline import ConceptResult, generate_concept
+from .pipeline import DEFAULT_TARGETS, ConceptResult, generate_concept
 from .prompts import OUTLINE_SYSTEM, PROMPT_VERSION, ConceptBrief, outline_prompt
 from .review import review_topic
 from .runners import Completion, ModelRunner, RunnerError
@@ -198,6 +199,89 @@ def scheme_text(job: dict) -> str:
     return "\n".join(lines)
 
 
+# How much of a teacher's note the outline sees, and how much of a concept's
+# own stretch of it the drafting prompt sees (its lessons travel in full).
+NOTE_OUTLINE_LIMIT = 8000
+NOTE_CONCEPT_LIMIT = 4000
+
+NOTE_OUTLINE_GUIDANCE = (
+    "A teacher wrote a lesson note for this topic (below). It is the lesson: "
+    "base the concepts on what the note teaches, in the note's order, and "
+    "name them as the note does."
+)
+
+
+def note_paragraphs(job: dict) -> list[str]:
+    """The teacher's lesson note sent with the job, if there is one."""
+
+    note = (job.get("brief") or {}).get("note") or {}
+    paragraphs = note.get("paragraphs") if isinstance(note, dict) else None
+    return [p for p in paragraphs or [] if isinstance(p, str) and p.strip()]
+
+
+def note_text(paragraphs: list[str], limit: int) -> str:
+    text = "\n\n".join(paragraphs)
+    return text if len(text) <= limit else text[:limit].rsplit(" ", 1)[0] + " ..."
+
+
+def outline_text(job: dict) -> str:
+    """The scheme topic, and the teacher's note when there is one."""
+
+    paragraphs = note_paragraphs(job)
+
+    if not paragraphs:
+        return scheme_text(job)
+
+    return (
+        scheme_text(job)
+        + "\n\nThe teacher's lesson note for this topic:\n"
+        + note_text(paragraphs, NOTE_OUTLINE_LIMIT)
+    )
+
+
+def teacher_lessons(job: dict, concepts: list[dict]) -> dict[str, list[dict]]:
+    """Each concept's stretch of the teacher's note, as lesson cards, in the
+    teacher's own words (no model). Concepts the note doesn't cover are
+    missing from the result, so they get lessons written as usual."""
+
+    paragraphs = note_paragraphs(job)
+
+    if not paragraphs or not concepts:
+        return {}
+
+    owners = assign_paragraphs(
+        paragraphs,
+        [f"{c['name']} {c['name']} {c.get('description', '')}" for c in concepts],
+    )
+    lessons = {}
+
+    for index, concept in enumerate(concepts):
+        stretch = [
+            p for p, owner in zip(paragraphs, owners, strict=True) if owner == index
+        ]
+
+        if stretch:
+            lessons[concept["id"]] = note_lessons(concept["name"], stretch)
+
+    return lessons
+
+
+def concept_source(job: dict, lessons: list[dict]) -> str:
+    """What a concept's drafting prompt is told: the scheme topic, and the
+    teacher's lesson for this concept when there is one."""
+
+    text = scheme_text(job)
+
+    if lessons:
+        text += (
+            "\n\nThe teacher's lesson for this concept (worked examples and "
+            "questions must follow it):\n"
+            + note_text([lesson["body"] for lesson in lessons], NOTE_CONCEPT_LIMIT)
+        )
+
+    return text
+
+
 def _slug(text: str, limit: int) -> str:
     return _SLUG.sub("_", text.lower()).strip("_")[:limit].strip("_") or "concept"
 
@@ -216,8 +300,11 @@ def outline_topic(
     """One topic of 1 to ``MAX_CONCEPTS`` concepts, with IDs made unique to
     this job. Raises ``JobProblem`` when the model's outline fails the checks."""
 
+    if note_paragraphs(job):
+        guidance = f"{guidance} {NOTE_OUTLINE_GUIDANCE}".strip()
+
     text = (
-        scheme_text(job)
+        outline_text(job)
         + "\n\nMake exactly ONE topic for this scheme topic only, with 2 to "
         f"{MAX_CONCEPTS} concepts in teaching order."
         + (f" {guidance}" if guidance else "")
@@ -386,8 +473,10 @@ def _build(job, drafter, reviewer, log, workspace, nerdc_root, result) -> None:
     text = scheme_text(job)
     names = {**known, **{c["id"]: c["name"] for c in outline["concepts"]}}
     results: dict[str, ConceptResult] = {}
+    from_teacher = teacher_lessons(job, outline["concepts"])
 
     for concept in outline["concepts"]:
+        fixed = from_teacher.get(concept["id"], [])
         brief = ConceptBrief(
             concept_id=concept["id"],
             name=concept["name"],
@@ -397,9 +486,21 @@ def _build(job, drafter, reviewer, log, workspace, nerdc_root, result) -> None:
             topic=outline["topic"]["name"],
             alignment=outline["topic"]["alignment"],
             prerequisites=tuple(names.get(p, p) for p in concept["prerequisites"]),
-            source_text=text,
+            source_text=concept_source(job, fixed),
         )
-        results[concept["id"]] = generate_concept(drafter, log, run_id, brief)
+        # The teacher's lessons are kept as they are; only the worked
+        # examples and questions (and lessons for concepts the note doesn't
+        # cover) are written.
+        results[concept["id"]] = generate_concept(
+            drafter,
+            log,
+            run_id,
+            brief,
+            targets=replace(DEFAULT_TARGETS, lessons=len(fixed))
+            if fixed
+            else DEFAULT_TARGETS,
+            start=ConceptResult(concept["id"], lessons=list(fixed)) if fixed else None,
+        )
 
     data = {
         "topic": outline["topic"],
@@ -427,6 +528,11 @@ def _build(job, drafter, reviewer, log, workspace, nerdc_root, result) -> None:
         source_text=text,
         source=source,
         out_dir=workspace / "reviewed",
+        # The reviewer never touches lessons; with a teacher's note a concept
+        # may have a single lesson, which must not start a top-up for more.
+        targets=replace(DEFAULT_TARGETS, lessons=0)
+        if from_teacher
+        else DEFAULT_TARGETS,
     )
 
     if drafter.unreachable or reviewer.unreachable:
@@ -489,12 +595,13 @@ def _build_general(job, subject_key, drafter, reviewer, log, workspace, result):
         known={},
         guidance=GENERAL_OUTLINE_GUIDANCE,
     )
-    text = scheme_text(job)
     names = {c["id"]: c["name"] for c in outline["concepts"]}
     profile = general_profile(str(job["subject"]), subject_key)
     concepts = []
+    from_teacher = teacher_lessons(job, outline["concepts"])
 
     for concept in outline["concepts"]:
+        fixed = from_teacher.get(concept["id"], [])
         brief = ConceptBrief(
             concept_id=concept["id"],
             name=concept["name"],
@@ -504,7 +611,8 @@ def _build_general(job, subject_key, drafter, reviewer, log, workspace, result):
             topic=outline["topic"]["name"],
             alignment=outline["topic"]["alignment"],
             prerequisites=tuple(names.get(p, p) for p in concept["prerequisites"]),
-            source_text=text,
+            # The teacher's lessons reach the prompt as the concept's lessons.
+            source_text=scheme_text(job),
         )
         siblings = tuple(
             f"{c['name']} ({c['description']})"
@@ -512,7 +620,14 @@ def _build_general(job, subject_key, drafter, reviewer, log, workspace, result):
             if c["id"] != concept["id"]
         )
         written, _ = write_general_concept(
-            drafter, reviewer, log, run_id, brief, profile, siblings=siblings
+            drafter,
+            reviewer,
+            log,
+            run_id,
+            brief,
+            profile,
+            siblings=siblings,
+            fixed_lessons=fixed,
         )
         concepts.append(
             {

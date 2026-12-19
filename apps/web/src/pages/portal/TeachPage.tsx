@@ -29,7 +29,8 @@ export function TeachPage() {
         <p>
           <Link to="/school-admin/curriculum">
             {role === "school_admin" ? "Curriculum uploads" : "Your school's curriculum"}
-          </Link>
+          </Link>{" "}
+          · <Link to="/teach/notes">Lesson notes</Link>
         </p>
       </div>
 

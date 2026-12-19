@@ -30,7 +30,7 @@ import json
 import random
 import re
 from collections import Counter
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from .datalog import GenerationLog
 from .parse import ParseError, extract_json
@@ -1077,14 +1077,47 @@ def write_general_concept(
     *,
     siblings: tuple[str, ...] = (),
     targets: Targets = DEFAULT_TARGETS,
+    fixed_lessons: list[dict] | None = None,
 ) -> tuple[ConceptResult, GeneralReview]:
     """Draft, check, review and blind-check one concept, topping up what the
-    review and blind check drop (up to ``TOP_UP_ROUNDS`` times)."""
+    review and blind check drop (up to ``TOP_UP_ROUNDS`` times).
 
-    result = generate_concept(
-        drafter, log, run_id, brief, targets=targets, profile=profile
-    )
-    outcome = review_general(reviewer, log, run_id, brief, result, siblings=siblings)
+    ``fixed_lessons`` (a teacher's lesson note) are the concept's lessons as
+    they are: no lessons are written, and the reviewer sees them only as
+    what the questions may quote, so it can never reword or drop them."""
+
+    if fixed_lessons:
+        targets = replace(targets, lessons=len(fixed_lessons))
+        result = generate_concept(
+            drafter,
+            log,
+            run_id,
+            brief,
+            targets=targets,
+            profile=profile,
+            start=ConceptResult(brief.concept_id, lessons=list(fixed_lessons)),
+        )
+        written = ConceptResult(
+            brief.concept_id, examples=result.examples, questions=result.questions
+        )
+        outcome = review_general(
+            reviewer,
+            log,
+            run_id,
+            brief,
+            written,
+            lessons=result.lessons,
+            siblings=siblings,
+        )
+        result.examples, result.questions = written.examples, written.questions
+    else:
+        result = generate_concept(
+            drafter, log, run_id, brief, targets=targets, profile=profile
+        )
+        outcome = review_general(
+            reviewer, log, run_id, brief, result, siblings=siblings
+        )
+
     outcome.true_false_dropped += balance_true_false(result, targets)
 
     for _ in range(TOP_UP_ROUNDS):

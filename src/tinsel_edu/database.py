@@ -361,6 +361,47 @@ class Database:
                     created_at INTEGER NOT NULL
                 );
 
+                -- Teachers' lesson notes (tinsel_edu.lesson_notes). The text
+                -- is kept, not the file. A note in use shows as its concepts'
+                -- lessons through lesson_note_content; Tinsel's own lessons
+                -- for those concepts are hidden, never deleted.
+                CREATE TABLE IF NOT EXISTS lesson_notes (
+                    note_id TEXT PRIMARY KEY,
+                    title TEXT NOT NULL,
+                    filename TEXT NOT NULL DEFAULT '',
+                    file_kind TEXT NOT NULL
+                        CHECK (file_kind IN ('docx', 'pdf', 'text')),
+                    paragraphs TEXT NOT NULL,
+                    class_level TEXT NOT NULL DEFAULT '',
+                    subject TEXT NOT NULL DEFAULT '',
+                    week INTEGER NOT NULL DEFAULT 0,
+                    topic TEXT NOT NULL DEFAULT '',
+                    status TEXT NOT NULL CHECK (status IN (
+                        'draft', 'waiting', 'in_use', 'withdrawn'
+                    )),
+                    job_id TEXT NOT NULL DEFAULT '',
+                    topic_id TEXT NOT NULL DEFAULT '',
+                    previous_status TEXT NOT NULL DEFAULT '',
+                    uploaded_by TEXT NOT NULL,
+                    uploaded_at INTEGER NOT NULL,
+                    updated_at INTEGER NOT NULL,
+                    training_allowed INTEGER NOT NULL DEFAULT 0
+                        CHECK (training_allowed IN (0, 1))
+                );
+
+                CREATE TABLE IF NOT EXISTS lesson_note_content (
+                    content_id TEXT PRIMARY KEY,
+                    note_id TEXT NOT NULL,
+                    concept_id TEXT NOT NULL,
+                    active INTEGER NOT NULL DEFAULT 1 CHECK (active IN (0, 1))
+                );
+
+                CREATE INDEX IF NOT EXISTS idx_lesson_note_content_concept
+                    ON lesson_note_content(concept_id, active);
+
+                CREATE INDEX IF NOT EXISTS idx_lesson_note_content_note
+                    ON lesson_note_content(note_id);
+
                 CREATE INDEX IF NOT EXISTS idx_subjects_field
                     ON subjects(field_id);
 

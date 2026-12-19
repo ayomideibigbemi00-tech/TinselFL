@@ -248,9 +248,11 @@ def plan_upload(
         if job.status == DONE:
             written[key] = job.topic_id
         elif job.status == QUEUED:
-            waiting.setdefault(key, []).append(job.job_id)
+            waiting.setdefault(key, []).append(job)
 
     superseded: list[str] = []
+    # A teacher's note waiting with a replaced job moves to its replacement.
+    moved_notes: dict[str, str] = {}
 
     if reuse_ids:
         summary.installed = install_topics(database, curriculum, reuse_ids)
@@ -265,6 +267,7 @@ def plan_upload(
             match = matches.get((section_index, topic_index))
 
             same = topic_key(section.class_level, key, topic.title)
+            replaced = []
 
             if match is not None and match.topic_id in known_topics:
                 status, topic_id = REUSED, match.topic_id
@@ -275,14 +278,23 @@ def plan_upload(
             elif key in GENERATED_SUBJECTS and section.class_level:
                 status, topic_id = QUEUED, ""
                 summary.queued += 1
-                superseded.extend(waiting.pop(same, []))
+                replaced = waiting.pop(same, [])
+                superseded.extend(job.job_id for job in replaced)
             else:
                 status, topic_id = UNSUPPORTED, ""
                 summary.unsupported += 1
 
+            job_id = new_job_id()
+            note = next(
+                (job.brief["note"] for job in replaced if job.brief.get("note")), None
+            )
+
+            for job in replaced:
+                moved_notes[job.job_id] = job_id
+
             jobs.append(
                 ContentJob(
-                    job_id=new_job_id(),
+                    job_id=job_id,
                     upload_id=upload.upload_id,
                     section_index=section_index,
                     topic_index=topic_index,
@@ -300,12 +312,19 @@ def plan_upload(
                         # The rest of the term, so the worker can tell what
                         # belongs to this topic and what comes elsewhere.
                         "other_topics": [t for t in titles if t != topic.title],
+                        **({"note": note} if note else {}),
                     },
                 )
             )
 
     jobs_repository.add_many(jobs)
     jobs_repository.supersede(superseded)
+
+    if moved_notes:
+        from .lesson_notes import move_waiting_notes
+
+        move_waiting_notes(database, moved_notes)
+
     return summary
 
 

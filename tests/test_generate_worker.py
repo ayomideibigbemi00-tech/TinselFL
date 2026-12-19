@@ -1,6 +1,8 @@
 """The content worker, with scripted models and a fake server."""
 
 import json
+import re
+import tomllib
 
 from tinsel_edu.content_jobs import id_prefix
 from tools.generate.__main__ import models_from_spec
@@ -12,6 +14,7 @@ from tools.generate.worker import (
     outline_topic,
     run,
     scheme_text,
+    teacher_lessons,
 )
 
 JOB = {
@@ -173,3 +176,87 @@ def test_model_lists_are_tried_in_order(monkeypatch):
     assert isinstance(runner, FallbackRunner)
     assert [r.model for r in runner.runners] == ["@cf/one", "gemma4:26b"]
     assert models_from_spec("ollama").model == "gemma4:26b"
+
+
+# ---------------------------------------------------------------------------
+# A teacher's lesson note (Mathematics)
+
+NOTE_JOB = {
+    **JOB,
+    "brief": {
+        **JOB["brief"],
+        "note": {
+            "note_id": "note_1",
+            "title": "Estimation",
+            "paragraphs": [
+                (
+                    "Rounding prices\nTo round a price to the nearest hundred "
+                    "naira, look at the tens digit."
+                ),
+                (
+                    "Estimating totals\nTo estimate a total, round every price "
+                    "first, then add the rounded prices."
+                ),
+            ],
+        },
+    },
+}
+
+
+def maths_reply() -> str:
+    from tests.test_generate import _good_reply
+
+    return _good_reply()
+
+
+def keep_everything(prompt: str) -> str:
+    ids = re.findall(r"^([EQ]\d+)\b", prompt, re.MULTILINE)
+    return json.dumps({"items": [{"id": i, "decision": "keep"} for i in ids]})
+
+
+class FnModel(Scripted):
+    def __init__(self, reply):
+        super().__init__()
+        self.reply = reply
+
+    def complete(self, system, prompt, *, max_tokens):
+        self.prompts.append(prompt)
+        return Completion(self.reply(system, prompt), self.name, self.model)
+
+
+def test_a_maths_note_is_the_lesson_and_the_rest_is_written():
+    drafter = FnModel(
+        lambda system, prompt: (
+            json.dumps(OUTLINE) if "scheme of work" in system else maths_reply()
+        )
+    )
+    reviewer = FnModel(lambda system, prompt: keep_everything(prompt))
+
+    result = build_topic(NOTE_JOB, drafter, reviewer)
+
+    assert result.problem == "" and result.unreachable == "", result.problem
+    data = tomllib.loads(result.topic_toml)
+    first, second = data["concepts"]
+    assert [lesson["title"] for lesson in first["lessons"]] == [
+        "Your teacher's notes: Rounding prices"
+    ]
+    assert "tens digit" in first["lessons"][0]["body"]
+    assert "rounded prices" in second["lessons"][0]["body"]
+    assert len(first["examples"]) == 10 and len(first["questions"]) >= 15
+    outline, *drafts = drafter.prompts
+    assert "The teacher's lesson note for this topic" in outline
+    assert all("lessons" not in p.split("Write ", 1)[1].split("\n")[0] for p in drafts)
+    assert "The teacher's lesson for this concept" in drafts[0]
+
+
+def test_only_concepts_the_note_covers_take_its_words():
+    lessons = teacher_lessons(
+        {"brief": {"note": {"paragraphs": ["Rounding to the nearest ten."]}}},
+        [
+            {"id": "a", "name": "Rounding", "description": "nearest ten"},
+            {"id": "b", "name": "Totals", "description": "adding"},
+        ],
+    )
+
+    assert list(lessons) == ["a"]
+    assert teacher_lessons(JOB, [{"id": "a", "name": "x"}]) == {}

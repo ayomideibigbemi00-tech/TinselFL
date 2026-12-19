@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import re
+import tomllib
 
 import pytest
 
@@ -746,3 +747,69 @@ def test_prompts_keep_to_the_concept_not_the_weeks_title():
     assert "Leave the other strands out" in draft
     assert "never against the week's title" in review
     assert review.index("THIS concept") < review.index("/iː/")
+
+
+# ---------------------------------------------------------------------------
+# A teacher's lesson note
+
+
+NOTE_JOB = {
+    **JOB,
+    "brief": {
+        **JOB["brief"],
+        "note": {
+            "note_id": "note_1",
+            "title": "Nouns",
+            "paragraphs": [
+                (
+                    "Nouns\nA noun is the name of a person, place or thing. "
+                    "Ada and Lagos are nouns."
+                ),
+                (
+                    "Proper nouns\nA proper noun names one particular person or "
+                    "place and starts with a capital letter. A noun is the name of "
+                    "a person, place or thing."
+                ),
+            ],
+        },
+    },
+}
+
+
+def test_a_teacher_s_note_is_the_lesson_and_only_the_rest_is_written(tmp_path):
+    drafter = worker_drafter()
+    reviewer = FnRunner(reviewer_for())
+
+    result = build_topic(NOTE_JOB, drafter, reviewer)
+
+    assert result.problem == "" and result.unreachable == ""
+    data = tomllib.loads(result.topic_toml)
+    for concept in data["concepts"]:
+        assert [lesson["title"] for lesson in concept["lessons"]] == [
+            f"Your teacher's notes: {concept['name']}"
+        ]
+        assert len(concept["examples"]) == 10 and len(concept["questions"]) == 18
+    assert "Ada and Lagos are nouns." in data["concepts"][0]["lessons"][0]["body"]
+    assert "capital letter" in data["concepts"][1]["lessons"][0]["body"]
+
+    outline, *drafts = [prompt for system, prompt in drafter.calls]
+    assert "The teacher's lesson note for this topic" in outline
+    assert "Ada and Lagos are nouns." in outline
+    # No lessons were asked for, and the reviewer never judged the teacher's.
+    assert all("lessons" not in p.split("Write ", 1)[1].split("\n")[0] for p in drafts)
+    assert all(
+        not re.search(r"^L\d+ \(lesson\)", prompt, re.MULTILINE)
+        for _, prompt in reviewer.calls
+    )
+
+    database = Database("school", tmp_path / "institutions")
+    database.initialize()
+    summary = install_generated_topic(
+        database,
+        "jss1",
+        PREFIX,
+        result.topic_toml,
+        subject_key="english_studies",
+        subject_name="English Studies",
+    )
+    assert summary.concepts == 2 and summary.content == 22

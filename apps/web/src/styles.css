@@ -2836,3 +2836,16 @@ a.stat:hover {
   gap: 12px;
   padding: 8px 0;
 }
+
+/* Lesson notes: a note's own line breaks, and the topic choices. */
+.pre-line {
+  white-space: pre-line;
+}
+
+.choice-list {
+  border: 0;
+  display: grid;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  padding: 0;
+}

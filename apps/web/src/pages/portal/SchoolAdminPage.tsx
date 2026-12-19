@@ -126,6 +126,11 @@ export function SchoolAdminPage() {
           Tinsel splits your scheme of work into classes, subjects and topics,
           and you check the split before anything is made from it.
         </p>
+        <p className="muted">
+          Teachers can then upload their own{" "}
+          <Link to="/teach/notes">lesson notes</Link>, which become the lessons
+          for their topics.
+        </p>
       </section>
 
       <section className="card" aria-labelledby="staff-heading">
