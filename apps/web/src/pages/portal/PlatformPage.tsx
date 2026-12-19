@@ -153,6 +153,7 @@ export function PlatformPage() {
       )}
 
       <ContentWorkerCard />
+      <ErrorsCard />
     </main>
   );
 }
@@ -273,6 +274,83 @@ function ContentWorkerCard() {
         <p className="muted small">
           Run now needs a GitHub key on the server (TINSEL_GITHUB_TOKEN). Until then the
           worker still runs every 30 minutes.
+        </p>
+      )}
+    </section>
+  );
+}
+
+/** A time such as "19 Dec, 10:42" from a Unix time in seconds. */
+function whenLabel(timestamp: number): string {
+  return new Date(timestamp * 1000).toLocaleString("en-GB", {
+    day: "numeric",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
+/** Unexpected API errors, newest first. A tester who saw "Reference: X"
+ * can be matched to a row here and to the full error in the server log. */
+function ErrorsCard() {
+  const { api } = useLearner();
+  const load = useCallback(() => api.apiErrors(), [api]);
+  const { data, error, reload } = useLoad(load, true);
+
+  return (
+    <section className="card" aria-labelledby="errors-heading">
+      <h2 id="errors-heading">Recent errors</h2>
+      <p className="muted">
+        Things that went wrong on Tinsel's side. The full details are in the server log
+        under the same reference.
+      </p>
+      {error && (
+        <div className="notice notice-error" role="alert">
+          {error}
+        </div>
+      )}
+      {data === null && !error && <p className="muted">Loading…</p>}
+      {data !== null && data.length === 0 && <p className="muted">No errors. All good.</p>}
+      {data !== null && data.length > 0 && (
+        <div className="grid-scroll">
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th scope="col">When</th>
+                <th scope="col">Reference</th>
+                <th scope="col">Request</th>
+                <th scope="col">Error</th>
+                <th scope="col">Where</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.map((item) => (
+                <tr key={item.error_id}>
+                  <td>{whenLabel(item.occurred_at)}</td>
+                  <th scope="row">{item.error_id}</th>
+                  <td>
+                    <code>
+                      {item.method} {item.route}
+                    </code>
+                  </td>
+                  <td>{item.error_type}</td>
+                  <td>
+                    <code>{item.location}</code>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {data !== null && (
+        <p className="inline-form">
+          <button
+            className="button button-secondary button-small"
+            onClick={() => void reload()}
+          >
+            Refresh
+          </button>
         </p>
       )}
     </section>

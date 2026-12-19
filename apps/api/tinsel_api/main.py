@@ -6,6 +6,7 @@ import time
 import uuid
 from contextlib import asynccontextmanager, closing
 from dataclasses import asdict
+from pathlib import Path as FilePath
 from typing import Annotated, Literal
 
 from fastapi import Depends, FastAPI, HTTPException, Path, Query, Request
@@ -23,12 +24,15 @@ from tinsel_api.dependencies import (
     get_request_repositories,
     get_request_teaching_service,
 )
+from tinsel_api.error_log import FILE_NAME as ERROR_LOG_FILE
+from tinsel_api.error_log import ErrorLog
 from tinsel_api.rate_limit import SlidingWindowRateLimiter, configured_rate_limit
 from tinsel_api.schemas import (
     AcademicFieldResponse,
     AccountResponse,
     AnswerSubmission,
     AnswerSubmissionResponse,
+    ApiErrorResponse,
     ClassChoice,
     ClassReportResponse,
     ClassSummaryResponse,
@@ -259,6 +263,26 @@ def create_app() -> FastAPI:
     # The mastery map lists every concept (about 80 KB for all of Maths);
     # compressed it is a fraction of that on a slow phone connection.
     application.add_middleware(GZipMiddleware, minimum_size=1024)
+
+    # Unplanned errors: the learner gets a reference code, Tinsel admins see a
+    # summary on their page, and the full traceback goes to the server log.
+    # Added before CORS, so the browser can read this answer too.
+    @application.middleware("http")
+    async def record_unexpected_errors(request: Request, call_next):
+        try:
+            return await call_next(request)
+        except Exception as error:  # noqa: BLE001 - logged in full by record()
+            route = getattr(request.scope.get("route"), "path", None) or "(no route)"
+            error_id = get_error_log().record(error, method=request.method, route=route)
+            return JSONResponse(
+                status_code=500,
+                content={
+                    "detail": (
+                        f"Something went wrong on Tinsel's side. Reference: {error_id}."
+                    ),
+                    "error_id": error_id,
+                },
+            )
 
     limiter = SlidingWindowRateLimiter(max_requests=configured_rate_limit())
 
@@ -1388,11 +1412,36 @@ def create_app() -> FastAPI:
 
         return vars_safe(updated)
 
+    @application.get(
+        "/api/v1/platform/errors",
+        response_model=list[ApiErrorResponse],
+    )
+    def recent_errors(
+        account: CurrentAccount,
+        limit: Annotated[int, Query(ge=1, le=200)] = 50,
+    ):
+        """Unexpected API errors, newest first (Tinsel admins)."""
+
+        _require_platform_admin(account)
+        return [asdict(item) for item in get_error_log().recent(limit)]
+
     application.include_router(curriculum_uploads.router)
     application.include_router(content_worker.router)
     application.include_router(backups.router)
 
     return application
+
+
+def get_error_log() -> ErrorLog:
+    """The error log, next to the platform directory."""
+
+    try:
+        folder = get_directory().path.parent
+    except Exception:  # noqa: BLE001 - the directory may be what is broken
+        # Fall back to the default data folder.
+        folder = FilePath("data")
+
+    return ErrorLog(folder / ERROR_LOG_FILE)
 
 
 def vars_safe(obj):

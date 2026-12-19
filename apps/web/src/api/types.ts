@@ -289,6 +289,16 @@ export interface InviteCode {
   uses: number;
 }
 
+/** One unexpected API error (Tinsel admins). Never a message or learner data. */
+export interface ApiErrorSummary {
+  error_id: string;
+  occurred_at: number;
+  method: string;
+  route: string;
+  error_type: string;
+  location: string;
+}
+
 export interface InstitutionSummary {
   institution_id: string;
   name: string;

@@ -50,6 +50,22 @@ load tests.
 - **Cloudflare Workers free:** static files (the whole web app) are free and
   unlimited. Not a limit at this size.
 
+## When something goes wrong
+
+If a request fails with an error nobody planned for, the learner sees
+"Something went wrong on Tinsel's side. Reference: XXXXXXXX." The same
+reference appears in two places:
+
+- the **Recent errors** card on the Tinsel admin page (`/platform`): time,
+  request (route template, never real IDs), error type and the line of
+  Tinsel's code where it happened;
+- the server log with the full traceback (on PythonAnywhere: Web tab, error
+  log). Search it for the reference.
+
+The summaries are kept in `data/api-errors.db` (newest 500), beside
+`directory.db`. They hold no error messages or request data, and are not part
+of the backups. Code: `apps/api/tinsel_api/error_log.py`.
+
 ## Options ruled out
 
 - **Fly.io**: its free allowance needs a payment card. `Dockerfile`, `fly.toml`
