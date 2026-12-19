@@ -526,6 +526,15 @@ class SchoolOverviewResponse(APIModel):
     suspended_students: int = 0
 
 
+class ApiErrorResponse(APIModel):
+    error_id: str
+    occurred_at: int
+    method: str
+    route: str
+    error_type: str
+    location: str
+
+
 class InstitutionSummaryResponse(APIModel):
     institution_id: str
     name: str
