@@ -4,6 +4,12 @@ Collects clipped, optionally (epsilon, delta)-DP noised per-question
 ``(gradient, curvature, answers)`` aggregates from school edge nodes and
 performs one Newton logit step per round. Raw learner data is never accepted
 or stored.
+
+Access: every school has its own token, and a school can only submit under
+its own name. A separate admin token can force aggregation early. A school's
+submitted sums are checked against the largest values an honest school could
+send (given the clipping and noise), so one school cannot drag the shared
+difficulties with huge numbers.
 """
 
 import hmac
@@ -11,7 +17,7 @@ import os
 import threading
 from collections import defaultdict
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Annotated
 
@@ -75,6 +81,7 @@ class DPPolicyResponse(_StrictModel):
     noise_multiplier: float | None = None
     gradient_noise_sd: float = 0.0
     curvature_noise_sd: float = 0.0
+    count_noise_sd: float = 0.0
 
 
 class RoundStateResponse(_StrictModel):
@@ -124,7 +131,17 @@ class CoordinatorConfig:
     max_rounds: int | None = None
     tolerance: float = DEFAULT_TOLERANCE
     privacy_budget: PrivacyBudget | None = None
-    token: str = ""
+    # school_id -> that school's own bearer token.
+    school_tokens: Mapping[str, str] = field(default_factory=dict)
+    # Lets an operator force aggregation early; empty disables that route.
+    admin_token: str = ""
+    # Tests and local simulations only: accept requests with no token.
+    allow_unauthenticated: bool = False
+
+
+# How far past its expected size an honest noised sum may land (in noise SDs).
+NOISE_SLACK_SDS = 6.0
+_FLOAT_SLACK = 1e-9
 
 
 class CoordinatorState:
@@ -139,6 +156,24 @@ class CoordinatorState:
             raise ValueError("prior_sd must be positive")
         if not config.prior_difficulties:
             raise ValueError("prior_difficulties cannot be empty")
+        if not config.school_tokens and not config.allow_unauthenticated:
+            raise ValueError(
+                "Give every school its own token (school_tokens), or set "
+                "allow_unauthenticated for a local simulation"
+            )
+        tokens = list(config.school_tokens.values())
+        if any(not token for token in tokens) or len(set(tokens)) != len(tokens):
+            raise ValueError("School tokens must be non-empty and all different")
+        if config.admin_token and config.admin_token in tokens:
+            raise ValueError("The admin token must differ from every school token")
+        if (
+            config.privacy_budget is not None
+            and config.privacy_budget.unit != "learner"
+        ):
+            raise ValueError(
+                "Only learner-level privacy is a sound guarantee here; "
+                "record-level is for simulations only"
+            )
 
         self.config = config
         self.max_rounds = (
@@ -169,6 +204,7 @@ class CoordinatorState:
         self.noise_multiplier: float | None = None
         self.gradient_noise_sd = 0.0
         self.curvature_noise_sd = 0.0
+        self.count_noise_sd = 0.0
 
         if config.privacy_budget is not None:
             (
@@ -176,6 +212,9 @@ class CoordinatorState:
                 self.gradient_noise_sd,
                 self.curvature_noise_sd,
             ) = calibrate_gaussian_mechanism(config.privacy_budget, self.max_rounds)
+            self.count_noise_sd = (
+                self.noise_multiplier * config.privacy_budget.count_sensitivity
+            )
 
     @property
     def done(self) -> bool:
@@ -196,6 +235,33 @@ class CoordinatorState:
             noise_multiplier=self.noise_multiplier,
             gradient_noise_sd=self.gradient_noise_sd,
             curvature_noise_sd=self.curvature_noise_sd,
+            count_noise_sd=self.count_noise_sd,
+        )
+
+    def _out_of_bounds(self, item: QuestionStatPayload) -> bool:
+        """True when no honest school could have sent these sums."""
+
+        budget = self.config.privacy_budget
+        if budget is None:
+            # Each answer adds p - y in [-1, 1] and p(1 - p) in [0, 0.25].
+            return (
+                abs(item.gradient) > item.answers + _FLOAT_SLACK
+                or item.curvature > 0.25 * item.answers + _FLOAT_SLACK
+            )
+
+        # The count is noised too, so allow for the true count being higher.
+        most_answers = item.answers + NOISE_SLACK_SDS * self.count_noise_sd
+        gradient_limit = (
+            most_answers * budget.gradient_clip
+            + NOISE_SLACK_SDS * self.gradient_noise_sd
+        )
+        curvature_limit = (
+            most_answers * budget.curvature_clip
+            + NOISE_SLACK_SDS * self.curvature_noise_sd
+        )
+        return (
+            abs(item.gradient) > gradient_limit + _FLOAT_SLACK
+            or item.curvature > curvature_limit + _FLOAT_SLACK
         )
 
     def privacy_spent(self) -> PrivacyAccounting | None:
@@ -222,6 +288,11 @@ class CoordinatorState:
             )
 
     def submit_update(self, payload: SchoolUpdateRequest) -> UpdateAckResponse:
+        if (
+            self.config.school_tokens
+            and payload.school_id not in self.config.school_tokens
+        ):
+            raise HTTPException(status_code=403, detail="Unknown school")
         with self._lock:
             if self.done:
                 raise HTTPException(
@@ -257,6 +328,19 @@ class CoordinatorState:
                     detail=(
                         f"Questions below min_answers ({self.config.min_answers}): "
                         f"{sorted(too_few)[:5]}"
+                    ),
+                )
+            implausible = [
+                qid
+                for qid, item in payload.statistics.items()
+                if self._out_of_bounds(item)
+            ]
+            if implausible:
+                raise HTTPException(
+                    status_code=400,
+                    detail=(
+                        "Sums larger than an honest school could send: "
+                        f"{sorted(implausible)[:5]}"
                     ),
                 )
 
@@ -382,11 +466,27 @@ def create_coordinator_app(config: CoordinatorConfig) -> FastAPI:
         ]
         return JSONResponse(status_code=422, content={"detail": details})
 
-    def _check_auth(authorization: str | None) -> None:
-        if not config.token:
+    def _school_for(authorization: str | None) -> str | None:
+        if not authorization:
+            return None
+        school = None
+        # Compare against every token so timing does not reveal which matched.
+        for school_id, token in config.school_tokens.items():
+            if hmac.compare_digest(authorization, f"Bearer {token}"):
+                school = school_id
+        return school
+
+    def _is_admin(authorization: str | None) -> bool:
+        return bool(
+            config.admin_token
+            and authorization
+            and hmac.compare_digest(authorization, f"Bearer {config.admin_token}")
+        )
+
+    def _require_member(authorization: str | None) -> None:
+        if config.allow_unauthenticated:
             return
-        expected = f"Bearer {config.token}"
-        if not authorization or not hmac.compare_digest(authorization, expected):
+        if _school_for(authorization) is None and not _is_admin(authorization):
             raise HTTPException(status_code=401, detail="Invalid coordinator token")
 
     @application.get("/health")
@@ -395,7 +495,7 @@ def create_coordinator_app(config: CoordinatorConfig) -> FastAPI:
 
     @application.get("/fl/v1/round", response_model=RoundStateResponse)
     def get_round(authorization: str | None = Header(default=None)):
-        _check_auth(authorization)
+        _require_member(authorization)
         return state.get_round_state()
 
     @application.post("/fl/v1/updates", response_model=UpdateAckResponse)
@@ -403,17 +503,26 @@ def create_coordinator_app(config: CoordinatorConfig) -> FastAPI:
         payload: SchoolUpdateRequest,
         authorization: str | None = Header(default=None),
     ):
-        _check_auth(authorization)
+        if not config.allow_unauthenticated:
+            school = _school_for(authorization)
+            if school is None:
+                raise HTTPException(status_code=401, detail="Invalid school token")
+            if school != payload.school_id:
+                raise HTTPException(
+                    status_code=403,
+                    detail="A school can only submit under its own name",
+                )
         return state.submit_update(payload)
 
     @application.post("/fl/v1/aggregate", response_model=DifficultiesResponse)
     def aggregate(authorization: str | None = Header(default=None)):
-        _check_auth(authorization)
+        if not config.allow_unauthenticated and not _is_admin(authorization):
+            raise HTTPException(status_code=403, detail="Admin token required")
         return state.aggregate_now()
 
     @application.get("/fl/v1/difficulties", response_model=DifficultiesResponse)
     def difficulties(authorization: str | None = Header(default=None)):
-        _check_auth(authorization)
+        _require_member(authorization)
         return state.get_difficulties()
 
     application.state.coordinator = state
@@ -434,25 +543,68 @@ def create_app_from_env() -> FastAPI:
     epsilon_raw = os.getenv("TINSEL_FL_EPSILON", "").strip()
     delta_raw = os.getenv("TINSEL_FL_DELTA", "").strip()
     delta = float(delta_raw) if delta_raw else DEFAULT_DELTA
-    dp_unit_raw = (os.getenv("TINSEL_FL_DP_UNIT", "").strip() or "record").lower()
-    if dp_unit_raw not in ("record", "learner"):
-        raise ValueError(f"Unknown TINSEL_FL_DP_UNIT: {dp_unit_raw!r}")
-    dp_unit: PrivacyUnit = "learner" if dp_unit_raw == "learner" else "record"
+    dp_unit_raw = (os.getenv("TINSEL_FL_DP_UNIT", "").strip() or "learner").lower()
+    if dp_unit_raw != "learner":
+        raise ValueError(
+            f"TINSEL_FL_DP_UNIT={dp_unit_raw!r} is not supported; only 'learner' "
+            "is a sound guarantee"
+        )
     budget = (
-        PrivacyBudget(epsilon=float(epsilon_raw), delta=delta, unit=dp_unit)
+        PrivacyBudget(epsilon=float(epsilon_raw), delta=delta, unit="learner")
         if epsilon_raw
         else None
     )
+    if os.getenv("TINSEL_FL_TOKEN", "").strip():
+        raise ValueError(
+            "TINSEL_FL_TOKEN (one token shared by every school) is no longer "
+            "accepted; set TINSEL_FL_SCHOOL_TOKENS instead"
+        )
+    school_tokens = parse_school_tokens(os.getenv("TINSEL_FL_SCHOOL_TOKENS", ""))
     max_rounds_raw = os.getenv("TINSEL_FL_MAX_ROUNDS", "").strip()
     expected_raw = os.getenv("TINSEL_FL_EXPECTED_SCHOOLS", "").strip()
     min_answers_raw = os.getenv("TINSEL_FL_MIN_ANSWERS", "").strip()
 
     config = CoordinatorConfig(
         prior_difficulties=priors,
-        expected_schools=int(expected_raw) if expected_raw else 3,
+        expected_schools=int(expected_raw) if expected_raw else len(school_tokens),
         min_answers=int(min_answers_raw) if min_answers_raw else DEFAULT_MIN_ANSWERS,
         max_rounds=int(max_rounds_raw) if max_rounds_raw else None,
         privacy_budget=budget,
-        token=os.getenv("TINSEL_FL_TOKEN", "").strip(),
+        school_tokens=school_tokens,
+        admin_token=os.getenv("TINSEL_FL_ADMIN_TOKEN", "").strip(),
     )
     return create_coordinator_app(config)
+
+
+MIN_TOKEN_LENGTH = 16
+
+
+def parse_school_tokens(raw: str) -> dict[str, str]:
+    """Read ``school_a=token_a,school_b=token_b`` into a dict.
+
+    Every school needs its own token of at least ``MIN_TOKEN_LENGTH``
+    characters, so one school cannot submit as another.
+    """
+
+    tokens: dict[str, str] = {}
+    for entry in raw.split(","):
+        entry = entry.strip()
+        if not entry:
+            continue
+        school_id, separator, token = entry.partition("=")
+        school_id, token = school_id.strip(), token.strip()
+        if not separator or not school_id or not token:
+            raise ValueError(
+                "TINSEL_FL_SCHOOL_TOKENS entries must look like school_id=token"
+            )
+        if len(token) < MIN_TOKEN_LENGTH:
+            raise ValueError(
+                f"The token for {school_id!r} is shorter than "
+                f"{MIN_TOKEN_LENGTH} characters"
+            )
+        if school_id in tokens:
+            raise ValueError(f"School {school_id!r} is listed twice")
+        tokens[school_id] = token
+    if not tokens:
+        raise ValueError("Set TINSEL_FL_SCHOOL_TOKENS (school_id=token,...)")
+    return tokens

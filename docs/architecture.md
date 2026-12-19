@@ -127,7 +127,8 @@ Learner routes also require `learner_id` to be the caller's own account ID.
   is no admin screen yet.
 
 **Not done yet.** Teacher and school admin views of other learners' records;
-account deletion and data export; audit logs; rate limiting; directory migrations.
+account deletion and data export; audit logs; a rate limit that works across
+several server processes (today's is in memory, per account); directory migrations.
 
 **Age and consent (placeholder).** The prototype assumes Nigeria. Rules for
 minors (minimum age, parental consent under the Nigeria Data Protection Act 2023,

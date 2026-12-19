@@ -10,6 +10,10 @@
 # Each edge container mounts ONLY its own school's SQLite file (read-only) and
 # syncs only clipped, (epsilon, delta)-DP noised per-question aggregates to the
 # coordinator over HTTP. Raw learner data never leaves any school container.
+#
+# The schools here are SIMULATED. The tokens below are demo values published
+# in this repository: never reuse them outside this local demo. Each school has
+# its own token, so one school cannot submit as another.
 
 services:
   coordinator:
@@ -22,9 +26,10 @@ services:
       TINSEL_FL_MIN_ANSWERS: "10"
       TINSEL_FL_EPSILON: "8.0"
       TINSEL_FL_DELTA: "1e-5"
-      TINSEL_FL_DP_UNIT: "record"
+      TINSEL_FL_DP_UNIT: "learner"
       TINSEL_FL_MAX_ROUNDS: "20"
-      TINSEL_FL_TOKEN: "local-demo-token"
+      TINSEL_FL_SCHOOL_TOKENS: "school_a=demo-only-token-school-a,school_b=demo-only-token-school-b,school_c=demo-only-token-school-c"
+      TINSEL_FL_ADMIN_TOKEN: "demo-only-token-admin"
     ports:
       - "8010:8010"
     healthcheck:
@@ -46,8 +51,7 @@ services:
         "--institution", "school_a",
         "--db-dir", "/app/data/institutions",
         "--coordinator-url", "http://coordinator:8010",
-        "--token", "local-demo-token",
-        "--seed", "101",
+        "--token", "demo-only-token-school-a",
         "--output", "/app/data/edge/school_a_calibrated.json"
       ]
     volumes:
@@ -67,8 +71,7 @@ services:
         "--institution", "school_b",
         "--db-dir", "/app/data/institutions",
         "--coordinator-url", "http://coordinator:8010",
-        "--token", "local-demo-token",
-        "--seed", "102",
+        "--token", "demo-only-token-school-b",
         "--output", "/app/data/edge/school_b_calibrated.json"
       ]
     volumes:
@@ -88,8 +91,7 @@ services:
         "--institution", "school_c",
         "--db-dir", "/app/data/institutions",
         "--coordinator-url", "http://coordinator:8010",
-        "--token", "local-demo-token",
-        "--seed", "103",
+        "--token", "demo-only-token-school-c",
         "--output", "/app/data/edge/school_c_calibrated.json"
       ]
     volumes:

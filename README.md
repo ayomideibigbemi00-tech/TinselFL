@@ -201,13 +201,16 @@ holds no learning data. Each request is identified (Clerk token, or the
 development header), and its institution comes from the caller's active
 membership, never from an ID the client sends on its own.
 
-This is still a prototype. Not yet done: account deletion, audit logs, rate limiting, and the age and
+This is still a prototype. POST requests are rate limited in memory, per signed-in account
+(`TINSEL_RATE_LIMIT_PER_MINUTE`, default 120; 30 for school applications and invite
+codes), which suits the single-process tester server only. Not yet done: account
+deletion, audit logs, and the age and
 parental-consent rules for minors (see `docs/architecture.md`). Do not use real
 learner records yet.
 
 ## Federated Learning, School-in-a-Box & On-Device Edge AI
 
-`src/tinsel_fl` is a modular layer on top of `tinsel_edu` (the live product API never imports it):
+`src/tinsel_fl` is a modular layer on top of `tinsel_edu` (the live product API never imports it). **All of it has only run on simulated schools and learners**; nothing here touches real learner data.
 
 ### 1. Federated Difficulty Calibration & $(\varepsilon, \delta)$-DP ([`docs/federated-learning.md`](docs/federated-learning.md))
 
@@ -215,16 +218,16 @@ learner records yet.
 # Downstream adaptive question-picking benchmark (paired fresh cohort, local fallback)
 python -m tinsel_fl.experiment --seeds 3 --downstream
 
-# Formal (epsilon, delta)-DP sweep via exact zCDP composition
+# Learner-level (epsilon, delta)-DP sweep with zCDP composition
 python -m tinsel_fl.experiment --seeds 3 --dp-sweep --downstream
 ```
 
-- Cuts adaptive picking error (`mean |target d - true d|`) by **14–15%** across all 8 simulated schools (`0.229 → 0.196` on 25-learner schools, matching centralised; `0.197 → 0.167` on 600-learner schools) without sharing raw learner answers.
-- Local fallback for `min_answers` held-back questions reduces large-school difficulty error from `0.090` to `0.084` (vs `0.077` centralised).
+- Without privacy noise, federated calibration cuts adaptive picking error (`mean |target d - true d|`) by **13–21%** against authored labels across the 8 simulated schools (`0.230 → 0.201` for 25 learners, `0.200 → 0.164` for 600), close to centralised pooling, without sharing raw answers.
+- With a sound learner-level DP guarantee, every budget tested (ε = 0.5 to 8) currently makes difficulties **worse** than authored labels. Private calibration needs more work (secure aggregation, fewer rounds) before it is useful; see the docs.
 
 ### 2. School-in-a-Box Edge Sync (`deploy/fl/`)
 
-Each school container mounts only its own SQLite database read-only and syncs only clipped, DP-noised per-question `(gradient, curvature, answers)` aggregates over HTTP to the coordinator:
+Each simulated school container mounts only its own SQLite database read-only and syncs only clipped, DP-noised per-question `(gradient, curvature, answers)` aggregates over HTTP to the coordinator. Each school has its own token and refuses a coordinator that asks for weaker privacy than its policy allows:
 
 ```powershell
 python deploy/fl/seed_demo.py
@@ -235,12 +238,12 @@ docker compose -f deploy/fl/docker-compose.fl.yml down
 
 ### 3. On-Device Edge AI: PyTorch → Quantized ONNX INT8 ([`docs/edge-ai.md`](docs/edge-ai.md))
 
-A compact 1-layer Causal Self-Attention Knowledge Tracing model (`EdgeDKT`, 42,177 parameters) trained on an NVIDIA RTX A2000 (4 GB VRAM) in **3.17s**, exported to ONNX FP32, and dynamically quantized to INT8:
+A compact 1-layer Causal Self-Attention Knowledge Tracing model (`EdgeDKT`, 42,177 parameters) trained on simulated learners on an NVIDIA RTX A2000 (4 GB VRAM) in **3.17s**, exported to ONNX FP32, and dynamically quantized to INT8. It is a prototype: not yet compared with the current mastery estimator, and not connected to the product.
 
 | Runtime | Size (KB) | p50 (ms) | p95 (ms) | ROC-AUC | Accuracy |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | PyTorch FP32 (CPU) | 170.9 | 0.677 | 0.777 | 0.7775 | 70.95% |
 | ONNX Runtime FP32 (CPU) | 173.5 | 0.149 | 0.167 | 0.7775 | 70.95% |
-| **ONNX Runtime INT8 (CPU)** | **63.4 (2.74× smaller)** | **0.149 (4.54× faster)** | **0.172** | **0.7776** | **70.78%** |
+| **ONNX Runtime INT8 (CPU)** | **63.4 (2.74× smaller)** | **0.149** | **0.172** | **0.7776** | **70.78%** |
 
 Full methodology and reproduction steps live in [`docs/benchmarks.md`](docs/benchmarks.md).
