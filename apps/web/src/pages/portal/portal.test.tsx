@@ -347,6 +347,43 @@ describe("Tinsel admin portal", () => {
     ]);
   });
 
+  it("lists recent errors with their references", async () => {
+    fakeFetch({
+      "GET /api/v1/me": staffMe("teacher", true),
+      "GET /api/v1/platform/institutions": SCHOOLS,
+      "GET /api/v1/platform/content-jobs": { schools: [], run_now_available: false },
+      "GET /api/v1/platform/errors": [
+        {
+          error_id: "A1B2C3D4",
+          occurred_at: 1_797_000_000,
+          method: "POST",
+          route: "/api/v1/learners/{learner_id}/answers",
+          error_type: "OperationalError",
+          location: "repositories.py:412",
+        },
+      ],
+    });
+    renderAs(<PlatformPage />);
+
+    const card = await screen.findByRole("region", { name: "Recent errors" });
+    const row = await within(card).findByRole("row", { name: /A1B2C3D4/ });
+    expect(row).toHaveTextContent("POST /api/v1/learners/{learner_id}/answers");
+    expect(row).toHaveTextContent("OperationalError");
+    expect(row).toHaveTextContent("repositories.py:412");
+  });
+
+  it("says so when there are no errors", async () => {
+    fakeFetch({
+      "GET /api/v1/me": staffMe("teacher", true),
+      "GET /api/v1/platform/institutions": SCHOOLS,
+      "GET /api/v1/platform/content-jobs": { schools: [], run_now_available: false },
+      "GET /api/v1/platform/errors": [],
+    });
+    renderAs(<PlatformPage />);
+
+    expect(await screen.findByText("No errors. All good.")).toBeInTheDocument();
+  });
+
   it("explains why Run now is off", async () => {
     fakeFetch({
       "GET /api/v1/me": staffMe("teacher", true),

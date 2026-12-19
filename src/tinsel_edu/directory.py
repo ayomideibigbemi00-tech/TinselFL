@@ -19,6 +19,7 @@ from pathlib import Path
 
 from .class_levels import CLASS_LEVELS, validate_class_level
 from .database import Database
+from .upgrade_snapshots import snapshot_before_upgrade
 
 INDEPENDENT_INSTITUTION_ID = "tinsel_independent"
 INDEPENDENT_INSTITUTION_NAME = "Tinsel Independent"
@@ -260,7 +261,7 @@ class Directory:
             connection.execute("PRAGMA journal_mode = WAL")
             connection.execute("PRAGMA synchronous = NORMAL")
             connection.executescript(SCHEMA)
-            _add_missing_columns(connection)
+            _add_missing_columns(connection, self.path)
             connection.execute(
                 """
                 INSERT OR IGNORE INTO institutions
@@ -1431,6 +1432,8 @@ def _allow_suspended_memberships(path: Path) -> None:
         if _SUSPENDED_CHECK in current_definition(connection):
             return
 
+        snapshot_before_upgrade(path)
+
         # Must be set outside a transaction; the old table is dropped while
         # teacher_classes still refers to it by name.
         connection.execute("PRAGMA foreign_keys = OFF")
@@ -1471,17 +1474,24 @@ def _allow_suspended_memberships(path: Path) -> None:
             raise
 
 
-def _add_missing_columns(connection: sqlite3.Connection) -> None:
+def _add_missing_columns(connection: sqlite3.Connection, path: Path) -> None:
+    missing = []
+
     for table, columns in _LATER_COLUMNS.items():
         existing = {
             row["name"] for row in connection.execute(f"PRAGMA table_info({table})")
         }
+        missing.extend(
+            (table, name, definition)
+            for name, definition in columns.items()
+            if name not in existing
+        )
 
-        for name, definition in columns.items():
-            if name not in existing:
-                connection.execute(
-                    f"ALTER TABLE {table} ADD COLUMN {name} {definition}"
-                )
+    if missing:
+        snapshot_before_upgrade(path)
+
+    for table, name, definition in missing:
+        connection.execute(f"ALTER TABLE {table} ADD COLUMN {name} {definition}")
 
 
 def _account(row: sqlite3.Row) -> Account:

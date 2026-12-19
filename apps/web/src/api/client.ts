@@ -1,4 +1,5 @@
 import type {
+  ApiErrorSummary,
   ContentJobsOverview,
   AcademicField,
   Account,
@@ -183,6 +184,7 @@ export function createApi(
     requeueFailedContent: () =>
       post<{ requeued: number }>("/api/v1/platform/content-jobs/requeue-failed"),
     institutions: () => request<InstitutionSummary[]>("/api/v1/platform/institutions"),
+    apiErrors: () => request<ApiErrorSummary[]>("/api/v1/platform/errors"),
     setInstitutionStatus: (institutionId: string, status: "active" | "suspended") =>
       post<Institution>(`/api/v1/platform/institutions/${enc(institutionId)}/status`, {
         status,
