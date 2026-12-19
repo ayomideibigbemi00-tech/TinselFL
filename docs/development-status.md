@@ -58,7 +58,10 @@ question responses.
 - Backups: nightly, encrypted per database, stored in a private GitHub
   repository, with a restore command (see `docs/backups.md`). They need the
   one-time set-up in that document before they run.
-- Versioned database migrations have not yet been introduced.
+- Versioned database migrations have not yet been introduced. Older databases
+  are upgraded in place on start (additive columns, one table rebuild), and
+  each is copied aside first when a change is needed (`docs/backups.md`,
+  "Copies before upgrades").
 
 Do not use real learner data until consent rules, account deletion and audit
 logging are in place.
