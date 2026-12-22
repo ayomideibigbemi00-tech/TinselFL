@@ -13,6 +13,7 @@ from fastapi import Depends, FastAPI, HTTPException, Path, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
+from starlette.concurrency import run_in_threadpool
 
 from tinsel_api import backups, content_worker, curriculum_uploads
 from tinsel_api.dependencies import (
@@ -26,7 +27,11 @@ from tinsel_api.dependencies import (
 )
 from tinsel_api.error_log import FILE_NAME as ERROR_LOG_FILE
 from tinsel_api.error_log import ErrorLog
-from tinsel_api.rate_limit import SlidingWindowRateLimiter, configured_rate_limit
+from tinsel_api.rate_limit import (
+    SlidingWindowRateLimiter,
+    caller_key,
+    configured_rate_limit,
+)
 from tinsel_api.schemas import (
     AcademicFieldResponse,
     AccountResponse,
@@ -288,11 +293,14 @@ def create_app() -> FastAPI:
 
     @application.middleware("http")
     async def rate_limit_posts(request: Request, call_next):
-        if request.method == "POST":
-            caller = (
-                request.headers.get("x-tinsel-dev-user")
-                or request.headers.get("authorization", "")[-24:]
-                or (request.client.host if request.client else "unknown")
+        if request.method == "POST" and limiter.max_requests > 0:
+            # Verifying a token can fetch Clerk's keys once, so keep it off
+            # the event loop.
+            caller = await run_in_threadpool(
+                caller_key,
+                request.headers.get("authorization"),
+                request.headers.get("x-tinsel-dev-user"),
+                request.client.host if request.client else None,
             )
             retry_after = limiter.check(caller, request.url.path)
             if retry_after is not None:

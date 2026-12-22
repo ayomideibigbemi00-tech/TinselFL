@@ -123,6 +123,7 @@ def test_learner_dp_caps_contributions_per_learner():
         privacy_budget=budget,
         gradient_noise_sd=0.0,
         curvature_noise_sd=0.0,
+        count_noise_sd=0.0,
     )
 
     assert len(shared) == 3
@@ -178,3 +179,70 @@ def test_downstream_simulation_is_paired_and_measures_picking_error():
     )
     for approach in (AUTHORED, LOCAL, FEDERATED):
         assert report.schools[0].scores[approach].downstream is not None
+
+
+def test_learner_level_is_the_default_unit():
+    assert PrivacyBudget(epsilon=1.0).unit == "learner"
+
+
+def test_count_sensitivity_matches_the_unit():
+    assert PrivacyBudget(epsilon=1.0, unit="record").count_sensitivity == 1.0
+    learner = PrivacyBudget(epsilon=1.0, max_answers_per_learner=16)
+    assert learner.count_sensitivity == pytest.approx(4.0)
+
+
+def test_full_round_budget_spends_exactly_epsilon_with_three_releases():
+    budget = PrivacyBudget(epsilon=3.0, delta=1e-6)
+    z, _, _ = calibrate_gaussian_mechanism(budget, max_rounds=12)
+
+    spent = account_privacy(budget, z, 12)
+
+    # Three Gaussian releases per round, each 1 / (2 z^2)-zCDP.
+    assert spent.rho == pytest.approx(3 * 12 / (2 * z * z), rel=1e-12)
+    assert spent.epsilon == pytest.approx(budget.epsilon, rel=1e-12)
+    assert spent.count_noise_sd == pytest.approx(z * budget.count_sensitivity)
+
+
+def test_private_sharing_uses_noisy_counts_for_every_question():
+    rows = [Response(f"s1/L{i}", "q0", i % 2 == 0) for i in range(12)]
+    client = SchoolClient("s1", rows)
+    logits = {"q0": 0.0, "q1": 0.0, "q2": 0.0}
+    budget = PrivacyBudget(epsilon=2.0, max_answers_per_learner=1)
+
+    class FixedNoise(random.Random):
+        def gauss(self, mu=0.0, sigma=1.0):
+            return 3.4
+
+    shared = client.share_statistics(
+        logits,
+        min_answers=3,
+        noise_sd=0.0,
+        rng=FixedNoise(),
+        privacy_budget=budget,
+        gradient_noise_sd=1.0,
+        curvature_noise_sd=1.0,
+        count_noise_sd=1.0,
+    )
+
+    # q0's count is 12 + noise; q1 and q2 have no answers but still get noise,
+    # so whether they are shared depends on the noisy count, not a real one.
+    assert shared["q0"].answers == round(12 + 3.4)
+    assert set(shared) == {"q0", "q1", "q2"}
+    assert shared["q1"].answers == 3
+    assert shared["q1"].gradient == pytest.approx(3.4)
+
+
+def test_private_sharing_needs_every_noise_level():
+    client = SchoolClient("s1", [Response("s1/L1", "q0", True)])
+    budget = PrivacyBudget(epsilon=2.0)
+
+    with pytest.raises(ValueError, match="count noise"):
+        client.share_statistics(
+            {"q0": 0.0},
+            min_answers=1,
+            noise_sd=0.0,
+            rng=random.Random(0),
+            privacy_budget=budget,
+            gradient_noise_sd=1.0,
+            curvature_noise_sd=1.0,
+        )

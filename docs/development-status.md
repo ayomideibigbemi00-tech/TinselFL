@@ -49,12 +49,14 @@ question responses.
   and the school admin's upload, correction and confirm screen with storage
   in the school's own database, are built (see `docs/curriculum-upload.md`);
   generation from confirmed uploads is not.
-- Federated learning: only a simulation exists (`src/tinsel_fl`, see
+- Federated learning: simulation and prototype only (`src/tinsel_fl`, see
   `docs/federated-learning.md`). It compares question-difficulty calibration
-  local-only, centralised and federated (per-question statistics only, a
-  minimum-answers rule and optional noise) on simulated schools. Any use of
-  real school data, a formal privacy guarantee and networking between real
-  schools are not built.
+  local-only, centralised and federated on simulated schools, with an
+  optional learner-level differential-privacy mode, plus a School-in-a-Box
+  coordinator and edge worker tested on simulated school databases and an
+  Edge AI knowledge-tracing prototype (`docs/edge-ai.md`). With the privacy
+  guarantee switched on, calibration is currently worse than authored labels.
+  Use of real school data and secure aggregation are not built.
 - Backups: nightly, encrypted per database, stored in a private GitHub
   repository, with a restore command (see `docs/backups.md`). They need the
   one-time set-up in that document before they run.
