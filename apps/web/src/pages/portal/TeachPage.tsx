@@ -31,6 +31,7 @@ export function TeachPage() {
             {role === "school_admin" ? "Curriculum uploads" : "Your school's curriculum"}
           </Link>
           <Link to="/teach/reports">Reported questions</Link>
+          <Link to="/teach/notes">Lesson notes</Link>
         </p>
       </div>
 

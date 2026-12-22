@@ -13,6 +13,7 @@ import { ProgressPage } from "./pages/ProgressPage";
 import { SchoolPage } from "./pages/SchoolPage";
 import { SignInPage } from "./pages/SignInPage";
 import { ClassReportPage } from "./pages/portal/ClassReportPage";
+import { LessonNotePage, LessonNotesPage } from "./pages/portal/LessonNotesPage";
 import { CurriculumPage, CurriculumUploadPage } from "./pages/portal/CurriculumPage";
 import { PlatformPage } from "./pages/portal/PlatformPage";
 import { QuestionReportsPage } from "./pages/portal/QuestionReportsPage";
@@ -39,6 +40,8 @@ export function AppRoutes() {
         <Route path="/teach" element={<TeachPage />} />
         <Route path="/teach/reports" element={<QuestionReportsPage scope="school" />} />
         <Route path="/teach/students/:membershipId" element={<StudentDetailPage />} />
+        <Route path="/teach/notes" element={<LessonNotesPage />} />
+        <Route path="/teach/notes/:noteId" element={<LessonNotePage />} />
         <Route path="/teach/:classLevel" element={<ClassReportPage />} />
         <Route path="/school-admin" element={<SchoolAdminPage />} />
         <Route path="/school-admin/curriculum" element={<CurriculumPage />} />

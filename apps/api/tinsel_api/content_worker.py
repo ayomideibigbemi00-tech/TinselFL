@@ -33,6 +33,7 @@ from tinsel_edu.content_jobs import (
     id_prefix,
 )
 from tinsel_edu.directory import ACTIVE, INDEPENDENT, SCHOOL
+from tinsel_edu.lesson_notes import mark_written
 from tinsel_edu.school_content import (
     GeneratedTopicError,
     install_generated_topic,
@@ -191,7 +192,10 @@ def complete_job(job_ref: JobRef, request: CompleteRequest, _: Worker):
         return JobOutcome(status=failed.status, error=str(exc)[:500])
 
     topic_id = _topic_id(request.topic_toml)
-    return JobOutcome(status=jobs.complete(job_id, topic_id).status)
+    outcome = JobOutcome(status=jobs.complete(job_id, topic_id).status)
+    # A teacher's note the topic was written around is now its lesson.
+    mark_written(database, job, topic_id)
+    return outcome
 
 
 @router.post("/api/v1/worker/jobs/{job_ref}/fail", response_model=JobOutcome)

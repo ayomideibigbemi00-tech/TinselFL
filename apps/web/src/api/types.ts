@@ -437,3 +437,47 @@ export interface ContentJobsOverview {
   schools: SchoolContentCounts[];
   run_now_available: boolean;
 }
+
+// Teachers' lesson notes. See docs/lesson-notes.md.
+
+export type LessonNoteStatus = "draft" | "waiting" | "in_use" | "withdrawn";
+
+export interface CurriculumTopic {
+  job_id: string;
+  class_level: ClassLevel | "";
+  class_label: string;
+  subject: string;
+  term: number;
+  title: string;
+  content_status: ContentStatus;
+  /** How well a note matches the topic (suggestions only). */
+  score: number | null;
+}
+
+export interface LessonNoteSummary {
+  note_id: string;
+  title: string;
+  filename: string;
+  status: LessonNoteStatus;
+  class_level: ClassLevel | "";
+  subject: string;
+  week: number;
+  uploaded_at: number;
+  updated_at: number;
+  topic: CurriculumTopic | null;
+}
+
+export interface LessonNote extends LessonNoteSummary {
+  paragraphs: string[];
+  training_allowed: boolean;
+  suggestions: CurriculumTopic[];
+  /** The topic's concepts, and how many lesson cards of the note each shows. */
+  concepts: { concept_id: string; name: string; note_lessons: number }[];
+}
+
+export interface LessonNoteRequest {
+  filename?: string;
+  content_base64?: string;
+  text?: string;
+  training_allowed: boolean;
+}

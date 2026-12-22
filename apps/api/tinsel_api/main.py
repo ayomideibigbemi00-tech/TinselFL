@@ -19,6 +19,7 @@ from tinsel_api import (
     backups,
     content_worker,
     curriculum_uploads,
+    lesson_notes,
     question_reports,
 )
 from tinsel_api.dependencies import (
@@ -1439,6 +1440,7 @@ def create_app() -> FastAPI:
         return [asdict(item) for item in get_error_log().recent(limit)]
 
     application.include_router(curriculum_uploads.router)
+    application.include_router(lesson_notes.router)
     application.include_router(content_worker.router)
     application.include_router(backups.router)
     application.include_router(question_reports.router)

@@ -170,6 +170,8 @@ first-night trial does that).
 outlines the school's topic into 2 to 5 concepts, drafts and checks each
 concept, has the reviewer go over it, and sends the topic file and every
 draft back. It prints counts only, because GitHub Actions logs are public.
+When a teacher's lesson note came with the job, the note is the lesson and
+only worked examples and questions are written (see `docs/lesson-notes.md`).
 
 - **Where it runs**: `.github/workflows/content-worker.yml`, every 30 minutes
   and on "Run now". Two topics per run by default (`TINSEL_MAX_JOBS`); about

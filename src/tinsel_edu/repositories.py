@@ -1312,6 +1312,29 @@ class InteractionRepository:
         return [self._build_interaction(row) for row in rows]
 
 
+# Teachers' lesson notes (tinsel_edu.lesson_notes): a withdrawn note's
+# lessons are hidden, and while a concept has a note in use, its other lessons
+# are hidden. Neither is ever deleted, so learners' completions stay valid.
+_VISIBLE_CONTENT = """
+    NOT EXISTS (
+        SELECT 1 FROM lesson_note_content AS own
+        WHERE own.content_id = learning_content.content_id AND own.active = 0
+    )
+    AND NOT (
+        learning_content.kind = 'lesson'
+        AND NOT EXISTS (
+            SELECT 1 FROM lesson_note_content AS own
+            WHERE own.content_id = learning_content.content_id
+        )
+        AND EXISTS (
+            SELECT 1 FROM lesson_note_content AS note
+            WHERE note.concept_id = learning_content.concept_id
+                AND note.active = 1
+        )
+    )
+"""
+
+
 class LearningContentRepository:
     """Store and retrieve lessons and worked examples for concepts."""
 
@@ -1400,7 +1423,9 @@ class LearningContentRepository:
                 SELECT content_id, concept_id, kind, title, body, position,
                     regular_body
                 FROM learning_content
-                WHERE concept_id = ?
+                WHERE concept_id = ? AND """
+                + _VISIBLE_CONTENT
+                + """
                 ORDER BY
                     CASE kind WHEN 'lesson' THEN 0 ELSE 1 END,
                     position,
@@ -1422,7 +1447,9 @@ class LearningContentRepository:
                 """
                 SELECT concept_id, content_id
                 FROM learning_content
-                WHERE kind = ?
+                WHERE kind = ? AND """
+                + _VISIBLE_CONTENT
+                + """
                 ORDER BY concept_id, position, content_id
                 """,
                 (kind,),
