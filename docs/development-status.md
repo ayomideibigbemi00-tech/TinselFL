@@ -65,8 +65,20 @@ question responses.
   each is copied aside first when a change is needed (`docs/backups.md`,
   "Copies before upgrades").
 
+- Pilot readiness (December 2026): learners report a question as wrong,
+  unclear or shown badly (`tinsel_edu.question_reports`, stored in the
+  institution's database with a copy of what the learner saw). School staff
+  read and close reports on **Reported questions** (teachers: their classes;
+  the class is shown, never the learner); Tinsel admins see Tinsel
+  Independent's reports only. Every signed-in page has a **Send feedback**
+  link (`VITE_FEEDBACK_URL`, else an email). Browser end-to-end tests of the
+  pilot's main student and teacher path run in CI (`apps/web/e2e`). The
+  tester guide and the parents' consent note are in `docs/pilot/`.
+
 Do not use real learner data until consent rules, account deletion and audit
-logging are in place.
+logging are in place. For the pilot, the signed consent note covers consent;
+deleting one learner's data is still a manual database task, and there is no
+audit log.
 
 ## Next development sequence
 

@@ -361,6 +361,36 @@ class Database:
                     created_at INTEGER NOT NULL
                 );
 
+                -- Learners flag a question they think is wrong or unclear.
+                -- What they saw is copied in (prompt, options, answer), so
+                -- the report still makes sense after the question changes,
+                -- and for template questions that were never stored.
+                CREATE TABLE IF NOT EXISTS question_reports (
+                    report_id TEXT PRIMARY KEY,
+                    question_id TEXT NOT NULL,
+                    template_id TEXT NOT NULL DEFAULT '',
+                    concept_id TEXT NOT NULL,
+                    prompt TEXT NOT NULL,
+                    options TEXT NOT NULL DEFAULT '[]',
+                    correct_answer TEXT NOT NULL DEFAULT '',
+                    submitted_answer TEXT NOT NULL DEFAULT '',
+                    learner_id TEXT NOT NULL,
+                    class_level TEXT NOT NULL DEFAULT '',
+                    reason TEXT NOT NULL CHECK (reason IN (
+                        'answer', 'unclear', 'display', 'other'
+                    )),
+                    note TEXT NOT NULL DEFAULT '',
+                    status TEXT NOT NULL DEFAULT 'open' CHECK (status IN (
+                        'open', 'fixed', 'dismissed'
+                    )),
+                    created_at INTEGER NOT NULL CHECK (created_at >= 0),
+                    closed_by TEXT NOT NULL DEFAULT '',
+                    closed_at INTEGER NOT NULL DEFAULT 0
+                );
+
+                CREATE INDEX IF NOT EXISTS idx_question_reports_status
+                    ON question_reports(status, created_at);
+
                 CREATE INDEX IF NOT EXISTS idx_subjects_field
                     ON subjects(field_id);
 

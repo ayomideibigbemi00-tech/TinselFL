@@ -403,6 +403,16 @@ class AssessmentService:
                 raise
             return template.generate(instance.seed)
 
+    def find_question(self, question_id: str) -> Question:
+        """The question with this ID, as a learner was shown it.
+
+        A template question that was never stored is made again from its seed.
+        KeyError if there is no such question, or its template has changed
+        since the learner saw it.
+        """
+
+        return self._resolve_question(question_id, "", require_open=False)
+
     def submit_answer(
         self,
         question_id: str,

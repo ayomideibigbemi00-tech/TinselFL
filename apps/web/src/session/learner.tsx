@@ -61,6 +61,26 @@ export function signInHint(mode: AuthMode, detail: string): string {
   return `${detail}. Sign out and sign in again.`;
 }
 const INSTITUTION_KEY = "tinsel.institution";
+
+/**
+ * The learning space to open. The one chosen on this device, while it is
+ * still an active membership; otherwise the first active school (Tinsel is
+ * schools-first, so a student or teacher on a new phone lands in their
+ * school, not in Tinsel Independent); otherwise Tinsel Independent.
+ */
+export function defaultInstitution(
+  stored: string | null,
+  activeMemberships: Membership[],
+): string {
+  if (stored && activeMemberships.some((item) => item.institution_id === stored)) {
+    return stored;
+  }
+
+  return (
+    activeMemberships.find((item) => item.institution_id !== INDEPENDENT)
+      ?.institution_id ?? INDEPENDENT
+  );
+}
 const SUBJECT_KEY = "tinsel.subject";
 
 /** The signed-in learner, the API client, and the institution they act for. */
@@ -103,8 +123,9 @@ export function LearnerProvider({
   apiFactory?: typeof createApi;
 }) {
   const session = useSession();
-  const [institutionId, setInstitution] = useState<string>(
-    () => localStorage.getItem(INSTITUTION_KEY) ?? INDEPENDENT,
+  // The space chosen on this device (null: never chosen here).
+  const [chosenInstitution, setChosenInstitution] = useState<string | null>(() =>
+    localStorage.getItem(INSTITUTION_KEY),
   );
   const [me, setMe] = useState<Me | null>(null);
   const [subjectId, setSubject] = useState<string>(
@@ -115,6 +136,15 @@ export function LearnerProvider({
     setSubject(value);
   }, []);
   const [error, setError] = useState<LoadError | null>(null);
+
+  const activeMemberships = useMemo(
+    () => (me ? me.memberships.filter((item) => item.status === "active") : []),
+    [me],
+  );
+  // Until the account loads only /me is called, which needs no institution.
+  const institutionId = me
+    ? defaultInstitution(chosenInstitution, activeMemberships)
+    : (chosenInstitution ?? INDEPENDENT);
 
   const api = useMemo(
     () => apiFactory(session.authHeaders, () => institutionId),
@@ -162,22 +192,6 @@ export function LearnerProvider({
     }
   }, [me, providerName, accountApi, refreshMe]);
 
-  const activeMemberships = useMemo(
-    () => (me ? me.memberships.filter((item) => item.status === "active") : []),
-    [me],
-  );
-
-  // Fall back to Tinsel Independent if the stored choice is no longer valid.
-  useEffect(() => {
-    if (
-      me &&
-      !activeMemberships.some((item) => item.institution_id === institutionId)
-    ) {
-      setInstitution(INDEPENDENT);
-      localStorage.setItem(INSTITUTION_KEY, INDEPENDENT);
-    }
-  }, [me, activeMemberships, institutionId]);
-
   const here = activeMemberships.filter(
     (item) => item.institution_id === institutionId,
   );
@@ -195,7 +209,7 @@ export function LearnerProvider({
 
   const setInstitutionId = useCallback((value: string) => {
     localStorage.setItem(INSTITUTION_KEY, value);
-    setInstitution(value);
+    setChosenInstitution(value);
   }, []);
 
   if (error) {

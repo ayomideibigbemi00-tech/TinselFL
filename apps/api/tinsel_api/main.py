@@ -15,7 +15,12 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
 from starlette.concurrency import run_in_threadpool
 
-from tinsel_api import backups, content_worker, curriculum_uploads
+from tinsel_api import (
+    backups,
+    content_worker,
+    curriculum_uploads,
+    question_reports,
+)
 from tinsel_api.dependencies import (
     CurrentAccount,
     CurrentContext,
@@ -1436,6 +1441,7 @@ def create_app() -> FastAPI:
     application.include_router(curriculum_uploads.router)
     application.include_router(content_worker.router)
     application.include_router(backups.router)
+    application.include_router(question_reports.router)
 
     return application
 

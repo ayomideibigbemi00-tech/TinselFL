@@ -60,3 +60,7 @@ tinsel-backup-private*.pem
 # The overnight worker's secrets and logs on a PC (deploy/pc-worker)
 deploy/pc-worker/worker.env
 deploy/pc-worker/logs/
+
+# Playwright end-to-end test output (apps/web).
+apps/web/test-results/
+apps/web/playwright-report/

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router";
 
+import { AppFooter } from "./components/AppFooter";
 import { Header } from "./components/Header";
 import { ClassesPage } from "./pages/ClassesPage";
 import { ConceptPage } from "./pages/ConceptPage";
@@ -14,6 +15,7 @@ import { SignInPage } from "./pages/SignInPage";
 import { ClassReportPage } from "./pages/portal/ClassReportPage";
 import { CurriculumPage, CurriculumUploadPage } from "./pages/portal/CurriculumPage";
 import { PlatformPage } from "./pages/portal/PlatformPage";
+import { QuestionReportsPage } from "./pages/portal/QuestionReportsPage";
 import { SchoolAdminPage } from "./pages/portal/SchoolAdminPage";
 import { StudentDetailPage } from "./pages/portal/StudentDetailPage";
 import { TeachPage } from "./pages/portal/TeachPage";
@@ -35,6 +37,7 @@ export function AppRoutes() {
           element={staff ? <Navigate to="/teach" replace /> : <DashboardPage />}
         />
         <Route path="/teach" element={<TeachPage />} />
+        <Route path="/teach/reports" element={<QuestionReportsPage scope="school" />} />
         <Route path="/teach/students/:membershipId" element={<StudentDetailPage />} />
         <Route path="/teach/:classLevel" element={<ClassReportPage />} />
         <Route path="/school-admin" element={<SchoolAdminPage />} />
@@ -44,6 +47,10 @@ export function AppRoutes() {
           element={<CurriculumUploadPage />}
         />
         <Route path="/platform" element={<PlatformPage />} />
+        <Route
+          path="/platform/reports"
+          element={<QuestionReportsPage scope="independent" />}
+        />
         <Route path="/learn" element={<LearnPage />} />
         <Route path="/progress" element={<ProgressPage />} />
         <Route path="/concepts/:conceptId" element={<ConceptPage />} />
@@ -51,6 +58,7 @@ export function AppRoutes() {
         <Route path="/classes" element={<ClassesPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      <AppFooter />
     </>
   );
 }
