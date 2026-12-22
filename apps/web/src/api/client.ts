@@ -17,6 +17,9 @@ import type {
   Membership,
   NextActivity,
   PerformanceTrend,
+  QuestionReport,
+  QuestionReportReason,
+  QuestionReportReceipt,
   Recommendation,
   CurriculumTopic,
   LessonNote,
@@ -166,6 +169,14 @@ export function createApi(
     revokeInviteCode: (code: string) =>
       post<InviteCode>(`/api/v1/school/invite-codes/${enc(code)}/revoke`),
 
+    // Reported questions in the current school (teachers: their classes).
+    questionReports: (status: "open" | "closed" = "open") =>
+      request<QuestionReport[]>(`/api/v1/school/question-reports?status=${status}`),
+    closeQuestionReport: (reportId: string, outcome: "fixed" | "dismissed") =>
+      post<QuestionReport>(`/api/v1/school/question-reports/${enc(reportId)}/close`, {
+        outcome,
+      }),
+
     // Curriculum upload (school admins): upload a scheme of work, correct
     // how it was split into classes, then confirm it.
     schemeUploads: () =>
@@ -203,6 +214,12 @@ export function createApi(
     requeueFailedContent: () =>
       post<{ requeued: number }>("/api/v1/platform/content-jobs/requeue-failed"),
     institutions: () => request<InstitutionSummary[]>("/api/v1/platform/institutions"),
+    independentQuestionReports: (status: "open" | "closed" = "open") =>
+      request<QuestionReport[]>(`/api/v1/platform/question-reports?status=${status}`),
+    closeIndependentQuestionReport: (reportId: string, outcome: "fixed" | "dismissed") =>
+      post<QuestionReport>(`/api/v1/platform/question-reports/${enc(reportId)}/close`, {
+        outcome,
+      }),
     apiErrors: () => request<ApiErrorSummary[]>("/api/v1/platform/errors"),
     setInstitutionStatus: (institutionId: string, status: "active" | "suspended") =>
       post<Institution>(`/api/v1/platform/institutions/${enc(institutionId)}/status`, {
@@ -248,6 +265,18 @@ export function createApi(
       post<AnswerResult>(`/api/v1/learners/${enc(learnerId)}/answers?context=${context}`, {
         question_id: questionId,
         submitted_answer: answer,
+      }),
+    /** Flag a question as wrong or unclear (before or after answering it). */
+    reportQuestion: (
+      learnerId: string,
+      questionId: string,
+      reason: QuestionReportReason,
+      note: string,
+    ) =>
+      post<QuestionReportReceipt>(`/api/v1/learners/${enc(learnerId)}/question-reports`, {
+        question_id: questionId,
+        reason,
+        note,
       }),
   };
 }

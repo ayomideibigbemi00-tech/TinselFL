@@ -80,7 +80,7 @@ def run_dp_sweep(
     seeds: Sequence[int],
     epsilons: Sequence[float | None] = DEFAULT_DP_SWEEP,
     delta: float = DEFAULT_DELTA,
-    dp_unit: PrivacyUnit = "record",
+    dp_unit: PrivacyUnit = "learner",
     dp_rounds: int = DEFAULT_DP_ROUNDS,
     prior_sd: float = DEFAULT_PRIOR_SD,
     config: SimulationConfig | None = None,
@@ -339,7 +339,7 @@ def render_dp_sweep(
     seeds: Sequence[int],
     min_answers: int = DEFAULT_MIN_ANSWERS,
     delta: float = DEFAULT_DELTA,
-    dp_unit: PrivacyUnit = "record",
+    dp_unit: PrivacyUnit = "learner",
     local_fallback: bool = True,
 ) -> str:
     """Render a privacy-vs-accuracy Markdown comparison table."""
@@ -363,11 +363,23 @@ def render_dp_sweep(
         f"# Differential Privacy vs. Accuracy ({dp_unit}-level, δ={delta:g})",
         "",
         (
+            "Simulated schools and learners. "
             f"Seeds: {', '.join(str(seed) for seed in seeds)}; "
             f"min_answers={min_answers}; "
             f"local_fallback={'on' if local_fallback else 'off'}."
         ),
         "",
+        *(
+            [
+                (
+                    "Warning: record-level is not a sound guarantee here, "
+                    "because one answer also moves its learner's refit ability."
+                ),
+                "",
+            ]
+            if dp_unit == "record"
+            else []
+        ),
         "| " + " | ".join(headers) + " |",
         "| " + " | ".join(align) + " |",
     ]
@@ -446,7 +458,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument(
         "--dp-unit",
         choices=("record", "learner"),
-        default="record",
+        default="learner",
+        help="learner (default) is the sound guarantee; record is for comparison only",
     )
     parser.add_argument("--dp-rounds", type=int, default=DEFAULT_DP_ROUNDS)
     parser.add_argument(

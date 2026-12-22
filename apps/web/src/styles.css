@@ -2837,6 +2837,106 @@ a.stat:hover {
   padding: 8px 0;
 }
 
+/* Report a problem with a question (components/ReportQuestion.tsx). */
+.report-question-open {
+  margin: 4px 0 0;
+  font-size: 14px;
+}
+
+.report-question-open .link-button {
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.report-question {
+  margin-top: 8px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.report-question legend {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.report-question .actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.report-question-done {
+  margin: 8px 0 0;
+  font-size: 14px;
+}
+
+/* Reported questions, for teachers and Tinsel admins. */
+.report-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.report-item h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  white-space: pre-wrap;
+}
+
+.report-item dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 12px;
+  margin: 10px 0;
+  font-size: 15px;
+}
+
+.report-item dt {
+  color: var(--muted);
+}
+
+.report-item dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Signed-in footer: feedback and privacy links. */
+.app-footer {
+  max-width: 1096px;
+  margin: 0 auto 32px;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 14px;
+}
+
+@media (max-width: 720px) {
+  .app-footer {
+    margin: 0 20px 24px;
+  }
+}
+
+.link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+}
+
+.report-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 /* Lesson notes: a note's own line breaks, and the topic choices. */
 .pre-line {
   white-space: pre-line;

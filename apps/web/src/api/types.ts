@@ -290,6 +290,37 @@ export interface InviteCode {
 }
 
 /** One unexpected API error (Tinsel admins). Never a message or learner data. */
+/** Why a learner flags a question. The wording is in lib/questionReports.ts. */
+export type QuestionReportReason = "answer" | "unclear" | "display" | "other";
+
+export interface QuestionReportReceipt {
+  report_id: string;
+  status: QuestionReportStatus;
+  /** The learner had already reported this question (not added again). */
+  already_reported: boolean;
+}
+
+export type QuestionReportStatus = "open" | "fixed" | "dismissed";
+
+/** A learner's report as staff see it: the class, never the learner. */
+export interface QuestionReport {
+  report_id: string;
+  question_id: string;
+  from_template: boolean;
+  concept_id: string;
+  concept_name: string;
+  prompt: string;
+  options: string[];
+  correct_answer: string;
+  submitted_answer: string;
+  class_level: ClassLevel | "";
+  reason: QuestionReportReason;
+  note: string;
+  status: QuestionReportStatus;
+  created_at: number;
+  closed_at: number;
+}
+
 export interface ApiErrorSummary {
   error_id: string;
   occurred_at: number;

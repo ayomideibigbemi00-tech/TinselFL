@@ -420,4 +420,66 @@ describe("ConceptPage", () => {
     const working = (await screen.findByText("How to work it out")).closest("details");
     expect(working).not.toHaveAttribute("open");
   });
+
+  it("reports a problem with the question without touching the answer", async () => {
+    const calls = open({
+      "GET /api/v1/learners/ada/next-activity": question,
+      "POST /api/v1/learners/ada/question-reports": {
+        report_id: "report_1",
+        status: "open",
+        already_reported: false,
+      },
+    });
+
+    await userEvent.click(await screen.findByRole("radio", { name: /Evaluation first/ }));
+    await userEvent.click(screen.getByRole("button", { name: "Start the evaluation" }));
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Report a problem with this question" }),
+    );
+
+    const send = screen.getByRole("button", { name: "Send report" });
+    expect(send).toBeDisabled();
+
+    await userEvent.click(screen.getByRole("radio", { name: "The question is confusing" }));
+    await userEvent.type(screen.getByLabelText("Tell us more (optional)"), "What is / ?");
+    await userEvent.click(send);
+
+    expect(
+      await screen.findByText(/Thanks for telling us. The Tinsel team will check it./),
+    ).toBeInTheDocument();
+    const posts = calls.filter((call) => call.method === "POST");
+    expect(posts).toHaveLength(1);
+    expect(posts[0].body).toEqual({
+      question_id: "ld_q1",
+      reason: "unclear",
+      note: "What is / ?",
+    });
+    // The question is still there to answer.
+    expect(screen.getByRole("button", { name: "Check answer" })).toBeInTheDocument();
+  });
+
+  it("says when the learner already reported the question", async () => {
+    open({
+      "GET /api/v1/learners/ada/next-activity": question,
+      "POST /api/v1/learners/ada/question-reports": {
+        report_id: "report_1",
+        status: "open",
+        already_reported: true,
+      },
+    });
+
+    await userEvent.click(await screen.findByRole("radio", { name: /Evaluation first/ }));
+    await userEvent.click(screen.getByRole("button", { name: "Start the evaluation" }));
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Report a problem with this question" }),
+    );
+    await userEvent.click(
+      screen.getByRole("radio", { name: "The answer or marking looks wrong" }),
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Send report" }));
+
+    expect(
+      await screen.findByText(/already reported this question/),
+    ).toBeInTheDocument();
+  });
 });

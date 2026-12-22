@@ -53,12 +53,14 @@ question responses.
   pasted text) for a curriculum topic; it becomes the topic's lesson and the
   worker writes only the missing worked examples and questions (see
   `docs/lesson-notes.md`). Photos and handwritten notes are not read yet.
-- Federated learning: only a simulation exists (`src/tinsel_fl`, see
+- Federated learning: simulation and prototype only (`src/tinsel_fl`, see
   `docs/federated-learning.md`). It compares question-difficulty calibration
-  local-only, centralised and federated (per-question statistics only, a
-  minimum-answers rule and optional noise) on simulated schools. Any use of
-  real school data, a formal privacy guarantee and networking between real
-  schools are not built.
+  local-only, centralised and federated on simulated schools, with an
+  optional learner-level differential-privacy mode, plus a School-in-a-Box
+  coordinator and edge worker tested on simulated school databases and an
+  Edge AI knowledge-tracing prototype (`docs/edge-ai.md`). With the privacy
+  guarantee switched on, calibration is currently worse than authored labels.
+  Use of real school data and secure aggregation are not built.
 - Backups: nightly, encrypted per database, stored in a private GitHub
   repository, with a restore command (see `docs/backups.md`). They need the
   one-time set-up in that document before they run.
@@ -67,8 +69,20 @@ question responses.
   each is copied aside first when a change is needed (`docs/backups.md`,
   "Copies before upgrades").
 
+- Pilot readiness (December 2026): learners report a question as wrong,
+  unclear or shown badly (`tinsel_edu.question_reports`, stored in the
+  institution's database with a copy of what the learner saw). School staff
+  read and close reports on **Reported questions** (teachers: their classes;
+  the class is shown, never the learner); Tinsel admins see Tinsel
+  Independent's reports only. Every signed-in page has a **Send feedback**
+  link (`VITE_FEEDBACK_URL`, else an email). Browser end-to-end tests of the
+  pilot's main student and teacher path run in CI (`apps/web/e2e`). The
+  tester guide and the parents' consent note are in `docs/pilot/`.
+
 Do not use real learner data until consent rules, account deletion and audit
-logging are in place.
+logging are in place. For the pilot, the signed consent note covers consent;
+deleting one learner's data is still a manual database task, and there is no
+audit log.
 
 ## Next development sequence
 

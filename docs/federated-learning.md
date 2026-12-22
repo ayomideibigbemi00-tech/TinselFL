@@ -59,87 +59,125 @@ python -m tinsel_fl.experiment --seeds 3 --epsilon 4.0 --downstream
 python -m tinsel_fl.experiment --seeds 3 --dp-sweep --downstream
 ```
 
-## Results (Phase 1: local fallback, downstream picking & formal DP)
+## Results (simulated schools only)
 
-### 1. Local fallback & downstream adaptive question picking (3 seeds, JSS1 Mathematics)
+Every number below comes from simulated schools and learners on the real JSS1
+Mathematics question bank, from a fresh run of the commands above on
+2026-12-19 (seeds 2026 to 2028). Re-running gives the same numbers on the same
+code and curriculum. Earlier versions of this page quoted numbers that no
+longer matched the code, and a privacy table built on accounting that was
+not sound; both are replaced here.
 
-When a school holds back a rarely answered question under `min_answers = 10`,
-it now falls back to its own local calibrated `d` rather than the raw authored
-`d`. On a paired fresh cohort of learners run through the real engine
-(`recommend_next_concept` → `adjust_difficulty` → `select_adaptive_question`),
-federated calibration cuts adaptive picking error (`mean |target d - true d|`)
-across every school and closely matches centralised calibration:
+### 1. Without differential privacy
 
-| School | Learners | Diff error (Authored → Local → Fed → Cent) | Picking error (Authored → Local → Fed → Cent) | In-zone rate (Authored → Fed) |
+`python -m tinsel_fl.experiment --seeds 3 --downstream`. A school holds back a
+question until it has `min_answers = 10` answers and then uses its own local
+calibration for it (local fallback). A fresh cohort of learners is then run
+through the real engine (`recommend_next_concept` → `adjust_difficulty` →
+`select_adaptive_question`) with each set of difficulties.
+
+| School | Learners | Diff error (Authored / Local / Fed / Cent) | Picking error (Authored / Local / Fed / Cent) | In-zone rate (Authored / Fed) |
 | --- | ---: | --- | --- | --- |
-| school-a | 25 | `0.136 → 0.112 → 0.054 → 0.052` | `0.229 → 0.218 → 0.196 → 0.196` | `50% → 50%` |
-| school-c | 60 | `0.138 → 0.104 → 0.062 → 0.057` | `0.209 → 0.201 → 0.179 → 0.177` | `53% → 55%` |
-| school-e | 150 | `0.140 → 0.099 → 0.076 → 0.066` | `0.206 → 0.181 → 0.175 → 0.175` | `55% → 56%` |
-| school-h | 600 | `0.141 → 0.095 → 0.084 → 0.077` | `0.197 → 0.174 → 0.167 → 0.165` | `55% → 58%` |
+| school-a | 25 | `0.145 / 0.119 / 0.052 / 0.050` | `0.230 / 0.223 / 0.201 / 0.200` | `50% / 50%` |
+| school-c | 60 | `0.144 / 0.109 / 0.062 / 0.057` | `0.218 / 0.204 / 0.181 / 0.182` | `53% / 54%` |
+| school-e | 150 | `0.142 / 0.096 / 0.068 / 0.060` | `0.210 / 0.184 / 0.174 / 0.174` | `53% / 55%` |
+| school-h | 600 | `0.142 / 0.092 / 0.081 / 0.073` | `0.200 / 0.174 / 0.164 / 0.162` | `56% / 59%` |
 
-* **Local fallback helps large schools most:** `school-h`'s federated difficulty
-  error drops from `0.090` (authored fallback) to `0.084` (local fallback),
-  closing half the remaining gap to centralised (`0.077`).
-* **Downstream question picking improves everywhere:** Adaptive picking error
-  drops by **14–15%** from authored (`0.229 → 0.196` for `school-a`;
-  `0.197 → 0.167` for `school-h`), and the share of questions landing in the
-  productive zone (`true P(correct) ∈ [0.35, 0.85]`) rises by up to +3 points.
+* Federated calibration roughly halves difficulty error against authored
+  labels and lands close to centralised pooling, without moving raw answers.
+* Picking error falls 13% to 21% against authored labels across the eight
+  schools (13% for the smallest). Against each school calibrating on its own,
+  the gain is smaller: 10% for the smallest school and 6% for the largest.
+* The share of questions in the productive zone (`true P(correct)` between
+  0.35 and 0.85) moves by 0 to 3 points.
+* Better difficulties do **not** improve the mastery estimates themselves
+  (mastery error is unchanged, about 0.13 to 0.14 in every column), because
+  the estimator's weights barely respond to `d`. The value is in question
+  quality and picking.
 
-### 2. Formal $(\varepsilon, \delta)$-Differential Privacy sweep (record-level, $\delta = 10^{-5}$, 3 seeds)
+### 2. With differential privacy (learner-level, the sound guarantee)
 
-`src/tinsel_fl/privacy.py` implements clipped per-question gradient/curvature
-updates with Gaussian noise calibrated via exact **zCDP multi-round
-composition** (Bun & Steinke 2016) over a fixed round budget (`max_rounds = 20`,
-`min_answers = 10`, `local_fallback = on`):
+`python -m tinsel_fl.experiment --seeds 3 --dp-sweep --downstream`.
+`src/tinsel_fl/privacy.py` releases three Gaussian-noised sums per question
+per round (gradient, curvature and answer count) for every question, applies
+`min_answers` to the noisy count, and composes the rounds with zCDP (Bun &
+Steinke 2016). Each learner counts for at most 40 questions. 20 rounds,
+`delta = 1e-5`, local fallback on.
 
-| Privacy budget ($\varepsilon$) | Noise $z$ | Rounds | Mean diff error | Small school (`a`) | Large school (`h`) | Picking error | In-zone rate |
+| Privacy budget (ε) | Noise z | Rounds | Mean diff error | Small school | Large school | Picking error | In-zone rate |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| $\varepsilon = 0.5$ | 61.35 | 20 | 0.305 | 0.319 | 0.273 | 0.230 | 53% |
-| $\varepsilon = 1$ | 30.99 | 20 | 0.244 | 0.236 | 0.227 | 0.221 | 54% |
-| $\varepsilon = 2$ | 15.81 | 20 | 0.183 | 0.156 | 0.180 | 0.193 | 54% |
-| $\varepsilon = 4$ | 8.20 | 20 | 0.135 | 0.105 | 0.140 | 0.180 | 54% |
-| $\varepsilon = 8$ | 4.37 | 20 | 0.105 | 0.075 | 0.115 | 0.176 | 55% |
-| $\infty$ (no DP) | - | 35 | 0.072 | 0.054 | 0.084 | 0.175 | 55% |
+| ε = 0.5 | 75.14 | 20 | 0.512 | 0.520 | 0.509 | 0.279 | 51% |
+| ε = 1 | 37.96 | 20 | 0.483 | 0.477 | 0.487 | 0.267 | 52% |
+| ε = 2 | 19.36 | 20 | 0.449 | 0.430 | 0.461 | 0.268 | 51% |
+| ε = 4 | 10.04 | 20 | 0.383 | 0.336 | 0.411 | 0.244 | 53% |
+| ε = 8 | 5.35 | 20 | 0.342 | 0.275 | 0.376 | 0.229 | 54% |
+| ∞ (no DP) | - | 36 | 0.068 | 0.052 | 0.081 | 0.173 | 56% |
 
-* **Practical privacy-utility frontier:** At $\varepsilon = 8$ (and for small
-  schools at $\varepsilon = 4$), formal record-level DP still beats authored
-  difficulties and preserves nearly all of the downstream picking-error gain
-  (`0.176` vs `0.175` non-DP federated, vs `0.206` authored).
-* **Tight budgets ($\varepsilon \le 2$) expose the per-school noise floor:**
-  Because each of the 8 schools adds independent local Gaussian noise on every
-  round, variance scales with $\sqrt{M \cdot T}$. Achieving strong utility at
-  $\varepsilon \le 2$ requires either fewer rounds or secure aggregation (so
-  noise is added once to the cross-school sum rather than per school).
+Authored labels score about 0.144 difficulty error and 0.208 picking error, so
+**with a sound guarantee, every budget tested makes difficulties worse than
+not calibrating at all.** Each school adds its own noise in every round, and
+protecting a whole learner (up to 40 answers) needs about six times the noise
+of protecting one answer. Ways to make private calibration useful, to test
+before any real use: secure aggregation (noise added once to the cross-school
+sum), far fewer rounds, a smaller per-learner cap, and damping noisy Newton
+steps. The earlier table claiming ε = 8 kept nearly all the gain used
+"record-level" accounting, which is not valid here: one answer also moves its
+learner's refit ability, which shifts all their other contributions.
 
-## Phase 2: School-in-a-Box Edge Node & Coordinator
+## Phase 2: School-in-a-Box edge node and coordinator (simulated schools)
 
-The edge-sync runtime decouples each school's local SQLite database from the
-coordinator over HTTP:
+The edge-sync runtime connects each school's local SQLite database to the
+coordinator over HTTP. It has only been run against simulated school
+databases.
 
 - **`src/tinsel_fl/sqlite_source.py`**: reads fixed-bank `questions` and
-  `interactions` from a school's SQLite database without exporting learner IDs
-  or raw answers.
+  `interactions` from a school's SQLite database read-only, without exporting
+  learner IDs or raw answers.
 - **`src/tinsel_fl/coordinator_api.py`**: standalone FastAPI service
-  (`/fl/v1/round`, `/fl/v1/updates`, `/fl/v1/aggregate`, `/fl/v1/difficulties`)
-  with strict schemas (`extra="forbid"`) and bearer-token auth.
-- **`src/tinsel_fl/edge_worker.py`**: offline-capable school edge worker that
-  computes local Rasch ability updates + clipped, $(\varepsilon, \delta)$-DP
-  noised per-question sums, posts only those aggregates, and writes merged
-  calibrated difficulties (with local fallback) to JSON.
+  (`/fl/v1/round`, `/fl/v1/updates`, `/fl/v1/aggregate`,
+  `/fl/v1/difficulties`) with strict schemas. Every school has its own token
+  (`TINSEL_FL_SCHOOL_TOKENS=school_a=...,school_b=...`) and can only submit
+  under its own name; a separate `TINSEL_FL_ADMIN_TOKEN` may force
+  aggregation. Submitted sums larger than an honest school could send, given
+  the clipping and noise, are rejected. Only learner-level privacy is
+  accepted.
+- **`src/tinsel_fl/edge_worker.py`**: the school's worker. It checks the
+  coordinator's privacy settings against its own policy (by default DP
+  required, learner-level, ε at most 8, δ at most 1e-5; `--max-epsilon`,
+  `--max-delta`, `--allow-no-dp` change that), computes the noise itself
+  rather than trusting the coordinator's numbers, draws it from the operating
+  system's secure random source, counts every release it sends (even ones the
+  coordinator rejects), and stops at the round budget.
 - **`deploy/fl/Dockerfile.edge` & `deploy/fl/docker-compose.fl.yml`**:
-  1 coordinator + 3 isolated school edge containers, each mounting only its
-  own school's SQLite file read-only:
+  1 coordinator + 3 simulated school containers, each mounting only its own
+  school's SQLite file read-only. The tokens in the compose file are public
+  demo values.
 
 ```powershell
 python deploy/fl/seed_demo.py
 docker compose -f deploy/fl/docker-compose.fl.yml up --build --abort-on-container-exit
 ```
 
+### Known limitations
+
+- **Poisoning.** The bounds check stops absurd numbers, not a careful liar: a
+  school that overstates its answer counts can still send larger sums and
+  pull the shared difficulties. Robust aggregation (for example, clipping each
+  school's influence or a median-based step) is future work.
+- **Round budget after a restart.** The edge worker counts its releases in
+  memory, so a restarted worker starts counting again.
+- **Floating-point noise.** Gaussian noise is sampled in floating point, which
+  is not hardened against the attacks in Mironov (2012). A discrete Gaussian
+  sampler would close that.
+- **No secure aggregation.** The coordinator sees each school's noised sums
+  separately.
+
 ## Next steps
 
-1. **Phase 3 (On-Device Edge AI):** Train a compact PyTorch knowledge-tracing /
-   difficulty model on GPU, export to ONNX, quantize to INT8, and benchmark
-   FP32 vs INT8 size, latency, and accuracy.
-2. **Phase 4 (Portfolio & Production Polish):** Update `README.md` and publish
-   a concise reproducible benchmark summary.
+1. **Make private calibration useful**: test secure aggregation, fewer
+   rounds, a smaller per-learner cap and damped steps against the table in
+   section 2. Until one of them beats authored labels under learner-level DP,
+   federated calibration should not run on real learners.
+2. **Edge AI** (`docs/edge-ai.md`): compare the Edge-DKT model with the
+   current mastery estimator on the same data before any adoption.
 3. **Offline dry run on real school databases** before any live `d` changes.

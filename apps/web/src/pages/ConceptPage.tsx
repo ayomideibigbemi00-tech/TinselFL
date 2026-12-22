@@ -11,6 +11,7 @@ import type {
 } from "../api/types";
 import { BandPill } from "../components/BandPill";
 import { EvaluationResults } from "../components/EvaluationResults";
+import { ReportQuestion } from "../components/ReportQuestion";
 import { unmetPrerequisites } from "../lib/bands";
 import { ExplanationToggle } from "../components/ExplanationToggle";
 import { explanationText, useExplanationLevel } from "../lib/explanations";
@@ -663,113 +664,116 @@ function QuestionCard({
   }
 
   return (
-    <form onSubmit={submit} className="question">
-      <span className={`band difficulty difficulty-${level}`}>
-        <span className="visually-hidden">Difficulty: </span>
-        {DIFFICULTY_LABEL[level]}
-      </span>
-      <h2>{question.prompt}</h2>
+    <>
+      <form onSubmit={submit} className="question">
+        <span className={`band difficulty difficulty-${level}`}>
+          <span className="visually-hidden">Difficulty: </span>
+          {DIFFICULTY_LABEL[level]}
+        </span>
+        <h2>{question.prompt}</h2>
 
-      {choices ? (
-        <fieldset className="choices" disabled={!!result}>
-          <legend className="visually-hidden">Choose an answer</legend>
-          {choices.map((choice) => (
-            <label
-              key={choice}
-              className={`choice${answer === choice ? " choice-selected" : ""}`}
-            >
-              <input
-                type="radio"
-                name="answer"
-                value={choice}
-                checked={answer === choice}
-                onChange={() => setAnswer(choice)}
-              />
-              {choice}
-            </label>
-          ))}
-        </fieldset>
-      ) : (
-        <label className="field">
-          <span>Your answer</span>
-          <input
-            value={answer}
-            onChange={(event) => setAnswer(event.target.value)}
-            disabled={!!result}
-            autoComplete="off"
-            maxLength={500}
-          />
-        </label>
-      )}
+        {choices ? (
+          <fieldset className="choices" disabled={!!result}>
+            <legend className="visually-hidden">Choose an answer</legend>
+            {choices.map((choice) => (
+              <label
+                key={choice}
+                className={`choice${answer === choice ? " choice-selected" : ""}`}
+              >
+                <input
+                  type="radio"
+                  name="answer"
+                  value={choice}
+                  checked={answer === choice}
+                  onChange={() => setAnswer(choice)}
+                />
+                {choice}
+              </label>
+            ))}
+          </fieldset>
+        ) : (
+          <label className="field">
+            <span>Your answer</span>
+            <input
+              value={answer}
+              onChange={(event) => setAnswer(event.target.value)}
+              disabled={!!result}
+              autoComplete="off"
+              maxLength={500}
+            />
+          </label>
+        )}
 
-      {error && (
-        <div className="notice notice-error" role="alert">
-          {error}
-        </div>
-      )}
-
-      {result ? (
-        <>
-          <div
-            className={`result ${result.is_correct ? "result-correct" : "result-wrong"}`}
-            role="status"
-          >
-            {result.is_correct ? (
-              <p>
-                <strong>Correct.</strong> Your answer, {result.submitted_answer}, is
-                right. Well done.
-              </p>
-            ) : (
-              <>
-                <p>
-                  <strong>Not quite.</strong> You answered {result.submitted_answer}.
-                  {result.correct_answer ? (
-                    <>
-                      {" "}
-                      The correct answer is <strong>{result.correct_answer}</strong>.
-                    </>
-                  ) : null}
-                </p>
-                <p>
-                  {result.working
-                    ? "See how to work it out below."
-                    : evaluating
-                      ? "Carry on with the evaluation. After it, the lesson and worked examples show how to get answers like this one."
-                      : "Look back at the worked examples to see how to get it. You can answer this question again after you finish them."}
-                </p>
-              </>
-            )}
+        {error && (
+          <div className="notice notice-error" role="alert">
+            {error}
           </div>
-          {result.working && (
-            <details className="working" open={!result.is_correct}>
-              <summary>How to work it out</summary>
-              <ContentBody
-                text={
-                  explanationLevel === "regular" && result.working_regular
-                    ? result.working_regular
-                    : result.working
-                }
-              />
-            </details>
-          )}
-          <div className="actions">
-            <button
-              type="button"
-              className="button"
-              disabled={nextBusy}
-              onClick={onNext}
+        )}
+
+        {result ? (
+          <>
+            <div
+              className={`result ${result.is_correct ? "result-correct" : "result-wrong"}`}
+              role="status"
             >
-              Next
+              {result.is_correct ? (
+                <p>
+                  <strong>Correct.</strong> Your answer, {result.submitted_answer}, is
+                  right. Well done.
+                </p>
+              ) : (
+                <>
+                  <p>
+                    <strong>Not quite.</strong> You answered {result.submitted_answer}.
+                    {result.correct_answer ? (
+                      <>
+                        {" "}
+                        The correct answer is <strong>{result.correct_answer}</strong>.
+                      </>
+                    ) : null}
+                  </p>
+                  <p>
+                    {result.working
+                      ? "See how to work it out below."
+                      : evaluating
+                        ? "Carry on with the evaluation. After it, the lesson and worked examples show how to get answers like this one."
+                        : "Look back at the worked examples to see how to get it. You can answer this question again after you finish them."}
+                  </p>
+                </>
+              )}
+            </div>
+            {result.working && (
+              <details className="working" open={!result.is_correct}>
+                <summary>How to work it out</summary>
+                <ContentBody
+                  text={
+                    explanationLevel === "regular" && result.working_regular
+                      ? result.working_regular
+                      : result.working
+                  }
+                />
+              </details>
+            )}
+            <div className="actions">
+              <button
+                type="button"
+                className="button"
+                disabled={nextBusy}
+                onClick={onNext}
+              >
+                Next
+              </button>
+            </div>
+          </>
+        ) : (
+          <div className="actions">
+            <button className="button" type="submit" disabled={busy || !answer.trim()}>
+              Check answer
             </button>
           </div>
-        </>
-      ) : (
-        <div className="actions">
-          <button className="button" type="submit" disabled={busy || !answer.trim()}>
-            Check answer
-          </button>
-        </div>
-      )}
-    </form>
+        )}
+      </form>
+      <ReportQuestion questionId={question.question_id} />
+    </>
   );
 }

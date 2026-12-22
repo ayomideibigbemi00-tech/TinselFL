@@ -1,4 +1,5 @@
 import { useCallback, useState } from "react";
+import { Link } from "react-router";
 
 import type { ContentStatus, InstitutionSummary } from "../../api/types";
 import { useLearner } from "../../session/learner";
@@ -55,6 +56,9 @@ export function PlatformPage() {
         <p className="muted">
           Member counts only. Each school's learning records stay in its own database,
           and Tinsel staff don't see them.
+        </p>
+        <p>
+          <Link to="/platform/reports">Reported questions from Independent learners</Link>
         </p>
       </div>
 
