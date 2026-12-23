@@ -22,7 +22,8 @@ persistence, repository and service layers, and a FastAPI API.
 Implemented learning capabilities:
 
 - Curriculum structures and repositories.
-- Question catalogue and grading.
+- Question catalogue and grading. Typed answers may carry the unit the question
+  asks for and sensible rounding; a wrong unit is wrong.
 - Atomic response and interaction persistence.
 - Mastery estimation.
 - Prerequisite-aware recommendations.

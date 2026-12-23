@@ -1,8 +1,10 @@
 """Grade learner answers against registered question answers."""
 
 import re
-from decimal import Decimal, InvalidOperation
+from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
+from fractions import Fraction
 
+from .answer_units import CURRENCY_PREFIXES, asked_units, unit_of
 from .notation import powers_as_carets
 from .questions import Question
 from .responses import LearnerResponse
@@ -25,284 +27,6 @@ _PLAIN_NUMBER = re.compile(
     r"[-+]?(?:\d{1,3}(?:,\d{3})+|\d{1,3}(?: \d{3})+|\d+)?(?:\.\d+)?"
 )
 _LEADING_ZERO_CODE = re.compile(r"[-+]?0\d+")
-
-
-# Unit families for prompt-aware short-answer grading.
-# Each entry is (prompt_pattern, suffixes, prefixes). Prompts are normalized
-# with normalize_answer() first, so superscripts like cm² and m/s² appear as
-# cm^2 and m/s^2. Negative lookaheads prevent "cm^2" or "m/s" from matching
-# plain length units ("cm" or "m").
-_UNIT_FAMILIES: tuple[tuple[re.Pattern[str], tuple[str, ...], tuple[str, ...]], ...] = (
-    (
-        re.compile(r"\bdegrees?\b|°|\bangles?\b|\bbearings?\b"),
-        ("°", "degrees", "degree", "degs", "deg"),
-        (),
-    ),
-    (
-        re.compile(r"\bpercent(?:age)?\b|\bper\s+cent\b|%"),
-        ("%", "percent", "per cent"),
-        (),
-    ),
-    (
-        re.compile(r"\bnaira\b|₦"),
-        ("naira",),
-        ("₦", "ngn", "n"),
-    ),
-    (
-        re.compile(r"\bkobo\b"),
-        ("kobo", "k"),
-        (),
-    ),
-    (
-        re.compile(r"\bm/s\^2\b|\bmet(?:re|er)s?\s+per\s+second\s+squared\b"),
-        ("m/s^2", "m/s2", "m s^-2", "ms^-2"),
-        (),
-    ),
-    (
-        re.compile(r"\bm/s(?![\^2])\b|\bmet(?:re|er)s?\s+per\s+second\b"),
-        ("m/s", "m s^-1", "ms^-1", "metres per second", "meters per second"),
-        (),
-    ),
-    (
-        re.compile(r"\bkm/h(?:r)?\b|\bkph\b|\bkilomet(?:re|er)s?\s+per\s+hour\b"),
-        (
-            "km/hr",
-            "km/h",
-            "kph",
-            "km h^-1",
-            "kilometres per hour",
-            "kilometers per hour",
-        ),
-        (),
-    ),
-    (
-        re.compile(r"\bcm\^3\b|\bcubic\s+centimet(?:re|er)s?\b|\bcu\.?\s*cm\b"),
-        (
-            "cubic centimetres",
-            "cubic centimetre",
-            "cubic centimeters",
-            "cubic centimeter",
-            "cubic cm",
-            "cu. cm",
-            "cu cm",
-            "cm^3",
-            "cm3",
-        ),
-        (),
-    ),
-    (
-        re.compile(r"\bcm\^2\b|\bsquare\s+centimet(?:re|er)s?\b|\bsq\.?\s*cm\b"),
-        (
-            "square centimetres",
-            "square centimetre",
-            "square centimeters",
-            "square centimeter",
-            "square cm",
-            "sq. cm",
-            "sq cm",
-            "cm^2",
-            "cm2",
-        ),
-        (),
-    ),
-    (
-        re.compile(
-            r"(?<!\bsquare\s)(?<!\bcubic\s)(?<!\bsq\s)(?<!\bsq\.\s)"
-            r"(?<!\bcu\s)(?<!\bcu\.\s)"
-            r"(?:\bcm(?![\^23])\b|\bcentimet(?:re|er)s?(?!\s+per\b)\b)"
-        ),
-        ("centimetres", "centimetre", "centimeters", "centimeter", "cm"),
-        (),
-    ),
-    (
-        re.compile(r"\bm\^3\b|\bcubic\s+met(?:re|er)s?\b|\bcu\.?\s*m\b"),
-        (
-            "cubic metres",
-            "cubic metre",
-            "cubic meters",
-            "cubic meter",
-            "cubic m",
-            "cu. m",
-            "cu m",
-            "m^3",
-            "m3",
-        ),
-        (),
-    ),
-    (
-        re.compile(r"\bm\^2\b|\bsquare\s+met(?:re|er)s?\b|\bsq\.?\s*m\b"),
-        (
-            "square metres",
-            "square metre",
-            "square meters",
-            "square meter",
-            "square m",
-            "sq. m",
-            "sq m",
-            "m^2",
-            "m2",
-        ),
-        (),
-    ),
-    (
-        re.compile(
-            r"(?<!\bsquare\s)(?<!\bcubic\s)(?<!\bsq\s)(?<!\bsq\.\s)"
-            r"(?<!\bcu\s)(?<!\bcu\.\s)"
-            r"(?:\b(?:in|to|into|nearest)\s+m(?![\^23/])\b"
-            r"|\d\s+m(?![\^23/])\b"
-            r"|\bmet(?:re|er)s?(?!\s+per\b)\b)"
-        ),
-        ("metres", "metre", "meters", "meter", "m"),
-        (),
-    ),
-    (
-        re.compile(r"\bkm\^2\b|\bsquare\s+kilomet(?:re|er)s?\b|\bsq\.?\s*km\b"),
-        (
-            "square kilometres",
-            "square kilometre",
-            "square kilometers",
-            "square kilometer",
-            "square km",
-            "sq. km",
-            "sq km",
-            "km^2",
-            "km2",
-        ),
-        (),
-    ),
-    (
-        re.compile(
-            r"(?<!\bsquare\s)(?<!\bcubic\s)(?<!\bsq\s)(?<!\bsq\.\s)"
-            r"(?<!\bcu\s)(?<!\bcu\.\s)"
-            r"(?:\bkm(?![\^23/])\b|\bkilomet(?:re|er)s?(?!\s+per\b)\b)"
-        ),
-        ("kilometres", "kilometre", "kilometers", "kilometer", "km"),
-        (),
-    ),
-    (
-        re.compile(r"\bmm(?![\^23])\b|\bmillimet(?:re|er)s?\b"),
-        ("millimetres", "millimetre", "millimeters", "millimeter", "mm"),
-        (),
-    ),
-    (
-        re.compile(r"\bnautical\s+miles?\b|\bnmi\b"),
-        ("nautical miles", "nautical mile", "nmi", "nm"),
-        (),
-    ),
-    (
-        re.compile(r"\bsquare\s+units?\b|\bunits?\^2\b"),
-        ("square units", "square unit", "sq units", "sq. units", "units^2", "unit^2"),
-        (),
-    ),
-    (
-        re.compile(r"\bcubic\s+units?\b|\bunits?\^3\b"),
-        ("cubic units", "cubic unit", "cu units", "cu. units", "units^3", "unit^3"),
-        (),
-    ),
-    (
-        re.compile(r"\bkilogram(?:me)?s?\b|\bkg\b"),
-        ("kilogrammes", "kilogramme", "kilograms", "kilogram", "kg"),
-        (),
-    ),
-    (
-        re.compile(r"\bgram(?:me)?s?\b|\bin\s+g\b"),
-        ("grammes", "gramme", "grams", "gram", "g"),
-        (),
-    ),
-    (
-        re.compile(r"\bmillilit(?:re|er)s?\b|\bml\b"),
-        ("millilitres", "millilitre", "milliliters", "milliliter", "ml"),
-        (),
-    ),
-    (
-        re.compile(r"\blit(?:re|er)s?\b|\bin\s+l\b"),
-        ("litres", "litre", "liters", "liter", "l"),
-        (),
-    ),
-    (
-        re.compile(r"\byears?\b"),
-        ("years", "year", "yrs", "yr"),
-        (),
-    ),
-    (
-        re.compile(r"\bmonths?\b"),
-        ("months", "month"),
-        (),
-    ),
-    (
-        re.compile(r"\bweeks?\b"),
-        ("weeks", "week", "wks", "wk"),
-        (),
-    ),
-    (
-        re.compile(r"\bdays?\b"),
-        ("days", "day"),
-        (),
-    ),
-    (
-        re.compile(r"(?<!\bper\s)\bhours?\b"),
-        ("hours", "hour", "hrs", "hr", "h"),
-        (),
-    ),
-    (
-        re.compile(r"(?<!\bper\s)\bminutes?\b"),
-        ("minutes", "minute", "mins", "min"),
-        (),
-    ),
-    (
-        re.compile(r"(?<!\bper\s)\bseconds?\b"),
-        ("seconds", "second", "secs", "sec", "s"),
-        (),
-    ),
-)
-
-_TARGET_UNIT_CLAUSE = re.compile(
-    r"\b(?:in|to|into|nearest)\s+[^?.!,;]+",
-)
-
-
-def _strip_prompt_unit(submitted: str, prompt: str) -> str | None:
-    """Strip a unit from ``submitted`` if that unit is named in ``prompt``."""
-
-    if not prompt.strip():
-        return None
-
-    normalized_prompt = normalize_answer(prompt)
-    clauses = _TARGET_UNIT_CLAUSE.findall(normalized_prompt)
-    # When the prompt contains an explicit target-unit clause (e.g.
-    # "Convert 2 m to cm" or "Find its area in cm²"), prefer units named in
-    # those target clauses so input units are not accepted as the output unit.
-    target_families = [
-        family
-        for family in _UNIT_FAMILIES
-        if any(family[0].search(clause) is not None for clause in clauses)
-    ]
-    families = target_families or [
-        family
-        for family in _UNIT_FAMILIES
-        if family[0].search(normalized_prompt) is not None
-    ]
-
-    sign = ""
-    unsigned = submitted
-    if unsigned[:1] in ("+", "-", "\u2212"):
-        sign = "-" if unsigned[0] == "\u2212" else unsigned[0]
-        unsigned = unsigned[1:].lstrip()
-
-    for _, suffixes, prefixes in families:
-        for suffix in suffixes:
-            if submitted.endswith(suffix):
-                head = submitted[: -len(suffix)].rstrip()
-                if head and (head[-1].isdigit() or head[-1] == "."):
-                    return head
-
-        for prefix in prefixes:
-            if unsigned.startswith(prefix):
-                tail = unsigned[len(prefix) :].lstrip()
-                if tail and (tail[0].isdigit() or tail[0] in ("+", "-", "\u2212", ".")):
-                    return f"{sign}{tail}"
-
-    return None
 
 
 def _as_number(answer: str) -> Decimal | None:
@@ -347,6 +71,188 @@ def _as_number(answer: str) -> Decimal | None:
         return None
 
 
+# A typed answer split into an optional currency sign, a number (or fraction,
+# or mixed number) and an optional unit: "₦1,250", "12 m/s", "2 1/2 km".
+_ANSWER_PARTS = re.compile(
+    r"(?P<sign>[-+\u2212]?) ?(?P<currency>₦|ngn|n|#|£|\$)? ?"
+    r"(?P<number>[-+\u2212]?(?:\d+ )?\d+/\d+|[-+\u2212]?[\d.][\d,. ]*)"
+    r"(?P<unit>.*)"
+)
+
+
+def _without_unit(submitted: str, prompt: str) -> str | None:
+    """Return a normalized answer's number, with its unit taken off.
+
+    Returns None when the unit is not the one ``prompt`` asks for, so a right
+    number with a wrong unit stays wrong.
+    """
+
+    parts = _ANSWER_PARTS.fullmatch(submitted)
+
+    if parts is None:
+        return None
+
+    typed = {parts["unit"].strip().removesuffix(".")} - {""}
+    units = {unit_of(unit) for unit in typed}
+
+    if parts["currency"]:
+        units.add(CURRENCY_PREFIXES[parts["currency"]])
+
+    if units and not units <= asked_units(prompt):
+        return None
+
+    return f"{parts['sign']}{parts['number'].strip()}"
+
+
+_COUNT = r"(\d+|one|two|three|four|five|six)"
+_COUNT_WORDS = {
+    word: number
+    for number, word in enumerate(("one", "two", "three", "four", "five", "six"), 1)
+}
+_DECIMAL_PLACES = re.compile(rf"\b{_COUNT} (?:decimal places?\b|d\.? ?p\b)")
+_SIGNIFICANT_FIGURES = re.compile(rf"\b{_COUNT} (?:significant figures?\b|s\.? ?f\b)")
+# "Correct to the nearest km", but not "measured to the nearest cm" (that is
+# about the question's own numbers) or "to the nearest 0.1 m" or "ten".
+_NEAREST_WHOLE = re.compile(
+    r"(?<!measured )(?<!recorded )(?<!given )(?<!heights )(?<!lengths )(?<!masses )"
+    r"\bto the nearest (?!\d|ten|hundred|thousand|million|half|quarter)[a-z]"
+)
+
+# Rounding is the skill being tested: "Round 5.341 to 2 decimal places",
+# "Using 1 significant figure for each number, estimate 41 × 14", or a bare
+# sum such as "Work out 71.6 × 6.8 and give the answer correct to 1 decimal
+# place". These keep needing the exact rounded answer.
+_TESTS_ROUNDING = re.compile(
+    r"\bround(?:ed|ing)?\b|\bestimate\b.*\bsignificant\b|\bsignificant\b.*\bestimate\b"
+    r"|\b(?:work out|calculate|evaluate|find|write|express|give) "
+    r"[\d.,\s()×÷*/+\u2212-]+ ?(?:,|and|correct|to|in|as)\b"
+)
+
+# The working uses a constant that is itself rounded (π, a sine, a root, a
+# logarithm) or runs to fractions of a kobo (compound interest), so an answer
+# rounded at the end is as good as the stored one.
+_ROUGH_WORKING = re.compile(
+    r"π|\bpi\b|√|\b(?:sin|cos|tan)\b|\blog(?:\b|_|[₀-₉])|\bcompound interest\b"
+)
+_KEPT_FIGURES = 3
+
+# Words that say how the answer must be written.
+_ASKS_FOR_FORM = re.compile(
+    r"\bfractions?\b(?! \()|\b(?:lowest|simplest|simplify|mixed|improper|decimal|exact)\b"
+)
+_FRACTION = re.compile(r"([-+]?)(?:(\d{1,12}) )?(\d{1,12})/(\d{1,12})")
+_LONGEST_NUMBER = 24
+
+
+def _asked_precision(prompt: str) -> tuple[str, int] | None:
+    """Return ("places" or "figures", count) if the prompt says how to round."""
+
+    for kind, pattern in (
+        ("places", _DECIMAL_PLACES),
+        ("figures", _SIGNIFICANT_FIGURES),
+    ):
+        found = pattern.search(prompt)
+        if found:
+            count = found[1]
+            return kind, _COUNT_WORDS.get(count) or int(count[:3])
+
+    return ("places", 0) if _NEAREST_WHOLE.search(prompt) else None
+
+
+def _places(number: Decimal) -> int:
+    """Return how many decimal places ``number`` is written with."""
+
+    return max(0, -int(number.as_tuple().exponent))
+
+
+def _round(number: Decimal, places: int) -> Decimal:
+    return number.quantize(Decimal(1).scaleb(-places), rounding=ROUND_HALF_UP)
+
+
+def _figures_to_places(number: Decimal, figures: int) -> int:
+    return figures - 1 - number.adjusted()
+
+
+def _is_fairly_rounded(submitted: Decimal, correct: Decimal, prompt: str) -> bool:
+    """Accept a right answer that is rounded differently from the stored one.
+
+    * If the prompt says how to round, a longer answer that rounds to the
+      stored one is right (23.38 for 23.4). Rounding less finely than asked,
+      or to the wrong digit, is not.
+    * If it does not, and the working itself is approximate, the stored answer
+      rounded to fewer decimal places is right, keeping three significant
+      figures (380 or 379.9 for 379.94).
+    * Never when rounding is what the question tests.
+    """
+
+    if any(len(str(number)) > _LONGEST_NUMBER for number in (submitted, correct)):
+        return False
+
+    if not submitted or not correct or _TESTS_ROUNDING.search(prompt):
+        return False
+
+    asked = _asked_precision(prompt)
+
+    if asked is not None:
+        kind, count = asked
+        places = count if kind == "places" else _figures_to_places(correct, count)
+        return 0 <= places < _places(submitted) and (
+            _round(submitted, places) == correct
+        )
+
+    if _ROUGH_WORKING.search(prompt) is None:
+        return False
+
+    places = _places(submitted)
+
+    return (
+        places < _places(correct)
+        and places >= _figures_to_places(correct, _KEPT_FIGURES)
+        and _round(correct, places) == submitted
+    )
+
+
+def _as_fraction(text: str) -> Fraction | None:
+    """Read "8/3", "-5/2" or "2 2/3", or return None."""
+
+    parts = _FRACTION.fullmatch(text.replace("\u2212", "-"))
+
+    if parts is None or int(parts[4]) == 0:
+        return None
+
+    value = int(parts[2] or 0) + Fraction(int(parts[3]), int(parts[4]))
+    return -value if parts[1] == "-" else value
+
+
+def _equals_fraction(submitted: str, correct: str, prompt: str) -> bool:
+    """Accept another way of writing a fraction the prompt set no form for.
+
+    "Find the gradient" with the answer 8/3 also takes 16/6, 2 2/3 and 2.67
+    (two decimal places or more). If the prompt asks for a fraction, lowest
+    terms or any other form, the answer must match as text.
+    """
+
+    value = _as_fraction(correct)
+
+    if value is None or not prompt or _ASKS_FOR_FORM.search(prompt):
+        return False
+
+    if _as_fraction(submitted) == value:
+        return True
+
+    number = _as_number(submitted)
+
+    if number is None or len(str(number)) > _LONGEST_NUMBER:
+        return False
+
+    if Fraction(number) == value:
+        return True
+
+    places = _places(number)
+    exact = Decimal(value.numerator) / Decimal(value.denominator)
+    return places >= 2 and _round(exact, places) == number
+
+
 def answers_match(
     submitted_answer: str,
     correct_answer: str,
@@ -355,10 +261,13 @@ def answers_match(
     """Compare two answers after normalization.
 
     Two plain numbers match when they are equal in value (so "0.50" matches
-    "0.5" and "1,200" matches "1200"). When ``prompt`` is supplied and names a
-    unit (e.g. "in metres", "in degrees", "in cm²"), a learner answer carrying
-    that same unit is also accepted. Everything else, including fractions,
-    must match as text: "2/4" does not match "1/2".
+    "0.5" and "1,200" matches "1200"). Everything else must match as text:
+    "2/4" does not match "1/2".
+
+    Pass the question's ``prompt`` to mark a typed answer as a teacher would:
+    the unit the question asks for may be written after the number (a different
+    unit is wrong), and a sensibly rounded number or an equal form of a fraction
+    is accepted unless the question is about rounding or asks for a form.
     """
 
     submitted = normalize_answer(submitted_answer)
@@ -367,31 +276,29 @@ def answers_match(
     if submitted == correct:
         return True
 
+    if prompt.strip():
+        prompt = normalize_answer(prompt)
+        without_unit = _without_unit(submitted, prompt)
+
+        # A wrong unit, or not a number at all.
+        if without_unit is None:
+            return False
+
+        submitted = without_unit
+
+        if submitted == correct:
+            return True
+
     submitted_number = _as_number(submitted)
     correct_number = _as_number(correct)
 
-    if (
-        submitted_number is not None
-        and correct_number is not None
-        and submitted_number == correct_number
-    ):
-        return True
+    if submitted_number is not None and correct_number is not None:
+        return submitted_number == correct_number or (
+            bool(prompt.strip())
+            and _is_fairly_rounded(submitted_number, correct_number, prompt)
+        )
 
-    stripped = _strip_prompt_unit(submitted, prompt)
-
-    if stripped is None:
-        return False
-
-    if stripped == correct:
-        return True
-
-    stripped_number = _as_number(stripped)
-
-    return (
-        stripped_number is not None
-        and correct_number is not None
-        and stripped_number == correct_number
-    )
+    return _equals_fraction(submitted, correct, prompt.strip())
 
 
 def grade_response(
@@ -412,7 +319,9 @@ def grade_response(
     is_correct = answers_match(
         submitted_answer,
         question.correct_answer,
-        prompt=question.prompt,
+        # Options are matched as written: a choice with the wrong unit or a
+        # rounded value is a different choice.
+        prompt=question.prompt if question.question_type == "short_answer" else "",
     )
 
     return LearnerResponse(

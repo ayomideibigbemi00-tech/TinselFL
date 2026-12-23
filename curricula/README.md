@@ -188,12 +188,16 @@ lesson, two worked examples and four questions, and an alignment. A bundle's
 
 ## Writing questions for any subject
 
-The grader marks a short answer correct only on an exact match, ignoring case
-and extra spaces. So:
+The grader matches a short answer in words exactly, ignoring case and extra
+spaces. For numbers it also accepts the unit the prompt asks for and sensible
+rounding, unless the question is about rounding or asks for a form (see
+"Grading" in `docs/architecture.md`). So:
 
 - Use `short_answer` only where one canonical answer exists (`6`, `3/4`,
   `Abuja`, `noun`). Say the expected form in the prompt when it matters, such
   as "Give your answer as a fraction in its lowest terms".
+- Store the number alone (`12`) and name its unit in the prompt ("in m/s"). Say
+  how to round whenever the stored answer is rounded.
 - Use `multiple_choice` when the answer can be phrased several ways: most
   English, science and social studies questions.
 - Use `check` on numeric answers wherever the answer can be recomputed.
