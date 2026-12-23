@@ -4,7 +4,7 @@ _Last verified: 2026-12-23_
 
 ## Verified baseline
 
-- Python: **1,817 passed, 1 skipped** (the optional Edge AI test, which needs
+- Python: **1,886 passed, 1 skipped** (the optional Edge AI test, which needs
   PyTorch), on Python 3.13, Linux.
 - Web app: **133 unit tests** and **10 browser end-to-end tests** (5 flows, on a
   phone and a desktop size) passed.
@@ -21,7 +21,9 @@ Known gaps from the December 2026 audit are listed in `docs/architecture.md`.
 
 **Learning engine** (`src/tinsel_edu`, plain Python and SQLite)
 
-- Curriculum, questions, fresh-number question templates and grading.
+- Curriculum, questions, fresh-number question templates and grading. Typed
+  answers may carry the unit the question asks for and sensible rounding; a
+  wrong unit is wrong.
 - Mastery estimation, prerequisite-aware recommendations, adaptive question
   selection, evaluations, progress and performance trends.
 - Lessons with worked examples, and two learning paths (lessons first,
@@ -114,8 +116,9 @@ tested, and sign-in uses a Clerk development instance (100 accounts at most).
 2. Done: student web app, teacher, school admin and Tinsel admin screens,
    hosting, backups.
 3. Done: curriculum upload, content generation, lesson notes.
-4. Done: audit log and deletion of a student's data.
-5. In progress: fairer marking of typed answers; a fuller progress page.
+4. Done: audit log and deletion of a student's data; fairer marking of typed
+   answers.
+5. In progress: a fuller progress page.
 6. Next: a small pilot with real students (January 2027); versioned database
    migrations; data export.
 7. Research: confirm the one-round privacy result, then test on public student
