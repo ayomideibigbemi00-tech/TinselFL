@@ -1,6 +1,9 @@
 import type {
+  ActivityEntry,
+  ActivityKind,
   ApiErrorSummary,
   ContentJobsOverview,
+  DeletedStudent,
   AcademicField,
   Account,
   AnswerResult,
@@ -52,6 +55,9 @@ export class ApiError extends Error {
 export type AuthHeaders = () => Promise<Record<string, string>>;
 
 const enc = encodeURIComponent;
+
+/** Audit log entries per page. A shorter page is the last one. */
+export const ACTIVITY_PAGE = 50;
 
 export function createApi(
   authHeaders: AuthHeaders,
@@ -148,6 +154,9 @@ export function createApi(
       post<Membership>(`/api/v1/school/students/${enc(membershipId)}/suspend`),
     reinstateStudent: (membershipId: string) =>
       post<Membership>(`/api/v1/school/students/${enc(membershipId)}/reinstate`),
+    /** Delete a student's data from the current school for good (admins). */
+    deleteStudentData: (membershipId: string) =>
+      post<DeletedStudent>(`/api/v1/school/students/${enc(membershipId)}/delete-data`),
 
     // Teacher portal (the current school, from the caller's membership).
     teachingScope: () => request<TeachingScope>("/api/v1/teaching/scope"),
@@ -169,6 +178,14 @@ export function createApi(
       post<InviteCode>("/api/v1/invite-codes", { role, valid_days: validDays }),
     revokeInviteCode: (code: string) =>
       post<InviteCode>(`/api/v1/school/invite-codes/${enc(code)}/revoke`),
+
+    // Who viewed or changed students' records, newest first (school admins).
+    activity: (kind: ActivityKind, student = "", before?: number) =>
+      request<ActivityEntry[]>(
+        `/api/v1/school/activity?kind=${kind}&limit=${ACTIVITY_PAGE}` +
+          (student ? `&student=${enc(student)}` : "") +
+          (before === undefined ? "" : `&before=${before}`),
+      ),
 
     // Reported questions in the current school (teachers: their classes).
     questionReports: (status: "open" | "closed" = "open") =>

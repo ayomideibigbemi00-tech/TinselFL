@@ -12,6 +12,7 @@ import { PrivacyPage } from "./pages/PrivacyPage";
 import { ProgressPage } from "./pages/ProgressPage";
 import { SchoolPage } from "./pages/SchoolPage";
 import { SignInPage } from "./pages/SignInPage";
+import { ActivityPage } from "./pages/portal/ActivityPage";
 import { ClassReportPage } from "./pages/portal/ClassReportPage";
 import { LessonNotePage, LessonNotesPage } from "./pages/portal/LessonNotesPage";
 import { CurriculumPage, CurriculumUploadPage } from "./pages/portal/CurriculumPage";
@@ -44,6 +45,7 @@ export function AppRoutes() {
         <Route path="/teach/notes/:noteId" element={<LessonNotePage />} />
         <Route path="/teach/:classLevel" element={<ClassReportPage />} />
         <Route path="/school-admin" element={<SchoolAdminPage />} />
+        <Route path="/school-admin/activity" element={<ActivityPage />} />
         <Route path="/school-admin/curriculum" element={<CurriculumPage />} />
         <Route
           path="/school-admin/curriculum/:uploadId"

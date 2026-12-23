@@ -21,6 +21,15 @@ export function sinceLabel(timestamp: number | null, now = Date.now() / 1000): s
   return `Active ${Math.floor(days / 7)} weeks ago`;
 }
 
+/** A date and time such as "9 Jan 2027, 14:05" from a Unix time in seconds. */
+export function dateTimeLabel(timestamp: number): string {
+  const time = new Date(timestamp * 1000).toLocaleTimeString("en-GB", {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+  return `${dateLabel(timestamp)}, ${time}`;
+}
+
 /** A date such as "9 Jan 2027" from a Unix time in seconds. */
 export function dateLabel(timestamp: number): string {
   return new Date(timestamp * 1000).toLocaleDateString("en-GB", {

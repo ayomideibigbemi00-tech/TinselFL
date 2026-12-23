@@ -18,7 +18,7 @@ but must remain distinctly Tinsel-branded.
 ## 2. Current implementation
 
 The current repository contains a Python educational core and a FastAPI application.
-There is no student-facing web frontend in this baseline.
+The student and school web app is a separate application (`apps/web`, last section).
 
 ### Educational core: `src/tinsel_edu/`
 
@@ -43,7 +43,8 @@ directory is `data/institutions/`, and the default API institution is `tinsel_de
 Institution identifiers are validated before being used to construct database
 filenames. Foreign-key enforcement is enabled on every SQLite connection. The schema
 contains academic fields, subjects, topics, concepts, concept prerequisites, questions,
-learning content, content completions, responses, and interactions.
+learning content, content completions, responses, interactions, question reports,
+curriculum uploads, lesson notes and the school's audit log.
 
 `learning_content` holds teaching material per concept: `lesson` and
 `worked_example` rows, ordered by `position` within each kind. A concept's lessons
@@ -96,6 +97,8 @@ tests. Without `TINSEL_CLERK_ISSUER`, clerk mode refuses every request.
 | `accounts` | one per login-provider user, plus the Tinsel admin flag |
 | `memberships` | account, institution, role (`student`, `teacher`, `school_admin`), status (`pending`, `active`, `rejected`, `suspended`); who suspended a student, in which role, and when |
 | `invite_codes` | school codes for students or teachers, with expiry and use limits |
+| `teacher_classes` | the classes each teacher teaches, and so whose records they see |
+| `student_deletions` | whose data was deleted and when (opaque IDs), so a restored backup can delete them again |
 
 No learning data is stored in the directory.
 
@@ -123,17 +126,21 @@ Learner routes also require `learner_id` to be the caller's own account ID.
   reinstating restores the same membership and class. Tinsel admins do not
   suspend individual students. Older directories are upgraded in place on
   start-up (the memberships table is rebuilt to allow the new status).
-- Tinsel admins are flagged with a script (`Directory.make_platform_admin`); there
-  is no admin screen yet.
+- Tinsel admins are flagged with a script (`Directory.make_platform_admin`).
+  Their page (`/platform`) shows counts per school, never learning records.
+- A school admin can delete a student's data from their school, and Tinsel can
+  delete a student's whole account from the server's command line. Each school's
+  database keeps an audit log of who viewed or changed a student's record. Both
+  are described in `docs/student-records.md`.
 
-**Not done yet.** Teacher and school admin views of other learners' records;
-account deletion and data export; audit logs; a rate limit that works across
-several server processes (today's is in memory, per account); directory migrations.
+**Not done yet.** Data export; deleting an account from inside the app (it is a
+command on the server); a rate limit that works across several server processes
+(today's is in memory, per account); versioned directory migrations.
 
-**Age and consent (placeholder).** The prototype assumes Nigeria. Rules for
-minors (minimum age, parental consent under the Nigeria Data Protection Act 2023,
-and what a school may consent to on a parent's behalf) are not implemented and
-need legal review before real learners under 18 sign up.
+**Age and consent.** Tinsel is used through schools and its students are under
+18. The product decision (December 2026) is that Tinsel has no parental-consent
+step. How the Nigeria Data Protection Act 2023 applies to a school's use of it
+has not had a legal review.
 
 ## 4. Current API routes
 
@@ -154,6 +161,12 @@ need legal review before real learners under 18 sign up.
 | GET | `/api/v1/learners/{learner_id}/next-activity` | Next lesson, example or question (`path`, optional `concept_id`) |
 | POST | `/api/v1/learners/{learner_id}/content/{content_id}/complete` | Record a completed lesson or example |
 | POST | `/api/v1/learners/{learner_id}/answers` | Grade and persist an answer |
+| GET | `/api/v1/school/activity` | The school's audit log (school admins) |
+| POST | `/api/v1/school/students/{membership_id}/delete-data` | Delete a student's data from the school (school admins) |
+
+This lists the learning routes and the student-record routes. The teacher,
+school admin, Tinsel admin, curriculum, lesson-note, question-report, content
+worker and backup routes are in the API's own reference at `/docs`.
 
 ## 5. Learning model reference
 

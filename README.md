@@ -204,10 +204,12 @@ membership, never from an ID the client sends on its own.
 
 This is still a prototype. POST requests are rate limited in memory, per signed-in account
 (`TINSEL_RATE_LIMIT_PER_MINUTE`, default 120; 30 for school applications and invite
-codes), which suits the single-process tester server only. Not yet done: account
-deletion, audit logs, and the age and
-parental-consent rules for minors (see `docs/architecture.md`). Do not use real
-learner records yet.
+codes), which suits the single-process tester server only.
+
+Each school's database keeps an audit log of who viewed or changed a student's
+record, and a student's data can be deleted from one school or everywhere (see
+`docs/student-records.md`). Before real students use it, see
+`docs/development-status.md`.
 
 ## Federated Learning, School-in-a-Box & On-Device Edge AI
 

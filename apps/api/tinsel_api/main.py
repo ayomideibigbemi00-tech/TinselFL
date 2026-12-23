@@ -21,6 +21,7 @@ from tinsel_api import (
     curriculum_uploads,
     lesson_notes,
     question_reports,
+    student_records,
 )
 from tinsel_api.dependencies import (
     CurrentAccount,
@@ -82,6 +83,7 @@ from tinsel_api.schemas import (
     TeachingScopeResponse,
     TopicResponse,
 )
+from tinsel_edu import audit_log
 from tinsel_edu.assessment_service import (
     AssessmentService,
     QuestionAlreadyAnsweredError,
@@ -92,6 +94,7 @@ from tinsel_edu.directory import (
     PENDING,
     SCHOOL,
     SCHOOL_ADMIN,
+    STUDENT,
     SUSPENDED,
     TEACHER,
     DirectoryError,
@@ -910,7 +913,14 @@ def create_app() -> FastAPI:
                 detail="Not allowed to view requests for this school",
             )
 
-        return [vars_safe(item) for item in directory.pending_requests(institution_id)]
+        requests = directory.pending_requests(institution_id)
+
+        if requests:
+            student_records.record(
+                institution_id, account, audit_log.VIEWED_STUDENT_LIST
+            )
+
+        return [vars_safe(item) for item in requests]
 
     @application.post(
         "/api/v1/schools/{institution_id}/join-requests/{membership_id}",
@@ -946,6 +956,17 @@ def create_app() -> FastAPI:
                 decided_by=account.account_id,
             )
         )
+
+        if decided.role == STUDENT:
+            student_records.record(
+                institution_id,
+                account,
+                audit_log.APPROVED_JOIN
+                if decision.approve
+                else audit_log.DECLINED_JOIN,
+                membership_id=membership_id,
+                class_level=decided.class_level,
+            )
 
         return vars_safe(decided)
 
@@ -992,7 +1013,14 @@ def create_app() -> FastAPI:
                 detail="Not allowed to view students for this school",
             )
 
-        return [vars_safe(item) for item in directory.students(institution_id)]
+        students = _directory_call(lambda: directory.students(institution_id))
+
+        if students:
+            student_records.record(
+                institution_id, account, audit_log.VIEWED_STUDENT_LIST
+            )
+
+        return [vars_safe(item) for item in students]
 
     def _school_student(
         institution_id: str,
@@ -1028,7 +1056,7 @@ def create_app() -> FastAPI:
     ):
         """Confirm or decline the class a student asked for."""
 
-        _school_student(institution_id, membership_id, account.account_id)
+        before = _school_student(institution_id, membership_id, account.account_id)
 
         decided = _directory_call(
             lambda: get_directory().decide_class_request(
@@ -1036,6 +1064,14 @@ def create_app() -> FastAPI:
                 approve=decision.approve,
                 decided_by=account.account_id,
             )
+        )
+
+        student_records.record(
+            institution_id,
+            account,
+            audit_log.CONFIRMED_CLASS if decision.approve else audit_log.DECLINED_CLASS,
+            membership_id=membership_id,
+            class_level=before.requested_class_level,
         )
 
         return vars_safe(decided)
@@ -1060,6 +1096,14 @@ def create_app() -> FastAPI:
                 choice.class_level,
                 assigned_by=account.account_id,
             )
+        )
+
+        student_records.record(
+            institution_id,
+            account,
+            audit_log.SET_CLASS,
+            membership_id=membership_id,
+            class_level=choice.class_level,
         )
 
         return vars_safe(assigned)
@@ -1167,11 +1211,17 @@ def create_app() -> FastAPI:
                 detail="You are not linked to this class",
             )
 
-        report = teaching.class_report(
-            class_level,
-            _learners(context, (class_level,)),
-            int(time.time()),
-        )
+        learners = _learners(context, (class_level,))
+        report = teaching.class_report(class_level, learners, int(time.time()))
+
+        if learners:
+            student_records.record(
+                context.institution_id,
+                context.account,
+                audit_log.VIEWED_CLASS,
+                class_level=class_level,
+            )
+
         return ClassReportResponse.model_validate(asdict(report))
 
     @application.get(
@@ -1236,6 +1286,14 @@ def create_app() -> FastAPI:
             }
         except (NoEligibleConceptError, KeyError, ValueError):
             next_step = None
+
+        student_records.record(
+            context.institution_id,
+            context.account,
+            audit_log.VIEWED_STUDENT,
+            membership_id=learner.membership_id,
+            class_level=learner.class_level,
+        )
 
         return StudentDetailResponse(
             membership_id=learner.membership_id,
@@ -1350,13 +1408,19 @@ def create_app() -> FastAPI:
         """
 
         _student_of_this_school(context, membership_id)
-        return vars_safe(
-            _directory_call(
-                lambda: get_directory().suspend_student(
-                    membership_id, suspended_by=context.account.account_id
-                )
+        changed = _directory_call(
+            lambda: get_directory().suspend_student(
+                membership_id, suspended_by=context.account.account_id
             )
         )
+        student_records.record(
+            context.institution_id,
+            context.account,
+            audit_log.SUSPENDED_STUDENT,
+            membership_id=membership_id,
+        )
+
+        return vars_safe(changed)
 
     @application.post(
         "/api/v1/school/students/{membership_id}/reinstate",
@@ -1366,13 +1430,19 @@ def create_app() -> FastAPI:
         """Lift a suspension (only a school admin can lift an admin's)."""
 
         _student_of_this_school(context, membership_id)
-        return vars_safe(
-            _directory_call(
-                lambda: get_directory().reinstate_student(
-                    membership_id, reinstated_by=context.account.account_id
-                )
+        changed = _directory_call(
+            lambda: get_directory().reinstate_student(
+                membership_id, reinstated_by=context.account.account_id
             )
         )
+        student_records.record(
+            context.institution_id,
+            context.account,
+            audit_log.REINSTATED_STUDENT,
+            membership_id=membership_id,
+        )
+
+        return vars_safe(changed)
 
     @application.get(
         "/api/v1/school/invite-codes",
@@ -1467,6 +1537,7 @@ def create_app() -> FastAPI:
     application.include_router(content_worker.router)
     application.include_router(backups.router)
     application.include_router(question_reports.router)
+    application.include_router(student_records.router)
 
     return application
 
