@@ -312,3 +312,151 @@ def test_grade_response_accepts_unit_named_in_question_prompt():
     assert not grade_response(
         question, "r2", "student_001", "52 cm", 1761000001
     ).is_correct
+
+
+@pytest.mark.parametrize(
+    ("prompt", "submitted", "correct"),
+    [
+        # The unit the question names, however it is written.
+        ("What is its speed, in m/s?", "12 m/s", "12"),
+        ("What is its speed, in m/s?", "12 ms⁻¹", "12"),
+        ("What is its density, in g/cm³?", "2.7 g/cm3", "2.7"),
+        ("How much interest, in naira?", "#500", "500"),
+        ("How far is it, in km?", "2 km.", "2"),
+        # The question asks for a quantity without naming the unit.
+        ("A rectangle is 4 cm by 3 cm. What is its area?", "12 cm²", "12"),
+        ("A box is 2 m by 3 m by 4 m. Find its volume.", "24 m^3", "24"),
+        ("A car goes 60 km in 2 hours at 30 km/h. What speed?", "30 km/h", "30"),
+        ("Two angles on a straight line are 50° and x°. What is x?", "130°", "130"),
+        ("In △PQR, p = 10 cm, ∠P = 55°. Use the sine rule to find q.", "8 cm", "8"),
+        ("Increase ₦1,500 by 40%.", "₦2,100", "2100"),
+        ("At night it is -2 °C. By how many degrees must it rise?", "2°C", "2"),
+        # Counted things.
+        ("40 pupils: 12 are boys. How many girls are there?", "28 girls", "28"),
+        ("How many whole tins must be bought?", "1 tin", "1"),
+        # A fraction with a unit still needs the right form.
+        ("What fraction of a metre is left, in metres?", "3/4 m", "3/4"),
+    ],
+)
+def test_the_unit_asked_for_is_accepted(prompt, submitted, correct):
+    assert answers_match(submitted, correct, prompt=prompt)
+
+
+@pytest.mark.parametrize(
+    ("prompt", "submitted", "correct"),
+    [
+        ("What is its speed, in m/s?", "12 km/h", "12"),
+        ("What is its speed, in m/s?", "12 m", "12"),
+        ("What is its speed, in m/s?", "13 m/s", "12"),
+        ("What is its speed, in m/s?", "12 m/s fast", "12"),
+        ("What is its perimeter, in metres?", "₦52", "52"),
+        # Units of the question's own numbers are not the answer's unit.
+        ("A rectangle is 4 cm by 3 cm. What is its area?", "12 cm", "12"),
+        (
+            "A tin holds 5 litres. How many tins fill a 90-litre drum?",
+            "18 litres",
+            "18",
+        ),
+        ("Pens cost ₦140 each. How many can you buy with ₦700?", "₦5", "5"),
+        ("Increase 1,500 by 40%.", "2100%", "2100"),
+        (
+            "A photo 6 cm wide is enlarged to 15 cm. What is the scale factor?",
+            "2.5 cm",
+            "2.5",
+        ),
+        ("What is the exact value of 2 sin 30° × tan 45°?", "1°", "1"),
+        ("Solve 8n - 9 = 47. Give the value of n.", "7 naira", "7"),
+        ("How many pupils are 160 cm or taller (to the nearest cm)?", "17 cm", "17"),
+        # An equal length in another unit is not what was asked for.
+        ("Give the length in metres.", "1.2 km", "1200"),
+    ],
+)
+def test_a_wrong_unit_is_wrong(prompt, submitted, correct):
+    assert not answers_match(submitted, correct, prompt=prompt)
+
+
+@pytest.mark.parametrize(
+    ("prompt", "submitted", "correct"),
+    [
+        # Rounded less than the question asked, but rounds to the answer.
+        ("Find the side, in cm, correct to 1 decimal place.", "23.38", "23.4"),
+        ("Find the side, in cm, correct to 1 decimal place.", "23.382 cm", "23.4"),
+        ("Find the area to 3 significant figures.", "45.36", "45.4"),
+        ("Find the distance to the nearest km.", "4524.8 km", "4525"),
+        # The working is approximate and no rounding was asked for.
+        ("Find the area. Take π = 3.14. Give the number of m².", "379.9", "379.94"),
+        ("Find the area. Take π = 3.14. Give the number of m².", "380", "379.94"),
+        ("Take tan 30° = 0.577. What is the height in metres?", "23.1 m", "23.08"),
+        ("Given log 2 = 0.3010, find log 18.", "1.255", "1.2552"),
+        ("Find the total at 5% compound interest, in naira.", "₦25,861", "25860.75"),
+        # No form was asked for, so equal fractions and decimals count.
+        ("Find the gradient of the line AB.", "2.67", "8/3"),
+        ("Find the gradient of the line AB.", "2 2/3", "8/3"),
+        ("Find the gradient of the line AB.", "-10/4", "-5/2"),
+        ("Find the gradient of the line AB.", "-2.5", "-5/2"),
+    ],
+)
+def test_reasonable_rounding_is_accepted(prompt, submitted, correct):
+    assert answers_match(submitted, correct, prompt=prompt)
+
+
+@pytest.mark.parametrize(
+    ("prompt", "submitted", "correct"),
+    [
+        # Rounded to the wrong digit, or more coarsely than asked.
+        ("Find the side, in cm, correct to 1 decimal place.", "23.3", "23.4"),
+        ("Find the side, in cm, correct to 1 decimal place.", "23", "23.4"),
+        ("Find the side, in cm, correct to 1 decimal place.", "23.46", "23.4"),
+        ("Find the area. Take π = 3.14.", "379.8", "379.94"),
+        ("Find the area. Take π = 3.14.", "379", "379.94"),
+        ("Find the area. Take π = 3.14.", "5.3", "5.25"),
+        # Exact working: nothing to round.
+        ("Work out 12.4 + 4.7.", "17", "17.1"),
+        ("Work out 20.7 - 5.51.", "15.2", "15.19"),
+        ("What is the mean?", "57", "57.1"),
+        # The question is about rounding.
+        ("Round 5.3411 to 2 decimal places.", "5.3411", "5.34"),
+        ("Round 7,349 to the nearest ten.", "7349", "7350"),
+        (
+            "Work out 71.6 × 6.8 and give the answer correct to 1 decimal place.",
+            "486.88",
+            "486.9",
+        ),
+        (
+            "Using 1 significant figure for each number, estimate 52 × 98.",
+            "5096",
+            "5000",
+        ),
+        # The rounding is about the question's numbers, not the answer.
+        (
+            "Masses recorded to the nearest kilogram. How many are over 9 kg?",
+            "20.3",
+            "20",
+        ),
+        # A form was asked for.
+        ("Write 9/12 in its lowest terms.", "9/12", "3/4"),
+        ("What is the probability? Give a fraction in lowest terms.", "0.5", "1/2"),
+        ("Find the gradient of the line AB.", "2.7", "8/3"),
+        ("Find the gradient of the line AB.", "2.66", "8/3"),
+        ("Find the gradient of the line AB.", "1/0", "8/3"),
+        ("Find the area. Take π = 3.14.", "1" * 5000 + ".5", "379.94"),
+    ],
+)
+def test_unreasonable_or_untested_rounding_is_wrong(prompt, submitted, correct):
+    assert not answers_match(submitted, correct, prompt=prompt)
+
+
+def test_multiple_choice_options_are_not_marked_leniently():
+    question = Question(
+        question_id="q_options",
+        concept_id="maths.area",
+        prompt="Take π = 3.14. What is the area, in cm²?",
+        difficulty=0.3,
+        question_type="multiple_choice",
+        options=("379.94", "380", "379.94 cm²"),
+        correct_answer="379.94",
+    )
+
+    assert grade_response(question, "r1", "s1", "379.94", 1).is_correct
+    assert not grade_response(question, "r2", "s1", "380", 1).is_correct
+    assert not grade_response(question, "r3", "s1", "379.94 cm²", 1).is_correct

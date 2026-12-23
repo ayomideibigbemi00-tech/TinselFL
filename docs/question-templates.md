@@ -152,9 +152,15 @@ Constants: `pi` (float), `pi_22_7`, `pi_3_14` (exact). Numbers bigger than
 `std1`–`std6` (standard form, `3.2 × 10⁴`). A value that is not exact (from
 `sqrt`, trig or `log`) must use a `dp`/`sf`/`std` format or be rounded first.
 
-The grader is unchanged: plain numbers match by value (`3.50` = `3.5`,
-`1,200` = `1200`), everything else matches as text. So a template that wants a
-fraction says "in lowest terms" and uses `fraction`.
+Typed answers are marked as [architecture.md](architecture.md#5-learning-model-reference)
+describes: plain numbers match by value (`3.50` = `3.5`, `1,200` = `1200`) and the
+unit and rounding are read from the prompt. So:
+
+- Name the unit the answer is in ("in cm²", "how many litres"). The learner may
+  then type it, and any other unit is wrong.
+- Say how to round ("correct to 1 decimal place") whenever the answer is rounded.
+- A template that wants a fraction in one form says so ("in lowest terms") and
+  uses `fraction`. Without that, an equal fraction or decimal is also accepted.
 
 ## Checking a template
 
@@ -181,11 +187,11 @@ The language already covers most of what these need:
 
 Needed later (not built, each small):
 
-- **Answers with units or a tolerance.** Today a typed `12 m/s` does not match
-  `12`, and rounding must be exact. Plan: optional `unit` and `tolerance` keys,
-  stored on the question, and a grader rule that strips the stated unit and
-  accepts values within the tolerance. Until then, ask for "the number only"
-  and say how to round.
+- **More units and a tolerance.** Units and rounding now work from the prompt's
+  own words (`answer_units.py`, `grader.py`), with no extra keys to fill in. Add
+  units such as N, J or mol to `answer_units.py` when a subject needs them. A
+  `tolerance` key would only be needed for measured values, such as a reading
+  off a graph or an experiment.
 - **Chemical equations.** Balancing is best asked as multiple choice (options
   are coefficient sets) or as "the coefficient of X". A `balance()` helper that
   solves the coefficients would let templates generate equations safely.
