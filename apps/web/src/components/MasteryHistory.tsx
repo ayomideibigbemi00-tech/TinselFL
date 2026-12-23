@@ -56,8 +56,7 @@ export function MasteryHistory({
         <h3>Last 7 days</h3>
         {changes.length === 0 ? (
           <p className="muted">
-            Nothing has moved this week. Answer some questions to update your
-            progress.
+            No concept has changed level this week.
           </p>
         ) : (
           <ul className="concept-list">
