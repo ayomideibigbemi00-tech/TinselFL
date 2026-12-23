@@ -2949,3 +2949,20 @@ a.stat:hover {
   margin: 0 0 1rem;
   padding: 0;
 }
+
+/* Deleting a student's data (Students page) and the activity log */
+.delete-form {
+  flex-basis: 100%;
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+  padding: 1rem 0;
+}
+
+.delete-form p {
+  margin: 0;
+}
+
+.delete-form .field {
+  width: min(100%, 22rem);
+}

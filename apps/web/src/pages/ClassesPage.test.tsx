@@ -220,4 +220,62 @@ describe("ClassesPage", () => {
 
     expect(await screen.findByText(/Switch to a school where you are a teacher/)).toBeInTheDocument();
   });
+
+  it("lets a school admin delete a student's data after typing their name", async () => {
+    let students = MORE;
+    const calls = fakeFetch({
+      "GET /api/v1/me": ADMIN,
+      "GET /api/v1/schools/greenfield/students": () => students,
+      "POST /api/v1/school/students/s1/delete-data": () => {
+        students = MORE.filter((item) => item.membership_id !== "s1");
+        return { membership_id: "s1", copies_cleaned: true };
+      },
+    });
+    renderAs(<ClassesPage />);
+
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Delete Bola Ade's data" }),
+    );
+    const form = screen.getByRole("form", { name: /Delete Bola Ade's data/ });
+    const confirm = within(form).getByRole("button", { name: "Delete data" });
+    const input = within(form).getByLabelText("Type Bola Ade to confirm");
+    expect(confirm).toBeDisabled();
+
+    // Another student's name, or Enter too early, deletes nothing.
+    await userEvent.type(input, "Chidi Eze{Enter}");
+    expect(confirm).toBeDisabled();
+    expect(calls.filter((call) => call.method === "POST")).toEqual([]);
+
+    await userEvent.clear(input);
+    await userEvent.type(input, "bola ade");
+    await userEvent.click(confirm);
+
+    expect(await screen.findByRole("status")).toHaveTextContent(
+      "Bola Ade's data in this school was deleted.",
+    );
+    expect(screen.queryByText("Bola Ade")).not.toBeInTheDocument();
+    expect(calls.filter((call) => call.method === "POST").map((call) => call.path)).toEqual([
+      "/api/v1/school/students/s1/delete-data",
+    ]);
+  });
+
+  it("offers deletion for suspended students, and never to teachers", async () => {
+    const routes = {
+      "GET /api/v1/schools/greenfield/students": MORE,
+      "GET /api/v1/teaching/scope": { role: "teacher", classes: ["jss1"] },
+    };
+    fakeFetch({ "GET /api/v1/me": ADMIN, ...routes });
+    const admin = renderAs(<ClassesPage />);
+    expect(
+      await screen.findByRole("button", { name: "Delete Efe Musa's data" }),
+    ).toBeInTheDocument();
+    admin.unmount();
+
+    fakeFetch({ "GET /api/v1/me": TEACHER, ...routes });
+    renderAs(<ClassesPage />);
+    expect(
+      await screen.findByRole("button", { name: "Suspend Bola Ade" }),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /data$/ })).not.toBeInTheDocument();
+  });
 });

@@ -61,6 +61,13 @@ export function StudentDetailPage() {
               {student.awaiting_confirmation && " (asked for, not yet confirmed)"} ·{" "}
               {sinceLabel(student.last_answer_at)}
             </p>
+            {role === "school_admin" && (
+              <p>
+                <Link to={`/school-admin/activity?student=${student.membership_id}`}>
+                  Who has viewed or changed this record
+                </Link>
+              </p>
+            )}
           </div>
 
           <div className="two-up">

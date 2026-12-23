@@ -133,6 +133,17 @@ export function SchoolAdminPage() {
         </p>
       </section>
 
+      <section className="card" aria-labelledby="activity-heading">
+        <div className="card-head">
+          <h2 id="activity-heading">Activity log</h2>
+          <Link to="/school-admin/activity">See the log</Link>
+        </div>
+        <p className="muted">
+          Who viewed or changed a student's record, and when. To delete a
+          student's data, use <Link to="/classes">Students</Link>.
+        </p>
+      </section>
+
       <section className="card" aria-labelledby="staff-heading">
         <h2 id="staff-heading">Teachers and their classes</h2>
         <p className="muted">
