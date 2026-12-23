@@ -79,17 +79,28 @@ def snapshot_before_upgrade(
         raise
 
     LOGGER.warning("Copied %s to %s before upgrading it.", source_path, target)
-    _prune(folder, source_path.stem, keep)
+    _prune(source_path, keep)
     return target
 
 
-def _prune(folder: Path, stem: str, keep: int) -> None:
-    copies = sorted(
-        (path for path in folder.glob(f"{stem}-*.db") if _is_copy_of(path.name, stem)),
-        key=lambda path: (path.stat().st_mtime_ns, path.name),
+def snapshots_of(database_path: str | Path) -> list[Path]:
+    """The copies kept of one database, oldest first."""
+
+    path = Path(database_path)
+    folder = path.parent / SNAPSHOT_DIRECTORY
+
+    return sorted(
+        (
+            copy
+            for copy in folder.glob(f"{path.stem}-*.db")
+            if _is_copy_of(copy.name, path.stem)
+        ),
+        key=lambda copy: (copy.stat().st_mtime_ns, copy.name),
     )
 
-    for old in copies[:-keep]:
+
+def _prune(database_path: Path, keep: int) -> None:
+    for old in snapshots_of(database_path)[:-keep]:
         old.unlink(missing_ok=True)
 
 

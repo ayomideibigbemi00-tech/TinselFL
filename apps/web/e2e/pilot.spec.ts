@@ -104,6 +104,36 @@ test("the teacher sees the class, the student and the report", async ({ page }) 
   ).toContainText("No change needed");
 });
 
+test("the school admin reads the activity log, then deletes the student", async ({
+  page,
+}) => {
+  await signIn(page, SCHOOL_ADMIN);
+  await page.goto("/school-admin");
+  await page.getByRole("link", { name: "See the log" }).click();
+  await expect(page.getByRole("heading", { name: "Activity log" })).toBeVisible();
+  await expect(
+    page.getByText(`${TEACHER} opened ${student}'s record`).first(),
+  ).toBeVisible();
+
+  await page.goto("/classes");
+  await page.getByRole("button", { name: `Delete ${student}'s data` }).click();
+  await page.getByLabel(`Type ${student} to confirm`).fill(student);
+  await page.getByRole("button", { name: "Delete data", exact: true }).click();
+  await expect(page.getByText(`${student}'s data in this school was deleted.`)).toBeVisible();
+  await expect(page.getByText(student, { exact: true })).toHaveCount(0);
+
+  await page.goto("/school-admin/activity");
+  await expect(
+    page.getByText(`${SCHOOL_ADMIN} deleted a student's data`).first(),
+  ).toBeVisible();
+  await expect(page.getByText(student)).toHaveCount(0);
+
+  // The student is out of the school but still learns on their own.
+  await page.getByRole("button", { name: "Sign out" }).click();
+  await signIn(page, student);
+  await expect(page.getByRole("heading", { name: "Which class are you in?" })).toBeVisible();
+});
+
 test("Tinsel Independent still teaches Maths to a new learner", async ({ page }) => {
   await signIn(page, `Independent Learner ${test.info().project.name}`);
   await expect(page.getByRole("heading", { name: "Which class are you in?" })).toBeVisible();

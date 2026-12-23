@@ -30,7 +30,8 @@ Commands (``python -m tinsel_edu.backup``):
 - ``create``: write a backup of ``data/`` to a zip (the API does the same).
 - ``verify``: open every file in a backup and check it, writing nothing.
 - ``restore``: put one database (or all) back, moving the current files to
-  ``data/restore-aside/<time>/`` first. Nothing is ever deleted.
+  ``data/restore-aside/<time>/`` first. The files it replaces are kept;
+  students deleted since the backup are deleted again from what it restores.
 
 ``cryptography`` comes with the ``api`` extra (``pip install -e ".[api]"``).
 """
@@ -43,6 +44,7 @@ import gzip
 import hashlib
 import io
 import json
+import logging
 import os
 import re
 import shutil
@@ -56,6 +58,11 @@ import zipfile
 from contextlib import closing
 from dataclasses import dataclass
 from pathlib import Path
+
+from . import student_deletion
+from .directory import Directory
+
+LOGGER = logging.getLogger(__name__)
 
 MAGIC = b"TINSELBAK1"
 FORMAT = 1
@@ -501,7 +508,9 @@ def restore_backup(
     Every chosen database is decrypted and checked before anything on disk is
     touched. Current files (and any ``-wal``/``-shm``/``-journal`` beside
     them) are moved into a new timestamped folder under ``aside_root``;
-    nothing is deleted. Reload the API afterwards.
+    nothing is deleted from them. Students whose data had been deleted are
+    deleted again from the restored files (``student_deletion``). Reload the
+    API afterwards.
     """
 
     _, files = read_backup(data)
@@ -543,6 +552,20 @@ def restore_backup(
         incoming.write_bytes(database)
         staged.append((incoming, target))
 
+    # Students deleted since the backup was taken are in it. Read the list of
+    # deletions before the current directory is moved away.
+    # A damaged directory (a good reason to restore) must not stop the restore;
+    # the list inside the backup is then the best there is.
+    try:
+        deletions = student_deletion.read_deletions(directory_path)
+    except sqlite3.DatabaseError:
+        LOGGER.warning(
+            "Could not read the list of deleted students in %s. Anyone deleted "
+            "after this backup was taken must be deleted again.",
+            directory_path,
+        )
+        deletions = []
+
     moved_any = False
 
     for incoming, target in staged:
@@ -555,6 +578,19 @@ def restore_backup(
                 moved_any = True
 
         os.replace(incoming, target)
+
+    if directory_path.is_file():
+        try:
+            student_deletion.add_deletions(directory_path, deletions)
+            student_deletion.reapply_deletions(
+                Directory(directory_path, institutions_directory)
+            )
+        except (student_deletion.ReapplyError, sqlite3.Error) as error:
+            raise BackupError(
+                "Restored, but not every database could be checked for deleted "
+                f"students ({error}). Before reloading the API, fix or restore "
+                "it, then run: python -m tinsel_edu.student_deletion reapply"
+            ) from error
 
     return [name for name, _, _ in ready], aside if moved_any else None
 

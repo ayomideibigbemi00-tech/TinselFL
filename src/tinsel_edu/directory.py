@@ -13,6 +13,7 @@ import secrets
 import sqlite3
 import time
 import uuid
+from collections.abc import Iterable
 from contextlib import closing
 from dataclasses import dataclass
 from pathlib import Path
@@ -185,6 +186,20 @@ CREATE INDEX IF NOT EXISTS idx_memberships_institution
     ON memberships(institution_id);
 """
 
+# Students whose data was deleted (student_deletion.py). Only opaque IDs, kept so
+# that restoring an older backup can delete them again. An empty institution_id
+# means the whole account, in every institution.
+DELETIONS_TABLE = """
+CREATE TABLE IF NOT EXISTS student_deletions (
+    account_id TEXT NOT NULL,
+    institution_id TEXT NOT NULL DEFAULT '',
+    membership_id TEXT NOT NULL DEFAULT '',
+    deleted_at INTEGER NOT NULL,
+
+    PRIMARY KEY (account_id, institution_id, membership_id)
+);
+"""
+
 SCHEMA = (
     """
 CREATE TABLE IF NOT EXISTS institutions (
@@ -231,6 +246,7 @@ CREATE TABLE IF NOT EXISTS teacher_classes (
     PRIMARY KEY (membership_id, class_level)
 );
 """.replace("{memberships}", _MEMBERSHIPS_TABLE)
+    + DELETIONS_TABLE
     + _MEMBERSHIP_INDEXES
 )
 
@@ -1001,6 +1017,40 @@ class Directory:
             )
 
         raise PermissionError(f"Not allowed to {action} students of this school")
+
+    # Names for the audit log
+
+    def account_names(self, account_ids: Iterable[str]) -> dict[str, str]:
+        """Display name (else email) per account ID; unknown IDs left out."""
+
+        return self._names(
+            "SELECT account_id, COALESCE(NULLIF(display_name, ''), email) "
+            "FROM accounts WHERE account_id IN ({ids})",
+            account_ids,
+        )
+
+    def membership_names(self, membership_ids: Iterable[str]) -> dict[str, str]:
+        """Display name per membership ID; deleted memberships left out."""
+
+        return self._names(
+            "SELECT m.membership_id, a.display_name FROM memberships m "
+            "JOIN accounts a ON a.account_id = m.account_id "
+            "WHERE m.membership_id IN ({ids})",
+            membership_ids,
+        )
+
+    def _names(self, query: str, ids: Iterable[str]) -> dict[str, str]:
+        wanted = sorted({item for item in ids if item})
+
+        if not wanted:
+            return {}
+
+        with closing(self.connect()) as connection:
+            rows = connection.execute(
+                query.format(ids=", ".join("?" for _ in wanted)), wanted
+            ).fetchall()
+
+        return {row[0]: row[1] for row in rows}
 
     # Staff
 

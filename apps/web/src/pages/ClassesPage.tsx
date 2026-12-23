@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 import type { ClassLevel, Student } from "../api/types";
+import { DeleteStudentForm } from "../components/DeleteStudentForm";
 import { CLASS_LABEL, CLASS_LEVELS } from "../lib/classes";
 import { dateLabel } from "../lib/time";
 import { INDEPENDENT, useLearner } from "../session/learner";
@@ -13,7 +14,8 @@ const NO_CLASS = "none";
  * changes waiting for a decision. Students are shown by name, never by ID.
  *
  * Staff can also suspend a student: school admins anyone, teachers students
- * in the classes they teach. The server enforces the same rules.
+ * in the classes they teach. School admins can delete a student's data. The
+ * server enforces the same rules.
  */
 export function ClassesPage() {
   const { api, institutionId, role } = useLearner();
@@ -24,6 +26,8 @@ export function ClassesPage() {
   // Classes a teacher teaches (who they may suspend); null until loaded.
   const [taught, setTaught] = useState<ClassLevel[] | null>(null);
   const [confirming, setConfirming] = useState<string | null>(null);
+  const [deleting, setDeleting] = useState<string | null>(null);
+  const [deletedNotice, setDeletedNotice] = useState<string | null>(null);
 
   const managesSchool =
     institutionId !== INDEPENDENT && (role === "teacher" || role === "school_admin");
@@ -98,6 +102,7 @@ export function ClassesPage() {
     setBusy(true);
     setError(null);
     setConfirming(null);
+    setDeletedNotice(null);
 
     try {
       await action();
@@ -161,6 +166,31 @@ export function ClassesPage() {
   const mayReinstate = (item: Student) =>
     maySuspend(item) &&
     !(role === "teacher" && item.suspended_by_role === "school_admin");
+  const mayDelete = role === "school_admin";
+  const startDeleting = (item: Student) => {
+    setConfirming(null);
+    setDeletedNotice(null);
+    setDeleting(item.membership_id);
+  };
+  const deleteForm = (item: Student) => (
+    <DeleteStudentForm
+      name={name(item)}
+      busy={busy}
+      onCancel={() => setDeleting(null)}
+      onDelete={() =>
+        void act(async () => {
+          const result = await api.deleteStudentData(item.membership_id);
+          setDeleting(null);
+          setDeletedNotice(
+            `${name(item)}'s data in this school was deleted.` +
+              (result.copies_cleaned
+                ? ""
+                : " One older copy on Tinsel's server still needs cleaning. Please tell Tinsel."),
+          );
+        })
+      }
+    />
+  );
   const shownClasses = [
     ...CLASS_LEVELS.filter((level) => filter === "all" || filter === level),
     ...(filter === "all" ? [NO_CLASS] : []),
@@ -180,6 +210,12 @@ export function ClassesPage() {
       {error && (
         <div className="notice notice-error" role="alert">
           {error}
+        </div>
+      )}
+
+      {deletedNotice && (
+        <div className="notice" role="status">
+          {deletedNotice}
         </div>
       )}
 
@@ -323,7 +359,9 @@ export function ClassesPage() {
                     {members.map((item) => (
                       <li key={item.membership_id} className="row-between row-wrap">
                         <span>{name(item)}</span>
-                        {confirming === item.membership_id ? (
+                        {deleting === item.membership_id ? (
+                          deleteForm(item)
+                        ) : confirming === item.membership_id ? (
                           <span className="actions actions-center">
                             <span className="muted">
                               Suspend {name(item)}? They lose access to this
@@ -389,6 +427,16 @@ export function ClassesPage() {
                                 Suspend
                               </button>
                             )}
+                            {mayDelete && (
+                              <button
+                                className="link-button"
+                                disabled={busy}
+                                aria-label={`Delete ${name(item)}'s data`}
+                                onClick={() => startDeleting(item)}
+                              >
+                                Delete data
+                              </button>
+                            )}
                           </span>
                         )}
                       </li>
@@ -411,7 +459,7 @@ export function ClassesPage() {
               </p>
               <ul className="plain-list">
                 {suspended.map((item) => (
-                  <li key={item.membership_id} className="row-between">
+                  <li key={item.membership_id} className="row-between row-wrap">
                     <span>
                       {name(item)}
                       <span className="muted">
@@ -422,17 +470,31 @@ export function ClassesPage() {
                         {item.suspended_by_name && ` by ${item.suspended_by_name}`}
                       </span>
                     </span>
-                    {mayReinstate(item) ? (
-                      <button
-                        className="button"
-                        disabled={busy}
-                        aria-label={`Reinstate ${name(item)}`}
-                        onClick={() =>
-                          void act(() => api.reinstateStudent(item.membership_id))
-                        }
-                      >
-                        Reinstate
-                      </button>
+                    {deleting === item.membership_id ? (
+                      deleteForm(item)
+                    ) : mayReinstate(item) ? (
+                      <span className="actions actions-center">
+                        <button
+                          className="button"
+                          disabled={busy}
+                          aria-label={`Reinstate ${name(item)}`}
+                          onClick={() =>
+                            void act(() => api.reinstateStudent(item.membership_id))
+                          }
+                        >
+                          Reinstate
+                        </button>
+                        {mayDelete && (
+                          <button
+                            className="link-button"
+                            disabled={busy}
+                            aria-label={`Delete ${name(item)}'s data`}
+                            onClick={() => startDeleting(item)}
+                          >
+                            Delete data
+                          </button>
+                        )}
+                      </span>
                     ) : (
                       maySuspend(item) && (
                         <span className="muted">

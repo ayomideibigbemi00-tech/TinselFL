@@ -481,3 +481,36 @@ export interface LessonNoteRequest {
   text?: string;
   training_allowed: boolean;
 }
+
+/** What the audit log records (tinsel_edu.audit_log). */
+export type ActivityAction =
+  | "viewed_student"
+  | "viewed_class"
+  | "viewed_student_list"
+  | "approved_join"
+  | "declined_join"
+  | "confirmed_class"
+  | "declined_class"
+  | "set_class"
+  | "suspended_student"
+  | "reinstated_student"
+  | "deleted_student";
+
+export type ActivityKind = "all" | "changes" | "views";
+
+export interface ActivityEntry {
+  entry_id: number;
+  occurred_at: number;
+  actor_name: string;
+  actor_role: "teacher" | "school_admin" | "platform_admin" | "command_line";
+  action: ActivityAction;
+  student_membership_id: string;
+  /** "" once the student's data has been deleted. */
+  student_name: string;
+  class_level: ClassLevel | "";
+}
+
+export interface DeletedStudent {
+  membership_id: string;
+  copies_cleaned: boolean;
+}

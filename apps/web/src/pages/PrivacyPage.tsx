@@ -55,6 +55,21 @@ export function PrivacyPage() {
       </section>
 
       <section>
+        <h2>Who sees it, and deleting it</h2>
+        <p>
+          In a school's space, your teachers and school admins can see your
+          learning. The school keeps a log of who viewed or changed your record.
+        </p>
+        <p>
+          Your school can delete everything you did in its space. To delete your
+          Tinsel account and independent learning too, write to us at the address
+          below. Deleting removes the data from Tinsel's server at once. Encrypted
+          backups made earlier can't be edited; each is removed within about 12
+          months, and if we ever restore one, we delete you from it again.
+        </p>
+      </section>
+
+      <section>
         <h2>Questions</h2>
         <p>
           Contact us at{" "}

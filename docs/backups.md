@@ -134,6 +134,25 @@ time of the backup; anything since is in the set-aside file. Restoring only
 the directory can leave memberships pointing at a school's newer data, or the
 other way round, so after a full loss restore both (`--all`).
 
+## Deleted students and backups
+
+When a student's data is deleted (`docs/student-records.md`), backups made
+before that still hold it, encrypted. They cannot be edited: the server has no
+key to open them. So:
+
+- each old backup goes when the retention above removes it, after about 12
+  months at most;
+- every deletion is listed in the directory (`student_deletions`: opaque IDs
+  and a time, no names), and `restore` deletes those students again from
+  whatever it restores, including when only one school is restored;
+- if the server's directory is lost or damaged, the list comes from the backup
+  itself, so deletions made after that backup have to be repeated by hand. The
+  restore logs a warning when it cannot read the current list.
+
+Backups you have downloaded yourself are not pruned: delete old ones. If you
+ever put a database file back by hand instead of with `restore`, run
+`python -m tinsel_edu.student_deletion reapply` before reloading the API.
+
 ## Copies before upgrades
 
 Separate from the encrypted backups: when a new version of Tinsel starts and
@@ -151,7 +170,8 @@ To undo a bad upgrade: stop the web app, move the current `<name>.db` (and any
 `<name>.db-wal` and `<name>.db-shm`) aside, copy the snapshot back as
 `<name>.db`, go back to the older code (`git checkout <older commit>`), and
 Reload. These copies are plain, unencrypted files on the same disk: a safety
-net for upgrades, not a replacement for backups. Code: `tinsel_edu.upgrade_snapshots`.
+net for upgrades, not a replacement for backups. Deleting a student's data
+deletes it from these copies too, and from `data/restore-aside/`. Code: `tinsel_edu.upgrade_snapshots`.
 
 ## Not covered yet
 

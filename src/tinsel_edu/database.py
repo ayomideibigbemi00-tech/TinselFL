@@ -432,6 +432,33 @@ class Database:
                 CREATE INDEX IF NOT EXISTS idx_question_reports_status
                     ON question_reports(status, created_at);
 
+                -- Who viewed or changed a student's record (audit_log.py).
+                -- Entries can be added, never changed or removed.
+                CREATE TABLE IF NOT EXISTS audit_log (
+                    entry_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    occurred_at INTEGER NOT NULL CHECK (occurred_at >= 0),
+                    actor_id TEXT NOT NULL,
+                    actor_role TEXT NOT NULL,
+                    action TEXT NOT NULL,
+                    student_membership_id TEXT NOT NULL DEFAULT '',
+                    class_level TEXT NOT NULL DEFAULT ''
+                );
+
+                CREATE INDEX IF NOT EXISTS idx_audit_log_student
+                    ON audit_log(student_membership_id, entry_id);
+
+                CREATE TRIGGER IF NOT EXISTS audit_log_no_update
+                BEFORE UPDATE ON audit_log
+                BEGIN
+                    SELECT RAISE(ABORT, 'The audit log cannot be changed');
+                END;
+
+                CREATE TRIGGER IF NOT EXISTS audit_log_no_delete
+                BEFORE DELETE ON audit_log
+                BEGIN
+                    SELECT RAISE(ABORT, 'The audit log cannot be changed');
+                END;
+
                 CREATE INDEX IF NOT EXISTS idx_subjects_field
                     ON subjects(field_id);
 
