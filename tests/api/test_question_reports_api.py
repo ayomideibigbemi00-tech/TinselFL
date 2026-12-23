@@ -98,8 +98,9 @@ def test_a_learner_reports_a_question_and_the_teacher_sees_it(client, directory)
     assert item["class_level"] == "jss2"
     assert item["note"] == "I think 42 is right"
     assert item["concept_name"]
-    # Staff see the class, never who reported it.
-    assert "ada" not in listed.text
+    # Staff see the class, never who reported it. The report's own ID is random
+    # hex, which can spell "ada" by chance, so it is left out of the check.
+    assert "ada" not in listed.text.replace(item["report_id"], "")
 
 
 def test_reporting_twice_does_not_add_a_second_report(client, directory):
