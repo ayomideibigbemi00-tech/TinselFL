@@ -60,6 +60,41 @@ def test_mastery_map_is_private_to_the_learner(signed_in):
     assert client.get("/api/v1/learners/bola/mastery-map").status_code == 403
 
 
+def test_mastery_history_ends_with_the_mastery_map(signed_in):
+    client = TestClient(create_app(), headers=signed_in.headers)
+    assert client.get("/api/v1/learners/ada/mastery-history").json() == {
+        "learner_id": "ada",
+        "points": [],
+    }
+
+    questions = signed_in.repositories["questions"].get_by_concept("place_value")
+    for question in questions:
+        client.post(
+            "/api/v1/learners/ada/answers",
+            json={
+                "question_id": question.question_id,
+                "submitted_answer": question.correct_answer,
+            },
+        )
+
+    points = client.get("/api/v1/learners/ada/mastery-history").json()["points"]
+    started = {
+        item["concept_id"]: item["band"]
+        for item in client.get("/api/v1/learners/ada/mastery-map").json()
+        if item["band"] != "not_started"
+    }
+
+    assert len(points) == 1
+    assert set(points[0]) == {"at", "bands"}
+    assert points[0]["bands"] == started
+
+
+def test_mastery_history_is_private_to_the_learner(signed_in):
+    client = TestClient(create_app(), headers=signed_in.headers)
+
+    assert client.get("/api/v1/learners/bola/mastery-history").status_code == 403
+
+
 def test_no_cross_origin_access_by_default(api_environment, monkeypatch):
     monkeypatch.delenv("TINSEL_CORS_ORIGINS", raising=False)
     client = TestClient(create_app())

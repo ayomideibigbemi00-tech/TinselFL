@@ -27,7 +27,7 @@ Implemented learning capabilities:
 - Mastery estimation.
 - Prerequisite-aware recommendations.
 - Adaptive question selection.
-- Learner progress and performance trends.
+- Learner progress, performance trends and week-by-week mastery bands.
 
 The API exposes curriculum discovery, learner progress, performance trends,
 recommendations, next-question selection, and answer submission. Request and
@@ -43,7 +43,8 @@ question responses.
   learners are not built.
 - Age and parental-consent rules for minors are a placeholder only.
 - The student web app (`apps/web`) covers sign-in, dashboard, choosing a
-  concept, learning paths and joining a school. Teacher and school admin
+  concept, learning paths, a progress page (mastery now and week by week)
+  and joining a school. Teacher and school admin
   screens do not exist yet.
 - Curriculum upload: reading and splitting a scheme of work into classes,
   and the school admin's upload, correction and confirm screen with storage
@@ -88,8 +89,8 @@ audit log.
 
 1. Done: accounts, sign-in (Clerk), memberships and institution isolation tests.
 2. Frontend-ready API: CORS, curriculum tree, mastery map, migrations.
-3. Started: the Tinsel student web app, connected to the API. Next: progress
-   page, teacher screens, hosting.
+3. Started: the Tinsel student web app, connected to the API, with a
+   progress page. Next: teacher screens, hosting.
 4. Implement curriculum ingestion and generation of structured learning content
    and assessments.
 5. Started: simulated schools for question-difficulty calibration, with

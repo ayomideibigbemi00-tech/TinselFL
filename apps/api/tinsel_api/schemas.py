@@ -134,6 +134,20 @@ class ProgressResponse(APIModel):
     history: list[ResponseHistoryItem]
 
 
+class MasteryPointResponse(APIModel):
+    """Mastery bands, by concept ID, at one moment. Unstarted ones are absent."""
+
+    at: int
+    bands: dict[str, Literal["needs_work", "developing", "mastered"]]
+
+
+class MasteryHistoryResponse(APIModel):
+    """A learner's mastery bands at weekly points, oldest first."""
+
+    learner_id: str
+    points: list[MasteryPointResponse]
+
+
 class PerformanceTrendResponse(APIModel):
     """Learner performance trend."""
 

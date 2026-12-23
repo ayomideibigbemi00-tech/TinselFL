@@ -60,6 +60,8 @@ from tinsel_api.schemas import (
     JoinDecision,
     JoinRequest,
     LearningContentResponse,
+    MasteryHistoryResponse,
+    MasteryPointResponse,
     MembershipResponse,
     MeResponse,
     NextActivityResponse,
@@ -493,6 +495,27 @@ def create_app() -> FastAPI:
             )
             for concept in concepts
         ]
+
+    @application.get(
+        "/api/v1/learners/{learner_id}/mastery-history",
+        response_model=MasteryHistoryResponse,
+    )
+    def get_learner_mastery_history(
+        learner_id: LearnerId,
+        context: CurrentContext,
+        assessment: Assessment,
+    ):
+        """Return the learner's mastery bands, week by week. Bands, no numbers."""
+
+        _require_self(learner_id, context)
+        points = assessment.get_mastery_history(learner_id, now=int(time.time()))
+
+        return MasteryHistoryResponse(
+            learner_id=learner_id,
+            points=[
+                MasteryPointResponse(at=point.at, bands=point.bands) for point in points
+            ],
+        )
 
     @application.get(
         "/api/v1/learners/{learner_id}/performance-trend",

@@ -67,7 +67,8 @@ test("the student answers a question and reports it", async ({ page }) => {
   await expect(page.getByText("Your teacher will check it.")).toBeVisible();
 
   await page.goto("/progress");
-  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Your progress" })).toBeVisible();
+  await expect(page.getByText("New this week")).toBeVisible();
 });
 
 test("the teacher sees the class, the student and the report", async ({ page }) => {

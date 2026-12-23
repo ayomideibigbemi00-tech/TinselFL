@@ -46,6 +46,11 @@
   --graph-line: #c9d7f7;
   --graph-node: #9ab3f5;
   --graph-fill: #ffffff;
+  /* Mastery bands as chart fills: checked to stay apart for colour-blind
+     readers, which the pill colours (--blue, --purple) do not. */
+  --chart-mastered: #1e4fd6;
+  --chart-developing: #a78bda;
+  --chart-needs-work: #f59e0b;
 
   color-scheme: light;
   --radius: 14px;
@@ -99,6 +104,9 @@
   --graph-line: #23366b;
   --graph-node: #3d5ab0;
   --graph-fill: #111b38;
+  --chart-mastered: #3a66e6;
+  --chart-developing: #a688e4;
+  --chart-needs-work: #d98a08;
 
   color-scheme: dark;
 }
@@ -2701,17 +2709,17 @@ a.stat:hover {
 
 .progress-seg-mastered,
 .progress-dot-mastered {
-  background: var(--blue);
+  background: var(--chart-mastered);
 }
 
 .progress-seg-developing,
 .progress-dot-developing {
-  background: var(--purple);
+  background: var(--chart-developing);
 }
 
 .progress-seg-needs_work,
 .progress-dot-needs_work {
-  background: var(--amber);
+  background: var(--chart-needs-work);
 }
 
 .progress-dot-not_started {
@@ -2795,6 +2803,101 @@ a.stat:hover {
 .progress-trend-warn {
   background: var(--warn-bg);
   color: var(--warn-text);
+}
+
+/* Week-by-week mastery (components/MasteryHistory.tsx) */
+
+.history-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.history-chart > .muted {
+  margin: 0;
+}
+
+.history-columns {
+  display: flex;
+  max-width: 560px;
+}
+
+.history-column {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.history-plot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 132px;
+  padding-top: 8px;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.history-column[aria-pressed="true"] .history-plot {
+  background: var(--surface);
+}
+
+.history-stack {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+  width: 24px;
+  max-width: 70%;
+  border-radius: 4px 4px 0 0;
+  overflow: hidden;
+}
+
+.history-part {
+  flex-basis: 0;
+  min-height: 3px;
+}
+
+.history-date {
+  display: block;
+  height: 20px;
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.history-column[aria-pressed="true"] .history-date {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.history-readout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.history-readout strong {
+  color: var(--text);
+}
+
+.history-readout span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.history-changes h3 {
+  font-size: 16px;
+  margin-bottom: 4px;
 }
 
 .progress-filters {

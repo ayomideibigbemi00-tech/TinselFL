@@ -93,6 +93,18 @@ export interface Recommendation {
   concept_name: string | null;
 }
 
+/** The band of every concept started by `at` (Unix seconds), by concept ID. */
+export interface MasteryPoint {
+  at: number;
+  bands: Record<string, Exclude<Band, "not_started">>;
+}
+
+/** Weekly points, oldest first; the last is now. */
+export interface MasteryHistory {
+  learner_id: string;
+  points: MasteryPoint[];
+}
+
 export interface PerformanceTrend {
   learner_id: string;
   trend: "improving" | "declining" | "stable" | "insufficient_data";
