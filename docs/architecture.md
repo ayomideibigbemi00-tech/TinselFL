@@ -218,8 +218,31 @@ the learner is taught at the class they asked for.
 concept, once there are at least 3, clamped to 0.1-0.9. The unanswered question
 closest to the target is selected.
 
-**Grading** (`grader.py`): trimmed, whitespace-collapsed, case-insensitive exact
-match.
+**Grading** (`grader.py`, `answer_units.py`): answers are trimmed,
+whitespace-collapsed and compared without case; plain numbers match by value.
+A typed (`short_answer`) answer is also read against the question's own words:
+
+- **Units.** The unit the prompt asks for may follow the number: "12 m/s" is
+  right for "in m/s", and "12 km/h" or "12 m" is wrong. If the prompt names no
+  unit it is worked out from the quantity asked for (an area of a shape in cm is
+  in cm²). An equal amount in another unit (1.2 km for 1200 m) is wrong.
+- **Stated rounding.** "Correct to 1 decimal place" with the answer 23.4 also
+  takes 23.38, which rounds to it, but not 23, 23.3 or 23.5.
+- **No stated rounding.** If the working itself is approximate (π, √, sin, cos,
+  tan, logs, compound interest), the stored answer rounded to at least three
+  significant figures is right: 380 or 379.9 for 379.94. Exact sums stay exact:
+  17 is wrong for 12.4 + 4.7.
+- **Fractions** match as written if the prompt asks for a form ("a fraction in
+  lowest terms"). Otherwise an equal fraction, mixed number or decimal (to two
+  places or more) is right.
+- **Questions about rounding** ("Round ...", "estimate ...", a bare sum "correct
+  to 1 decimal place") need the exact rounded answer.
+
+Multiple-choice and true/false answers get none of this. The rules read English
+maths wording, so a prompt that never says what it wants falls back to the plain
+number. `tests/test_grading_whole_bank.py` marks every typed question in the
+curriculum with right answers, wrong units and wrong numbers. Answers already
+marked are not re-marked.
 
 ## 6. Learning paths and the repeat rule
 
