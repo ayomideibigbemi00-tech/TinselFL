@@ -25,7 +25,7 @@ Known gaps from the December 2026 audit are listed in `docs/architecture.md`.
   answers may carry the unit the question asks for and sensible rounding; a
   wrong unit is wrong.
 - Mastery estimation, prerequisite-aware recommendations, adaptive question
-  selection, evaluations, progress and performance trends.
+  selection, evaluations, progress, performance trends and week-by-week mastery bands.
 - Lessons with worked examples, and two learning paths (lessons first,
   evaluation first).
 - Mathematics for JSS1 to SS3, aligned to NERDC themes. It is AI-drafted and no
@@ -37,7 +37,8 @@ lesson-note, question-report, content-worker and backup endpoints.
 **Web app** (`apps/web`, React)
 
 - Students: sign-in, dashboard, choosing a concept, lessons, practice and
-  evaluations, a progress page, joining a school, reporting a question.
+  evaluations, a progress page (mastery now and week by week), joining a
+  school, reporting a question.
 - Teachers: their classes, a report per class, a page per student, confirming
   classes and join requests, suspending students, reported questions, lesson
   notes.
@@ -118,7 +119,7 @@ tested, and sign-in uses a Clerk development instance (100 accounts at most).
 3. Done: curriculum upload, content generation, lesson notes.
 4. Done: audit log and deletion of a student's data; fairer marking of typed
    answers.
-5. In progress: a fuller progress page.
+5. Done: a fuller progress page (mastery week by week).
 6. Next: a small pilot with real students (January 2027); versioned database
    migrations; data export.
 7. Research: confirm the one-round privacy result, then test on public student

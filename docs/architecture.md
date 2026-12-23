@@ -154,6 +154,7 @@ has not had a legal review.
 | GET | `/api/v1/topics/{topic_id}/concepts` | List concepts in a topic |
 | GET | `/api/v1/concepts/{concept_id}/content` | Lesson, then worked examples, for a concept |
 | GET | `/api/v1/learners/{learner_id}/progress` | Learner progress |
+| GET | `/api/v1/learners/{learner_id}/mastery-history` | Mastery bands at weekly points (up to 8), replayed from saved answers |
 | GET | `/api/v1/learners/{learner_id}/performance-trend` | Learner performance trend |
 | GET | `/api/v1/learners/{learner_id}/recommendations` | Next concept recommendation |
 | GET | `/api/v1/learners/{learner_id}/next-question` | Adaptive next question |

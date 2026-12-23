@@ -4,10 +4,12 @@ import { Link } from "react-router";
 import type {
   Band,
   ConceptMastery,
+  MasteryPoint,
   PerformanceTrend,
   Subject,
 } from "../api/types";
 import { BandPill } from "../components/BandPill";
+import { MasteryHistory } from "../components/MasteryHistory";
 import { SubjectPicker } from "../components/SubjectPicker";
 import { BAND_LABEL } from "../lib/bands";
 import { CLASS_LABEL } from "../lib/classes";
@@ -49,8 +51,8 @@ const TREND_COPY: Record<
 };
 
 /**
- * The learner's progress overview. Bands and qualitative trends only — never
- * raw mastery numbers or streaks.
+ * The learner's progress: mastery now, and how it has changed. Bands and
+ * qualitative trends only, never raw mastery numbers or streaks.
  */
 export function ProgressPage() {
   const {
@@ -63,6 +65,8 @@ export function ProgressPage() {
   const [concepts, setConcepts] = useState<ConceptMastery[] | null>(null);
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [trend, setTrend] = useState<PerformanceTrend | null>(null);
+  // null: not loaded, or the API couldn't give it (the rest still shows).
+  const [history, setHistory] = useState<MasteryPoint[] | null>(null);
   const [filter, setFilter] = useState<Filter>("started");
   const [error, setError] = useState<string | null>(null);
 
@@ -71,16 +75,19 @@ export function ProgressPage() {
     setError(null);
     setConcepts(null);
     setTrend(null);
+    setHistory(null);
 
     Promise.all([
       api.masteryMap(learnerId),
       api.performanceTrend(learnerId).catch(() => null),
       api.subjects(),
+      api.masteryHistory(learnerId).catch(() => null),
     ])
-      .then(([conceptList, trendReport, subjectList]) => {
+      .then(([conceptList, trendReport, subjectList, historyReport]) => {
         if (!cancelled) {
           setConcepts(conceptList);
           setTrend(trendReport);
+          setHistory(historyReport?.points ?? null);
           setSubjects(subjectList);
           setError(null);
         }
@@ -226,6 +233,17 @@ export function ProgressPage() {
                 ),
               )}
             </dl>
+          </section>
+
+          <section className="card progress-overview" aria-labelledby="history-heading">
+            <h2 id="history-heading">How it has changed</h2>
+            {history ? (
+              <MasteryHistory points={history} concepts={scoped} />
+            ) : (
+              <p className="muted">
+                Your week-by-week history isn't available right now.
+              </p>
+            )}
             {trendInfo && (
               <div className="progress-trend">
                 <div className="progress-trend-head">

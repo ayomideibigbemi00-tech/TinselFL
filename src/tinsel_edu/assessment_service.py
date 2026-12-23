@@ -13,6 +13,7 @@ from .content import WORKED_EXAMPLE
 from .data import Interaction
 from .grader import grade_response
 from .mastery import estimate_mastery
+from .mastery_history import MasteryPoint, build_mastery_history
 from .progress import build_progress_report
 from .question_templates import (
     QuestionTemplate,
@@ -564,6 +565,19 @@ class AssessmentService:
             learner_id=learner_id,
             responses=self.responses.get_by_learner(learner_id),
             interactions=self.get_interactions(learner_id),
+        )
+
+    def get_mastery_history(
+        self,
+        learner_id: str,
+        now: int,
+    ) -> list[MasteryPoint]:
+        """Return a learner's mastery bands at weekly points up to ``now``."""
+
+        return build_mastery_history(
+            learner_id=learner_id,
+            interactions=self.get_interactions(learner_id),
+            now=now,
         )
 
     def get_performance_trend(

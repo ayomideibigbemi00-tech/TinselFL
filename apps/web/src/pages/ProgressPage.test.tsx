@@ -80,4 +80,61 @@ describe("ProgressPage", () => {
       "/learn",
     );
   });
+
+  const history = (points: unknown[]) => ({
+    "GET /api/v1/me": ME,
+    "GET /api/v1/subjects": [],
+    "GET /api/v1/learners/ada/mastery-map": CONCEPTS,
+    "GET /api/v1/learners/ada/mastery-history": { learner_id: "ada", points },
+  });
+
+  it("charts the weeks and lists what moved in the last 7 days", async () => {
+    const now = Date.UTC(2026, 11, 23, 12) / 1000;
+    const week = 7 * 86_400;
+    fakeFetch(
+      history([
+        { at: now - week, bands: { multiplication_facts: "developing" } },
+        {
+          at: now,
+          bands: { multiplication_facts: "mastered", short_division: "needs_work" },
+        },
+      ]),
+    );
+
+    renderAs(<ProgressPage />);
+
+    const earlier = await screen.findByRole("button", {
+      name: "16 Dec: 0 mastered, 1 developing, 0 needs work",
+    });
+    expect(
+      screen.getByRole("button", {
+        name: "Today: 1 mastered, 0 developing, 1 needs work",
+      }),
+    ).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByText("Was developing")).toBeInTheDocument();
+    expect(screen.getByText("New this week")).toBeInTheDocument();
+
+    await userEvent.click(earlier);
+    expect(earlier).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByText("16 Dec", { selector: "strong" })).toBeInTheDocument();
+  });
+
+  it("explains the missing chart in a learner's first week", async () => {
+    fakeFetch(history([{ at: 1_800_000_000, bands: { short_division: "needs_work" } }]));
+
+    renderAs(<ProgressPage />);
+
+    expect(await screen.findByText(/after your first week/)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /^Today/ })).not.toBeInTheDocument();
+  });
+
+  it("still shows the rest of the page when the history can't be loaded", async () => {
+    const { "GET /api/v1/learners/ada/mastery-history": _, ...routes } = history([]);
+    fakeFetch(routes);
+
+    renderAs(<ProgressPage />);
+
+    expect(await screen.findByText(/history isn't available/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Short division/ })).toBeInTheDocument();
+  });
 });

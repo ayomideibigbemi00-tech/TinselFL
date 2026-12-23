@@ -19,6 +19,7 @@ import type {
   Me,
   Membership,
   NextActivity,
+  MasteryHistory,
   PerformanceTrend,
   QuestionReport,
   QuestionReportReason,
@@ -249,6 +250,10 @@ export function createApi(
 
     masteryMap: (learnerId: string) =>
       request<ConceptMastery[]>(`/api/v1/learners/${enc(learnerId)}/mastery-map`),
+    masteryHistory: (learnerId: string) =>
+      request<MasteryHistory>(
+        `/api/v1/learners/${enc(learnerId)}/mastery-history`,
+      ),
     performanceTrend: (learnerId: string) =>
       request<PerformanceTrend>(
         `/api/v1/learners/${enc(learnerId)}/performance-trend`,
