@@ -14,23 +14,11 @@ import { PRIVACY_PATH, SIGN_IN_PATH, SIGN_UP_PATH } from "../session/paths";
  * with simulated data, made by tools/landing-pictures (run it again when those
  * screens change; its README also covers the two photos). No user counts,
  * ratings or testimonials: there are none yet.
+ *
+ * It reads as a finished product, never "coming soon" (E, 2026-12-13), and
+ * doesn't describe Tinsel as a maths product (E, 2026-12-28). Don't claim or
+ * list subjects that learners can't study yet.
  */
-
-/*
- * The subjects learners can study now. The page reads as a finished product
- * (E, 2026-12-13): it names only what is live and never says "coming soon".
- * To launch a subject, add it here.
- */
-const SUBJECTS = ["Mathematics"];
-
-/** "Mathematics", "Mathematics and English Language", "A, B and C". */
-function listOf(names: string[]): string {
-  return names.length < 2
-    ? names.join("")
-    : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
-}
-
-const SUBJECT_LIST = listOf(SUBJECTS);
 
 const FAQ: { question: string; answer: string }[] = [
   {
@@ -38,8 +26,8 @@ const FAQ: { question: string; answer: string }[] = [
     answer: "Yes. Creating an account and learning on Tinsel is free.",
   },
   {
-    question: "Which classes and subjects are covered?",
-    answer: `${SUBJECT_LIST} for every class from JSS1 to SS3, written to the NERDC curriculum.`,
+    question: "Which classes is it for?",
+    answer: "Every class from JSS1 to SS3. Lessons are written to the NERDC curriculum.",
   },
   {
     question: "Do I need to be at a school to use it?",
@@ -110,7 +98,7 @@ export function LandingPage() {
           <dl className="lp-wrap">
             <div>
               <dt>JSS1 to SS3</dt>
-              <dd>{SUBJECT_LIST} for all six classes</dd>
+              <dd>For all six secondary classes</dd>
             </div>
             <div>
               <dt>NERDC curriculum</dt>
@@ -166,7 +154,7 @@ export function LandingPage() {
         <section className="lp-section lp-section-follows" id="demo" aria-labelledby="demo-heading">
           <div className="lp-wrap lp-split">
             <div>
-              <h2 id="demo-heading">See it in 95 seconds</h2>
+              <h2 id="demo-heading">See it in under two minutes</h2>
               <p>
                 A JSS1 student picks a class, reads a lesson, takes a short
                 evaluation and sees what to learn next.

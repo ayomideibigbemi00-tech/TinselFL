@@ -123,16 +123,14 @@ describe("App", () => {
     window.history.pushState({}, "", "/");
   });
 
-  it("presents the landing page as a finished product, naming each subject", () => {
+  it("presents the landing page as a finished product, not a maths product", () => {
     render(
       <DevelopmentSessionProvider>
         <App />
       </DevelopmentSessionProvider>,
     );
 
-    expect(
-      screen.getByText("Mathematics for every class from JSS1 to SS3, written to the NERDC curriculum."),
-    ).toBeInTheDocument();
+    expect(document.body.textContent).not.toMatch(/maths|mathematics/i);
     expect(document.body.textContent).not.toMatch(/coming soon|being prepared|is next|in testing/i);
   });
 

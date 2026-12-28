@@ -346,7 +346,9 @@ async function main() {
   try {
     const context = await browser.newContext({
       viewport: { width: 1560, height: 878 },
-      deviceScaleFactor: 1.25,
+      // Keep this at 1: at 1.25 Chromium draws the app frame too small and taps
+      // miss. The film is 1280 wide, so nothing is lost.
+      deviceScaleFactor: 1,
       colorScheme: "light",
     });
     await context.addInitScript(inApp);
@@ -420,7 +422,7 @@ async function film(page) {
   const cdp = await startFilming(page);
 
   // 1. Landing page.
-  await caption(0, "Know exactly what to learn next.", "Tinsel Edu, a personal maths tutor for JSS1 to SS3.");
+  await caption(0, "Know exactly what to learn next.", "Tinsel Edu, a personal tutor for JSS1 to SS3.");
   await sleep(2600);
   await tap(app.locator(".lp-hero").getByRole("link", { name: "Get started" }), 300);
 
@@ -546,7 +548,7 @@ async function film(page) {
   await show(app.getByRole("button").last(), "end");
   await sleep(2800);
 
-  await card("For the acquisition of infinite knowledge", "Tinsel Edu. Maths for JSS1 to SS3.", {
+  await card("For the acquisition of infinite knowledge", "Tinsel Edu. For JSS1 to SS3.", {
     logo: true,
   });
   await sleep(3500);
