@@ -8,7 +8,7 @@ all come from the API.
 
 | Screen | Route | Uses |
 |---|---|---|
-| Landing page | `/` (signed out) | public front page: what Tinsel does, who it's for, curriculum, schools, FAQ; links to sign-up and sign-in. Static: it calls no API |
+| Landing page | `/` (signed out) | public front page: what Tinsel does, the demo video, schools, FAQ; links to sign-up and sign-in. Static: it calls no API |
 | Sign in / Sign up | `/sign-in`, `/sign-up` (signed out) | separate Clerk pages linking to each other, or a name field in development mode |
 | Dashboard | `/` (signed in) | recommendation with its reason, started concepts as mastery bands (gaps first), join-a-school prompt |
 | Choose what to study | `/learn` | subjects, topics, concepts, "needs X first" warnings |

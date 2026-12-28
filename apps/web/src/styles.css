@@ -340,13 +340,13 @@ a:hover {
   padding: 0 32px;
   min-height: 68px;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 0 40px;
+  gap: 0 32px;
 }
 
 .header-logo {
   display: flex;
+  flex: none;
 }
 
 .header-nav {
@@ -356,9 +356,17 @@ a:hover {
   flex: 1;
 }
 
+/* A long school name shortens, so the account controls keep their place. */
 .header-space {
+  min-width: 0;
   font-size: 14px;
   color: var(--muted);
+}
+
+.institution-switch select {
+  width: 100%;
+  max-width: 260px;
+  text-overflow: ellipsis;
 }
 
 .header-nav a {
@@ -383,6 +391,7 @@ a:hover {
 
 .header-account {
   display: flex;
+  flex: none;
   align-items: center;
   gap: 14px;
   font-size: 14px;
@@ -1254,8 +1263,7 @@ a:hover {
   padding: 20px;
 }
 
-.lp-figure figcaption,
-.lp .lp-note {
+.lp-figure figcaption {
   margin-top: 12px;
   font-size: 14px;
   line-height: 1.5;
@@ -1294,46 +1302,6 @@ a:hover {
 
 .lp-transcript li + li {
   margin-top: 6px;
-}
-
-/* Curriculum: a class per row */
-
-.lp-table {
-  width: 100%;
-  margin-top: 48px;
-  border-collapse: collapse;
-}
-
-.lp-table + h2 {
-  margin-top: 80px;
-}
-
-.lp-table th,
-.lp-table td {
-  padding: 18px 24px 18px 0;
-  border-bottom: 1px solid var(--rule);
-  text-align: left;
-  vertical-align: top;
-}
-
-.lp-table thead th {
-  padding-bottom: 12px;
-  font-size: 15px;
-  font-weight: 500;
-}
-
-.lp-table tbody th {
-  width: 140px;
-  color: var(--text);
-  font-weight: 650;
-}
-
-.lp-table th:last-child,
-.lp-table td:last-child {
-  width: 130px;
-  padding-right: 0;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
 }
 
 /* Questions: open, so nobody has to click to read an answer */
@@ -1510,25 +1478,6 @@ a:hover {
     padding: 12px;
   }
 
-  .lp-table {
-    margin-top: 28px;
-    font-size: 15.5px;
-  }
-
-  .lp-table th,
-  .lp-table td {
-    padding-right: 14px;
-  }
-
-  .lp-table tbody th {
-    width: 64px;
-  }
-
-  .lp-table th:last-child,
-  .lp-table td:last-child {
-    width: 80px;
-  }
-
   .lp-footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1669,11 +1618,29 @@ a:hover {
   margin-top: 6px;
 }
 
+/* Header: the tabs get their own row before they can crowd the account. */
+@media (max-width: 1140px) {
+  .header-inner {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 0 24px;
+    padding-top: 10px;
+  }
+
+  .header-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .header-nav a {
+    min-height: 46px;
+  }
+}
+
 @media (max-width: 900px) {
   .dashboard-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-
 }
 
 @media (max-width: 640px) {
@@ -1693,7 +1660,6 @@ a:hover {
 
   /* Header: logo and account on one row, then the tabs, then the switcher. */
   .header-inner {
-    display: grid;
     grid-template-columns: 1fr auto;
     gap: 4px;
     padding: 10px 20px 0;
@@ -1706,8 +1672,6 @@ a:hover {
   }
 
   .header-nav {
-    grid-column: 1 / -1;
-    grid-row: 2;
     justify-content: space-between;
     gap: 0;
   }
@@ -1715,7 +1679,6 @@ a:hover {
   .header-nav a {
     flex: 1;
     justify-content: center;
-    min-height: 46px;
   }
 
   .header-space {
@@ -1728,7 +1691,7 @@ a:hover {
   }
 
   .institution-switch select {
-    width: 100%;
+    max-width: none;
     margin-bottom: 10px;
   }
 
