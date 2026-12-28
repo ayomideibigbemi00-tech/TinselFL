@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 
@@ -33,7 +33,7 @@ describe("App", () => {
     // The demo video waits for a press of play, so it costs no data until then.
     const video = document.querySelector("video")!;
     expect(video).toHaveAttribute("preload", "none");
-    expect(video).toHaveAttribute("poster", "/media/tinsel-demo-poster.jpg");
+    expect(video).toHaveAttribute("poster", "/media/landing/lesson-light.webp");
     expect(video.querySelector("source")).toHaveAttribute("src", "/media/tinsel-demo.mp4");
 
     await userEvent.click(screen.getAllByRole("link", { name: "Sign in" })[0]);
@@ -130,8 +130,12 @@ describe("App", () => {
       </DevelopmentSessionProvider>,
     );
 
-    expect(screen.getByRole("heading", { name: "Every topic from JSS1 to SS3" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 3, name: "Mathematics" })).toBeInTheDocument();
+    const mathematics = screen.getByRole("table", { name: "What Tinsel covers in Mathematics" });
+    expect(
+      within(mathematics)
+        .getAllByRole("rowheader")
+        .map((cell) => cell.textContent),
+    ).toEqual(["JSS1", "JSS2", "JSS3", "SS1", "SS2", "SS3"]);
     expect(document.body.textContent).not.toMatch(/coming soon|being prepared|is next|in testing/i);
   });
 

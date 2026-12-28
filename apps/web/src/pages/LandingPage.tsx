@@ -1,58 +1,59 @@
-import type { ReactNode } from "react";
-
 import lockup from "../assets/tinsel-edu-lockup.svg";
 import lockupReversed from "../assets/tinsel-edu-lockup-reversed.svg";
-import mark from "../assets/tinsel-mark.svg";
-import markReversed from "../assets/tinsel-mark-reversed.svg";
-import { BandPill } from "../components/BandPill";
 import { PlainLink } from "../components/PlainLink";
 import { ThemeToggle } from "../components/ThemeToggle";
 import { useTheme } from "../lib/theme";
 import { PRIVACY_PATH, SIGN_IN_PATH, SIGN_UP_PATH } from "../session/paths";
 
 /*
- * The public front page for signed-out visitors: hero, demo video, how it
- * works, the gap-finding idea, curriculum, schools, FAQ, call to action,
- * footer. Kept calm on purpose (E, 2026-12-13): one idea per section, plenty
- * of space, few boxes and colours, and no "testing" or "development" wording.
+ * The public front page for signed-out visitors. The look follows the design
+ * guide E approved on 2026-12-28 (see "Landing page" in styles.css): one idea
+ * per section, one blue button, real photos and real screenshots.
  *
- * Everything it says is true of Tinsel today. The product pictures are drawn
- * in HTML from the real screens with example data; the "why" lines are ones
- * the recommender really gives. No user counts, ratings or testimonials:
- * there are none yet.
+ * Everything it says is true of Tinsel today. The app pictures are screenshots
+ * with simulated data, made by tools/landing-pictures (run it again when those
+ * screens change; its README also covers the two photos). No user counts,
+ * ratings or testimonials: there are none yet.
  */
 
 /*
  * The subjects learners can study now, each with what every class covers.
  * The page reads as a finished product (E, 2026-12-13): it names only what is
  * live and never says "coming soon". To launch a subject, add it here.
+ * tests/test_landing_page.py checks the concept counts against curricula/.
  */
-const SUBJECTS: { name: string; classes: { level: string; topics: string }[] }[] = [
+const SUBJECTS: { name: string; classes: { level: string; concepts: number; topics: string }[] }[] = [
   {
     name: "Mathematics",
     classes: [
       {
         level: "JSS1",
+        concepts: 48,
         topics: "Whole numbers, fractions and decimals, base two, simple equations, angles",
       },
       {
         level: "JSS2",
+        concepts: 32,
         topics: "Ratio and percentages, algebraic fractions, straight-line graphs, Pythagoras",
       },
       {
         level: "JSS3",
+        concepts: 31,
         topics: "Variation, simultaneous equations, similar shapes, trigonometry",
       },
       {
         level: "SS1",
+        concepts: 38,
         topics: "Indices and logarithms, quadratic equations, sets, loci, mensuration",
       },
       {
         level: "SS2",
+        concepts: 37,
         topics: "Sequences and series, surds, circle geometry, probability",
       },
       {
         level: "SS3",
+        concepts: 32,
         topics: "Matrices, financial arithmetic, introductory calculus, vectors",
       },
     ],
@@ -96,19 +97,20 @@ const FAQ: { question: string; answer: string }[] = [
 
 export function LandingPage() {
   const { theme } = useTheme();
+  const logo = theme === "dark" ? lockupReversed : lockup;
 
   return (
     <div className="lp">
       <header className="lp-nav">
         <div className="lp-wrap lp-nav-inner">
           <PlainLink href="/" className="lp-logo" aria-label="Tinsel Edu home">
-            <img src={theme === "dark" ? lockupReversed : lockup} alt="Tinsel Edu" height={30} />
+            <img src={logo} alt="Tinsel Edu" height={30} />
           </PlainLink>
           <nav className="lp-links" aria-label="On this page">
             <a href="#how-it-works">How it works</a>
-            <a href="#curriculum">Curriculum</a>
             <a href="#schools">For schools</a>
-            <a href="#faq">FAQ</a>
+            <a href="#curriculum">Curriculum</a>
+            <a href="#faq">Questions</a>
           </nav>
           <div className="lp-account">
             <ThemeToggle className="lp-nav-theme" />
@@ -124,209 +126,194 @@ export function LandingPage() {
 
       <main>
         <section className="lp-hero">
-          <div className="lp-wrap lp-hero-inner">
-            <div className="lp-hero-text">
-              <h1>
-                Know exactly what to <span>learn next.</span>
-              </h1>
-              <p className="lp-lede">
-                Tinsel follows your understanding one concept at a time. It shows
-                you where you stand, explains why each lesson comes next, and takes
-                you back a step when you need it.
+          <div className="lp-hero-text">
+            <h1>Know exactly what to learn next.</h1>
+            <p className="lp-lede">
+              Tinsel finds the topics you haven't mastered, teaches them step by
+              step, and tells you why each one comes next.
+            </p>
+            <div className="lp-actions">
+              <PlainLink href={SIGN_UP_PATH} className="button button-large">
+                Get started
+              </PlainLink>
+              <a href="#demo" className="lp-more">
+                Watch the demo
+              </a>
+            </div>
+          </div>
+          <Photo name="hero" alt="A smiling student working on a laptop" eager />
+        </section>
+
+        <div className="lp-facts">
+          <dl className="lp-wrap">
+            <div>
+              <dt>JSS1 to SS3</dt>
+              <dd>{SUBJECT_LIST} for all six classes</dd>
+            </div>
+            <div>
+              <dt>NERDC curriculum</dt>
+              <dd>In the order schools teach it</dd>
+            </div>
+            <div>
+              <dt>Free to learn</dt>
+              <dd>Create an account in a minute</dd>
+            </div>
+            <div>
+              <dt>Any phone or computer</dt>
+              <dd>Nothing to install</dd>
+            </div>
+          </dl>
+        </div>
+
+        <section className="lp-section" id="how-it-works" aria-labelledby="how-heading">
+          <div className="lp-wrap lp-split">
+            <div>
+              <h2 id="how-heading">It picks the next topic and gives the reason</h2>
+              <p>
+                Every answer updates what Tinsel knows about you. If a topic is hard
+                because an earlier one is weak, it takes you back to the earlier one
+                first.
               </p>
-              <div className="lp-ctas">
-                <PlainLink href={SIGN_UP_PATH} className="button button-large">
-                  Get started
-                </PlainLink>
-                <PlainLink
-                  href={SIGN_IN_PATH}
-                  className="button button-secondary button-large"
-                >
-                  I already have an account
-                </PlainLink>
-              </div>
-              <ul className="lp-ticks">
+              <p>
+                Here, a JSS1 student is struggling with HCF, so Tinsel recommends
+                prime factors.
+              </p>
+            </div>
+            <figure className="lp-figure">
+              <picture>
+                <source
+                  media="(max-width: 760px)"
+                  srcSet={picture(`home-phone-${theme}`)}
+                  width={780}
+                  height={908}
+                />
+                <img
+                  className="lp-shot"
+                  src={picture(`home-${theme}`)}
+                  width={1952}
+                  height={1558}
+                  loading="lazy"
+                  alt="A student's home page. Tinsel recommends prime numbers and prime factors next, and says why."
+                />
+              </picture>
+              <figcaption>A student's home page, with example data.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section className="lp-section lp-section-follows" id="demo" aria-labelledby="demo-heading">
+          <div className="lp-wrap lp-split">
+            <div>
+              <h2 id="demo-heading">See it in 95 seconds</h2>
+              <p>
+                A JSS1 student picks a class, reads a lesson, takes a short
+                evaluation and sees what to learn next.
+              </p>
+            </div>
+            <DemoVideo />
+          </div>
+        </section>
+
+        <section className="lp-section lp-grey" aria-labelledby="lesson-heading">
+          <div className="lp-wrap lp-lesson-split">
+            <div>
+              <h2 id="lesson-heading">Short lessons, then questions that build up</h2>
+              <ul className="lp-points">
                 <li>
-                  <Tick />
-                  NERDC curriculum, JSS1 to SS3
+                  <h3>Read a short lesson</h3>
+                  Choose simple or regular wording, then follow worked examples from
+                  easy to hard.
                 </li>
                 <li>
-                  <Tick />
-                  Works on any phone
+                  <h3>Answer ten questions</h3>
+                  They start easy and build up. Each one shows its difficulty.
+                </li>
+                <li>
+                  <h3>Check the working</h3>
+                  If you get one wrong, Tinsel shows you how to work it out, step by
+                  step.
+                </li>
+                <li>
+                  <h3>See where you stand</h3>
+                  Each topic is marked mastered, developing or needs work.
                 </li>
               </ul>
             </div>
-            <HeroStage />
+            <figure className="lp-figure">
+              <img
+                className="lp-shot"
+                src={picture(`question-${theme}`)}
+                width={696}
+                height={1867}
+                loading="lazy"
+                alt="A question answered wrongly. Tinsel gives the right answer and shows how to work it out in three steps."
+              />
+            </figure>
           </div>
         </section>
 
-        <section className="lp-wrap lp-section lp-demo" id="demo" aria-labelledby="demo-heading">
-          <SectionHead kicker="See it in action" id="demo-heading" title="A quick look at Tinsel" centered>
-            A JSS1 student picks a class, reads a lesson, takes a short evaluation
-            and sees what to learn next. Recorded from the real app with example
-            data.
-          </SectionHead>
-          <DemoVideo />
-        </section>
-
-        <section className="lp-wrap lp-section" id="how-it-works" aria-labelledby="how-heading">
-          <SectionHead
-            kicker="How it works"
-            id="how-heading"
-            title="Three steps, then it adapts to you"
-            centered
-          >
-            No placement exam and nothing to set up. Tell Tinsel your class and
-            start.
-          </SectionHead>
-          <ol className="lp-steps">
-            <li className="lp-step">
-              <span className="lp-step-number" aria-hidden="true">
-                1
-              </span>
-              <h3>Choose your class</h3>
+        <section className="lp-section" id="schools" aria-labelledby="schools-heading">
+          <div className="lp-wrap lp-split">
+            <div>
+              <h2 id="schools-heading">Teachers see who is stuck, and on what</h2>
               <p>
-                Recommendations start at your level. Earlier work only comes back
-                when your answers show a gap.
+                The class report shows every student against every topic, so you know
+                what to teach again and who needs help.
               </p>
-            </li>
-            <li className="lp-step">
-              <span className="lp-step-number" aria-hidden="true">
-                2
-              </span>
-              <h3>Learn first, or test first</h3>
               <p>
-                Read a short lesson and its worked examples, or go straight to
-                questions that start easy and build up.
+                Each school has its own private space. Students join with an invite
+                code, and records are never mixed with another school's.
               </p>
-            </li>
-            <li className="lp-step">
-              <span className="lp-step-number" aria-hidden="true">
-                3
-              </span>
-              <h3>See where you stand</h3>
-              <p>
-                Every concept shows a clear band. No points to chase and no streaks
-                to protect.
-              </p>
-            </li>
-          </ol>
-        </section>
-
-        <section className="lp-wrap lp-section lp-split" aria-labelledby="gap-heading">
-          <div className="lp-visual" aria-hidden="true">
-            <div className="lp-chain">
-              <div className="lp-node">
-                <span>Percentages of quantities</span>
-                <BandPill band="mastered" />
-              </div>
-              <div className="lp-link" />
-              <div className="lp-node lp-node-hot">
-                <span>
-                  Profit and loss
-                  <small>Three answers in, and still struggling</small>
-                </span>
-                <BandPill band="needs_work" />
-              </div>
-              <div className="lp-link" />
-              <div className="lp-node lp-node-faded">
-                <span>Simple interest</span>
-                <BandPill band="not_started" />
-              </div>
-            </div>
-          </div>
-          <div>
-            <SectionHead
-              kicker="Finds the real gap"
-              id="gap-heading"
-              title="When something doesn't click, Tinsel looks underneath"
-            >
-              Every concept is linked to the ideas it builds on. If you keep getting
-              stuck, Tinsel brings back the earlier concept you need, one step at a
-              time, and always says why.
-            </SectionHead>
-          </div>
-        </section>
-
-        <section className="lp-wrap lp-section lp-split" id="curriculum" aria-labelledby="curriculum-heading">
-          <SectionHead
-            kicker="Curriculum"
-            id="curriculum-heading"
-            title="Every topic from JSS1 to SS3"
-          >
-            Written to the NERDC curriculum and taught in the order schools teach
-            it, with a lesson, worked examples and practice for every concept.
-          </SectionHead>
-          <div className="lp-subjects">
-            {SUBJECTS.map((subject) => (
-              <div key={subject.name}>
-                <h3>{subject.name}</h3>
-                <dl className="lp-classes">
-                  {subject.classes.map((item) => (
-                    <div key={item.level}>
-                      <dt>{item.level}</dt>
-                      <dd>{item.topics}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="lp-wrap lp-section lp-split" id="schools" aria-labelledby="schools-heading">
-          <div>
-            <SectionHead
-              kicker="For schools and teachers"
-              id="schools-heading"
-              title="Built for classrooms as well as home study"
-            >
-              Each school gets its own private learning space. Students join with
-              an invite code, and teachers confirm who is in each class.
-            </SectionHead>
-            <div className="lp-ctas">
-              <PlainLink href={SIGN_UP_PATH} className="button button-large">
+              <PlainLink href={SIGN_UP_PATH} className="lp-more">
                 Join with an invite code
               </PlainLink>
             </div>
+            <figure className="lp-figure">
+              <div className="lp-shot lp-shot-inset">
+                <img
+                  src={picture(`class-${theme}`)}
+                  width={1340}
+                  height={1294}
+                  loading="lazy"
+                  alt="A table of six students and eleven topics. A colour in each box shows whether the student has mastered the topic, is developing, needs work or has not started."
+                />
+              </div>
+              <figcaption>A JSS1 class report, with example data.</figcaption>
+            </figure>
           </div>
-          <ul className="lp-list">
-            <li>
-              <Tick />
-              Each school's records are kept separately, never pooled with another
-              school's.
-            </li>
-            <li>
-              <Tick />
-              Teachers see the students in each class and can move them between
-              classes.
-            </li>
-            <li>
-              <Tick />
-              No ads, and only the cookies needed to keep you signed in.
-            </li>
-          </ul>
         </section>
 
-        <section className="lp-wrap lp-section lp-faq" id="faq" aria-labelledby="faq-heading">
-          <SectionHead kicker="FAQ" id="faq-heading" title="Questions, answered" />
-          <div className="lp-faq-list">
-            {FAQ.map((item) => (
-              <details key={item.question} className="lp-qa">
-                <summary>{item.question}</summary>
-                <p>{item.answer}</p>
-              </details>
+        <section className="lp-section lp-grey" id="curriculum" aria-label="Curriculum">
+          <div className="lp-wrap">
+            {SUBJECTS.map((subject) => (
+              <CurriculumTable key={subject.name} {...subject} />
             ))}
+            <p className="lp-note">
+              Every concept has a lesson, worked examples and practice questions.
+            </p>
           </div>
         </section>
 
-        <section className="lp-wrap">
-          <div className="lp-cta">
+        <section className="lp-section" id="faq" aria-labelledby="faq-heading">
+          <div className="lp-wrap lp-split">
+            <h2 id="faq-heading">Common questions</h2>
             <div>
-              <h2>Start learning today</h2>
-              <p>Create your account in under a minute.</p>
+              {FAQ.map((item) => (
+                <div key={item.question} className="lp-faq-item">
+                  <h3>{item.question}</h3>
+                  <p>{item.answer}</p>
+                </div>
+              ))}
             </div>
-            <PlainLink href={SIGN_UP_PATH} className="button button-large button-white">
+          </div>
+        </section>
+
+        <section className="lp-end" aria-labelledby="end-heading">
+          <Photo name="student" alt="A student with a backpack and a notebook outside a school building" />
+          <div className="lp-end-text">
+            <h2 id="end-heading">Start with your class. It takes a minute.</h2>
+            <p>Choose your class, and Tinsel picks your first topic.</p>
+            <PlainLink href={SIGN_UP_PATH} className="button button-large">
               Get started
             </PlainLink>
           </div>
@@ -337,30 +324,27 @@ export function LandingPage() {
         <div className="lp-wrap">
           <div className="lp-footer-grid">
             <div className="lp-footer-brand">
-              <img src={lockupReversed} alt="Tinsel Edu" height={30} />
+              <img src={lockupReversed} alt="Tinsel Edu" height={28} />
               <p>For the acquisition of infinite knowledge.</p>
             </div>
             <nav aria-label="Learn">
-              <h3>Learn</h3>
               <a href="#how-it-works">How it works</a>
               <a href="#curriculum">Curriculum</a>
-              <a href="#faq">FAQ</a>
+              <a href="#faq">Questions</a>
             </nav>
             <nav aria-label="Schools">
-              <h3>Schools</h3>
               <a href="#schools">For schools</a>
               <a href="#schools">For teachers</a>
             </nav>
             <nav aria-label="Account">
-              <h3>Account</h3>
               <PlainLink href={SIGN_IN_PATH}>Sign in</PlainLink>
               <PlainLink href={SIGN_UP_PATH}>Create account</PlainLink>
               <PlainLink href={PRIVACY_PATH}>Privacy and cookies</PlainLink>
             </nav>
           </div>
           <div className="lp-footer-base">
-            <span>© {new Date().getFullYear()} Tinsel</span>
-            <span>Made for learners in Nigeria</span>
+            <span>© {new Date().getFullYear()} Tinsel. Made for learners in Nigeria.</span>
+            <span>Photos: Fotografía Editorial and Oluwaseyi Akinlolu, Unsplash</span>
             {/* On phones the nav has no room, so the switch sits here. */}
             <ThemeToggle className="lp-footer-theme" />
           </div>
@@ -370,25 +354,53 @@ export function LandingPage() {
   );
 }
 
-function SectionHead({
-  kicker,
-  id,
-  title,
-  centered = false,
-  children,
-}: {
-  kicker: string;
-  id: string;
-  title: string;
-  centered?: boolean;
-  children?: ReactNode;
-}) {
+/** A picture in public/media/landing, by name. */
+function picture(name: string): string {
+  return `/media/landing/${name}.webp`;
+}
+
+/** One of the two photos, in a size that suits the screen. */
+function Photo({ name, alt, eager = false }: { name: string; alt: string; eager?: boolean }) {
   return (
-    <div className={`lp-head${centered ? " lp-head-center" : ""}`}>
-      <p className="lp-kicker">{kicker}</p>
-      <h2 id={id}>{title}</h2>
-      {children && <p className="lp-sub">{children}</p>}
-    </div>
+    <img
+      className="lp-photo"
+      src={picture(`${name}-1400`)}
+      srcSet={`${picture(`${name}-800`)} 800w, ${picture(`${name}-1400`)} 1400w`}
+      sizes="(max-width: 760px) 100vw, 50vw"
+      width={1400}
+      height={1400}
+      loading={eager ? "eager" : "lazy"}
+      fetchPriority={eager ? "high" : "auto"}
+      alt={alt}
+    />
+  );
+}
+
+function CurriculumTable({ name, classes }: (typeof SUBJECTS)[number]) {
+  const id = `covers-${name.toLowerCase().replace(/\W+/g, "-")}`;
+
+  return (
+    <>
+      <h2 id={id}>What Tinsel covers in {name}</h2>
+      <table className="lp-table" aria-labelledby={id}>
+        <thead>
+          <tr>
+            <th scope="col">Class</th>
+            <th scope="col">Some of the topics</th>
+            <th scope="col">Concepts</th>
+          </tr>
+        </thead>
+        <tbody>
+          {classes.map((item) => (
+            <tr key={item.level}>
+              <th scope="row">{item.level}</th>
+              <td>{item.topics}</td>
+              <td>{item.concepts}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
   );
 }
 
@@ -396,11 +408,11 @@ function SectionHead({
  * The demo video, recorded from the real app by tools/demo-video/record.mjs
  * (re-run it when the screens change, then update DEMO_STEPS to match its
  * captions). The captions are part of the picture, because many people watch
- * with the sound off; the soft tune under them is our own (music.py). It downloads only when someone presses play, so a
- * visitor on mobile data doesn't pay for it.
+ * with the sound off; the soft tune under them is our own (music.py). It
+ * downloads only when someone presses play, so a visitor on mobile data doesn't
+ * pay for it. The still before it plays is a screenshot (tools/landing-pictures).
  */
 const DEMO_VIDEO = "/media/tinsel-demo.mp4";
-const DEMO_POSTER = "/media/tinsel-demo-poster.jpg";
 const DEMO_SIZE = "3.3 MB";
 
 const DEMO_STEPS = [
@@ -413,22 +425,26 @@ const DEMO_STEPS = [
 ];
 
 function DemoVideo() {
+  const { theme } = useTheme();
+
   return (
-    <figure className="lp-video">
+    <figure className="lp-figure">
       <video
+        className="lp-shot"
         controls
         playsInline
         preload="none"
-        poster={DEMO_POSTER}
+        poster={picture(`lesson-${theme}`)}
         width={1280}
         height={720}
         aria-label="Demo of Tinsel Edu for students"
       >
         <source src={DEMO_VIDEO} type="video/mp4" />
       </video>
-      <figcaption className="lp-video-note">
-        Soft background music, and every step is written on screen. About{" "}
-        {DEMO_SIZE}, and it only downloads when you press play.
+      <figcaption>
+        Recorded from the real app with example data. It has soft music, and every
+        step is written on screen. About {DEMO_SIZE}, downloaded only when you press
+        play.
       </figcaption>
       <details className="lp-transcript">
         <summary>What the video shows</summary>
@@ -439,87 +455,5 @@ function DemoVideo() {
         </ol>
       </details>
     </figure>
-  );
-}
-
-/** The hero picture: the dashboard on a laptop and a question on a phone. */
-function HeroStage() {
-  const brandMark = useTheme().theme === "dark" ? markReversed : mark;
-
-  return (
-    <div className="lp-stage" role="img" aria-label="Tinsel on a laptop and a phone, with example data">
-      <div className="lp-laptop" aria-hidden="true">
-        <div className="lp-screen-bar">
-          <img src={brandMark} alt="" height={16} />
-          <span className="lp-screen-tab-on">Home</span>
-          <span>Learn</span>
-          <span>My school</span>
-        </div>
-        <div className="lp-screen">
-          <div className="lp-screen-greeting">
-            Good evening, Ada
-            <small>JSS2 · You have mastered 12 of 31 concepts</small>
-          </div>
-          <div className="lp-screen-card">
-            <span className="lp-screen-kicker">Recommended next</span>
-            <span className="lp-screen-title">Profit and loss</span>
-            <span className="lp-screen-sub">JSS2 · Arithmetic in the home and office</span>
-            <span className="lp-screen-why">
-              <b>Why this?</b> This concept has the lowest estimated mastery among
-              the attempted concepts.
-            </span>
-            <span className="lp-screen-button">Start Profit and loss</span>
-          </div>
-          <div className="lp-screen-card">
-            <span className="lp-screen-kicker lp-screen-kicker-navy">Your concepts</span>
-            <span className="lp-screen-row">
-              Ratio and sharing <BandPill band="developing" />
-            </span>
-            <span className="lp-screen-row">
-              Percentages <BandPill band="mastered" />
-            </span>
-            <span className="lp-screen-row">
-              Profit and loss <BandPill band="needs_work" />
-            </span>
-            <span className="lp-screen-row">
-              Standard form <BandPill band="mastered" />
-            </span>
-          </div>
-        </div>
-      </div>
-
-      <div className="lp-phone" aria-hidden="true">
-        <div className="lp-phone-screen">
-          <div className="lp-phone-top">
-            <img src={brandMark} alt="" height={16} />
-            <span>Question 4 of 16</span>
-          </div>
-          <div className="lp-phone-body">
-            <span className="lp-screen-kicker">Profit and loss</span>
-            <span className="lp-phone-question">
-              A trader buys a radio for ₦8,000 and sells it for ₦10,000. What is the
-              percentage profit?
-            </span>
-            <span className="lp-phone-choice">20%</span>
-            <span className="lp-phone-choice lp-phone-choice-right">25%</span>
-            <span className="lp-phone-choice">2%</span>
-            <span className="lp-phone-choice">80%</span>
-            <span className="lp-phone-result">
-              <b>Correct.</b> Profit ₦2,000 ÷ cost ₦8,000 = 25%.
-            </span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  );
-}
-
-function Tick() {
-  return (
-    <svg className="lp-tick" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
-      <circle cx="10" cy="10" r="10" style={{ fill: "var(--blue-tint)" }} />
-      <path d="M6 10.5l2.6 2.6L14 7.6" style={{ stroke: "var(--link)" }} strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
   );
 }
