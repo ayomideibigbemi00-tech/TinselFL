@@ -90,7 +90,7 @@ export function LearnPage() {
   }, [concepts, subjectId]);
 
   return (
-    <main className="page">
+    <main className="page page-open">
       <div className="page-head">
         <h1>Choose what to study</h1>
         <p className="muted">
@@ -128,9 +128,11 @@ export function LearnPage() {
       )}
 
       {topics.map((topic) => (
-        <section key={topic.topic_id} className="card" aria-labelledby={`topic-${topic.topic_id}`}>
-          <h2 id={`topic-${topic.topic_id}`}>{topic.name}</h2>
-          {topic.description && <p className="muted">{topic.description}</p>}
+        <section key={topic.topic_id} className="card topic" aria-labelledby={`topic-${topic.topic_id}`}>
+          <div className="topic-head">
+            <h2 id={`topic-${topic.topic_id}`}>{topic.name}</h2>
+            {topic.description && <p className="muted">{topic.description}</p>}
+          </div>
           <ul className="concept-list">
             {(byTopic.get(topic.topic_id) ?? []).map((concept) => {
               const unmet = unmetPrerequisites(concept, concepts);

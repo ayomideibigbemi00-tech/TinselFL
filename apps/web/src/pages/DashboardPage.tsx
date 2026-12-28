@@ -93,7 +93,7 @@ export function DashboardPage() {
     recommendation?.recommended_concept;
 
   return (
-    <main className="page">
+    <main className="page page-open">
       <div className="page-head">
         <h1>{name ? `${greeting()}, ${firstName(name)}` : greeting()}</h1>
         {concepts && concepts.length > 0 && (
@@ -106,8 +106,10 @@ export function DashboardPage() {
 
       {!name && <NamePrompt />}
 
-      <ClassPicker />
-      <SubjectPicker />
+      <div className="study-settings">
+        <ClassPicker />
+        <SubjectPicker />
+      </div>
 
       {pending.length > 0 && (
         <div className="notice" role="status">
@@ -141,9 +143,10 @@ export function DashboardPage() {
                   className="button"
                   to={`/concepts/${encodeURIComponent(recommendation.recommended_concept)}`}
                 >
-                  Start {recommendedName}
+                  Start{" "}
+                  <span className="visually-hidden">{recommendedName}</span>
                 </Link>
-                <Link className="button button-secondary" to="/learn">
+                <Link className="text-link" to="/learn">
                   Choose something else
                 </Link>
               </div>
@@ -167,7 +170,7 @@ export function DashboardPage() {
             <p className="muted">
               Join it to learn from your school's curriculum.
             </p>
-            <Link className="button button-secondary" to="/school">
+            <Link className="text-link" to="/school">
               Join your school
             </Link>
           </section>

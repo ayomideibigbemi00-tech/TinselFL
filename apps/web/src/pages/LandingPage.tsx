@@ -323,7 +323,7 @@ function Photo({ name, alt, eager = false }: { name: string; alt: string; eager?
  * pay for it. The still before it plays is a screenshot (tools/landing-pictures).
  */
 const DEMO_VIDEO = "/media/tinsel-demo.mp4";
-const DEMO_SIZE = "3.3 MB";
+const DEMO_SIZE = "3.1 MB";
 
 const DEMO_STEPS = [
   "Create an account with email or Google, then tell Tinsel your class.",
