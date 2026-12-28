@@ -100,7 +100,7 @@ export function SchoolPage() {
   }
 
   return (
-    <main className="page page-narrow">
+    <main className="page page-narrow page-open">
       <div className="page-head">
         <h1>My school</h1>
         <p className="muted">

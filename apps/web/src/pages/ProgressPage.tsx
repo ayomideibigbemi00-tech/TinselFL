@@ -159,7 +159,7 @@ export function ProgressPage() {
   const trendInfo = trend ? TREND_COPY[trend.trend] : null;
 
   return (
-    <main className="page">
+    <main className="page page-open">
       <div className="page-head">
         <h1>Your progress</h1>
         {concepts && total > 0 && (

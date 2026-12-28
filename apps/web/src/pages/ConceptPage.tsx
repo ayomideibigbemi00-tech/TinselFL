@@ -133,7 +133,7 @@ export function ConceptPage() {
 
   if (error) {
     return (
-      <main className="page">
+      <main className="page page-open">
         <div className="notice notice-error" role="alert">
           {error}
         </div>
@@ -142,14 +142,14 @@ export function ConceptPage() {
   }
 
   if (!concepts) {
-    return <main className="page muted">Loading…</main>;
+    return <main className="page page-open muted">Loading…</main>;
   }
 
   const concept = concepts.find((item) => item.concept_id === conceptId);
 
   if (!concept) {
     return (
-      <main className="page">
+      <main className="page page-open">
         <h1>Concept not found</h1>
         <p className="muted">It may belong to a different learning space.</p>
         <Link to="/learn">Back to concepts</Link>
@@ -160,7 +160,7 @@ export function ConceptPage() {
   const unmet = unmetPrerequisites(concept, concepts);
 
   return (
-    <main className="page page-narrow">
+    <main className="page page-narrow page-open">
       <Link to="/learn" className="back-link">
         ‹ Back to concepts
       </Link>
