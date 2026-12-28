@@ -117,6 +117,28 @@ def _count_prerequisites(
     return counts
 
 
+def _builds_on(
+    concept_records: dict[str, Concept], concept_id: str, prerequisite_id: str
+) -> bool:
+    """Whether a concept needs another one first, directly or indirectly."""
+
+    seen: set[str] = set()
+    pending = [concept_id]
+
+    while pending:
+        record = concept_records.get(pending.pop())
+
+        for item in record.prerequisites if record is not None else ():
+            if item == prerequisite_id:
+                return True
+
+            if item not in seen:
+                seen.add(item)
+                pending.append(item)
+
+    return False
+
+
 def recommend_next_concept(
     interactions: Iterable[Interaction],
     learner_id: str,
@@ -177,6 +199,7 @@ def recommend_next_concept(
 
     concept_map: dict[str, Concept] | None = None
     prerequisite_counts: dict[str, int] = {}
+    blockers: dict[str, tuple[UnmetPrerequisite, ...]] = {}
 
     if concept_records is not None:
         concept_map = {concept.concept_id: concept for concept in concept_records}
@@ -197,7 +220,6 @@ def recommend_next_concept(
         )
 
         eligible: list[str] = []
-        blockers: dict[str, tuple[UnmetPrerequisite, ...]] = {}
 
         for concept_id in concepts:
             concept = concept_map[concept_id]
@@ -274,18 +296,37 @@ def recommend_next_concept(
             )
         )
 
+    # Practised concepts below strong mastery that cannot be recommended now:
+    # a prerequisite is unmet, or no new questions are left. The reason must
+    # not claim the learner has nothing weaker than the recommendation.
+    candidates = {item["concept_id"] for item in attempted}
+    set_aside = {
+        concept_id: mastery
+        for (_, concept_id), mastery in estimates.items()
+        if concept_id in requested
+        and concept_id not in candidates
+        and mastery < STRONG_MASTERY_THRESHOLD
+    }
+
     if not attempted:
         recommendation = unattempted[0]
 
         if any(row.concept_id in requested for row in learner_rows):
-            # The learner has history here, but every concept they practised is
-            # unavailable now (for example, no unanswered questions are left).
+            # The learner has history here, but no concept they practised can
+            # continue now (no unanswered questions, or a prerequisite is unmet).
             # Practice outside the requested concepts (another class, say)
             # does not count.
-            reason = (
-                "The concepts you have practised have no new questions right "
-                "now. Start this concept next."
-            )
+            if any(row.concept_id in blockers for row in learner_rows):
+                reason = (
+                    "The concepts you have practised are not ready to continue "
+                    "right now. Start this concept next."
+                )
+
+            else:
+                reason = (
+                    "The concepts you have practised have no new questions right "
+                    "now. Start this concept next."
+                )
 
         else:
             reason = (
@@ -297,9 +338,17 @@ def recommend_next_concept(
     ):
         recommendation = unattempted[0]
 
-        reason = (
-            "Previously attempted concepts show strong mastery. Explore a new concept."
-        )
+        if set_aside:
+            reason = (
+                "The concepts you can continue now show strong mastery. "
+                "Explore a new concept."
+            )
+
+        else:
+            reason = (
+                "Previously attempted concepts show strong mastery. "
+                "Explore a new concept."
+            )
 
     else:
         recommendation = min(
@@ -323,10 +372,35 @@ def recommend_next_concept(
                 "Additional practice is recommended."
             )
 
+        elif any(mastery < recommendation["mastery"] for mastery in set_aside.values()):
+            reason = (
+                "This concept has the lowest estimated mastery "
+                "among the concepts you can continue now."
+            )
+
         else:
             reason = (
                 "This concept has the lowest estimated mastery "
                 "among the attempted concepts."
+            )
+
+    # When a weaker concept is waiting for this one, that is the real reason.
+    if concept_map is not None and recommendation["mastery"] < (
+        PREREQUISITE_MASTERY_THRESHOLD
+    ):
+        waiting = [
+            (mastery, concept_id)
+            for concept_id, mastery in set_aside.items()
+            if concept_id in blockers
+            and (recommendation["attempts"] == 0 or mastery < recommendation["mastery"])
+            and _builds_on(concept_map, concept_id, recommendation["concept_id"])
+        ]
+
+        if waiting:
+            name = concept_map[min(waiting)[1]].name
+            reason = (
+                f"{name} builds on this concept. "
+                "Work on this one first, then go back to it."
             )
 
     # Select a question difficulty based on the recommended concept's mastery.
