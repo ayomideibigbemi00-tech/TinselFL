@@ -419,6 +419,87 @@ def test_reason_when_every_available_concept_is_strong():
     assert "lowest estimated mastery" not in result["reason"]
 
 
+def test_reason_names_the_weaker_concept_that_builds_on_the_recommended_one():
+    records = [
+        Concept("factors", "Prime factors", "maths", "numbers"),
+        Concept(
+            "hcf",
+            "Highest common factor",
+            "maths",
+            "numbers",
+            prerequisites=("factors",),
+        ),
+    ]
+    interactions = [
+        make_interaction("factors", True, timestamp=1),
+        make_interaction("hcf", False, timestamp=2),
+        make_interaction("hcf", False, timestamp=3),
+    ]
+
+    result = recommend_next_concept(
+        interactions, "student_001", ["factors", "hcf"], concept_records=records
+    )
+
+    assert result["recommended_concept"] == "factors"
+    assert result["reason"] == (
+        "Highest common factor builds on this concept. "
+        "Work on this one first, then go back to it."
+    )
+
+
+def test_reason_names_the_waiting_concept_when_its_prerequisite_is_new():
+    records = [
+        Concept("factors", "Prime factors", "maths", "numbers"),
+        Concept(
+            "hcf",
+            "Highest common factor",
+            "maths",
+            "numbers",
+            prerequisites=("factors",),
+        ),
+    ]
+
+    result = recommend_next_concept(
+        [make_interaction("hcf", False)],
+        "student_001",
+        ["factors", "hcf"],
+        concept_records=records,
+    )
+
+    assert result["recommended_concept"] == "factors"
+    assert result["reason"].startswith("Highest common factor builds on this concept")
+
+
+def test_reason_does_not_claim_the_lowest_mastery_when_a_weaker_one_is_unavailable():
+    result = recommend_next_concept(
+        [
+            make_interaction("fractions", True, timestamp=1),
+            make_interaction("algebra", False, timestamp=2),
+        ],
+        "student_001",
+        ["fractions", "algebra"],
+        available_concepts=["fractions"],
+    )
+
+    assert result["recommended_concept"] == "fractions"
+    assert result["reason"] == (
+        "This concept has the lowest estimated mastery "
+        "among the concepts you can continue now."
+    )
+
+
+def test_reason_for_a_new_concept_does_not_hide_a_weak_unavailable_one():
+    result = recommend_next_concept(
+        [*mastered("fractions"), make_interaction("algebra", False)],
+        "student_001",
+        ["fractions", "algebra", "sets"],
+        available_concepts=["fractions", "sets"],
+    )
+
+    assert result["recommended_concept"] == "sets"
+    assert result["reason"].startswith("The concepts you can continue now")
+
+
 # --- Unknown concept records ------------------------------------------------
 
 
