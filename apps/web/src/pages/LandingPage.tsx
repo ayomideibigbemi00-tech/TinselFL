@@ -17,48 +17,11 @@ import { PRIVACY_PATH, SIGN_IN_PATH, SIGN_UP_PATH } from "../session/paths";
  */
 
 /*
- * The subjects learners can study now, each with what every class covers.
- * The page reads as a finished product (E, 2026-12-13): it names only what is
- * live and never says "coming soon". To launch a subject, add it here.
- * tests/test_landing_page.py checks the concept counts against curricula/.
+ * The subjects learners can study now. The page reads as a finished product
+ * (E, 2026-12-13): it names only what is live and never says "coming soon".
+ * To launch a subject, add it here.
  */
-const SUBJECTS: { name: string; classes: { level: string; concepts: number; topics: string }[] }[] = [
-  {
-    name: "Mathematics",
-    classes: [
-      {
-        level: "JSS1",
-        concepts: 48,
-        topics: "Whole numbers, fractions and decimals, base two, simple equations, angles",
-      },
-      {
-        level: "JSS2",
-        concepts: 32,
-        topics: "Ratio and percentages, algebraic fractions, straight-line graphs, Pythagoras",
-      },
-      {
-        level: "JSS3",
-        concepts: 31,
-        topics: "Variation, simultaneous equations, similar shapes, trigonometry",
-      },
-      {
-        level: "SS1",
-        concepts: 38,
-        topics: "Indices and logarithms, quadratic equations, sets, loci, mensuration",
-      },
-      {
-        level: "SS2",
-        concepts: 37,
-        topics: "Sequences and series, surds, circle geometry, probability",
-      },
-      {
-        level: "SS3",
-        concepts: 32,
-        topics: "Matrices, financial arithmetic, introductory calculus, vectors",
-      },
-    ],
-  },
-];
+const SUBJECTS = ["Mathematics"];
 
 /** "Mathematics", "Mathematics and English Language", "A, B and C". */
 function listOf(names: string[]): string {
@@ -67,7 +30,7 @@ function listOf(names: string[]): string {
     : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
 }
 
-const SUBJECT_LIST = listOf(SUBJECTS.map((subject) => subject.name));
+const SUBJECT_LIST = listOf(SUBJECTS);
 
 const FAQ: { question: string; answer: string }[] = [
   {
@@ -109,7 +72,6 @@ export function LandingPage() {
           <nav className="lp-links" aria-label="On this page">
             <a href="#how-it-works">How it works</a>
             <a href="#schools">For schools</a>
-            <a href="#curriculum">Curriculum</a>
             <a href="#faq">Questions</a>
           </nav>
           <div className="lp-account">
@@ -283,17 +245,6 @@ export function LandingPage() {
           </div>
         </section>
 
-        <section className="lp-section lp-grey" id="curriculum" aria-label="Curriculum">
-          <div className="lp-wrap">
-            {SUBJECTS.map((subject) => (
-              <CurriculumTable key={subject.name} {...subject} />
-            ))}
-            <p className="lp-note">
-              Every concept has a lesson, worked examples and practice questions.
-            </p>
-          </div>
-        </section>
-
         <section className="lp-section" id="faq" aria-labelledby="faq-heading">
           <div className="lp-wrap lp-split">
             <h2 id="faq-heading">Common questions</h2>
@@ -329,7 +280,6 @@ export function LandingPage() {
             </div>
             <nav aria-label="Learn">
               <a href="#how-it-works">How it works</a>
-              <a href="#curriculum">Curriculum</a>
               <a href="#faq">Questions</a>
             </nav>
             <nav aria-label="Schools">
@@ -373,34 +323,6 @@ function Photo({ name, alt, eager = false }: { name: string; alt: string; eager?
       fetchPriority={eager ? "high" : "auto"}
       alt={alt}
     />
-  );
-}
-
-function CurriculumTable({ name, classes }: (typeof SUBJECTS)[number]) {
-  const id = `covers-${name.toLowerCase().replace(/\W+/g, "-")}`;
-
-  return (
-    <>
-      <h2 id={id}>What Tinsel covers in {name}</h2>
-      <table className="lp-table" aria-labelledby={id}>
-        <thead>
-          <tr>
-            <th scope="col">Class</th>
-            <th scope="col">Some of the topics</th>
-            <th scope="col">Concepts</th>
-          </tr>
-        </thead>
-        <tbody>
-          {classes.map((item) => (
-            <tr key={item.level}>
-              <th scope="row">{item.level}</th>
-              <td>{item.topics}</td>
-              <td>{item.concepts}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </>
   );
 }
 

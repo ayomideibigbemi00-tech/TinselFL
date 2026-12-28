@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 
@@ -130,12 +130,9 @@ describe("App", () => {
       </DevelopmentSessionProvider>,
     );
 
-    const mathematics = screen.getByRole("table", { name: "What Tinsel covers in Mathematics" });
     expect(
-      within(mathematics)
-        .getAllByRole("rowheader")
-        .map((cell) => cell.textContent),
-    ).toEqual(["JSS1", "JSS2", "JSS3", "SS1", "SS2", "SS3"]);
+      screen.getByText("Mathematics for every class from JSS1 to SS3, written to the NERDC curriculum."),
+    ).toBeInTheDocument();
     expect(document.body.textContent).not.toMatch(/coming soon|being prepared|is next|in testing/i);
   });
 
